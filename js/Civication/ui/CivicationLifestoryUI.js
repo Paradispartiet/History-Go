@@ -1331,6 +1331,22 @@
     return { key: JSON.stringify([role, day, label]), text: "Dag " + day + ". " + label + "." };
   }
 
+  /** @param {string} speaker @param {string} text @param {number} rate */
+  function storyDelivery(speaker, text, rate) {
+    if (!speaker) return {rate, pitch: 1};
+    if (speaker === "innboks") return {rate: rate * 0.96, pitch: 1};
+
+    // Give each sender a stable rhythm, even on devices with one Norwegian voice.
+    let hash = 0;
+    for (const character of speaker) hash = (Math.imul(hash, 31) + character.charCodeAt(0)) >>> 0;
+    const pace = [0.92, 0.97, 1.03, 1.08][hash % 4];
+    const pitch = [0.90, 0.97, 1.04, 1.11][Math.floor(hash / 4) % 4];
+    // Keep emphasis subtle and tied to the author's punctuation.
+    if (/!$/.test(text)) return {rate: rate * pace * 1.04, pitch: pitch + 0.06};
+    if (/\?$/.test(text)) return {rate: rate * pace * 0.97, pitch};
+    return {rate: rate * pace, pitch};
+  }
+
   /** @param {HTMLElement} panel @param {boolean} [force] */
   function readStoryAudio(panel, force = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
@@ -1416,10 +1432,13 @@
       }
       const segment = segments[index++];
       const utterance = new window.SpeechSynthesisUtterance(segment.text);
-      const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], audioCastEnabled ? segment.speaker : "");
+      const speaker = audioCastEnabled ? segment.speaker : "";
+      const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
       if (voice) utterance.voice = voice;
       utterance.lang = voice?.lang || "nb-NO";
-      utterance.rate = AUDIO_RATES[audioRateIndex];
+      const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex]);
+      utterance.rate = delivery.rate;
+      utterance.pitch = delivery.pitch;
       utterance.onend = () => {
         // Only a completed, current utterance counts as an announced phase.
         if (generation !== audioGeneration || !audioEnabled) return;
