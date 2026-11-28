@@ -23,7 +23,7 @@ export default async function verifyCivicationWebkitMobile(browser: any, origin:
       const doc = (globalThis as any).document;
       return !!(globalThis as any).CivicationWorldMood?.getPeriod
         && !!doc.querySelector('#civiLifestoryPanel .civi-lifestory-scene')
-        && !!doc.querySelector('#civiLifestoryPanel .civi-lifestory-choice:not(:disabled):not([data-lifestory-navigates])');
+        && !!doc.querySelector('#civiLifestoryPanel [data-lifestory-choice]:not(:disabled):not([data-lifestory-navigates])');
     }, null, { timeout: 90000 });
 
     await page.locator('#civiLifestorySection h2').scrollIntoViewIfNeeded();
@@ -33,7 +33,7 @@ export default async function verifyCivicationWebkitMobile(browser: any, origin:
       const art = doc.querySelector('.civi-day-miniature-art')?.getBoundingClientRect();
       const label = doc.querySelector('.civi-day-miniature-label')?.getBoundingClientRect();
       const section = doc.querySelector('#civiLifestorySection')?.getBoundingClientRect();
-      const choices = Array.from(doc.querySelectorAll('#civiLifestoryPanel .civi-lifestory-choice')) as any[];
+      const choices = Array.from(doc.querySelectorAll('#civiLifestoryPanel [data-lifestory-choice]')) as any[];
       return {
         phase: doc.querySelector('.civi-day-miniature-phase')?.textContent?.trim() || '',
         headerFits: !!header && !!art && !!label && art.right <= header.right + 2 && label.right <= art.left + 2,
@@ -61,13 +61,13 @@ export default async function verifyCivicationWebkitMobile(browser: any, origin:
     assert.ok(initial.sectionFits, 'Min dag fits the 390px WebKit mobile width');
     assert.ok(initial.choiceCount > 0 && initial.choiceSizes.every((c: any) =>
       c.width > 100 && c.height >= 44 && c.left >= -1 && c.right <= 391),
-      'story decisions have reachable touch-sized controls in WebKit');
+      'story decisions have reachable touch-sized controls in WebKit: ' + JSON.stringify(initial.choiceSizes));
     await capture('min-dag-webkit-mobile-top.png');
 
     // The decision button is replaced on render; verify the keyboard focus
     // lands on the actual consequence instead of being dropped on the body.
     const localChoice = page.locator(
-      '#civiLifestoryPanel .civi-lifestory-choice:not(:disabled):not([data-lifestory-navigates])'
+      '#civiLifestoryPanel [data-lifestory-choice]:not(:disabled):not([data-lifestory-navigates])'
     ).first();
     await localChoice.focus();
     const choiceRefreshFocus = await verifyChoiceRefreshFocus(page, outputDir);
