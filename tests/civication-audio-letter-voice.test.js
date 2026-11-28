@@ -204,7 +204,7 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
 });
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
-  assert.match(source, /utterance\.rate = AUDIO_RATES\[audioRateIndex\]/);
+  assert.match(source, /storyDelivery\(speaker, segment\.text, AUDIO_RATES\[audioRateIndex\]\)/);
   assert.match(source, /utterance\.voice = voice/);
 });
 
@@ -441,11 +441,15 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   advance(520);
   assert.equal(spoken.at(-1).voice.name, "kollega");
+  assert.notEqual(spoken.at(-1).rate, 0.95);
+  assert.notEqual(spoken.at(-1).pitch, 1);
   advance(600);
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).text, "Alternativer.");
   advance(380);
   assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  assert.equal(spoken.at(-1).rate, 0.95);
+  assert.equal(spoken.at(-1).pitch, 1);
   advance(380);
   assert.equal(spoken.at(-1).text, "Alternativ B. Nei");
   assert.equal(handsFreeStarts, 0);
@@ -462,4 +466,11 @@ test("narration spaces character speech and choices and cancels a pending pause"
   pending.callback();
   assert.equal(spoken.length, count);
   assert.equal(handsFreeStarts, 1);
+
+  context.audioCastEnabled = false;
+  api.readStoryAudio(panel, true);
+  advance(520);
+  assert.equal(spoken.at(-1).voice.name, "forteller");
+  assert.equal(spoken.at(-1).rate, 0.95);
+  assert.equal(spoken.at(-1).pitch, 1);
 });
