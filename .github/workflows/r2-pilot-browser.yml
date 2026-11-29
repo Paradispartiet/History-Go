@@ -1,0 +1,31 @@
+name: R2 pilot browser and fallback
+on:
+  pull_request:
+    paths:
+      - 'js/core/r2-media-pilot.mjs'
+      - 'tests/r2-media-pilot-resolver.test.mjs'
+      - 'tests/r2-media-pilot-browser.mjs'
+      - 'r2-media-pilot.html'
+      - 'docs/R2_MEDIA_VERIFIED_PILOT.json'
+      - '.github/workflows/r2-pilot-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Test resolver and fallback
+        run: node --test tests/r2-media-pilot-resolver.test.mjs
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Test isolated pilot page with simulated network outcomes
+        run: node tests/r2-media-pilot-browser.mjs
