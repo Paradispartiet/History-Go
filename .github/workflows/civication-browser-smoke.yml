@@ -65,6 +65,9 @@ jobs:
         run: |
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
             node scripts/ci-civication-scope.mjs "$BASE_SHA" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+            if ! git diff --quiet "$BASE_SHA...$HEAD_SHA" -- scripts/verify-civication-audio-browser.cjs; then
+              echo 'audio_test_changed=true' >> "$GITHUB_OUTPUT"
+            fi
           fi
       - run: npm ci --no-audit --no-fund
       - name: Fast Min dag choice and day-transition regression
@@ -87,6 +90,11 @@ jobs:
         run: npm run audit:civication-city-map-entries
       - name: Install Playwright Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
+      - name: Verify audiobook and letter choices
+        if: steps.audio-scope.outputs.audio == 'true' || steps.audio-scope.outputs.audio_test_changed == 'true'
+        run: |
+          node --test tests/civication-audio-letter-voice.test.js
+          timeout --signal=TERM --kill-after=15s 4m node scripts/verify-civication-audio-browser.cjs
       # Three full salary/shop/portion/week journeys include independent reload checks.
       # Keep all assertions and a bounded timeout; six minutes cut off WebKit tablet.
       - name: Verify NOK economy through mobile browser controls
@@ -161,11 +169,6 @@ jobs:
           # the full 85-minute functional acceptance-test budget.
           timeout --signal=TERM --kill-after=30s 8m node dist/scripts/run-civication-visual-qa-browser.js \
             2>&1 | tee reports/civication-browser/visual-qa-output.log
-      - name: Verify audiobook and letter choices
-        if: steps.audio-scope.outputs.audio == 'true'
-        run: |
-          node --test tests/civication-audio-letter-voice.test.js
-          timeout --signal=TERM --kill-after=15s 4m node scripts/verify-civication-audio-browser.cjs
       - name: Upload browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4
