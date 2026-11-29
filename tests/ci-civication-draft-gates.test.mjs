@@ -7,7 +7,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const workflow = (file) => readFileSync(path.join(root, '.github/workflows', file), 'utf8');
 const readyEvent = /types: \[opened, synchronize, reopened, ready_for_review, converted_to_draft\]/;
-const finalGate = /if: github\.event_name != 'pull_request' \|\| github\.event\.pull_request\.draft == false/;
+const finalGate = /if: \(?github\.event_name != 'pull_request' \|\| github\.event\.pull_request\.draft == false/;
 
 test('full Civication regression is postponed on draft, but still runs when ready', () => {
   const c = workflow('civication.yml');
