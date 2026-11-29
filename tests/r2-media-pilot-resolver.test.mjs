@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolvePilotImage, loadPilotImage } from "../js/core/r2-media-pilot.mjs";
+import { resolvePilotImage, loadPilotImage, createPilotImageBinding } from "../js/core/r2-media-pilot.mjs";
 
 const path = "bilder/merker/musikk-brodert-v1.webp";
 const sha256 = "a".repeat(64);
@@ -59,4 +59,27 @@ test("cancellation prevents later fallback", () => {
   img.src = "new-image.webp";
   img.dispatchEvent(new Event("error"));
   assert.equal(img.src, "new-image.webp");
+});
+
+test("reused badge element cancels an old timeout before changing badge", async () => {
+  const img = new EventTarget();
+  const binding = createPilotImageBinding(img);
+  binding.set(path, manifest, {enabled: true, timeoutMs: 1});
+  binding.set("bilder/merker/historie.PNG", manifest, enabled);
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(img.src, "bilder/merker/historie.PNG");
+});
+test("reused badge element keeps local source by default", () => {
+  const img = new EventTarget();
+  const binding = createPilotImageBinding(img);
+  assert.deepEqual(binding.set(path, manifest), local);
+  assert.equal(img.src, path);
+});
+test("disposing reused badge binding cancels pending fallback", async () => {
+  const img = new EventTarget();
+  const binding = createPilotImageBinding(img);
+  binding.set(path, manifest, {enabled: true, timeoutMs: 1});
+  binding.dispose();
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(img.src, origin + "/" + key);
 });
