@@ -210,6 +210,36 @@ function renderBadgeSubcategories(place, badge) {
   `;
 }
 
+// The ordinary published app must stay local until a permanent R2 origin and
+// live/offline acceptance are approved. Only an explicit loopback dev session
+// can exercise these real PlaceCard image nodes against the test origin.
+async function applyR2PlaceBadgeDevPilot(badgesIcon, badgesEl) {
+  if (!["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname) ||
+      new URLSearchParams(window.location.search).get("r2pilot") !== "1") return;
+  const candidates = [...badgesIcon.querySelectorAll("img.pc-badge-round-img"),
+    ...badgesEl.querySelectorAll("img.pc-underbadge-thumb")].map(img => ({
+      img, path: img.getAttribute("src")
+    })).filter(({path}) => path && (path === "bilder/merker/musikk-brodert-v1.webp" ||
+      path.startsWith("bilder/merker/musikk/undermerker/")));
+  if (!candidates.length) return;
+  try {
+    const [pilot, response] = await Promise.all([
+      import(new URL("js/core/r2-media-pilot.mjs", document.baseURI).href),
+      fetch(new URL("docs/R2_MEDIA_VERIFIED_PILOT.json", document.baseURI).href)
+    ]);
+    if (!response.ok) return;
+    const manifest = await response.json();
+    for (const {img, path} of candidates) {
+      // Navigation may have replaced the node while the register was loading.
+      if (!img.isConnected || img.getAttribute("src") !== path) continue;
+      const plan = pilot.resolvePilotImage(path, manifest, {enabled: true});
+      if (plan.fallback) pilot.loadPilotImage(img, plan);
+    }
+  } catch {
+    // Leave the original local images in place on any pilot setup failure.
+  }
+}
+
 function applyPlaceCardBadgeRound(place) {
   const card = document.getElementById("placeCard");
   const badgesIcon = document.getElementById("pcBadgesIcon");
@@ -237,6 +267,7 @@ function applyPlaceCardBadgeRound(place) {
 
   if (img) {
     badgesIcon.innerHTML = `<img src="${escapeBadgeHtml(img)}" class="pc-badge-round-img" alt="${escapeBadgeHtml(selectedLabel)}" title="${escapeBadgeHtml(selectedLabel)}">`;
+    void applyR2PlaceBadgeDevPilot(badgesIcon, badgesEl);
     return;
   }
 
