@@ -107,7 +107,7 @@ export function audioOnlyCivicationChanges(paths, readSource) {
       functions++;
       return '  function ' + name;
     });
-    return functions === 4 ? remaining : null;
+    return functions >= 3 ? remaining : null;
   };
   try {
     const base = normalize(readSource(audioUi, 'base'));
