@@ -1104,7 +1104,7 @@
     }
     if (level) {
       atmosphereLevel = (atmosphereLevel + 1) % ATMOSPHERE_LEVELS.length;
-      if (atmosphereGain) atmosphereGain.gain.value = ATMOSPHERE_LEVELS[atmosphereLevel];
+      updateAtmosphereGain();
     }
     if (rate) audioRateIndex = (audioRateIndex + 1) % AUDIO_RATES.length;
     if (cast) audioCastEnabled = !audioCastEnabled;
@@ -1119,6 +1119,7 @@
   // Only play during narration; silence before microphone activation.
   let atmosphereEnabled = false;
   let atmosphereLevel = 1;
+  let atmosphereDucked = false;
   const ATMOSPHERE_LEVELS = [0.018, 0.032, 0.05];
   /** @type {AudioContext|null} */ let atmosphereContext = null;
   /** @type {AudioBufferSourceNode|null} */ let atmosphereSource = null;
@@ -1173,7 +1174,9 @@
     if (/(kafe|kafé|cafe|restaurant)/.test(place)) return {name:"Kafé", cutoff:680, type:"bandpass"};
     if (/(kontor|office|arbeid|jobb)/.test(place)) return {name:"Arbeidsmiljø", cutoff:290, type:"lowpass"};
     if (/(gate|trafikk|sentrum|street|byrom)/.test(place)) return {name:"Bymiljø", cutoff:420, type:"lowpass"};
-    if (/(park|skog|natur|garden)/.test(place)) return {name:"Natur", cutoff:1250, type:"lowpass"};
+    if (/(buss|trikk|togstasjon|t-bane|t_bane|metro)/.test(place)) return {name:"Kollektivtransport", cutoff:220, type:"lowpass"};
+    if (/(hjem|leilighet|bolig|kjøkken)/.test(place)) return {name:"Hjemme", cutoff:260, type:"lowpass"};
+    if (/(park|skog|natur|hage|garden)/.test(place)) return {name:"Natur", cutoff:1250, type:"lowpass"};
     if (/(natt|night|sleep|recovery)/.test(time)) return {name:"Natt", cutoff:180, type:"lowpass"};
     if (/(kveld|evening|day_end)/.test(time)) return {name:"Kveld", cutoff:320, type:"lowpass"};
     if (/(morgen|morning|day_start)/.test(time)) return {name:"Morgen", cutoff:900, type:"lowpass"};
@@ -1225,12 +1228,13 @@
       filter.type = /** @type {BiquadFilterType} */ (profile.type);
       filter.frequency.value = profile.cutoff;
       const gain = ctx.createGain();
-      gain.gain.value = ATMOSPHERE_LEVELS[atmosphereLevel];
+      gain.gain.value = 0;
       source.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
       atmosphereSource = source;
       atmosphereGain = gain;
+      updateAtmosphereGain();
       source.start();
     } catch { stopAtmosphere(); }
   }
@@ -1316,10 +1320,19 @@
   function stopStoryAudio() {
     stopAtmosphere();
     audioGeneration += 1;
+    atmosphereDucked = false;
     window.clearTimeout(audioPauseTimer);
     audioPauseTimer = 0;
     if (audioUtterance && audioSupported()) window.speechSynthesis.cancel();
     audioUtterance = null;
+  }
+
+  function updateAtmosphereGain() {
+    if (!atmosphereContext || !atmosphereGain) return;
+    const gain = atmosphereGain.gain;
+    const now = atmosphereContext.currentTime;
+    gain.cancelScheduledValues(now);
+    gain.setTargetAtTime(ATMOSPHERE_LEVELS[atmosphereLevel] * (atmosphereDucked ? 0.25 : 1), now, 0.08);
   }
 
   // The spoken chapter marker follows the existing calendar and authored
@@ -1397,13 +1410,14 @@
       ? {text: marker.text, speaker: "", pauseBefore: 460} : null;
     const navigationHints = [["advance", "fortsett"], ["nextDay", "neste dag"], ["inbox", "åpne innboksen"]]
       .filter(([kind]) => voiceNavigationButton(panel, kind)).map(([, label]) => label);
+    const choiceIntro = {text: choices.length ? "Alternativer." : "", speaker: "", pauseBefore: 600};
     const segments = [
       {text: consequence ? "Konsekvens. " + consequence : "", speaker: ""},
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
       {text: story, speaker: mail ? "innboks" : isMessage ? sender : "", pauseBefore: 360},
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
-      {text: choices.length ? "Alternativer." : "", speaker: "", pauseBefore: 600},
+      choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),
       {text: voiceConstructor() && navigationHints.length ? "Du kan også si " + navigationHints.join(" eller ") + "." : "", speaker: ""},
       {text: buttons.some(button => !button.hasAttribute("disabled"))
@@ -1431,6 +1445,10 @@
         return;
       }
       const segment = segments[index++];
+      if (segment === choiceIntro) {
+        atmosphereDucked = true;
+        updateAtmosphereGain();
+      }
       const utterance = new window.SpeechSynthesisUtterance(segment.text);
       const speaker = audioCastEnabled ? segment.speaker : "";
       const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
