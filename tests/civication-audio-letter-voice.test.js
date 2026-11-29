@@ -218,6 +218,8 @@ test("ambience uses known scene or calendar context, not invented weather", () =
   assert.equal(profile("dag", "kafe").name, "Kafé");
   assert.equal(profile("dag", "kontor").name, "Arbeidsmiljø");
   assert.equal(profile("dag", "ukjent").name, "Dag");
+  assert.equal(profile("kveld", "leilighet").name, "Hjemme");
+  assert.equal(profile("morgen", "trikk").name, "Kollektivtransport");
 });
 test("environment sound is opt-in and stops before listening", () => {
   assert.match(source, /let atmosphereEnabled = false/);
@@ -400,6 +402,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   const timers = new Map();
   let timerId = 0;
   let handsFreeStarts = 0;
+  const gainTargets = [];
   const scene = {
     querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "Kan du komme inn?"}),
     getAttribute: name => name === "data-lifestory-speaker" ? "kollega" : "true"
@@ -417,6 +420,9 @@ test("narration spaces character speech and choices and cancels a pending pause"
     },
     state: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
     audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
+    atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
+    atmosphereContext: {currentTime: 1},
+    atmosphereGain: {gain: {cancelScheduledValues() {}, setTargetAtTime: value => gainTargets.push(value)}},
     handsFreeEnabled: true, audioCastEnabled: true, audioRateIndex: 0, AUDIO_RATES: [0.95],
     audioSupported: () => true, voiceSurfaceActive: () => true, voiceConstructor: () => true,
     voiceChoices: () => buttons, voiceSceneKey: () => "scene-1", voiceNavigationButton: () => null,
@@ -446,6 +452,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   advance(600);
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).text, "Alternativer.");
+  assert.deepEqual(gainTargets, [0.01]);
   advance(380);
   assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
   assert.equal(spoken.at(-1).rate, 0.95);
