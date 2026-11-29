@@ -204,7 +204,7 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
 });
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
-  assert.match(source, /storyDelivery\(speaker, segment\.text, AUDIO_RATES\[audioRateIndex\]\)/);
+  assert.match(source, /storyDelivery\(speaker, segment\.text, AUDIO_RATES\[audioRateIndex\], segment\.format\)/);
   assert.match(source, /utterance\.voice = voice/);
 });
 
@@ -480,4 +480,12 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
+});
+
+test("phone dialogue is read faster than a letter from the same sender", () => {
+  const begin = source.indexOf("  function storyDelivery(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const delivery = vm.runInNewContext(source.slice(begin, end) + "; storyDelivery");
+  assert.ok(delivery("kollega", "Hei.", 0.95, "telefon").rate > delivery("kollega", "Hei.", 0.95, "brev").rate);
+  assert.equal(delivery("", "Hei.", 0.95, "telefon").rate, 0.95);
 });
