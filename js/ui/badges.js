@@ -214,8 +214,9 @@ function renderBadgeSubcategories(place, badge) {
 // live/offline acceptance are approved. Only an explicit loopback dev session
 // can exercise these real PlaceCard image nodes against the test origin.
 async function applyR2PlaceBadgeDevPilot(badgesIcon, badgesEl) {
-  if (!["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname) ||
-      new URLSearchParams(window.location.search).get("r2pilot") !== "1") return;
+  const location = window.location;
+  if (!location || !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
+      new URLSearchParams(location.search).get("r2pilot") !== "1") return;
   const candidates = [...badgesIcon.querySelectorAll("img.pc-badge-round-img"),
     ...badgesEl.querySelectorAll("img.pc-underbadge-thumb")].map(img => ({
       img, path: img.getAttribute("src")
