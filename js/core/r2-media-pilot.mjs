@@ -16,6 +16,26 @@ export function resolvePilotImage(path, manifest, { enabled = false } = {}) {
   return { primary: TEST_ORIGIN + "/" + row.key, fallback: path };
 }
 
+// Reused UI elements need one owner per image request. In particular, the badge
+// modal reuses its image element when the selected badge changes.
+// The caller still has to opt in and provide an approved manifest; no global
+// app flag or production origin is introduced here.
+export function createPilotImageBinding(img) {
+  let cancel = () => {};
+  return {
+    set(path, manifest, options = {}) {
+      cancel();
+      const plan = resolvePilotImage(path, manifest, options);
+      cancel = loadPilotImage(img, plan, options);
+      return plan;
+    },
+    dispose() {
+      cancel();
+      cancel = () => {};
+    }
+  };
+}
+
 // Use with a dedicated, newly created image element in the isolated pilot view.
 // No credentials, fetch/CORS dependency or changes to global app image handling.
 export function loadPilotImage(img, plan, { timeoutMs = 8000 } = {}) {
