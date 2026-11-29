@@ -40,7 +40,7 @@ Hvis betalingskort fortsatt er uaktuelt og R2-aktivering stopper på dette, beho
 - Denne Render-operasjonen startet automatisk deploy av main `d9d60952`. Databaseverdien ble ikke endret av assistenten.
 - Backend-readiness ga fortsatt 503 med `unavailable:OperationalError`; auth-konfigurasjonens sjekk ga ok. Årsaken er ikke fastslått, og dette er ikke bevis på at hele appen er defekt.
 - Brukerens maskerte Render-verdi viste allerede Session pooler på port 5432. Tidligere mistanke om direkte IPv6-tilkobling som forklaring er trukket tilbake. Ingen passordreset eller databaseflytting skal gjøres som del av bildeplanen.
-- Ingen live R2-opplasting eller sikkerhetskopi er bekreftet gjennom denne samtalen.
+- Ved kontrollen 26. november var ingen live R2-opplasting eller sikkerhetskopi bekreftet. Se oppdatert pilotstatus nedenfor; separat sikkerhetskopi er fortsatt ikke bekreftet.
 
 ### Kilder kontrollert 26.11.2026
 
@@ -73,6 +73,14 @@ Hver rad viser filsti, filgruppe, byte og Git-blob-ID. Filgruppen er basert på 
 Sammenlignet med forrige register: 11 nye stier, 0 endrede filer og 0 fjernede stier. Alle 2 193 rader er kontrollert mot unik filsti, byteantall og Git-blob-ID. De ti eksisterende SHA-256-verdiene og kandidatnøklene er beholdt bare fordi blob-ID og byteantall fortsatt samsvarer; øvrige SHA-256-felt er tomme. Ingen nye objekter er merket verifisert i R2. Filendelse er inventarklassifisering, ikke MIME-, lisens- eller runtime-godkjenning.
 
 ## Musikkpilot
+
+### Bekreftet live-pilot 28. november 2026 (kontrollert 29. november)
+
+[Actions-kjøring 46156790289](https://github.com/Paradispartiet/History-Go/actions/runs/46156790289) på main, kildecommit `d75a21ca5ac1e8479904b9e1ee8f930ed1919771`, fullførte både inventory og mirror med success. Mirror-loggen rapporterer `verified-mirror: 10 images, 4665278 bytes`; artefaktet [r2-media-verified](https://github.com/Paradispartiet/History-Go/actions/runs/46156790289/artifacts/15268186360) ble produsert. Dette bekrefter at pilotens offentlige HTTP-, MIME-, byte- og SHA-256-sjekker bestod for ti bilder ved kjøringstidspunktet. Rapportens ti individuelle rader er nå lest tilbake fra ZIP-artefaktet og sammenlignet med inventaret: filsti, byte, SHA-256 og objektnøkkel samsvarer for alle ti. [Versjonert pilotregister](R2_MEDIA_VERIFIED_PILOT.json) lagrer de bekreftede nøklene, testorigin og kildeproveniens med produksjon deaktivert.
+
+R2-bucket `history-go-media` og midlertidig offentlig utviklingsadresse er i bruk. Tidligere 403-feil ble ikke gjentatt i den nye kjøringen etter [PR #7582](https://github.com/Paradispartiet/History-Go/pull/7582); eksakt årsak til tidligere 403 er ikke fastslått. Ingen app-URL-er er endret, ingen filer er fjernet og dette er ikke produksjonsgodkjenning. Neste etappe: avklar produksjonsorigin, koble pilotregisteret til en eksplisitt avgrenset app-test og test fallback/offline før utvidelse. `r2.dev` beholdes kun for pilot.
+
+Historikken nedenfor beskriver tilstanden før den vellykkede kjøringen.
 
 [PR #7539](https://github.com/Paradispartiet/History-Go/pull/7539) videreførte piloten. [Actions-kjøring 45654760338](https://github.com/Paradispartiet/History-Go/actions/runs/45654760338) fullførte `inventory`. Jobben `mirror` ble hoppet over. Jeg fant ingen R2-kjøring blant de 46 manuelle kjøringene GitHub returnerte ved kontrollen.
 
