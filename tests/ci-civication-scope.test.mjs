@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { artworkOnlyBadgeRegistryChange, needsCivicationRegression, classifyCivicationChanges } from '../scripts/ci-civication-scope.mjs';
+import { audioOnlyCivicationChanges, artworkOnlyBadgeRegistryChange, needsCivicationRegression, classifyCivicationChanges } from '../scripts/ci-civication-scope.mjs';
 
 const original = {
   id: 'vitenskap',
@@ -141,3 +141,15 @@ test('badge art and supported role changes use focused tests; badge semantic cha
   ],noBadgeRead), { regression:false, focused:false, roles:[] });
 });
 
+
+test('audio-only routing accepts sound presentation edits and rejects shared or mixed changes', () => {
+  const ui = 'js/Civication/ui/CivicationLifestoryUI.js';
+  const source = ['atmosphereProfile', 'startAtmosphere', 'updateAtmosphereGain', 'storyDelivery']
+    .map(name => '  function ' + name + '() {\n    return 1;\n  }').join('\n')
+    + '\n  function advanceDay() { return 1; }';
+  const change = source.replace('return 1;', 'return 2;');
+  assert.equal(audioOnlyCivicationChanges([ui], readVersions(source, change)), true);
+  assert.equal(audioOnlyCivicationChanges([ui], readVersions(source, change.replace('advanceDay', 'advanceWeek'))), false);
+  assert.equal(audioOnlyCivicationChanges([ui, 'css/civi.css'], readVersions(source, change)), false);
+  assert.equal(audioOnlyCivicationChanges([ui], noBadgeRead), false);
+});

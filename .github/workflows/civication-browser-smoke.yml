@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'js/Civication/**'
+      - 'tests/civication-audio-letter-voice.test.js'
+      - 'scripts/verify-civication-audio-browser.cjs'
       - 'data/Civication/economy/**'
       - 'scripts/verify-civication-nok-browser.cjs'
       - 'data/Civication/roleWorlds/**'
@@ -49,23 +51,38 @@ jobs:
     timeout-minutes: 95
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - name: Detect audio-only changes
+        id: audio-scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            node scripts/ci-civication-scope.mjs "$BASE_SHA" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci --no-audit --no-fund
       - name: Fast Min dag choice and day-transition regression
+        if: steps.audio-scope.outputs.audio != 'true'
         run: |
           node --test tests/civication-lifestory-choice-outcome-focus.test.js tests/civication-lifestory-next-day-focus.test.js
           node tests/civication-lifestory-day-sync.test.js
           node tests/civication-lifestory-continuation-reload.test.js
           node tests/civication-mini-sections-popup-focus.test.js
       - name: Run Civication map tests
+        if: steps.audio-scope.outputs.audio != 'true'
         run: npm run test:civication-map
       - name: Audit Civication place mappings
+        if: steps.audio-scope.outputs.audio != 'true'
         continue-on-error: true
         run: npm run audit:civication-place-mapping
       - name: Audit Civication city map entries
+        if: steps.audio-scope.outputs.audio != 'true'
         continue-on-error: true
         run: npm run audit:civication-city-map-entries
       - name: Install Playwright Chromium and WebKit
@@ -73,8 +90,10 @@ jobs:
       # Three full salary/shop/portion/week journeys include independent reload checks.
       # Keep all assertions and a bounded timeout; six minutes cut off WebKit tablet.
       - name: Verify NOK economy through mobile browser controls
+        if: steps.audio-scope.outputs.audio != 'true'
         run: timeout --signal=TERM --kill-after=30s 8m node scripts/verify-civication-nok-browser.cjs
       - name: Select PR browser acceptance depth
+        if: steps.audio-scope.outputs.audio != 'true'
         id: coverage
         shell: bash
         env:
@@ -99,6 +118,7 @@ jobs:
             echo "depth=smoke" >> "$GITHUB_OUTPUT"
           fi
       - name: Run Civication browser boot smoke
+        if: steps.audio-scope.outputs.audio != 'true'
         env:
           # Run the real quiz -> job acceptance journey on PRs touching its
           # implementation; keep unrelated PR smoke focused and nightly full.
@@ -132,6 +152,7 @@ jobs:
           fi
           exit "${result}"
       - name: Capture Min dag, WebKit, and map mobile QA
+        if: steps.audio-scope.outputs.audio != 'true'
         shell: bash
         run: |
           set -o pipefail
@@ -140,10 +161,16 @@ jobs:
           # the full 85-minute functional acceptance-test budget.
           timeout --signal=TERM --kill-after=30s 8m node dist/scripts/run-civication-visual-qa-browser.js \
             2>&1 | tee reports/civication-browser/visual-qa-output.log
+      - name: Verify audiobook and letter choices
+        if: steps.audio-scope.outputs.audio == 'true'
+        run: |
+          node --test tests/civication-audio-letter-voice.test.js
+          timeout --signal=TERM --kill-after=15s 4m node scripts/verify-civication-audio-browser.cjs
       - name: Upload browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: civication-browser-diagnostics
           path: reports/civication-browser/
+          if-no-files-found: ignore
 
