@@ -1344,15 +1344,16 @@
     return { key: JSON.stringify([role, day, label]), text: "Dag " + day + ". " + label + "." };
   }
 
-  /** @param {string} speaker @param {string} text @param {number} rate */
-  function storyDelivery(speaker, text, rate) {
+  /** @param {string} speaker @param {string} text @param {number} rate @param {string} [format] */
+  function storyDelivery(speaker, text, rate, format = "") {
     if (!speaker) return {rate, pitch: 1};
     if (speaker === "innboks") return {rate: rate * 0.96, pitch: 1};
 
     // Give each sender a stable rhythm, even on devices with one Norwegian voice.
     let hash = 0;
     for (const character of speaker) hash = (Math.imul(hash, 31) + character.charCodeAt(0)) >>> 0;
-    const pace = [0.92, 0.97, 1.03, 1.08][hash % 4];
+    const formatPace = format === "telefon" ? 1.06 : format === "brev" ? 0.9 : 1;
+    const pace = [0.92, 0.97, 1.03, 1.08][hash % 4] * formatPace;
     const pitch = [0.90, 0.97, 1.04, 1.11][Math.floor(hash / 4) % 4];
     // Keep emphasis subtle and tied to the author's punctuation.
     if (/!$/.test(text)) return {rate: rate * pace * 1.04, pitch: pitch + 0.06};
@@ -1401,7 +1402,7 @@
     const sender = scene?.getAttribute("data-lifestory-speaker") || "";
     // Only authored messages with a sender get a character voice. The
     // narrator reads scene descriptions and choices; no invented dialogue.
-    const isMessage = scene?.getAttribute("data-lifestory-spoken-message") === "true";
+    const format = scene?.getAttribute("data-lifestory-spoken-message") || "";
     const marker = !mail && (scene || summary) && state?.fase
       ? audioDayPhase(Number(getShellDay() ?? state.livsdag ?? state.dag),
         viewPhaseName(state.fase), String(state.rolle || ""), !!summary)
@@ -1415,7 +1416,7 @@
       {text: consequence ? "Konsekvens. " + consequence : "", speaker: ""},
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
-      {text: story, speaker: mail ? "innboks" : isMessage ? sender : "", pauseBefore: 360},
+      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format},
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
       choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),
@@ -1454,7 +1455,7 @@
       const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
       if (voice) utterance.voice = voice;
       utterance.lang = voice?.lang || "nb-NO";
-      const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex]);
+      const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
       utterance.rate = delivery.rate;
       utterance.pitch = delivery.pitch;
       utterance.onend = () => {
@@ -1630,7 +1631,7 @@
     return ""
       + "<article class=\"civi-lifestory-scene\" aria-label=\"Nå-scene\" data-lifestory-speaker=\"" + escapeHtml(scene.avsender || "") + "\""
       + " data-lifestory-location=\"" + escapeHtml(scene.stedId || "") + "\""
-      + " data-lifestory-spoken-message=\"" + String(!!scene.avsender && /^(melding|sms|mail|e-post|telefon|dialog|samtale|brev)$/i.test(String(scene.visningstype || ""))) + "\">"
+      + " data-lifestory-spoken-message=\"" + (scene.avsender ? /^(melding|sms|mail|e-post|telefon|dialog|samtale|brev)$/i.exec(String(scene.visningstype || ""))?.[0].toLowerCase() || "" : "") + "\">"
       + "<div class=\"civi-lifestory-kicker\"><span>NÅ</span><span>" + escapeHtml(viewPhaseName(scene.fase)) + "</span><span>" + escapeHtml(scene.visningstype) + "</span>" + (scene.avsender ? "<span>Fra " + escapeHtml(personNavn(scene.avsender)) + "</span>" : "") + "</div>"
       + "<h3>" + escapeHtml(scene.tittel) + "</h3>"
       + "<p>" + escapeHtml(scene.tekst) + "</p>"
