@@ -4,10 +4,19 @@ on:
     paths:
       - 'scripts/r2-media-pilot.py'
       - '.github/workflows/r2-media-pilot.yml'
+      - 'data/badges/musikk.json'
+      - 'data/badges/kunst.json'
   workflow_dispatch:
     inputs:
+      category:
+        description: 'Select active badge group'
+        type: choice
+        options:
+          - musikk
+          - kunst
+        default: musikk
       upload:
-        description: 'Upload and verify the approved Music badge pilot (main only)'
+        description: 'Upload and verify the selected approved badge group (main only)'
         type: boolean
         default: false
 permissions:
@@ -21,24 +30,31 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Inventory active Music badges without external writes
+      - name: Inventory selected active badges without external writes
+        env:
+          CATEGORY: ${{ inputs.category || 'musikk' }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          python3 scripts/r2-media-pilot.py --report "$RUNNER_TEMP/r2-media-inventory.json"
-          python3 - "$RUNNER_TEMP/r2-media-inventory.json" <<'PY'
+          python3 scripts/r2-media-pilot.py --category "$CATEGORY" --report "$RUNNER_TEMP/r2-media-inventory.json"
+          if [ "$EVENT_NAME" = pull_request ]; then
+            python3 scripts/r2-media-pilot.py --category kunst --report "$RUNNER_TEMP/r2-media-inventory-kunst.json"
+          fi
+          python3 - "$RUNNER_TEMP" <<'PY'
           import json, sys
           from pathlib import Path
-          report = json.loads(Path(sys.argv[1]).read_text())
-          assert report["mode"] == "inventory"
-          assert len(report["images"]) == 10
-          assert report["total_bytes"] > 0
-          assert all(len(x["sha256"]) == 64 and x["sha256"] in x["key"] and x["bytes"] > 0 for x in report["images"])
-          assert all("verified_url" not in x for x in report["images"])
+          for path in Path(sys.argv[1]).glob("r2-media-inventory*.json"):
+              report = json.loads(path.read_text())
+              assert report["mode"] == "inventory"
+              assert len(report["images"]) == {"musikk": 10, "kunst": 11}[report["category"]]
+              assert report["total_bytes"] == sum(x["bytes"] for x in report["images"]) > 0
+              assert all(len(x["sha256"]) == 64 and x["sha256"] in x["key"] and x["bytes"] > 0 for x in report["images"])
+              assert all("verified_url" not in x for x in report["images"])
           PY
           git diff --exit-code
       - uses: actions/upload-artifact@v4
         with:
           name: r2-media-inventory
-          path: ${{ runner.temp }}/r2-media-inventory.json
+          path: ${{ runner.temp }}/r2-media-inventory*.json
   mirror:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload
     needs: inventory
@@ -49,13 +65,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Mirror exact bytes and verify public copies
         env:
+          CATEGORY: ${{ inputs.category || 'musikk' }}
           R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           R2_PUBLIC_BASE: ${{ vars.R2_PUBLIC_BASE }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_EC2_METADATA_DISABLED: 'true'
-        run: python3 scripts/r2-media-pilot.py --upload --report "$RUNNER_TEMP/r2-media-verified.json"
+        run: python3 scripts/r2-media-pilot.py --category "$CATEGORY" --upload --report "$RUNNER_TEMP/r2-media-verified.json"
       - uses: actions/upload-artifact@v4
         with:
           name: r2-media-verified

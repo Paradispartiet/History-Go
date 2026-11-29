@@ -1,4 +1,4 @@
-"""Create a byte-verified, content-addressed R2 mirror of active Music badges.
+"""Create a byte-verified, content-addressed R2 mirror of explicitly selected active badge groups.
 Default is a local inventory only. Never edits source files or app URLs.
 """
 import argparse
@@ -13,19 +13,26 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORY = "data/badges/musikk.json"
+SCOPES = {
+    "musikk": ("bilder/merker/musikk-brodert-v1.webp", 10),
+    "kunst": ("bilder/merker/kunst-brodert.webp", 11),
+}
 
-def inventory(root):
-    data = json.loads((root / CATEGORY).read_text(encoding="utf-8"))
+def inventory(root, category="musikk"):
+    if category not in SCOPES:
+        raise ValueError("Unsupported badge group")
+    main_image, expected_count = SCOPES[category]
+    data = json.loads((root / f"data/badges/{category}.json").read_text(encoding="utf-8"))
     images = [data["image"], *data["subBadgeImages"].values()]
-    if len(images) != len(set(images)) or set(data["sub"]) != set(data["subBadgeImages"]):
+    if (data["id"] != category or data["image"] != main_image
+        or len(images) != expected_count or len(images) != len(set(images))
+        or set(data["sub"]) != set(data["subBadgeImages"])):
         raise ValueError("Unexpected badge image inventory")
     result = []
     for name in sorted(images):
         p = PurePosixPath(name)
         if (p.is_absolute() or ".." in p.parts or p.suffix != ".webp"
-            or not (name == "bilder/merker/musikk-brodert-v1.webp"
-                    or name.startswith("bilder/merker/musikk/undermerker/"))):
+            or not (name == main_image or str(p.parent) == f"bilder/merker/{category}/undermerker")):
             raise ValueError(f"Path outside pilot scope: {name}")
         file = root / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(root.resolve()):
@@ -88,13 +95,14 @@ def upload(root, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--category", choices=tuple(SCOPES), default="musikk")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    rows = inventory(ROOT)
+    rows = inventory(ROOT, args.category)
     if args.upload:
         upload(ROOT, rows)
-    report = {"version": 1, "mode": "verified-mirror" if args.upload else "inventory",
+    report = {"version": 1, "category": args.category, "mode": "verified-mirror" if args.upload else "inventory",
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "total_bytes": sum(x["bytes"] for x in rows), "images": rows}
     args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
