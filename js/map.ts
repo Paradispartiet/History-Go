@@ -31,9 +31,8 @@
   const OSLO_CITY_BADGE_KEY = "city_oslo_by";
   const OSLO_CITY_BADGE_IMAGE = "bilder/merker/by/oslo-brodert-v1.webp";
   let placeBadgeLoadStarted = false;
-  // Badge-mode experiment; original dots and squares remain available.
-  let markerMode = "badges";
-  const MARKER_MODE_STORAGE_KEY = "hg_map_marker_mode";
+  // The old badge experiment is available only through the developer API.
+  let markerMode = "dots";
   const FAVORITE_ONLY_STORAGE_KEY = "hg_map_favorites_only_v1";
   const FAVORITE_STYLE_STORAGE_KEY = "hg_map_favorite_style_v1";
   const FAVORITE_PLACE_ICONS_KEY = "hg_map_favorite_place_icons_v1";
@@ -213,7 +212,6 @@
     if (!el || !window.maplibregl) return null;
 
     mapStyleMode = getSavedMapStyleMode();
-    markerMode = getSavedMarkerMode();
     const initialStyleUrl = getStyleUrlForMode(mapStyleMode);
     if (!initialStyleUrl) {
       console.warn("[HGMap] Naturtro kart krever window.HG_MAPTILER_KEY. Beholder standardkart.");
@@ -842,18 +840,12 @@
     updatePlaceAreaDomMarkerSizes();
   }
 
-  function getSavedMarkerMode() {
-    try { return window.localStorage.getItem(MARKER_MODE_STORAGE_KEY) === "dots" ? "dots" : "badges"; }
-    catch { return "badges"; }
-  }
-
   function isBadgeMarkerMode() {
-    return favoriteViewOnly ? favoriteMarkerStyle === "badges" : markerMode === "badges";
+    return !favoriteViewOnly && markerMode === "badges";
   }
 
   function setMarkerMode(nextMode) {
-    markerMode = nextMode === "dots" ? "dots" : "badges";
-    try { window.localStorage.setItem(MARKER_MODE_STORAGE_KEY, markerMode); } catch {}
+    markerMode = nextMode === "badges" ? "badges" : "dots";
     if (MAP) drawPlaceMarkers();
     return markerMode;
   }
@@ -968,7 +960,7 @@
     const diameter = nativeDetailDotDiameter(zoom);
     const width = Math.max(0.9, Math.min(1.4, diameter * 0.2));
     for (const entry of placeDetailMarkers.values()) {
-      const showBadge = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
+      const showBadge = !favoriteSymbolMode() && isBadgeMarkerMode() &&
         entry.badgeImage?.complete && entry.badgeImage.naturalWidth > 0;
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2))
@@ -997,7 +989,7 @@
     const badgesReady = isBadgeMarkerMode() && placeBadgeImages.size > 0;
     const favoriteReady = favoriteSymbolMode();
     if ((!badgesReady && !favoriteReady && zoom < PLACE_DETAIL_MIN_ZOOM) ||
-        (!badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_BADGE_MIN_ZOOM)) {
+        (!badgesReady && !favoriteReady && !useNativeTouchDetailMarkers())) {
       for (const entry of placeDetailMarkers.values()) entry.marker.remove();
       placeDetailMarkers.clear();
       return;
@@ -1012,7 +1004,7 @@
     let visible = features.filter(feature => {
       if (feature?.properties?.mapLod !== PLACE_MAP_LOD_DETAIL) return false;
       if (!favoriteSymbolMode() && zoom < PLACE_DETAIL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
-      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_BADGE_MIN_ZOOM &&
+      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() &&
           !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
       const coords = feature.geometry?.coordinates;
       if (!Array.isArray(coords) || coords.length < 2) return false;
@@ -1030,7 +1022,7 @@
     if (!visible.length) {
       visible = features.filter(feature => feature?.properties?.mapLod === PLACE_MAP_LOD_DETAIL &&
           (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) &&
-          (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM ||
+          (favoriteSymbolMode() || useNativeTouchDetailMarkers() ||
             (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))))
         .sort((a, b) => {
           const [ax, ay] = a.geometry.coordinates;
@@ -1107,7 +1099,7 @@
           entry.favoriteSymbol = symbol;
         }
       }
-      const badgeSrc = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM)
+      const badgeSrc = !favoriteSymbolMode() && isBadgeMarkerMode()
         ? (placeBadgeImages.get((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) || "") : "";
       if (badgeSrc !== entry.badgeSrc) {
         entry.badgeImage?.remove();
@@ -1333,7 +1325,7 @@
     const fc = { type: "FeatureCollection", features };
     applyStandardMapPalette();
     lastPlaceMarkerFeatures = features;
-    ensurePlaceBadgeImages();
+    if (isBadgeMarkerMode()) ensurePlaceBadgeImages();
     syncPlaceAreaDomMarkers(features);
     // Native mobile detail dots do not depend on WebGL circle rendering.
     // They are created before the GeoJSON layers so they survive style errors.
