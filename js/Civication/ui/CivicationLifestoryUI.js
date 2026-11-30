@@ -92,7 +92,7 @@
   const choiceRoles = new WeakMap();
   let choiceActionDepth = 0;
   /** Siste konsekvenstekst (fortellingsmessig feedback etter et valg). */
-  /** @type {{ tekst: string, valgTekst: string, deltas: Array<{ key: string, label: string, delta: number }>, dramatisert: boolean }|null} */ let sisteKonsekvens = null;
+  /** @type {{ tekst: string, valgTekst: string, sceneId: string, choiceId: string, deltas: Array<{ key: string, label: string, delta: number }>, dramatisert: boolean }|null} */ let sisteKonsekvens = null;
 
   /**
    * @param {unknown} value
@@ -575,7 +575,7 @@
       const result = Runner.applyChoice(state, content, sceneId, choiceId);
       const deltas = diffMetersAndRelations(before);
       sisteKonsekvens = result.konsekvensTekst || deltas.length
-        ? { tekst: result.konsekvensTekst || "Valget er registrert.", valgTekst: valg ? valg.tekst : "", deltas, dramatisert: sceneHasRepresentative(scene, valg) }
+        ? { tekst: result.konsekvensTekst || "Valget er registrert.", valgTekst: valg ? valg.tekst : "", sceneId, choiceId, deltas, dramatisert: sceneHasRepresentative(scene, valg) }
         : null;
       // A private scene may have been answered from the inactive role's
       // inbox while this job scene was open. Preserve those snapshots
@@ -825,6 +825,7 @@
   let audioPauseTimer = 0;
   /** @type {SpeechSynthesisUtterance|null} */
   let audioUtterance = null;
+  /** @type {HTMLAudioElement|null} */ let storyClip = null;
 
   function audioSupported() {
     return typeof window.speechSynthesis?.speak === "function" &&
@@ -1098,8 +1099,11 @@
     if (atmosphere) {
       atmosphereEnabled = !atmosphereEnabled;
       if (atmosphereEnabled) {
-        unlockAtmosphere();
-        if (audioUtterance && audioOwner === panel) startAtmosphere(panel);
+        unlockAtmosphere().then(() => {
+          if (!atmosphereSource && (audioUtterance || storyClip) && audioOwner === panel) {
+            startAtmosphere(panel);
+          }
+        });
       } else stopAtmosphere();
     }
     if (level) {
@@ -1123,6 +1127,7 @@
   const ATMOSPHERE_LEVELS = [0.018, 0.032, 0.05];
   /** @type {AudioContext|null} */ let atmosphereContext = null;
   /** @type {AudioBufferSourceNode|null} */ let atmosphereSource = null;
+  /** @type {AudioBufferSourceNode|null} */ let atmosphereCue = null;
   /** @type {GainNode|null} */ let atmosphereGain = null;
 
   // Device-local presentation preferences only. Never persist a microphone
@@ -1167,8 +1172,10 @@
     return browser.AudioContext || browser.webkitAudioContext;
   }
 
-  /** @param {string} phase @param {string} location */
-  function atmosphereProfile(phase, location) {
+  /** @param {string} phase @param {string} location @param {string} [pilotScene] */
+  function atmosphereProfile(phase, location, pilotScene = "") {
+    if (pilotScene === "rommet_01_melding") return {name:"Møterom", cutoff:520, type:"lowpass", fan:58};
+    if (pilotScene === "rommet_02_standard") return {name:"Etter møtet", cutoff:340, type:"lowpass", fan:42};
     const place = String(location || "").toLowerCase();
     const time = String(phase || "").toLowerCase();
     if (/(kafe|kafé|cafe|restaurant)/.test(place)) return {name:"Kafé", cutoff:680, type:"bandpass"};
@@ -1184,22 +1191,48 @@
   }
 
   function stopAtmosphere() {
-    if (atmosphereSource) {
-      try { atmosphereSource.stop(); atmosphereSource.disconnect(); } catch { /* already stopped */ }
+    for (const source of [atmosphereSource, atmosphereCue]) {
+      if (!source) continue;
+      try { source.stop(); } catch { /* already stopped */ }
+      source.disconnect();
     }
+    atmosphereCue = null;
     if (atmosphereGain) { try { atmosphereGain.disconnect(); } catch {} }
     atmosphereSource = null;
     atmosphereGain = null;
   }
 
   // Called only from an explicit player gesture, not on page load.
-  function unlockAtmosphere() {
+  async function unlockAtmosphere() {
     if (!atmosphereEnabled || !atmosphereConstructor()) return;
     try {
       if (!atmosphereContext) atmosphereContext = new (atmosphereConstructor())();
       const ctx = atmosphereContext;
-      if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (ctx && ctx.state === "suspended") await ctx.resume();
     } catch { /* narration remains available */ }
+  }
+
+  /** @param {AudioContext} ctx @param {string} sceneId */
+  function createRenholderCue(ctx, sceneId) {
+    if (sceneId !== "rommet_01_melding" && sceneId !== "rommet_02_standard") return null;
+    const phone = sceneId === "rommet_01_melding";
+    const events = phone ? [[0.05, 0.13], [0.24, 0.13]]
+      : [[0.08, 0.14], [0.43, 0.09], [0.68, 0.09], [0.93, 0.09]];
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 1.05), ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (const [start, duration] of events) {
+      const offset = Math.round(start * ctx.sampleRate);
+      const length = Math.round(duration * ctx.sampleRate);
+      for (let i = 0; i < length; i++) {
+        const position = i / length;
+        const envelope = Math.min(1, position * 12) * (1 - position) ** 2;
+        const frequency = phone ? 148 : start < 0.2 ? 74 : 52;
+        const tone = Math.sin(2 * Math.PI * frequency * i / ctx.sampleRate);
+        const texture = Math.random() * 2 - 1;
+        samples[offset + i] = (tone * 0.42 + texture * 0.13) * envelope;
+      }
+    }
+    return buffer;
   }
 
   /** @param {HTMLElement} panel */
@@ -1210,16 +1243,19 @@
     try {
       const ctx = atmosphereContext;
       const scene = panel.querySelector(".civi-lifestory-scene");
-      const profile = atmosphereProfile(String(state?.fase || ""), scene?.getAttribute("data-lifestory-location") || "");
+      const pilotScene = state?.rolle === "renholder" ? scene?.getAttribute("data-lifestory-audio-scene") || "" : "";
+      const profile = atmosphereProfile(String(state?.fase || ""), scene?.getAttribute("data-lifestory-location") || "", pilotScene);
       const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       // Smoothed noise: a restrained impression of a room or outside air,
       // not recordings of actual people, traffic, birds or weather.
       let sample = 0;
+      const fanStep = 2 * Math.PI * (profile.fan ?? 0) / ctx.sampleRate;
       for (let i = 0; i < data.length; i++) {
         sample = 0.94 * sample + 0.06 * (Math.random() * 2 - 1);
         const edge = Math.min(1, i / 512, (data.length - 1 - i) / 512);
-        data[i] = sample * edge;
+        const ventilation = fanStep ? 0.12 * Math.sin(i * fanStep) : 0;
+        data[i] = (sample + ventilation) * edge;
       }
       const source = ctx.createBufferSource();
       source.buffer = buffer;
@@ -1236,6 +1272,14 @@
       atmosphereGain = gain;
       updateAtmosphereGain();
       source.start();
+      const cueBuffer = createRenholderCue(ctx, pilotScene);
+      if (cueBuffer) {
+        const cue = ctx.createBufferSource();
+        cue.buffer = cueBuffer;
+        cue.connect(gain);
+        atmosphereCue = cue;
+        cue.start();
+      }
     } catch { stopAtmosphere(); }
   }
 
@@ -1323,8 +1367,48 @@
     atmosphereDucked = false;
     window.clearTimeout(audioPauseTimer);
     audioPauseTimer = 0;
+    if (storyClip) {
+      storyClip.pause();
+      storyClip = null;
+    }
     if (audioUtterance && audioSupported()) window.speechSynthesis.cancel();
     audioUtterance = null;
+  }
+
+  /** @param {string} sceneId @param {string} [choiceId] */
+  function renholderPilotClip(sceneId, choiceId = "") {
+    if (state?.rolle !== "renholder") return "";
+    const pilotChoices = sceneId === "rommet_01_melding"
+      ? ["beroeringspunkter", "synlig_runde", "spor_amina"]
+      : sceneId === "rommet_02_standard"
+        ? ["forklar_forskjellen", "ta_paa_deg", "foreslaa_sjekkliste"] : null;
+    if (!pilotChoices || (choiceId && !pilotChoices.includes(choiceId))) return "";
+    return "audio/civication/renholder/" + sceneId + (choiceId ? "/" + choiceId : "/scene") + ".mp3";
+  }
+
+  /** @param {string} url @param {() => void} done @param {() => void} fallback */
+  function playStoryClip(url, done, fallback) {
+    const clip = new window.Audio(url);
+    clip.playbackRate = AUDIO_RATES[audioRateIndex];
+    storyClip = clip;
+    const settle = (/** @type {() => void} */ callback) => {
+      if (storyClip !== clip) return;
+      window.clearTimeout(audioPauseTimer);
+      audioPauseTimer = 0;
+      storyClip = null;
+      clip.pause();
+      callback();
+    };
+    const fail = () => settle(fallback);
+    clip.onended = () => settle(done);
+    clip.onerror = fail;
+    clip.onplaying = () => {
+      if (storyClip !== clip) return;
+      window.clearTimeout(audioPauseTimer);
+      audioPauseTimer = 0;
+    };
+    audioPauseTimer = window.setTimeout(fail, 1800);
+    try { clip.play().catch(fail); } catch { fail(); }
   }
 
   function updateAtmosphereGain() {
@@ -1403,6 +1487,9 @@
     // Only authored messages with a sender get a character voice. The
     // narrator reads scene descriptions and choices; no invented dialogue.
     const format = scene?.getAttribute("data-lifestory-spoken-message") || "";
+    const sceneClip = renholderPilotClip(scene?.getAttribute("data-lifestory-audio-scene") || "");
+    const consequenceClip = sisteKonsekvens
+      ? renholderPilotClip(sisteKonsekvens.sceneId, sisteKonsekvens.choiceId) : "";
     const marker = !mail && (scene || summary) && state?.fase
       ? audioDayPhase(Number(getShellDay() ?? state.livsdag ?? state.dag),
         viewPhaseName(state.fase), String(state.rolle || ""), !!summary)
@@ -1413,10 +1500,10 @@
       .filter(([kind]) => voiceNavigationButton(panel, kind)).map(([, label]) => label);
     const choiceIntro = {text: choices.length ? "Alternativer." : "", speaker: "", pauseBefore: 600};
     const segments = [
-      {text: consequence ? "Konsekvens. " + consequence : "", speaker: ""},
+      {text: consequence ? "Konsekvens. " + consequence : "", speaker: "", clip: consequenceClip},
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
-      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format},
+      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format, clip: sceneClip},
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
       choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),
@@ -1450,15 +1537,7 @@
         atmosphereDucked = true;
         updateAtmosphereGain();
       }
-      const utterance = new window.SpeechSynthesisUtterance(segment.text);
-      const speaker = audioCastEnabled ? segment.speaker : "";
-      const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
-      if (voice) utterance.voice = voice;
-      utterance.lang = voice?.lang || "nb-NO";
-      const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
-      utterance.rate = delivery.rate;
-      utterance.pitch = delivery.pitch;
-      utterance.onend = () => {
+      const finishSegment = () => {
         // Only a completed, current utterance counts as an announced phase.
         if (generation !== audioGeneration || !audioEnabled) return;
         if (marker && segment === markerSegment) narratedDayPhaseKey = marker.key;
@@ -1473,19 +1552,35 @@
           next();
         }, pause);
       };
-      utterance.onerror = () => {
-        if (generation !== audioGeneration) return;
-        stopAtmosphere();
-        audioUtterance = null;
-        handsFreeEnabled = false;
-        updateVoiceControls(panel);
-        audioEnabled = false;
-        audioKey = "";
-        updateAudioControls(panel, "Opplesning utilgjengelig. Prøv igjen eller bruk svarboksene.");
-      };
-      audioUtterance = utterance;
-      try { window.speechSynthesis.speak(utterance); }
-      catch { handsFreeEnabled = false; updateVoiceControls(panel); audioEnabled = false; audioKey = ""; stopStoryAudio(); updateAudioControls(panel, "Kunne ikke starte opplesning."); }
+      if (audioCastEnabled && segment.clip && typeof window.Audio === "function") {
+        playStoryClip(segment.clip, finishSegment, speakSegment);
+      } else {
+        speakSegment();
+      }
+      function speakSegment() {
+        const utterance = new window.SpeechSynthesisUtterance(segment.text);
+        const speaker = audioCastEnabled ? segment.speaker : "";
+        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
+        if (voice) utterance.voice = voice;
+        utterance.lang = voice?.lang || "nb-NO";
+        const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
+        utterance.rate = delivery.rate;
+        utterance.pitch = delivery.pitch;
+        utterance.onend = finishSegment;
+        utterance.onerror = () => {
+          if (generation !== audioGeneration) return;
+          stopAtmosphere();
+          audioUtterance = null;
+          handsFreeEnabled = false;
+          updateVoiceControls(panel);
+          audioEnabled = false;
+          audioKey = "";
+          updateAudioControls(panel, "Opplesning utilgjengelig. Prøv igjen eller bruk svarboksene.");
+        };
+        audioUtterance = utterance;
+        try { window.speechSynthesis.speak(utterance); }
+        catch { handsFreeEnabled = false; updateVoiceControls(panel); audioEnabled = false; audioKey = ""; stopStoryAudio(); updateAudioControls(panel, "Kunne ikke starte opplesning."); }
+      }
     }
     updateAudioControls(panel, "Leser opp …");
     next();
@@ -1630,6 +1725,7 @@
     }).join("");
     return ""
       + "<article class=\"civi-lifestory-scene\" aria-label=\"Nå-scene\" data-lifestory-speaker=\"" + escapeHtml(scene.avsender || "") + "\""
+      + " data-lifestory-audio-scene=\"" + escapeLiteral(scene.id) + "\""
       + " data-lifestory-location=\"" + escapeHtml(scene.stedId || "") + "\""
       + " data-lifestory-spoken-message=\"" + (scene.avsender ? /^(melding|sms|mail|e-post|telefon|dialog|samtale|brev)$/i.exec(String(scene.visningstype || ""))?.[0].toLowerCase() || "" : "") + "\">"
       + "<div class=\"civi-lifestory-kicker\"><span>NÅ</span><span>" + escapeHtml(viewPhaseName(scene.fase)) + "</span><span>" + escapeHtml(scene.visningstype) + "</span>" + (scene.avsender ? "<span>Fra " + escapeHtml(personNavn(scene.avsender)) + "</span>" : "") + "</div>"
