@@ -25,6 +25,43 @@
     return response.json();
   }
 
+  // Keep the production URL and native lazy loading. In the loopback pilot,
+  // start R2 only when an image approaches the visible viewport.
+  function bindProgressPilotImages(host) {
+    const location = global.location;
+    if (!location || !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ||
+        new URLSearchParams(location.search).get('r2pilot') !== '1' ||
+        typeof global.IntersectionObserver !== 'function') return;
+    const images = [...host.querySelectorAll('.fagverk-ia-badge-card img')].filter(img => {
+      const path = img.getAttribute('src') || '';
+      return path === 'bilder/merker/musikk-brodert-v1.webp' ||
+        path.startsWith('bilder/merker/musikk/undermerker/');
+    });
+    if (!images.length) return;
+    let register;
+    const observer = new global.IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const img = entry.target;
+        observer.unobserve(img);
+        const path = img.getAttribute('src');
+        if (!register) {
+          register = Promise.all([
+            import(new URL('js/core/r2-media-pilot.mjs', document.baseURI).href),
+            fetchJson('docs/R2_MEDIA_VERIFIED_PILOT.json')
+          ]).catch(() => null);
+        }
+        void register.then(result => {
+          if (!result || !img.isConnected || img.getAttribute('src') !== path) return;
+          const [pilot, manifest] = result;
+          const plan = pilot.resolvePilotImage(path, manifest, { enabled: true });
+          if (plan.fallback) pilot.loadPilotImage(img, plan);
+        }).catch(() => {});
+      }
+    }, { rootMargin: '200px' });
+    images.forEach(img => observer.observe(img));
+  }
+
   function underbadgeRows(model, badge, progress) {
     const runtimeManifest = model.source.runtimeManifest || {};
     const labels = runtimeManifest.underbadgeLabels || {};
@@ -105,6 +142,7 @@
           ${renderUnderbadges(rows, model)}
         </section>
       `);
+      if (model.subject.id === 'musikk') bindProgressPilotImages(host);
       removeRedundantLegacyAction(host, model);
       ensureSubjectKnowledgeAction(host, model);
     } catch (error) {
