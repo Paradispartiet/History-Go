@@ -105,7 +105,7 @@
   const PLACE_DETAIL_HIT_MIN_ZOOM = 9.8;
   const PLACE_DETAIL_LABEL_MIN_ZOOM = 15.0;
   const PLACE_DETAIL_BADGE_MIN_ZOOM = 15.8;
-  const PLACE_ILLUSTRATION_IDS = new Set(["bjoelsenfossen", "frysjadammen", "myralokka", "nydalsdammen"]);
+  const PLACE_ILLUSTRATION_IDS = new Set(["bjoelsenfossen", "frysjadammen", "myralokka", "nydalsdammen", "beierbrua"]);
 
   function placeIllustrationSource(id) {
     return PLACE_ILLUSTRATION_IDS.has(id) ? `bilder/kart/steder/${id}.webp` : "";
