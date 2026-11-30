@@ -1099,8 +1099,11 @@
     if (atmosphere) {
       atmosphereEnabled = !atmosphereEnabled;
       if (atmosphereEnabled) {
-        unlockAtmosphere();
-        if (audioUtterance && audioOwner === panel) startAtmosphere(panel);
+        unlockAtmosphere().then(() => {
+          if (!atmosphereSource && (audioUtterance || storyClip) && audioOwner === panel) {
+            startAtmosphere(panel);
+          }
+        });
       } else stopAtmosphere();
     }
     if (level) {
@@ -1124,6 +1127,7 @@
   const ATMOSPHERE_LEVELS = [0.018, 0.032, 0.05];
   /** @type {AudioContext|null} */ let atmosphereContext = null;
   /** @type {AudioBufferSourceNode|null} */ let atmosphereSource = null;
+  /** @type {AudioBufferSourceNode|null} */ let atmosphereCue = null;
   /** @type {GainNode|null} */ let atmosphereGain = null;
 
   // Device-local presentation preferences only. Never persist a microphone
@@ -1187,22 +1191,48 @@
   }
 
   function stopAtmosphere() {
-    if (atmosphereSource) {
-      try { atmosphereSource.stop(); atmosphereSource.disconnect(); } catch { /* already stopped */ }
+    for (const source of [atmosphereSource, atmosphereCue]) {
+      if (!source) continue;
+      try { source.stop(); } catch { /* already stopped */ }
+      source.disconnect();
     }
+    atmosphereCue = null;
     if (atmosphereGain) { try { atmosphereGain.disconnect(); } catch {} }
     atmosphereSource = null;
     atmosphereGain = null;
   }
 
   // Called only from an explicit player gesture, not on page load.
-  function unlockAtmosphere() {
+  async function unlockAtmosphere() {
     if (!atmosphereEnabled || !atmosphereConstructor()) return;
     try {
       if (!atmosphereContext) atmosphereContext = new (atmosphereConstructor())();
       const ctx = atmosphereContext;
-      if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (ctx && ctx.state === "suspended") await ctx.resume();
     } catch { /* narration remains available */ }
+  }
+
+  /** @param {AudioContext} ctx @param {string} sceneId */
+  function createRenholderCue(ctx, sceneId) {
+    if (sceneId !== "rommet_01_melding" && sceneId !== "rommet_02_standard") return null;
+    const phone = sceneId === "rommet_01_melding";
+    const events = phone ? [[0.05, 0.13], [0.24, 0.13]]
+      : [[0.08, 0.14], [0.43, 0.09], [0.68, 0.09], [0.93, 0.09]];
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 1.05), ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (const [start, duration] of events) {
+      const offset = Math.round(start * ctx.sampleRate);
+      const length = Math.round(duration * ctx.sampleRate);
+      for (let i = 0; i < length; i++) {
+        const position = i / length;
+        const envelope = Math.min(1, position * 12) * (1 - position) ** 2;
+        const frequency = phone ? 148 : start < 0.2 ? 74 : 52;
+        const tone = Math.sin(2 * Math.PI * frequency * i / ctx.sampleRate);
+        const texture = Math.random() * 2 - 1;
+        samples[offset + i] = (tone * 0.42 + texture * 0.13) * envelope;
+      }
+    }
+    return buffer;
   }
 
   /** @param {HTMLElement} panel */
@@ -1242,6 +1272,14 @@
       atmosphereGain = gain;
       updateAtmosphereGain();
       source.start();
+      const cueBuffer = createRenholderCue(ctx, pilotScene);
+      if (cueBuffer) {
+        const cue = ctx.createBufferSource();
+        cue.buffer = cueBuffer;
+        cue.connect(gain);
+        atmosphereCue = cue;
+        cue.start();
+      }
     } catch { stopAtmosphere(); }
   }
 
