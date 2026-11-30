@@ -51,3 +51,5 @@ Spill inn forteller, Kari og Amina som separate spor. Behold miljølyd separat s
 Spilleren ser etter MP3-filer under `audio/civication/renholder/<scene-ID>/`. Navngi hovedklippet `scene.mp3` og hvert konsekvensklipp `<valg-ID>.mp3`. Hovedklippet starter etter den oppleste scenetittelen. Konsekvensklippet skal inneholde hele utfallet for valget. Svaralternativer leses fortsatt av spilleren i den aktuelle rekkefølgen.
 
 Innstillingen **Én stemme** bruker talesyntese også der det finnes en flerstemmig innspilling. Manglende klipp eller klipp som ikke starter, erstattes med den eksisterende opplesningen. Pilotens MP3-filer må legges inn før versjonen kan prøves med innspilte stemmer.
+
+Pilotens to scener har hvert sitt syntetiske romlydbilde i spilleren. Møterommet har lysere ventilasjon før møtet og roligere romlyd etterpå. Lyden bruker den vanlige innstillingen **Miljølyd**. Telefonvibrasjon, dør og skritt i manuset er egne lydeffekter som fortsatt skal produseres.
