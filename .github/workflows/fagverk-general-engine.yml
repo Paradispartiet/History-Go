@@ -28,6 +28,7 @@ on:
       - 'js/fagverk-ia-v3-detail.js'
       - 'js/fagverk-ia-v3-badge-progress.js'
       - 'js/fagverk-forside.js'
+      - 'tests/r2-fagverk-portal-browser.mjs'
       - 'js/merke-fallback.js'
       - 'css/fagverk-general.css'
       - 'css/fagverk-ia-v3.css'
@@ -128,3 +129,8 @@ jobs:
           node --test tests/fagverk-filosofi-legacy-stub-retirement.test.mjs
           node --test tests/fagverk-psykologi-legacy-stub-retirement.test.mjs
           node --test tests/politikk-fag-integration.test.mjs
+
+      - name: Test Fagverk portal R2 development pilot
+        run: |
+          npx playwright install --with-deps chromium
+          node tests/r2-fagverk-portal-browser.mjs
