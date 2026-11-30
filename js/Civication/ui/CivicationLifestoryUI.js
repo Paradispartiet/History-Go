@@ -1168,8 +1168,10 @@
     return browser.AudioContext || browser.webkitAudioContext;
   }
 
-  /** @param {string} phase @param {string} location */
-  function atmosphereProfile(phase, location) {
+  /** @param {string} phase @param {string} location @param {string} [pilotScene] */
+  function atmosphereProfile(phase, location, pilotScene = "") {
+    if (pilotScene === "rommet_01_melding") return {name:"Møterom", cutoff:520, type:"lowpass", fan:58};
+    if (pilotScene === "rommet_02_standard") return {name:"Etter møtet", cutoff:340, type:"lowpass", fan:42};
     const place = String(location || "").toLowerCase();
     const time = String(phase || "").toLowerCase();
     if (/(kafe|kafé|cafe|restaurant)/.test(place)) return {name:"Kafé", cutoff:680, type:"bandpass"};
@@ -1211,16 +1213,19 @@
     try {
       const ctx = atmosphereContext;
       const scene = panel.querySelector(".civi-lifestory-scene");
-      const profile = atmosphereProfile(String(state?.fase || ""), scene?.getAttribute("data-lifestory-location") || "");
+      const pilotScene = state?.rolle === "renholder" ? scene?.getAttribute("data-lifestory-audio-scene") || "" : "";
+      const profile = atmosphereProfile(String(state?.fase || ""), scene?.getAttribute("data-lifestory-location") || "", pilotScene);
       const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       // Smoothed noise: a restrained impression of a room or outside air,
       // not recordings of actual people, traffic, birds or weather.
       let sample = 0;
+      const fanStep = 2 * Math.PI * (profile.fan ?? 0) / ctx.sampleRate;
       for (let i = 0; i < data.length; i++) {
         sample = 0.94 * sample + 0.06 * (Math.random() * 2 - 1);
         const edge = Math.min(1, i / 512, (data.length - 1 - i) / 512);
-        data[i] = sample * edge;
+        const ventilation = fanStep ? 0.12 * Math.sin(i * fanStep) : 0;
+        data[i] = (sample + ventilation) * edge;
       }
       const source = ctx.createBufferSource();
       source.buffer = buffer;
