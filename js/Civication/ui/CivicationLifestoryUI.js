@@ -92,7 +92,7 @@
   const choiceRoles = new WeakMap();
   let choiceActionDepth = 0;
   /** Siste konsekvenstekst (fortellingsmessig feedback etter et valg). */
-  /** @type {{ tekst: string, valgTekst: string, deltas: Array<{ key: string, label: string, delta: number }>, dramatisert: boolean }|null} */ let sisteKonsekvens = null;
+  /** @type {{ tekst: string, valgTekst: string, sceneId: string, choiceId: string, deltas: Array<{ key: string, label: string, delta: number }>, dramatisert: boolean }|null} */ let sisteKonsekvens = null;
 
   /**
    * @param {unknown} value
@@ -575,7 +575,7 @@
       const result = Runner.applyChoice(state, content, sceneId, choiceId);
       const deltas = diffMetersAndRelations(before);
       sisteKonsekvens = result.konsekvensTekst || deltas.length
-        ? { tekst: result.konsekvensTekst || "Valget er registrert.", valgTekst: valg ? valg.tekst : "", deltas, dramatisert: sceneHasRepresentative(scene, valg) }
+        ? { tekst: result.konsekvensTekst || "Valget er registrert.", valgTekst: valg ? valg.tekst : "", sceneId, choiceId, deltas, dramatisert: sceneHasRepresentative(scene, valg) }
         : null;
       // A private scene may have been answered from the inactive role's
       // inbox while this job scene was open. Preserve those snapshots
@@ -825,6 +825,7 @@
   let audioPauseTimer = 0;
   /** @type {SpeechSynthesisUtterance|null} */
   let audioUtterance = null;
+  /** @type {HTMLAudioElement|null} */ let storyClip = null;
 
   function audioSupported() {
     return typeof window.speechSynthesis?.speak === "function" &&
@@ -1323,8 +1324,48 @@
     atmosphereDucked = false;
     window.clearTimeout(audioPauseTimer);
     audioPauseTimer = 0;
+    if (storyClip) {
+      storyClip.pause();
+      storyClip = null;
+    }
     if (audioUtterance && audioSupported()) window.speechSynthesis.cancel();
     audioUtterance = null;
+  }
+
+  /** @param {string} sceneId @param {string} [choiceId] */
+  function renholderPilotClip(sceneId, choiceId = "") {
+    if (state?.rolle !== "renholder") return "";
+    const pilotChoices = sceneId === "rommet_01_melding"
+      ? ["beroeringspunkter", "synlig_runde", "spor_amina"]
+      : sceneId === "rommet_02_standard"
+        ? ["forklar_forskjellen", "ta_paa_deg", "foreslaa_sjekkliste"] : null;
+    if (!pilotChoices || (choiceId && !pilotChoices.includes(choiceId))) return "";
+    return "audio/civication/renholder/" + sceneId + (choiceId ? "/" + choiceId : "/scene") + ".mp3";
+  }
+
+  /** @param {string} url @param {() => void} done @param {() => void} fallback */
+  function playStoryClip(url, done, fallback) {
+    const clip = new window.Audio(url);
+    clip.playbackRate = AUDIO_RATES[audioRateIndex];
+    storyClip = clip;
+    const settle = (/** @type {() => void} */ callback) => {
+      if (storyClip !== clip) return;
+      window.clearTimeout(audioPauseTimer);
+      audioPauseTimer = 0;
+      storyClip = null;
+      clip.pause();
+      callback();
+    };
+    const fail = () => settle(fallback);
+    clip.onended = () => settle(done);
+    clip.onerror = fail;
+    clip.onplaying = () => {
+      if (storyClip !== clip) return;
+      window.clearTimeout(audioPauseTimer);
+      audioPauseTimer = 0;
+    };
+    audioPauseTimer = window.setTimeout(fail, 1800);
+    try { clip.play().catch(fail); } catch { fail(); }
   }
 
   function updateAtmosphereGain() {
@@ -1403,6 +1444,9 @@
     // Only authored messages with a sender get a character voice. The
     // narrator reads scene descriptions and choices; no invented dialogue.
     const format = scene?.getAttribute("data-lifestory-spoken-message") || "";
+    const sceneClip = renholderPilotClip(scene?.getAttribute("data-lifestory-audio-scene") || "");
+    const consequenceClip = sisteKonsekvens
+      ? renholderPilotClip(sisteKonsekvens.sceneId, sisteKonsekvens.choiceId) : "";
     const marker = !mail && (scene || summary) && state?.fase
       ? audioDayPhase(Number(getShellDay() ?? state.livsdag ?? state.dag),
         viewPhaseName(state.fase), String(state.rolle || ""), !!summary)
@@ -1413,10 +1457,10 @@
       .filter(([kind]) => voiceNavigationButton(panel, kind)).map(([, label]) => label);
     const choiceIntro = {text: choices.length ? "Alternativer." : "", speaker: "", pauseBefore: 600};
     const segments = [
-      {text: consequence ? "Konsekvens. " + consequence : "", speaker: ""},
+      {text: consequence ? "Konsekvens. " + consequence : "", speaker: "", clip: consequenceClip},
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
-      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format},
+      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format, clip: sceneClip},
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
       choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),
@@ -1450,15 +1494,7 @@
         atmosphereDucked = true;
         updateAtmosphereGain();
       }
-      const utterance = new window.SpeechSynthesisUtterance(segment.text);
-      const speaker = audioCastEnabled ? segment.speaker : "";
-      const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
-      if (voice) utterance.voice = voice;
-      utterance.lang = voice?.lang || "nb-NO";
-      const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
-      utterance.rate = delivery.rate;
-      utterance.pitch = delivery.pitch;
-      utterance.onend = () => {
+      const finishSegment = () => {
         // Only a completed, current utterance counts as an announced phase.
         if (generation !== audioGeneration || !audioEnabled) return;
         if (marker && segment === markerSegment) narratedDayPhaseKey = marker.key;
@@ -1473,19 +1509,35 @@
           next();
         }, pause);
       };
-      utterance.onerror = () => {
-        if (generation !== audioGeneration) return;
-        stopAtmosphere();
-        audioUtterance = null;
-        handsFreeEnabled = false;
-        updateVoiceControls(panel);
-        audioEnabled = false;
-        audioKey = "";
-        updateAudioControls(panel, "Opplesning utilgjengelig. Prøv igjen eller bruk svarboksene.");
-      };
-      audioUtterance = utterance;
-      try { window.speechSynthesis.speak(utterance); }
-      catch { handsFreeEnabled = false; updateVoiceControls(panel); audioEnabled = false; audioKey = ""; stopStoryAudio(); updateAudioControls(panel, "Kunne ikke starte opplesning."); }
+      if (audioCastEnabled && segment.clip && typeof window.Audio === "function") {
+        playStoryClip(segment.clip, finishSegment, speakSegment);
+      } else {
+        speakSegment();
+      }
+      function speakSegment() {
+        const utterance = new window.SpeechSynthesisUtterance(segment.text);
+        const speaker = audioCastEnabled ? segment.speaker : "";
+        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
+        if (voice) utterance.voice = voice;
+        utterance.lang = voice?.lang || "nb-NO";
+        const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
+        utterance.rate = delivery.rate;
+        utterance.pitch = delivery.pitch;
+        utterance.onend = finishSegment;
+        utterance.onerror = () => {
+          if (generation !== audioGeneration) return;
+          stopAtmosphere();
+          audioUtterance = null;
+          handsFreeEnabled = false;
+          updateVoiceControls(panel);
+          audioEnabled = false;
+          audioKey = "";
+          updateAudioControls(panel, "Opplesning utilgjengelig. Prøv igjen eller bruk svarboksene.");
+        };
+        audioUtterance = utterance;
+        try { window.speechSynthesis.speak(utterance); }
+        catch { handsFreeEnabled = false; updateVoiceControls(panel); audioEnabled = false; audioKey = ""; stopStoryAudio(); updateAudioControls(panel, "Kunne ikke starte opplesning."); }
+      }
     }
     updateAudioControls(panel, "Leser opp …");
     next();
@@ -1630,6 +1682,7 @@
     }).join("");
     return ""
       + "<article class=\"civi-lifestory-scene\" aria-label=\"Nå-scene\" data-lifestory-speaker=\"" + escapeHtml(scene.avsender || "") + "\""
+      + " data-lifestory-audio-scene=\"" + escapeLiteral(scene.id) + "\""
       + " data-lifestory-location=\"" + escapeHtml(scene.stedId || "") + "\""
       + " data-lifestory-spoken-message=\"" + (scene.avsender ? /^(melding|sms|mail|e-post|telefon|dialog|samtale|brev)$/i.exec(String(scene.visningstype || ""))?.[0].toLowerCase() || "" : "") + "\">"
       + "<div class=\"civi-lifestory-kicker\"><span>NÅ</span><span>" + escapeHtml(viewPhaseName(scene.fase)) + "</span><span>" + escapeHtml(scene.visningstype) + "</span>" + (scene.avsender ? "<span>Fra " + escapeHtml(personNavn(scene.avsender)) + "</span>" : "") + "</div>"
