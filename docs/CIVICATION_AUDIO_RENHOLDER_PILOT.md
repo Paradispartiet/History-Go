@@ -52,4 +52,4 @@ Spilleren ser etter MP3-filer under `audio/civication/renholder/<scene-ID>/`. Na
 
 Innstillingen **Én stemme** bruker talesyntese også der det finnes en flerstemmig innspilling. Manglende klipp eller klipp som ikke starter, erstattes med den eksisterende opplesningen. Pilotens MP3-filer må legges inn før versjonen kan prøves med innspilte stemmer.
 
-Pilotens to scener har hvert sitt syntetiske romlydbilde i spilleren. Møterommet har lysere ventilasjon før møtet og roligere romlyd etterpå. Lyden bruker den vanlige innstillingen **Miljølyd**. Telefonvibrasjon, dør og skritt i manuset er egne lydeffekter som fortsatt skal produseres.
+Pilotens to scener har hvert sitt syntetiske romlydbilde i spilleren. Møterommet har lysere ventilasjon før møtet og roligere romlyd etterpå. Lyden bruker den vanlige innstillingen **Miljølyd**. Telefonvibrasjonen før møtet og døren og skrittene etterpå er korte, syntetiske lydeffekter som spilles én gang ved scenestart. De følger samme volum og stoppregler som romlyden.
