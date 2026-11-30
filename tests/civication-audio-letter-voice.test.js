@@ -220,6 +220,9 @@ test("ambience uses known scene or calendar context, not invented weather", () =
   assert.equal(profile("dag", "ukjent").name, "Dag");
   assert.equal(profile("kveld", "leilighet").name, "Hjemme");
   assert.equal(profile("morgen", "trikk").name, "Kollektivtransport");
+  assert.equal(profile("morgen", "", "rommet_01_melding").fan, 58);
+  assert.equal(profile("formiddag", "", "rommet_02_standard").fan, 42);
+  assert.equal(profile("formiddag", "", "ukjent").name, "Dag");
 });
 test("environment sound is opt-in and stops before listening", () => {
   assert.match(source, /let atmosphereEnabled = false/);
