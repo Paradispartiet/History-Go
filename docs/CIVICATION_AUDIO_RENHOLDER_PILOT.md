@@ -47,3 +47,7 @@ Scene-ID: `rommet_02_standard`. Spilles når Min dag åpner scenen i formiddagsf
 ## Innspilling og avspilling
 
 Spill inn forteller, Kari og Amina som separate spor. Behold miljølyd separat slik at den kan dempes under svaralternativene og stoppes før mikrofonen åpnes. Bruk scene-ID for sceneopplesning og både scene-ID og valg-ID for konsekvensklipp. Bokstaven leses fra spillerens aktuelle svarrekkefølge, slik at opplesning, trykk og stemmesvar velger samme alternativ. Ved manglende lydklipp brukes eksisterende talesyntese. Etter siste konsekvens fortsetter den vanlige dagsflyten.
+
+Spilleren ser etter MP3-filer under `audio/civication/renholder/<scene-ID>/`. Navngi hovedklippet `scene.mp3` og hvert konsekvensklipp `<valg-ID>.mp3`. Hovedklippet starter etter den oppleste scenetittelen. Konsekvensklippet skal inneholde hele utfallet for valget. Svaralternativer leses fortsatt av spilleren i den aktuelle rekkefølgen.
+
+Innstillingen **Én stemme** bruker talesyntese også der det finnes en flerstemmig innspilling. Manglende klipp eller klipp som ikke starter, erstattes med den eksisterende opplesningen. Pilotens MP3-filer må legges inn før versjonen kan prøves med innspilte stemmer.
