@@ -31,8 +31,11 @@
   const OSLO_CITY_BADGE_KEY = "city_oslo_by";
   const OSLO_CITY_BADGE_IMAGE = "bilder/merker/by/oslo-brodert-v1.webp";
   let placeBadgeLoadStarted = false;
-  // The old badge experiment is available only through the developer API.
+  const MARKER_VIEW_STORAGE_KEY = "hg_map_marker_view_v1";
   let markerMode = "dots";
+  try {
+    if (window.localStorage.getItem(MARKER_VIEW_STORAGE_KEY) === "badges") markerMode = "badges";
+  } catch {}
   const FAVORITE_ONLY_STORAGE_KEY = "hg_map_favorites_only_v1";
   const FAVORITE_STYLE_STORAGE_KEY = "hg_map_favorite_style_v1";
   const FAVORITE_PLACE_ICONS_KEY = "hg_map_favorite_place_icons_v1";
@@ -841,11 +844,12 @@
   }
 
   function isBadgeMarkerMode() {
-    return !favoriteViewOnly && markerMode === "badges";
+    return !favoriteSymbolMode() && markerMode === "badges";
   }
 
   function setMarkerMode(nextMode) {
     markerMode = nextMode === "badges" ? "badges" : "dots";
+    try { window.localStorage.setItem(MARKER_VIEW_STORAGE_KEY, markerMode); } catch {}
     if (MAP) drawPlaceMarkers();
     return markerMode;
   }

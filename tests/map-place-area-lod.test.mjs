@@ -219,7 +219,10 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
 });
 
 
-test("Stedsprikker er standard og badgeforsøket krever eksplisitt utviklervalg", () => {
+test("Stedsprikker er standard og badgevisning er valgfri", () => {
+  const controls = read("js/map-controls-runtime.ts");
+  assert.match(controls, /data-map-badge-view/);
+  assert.match(controls, /setMarkerMode\?\.\(map.getMarkerMode/);
   const css = read("css/map.css");
   for (const [name, code] of [["TypeScript", source], ["legacy", legacy], ["web", dist]]) {
     assert.match(code, /let markerMode = "dots"/, name + ": prikkene skal være standard");
