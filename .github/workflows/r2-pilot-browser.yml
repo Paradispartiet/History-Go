@@ -4,6 +4,10 @@ on:
     paths:
       - 'js/core/r2-media-pilot.mjs'
       - 'js/ui/badges.js'
+      - 'js/map.ts'
+      - 'js/map.js'
+      - 'dist/web/map.js'
+      - 'tests/r2-map-marker-dev-pilot-browser.mjs'
       - 'tests/r2-placecard-dev-pilot-browser.mjs'
       - 'tests/r2-media-pilot-resolver.test.mjs'
       - 'tests/r2-media-pilot-browser.mjs'
@@ -18,7 +22,7 @@ concurrency:
 jobs:
   pilot-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,3 +37,5 @@ jobs:
         run: node tests/r2-media-pilot-browser.mjs
       - name: Test real PlaceCard badge renderer in isolated dev session
         run: node tests/r2-placecard-dev-pilot-browser.mjs
+      - name: Test real area and detail marker R2 pilot
+        run: node tests/r2-map-marker-dev-pilot-browser.mjs
