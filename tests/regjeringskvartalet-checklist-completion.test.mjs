@@ -120,7 +120,10 @@ test('Nearby viser canonicalt bilde og åpner canonical place-rute', () => {
 
   const image = window.document.querySelector('.nearby-thumb');
   const item = window.document.querySelector('.nearby-item');
-  assert.equal(image.getAttribute('src'), place.popupImage);
+  assert.equal(place.image, 'bilder/places/politikk/regjeringskvartalet_illustrasjon.webp');
+  assert.equal(indexedPlace.image, place.image);
+  assert.equal(image.getAttribute('src'), place.image);
+  assert.notEqual(image.getAttribute('src'), place.popupImage);
   assert.equal(window.document.querySelector('.nearby-title').textContent, place.name);
   item.click();
   assert.equal(window.location.hash, '#/place/regjeringskvartalet');
