@@ -18,7 +18,54 @@ SCOPES = {
     "kunst": ("bilder/merker/kunst-brodert.webp", 11),
 }
 
+# Read-only inventory of active place image pairs, never an upload approval.
+PLACE_PILOT = {
+    "blaa": ("bilder/places/candidates/oslo-v1-20261018/blaa_hero.webp",
+             "bilder/places/candidates/oslo-v1-20261018/blaa_portrait.webp"),
+    "john_dee": ("bilder/places/john_dee.webp", "bilder/places/john_dee_front_portrait.webp"),
+    "rockefeller": ("bilder/places/candidates/oslo-v1-20261018/rockefeller_hero.webp",
+                    "bilder/places/candidates/oslo-v1-20261018/rockefeller_portrait.webp"),
+    "salt": ("bilder/places/salt.webp", "bilder/places/salt_front_portrait.webp"),
+}
+
+def place_inventory(root):
+    rows = []
+    for place_id, expected in PLACE_PILOT.items():
+        place = json.loads((root / f"data/places/musikk/oslo/places_musikk/{place_id}.json").read_text(encoding="utf-8"))
+        if (place.get("id") != place_id or place.get("category") != "musikk"
+                or (place.get("image"), place.get("frontImage")) != expected):
+            raise ValueError(f"Unexpected active place image pair: {place_id}")
+        for field, name in zip(("image", "frontImage"), expected):
+            meta = place.get(field + "Meta") or {}
+            if (meta.get("license") != "CC BY-SA 4.0"
+                    or not meta.get("creator") or not meta.get("credit")
+                    or not meta.get("transformation")
+                    or not str(meta.get("sourcePage", "")).startswith("https://commons.wikimedia.org/wiki/File:")):
+                raise ValueError(f"Missing existing attribution: {place_id}/{field}")
+            p = PurePosixPath(name)
+            file = root / name
+            if (p.is_absolute() or ".." in p.parts or p.suffix != ".webp"
+                    or not file.is_file() or file.is_symlink()
+                    or not file.resolve().is_relative_to(root.resolve())):
+                raise ValueError(f"Invalid source: {name}")
+            raw = file.read_bytes()
+            if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+                raise ValueError(f"Invalid WebP header: {name}")
+            digest = hashlib.sha256(raw).hexdigest()
+            rows.append({"path": name, "bytes": len(raw), "sha256": digest,
+                         "key": f"media/v1/{digest}/{p.name}", "content_type": "image/webp",
+                         "place_id": place_id, "field": field,
+                         "attribution": {"creator": meta["creator"], "credit": meta["credit"],
+                                         "source_page": meta["sourcePage"], "license": meta["license"],
+                                         "license_url": meta.get("licenseUrl") or "https://creativecommons.org/licenses/by-sa/4.0/",
+                                         "transformation": meta["transformation"]}})
+    if len(rows) != 8 or len({row["path"] for row in rows}) != 8:
+        raise ValueError("Unexpected place pilot inventory")
+    return rows
+
 def inventory(root, category="musikk"):
+    if category == "musikk-steder":
+        return place_inventory(root)
     if category not in SCOPES:
         raise ValueError("Unsupported badge group")
     main_image, expected_count = SCOPES[category]
@@ -95,10 +142,12 @@ def upload(root, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--category", choices=tuple(SCOPES), default="musikk")
+    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder"), default="musikk")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    if args.category == "musikk-steder" and args.upload:
+        parser.error("Place pilot is inventory-only until attribution and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
         upload(ROOT, rows)
