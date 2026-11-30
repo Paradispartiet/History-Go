@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'js/core/r2-media-pilot.mjs'
+      - 'js/ui/badges.js'
+      - 'tests/r2-placecard-dev-pilot-browser.mjs'
       - 'tests/r2-media-pilot-resolver.test.mjs'
       - 'tests/r2-media-pilot-browser.mjs'
       - 'r2-media-pilot.html'
@@ -29,3 +31,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Test isolated pilot page with simulated network outcomes
         run: node tests/r2-media-pilot-browser.mjs
+      - name: Test real PlaceCard badge renderer in isolated dev session
+        run: node tests/r2-placecard-dev-pilot-browser.mjs
