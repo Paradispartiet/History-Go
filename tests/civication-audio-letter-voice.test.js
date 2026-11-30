@@ -529,3 +529,20 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
   clip.onerror();
   assert.deepEqual(events, ["ended", "fallback"]);
 });
+
+test("Renholder pilot cues play in two short vibration pulses or a door and three steps", () => {
+  const begin = source.indexOf("  function createRenholderCue(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const cue = vm.runInNewContext(source.slice(begin, end) + "; createRenholderCue");
+  const ctx = {sampleRate: 8000, createBuffer: (_, length) => {
+    const samples = new Float32Array(length);
+    return {getChannelData: () => samples};
+  }};
+  const runs = id => {
+    const samples = cue(ctx, id).getChannelData(0);
+    return samples.reduce((count, value, i) => count + (value && !samples[i - 1] ? 1 : 0), 0);
+  };
+  assert.equal(runs("rommet_01_melding"), 2);
+  assert.equal(runs("rommet_02_standard"), 4);
+  assert.equal(cue(ctx, "unknown"), null);
+});
