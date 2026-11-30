@@ -21,6 +21,8 @@ on:
       - 'js/fagverk-subject-model.js'
       - 'js/fagverk.js'
       - 'js/fagverk-sted.js'
+      - 'js/ui/place-popup-tabs.js'
+      - 'tests/r2-place-photo-credits.test.mjs'
       - 'js/fagverk-place-theme.js'
       - 'js/merke-fallback.js'
       - 'js/fagverk-canonical-integration.js'
@@ -207,6 +209,7 @@ jobs:
           node --test tests/fagverk-portal.test.mjs
           node --test tests/fagverk-place-pages.test.mjs
           node --test tests/fagverk-place-rendering.test.mjs
+          node --test tests/r2-place-photo-credits.test.mjs
           node --test tests/fagverk-place-substance-audit.test.mjs
           node --test tests/fagverk-place-category-design.test.mjs
           node --test tests/fagverk-link-audit.test.mjs

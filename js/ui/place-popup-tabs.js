@@ -298,6 +298,26 @@
     }).join("")}</div>`;
   }
 
+  // Show credits for the exact active landscape/portrait files, not unrelated
+  // source photos. Restrict links to the recorded Commons work and CC license.
+  function renderActivePhotoCredits(place) {
+    const rows = [["image", "Stedsbilde"], ["frontImage", "Stående bilde"]].map(([field, label]) => {
+      const path = text(place?.[field]);
+      const meta = place?.[field + "Meta"];
+      if (!/^bilder\/places\/[a-z0-9_/-]+\.webp$/i.test(path) || path.includes("..") ||
+          meta?.source !== "wikimedia_commons" || meta.license !== "CC BY-SA 4.0" ||
+          !text(meta.creator) || !text(meta.credit) || !text(meta.transformation)) return "";
+      let source;
+      try {
+        const url = new URL(text(meta.sourcePage));
+        if (url.origin !== "https://commons.wikimedia.org" || !url.pathname.startsWith("/wiki/File:") || url.username || url.password) return "";
+        source = url.href;
+      } catch { return ""; }
+      return `<li class="hg-active-photo-credit"><strong>${esc(label)}:</strong> ${esc(meta.credit)} · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Originalfoto</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a><p>${esc(meta.transformation)}</p></li>`;
+    }).filter(Boolean);
+    return rows.join("");
+  }
+
   function renderSources(place, articles, includeProfileLabels = true) {
     const sourceProfile = place?.source_summary && typeof place.source_summary === "object" ? place.source_summary : (place?.sourceSummary || {});
     const labels = includeProfileLabels ? uniqueBy(strings(sourceProfile?.safe_sources || sourceProfile?.sources), value => value) : [];
@@ -324,7 +344,9 @@
       `<p class="hg-place-source-photo-note">Dokumenterte fotografier – ikke en ferdig Objects-samling.</p><div class="hg-place-source-photo-grid">${localPhotos.map(link => `
         <figure class="hg-place-source-photo"><img src="${esc(link.previewImage)}" alt="${esc(link.previewAlt || link.label)}" loading="lazy" decoding="async">
         <figcaption><strong>${esc(link.label)}</strong><span>${esc(link.credit)} · ${esc(link.license)}</span><a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">Åpne originalkilde ↗</a></figcaption></figure>`).join("")}</div>`, "hg-place-source-photo-section") : "";
-    return photoHtml + (labels.length ? section("Kilder i stedprofilen", `<ul>${labels.map(label => `<li>${esc(label)}</li>`).join("")}</ul>`) : "")
+    const activePhotoCredits = renderActivePhotoCredits(place);
+    const activePhotoHtml = activePhotoCredits ? section("Bildekreditering", `<ul>${activePhotoCredits}</ul>`) : "";
+    return activePhotoHtml + photoHtml + (labels.length ? section("Kilder i stedprofilen", `<ul>${labels.map(label => `<li>${esc(label)}</li>`).join("")}</ul>`) : "")
       + (links.length ? section("Kilder og eksterne oppslag", `<div class="hg-place-source-link-list">${links.map(link => `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(link.label || link.url)}</strong><span>${esc(humanize(link.type))} ↗</span></a>`).join("")}</div>`) : "")
       || `<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>`;
   }

@@ -294,6 +294,26 @@
     section.hidden = model.concepts.length === 0 && model.emners.length === 0;
   }
 
+  // Show credits for the exact active landscape/portrait files, not unrelated
+  // source photos. Restrict links to the recorded Commons work and CC license.
+  function renderActivePhotoCredits(place) {
+    const rows = [["image", "Stedsbilde"], ["frontImage", "Stående bilde"]].map(([field, label]) => {
+      const path = text(place?.[field]);
+      const meta = place?.[field + "Meta"];
+      if (!/^bilder\/places\/[a-z0-9_/-]+\.webp$/i.test(path) || path.includes("..") ||
+          meta?.source !== "wikimedia_commons" || meta.license !== "CC BY-SA 4.0" ||
+          !text(meta.creator) || !text(meta.credit) || !text(meta.transformation)) return "";
+      let source;
+      try {
+        const url = new URL(text(meta.sourcePage));
+        if (url.origin !== "https://commons.wikimedia.org" || !url.pathname.startsWith("/wiki/File:") || url.username || url.password) return "";
+        source = url.href;
+      } catch { return ""; }
+      return `<li class="hg-active-photo-credit"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(meta.credit)} · <a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Originalfoto</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a><p>${escapeHtml(meta.transformation)}</p></li>`;
+    }).filter(Boolean);
+    return rows.join("");
+  }
+
   function renderSources(model, place) {
     const section = document.getElementById('fagverkPlaceSourcesSection');
     const host = document.getElementById('fagverkPlaceSources');
@@ -301,7 +321,9 @@
     const allowed = new Set(model.curated ? list(model.fagverk?.source_urls).map(text) : []);
     const rows = sourceRows(place).filter((row) => allowed.has(row.url));
     host.innerHTML = rows.map((row) => `<li><a href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.label)} ↗</a></li>`).join('');
-    section.hidden = rows.length === 0;
+    const activePhotoCredits = renderActivePhotoCredits(place);
+    host.innerHTML += activePhotoCredits;
+    section.hidden = rows.length === 0 && !activePhotoCredits;
   }
 
   async function loadPlace(placeId) {
