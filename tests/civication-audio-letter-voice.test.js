@@ -419,6 +419,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       clearTimeout: id => timers.delete(id)
     },
     state: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
+    storyClip: null, sisteKonsekvens: null,
     audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
@@ -488,4 +489,40 @@ test("phone dialogue is read faster than a letter from the same sender", () => {
   const delivery = vm.runInNewContext(source.slice(begin, end) + "; storyDelivery");
   assert.ok(delivery("kollega", "Hei.", 0.95, "telefon").rate > delivery("kollega", "Hei.", 0.95, "brev").rate);
   assert.equal(delivery("", "Hei.", 0.95, "telefon").rate, 0.95);
+});
+
+test("recorded pilot clips finish, fall back, and ignore errors after stop", () => {
+  const begin = source.indexOf("  function stopStoryAudio()");
+  const end = source.indexOf("  function updateAtmosphereGain()", begin);
+  let clip, timeout;
+  const events = [];
+  const context = {
+    state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
+    atmosphereDucked: false, storyClip: null, audioUtterance: null,
+    AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
+    window: {
+      Audio: class {
+        constructor(url) { this.url = url; clip = this; }
+        play() { return Promise.resolve(); }
+        pause() {}
+      },
+      setTimeout(callback) { timeout = callback; return 1; },
+      clearTimeout() {}
+    }
+  };
+  const api = vm.runInNewContext(source.slice(begin, end) +
+    "; ({renholderPilotClip, playStoryClip, stopStoryAudio})", context);
+  const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
+  assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
+  assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
+  const play = () => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"));
+  play();
+  clip.onplaying();
+  clip.onended();
+  play();
+  timeout();
+  play();
+  api.stopStoryAudio();
+  clip.onerror();
+  assert.deepEqual(events, ["ended", "fallback"]);
 });
