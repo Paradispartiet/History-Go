@@ -116,7 +116,7 @@
     const PLACE_DETAIL_HIT_MIN_ZOOM = 9.8;
     const PLACE_DETAIL_LABEL_MIN_ZOOM = 15;
     const PLACE_DETAIL_BADGE_MIN_ZOOM = 15.8;
-    const PLACE_ILLUSTRATION_IDS = /* @__PURE__ */ new Set(["bjoelsenfossen", "frysjadammen", "myralokka", "nydalsdammen", "beierbrua", "sagene_festivitetshus"]);
+    const PLACE_ILLUSTRATION_IDS = /* @__PURE__ */ new Set(["bjoelsenfossen", "frysjadammen", "myralokka", "nydalsdammen", "beierbrua", "sagene_festivitetshus", "kuba_parken"]);
     function placeIllustrationSource(id) {
       return PLACE_ILLUSTRATION_IDS.has(id) ? `bilder/kart/steder/${id}.webp` : "";
     }
