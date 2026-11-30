@@ -322,7 +322,7 @@
     const rows = sourceRows(place).filter((row) => allowed.has(row.url));
     host.innerHTML = rows.map((row) => `<li><a href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.label)} ↗</a></li>`).join('');
     const activePhotoCredits = renderActivePhotoCredits(place);
-    host.insertAdjacentHTML('beforeend', activePhotoCredits);
+    host.innerHTML += activePhotoCredits;
     section.hidden = rows.length === 0 && !activePhotoCredits;
   }
 
