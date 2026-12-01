@@ -1566,6 +1566,18 @@ body.civi-mapmode .civi-panels{
   font-weight: 700;
 }
 .civi-audio-settings button { min-height: 44px; font-size: .85rem; }
+.civi-audio-settings label:has([data-lifestory-narrator-voice]) {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  font-size: .85rem;
+}
+[data-lifestory-narrator-voice] {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  color-scheme: dark;
+}
 .civi-audio-player button[hidden] { display: none; }
 .civi-audio-status { display: grid; gap: 4px; }
 .civi-audio-status small:empty { display: none; }
