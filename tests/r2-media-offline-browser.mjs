@@ -38,9 +38,9 @@ const origin = "http://127.0.0.1:" + server.address().port;
 const pilotURL = origin + prefix + "r2-media-pilot.html";
 let browser;
 try {
-  // Never contact the live R2 development origin in this test.
+  // Never contact the live R2 Worker in this test.
   browser = await chromium.launch({
-    args: ["--host-resolver-rules=MAP " + new URL(manifest.test_origin).hostname + " ~NOTFOUND"]
+    args: ["--host-resolver-rules=MAP " + "history-go-media.history-go-aha.workers.dev" + " ~NOTFOUND"]
   });
   for (const warm of [true, false]) {
     const context = await browser.newContext({
