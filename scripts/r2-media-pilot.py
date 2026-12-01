@@ -19,6 +19,7 @@ SCOPES = {
     "religion": ("bilder/merker/religion-godkjent.webp", 9),
     "scenekunst": ("bilder/merker/scenekunst-brodert-v1.webp", 8),
     "vitenskap": ("bilder/merker/vitenskap/brodert/vitenskap.webp", 17),
+    "litteratur": ("bilder/merker/litteratur-brodert-v4.webp", 9),
 }
 
 # Read-only inventory of active place image pairs, never an upload approval.
@@ -113,6 +114,18 @@ def inventory(root, category="musikk"):
                 or any(data["subBadgeImages"].get(a["id"]) != a["image"]
                        or a["parentBadgeId"] != category for a in assets)):
             raise ValueError("Vitenskap artwork register does not match active paths")
+    if category == "litteratur":
+        artwork = json.loads((root / "data/badges/litteratur_eight_visual_candidates_20261124.json").read_text(encoding="utf-8"))
+        parents = json.loads((root / "data/badges/embroidered_rollout_v1.json").read_text(encoding="utf-8"))["assets"]
+        parent, = [a for a in parents if a["id"] == category]
+        assets = artwork["candidates"]
+        if (artwork["categoryId"] != category or parent["image"] != main_image
+                or artwork["visualApprovalReceived"] is not True or artwork["assetsUploadedToGithub"] is not True
+                or len(assets) != 8 or {a["id"]: a["webp"]["path"] for a in assets} != data["subBadgeImages"]):
+            raise ValueError("Litteratur artwork register does not match approved active paths")
+        expected_hashes = {main_image: parent["sha256"], **{a["webp"]["path"]: a["webp"]["sha256"] for a in assets}}
+        if len(expected_hashes) != expected_count:
+            raise ValueError("Duplicate Litteratur artwork paths")
     if (data["id"] != category or data["image"] != main_image
         or len(images) != expected_count or len(images) != len(set(images))
         or (category != "religion" and set(data["sub"]) != set(data["subBadgeImages"]))):
@@ -193,7 +206,7 @@ def main():
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.category in {"musikk-steder", "religion", "scenekunst", "vitenskap"} and args.upload:
+    if args.category in {"musikk-steder", "religion", "scenekunst", "vitenskap", "litteratur"} and args.upload:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
