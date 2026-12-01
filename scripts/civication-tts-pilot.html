@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civication · Sammenlign fortellerstemmer</title>
+<style>
+body { background: #141818; color: #f1f4f1; font: 17px/1.55 system-ui; margin: 12vh auto; padding: 0 1.25rem; max-width: 43rem; }
+textarea { box-sizing: border-box; width: 100%; min-height: 12rem; padding: .85rem; color: inherit; background: #232a29; font: inherit; border: 1px solid #73817e; border-radius: .4rem; }
+button { font: inherit; padding: .6rem 1rem; margin: .5rem .35rem .5rem 0; cursor: pointer; }
+</style>
+<h1>Sammenlign fortellerstemmer</h1>
+<p id="scene"></p>
+<label for="text">Tekst til opplesning</label>
+<textarea id="text" maxlength="600"></textarea>
+<div>
+  <button id="piper">Spill Piper</button>
+  <button id="system">Spill systemstemmen</button>
+  <button id="stop">Stopp</button>
+</div>
+<audio id="audio" controls hidden></audio>
+<p id="status" role="status"></p>
+<script>
+const text = document.querySelector('#text');
+const status = document.querySelector('#status');
+const audio = document.querySelector('#audio');
+let request;
+let url;
+function stop() {
+  request?.abort();
+  audio.pause();
+  audio.hidden = true;
+  audio.removeAttribute('src');
+  audio.load();
+  if (url) URL.revokeObjectURL(url);
+  url = undefined;
+  window.speechSynthesis?.cancel();
+  status.textContent = '';
+}
+document.querySelector('#stop').onclick = stop;
+document.querySelector('#piper').onclick = async () => {
+  stop();
+  const current = new AbortController();
+  request = current;
+  status.textContent = 'Genererer tale …';
+  try {
+    const response = await fetch('/speech', {
+      method: 'POST', signal: current.signal,
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: text.value})
+    });
+    if (!response.ok) throw new Error('Syntesen svarte med ' + response.status);
+    const wav = await response.blob();
+    if (current.signal.aborted) return;
+    url = URL.createObjectURL(wav);
+    audio.src = url;
+    audio.hidden = false;
+    await audio.play();
+    if (!current.signal.aborted) status.textContent = 'Spiller Piper.';
+  } catch (error) {
+    if (!current.signal.aborted) status.textContent = audio.hidden ? error.message : 'Trykk på avspillingsknappen for å høre Piper.';
+  }
+};
+audio.onended = () => { status.textContent = 'Opplesningen er ferdig.'; };
+document.querySelector('#system').onclick = () => {
+  stop();
+  if (!window.speechSynthesis) {
+    status.textContent = 'Systemstemmen er utilgjengelig.';
+    return;
+  }
+  const speech = new SpeechSynthesisUtterance(text.value);
+  speech.lang = 'nb-NO';
+  status.textContent = 'Spiller systemstemmen.';
+  speech.onend = () => { status.textContent = 'Opplesningen er ferdig.'; };
+  speech.onerror = event => {
+    if (!['canceled', 'interrupted'].includes(event.error)) status.textContent = 'Systemstemmen kunne ikke spille teksten.';
+  };
+  window.speechSynthesis.speak(speech);
+};
+fetch('/scene').then(response => response.json()).then(scene => {
+  document.querySelector('#scene').textContent = scene.title;
+  text.value = scene.text;
+}).catch(() => { status.textContent = 'Kunne ikke laste sceneteksten.'; });
+</script>
