@@ -929,6 +929,7 @@
     if (voiceSession && (!voiceSurfaceActive(panel) || voiceSceneKey(panel) !== voiceSession.key)) {
       stopVoiceInput("Situasjonen har endret seg. Prøv igjen.");
     }
+    syncNarratorVoiceOptions(panel);
     const mic = panel.querySelector("[data-lifestory-voice]");
     if (mic) /** @type {HTMLButtonElement} */ (mic).disabled =
       !voiceChoices(panel).some(button => !button.hasAttribute("disabled") && !!button.getAttribute("data-lifestory-letter"));
@@ -1076,17 +1077,25 @@
   const AUDIO_RATES = [0.75, 0.95, 1.15, 1.35];
   let audioRateIndex = 1;
   let audioCastEnabled = true;
+  let narratorVoiceUri = "";
 
-  /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker */
-  function chooseStoryVoice(voices, speaker) {
-    const norwegian = voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
+  /** @param {SpeechSynthesisVoice[]} voices */
+  function norwegianStoryVoices(voices) {
+    return voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
       .sort((a, b) => Number(b.localService) - Number(a.localService)
         || a.voiceURI.localeCompare(b.voiceURI));
-    if (!norwegian.length) return null;
-    if (!speaker || norwegian.length === 1) return norwegian[0];
+  }
+
+  /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker @param {string} [preferred] */
+  function chooseStoryVoice(voices, speaker, preferred = "") {
+    const norwegian = norwegianStoryVoices(voices);
+    const narrator = norwegian.find(voice => voice.voiceURI === preferred) || norwegian[0];
+    if (!narrator) return null;
+    if (!speaker || norwegian.length === 1) return narrator;
+    const cast = norwegian.filter(voice => voice !== narrator);
     let hash = 0;
     for (const character of speaker) hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
-    return norwegian[1 + hash % (norwegian.length - 1)];
+    return cast[hash % cast.length];
   }
 
   /** @param {HTMLElement} panel @param {HTMLElement} target */
@@ -1142,6 +1151,7 @@
       return {
         rate: Number.isInteger(value.rate) && value.rate >= 0 && value.rate < AUDIO_RATES.length ? value.rate : 1,
         cast: typeof value.cast === "boolean" ? value.cast : true,
+        voice: typeof value.voice === "string" && value.voice.length <= 512 ? value.voice : "",
         level: Number.isInteger(value.level) && value.level >= 0 && value.level < ATMOSPHERE_LEVELS.length ? value.level : 1
       };
     } catch { return null; }
@@ -1153,6 +1163,7 @@
       if (!prefs) return;
       audioRateIndex = prefs.rate;
       audioCastEnabled = prefs.cast;
+      narratorVoiceUri = prefs.voice;
       atmosphereLevel = prefs.level;
     } catch { /* storage disabled: default settings remain usable */ }
   }
@@ -1160,7 +1171,7 @@
   function saveAudioPreferences() {
     try {
       window.localStorage?.setItem(AUDIO_PREFS_KEY, JSON.stringify({
-        version: 1, rate: audioRateIndex, cast: audioCastEnabled, level: atmosphereLevel
+        version: 1, rate: audioRateIndex, cast: audioCastEnabled, level: atmosphereLevel, voice: narratorVoiceUri
       }));
     } catch { /* settings remain effective for this session */ }
   }
@@ -1312,7 +1323,9 @@
       + '</div><div class="civi-audio-status"><small data-lifestory-audio-status role="status"></small>'
       + (voiceConstructor() ? '<small data-lifestory-voice-status role="status">' + escapeHtml(voiceMessage) + '</small>' : "")
       + '</div><div class="civi-audio-settings" aria-label="Lydinnstillinger">'
-      + (audioSupported() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-rate>Lesehastighet: '
+      + (audioSupported() ? '<label>Fortellerstemme <select data-lifestory-narrator-voice>'
+        + '<option value="">Automatisk norsk stemme</option></select></label>'
+        + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-rate>Lesehastighet: '
         + String(AUDIO_RATES[audioRateIndex]).replace(".", ",") + '×</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-cast aria-pressed="'
         + String(audioCastEnabled) + '">' + (audioCastEnabled ? "Ulike stemmer: på" : "Ulike stemmer: av") + '</button>'
@@ -1560,7 +1573,7 @@
       function speakSegment() {
         const utterance = new window.SpeechSynthesisUtterance(segment.text);
         const speaker = audioCastEnabled ? segment.speaker : "";
-        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
+        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker, narratorVoiceUri);
         if (voice) utterance.voice = voice;
         utterance.lang = voice?.lang || "nb-NO";
         const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
@@ -1684,6 +1697,30 @@
     handsFreeEnabled = false; audioEnabled = false; audioKey = "";
     stopVoiceInput(); stopStoryAudio();
   });
+  /** @param {ParentNode} root */
+  function syncNarratorVoiceOptions(root) {
+    for (const select of root.querySelectorAll("select[data-lifestory-narrator-voice]")) {
+      const control = /** @type {HTMLSelectElement} */ (select);
+      const voices = norwegianStoryVoices(window.speechSynthesis?.getVoices?.() || []);
+      const signature = JSON.stringify(voices.map(voice => [voice.voiceURI, voice.name, voice.lang]));
+      if (control.dataset.voiceOptions !== signature) {
+        control.replaceChildren(new Option("Automatisk norsk stemme", ""), ...voices.map(voice =>
+          new Option(voice.name + " (" + voice.lang + ")", voice.voiceURI)));
+        control.dataset.voiceOptions = signature;
+      }
+      control.value = voices.some(voice => voice.voiceURI === narratorVoiceUri) ? narratorVoiceUri : "";
+    }
+  }
+
+  window.speechSynthesis?.addEventListener?.("voiceschanged", () => syncNarratorVoiceOptions(document));
+  document.addEventListener("change", event => {
+    const select = event.target;
+    if (!(select instanceof HTMLSelectElement) || !select.matches("[data-lifestory-narrator-voice]")) return;
+    narratorVoiceUri = select.value;
+    saveAudioPreferences();
+    syncNarratorVoiceOptions(document);
+  });
+
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "hidden") return;
     pendingInboxAudio = null;
