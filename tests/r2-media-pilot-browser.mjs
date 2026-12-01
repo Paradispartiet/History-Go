@@ -71,6 +71,12 @@ try {
     const bothFail = "R2 0 · Lokale 0 · Feil 10 · Venter 0";
     await status(allowLocal ? localOK : bothFail);
     assert.equal(remoteRequests, 0, "Default must not request R2");
+    if (scenario === "local" || scenario === "sequence") {
+      await page.locator("#fallback").click();
+      await status(localOK);
+      assert.equal(await page.getByText(/ · lokal reserve$/).count(), 10);
+      assert.equal(remoteRequests, 0, "Simulated failure must not contact R2");
+    }
     if (scenario !== "local") {
       await page.locator("#remote").click();
       await status(allowRemote ? remoteOK : allowLocal ? localOK : bothFail);
