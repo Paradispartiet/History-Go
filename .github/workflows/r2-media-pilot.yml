@@ -6,6 +6,9 @@ on:
       - '.github/workflows/r2-media-pilot.yml'
       - 'data/badges/musikk.json'
       - 'data/badges/kunst.json'
+      - 'data/badges/film_tv.json'
+      - 'bilder/merker/film_tv-brodert-v5.webp'
+      - 'bilder/merker/film_tv/undermerker/**'
       - 'data/badges/litteratur.json'
       - 'data/badges/litteratur_eight_visual_candidates_20261124.json'
       - 'data/badges/embroidered_rollout_v1.json'
@@ -39,6 +42,7 @@ on:
           - scenekunst
           - vitenskap
           - litteratur
+          - film_tv
           - musikk-steder
         default: musikk
       upload:
@@ -68,6 +72,9 @@ jobs:
             python3 scripts/r2-media-pilot.py --category scenekunst --report "$RUNNER_TEMP/r2-media-inventory-scenekunst.json"
             python3 scripts/r2-media-pilot.py --category vitenskap --report "$RUNNER_TEMP/r2-media-inventory-vitenskap.json"
             python3 scripts/r2-media-pilot.py --category litteratur --report "$RUNNER_TEMP/r2-media-inventory-litteratur.json"
+            python3 scripts/r2-media-pilot.py --category film_tv --report "$RUNNER_TEMP/r2-media-inventory-film-tv.json"
+            if python3 scripts/r2-media-pilot.py --category film_tv --upload --report "$RUNNER_TEMP/forbidden-film-tv.json"; then exit 1; fi
+            test ! -e "$RUNNER_TEMP/forbidden-film-tv.json"
             if python3 scripts/r2-media-pilot.py --category litteratur --upload --report "$RUNNER_TEMP/forbidden-litteratur.json"; then exit 1; fi
             test ! -e "$RUNNER_TEMP/forbidden-litteratur.json"
             if python3 scripts/r2-media-pilot.py --category vitenskap --upload --report "$RUNNER_TEMP/forbidden-vitenskap.json"; then exit 1; fi
@@ -86,7 +93,7 @@ jobs:
           for path in Path(sys.argv[1]).glob("r2-media-inventory*.json"):
               report = json.loads(path.read_text())
               assert report["mode"] == "inventory"
-              assert len(report["images"]) == {"musikk": 10, "kunst": 11, "religion": 9, "scenekunst": 8, "vitenskap": 17, "litteratur": 9, "musikk-steder": 8}[report["category"]]
+              assert len(report["images"]) == {"musikk": 10, "kunst": 11, "religion": 9, "scenekunst": 8, "vitenskap": 17, "litteratur": 9, "film_tv": 13, "musikk-steder": 8}[report["category"]]
               assert report["total_bytes"] == sum(x["bytes"] for x in report["images"]) > 0
               assert all(len(x["sha256"]) == 64 and x["sha256"] in x["key"] and x["bytes"] > 0 for x in report["images"])
               assert all("verified_url" not in x for x in report["images"])
@@ -100,7 +107,7 @@ jobs:
           name: r2-media-inventory
           path: ${{ runner.temp }}/r2-media-inventory*.json
   mirror:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && inputs.category != 'musikk-steder' && inputs.category != 'religion' && inputs.category != 'scenekunst' && inputs.category != 'vitenskap' && inputs.category != 'litteratur'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && inputs.category != 'musikk-steder' && inputs.category != 'religion' && inputs.category != 'scenekunst' && inputs.category != 'vitenskap' && inputs.category != 'litteratur' && inputs.category != 'film_tv'
     needs: inventory
     runs-on: ubuntu-latest
     timeout-minutes: 20

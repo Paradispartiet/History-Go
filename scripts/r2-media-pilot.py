@@ -20,6 +20,7 @@ SCOPES = {
     "scenekunst": ("bilder/merker/scenekunst-brodert-v1.webp", 8),
     "vitenskap": ("bilder/merker/vitenskap/brodert/vitenskap.webp", 17),
     "litteratur": ("bilder/merker/litteratur-brodert-v4.webp", 9),
+    "film_tv": ("bilder/merker/film_tv-brodert-v5.webp", 13),
 }
 
 # Read-only inventory of active place image pairs, never an upload approval.
@@ -126,6 +127,29 @@ def inventory(root, category="musikk"):
         expected_hashes = {main_image: parent["sha256"], **{a["webp"]["path"]: a["webp"]["sha256"] for a in assets}}
         if len(expected_hashes) != expected_count:
             raise ValueError("Duplicate Litteratur artwork paths")
+    if category == "film_tv":
+        artwork = json.loads((root / "data/badges/underbadge_batch01_production.json").read_text(encoding="utf-8"))["families"][category]
+        parents = json.loads((root / "data/badges/embroidered_rollout_v1.json").read_text(encoding="utf-8"))["assets"]
+        parent, = [a for a in parents if a["id"] == category]
+        assets = artwork["assets"]
+        if (artwork["categoryId"] != category or artwork["parentImage"] != main_image
+                or parent["image"] != main_image or len(assets) != 12
+                or {a["id"]: a["selectedImage"] for a in assets} != data["subBadgeImages"]):
+            raise ValueError("Film & TV artwork register does not match active paths")
+        expected_hashes = {main_image: parent["sha256"]}
+        for asset in assets:
+            candidate = asset.get("replacementCandidate")
+            if candidate is not None:
+                if (candidate["selectedImage"] != asset["selectedImage"] or candidate["status"] != "active"
+                        or candidate["visualApproved"] is not True):
+                    raise ValueError("Film & TV replacement is not registered as active")
+                expected_hashes[asset["selectedImage"]] = candidate["sha256"]
+            else:
+                if asset["status"] != "integrated" or asset["quality"]["visualApproved"] is not True or asset["quality"]["technicalApproved"] is not True:
+                    raise ValueError("Film & TV asset is not registered as integrated")
+                expected_hashes[asset["selectedImage"]] = asset["sha256"]
+        if len(expected_hashes) != expected_count:
+            raise ValueError("Duplicate Film & TV artwork paths")
     if (data["id"] != category or data["image"] != main_image
         or len(images) != expected_count or len(images) != len(set(images))
         or (category != "religion" and set(data["sub"]) != set(data["subBadgeImages"]))):
@@ -206,7 +230,7 @@ def main():
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.category in {"musikk-steder", "religion", "scenekunst", "vitenskap", "litteratur"} and args.upload:
+    if args.category in {"musikk-steder", "religion", "scenekunst", "vitenskap", "litteratur", "film_tv"} and args.upload:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
