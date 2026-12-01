@@ -24,6 +24,27 @@
     let lastPlaceMarkerFeatures = [];
     const MAX_TOUCH_DETAIL_MARKERS = 240;
     const placeBadgeImages = /* @__PURE__ */ new Map();
+    let r2MapPilotPromise = null;
+    function loadMapBadgeImage(image, path) {
+      image.src = path;
+      const location = window.location;
+      if (path !== "bilder/merker/musikk-brodert-v1.webp" || !location || !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || new URLSearchParams(location.search).get("r2pilot") !== "1") return;
+      if (!r2MapPilotPromise) {
+        r2MapPilotPromise = Promise.all([
+          import(new URL("js/core/r2-media-pilot.mjs", document.baseURI).href),
+          fetch(new URL("docs/R2_MEDIA_VERIFIED_PILOT.json", document.baseURI).href)
+        ]).then(async ([pilot, response]) => {
+          if (!response.ok) return null;
+          return { pilot, manifest: await response.json() };
+        }).catch(() => null);
+      }
+      void r2MapPilotPromise.then((result) => {
+        if (!result || !image.isConnected || image.getAttribute("src") !== path) return;
+        const plan = result.pilot.resolvePilotImage(path, result.manifest, { enabled: true });
+        if (plan.fallback) result.pilot.loadPilotImage(image, plan);
+      }).catch(() => {
+      });
+    }
     const OSLO_CITY_BADGE_KEY = "city_oslo_by";
     const OSLO_CITY_BADGE_IMAGE = "bilder/merker/by/oslo-brodert-v1.webp";
     let placeBadgeLoadStarted = false;
@@ -719,7 +740,7 @@
             image.addEventListener("error", updatePlaceAreaDomMarkerSizes);
             entry.element.appendChild(image);
             entry.badgeImage = image;
-            image.src = badgeSrc;
+            loadMapBadgeImage(image, badgeSrc);
           }
         }
       }
@@ -994,7 +1015,7 @@
             image.addEventListener("error", updateNativeDetailDotSizes);
             entry.element.insertBefore(image, entry.label);
             entry.badgeImage = image;
-            image.src = badgeSrc;
+            loadMapBadgeImage(image, badgeSrc);
           }
         }
         entry.element.style.backgroundColor = feature.properties.fill;
