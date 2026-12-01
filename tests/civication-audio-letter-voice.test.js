@@ -422,7 +422,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       clearTimeout: id => timers.delete(id)
     },
     state: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
-    storyClip: null, sisteKonsekvens: null,
+    storyClip: null, piperRequest: null, sisteKonsekvens: null,
     audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
@@ -501,7 +501,7 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
   const events = [];
   const context = {
     state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
-    atmosphereDucked: false, storyClip: null, audioUtterance: null,
+    atmosphereDucked: false, storyClip: null, piperRequest: null, audioUtterance: null,
     AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
     window: {
       Audio: class {
