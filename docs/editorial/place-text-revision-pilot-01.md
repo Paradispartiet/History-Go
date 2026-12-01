@@ -176,5 +176,43 @@ I 1994 ble de siste restene av motorveien fjernet, og Rådhusplassen ble bilfri.
 
 Fra bryggene går båter og ferger ut på Oslofjorden. På plassen arrangeres konserter, festivaler og offentlige markeringer. Rådhustårnene, skulpturene og kaifronten avgrenser den åpne plassen.
 
+## Sluttgjennomgang av de siste ti stedene
+
+Redaksjonell vurdering av fulltekst, ikke fornyet faktareview. Forslagene nedenfor er avgrensede endringer, ikke erstatninger for hele artikler. Bevar eksisterende substans, og kontroller quizdekning og claims før integrering.
+
+### Torggata – behold hovedteksten, stram ingress og avslutning
+Ny ingress: Torggata ble anlagt mellom Stortorvet og Ankertorget i andre halvdel av 1800-tallet. Langs gaten åpnet familien Jensen fire forretninger, mens Eldorado og Torggata bad ble hjemsted for teater, kino, badevirksomhet og senere konserter.
+Behold avsnittene om handelsfamilien, Eldorado og badet. Stryk den avsluttende setningen som gjentar hele artikkelens emneliste. Kontroller før bruk at ingressens omtale av virksomhetene er entydig.
+
+### Grønland Basar – presiser identitet og fjern gjentakelse
+Behold ingressen og den konkrete bygningshistorien. Erstatt første setning i hovedteksten med: «Grønland Basar ble oppført i 2005–06 for Olav Thon Gruppen etter tegninger av Thorenfeldt.» Unngå dobbel omtale av byggeår i neste setning. Bevar opplysningene om den innvendige butikkgaten, boligetasjene og den eldre husrekken mot Tøyengata. Avslutt med konkrete opplysninger om passasjer og bevarte fasader, ikke vurderingen av hva som er mest minneverdig. Kontroller at stedets navn ikke forveksles med andre basaranlegg på Grønland.
+
+### Karl Johans gate – behold god historisk komposisjon
+Ingress og hovedtekst fungerer godt med gateløpets utvikling som bærende idé. Erstatt «begge endepunktene kan leses samtidig» med «man kan se både Slottet og den gamle Østbanestasjonen». Tilpass resten av setningen for å unngå gjentakelse. Stryk siste setnings udokumenterte superlativ om landets mest brukte offentlige scene. Bevar historien om promenaden, sporveien og offentlige markeringer.
+
+### Majorstukrysset – avgrens avslutningen
+Ingressen er konkret og bør beholdes. Bevar utviklingen fra sykkelbane til sporvei, Majorstuhusets publikumsfunksjoner og Valkyrie plass stasjon. Stryk de to avsluttende avsnittenes gjentatte oppsummeringer og avslutt i stedet med den konkrete historien om tunnelstasjonen og nedleggelsen i 1985. Kontroller årsakspåstanden om raset og stasjonens etablering.
+
+### Vulkan energisentral – behold fagforklaringen
+Ingressen og forklaringen av energigjenvinning og geobrønner er relevante. Stryk sluttmetaforen «én samlet teknisk organisme». Mulig ny avslutning: «Varme- og kjøleanleggene i byggene på Vulkan er koblet sammen gjennom et felles lokalt energinett.» Unngå gjentakelse dersom dette allerede er forklart. Kontroller tekniske tall og dagens driftsforhold.
+
+### Aker Brygge – behold verftshistorien
+Bevar historien om skipsbygging, verftets nedleggelse, ombyggingen og motstandsarbeidet. Fjern den generelle oppsummeringen som begynner «Aker Brygge er derfor ikke bare et handels- og serveringsområde». Avslutt med konkrete opplysninger om de bevarte verftsbygningene, promenaden eller gatenavnene. Kontroller dateringen av tørrdokken mot produksjonspakken og nyere dokumentasjon; ikke anta at oppføringsdato og datering av en bevart struktur er det samme.
+
+### Tigeren – stram litteraturhistorien
+Bevar kunstner, materiale, jubileumsgave og diktets historiske sammenheng. Ny ingress: «Elena Engelsens 4,5 meter lange bronsetiger ble avduket på Jernbanetorget ved Oslos tusenårsjubileum i 2000. Skulpturen viser til kallenavnet Tigerstaden, som forbindes med Bjørnstjerne Bjørnsons dikt «Godt mot» fra 1870.» Stryk spekulasjonen om hva de fotograferende kjenner til og udokumenterte sammenligninger med andre monumenter. Bevar beskrivelsen av skulpturens plassering.
+
+### Jernbanetorget – la stedshistorien åpne teksten
+Ny ingress: «Jernbanetorget ligger på oppfylt sjøgrunn der Christianias første jernbanestasjon åpnet i 1854. Den nye fløyen fra 1882 fikk hovedinngang i forlengelsen av Karl Johans gate. Da Oslo S åpnet i 1980, ble plassen også forplass til det nye sentralstasjonsanlegget.» Bevar historien om Moradsen, Snælda, stasjonsbygningene og kunsten. Stryk den avsluttende inventarlisten. Kontroller om dateringen gjelder fløyen eller ferdigstillelsen av hele anlegget.
+
+### Oslo bussterminal – behold hovedfortellingen
+Bevar ingress og de konkrete avsnittene om byggingen av Galleri Oslo, flyttingen fra Grønlands torg, den innendørs handlegaten og gangforbindelsen fra 1998. Kontroller årsaksforklaringene knyttet til handelsdelens utvikling. Stryk generiske driftsbeskrivelser og gjentatt oppsummering. Historien om handelsprosjektet og den fortsatte terminaldriften er en naturlig avslutning uten uttrykket «symbol på integrert byutvikling».
+
+### Bogstadveien – behold gatehistorien
+Ingress og de historiske avsnittene om trikken, leiegårdene og konkrete adresser fungerer godt. Bevar ombyggingen i 2014. Stryk de gjentatte avsluttende avsnittene om transport og opphold; avslutt med konkret beskrivelse av ombyggingen. Kontroller om fiskeforretningen fortsatt er i drift og hvilken generasjon som driver den før nåtidsopplysningene videreføres.
+
+## Puljestatus
+20 av 20 steder er redaksjonelt gjennomlest. Ti har fullstendige alternative artikkelutkast; ti har avgrensede revisjonsforslag som bevarer hovedtekstene. Ingen canonical tekster er endret. Alle forslag skal vurderes mot eksisterende kildepakker; ingen påstand er nyverifisert gjennom dette dokumentet.
+
 ## Før integrering
 Les full produksjonspakke og inspiser kildene. Del grove claims ved behov, knytt alle setninger til dokumenterte claims, beregn teksthash med repoets validator, kontroller quizdekning og oversettelser. Oppdater canonical Place og produksjonspakke i separat innholds-PR. Ingen status skal settes til ferdig før faktareview, redaksjonell review og relevante porter er bestått.
