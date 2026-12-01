@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 
+const workerOrigin = "https://history-go-media.history-go-aha.workers.dev";
 const root = new URL("../", import.meta.url);
 const read = path => readFile(new URL(path, root));
 const manifest = JSON.parse(await read("docs/R2_MEDIA_VERIFIED_PILOT.json"));
@@ -30,7 +31,7 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
-      if (url.origin === manifest.test_origin) {
+      if (url.origin === workerOrigin) {
         remoteRequests++;
         const body = files.get(url.pathname);
         return allowRemote && body ? route.fulfill({body,contentType:"image/webp",headers:{"Cache-Control":"no-store"}}) : route.abort();
