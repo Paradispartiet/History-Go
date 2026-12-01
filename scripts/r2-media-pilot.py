@@ -18,6 +18,7 @@ SCOPES = {
     "kunst": ("bilder/merker/kunst-brodert.webp", 11),
     "religion": ("bilder/merker/religion-godkjent.webp", 9),
     "scenekunst": ("bilder/merker/scenekunst-brodert-v1.webp", 8),
+    "vitenskap": ("bilder/merker/vitenskap/brodert/vitenskap.webp", 17),
 }
 
 # Read-only inventory of active place image pairs, never an upload approval.
@@ -102,12 +103,24 @@ def inventory(root, category="musikk"):
             expected_hashes[asset["selectedImage"]] = candidate["sha256"]
         if len(expected_hashes) != expected_count:
             raise ValueError("Duplicate Scenekunst artwork paths")
+    if category == "vitenskap":
+        artwork = json.loads((root / "data/badges/vitenskap_underbadge_artwork.json").read_text(encoding="utf-8"))
+        assets = artwork["assets"]
+        # The older artwork register covers only seven of sixteen active subbadges.
+        # Check those paths without treating the partial register as a rights or hash approval.
+        if (artwork["categoryId"] != category or artwork["parentImage"] != main_image
+                or not assets or len({a["id"] for a in assets}) != len(assets)
+                or any(data["subBadgeImages"].get(a["id"]) != a["image"]
+                       or a["parentBadgeId"] != category for a in assets)):
+            raise ValueError("Vitenskap artwork register does not match active paths")
     if (data["id"] != category or data["image"] != main_image
         or len(images) != expected_count or len(images) != len(set(images))
         or (category != "religion" and set(data["sub"]) != set(data["subBadgeImages"]))):
         raise ValueError("Unexpected badge image inventory")
     result = []
     subdir = "bilder/merker/religion/familie/godkjent" if category == "religion" else f"bilder/merker/{category}/undermerker"
+    if category == "vitenskap":
+        subdir = "bilder/merker/vitenskap/brodert"
     for name in sorted(images):
         p = PurePosixPath(name)
         if (p.is_absolute() or ".." in p.parts or p.suffix != ".webp"
@@ -180,7 +193,7 @@ def main():
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.category in {"musikk-steder", "religion", "scenekunst"} and args.upload:
+    if args.category in {"musikk-steder", "religion", "scenekunst", "vitenskap"} and args.upload:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
