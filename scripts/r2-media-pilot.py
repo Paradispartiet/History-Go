@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCOPES = {
     "musikk": ("bilder/merker/musikk-brodert-v1.webp", 10),
     "kunst": ("bilder/merker/kunst-brodert.webp", 11),
+    "religion": ("bilder/merker/religion-godkjent.webp", 9),
 }
 
 # Read-only inventory of active place image pairs, never an upload approval.
@@ -71,15 +72,27 @@ def inventory(root, category="musikk"):
     main_image, expected_count = SCOPES[category]
     data = json.loads((root / f"data/badges/{category}.json").read_text(encoding="utf-8"))
     images = [data["image"], *data["subBadgeImages"].values()]
+    expected_hashes = None
+    if category == "religion":
+        artwork = json.loads((root / "data/badges/religion_underbadge_artwork.json").read_text(encoding="utf-8"))
+        assets = artwork["assets"]
+        if (artwork["categoryId"] != category or artwork["parentImage"] != main_image
+                or len(assets) != 8 or {a["id"]: a["image"] for a in assets} != data["subBadgeImages"]
+                or not set(data["subBadgeImages"]).issubset(data["sub"])):
+            raise ValueError("Religion artwork register does not match active paths")
+        expected_hashes = {main_image: artwork["parentImageSha256"], **{a["image"]: a["sha256"] for a in assets}}
+        if len(expected_hashes) != expected_count:
+            raise ValueError("Duplicate religion artwork paths")
     if (data["id"] != category or data["image"] != main_image
         or len(images) != expected_count or len(images) != len(set(images))
-        or set(data["sub"]) != set(data["subBadgeImages"])):
+        or (category != "religion" and set(data["sub"]) != set(data["subBadgeImages"]))):
         raise ValueError("Unexpected badge image inventory")
     result = []
+    subdir = "bilder/merker/religion/familie/godkjent" if category == "religion" else f"bilder/merker/{category}/undermerker"
     for name in sorted(images):
         p = PurePosixPath(name)
         if (p.is_absolute() or ".." in p.parts or p.suffix != ".webp"
-            or not (name == main_image or str(p.parent) == f"bilder/merker/{category}/undermerker")):
+            or not (name == main_image or str(p.parent) == subdir)):
             raise ValueError(f"Path outside pilot scope: {name}")
         file = root / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(root.resolve()):
@@ -88,6 +101,8 @@ def inventory(root, category="musikk"):
         if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
             raise ValueError(f"Invalid WebP header: {name}")
         digest = hashlib.sha256(raw).hexdigest()
+        if expected_hashes is not None and digest != expected_hashes[name]:
+            raise ValueError(f"Artwork hash mismatch: {name}")
         result.append({"path": name, "bytes": len(raw), "sha256": digest,
                        "key": f"media/v1/{digest}/{p.name}", "content_type": "image/webp"})
     return result
@@ -146,8 +161,8 @@ def main():
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.category == "musikk-steder" and args.upload:
-        parser.error("Place pilot is inventory-only until attribution and runtime acceptance are approved")
+    if args.category in {"musikk-steder", "religion"} and args.upload:
+        parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
         upload(ROOT, rows)
