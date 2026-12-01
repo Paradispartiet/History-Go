@@ -315,8 +315,8 @@
       if (source && !preview(spec)) delete source.dataset.pcRoundGallerySource;
     });
     sections.forEach(section => syncSection(shell, section));
-    syncBrands(shell);
     syncAerialPhoto(shell, placeId);
+    syncBrands(shell);
   }
 
   function schedule() {
@@ -333,7 +333,7 @@
     if (mutations.some(mutation => {
       const node = mutation.target;
       return !(node instanceof Element)
-        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand");
+        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo]");
     })) schedule();
   });
   observer.observe(card, {
