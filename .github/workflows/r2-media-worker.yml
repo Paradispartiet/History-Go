@@ -21,3 +21,43 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/r2-media-worker.test.mjs
+      - name: Diagnose deployed Worker and direct R2 (temporary live pilot)
+        if: github.head_ref == 'test/r2-worker-live-verification-20261201'
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const manifest = JSON.parse(await readFile('docs/R2_MEDIA_VERIFIED_PILOT.json', 'utf8'));
+          const worker = 'https://history-go-media.history-go-aha.workers.dev';
+          let failures = 0;
+          async function probe(origin, key, method, row, expected) {
+            try {
+              const res = await fetch(new URL('/' + key, origin), {method, redirect:'manual', signal:AbortSignal.timeout(10000)});
+              const body = Buffer.from(await res.arrayBuffer());
+              const type = res.headers.get('content-type');
+              const length = res.headers.get('content-length');
+              const hash = method === 'GET' && res.ok ? createHash('sha256').update(body).digest('hex') : null;
+              const ok = res.status === expected && (!row || (type === row.content_type && Number(length) === row.bytes && (method === 'HEAD' ? body.length === 0 : body.length === row.bytes && hash === row.sha256)));
+              console.log(JSON.stringify({origin,key,method,status:res.status,type,length,bytes:body.length,hash,ok,detail:res.ok ? undefined : body.toString('utf8').slice(0,150)}));
+              return ok;
+            } catch (e) {
+              console.log(JSON.stringify({origin,key,method,ok:false,error:String(e),cause:String(e.cause||'')}));
+              return false;
+            }
+          }
+          const rows = Object.values(manifest.images);
+          const results = await Promise.all(rows.map(async row => {
+            const direct = await probe(manifest.test_origin,row.key,'GET',row,200);
+            const get = await probe(worker,row.key,'GET',row,200);
+            const head = await probe(worker,row.key,'HEAD',row,200);
+            return {direct,get,head};
+          }));
+          failures += results.filter(r => !r.get || !r.head).length;
+          console.log('Verified Worker images: '+results.filter(r=>r.get&&r.head).length+'/'+rows.length);
+          console.log('Direct R2 controls: '+results.filter(r=>r.direct).length+'/'+rows.length);
+          for (const key of ['', 'media/v1/not-approved.webp', rows[0].key+'?probe=1']) {
+            if (!await probe(worker,key,'GET',null,404)) failures++;
+          }
+          if (!await probe(worker,rows[0].key,'POST',null,405)) failures++;
+          if (failures) process.exitCode=1;
+          NODE
