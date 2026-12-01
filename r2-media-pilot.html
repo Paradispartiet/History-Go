@@ -20,6 +20,7 @@ figcaption{font-size:13px}output{display:block;margin:16px 0}
 <h1>R2 – musikkmerker</h1>
 <p>Separat testvisning. Ingen endring i ordinære merkebilder.</p>
 <button id="local" disabled>Lokale bilder</button><button id="remote" disabled>Test R2</button>
+<button id="fallback" disabled>Simuler R2-feil</button>
 <output id="status" role="status">Laster pilotregister …</output>
 <section id="images" aria-label="Musikkmerker"></section>
 </main>
@@ -28,7 +29,7 @@ import { resolvePilotImage, loadPilotImage } from "./js/core/r2-media-pilot.mjs"
 const grid = document.getElementById("images");
 const status = document.getElementById("status");
 let manifest, cancellations = [], generation = 0;
-function render(enabled) {
+function render(enabled, simulateFailure = false) {
   const current = ++generation;
   for (const cancel of cancellations) cancel();
   cancellations = [];
@@ -42,6 +43,7 @@ function render(enabled) {
   update();
   for (const path of paths) {
     const plan = resolvePilotImage(path, manifest, { enabled });
+    if (simulateFailure) plan.primary = "data:image/webp,invalid";
     const figure = document.createElement("figure");
     const img = document.createElement("img");
     const caption = document.createElement("figcaption");
@@ -86,6 +88,9 @@ try {
   document.getElementById("remote").onclick = () => render(true);
   document.getElementById("local").disabled = false;
   document.getElementById("remote").disabled = false;
+  const fallback = document.getElementById("fallback");
+  fallback.onclick = () => render(true, true);
+  fallback.disabled = false;
   render(false);
 } catch {
   status.textContent = "Pilotregisteret er ikke tilgjengelig eller ugyldig. Ingen bilder er endret.";
