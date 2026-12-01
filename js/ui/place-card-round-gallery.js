@@ -250,7 +250,7 @@
 
   function syncAerialPhoto(shell, placeId) {
     let host = shell.querySelector("[data-pc-aerial-photo]");
-    const photos = Object.hasOwn(aerialPhotos, placeId) ? aerialPhotos[placeId] : [];
+    const photos = Object.prototype.hasOwnProperty.call(aerialPhotos, placeId) ? aerialPhotos[placeId] : [];
     const about = shell.querySelector('.pc-sheet-canonical-about[data-hg-place-sheet-owner="about"]');
     if (!photos.length || !(about instanceof HTMLElement)) {
       if (host) host.remove();
