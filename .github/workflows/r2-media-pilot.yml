@@ -6,6 +6,30 @@ on:
       - '.github/workflows/r2-media-pilot.yml'
       - 'data/badges/musikk.json'
       - 'data/badges/kunst.json'
+      - 'data/badges/index.json'
+      - 'data/badges/historie.json'
+      - 'data/badges/filosofi.json'
+      - 'data/badges/natur.json'
+      - 'data/badges/sport.json'
+      - 'data/badges/politikk.json'
+      - 'data/badges/naeringsliv.json'
+      - 'data/badges/subkultur.json'
+      - 'data/badges/media.json'
+      - 'data/badges/psykologi.json'
+      - 'data/badges/helse.json'
+      - 'data/badges/utdanning.json'
+      - 'bilder/merker/historie.PNG'
+      - 'bilder/merker/historie/undermerker/**'
+      - 'bilder/merker/filosofi-brodert-v1.webp'
+      - 'bilder/merker/natur-brodert-v4.webp'
+      - 'bilder/merker/sport.PNG'
+      - 'bilder/merker/politikk.PNG'
+      - 'bilder/merker/naeringsliv3.webp'
+      - 'bilder/merker/Subkultur3.PNG'
+      - 'bilder/merker/media-brodert-lysbla.webp'
+      - 'bilder/merker/psykologi-brodert-v1.webp'
+      - 'bilder/merker/helse-brodert-v1.webp'
+      - 'bilder/merker/utdanning-brodert-v1.webp'
       - 'data/badges/by.json'
       - 'bilder/merker/by-brodert-v6.webp'
       - 'bilder/merker/by/undermerker/**'
@@ -47,6 +71,17 @@ on:
           - litteratur
           - film_tv
           - by
+          - historie
+          - filosofi
+          - natur
+          - sport
+          - politikk
+          - naeringsliv
+          - subkultur
+          - media
+          - psykologi
+          - helse
+          - utdanning
           - musikk-steder
         default: musikk
       upload:
@@ -78,6 +113,11 @@ jobs:
             python3 scripts/r2-media-pilot.py --category litteratur --report "$RUNNER_TEMP/r2-media-inventory-litteratur.json"
             python3 scripts/r2-media-pilot.py --category film_tv --report "$RUNNER_TEMP/r2-media-inventory-film-tv.json"
             python3 scripts/r2-media-pilot.py --category by --report "$RUNNER_TEMP/r2-media-inventory-by.json"
+            for category in historie filosofi natur sport politikk naeringsliv subkultur media psykologi helse utdanning; do
+              python3 scripts/r2-media-pilot.py --category "$category" --report "$RUNNER_TEMP/r2-media-inventory-$category.json"
+              if python3 scripts/r2-media-pilot.py --category "$category" --upload --report "$RUNNER_TEMP/forbidden-$category.json"; then exit 1; fi
+              test ! -e "$RUNNER_TEMP/forbidden-$category.json"
+            done
             if python3 scripts/r2-media-pilot.py --category by --upload --report "$RUNNER_TEMP/forbidden-by.json"; then exit 1; fi
             test ! -e "$RUNNER_TEMP/forbidden-by.json"
             if python3 scripts/r2-media-pilot.py --category film_tv --upload --report "$RUNNER_TEMP/forbidden-film-tv.json"; then exit 1; fi
@@ -97,16 +137,31 @@ jobs:
           python3 - "$RUNNER_TEMP" <<'PY'
           import json, sys
           from pathlib import Path
+          expected_counts = {"musikk": 10, "kunst": 11, "religion": 9, "scenekunst": 8, "vitenskap": 17, "litteratur": 9, "film_tv": 13, "by": 11, "historie": 15, "filosofi": 1, "natur": 1, "sport": 1, "politikk": 1, "naeringsliv": 1, "subkultur": 1, "media": 1, "psykologi": 1, "helse": 1, "utdanning": 1, "musikk-steder": 8}
+          reports = {}
           for path in Path(sys.argv[1]).glob("r2-media-inventory*.json"):
               report = json.loads(path.read_text())
               assert report["mode"] == "inventory"
-              assert len(report["images"]) == {"musikk": 10, "kunst": 11, "religion": 9, "scenekunst": 8, "vitenskap": 17, "litteratur": 9, "film_tv": 13, "by": 11, "musikk-steder": 8}[report["category"]]
+              assert len(report["images"]) == expected_counts[report["category"]]
+              assert report["category"] not in reports
+              reports[report["category"]] = report
+              png_count = sum(x["content_type"] == "image/png" for x in report["images"])
+              assert png_count == int(report["category"] in {"historie", "sport", "politikk", "subkultur"})
+              assert all(x["content_type"] in {"image/png", "image/webp"} for x in report["images"])
               assert report["total_bytes"] == sum(x["bytes"] for x in report["images"]) > 0
               assert all(len(x["sha256"]) == 64 and x["sha256"] in x["key"] and x["bytes"] > 0 for x in report["images"])
               assert all("verified_url" not in x for x in report["images"])
               if report["category"] == "musikk-steder":
                   assert {x["place_id"] for x in report["images"]} == {"blaa", "john_dee", "rockefeller", "salt"}
                   assert all(x["attribution"]["license"] == "CC BY-SA 4.0" for x in report["images"])
+          import os
+          if os.environ["EVENT_NAME"] == "pull_request":
+              active_categories = {Path(p).stem for p in json.loads(Path("data/badges/index.json").read_text())["files"]}
+              assert set(reports) == active_categories | {"musikk-steder"}
+              rows = [x for c in active_categories for x in reports[c]["images"]]
+              assert len(rows) == 113
+              assert sum(x["content_type"] == "image/png" for x in rows) == 4
+              print(f"Full badge inventory: {len(active_categories)} categories, {len(rows)} references, {sum(x['bytes'] for x in rows)} bytes")
           PY
           git diff --exit-code
       - uses: actions/upload-artifact@v4
@@ -114,7 +169,7 @@ jobs:
           name: r2-media-inventory
           path: ${{ runner.temp }}/r2-media-inventory*.json
   mirror:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && inputs.category != 'musikk-steder' && inputs.category != 'religion' && inputs.category != 'scenekunst' && inputs.category != 'vitenskap' && inputs.category != 'litteratur' && inputs.category != 'film_tv' && inputs.category != 'by'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && (inputs.category == 'musikk' || inputs.category == 'kunst')
     needs: inventory
     runs-on: ubuntu-latest
     timeout-minutes: 20

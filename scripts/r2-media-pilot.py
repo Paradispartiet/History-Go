@@ -22,6 +22,17 @@ SCOPES = {
     "litteratur": ("bilder/merker/litteratur-brodert-v4.webp", 9),
     "film_tv": ("bilder/merker/film_tv-brodert-v5.webp", 13),
     "by": ("bilder/merker/by-brodert-v6.webp", 11),
+    "historie": ("bilder/merker/historie.PNG", 15),
+    "filosofi": ("bilder/merker/filosofi-brodert-v1.webp", 1),
+    "natur": ("bilder/merker/natur-brodert-v4.webp", 1),
+    "sport": ("bilder/merker/sport.PNG", 1),
+    "politikk": ("bilder/merker/politikk.PNG", 1),
+    "naeringsliv": ("bilder/merker/naeringsliv3.webp", 1),
+    "subkultur": ("bilder/merker/Subkultur3.PNG", 1),
+    "media": ("bilder/merker/media-brodert-lysbla.webp", 1),
+    "psykologi": ("bilder/merker/psykologi-brodert-v1.webp", 1),
+    "helse": ("bilder/merker/helse-brodert-v1.webp", 1),
+    "utdanning": ("bilder/merker/utdanning-brodert-v1.webp", 1),
 }
 
 # Read-only inventory of active place image pairs, never an upload approval.
@@ -76,7 +87,10 @@ def inventory(root, category="musikk"):
         raise ValueError("Unsupported badge group")
     main_image, expected_count = SCOPES[category]
     data = json.loads((root / f"data/badges/{category}.json").read_text(encoding="utf-8"))
-    images = [data["image"], *data["subBadgeImages"].values()]
+    sub_images = data.get("subBadgeImages", {})
+    if not isinstance(sub_images, dict):
+        raise ValueError("Invalid subbadge image mapping")
+    images = [data["image"], *sub_images.values()]
     expected_hashes = None
     if category == "religion":
         artwork = json.loads((root / "data/badges/religion_underbadge_artwork.json").read_text(encoding="utf-8"))
@@ -171,7 +185,8 @@ def inventory(root, category="musikk"):
             raise ValueError("Duplicate By artwork paths")
     if (data["id"] != category or data["image"] != main_image
         or len(images) != expected_count or len(images) != len(set(images))
-        or (category != "religion" and set(data["sub"]) != set(data["subBadgeImages"]))):
+        or (expected_count == 1 and sub_images)
+        or (expected_count > 1 and category != "religion" and set(data["sub"]) != set(sub_images))):
         raise ValueError("Unexpected badge image inventory")
     result = []
     subdir = "bilder/merker/religion/familie/godkjent" if category == "religion" else f"bilder/merker/{category}/undermerker"
@@ -179,20 +194,28 @@ def inventory(root, category="musikk"):
         subdir = "bilder/merker/vitenskap/brodert"
     for name in sorted(images):
         p = PurePosixPath(name)
-        if (p.is_absolute() or ".." in p.parts or p.suffix != ".webp"
+        png_parent = name == main_image and category in {"historie", "sport", "politikk", "subkultur"}
+        if (p.is_absolute() or ".." in p.parts
+            or (p.suffix != ".webp" and not (png_parent and p.suffix == ".PNG"))
             or not (name == main_image or str(p.parent) == subdir)):
             raise ValueError(f"Path outside pilot scope: {name}")
         file = root / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(root.resolve()):
             raise ValueError(f"Invalid source: {name}")
         raw = file.read_bytes()
-        if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
-            raise ValueError(f"Invalid WebP header: {name}")
+        if png_parent:
+            if raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
+                raise ValueError(f"Invalid PNG header: {name}")
+            content_type = "image/png"
+        else:
+            if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+                raise ValueError(f"Invalid WebP header: {name}")
+            content_type = "image/webp"
         digest = hashlib.sha256(raw).hexdigest()
         if expected_hashes is not None and digest != expected_hashes[name]:
             raise ValueError(f"Artwork hash mismatch: {name}")
         result.append({"path": name, "bytes": len(raw), "sha256": digest,
-                       "key": f"media/v1/{digest}/{p.name}", "content_type": "image/webp"})
+                       "key": f"media/v1/{digest}/{p.name}", "content_type": content_type})
     return result
 
 def config():
@@ -249,7 +272,7 @@ def main():
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.category in {"musikk-steder", "religion", "scenekunst", "vitenskap", "litteratur", "film_tv", "by"} and args.upload:
+    if args.upload and args.category not in {"musikk", "kunst"}:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
