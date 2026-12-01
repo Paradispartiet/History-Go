@@ -17,6 +17,7 @@ SCOPES = {
     "musikk": ("bilder/merker/musikk-brodert-v1.webp", 10),
     "kunst": ("bilder/merker/kunst-brodert.webp", 11),
     "religion": ("bilder/merker/religion-godkjent.webp", 9),
+    "scenekunst": ("bilder/merker/scenekunst-brodert-v1.webp", 8),
 }
 
 # Read-only inventory of active place image pairs, never an upload approval.
@@ -83,6 +84,24 @@ def inventory(root, category="musikk"):
         expected_hashes = {main_image: artwork["parentImageSha256"], **{a["image"]: a["sha256"] for a in assets}}
         if len(expected_hashes) != expected_count:
             raise ValueError("Duplicate religion artwork paths")
+    if category == "scenekunst":
+        artwork = json.loads((root / "data/badges/underbadge_batch01_production.json").read_text(encoding="utf-8"))["families"][category]
+        parents = json.loads((root / "data/badges/embroidered_rollout_v2.json").read_text(encoding="utf-8"))["assets"]
+        parent, = [a for a in parents if a["id"] == category]
+        assets = artwork["assets"]
+        if (artwork["categoryId"] != category or artwork["parentImage"] != main_image
+                or parent["image"] != main_image or len(assets) != 7
+                or {a["id"]: a["selectedImage"] for a in assets} != data["subBadgeImages"]):
+            raise ValueError("Scenekunst artwork register does not match active paths")
+        expected_hashes = {main_image: parent["sha256"]}
+        for asset in assets:
+            candidate = asset["replacementCandidate"]
+            if (candidate["selectedImage"] != asset["selectedImage"] or candidate["status"] != "active"
+                    or candidate["visualApproved"] is not True or candidate["repositoryUploaded"] is not True):
+                raise ValueError("Scenekunst replacement is not registered as active")
+            expected_hashes[asset["selectedImage"]] = candidate["sha256"]
+        if len(expected_hashes) != expected_count:
+            raise ValueError("Duplicate Scenekunst artwork paths")
     if (data["id"] != category or data["image"] != main_image
         or len(images) != expected_count or len(images) != len(set(images))
         or (category != "religion" and set(data["sub"]) != set(data["subBadgeImages"]))):
@@ -161,7 +180,7 @@ def main():
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.category in {"musikk-steder", "religion"} and args.upload:
+    if args.category in {"musikk-steder", "religion", "scenekunst"} and args.upload:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
