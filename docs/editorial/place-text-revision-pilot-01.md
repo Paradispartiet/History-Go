@@ -108,5 +108,73 @@ Deichman Bjørvika, tegnet av Lund Hagem Arkitekter og Atelier Oslo, åpnet i 20
 
 Boliger ble oppført i Bispevika og på Sørenga. Langs sjøen ble det anlagt promenader, brygger og badeplasser, blant annet Operastranda og Sørenga sjøbad.
 
+## Oslo S
+
+Kildegrunnlag for kontroll: [Oslo Sentralstasjon](https://oslobyleksikon.no/side/Oslo_Sentralstasjon), [Østbanestasjonen](https://oslobyleksikon.no/side/%C3%98stbanestasjonen), [Bane NOR](https://www.banenor.no/reise-og-trafikk/stasjoner/-o-/oslo-s/). Bevar den eksisterende artikkelens gode fremstilling av det delte jernbanenettet. Kontroller nåtidstall og bygningsdateringer.
+
+### Ingress
+Da Oslo Sentralstasjon og Oslotunnelen åpnet i 1980, ble jernbanen på østsiden og vestsiden av byen knyttet sammen. Sentralstasjonen ble reist ved den gamle Østbanestasjonen, der togene på Hovedbanen mellom Christiania og Eidsvoll hadde hatt endestasjon siden 1854.
+
+### Hovedtekst
+Hovedbanen mellom Christiania og Eidsvoll åpnet i 1854. Stasjonsbygningen i Christiania ble tegnet av Heinrich Ernst Schirmer og Wilhelm von Hanno. Den lange teglbygningen hadde buegang, klokketårn og en overdekket toghall. Da Østfoldbanen åpnet i 1879, ble anlegget for lite. G.A. Bull tegnet en ny fløy som stod ferdig i 1882, med hovedinngangen i forlengelsen av Karl Johans gate.
+
+I mer enn hundre år var hovedstadens jernbanenett delt mellom Østbanestasjonen og Vestbanestasjonen. De vestlige linjene endte ved Pipervika, de østlige ved Bjørvika. Godstog kunne benytte Havnebanen langs sjøfronten, men passasjerene måtte krysse byen. Planer om en felles sentralstasjon ble diskutert fra mellomkrigstiden. John Engh og Per Qvam vant arkitektkonkurransen i 1946. Prosjektet ble senere omarbeidet for å bevare den historiske Østbanebygningen.
+
+Første byggetrinn av Oslo S åpnet i 1980 sammen med den 3,6 kilometer lange Oslotunnelen til Skøyen. Togene kunne nå kjøre gjennom byen fra øst til vest. Vestbanestasjonen mistet størstedelen av trafikken og ble nedlagt i 1989.
+
+Sentralhallen åpnet i 1986 og fikk kunstnerisk utsmykning av Jens Johannessen. I 1990 kom et nytt inngangsparti og en fordelingshall mot sjøsiden. Da Gardermoen åpnet som hovedflyplass i 1998, fikk stasjonen en egen flytogterminal. Samme år åpnet gangforbindelsen til Galleri Oslo, bussterminalen og T-banen. Byporten ble knyttet til stasjonen i 1999.
+
+Den gamle Østbanefasaden mot Jernbanetorget er bevart foran det nyere stasjonsanlegget. Oslo S har både gjennomgående spor og spor der togene har endestasjon.
+
+## Kampen kirke
+
+Kilder for kontroll: [Oslo byleksikon](https://oslobyleksikon.no/side/Kampen_kirke), [Kampen menighet](https://www.kirken.no/nb-NO/fellesrad/kirkene-i-gamle-oslo/kirkene-i-gamle-oslo/kampen/om-oss/om-menigheten/). Kontroller særlig prestebiografien, embetstitler og superlativen om kvinnelige prester.
+
+### Ingress
+Kampen kirke ble innviet i 1882 på en branntomt mellom Bøgata og Normannsgata. Arkitekt Jacob Wilhelm Nordan tegnet den nygotiske kirken i rød tegl. Innvendig finnes blant annet Axel Enders altertavle «Kvinnene ved graven» og glassmalerier av Peer Lorentz Dahl.
+
+### Hovedtekst
+Kampen menighet ble opprettet i 1880. Før kirken stod ferdig, ble gudstjenestene holdt i Betania bedehus og Grønland kirke. Jacob Wilhelm Nordan tegnet en treskipet langkirke i nygotisk stil på tomten mellom Bøgata og Normannsgata. Kirken ble innviet 29. november 1882.
+
+Kirken ligger høyt i terrenget, med tårnet synlig over trehusene og murgårdene på Kampen. I tårnet henger tre klokker støpt av Grosse & Co. i Dresden, med bilder og innskrifter knyttet til Kristus, Martin Luther og Philipp Melanchthon.
+
+Axel Ender malte altertavlen «Kvinnene ved graven» i 1884. Enevold Thømt utførte evangelistsymbolene over fire av kirkens innvendige dører i 1913, bekostet av kong Haakon VII. Mellom 1989 og 1994 utførte Peer Lorentz Dahl glassmaleriene. I våpenhuset står en marmormadonna av Knut Steen.
+
+Under okkupasjonen deltok sogneprest Alf Bastiansen i motstandsarbeid. NS-myndighetene fjernet ham fra tjenesten i 1942. Han vendte senere tilbake, og etter krigen tok han initiativ til årlige gudstjenester på arbeidernes internasjonale kampdag, 1. mai.
+
+Under Kirsti Aasens tid som sokneprest fikk billedkunst, litteratur og musikk en plass i menighetslivet. I 1987 hadde Kampen to kvinnelige prester.
+
+## Bispelokket
+
+Kilder for kontroll: [Stortingsmelding om Bjørvika](https://www.regjeringen.no/no/dokumenter/stmeld-nr-28-2001-2002-/id432071/?ch=3), [Oslo kommune – Bjørvika](https://www.oslo.kommune.no/slik-bygger-vi-oslo/fjordbyen/bjorvika/). Bevar ingressens konkrete før–etter-historie. Kontroller trafikkmålinger og rivingsdatoer.
+
+### Ingress
+Bispelokket stod ferdig i 1967 som et veikryss i flere plan mellom E18 i Bispegata og Nylandsveien. På det meste passerte opptil 140 000 kjøretøy i døgnet. Etter åpningen av Bjørvikatunnelen i 2010 ble anlegget revet for å gi plass til nye gater i Bjørvika.
+
+### Hovedtekst
+I 1960-årene ble den vestlige delen av Bispegata bygd ut som hovedvei. Bispelokket stod ferdig i 1967 der E18 møtte Nylandsveien, som førte trafikken videre over jernbanesporene og Grønland. Ramper og broer lot bilene skifte retning uten å krysse hverandre i vanlige lyskryss. Anlegget ble også kalt Trafikkmaskinen.
+
+På det meste passerte opptil 140 000 kjøretøy gjennom krysset i døgnet. Avstanden til Oslo ble målt til Bispelokket. Brede kjørebaner og broer opptok store arealer mellom jernbanen, Akerselvas utløp og fjorden.
+
+Da Bjørvikatunnelen åpnet i 2010, ble E18 lagt under fjorden. Trafikken over Bispelokket falt til omkring 40 000 kjøretøy i døgnet, og Bispegata var ikke lenger en del av E18.
+
+Rivingen begynte 4. november 2011 og fortsatte frem til 2013. Nylandsveien ble ført ned mot bakkeplan og koblet til det nye gatenettet. På arealene etter veianlegget kom blant annet Dronning Eufemias gate og Akerselvallmenningen.
+
+I oktober 2020 åpnet trikkelinjen gjennom Dronning Eufemias gate og Bispegata videre mot Gamlebyen og Ekebergbanen.
+
+## Rådhusplassen
+
+Kilder for kontroll: [Oslo byleksikon](https://oslobyleksikon.no/side/R%C3%A5dhusplassen), [Oslo kommune](https://www.oslo.kommune.no/slik-bygger-vi-oslo/fjordbyen/radhusplassen/), [Sporveien](https://www.sporveien.no/om-sporveien/historien-var/). Bevar den eksisterende hovedfortellingen. Kontroller spesielt forholdet mellom tunnelåpning og bilfri plass.
+
+### Ingress
+I flere tiår gikk E18 mellom Oslo rådhus og fjorden. I 1994 ble Rådhusplassen bilfri, og året etter åpnet trikkelinjen over plassen. Den tidligere trafikkåren ble erstattet av et åpent torg for gående og store utendørsarrangementer.
+
+### Hovedtekst
+Rådhusplassen strekker seg langs Pipervika fra Vestbanen mot Akershus festning. Rådhuset, tegnet av Arnstein Arneberg og Magnus Poulsson, ble åpnet 15. mai 1950. Foran bygningen lå det lenge brede kjørefelt som skilte sentrum fra fjorden. E18 gikk over plassen.
+
+I 1994 ble de siste restene av motorveien fjernet, og Rådhusplassen ble bilfri. Året etter åpnet en ny trikkelinje over plassen. Omleggingen ga fotgjengere en sammenhengende forbindelse mellom sentrum, Rådhusbryggene, Aker Brygge og Akershusstranda.
+
+Fra bryggene går båter og ferger ut på Oslofjorden. På plassen arrangeres konserter, festivaler og offentlige markeringer. Rådhustårnene, skulpturene og kaifronten avgrenser den åpne plassen.
+
 ## Før integrering
 Les full produksjonspakke og inspiser kildene. Del grove claims ved behov, knytt alle setninger til dokumenterte claims, beregn teksthash med repoets validator, kontroller quizdekning og oversettelser. Oppdater canonical Place og produksjonspakke i separat innholds-PR. Ingen status skal settes til ferdig før faktareview, redaksjonell review og relevante porter er bestått.
