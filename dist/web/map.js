@@ -116,7 +116,7 @@
     const PLACE_DETAIL_HIT_MIN_ZOOM = 9.8;
     const PLACE_DETAIL_LABEL_MIN_ZOOM = 15;
     const PLACE_DETAIL_BADGE_MIN_ZOOM = 15.8;
-    const PLACE_ILLUSTRATION_IDS = /* @__PURE__ */ new Set(["bjoelsenfossen", "frysjadammen", "myralokka", "nydalsdammen", "beierbrua", "sagene_festivitetshus", "kuba_parken", "seilduksfabrikken_nydalen", "bjoelsenparken_elvenaer", "glads_molle", "sagene_skole", "frysja_industriomrade", "vulkan_industriomrade", "blaa", "schous_bryggeri", "birkelunden", "kulturkirken_jakob_litteratur", "sofienberg_kirke", "sofienbergparken", "paulus_kirke"]);
+    const PLACE_ILLUSTRATION_IDS = /* @__PURE__ */ new Set(["bjoelsenfossen", "frysjadammen", "myralokka", "nydalsdammen", "beierbrua", "sagene_festivitetshus", "kuba_parken", "seilduksfabrikken_nydalen", "bjoelsenparken_elvenaer", "glads_molle", "sagene_skole", "frysja_industriomrade", "vulkan_industriomrade", "blaa", "schous_bryggeri", "birkelunden", "kulturkirken_jakob_litteratur", "sofienberg_kirke", "sofienbergparken", "paulus_kirke", "olaf_ryes_plass"]);
     function placeIllustrationSource(id) {
       return PLACE_ILLUSTRATION_IDS.has(id) ? `bilder/kart/steder/${id}.webp` : "";
     }
