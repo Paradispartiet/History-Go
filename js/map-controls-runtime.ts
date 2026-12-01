@@ -35,6 +35,8 @@ type MapInstance = {
   getPitch?: () => number;
 };
 type MapApi = {
+  getMarkerMode?: () => "dots" | "badges";
+  setMarkerMode?: (mode: "dots" | "badges") => unknown;
   setPlaces?: (places: MapPlace[]) => unknown;
   getMap?: () => MapInstance | null;
   __hgCategoryFilterPatched?: boolean;
@@ -231,9 +233,9 @@ function createCategoryFilter(): HTMLDivElement {
   const filter = document.createElement("div");
   filter.className = "hg-map-category-filter";
   filter.innerHTML = `
-    <button class="hg-map-category-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="hgMapCategoryOptions" aria-label="Velg kartbadges" title="Viser alle kategorier">
+    <button class="hg-map-category-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="hgMapCategoryOptions" aria-label="Velg kartvisning og kategorier" title="Viser alle kategorier">
       <span class="hg-map-category-trigger-logos" aria-hidden="true"></span>
-      <span class="hg-map-category-trigger-label">Alle prikker</span>
+      <span class="hg-map-category-trigger-label">Alle kategorier</span>
       <span class="hg-map-category-trigger-caret" aria-hidden="true">⌄</span>
     </button>
     <div id="hgMapCategoryOptions" class="hg-map-category-options" role="menu" aria-label="Velg én eller flere kategorier som skal vises på kartet" hidden></div>`;
@@ -341,28 +343,30 @@ function renderCategoryUi(): void {
   const visibleForLogos = selected.length ? selected : categories;
   logos.innerHTML = logoStackMarkup(visibleForLogos);
   if (!selected.length) {
-    label.textContent = "Alle prikker";
-    trigger.setAttribute("aria-label", "Alle prikker vises. Velg kategorier");
+    label.textContent = "Alle kategorier";
+    trigger.setAttribute("aria-label", "Alle kategorier vises. Velg kartvisning og kategorier");
     trigger.title = "Viser alle kategorier";
   } else if (selected.length === 1) {
     label.textContent = selected[0].name || selected[0].id;
-    trigger.setAttribute("aria-label", `Filter aktivt: bare ${selected[0].name || selected[0].id}. Trykk for Alle prikker`);
+    trigger.setAttribute("aria-label", `Filter aktivt: bare ${selected[0].name || selected[0].id}. Trykk for Alle kategorier`);
     trigger.title = `Filter aktivt: ${selected[0].name || selected[0].id}`;
   } else {
     label.textContent = `${selected.length} kategorier`;
-    trigger.setAttribute("aria-label", `Filter aktivt: ${selected.length} kategorier. Trykk for Alle prikker`);
+    trigger.setAttribute("aria-label", `Filter aktivt: ${selected.length} kategorier. Trykk for Alle kategorier`);
     trigger.title = `Viser ${selected.map((category) => category.name || category.id).join(", ")}`;
   }
   const allSelected = activeCategories.size === 0;
   const allLogos = logoStackMarkup(categories);
-  const allOption = `<button class="hg-map-category-option${allSelected ? " is-active" : ""}" type="button" role="menuitemcheckbox" aria-checked="${allSelected}" data-map-category="${ALL}" aria-label="Alle prikker" title="Alle prikker"><span class="hg-map-category-option-logos" aria-hidden="true">${allLogos}</span><span class="hg-map-category-option-label">Alle prikker</span><span class="hg-map-category-option-check" aria-hidden="true">✓</span></button>`;
+  const allOption = `<button class="hg-map-category-option${allSelected ? " is-active" : ""}" type="button" role="menuitemcheckbox" aria-checked="${allSelected}" data-map-category="${ALL}" aria-label="Alle kategorier" title="Alle kategorier"><span class="hg-map-category-option-logos" aria-hidden="true">${allLogos}</span><span class="hg-map-category-option-label">Alle kategorier</span><span class="hg-map-category-option-check" aria-hidden="true">✓</span></button>`;
   const categoryOptions = categories.map((category) => {
     const id = category.id;
     const isSelected = activeCategories.has(id);
     return `<button class="hg-map-category-option${isSelected ? " is-active" : ""}" type="button" role="menuitemcheckbox" aria-checked="${isSelected}" data-map-category="${escapeHtml(id)}" aria-label="${escapeHtml(category.name || id)}" title="${escapeHtml(category.name || id)}"><span class="hg-map-category-option-logos" aria-hidden="true">${logoStackMarkup([category], 1)}</span><span class="hg-map-category-option-label">${escapeHtml(category.name || id)}</span><span class="hg-map-category-option-check" aria-hidden="true">✓</span></button>`;
   }).join("");
   const wasOpen = trigger.getAttribute("aria-expanded") === "true" && !options.hidden;
-  options.innerHTML = allOption + categoryOptions;
+  const badgeView = win.HGMap?.getMarkerMode?.() === "badges";
+  const markerViewOption = `<button class="hg-map-category-option${badgeView ? " is-active" : ""}" type="button" role="menuitemcheckbox" aria-checked="${badgeView}" data-map-badge-view><span class="hg-map-category-option-label">Vis badges på kartet</span><span class="hg-map-category-option-check" aria-hidden="true">✓</span></button>`;
+  options.innerHTML = markerViewOption + allOption + categoryOptions;
   if (win.HGFysenMap) win.HGFysenMap.decorateOptions(options, trigger, logos, label);
   trigger.setAttribute("aria-expanded", String(wasOpen));
   options.hidden = !wasOpen;
@@ -484,6 +488,13 @@ function bindUi(): void {
     options.addEventListener("click", (event) => {
       event.stopPropagation();
       const target = event.target;
+      if (target instanceof Element && target.closest("[data-map-badge-view]")) {
+        const map = win.HGMap;
+        map?.setMarkerMode?.(map.getMarkerMode?.() === "badges" ? "dots" : "badges");
+        renderCategoryUi();
+        options.querySelector<HTMLButtonElement>("[data-map-badge-view]")?.focus();
+        return;
+      }
       const option = target instanceof Element
         ? target.closest<HTMLElement>("[data-map-category]")
         : null;
