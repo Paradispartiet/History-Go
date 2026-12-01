@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Download the five gallery originals to a review directory, never to production."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlencode, quote
+from urllib.request import Request, urlopen
+from xml.sax.saxutils import unescape
+
+ROOT = Path(__file__).resolve().parents[1]
+LIMIT = 20_000_000
+UA = "HistoryGo-AerialPhotoReview/1.0 (https://github.com/Paradispartiet/History-Go)"
+def fetch(url, limit):
+    with urlopen(Request(url, headers={"User-Agent": UA}), timeout=60) as response:
+        return response.read(limit + 1)
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if output == ROOT or ROOT in output.parents:
+        raise ValueError("Use a review directory outside the repository")
+    output.mkdir(parents=True, exist_ok=False)
+    source = (ROOT / "js/ui/place-card-round-gallery.js").read_text(encoding="utf-8")
+    photos = json.loads(re.search(r"const aerialPhotos = Object\.freeze\((\{[\s\S]*?\})\);", source)[1])
+    records = []
+    for place, entries in photos.items():
+        for index, photo in enumerate(entries, 1):
+            filename = photo["file"]
+            url = "https://commons.wikimedia.org/w/api.php?" + urlencode({
+                "action":"query", "format":"json", "titles":"File:"+filename,
+                "prop":"imageinfo", "iiprop":"url|sha1|size|mime|extmetadata"
+            })
+            pages = json.loads(fetch(url, 2_000_000))["query"]["pages"]
+            info = next(iter(pages.values()))["imageinfo"][0]
+            meta = info["extmetadata"]
+            expected_license = "https://creativecommons.org/licenses/by-sa/" + photo["license"] + "/"
+            license_url = meta["LicenseUrl"]["value"]
+            if license_url.replace("http://","https://").rstrip("/") != expected_license.rstrip("/"):
+                raise ValueError("License mismatch: " + filename)
+            if info["mime"] != "image/jpeg" or info["size"] > LIMIT:
+                raise ValueError("Unexpected source format or size: " + filename)
+            original = "https://upload.wikimedia.org/wikipedia/commons/" + photo["dir"] + "/" + quote(filename, safe="")
+            if info["url"].split("?")[0] != original:
+                # Commons may use a different percent-encoding for punctuation.
+                from urllib.parse import unquote
+                if unquote(info["url"]) != unquote(original):
+                    raise ValueError("Source URL mismatch: " + filename)
+            payload = fetch(original, LIMIT)
+            if len(payload) != info["size"] or not payload.startswith(b"\xff\xd8\xff"):
+                raise ValueError("JPEG size/signature mismatch: " + filename)
+            digest = hashlib.sha1(payload).hexdigest()
+            archive_sha1 = info["sha1"]
+            if digest != archive_sha1 and int(digest,16) != int(archive_sha1,36):
+                raise ValueError("Source hash mismatch: " + filename)
+            name = f"{place}_aerial_{index:02}.jpg"
+            (output / name).write_bytes(payload)
+            records.append({"placeId":place,"file":name,"sourceFile":filename,
+                "sourcePage":"https://commons.wikimedia.org/wiki/File:"+quote(filename,safe=""),
+                "originalUrl":original,"author":photo["author"],"caption":photo["caption"],
+                "sourceArtistMetadata":unescape(meta.get("Artist",{}).get("value","")),
+                "license":"CC BY-SA "+photo["license"],"licenseUrl":expected_license,
+                "sha256":hashlib.sha256(payload).hexdigest(),"bytes":len(payload),
+                "width":info["width"],"height":info["height"],
+                "transformation":"none","publishable":False})
+            print("Verified", name, flush=True)
+    (output/"provenance.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+if __name__ == "__main__":
+    main()
