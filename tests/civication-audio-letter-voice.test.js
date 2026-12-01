@@ -185,7 +185,7 @@ test("inbox delegates actual responses to the existing mail engine", () => {
 });
 
 test("voice cast prefers Norwegian voices, uses stable assignments and falls back safely", () => {
-  const begin = source.indexOf("  function chooseStoryVoice(");
+  const begin = source.indexOf("  function norwegianStoryVoices(");
   const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
   assert.ok(begin > 0 && end > begin);
   const pick = vm.runInNewContext("(function() {" + source.slice(begin, end) + "; return chooseStoryVoice; })()");
@@ -196,6 +196,10 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
     {lang:"nn-NO",voiceURI:"C",localService:true}
   ];
   assert.equal(pick(voices, "").voiceURI, "A");
+  assert.equal(pick(voices, "", "B").voiceURI, "B");
+  assert.equal(pick(voices, "", "English").voiceURI, "A");
+  assert.equal(pick(voices, "", "missing").voiceURI, "A");
+  assert.notEqual(pick(voices, "kollega-1", "B").voiceURI, "B");
   const chosen = pick(voices, "kollega-1");
   assert.notEqual(chosen.voiceURI, "A");
   assert.equal(pick([...voices].reverse(), "kollega-1").voiceURI, chosen.voiceURI);
@@ -378,12 +382,14 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.ok(start > 0 && end > start);
   const stored = [];
   const context = { AUDIO_RATES: [0.75,0.95,1.15,1.35], ATMOSPHERE_LEVELS:[0.018,0.032,0.05],
-    audioRateIndex:1,audioCastEnabled:true,atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,
+    audioRateIndex:1,audioCastEnabled:true,narratorVoiceUri:'',atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,
     window: {localStorage:{getItem:()=>JSON.stringify({version:1,rate:3,cast:false,level:2,audioEnabled:true,handsFreeEnabled:true}),setItem:(key,value)=>stored.push([key,JSON.parse(value)])}}
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start,end) + "; return {parseAudioPreferences,saveAudioPreferences}; })()", context);
   assert.equal(context.audioRateIndex,3);
   assert.equal(context.audioCastEnabled,false);
+  assert.equal(context.narratorVoiceUri,'');
+  assert.equal(api.parseAudioPreferences('{"version":1,"voice":"norsk-stemme"}').voice, 'norsk-stemme');
   assert.equal(context.atmosphereLevel,2);
   assert.equal(context.audioEnabled,false);
   assert.equal(context.handsFreeEnabled,false);
@@ -394,7 +400,7 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.equal(defaults.cast,true);
   assert.equal(defaults.level,1);
   api.saveAudioPreferences();
-  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2}]]);
+  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2,voice:''}]]);
 });
 
 test("narration spaces character speech and choices and cancels a pending pause", () => {
@@ -427,7 +433,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
     atmosphereGain: {gain: {cancelScheduledValues() {}, setTargetAtTime: value => gainTargets.push(value)}},
-    handsFreeEnabled: true, audioCastEnabled: true, audioRateIndex: 0, AUDIO_RATES: [0.95],
+    handsFreeEnabled: true, audioCastEnabled: true, narratorVoiceUri: '', audioRateIndex: 0, AUDIO_RATES: [0.95],
     audioSupported: () => true, voiceSurfaceActive: () => true, voiceConstructor: () => true,
     voiceChoices: () => buttons, voiceSceneKey: () => "scene-1", voiceNavigationButton: () => null,
     chooseStoryVoice: (_, speaker) => ({lang: "nb-NO", name: speaker || "forteller"}),
