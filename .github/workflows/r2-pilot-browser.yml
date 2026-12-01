@@ -34,7 +34,7 @@ jobs:
       - name: Test resolver and fallback
         run: node --test tests/r2-media-pilot-resolver.test.mjs
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - name: Test isolated pilot page with simulated network outcomes
         run: node tests/r2-media-pilot-browser.mjs
       - name: Test real PlaceCard badge renderer in isolated dev session
@@ -44,3 +44,7 @@ jobs:
 
       - name: Test real service worker with offline warm and cold image cache
         run: node tests/r2-media-offline-browser.mjs
+      - name: Test WebKit touch viewports and PlaceCard R2 fallback
+        run: |
+          node tests/r2-media-pilot-browser.mjs --webkit
+          node tests/r2-placecard-dev-pilot-browser.mjs --webkit

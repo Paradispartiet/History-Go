@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFile(new URL(path, root));
@@ -11,10 +11,14 @@ for (const [path, row] of Object.entries(manifest.images)) {
   files.set("/" + path, bytes);
   files.set("/" + row.key, bytes);
 }
-const browser = await chromium.launch({ headless: true });
+const isWebKit = process.argv.includes("--webkit");
+const browser = await (isWebKit ? webkit : chromium).launch({ headless: true });
+const viewports = isWebKit
+  ? [{width:390,height:844},{width:768,height:1024},{width:1024,height:768}]
+  : [{width:390,height:844},{width:1024,height:768},{width:1440,height:900}];
 try {
-  for (const viewport of [{width:390,height:844},{width:1024,height:768},{width:1440,height:900}]) {
-    const page = await browser.newPage({ viewport });
+  for (const viewport of viewports) {
+    const page = await browser.newPage({ viewport, ...(isWebKit ? {isMobile:true, hasTouch:true, deviceScaleFactor:2} : {}) });
     let allowRemote = true, allowLocal = true;
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
@@ -40,7 +44,11 @@ try {
     await page.goto("http://localhost:8765/r2-media-pilot.html");
     const status = async expected => {
       await page.waitForFunction(expected => document.querySelector("#status")?.textContent === expected, expected);
-      assert.equal(await page.locator("#images img").count(), 10);
+      const images = page.locator("#images img");
+      assert.equal(await images.count(), 10);
+      if (expected.includes("Feil 0")) {
+        assert.equal(await images.evaluateAll(nodes => nodes.filter(img => img.complete && img.naturalWidth > 0).length), 10);
+      }
     };
     await status("R2 0 · Lokale 10 · Feil 0 · Venter 0");
     await page.locator("#remote").click();
@@ -51,7 +59,7 @@ try {
     allowLocal = false;
     await page.locator("#remote").click();
     await status("R2 0 · Lokale 0 · Feil 10 · Venter 0");
-    console.log(`${viewport.width}x${viewport.height}: four simulated network scenarios passed`);
+    console.log(`${isWebKit ? "WebKit" : "Chromium"} ${viewport.width}x${viewport.height}: four simulated network scenarios passed`);
     await page.close();
   }
 } finally {
