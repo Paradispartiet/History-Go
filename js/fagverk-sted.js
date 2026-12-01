@@ -241,7 +241,7 @@
         <article class="fagverk-case fagverk-place-trace">
           <strong>${escapeHtml(row.title)}</strong>
           <span>${escapeHtml(row.observation)}</span>
-          <small><b>Tolkningsgrense:</b> ${escapeHtml(row.interpretation_boundary)}</small>
+          <span>${escapeHtml(row.interpretation_boundary)}</span>
           <div class="fagverk-place-trace-sources">${sourceLinks}</div>
         </article>
       `;
