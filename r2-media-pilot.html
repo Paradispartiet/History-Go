@@ -26,6 +26,7 @@ figcaption{font-size:13px}output{display:block;margin:16px 0}
 </main>
 <script type="module">
 import { resolvePilotImage, loadPilotImage } from "./js/core/r2-media-pilot.mjs";
+const workerOrigin = "https://history-go-media.history-go-aha.workers.dev";
 const grid = document.getElementById("images");
 const status = document.getElementById("status");
 let manifest, cancellations = [], generation = 0;
@@ -43,7 +44,11 @@ function render(enabled, simulateFailure = false) {
   update();
   for (const path of paths) {
     const plan = resolvePilotImage(path, manifest, { enabled });
-    if (simulateFailure) plan.primary = "data:image/webp,invalid";
+    if (plan.fallback) {
+      plan.primary = simulateFailure
+        ? "data:image/webp,invalid"
+        : new URL(new URL(plan.primary).pathname, workerOrigin).href;
+    }
     const figure = document.createElement("figure");
     const img = document.createElement("img");
     const caption = document.createElement("figcaption");
