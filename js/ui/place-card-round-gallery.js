@@ -220,6 +220,14 @@
   ],
   "sofienbergparken": [
     {
+      "file": "Sofienbergparken_(7._september_2018).jpg",
+      "dir": "d/d8",
+      "caption": "Sofienbergparken sett fra luften, 7. september 2018.",
+      "author": "Kjetil Ree",
+      "license": "3.0",
+      "height": 539
+    },
+    {
       "file": "Sofienberg_kirke,_Sofienbergparken_(bilde_01)_(7._september_2018).jpg",
       "dir": "6/63",
       "caption": "Sofienbergparken og Sofienberg kirke, 7. september 2018.",
