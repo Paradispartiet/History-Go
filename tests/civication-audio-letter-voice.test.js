@@ -220,6 +220,9 @@ test("ambience uses known scene or calendar context, not invented weather", () =
   assert.equal(profile("dag", "ukjent").name, "Dag");
   assert.equal(profile("kveld", "leilighet").name, "Hjemme");
   assert.equal(profile("morgen", "trikk").name, "Kollektivtransport");
+  assert.equal(profile("morgen", "", "rommet_01_melding").fan, 58);
+  assert.equal(profile("formiddag", "", "rommet_02_standard").fan, 42);
+  assert.equal(profile("formiddag", "", "ukjent").name, "Dag");
 });
 test("environment sound is opt-in and stops before listening", () => {
   assert.match(source, /let atmosphereEnabled = false/);
@@ -419,6 +422,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       clearTimeout: id => timers.delete(id)
     },
     state: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
+    storyClip: null, sisteKonsekvens: null,
     audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
@@ -488,4 +492,57 @@ test("phone dialogue is read faster than a letter from the same sender", () => {
   const delivery = vm.runInNewContext(source.slice(begin, end) + "; storyDelivery");
   assert.ok(delivery("kollega", "Hei.", 0.95, "telefon").rate > delivery("kollega", "Hei.", 0.95, "brev").rate);
   assert.equal(delivery("", "Hei.", 0.95, "telefon").rate, 0.95);
+});
+
+test("recorded pilot clips finish, fall back, and ignore errors after stop", () => {
+  const begin = source.indexOf("  function stopStoryAudio()");
+  const end = source.indexOf("  function updateAtmosphereGain()", begin);
+  let clip, timeout;
+  const events = [];
+  const context = {
+    state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
+    atmosphereDucked: false, storyClip: null, audioUtterance: null,
+    AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
+    window: {
+      Audio: class {
+        constructor(url) { this.url = url; clip = this; }
+        play() { return Promise.resolve(); }
+        pause() {}
+      },
+      setTimeout(callback) { timeout = callback; return 1; },
+      clearTimeout() {}
+    }
+  };
+  const api = vm.runInNewContext(source.slice(begin, end) +
+    "; ({renholderPilotClip, playStoryClip, stopStoryAudio})", context);
+  const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
+  assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
+  assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
+  const play = () => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"));
+  play();
+  clip.onplaying();
+  clip.onended();
+  play();
+  timeout();
+  play();
+  api.stopStoryAudio();
+  clip.onerror();
+  assert.deepEqual(events, ["ended", "fallback"]);
+});
+
+test("Renholder pilot cues play in two short vibration pulses or a door and three steps", () => {
+  const begin = source.indexOf("  function createRenholderCue(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const cue = vm.runInNewContext(source.slice(begin, end) + "; createRenholderCue");
+  const ctx = {sampleRate: 8000, createBuffer: (_, length) => {
+    const samples = new Float32Array(length);
+    return {getChannelData: () => samples};
+  }};
+  const runs = id => {
+    const samples = cue(ctx, id).getChannelData(0);
+    return samples.reduce((count, value, i) => count + (value && !samples[i - 1] ? 1 : 0), 0);
+  };
+  assert.equal(runs("rommet_01_melding"), 2);
+  assert.equal(runs("rommet_02_standard"), 4);
+  assert.equal(cue(ctx, "unknown"), null);
 });
