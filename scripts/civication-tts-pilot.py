@@ -24,11 +24,25 @@ def main():
     page = Path(__file__).with_name("civication-tts-pilot.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
+        app_origin = "http://127.0.0.1:8000"
+
+        def do_OPTIONS(self):
+            if self.path != "/speech" or self.headers.get("Origin") != self.app_origin:
+                self.send_error(403)
+                return
+            self.send_response(204)
+            self.send_header("Access-Control-Allow-Origin", self.app_origin)
+            self.send_header("Access-Control-Allow-Methods", "POST")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.end_headers()
+
         def send_content(self, data, content_type):
             self.send_response(200)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
+            if self.headers.get("Origin") == self.app_origin:
+                self.send_header("Access-Control-Allow-Origin", self.app_origin)
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
             self.wfile.write(data)
@@ -45,6 +59,10 @@ def main():
         def do_POST(self):
             if self.path != "/speech":
                 self.send_error(404)
+                return
+            origin = self.headers.get("Origin")
+            if origin not in (None, self.app_origin, f"http://127.0.0.1:{args.port}"):
+                self.send_error(403)
                 return
             if self.headers.get_content_type() != "application/json":
                 self.send_error(415)
