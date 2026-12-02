@@ -135,25 +135,46 @@ try {
       placeId,
       { timeout: 60_000 },
     );
+    try {
     await page.waitForFunction(
       ({ count, collections }) => {
         const card = document.getElementById('placeCard');
         if (card?.dataset?.collectionMode !== 'place-card-collections-v2') return false;
         if (Number(card?.dataset?.collectionCount || 0) !== count) return false;
+        const editorial = card.classList.contains('is-unified-place') && card.classList.contains('is-place-sheet-direct');
         return collections.every(({ iconId, id }) => {
           const el = document.getElementById(iconId);
           if (!(el instanceof HTMLElement)) return false;
           const rect = el.getBoundingClientRect();
-          return el.hidden !== true
-            && el.getAttribute('aria-hidden') !== 'true'
-            && rect.width > 0
-            && rect.height > 0
-            && el.dataset.collectionId === id;
+          if (el.hidden || el.getAttribute('aria-hidden') === 'true' || el.dataset.collectionId !== id) return false;
+          if (editorial && (id === 'brands' || el.dataset.pcRoundGallerySource === '1') && id !== 'people') {
+            const button = id === 'brands'
+              ? card.querySelector('.pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button')
+              : card.querySelector('[data-pc-round-gallery-section] [data-pc-round-gallery-item="'+iconId+'"]');
+            const image = button?.querySelector('img');
+            return getComputedStyle(el).display === 'none' && button instanceof HTMLButtonElement
+              && image instanceof HTMLImageElement && Boolean(image.getAttribute('src'));
+          }
+          return rect.width > 0 && rect.height > 0;
         });
       },
       { count: expectedUiCollections.length, collections: expectedUiCollections },
       { timeout: 60_000 },
     );
+    } catch (error) {
+      const diagnostic = await page.evaluate(collections => {
+        const card = document.getElementById('placeCard');
+        return {
+          classes: card?.className, mode: card?.dataset.collectionMode, count: card?.dataset.collectionCount,
+          galleries: [...(card?.querySelectorAll('[data-pc-round-gallery-item], [data-pc-round-gallery-brand]') || [])].map(el=>({item:el.getAttribute('data-pc-round-gallery-item'),brand:el.getAttribute('data-pc-round-gallery-brand'),image:el.querySelector('img')?.getAttribute('src')})),
+          icons: collections.map(({id,iconId})=>{const el=document.getElementById(iconId);return {id,iconId,actualId:el?.dataset.collectionId,hidden:el?.hidden,display:el?getComputedStyle(el).display:null,width:el?.getBoundingClientRect().width,source:el?.dataset.pcRoundGallerySource};})
+        };
+      }, expectedUiCollections);
+      fs.writeFileSync(path.join(outDir, profile.name+'-collection-preflight.json'), JSON.stringify({diagnostic,pageErrors},null,2)+'\n');
+      await page.screenshot({path:path.join(outDir,profile.name+'-collection-preflight.png')}).catch(()=>{});
+      console.error('Place closeout collection preflight:',JSON.stringify(diagnostic));
+      throw error;
+    }
     await page.waitForFunction(
       () => {
         const flip = document.getElementById('pcFrontCardFlip');
@@ -203,7 +224,29 @@ try {
     const popupChecks = [];
     for (const expected of expectedUiCollections) {
       const before = await page.evaluate(() => window.__HG_PLACE_CLOSEOUT_POPUPS__?.length || 0);
-      await page.locator(`#${expected.iconId}`).click();
+      const gallery = await page.evaluate(({id,iconId})=>{
+        const card=document.getElementById('placeCard'), el=document.getElementById(iconId);
+        if(!card?.classList.contains('is-place-sheet-direct') || !el || getComputedStyle(el).display !== 'none') return null;
+        const selector=id==='brands'
+          ? '#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button'
+          : '#placeCard [data-pc-round-gallery-section] [data-pc-round-gallery-item="'+iconId+'"]';
+        const button=document.querySelector(selector);
+        return {selector,section:id==='brands'?'about':button?.closest('[data-pc-round-gallery-section]')?.getAttribute('data-pc-round-gallery-section')};
+      },expected);
+      if(gallery) {
+        assert.ok(gallery.section,'Editorial collection must have a real section');
+        await page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="'+gallery.section+'"]').press('Enter');
+        await page.locator('#placeCard [data-hg-place-sheet-section="'+gallery.section+'"]').first().waitFor({state:'visible',timeout:15000});
+        const action=page.locator(gallery.selector);
+        await action.scrollIntoViewIfNeeded({timeout:15000});
+        await page.waitForFunction(selector=>{
+          const button=document.querySelector(selector), img=button?.querySelector('img'), rect=button?.getBoundingClientRect();
+          return button instanceof HTMLButtonElement && rect?.width>0 && rect?.height>0 && img instanceof HTMLImageElement && img.complete && img.naturalWidth>0;
+        },gallery.selector,{timeout:30000});
+        await action.click();
+      } else {
+        await page.locator('#'+expected.iconId).click();
+      }
       await page.waitForFunction(
         (count) => (window.__HG_PLACE_CLOSEOUT_POPUPS__?.length || 0) > count,
         before,
@@ -222,6 +265,8 @@ try {
       await popupRoot.waitFor({ state: 'detached', timeout: 10_000 });
     }
 
+    const aboutJump = page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="about"]');
+    if (await aboutJump.isVisible()) await aboutJump.press('Enter');
     const beforeFlipText = await page.locator('#pcQuizCardContent').textContent();
     await page.locator('#pcFrontCardFlip').click();
     await page.waitForFunction(
