@@ -17,7 +17,12 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Verify originals and stage provenance
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image encoder
+        run: python -m pip install Pillow==12.1.1
+      - name: Verify originals and create full-frame WebP variants
         run: python3 scripts/import-park-aerial-photos.py --output "$RUNNER_TEMP/park-aerial-review"
       - uses: actions/upload-artifact@v4
         with:
