@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { applyCategoryOverride, readCategoryOverrides } from './lib/placeCategoryOverrides.mjs';
 
 type JsonObject = Record<string, unknown>;
@@ -320,7 +321,8 @@ function compareEntries(expectedEntry: unknown, actualEntry: unknown, idx: numbe
       continue;
     }
 
-    if (JSON.stringify(expectedEntry[key]) !== JSON.stringify(actualEntry[key])) {
+    // JSON object key order is not semantic; array order and values still matter.
+    if (!isDeepStrictEqual(expectedEntry[key], actualEntry[key])) {
       diffs.push({
         idx,
         placeId,
