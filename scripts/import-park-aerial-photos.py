@@ -94,5 +94,26 @@ def main():
                 records[-1]["variants"] = variants
             print("Verified", name, flush=True)
     (output/"provenance.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    # A review-only handoff: stable local fallback paths and immutable R2 keys.
+    # No upload, credentials, activation or deletion in this workflow.
+    handoff = []
+    for record in records:
+        for variant in record["variants"]:
+            local = "bilder/places/aerial/" + variant["file"]
+            key = "media/v1/" + variant["sha256"] + ".webp"
+            handoff.append({
+                "placeId":record["placeId"],"kind":variant["kind"],
+                "sourceFile":variant["file"],"localPath":local,"candidateR2Key":key,
+                "sha256":variant["sha256"],"bytes":variant["bytes"],
+                "width":variant["width"],"height":variant["height"],
+                "contentType":"image/webp","sourcePage":record["sourcePage"],
+                "credit":record["author"],"license":record["license"],
+                "licenseUrl":record["licenseUrl"],"transformation":variant["transformation"],
+                "state":"review_only_not_uploaded"
+            })
+    if len(handoff) != 10 or len({row["localPath"] for row in handoff}) != 10:
+        raise ValueError("Expected ten unique derivative paths for the five-photo pilot")
+    (output/"storage-handoff.json").write_text(json.dumps(handoff,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
 if __name__ == "__main__":
     main()
