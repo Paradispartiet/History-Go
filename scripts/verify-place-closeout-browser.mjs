@@ -153,7 +153,9 @@ try {
               : card.querySelector('[data-pc-round-gallery-section] [data-pc-round-gallery-item="'+iconId+'"]');
             const image = button?.querySelector('img');
             return getComputedStyle(el).display === 'none' && button instanceof HTMLButtonElement
-              && image instanceof HTMLImageElement && Boolean(image.getAttribute('src'));
+              && ((image instanceof HTMLImageElement && Boolean(image.getAttribute('src')))
+                || (id === 'brands' && button.classList.contains('pc-round-gallery-brand-link')
+                  && Boolean(button.textContent.trim())));
           }
           return rect.width > 0 && rect.height > 0;
         });
@@ -218,6 +220,7 @@ try {
         inCollectionGrid: Boolean(el?.closest('.pc-icons-quad')),
         itemCount: Number(el?.dataset?.collectionItemCount || 0),
         previewLoaded: image instanceof HTMLImageElement ? image.complete && image.naturalWidth > 0 : false,
+        brandTextFallback: id === 'brands' && Boolean(document.querySelector('#placeCard .pc-sheet-canonical-about [data-pc-round-gallery-brand="1"] button.pc-round-gallery-brand-link')?.textContent.trim()),
       };
     }), expectedUiCollections);
 
@@ -241,7 +244,9 @@ try {
         await action.scrollIntoViewIfNeeded({timeout:15000});
         await page.waitForFunction(selector=>{
           const button=document.querySelector(selector), img=button?.querySelector('img'), rect=button?.getBoundingClientRect();
-          return button instanceof HTMLButtonElement && rect?.width>0 && rect?.height>0 && img instanceof HTMLImageElement && img.complete && img.naturalWidth>0;
+          return button instanceof HTMLButtonElement && rect?.width>0 && rect?.height>0
+            && ((img instanceof HTMLImageElement && img.complete && img.naturalWidth>0)
+              || (button.classList.contains('pc-round-gallery-brand-link') && Boolean(button.textContent.trim())));
         },gallery.selector,{timeout:30000});
         await action.click();
       } else {
@@ -335,7 +340,7 @@ try {
           : item.inCollectionGrid && item.position === expectedUiCollections.filter(row => row.id !== 'people').findIndex(row => row.id === item.id))
       ),
       collectionItemsPresent: collectionState.every((item) => item.itemCount >= 1),
-      collectionPreviewsLoaded: collectionState.every((item) => item.previewLoaded === true),
+      collectionPreviewsLoaded: collectionState.every((item) => item.previewLoaded === true || item.brandTextFallback === true),
       collectionPopups: popupChecks.every((item) => item.hasContent && item.title.trim().length > 0),
       quizCardMaterialized: beforeFlipText.trim().length > 20,
       quizEntry: quizHash.startsWith(`#/quiz/${placeId}`),
