@@ -100,7 +100,7 @@ def main():
     for record in records:
         for variant in record["variants"]:
             local = "bilder/places/aerial/" + variant["file"]
-            key = "media/v1/" + variant["sha256"] + ".webp"
+            key = "media/v1/" + variant["sha256"] + "/" + variant["file"]
             handoff.append({
                 "placeId":record["placeId"],"kind":variant["kind"],
                 "sourceFile":variant["file"],"localPath":local,"candidateR2Key":key,
