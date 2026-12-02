@@ -83,6 +83,19 @@ def place_inventory(root):
 def inventory(root, category="musikk"):
     if category == "musikk-steder":
         return place_inventory(root)
+    if category == "litteratur-undermerker":
+        rows = inventory(root, "litteratur")
+        artwork = json.loads((root / "data/badges/litteratur_eight_visual_candidates_20261124.json").read_text(encoding="utf-8"))
+        approval = artwork["visualApproval"]
+        candidates = artwork["candidates"]
+        if (approval["date"] != "2026-11-25" or set(approval["scope"]) != {a["id"] for a in candidates}
+                or len(approval["scope"]) != 8):
+            raise ValueError("Missing exact documented literature approval")
+        approved_paths = {a["webp"]["path"] for a in candidates}
+        selected = [row for row in rows if row["path"] in approved_paths]
+        if len(selected) != 8 or {row["path"] for row in selected} != approved_paths:
+            raise ValueError("Unexpected approved literature transfer scope")
+        return selected
     if category not in SCOPES:
         raise ValueError("Unsupported badge group")
     main_image, expected_count = SCOPES[category]
@@ -268,11 +281,11 @@ def upload(root, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder"), default="musikk")
+    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder", "litteratur-undermerker"), default="musikk")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.upload and args.category not in {"musikk", "kunst"}:
+    if args.upload and args.category not in {"musikk", "kunst", "litteratur-undermerker"}:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
