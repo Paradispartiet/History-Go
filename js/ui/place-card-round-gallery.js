@@ -263,17 +263,19 @@
     const heading = document.createElement("h3");
     heading.textContent = "Flyfoto";
     host.appendChild(heading);
-    for (const photo of photos) {
+    for (const [index, photo] of photos.entries()) {
       const filename = encodeURIComponent(photo.file);
       const original = "https://upload.wikimedia.org/wikipedia/commons/" + photo.dir + "/" + filename;
-      const preview = "https://thumb.wikimedia.org/wikipedia/commons/thumb/" + photo.dir + "/" + filename + "/960px-" + filename;
+      const localBase = "bilder/places/aerial/" + placeId + "_aerial_" + String(index + 1).padStart(2, "0");
+      const preview = localBase + "_preview.webp";
+      const display = localBase + "_display.webp";
       const figure = document.createElement("figure");
       figure.className = "pc-aerial-photo";
       const link = document.createElement("a");
-      link.href = original;
+      link.href = display;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", "Åpne flyfoto i full oppløsning");
+      link.setAttribute("aria-label", "Åpne større flyfoto");
       const img = document.createElement("img");
       img.loading = "lazy";
       img.decoding = "async";
@@ -291,8 +293,11 @@
       const license = document.createElement("a");
       license.href = "https://creativecommons.org/licenses/by-sa/" + photo.license + "/";
       license.textContent = "CC BY-SA " + photo.license;
-      caption.append(source, document.createTextNode(" · "), license,
-        document.createTextNode(" · Nedskalert visningskopi, ikke beskåret."));
+      const originalLink = document.createElement("a");
+      originalLink.href = original;
+      originalLink.textContent = "Originalfoto";
+      caption.append(source, document.createTextNode(" · "), license, document.createTextNode(" · "), originalLink,
+        document.createTextNode(" · Nedskalert WebP-visningskopi, ikke beskåret."));
       const fallback = document.createElement("p");
       fallback.hidden = true;
       fallback.textContent = "Flyfotoet kunne ikke lastes. Åpne originalen via kildelenken.";

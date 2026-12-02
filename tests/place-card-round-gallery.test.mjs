@@ -91,7 +91,7 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   assert.equal(people.querySelector("img").getAttribute("src"), "/people-portrait.jpg");
   assert.match(htmlEntry, /css\/place-card-editorial-polish\.css\?v=20261103-editorial1/,
     "The editorial stylesheet loads in the entrypoint");
-  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261201-aerial-pilot4/,
+  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261202-aerial-local1/,
     "The gallery script is cache-busted for updated captions");
   assert.doesNotMatch(editorialStylesheet, /#pcPeopleIcon|#pcBadgesIcon|\.pc-side-stack|\.pc-icons-quad/,
     "Editorial polish does not change the original People and Badges layout");
@@ -166,6 +166,8 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   assert.match(aerial.textContent, /Wilhelm Joys Andersen/);
   assert.equal(about.lastElementChild, brands, "Brands remains last");
   const firstPhoto = aerial.querySelector("img");
+  assert.equal(firstPhoto.getAttribute("src"), "bilder/places/aerial/birkelunden_aerial_01_preview.webp");
+  assert.equal(firstPhoto.parentElement.getAttribute("href"), "bilder/places/aerial/birkelunden_aerial_01_display.webp");
   firstPhoto.dispatchEvent(new window.Event("error"));
   assert.equal(firstPhoto.parentElement.hidden, true);
   assert.equal(firstPhoto.closest("figure").querySelector("p").hidden, false);
