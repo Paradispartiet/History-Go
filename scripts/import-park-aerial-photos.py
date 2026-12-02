@@ -2,12 +2,14 @@
 """Download the five gallery originals to a review directory, never to production."""
 import argparse
 import hashlib
+import io
 import json
 import re
 from pathlib import Path
 from urllib.parse import urlencode, quote
 from urllib.request import Request, urlopen
 from xml.sax.saxutils import unescape
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 20_000_000
@@ -66,6 +68,30 @@ def main():
                 "sha256":hashlib.sha256(payload).hexdigest(),"bytes":len(payload),
                 "width":info["width"],"height":info["height"],
                 "transformation":"none","publishable":False})
+            # Full-frame app copies, with no upscaling or crop; originals stay intact.
+            with Image.open(io.BytesIO(payload)) as original_image:
+                if original_image.format != "JPEG" or original_image.size != (info["width"], info["height"]):
+                    raise ValueError("Decoded source dimensions mismatch: " + filename)
+                frame = ImageOps.exif_transpose(original_image).convert("RGB")
+                variants = []
+                for label, max_width in (("display", 1600), ("preview", 960)):
+                    variant = frame.copy()
+                    variant.thumbnail((max_width, max_width), Image.Resampling.LANCZOS)
+                    target = output / (Path(name).stem + "_" + label + ".webp")
+                    variant.save(target, format="WEBP", quality=88, method=6)
+                    with Image.open(target) as check:
+                        check.load()
+                        if check.format != "WEBP" or check.size != variant.size:
+                            raise ValueError("Invalid derived image: " + target.name)
+                    data = target.read_bytes()
+                    if len(data) >= len(payload):
+                        raise ValueError("Derivative not smaller than original: " + target.name)
+                    variants.append({"kind":label,"file":target.name,"width":variant.width,
+                        "height":variant.height,"bytes":len(data),
+                        "sha256":hashlib.sha256(data).hexdigest(),
+                        "transformation":"EXIF orientation, full-frame downscale, WebP quality 88; no crop or upscaling"})
+                    print("Optimized", target.name, variant.size, len(data), flush=True)
+                records[-1]["variants"] = variants
             print("Verified", name, flush=True)
     (output/"provenance.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__ == "__main__":
