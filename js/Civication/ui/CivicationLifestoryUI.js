@@ -1514,7 +1514,10 @@
     startAtmosphere(panel);
     const generation = audioGeneration;
     const spokenSceneKey = voiceSceneKey(panel);
-    const localPiper = window.location?.hostname === "127.0.0.1"
+    const localPiper = state?.rolle === "renholder"
+      && scene?.getAttribute("data-lifestory-audio-scene") === "rommet_01_melding"
+      && !mail
+      && window.location?.hostname === "127.0.0.1"
       && window.location.port === "8000"
       && new URLSearchParams(window.location.search).get("civiPiper") === "1"
       && typeof window.Audio === "function";
