@@ -31,13 +31,13 @@
       "id": "claim_bogstadveien_desc_02",
       "claim": "Leiegårdene fra 1890-årene rommer fortsatt butikker i gateplanet.",
       "sourceUrl": "https://oslobyleksikon.no/side/Bogstadveien",
-      "sourceLocation": "Oslo byleksikon – desc setning 2",
+      "sourceLocation": "Innledningen om sammenhengende butikker på begge sider, og bygninger nr. 24, 40 og 50–66 som leiegårder fra like før 1900",
       "sourceType": "reputable_secondary",
-      "verifiedAt": "2026-09-03",
+      "verifiedAt": "2026-12-03",
       "status": "verified",
       "claimKind": "ordinary",
       "evidenceMode": "direct",
-      "temporalStatus": "historical"
+      "temporalStatus": "current"
     },
     {
       "id": "claim_bogstadveien_desc_03",
@@ -85,7 +85,7 @@
       "status": "verified",
       "claimKind": "ordinary",
       "evidenceMode": "direct",
-      "temporalStatus": "current"
+      "temporalStatus": "historical"
     },
     {
       "id": "claim_bogstadveien_popup_04",
@@ -465,36 +465,7 @@
       "lon": 10.7178
     }
   },
-  "collections": {
-    "people": [
-      "oscar_mathisen"
-    ],
-    "objects": [
-      "bogstadveien_oscar_mathisen_blaaskilt"
-    ],
-    "brands": [
-      "blue_master",
-      "by_timo",
-      "henri_lloyd",
-      "janus",
-      "moo",
-      "varsity_headwear",
-      "georg_a_nilsen"
-    ],
-    "structures": [
-      "bogstadveien_39"
-    ],
-    "status": "complete",
-    "image_coverage_percent": 100
-  },
   "quizReadiness": {
-    "status": "canonical_rich_8x7_reused",
-    "quizTargetId": "bogstadveien",
-    "sourceBrief": "data/quiz/production_briefs/by/bogstadveien.json",
-    "productionContext": "data/quiz/production_context/by/bogstadveien.json",
-    "normalOpeningQuestions": 14,
-    "totalQuestions": 56,
-    "reuseDecision": "Eksisterende 8×7 beholdes; profilen renses for udokumentert kjøpekraft/prisnivå og ny source-first produksjonskontekst materialiseres.",
     "questions": [
       {
         "question": "Hvilket dalføre gikk veien opprinnelig mot?",
@@ -567,21 +538,27 @@
         "claimIds": [
           "claim_bogstadveien_popup_17"
         ]
+      },
+      {
+        "question": "Mellom hvilke to veier går Bogstadveien?",
+        "answer": "Hegdehaugsveien og Sørkedalsveien",
+        "type": "hvor",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_bogstadveien_popup_01"
+        ]
+      },
+      {
+        "question": "Hvordan ble leiegårdenes etasjer brukt?",
+        "answer": "Butikker og verksteder i første etasje, boliger over",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_bogstadveien_popup_06"
+        ]
       }
     ]
   },
-  "source_conflicts": [
-    {
-      "claim": "Bogstadveiens synlige butikkprofil dokumenterer høy kjøpekraft.",
-      "status": "rejected",
-      "reason": "Gateobservasjon og merkevarer kan ikke dokumentere kunders økonomi."
-    },
-    {
-      "claim": "2014-ombyggingen beviser at handelen eller tryggheten økte.",
-      "status": "rejected",
-      "reason": "Kildene dokumenterer fysiske tiltak og prioriteringer, ikke alene kausal effekt."
-    }
-  ],
   "reviews": {
     "factual": {
       "status": "passed",
@@ -594,24 +571,10 @@
       "reviewedAt": "2026-12-03",
       "reviewer": "History Go historieskriving",
       "introducedNewFacts": false,
-      "notes": "Avgrenset redaksjonell revisjon; faktapresisering om firma og butikk kildebelagt separat. Åtte readiness-spørsmål erstatter feilaktige claim-koblinger. Runtime-quiz er ikke endret."
+      "notes": "Avgrenset redaksjonell revisjon; faktapresisering om firma og butikk kildebelagt separat. Ti readiness-spørsmål har direkte artikkel- og claim-koblinger. Runtime-quiz er ikke endret."
     }
   },
-  "reviewsNotes": "Existing 8×7 quiz and existing QuizCard were audited before profile decision.,Canonical coordinates were preserved unchanged. Legacy claimKind fact er normalisert til schemaets ordinary uten å endre påstandstekst, ID-er, verifikasjonsstatus eller kildebelegg. Dette gir ingen ny faktagodkjenning av eldre påstander.",
-  "roundsReadiness": {
-    "people": "ready_existing_oscar_mathisen",
-    "objects": "ready_blue_plaque",
-    "brands": "ready_georg_a_nilsen",
-    "structures": "ready_bogstadveien_39",
-    "quiz": "ready_reused_rich_8x7",
-    "leksikon": "ready_one_article_ten_anchors",
-    "sprak": "ready_six_entries",
-    "stories": "ready_one_episode_v1",
-    "readings": "ready_four_link_only",
-    "fagverk": "ready_full_curated",
-    "quizcard": "ready_reused_existing_flip",
-    "frontImage": "ready_real_portrait_variant"
-  },
+  "reviewsNotes": "Existing 8×7 quiz and existing QuizCard were audited before profile decision.,Canonical coordinates were preserved unchanged. Legacy claimKind fact er normalisert til schemaets ordinary uten å endre påstandstekst, ID-er, verifikasjonsstatus eller kildebelegg. Dette gir ingen ny faktagodkjenning av eldre påstander. Quizgrunnlag utvidet fra åtte til ti artikkelforankrede spørsmål; nye spørsmål bygger bare på eksisterende claims. Dette er produksjonsgrunnlag, ikke ti nye aktiverte runtime-spørsmål. Eldre ekstra samlings- og quizstatusfelt er bevart uendret i reports/place-production/bogstadveien-legacy-packet-fields-20261203.json.",
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",

@@ -116,7 +116,7 @@
       "id": "claim_jernbanetorget_08",
       "claim": "Da Østfoldbanen skulle føres inn til stasjonen, tegnet Georg Andreas Bull en ny fløy med hovedinngang i forlengelsen av Karl Johans gate.",
       "sourceUrl": "https://oslobyleksikon.no/side/%C3%98stbanestasjonen",
-      "sourceLocation": "Utvidelsen 1879–82",
+      "sourceLocation": "Avsnittet om utvidelsen 1879–82, nybygget og Bulls hovedinngang i Karl Johans gates midtlinje",
       "sourceType": "institutional",
       "verifiedAt": "2026-12-03",
       "status": "verified",
@@ -162,7 +162,7 @@
     },
     {
       "id": "claim_jernbanetorget_12",
-      "claim": "Året etter ble Wenche Gulbransens vanntrapp «Geometri og poesi» anlagt mellom plassens to nivåer.",
+      "claim": "I 1988 ble Wenche Gulbransens vanntrapp «Geometri og poesi» anlagt mellom plassens to nivåer.",
       "sourceUrl": "https://oslobyleksikon.no/index.php/Jernbanetorget",
       "sourceLocation": "Utbygging",
       "sourceType": "institutional",
@@ -207,6 +207,20 @@
       "claimKind": "ordinary",
       "evidenceMode": "direct",
       "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_jernbanetorget_station_extension_1879_1882",
+      "claim": "Østbanestasjonens spor og bygninger ble utvidet i perioden 1879–1882.",
+      "sourceUrl": "https://oslobyleksikon.no/side/%C3%98stbanestasjonen",
+      "sourceLocation": "Avsnittet om utvidelsen av stasjonsanlegget 1879–82 og Bulls nybygg",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-03",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical",
+      "timelineScope": "institution_context",
+      "notes": "Tidsrom for nabostasjonens utvidelse, ikke et eksakt åpningsår for plassen. Skal ikke reduseres til et oppdiktet enkeltår i torgets epokeindeks."
     }
   ],
   "sentenceCoverage": {
@@ -226,7 +240,8 @@
       {
         "sentence": 3,
         "claimIds": [
-          "claim_jernbanetorget_08"
+          "claim_jernbanetorget_08",
+          "claim_jernbanetorget_station_extension_1879_1882"
         ]
       }
     ],
@@ -411,6 +426,24 @@
         "claimIds": [
           "claim_jernbanetorget_14"
         ]
+      },
+      {
+        "question": "Hva het holmen der Amerikalinjens bygning senere ble reist?",
+        "answer": "Snælda",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_jernbanetorget_02"
+        ]
+      },
+      {
+        "question": "Hvem tegnet stasjonsfløyen med hovedinngang i forlengelsen av Karl Johans gate?",
+        "answer": "Georg Andreas Bull",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_jernbanetorget_08"
+        ]
       }
     ]
   },
@@ -419,11 +452,12 @@
     "currentStatus": "current",
     "sourceVerifiedAt": "2026-12-03",
     "claimsVerified": {
-      "verified": 15,
-      "total": 15
+      "verified": 16,
+      "total": 16
     },
     "factualReview": "passed",
     "editorialReview": "passed",
     "validatorVersion": "4.2.1"
-  }
+  },
+  "reviewsNotes": "Quizgrunnlag utvidet fra åtte til ti artikkelforankrede spørsmål; nye spørsmål bygger bare på eksisterende claims. Dette er produksjonsgrunnlag, ikke ti nye aktiverte runtime-spørsmål."
 }

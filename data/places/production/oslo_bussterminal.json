@@ -159,6 +159,22 @@
       "claimKind": "ordinary",
       "evidenceMode": "direct",
       "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_oslo_bussterminal_opening_1989",
+      "claim": "Den nye bussterminalen i Galleri Oslo åpnet i 1989.",
+      "sourceUrl": "https://nyegallerioslo.no/historie",
+      "sourceLocation": "Nyere historie, avsnittet om Grønlands torg som terminal frem til ny terminal åpnet i Galleri Oslo i 1989",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-03",
+      "status": "verified",
+      "claimKind": "disputed",
+      "evidenceMode": "corroborated",
+      "temporalStatus": "historical",
+      "independentSourceUrls": [
+        "https://www.kommunal-rapport.no/debatt/nyoppusset-oslo-bussterminal/289408"
+      ],
+      "notes": "Lokalhistoriewiki oppgir 1987. Her brukes 1989 med eksplisitt støtte i Galleri Oslo Utviklings historikkside og innlegget Nyoppusset Oslo bussterminal, publisert 9. juni 2010, avsnittet Ved åpningen i 1989. NyOslo-bilaget om planlagt åpning mars 1989 er kun supplerende samtidshistorisk planmateriale, ikke bevis alene for faktisk åpning. Eksisterende runtime-spørsmål oslo_bussterminal_quiz_3 spør fortsatt kildeattribuert om 1987 og må håndteres i separat quizrevisjon."
     }
   ],
   "sentenceCoverage": {
@@ -166,7 +182,8 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_oslo_bussterminal_05"
+          "claim_oslo_bussterminal_05",
+          "claim_oslo_bussterminal_opening_1989"
         ]
       },
       {
@@ -339,6 +356,24 @@
         "claimIds": [
           "claim_oslo_bussterminal_10"
         ]
+      },
+      {
+        "question": "Hva ble Grønlands torg opprinnelig brukt som?",
+        "answer": "Kvegtorg",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_oslo_bussterminal_01"
+        ]
+      },
+      {
+        "question": "For hvilket selskap ble Galleri Oslo oppført?",
+        "answer": "Oslo Næringsselskap",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_oslo_bussterminal_03"
+        ]
       }
     ]
   },
@@ -347,11 +382,12 @@
     "currentStatus": "current",
     "sourceVerifiedAt": "2026-12-03",
     "claimsVerified": {
-      "verified": 11,
-      "total": 11
+      "verified": 12,
+      "total": 12
     },
     "factualReview": "passed",
     "editorialReview": "passed",
     "validatorVersion": "4.2.1"
-  }
+  },
+  "reviewsNotes": " Quizgrunnlag utvidet fra åtte til ti artikkelforankrede spørsmål; nye spørsmål bygger bare på eksisterende claims. Dette er produksjonsgrunnlag, ikke ti nye aktiverte runtime-spørsmål."
 }
