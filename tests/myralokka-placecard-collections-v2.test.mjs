@@ -58,6 +58,18 @@ test("Myraløkka retains 42 linked active questions, two historical Knowledge id
   assert.equal(questions.filter(q => q.knowledge_link_evidence?.reviewedAt === "2026-11-16").length, 42);
   const canonicalKnowledge = load("data/knowledge/knowledge_units.generated.json").units;
   const unitsById = new Map(canonicalKnowledge.map(unit => [unit.knowledge_unit_id, unit]));
+  // Validate the entire live quiz against the currently generated canonical
+  // registry, not only the seven formerly misclassified Natur questions.
+  for (const question of questions) {
+    const canonical = unitsById.get(question.primary_knowledge_unit_id);
+    assert.ok(canonical, `No canonical Knowledge unit for ${question.id}`);
+    assert.deepEqual(canonical.emne_ids, question.emne_ids,
+      `Knowledge ownership drift for ${question.id}`);
+    assert.equal(canonical.canonical_claim, question.knowledge,
+      `Knowledge claim drift for ${question.id}`);
+    assert.ok(canonical.quiz_refs.includes(question.quiz_id),
+      `Knowledge lost active quiz reference for ${question.id}`);
+  }
   const reviewQueue = load("data/knowledge/knowledge_emne_review_queue.generated.json").items;
   assert.deepEqual(reviewQueue.filter(item => item.target_id === id && item.file === "data/quiz/natur/myralokka_sets.json"), [],
     "Retired historical questions must not be counted as open in active Natur quiz");
