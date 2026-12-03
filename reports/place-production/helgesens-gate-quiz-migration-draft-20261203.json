@@ -1,0 +1,1327 @@
+{
+  "status": "editorial_draft_not_runtime",
+  "targetId": "grunerlokka_helgesens_tm",
+  "categoryId": "by",
+  "source_packet": "data/places/production/grunerlokka_helgesens_tm.json",
+  "source_review": {
+    "date": "2026-12-03",
+    "sources": [
+      {
+        "url": "https://oslobyleksikon.no/side/Thorvald_Meyers_gate",
+        "review_note": "Innledning og nr. 34 lest: utparsellering, bekk, bygning, bokhandel, forlag, antikvariat, trykkeri og motstandsarbeid."
+      },
+      {
+        "url": "https://oslourbandevelopment.no/portefolje/thorvald-meyers-gate-34/portefolje",
+        "review_note": "Bekrefter bokhandel fra 1939 og Manus' arbeid som selger og motstandsarbeid."
+      }
+    ]
+  },
+  "profile_proposal": {
+    "profile": "narrow",
+    "sets": 3,
+    "questions_per_set": 7,
+    "reason": "Avgrenset hjørnegård, ikke hele Grünerløkka. To direkte faktasett og ett historisk sammenhengssett. Ingen utvidelse for å fylle en kvote."
+  },
+  "candidate_curriculum": {
+    "module_ids": [
+      "kur_by_04_historiske_lag_og_transformasjon",
+      "kur_by_05_arbeid_handel_og_naering"
+    ],
+    "emne_ids": [
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_bygningstyper_og_typologier",
+      "em_by_kommersielle_gater"
+    ],
+    "method_ids": [
+      "met_arkiv_minne_spor"
+    ],
+    "topic_hook_ids": [
+      "ark_bygningstyper"
+    ],
+    "thinker_ids": [
+      "aldo_rossi"
+    ],
+    "works": [
+      "The Architecture of the City"
+    ]
+  },
+  "additional_claim_candidates": [
+    {
+      "id": "draft_helg_building_type",
+      "statement": "Gården har fire etasjer og et markert spir i hjørnet.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Thorvald_Meyers_gate",
+      "sourceLocation": "Nr. 34",
+      "review_status": "source_read_draft_claim_not_canonical"
+    },
+    {
+      "id": "draft_helg_entrance",
+      "statement": "Bokhandelens inngang lå ved hushjørnet.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Thorvald_Meyers_gate",
+      "sourceLocation": "Nr. 34",
+      "review_status": "source_read_draft_claim_not_canonical"
+    },
+    {
+      "id": "draft_helg_job",
+      "statement": "Max Manus var ansatt som selger i bokhandelen.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Thorvald_Meyers_gate",
+      "sourceLocation": "Nr. 34",
+      "review_status": "source_read_draft_claim_not_canonical"
+    },
+    {
+      "id": "draft_helg_combined_functions",
+      "statement": "Bokhandel, antikvariat, forlag og trykkeri hadde tilknytning til samme adresse.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Thorvald_Meyers_gate",
+      "sourceLocation": "Nr. 34",
+      "review_status": "source_read_draft_claim_not_canonical"
+    }
+  ],
+  "sets": [
+    {
+      "title": "Gården og gaten",
+      "phase": "opening",
+      "questions": [
+        {
+          "candidate_id": "helgesens_draft_01",
+          "question": "Hvem tegnet gården på hjørnet av Helgesens gate og Thorvald Meyers gate?",
+          "options": [
+            "Eilert Paulsen",
+            "Harald Olsen",
+            "Bernhard Steckmest"
+          ],
+          "answer": "Eilert Paulsen",
+          "answerIndex": 0,
+          "knowledge": "Paulsen tegnet gården for Andreas Løvlie; den ble ferdig i 1900.",
+          "claimIds": [
+            "claim_helgesens_building"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_02",
+          "question": "For hvem ble gården reist?",
+          "options": [
+            "Thorvald Meyer",
+            "Andreas Løvlie",
+            "Hans Helgesen"
+          ],
+          "answer": "Andreas Løvlie",
+          "answerIndex": 1,
+          "knowledge": "Løvlie var byggherren, mens Paulsen var arkitekten.",
+          "claimIds": [
+            "claim_helgesens_building"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_03",
+          "question": "Når ble hjørnegården oppført?",
+          "options": [
+            "1880",
+            "1920",
+            "1900"
+          ],
+          "answer": "1900",
+          "answerIndex": 2,
+          "knowledge": "Bygningen stammer fra tiden før Halvorsens bokhandel etablerte seg der.",
+          "claimIds": [
+            "claim_helgesens_building"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_04",
+          "question": "Hvilken bygningstype beskrives i Thorvald Meyers gate 34, ved krysset med Helgesens gate?",
+          "options": [
+            "En fireetasjes leiegård med høyt hjørnespir",
+            "En frittliggende trevilla med hage",
+            "En jernbanestasjon i rød tegl"
+          ],
+          "answer": "En fireetasjes leiegård med høyt hjørnespir",
+          "answerIndex": 0,
+          "knowledge": "Det markerte hjørnepartiet hører til leiegården som ble reist for Løvlie.",
+          "claimIds": [
+            "draft_helg_building_type",
+            "claim_helgesens_building"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+            "set_id": "by_grunerlokka_helgesens_tm_set_2",
+            "id": "grunerlokka_helgesens_tm_quiz_9",
+            "quiz_id": "by_grunerlokka_helgesens_tm_set_2_q4",
+            "primary_knowledge_unit_id": "ku_by_oslo_byleksikon_beskrive_e673fb9551",
+            "knowledge_unit_ids": [
+              "ku_by_oslo_byleksikon_beskrive_e673fb9551"
+            ],
+            "question": "Hvilken bygningstype beskrives i Thorvald Meyers gate 34, ved krysset med Helgesens gate?",
+            "answer": "En fireetasjes leiegård med høyt hjørnespir",
+            "decision": "candidate_retain_exact_legacy_identity"
+          }
+        },
+        {
+          "candidate_id": "helgesens_draft_05",
+          "question": "Hvem startet utparselleringen av området rundt Thorvald Meyers gate omkring 1860?",
+          "options": [
+            "Hans Grüner",
+            "Thorvald Meyer",
+            "Fritz Heinrich Frølich"
+          ],
+          "answer": "Thorvald Meyer",
+          "answerIndex": 1,
+          "knowledge": "Meyer delte eiendommen inn i tomter; gaten ble oppkalt etter ham i 1864.",
+          "claimIds": [
+            "claim_helgesens_street"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+            "set_id": "by_grunerlokka_helgesens_tm_set_1",
+            "id": "grunerlokka_helgesens_tm_quiz_3",
+            "quiz_id": "by_grunerlokka_helgesens_tm_set_1_q3",
+            "primary_knowledge_unit_id": "ku_by_thorvald_meyer_eide_grun_5500f6264c",
+            "knowledge_unit_ids": [
+              "ku_by_thorvald_meyer_eide_grun_5500f6264c",
+              "ku_by_gaten_fikk_navn_etter_ha_5009c1bcb5"
+            ],
+            "question": "Hvem startet utparselleringen av området rundt Thorvald Meyers gate omkring 1860?",
+            "answer": "Thorvald Meyer",
+            "decision": "candidate_retain_exact_legacy_identity"
+          }
+        },
+        {
+          "candidate_id": "helgesens_draft_06",
+          "question": "Hvilken bekk måtte legges i rør før Thorvald Meyers gate kunne opparbeides?",
+          "options": [
+            "Hovinbekken",
+            "Bislettbekken",
+            "Torshovbekken"
+          ],
+          "answer": "Torshovbekken",
+          "answerIndex": 2,
+          "knowledge": "Gateløpet kunne etableres etter at bekken var lagt under bakken.",
+          "claimIds": [
+            "claim_helgesens_creek"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_07",
+          "question": "Hvor var inngangen til Halvorsens bokhandel?",
+          "options": [
+            "På hjørnet av gården",
+            "Gjennom gårdsrommet",
+            "Fra en utvendig kjellertrapp"
+          ],
+          "answer": "På hjørnet av gården",
+          "answerIndex": 0,
+          "knowledge": "Bokhandelen vendte mot gatekrysset, mens antikvariatet hadde lokaler i kjelleren.",
+          "claimIds": [
+            "draft_helg_entrance",
+            "claim_helgesens_rooms"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        }
+      ]
+    },
+    {
+      "title": "Bokhandel og barnelitteratur",
+      "phase": "bridge",
+      "questions": [
+        {
+          "candidate_id": "helgesens_draft_08",
+          "question": "Hvem grunnla Halvorsens bokhandel i gården?",
+          "options": [
+            "Eilert og Andreas Paulsen",
+            "Birger og Oskar Halvorsen",
+            "Thorvald og Harald Meyer"
+          ],
+          "answer": "Birger og Oskar Halvorsen",
+          "answerIndex": 1,
+          "knowledge": "Brødrene etablerte virksomheten i 1939.",
+          "claimIds": [
+            "claim_helgesens_bookshop"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_09",
+          "question": "Når åpnet Halvorsens bokhandel her?",
+          "options": [
+            "1929",
+            "1949",
+            "1939"
+          ],
+          "answer": "1939",
+          "answerIndex": 2,
+          "knowledge": "Bokhandelen ble etablert året før utgivelsen av Barneboka.",
+          "claimIds": [
+            "claim_helgesens_bookshop",
+            "claim_helgesens_publishing"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_10",
+          "question": "Hvilken bok ga forlaget ut i 1940?",
+          "options": [
+            "Barneboka",
+            "Klatremus og de andre dyrene i Hakkebakkeskogen",
+            "Folk og røvere i Kardemomme by"
+          ],
+          "answer": "Barneboka",
+          "answerIndex": 0,
+          "knowledge": "Boken inneholdt ulike bidrag, blant annet fra Egner og Winsnes.",
+          "claimIds": [
+            "claim_helgesens_publishing"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_11",
+          "question": "Hvem bidro sammen med Thorbjørn Egner til Barneboka?",
+          "options": [
+            "Alf Prøysen",
+            "Sigurd Winsnes",
+            "Kjell Aukrust"
+          ],
+          "answer": "Sigurd Winsnes",
+          "answerIndex": 1,
+          "knowledge": "Utgivelsen knytter bokhandelen til norsk barnelitteratur.",
+          "claimIds": [
+            "claim_helgesens_publishing"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_12",
+          "question": "Hvilke figurer dukker opp i Barneboka?",
+          "options": [
+            "Klatremus og Mikkel Rev",
+            "Kasper og Jesper",
+            "Karius og Baktus"
+          ],
+          "answer": "Karius og Baktus",
+          "answerIndex": 2,
+          "knowledge": "Figurene fikk tidlig plass i Egners forfatterskap gjennom denne utgivelsen.",
+          "claimIds": [
+            "claim_helgesens_characters"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_13",
+          "question": "Hvor i gården holdt antikvariatet til?",
+          "options": [
+            "I kjelleren",
+            "På loftet",
+            "I annen etasje"
+          ],
+          "answer": "I kjelleren",
+          "answerIndex": 0,
+          "knowledge": "Trykkeriet var plassert høyere oppe i gården.",
+          "claimIds": [
+            "claim_helgesens_rooms"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_14",
+          "question": "Hvilket trykkeri hadde lokaler i annen etasje?",
+          "options": [
+            "Centraltrykkeriet",
+            "Snorres boktrykkeri",
+            "Fabritius"
+          ],
+          "answer": "Snorres boktrykkeri",
+          "answerIndex": 1,
+          "knowledge": "Bokhandel og trykkeri hadde ulike lokaler i samme bygning.",
+          "claimIds": [
+            "claim_helgesens_rooms"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        }
+      ]
+    },
+    {
+      "title": "Krigshistorie og bygningens skiftende bruk",
+      "phase": "final",
+      "questions": [
+        {
+          "candidate_id": "helgesens_draft_15",
+          "question": "Hva arbeidet Max Manus som i bokhandelen under krigen?",
+          "options": [
+            "Bokbinder",
+            "Regnskapsfører",
+            "Selger"
+          ],
+          "answer": "Selger",
+          "answerIndex": 2,
+          "knowledge": "Stillingen i bokhandelen var kombinert med hemmelig motstandsarbeid.",
+          "claimIds": [
+            "draft_helg_job",
+            "claim_helgesens_resistance"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_16",
+          "question": "Hva brukte Max Manus et hemmelig rom i kjelleren i Thorvald Meyers gate 34 til under krigen?",
+          "options": [
+            "Radiorom for samband med England",
+            "Lager for byens gamle trikkeskilt",
+            "Øvingslokale for kommunalt musikkorps"
+          ],
+          "answer": "Radiorom for samband med England",
+          "answerIndex": 0,
+          "knowledge": "Kjelleren hadde både en sivil og en hemmelig funksjon under okkupasjonen.",
+          "claimIds": [
+            "claim_helgesens_radio"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+            "set_id": "by_grunerlokka_helgesens_tm_set_2",
+            "id": "grunerlokka_helgesens_tm_quiz_10",
+            "quiz_id": "by_grunerlokka_helgesens_tm_set_2_q5",
+            "primary_knowledge_unit_id": "ku_by_i_kjelleren_under_bokhan_0e3c21005c",
+            "knowledge_unit_ids": [
+              "ku_by_i_kjelleren_under_bokhan_0e3c21005c",
+              "ku_by_det_ble_ogsa_brukt_til_m_f338cfe78d"
+            ],
+            "question": "Hva brukte Max Manus et hemmelig rom i kjelleren i Thorvald Meyers gate 34 til under krigen?",
+            "answer": "Radiorom for samband med England",
+            "decision": "candidate_retain_exact_legacy_identity"
+          }
+        },
+        {
+          "candidate_id": "helgesens_draft_17",
+          "question": "Hva slags publikasjoner ble fremstilt i kjelleren under okkupasjonen?",
+          "options": [
+            "Kommunale kunngjøringer",
+            "Illegale aviser",
+            "Offisielle skolebøker"
+          ],
+          "answer": "Illegale aviser",
+          "answerIndex": 1,
+          "knowledge": "Lokalene ble brukt til motstandsarbeid ved siden av bokhandelens virksomhet.",
+          "claimIds": [
+            "claim_helgesens_radio"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_18",
+          "question": "Hvilke deler av bokbransjen var samlet i gården?",
+          "options": [
+            "Papirproduksjon, boktransport og bibliotekdrift",
+            "Avisredaksjon, boktransport og bibliotekdrift",
+            "Salg, forlagsvirksomhet og trykking"
+          ],
+          "answer": "Salg, forlagsvirksomhet og trykking",
+          "answerIndex": 2,
+          "knowledge": "Bøker ble solgt og utgitt her, og det fantes også et trykkeri i bygningen.",
+          "claimIds": [
+            "draft_helg_combined_functions",
+            "claim_helgesens_rooms",
+            "claim_helgesens_publishing"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_19",
+          "question": "Hva kom først i gårdens historie?",
+          "options": [
+            "Oppføringen av leiegården",
+            "Halvorsens etablering",
+            "Utgivelsen av Barneboka"
+          ],
+          "answer": "Oppføringen av leiegården",
+          "answerIndex": 0,
+          "knowledge": "Bygningen stod ferdig lenge før bokhandelen og forlaget ble knyttet til adressen.",
+          "claimIds": [
+            "claim_helgesens_building",
+            "claim_helgesens_bookshop",
+            "claim_helgesens_publishing"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "helgesens_draft_20",
+          "question": "Hvordan kan man undersøke hvilke virksomheter som tidligere holdt til i gården?",
+          "options": [
+            "Bruke bare dagens butikkskilt",
+            "Sammenholde historiske adresseopplysninger med dokumentasjon om bygningen",
+            "Bruke bare bygningens etasjetall"
+          ],
+          "answer": "Sammenholde historiske adresseopplysninger med dokumentasjon om bygningen",
+          "answerIndex": 1,
+          "knowledge": "Fasaden alene kan ikke fortelle hvem som arbeidet i kjelleren. Arkiv- og adressehistorie kan dokumentere tidligere bruk.",
+          "claimIds": [
+            "claim_helgesens_bookshop",
+            "claim_helgesens_rooms"
+          ],
+          "question_type": "analysis",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required",
+          "proposed_method_id": "met_arkiv_minne_spor"
+        },
+        {
+          "candidate_id": "helgesens_draft_21",
+          "question": "Hvilket forhold mellom bygningen og dens historie kommer fram når vi sammenholder leiegården fra 1900 med bokhandelens senere virksomhet?",
+          "options": [
+            "Bygningens opprinnelige bruk bestemmer all senere bruk",
+            "En ny virksomhet krever alltid at bygningen rives",
+            "Bygningen kan bestå mens bruken og betydningen endres"
+          ],
+          "answer": "Bygningen kan bestå mens bruken og betydningen endres",
+          "answerIndex": 2,
+          "knowledge": "Aldo Rossis perspektiv på byens varige former og skiftende funksjoner gir en faglig forklaring på sammenhengen mellom gården og senere virksomhet.",
+          "claimIds": [
+            "claim_helgesens_building",
+            "claim_helgesens_bookshop",
+            "claim_helgesens_resistance"
+          ],
+          "question_type": "analysis",
+          "source": [
+            "https://oslobyleksikon.no/side/Thorvald_Meyers_gate"
+          ],
+          "identity_decision": "new_identity_required",
+          "proposed_theory": {
+            "topic_hook_id": "ark_bygningstyper",
+            "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+            "thinker_id": "aldo_rossi",
+            "work": "The Architecture of the City",
+            "why_it_helps": "Skiller bygningens kontinuitet fra virksomhetenes historiske skifter; teorikobling må sluttkontrolleres."
+          }
+        }
+      ]
+    }
+  ],
+  "legacy_sources": [
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "sha": "a54cfddcf6f566217e01443f554713888999b4ff",
+      "rows": 42
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "sha": "6f3f3bbb19996074a27e7006579b5c6ce04b8166",
+      "rows": 10
+    }
+  ],
+  "legacy_identity_ledger": [
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_1",
+      "id": "grunerlokka_quiz_1",
+      "quiz_id": "by_grunerlokka_set_1_q1",
+      "primary_knowledge_unit_id": "ku_by_navnet_gar_tilbake_til_f_f3d51c2cf9",
+      "knowledge_unit_ids": [
+        "ku_by_navnet_gar_tilbake_til_f_f3d51c2cf9",
+        "ku_by_friedrich_gruner_kj_pte__ee0b122bff"
+      ],
+      "question": "Hvem ga egentlig navn til Grünerløkka?",
+      "answer": "Familien Grüner",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_1",
+      "id": "grunerlokka_quiz_2",
+      "quiz_id": "by_grunerlokka_set_1_q2",
+      "primary_knowledge_unit_id": "ku_by_da_grunerl_kka_ble_en_de_fafa490735",
+      "knowledge_unit_ids": [
+        "ku_by_da_grunerl_kka_ble_en_de_fafa490735",
+        "ku_by_derfor_ble_den_senere_be_95619432cb"
+      ],
+      "question": "Hva skjedde med Grünerløkka da området ble innlemmet i Christiania i 1859?",
+      "answer": "Murtvangen begynte å gjelde",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_1",
+      "id": "grunerlokka_quiz_3",
+      "quiz_id": "by_grunerlokka_set_1_q3",
+      "primary_knowledge_unit_id": "ku_by_grunerl_kka_ble_et_sentr_9abbb1f14f",
+      "knowledge_unit_ids": [
+        "ku_by_grunerl_kka_ble_et_sentr_9abbb1f14f",
+        "ku_by_elva_ga_energi_og_gjorde_a9e276414a"
+      ],
+      "question": "Hvorfor vokste industrien så raskt på Grünerløkka på 1800-tallet?",
+      "answer": "Akerselva ga kraft og trakk til seg fabrikker",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_1",
+      "id": "grunerlokka_quiz_4",
+      "quiz_id": "by_grunerlokka_set_1_q4",
+      "primary_knowledge_unit_id": "ku_by_christiania_seildugsfabr_98c306a2fb",
+      "knowledge_unit_ids": [
+        "ku_by_christiania_seildugsfabr_98c306a2fb",
+        "ku_by_anlegget_var_enormt_ette_6e1219ac8d"
+      ],
+      "question": "Hvilken fabrikk ble grunnlagt ved Akerselva i 1856 og ble et av de store industrisporene på Grünerløkka?",
+      "answer": "Christiania Seildugsfabrik",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_1",
+      "id": "grunerlokka_quiz_5",
+      "quiz_id": "by_grunerlokka_set_1_q5",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyer_kj_pte_st_9ae6442e7b",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyer_kj_pte_st_9ae6442e7b",
+        "ku_by_hovedgaten_fikk_navn_ett_767a862429"
+      ],
+      "question": "Hvorfor heter hovedgaten Thorvald Meyers gate?",
+      "answer": "Den ble oppkalt etter tomteeieren som preget utbyggingen",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_1",
+      "id": "grunerlokka_quiz_6",
+      "quiz_id": "by_grunerlokka_set_1_q6",
+      "primary_knowledge_unit_id": "ku_by_murbyen_dominerer_l_kka__81ba92ab30",
+      "knowledge_unit_ids": [
+        "ku_by_murbyen_dominerer_l_kka__81ba92ab30"
+      ],
+      "question": "Hvorfor finnes det fortsatt noen gamle trehus på Nedre Grünerløkka midt i murbyen?",
+      "answer": "De ble reist før murtvangen kom i 1859",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_2",
+      "id": "grunerlokka_quiz_7",
+      "quiz_id": "by_grunerlokka_set_2_q1",
+      "primary_knowledge_unit_id": "ku_by_schous_bryggeri_flyttet__9f1908d266",
+      "knowledge_unit_ids": [
+        "ku_by_schous_bryggeri_flyttet__9f1908d266",
+        "ku_by_bryggeriet_ble_en_av_de__f0e23025c4"
+      ],
+      "question": "Hva flyttet til Schousløkken i 1873 og gjorde området rundt Schous plass til et tyngdepunkt i bryggerihistorien?",
+      "answer": "Schous Bryggeri",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_2",
+      "id": "grunerlokka_quiz_8",
+      "quiz_id": "by_grunerlokka_set_2_q2",
+      "primary_knowledge_unit_id": "ku_by_schous_bryggeri_ble_nedl_ccdf1985d8",
+      "knowledge_unit_ids": [
+        "ku_by_schous_bryggeri_ble_nedl_ccdf1985d8",
+        "ku_by_da_var_det_norges_eldste_d5896865fe"
+      ],
+      "question": "Hva skjedde med Schous Bryggeri i 1981?",
+      "answer": "Det ble nedlagt etter å ha vært Norges eldste eksisterende bryggeri",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_2",
+      "id": "grunerlokka_quiz_9",
+      "quiz_id": "by_grunerlokka_set_2_q3",
+      "primary_knowledge_unit_id": "ku_by_etter_industriperioden_f_48c2c6bd46",
+      "knowledge_unit_ids": [
+        "ku_by_etter_industriperioden_f_48c2c6bd46",
+        "ku_by_siden_2010_har_kunsth_gs_b4ae031d0f"
+      ],
+      "question": "Hva holder til i den gamle Seildugen-bygningen ved Akerselva i dag?",
+      "answer": "Kunsthøgskolen i Oslo",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_2",
+      "id": "grunerlokka_quiz_10",
+      "quiz_id": "by_grunerlokka_set_2_q4",
+      "primary_knowledge_unit_id": "ku_by_i_2006_ble_omradet_rundt_6f1f70b46c",
+      "knowledge_unit_ids": [
+        "ku_by_i_2006_ble_omradet_rundt_6f1f70b46c",
+        "ku_by_vedtaket_omfattet_parken_f9a2d10291"
+      ],
+      "question": "Hva var spesielt med fredningen rundt Birkelunden i 2006?",
+      "answer": "Det ble Norges første fredede kulturmiljø i en by",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_2",
+      "id": "grunerlokka_quiz_11",
+      "quiz_id": "by_grunerlokka_set_2_q5",
+      "primary_knowledge_unit_id": "ku_by_edvard_munch_bodde_i_and_a2352a274b",
+      "knowledge_unit_ids": [
+        "ku_by_edvard_munch_bodde_i_and_a2352a274b",
+        "ku_by_oppholdet_knytter_en_av__056e743120"
+      ],
+      "question": "Hvem bodde i Schous plass 1 fra 1885 til 1889 og malte blant annet «Det syke barn» der?",
+      "answer": "Edvard Munch",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_2",
+      "id": "grunerlokka_quiz_12",
+      "quiz_id": "by_grunerlokka_set_2_q6",
+      "primary_knowledge_unit_id": "ku_by_oskar_braaten_skrev_fram_f6d512f415",
+      "knowledge_unit_ids": [
+        "ku_by_oskar_braaten_skrev_fram_f6d512f415",
+        "ku_by_selv_om_han_s_rlig_er_kn_489d27bbe6"
+      ],
+      "question": "Hvilken forfatter brukes ofte som nøkkel til å lese arbeiderlivet langs Akerselva og det gamle østkant-Oslo?",
+      "answer": "Oskar Braaten",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_3",
+      "id": "grunerlokka_quiz_13",
+      "quiz_id": "by_grunerlokka_set_3_q1",
+      "primary_knowledge_unit_id": "ku_by_lokalhistoriewiki_peker__2a0fd52699",
+      "knowledge_unit_ids": [
+        "ku_by_lokalhistoriewiki_peker__2a0fd52699",
+        "ku_by_den_formen_sier_noe_om_a_6b9915a374"
+      ],
+      "question": "Hvordan har mange Oslo-folk tradisjonelt uttalt Grünerløkka?",
+      "answer": "Grønnerløkka eller Grønnløkka",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_3",
+      "id": "grunerlokka_quiz_14",
+      "quiz_id": "by_grunerlokka_set_3_q2",
+      "primary_knowledge_unit_id": "ku_by_kortformen_l_kka_beskriv_90f8ab142d",
+      "knowledge_unit_ids": [
+        "ku_by_kortformen_l_kka_beskriv_90f8ab142d",
+        "ku_by_den_brukes_ofte_av_nyere_6a707fe784"
+      ],
+      "question": "Hva sier lokalhistoriewiki om kortformen «Løkka»?",
+      "answer": "At den særlig henger sammen med opprustning og nye innflyttere fra 1990-årene",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_3",
+      "id": "grunerlokka_quiz_15",
+      "quiz_id": "by_grunerlokka_set_3_q3",
+      "primary_knowledge_unit_id": "ku_by_bla_begynte_som_jazzklub_05cfe3d324",
+      "knowledge_unit_ids": [
+        "ku_by_bla_begynte_som_jazzklub_05cfe3d324",
+        "ku_by_lokalhistoriewiki_nevner_7ad81dd7df"
+      ],
+      "question": "Hva skjer ofte i Ingens gate ved Blå på søndager?",
+      "answer": "Det holdes marked for kunst og håndverk",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_3",
+      "id": "grunerlokka_quiz_16",
+      "quiz_id": "by_grunerlokka_set_3_q4",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyers_gate_og__3953e10fab",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyers_gate_og__3953e10fab",
+        "ku_by_det_er_et_lite_men_fint__7b560d2f8f"
+      ],
+      "question": "Hva er det litt rare med husnumrene i Thorvald Meyers gate og Markveien?",
+      "answer": "De laveste numrene ligger lengst fra sentrum",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_3",
+      "id": "grunerlokka_quiz_17",
+      "quiz_id": "by_grunerlokka_set_3_q5",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyers_gate_er__88de19578c",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyers_gate_er__88de19578c",
+        "ku_by_langs_gata_ligger_birkel_a4c24c3799"
+      ],
+      "question": "Hvilke tre parker bryter opp rytmen langs Thorvald Meyers gate?",
+      "answer": "Birkelunden, Olaf Ryes plass og Schous plass",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_3",
+      "id": "grunerlokka_quiz_18",
+      "quiz_id": "by_grunerlokka_set_3_q6",
+      "primary_knowledge_unit_id": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+      "knowledge_unit_ids": [
+        "ku_by_parkteatret_hadde_et_lan_34683f93df",
+        "ku_by_i_dag_er_navnet_knyttet__ab4811a146"
+      ],
+      "question": "Hva var Parkteatret i mange tiår før huset ble kjent som dagens scene og konsertsted?",
+      "answer": "Kino",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_4",
+      "id": "grunerlokka_quiz_19",
+      "quiz_id": "by_grunerlokka_set_4_q1",
+      "primary_knowledge_unit_id": "ku_by_st_rstedelen_av_bebyggel_533ba50f1c",
+      "knowledge_unit_ids": [
+        "ku_by_st_rstedelen_av_bebyggel_533ba50f1c",
+        "ku_by_det_er_dette_som_gir_byd_50da8fa02d"
+      ],
+      "question": "Hva slags boligbebyggelse dominerer fortsatt Grünerløkka?",
+      "answer": "Leiegårder fra slutten av 1800-tallet",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_4",
+      "id": "grunerlokka_quiz_20",
+      "quiz_id": "by_grunerlokka_set_4_q2",
+      "primary_knowledge_unit_id": "ku_by_byfornyelsen_handlet_f_r_fd6999c5a0",
+      "knowledge_unit_ids": [
+        "ku_by_byfornyelsen_handlet_f_r_fd6999c5a0"
+      ],
+      "question": "Hva var kjernen i byfornyelsen på Grünerløkka i 1970- og 1980-årene?",
+      "answer": "Den gamle boligmassen ble rehabilitert i stedet for å saneres fullt ut",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_4",
+      "id": "grunerlokka_quiz_21",
+      "quiz_id": "by_grunerlokka_set_4_q3",
+      "primary_knowledge_unit_id": "ku_by_i_byfornyelsen_ble_mange_73104536c9",
+      "knowledge_unit_ids": [
+        "ku_by_i_byfornyelsen_ble_mange_73104536c9",
+        "ku_by_resultatet_var_bedre_sta_3185e667bb"
+      ],
+      "question": "Hvorfor sank folketallet på Grünerløkka selv om de gamle gårdene sto igjen?",
+      "answer": "Mange små leiligheter ble slått sammen til større boliger",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_4",
+      "id": "grunerlokka_quiz_22",
+      "quiz_id": "by_grunerlokka_set_4_q4",
+      "primary_knowledge_unit_id": "ku_by_nar_gamle_industribygg_b_6fe313e400",
+      "knowledge_unit_ids": [
+        "ku_by_nar_gamle_industribygg_b_6fe313e400",
+        "ku_by_pa_grunerl_kka_er_det_ne_95b064fa51"
+      ],
+      "question": "Hva er en viktig grunn til at gamle fabrikkbygg fortsatt betyr mye på Grünerløkka?",
+      "answer": "De har fått nye funksjoner uten at industrisporene er helt slettet",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_4",
+      "id": "grunerlokka_quiz_23",
+      "quiz_id": "by_grunerlokka_set_4_q5",
+      "primary_knowledge_unit_id": "ku_by_schous_plass_10_huser_de_52526cce1d",
+      "knowledge_unit_ids": [
+        "ku_by_schous_plass_10_huser_de_52526cce1d",
+        "ku_by_det_gj_r_plassen_til_et__e66a73005d"
+      ],
+      "question": "Hva ble oppført i Schous plass 10 i 1912–1914 og gjør plassen til mer enn bare et parkrom?",
+      "answer": "Deichmanske bibliotek, avdeling Grünerløkka",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_4",
+      "id": "grunerlokka_quiz_24",
+      "quiz_id": "by_grunerlokka_set_4_q6",
+      "primary_knowledge_unit_id": "ku_by_akerselva_er_fortsatt_en_7c9360c33f",
+      "knowledge_unit_ids": [
+        "ku_by_akerselva_er_fortsatt_en_7c9360c33f",
+        "ku_by_den_forklarer_bade_hvorf_cb1a19f7c4"
+      ],
+      "question": "Hva gjør Akerselva til mer enn bare bakgrunn for Grünerløkka?",
+      "answer": "Elva binder sammen industrispor, turveier, natur og byliv",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_5",
+      "id": "grunerlokka_quiz_25",
+      "quiz_id": "by_grunerlokka_set_5_q1",
+      "primary_knowledge_unit_id": "ku_by_jacobs_er_relevant_her_f_17f14a2bb5",
+      "knowledge_unit_ids": [
+        "ku_by_jacobs_er_relevant_her_f_17f14a2bb5",
+        "ku_by_poenget_er_ikke_teori_fo_c78eb95f41"
+      ],
+      "question": "Når Jane Jacobs skrev om «sidewalk ballet», hva er det på Grünerløkka hun ville fått øye på?",
+      "answer": "Mange dører, butikkfronter, korte stopp og folk som hele tiden justerer seg til hverandre",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_5",
+      "id": "grunerlokka_quiz_26",
+      "quiz_id": "by_grunerlokka_set_5_q2",
+      "primary_knowledge_unit_id": "ku_by_snl_beskriver_hvordan_gr_79561b1af9",
+      "knowledge_unit_ids": [
+        "ku_by_snl_beskriver_hvordan_gr_79561b1af9",
+        "ku_by_zukin_er_relevant_fordi__1bc81d03fd"
+      ],
+      "question": "Hva blir synlig på Grünerløkka når man leser stedet med Sharon Zukins tanker om kultur, konsum og gentrifisering?",
+      "answer": "At kultur og sjarmerende gatepreg kan gjøre området dyrere og presse fram nye typer handel og beboere",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_5",
+      "id": "grunerlokka_quiz_27",
+      "quiz_id": "by_grunerlokka_set_5_q3",
+      "primary_knowledge_unit_id": "ku_by_rossis_poeng_om_urban_hu_a44364d855",
+      "knowledge_unit_ids": [
+        "ku_by_rossis_poeng_om_urban_hu_a44364d855",
+        "ku_by_de_gamle_strukturene_og__dbdcba8a82"
+      ],
+      "question": "Hvorfor passer Aldo Rossis idé om byens hukommelse godt på Grünerløkka?",
+      "answer": "Fordi gamle bryggerier, fabrikker, parker og gateforløp fortsatt kan leses selv når funksjonene er endret",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_5",
+      "id": "grunerlokka_quiz_28",
+      "quiz_id": "by_grunerlokka_set_5_q4",
+      "primary_knowledge_unit_id": "ku_by_bade_i_1930_arene_og_197_67f73c6bfb",
+      "knowledge_unit_ids": [
+        "ku_by_bade_i_1930_arene_og_197_67f73c6bfb",
+        "ku_by_at_grunerl_kka_i_stedet__22496b5608"
+      ],
+      "question": "Hvilken konflikt har gått igjen flere ganger i Grünerløkkas nyere historie?",
+      "answer": "Strid mellom sanering/nybygging og vern/rehabilitering",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_5",
+      "id": "grunerlokka_quiz_29",
+      "quiz_id": "by_grunerlokka_set_5_q5",
+      "primary_knowledge_unit_id": "ku_by_snl_beskriver_grunerl_kk_a6c45e453b",
+      "knowledge_unit_ids": [
+        "ku_by_snl_beskriver_grunerl_kk_a6c45e453b",
+        "ku_by_det_betyr_ikke_at_histor_037f2ab1f3"
+      ],
+      "question": "Hva er den mest presise beskrivelsen av Grünerløkkas sosiale vending siden 1990-årene?",
+      "answer": "Et gammelt arbeiderstrøk ble et svært attraktivt bolig- og utelivsområde med yngre urban befolkning",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_5",
+      "id": "grunerlokka_quiz_30",
+      "quiz_id": "by_grunerlokka_set_5_q6",
+      "primary_knowledge_unit_id": "ku_by_selv_om_bruk_priser_og_p_b629a3b3ed",
+      "knowledge_unit_ids": [
+        "ku_by_selv_om_bruk_priser_og_p_b629a3b3ed",
+        "ku_by_det_er_derfor_stedet_bad_1238ce5222"
+      ],
+      "question": "Hva er den beste forklaringen på at Grünerløkka fortsatt føles som et sammenhengende sted selv etter all forandringen?",
+      "answer": "Gatenettet, parkene, elva og den gamle murbyen holder historien fysisk sammen",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_6",
+      "id": "grunerlokka_quiz_31",
+      "quiz_id": "by_grunerlokka_set_6_q1",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyers_gate_vir_6141c2024a",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyers_gate_vir_6141c2024a",
+        "ku_by_den_fungerer_fordi_innga_8e4c420cba"
+      ],
+      "question": "Hva er den beste forklaringen på at Thorvald Meyers gate fortsatt føles levende store deler av dagen, slik Whyte, Jacobs og Østerberg ville ha lagt merke til?",
+      "answer": "Mange innganger, butikkfronter, korte kvartaler og folk i stadig bevegelse langs samme gateplan",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_6",
+      "id": "grunerlokka_quiz_32",
+      "quiz_id": "by_grunerlokka_set_6_q2",
+      "primary_knowledge_unit_id": "ku_by_pa_grunerl_kka_er_parken_20138be5bc",
+      "knowledge_unit_ids": [
+        "ku_by_pa_grunerl_kka_er_parken_20138be5bc",
+        "ku_by_de_avlaster_gata_samler__d6799d8e5d"
+      ],
+      "question": "Hva gjør Birkelunden og de andre parkene på Løkka til mer enn bare grønne avbrekk?",
+      "answer": "De fungerer som åpne møtesteder der folk kan oppholde seg uten å måtte kjøpe noe",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_6",
+      "id": "grunerlokka_quiz_33",
+      "quiz_id": "by_grunerlokka_set_6_q3",
+      "primary_knowledge_unit_id": "ku_by_grunerl_kka_leses_best_n_d178b99101",
+      "knowledge_unit_ids": [
+        "ku_by_grunerl_kka_leses_best_n_d178b99101",
+        "ku_by_fabrikker_bryggerier_og__f4d5f4450f"
+      ],
+      "question": "Hva er det sterkeste tegnet på at Grünerløkka ikke bare har bevart fortiden, men også omskapt den?",
+      "answer": "At gamle fabrikk- og bryggeribygg brukes på nye måter uten at sporene etter industrien er visket bort",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_6",
+      "id": "grunerlokka_quiz_34",
+      "quiz_id": "by_grunerlokka_set_6_q4",
+      "primary_knowledge_unit_id": "ku_by_det_som_gj_r_l_kka_popul_6c7091c549",
+      "knowledge_unit_ids": [
+        "ku_by_det_som_gj_r_l_kka_popul_6c7091c549",
+        "ku_by_h_yere_priser_mer_server_ff1611b71b"
+      ],
+      "question": "Hva er den tydeligste baksiden ved at Grünerløkka har blitt en så attraktiv bydel?",
+      "answer": "Prispress og nye handelsmønstre kan gjøre området vanskeligere å bo i og bruke for noen grupper",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_6",
+      "id": "grunerlokka_quiz_35",
+      "quiz_id": "by_grunerlokka_set_6_q5",
+      "primary_knowledge_unit_id": "ku_by_schous_plass_viser_at_of_3f5ee3f05e",
+      "knowledge_unit_ids": [
+        "ku_by_schous_plass_viser_at_of_3f5ee3f05e",
+        "ku_by_nar_park_bibliotek_gangl_4dd0f5f785"
+      ],
+      "question": "Hva gjør Schous plass til et godt eksempel på at byliv kan bestå av mer enn servering og handel?",
+      "answer": "Parkrom, bibliotek og hverdagsbruk ligger tett sammen og trekker ulike folk til samme sted",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_6",
+      "id": "grunerlokka_quiz_36",
+      "quiz_id": "by_grunerlokka_set_6_q6",
+      "primary_knowledge_unit_id": "ku_by_pa_l_kka_sitter_historie_b4f40dffae",
+      "knowledge_unit_ids": [
+        "ku_by_pa_l_kka_sitter_historie_b4f40dffae",
+        "ku_by_den_ligger_i_gatenavnene_537f07519f",
+        "ku_by_derfor_ma_stedet_leses_s_cc8fe03408"
+      ],
+      "question": "Hva er den sikreste måten å oppdage Grünerløkkas historiske lag på mens man går gjennom bydelen med gåanalyse og morfologisk blikk?",
+      "answer": "Å lese sammen gatenavn, fabrikkspor, parkrom, gamle gårder og nye bruksmåter i samme tur",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_7",
+      "id": "grunerlokka_quiz_37",
+      "quiz_id": "by_grunerlokka_set_7_q1",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyer_er_ikke_b_63edb7dde1",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyer_er_ikke_b_63edb7dde1",
+        "ku_by_maten_tomtene_ble_delt_o_5bce0cb730"
+      ],
+      "question": "Hva er det viktigste sporet etter Thorvald Meyer i dagens Grünerløkka?",
+      "answer": "At utparselleringen, gatenavnet og parkgavene hans fortsatt former hvordan bydelen brukes",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_7",
+      "id": "grunerlokka_quiz_38",
+      "quiz_id": "by_grunerlokka_set_7_q2",
+      "primary_knowledge_unit_id": "ku_by_munchs_opphold_pa_schous_e92625e2e0",
+      "knowledge_unit_ids": [
+        "ku_by_munchs_opphold_pa_schous_e92625e2e0",
+        "ku_by_det_viser_hvordan_store__b97374500f"
+      ],
+      "question": "Hvorfor er Edvard Munchs år i Schous plass mer enn bare en biografisk kuriositet?",
+      "answer": "De viser at Grünerløkka også rommer kunst- og kulturhistorie midt i arbeider- og bydelshistorien",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_7",
+      "id": "grunerlokka_quiz_39",
+      "quiz_id": "by_grunerlokka_set_7_q3",
+      "primary_knowledge_unit_id": "ku_by_braaten_er_viktig_fordi__6c0b9deff9",
+      "knowledge_unit_ids": [
+        "ku_by_braaten_er_viktig_fordi__6c0b9deff9",
+        "ku_by_selv_der_han_ikke_skrev__05656b3e57"
+      ],
+      "question": "Hvorfor er Oskar Braaten fortsatt relevant når man prøver å forstå gamle Grünerløkka?",
+      "answer": "Fordi arbeiderliv, trangboddhet og østkantens sosiale erfaringer gir språk til den historien området springer ut av",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_7",
+      "id": "grunerlokka_quiz_40",
+      "quiz_id": "by_grunerlokka_set_7_q4",
+      "primary_knowledge_unit_id": "ku_by_steder_ved_elva_som_f_r__41c56621a4",
+      "knowledge_unit_ids": [
+        "ku_by_steder_ved_elva_som_f_r__41c56621a4",
+        "ku_by_det_er_ikke_et_brudd_med_7563d89b49"
+      ],
+      "question": "Hva er den mest presise forskjellen mellom et søndagsmarked ved Blå og den gamle industribruken langs Akerselva?",
+      "answer": "Samme byrom brukes nå til kultur og midlertidig opphold i stedet for tung produksjon og vareflyt",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_7",
+      "id": "grunerlokka_quiz_41",
+      "quiz_id": "by_grunerlokka_set_7_q5",
+      "primary_knowledge_unit_id": "ku_by_grunerl_kka_oppleves_oft_968316d514",
+      "knowledge_unit_ids": [
+        "ku_by_grunerl_kka_oppleves_oft_968316d514",
+        "ku_by_nar_handel_servering_og__af0849378d"
+      ],
+      "question": "Hva slags konflikt kan man lese ut av at flere av Grünerløkkas mest populære rom både er åpne og sterkt kommersielle, slik Sennett, Zukin og Harvey ville ha lest dem?",
+      "answer": "At inkluderende byliv kan gli over i en situasjon der kjøpekraft bestemmer hvem som blir værende lenge",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_sets.json",
+      "set_id": "by_grunerlokka_set_7",
+      "id": "grunerlokka_quiz_42",
+      "quiz_id": "by_grunerlokka_set_7_q6",
+      "primary_knowledge_unit_id": "ku_by_det_historiske_pa_gruner_61a1de6f19",
+      "knowledge_unit_ids": [
+        "ku_by_det_historiske_pa_gruner_61a1de6f19",
+        "ku_by_nar_bolig_handel_park_ku_ad361cd62c"
+      ],
+      "question": "Hva gjør at Grünerløkka fortsatt kan oppleves som et historisk område uten å bli et museum?",
+      "answer": "At hverdagsbruk, boliger, handel, parker og nye funksjoner holder de gamle strukturene levende i stedet for å fryse dem",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_1",
+      "id": "grunerlokka_helgesens_tm_quiz_1",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_1_q1",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyers_gate_omt_5c1c848974",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyers_gate_omt_5c1c848974",
+        "ku_by_det_gj_r_krysset_med_hel_0385f8270c"
+      ],
+      "question": "Hvilken gate beskriver Oslo byleksikon som Grünerløkkas hovedgate og viktigste forretningsgate?",
+      "answer": "Thorvald Meyers gate",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_1",
+      "id": "grunerlokka_helgesens_tm_quiz_2",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_1_q2",
+      "primary_knowledge_unit_id": "ku_by_grunerl_kka_ble_tatt_inn_751423290b",
+      "knowledge_unit_ids": [
+        "ku_by_grunerl_kka_ble_tatt_inn_751423290b",
+        "ku_by_samtidig_kom_kravet_om_b_9e94d58005"
+      ],
+      "question": "Hva skjedde med Grünerløkka ved byutvidelsen i 1858?",
+      "answer": "Området kom inn under Christiania og fikk krav om bygging i mur eller stein",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_1",
+      "id": "grunerlokka_helgesens_tm_quiz_3",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_1_q3",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyer_eide_grun_5500f6264c",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyer_eide_grun_5500f6264c",
+        "ku_by_gaten_fikk_navn_etter_ha_5009c1bcb5"
+      ],
+      "question": "Hvem startet utparselleringen av området rundt Thorvald Meyers gate omkring 1860?",
+      "answer": "Thorvald Meyer",
+      "decision": "candidate_retain_exact_legacy_identity"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_1",
+      "id": "grunerlokka_helgesens_tm_quiz_4",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_1_q4",
+      "primary_knowledge_unit_id": "ku_by_oslo_byleksikon_beskrive_3bc8ae252c",
+      "knowledge_unit_ids": [
+        "ku_by_oslo_byleksikon_beskrive_3bc8ae252c"
+      ],
+      "question": "Hvilken boligtype preger fortsatt mye av det historiske bygningsmiljøet på Grünerløkka?",
+      "answer": "Leiegårdsblokker fra slutten av 1800-tallet",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_1",
+      "id": "grunerlokka_helgesens_tm_quiz_5",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_1_q5",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyers_gate_er__2f3824ae7d",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyers_gate_er__2f3824ae7d",
+        "ku_by_birkelunden_olaf_ryes_pl_72a6c6ba08"
+      ],
+      "question": "Hvilke tre parker/plasser ligger til Thorvald Meyers gate ifølge Oslo byleksikon?",
+      "answer": "Birkelunden, Olaf Ryes plass og Schous plass",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_2",
+      "id": "grunerlokka_helgesens_tm_quiz_6",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_2_q1",
+      "primary_knowledge_unit_id": "ku_by_helgesens_gate_ble_oppka_7a7a39011f",
+      "knowledge_unit_ids": [
+        "ku_by_helgesens_gate_ble_oppka_7a7a39011f"
+      ],
+      "question": "Hvem er Helgesens gate oppkalt etter?",
+      "answer": "Oberst Hans Helgesen",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_2",
+      "id": "grunerlokka_helgesens_tm_quiz_7",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_2_q2",
+      "primary_knowledge_unit_id": "ku_by_fra_1900_til_1949_gikk_r_d4890284fa",
+      "knowledge_unit_ids": [
+        "ku_by_fra_1900_til_1949_gikk_r_d4890284fa"
+      ],
+      "question": "Hvilken trikk gikk i Helgesens gate fra 1900 til 1949?",
+      "answer": "Rodeløkka-trikken",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_2",
+      "id": "grunerlokka_helgesens_tm_quiz_8",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_2_q3",
+      "primary_knowledge_unit_id": "ku_by_thorvald_meyers_gate_31__da4ef0515c",
+      "knowledge_unit_ids": [
+        "ku_by_thorvald_meyers_gate_31__da4ef0515c",
+        "ku_by_kirken_er_et_tydelig_ins_9002f4861c"
+      ],
+      "question": "Hvilken bygning ligger i Thorvald Meyers gate 31?",
+      "answer": "Paulus kirke",
+      "decision": "preserve_pending_resolver_and_archive_review"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_2",
+      "id": "grunerlokka_helgesens_tm_quiz_9",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_2_q4",
+      "primary_knowledge_unit_id": "ku_by_oslo_byleksikon_beskrive_e673fb9551",
+      "knowledge_unit_ids": [
+        "ku_by_oslo_byleksikon_beskrive_e673fb9551"
+      ],
+      "question": "Hvilken bygningstype beskrives i Thorvald Meyers gate 34, ved krysset med Helgesens gate?",
+      "answer": "En fireetasjes leiegård med høyt hjørnespir",
+      "decision": "candidate_retain_exact_legacy_identity"
+    },
+    {
+      "file": "data/quiz/by/grunerlokka_helgesens_tm_sets_merged.json",
+      "set_id": "by_grunerlokka_helgesens_tm_set_2",
+      "id": "grunerlokka_helgesens_tm_quiz_10",
+      "quiz_id": "by_grunerlokka_helgesens_tm_set_2_q5",
+      "primary_knowledge_unit_id": "ku_by_i_kjelleren_under_bokhan_0e3c21005c",
+      "knowledge_unit_ids": [
+        "ku_by_i_kjelleren_under_bokhan_0e3c21005c",
+        "ku_by_det_ble_ogsa_brukt_til_m_f338cfe78d"
+      ],
+      "question": "Hva brukte Max Manus et hemmelig rom i kjelleren i Thorvald Meyers gate 34 til under krigen?",
+      "answer": "Radiorom for samband med England",
+      "decision": "candidate_retain_exact_legacy_identity"
+    }
+  ],
+  "validation": {
+    "candidate_count": 21,
+    "answer_positions": [
+      7,
+      7,
+      7
+    ],
+    "normal_opening_questions": 14,
+    "retained_identity_candidates": 3,
+    "legacy_rows_preserved": 52,
+    "warning": "Kun utkast. ID-ledger er ikke et Knowledge-arkiv. Manifestresolver, full faglig kontekst, teori-/metodebinding, arkivering, QuizCard, oversettelser og CI må sluttføres før aktivering."
+  }
+}
