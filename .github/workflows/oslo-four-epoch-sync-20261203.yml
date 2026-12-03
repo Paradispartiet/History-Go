@@ -1,0 +1,38 @@
+name: Four Oslo packets epoch index sync
+on:
+  push:
+    branches: ['integration/oslo-four-claim-packets-20261203']
+    paths: ['.github/workflows/oslo-four-epoch-sync-20261203.yml']
+permissions:
+  contents: write
+concurrency:
+  group: oslo-four-epoch-sync-20261203
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/oslo-four-claim-packets-20261203
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate and verify canonical epoch index
+        run: |
+          node scripts/build-epoke-place-index.mjs
+          node scripts/build-epoke-place-index.mjs --check
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/validate-place-description-production-v4_2_policy.mjs --all
+      - name: Commit generated index and remove this one-off job
+        run: |
+          set -eu
+          test "$(git diff --name-only)" = "data/epoker/epoke-place-index.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/epoker/epoke-place-index.json
+          git rm .github/workflows/oslo-four-epoch-sync-20261203.yml
+          git commit -m "Sync epoch index after four Oslo production packets"
+          git push origin HEAD:integration/oslo-four-claim-packets-20261203
