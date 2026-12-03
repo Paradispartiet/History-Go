@@ -308,6 +308,79 @@
     about.appendChild(host);
   }
 
+  // Historical aerial photos supplement the existing before/after content.
+  const historicalAerialPhotos = Object.freeze({
+  "myralokka": {
+    "caption": "Myrens Verksted og industrimiljøet ved Akerselva, 1953. Historisk kontekst, før dagens park.",
+    "credit": "Otto Hansen / Widerøes Flyveselskap / Oslo byarkiv",
+    "source": "https://commons.wikimedia.org/wiki/File:Myrens_Verksted_1953.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/47/Myrens_Verksted_1953.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "preview": "myralokka_historical_aerial_01.jpg",
+    "display": "myralokka_historical_aerial_01.jpg",
+    "width": 768,
+    "height": 499,
+    "transformation": "Uendret original JPEG."
+  },
+  "bjoelsenparken_elvenaer": {
+    "caption": "Historisk oversiktsfoto av Bjølsen. Opptaksdato ukjent. Bydelskontekst rundt Advokat Dehlis plass, ikke dokumentasjon av parkens nøyaktige omriss.",
+    "credit": "Arbeiderbladet / Oslo byarkiv",
+    "source": "https://commons.wikimedia.org/wiki/File:Bj%C3%B8lsen_luftfoto_A-10002_Ua_0004_008.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Bj%C3%B8lsen_luftfoto_A-10002_Ua_0004_008.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "preview": "bjoelsenparken_elvenaer_historical_aerial_01_preview.webp",
+    "display": "bjoelsenparken_elvenaer_historical_aerial_01_display.webp",
+    "width": 960,
+    "height": 708,
+    "transformation": "WebP-visningskopi, full ramme uten beskjæring eller oppskalering."
+  }
+});
+  function syncHistoricalAerialPhoto(shell, placeId) {
+    let host = shell.querySelector("[data-pc-historical-aerial-photo]");
+    const photo = Object.prototype.hasOwnProperty.call(historicalAerialPhotos, placeId)
+      ? historicalAerialPhotos[placeId] : null;
+    if (!photo) { if (host) host.remove(); return; }
+    const anchor = shell.querySelector('[data-pc-round-gallery-section="before-after"]') || sectionAnchor(shell, "before-after");
+    const next = sectionAnchor(shell, "language") || sectionAnchor(shell, "learning");
+    function position() {
+      if (anchor) { if (anchor.nextElementSibling !== host) anchor.insertAdjacentElement("afterend",host); }
+      else if (next) { if (next.previousElementSibling !== host) next.insertAdjacentElement("beforebegin",host); }
+      else if (host.parentElement !== shell) shell.appendChild(host);
+    }
+    if (host && host.dataset.pcHistoricalAerialPhoto === placeId) { position(); return; }
+    if (host) host.remove();
+    host = document.createElement("section");
+    host.dataset.pcHistoricalAerialPhoto = placeId;
+    const heading = document.createElement("h3");
+    heading.textContent = "Før og nå – historiske flyfoto";
+    const figure = document.createElement("figure");
+    figure.className = "pc-aerial-photo";
+    const link = document.createElement("a");
+    const base = "bilder/places/historical-aerial/";
+    link.href = base + photo.display;
+    link.target = "_blank"; link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", "Åpne historisk flyfoto");
+    const img = document.createElement("img");
+    img.loading = "lazy"; img.decoding = "async";
+    img.width = photo.width; img.height = photo.height;
+    img.alt = photo.caption; img.src = base + photo.preview;
+    link.append(img);
+    const fallback = document.createElement("p");
+    fallback.hidden = true;
+    fallback.textContent = "Bildet kunne ikke lastes. Åpne originalen via kildelenken.";
+    img.addEventListener("error", () => { link.hidden = true; fallback.hidden = false; }, { once: true });
+    const caption = document.createElement("figcaption");
+    caption.append(document.createTextNode(photo.caption + " Foto: " + photo.credit + " · "));
+    for (const [label,url] of [["Wikimedia Commons",photo.source],[photo.license,photo.licenseUrl],["Originalfoto",photo.original]]) {
+      const a = document.createElement("a"); a.href = url; a.textContent = label;
+      caption.append(a,document.createTextNode(" · "));
+    }
+    caption.append(document.createTextNode(photo.transformation));
+    figure.append(link,fallback,caption); host.append(heading,figure); position();
+  }
+
   function sync() {
     const shell = card.querySelector('[data-hg-place-sheet-shell="1"]');
     const placeId = card.dataset.currentPlaceId || "";
@@ -321,6 +394,7 @@
     });
     sections.forEach(section => syncSection(shell, section));
     syncAerialPhoto(shell, placeId);
+    syncHistoricalAerialPhoto(shell, placeId);
     syncBrands(shell);
   }
 
@@ -338,7 +412,7 @@
     if (mutations.some(mutation => {
       const node = mutation.target;
       return !(node instanceof Element)
-        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo]");
+        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo], [data-pc-historical-aerial-photo]");
     })) schedule();
   });
   observer.observe(card, {

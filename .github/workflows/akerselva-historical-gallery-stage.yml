@@ -1,0 +1,61 @@
+name: Stage reviewed Akerselva gallery assets
+on:
+  push:
+    branches: [codex/akerselva-historical-gallery]
+permissions: {}
+jobs:
+  stage:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/codex/akerselva-historical-gallery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: akerselva-historical-photo-review
+          path: ${{ runner.temp }}/akerselva-reviewed
+          repository: Paradispartiet/History-Go
+          run-id: 47198227194
+          github-token: ${{ github.token }}
+      - name: Check exact bytes and existing tracked image duplicates
+        run: |
+          python3 - <<'PY'
+          import os,json,hashlib,subprocess
+          from pathlib import Path
+          root=Path("bilder/places/historical-aerial")
+          source=Path(os.environ["RUNNER_TEMP"])/"akerselva-reviewed"
+          assets=[a for r in json.loads((root/"provenance.json").read_text()) for a in r["assets"]]
+          if len(assets)!=3 or len({a["sha256"] for a in assets})!=3:
+              raise ValueError("Unexpected assets")
+          paths=[Path(os.fsdecode(p)) for p in subprocess.check_output(["git","ls-files","-z","bilder"]).split(b"\0") if p]
+          for a in assets:
+              p=root/a["file"]
+              raw=(source/a["file"]).read_bytes()
+              if len(raw)!=a["bytes"] or hashlib.sha256(raw).hexdigest()!=a["sha256"]:
+                  raise ValueError("Review asset mismatch: "+a["file"])
+              for existing in paths:
+                  if existing!=p and existing.is_file() and existing.stat().st_size==len(raw) and hashlib.sha256(existing.read_bytes()).hexdigest()==a["sha256"]:
+                      raise ValueError("Identical existing asset: "+str(existing))
+              if p.exists() and p.read_bytes()!=raw:
+                  raise ValueError("Refusing overwrite: "+str(p))
+              p.write_bytes(raw)
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/place-card-round-gallery.test.mjs tests/place-card-aerial-photo.test.mjs tests/place-card-historical-aerial-photo.test.mjs
+      - name: Commit verified assets only to the review branch
+        run: |
+          git add -- bilder/places/historical-aerial/myralokka_historical_aerial_01.jpg bilder/places/historical-aerial/bjoelsenparken_elvenaer_historical_aerial_01_preview.webp bilder/places/historical-aerial/bjoelsenparken_elvenaer_historical_aerial_01_display.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add three hash-verified historical gallery assets"
+          git push origin HEAD:refs/heads/codex/akerselva-historical-gallery
