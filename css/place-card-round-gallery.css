@@ -124,3 +124,29 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-direct .pc-round-gallery-
     padding:10px 12px;
   }
 }
+
+
+/* Documentary aerial photos supplement, never replace, the existing place photos. */
+#placeCard .pc-aerial-photo {
+  margin: 24px 0;
+  min-width: 0;
+}
+#placeCard .pc-aerial-photo > a {
+  display: block;
+}
+#placeCard .pc-aerial-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+#placeCard .pc-aerial-photo figcaption {
+  margin-top: 8px;
+  font-size: .85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#placeCard .pc-aerial-photo > a[hidden] {
+  display: none;
+}

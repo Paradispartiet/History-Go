@@ -91,7 +91,7 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   assert.equal(people.querySelector("img").getAttribute("src"), "/people-portrait.jpg");
   assert.match(htmlEntry, /css\/place-card-editorial-polish\.css\?v=20261103-editorial1/,
     "The editorial stylesheet loads in the entrypoint");
-  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261103-editorial1/,
+  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261202-aerial-local1/,
     "The gallery script is cache-busted for updated captions");
   assert.doesNotMatch(editorialStylesheet, /#pcPeopleIcon|#pcBadgesIcon|\.pc-side-stack|\.pc-icons-quad/,
     "Editorial polish does not change the original People and Badges layout");
@@ -154,6 +154,36 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   await flush();
   assert.equal(people.parentElement, originalGrid, "People returns to the same right-side position");
   assert.equal(badges.parentElement, originalGrid, "Badges stays in place when People visibility changes");
+
+  // Reused PlaceCard: only the selected park's photographs may be visible.
+  card.dataset.currentPlaceId = "birkelunden";
+  shell.dataset.placeId = "birkelunden";
+  await flush();
+  const aerial = about.querySelector('[data-pc-aerial-photo="birkelunden"]');
+  assert.ok(aerial);
+  assert.equal(aerial.querySelectorAll("figure img").length, 2);
+  assert.match(aerial.textContent, /Kjetil Ree/);
+  assert.match(aerial.textContent, /Wilhelm Joys Andersen/);
+  assert.equal(about.lastElementChild, brands, "Brands remains last");
+  const firstPhoto = aerial.querySelector("img");
+  assert.equal(firstPhoto.getAttribute("src"), "bilder/places/aerial/birkelunden_aerial_01_preview.webp");
+  assert.equal(firstPhoto.parentElement.getAttribute("href"), "bilder/places/aerial/birkelunden_aerial_01_display.webp");
+  firstPhoto.dispatchEvent(new window.Event("error"));
+  assert.equal(firstPhoto.parentElement.hidden, true);
+  assert.equal(firstPhoto.closest("figure").querySelector("p").hidden, false);
+
+  card.dataset.currentPlaceId = "olaf_ryes_plass";
+  shell.dataset.placeId = "olaf_ryes_plass";
+  await flush();
+  assert.equal(about.querySelector('[data-pc-aerial-photo="birkelunden"]'), null);
+  assert.equal(about.querySelectorAll('[data-pc-aerial-photo="olaf_ryes_plass"] img').length, 1);
+
+  card.dataset.currentPlaceId = "next-place";
+  shell.dataset.placeId = "next-place";
+  await flush();
+  assert.equal(about.querySelector("[data-pc-aerial-photo]"), null);
+  assert.equal(people.parentElement, originalGrid);
+  assert.equal(badges.parentElement, originalGrid);
 
   dom.window.close();
 });

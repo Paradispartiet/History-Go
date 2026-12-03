@@ -1,0 +1,32 @@
+name: Park aerial photo review
+on:
+  pull_request:
+    paths:
+      - 'scripts/import-park-aerial-photos.py'
+      - 'js/ui/place-card-round-gallery.js'
+      - '.github/workflows/park-aerial-photo-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: park-aerial-photo-review-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image encoder
+        run: python -m pip install Pillow==12.1.1
+      - name: Verify originals and create full-frame WebP variants
+        run: python3 scripts/import-park-aerial-photos.py --output "$RUNNER_TEMP/park-aerial-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: park-aerial-photo-review
+          path: ${{ runner.temp }}/park-aerial-review
+          retention-days: 14
+          if-no-files-found: error
