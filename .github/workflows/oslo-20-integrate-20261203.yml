@@ -1,0 +1,63 @@
+name: Integrate existing twenty Oslo editorial packets
+on:
+  push:
+    branches: ['editorial/oslo-20-integrated-20261203']
+    paths: ['.github/workflows/oslo-20-integrate-20261203.yml']
+permissions:
+  contents: write
+concurrency:
+  group: oslo-20-integrate-20261203
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: editorial/oslo-20-integrated-20261203
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Synchronize twenty existing index rows
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const ids = ["toyen_torg","helsfyr","st_hanshaugen_park","grunerlokka_helgesens_tm","bjorvika","kampen_kirke","oslo_s","ring_3","bispelokket","gronland_basarene","radhusplassen","torggata","aker_brygge","karl_johan","majorstuen_krysset","vulkan_energisentral","bogstadveien","jernbanetorget","oslo_bussterminal","tigeren"];
+          const file = 'data/places/places_index.json';
+          const index = JSON.parse(fs.readFileSync(file, 'utf8'));
+          for (const id of ids) {
+            const place = JSON.parse(fs.readFileSync('data/places/by/oslo/places/'+id+'.json','utf8'));
+            const packet = JSON.parse(fs.readFileSync('data/places/production/'+id+'.json','utf8'));
+            const matches = index.filter(row=>row.id===id);
+            assert.equal(matches.length,1,id);
+            assert.equal(place.id,id);
+            assert.equal(packet.placeId,id);
+            const row=matches[0];
+            row.desc=place.desc;
+            if (['bispelokket','gronland_basarene'].includes(id)) {
+              row.year=place.year;
+              if (Object.hasOwn(place,'period')) row.period=place.period;
+            }
+          }
+          fs.writeFileSync(file, JSON.stringify(index,null,2)+'\n');
+          JS
+          node scripts/build-place-open-payloads.mjs
+          node scripts/build-epoke-place-index.mjs
+          node scripts/build-place-open-payloads.mjs --check
+          node scripts/build-epoke-place-index.mjs --check
+          node scripts/validate-place-description-production-v4_2_policy.mjs --all
+          git diff --check
+      - name: Commit generated files only after validation
+        run: |
+          set -eu
+          git diff --name-only > /tmp/changed
+          if grep -Ev '^(data/runtime/place-open/[^/]+\.json$|data/epoker/epoke-place-index\.json$|data/places/places_index\.json$)' /tmp/changed; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/runtime/place-open data/epoker/epoke-place-index.json data/places/places_index.json
+          git rm .github/workflows/oslo-20-integrate-20261203.yml
+          git commit -m "Integrate twenty existing Oslo packets in shared generated indexes"
+          git push origin HEAD:editorial/oslo-20-integrated-20261203
