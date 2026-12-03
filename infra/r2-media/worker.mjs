@@ -14,23 +14,29 @@ export const ALLOWED = Object.freeze({
 function failure(status, message, extra = {}) {
   return new Response(message, {status, headers: {"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff", ...extra}});
 }
-export default {
+// The production instance still uses only the ten approved music keys.
+// Explicit injected allowlists are used by tests; requests cannot change the list.
+export function createWorker(allowed = ALLOWED) {
+  const entries = Object.freeze({...allowed});
+  return {
   async fetch(request, env) {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return failure(405, "Method not allowed", {Allow:"GET, HEAD"});
     }
     const url = new URL(request.url);
     const key = url.pathname.slice(1);
-    if (url.search || !Object.hasOwn(ALLOWED,key)) return failure(404, "Not found");
+    if (url.search || !Object.hasOwn(entries,key)) return failure(404, "Not found");
+    const contentType = key.endsWith(".webp") ? "image/webp" : /\.png$/i.test(key) ? "image/png" : null;
+    if (!contentType) return failure(404, "Not found");
     try {
       const object = request.method === "HEAD" ? await env.MEDIA.head(key) : await env.MEDIA.get(key);
       if (!object) return failure(404, "Not found");
-      if (object.size !== ALLOWED[key] || object.httpMetadata?.contentType !== "image/webp" ||
+      if (object.size !== entries[key] || object.httpMetadata?.contentType !== contentType ||
           (request.method === "GET" && !object.body)) {
         return failure(502, "Media verification mismatch");
       }
       const headers = new Headers({
-        "Content-Type":"image/webp",
+        "Content-Type":contentType,
         "Content-Length":String(object.size),
         "Cache-Control":"public, max-age=86400",
         "X-Content-Type-Options":"nosniff",
@@ -42,4 +48,6 @@ export default {
       return failure(503, "Media unavailable");
     }
   }
-};
+  };
+}
+export default createWorker();
