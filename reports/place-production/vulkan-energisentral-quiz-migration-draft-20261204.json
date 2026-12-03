@@ -1,0 +1,843 @@
+{
+  "status": "editorial_draft_not_runtime",
+  "targetId": "vulkan_energisentral",
+  "categoryId": "by",
+  "identity": {
+    "status": "resolved",
+    "represents": "Det lokale varme- og kjøleanlegget ved Vulkan",
+    "period": "2010–2012, med teknisk anleggsbeskrivelse",
+    "excludes": [
+      "Vulkanområdet som helhet",
+      "Ubekreftede driftstall"
+    ]
+  },
+  "source_packet": "data/places/production/vulkan_energisentral.json",
+  "source_review": {
+    "date": "2026-12-04",
+    "sources": [
+      {
+        "url": "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642",
+        "note": "Åpningsomtale 7. desember 2010: etablering, brønner, temperatur og lagervolum."
+      },
+      {
+        "url": "https://vulkanoslo.no/no/vulkan-en-energisentral/",
+        "note": "Felles varme- og kjølefordeling, 300 meter, solvarme."
+      },
+      {
+        "url": "https://www.lpo.no/prosjekter/mathallen",
+        "note": "Tidligere broverksted, Mathallen og energisentralens plassering."
+      },
+      {
+        "url": "https://www.estatenyheter.no/aktuelt/selvforsynt-med-energi/161020",
+        "note": "Åpningsomtale 2010 bekrefter 14 brønner og 300 meter."
+      },
+      {
+        "url": "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+        "note": "Senere driftsbeskrivelse: kjeller, varmegjenvinning, isbank, fjernvarme og returtemperatur."
+      }
+    ],
+    "limitations": [
+      "14 brønner er dokumentert ved åpningen i 2010. Senere omtaler angir andre brønntall; avgrensning og dagens antall er ikke avklart.",
+      "Årlig varme- og kjøleleveranse i 2010 er estimater, ikke målt produksjon. Ingen oppdaterte driftstall påstås.",
+      "Senere driftsopplysninger må få korrekt tidsavgrensning i canonical påstandsbank; det er ikke bekreftet at utstyret er uendret i dag."
+    ]
+  },
+  "profile_proposal": {
+    "profile": "narrow",
+    "sets": 3,
+    "questions_per_set": 7,
+    "reason": "Avgrenset teknisk anlegg. Tre læringsjobber: historikk og energideling, opprinnelig teknisk anlegg og systemforståelse. Ikke hele Vulkan."
+  },
+  "candidate_curriculum": {
+    "module_ids": [
+      "kur_by_04_historiske_lag_og_transformasjon"
+    ],
+    "emne_ids": [
+      "em_by_infrastruktur_mobilitet",
+      "em_by_transformasjon_ombruk",
+      "em_by_historiske_lag_i_hverdagsrom"
+    ],
+    "theory_binding_status": "pending full curriculum review; no unsupported theorist binding"
+  },
+  "additional_claim_candidates": [
+    {
+      "id": "draft_vulkan_opening_temp",
+      "statement": "I 2010 ble varmelagerets temperatur oppgitt til omkring 50 °C og kuldelagerets til omkring 4 °C.",
+      "sourceUrl": "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_name",
+      "statement": "Vulkan 7–11 ble tidligere kalt Bellonahuset.",
+      "sourceUrl": "https://vulkanoslo.no/no/vulkan-en-energisentral/",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_date",
+      "statement": "Mathallen åpnet 2. oktober 2012.",
+      "sourceUrl": "https://www.lpo.no/prosjekter/mathallen",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_cost",
+      "statement": "Ved åpningen ble anleggets kostnad oppgitt til 25 millioner kroner.",
+      "sourceUrl": "https://www.estatenyheter.no/aktuelt/selvforsynt-med-energi/161020",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_basement",
+      "statement": "En senere driftsomtale plasserer energisentralen i Mathallens kjeller.",
+      "sourceUrl": "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_heatpump",
+      "statement": "En av varmepumpene gjenvinner varme fra kjølediskene i Mathallen.",
+      "sourceUrl": "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_ice",
+      "statement": "Isbanken lades om natten og bidrar ved kjøleeffekttopper om dagen.",
+      "sourceUrl": "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_backup",
+      "statement": "Fjernvarme supplerer varmepumpene ved stort varmebehov på kalde dager.",
+      "sourceUrl": "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_return",
+      "statement": "Overskuddsvarme kan føres tilbake til grunnen.",
+      "sourceUrl": "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+      "status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_vulkan_returtemp",
+      "statement": "Høy returtemperatur fra byggene var et problem i første driftsår med ferdig utbygd anlegg.",
+      "sourceUrl": "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+      "status": "source_read_candidate_not_canonical"
+    }
+  ],
+  "sets": [
+    {
+      "title": "Anlegget og energideling",
+      "phase": "opening",
+      "questions": [
+        {
+          "candidate_id": "vulkan_draft_01",
+          "question": "Hva er Vulkan energisentral først og fremst?",
+          "options": [
+            "Et lokalt energisystem for varme og kjøling på Vulkan",
+            "Et lokalt anlegg for drikkevann og avløp",
+            "En transformatorstasjon for strømnettet"
+          ],
+          "answer": "Et lokalt energisystem for varme og kjøling på Vulkan",
+          "answerIndex": 0,
+          "knowledge": "Sentralen fordeler termisk energi mellom flere bygninger.",
+          "claimIds": [
+            "claim_vulkan_energisentral_02",
+            "claim_vulkan_energisentral_03"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642",
+            "https://vulkanoslo.no/no/vulkan-en-energisentral/"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "set_id": "by_vulkan_energisentral_set_1",
+            "id": "vulkan_energisentral_quiz_1",
+            "quiz_id": "by_vulkan_energisentral_set_1_q1",
+            "primary_knowledge_unit_id": "ku_by_vulkan_har_en_egen_energ_2d0a1066c5",
+            "knowledge_unit_ids": [
+              "ku_by_vulkan_har_en_egen_energ_2d0a1066c5"
+            ],
+            "question": "Hva er Vulkan energisentral først og fremst?",
+            "answer": "Et lokalt energisystem for varme og kjøling på Vulkan",
+            "decision": "retain_exact_question_and_answer_candidate"
+          }
+        },
+        {
+          "candidate_id": "vulkan_draft_02",
+          "question": "Hvem etablerte energisentralen som åpnet i 2010?",
+          "options": [
+            "Entra",
+            "Aspelin Ramm",
+            "Statsbygg"
+          ],
+          "answer": "Aspelin Ramm",
+          "answerIndex": 1,
+          "knowledge": "Utbyggeren etablerte et felles anlegg på den gamle industritomten.",
+          "claimIds": [
+            "claim_vulkan_energisentral_01"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_03",
+          "question": "Hva var Vulkan-området før transformasjonen på 2000-tallet?",
+          "options": [
+            "Et eldre boligfelt ved Akerselva",
+            "Et tidligere havneområde ved Oslofjorden",
+            "Et tidligere industriområde ved Akerselva"
+          ],
+          "answer": "Et tidligere industriområde ved Akerselva",
+          "answerIndex": 2,
+          "knowledge": "Energianlegget ble en del av omformingen av industriområdet.",
+          "claimIds": [
+            "claim_vulkan_energisentral_01"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "set_id": "by_vulkan_energisentral_set_1",
+            "id": "vulkan_energisentral_quiz_2",
+            "quiz_id": "by_vulkan_energisentral_set_1_q2",
+            "primary_knowledge_unit_id": "ku_by_vulkan_beskrives_som_et__e79b6ac89c",
+            "knowledge_unit_ids": [
+              "ku_by_vulkan_beskrives_som_et__e79b6ac89c"
+            ],
+            "question": "Hva var Vulkan-området før transformasjonen på 2000-tallet?",
+            "answer": "Et tidligere industriområde ved Akerselva",
+            "decision": "retain_exact_question_and_answer_candidate"
+          }
+        },
+        {
+          "candidate_id": "vulkan_draft_04",
+          "question": "Hvilken bygning på Vulkan rommer energisentralen?",
+          "options": [
+            "Mathallen",
+            "Vulkan Arena",
+            "Vulkan 7–11"
+          ],
+          "answer": "Mathallen",
+          "answerIndex": 0,
+          "knowledge": "Sentralen er plassert i kjelleren i den ombygde verkstedhallen.",
+          "claimIds": [
+            "claim_vulkan_energisentral_11",
+            "draft_vulkan_basement"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.lpo.no/prosjekter/mathallen",
+            "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_05",
+          "question": "Hvilken funksjon hadde bygningen før den ble Mathallen?",
+          "options": [
+            "Tekstilfabrikk",
+            "Broverksted",
+            "Mølle"
+          ],
+          "answer": "Broverksted",
+          "answerIndex": 1,
+          "knowledge": "Den gamle verkstedbygningen består av teglbyggeri fra 1908 og 1936.",
+          "claimIds": [
+            "claim_vulkan_energisentral_10"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.lpo.no/prosjekter/mathallen"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_06",
+          "question": "Hva brukes overskuddsvarme fra kjøling av mat og lokaler til på Vulkan?",
+          "options": [
+            "Produksjon av elektrisk strøm",
+            "Belysning og ventilasjonsmotorer",
+            "Romoppvarming og forvarming av varmtvann"
+          ],
+          "answer": "Romoppvarming og forvarming av varmtvann",
+          "answerIndex": 2,
+          "knowledge": "Varme som avgis ved kjøling kan dekke varmebehov andre steder.",
+          "claimIds": [
+            "claim_vulkan_energisentral_03",
+            "claim_vulkan_energisentral_04"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://vulkanoslo.no/no/vulkan-en-energisentral/"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "set_id": "by_vulkan_energisentral_set_1",
+            "id": "vulkan_energisentral_quiz_5",
+            "quiz_id": "by_vulkan_energisentral_set_1_q5",
+            "primary_knowledge_unit_id": "ku_by_overskuddsvarme_fra_kj_l_4e59d7583b",
+            "knowledge_unit_ids": [
+              "ku_by_overskuddsvarme_fra_kj_l_4e59d7583b"
+            ],
+            "question": "Hva brukes overskuddsvarme fra kjøling av mat og lokaler til på Vulkan?",
+            "answer": "Romoppvarming og forvarming av varmtvann",
+            "decision": "retain_exact_question_and_answer_candidate"
+          }
+        },
+        {
+          "candidate_id": "vulkan_draft_07",
+          "question": "Hvilket bygg på Vulkan er integrert i energiforsyningen gjennom solvarme fra fasaden?",
+          "options": [
+            "Vulkan 7–11, tidligere Bellonahuset",
+            "Scandic Vulkan",
+            "Dansens Hus"
+          ],
+          "answer": "Vulkan 7–11, tidligere Bellonahuset",
+          "answerIndex": 0,
+          "knowledge": "Solfangerne leverer varme til områdets felles distribusjonssystem.",
+          "claimIds": [
+            "claim_vulkan_energisentral_09",
+            "draft_vulkan_name"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://vulkanoslo.no/no/vulkan-en-energisentral/"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "set_id": "by_vulkan_energisentral_set_3",
+            "id": "vulkan_energisentral_quiz_11",
+            "quiz_id": "by_vulkan_energisentral_set_3_q1",
+            "primary_knowledge_unit_id": "ku_by_vulkan_7_11_tidligere_kj_4abc5a3bed",
+            "knowledge_unit_ids": [
+              "ku_by_vulkan_7_11_tidligere_kj_4abc5a3bed",
+              "ku_by_fasaden_produserer_solva_1c963ba30a"
+            ],
+            "question": "Hvilket bygg på Vulkan er integrert i energiforsyningen gjennom solvarme fra fasaden?",
+            "answer": "Vulkan 7–11, tidligere Bellonahuset",
+            "decision": "retain_exact_question_and_answer_candidate"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Geobrønner og energilagre",
+      "phase": "bridge",
+      "questions": [
+        {
+          "candidate_id": "vulkan_draft_08",
+          "question": "Hvor mange geobrønner var oppgitt ved åpningen i 2010?",
+          "options": [
+            "7",
+            "14",
+            "28"
+          ],
+          "answer": "14",
+          "answerIndex": 1,
+          "knowledge": "Dette er tallet fra åpningsomtalen, ikke en opptelling av dagens anlegg.",
+          "claimIds": [
+            "claim_vulkan_energisentral_05"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_09",
+          "question": "Hvor dype er geobrønnene som brukes ved Vulkan energisentral?",
+          "options": [
+            "30 meter",
+            "100 meter",
+            "300 meter"
+          ],
+          "answer": "300 meter",
+          "answerIndex": 2,
+          "knowledge": "Brønnene gir tilgang til termisk energi fra berggrunnen.",
+          "claimIds": [
+            "claim_vulkan_energisentral_05",
+            "claim_vulkan_energisentral_06"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "reuse_candidate_subject_to_resolver",
+          "legacy_identity": {
+            "set_id": "by_vulkan_energisentral_set_2",
+            "id": "vulkan_energisentral_quiz_7",
+            "quiz_id": "by_vulkan_energisentral_set_2_q2",
+            "primary_knowledge_unit_id": "ku_by_bade_vulkan_oslo_og_bygg_93719c3e1c",
+            "knowledge_unit_ids": [
+              "ku_by_bade_vulkan_oslo_og_bygg_93719c3e1c"
+            ],
+            "question": "Hvor dype er geobrønnene som brukes ved Vulkan energisentral?",
+            "answer": "300 meter",
+            "decision": "retain_exact_question_and_answer_candidate"
+          }
+        },
+        {
+          "candidate_id": "vulkan_draft_10",
+          "question": "Hva var diameteren på geobrønnene i åpningsbeskrivelsen?",
+          "options": [
+            "15 centimeter",
+            "30 centimeter",
+            "60 centimeter"
+          ],
+          "answer": "15 centimeter",
+          "answerIndex": 0,
+          "knowledge": "De smale borehullene strakte seg flere hundre meter ned i berget.",
+          "claimIds": [
+            "claim_vulkan_energisentral_05"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_11",
+          "question": "Hvordan inngår geobrønnene i energisystemet gjennom året?",
+          "options": [
+            "De leverer elektrisitet om vinteren og varmtvann om sommeren",
+            "De bidrar til oppvarming om vinteren og kjøling om sommeren",
+            "De brukes bare til ventilasjon om sommeren"
+          ],
+          "answer": "De bidrar til oppvarming om vinteren og kjøling om sommeren",
+          "answerIndex": 1,
+          "knowledge": "Berggrunnen kan brukes både som varmekilde og til kjøleformål.",
+          "claimIds": [
+            "claim_vulkan_energisentral_06"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_12",
+          "question": "Hvilket volum hadde varmelageret ved åpningen i 2010?",
+          "options": [
+            "2 000 liter",
+            "5 000 liter",
+            "10 000 liter"
+          ],
+          "answer": "10 000 liter",
+          "answerIndex": 2,
+          "knowledge": "Den oppgitte lagertemperaturen var omkring 50 °C.",
+          "claimIds": [
+            "claim_vulkan_energisentral_07",
+            "draft_vulkan_opening_temp"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_13",
+          "question": "Hvilken temperatur ble oppgitt for kuldelageret ved åpningen?",
+          "options": [
+            "Omkring 4 °C",
+            "Omkring 20 °C",
+            "Omkring 50 °C"
+          ],
+          "answer": "Omkring 4 °C",
+          "answerIndex": 0,
+          "knowledge": "Kuldelageret var på 2 000 liter i den opprinnelige beskrivelsen.",
+          "claimIds": [
+            "claim_vulkan_energisentral_07",
+            "draft_vulkan_opening_temp"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_14",
+          "question": "Hvilket hotell var blant byggene sentralen skulle forsyne ved utbyggingen?",
+          "options": [
+            "Scandic Holmenkollen Park",
+            "Scandic Vulkan",
+            "Scandic St. Olavs plass"
+          ],
+          "answer": "Scandic Vulkan",
+          "answerIndex": 1,
+          "knowledge": "Hotellrom og tappevann gir varmebehov som kan dekkes gjennom det lokale anlegget.",
+          "claimIds": [
+            "claim_vulkan_energisentral_02",
+            "claim_vulkan_energisentral_04"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642",
+            "https://vulkanoslo.no/no/vulkan-en-energisentral/"
+          ],
+          "identity_decision": "new_identity_required"
+        }
+      ]
+    },
+    {
+      "title": "Varmegjenvinning og drift",
+      "phase": "final",
+      "questions": [
+        {
+          "candidate_id": "vulkan_draft_15",
+          "question": "Hva gjenvinner en av varmepumpene i energisentralen varme fra?",
+          "options": [
+            "Elektriske heiser i Majorstuhuset",
+            "Avløpsvannet fra Akerselva",
+            "Kjølediskene i Mathallen"
+          ],
+          "answer": "Kjølediskene i Mathallen",
+          "answerIndex": 2,
+          "knowledge": "Den gjenvunne varmen kan distribueres videre til andre forbrukere.",
+          "claimIds": [
+            "draft_vulkan_heatpump",
+            "claim_vulkan_energisentral_03"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+            "https://vulkanoslo.no/no/vulkan-en-energisentral/"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_16",
+          "question": "Hvorfor kan en isbank bidra til kjølingen på dagtid?",
+          "options": [
+            "Den lagrer kulde fra natten til perioder med stort kjølebehov",
+            "Den produserer elektrisk strøm når isen smelter",
+            "Den varmer opp berggrunnen ved å koke vann"
+          ],
+          "answer": "Den lagrer kulde fra natten til perioder med stort kjølebehov",
+          "answerIndex": 0,
+          "knowledge": "Kjøleproduksjonen kan fordeles over tid slik at effekttoppene blir mindre.",
+          "claimIds": [
+            "draft_vulkan_ice"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_17",
+          "question": "Hva kan supplere varmepumpene når varmebehovet er spesielt stort?",
+          "options": [
+            "Solceller uten lagring",
+            "Fjernvarme",
+            "Kuldelageret alene"
+          ],
+          "answer": "Fjernvarme",
+          "answerIndex": 1,
+          "knowledge": "Driftserfaringene viser at lokale varmepumper ikke dekker alle effekttopper.",
+          "claimIds": [
+            "draft_vulkan_backup"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_18",
+          "question": "Hva kan skje med varme som ikke trengs i bygningene?",
+          "options": [
+            "Den må alltid slippes ut gjennom takventiler",
+            "Den må omdannes til elektrisitet",
+            "Den kan føres tilbake til grunnen"
+          ],
+          "answer": "Den kan føres tilbake til grunnen",
+          "answerIndex": 2,
+          "knowledge": "Energibrønnene inngår i et system for å ta vare på varme.",
+          "claimIds": [
+            "draft_vulkan_return",
+            "claim_vulkan_energisentral_06"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html",
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_19",
+          "question": "Hvilken driftsutfordring ble beskrevet etter det første året med ferdig utbygd anlegg?",
+          "options": [
+            "For høy returtemperatur fra bygningene",
+            "For lav temperatur i uteluften om sommeren",
+            "For liten kapasitet i strømnettet til byens trikker"
+          ],
+          "answer": "For høy returtemperatur fra bygningene",
+          "answerIndex": 0,
+          "knowledge": "Varmefordelingen påvirkes av hvordan de enkelte bygningenes varmeanlegg fungerer.",
+          "claimIds": [
+            "draft_vulkan_returtemp"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_20",
+          "question": "Hva er fordelen med at kjøle- og varmebehov i ulike bygg kobles sammen?",
+          "options": [
+            "Alle bygg må holde samme temperatur",
+            "Varme fra et bygg som trenger kjøling kan brukes i et annet bygg",
+            "Byggene slipper å ha noe energibehov"
+          ],
+          "answer": "Varme fra et bygg som trenger kjøling kan brukes i et annet bygg",
+          "answerIndex": 1,
+          "knowledge": "Et felles distribusjonssystem kan utnytte at bygninger trenger ulike tjenester samtidig.",
+          "claimIds": [
+            "claim_vulkan_energisentral_03",
+            "claim_vulkan_energisentral_04"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://vulkanoslo.no/no/vulkan-en-energisentral/"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "vulkan_draft_21",
+          "question": "Hvilke opplysninger må sammenlignes for å undersøke om energianlegget leverer som planlagt?",
+          "options": [
+            "Antall butikker og antall fasadevinduer",
+            "Byggeår og antall besøkende",
+            "Beregnet energileveranse og målte driftsdata for samme periode og omfang"
+          ],
+          "answer": "Beregnet energileveranse og målte driftsdata for samme periode og omfang",
+          "answerIndex": 2,
+          "knowledge": "Historiske beregninger og observerte resultater må holdes atskilt. Åpningsdata er ikke dagens driftstall.",
+          "claimIds": [
+            "claim_vulkan_energisentral_08",
+            "draft_vulkan_returtemp"
+          ],
+          "question_type": "analysis",
+          "source": [
+            "https://www.bygg.no/bygg-energi/vulkan-apner-energisentral/1869642",
+            "https://www.energiaktuelt.no/-ufordring-med-hoey-returtemperatur.6525699-575509.html"
+          ],
+          "identity_decision": "new_identity_required"
+        }
+      ]
+    }
+  ],
+  "legacy_source": {
+    "file": "data/quiz/by/vulkan_energisentral_sets.json",
+    "sha": "d1685d0f919d7959ae85405eb6d39ca70c356a9d",
+    "rows": 15
+  },
+  "legacy_identity_ledger": [
+    {
+      "set_id": "by_vulkan_energisentral_set_1",
+      "id": "vulkan_energisentral_quiz_1",
+      "quiz_id": "by_vulkan_energisentral_set_1_q1",
+      "primary_knowledge_unit_id": "ku_by_vulkan_har_en_egen_energ_2d0a1066c5",
+      "knowledge_unit_ids": [
+        "ku_by_vulkan_har_en_egen_energ_2d0a1066c5"
+      ],
+      "question": "Hva er Vulkan energisentral først og fremst?",
+      "answer": "Et lokalt energisystem for varme og kjøling på Vulkan",
+      "decision": "retain_exact_question_and_answer_candidate"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_1",
+      "id": "vulkan_energisentral_quiz_2",
+      "quiz_id": "by_vulkan_energisentral_set_1_q2",
+      "primary_knowledge_unit_id": "ku_by_vulkan_beskrives_som_et__e79b6ac89c",
+      "knowledge_unit_ids": [
+        "ku_by_vulkan_beskrives_som_et__e79b6ac89c"
+      ],
+      "question": "Hva var Vulkan-området før transformasjonen på 2000-tallet?",
+      "answer": "Et tidligere industriområde ved Akerselva",
+      "decision": "retain_exact_question_and_answer_candidate"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_1",
+      "id": "vulkan_energisentral_quiz_3",
+      "quiz_id": "by_vulkan_energisentral_set_1_q3",
+      "primary_knowledge_unit_id": "ku_by_vulkan_ble_transformert__8cd423889e",
+      "knowledge_unit_ids": [
+        "ku_by_vulkan_ble_transformert__8cd423889e"
+      ],
+      "question": "Hvem transformerte og vitaliserte Vulkan i perioden 2004–2014 etter en helhetsplan fra LPO arkitekter?",
+      "answer": "Aspelin Ramm og Anthon B Nilsen",
+      "decision": "context_or_separate_place_scope_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_1",
+      "id": "vulkan_energisentral_quiz_4",
+      "quiz_id": "by_vulkan_energisentral_set_1_q4",
+      "primary_knowledge_unit_id": "ku_by_nar_byggene_pa_vulkan_tr_211fd9cd85",
+      "knowledge_unit_ids": [
+        "ku_by_nar_byggene_pa_vulkan_tr_211fd9cd85"
+      ],
+      "question": "Hvilket teknisk grep henter ekstra energi til Vulkan fra 300 meter under bakken?",
+      "answer": "Geobrønner",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_1",
+      "id": "vulkan_energisentral_quiz_5",
+      "quiz_id": "by_vulkan_energisentral_set_1_q5",
+      "primary_knowledge_unit_id": "ku_by_overskuddsvarme_fra_kj_l_4e59d7583b",
+      "knowledge_unit_ids": [
+        "ku_by_overskuddsvarme_fra_kj_l_4e59d7583b"
+      ],
+      "question": "Hva brukes overskuddsvarme fra kjøling av mat og lokaler til på Vulkan?",
+      "answer": "Romoppvarming og forvarming av varmtvann",
+      "decision": "retain_exact_question_and_answer_candidate"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_2",
+      "id": "vulkan_energisentral_quiz_6",
+      "quiz_id": "by_vulkan_energisentral_set_2_q1",
+      "primary_knowledge_unit_id": "ku_by_bygg_no_oppgir_at_vulkan_e3ae642e2c",
+      "knowledge_unit_ids": [
+        "ku_by_bygg_no_oppgir_at_vulkan_e3ae642e2c"
+      ],
+      "question": "Hvor mange geobrønner oppgis for Vulkan energisentral i Bygg.no sin tekniske oversikt?",
+      "answer": "14",
+      "decision": "historical_scope_required_preserve_identity_pending_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_2",
+      "id": "vulkan_energisentral_quiz_7",
+      "quiz_id": "by_vulkan_energisentral_set_2_q2",
+      "primary_knowledge_unit_id": "ku_by_bade_vulkan_oslo_og_bygg_93719c3e1c",
+      "knowledge_unit_ids": [
+        "ku_by_bade_vulkan_oslo_og_bygg_93719c3e1c"
+      ],
+      "question": "Hvor dype er geobrønnene som brukes ved Vulkan energisentral?",
+      "answer": "300 meter",
+      "decision": "retain_exact_question_and_answer_candidate"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_2",
+      "id": "vulkan_energisentral_quiz_8",
+      "quiz_id": "by_vulkan_energisentral_set_2_q3",
+      "primary_knowledge_unit_id": "ku_by_bygg_no_oppgir_varmelage_7b4e4bcc91",
+      "knowledge_unit_ids": [
+        "ku_by_bygg_no_oppgir_varmelage_7b4e4bcc91"
+      ],
+      "question": "Hva er riktig om varmelageret i Vulkan energisentral?",
+      "answer": "Det er oppgitt til 10 000 liter ved cirka 50 grader",
+      "decision": "historical_scope_required_preserve_identity_pending_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_2",
+      "id": "vulkan_energisentral_quiz_9",
+      "quiz_id": "by_vulkan_energisentral_set_2_q4",
+      "primary_knowledge_unit_id": "ku_by_bygg_no_oppgir_kuldelage_95a48b411e",
+      "knowledge_unit_ids": [
+        "ku_by_bygg_no_oppgir_kuldelage_95a48b411e"
+      ],
+      "question": "Hva er riktig om kuldelageret i Vulkan energisentral?",
+      "answer": "Det er oppgitt til 2 000 liter ved cirka 4 grader",
+      "decision": "historical_scope_required_preserve_identity_pending_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_2",
+      "id": "vulkan_energisentral_quiz_10",
+      "quiz_id": "by_vulkan_energisentral_set_2_q5",
+      "primary_knowledge_unit_id": "ku_by_bygg_no_oppgir_arlig_var_772718dc6c",
+      "knowledge_unit_ids": [
+        "ku_by_bygg_no_oppgir_arlig_var_772718dc6c"
+      ],
+      "question": "Hvilken årlig leveranse oppgir Bygg.no for varme fra Vulkan energisentral?",
+      "answer": "1,4–2 GWh",
+      "decision": "historical_scope_required_preserve_identity_pending_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_3",
+      "id": "vulkan_energisentral_quiz_11",
+      "quiz_id": "by_vulkan_energisentral_set_3_q1",
+      "primary_knowledge_unit_id": "ku_by_vulkan_7_11_tidligere_kj_4abc5a3bed",
+      "knowledge_unit_ids": [
+        "ku_by_vulkan_7_11_tidligere_kj_4abc5a3bed",
+        "ku_by_fasaden_produserer_solva_1c963ba30a"
+      ],
+      "question": "Hvilket bygg på Vulkan er integrert i energiforsyningen gjennom solvarme fra fasaden?",
+      "answer": "Vulkan 7–11, tidligere Bellonahuset",
+      "decision": "retain_exact_question_and_answer_candidate"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_3",
+      "id": "vulkan_energisentral_quiz_12",
+      "quiz_id": "by_vulkan_energisentral_set_3_q2",
+      "primary_knowledge_unit_id": "ku_by_vulkan_oslo_trekker_fram_841d4052d3",
+      "knowledge_unit_ids": [
+        "ku_by_vulkan_oslo_trekker_fram_841d4052d3"
+      ],
+      "question": "Hvilken energimerking trekkes fram for Scandic Vulkan i Vulkan-områdets egen presentasjon?",
+      "answer": "Norges første hotell i energiklasse A",
+      "decision": "context_or_separate_place_scope_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_3",
+      "id": "vulkan_energisentral_quiz_13",
+      "quiz_id": "by_vulkan_energisentral_set_3_q3",
+      "primary_knowledge_unit_id": "ku_by_lpo_beskriver_mathallen__ecca552076",
+      "knowledge_unit_ids": [
+        "ku_by_lpo_beskriver_mathallen__ecca552076"
+      ],
+      "question": "Hvilken bygning på Vulkan ble transformert fra gammelt broverksted til moderne mathall?",
+      "answer": "Mathallen",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_3",
+      "id": "vulkan_energisentral_quiz_14",
+      "quiz_id": "by_vulkan_energisentral_set_3_q4",
+      "primary_knowledge_unit_id": "ku_by_lpo_oppgir_at_mathallen__6a55bef34e",
+      "knowledge_unit_ids": [
+        "ku_by_lpo_oppgir_at_mathallen__6a55bef34e"
+      ],
+      "question": "Når åpnet Mathallen på Vulkan ifølge LPO?",
+      "answer": "2. oktober 2012",
+      "decision": "context_or_separate_place_scope_review"
+    },
+    {
+      "set_id": "by_vulkan_energisentral_set_3",
+      "id": "vulkan_energisentral_quiz_15",
+      "quiz_id": "by_vulkan_energisentral_set_3_q5",
+      "primary_knowledge_unit_id": "ku_by_vulkan_ble_utviklet_som__06f05cdeb8",
+      "knowledge_unit_ids": [
+        "ku_by_vulkan_ble_utviklet_som__06f05cdeb8"
+      ],
+      "question": "Hvilken kombinasjon beskriver best Vulkan etter transformasjonen?",
+      "answer": "Kultur, mat, kontor, bolig, hotell og lokal energiinfrastruktur",
+      "decision": "context_or_separate_place_scope_review"
+    }
+  ],
+  "validation": {
+    "candidate_count": 21,
+    "answer_positions": [
+      7,
+      7,
+      7
+    ],
+    "normal_opening_questions": 14,
+    "retained_identity_candidates": 5,
+    "legacy_rows_preserved": 15,
+    "warning": "Redaksjonelt utkast, ikke canonical quizpakke. Full faglig kontekst, teoribinding, påstandsgodkjenning, tidsavgrensning, migrering, runtime og oversettelser gjenstår."
+  }
+}
