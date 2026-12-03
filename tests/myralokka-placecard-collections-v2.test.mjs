@@ -43,7 +43,7 @@ test("Myraløkka does not surface park names, historic factories or agencies as 
   assert.ok(source.civication_store.every(p => p.kind === "physical_object"));
 });
 
-test("Myraløkka retains 42 stable quiz IDs, 40 linked Knowledge units and ten sourced QuizCard links", () => {
+test("Myraløkka retains 42 linked active questions, two historical Knowledge identities and ten sourced QuizCard links", () => {
   const quiz = load("data/quiz/natur/myralokka_sets.json");
   const cards = load("data/quizcards/natur/topp10_natur_akerselva_v1_batch02.json");
   const card = cards.cards.find(c => c.targetId === id);
@@ -64,9 +64,41 @@ test("Myraløkka retains 42 stable quiz IDs, 40 linked Knowledge units and ten s
   const preserved = load("data/knowledge/preserved_quiz_sources/myralokka_myragarden_legacy_20261116.json");
   assert.equal(preserved.status, "preserved_legacy_knowledge_only_not_playable");
   assert.deepEqual(preserved.questions.map(q => q.id), ["myralokka_s2_q5", "myralokka_s2_q6"]);
-  for (const legacy of preserved.questions) {
+  // The exact quiz and Knowledge IDs belong to previously earned player
+  // progress. Merely checking that *some* unit exists is not enough.
+  const protectedMyragardenHistory = [
+    {
+      id: "myralokka_s2_q5",
+      quiz_id: "natur_myralokka_set_2_q5",
+      knowledge_id: "ku_natur_arbeiderboligene_stod_fe_a7d573c3e7",
+      claim: "Arbeiderboligene stod ferdige i 1914."
+    },
+    {
+      id: "myralokka_s2_q6",
+      quiz_id: "natur_myralokka_set_2_q6",
+      knowledge_id: "ku_natur_arkitektene_christian_mo_87269ae2c5",
+      claim: "Arkitektene Christian Morgenstierne og Arne Eide tegnet anlegget."
+    }
+  ];
+  for (const expected of protectedMyragardenHistory) {
+    const legacy = preserved.questions.find(row => row.id === expected.id);
+    assert.ok(legacy, "Missing original historical question " + expected.id);
+    assert.equal(legacy.quiz_id, expected.quiz_id, "Historic quiz progression ID changed");
+    assert.equal(legacy.primary_knowledge_unit_id, expected.knowledge_id,
+      "Historic Knowledge memory ID changed");
+    assert.deepEqual(legacy.knowledge_unit_ids, [expected.knowledge_id]);
+    assert.equal(legacy.knowledge, expected.claim, "Preserved historical claim changed");
+    assert.equal(legacy.options[legacy.answerIndex], legacy.answer);
+    assert.equal(legacy.knowledge_link_status, "editorial_review_required",
+      "Do not invent a Natur subject for retired historical questions");
     assert.ok(!originals.has(legacy.id), "Retired question is still playable");
-    assert.ok(unitsById.has(legacy.primary_knowledge_unit_id), "Retired Knowledge memory disappeared");
+    assert.ok(!questions.some(row => row.quiz_id === expected.quiz_id),
+      "Retired quiz progression ID was reactivated");
+    const unit = unitsById.get(expected.knowledge_id);
+    assert.ok(unit, "Retired Knowledge memory disappeared");
+    assert.equal(unit.canonical_claim, expected.claim, "Canonical historical Knowledge was changed");
+    assert.ok(unit.quiz_refs.includes(expected.quiz_id),
+      "Canonical Knowledge lost its original quiz reference");
   }
   const newIds = ["myralokka_s2_q5_natur_20261116", "myralokka_s2_q6_natur_20261116"];
   for (const qid of newIds) {
