@@ -3,7 +3,7 @@
   "validatorVersion": "4.2.1",
   "placeId": "gronland_basarene",
   "placeFile": "data/places/by/oslo/places/gronland_basarene.json",
-  "status": "metadata_correction_required",
+  "status": "ready_v4_2",
   "identity": {
     "status": "resolved",
     "represents": "Kjøpesenteret Grønland Basar i Tøyengata, med eldre husrekke og nyere senterdel",
@@ -15,12 +15,13 @@
   },
   "metadataSnapshot": {
     "name": "Grønland basarene",
-    "year": 1901,
+    "year": 2006,
     "category": "by",
     "coordinates": {
       "lat": 59.91278287002734,
       "lon": 10.76391148376898
-    }
+    },
+    "period": "2005–2006"
   },
   "textHashes": {
     "algorithm": "sha256",
@@ -247,7 +248,7 @@
       "status": "passed",
       "reviewedAt": "2026-12-03",
       "reviewer": "History Go kildegjennomgang",
-      "notes": "Historiske påstander kontrollert mot åpne kilder. Metadataår 1901 avviker fra senterets byggeår 2005–06; identitet/år må avklares separat før merge."
+      "notes": "Historiske påstander kontrollert mot åpne kilder. Metadataår 1901 avviker fra senterets byggeår 2005–06; identitet/år må avklares separat før merge. Metadataår kontrollert særskilt: Oslo byleksikon, Tøyengata 2–4–6, oppgir oppføring 2005–06. Metadataåret 2006 angir sluttåret i byggeperioden, ikke en dokumentert eksakt åpningsdato. Eldre husrekke dateres separat."
     },
     "editorial": {
       "status": "passed",
@@ -345,5 +346,5 @@
     "editorialReview": "passed",
     "validatorVersion": "4.2.1"
   },
-  "reviewsNotes": " Metadataåret er ikke avklart mot objektets identitet og artikkelens dateringer. ready_v4_2 er trukket tilbake. Historiske reviews i completion er ikke en gjeldende produksjonsgodkjenning; denne pakken skal ikke merges som ferdig før metadataavviket er løst."
+  "reviewsNotes": "Oslo byleksikon, Tøyengata 2–4–6, oppgir oppføring 2005–06. Metadataåret 2006 angir sluttåret i byggeperioden, ikke en dokumentert eksakt åpningsdato. Eldre husrekke dateres separat. Metadataavviket er løst mot lest kilde 2026-12-03. Øvrig PR-integrering og CI gjenstår."
 }
