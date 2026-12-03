@@ -147,3 +147,9 @@ kjører de felles Fagverk-auditene én gang.
 ## Place-open: draft-aware four-place browser proof
 
 The existing generated-data, typecheck, build-parity and runtime-contract job remains active on every relevant PR update, including drafts. The existing Four Oslo Places app 390/1440 job is deferred until ready_for_review and reruns on subsequent ready-PR commits. Manual dispatch retains both jobs. Converting to draft cancels obsolete read-only proof runs. Do not merge a ready PR based on a skipped draft job: require actual successful final-head browser evidence. The existing CI routing audit checks these conditions. No test assertion or job name is removed.
+
+## Four existing place-specific browser workflows
+
+Aker Brygge, Tjuvholmen and Akerselva retain their existing static assertions on every relevant draft update; only browser setup, execution and browser artifact upload are deferred. Rockefeller has no separate static assertion in its browser-only workflow, so its existing job is deferred in its entirety. Ready-for-review and later pushes rerun all original acceptance steps. The existing routing audit guards the triggers and conditions. No job names, test commands or final acceptance scope change. Require actual successful browser evidence on the final ready head, not a skipped draft result.
+
+The branch-scoped Aker Brygge v1 sync writer is a retirement candidate: PR #7432 is merged, but its dedicated branch still exists. Do not delete or cancel write workflows until branch and queued-run state, required checks and permanent replacement coverage have been verified.

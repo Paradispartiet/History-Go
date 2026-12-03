@@ -477,6 +477,30 @@ export function auditWorkflowRouting() {
   }
   if (!eventBlock(placeOpenSource, 'workflow_dispatch')) failures.push('place-open-payloads.yml: manual full proof is missing');
 
+  // Specific Place proofs follow the common draft/ready contract. Keep
+  // static assertions on drafts; never accept skipped browser evidence as final.
+  const placeProofSteps = [["aker-brygge-structures-placecard-browser.yml",["Install Chromium only","Open both Structures and all five Brand details at 390px and 1440px"]],["tjuvholmen-structures-placecard-browser.yml",["Install Chromium","Verify real app collection preview, click, popup and image at phone and desktop width"]],["akerselva-placecard-browser.yml",["Locate installed Chrome","Live app mobile and desktop PlaceCard acceptance"]],["rockefeller-v1-browser.yml",null]];
+  for (const [file, browserSteps] of placeProofSteps) {
+    const source = workflows.find((workflow) => workflow.file === file)?.source ?? '';
+    const trigger = eventBlock(source, 'pull_request') ?? '';
+    if (!trigger.includes('types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]')) {
+      failures.push(file + ': missing final-head ready/synchronize triggers');
+    }
+    const guard = "github.event_name != 'pull_request' || github.event.pull_request.draft == false";
+    if (browserSteps) {
+      for (const step of browserSteps) {
+        if (!source.includes('      - name: ' + step + '\n        if: ' + guard)) {
+          failures.push(file + ': missing draft guard for ' + step);
+        }
+      }
+      if (!source.includes('        if: always() && (' + guard + ')')) {
+        failures.push(file + ': missing final browser artifact guard');
+      }
+    } else if (!source.includes('  browser:\n    if: ' + guard)) {
+      failures.push(file + ': missing full browser job guard');
+    }
+  }
+
   const scenarios = [];
   for (const scenario of routingScenarios) {
     const routes = scenarioRoutes(workflows, scenario.paths);
