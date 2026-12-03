@@ -1,0 +1,64 @@
+{
+  "sourcePacket": "data/places/production/bogstadveien.json",
+  "sourceCommit": "b9c06e0f6ea564f161d61cbaf5e0efc630d06e92",
+  "purpose": "Tapfri bevaring av eldre felt som ikke tilhører 4.2-produksjonspakkens schema. De gamle ferdigpåstandene er historiske metadata, ikke en ny godkjenning.",
+  "packetFields": {
+    "collections": {
+      "people": [
+        "oscar_mathisen"
+      ],
+      "objects": [
+        "bogstadveien_oscar_mathisen_blaaskilt"
+      ],
+      "brands": [
+        "blue_master",
+        "by_timo",
+        "henri_lloyd",
+        "janus",
+        "moo",
+        "varsity_headwear",
+        "georg_a_nilsen"
+      ],
+      "structures": [
+        "bogstadveien_39"
+      ],
+      "status": "complete",
+      "image_coverage_percent": 100
+    },
+    "roundsReadiness": {
+      "people": "ready_existing_oscar_mathisen",
+      "objects": "ready_blue_plaque",
+      "brands": "ready_georg_a_nilsen",
+      "structures": "ready_bogstadveien_39",
+      "quiz": "ready_reused_rich_8x7",
+      "leksikon": "ready_one_article_ten_anchors",
+      "sprak": "ready_six_entries",
+      "stories": "ready_one_episode_v1",
+      "readings": "ready_four_link_only",
+      "fagverk": "ready_full_curated",
+      "quizcard": "ready_reused_existing_flip",
+      "frontImage": "ready_real_portrait_variant"
+    },
+    "source_conflicts": [
+      {
+        "claim": "Bogstadveiens synlige butikkprofil dokumenterer høy kjøpekraft.",
+        "status": "rejected",
+        "reason": "Gateobservasjon og merkevarer kan ikke dokumentere kunders økonomi."
+      },
+      {
+        "claim": "2014-ombyggingen beviser at handelen eller tryggheten økte.",
+        "status": "rejected",
+        "reason": "Kildene dokumenterer fysiske tiltak og prioriteringer, ikke alene kausal effekt."
+      }
+    ]
+  },
+  "quizReadinessFields": {
+    "status": "canonical_rich_8x7_reused",
+    "quizTargetId": "bogstadveien",
+    "sourceBrief": "data/quiz/production_briefs/by/bogstadveien.json",
+    "productionContext": "data/quiz/production_context/by/bogstadveien.json",
+    "normalOpeningQuestions": 14,
+    "totalQuestions": 56,
+    "reuseDecision": "Eksisterende 8×7 beholdes; profilen renses for udokumentert kjøpekraft/prisnivå og ny source-first produksjonskontekst materialiseres."
+  }
+}
