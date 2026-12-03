@@ -1,0 +1,1217 @@
+{
+  "status": "editorial_draft_not_runtime",
+  "targetId": "gronland_basarene",
+  "categoryId": "by",
+  "identity": {
+    "status": "resolved",
+    "represents": "Kjøpesenteret Grønland Basar i Tøyengata, med eldre husrekke og nyere senterdel",
+    "period": "Eldre bebyggelse og senterutbygging 2005–06",
+    "excludes": [
+      "Grønlands torg som selvstendig sted",
+      "Andre historiske basaranlegg"
+    ]
+  },
+  "source_packet": "data/places/production/gronland_basarene.json",
+  "source_review": {
+    "sources": [
+      {
+        "url": "https://oslobyleksikon.no/side/T%C3%B8yengata",
+        "note": "Tøyengata, nr. 2–4–6 kontrollert."
+      },
+      {
+        "url": "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)",
+        "note": "Tøyenbekken, nr. 4–6 og nr. 5 kontrollert. Byggene må ikke blandes."
+      },
+      {
+        "url": "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/",
+        "note": "Senterets artikkel datert 24. juni 2021 kontrollert. Oppgitte historiske bygningsaldre er omtrentlige; verneverdige betyr ikke dokumentert fredet."
+      }
+    ]
+  },
+  "profile_proposal": {
+    "profile": "narrow",
+    "sets": 3,
+    "questions_per_set": 7,
+    "reason": "Avgrenset kjøpesenter og bygningskompleks; ingen fyllstoff om hele bydelen eller tidligere politistasjon."
+  },
+  "candidate_curriculum": {
+    "module_ids": [
+      "kur_by_04_historiske_lag_og_transformasjon",
+      "kur_by_05_arbeid_handel_og_naering"
+    ],
+    "emne_ids": [
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_transformasjon_ombruk",
+      "em_by_kommersielle_gater"
+    ],
+    "method_ids": [
+      "met_for_etter"
+    ],
+    "topic_hook_ids": [
+      "his_ombruk"
+    ],
+    "thinker_ids": [
+      "aldo_rossi"
+    ],
+    "works": [
+      "The Architecture of the City"
+    ]
+  },
+  "additional_claim_candidates": [
+    {
+      "id": "draft_basar_addresses",
+      "statement": "Senteret omfatter Tøyengata 2–4–6 og forretnings- og boligkomplekset Tøyenbekken 4–6.",
+      "sourceUrls": [
+        "https://oslobyleksikon.no/side/T%C3%B8yengata",
+        "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+      ],
+      "sourceLocation": "Bygninger m.m., de aktuelle adressene",
+      "review_status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_basar_upper_floors",
+      "statement": "Delen i Tøyenbekken 4–6 ble oppført med en høy butikketasje og opptil tre boligetasjer over.",
+      "sourceUrls": [
+        "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+      ],
+      "sourceLocation": "Nr. 4–6",
+      "review_status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_basar_wood",
+      "statement": "Senterets egen historikk omtaler bevarte små trehus langs Tøyengata.",
+      "sourceUrls": [
+        "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/"
+      ],
+      "sourceLocation": "Artikkel 24. juni 2021",
+      "review_status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_basar_station_separate",
+      "statement": "Den tidligere politistasjonen ligger i Tøyenbekken 5, mens forretnings- og boligkomplekset er oppført i nr. 4–6.",
+      "sourceUrls": [
+        "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+      ],
+      "sourceLocation": "Nr. 4–6 og nr. 5",
+      "review_status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_basar_bekkegata",
+      "statement": "Tøyenbekken het tidligere Bekkegata; gaten fikk dagens navn i 1952.",
+      "sourceUrls": [
+        "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+      ],
+      "sourceLocation": "Innledningen",
+      "review_status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_basar_street_extent",
+      "statement": "Tøyengata går fra Grønlandsleiret til Finnmarkgata.",
+      "sourceUrls": [
+        "https://oslobyleksikon.no/side/T%C3%B8yengata"
+      ],
+      "sourceLocation": "Innledningen",
+      "review_status": "source_read_candidate_not_canonical"
+    },
+    {
+      "id": "draft_basar_conservation",
+      "statement": "Senterets historikk omtaler eldre bygninger i Tøyengata som verneverdige, uten å angi juridisk vernestatus.",
+      "sourceUrls": [
+        "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/"
+      ],
+      "sourceLocation": "Artikkel 24. juni 2021",
+      "review_status": "source_read_candidate_not_canonical"
+    }
+  ],
+  "sets": [
+    {
+      "title": "Utbyggingen og adressen",
+      "phase": "opening",
+      "questions": [
+        {
+          "candidate_id": "basar_draft_01",
+          "question": "Når ble den nye delen av Grønland Basar oppført?",
+          "options": [
+            "2005–06",
+            "1995–96",
+            "2015–16"
+          ],
+          "answer": "2005–06",
+          "answerIndex": 0,
+          "knowledge": "Utbyggingen knyttet en ny senterdel til eldre hus langs Tøyengata.",
+          "claimIds": [
+            "claim_gronland_basarene_03",
+            "claim_gronland_basarene_08"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_%28gate%29",
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_02",
+          "question": "Hvem var byggherre for kjøpesenteret?",
+          "options": [
+            "Eiendomsspar",
+            "Olav Thon Gruppen",
+            "Entra"
+          ],
+          "answer": "Olav Thon Gruppen",
+          "answerIndex": 1,
+          "knowledge": "Olav Thon Gruppen stod bak utbyggingen som også omfattet boliger.",
+          "claimIds": [
+            "claim_gronland_basarene_03",
+            "claim_gronland_basarene_05"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_%28gate%29"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_03",
+          "question": "Hvilket arkitektkontor tegnet senteret?",
+          "options": [
+            "LPO",
+            "Lund+Slaatto",
+            "Thorenfeldt"
+          ],
+          "answer": "Thorenfeldt",
+          "answerIndex": 2,
+          "knowledge": "Prosjektet kombinerte ny bebyggelse med eldre hus langs Tøyengata.",
+          "claimIds": [
+            "claim_gronland_basarene_04",
+            "claim_gronland_basarene_08"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_%28gate%29",
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_04",
+          "question": "Hvilken gård har Tøyengata navn etter?",
+          "options": [
+            "Tøyen gård",
+            "Kampen gård",
+            "Grüner gård"
+          ],
+          "answer": "Tøyen gård",
+          "answerIndex": 0,
+          "knowledge": "Gaten hadde navnet allerede før byutvidelsen i 1857.",
+          "claimIds": [
+            "claim_gronland_basarene_01"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_05",
+          "question": "Hvilken adresse har den eldre husrekken som ble integrert i basaren?",
+          "options": [
+            "Tøyengata 25–27–29",
+            "Tøyengata 2–4–6",
+            "Tøyengata 31–33"
+          ],
+          "answer": "Tøyengata 2–4–6",
+          "answerIndex": 1,
+          "knowledge": "Bygningene ved de laveste husnumrene inngår i senteranlegget.",
+          "claimIds": [
+            "draft_basar_addresses"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_06",
+          "question": "Hvilke to gater fikk senteret også innganger fra, ved siden av Tøyengata?",
+          "options": [
+            "Schweigaards gate og Motzfeldts gate",
+            "Smalgangen og Brugata",
+            "Grønland og Norbygata"
+          ],
+          "answer": "Grønland og Norbygata",
+          "answerIndex": 2,
+          "knowledge": "Flere innganger knytter butikkområdet til det omkringliggende gatenettet.",
+          "claimIds": [
+            "claim_gronland_basarene_07"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_07",
+          "question": "Hva rommet utbyggingen i tillegg til butikker?",
+          "options": [
+            "Boliger",
+            "En skole",
+            "Et hotell"
+          ],
+          "answer": "Boliger",
+          "answerIndex": 0,
+          "knowledge": "I Tøyenbekken-delen ligger boligetasjer over butikketasjen.",
+          "claimIds": [
+            "claim_gronland_basarene_05",
+            "draft_basar_upper_floors"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_%28gate%29",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+          ],
+          "identity_decision": "new_identity_required"
+        }
+      ]
+    },
+    {
+      "title": "De eldre husene og butikkgaten",
+      "phase": "bridge",
+      "questions": [
+        {
+          "candidate_id": "basar_draft_08",
+          "question": "Fra hvilket århundre stammer flere av de eldre bygningene i senteret?",
+          "options": [
+            "1600-tallet",
+            "1800-tallet",
+            "1700-tallet"
+          ],
+          "answer": "1800-tallet",
+          "answerIndex": 1,
+          "knowledge": "De eldre bygningene ble tatt med i senterutbyggingen.",
+          "claimIds": [
+            "claim_gronland_basarene_09",
+            "claim_gronland_basarene_08"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/",
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_09",
+          "question": "Hva skjedde med de eldre husene langs Tøyengata under utbyggingen?",
+          "options": [
+            "De ble flyttet til en annen gate",
+            "De ble erstattet av kopier",
+            "De ble bevart og koblet til senteret"
+          ],
+          "answer": "De ble bevart og koblet til senteret",
+          "answerIndex": 2,
+          "knowledge": "Senteret ble bygd som et anlegg med både eldre og nyere bebyggelse.",
+          "claimIds": [
+            "claim_gronland_basarene_02",
+            "claim_gronland_basarene_08"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/",
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "semantic_reuse_candidate_not_approved",
+          "legacy_identity": {
+            "set_id": "by_gronland_basarene_set_1",
+            "id": "gronland_basarene_quiz_2",
+            "quiz_id": "by_gronland_basarene_set_1_q2",
+            "primary_knowledge_unit_id": "ku_by_det_s_rpregede_ved_gr_nl_30a216dc36",
+            "knowledge_unit_ids": [
+              "ku_by_det_s_rpregede_ved_gr_nl_30a216dc36",
+              "ku_by_de_verneverdige_husene_l_6611dbdfa1",
+              "ku_by_det_gj_r_at_stedet_kan_l_c411fea166"
+            ],
+            "question": "Hvorfor er gamle Grønland mer relevant for å forstå basaren enn bare året kjøpesenterdelen åpnet?",
+            "answer": "Fordi gamle hus langs Tøyengata er bevart og bygget inn i anlegget",
+            "decision": "retain_fact_core_review_identity"
+          }
+        },
+        {
+          "candidate_id": "basar_draft_10",
+          "question": "Hvordan ble butikkene organisert inne i det nye anlegget?",
+          "options": [
+            "Langs en innvendig butikkgate",
+            "Rundt et åpent gårdstun",
+            "I en frittliggende markedshall"
+          ],
+          "answer": "Langs en innvendig butikkgate",
+          "answerIndex": 0,
+          "knowledge": "Butikkgaten ble knyttet sammen med de eldre husene.",
+          "claimIds": [
+            "claim_gronland_basarene_06",
+            "claim_gronland_basarene_08"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata",
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_11",
+          "question": "Omtrent hvor mange butikker beskrives i det opprinnelige anlegget?",
+          "options": [
+            "10",
+            "20",
+            "50"
+          ],
+          "answer": "20",
+          "answerIndex": 1,
+          "knowledge": "Dette er et historisk oppgitt omfang, ikke et løpende antall butikker.",
+          "claimIds": [
+            "claim_gronland_basarene_06"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_12",
+          "question": "Hvor mange boligetasjer var det på det meste over butikketasjen i Tøyenbekken 4–6?",
+          "options": [
+            "To",
+            "Fem",
+            "Tre"
+          ],
+          "answer": "Tre",
+          "answerIndex": 2,
+          "knowledge": "Den høye butikketasjen og boligetasjene var samlet i samme bygg.",
+          "claimIds": [
+            "draft_basar_upper_floors"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_13",
+          "question": "Hvilket materiale omtales i beskrivelsen av flere av de små, bevarte husene?",
+          "options": [
+            "Tre",
+            "Betong",
+            "Stål"
+          ],
+          "answer": "Tre",
+          "answerIndex": 0,
+          "knowledge": "Senterets egen historikk beskriver små trehus som del av den eldre bebyggelsen.",
+          "claimIds": [
+            "draft_basar_wood"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_14",
+          "question": "Hvor kan man se de eldre fasadene?",
+          "options": [
+            "Bare fra Tøyengata",
+            "Både fra gaten og inne i senteret",
+            "Bare fra butikkgaten"
+          ],
+          "answer": "Både fra gaten og inne i senteret",
+          "answerIndex": 1,
+          "knowledge": "Sammenbyggingen gjør den eldre bebyggelsen synlig også innendørs.",
+          "claimIds": [
+            "claim_gronland_basarene_10",
+            "claim_gronland_basarene_08"
+          ],
+          "question_type": "observation",
+          "source": [
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/",
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "new_identity_required"
+        }
+      ]
+    },
+    {
+      "title": "Gatene og bygningshistorien",
+      "phase": "final",
+      "questions": [
+        {
+          "candidate_id": "basar_draft_15",
+          "question": "Hvilket husnummer i Tøyenbekken tilhører den tidligere politistasjonen?",
+          "options": [
+            "4",
+            "6",
+            "5"
+          ],
+          "answer": "5",
+          "answerIndex": 2,
+          "knowledge": "Politistasjonen er et eget historisk bygg, ikke samme oppføring som senterets del i nr. 4–6.",
+          "claimIds": [
+            "draft_basar_station_separate"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_16",
+          "question": "Hva het Tøyenbekken før gaten fikk dagens navn?",
+          "options": [
+            "Bekkegata",
+            "Berggata",
+            "Torggata"
+          ],
+          "answer": "Bekkegata",
+          "answerIndex": 0,
+          "knowledge": "Navnet Bekkegata var i bruk før byutvidelsen i 1857; Tøyenbekken ble gatenavn i 1952.",
+          "claimIds": [
+            "draft_basar_bekkegata"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_17",
+          "question": "Mellom hvilke gater går Tøyengata?",
+          "options": [
+            "Storgata og Hausmanns gate",
+            "Grønlandsleiret og Finnmarkgata",
+            "Schweigaards gate og Oslo gate"
+          ],
+          "answer": "Grønlandsleiret og Finnmarkgata",
+          "answerIndex": 1,
+          "knowledge": "Basaren ligger ved den nedre delen av Tøyengata.",
+          "claimIds": [
+            "draft_basar_street_extent",
+            "draft_basar_addresses"
+          ],
+          "question_type": "fact",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_18",
+          "question": "Hva skiller senterets kombinasjon av butikker og boliger fra et rent butikkanlegg?",
+          "options": [
+            "Butikkene er fordelt på flere leietakere",
+            "Anlegget har inngang fra en gate",
+            "Bygningen rommer også boligfunksjoner"
+          ],
+          "answer": "Bygningen rommer også boligfunksjoner",
+          "answerIndex": 2,
+          "knowledge": "Flere funksjoner i samme bygningskompleks er et konkret eksempel på funksjonsblanding.",
+          "claimIds": [
+            "claim_gronland_basarene_05",
+            "draft_basar_upper_floors"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_%28gate%29",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_(gate)"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_19",
+          "question": "Hvorfor kan ikke alle fasadene i Grønland Basar dateres til 2005–06?",
+          "options": [
+            "Utbyggingen omfatter også bygninger fra 1800-tallet",
+            "Byggeåret gjelder bare politistasjonen",
+            "Alle fasadene ble oppført i 2005–06"
+          ],
+          "answer": "Utbyggingen omfatter også bygninger fra 1800-tallet",
+          "answerIndex": 0,
+          "knowledge": "Senterets byggeperiode må skilles fra alderen på de bevarte husene.",
+          "claimIds": [
+            "claim_gronland_basarene_03",
+            "claim_gronland_basarene_09"
+          ],
+          "question_type": "context",
+          "source": [
+            "https://oslobyleksikon.no/side/T%C3%B8yengata",
+            "https://oslobyleksikon.no/side/T%C3%B8yenbekken_%28gate%29",
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/"
+          ],
+          "identity_decision": "new_identity_required"
+        },
+        {
+          "candidate_id": "basar_draft_20",
+          "question": "Hvilken dokumentasjon er best egnet til å skille eldre hus fra den nye senterdelen?",
+          "options": [
+            "Dagens butikkoversikt alene",
+            "Historiske kart og bygningstegninger sammenholdt med dagens fasader",
+            "Et kart uten opplysninger om byggeår"
+          ],
+          "answer": "Historiske kart og bygningstegninger sammenholdt med dagens fasader",
+          "answerIndex": 1,
+          "knowledge": "Før-og-etter-analyse kan vise hvilke bygninger som ble beholdt da anlegget ble bygd.",
+          "claimIds": [
+            "claim_gronland_basarene_08",
+            "claim_gronland_basarene_10"
+          ],
+          "question_type": "analysis",
+          "source": [
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/",
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "new_identity_required",
+          "proposed_method_id": "met_for_etter"
+        },
+        {
+          "candidate_id": "basar_draft_21",
+          "question": "Hva viser de bevarte husene om forholdet mellom byens bygninger og nye funksjoner?",
+          "options": [
+            "Nye handelsfunksjoner forutsetter alltid riving",
+            "Eldre bygninger kan bare brukes til sitt opprinnelige formål",
+            "Eldre bygningsformer kan inngå i nye anlegg"
+          ],
+          "answer": "Eldre bygningsformer kan inngå i nye anlegg",
+          "answerIndex": 2,
+          "knowledge": "Aldo Rossis vekt på byformens kontinuitet gir et perspektiv på at eldre bygninger kan bestå når funksjonene endres.",
+          "claimIds": [
+            "claim_gronland_basarene_02",
+            "claim_gronland_basarene_08"
+          ],
+          "question_type": "analysis",
+          "source": [
+            "https://gronlandbasar.no/nyhet/gronland-basar-gammel-og-ny-arkitektur/",
+            "https://oslobyleksikon.no/side/T%C3%B8yengata"
+          ],
+          "identity_decision": "semantic_reuse_candidate_not_approved",
+          "legacy_identity": {
+            "set_id": "by_gronland_basarene_set_4",
+            "id": "gronland_basarene_quiz_22",
+            "quiz_id": "by_gronland_basarene_set_4_q4",
+            "primary_knowledge_unit_id": "ku_by_rossi_er_opptatt_av_at_b_6fe0b57741",
+            "knowledge_unit_ids": [
+              "ku_by_rossi_er_opptatt_av_at_b_6fe0b57741",
+              "ku_by_gr_nland_basar_er_et_god_e61c95e33a"
+            ],
+            "question": "Hva blir Aldo Rossi særlig nyttig til å se i Grønland Basar?",
+            "answer": "At eldre byformer kan overleve inne i et nytt kommersielt prosjekt",
+            "decision": "retain_fact_core_review_identity"
+          },
+          "proposed_theory": {
+            "topic_hook_id": "his_ombruk",
+            "emne_id": "em_by_transformasjon_ombruk",
+            "thinker_id": "aldo_rossi",
+            "work": "The Architecture of the City",
+            "why_it_helps": "Skiller kontinuitet i bebyggelse fra endringer i bruk; endelig faglig kontroll gjenstår."
+          }
+        }
+      ]
+    }
+  ],
+  "legacy_source": {
+    "file": "data/quiz/by/gronland_basarene_sets.json",
+    "sha": "7b46c25a710e90bf8f179578b66e83a6eacca49c",
+    "rows": 42
+  },
+  "legacy_identity_ledger": [
+    {
+      "set_id": "by_gronland_basarene_set_1",
+      "id": "gronland_basarene_quiz_1",
+      "quiz_id": "by_gronland_basarene_set_1_q1",
+      "primary_knowledge_unit_id": "ku_by_gr_nland_basar_ligger_i__d746d576cf",
+      "knowledge_unit_ids": [
+        "ku_by_gr_nland_basar_ligger_i__d746d576cf",
+        "ku_by_gr_nlands_torg_var_et_vi_ec40f996c5"
+      ],
+      "question": "Hva lå under og rundt dagens Grønland Basar før stedet ble et nyere handels- og serveringskompleks?",
+      "answer": "Et gammelt handels- og markedslandskap knyttet til Grønland torg",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_1",
+      "id": "gronland_basarene_quiz_2",
+      "quiz_id": "by_gronland_basarene_set_1_q2",
+      "primary_knowledge_unit_id": "ku_by_det_s_rpregede_ved_gr_nl_30a216dc36",
+      "knowledge_unit_ids": [
+        "ku_by_det_s_rpregede_ved_gr_nl_30a216dc36",
+        "ku_by_de_verneverdige_husene_l_6611dbdfa1",
+        "ku_by_det_gj_r_at_stedet_kan_l_c411fea166"
+      ],
+      "question": "Hvorfor er gamle Grønland mer relevant for å forstå basaren enn bare året kjøpesenterdelen åpnet?",
+      "answer": "Fordi gamle hus langs Tøyengata er bevart og bygget inn i anlegget",
+      "decision": "retain_fact_core_review_identity"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_1",
+      "id": "gronland_basarene_quiz_3",
+      "quiz_id": "by_gronland_basarene_set_1_q3",
+      "primary_knowledge_unit_id": "ku_by_midt_i_dagens_handel_og__6db2f1a3b2",
+      "knowledge_unit_ids": [
+        "ku_by_midt_i_dagens_handel_og__6db2f1a3b2",
+        "ku_by_arrestcellene_finnes_for_fc21467d3f",
+        "ku_by_det_gir_stedet_en_uvanli_f31a8086d3"
+      ],
+      "question": "Hva er det sterkeste historiske motstykket til dagens basarstemning i Tøyengata og Tøyenbekken?",
+      "answer": "Den gamle politistasjonen med arrestceller og statlig kontroll",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_1",
+      "id": "gronland_basarene_quiz_4",
+      "quiz_id": "by_gronland_basarene_set_1_q4",
+      "primary_knowledge_unit_id": "ku_by_basar_peker_ikke_bare_pa_86db5399cb",
+      "knowledge_unit_ids": [
+        "ku_by_basar_peker_ikke_bare_pa_86db5399cb",
+        "ku_by_pa_gr_nland_blir_ordet_e_fb888cb1e3",
+        "ku_by_dagens_anlegg_fors_ker_d_c24c1bf525"
+      ],
+      "question": "Hva gjør navnet «basar» mer presist her enn ordet «kjøpesenter»?",
+      "answer": "Stedet skriver seg inn i en eldre handels- og markedslogikk på Grønland",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_1",
+      "id": "gronland_basarene_quiz_5",
+      "quiz_id": "by_gronland_basarene_set_1_q5",
+      "primary_knowledge_unit_id": "ku_by_gr_nland_basar_ligger_ik_6331053e52",
+      "knowledge_unit_ids": [
+        "ku_by_gr_nland_basar_ligger_ik_6331053e52",
+        "ku_by_derfor_blir_stedet_lest__796a92d473",
+        "ku_by_den_tette_passasjen_mell_168b7ba001"
+      ],
+      "question": "Hva forteller nærheten til Grønland T-bane og de travle gatene rundt om hvorfor basaren aldri leses som et isolert kjøpesenter?",
+      "answer": "Den ligger midt i et kontinuerlig hverdagsdrag av gjennomgang, handel og opphold",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_1",
+      "id": "gronland_basarene_quiz_6",
+      "quiz_id": "by_gronland_basarene_set_1_q6",
+      "primary_knowledge_unit_id": "ku_by_det_som_gj_r_gr_nland_ba_df3c9d2aa4",
+      "knowledge_unit_ids": [
+        "ku_by_det_som_gj_r_gr_nland_ba_df3c9d2aa4",
+        "ku_by_stedet_fungerer_som_et_l_74f514a95c"
+      ],
+      "question": "Hva er den mest minneverdige historiske kontrasten i Grønland Basar som sted?",
+      "answer": "At gamle handels- og kontrollbygg nå rommer handel, mat og museum side om side",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_2",
+      "id": "gronland_basarene_quiz_7",
+      "quiz_id": "by_gronland_basarene_set_2_q1",
+      "primary_knowledge_unit_id": "ku_by_den_gamle_politistasjone_a047593d1f",
+      "knowledge_unit_ids": [
+        "ku_by_den_gamle_politistasjone_a047593d1f",
+        "ku_by_bygget_markerer_derfor_b_73edd088e4"
+      ],
+      "question": "Når ble den gamle Grønland politistasjon i Tøyenbekken 5 oppført?",
+      "answer": "1900–1902",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_2",
+      "id": "gronland_basarene_quiz_8",
+      "quiz_id": "by_gronland_basarene_set_2_q2",
+      "primary_knowledge_unit_id": "ku_by_politistasjonen_i_bekkeg_f9d2cd1654",
+      "knowledge_unit_ids": [
+        "ku_by_politistasjonen_i_bekkeg_f9d2cd1654",
+        "ku_by_kunnskap_om_arkitekten_e_0da952ad6b"
+      ],
+      "question": "Hvem tegnet den gamle Grønland politistasjon som i dag er del av fortellingen rundt Grønland Basar?",
+      "answer": "Henry Coll",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_2",
+      "id": "gronland_basarene_quiz_9",
+      "quiz_id": "by_gronland_basarene_set_2_q3",
+      "primary_knowledge_unit_id": "ku_by_politiet_hadde_tidligere_cd3fab4635",
+      "knowledge_unit_ids": [
+        "ku_by_politiet_hadde_tidligere_cd3fab4635",
+        "ku_by_den_nye_stasjonen_viser__48ab29fa01"
+      ],
+      "question": "Hvorfor ble det bygd en ny politistasjon på Grønland rundt 1900?",
+      "answer": "De eldre lokalene hadde for få og for dårlige arrestrom",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_2",
+      "id": "gronland_basarene_quiz_10",
+      "quiz_id": "by_gronland_basarene_set_2_q4",
+      "primary_knowledge_unit_id": "ku_by_under_okkupasjonen_holdt_eb4a4cd407",
+      "knowledge_unit_ids": [
+        "ku_by_under_okkupasjonen_holdt_eb4a4cd407",
+        "ku_by_den_kunnskapen_gj_r_at_s_0c267efb06"
+      ],
+      "question": "Hva skjedde med bygget under den tyske okkupasjonen 1940–45?",
+      "answer": "En tysk Schnellkommando holdt til der",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_2",
+      "id": "gronland_basarene_quiz_11",
+      "quiz_id": "by_gronland_basarene_set_2_q5",
+      "primary_knowledge_unit_id": "ku_by_i_1978_flyttet_politiet__b3d32c9c3c",
+      "knowledge_unit_ids": [
+        "ku_by_i_1978_flyttet_politiet__b3d32c9c3c",
+        "ku_by_dermed_ble_den_gamle_sta_d63445d236"
+      ],
+      "question": "Hva skjedde med politistasjonen i 1978?",
+      "answer": "Politiet flyttet til det nye Politihuset",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_2",
+      "id": "gronland_basarene_quiz_12",
+      "quiz_id": "by_gronland_basarene_set_2_q6",
+      "primary_knowledge_unit_id": "ku_by_etter_ombyggingen_i_1998_d35be37d0a",
+      "knowledge_unit_ids": [
+        "ku_by_etter_ombyggingen_i_1998_d35be37d0a",
+        "ku_by_det_er_et_uvanlig_og_ste_f6013b774a"
+      ],
+      "question": "Hva ble en ny og nesten motsatt funksjon i bygget etter ombyggingen i 1998?",
+      "answer": "Interkulturelt museum med utstillingsrom i de gamle cellene",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_3",
+      "id": "gronland_basarene_quiz_13",
+      "quiz_id": "by_gronland_basarene_set_3_q1",
+      "primary_knowledge_unit_id": "ku_by_at_gamle_celler_er_tatt__fc7ffbfe94",
+      "knowledge_unit_ids": [
+        "ku_by_at_gamle_celler_er_tatt__fc7ffbfe94",
+        "ku_by_bes_keren_m_ter_ikke_bar_4088311426",
+        "ku_by_det_gj_r_stedet_langt_me_59ec970014"
+      ],
+      "question": "Hva er det mest særegne med Interkulturelt Museum sammenlignet med mange andre museer i Oslo?",
+      "answer": "At noen av utstillingsrommene ligger i tidligere arrestceller",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_3",
+      "id": "gronland_basarene_quiz_14",
+      "quiz_id": "by_gronland_basarene_set_3_q2",
+      "primary_knowledge_unit_id": "ku_by_dagens_t_yenbekken_het_t_b0b0a8798c",
+      "knowledge_unit_ids": [
+        "ku_by_dagens_t_yenbekken_het_t_b0b0a8798c",
+        "ku_by_et_slikt_navn_er_et_lite_0d740ee139"
+      ],
+      "question": "Hva røper det gamle gatenavnet Bekkegata om landskapet rundt Grønland Basar før dagens byflate tok over?",
+      "answer": "At Tøyenbekken en gang gikk åpent gjennom området",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_3",
+      "id": "gronland_basarene_quiz_15",
+      "quiz_id": "by_gronland_basarene_set_3_q3",
+      "primary_knowledge_unit_id": "ku_by_arkitekturkritikken_rund_b49b816e82",
+      "knowledge_unit_ids": [
+        "ku_by_arkitekturkritikken_rund_b49b816e82",
+        "ku_by_kritikken_mente_at_mosai_80eecec506"
+      ],
+      "question": "Hvilken detalj gjorde at Grønland Basar tidlig ble kritisert for å selge et ferdig bilde av mangfold?",
+      "answer": "Mauriskinspirerte buer, mosaikk og eksotiserende dekor",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_3",
+      "id": "gronland_basarene_quiz_16",
+      "quiz_id": "by_gronland_basarene_set_3_q4",
+      "primary_knowledge_unit_id": "ku_by_gr_nland_basar_ligger_i__d4260cc795",
+      "knowledge_unit_ids": [
+        "ku_by_gr_nland_basar_ligger_i__d4260cc795",
+        "ku_by_nettopp_denne_blandingen_0b54182bf4",
+        "ku_by_det_er_mer_portrom_enn_d_48ba072306"
+      ],
+      "question": "Hva gjør at Grønland Basar ofte oppleves mer som et terskelsted enn som et rent målpunkt?",
+      "answer": "Folk glir hele tiden mellom torg, T-bane, gatehandel, museum og senter",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_3",
+      "id": "gronland_basarene_quiz_17",
+      "quiz_id": "by_gronland_basarene_set_3_q5",
+      "primary_knowledge_unit_id": "ku_by_t_yengata_delen_holder_p_3c7d5a575e",
+      "knowledge_unit_ids": [
+        "ku_by_t_yengata_delen_holder_p_3c7d5a575e",
+        "ku_by_den_nyere_delen_er_mer_s_222f81fb4a",
+        "ku_by_kontrasten_er_viktig_for_fc26fbe90b"
+      ],
+      "question": "Hva er den tydeligste hverdagskontrasten mellom Tøyengata-delen og den nyere delen mot Tøyenbekken?",
+      "answer": "Små verneverdige hus møter et nyere og mer innadvendt senterinteriør",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_3",
+      "id": "gronland_basarene_quiz_18",
+      "quiz_id": "by_gronland_basarene_set_3_q6",
+      "primary_knowledge_unit_id": "ku_by_det_er_lett_a_se_bare_da_fe019fece1",
+      "knowledge_unit_ids": [
+        "ku_by_det_er_lett_a_se_bare_da_fe019fece1",
+        "ku_by_kvegtorg_slaktehus_gartn_7f2a2bfa72"
+      ],
+      "question": "Hva gjør at stedet også kan leses som en liten fortelling om Grønlands langvarige handelsrolle?",
+      "answer": "Fra torg, slakt og hallhandel til dagens dagligvare, mat og småbutikker",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_4",
+      "id": "gronland_basarene_quiz_19",
+      "quiz_id": "by_gronland_basarene_set_4_q1",
+      "primary_knowledge_unit_id": "ku_by_hos_foucault_blir_kontro_cf6ac3ba2f",
+      "knowledge_unit_ids": [
+        "ku_by_hos_foucault_blir_kontro_cf6ac3ba2f",
+        "ku_by_i_t_yenbekken_5_er_det_n_979e58406b"
+      ],
+      "question": "Hva gjør den gamle politistasjonsbygningen til et synlig historisk spor midt i dagens Grønland Basar?",
+      "answer": "At eldre murarkitektur og kontrollhistorie fortsatt ligger fysisk inne i anlegget",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_4",
+      "id": "gronland_basarene_quiz_20",
+      "quiz_id": "by_gronland_basarene_set_4_q2",
+      "primary_knowledge_unit_id": "ku_by_pallasmaa_er_nyttig_her__eb93616a8c",
+      "knowledge_unit_ids": [
+        "ku_by_pallasmaa_er_nyttig_her__eb93616a8c",
+        "ku_by_de_sma_husene_gj_r_stede_d5cc712cbc"
+      ],
+      "question": "Hva gjør de bevarte husene langs Tøyengata viktige hvis stedet leses med Juhani Pallasmaa?",
+      "answer": "De gir kroppslig skala, materialitet og terskler som kan sanses",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_4",
+      "id": "gronland_basarene_quiz_21",
+      "quiz_id": "by_gronland_basarene_set_4_q3",
+      "primary_knowledge_unit_id": "ku_by_whyte_er_opptatt_av_hvor_64c025db46",
+      "knowledge_unit_ids": [
+        "ku_by_whyte_er_opptatt_av_hvor_64c025db46",
+        "ku_by_rundt_gr_nland_basar_ser_40f7ecb625",
+        "ku_by_derfor_ma_stedet_leses_g_d9ad385adb"
+      ],
+      "question": "Hvorfor er Grønland Basar lettere å lese som byterskel enn som lukket kjøpesenter hvis man tenker med William H. Whyte?",
+      "answer": "Fordi stedet hele tiden blandes med faktisk opphold, passasje og hverdagsbruk rundt inngangene",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_4",
+      "id": "gronland_basarene_quiz_22",
+      "quiz_id": "by_gronland_basarene_set_4_q4",
+      "primary_knowledge_unit_id": "ku_by_rossi_er_opptatt_av_at_b_6fe0b57741",
+      "knowledge_unit_ids": [
+        "ku_by_rossi_er_opptatt_av_at_b_6fe0b57741",
+        "ku_by_gr_nland_basar_er_et_god_e61c95e33a"
+      ],
+      "question": "Hva blir Aldo Rossi særlig nyttig til å se i Grønland Basar?",
+      "answer": "At eldre byformer kan overleve inne i et nytt kommersielt prosjekt",
+      "decision": "retain_fact_core_review_identity"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_4",
+      "id": "gronland_basarene_quiz_23",
+      "quiz_id": "by_gronland_basarene_set_4_q5",
+      "primary_knowledge_unit_id": "ku_by_sennett_er_nyttig_fordi__2f0128eaa6",
+      "knowledge_unit_ids": [
+        "ku_by_sennett_er_nyttig_fordi__2f0128eaa6",
+        "ku_by_stedet_fungerer_nettopp__7fec09c506",
+        "ku_by_den_friksjonen_er_ikke_b_38e06c18d4"
+      ],
+      "question": "Hva sier Richard Sennett best om et sted som Grønland Basar, der handel og fremmede møtes tett men ikke nødvendigvis harmonisk?",
+      "answer": "At offentlig liv også bygger på friksjon mellom ulike mennesker",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_4",
+      "id": "gronland_basarene_quiz_24",
+      "quiz_id": "by_gronland_basarene_set_4_q6",
+      "primary_knowledge_unit_id": "ku_by_kritikken_mot_gr_nland_b_870d1bd767",
+      "knowledge_unit_ids": [
+        "ku_by_kritikken_mot_gr_nland_b_870d1bd767",
+        "ku_by_med_zukin_blir_dette_en__b27610afc9"
+      ],
+      "question": "Hva har vært en skarp kritikk av Grønland Basar dersom stedet leses gjennom Sharon Zukins språk om by og kultur?",
+      "answer": "At mangfold kan bli pakket som salgbart image i stedet for å få være uregjerlig og virkelig",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_5",
+      "id": "gronland_basarene_quiz_25",
+      "quiz_id": "by_gronland_basarene_set_5_q1",
+      "primary_knowledge_unit_id": "ku_by_kvartalet_virker_ikke_so_e89b9e841c",
+      "knowledge_unit_ids": [
+        "ku_by_kvartalet_virker_ikke_so_e89b9e841c",
+        "ku_by_derfor_ma_gr_nland_basar_2628ae1c89",
+        "ku_by_plasseringen_lager_inten_9191592ada"
+      ],
+      "question": "Hva gjør plasseringen mellom Grønlandsleiret, Tøyengata, Tøyenbekken og Norbygata så viktig for hvordan Grønland Basar virker?",
+      "answer": "Den gjør stedet til et gjennomskåret bykryss der flere rytmer møtes samtidig",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_5",
+      "id": "gronland_basarene_quiz_26",
+      "quiz_id": "by_gronland_basarene_set_5_q2",
+      "primary_knowledge_unit_id": "ku_by_kontrasten_er_viktig_for_1497edb6cf",
+      "knowledge_unit_ids": [
+        "ku_by_kontrasten_er_viktig_for_1497edb6cf",
+        "ku_by_pa_gr_nland_er_historien_53daba58b2",
+        "ku_by_et_sted_som_bankplassen__800ab73e69"
+      ],
+      "question": "Hva er den tydeligste forskjellen mellom Grønland Basar og et mer seremonielt sted som Bankplassen?",
+      "answer": "Grønland Basar bæres av handel, terskler og hverdagstrafikk snarere enn representativ ro",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_5",
+      "id": "gronland_basarene_quiz_27",
+      "quiz_id": "by_gronland_basarene_set_5_q3",
+      "primary_knowledge_unit_id": "ku_by_gr_nland_basar_ville_v_r_7659173108",
+      "knowledge_unit_ids": [
+        "ku_by_gr_nland_basar_ville_v_r_7659173108",
+        "ku_by_men_her_blir_eldre_hande_749bc53816",
+        "ku_by_det_er_denne_sammensatte_b168c27908"
+      ],
+      "question": "Hva gjør at Grønland Basar ikke bare kan leses som nyere kommersialisering, men også som sted med historisk dybde?",
+      "answer": "At politistasjon, eldre hus og gammel handelsgrunn fortsatt er lesbare samtidig",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_5",
+      "id": "gronland_basarene_quiz_28",
+      "quiz_id": "by_gronland_basarene_set_5_q4",
+      "primary_knowledge_unit_id": "ku_by_denne_n_rheten_mellom_hv_d52ee05012",
+      "knowledge_unit_ids": [
+        "ku_by_denne_n_rheten_mellom_hv_d52ee05012",
+        "ku_by_den_viser_at_byhistorie__2fd6cd0264"
+      ],
+      "question": "Hva er den mest konkrete måten stedet viser forholdet mellom handel og kontroll på?",
+      "answer": "Museum og butikker ligger tett på et tidligere politi- og arrestbygg",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_5",
+      "id": "gronland_basarene_quiz_29",
+      "quiz_id": "by_gronland_basarene_set_5_q5",
+      "primary_knowledge_unit_id": "ku_by_fasaderytme_er_en_konkre_29298bbb1b",
+      "knowledge_unit_ids": [
+        "ku_by_fasaderytme_er_en_konkre_29298bbb1b",
+        "ku_by_i_gr_nland_basar_blir_de_0c7f7e459a",
+        "ku_by_det_er_ikke_bare_stilhis_0f82dff752"
+      ],
+      "question": "Hvilket fysisk trekk gjør at man fortsatt kjenner forskjell på Tøyengata-delen og den nyere delen av basaren?",
+      "answer": "Den eldre delen holder på lavere skala og mer tradisjonell fasaderytme",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_5",
+      "id": "gronland_basarene_quiz_30",
+      "quiz_id": "by_gronland_basarene_set_5_q6",
+      "primary_knowledge_unit_id": "ku_by_det_mest_presise_ordet_e_adb94ac580",
+      "knowledge_unit_ids": [
+        "ku_by_det_mest_presise_ordet_e_adb94ac580",
+        "ku_by_gr_nland_basar_fungerer__8af02ade1e"
+      ],
+      "question": "Hva er den mest presise måten å beskrive Grønland Basar som sted på?",
+      "answer": "Et historisk og sosialt terskelrom der gammel bygrunn og nyere handel er sydd sammen",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_6",
+      "id": "gronland_basarene_quiz_31",
+      "quiz_id": "by_gronland_basarene_set_6_q1",
+      "primary_knowledge_unit_id": "ku_by_i_gr_nland_basar_blir_sy_7ceceabace",
+      "knowledge_unit_ids": [
+        "ku_by_i_gr_nland_basar_blir_sy_7ceceabace",
+        "ku_by_emnet_handler_ikke_om_st_f7d5084b15"
+      ],
+      "question": "Hva blir mest synlig i Grønland Basar dersom stedet leses gjennom emnet «synlige og usynlige grupper»?",
+      "answer": "At språk, varer, kroppsspråk og opphold gjør noen former for tilstedeværelse svært lesbare",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_6",
+      "id": "gronland_basarene_quiz_32",
+      "quiz_id": "by_gronland_basarene_set_6_q2",
+      "primary_knowledge_unit_id": "ku_by_pa_gr_nland_oppstar_gren_688341b4b7",
+      "knowledge_unit_ids": [
+        "ku_by_pa_gr_nland_oppstar_gren_688341b4b7",
+        "ku_by_derfor_er_territorialite_de973efb0e",
+        "ku_by_emnet_gj_r_det_mulig_a_s_86de5037e5"
+      ],
+      "question": "Hva beskriver emnet «territorialitet og grensemarkering» best i Grønland Basar?",
+      "answer": "Hvordan grenser kan kjennes uten at de nødvendigvis markeres med gjerder eller porter",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_6",
+      "id": "gronland_basarene_quiz_33",
+      "quiz_id": "by_gronland_basarene_set_6_q3",
+      "primary_knowledge_unit_id": "ku_by_ordet_flerkulturell_kan__3bb612365a",
+      "knowledge_unit_ids": [
+        "ku_by_ordet_flerkulturell_kan__3bb612365a",
+        "ku_by_nar_man_heller_sp_r_om_s_8f073a80b2",
+        "ku_by_det_er_mer_presist_og_mi_11690feff8"
+      ],
+      "question": "Hva er den viktigste forskjellen mellom å si at Grønland Basar er «flerkulturell» og å si at stedet har ulik synlighet og ulik territorial trygghet?",
+      "answer": "Den andre formuleringen spør hvordan makt faktisk fordeles i rommet",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_6",
+      "id": "gronland_basarene_quiz_34",
+      "quiz_id": "by_gronland_basarene_set_6_q4",
+      "primary_knowledge_unit_id": "ku_by_foucault_er_mest_presis__5702676ae7",
+      "knowledge_unit_ids": [
+        "ku_by_foucault_er_mest_presis__5702676ae7",
+        "ku_by_nar_de_gamle_cellene_for_29c3e7c523",
+        "ku_by_samtidig_gj_r_den_nav_re_62c9d7a64b"
+      ],
+      "question": "Hvilken tenker gir det skarpeste språket for å forstå hvordan gamle celler, museum og nåtidig byliv kolliderer i samme bygg?",
+      "answer": "Michel Foucault",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_6",
+      "id": "gronland_basarene_quiz_35",
+      "quiz_id": "by_gronland_basarene_set_6_q5",
+      "primary_knowledge_unit_id": "ku_by_gr_nland_basar_er_handel_6bbe0072f7",
+      "knowledge_unit_ids": [
+        "ku_by_gr_nland_basar_er_handel_6bbe0072f7",
+        "ku_by_sennett_er_nyttig_fordi__bd3928dd51"
+      ],
+      "question": "Hvorfor er Richard Sennett mer relevant enn en ren markedsteori når Grønland Basar skal leses som møte mellom fremmede?",
+      "answer": "Fordi stedet også handler om samliv, friksjon og offentlig nærhet – ikke bare kjøp",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_6",
+      "id": "gronland_basarene_quiz_36",
+      "quiz_id": "by_gronland_basarene_set_6_q6",
+      "primary_knowledge_unit_id": "ku_by_det_sterke_ved_gr_nland__7002f6866c",
+      "knowledge_unit_ids": [
+        "ku_by_det_sterke_ved_gr_nland__7002f6866c",
+        "ku_by_stedet_er_tilgjengelig_o_b0023be4ce",
+        "ku_by_den_gode_analysen_ma_der_aeec598238"
+      ],
+      "question": "Hva er den mest presise analysen av Grønland Basar som sosialt rom?",
+      "answer": "Et åpent sted med reelle terskler og subtile grenser på samme tid",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_7",
+      "id": "gronland_basarene_quiz_37",
+      "quiz_id": "by_gronland_basarene_set_7_q1",
+      "primary_knowledge_unit_id": "ku_by_zukin_gj_r_det_mulig_a_k_a0963540c7",
+      "knowledge_unit_ids": [
+        "ku_by_zukin_gj_r_det_mulig_a_k_a0963540c7",
+        "ku_by_i_gr_nland_basar_blir_de_577c2f4d6a",
+        "ku_by_da_blir_forskjell_bade_r_08c8ab3f67"
+      ],
+      "question": "Hva er den skarpeste kritikken av Grønland Basar dersom stedet leses gjennom Sharon Zukin og ikke bare som praktisk nærhandel?",
+      "answer": "At kulturell forskjell kan pakkes som trygg, salgbar atmosfære",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_7",
+      "id": "gronland_basarene_quiz_38",
+      "quiz_id": "by_gronland_basarene_set_7_q2",
+      "primary_knowledge_unit_id": "ku_by_lefebvre_er_presis_fordi_1922fcd74f",
+      "knowledge_unit_ids": [
+        "ku_by_lefebvre_er_presis_fordi_1922fcd74f",
+        "ku_by_stedet_er_produsert_gjen_49ad69f246",
+        "ku_by_nettopp_den_sammenfletti_75421d1f66"
+      ],
+      "question": "Hvordan blir Henri Lefebvre særlig nyttig når Grønland Basar leses som produsert rom og ikke bare som arkitektur?",
+      "answer": "Han viser at rommet formes av både plan, bruk og makt på samme tid",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_7",
+      "id": "gronland_basarene_quiz_39",
+      "quiz_id": "by_gronland_basarene_set_7_q3",
+      "primary_knowledge_unit_id": "ku_by_scott_er_nyttig_fordi_gr_ca2ef1b22e",
+      "knowledge_unit_ids": [
+        "ku_by_scott_er_nyttig_fordi_gr_ca2ef1b22e",
+        "ku_by_pa_et_sted_som_gr_nland__c07bd9026c"
+      ],
+      "question": "Hva blir James C. Scott særlig nyttig til å se i Grønland Basar og området rundt?",
+      "answer": "At statlige og kommersielle ordninger aldri fullt ut kontrollerer hvordan folk faktisk bruker stedet",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_7",
+      "id": "gronland_basarene_quiz_40",
+      "quiz_id": "by_gronland_basarene_set_7_q4",
+      "primary_knowledge_unit_id": "ku_by_begge_tenkerne_kan_bruke_bac16cb9b1",
+      "knowledge_unit_ids": [
+        "ku_by_begge_tenkerne_kan_bruke_bac16cb9b1",
+        "ku_by_foucault_hjelper_oss_a_l_e84187bd37",
+        "ku_by_sennett_hjelper_oss_a_le_6af8592f61"
+      ],
+      "question": "Hva er den mest presise forskjellen mellom Foucault og Sennett som lesemåter for Grønland Basar?",
+      "answer": "Foucault skarpner kontrollsporet, mens Sennett skarpner samlivet mellom fremmede",
+      "decision": "separate_place_or_archive_candidate"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_7",
+      "id": "gronland_basarene_quiz_41",
+      "quiz_id": "by_gronland_basarene_set_7_q5",
+      "primary_knowledge_unit_id": "ku_by_de_certeau_er_nyttig_pa__7ae6a2ed98",
+      "knowledge_unit_ids": [
+        "ku_by_de_certeau_er_nyttig_pa__7ae6a2ed98",
+        "ku_by_nettopp_slike_praksiser__3e82dea569"
+      ],
+      "question": "Hvorfor er Michel de Certeau nyttig når man vil forstå Grønland Basar nedenfra?",
+      "answer": "Fordi han gjør hverdagsruter, små avvik og uplanlagte bruksmåter analytisk viktige",
+      "decision": "preserve_pending_semantic_review"
+    },
+    {
+      "set_id": "by_gronland_basarene_set_7",
+      "id": "gronland_basarene_quiz_42",
+      "quiz_id": "by_gronland_basarene_set_7_q6",
+      "primary_knowledge_unit_id": "ku_by_det_sterkeste_ved_gr_nla_cbdd37d167",
+      "knowledge_unit_ids": [
+        "ku_by_det_sterkeste_ved_gr_nla_cbdd37d167",
+        "ku_by_det_er_samtidig_handelss_b555ca3f16",
+        "ku_by_en_god_avansert_lesning__c414c7a00a"
+      ],
+      "question": "Hva er den mest avanserte, men fortsatt presise lesningen av Grønland Basar som bysted?",
+      "answer": "Et komprimert møtepunkt der historiske lag, handel, kontrollspor og subtile grenser virker samtidig",
+      "decision": "separate_place_or_archive_candidate"
+    }
+  ],
+  "validation": {
+    "candidate_count": 21,
+    "answer_positions": [
+      7,
+      7,
+      7
+    ],
+    "normal_opening_questions": 14,
+    "legacy_rows_preserved": 42,
+    "separate_place_or_archive_candidates": 15,
+    "warning": "Utkast; ikke fullstendig canonical quizpakke. Ikke flytt eller slett eldre oppføringer før korrekt mål, Knowledge-migrering og progresjon er avklart. Manifestet viser ikke separat quizsett for tidligere politistasjon i denne gjennomgangen. Full fagkontekst, påstands-/metadata- og spørsmålsreview, runtime og CI gjenstår."
+  }
+}
