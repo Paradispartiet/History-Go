@@ -82,13 +82,22 @@ jobs:
           npm run place-open:check
           npm run knowledge:canonical:check
           node --test tests/myralokka-placecard-collections-v2.test.mjs
+          # Remove only the known accidental trailing space in the production report.
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const path = 'reports/place-production/oslo-akerselva-sagene-grunerlokka-v1-20261116.md';
+          const before = fs.readFileSync(path, 'utf8');
+          const needle = 'Port A–F er begrunnet; fullquiz/Story er **ikke** feilaktig merket ferdig. \n';
+          if (before.split(needle).length !== 2) throw new Error('Expected single report whitespace issue');
+          fs.writeFileSync(path, before.replace(needle, needle.replace(' \n', '\n')));
+          JS
           while IFS= read -r file; do
             case "$file" in
-              "$INDEX"|"$SUMMARY"|"$RELEASE"|data/runtime/place-open/lisbon_mosteiro_dos_jeronimos.json) ;;
+              "$INDEX"|"$SUMMARY"|"$RELEASE"|data/runtime/place-open/lisbon_mosteiro_dos_jeronimos.json|reports/place-production/oslo-akerselva-sagene-grunerlokka-v1-20261116.md) ;;
               *) echo "Unexpected regenerated file: $file"; exit 1 ;;
             esac
           done < <(git diff --name-only)
-          git add -- "$INDEX" "$SUMMARY" "$RELEASE" data/runtime/place-open/lisbon_mosteiro_dos_jeronimos.json
+          git add -- "$INDEX" "$SUMMARY" "$RELEASE" data/runtime/place-open/lisbon_mosteiro_dos_jeronimos.json reports/place-production/oslo-akerselva-sagene-grunerlokka-v1-20261116.md
           # Check the PR delta against the merged main, not inherited TSV delimiters.
           git diff --cached --exit-code "$BASE_SHA" -- docs/R2_MEDIA_INVENTORY.tsv
           git diff --cached --check "$BASE_SHA" --
