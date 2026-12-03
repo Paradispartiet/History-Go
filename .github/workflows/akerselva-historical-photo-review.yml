@@ -1,0 +1,81 @@
+name: Akerselva historical photo review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/akerselva-historical-photo-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Verify archived originals and prepare review copies
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, os
+          from pathlib import Path
+          from urllib.parse import urlencode, quote, urlparse
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageOps
+          out = Path(os.environ["RUNNER_TEMP"]) / "akerselva-historical-review"
+          out.mkdir()
+          candidates = [
+              ("myralokka", "Myrens Verksted 1953.jpg", "e2ee08cbba4aee0a076d7eacfd2e84ebfbb1b051", 94366, (768,499), "Otto Hansen / Widerøes Flyveselskap / Oslo byarkiv", "Myrens Verksted, 1953; historisk industrikontekst"),
+              ("bjoelsenparken_elvenaer", "Bjølsen luftfoto A-10002 Ua 0004 008.jpg", "8972a5bbcf03fd65804f63aa879efead70f03411", 475329, (1067,787), "Arbeiderbladet / Oslo byarkiv", "Historisk oversiktsfoto av Bjølsen; opptaksdato ukjent"),
+          ]
+          license_url = "https://creativecommons.org/licenses/by-sa/3.0/"
+          def fetch(url, limit):
+              with urlopen(Request(url, headers={"User-Agent":"HistoryGo-AerialPhotoReview/1.0 (https://github.com/Paradispartiet/History-Go)"}), timeout=45) as r:
+                  data = r.read(limit+1)
+              if len(data)>limit:
+                  raise ValueError("Response exceeds limit")
+              return data
+          records = []
+          for place, filename, expected, count, dims, credit, caption in candidates:
+              query = urlencode({"action":"query","format":"json","titles":"File:"+filename,"prop":"imageinfo","iiprop":"url|sha1|size|mime|extmetadata"})
+              info = next(iter(json.loads(fetch("https://commons.wikimedia.org/w/api.php?"+query, 2000000))["query"]["pages"].values()))["imageinfo"][0]
+              source_license = info["extmetadata"]["LicenseUrl"]["value"]
+              if source_license.replace("http://","https://").rstrip("/") != license_url.rstrip("/"):
+                  raise ValueError("License mismatch: "+filename)
+              url = info["url"]
+              if urlparse(url).scheme != "https" or urlparse(url).hostname != "upload.wikimedia.org":
+                  raise ValueError("Unexpected media host")
+              if info["mime"] != "image/jpeg" or info["size"] != count or (info["width"],info["height"]) != dims:
+                  raise ValueError("Archive metadata mismatch: "+filename)
+              data = fetch(url, count)
+              if len(data) != count or hashlib.sha1(data).hexdigest() != expected or not data.startswith(b"\xff\xd8\xff"):
+                  raise ValueError("Original mismatch: "+filename)
+              stem = place+"_historical_aerial_01"
+              (out/(stem+".jpg")).write_bytes(data)
+              rec = {"placeId":place,"sourcePage":"https://commons.wikimedia.org/wiki/File:"+quote(filename.replace(" ","_"),safe=""),"originalUrl":url,"credit":credit,"caption":caption,"license":"CC BY-SA 3.0","licenseUrl":license_url,"originalSha1":expected,"originalSha256":hashlib.sha256(data).hexdigest(),"originalBytes":count,"width":dims[0],"height":dims[1],"publishable":False,"usage":"historical_context_only","variants":[]}
+              with Image.open(io.BytesIO(data)) as im:
+                  if im.format != "JPEG" or im.size != dims:
+                      raise ValueError("Decoded image mismatch")
+                  frame = ImageOps.exif_transpose(im).convert("RGB")
+                  for kind, size in (("preview",960),("display",1600)):
+                      v = frame.copy()
+                      v.thumbnail((size,size),Image.Resampling.LANCZOS)
+                      target = out/(stem+"_"+kind+".webp")
+                      v.save(target,"WEBP",quality=88,method=6)
+                      with Image.open(target) as check:
+                          check.load()
+                          if check.format != "WEBP" or check.size != v.size:
+                              raise ValueError("Invalid derivative")
+                      payload = target.read_bytes()
+                      rec["variants"].append({"kind":kind,"file":target.name,"width":v.width,"height":v.height,"bytes":len(payload),"sha256":hashlib.sha256(payload).hexdigest(),"transformation":"Full frame, EXIF orientation, WebP; no crop or upscaling"})
+              records.append(rec)
+              print("Verified",filename,flush=True)
+          (out/"provenance.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: akerselva-historical-photo-review
+          path: ${{ runner.temp }}/akerselva-historical-review
+          if-no-files-found: error
+          retention-days: 14
