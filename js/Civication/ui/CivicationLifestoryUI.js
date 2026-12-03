@@ -1390,10 +1390,10 @@
     return "audio/civication/renholder/" + sceneId + (choiceId ? "/" + choiceId : "/scene") + ".mp3";
   }
 
-  /** @param {string} url @param {() => void} done @param {() => void} fallback */
-  function playStoryClip(url, done, fallback) {
+  /** @param {string} url @param {() => void} done @param {() => void} fallback @param {number} [rate] */
+  function playStoryClip(url, done, fallback, rate = AUDIO_RATES[audioRateIndex]) {
     const clip = new window.Audio(url);
-    clip.playbackRate = AUDIO_RATES[audioRateIndex];
+    clip.playbackRate = rate;
     storyClip = clip;
     const settle = (/** @type {() => void} */ callback) => {
       if (storyClip !== clip) return;
@@ -1416,8 +1416,8 @@
     try { clip.play().catch(fail); } catch { fail(); }
   }
 
-  /** @param {string} text @param {() => void} done @param {() => void} fallback */
-  async function playPiperSegment(text, done, fallback) {
+  /** @param {string} text @param {number} rate @param {() => void} done @param {() => void} fallback */
+  async function playPiperSegment(text, rate, done, fallback) {
     const request = new AbortController();
     piperRequest = request;
     const timeout = window.setTimeout(() => request.abort(), 3500);
@@ -1438,7 +1438,7 @@
     }
     if (piperRequest !== request) return;
     piperRequest = null;
-    if (wav?.size) playStoryClip(URL.createObjectURL(wav), done, fallback);
+    if (wav?.size) playStoryClip(URL.createObjectURL(wav), done, fallback, rate);
     else fallback();
   }
 
@@ -1591,8 +1591,10 @@
           next();
         }, pause);
       };
+      const speaker = audioCastEnabled ? segment.speaker : "";
+      const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
       if (piperAvailable && segment.text.length <= 600) {
-        playPiperSegment(segment.text, finishSegment, () => {
+        playPiperSegment(segment.text, delivery.rate, finishSegment, () => {
           piperAvailable = false;
           speakSegment();
         });
@@ -1603,11 +1605,9 @@
       }
       function speakSegment() {
         const utterance = new window.SpeechSynthesisUtterance(segment.text);
-        const speaker = audioCastEnabled ? segment.speaker : "";
         const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
         if (voice) utterance.voice = voice;
         utterance.lang = voice?.lang || "nb-NO";
-        const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
         utterance.rate = delivery.rate;
         utterance.pitch = delivery.pitch;
         utterance.onend = finishSegment;
