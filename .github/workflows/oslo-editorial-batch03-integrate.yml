@@ -29,7 +29,6 @@ jobs:
             if(!row)throw Error('Missing index row '+id);
             row.desc=p.desc;
             row.year=p.year;
-            if(p.period!==undefined) row.period=p.period;
           }
           fs.writeFileSync(file,JSON.stringify(rows,null,2)+'\n');
           JS
