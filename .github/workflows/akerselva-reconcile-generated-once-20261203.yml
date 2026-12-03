@@ -78,16 +78,17 @@ jobs:
           node scripts/audit-place-images.mjs --mode=all --verify-summary="$SUMMARY"
           npm run places:index:check
           node scripts/build-fagverk-release-manifest.mjs --check
+          npm run place-open:build
           npm run place-open:check
           npm run knowledge:canonical:check
           node --test tests/myralokka-placecard-collections-v2.test.mjs
           while IFS= read -r file; do
             case "$file" in
-              "$INDEX"|"$SUMMARY"|"$RELEASE") ;;
+              "$INDEX"|"$SUMMARY"|"$RELEASE"|data/runtime/place-open/lisbon_mosteiro_dos_jeronimos.json) ;;
               *) echo "Unexpected regenerated file: $file"; exit 1 ;;
             esac
           done < <(git diff --name-only)
-          git add -- "$INDEX" "$SUMMARY" "$RELEASE"
+          git add -- "$INDEX" "$SUMMARY" "$RELEASE" data/runtime/place-open/lisbon_mosteiro_dos_jeronimos.json
           # Check the PR delta against the merged main, not inherited TSV delimiters.
           git diff --cached --exit-code "$BASE_SHA" -- docs/R2_MEDIA_INVENTORY.tsv
           git diff --cached --check "$BASE_SHA" --
