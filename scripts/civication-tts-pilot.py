@@ -4,6 +4,7 @@ import io
 import json
 import wave
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
 
 from piper import PiperVoice, SynthesisConfig
@@ -11,23 +12,30 @@ from piper import PiperVoice, SynthesisConfig
 ROOT = Path(__file__).resolve().parents[1]
 SCENES = ROOT / "data/Civication/lifestory/roles/renholder/scenes.json"
 SCENE_ID = "rommet_01_melding"
+PRIVATE_LAN_NETWORKS = tuple(IPv4Network(cidr) for cidr in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path, help="Norwegian Piper ONNX model")
     parser.add_argument("--port", type=int, default=8760)
+    parser.add_argument("--lan-ip", type=IPv4Address,
+                        help="Optional private IPv4 address of this computer for iPad testing")
     args = parser.parse_args()
+    if args.lan_ip and not any(args.lan_ip in network for network in PRIVATE_LAN_NETWORKS):
+        parser.error("--lan-ip must be a private IPv4 address on this computer")
+    bind_ip = str(args.lan_ip or "127.0.0.1")
+    page_origin = f"http://{bind_ip}:{args.port}"
     voice = PiperVoice.load(args.model)
     scenes = json.loads(SCENES.read_text(encoding="utf-8"))["scenes"]
     scene = next(scene for scene in scenes if scene["id"] == SCENE_ID)
     page = Path(__file__).with_name("civication-tts-pilot.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
-        app_origin = "http://127.0.0.1:8000"
+        app_origin = None if args.lan_ip else "http://127.0.0.1:8000"
 
         def do_OPTIONS(self):
-            if self.path != "/speech" or self.headers.get("Origin") != self.app_origin:
+            if self.path != "/speech" or not self.app_origin or self.headers.get("Origin") != self.app_origin:
                 self.send_error(403)
                 return
             self.send_response(204)
@@ -41,7 +49,7 @@ def main():
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
-            if self.headers.get("Origin") == self.app_origin:
+            if self.app_origin and self.headers.get("Origin") == self.app_origin:
                 self.send_header("Access-Control-Allow-Origin", self.app_origin)
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
@@ -61,7 +69,7 @@ def main():
                 self.send_error(404)
                 return
             origin = self.headers.get("Origin")
-            if origin not in (None, self.app_origin, f"http://127.0.0.1:{args.port}"):
+            if origin not in (None, self.app_origin, page_origin):
                 self.send_error(403)
                 return
             if self.headers.get_content_type() != "application/json":
@@ -84,8 +92,8 @@ def main():
                 voice.synthesize_wav(text, wav, SynthesisConfig(length_scale=1.02))
             self.send_content(output.getvalue(), "audio/wav")
 
-    with HTTPServer(("127.0.0.1", args.port), Handler) as server:
-        print(f"http://127.0.0.1:{args.port}", flush=True)
+    with HTTPServer((bind_ip, args.port), Handler) as server:
+        print(page_origin, flush=True)
         server.serve_forever()
 
 
