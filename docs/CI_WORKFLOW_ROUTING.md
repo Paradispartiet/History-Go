@@ -143,3 +143,7 @@ the permanent Actions inventory.
 Helse og Utdanning deler én registry-drevet domenegate. Fagspesifikke endringer
 velger bare berørt registry; delte kontrakter validerer begge i samme jobb og
 kjører de felles Fagverk-auditene én gang.
+
+## Place-open: draft-aware four-place browser proof
+
+The existing generated-data, typecheck, build-parity and runtime-contract job remains active on every relevant PR update, including drafts. The existing Four Oslo Places app 390/1440 job is deferred until ready_for_review and reruns on subsequent ready-PR commits. Manual dispatch retains both jobs. Converting to draft cancels obsolete read-only proof runs. Do not merge a ready PR based on a skipped draft job: require actual successful final-head browser evidence. The existing CI routing audit checks these conditions. No test assertion or job name is removed.
