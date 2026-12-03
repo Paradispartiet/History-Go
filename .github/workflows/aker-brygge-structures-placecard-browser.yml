@@ -1,6 +1,7 @@
 name: Aker Brygge — Brands and Structures real browser
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'data/places/by/oslo/places/aker_brygge.json'
       - 'data/runtime/place-open/aker_brygge.json'
@@ -51,11 +52,13 @@ jobs:
       - name: Verify sourced Brand boundaries and preserved candidate archive
         run: node --test tests/aker-brygge-brand-publication.test.mjs tests/aker-brygge-brand-place-boundaries.test.mjs tests/aker-brygge-brand-logo-candidates.test.mjs tests/aker-brygge-inline-svg-candidates.test.mjs tests/aker-brygge-svw-pdf-wordmark.test.mjs tests/aker-brygge-tiger-press-wordmark.test.mjs tests/aker-brygge-v1-contract.test.mjs
       - name: Install Chromium only
+        if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
         run: npx playwright install --with-deps chromium
       - name: Open both Structures and all five Brand details at 390px and 1440px
+        if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
         run: node tests/aker-brygge-structures-real-browser.test.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
         with:
           name: aker-brygge-structures-real-browser
           path: artifacts/aker-brygge-structures-browser/

@@ -2,6 +2,7 @@ name: Tjuvholmen Structures real PlaceCard browser
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'data/places/by/oslo/places/tjuvholmen.json'
       - 'data/runtime/place-open/tjuvholmen.json'
@@ -67,11 +68,13 @@ jobs:
       - name: Verify eight source-backed sculptures without publishing unlicensed Objects
         run: node tests/tjuvholmen-objects-artworks-source-audit.test.mjs
       - name: Install Chromium
+        if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
         run: npx playwright install --with-deps chromium
       - name: Verify real app collection preview, click, popup and image at phone and desktop width
+        if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
         run: node tests/tjuvholmen-structures-placecard-real-browser.test.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
         with:
           name: tjuvholmen-structures-real-browser
           path: artifacts/tjuvholmen-structures-browser/

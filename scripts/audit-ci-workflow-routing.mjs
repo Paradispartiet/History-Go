@@ -459,6 +459,48 @@ export function auditWorkflowRouting() {
     if (!eventBlock(source, 'workflow_dispatch')) failures.push(`${file}: manual full acceptance entrypoint is missing`);
   }
 
+  // Place-open retains its generated-data and runtime contract checks during
+  // drafts. The existing four-place browser job is deferred, never removed.
+  const placeOpenSource = workflows.find((workflow) => workflow.file === 'place-open-payloads.yml')?.source ?? '';
+  const placeOpenTrigger = eventBlock(placeOpenSource, 'pull_request') ?? '';
+  if (!placeOpenTrigger.includes('types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]')) {
+    failures.push('place-open-payloads.yml: final browser proof must rerun when ready and on later pushes');
+  }
+  if (!placeOpenSource.includes(['  oslo_four_browser:', '    # Generated payload and runtime contract checks above still run on drafts.', '    # Full browser evidence is required on the final ready head.', "    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false"].join('\n'))) {
+    failures.push('place-open-payloads.yml: final browser job is not correctly draft-gated');
+  }
+  if (!/^  verify:\s*\n    name: Verify generated place-open data\s*\n    runs-on:/m.test(placeOpenSource)) {
+    failures.push('place-open-payloads.yml: always-on generated data gate is missing');
+  }
+  for (const required of ['npm run place-open:check', 'npm run test:place-open', 'npm run typecheck:web', 'npm run build:web:check', 'node tests/oslo-four-canonical-app-browser.mjs']) {
+    if (!placeOpenSource.includes(required)) failures.push('place-open-payloads.yml: missing existing check ' + required);
+  }
+  if (!eventBlock(placeOpenSource, 'workflow_dispatch')) failures.push('place-open-payloads.yml: manual full proof is missing');
+
+  // Specific Place proofs follow the common draft/ready contract. Keep
+  // static assertions on drafts; never accept skipped browser evidence as final.
+  const placeProofSteps = [["aker-brygge-structures-placecard-browser.yml",["Install Chromium only","Open both Structures and all five Brand details at 390px and 1440px"]],["tjuvholmen-structures-placecard-browser.yml",["Install Chromium","Verify real app collection preview, click, popup and image at phone and desktop width"]],["akerselva-placecard-browser.yml",["Locate installed Chrome","Live app mobile and desktop PlaceCard acceptance"]],["rockefeller-v1-browser.yml",null]];
+  for (const [file, browserSteps] of placeProofSteps) {
+    const source = workflows.find((workflow) => workflow.file === file)?.source ?? '';
+    const trigger = eventBlock(source, 'pull_request') ?? '';
+    if (!trigger.includes('types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]')) {
+      failures.push(file + ': missing final-head ready/synchronize triggers');
+    }
+    const guard = "github.event_name != 'pull_request' || github.event.pull_request.draft == false";
+    if (browserSteps) {
+      for (const step of browserSteps) {
+        if (!source.includes('      - name: ' + step + '\n        if: ' + guard)) {
+          failures.push(file + ': missing draft guard for ' + step);
+        }
+      }
+      if (!source.includes('        if: always() && (' + guard + ')')) {
+        failures.push(file + ': missing final browser artifact guard');
+      }
+    } else if (!source.includes('  browser:\n    if: ' + guard)) {
+      failures.push(file + ': missing full browser job guard');
+    }
+  }
+
   const scenarios = [];
   for (const scenario of routingScenarios) {
     const routes = scenarioRoutes(workflows, scenario.paths);
