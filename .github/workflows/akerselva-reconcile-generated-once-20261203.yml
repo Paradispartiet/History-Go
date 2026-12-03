@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 40
     env:
       BRANCH: work/oslo-akerselva-v1-bolk-20261116
-      BASE_SHA: 91021dfc30b1609446ef360101a4f192a44301f0
+      BASE_SHA: eb3cce858a9ffa37e2b1f743f4db6c169160e043
       INDEX: data/places/places_index.json
       SUMMARY: data/places/place_image_backlog_summary.json
       RELEASE: data/fagverk/fagverk_release.json
@@ -88,7 +88,9 @@ jobs:
             esac
           done < <(git diff --name-only)
           git add -- "$INDEX" "$SUMMARY" "$RELEASE"
-          git diff --cached --check
+          # Check the PR delta against the merged main, not inherited TSV delimiters.
+          git diff --cached --exit-code "$BASE_SHA" -- docs/R2_MEDIA_INVENTORY.tsv
+          git diff --cached --check "$BASE_SHA" --
       - name: Browser regression after merge
         run: |
           npx playwright install --with-deps chromium webkit
@@ -106,7 +108,9 @@ jobs:
           set -euo pipefail
           test -z "$(git diff --name-only)"
           git rm -- "$SELF"
-          git diff --cached --check
+          # Check the PR delta against the merged main, not inherited TSV delimiters.
+          git diff --cached --exit-code "$BASE_SHA" -- docs/R2_MEDIA_INVENTORY.tsv
+          git diff --cached --check "$BASE_SHA" --
           git commit -m "Merge main into Akerselva branch and regenerate verified place indexes"
           git merge-base --is-ancestor "$BASE_SHA" HEAD
           git fetch origin "$BRANCH"
