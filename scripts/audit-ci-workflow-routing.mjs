@@ -459,6 +459,24 @@ export function auditWorkflowRouting() {
     if (!eventBlock(source, 'workflow_dispatch')) failures.push(`${file}: manual full acceptance entrypoint is missing`);
   }
 
+  // Place-open retains its generated-data and runtime contract checks during
+  // drafts. The existing four-place browser job is deferred, never removed.
+  const placeOpenSource = workflows.find((workflow) => workflow.file === 'place-open-payloads.yml')?.source ?? '';
+  const placeOpenTrigger = eventBlock(placeOpenSource, 'pull_request') ?? '';
+  if (!placeOpenTrigger.includes('types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]')) {
+    failures.push('place-open-payloads.yml: final browser proof must rerun when ready and on later pushes');
+  }
+  if (!placeOpenSource.includes(['  oslo_four_browser:', '    # Generated payload and runtime contract checks above still run on drafts.', '    # Full browser evidence is required on the final ready head.', "    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false"].join('\n'))) {
+    failures.push('place-open-payloads.yml: final browser job is not correctly draft-gated');
+  }
+  if (!/^  verify:\s*\n    name: Verify generated place-open data\s*\n    runs-on:/m.test(placeOpenSource)) {
+    failures.push('place-open-payloads.yml: always-on generated data gate is missing');
+  }
+  for (const required of ['npm run place-open:check', 'npm run test:place-open', 'npm run typecheck:web', 'npm run build:web:check', 'node tests/oslo-four-canonical-app-browser.mjs']) {
+    if (!placeOpenSource.includes(required)) failures.push('place-open-payloads.yml: missing existing check ' + required);
+  }
+  if (!eventBlock(placeOpenSource, 'workflow_dispatch')) failures.push('place-open-payloads.yml: manual full proof is missing');
+
   const scenarios = [];
   for (const scenario of routingScenarios) {
     const routes = scenarioRoutes(workflows, scenario.paths);
