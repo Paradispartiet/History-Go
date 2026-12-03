@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History Go – R2-pilot</title>
+<style>
+html:not(.hg-auth-verified) body{visibility:hidden!important}
+body{font:16px system-ui,sans-serif;background:#10151c;color:#f4f4f4;margin:20px}
+main{max-width:960px;margin:auto}button{font:inherit;padding:10px 14px;margin:4px}
+#images{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+figure{margin:0;padding:12px;background:#1b2530;border-radius:10px;overflow-wrap:anywhere}
+img{width:100%;aspect-ratio:1;object-fit:contain}
+figcaption{font-size:13px}output{display:block;margin:16px 0}
+</style>
+<script src="js/aha.js"></script>
+<script src="js/auth/require-login.js?v=20261027-1"></script>
+</head>
+<body><main>
+<h1>R2 – musikkmerker</h1>
+<p>Separat testvisning. Ingen endring i ordinære merkebilder.</p>
+<button id="local" disabled>Lokale bilder</button><button id="remote" disabled>Test R2</button>
+<button id="fallback" disabled>Simuler R2-feil</button>
+<output id="status" role="status">Laster pilotregister …</output>
+<section id="images" aria-label="Musikkmerker"></section>
+</main>
+<script type="module">
+import { resolvePilotImage, loadPilotImage } from "./js/core/r2-media-pilot.mjs";
+const workerOrigin = "https://history-go-media.history-go-aha.workers.dev";
+const grid = document.getElementById("images");
+const status = document.getElementById("status");
+let manifest, cancellations = [], generation = 0;
+function render(enabled, simulateFailure = false) {
+  const current = ++generation;
+  for (const cancel of cancellations) cancel();
+  cancellations = [];
+  grid.replaceChildren();
+  let remote = 0, local = 0, failed = 0;
+  const paths = Object.keys(manifest.images);
+  const update = () => {
+    if (current !== generation) return;
+    status.textContent = `R2 ${remote} · Lokale ${local} · Feil ${failed} · Venter ${paths.length-remote-local-failed}`;
+  };
+  update();
+  for (const path of paths) {
+    const plan = resolvePilotImage(path, manifest, { enabled });
+    if (plan.fallback) {
+      plan.primary = simulateFailure
+        ? "data:image/webp,invalid"
+        : new URL(new URL(plan.primary).pathname, workerOrigin).href;
+    }
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    const caption = document.createElement("figcaption");
+    img.alt = path.split("/").pop();
+    const label = img.alt;
+    caption.textContent = label + " · venter";
+    figure.append(img, caption);
+    grid.append(figure);
+    let settled = false;
+    img.addEventListener("load", () => {
+      if (current !== generation || settled) return;
+      settled = true;
+      const isR2 = !!plan.fallback && img.src === plan.primary;
+      if (isR2) remote++; else local++;
+      caption.textContent = label + (isR2 ? " · R2" : enabled ? " · lokal reserve" : " · lokal");
+      update();
+    });
+    // Register before loadPilotImage: the first remote error is not a final error.
+    img.addEventListener("error", () => {
+      if (current !== generation || settled) return;
+      if (plan.fallback && img.src === plan.primary) {
+        caption.textContent = label + " · prøver lokal reserve";
+        return;
+      }
+      settled = true;
+      failed++;
+      caption.textContent = label + " · feil";
+      update();
+    });
+    cancellations.push(loadPilotImage(img, plan));
+  }
+}
+try {
+  const response = await fetch("./docs/R2_MEDIA_VERIFIED_PILOT.json");
+  if (!response.ok) throw Error("Pilotregister mangler");
+  manifest = await response.json();
+  const paths = Object.keys(manifest.images || {});
+  if (paths.length !== 10 || paths.some(path => !resolvePilotImage(path, manifest, { enabled: true }).fallback)) {
+    throw Error("Ugyldig pilotregister");
+  }
+  document.getElementById("local").onclick = () => render(false);
+  document.getElementById("remote").onclick = () => render(true);
+  document.getElementById("local").disabled = false;
+  document.getElementById("remote").disabled = false;
+  const fallback = document.getElementById("fallback");
+  fallback.onclick = () => render(true, true);
+  fallback.disabled = false;
+  render(false);
+} catch {
+  status.textContent = "Pilotregisteret er ikke tilgjengelig eller ugyldig. Ingen bilder er endret.";
+}
+</script></body></html>

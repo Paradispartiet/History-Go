@@ -2,6 +2,200 @@
 (function () {
  "use strict";
  const images=Object.freeze({
+  emne_fauna_graveveps:Object.freeze({
+   scientificName:"Sphecidae-typen",
+   depictedScientificName:"Ammophila sabulosa",
+   depictedName:"Nattflylarvegraver",
+   exampleLabel:"Bildet viser nattflylarvegraver (Ammophila sabulosa), én av flere gravevepsarter.",
+   src:"bilder/natur/fauna/godkjent/66_graveveps_v1.webp",
+   gitBlobSha:"1cb335e6ea12d03146a9f764ff9d5787a2b65d7a",
+   reviewedAt:"2026-11-28",
+   stage:"female_ammophila_example_long_thread_waist_red_black_abdomen_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-graveveps-20261128.json"
+  }),
+  emne_fauna_murveps:Object.freeze({
+   scientificName:"Ancistrocerus-gruppen",
+   depictedScientificName:"Ancistrocerus parietinus",
+   depictedName:"Veggmurerveps",
+   exampleLabel:"Bildet viser veggmurerveps (Ancistrocerus parietinus), én av flere murervepsarter.",
+   src:"bilder/natur/fauna/godkjent/65_murveps_v1.webp",
+   gitBlobSha:"8d74116d5f831831c233d4e50e035f5f876f0eaa",
+   reviewedAt:"2026-11-28",
+   stage:"female_wall_mason_wasp_example_dark_face_yellow_abdominal_bands_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-murveps-20261128.json"
+  }),
+  emne_fauna_roedveps:Object.freeze({
+   scientificName:"Vespula rufa",
+   src:"bilder/natur/fauna/godkjent/64_roedveps_v1.webp",
+   gitBlobSha:"92c2ebb46f5f3095e96cd66e9e20acc7459f6653",
+   reviewedAt:"2026-11-28",
+   stage:"female_worker_red_first_two_abdominal_segments_anchor_face_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-roedveps-20261128.json"
+  }),
+  emne_fauna_tysk_veps:Object.freeze({
+   scientificName:"Vespula germanica",
+   src:"bilder/natur/fauna/godkjent/63_tyskveps_v1.webp",
+   gitBlobSha:"b272a9a79904c162facc627c15e2425283277d57",
+   reviewedAt:"2026-11-28",
+   stage:"female_worker_three_separate_face_marks_yellow_black_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-tyskveps-20261128.json"
+  }),
+  emne_fauna_vanlig_veps:Object.freeze({
+   scientificName:"Vespula vulgaris",
+   src:"bilder/natur/fauna/godkjent/62_jordveps_v1.webp",
+   gitBlobSha:"91a51eab6b6621a2c2be319ef56dffee01f9a711",
+   reviewedAt:"2026-11-28",
+   stage:"female_worker_yellow_black_anchor_face_short_cheeks_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-jordveps-20261128.json"
+  }),
+  emne_fauna_metallbie:Object.freeze({
+   scientificName:"Halictus spp. / Lasioglossum spp.",
+   depictedScientificName:"Lasioglossum morio",
+   depictedName:"Metalljordbie",
+   exampleLabel:"Bildet viser metalljordbie (Lasioglossum morio), én av flere arter av jordbier og båndbier.",
+   src:"bilder/natur/fauna/godkjent/61_metallbie_v1.webp",
+   gitBlobSha:"7f5c0c320fb56694d0410b327c4b356fda3ae7c5",
+   reviewedAt:"2026-11-28",
+   stage:"female_metallic_sweat_bee_example_subtle_bronze_green_head_thorax_dark_abdomen_black_background",
+   evidence:"data/natur/fauna/illustration-quality-metallbie-20261128.json"
+  }),
+  emne_fauna_bladskjaererbie:Object.freeze({
+   scientificName:"Megachile spp.",
+   depictedScientificName:"Megachile centuncularis",
+   depictedName:"Rosebladskjærerbie",
+   exampleLabel:"Bildet viser rosebladskjærerbie (Megachile centuncularis), én av flere bladskjærerbiearter.",
+   src:"bilder/natur/fauna/godkjent/60_bladskjaererbie_v1.webp",
+   gitBlobSha:"0dc4638b300eb0d2a1c77b4eb1295c9ce22f4f95",
+   reviewedAt:"2026-11-27",
+   stage:"female_leafcutter_example_pale_abdominal_hair_bands_orange_ventral_scopa_black_background",
+   evidence:"data/natur/fauna/illustration-quality-bladskjaererbie-20261127.json"
+  }),
+  emne_fauna_sandbie:Object.freeze({
+   scientificName:"Andrena spp.",
+   depictedScientificName:"Andrena fulva",
+   depictedName:"Flammesandbie",
+   exampleLabel:"Bildet viser flammesandbie (Andrena fulva), én av flere sandbiearter.",
+   src:"bilder/natur/fauna/godkjent/59_sandbie_v1.webp",
+   gitBlobSha:"c31b4dd4c3279497ec35cc02c58ecd5ca9128595",
+   reviewedAt:"2026-11-27",
+   stage:"female_tawny_mining_bee_example_red_dorsal_hair_black_head_sides_legs_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-sandbie-20261127.json"
+  }),
+  emne_fauna_murerbie:Object.freeze({
+   scientificName:"Osmia spp.",
+   depictedScientificName:"Osmia bicornis",
+   depictedName:"Hornmurerbie",
+   exampleLabel:"Bildet viser hornmurerbie (Osmia bicornis), én av flere murerbiearter.",
+   src:"bilder/natur/fauna/godkjent/58_murerbie_v1.webp",
+   gitBlobSha:"a63a65a32c4d80a2a81fdf823a9bf9e2124ccbf2",
+   reviewedAt:"2026-11-26",
+   stage:"female_red_mason_bee_example_facial_horns_ventral_scopa_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-murerbie-20261126.json"
+  }),
+  emne_fauna_trehumle:Object.freeze({
+   scientificName:"Bombus hypnorum",
+   src:"bilder/natur/fauna/godkjent/57_trehumle_v1.webp",
+   gitBlobSha:"5112097150a1e2e0c211deac374c337713276718",
+   reviewedAt:"2026-11-26",
+   stage:"ginger_brown_thorax_black_abdomen_white_tail_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-trehumle-20261126.json"
+  }),
+  emne_fauna_enghumle:Object.freeze({
+   scientificName:"Bombus sylvarum",
+   src:"bilder/natur/fauna/godkjent/56_enghumle_v1.webp",
+   gitBlobSha:"abeb7ac603325a3b41b18df8416ae62c39c49981",
+   reviewedAt:"2026-11-26",
+   stage:"pale_form_dark_thoracic_band_banded_abdomen_orange_red_tail_isolated_black_background",
+   evidence:"data/natur/fauna/illustration-quality-enghumle-20261126.json"
+  }),
+  emne_fauna_markhumle:Object.freeze({
+   scientificName:"Bombus pratorum",
+   src:"bilder/natur/fauna/godkjent/55_markhumle_v1.webp",
+   gitBlobSha:"49128d5ec6ec6bc05696dd8a671f20b0ca4b2c84",
+   reviewedAt:"2026-11-26",
+   stage:"female_two_yellow_bands_small_orange_red_tail_isolated_no_flower_black_background",
+   evidence:"data/natur/fauna/illustration-quality-markhumle-20261126.json"
+  }),
+  emne_fauna_lys_jordhumle:Object.freeze({
+   scientificName:"Bombus lucorum-komplekset",
+   src:"bilder/natur/fauna/godkjent/54_lys_jordhumle_v1.webp",
+   gitBlobSha:"360a3c6dc42c00896485f593502e308fc83ce20c",
+   reviewedAt:"2026-11-26",
+   stage:"female_two_lemon_yellow_bands_pure_white_tail_short_face_on_purple_thistle_black_background",
+   evidence:"data/natur/fauna/illustration-quality-lys-jordhumle-20261126.json"
+  }),
+  emne_fauna_hagehumle:Object.freeze({
+   scientificName:"Bombus hortorum",
+   src:"bilder/natur/fauna/godkjent/53_hagehumle_v1.webp",
+   gitBlobSha:"d969c6df5282dc2d40d4249cda47ca742e89fdc5",
+   reviewedAt:"2026-11-26",
+   stage:"three_yellow_bands_white_tail_long_face_and_tongue_on_purple_tubular_flower",
+   evidence:"data/natur/fauna/illustration-quality-hagehumle-20261126.json"
+  }),
+  emne_fauna_steinhumle:Object.freeze({
+   scientificName:"Bombus lapidarius",
+   src:"bilder/natur/fauna/godkjent/52_steinhumle_v1.webp",
+   gitBlobSha:"5a7c66a5c7b840ea99d5fff12a08ea4ba4eed641",
+   reviewedAt:"2026-11-25",
+   stage:"female_black_body_red_orange_tail_veined_wings_on_purple_flower",
+   evidence:"data/natur/fauna/illustration-quality-steinhumle-20261125.json"
+  }),
+  emne_fauna_aakerhumle:Object.freeze({
+   scientificName:"Bombus pascuorum",
+   src:"bilder/natur/fauna/godkjent/51_aakerhumle_v1.webp",
+   gitBlobSha:"7b34b77d690f2445df25b4061364fae3ee93be43",
+   reviewedAt:"2026-11-25",
+   stage:"ginger_thorax_mixed_black_and_tawny_abdominal_hairs_veined_wings_on_purple_flower",
+   evidence:"data/natur/fauna/illustration-quality-aakerhumle-20261125.json"
+  }),
+  emne_fauna_jordhumle:Object.freeze({
+   scientificName:"Bombus terrestris",
+   src:"bilder/natur/fauna/godkjent/50_jordhumle_v1.webp",
+   gitBlobSha:"b940c2faa365ae0aa1af22e43c890c3f06519357",
+   reviewedAt:"2026-11-25",
+   stage:"queen_black_fur_two_yellow_bands_buff_tail_on_red_clover",
+   evidence:"data/natur/fauna/illustration-quality-jordhumle-20261125.json"
+  }),
+  emne_fauna_honningbie:Object.freeze({
+   scientificName:"Apis mellifera",
+   src:"bilder/natur/fauna/godkjent/49_honningbie_v1.webp",
+   gitBlobSha:"b96980829e614f3c5f9a410ce7cf31c9e89df4ac",
+   reviewedAt:"2026-11-25",
+   stage:"worker_hairy_thorax_banded_abdomen_veined_wings_pollen_basket_on_white_clover",
+   evidence:"data/natur/fauna/illustration-quality-honningbie-20261125.json"
+  }),
+  emne_fauna_ekorn:Object.freeze({
+   scientificName:"Sciurus vulgaris",
+   src:"bilder/natur/fauna/godkjent/48_ekorn_v1.webp",
+   gitBlobSha:"4d581507a74152f6ed0bbec26b738ccef4bff417",
+   reviewedAt:"2026-11-25",
+   stage:"red_brown_fur_pale_underside_ear_tufts_bushy_tail_holding_hazelnut",
+   evidence:"data/natur/fauna/illustration-quality-ekorn-20261125.json"
+  }),
+  emne_fauna_aerfugl:Object.freeze({
+   scientificName:"Somateria mollissima",
+   src:"bilder/natur/fauna/godkjent/47_aerfugl_v1.webp",
+   gitBlobSha:"3b75c618cce8d5a7258e7ca6510e146a3f184fef",
+   reviewedAt:"2026-11-25",
+   stage:"adult_male_breeding_black_white_plumage_green_nape_pinkish_breast_wedge_bill_webbed_feet_on_coastal_rock",
+   evidence:"data/natur/fauna/illustration-quality-aerfugl-20261125.json"
+  }),
+  emne_fauna_fossekall:Object.freeze({
+   scientificName:"Cinclus cinclus",
+   src:"bilder/natur/fauna/godkjent/46_fossekall_v1.webp",
+   gitBlobSha:"bb8eb8f2b59a02d469f0531195f29651198d3a8b",
+   reviewedAt:"2026-11-25",
+   stage:"adult_white_throat_breast_brown_head_dark_slate_brown_wings_short_tail_on_mossy_river_stone",
+   evidence:"data/natur/fauna/illustration-quality-fossekall-20261125.json"
+  }),
+  emne_fauna_munk:Object.freeze({
+   scientificName:"Sylvia atricapilla",
+   src:"bilder/natur/fauna/godkjent/45_munk_v1.webp",
+   gitBlobSha:"4d5b3d2ef13a225dcecc23edd7237c656ce68253",
+   reviewedAt:"2026-11-25",
+   stage:"adult_male_black_cap_grey_face_pale_grey_underparts_grey_brown_upperparts_slender_bill_perched",
+   evidence:"data/natur/fauna/illustration-quality-munk-20261125.json"
+  }),
   emne_fauna_kattugle:Object.freeze({
    scientificName:"Strix aluco",
    src:"bilder/natur/fauna/godkjent/44_kattugle_v1.webp",

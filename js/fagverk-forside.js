@@ -75,6 +75,33 @@
     </article>`;
   }
 
+  // The published portal keeps its original image URLs. Only a loopback
+  // session with explicit opt-in may use the verified music pilot.
+  function bindPortalBadgeImage(img) {
+    const path = img.getAttribute('src');
+    const location = global.location;
+    if (path !== 'bilder/merker/musikk-brodert-v1.webp' || !location ||
+        !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ||
+        new URLSearchParams(location.search).get('r2pilot') !== '1') {
+      img.addEventListener('error', () => { img.hidden = true; }, { once: true });
+      return;
+    }
+    // Only hide after a local failure, not when R2 fails and falls back.
+    img.addEventListener('error', () => {
+      if (img.getAttribute('src') === path) img.hidden = true;
+    });
+    void Promise.all([
+      import(new URL('js/core/r2-media-pilot.mjs', document.baseURI).href),
+      fetchJson('docs/R2_MEDIA_VERIFIED_PILOT.json')
+    ]).then(([pilot, manifest]) => {
+      if (!img.isConnected || img.getAttribute('src') !== path) return;
+      const plan = pilot.resolvePilotImage(path, manifest, { enabled: true });
+      if (!plan.fallback) return;
+      img.addEventListener('load', () => { img.hidden = false; });
+      pilot.loadPilotImage(img, plan);
+    }).catch(() => {});
+  }
+
   async function init() {
     const loading = document.getElementById('fagverkPortalLoading');
     const grid = document.getElementById('fagverkPortalGrid');
@@ -91,7 +118,7 @@
         return cardHtml(item, contract.labels?.[id], badge);
       }));
       grid.innerHTML = rows.join('');
-      grid.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => { img.hidden = true; }, { once: true }));
+      grid.querySelectorAll('img').forEach(bindPortalBadgeImage);
       loading.hidden = true;
       grid.hidden = false;
       error.hidden = true;

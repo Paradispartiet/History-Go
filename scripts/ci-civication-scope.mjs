@@ -91,6 +91,32 @@ export function needsCivicationRegression(paths, readBadgeVersion) {
   return classifyCivicationChanges(paths, readBadgeVersion).regression;
 }
 
+const audioUi = 'js/Civication/ui/CivicationLifestoryUI.js';
+const audioTest = 'tests/civication-audio-letter-voice.test.js';
+
+// Limit the fast path to presentation functions. Shared narration lifecycle,
+// voice commands, scene rendering and game state still take the normal route.
+const audioPresentation = /^  function (atmosphereProfile|startAtmosphere|updateAtmosphereGain|storyDelivery)\([^\n]+\{\n[\s\S]*?^  \}/gm;
+
+export function audioOnlyCivicationChanges(paths, readSource) {
+  if (!paths.length || paths.some(path => path !== audioUi && path !== audioTest)) return false;
+  if (!paths.includes(audioUi)) return true;
+  const normalize = source => {
+    let functions = 0;
+    const remaining = source.replace(audioPresentation, (body, name) => {
+      functions++;
+      return '  function ' + name;
+    });
+    return functions >= 3 ? remaining : null;
+  };
+  try {
+    const base = normalize(readSource(audioUi, 'base'));
+    return base !== null && base === normalize(readSource(audioUi, 'head'));
+  } catch {
+    return false;
+  }
+}
+
 function git(args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).trim();
 }
@@ -102,10 +128,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const changedPaths = git(['diff', '--name-only', '--diff-filter=ACDMRT', base, head])
     .split('\n').filter(Boolean);
+  const mergeBase = git(['merge-base', base, head]);
+  const prPaths = git(['diff', '--name-only', '--no-renames', mergeBase, head]).split('\n').filter(Boolean);
+  const audio = audioOnlyCivicationChanges(prPaths, (path, version) =>
+    git(['show', (version === 'base' ? mergeBase : head) + ':' + path]));
   const scope = classifyCivicationChanges(changedPaths, (path, version) =>
     JSON.parse(git(['show', (version === 'base' ? base : head) + ':' + path])));
-  process.stdout.write('regression=' + (scope.regression ? 'true' : 'false') + '\n');
+  process.stdout.write('audio=' + audio + '\n');
+  process.stdout.write('regression=' + (scope.regression && !audio ? 'true' : 'false') + '\n');
   process.stdout.write('focused=' + (scope.focused ? 'true' : 'false') + '\n');
-  process.stderr.write('Civication CI: ' + (scope.regression ? 'full regression' :
+  process.stderr.write('Civication CI: ' + (audio ? 'focused audio' : scope.regression ? 'full regression' :
     scope.focused ? 'focused validation for ' + scope.roles.join(', ') : 'unrelated or artwork-only') + '\n');
 }

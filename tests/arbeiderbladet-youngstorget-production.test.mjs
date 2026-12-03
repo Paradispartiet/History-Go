@@ -27,12 +27,16 @@ test('Fagverk exposes political parallelism and two distinguishable sourced case
  assert.equal(runtime.place.fagverk.level,'full');
  const article=place.fagverk.article.join('\n');
  assert.match(article,/Hallin og.*Mancini/);
- assert.match(article,/første dokumenterte caset.*1974–1975/);
- assert.match(article,/andre dokumenterte caset.*1988/);
- assert.match(article,/ikke nødvendigvis en faktamotsetning/);
+ assert.match(article,/Redaktørstriden i 1974/);
+ assert.match(article,/ansatt av sentralstyret/);
+ assert.match(article,/Flyttingen ble likevel gjennomført i 1988/);
+ assert.match(article,/Beretningen og intervjuet forteller dermed om to sider av flyttingen/);
  assert.ok(place.fagverk.source_urls.every(url=>place.externalLinks.some(x=>x.url===url)));
  assert.equal(read('data/fagverk/fagverk_registry.json').placeLinks[id].field,'fagverk');
  assert.equal(runtime.lesespor.length,4);
+ assert.deepEqual(runtime.place.fagverk,place.fagverk);
+ assert.ok(place.fagverk.article.some(p=>p.includes('avsatte Reidar Hirsti')));
+ assert.ok(place.fagverk.article.some(p=>p.includes('annonse i sin egen avis')));
 });
 test('reused People keep primary anchors and explicit overlap evidence',()=>{
  assert.deepEqual(runtime.people.map(x=>x.id).sort(),['harald_stanghelle','martin_tranmael']);

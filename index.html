@@ -18,7 +18,7 @@
     }
   </script>
 
-  <script src="js/config.js?v=20261112-badges-loader-sync1"></script>
+  <script src="js/config.js?v=20261125-fysen-map1"></script>
 
   <!-- MapLibre GL JS: MÅ lastes før js/map.js brukes (pinned versjon, ikke "latest"). -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" />
@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/search.css">
   <link rel="stylesheet" href="css/nearby.css?v=20261009-nearby-map-frame1">
-  <link rel="stylesheet" href="css/nearby-explore-guide.css?v=20261106-1">
+  <link rel="stylesheet" href="css/nearby-explore-guide.css?v=20261127-mobile1">
   <link rel="stylesheet" href="css/miniProfile.css">
   <link rel="stylesheet" href="css/profile.css">
   <link rel="stylesheet" href="css/merits.css">
@@ -59,7 +59,7 @@
   <link rel="stylesheet" href="css/quiz.css">
   <link rel="stylesheet" href="css/overlay.css">
   <link rel="stylesheet" href="css/effects.css">
-  <link rel="stylesheet" href="css/map.css?v=20261028-badges-readable-close5">
+  <link rel="stylesheet" href="css/map.css?v=20261125-fysen-map1">
   <link rel="stylesheet" href="css/home-favorite-map-picker.css?v=20261111-safe-map1">
   <link rel="stylesheet" href="css/placeCard.css?v=20261116-hero-quiz-epoch1">
   <link rel="stylesheet" href="css/place-card-sticky-header.css?v=20261116-continuous-scroll1">
@@ -77,7 +77,7 @@
   <link rel="stylesheet" href="css/popup-polish.css">
   <link rel="stylesheet" href="css/place-popup-v2.css?v=20261111-overview-fit1">
   <link rel="stylesheet" href="css/place-popup-tabs.css">
-  <link rel="stylesheet" href="css/place-card-round-gallery.css?v=20261103-keep-people-badges2">
+  <link rel="stylesheet" href="css/place-card-round-gallery.css?v=20261201-aerial-pilot1">
   <link rel="stylesheet" href="css/place-card-editorial-polish.css?v=20261103-editorial1">
   <link rel="stylesheet" href="css/person-popup-v2.css?v=20261113-people-illustration-label1">
   <link rel="stylesheet" href="css/place-image-framing.css?v=20261116-full-bleed1">
@@ -259,6 +259,16 @@
             <span class="header-menu-action-label">Psykologirommet</span>
           </button>
 
+          <a id="btnOpenKunstrommet"
+             class="header-menu-action"
+             href="https://echonetaha.github.io/AHA-EchoNet/kunstrommet.html"
+             role="menuitem"
+             aria-label="Kunstrommet i AHA"
+             title="Åpne Kunstrommet i AHA">
+            <span class="header-menu-action-icon" aria-hidden="true">🎨</span>
+            <span class="header-menu-action-label">Kunstrommet</span>
+          </a>
+
           <button id="btnSocialMeet"
                   class="header-menu-action"
                   type="button"
@@ -323,6 +333,10 @@
           <span id="nearbyActiveFilter"></span>
           <output id="nearbySearchCount" aria-live="polite"></output>
         </div>
+      </div>
+      <div id="nearbyPlacePager" hidden>
+        <button type="button" data-page-step="-1" aria-controls="nearbyList">Forrige</button>
+        <button type="button" data-page-step="1" aria-controls="nearbyList">Neste</button>
       </div>
       <div id="nearbyGuidePanel" class="nearby-guide-panel" role="region" aria-label="Utforsk-veiviseren" hidden>
         <p class="nearby-guide-heading">Hva har du lyst til å finne?</p>
@@ -481,8 +495,9 @@
   </script>
 
   <script defer src="js/ui/place-card-sticky-header.js?v=20261116-continuous-scroll1"></script>
-  <script defer src="js/ui/place-card-round-gallery.js?v=20261103-editorial1"></script>
-  <script defer src="js/ui/nearby-explore-guide.js?v=20261106-1"></script>
-  <script type="module" src="./js/app.js?v=20261114-badge-rim-class1"></script>
+  <script defer src="js/ui/place-card-round-gallery.js?v=20261202-aerial-local1"></script>
+  <script defer src="js/ui/nearby-explore-guide.js?v=20261127-mobile1"></script>
+  <script defer src="dist/web/fysen-map-layer.js?v=20261128-individual-points1"></script>
+  <script type="module" src="./js/app.js?v=20261114-badge-rim-class1-explore-mobile1"></script>
 </body>
 </html>

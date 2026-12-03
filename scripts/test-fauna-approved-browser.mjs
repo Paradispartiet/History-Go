@@ -1640,17 +1640,867 @@ try {
    await context.close();
   }
 
+  // Munk #45: male black cap, grey face, brown-grey upperparts; uncut silhouette, black contain, modal and failed-WebP fallback.
+  for(const brokenBlackcap of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenBlackcap)await context.route("**/bilder/natur/fauna/godkjent/45_munk_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Munk");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Munk,/i}).first();
+   await card.waitFor();
+   if(brokenBlackcap){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Munk: no photo substitution on WebP load failure");
+   }else{
+    const bird=card.locator("img");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bird.getAttribute("src")).endsWith("45_munk_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"munk-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenBlackcap){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bird=page.locator("#natureDialog .ne-dialog-image");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Munk detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"munk-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Fossekall #46: white breast, short tail, slate-brown wings on river stone; uncut silhouette, black contain, modal and failed-WebP fallback.
+  for(const brokenDipper of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDipper)await context.route("**/bilder/natur/fauna/godkjent/46_fossekall_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Fossekall");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Fossekall,/i}).first();
+   await card.waitFor();
+   if(brokenDipper){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Fossekall: no photo substitution on WebP load failure");
+   }else{
+    const bird=card.locator("img");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bird.getAttribute("src")).endsWith("46_fossekall_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"fossekall-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDipper){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bird=page.locator("#natureDialog .ne-dialog-image");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Fossekall detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"fossekall-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Ærfugl #47: adult male breeding plumage, green nape and wedge-shaped bill; black contain, modal and failed-WebP fallback.
+  for(const brokenEider of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenEider)await context.route("**/bilder/natur/fauna/godkjent/47_aerfugl_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Ærfugl");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Ærfugl,/i}).first();
+   await card.waitFor();
+   if(brokenEider){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Ærfugl: no photo substitution on WebP load failure");
+   }else{
+    const bird=card.locator("img");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bird.getAttribute("src")).endsWith("47_aerfugl_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"aerfugl-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenEider){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bird=page.locator("#natureDialog .ne-dialog-image");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Ærfugl detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"aerfugl-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Ekorn #48: red-brown fur, pale underside, ear tufts and bushy tail; black contain, modal and failed-WebP fallback.
+  for(const brokenSquirrel of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenSquirrel)await context.route("**/bilder/natur/fauna/godkjent/48_ekorn_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Ekorn");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Ekorn,/i}).first();
+   await card.waitFor();
+   if(brokenSquirrel){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Ekorn: no photo substitution on WebP load failure");
+   }else{
+    const bird=card.locator("img");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bird.getAttribute("src")).endsWith("48_ekorn_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"ekorn-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenSquirrel){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bird=page.locator("#natureDialog .ne-dialog-image");
+    await bird.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bird.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Ekorn detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"ekorn-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Honningbie #49: worker on white clover, pollen basket and veined wings; black contain, modal and failed-WebP fallback.
+  for(const brokenHoneybee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenHoneybee)await context.route("**/bilder/natur/fauna/godkjent/49_honningbie_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Honningbie");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Honningbie,/i}).first();
+   await card.waitFor();
+   if(brokenHoneybee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Honningbie: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("49_honningbie_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"honningbie-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenHoneybee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Honningbie detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"honningbie-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Jordhumle #50: queen, two yellow bands and buff tail on red clover; black contain, modal and failed-WebP fallback.
+  for(const brokenBumblebee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenBumblebee)await context.route("**/bilder/natur/fauna/godkjent/50_jordhumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Jordhumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Jordhumle,/i}).first();
+   await card.waitFor();
+   if(brokenBumblebee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Jordhumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("50_jordhumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"jordhumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenBumblebee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Jordhumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"jordhumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Åkerhumle #51: ginger thorax and mixed abdominal hairs on a purple flower; black contain, modal and failed-WebP fallback.
+  for(const brokenCarderBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenCarderBee)await context.route("**/bilder/natur/fauna/godkjent/51_aakerhumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Åkerhumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Åkerhumle,/i}).first();
+   await card.waitFor();
+   if(brokenCarderBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Åkerhumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("51_aakerhumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"aakerhumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenCarderBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Åkerhumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"aakerhumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Steinhumle #52: black body, red-orange tail and veined wings; black contain, modal and failed-WebP fallback.
+  for(const brokenRedTailedBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenRedTailedBee)await context.route("**/bilder/natur/fauna/godkjent/52_steinhumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Steinhumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Steinhumle,/i}).first();
+   await card.waitFor();
+   if(brokenRedTailedBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Steinhumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("52_steinhumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"steinhumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenRedTailedBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Steinhumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"steinhumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Hagehumle #53: three yellow bands, white tail and long tongue; black contain, modal and failed-WebP fallback.
+  for(const brokenGardenBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenGardenBee)await context.route("**/bilder/natur/fauna/godkjent/53_hagehumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Hagehumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Hagehumle,/i}).first();
+   await card.waitFor();
+   if(brokenGardenBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Hagehumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("53_hagehumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"hagehumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenGardenBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Hagehumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"hagehumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Lys jordhumle #54: two lemon-yellow bands, white tail and short face; black contain, modal and failed-WebP fallback.
+  for(const brokenWhiteTailedBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenWhiteTailedBee)await context.route("**/bilder/natur/fauna/godkjent/54_lys_jordhumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Lys jordhumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Lys jordhumle,/i}).first();
+   await card.waitFor();
+   if(brokenWhiteTailedBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Lys jordhumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("54_lys_jordhumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"lys_jordhumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenWhiteTailedBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Lys jordhumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"lys_jordhumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Markhumle #55: two yellow bands and small orange-red tail; solitary insect without flowers; black contain, modal and failed-WebP fallback.
+  for(const brokenEarlyBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenEarlyBee)await context.route("**/bilder/natur/fauna/godkjent/55_markhumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Markhumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Markhumle,/i}).first();
+   await card.waitFor();
+   if(brokenEarlyBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Markhumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("55_markhumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"markhumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenEarlyBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Markhumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"markhumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Enghumle #56: pale form, dark thoracic band and orange-red tail; black contain, modal and failed-WebP fallback.
+  for(const brokenShrillBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenShrillBee)await context.route("**/bilder/natur/fauna/godkjent/56_enghumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Enghumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Enghumle,/i}).first();
+   await card.waitFor();
+   if(brokenShrillBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Enghumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("56_enghumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"enghumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenShrillBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Enghumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"enghumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Trehumle #57: ginger-brown thorax, black abdomen and white tail; black contain, modal and failed-WebP fallback.
+  for(const brokenTreeBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenTreeBee)await context.route("**/bilder/natur/fauna/godkjent/57_trehumle_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Trehumle");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Trehumle,/i}).first();
+   await card.waitFor();
+   if(brokenTreeBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Trehumle: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("57_trehumle_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"trehumle-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenTreeBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Trehumle detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"trehumle-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Murerbie #58: female Osmia bicornis, explicitly labelled as an example of the Osmia group; black contain, modal and failed-WebP fallback.
+  for(const brokenMasonBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenMasonBee)await context.route("**/bilder/natur/fauna/godkjent/58_murerbie_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Murerbie");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Murerbie,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Hornmurerbie");
+   await card.waitFor();
+   assert.equal(await page.locator("#natureGrid .ne-card").count(),1);
+   assert(await card.getByText("Bildet viser hornmurerbie (Osmia bicornis), én av flere murerbiearter.").isVisible());
+   if(brokenMasonBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Murerbie: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    assert((await bee.getAttribute("alt")).includes("Osmia bicornis"));
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("58_murerbie_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"murerbie-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Bildet viser hornmurerbie (Osmia bicornis), én av flere murerbiearter.").isVisible());
+   if(brokenMasonBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Murerbie detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"murerbie-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Sandbie #59: female Andrena fulva, explicitly labelled as an example of the Andrena group; black contain, modal and failed-WebP fallback.
+  for(const brokenMiningBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenMiningBee)await context.route("**/bilder/natur/fauna/godkjent/59_sandbie_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Sandbie");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Sandbie,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Flammesandbie");
+   await card.waitFor();
+   assert.equal(await page.locator("#natureGrid .ne-card").count(),1);
+   assert(await card.getByText("Bildet viser flammesandbie (Andrena fulva), én av flere sandbiearter.").isVisible());
+   if(brokenMiningBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Sandbie: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    assert((await bee.getAttribute("alt")).includes("Andrena fulva"));
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("59_sandbie_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"sandbie-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Bildet viser flammesandbie (Andrena fulva), én av flere sandbiearter.").isVisible());
+   if(brokenMiningBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Sandbie detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"sandbie-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Bladskjærerbie #60: female Megachile centuncularis, explicitly labelled as an example of the Megachile group; black contain, modal and failed-WebP fallback.
+  for(const brokenLeafcutterBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenLeafcutterBee)await context.route("**/bilder/natur/fauna/godkjent/60_bladskjaererbie_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Bladskjærerbie");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Bladskjærerbie,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Rosebladskjærerbie");
+   await card.waitFor();
+   assert.equal(await page.locator("#natureGrid .ne-card").count(),1);
+   assert(await card.getByText("Bildet viser rosebladskjærerbie (Megachile centuncularis), én av flere bladskjærerbiearter.").isVisible());
+   if(brokenLeafcutterBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Bladskjærerbie: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    assert((await bee.getAttribute("alt")).includes("Megachile centuncularis"));
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("60_bladskjaererbie_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"bladskjaererbie-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Bildet viser rosebladskjærerbie (Megachile centuncularis), én av flere bladskjærerbiearter.").isVisible());
+   if(brokenLeafcutterBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Bladskjærerbie detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"bladskjaererbie-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Metalljordbie #61: female Lasioglossum morio, explicitly labelled as an example of the Halictus/Lasioglossum group; black contain, modal and failed-WebP fallback.
+  for(const brokenSweatBee of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenSweatBee)await context.route("**/bilder/natur/fauna/godkjent/61_metallbie_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Metalljordbie");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Jordbier og båndbier,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Metalljordbie");
+   await card.waitFor();
+   assert.equal(await page.locator("#natureGrid .ne-card").count(),1);
+   assert(await card.getByText("Bildet viser metalljordbie (Lasioglossum morio), én av flere arter av jordbier og båndbier.").isVisible());
+   if(brokenSweatBee){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Metalljordbie: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    assert((await bee.getAttribute("alt")).includes("Lasioglossum morio"));
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("61_metallbie_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"metallbie-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Bildet viser metalljordbie (Lasioglossum morio), én av flere arter av jordbier og båndbier.").isVisible());
+   if(brokenSweatBee){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Metalljordbie detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"metallbie-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Jordveps #62: yellow/black worker with anchor-shaped face marking; black contain, modal and failed-WebP fallback.
+  for(const brokenCommonWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenCommonWasp)await context.route("**/bilder/natur/fauna/godkjent/62_jordveps_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Jordveps");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Jordveps,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Vanlig veps");
+   await card.waitFor();
+   if(brokenCommonWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Jordveps: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("62_jordveps_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"jordveps-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenCommonWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Jordveps detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"jordveps-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Tyskveps #63: yellow/black worker with three separate facial marks; black contain, modal and failed-WebP fallback.
+  for(const brokenGermanWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenGermanWasp)await context.route("**/bilder/natur/fauna/godkjent/63_tyskveps_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Tysk veps");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Tysk veps,/i}).first();
+   await card.waitFor();
+   if(brokenGermanWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Tysk veps: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("63_tyskveps_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"tyskveps-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenGermanWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Tysk veps detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"tyskveps-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Rødveps #64: worker with red first two abdominal segments and anchor face mark; black contain, modal and failed-WebP fallback.
+  for(const brokenRedWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenRedWasp)await context.route("**/bilder/natur/fauna/godkjent/64_roedveps_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Rødveps");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Rødveps,/i}).first();
+   await card.waitFor();
+   if(brokenRedWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Rødveps: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("src")).endsWith("64_roedveps_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"roedveps-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenRedWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Rødveps detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"roedveps-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Murveps #65: explicitly labelled Ancistrocerus parietinus example; black contain, modal and failed-WebP fallback.
+  for(const brokenMasonWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenMasonWasp)await context.route("**/bilder/natur/fauna/godkjent/65_murveps_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Murveps");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Murveps,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Veggmurerveps");
+   await card.waitFor();
+   assert(await card.getByText("Bildet viser veggmurerveps (Ancistrocerus parietinus), én av flere murervepsarter.").isVisible());
+   if(brokenMasonWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Murveps: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Ancistrocerus parietinus"));
+    assert((await bee.getAttribute("src")).endsWith("65_murveps_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"murveps-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Bildet viser veggmurerveps (Ancistrocerus parietinus), én av flere murervepsarter.").isVisible());
+   if(brokenMasonWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Murveps detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"murveps-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Graveveps #66: explicitly labelled Ammophila sabulosa example; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/66_graveveps_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Graveveps");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Graveveps,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Nattflylarvegraver");
+   await card.waitFor();
+   assert(await card.getByText("Bildet viser nattflylarvegraver (Ammophila sabulosa), én av flere gravevepsarter.").isVisible());
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Graveveps: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Ammophila sabulosa"));
+    assert((await bee.getAttribute("src")).endsWith("66_graveveps_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"graveveps-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Bildet viser nattflylarvegraver (Ammophila sabulosa), én av flere gravevepsarter.").isVisible());
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Graveveps detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"graveveps-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
   // Unapproved fauna must retain a separate legacy SVG fallback.
   const context=await browser.newContext({viewport:{width,height:900}});
   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
-  await page.locator("#natureSearch").fill("Munk");
-  const unapproved=page.locator("#natureGrid").getByRole("button",{name:/^Munk,/i}).first();
+  await page.locator("#natureSearch").fill("Sandveps");
+  const unapproved=page.locator("#natureGrid").getByRole("button",{name:/^Sandveps,/i}).first();
   await unapproved.waitFor();
-  assert((await unapproved.locator("img").getAttribute("src")).startsWith("data:image/svg+xml"),"Unapproved Munk retains original SVG");
+  assert((await unapproved.locator("img").getAttribute("src")).startsWith("data:image/svg+xml"),"Unapproved Sandveps retains original SVG");
   await context.close();
-  console.log("Finn Fauna 44 approved originals "+width+"px: WebP, black contain, fallback, dialog and legacy SVG OK");
+  console.log("Finn Fauna 66 approved originals "+width+"px: WebP, black contain, fallback, dialog and legacy SVG OK");
  }
 } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

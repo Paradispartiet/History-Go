@@ -246,3 +246,18 @@ test('tverrfaglig Place-innhold løser hvert kort mot riktig canonical fag', asy
   assert.equal(document.querySelectorAll('#fagverkPlaceEmner a').length, 2);
   dom.window.close();
 });
+
+test('Arbeiderbladet viser historisk prosa og konkrete spørsmål uten metodeetiketter', async () => {
+  const place = JSON.parse(fs.readFileSync('data/places/media/oslo/places_oslo_media/arbeiderbladet_youngstorget.json', 'utf8'));
+  const emners = place.fagverk.emne_ids.map((id) => ({ id, domainId: 'presse', title: id, concepts: [] }));
+  const dom = await render(place, modelFixture('media', emners));
+  const { document } = dom.window;
+  assert.equal(document.querySelector('#fagverkPlaceTracesTitle').textContent, 'Historiske kilder');
+  assert.equal(document.querySelectorAll('#fagverkPlaceTraces article').length, 2);
+  assert.equal(document.querySelectorAll('#fagverkPlaceTraces small').length, 0);
+  assert.doesNotMatch(document.querySelector('#fagverkPlaceTraces').textContent, /Tolkningsgrense|dokumenterer ikke/);
+  assert.equal(document.querySelectorAll('#fagverkPlaceQuestions li').length, 5);
+  assert.match(document.querySelector('#fagverkPlaceQuestions').textContent, /Hvordan protesterte de ansatte/);
+  assert.equal(document.querySelectorAll('#fagverkPlaceTraces a').length, 4);
+  dom.window.close();
+});

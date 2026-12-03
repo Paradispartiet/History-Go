@@ -8,6 +8,8 @@ on:
       - "css/place-card-editorial-polish.css"
       - "index.html"
       - "tests/place-card-round-gallery.test.mjs"
+      - "tests/place-card-aerial-photo.test.mjs"
+      - "bilder/places/aerial/**"
       - ".github/workflows/place-card-round-gallery.yml"
   workflow_dispatch:
 
@@ -30,4 +32,4 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Verify full images, Brands placement and popup forwarding
-        run: node --test tests/place-card-round-gallery.test.mjs
+        run: node --test tests/place-card-round-gallery.test.mjs tests/place-card-aerial-photo.test.mjs

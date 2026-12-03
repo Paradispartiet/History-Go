@@ -197,6 +197,117 @@
     }
   }
 
+  // Documentary aerial photographs, separate from existing hero/front photos.
+  // Source-hosted preview pilot; original and licence are linked. No generated imagery.
+  const aerialPhotos = Object.freeze({
+  "birkelunden": [
+    {
+      "file": "Birkelunden,_Paulus_kirke_(7._september_2018).jpg",
+      "dir": "6/63",
+      "caption": "Birkelunden med Paulus kirke, 7. september 2018.",
+      "author": "Kjetil Ree",
+      "license": "3.0",
+      "height": 539
+    },
+    {
+      "file": "Birkelunden_aerial.jpg",
+      "dir": "4/45",
+      "caption": "Birkelunden og Grünerløkka sett fra luften, 22. juni 2010.",
+      "author": "Wilhelm Joys Andersen",
+      "license": "2.0",
+      "height": 643
+    }
+  ],
+  "sofienbergparken": [
+    {
+      "file": "Sofienbergparken_(7._september_2018).jpg",
+      "dir": "d/d8",
+      "caption": "Sofienbergparken sett fra luften, 7. september 2018.",
+      "author": "Kjetil Ree",
+      "license": "3.0",
+      "height": 539
+    },
+    {
+      "file": "Sofienberg_kirke,_Sofienbergparken_(bilde_01)_(7._september_2018).jpg",
+      "dir": "6/63",
+      "caption": "Sofienbergparken og Sofienberg kirke, 7. september 2018.",
+      "author": "Kjetil Ree",
+      "license": "3.0",
+      "height": 539
+    }
+  ],
+  "olaf_ryes_plass": [
+    {
+      "file": "Olaf_Ryes_plass,_Toftes_gate,_Grüners_gate_(7._september_2018).jpg",
+      "dir": "5/54",
+      "caption": "Olaf Ryes plass og kvartalene rundt, 7. september 2018.",
+      "author": "Kjetil Ree",
+      "license": "3.0",
+      "height": 539
+    }
+  ]
+});
+
+  function syncAerialPhoto(shell, placeId) {
+    let host = shell.querySelector("[data-pc-aerial-photo]");
+    const photos = Object.prototype.hasOwnProperty.call(aerialPhotos, placeId) ? aerialPhotos[placeId] : [];
+    const about = shell.querySelector('.pc-sheet-canonical-about[data-hg-place-sheet-owner="about"]');
+    if (!photos.length || !(about instanceof HTMLElement)) {
+      if (host) host.remove();
+      return;
+    }
+    if (host && host.dataset.pcAerialPhoto === placeId && host.parentElement === about) return;
+    if (host) host.remove();
+    host = document.createElement("section");
+    host.dataset.pcAerialPhoto = placeId;
+    const heading = document.createElement("h3");
+    heading.textContent = "Flyfoto";
+    host.appendChild(heading);
+    for (const [index, photo] of photos.entries()) {
+      const filename = encodeURIComponent(photo.file);
+      const original = "https://upload.wikimedia.org/wikipedia/commons/" + photo.dir + "/" + filename;
+      const localBase = "bilder/places/aerial/" + placeId + "_aerial_" + String(index + 1).padStart(2, "0");
+      const preview = localBase + "_preview.webp";
+      const display = localBase + "_display.webp";
+      const figure = document.createElement("figure");
+      figure.className = "pc-aerial-photo";
+      const link = document.createElement("a");
+      link.href = display;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", "Åpne større flyfoto");
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.width = 960;
+      img.height = photo.height;
+      img.alt = photo.caption;
+      img.src = preview;
+      link.append(img);
+      const caption = document.createElement("figcaption");
+      caption.append(document.createTextNode(photo.caption + " Foto: " + photo.author + " / "));
+      const source = document.createElement("a");
+      source.href = "https://commons.wikimedia.org/wiki/File:" + filename;
+      source.textContent = "Wikimedia Commons";
+      const license = document.createElement("a");
+      license.href = "https://creativecommons.org/licenses/by-sa/" + photo.license + "/";
+      license.textContent = "CC BY-SA " + photo.license;
+      const originalLink = document.createElement("a");
+      originalLink.href = original;
+      originalLink.textContent = "Originalfoto";
+      caption.append(source, document.createTextNode(" · "), license, document.createTextNode(" · "), originalLink,
+        document.createTextNode(" · Nedskalert WebP-visningskopi, ikke beskåret."));
+      const fallback = document.createElement("p");
+      fallback.hidden = true;
+      fallback.textContent = "Flyfotoet kunne ikke lastes. Åpne originalen via kildelenken.";
+      img.addEventListener("error", () => { link.hidden = true; fallback.hidden = false; }, { once: true });
+      figure.append(link, fallback, caption);
+      host.appendChild(figure);
+    }
+    about.appendChild(host);
+  }
+
   function sync() {
     const shell = card.querySelector('[data-hg-place-sheet-shell="1"]');
     const placeId = card.dataset.currentPlaceId || "";
@@ -209,6 +320,7 @@
       if (source && !preview(spec)) delete source.dataset.pcRoundGallerySource;
     });
     sections.forEach(section => syncSection(shell, section));
+    syncAerialPhoto(shell, placeId);
     syncBrands(shell);
   }
 
@@ -226,7 +338,7 @@
     if (mutations.some(mutation => {
       const node = mutation.target;
       return !(node instanceof Element)
-        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand");
+        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo]");
     })) schedule();
   });
   observer.observe(card, {

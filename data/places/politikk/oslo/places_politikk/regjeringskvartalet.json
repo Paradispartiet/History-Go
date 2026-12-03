@@ -28,7 +28,9 @@
       "Etter terrorangrepet 22. juli 2011 måtte gjenoppbyggingen forene sikkerhet, arbeidsplasser, byliv, vern, kunst og minne. Rivingen av Y-blokka, bevaringen av naturbetongverkene, det nasjonale minnestedet og 22. juli-senteret gjør området til et sted der forvaltningshistorie også må undersøkes som konflikt om materielle spor og offentlig erindring.",
       "Feltarbeid her bør skille observasjon fra slutning. Man kan registrere bygningsvolumer, kunstverk, ganglinjer, avgrensninger og minnemarkører. Man kan ikke fastslå sikkerhetssystemenes virkning, institusjonenes interne maktforhold eller publikums opplevelser uten andre typer dokumentasjon."
     ],
-    "subject_ids": ["politikk"],
+    "subject_ids": [
+      "politikk"
+    ],
     "emne_ids": [
       "em_pol_byrakrati_forvaltning",
       "em_pol_institusjoner_styring",
@@ -37,13 +39,52 @@
       "em_pol_politi_sikkerhet_makt",
       "em_pol_mediert_offentlighet"
     ],
-    "chapter_ids": ["forvaltning", "parlamentarisme", "rett-lov-rettssikkerhet"],
+    "chapter_ids": [
+      "forvaltning",
+      "parlamentarisme",
+      "rett-lov-rettssikkerhet"
+    ],
     "lenses": [
-      {"id":"institusjonell-historie","title":"Institusjonell historie","prompt":"Hvordan viser byggeperiodene at samlingen av statsforvaltningen har vært en lang og ujevn prosess?","subject_id":"politikk","emne_id":"em_pol_institusjoner_styring","evidence":"Sammenhold G-blokka, Høyblokka og de nye byggetrinnene med daterte prosjekt- og bygningskilder."},
-      {"id":"administrativ-makt","title":"Forvaltning og administrativ makt","prompt":"Hvilke oppgaver ligger hos politisk ledelse, departementer og embetsverk, og hvilke slutninger kan ikke leses ut av bygningene?","subject_id":"politikk","emne_id":"em_pol_byrakrati_forvaltning","evidence":"Bruk departementenes dokumenterte funksjoner og stedets faktiske virksomhetsfordeling."},
-      {"id":"arkitektur-stat","title":"Arkitektur som statlig uttrykk","prompt":"Hvilke trekk kan observeres i Bulls og Viksjøs bygg, og når blir en politisk tolkning mer enn en observasjon?","subject_id":"politikk","emne_id":"em_pol_administrativ_makt","evidence":"Skille synlige materialer og volum fra fortolkninger som krever planer, vedtak eller samtidige tekster."},
-      {"id":"parlamentarisk-maktkjede","title":"Regjering, forvaltning og Storting","prompt":"Hvordan kan en politisk sak bevege seg mellom departementsarbeid, regjeringsbeslutning og parlamentarisk kontroll?","subject_id":"politikk","emne_id":"em_pol_parlamentarisme_maktbalanse","evidence":"Sammenlign institusjonenes dokumenterte roller; geografisk nærhet er ikke det samme som lik myndighet."},
-      {"id":"sikkerhet-minne","title":"Sikkerhet, åpenhet og minne","prompt":"Hvordan er spor etter 22. juli innarbeidet i det gjenoppbygde kvartalet, og hvilke avveininger er dokumentert?","subject_id":"politikk","emne_id":"em_pol_politi_sikkerhet_makt","evidence":"Bruk vedtak, prosjektkilder, minnestedet og 22. juli-senteret; ikke utled sikkerhetsvirkning fra gatebildet alene."}
+      {
+        "id": "institusjonell-historie",
+        "title": "Institusjonell historie",
+        "prompt": "Hvordan viser byggeperiodene at samlingen av statsforvaltningen har vært en lang og ujevn prosess?",
+        "subject_id": "politikk",
+        "emne_id": "em_pol_institusjoner_styring",
+        "evidence": "Sammenhold G-blokka, Høyblokka og de nye byggetrinnene med daterte prosjekt- og bygningskilder."
+      },
+      {
+        "id": "administrativ-makt",
+        "title": "Forvaltning og administrativ makt",
+        "prompt": "Hvilke oppgaver ligger hos politisk ledelse, departementer og embetsverk, og hvilke slutninger kan ikke leses ut av bygningene?",
+        "subject_id": "politikk",
+        "emne_id": "em_pol_byrakrati_forvaltning",
+        "evidence": "Bruk departementenes dokumenterte funksjoner og stedets faktiske virksomhetsfordeling."
+      },
+      {
+        "id": "arkitektur-stat",
+        "title": "Arkitektur som statlig uttrykk",
+        "prompt": "Hvilke trekk kan observeres i Bulls og Viksjøs bygg, og når blir en politisk tolkning mer enn en observasjon?",
+        "subject_id": "politikk",
+        "emne_id": "em_pol_administrativ_makt",
+        "evidence": "Skille synlige materialer og volum fra fortolkninger som krever planer, vedtak eller samtidige tekster."
+      },
+      {
+        "id": "parlamentarisk-maktkjede",
+        "title": "Regjering, forvaltning og Storting",
+        "prompt": "Hvordan kan en politisk sak bevege seg mellom departementsarbeid, regjeringsbeslutning og parlamentarisk kontroll?",
+        "subject_id": "politikk",
+        "emne_id": "em_pol_parlamentarisme_maktbalanse",
+        "evidence": "Sammenlign institusjonenes dokumenterte roller; geografisk nærhet er ikke det samme som lik myndighet."
+      },
+      {
+        "id": "sikkerhet-minne",
+        "title": "Sikkerhet, åpenhet og minne",
+        "prompt": "Hvordan er spor etter 22. juli innarbeidet i det gjenoppbygde kvartalet, og hvilke avveininger er dokumentert?",
+        "subject_id": "politikk",
+        "emne_id": "em_pol_politi_sikkerhet_makt",
+        "evidence": "Bruk vedtak, prosjektkilder, minnestedet og 22. juli-senteret; ikke utled sikkerhetsvirkning fra gatebildet alene."
+      }
     ],
     "guiding_questions": [
       "Hvorfor ble statsforvaltningen forsøkt samlet akkurat her, og hvorfor tok samlingen så lang tid?",
@@ -53,11 +94,44 @@
       "Hvordan er hensyn til sikkerhet, åpent byrom, kunst og minne dokumentert i gjenoppbyggingen?",
       "Hva kan observeres på stedet, og hva krever arkiv, planer, intervjuer eller andre kilder?"
     ],
-    "concepts": ["statsforvaltning", "departement", "embetsverk", "administrativ makt", "parlamentarisk kontroll", "maktbalanse", "offentlighet", "sikkerhet", "politisk minne", "kildekritikk"],
+    "concepts": [
+      "statsforvaltning",
+      "departement",
+      "embetsverk",
+      "administrativ makt",
+      "parlamentarisk kontroll",
+      "maktbalanse",
+      "offentlighet",
+      "sikkerhet",
+      "politisk minne",
+      "kildekritikk"
+    ],
     "observable_traces": [
-      {"title":"Byggeperioder i samme kvartal","observation":"Sammenlign G-blokkas steinfasade, Høyblokkas naturbetong og de nye A- og D-blokkene.","interpretation_boundary":"Forskjellene dokumenterer flere byggeperioder, men forklarer ikke alene hvorfor staten valgte løsningene.","source_urls":["https://www.regjeringen.no/no/tema/plan-bygg-og-eiendom/regjeringskvartalet/bygninger/id712727/"]},
-      {"title":"Bevart kunst etter Y-blokka","observation":"Finn «Fiskerne» på A-blokka og undersøk verkets nye plassering.","interpretation_boundary":"Plasseringen viser fysisk bevaring og omplassering; den avgjør ikke alene striden om rivingen.","source_urls":["https://koro.no/offisiell-apning-av-regjeringskvartalet-13-april/"]},
-      {"title":"Minnested og forvaltningsområde","observation":"Registrer hvordan minnestedet og 22. juli-senteret inngår i et område som samtidig brukes til departementsarbeid.","interpretation_boundary":"Fysiske spor kan beskrives, mens betydning for berørte og publikum krever egne kilder.","source_urls":["https://www.regjeringen.no/no/aktuelt/apning-av-nasjonalt-minnested/id3168433/","https://www.22julisenteret.no/no/om-senteret/historikk"]}
+      {
+        "title": "Byggeperioder i samme kvartal",
+        "observation": "Sammenlign G-blokkas steinfasade, Høyblokkas naturbetong og de nye A- og D-blokkene.",
+        "interpretation_boundary": "Forskjellene dokumenterer flere byggeperioder, men forklarer ikke alene hvorfor staten valgte løsningene.",
+        "source_urls": [
+          "https://www.regjeringen.no/no/tema/plan-bygg-og-eiendom/regjeringskvartalet/bygninger/id712727/"
+        ]
+      },
+      {
+        "title": "Bevart kunst etter Y-blokka",
+        "observation": "Finn «Fiskerne» på A-blokka og undersøk verkets nye plassering.",
+        "interpretation_boundary": "Plasseringen viser fysisk bevaring og omplassering; den avgjør ikke alene striden om rivingen.",
+        "source_urls": [
+          "https://koro.no/offisiell-apning-av-regjeringskvartalet-13-april/"
+        ]
+      },
+      {
+        "title": "Minnested og forvaltningsområde",
+        "observation": "Registrer hvordan minnestedet og 22. juli-senteret inngår i et område som samtidig brukes til departementsarbeid.",
+        "interpretation_boundary": "Fysiske spor kan beskrives, mens betydning for berørte og publikum krever egne kilder.",
+        "source_urls": [
+          "https://www.regjeringen.no/no/aktuelt/apning-av-nasjonalt-minnested/id3168433/",
+          "https://www.22julisenteret.no/no/om-senteret/historikk"
+        ]
+      }
     ],
     "source_urls": [
       "https://www.regjeringen.no/no/tema/plan-bygg-og-eiendom/regjeringskvartalet/bygninger/id712727/",
@@ -349,5 +423,36 @@
         "https://commons.wikimedia.org/wiki/File:Grass_Roots_Square_Regjeringskvartalet_R6.JPG"
       ]
     }
-  ]
+  ],
+  "image": "bilder/places/politikk/regjeringskvartalet_illustrasjon.webp",
+  "imageMeta": {
+    "source": "history_go_editorial_illustration",
+    "mediaType": "original_ai_editorial_illustration",
+    "creator": "History Go / OpenAI imagegen",
+    "credit": "History Go – AI-generert illustrasjon.",
+    "caption": "A-blokka og Høyblokka sett fra plassen ved Akersgata.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:OSLO_Norway_2026-06-23_AKERSGATA_NYE_REGJERINGSKVARTALET_A-blokka,_H%C3%B8yblokka,_Deich_Deichmans_bibliotek,_Johan_Nygaardsvolds_plass,_Lindeall%C3%A9en,_heisekran,_byggegrop_IMG_7563.jpg",
+    "isDocumentaryPhoto": false
+  },
+  "frontImage": "bilder/places/politikk/regjeringskvartalet_front.webp",
+  "frontImageCaption": "Illustrasjon – AI-generert. Hovedinngangen til G-blokka i Akersgata 40.",
+  "frontImageCredit": "History Go – AI-generert illustrasjon etter foto av Helge Høifødt (CC BY-SA 3.0).",
+  "frontImageSourceUrl": "https://commons.wikimedia.org/wiki/File:Gamle_regjeringsbygning,_Finansdepartementet,_Akersgata_40,_hovedinngang.jpg",
+  "frontImageMeta": {
+    "source": "history_go_ai_generated",
+    "assetType": "ai_generated_illustration",
+    "originalId": "ai_frontImage_regjeringskvartalet_akersgata40",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gamle_regjeringsbygning,_Finansdepartementet,_Akersgata_40,_hovedinngang.jpg",
+    "creator": "History Go / OpenAI imagegen",
+    "credit": "History Go – AI-generert illustrasjon etter foto av Helge Høifødt (CC BY-SA 3.0).",
+    "caption": "Hovedinngangen til G-blokka i Akersgata 40.",
+    "label": "Illustrasjon – AI-generert",
+    "isDocumentaryPhoto": false,
+    "outputDimensions": [
+      1024,
+      1536
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
 }
