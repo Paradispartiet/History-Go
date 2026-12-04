@@ -482,7 +482,9 @@
     const candidateIds = uniqueStrings(context.candidate_stream_ids);
     const candidateIdSet = new Set(candidateIds);
     const { streams } = await loadNarrativeStreams();
-    let candidateStreams = candidateIds.length
+    // An explicit empty activation result means no stories were triggered,
+    // not that every stream can fill the player's workday.
+    let candidateStreams = Array.isArray(context.candidate_stream_ids)
       ? streams.filter(stream => candidateIdSet.has(norm(stream?.id)))
       : streams;
     // Saved streams from a prior job remain in history, not in the current
