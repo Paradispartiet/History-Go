@@ -523,6 +523,15 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(reply.proposal.status,"accepted");
   assert.equal(cal.getClock().currentMinutes,915);
   assert.equal(bridge().acceptedSocialWalks()[0].timeState,"upcoming");
+  const privateChoice={id:"private_choice_fixture",source_type:"daily_private_phase",phase_tag:"afternoon",
+    choices:[{id:"long",duration_minutes:20},{id:"short",duration_minutes:10}]};
+  rows.push({status:"delivered",event:privateChoice});
+  window.CivicationNextActionSelector={getCurrent:()=>({id:privateChoice.id,map_context:{}})};
+  assert.equal(bridge().previewActivityTime(privateChoice.id,"long").appointment.conflict,true);
+  assert.equal(bridge().previewActivityTime(privateChoice.id,"short").appointment.conflict,false);
+  assert.equal(bridge().previewActivityTime(privateChoice.id,"long").appointment.deadline,930);
+  rows.length=0;
+  window.CivicationNextActionSelector={getCurrent:()=>null};
   assert.equal(bridge().outdoorActivityQuote(park.id,"park_walk"),null);
   assert.equal(bridge().socialWalkAction(id,"complete").ok,false);
   localStorage.writes.length=0;

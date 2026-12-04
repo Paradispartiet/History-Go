@@ -163,6 +163,10 @@
         && phaseRank(phaseOf(other)) < PHASES.length
         && phaseRank(phaseOf(other)) >= phaseRank(clock.phase))
       .map(other => ({ spec: other.spatial_appointment, phase: phaseOf(other) }))
+      .concat(acceptedSocialWalks().filter(p => !p.completed && p.timeState !== "elapsed").map(p => ({
+        phase: p.phase, spec: { day_index:p.dayIndex, place_id:p.placeId,
+          place_name:"gåturen med "+(p.friendName||"en venn")+" ved "+p.placeName, deadline_minute:p.startMinute }
+      })))
       .filter(({spec}) => spec?.day_index === clock.dayIndex && norm(spec.place_id)
         && norm(spec.place_name) && Number.isInteger(spec.deadline_minute)
         && spec.deadline_minute >= start && spec.deadline_minute < 1440)
@@ -720,7 +724,7 @@
     const trainingKey = "civi_leisure_training_day";
     const training = kind.startsWith("training_");
     // The two pilot intensities are alternatives, not stackable workouts.
-    const completed = !!clock.dailyFlags?.[key] || (training && !!clock.dailyFlags?.[trainingKey]);
+    const completed = clock.dailyFlags?.[key]?.day === clock.dayIndex || (training && clock.dailyFlags?.[trainingKey]?.day === clock.dayIndex);
     return { placeId: place.id, name: place.name, day: clock.dayIndex,
       start: clock.currentMinutes, end: clock.currentMinutes + duration,
       phase: clock.phase, kind, duration, costNok: 0,
@@ -821,7 +825,7 @@
       .sort((a,b) => a.startMinute - b.startMinute)
       .map(p => {
         const completed = clock.dailyFlags?.["civi_shared_walk:"+p.id]?.day === clock.dayIndex;
-        return {...p,completed,timeState:completed?"completed":clock.currentMinutes < p.startMinute ? "upcoming"
+        return {...p,completed,timeState:completed?"completed":phaseRank(clock.phase)>phaseRank(p.phase)?"elapsed":clock.currentMinutes < p.startMinute ? "upcoming"
           : clock.currentMinutes === p.startMinute ? "current" : "elapsed"};
       });
   }
