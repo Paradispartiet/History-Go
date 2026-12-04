@@ -1,0 +1,126 @@
+name: Nedre Foss photos and Fagverk (one-time)
+on:
+  push:
+    branches: [work/oslo-akerselva-v1-bolk-20261116]
+    paths: ['.github/workflows/nedre-foss-media-fagverk-once-20261204.yml']
+permissions:
+  contents: write
+concurrency:
+  group: nedre-foss-media-fagverk
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PLACE: data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json
+      SELF: .github/workflows/nedre-foss-media-fagverk-once-20261204.yml
+      BRANCH: work/oslo-akerselva-v1-bolk-20261116
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Require completed quiz migration
+        run: |
+          set -euo pipefail
+          test ! -e .github/workflows/nedre-foss-quiz-migration-once-20261204.yml
+          test -e data/knowledge/preserved_quiz_sources/nedre_foss_legacy_20261204.json
+          test -e data/quizcards/historie/nedre_foss_quizcard_v1.json
+          npm run knowledge:canonical:check
+      - name: Import independent CC0 photographs and curated Fagverk
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL -A 'HistoryGo/1.0 (educational photo attribution; github.com/Paradispartiet/History-Go)' 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Nedre_Foss_Akerselva_Kulturmilj%C3%B8_Oslo_Akerselva_2026-01-15_12.jpg' -o /tmp/nedre-foss-hero.jpg
+          curl --retry 3 -fsSL -A 'HistoryGo/1.0 (educational photo attribution; github.com/Paradispartiet/History-Go)' 'https://upload.wikimedia.org/wikipedia/commons/4/45/Nedre_Foss_Akerselva_Kulturmilj%C3%B8_Oslo_Akerselva_2026-01-15_10.jpg' -o /tmp/nedre-foss-front.jpg
+          python -m pip install Pillow
+          python <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          path=Path(os.environ['PLACE'])
+          place=json.loads(path.read_text())
+          assert place['id']=='nedre_foss'
+          assert not place.get('image') and not place.get('frontImage') and not place.get('fagverk')
+          entries=[
+            ('image','hero',12,(8144,5424),(1400,900),'4/4a'),
+            ('frontImage','front',10,(5424,8144),(900,1350),'4/45'),
+          ]
+          for field,suffix,number,original_size,size,prefix in entries:
+              src=Path('/tmp/nedre-foss-'+suffix+'.jpg')
+              output=Path('bilder/places/nedre_foss_'+suffix+'_20261204.webp')
+              title=f'Nedre Foss Akerselva Kulturmiljø Oslo Akerselva 2026-01-15 {number}.jpg'
+              name=f'Nedre_Foss_Akerselva_Kulturmilj%C3%B8_Oslo_Akerselva_2026-01-15_{number}.jpg'
+              assert not output.exists()
+              with Image.open(src) as img:
+                  assert img.size==original_size,(title,img.size)
+                  frame=ImageOps.fit(ImageOps.exif_transpose(img).convert('RGB'),size,method=Image.Resampling.LANCZOS)
+                  frame.save(output,'WEBP',quality=86)
+              place[field]=str(output)
+              place[field+'Meta']={'source':'wikimedia_commons','sourcePage':'https://commons.wikimedia.org/wiki/File:'+name,'originalUrl':'https://upload.wikimedia.org/wikipedia/commons/'+prefix+'/'+name,'fileTitle':title,'author':'Leonhard Lenz','credit':'Leonhard Lenz / Wikimedia Commons','licenseShortName':'CC0 1.0','licenseUrl':'https://creativecommons.org/publicdomain/zero/1.0/','originalWidth':original_size[0],'originalHeight':original_size[1],'outputWidth':size[0],'outputHeight':size[1],'verifiedAt':'2026-12-04','photoDate':'2026-01-15','scopeNote':'Nedre Foss ved Akerselva, motiv bekreftet i originalens filbeskrivelse. Visuell sluttkontroll gjenstår.','orientation':'portrait' if suffix=='front' else 'landscape','transformation':'Beskåret, nedskalert og konvertert til WebP.','sourceSha256':hashlib.sha256(src.read_bytes()).hexdigest()}
+          assert place['imageMeta']['sourceSha256']!=place['frontImageMeta']['sourceSha256']
+          place['fagverk']=json.loads(r'''{"schema":"history_go_place_fagverk_v2","level":"standard","status":"curated","intro":"Fossen ved Nedre Foss gir en inngang til historien om hvordan vannets energi ble organisert til matproduksjon, og hvordan det samme elverommet senere ble endret til park og vandringsvei for fisk.","article":["Kverna under Hovedøya kloster er nevnt i 1220. Ved Nedre Foss ble vannets fall utnyttet til å male korn, blant annet tiendekorn for kirken. Kornmaling knyttet naturressursen til matforsyning og institusjonell makt. Etter reformasjonen gikk eiendommen over til kronen, og anlegget ble kjent som Kongens mølle.","Grüner-familien eide gården i to lengre perioder. Grunnen ble delt opp da Grünerløkka ble bygd ut. Mølledriften fortsatte senere under Bjølsen Valsemølle. Dette er to forskjellige endringer: gårdens jord ble bytomter, mens produksjonen ved fossen fortsatte.","Den gamle kornsiloen ble ombygd til studentboliger i 2001. I parken fra 2017 minner møllehjulene i lekeområdet om produksjonshistorien. Siloens ombruk er et fysisk spor; lekeanleggets møllehjul er nyere historieformidling.","Fisketrappen som åpnet i 2014 skulle gjøre elvestrekningen opp til Seilduksfossen tilgjengelig for fisk på vandring. En undersøkelse med data fra 2013–2015 sammenlignet gytegroper og ungfisktetthet. Målingene forteller om en bestemt periode og er ikke et register over dagens arter eller fiskebestand."],"subject_ids":["historie"],"emne_ids":["em_his_kirke_kloster_middelalder","em_his_industri_produksjon_energi","em_his_avindustrialisering_ombruk_industriarv","em_his_miljo_klima_naturforvaltning_og_miljobevegelse","em_his_kildekritikk_arkiv_spor"],"chapter_ids":["middelalder_kirke_kongemakt","industri_arbeid_sosialhistorie","miljo_klima_landskap","kilder_arkiv_spor"],"lenses":[{"id":"nedre-foss-kvern-og-eierskap","title":"Korn og makt","prompt":"Hvorfor var retten til å male korn ved en foss økonomisk verdifull?","subject_id":"historie","emne_id":"em_his_kirke_kloster_middelalder","evidence":"Kildene dokumenterer klosterets kvern, kronens overtakelse og privilegiet for kornmaling."},{"id":"nedre-foss-fall-og-kraft","title":"Fallet som energikilde","prompt":"Se på høydeforskjellen i elva. Hvordan kunne vannet drive en mølle?","subject_id":"historie","emne_id":"em_his_industri_produksjon_energi","evidence":"Oslo byleksikon dokumenterer utnyttelsen av fossekraft til mølledrift."},{"id":"nedre-foss-ombruk","title":"Fra kornlager til boliger","prompt":"Hvilke trekk ved siloen viser den eldre funksjonen, og hva trenger du en skriftlig kilde for å fastslå?","subject_id":"historie","emne_id":"em_his_avindustrialisering_ombruk_industriarv","evidence":"SNL og Oslo byleksikon dokumenterer kornlagringen og ombyggingen."},{"id":"nedre-foss-fisketrapp-kilder","title":"Hva kan målinger fortelle?","prompt":"Hva må en ny undersøkelse måle for å sammenligne dagens fiskebestand med perioden da trappen åpnet?","subject_id":"historie","emne_id":"em_his_kildekritikk_arkiv_spor","evidence":"Kudos beskriver undersøkelsens tidsperiode og mål på gytegroper og ungfisktetthet."}],"guiding_questions":["Hvordan hang fossens energi sammen med middelalderens kornmaling?","Hva endret seg da kronen overtok eiendommen?","Hvordan skiller siloens ombruk seg fra møllehjulene i det nye lekelandskapet?","Hvorfor ble fisketrappen bygget?","Hva kan undersøkelsen fra 2013–2015 dokumentere, og hva krever nyere målinger?"],"concepts":["vannkraft","tiende","mølleprivilegium","utparsellering","ombruk","kildekritikk"],"observable_traces":[{"title":"Fossefallet","observation":"Se vannets fall fra offentlig gangareal.","interpretation_boundary":"Fall og vannbevegelse er synlig. Tidligere kraftuttak og maskineri krever historisk dokumentasjon.","source_urls":["https://oslobyleksikon.no/side/Foss_g%C3%A5rd"]},{"title":"Kornsilo og park","observation":"Finn den tidligere siloen og møllehjulene i lekelandskapet.","interpretation_boundary":"Siloen er et ombygd industribygg. Møllehjulenes plassering alene dokumenterer ikke opprinnelig maskineri.","source_urls":["https://snl.no/Foss_-_Oslo","https://oslobyleksikon.no/side/Foss_g%C3%A5rd","https://oslobyleksikon.no/side/Nedre_Foss_park"]},{"title":"Fisketrappen","observation":"Se etter fisketrappen fra offentlig gangvei nord for brua.","interpretation_boundary":"Trappen er et synlig tiltak; dagens bruk av fisk må undersøkes med målinger.","source_urls":["https://oslobyleksikon.no/side/Nedre_Foss_park","https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6"]}],"source_urls":["https://snl.no/Foss_-_Oslo","https://oslobyleksikon.no/side/Foss_g%C3%A5rd","https://oslobyleksikon.no/side/Nedre_Foss_park","https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6"],"verified_at":"2026-12-04"}''')
+          path.write_text(json.dumps(place,ensure_ascii=False,indent=2)+'\n')
+          PY
+          node scripts/check-distinct-place-photos.mjs --place "$PLACE" --require-both
+      - name: Regenerate and validate all dependent data
+        run: |
+          set -euo pipefail
+          npm run places:index:build
+          npm run places:index:check
+          npm run place-open:build
+          npm run place-open:check
+          node scripts/audit-fagverk-place-pages.mjs
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node scripts/audit-place-images.mjs --mode=all --report=/tmp/nedre-foss-image-audit.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='data/places/place_image_backlog_summary.json';
+          const before=JSON.parse(fs.readFileSync(p,'utf8'));
+          const a=JSON.parse(fs.readFileSync('/tmp/nedre-foss-image-audit.json','utf8'));
+          assert.equal(a.totalPlaces,before.totalPlaces);
+          assert.equal(a.summary.local,before.summary.validLocal+1);
+          assert.equal(a.summary.missing,before.summary.missing-1);
+          assert.equal(a.summary.remote,before.summary.validRemote);
+          assert.equal(a.summary.optional,before.summary.optionalMissing);
+          assert.equal(a.summary.invalid,before.summary.invalidLocalPath);
+          before.generatedAt='2026-12-04';
+          before.generatedFromCommit=process.env.GITHUB_SHA+' + Nedre Foss photo import';
+          before.summary={validLocal:a.summary.local,validRemote:a.summary.remote,optionalMissing:a.summary.optional,missing:a.summary.missing,invalidLocalPath:a.summary.invalid,remaining:a.summary.missing+a.summary.invalid};
+          before.byCategory=a.byCategory;
+          fs.writeFileSync(p,JSON.stringify(before,null,2)+'\n');
+          JS
+          node scripts/audit-place-images.mjs --mode=all --verify-summary=data/places/place_image_backlog_summary.json
+          npm run quiz:context -- --category historie --target nedre_foss --output data/quiz/production_context/historie/nedre_foss.json
+          npm run quiz:context -- --category historie --target nedre_foss --output data/quiz/production_context/historie/nedre_foss.json --check
+          npm run audit:quiz-production-context
+          npm run knowledge:canonical:check
+      - name: Preserve photo proofs for visual QA
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nedre-foss-photo-proof
+          path: bilder/places/nedre_foss_*_20261204.webp
+          if-no-files-found: warn
+      - name: Commit verified changes only
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do
+            case "$file" in
+              "$PLACE"|bilder/places/nedre_foss_hero_20261204.webp|bilder/places/nedre_foss_front_20261204.webp|data/places/places_index.json|data/places/place_image_backlog_summary.json|data/runtime/place-open/nedre_foss.json|data/fagverk/fagverk_release.json|data/quiz/production_context/historie/nedre_foss.json) git add -- "$file" ;;
+              *) echo "Unexpected modified file: $file"; exit 1 ;;
+            esac
+          done < <(git ls-files -m -o --exclude-standard)
+          git rm -- "$SELF"
+          git diff --cached --check
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse "origin/$BRANCH")" = "$GITHUB_SHA"
+          git commit -m 'Integrate Nedre Foss CC0 photos and curated Fagverk'
+          git push origin "HEAD:refs/heads/$BRANCH"
