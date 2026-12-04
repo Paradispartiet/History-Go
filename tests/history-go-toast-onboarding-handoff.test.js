@@ -200,10 +200,13 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   assert.match(strip.innerHTML, /&lt;Jernbanetorget&gt;/);
   assert.match(strip.innerHTML, /Tilbake til Civication/);
   assert.doesNotMatch(strip.innerHTML, /oppdrag|1\/3/);
-  history.context.HGCivicationMode.saveSession({active:true,title:"Tidligere oppdrag",target_type:"place",place_id:"akershus"});
+  history.context.HGCivicationMode.returnToCivication();
+  assert.equal(history.context.location.href, "Civication.html?civiReturnPlace=jernbanetorget");
+  assert.equal(JSON.parse(civi.storage.get("hg_civi_map_return_v1")).returning, true);
+  history.context.HGCivicationMode.saveSession({active:true,title:"Tidligere oppdrag",target_type:"place",place_id:"akershus",return_href:"Civication.html?oppdrag=1"});
   assert.match(history.context.HGCivicationMode.render().innerHTML, /Tidligere oppdrag/);
   history.context.HGCivicationMode.returnToCivication();
-  assert.equal(history.context.location.href, "Civication.html");
+  assert.equal(history.context.location.href, "Civication.html?oppdrag=1");
   assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
   assert.equal(history.context.HGCivicationMode.getSession().title, "Tidligere oppdrag");
   const old = harness();

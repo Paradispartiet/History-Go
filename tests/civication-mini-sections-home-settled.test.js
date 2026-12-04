@@ -170,3 +170,72 @@ function run() {
 }
 
 run();
+
+// Two real DOMs, joined only by the browser storage snapshot and target URL.
+// Fixtures do not call select/travel APIs and must never earn a physical visit.
+(function checkHistoryGoMapReturn() {
+  const read = rel => fs.readFileSync(path.join(repoRoot, rel), "utf8");
+  const layer = read("js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  const toastRuntime = read("js/ui/toast.js");
+  const key = "hg_civi_map_return_v1";
+  function make(url, markup) {
+    const dom = new JSDOM(markup, {
+      url: "https://example.test/History-Go/" + url,
+      runScripts: "outside-only",
+      pretendToBeVisual: true
+    });
+    return dom;
+  }
+  const hg = make("index.html#/place/jernbanetorget", "<body class=hg-app></body>");
+  const hw = hg.window;
+  hw.localStorage.setItem(key, JSON.stringify({
+    place_id: "jernbanetorget", place_name: "Jernbanetorget", category: "by", started_ts: Date.now(), returning: false
+  }));
+  hw.eval(toastRuntime);
+  assert.ok(hw.HGCivicationMode.render().querySelector("[data-return]"));
+  // jsdom cannot navigate between documents; read the actual route from the
+  // ordinary return handler via the browser-free test, and mount its target.
+  const snapshot = JSON.parse(hw.localStorage.getItem(key));
+  const saved = JSON.stringify({...snapshot, returning:true});
+  const state = '{"currentMinutes":575,"dayIndex":1}';
+  const civi = make("Civication.html?civicationLite=1&civiReturnPlace=jernbanetorget#minDag",
+    "<body class=civi-app><main><div id=civiMapWorld></div><button id=btnCiviMap>Kart</button></main></body>");
+  const w = civi.window;
+  w.localStorage.setItem(key, saved);
+  w.localStorage.setItem("hg_civi_calendar_v1",state);
+  w.eval(layer);
+  w.dispatchEvent(new w.Event("civi:booted"));
+  const menu = w.document.querySelector(".civi-hg-place-menu");
+  assert.ok(w.document.body.classList.contains("civi-mapmode"));
+  assert.ok(menu && !menu.hidden);
+  assert.equal(menu.querySelector("h2").textContent, "Jernbanetorget");
+  assert.equal(w.document.activeElement.dataset.placeAction,"visit");
+  assert.equal(w.localStorage.getItem(key),null);
+  assert.equal(w.location.search,"?civicationLite=1");
+  assert.equal(w.location.hash,"#minDag");
+  assert.equal(w.localStorage.getItem("hg_civi_calendar_v1"),state);
+  assert.equal(w.localStorage.getItem("visited_places"),null);
+  assert.equal(w.localStorage.getItem("hg_civi_travel_v1"),null);
+  menu.querySelector("button[data-place-menu-close]").click();
+  assert.equal(w.document.activeElement.id,"btnCiviMap");
+  w.dispatchEvent(new w.Event("pageshow"));
+  assert.ok(menu.hidden, "return handoff is one-shot");
+
+  for (const [id, context] of [
+    ["annet_sted",saved],
+    ["jernbanetorget",JSON.stringify({...snapshot,returning:false})],
+    ["jernbanetorget",JSON.stringify({...snapshot,returning:true,started_ts:Date.now()-1800001})],
+    ["jernbanetorget",null]
+  ]) {
+    const bad = make("Civication.html?civiReturnPlace="+id,"<body class=civi-app><div id=civiMapWorld></div></body>");
+    if(context) bad.window.localStorage.setItem(key,context);
+    bad.window.eval(layer);
+    bad.window.dispatchEvent(new bad.window.Event("civi:booted"));
+    assert.ok(!bad.window.document.body.classList.contains("civi-mapmode"));
+    assert.equal(bad.window.document.querySelector(".civi-hg-place-menu"),null);
+    bad.window.close();
+  }
+  hg.window.close();
+  civi.window.close();
+  console.log("PASS: History Go map return restores the same place without advancing time or visit state.");
+})();
