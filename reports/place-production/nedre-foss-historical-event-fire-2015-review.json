@@ -1,0 +1,46 @@
+{
+  "schema": "history_go_historical_event_review_draft_v1",
+  "status": "source_and_original_image_reviewed_not_active",
+  "targetId": "nedre_foss",
+  "categoryId": "historie",
+  "collection": "historical_events",
+  "candidate": {
+    "id": "nedre_foss_gard_brann_2015",
+    "title": "Brannen på Nedre Foss gård",
+    "date": "2015-12-30",
+    "year": 2015,
+    "desc": "Den historiske hovedbygningen fikk store brannskader 30. desember 2015, kort tid etter at den var restaurert og tatt i bruk som restaurant.",
+    "popupDesc": "I mai 2015 åpnet restauranten i den restaurerte hovedbygningen på Nedre Foss gård. En brann 30. desember samme år skadet bygningen omfattende. Etter ny restaurering åpnet restauranten igjen i november 2017.",
+    "source_urls": [
+      "https://oslobyleksikon.no/side/Foss_g%C3%A5rd",
+      "https://snl.no/Foss_-_Oslo",
+      "https://www.aftenposten.no/oslo/i/dLbX/deler-av-nedre-foss-gaard-paa-grunerloekka-totalskadet-i-brann"
+    ],
+    "image_candidate": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Nedre_Foss_g%C3%A5rd_brenner_(013108).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Nedre_Foss_g%C3%A5rd_brenner_(013108).jpg",
+      "fileTitle": "Nedre Foss gård brenner (013108).jpg",
+      "author": "Tore Sætre",
+      "credit": "Photo: Tore Sætre / Wikimedia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 526,
+      "bytes": 177808,
+      "sha1": "74e510795f5676b29e4b5f60865b25184748a685",
+      "reviewed_at": "2026-12-04",
+      "visual_review": "Original image opened: black-and-white photograph of fire crews and smoke at the historic building. Direct event documentation. Image metadata records the photo after midnight; use event date 30 December, photo date 31 December, not the same date.",
+      "photoDate": "2015-12-31",
+      "transformation": "Preserve full original composition; no crop or enlargement. Display required credit adjacent to image.",
+      "status": "approved_candidate_pending_binary_import"
+    }
+  },
+  "selection_reason": "Directly documented bounded event, with exact event photograph and license. Provides a better evidence-supported candidate than using generic images for the 1672 and 1927 transactions.",
+  "next_gates": [
+    "Read actual historical_events member schema and runtime examples",
+    "Import exact binary with SHA-1 and dimensions check",
+    "Verify member image and attribution in actual PlaceCard",
+    "Reconcile other event candidates and collection profile",
+    "Integrate only after current portrait workflow finishes or remote-head guard is safely resolved"
+  ]
+}
