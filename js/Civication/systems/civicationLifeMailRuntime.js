@@ -265,6 +265,14 @@
       mails.push(...flattenPack(pack, packMeta));
     }
 
+    // In the integrated first day these exact decisions already exist in
+    // Min dag. A short job offer and unrelated mails stay independent.
+    if (!active && window.CivicationLifestoryUI?.reservesJoblessStories?.() === true) {
+      const authored = new Set(["arbeidsledig_nav_001", "arbeidsledig_nav_002", "arbeidsledig_soknad_001", "arbeidsledig_rytme_001"]);
+      for (let i = mails.length - 1; i >= 0; i--) {
+        if (authored.has(norm(mails[i].id))) mails.splice(i, 1);
+      }
+    }
     const consumed = new Set(getConsumedIds(state));
     let candidates = mails.filter(mail => !consumed.has(norm(mail.id)) || mail.repeatable === true);
 

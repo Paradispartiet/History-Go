@@ -450,7 +450,9 @@ async function dayPatchesAnswerMiddleware(ctx, proceed) {
   const engine = /** @type {any} */ (ctx?.engine);
   const eventId = ctx?.eventId;
   const choiceId = ctx?.choiceId;
-  const pending = engine?.getPendingEvent ? engine.getPendingEvent() : null;
+  const selected = ctx?.pending || engine?.getPendingEvent?.();
+  const pending = String(selected?.event?.id || "") === String(eventId || "")
+    ? selected : null;
   const pendingEventId = String(pending?.event?.id || eventId || "").trim();
   const active = window.CivicationState?.getActivePosition?.();
   const onboardingEvent = pending?.event && isOnboardingEvent(pending.event);
@@ -552,7 +554,9 @@ async function dayPatchesAnswerMiddleware(ctx, proceed) {
   // Legacy/non-daily events beholder den historiske per-svar-avanseringen.
   const dailyRuntimeEvent = isDailyRuntimeEvent(pending?.event);
 
-  if (!dailyRuntimeEvent) {
+  // In the integrated jobless pilot, a reply is not permission to skip
+  // Min dag's formiddag. The same phase controller owns both mail and story.
+  if (!dailyRuntimeEvent && window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() !== true) {
     if (phaseTag === "morning") {
       cal.markDailyFlag?.("morning_done", true);
       cal.setPhase?.("lunch");

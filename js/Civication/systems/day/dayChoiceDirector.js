@@ -56,6 +56,10 @@
       };
     }
 
+    if (window.CivicationSharedPriceCase?.choiceAvailable?.(eventObj, resolvedChoiceId) === false) {
+      return { ok: false, reason: "price_choice_requires_practice", interaction, choice: null };
+    }
+
     // Legacy/test contexts that have not loaded SceneInteraction yet retain their old path.
     // Production Civication loads SceneInteraction before ChoiceDirector.
     if (!interaction) {
@@ -295,11 +299,12 @@
 
     proto.answer = async function (eventId, choiceId) {
       let pending = this.getPendingEvent ? this.getPendingEvent() : null;
-      // The underlying engine answers by ID, even when another mail is first.
+      // All middleware must see the exact event the engine will answer, even
+      // when a different pending follow-up is first in the inbox.
       if (normStr(pending?.event?.id) !== normStr(eventId)) {
         const requested = this.getInbox?.()?.find((row) =>
-          row?.status === "pending" && row.event?.spatial_appointment &&
-          normStr(row.event?.id) === normStr(eventId));
+          row?.status === "pending" && row.event &&
+          normStr(row.event.id) === normStr(eventId));
         if (requested) pending = requested;
       }
       const eventObj = pending?.event || null;

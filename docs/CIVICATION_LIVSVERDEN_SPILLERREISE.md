@@ -73,3 +73,37 @@ Prøven kjører lokalt i Chromium med mobilvisning og en isolert Ekspeditør-pro
 De fem standardplassene for dagslutt kalte samme oppsummeringsgenerator. Dagskøen viser nå bare én generert oppsummering. De samme siste valgene, statusen og følgene for neste morgen kommer fortsatt fra den opprinnelige generatoren. En faktisk fortellingsscene eller oppgave på kvelden blir ikke filtrert ut.
 
 For lagrede dager beholdes en oppsummering som allerede er åpnet eller lest. Like, ennå ikke leverte plassholdere blir ikke vist på rad etterpå. Ingen tidligere svar eller historikk opprettes, slettes eller besvares av denne forenklingen. «Lest oppsummeringen» flytter ikke datoen. «Start ny dag» håndterer overgangen og det eksisterende oppgjøret.
+
+### Pilot: ett prisavvik, to innganger
+
+Første arbeidsdag som Ekspeditør prøver det samme prisavviket i Min dag og innboksen. Du velger på den flaten du allerede er på. Arbeidsdagens opprinnelige sak registrerer utfallet én gang. Min dag henter kvitteringen fra den saken og viser den i dagens arkiv i stedet for å gi en ny versjon av det samme valget. «Åpne oppfølgingen» leder til den samme innbokshendelsen når det er prisavvikets tur.
+
+De fem handlingene er fortsatt forskjellige. Å stå på kasseprisen er ikke å korrigere og melde avviket. Den kombinerte handlingen krever dokumentert praktisk mestring som før. Korrigert handel, sendt melding, bekreftet mottak og verifisert retting er fire forskjellige tilstander. Et svar på en annen jobboppgave kan ikke få prisavviket til å gå videre.
+
+Piloten er avgrenset til nye dagskøer med den eksakte saken og riktig rolle. Tidligere spilte utfall blir ikke tolket på nytt; frittstående fortelling beholder sin opprinnelige løype. Dette er ikke en generell sammenslåing av alle jobbfortellinger.
+
+### Pilot: hjemme, på jobb, lunsj og vaktslutt
+
+På Ekspeditørens første dag spilles morgenvalgene før avreise. Innboksen viser «Til Min dag» når morgenen ikke er ferdig. Deretter bruker «Gå til jobb» i Min dag det samme hendelsessvaret som innboksen: kalenderen går til formiddag, og først da møter spilleren Lene og kan ta over kassa. Valget om stikkprøve fortsetter å gi dokumentert praktisk mestring. Det samme prisavviket venter til kassevalget er tatt. Ingen separat jobbstart eller ekstra belønning skrives av Min dag.
+
+Lunsjpause, ettermiddagsscener og vaktslutt venter på riktig del av dagen. Ubesvarte eldre scener som er blitt forsinket kan fortsatt gjennomføres. Kjente klokkeslett kommer fra spillets klokke, ikke fra dialogtekst; frittstående Life Story beholder scenene og valgene uten å kreve en Civication-arbeidskø. Første arbeidsdag er piloten. Nye køer for denne første vakta trekker ikke butikkstenging inn som ekstra formiddagsoppgave: vaktslutten spilles i Min dag med alle tre eksisterende valg. Stengeøvelsene blir i katalogen for senere vakter; lagrede køer endres ikke. Piloten setter ikke kjøretid for jobbpendling og slår ikke sammen andre jobb- eller lunsjhendelser.
+
+### Lunsj: én pause, avtalene forblir egne hendelser
+
+I en ny dagskø for Ekspeditørens første vakt kan den generiske hvilemeldingen beskrive samme lunsjpause som Min dag. Akkurat den meldingen blir nå en inngang til lunsjvalget i Min dag. Spilleren velger ro og mat, en rask matbit eller å hoppe over. Life Story registrerer valget og konsekvensene. Dagskøen og innboksen avmerker samme valg etter at det er lagret, også etter en avbrutt gjeninnlasting. Innboksen betaler ikke, endrer ikke energien og stiller ikke spørsmålet en gang til.
+
+Dette gjelder den identifiserte hvilemeldingen, ikke alle lunsjmailer. Møtet ved Deichman Bjørvika, matvalg og meldinger fra andre personer beholder sine egne svar og vilkår. Lagrede køer uten denne koblingen omskrives ikke. Kveldsmeldingen fra vennen viser heller ikke et fast klokkeslett som kan motsi spillklokka.
+
+### Lager og retur: ikke legg generalprøven foran saken
+
+Prøvespillet av den første Ekspeditør-vakta trakk «Varen finnes, men ingen finner den» og «Retur uten kvittering» inn i jobbinboksen før de fyldigere sakene i Min dag. Det ga to tomme hyller og to returer uten at spillet forklarte hva som var nytt. Samme tilfeldig sammensatte kø kunne også gi fredagens ukeoppsummering og antyde gjentatte lagervarsler allerede på første vakt.
+
+Bare nye, koblede køer for denne første vakta velger nå bort disse navngitte ekstrameldingene og de tilsvarende dublettvariantene. Lageravvik og reklamasjon spilles i Min dag etter lunsj, med alle de opprinnelige valgene: den som teller eller tar etterkontrollen blir navngitt, og ordrebekreftelse, undersøkelse og utlevering betyr tre forskjellige ting. Innkjøpsfrist, feilplassering og å hjelpe en kollega kan fortsatt være selvstendige saker. De to variantene av kunden som kommer tilbake etter et godt råd, og meldinger merket private som ellers kunne plassere deg ved middagsbordet midt på jobb, kommer heller ikke som ekstrasaker på første vakt. De beholdes i katalogen. Planlagte hendelser, senere vakter, frittstående fortelling og lagrede køer endres ikke av filteret.
+
+### Første dag uten jobb
+
+Uten aktivt arbeidsforhold starter den lokale prøveruta i Min dag kl. 08. Svar om det korte oppdraget i innboksen hopper ikke lenger rett til lunsj. Søknad og dokumentasjon blir spillbare om formiddagen, lunsjpausen til lunsj, ettermiddagen til egne planer og kvelden til venner, middag og hvile. Scenevalgene fører ikke klokka videre på egen hånd. Spilleren bruker «Fortsett til …» når fasen er tom, og innboksen peker til Min dag i stedet for å kalle en pågående scene en tom fase. Ventende meldinger får fortsatt svar fra sin egen innboks.
+
+På nye dager i denne avgrensede piloten trekker ikke den eldre livsinnboksen inn fire oppgaver Min dag allerede eier: meldekort, arbeidsdokumentasjon, CV-svar og å gi dagen retning. Det korte oppdraget er en egen mulighet. Endringen opphever ikke frister eller registrerer noe som sendt i spillerens sted. Allerede mottatte gamle meldinger omskrives ikke.
+
+En lokal mobilprøve tok en tur til kartet og en frivillig tur inn i Psykologrommet fra ettermiddagen, og fant tilbake til samme valg, klokke og arkiv både ved retur og etter gjeninnlasting. «Avslutt dagen» når dagslutt kl. 23 uten å åpne neste morgen; «Start neste dag» er et eget valg. Prøven bygger ikke på innlogging i en virkelig konto. Dette er et forløp for første dag uten jobb, ikke en ny faseport for alle roller eller alle dager.
