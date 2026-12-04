@@ -30,8 +30,59 @@ jobs:
           curl --fail --silent --show-error --location --retry 2 --max-time 30 "$source_url/$(basename "$model").json" --output "$model.json"
           python scripts/civication-tts-pilot.py "$model" --export-wav renholder-piper.wav
           python -c 'import wave; audio = wave.open("renholder-piper.wav"); assert audio.getnframes() > 0'
+      - name: Build the standalone listening comparison
+        run: |
+          python - <<'PY'
+          import base64
+          import html
+          import json
+          from pathlib import Path
+
+          scenes = json.loads(Path("data/Civication/lifestory/roles/renholder/scenes.json").read_text())["scenes"]
+          scene = next(scene for scene in scenes if scene["id"] == "rommet_01_melding")
+          audio = base64.b64encode(Path("renholder-piper.wav").read_bytes()).decode("ascii")
+          page = f"""<!doctype html>
+          <html lang="nb"><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Civication – Sammenlign fortellerstemmer</title>
+          <style>
+          body{{background:#141818;color:#f1f4f1;font:17px/1.55 system-ui;margin:2rem auto;padding:0 1rem;max-width:40rem}}
+          audio{{width:100%}} button{{font:inherit;padding:.65rem;margin-right:.5rem}}
+          </style>
+          <main><h1>Sammenlign fortellerstemmer</h1>
+          <h2>{html.escape(scene["tittel"])}</h2><p id="scene">{html.escape(scene["tekst"])}</p>
+          <h2>Piper</h2><audio id="piper" controls preload="none" src="data:audio/wav;base64,{audio}"></audio>
+          <h2>Systemstemmen</h2><button id="system">Spill systemstemmen</button><button id="stop">Stopp</button>
+          <p id="status" role="status"></p></main>
+          <script>
+          const player = document.querySelector('#piper');
+          const synth = window.speechSynthesis;
+          const status = document.querySelector('#status');
+          player.onplay = () => synth?.cancel();
+          document.querySelector('#stop').onclick = () => {{ player.pause(); synth?.cancel(); }};
+          document.querySelector('#system').onclick = () => {{
+            if (!synth || !window.SpeechSynthesisUtterance) {{
+              status.textContent = 'Systemstemmen er utilgjengelig her.';
+              return;
+            }}
+            player.pause();
+            synth.cancel();
+            const line = new SpeechSynthesisUtterance(document.querySelector('#scene').textContent);
+            line.lang = 'nb-NO';
+            line.onerror = event => {{
+              if (!['canceled', 'interrupted'].includes(event.error))
+                status.textContent = 'Kunne ikke spille systemstemmen.';
+            }};
+            status.textContent = '';
+            synth.speak(line);
+          }};
+          </script></html>"""
+          Path("renholder-stemmer.html").write_text(page, encoding="utf-8")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: renholder-piper
-          path: renholder-piper.wav
+          path: |
+            renholder-piper.wav
+            renholder-stemmer.html
           if-no-files-found: error
