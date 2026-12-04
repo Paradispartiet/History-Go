@@ -73,3 +73,11 @@ Prøven kjører lokalt i Chromium med mobilvisning og en isolert Ekspeditør-pro
 De fem standardplassene for dagslutt kalte samme oppsummeringsgenerator. Dagskøen viser nå bare én generert oppsummering. De samme siste valgene, statusen og følgene for neste morgen kommer fortsatt fra den opprinnelige generatoren. En faktisk fortellingsscene eller oppgave på kvelden blir ikke filtrert ut.
 
 For lagrede dager beholdes en oppsummering som allerede er åpnet eller lest. Like, ennå ikke leverte plassholdere blir ikke vist på rad etterpå. Ingen tidligere svar eller historikk opprettes, slettes eller besvares av denne forenklingen. «Lest oppsummeringen» flytter ikke datoen. «Start ny dag» håndterer overgangen og det eksisterende oppgjøret.
+
+### Pilot: ett prisavvik, to innganger
+
+Første arbeidsdag som Ekspeditør prøver det samme prisavviket i Min dag og innboksen. Du velger på den flaten du allerede er på. Arbeidsdagens opprinnelige sak registrerer utfallet én gang. Min dag henter kvitteringen fra den saken og viser den i dagens arkiv i stedet for å gi en ny versjon av det samme valget. «Åpne oppfølgingen» leder til den samme innbokshendelsen når det er prisavvikets tur.
+
+De fem handlingene er fortsatt forskjellige. Å stå på kasseprisen er ikke å korrigere og melde avviket. Den kombinerte handlingen krever dokumentert praktisk mestring som før. Korrigert handel, sendt melding, bekreftet mottak og verifisert retting er fire forskjellige tilstander. Et svar på en annen jobboppgave kan ikke få prisavviket til å gå videre.
+
+Piloten er avgrenset til nye dagskøer med den eksakte saken og riktig rolle. Tidligere spilte utfall blir ikke tolket på nytt; frittstående fortelling beholder sin opprinnelige løype. Dette er ikke en generell sammenslåing av alle jobbfortellinger.

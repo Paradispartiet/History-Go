@@ -441,6 +441,16 @@
   // program. Its preview follows that program; it never answers or advances it.
   window.addEventListener("civi:inboxChanged", refreshDayEvent);
   window.addEventListener("civi:dayReady", refreshDayEvent);
+  function refreshSharedPriceCase() {
+    const bridge = window.CivicationSharedPriceCase;
+    if (!bridge || state?.rolle !== "ekspeditor" || state.dag !== 1) return;
+    const view = content && window.CivicationLifestoryRunner?.getView?.(state, content);
+    if (view?.scene?.id === bridge.sceneId || bridge.currentFollowUp(state)
+        || getPanel()?.querySelector("[data-shared-price-followup]")) render();
+  }
+  window.addEventListener("civi:inboxChanged", refreshSharedPriceCase);
+  window.addEventListener("civi:dayPhaseChanged", refreshSharedPriceCase);
+  window.addEventListener("civi:dayReady", () => { sharedPriceDayReady = true; refreshSharedPriceCase(); });
   window.addEventListener("civi:lifePositionChanged", refreshDayEvent);
 
   function refreshDayEvent() {
@@ -558,6 +568,9 @@
    */
   function onChoose(sceneId, choiceId) {
     if (shellStoryUnavailable()) return false;
+    const sharedPrice = window.CivicationSharedPriceCase;
+    if (sceneId === sharedPrice?.sceneId
+        && (sharedPrice.findCase(state, { id: sceneId }) || sharedPriceLoading({ id: sceneId }))) return false;
     let accepted = false;
     const Runner = /** @type {any} */ (window).CivicationLifestoryRunner;
     const State = /** @type {any} */ (window).CivicationLifestoryState;
@@ -2314,6 +2327,40 @@
     same?.focus({ preventScroll: true });
   }
 
+  function renderSharedPriceCase(row) {
+    const bridge = window.CivicationSharedPriceCase;
+    const choices = bridge.currentChoiceSet(row);
+    const buttons = choices.map(choice => {
+      const available = bridge.choiceAvailable(row.event, choice.id);
+      return '<button class="civi-lifestory-choice" type="button" data-shared-price-choice="'
+        + escapeHtml(choice.id) + '" data-lifestory-choice="' + escapeHtml(choice.id)
+        + '" data-lifestory-letter="' + escapeHtml(choice.id) + '"'
+        + (available ? "" : " disabled") + '><span>'
+        + escapeHtml(choice.id + ". " + choice.label) + '</span>'
+        + (available ? "" : ' <small class="civi-lifestory-skill-hint">Krever 2 i praktisk mestring</small>') + '</button>';
+    }).join("");
+    return '<article class="civi-lifestory-scene" data-shared-price-case>'
+      + '<h3>' + escapeHtml(row?.event?.subject || "Prisfeilen i køen") + '</h3>'
+      + (buttons
+        ? (row.event.situation || []).map(line => '<p>' + escapeHtml(line) + '</p>').join("")
+          + '<div class="civi-lifestory-choices" aria-label="Valg">' + buttons + '</div>'
+        : '<p>Valget blir tilgjengelig når denne saken er åpnet i arbeidsdagen.</p>'
+          + (window.CivicationNextActionUI?.open
+            ? '<button class="civi-btn primary" type="button" data-lifestory-next-action>Åpne dagens oppgaver</button>' : ""))
+      + '</article>';
+  }
+
+  function sharedPriceLoading(scene) {
+    const bridge = window.CivicationSharedPriceCase;
+    if (!bridge || scene?.id !== bridge.sceneId || state?.rolle !== "ekspeditor" || state.dag !== 1
+        || !window.CivicationState?.getActivePosition?.()) return false;
+    // Fast Life Story rendering must not offer a second decision before the
+    // slow day layer reveals whether this saved day is using the pilot.
+    return !window.CivicationDailyMailBuilder?.inspect?.()?.runtime && !sharedPriceDayReady;
+  }
+
+  let sharedPriceDayReady = false;
+
   function render() {
     const panel = getPanel();
     if (!panel || !content || !state) return;
@@ -2334,7 +2381,30 @@
     }
 
     const Runner = /** @type {any} */ (window).CivicationLifestoryRunner;
-    const view = Runner.getView(state, content);
+    let view = Runner.getView(state, content);
+    const priceBridge = window.CivicationSharedPriceCase;
+    let sharedPrice = priceBridge?.findCase(state, view.scene);
+    const priceReceipt = priceBridge?.receipt(sharedPrice);
+    if (priceReceipt) {
+      const persisted = window.CivicationLifestoryState.load();
+      if (!persisted?.rolle || persisted.rolle === state.rolle) {
+        syncSharedPrivateState(persisted);
+        if (priceBridge.recordReceipt(state, view.scene, priceReceipt)) {
+          sisteKonsekvens = { tekst: priceReceipt.feedback, valgTekst: priceReceipt.label,
+            sceneId: view.scene.id, choiceId: priceReceipt.choiceId, deltas: [], dramatisert: false };
+          // The remaining price actions already live in the canonical mail
+          // chain. Do not unlock a second report or verification path here.
+          Runner.advance(state, content);
+          window.CivicationLifestoryState.save(state);
+          view = Runner.getView(state, content);
+          sharedPrice = null;
+        }
+      }
+    }
+    const followUp = priceBridge?.currentFollowUp(state);
+    const priceFollowUpHtml = followUp ? '<section data-shared-price-followup>'
+      + '<small>Prisavviket i butikken</small><p>' + escapeHtml(followUp.subject) + '</p>'
+      + '<button class="civi-btn" type="button" data-lifestory-next-action>Åpne oppfølgingen</button></section>' : "";
     const continuationRole = content.role.symposium?.rollebroer?.find((b) => b.role_scope === content.fortsettelse?.role_scope)?.navn || "kapittelets rolle";
     // Keep expanded archival sections expanded across ordinary profile/UI updates.
     // This is view-only state, never part of the canonical story save.
@@ -2351,10 +2421,11 @@
         + ' har ennå ingen egen jobbfortelling her. Dine private historier og relasjoner fortsetter; '
         + 'arbeidsoppgaver og meldinger finner du i innboksen.</p></section>'
       : "";
-    panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml()
+    panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml() + priceFollowUpHtml
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
-        : (view.dagFerdig ? summaryHtml : (view.scene ? renderSceneHtml(view.scene) : renderEmptyPhaseHtml())))
+        : (view.dagFerdig ? summaryHtml : (view.scene ? (sharedPrice || sharedPriceLoading(view.scene)
+          ? renderSharedPriceCase(sharedPrice) : renderSceneHtml(view.scene)) : renderEmptyPhaseHtml())))
       + renderPreviousChoiceHtml(view)
       + renderStatusHtml(view)
       + renderPanelsHtml(view);
@@ -2461,6 +2532,20 @@
         audioOwner = /** @type {HTMLElement} */ (panel);
         stopVoiceInput();
         readStoryAudio(/** @type {HTMLElement} */ (panel), true);
+        return;
+      }
+      const sharedChoice = target.closest("[data-shared-price-choice]");
+      if (sharedChoice) {
+        const bridge = window.CivicationSharedPriceCase;
+        const scene = window.CivicationLifestoryRunner?.getView?.(state, content)?.scene;
+        const row = bridge?.findCase(state, scene);
+        const choiceId = sharedChoice.getAttribute("data-shared-price-choice");
+        const canAnswer = bridge?.currentChoiceSet(row).some(choice => choice.id === choiceId)
+          && bridge.choiceAvailable(row.event, choiceId);
+        if (canAnswer) {
+          const attempt = window.CivicationNextActionUI?.answerCurrent?.(row.event.id, choiceId);
+          if (attempt?.finally) attempt.finally(refreshSharedPriceCase);
+        }
         return;
       }
       const choiceBtn = target.closest("[data-lifestory-choice]");

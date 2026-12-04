@@ -35,7 +35,7 @@ function harness() {
   for (const file of [
     'core/civicationState.js', 'core/civicationEventEngine.js',
     'systems/civicationEventChannels.js', 'systems/civicationCareerRoleResolver.js',
-    'systems/civicationSceneInteraction.js', 'systems/day/dayChoiceDirector.js',
+    'systems/civicationSceneInteraction.js', 'lifestory/civicationSharedPriceCase.js', 'systems/day/dayChoiceDirector.js',
     'systems/day/dayConsequences.js', 'systems/civicationMailRuntime.js',
     'systems/civicationWorkdayMailBuilder.js'
   ]) vm.runInContext(fs.readFileSync(path.join(root, 'js/Civication', file), 'utf8'), context, { filename: file });
@@ -155,5 +155,76 @@ async function report(h) {
     assert.equal(extra.pending()?.mail_plan_meta?.step_index, 1, 'the private-life step remains next');
   }
 
-  console.log('Ekspeditør price handover: 4 complete paths + unreported, deferred, delegated and both extra self-check outcomes OK');
+  // An unrelated current work item and a follow-up can coexist. They may
+  // both have an A button; answering one must never trigger the other.
+  const parallel = await start('A');
+  const reportRow = parallel.w.CivicationState.getInbox().find(row => row.status === 'pending');
+  const inventory = {
+    id: 'other_stock_matter', mail_type: 'job', phase_tag: 'forenoon',
+    subject: 'Sjekk lageret', situation: ['Finn varen på lageret.'],
+    choices: [{ id: 'A', label: 'Sjekk varen', effect: 0 }]
+  };
+  parallel.w.CivicationState.setInbox([reportRow, { status: 'pending', event: inventory }]);
+  assert.equal((await parallel.engine.answer(inventory.id, 'A')).ok, true);
+  assert.equal(parallel.pending()?.id, reportRow.event.id);
+  assert(!parallel.flags().has('ekspeditor_pris_meldt'), 'an inventory answer cannot report the price error');
+  await report(parallel);
+  assert.equal(parallel.pending()?.id, 'ekspeditor_prisavvik_mottatt');
+
+  // The app may expose the same planned decision from Min dag. The existing
+  // mail contract, not the Life Story runner, still owns work outcomes here.
+  const united = harness();
+  const bridge = united.w.CivicationSharedPriceCase;
+  await united.engine.onAppOpen({ force: true });
+  const unlinked = united.pending();
+  assert.equal(unlinked.shared_price_case, undefined);
+  const candidate = { ...unlinked, daily_mail_meta: { source_mail_id: firstId } };
+  united.w.CivicationLifestoryState = { load: () => ({
+    rolle: 'ekspeditor', dag: 1, spilteScener: ['prisfeil_02_koen']
+  }) };
+  assert.equal(bridge.preparePlannedEvent(candidate), candidate, 'do not guess the meaning of old story-only answers');
+  delete united.w.CivicationLifestoryState;
+
+  const event = bridge.preparePlannedEvent(candidate);
+  assert.deepEqual(Array.from(event.choices, c => c.id), ['A', 'B', 'C', 'D', 'E']);
+  assert.equal(event.choices[2], candidate.choices[2], 'C keeps its distinct outcome');
+  assert.equal(event.choices[3].skills_practice.activity_type, 'correct_till_price');
+  assert.equal(candidate.choices.length, 4, 'canonical source is never mutated');
+  united.w.CivicationState.setInbox([{ event, status: 'pending' }]);
+  const noPractice = await united.engine.answer(firstId, 'E');
+  assert.equal(noPractice.reason, 'price_choice_requires_practice');
+  assert.equal(united.pending()?.id, firstId, 'refused branch leaves the real action pending');
+  united.w.CivicationSkills = { checkRequirement: (requirement) => ({
+    available: requirement.skill_id === 'practical_mastery' && requirement.min_score === 2
+  }) };
+  await united.answer(firstId, 'E');
+  assert(united.flags().has('ekspeditor_pris_meldt'));
+  assert(!united.flags().has('ekspeditor_pris_overtatt'), 'reporting does not mean Lene received or acted on it');
+  assert.equal(united.pending()?.id, 'ekspeditor_prisavvik_mottatt', 'no second report after the explicit combined action');
+  assert.equal((await united.engine.answer(firstId, 'C')).ok, false, 'no replay from a second surface');
+  const receiptRow = { event, status: 'answered', answered_at: '2026-12-04T12:00:00Z', choice_id: 'E' };
+  assert.equal(bridge.receipt(receiptRow), null, 'do not render an optimistic queue write as a receipt');
+  united.w.CivicationMailEngine = { getMail: () => ({ event, resolved: true, answeredChoiceId: 'E' }) };
+  const receipt = bridge.receipt(receiptRow);
+  const displayState = { dag: 1, rolle: 'ekspeditor', fase: 'formiddag',
+    spilteScener: [], arkiv: [], threadState: { prisfeilen_i_koen: {} }, meters: { integritet: 4 }, opplaasteScener: [] };
+  const viewScene = { id: bridge.sceneId, tittel: 'Prisfeilen i køen', threadId: 'prisfeilen_i_koen' };
+  assert.equal(bridge.recordReceipt(displayState, viewScene, receipt), true);
+  assert.equal(bridge.recordReceipt(displayState, viewScene, receipt), false);
+  assert.equal(displayState.arkiv.length, 1);
+  assert.equal(displayState.arkiv[0].canonicalMailId, firstId);
+  assert.equal(displayState.meters.integritet, 4, 'the second view has no gameplay side effects');
+  assert.equal(displayState.opplaasteScener.length, 0, 'the second view must not open a second report');
+  const nextStep = 'ekspeditor_prisavvik_mottatt';
+  united.w.CivicationNextActionSelector = { getCurrent: () => ({ id: nextStep }) };
+  united.w.CivicationMailEngine = { getMail: () => ({
+    status: 'pending', event: { id: nextStep, subject: 'Lene overtar avviket', _triggered_by: 'other_case' }
+  }) };
+  assert.equal(bridge.currentFollowUp(displayState), null, 'a follow-up must belong to the actual shared choice');
+  united.w.CivicationMailEngine = { getMail: () => ({
+    status: 'pending', event: { id: nextStep, subject: 'Lene overtar avviket', _triggered_by: firstId }
+  }) };
+  assert.equal(bridge.currentFollowUp(displayState)?.subject, 'Lene overtar avviket');
+
+  console.log('Ekspeditør price handover: 4 original paths and shared case, skills, receipt and no replay OK');
 })().catch(error => { console.error(error); process.exitCode = 1; });

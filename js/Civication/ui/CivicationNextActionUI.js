@@ -647,6 +647,10 @@
           (choiceId === appointment.meetChoice && appointment.state !== "ready") ||
           (choiceId === appointment.lateChoice && appointment.state !== "late")
         )) return "";
+        if (window.CivicationSharedPriceCase?.choiceAvailableForMail?.(mailId, choiceId) === false) {
+          return '<button class="civi-btn" type="button" disabled>'
+            + escapeHtml(choice?.label || choiceId) + ' · Krever 2 i praktisk mestring</button>';
+        }
         return "<button class=\"civi-btn\" type=\"button\" data-civi-next-action-answer=\"1\" data-mail-id=\""
           + escapeHtml(mailId) + "\" data-choice-id=\"" + escapeHtml(choiceId) + "\">"
           + escapeHtml(choice?.label || choiceId) + "</button>";
@@ -1294,6 +1298,7 @@
     buildRoleMailHistoryPersonAnswer,
     advanceUntilNextRealAction,
     prepareNextActionSurface,
+    answerCurrent: answer,
     isAnswerInFlight: function () { return answerInFlight; },
     getLastAnswerOutcome: function () { return lastAnswerOutcome ? { ...lastAnswerOutcome } : null; }
   };

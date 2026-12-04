@@ -450,7 +450,9 @@ async function dayPatchesAnswerMiddleware(ctx, proceed) {
   const engine = /** @type {any} */ (ctx?.engine);
   const eventId = ctx?.eventId;
   const choiceId = ctx?.choiceId;
-  const pending = engine?.getPendingEvent ? engine.getPendingEvent() : null;
+  const selected = ctx?.pending || engine?.getPendingEvent?.();
+  const pending = String(selected?.event?.id || "") === String(eventId || "")
+    ? selected : null;
   const pendingEventId = String(pending?.event?.id || eventId || "").trim();
   const active = window.CivicationState?.getActivePosition?.();
   const onboardingEvent = pending?.event && isOnboardingEvent(pending.event);

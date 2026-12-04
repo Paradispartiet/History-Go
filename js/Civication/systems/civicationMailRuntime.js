@@ -660,7 +660,7 @@
     const eventId = ctx?.eventId;
     const choiceId = ctx?.choiceId;
     const active = getActive();
-    const choice = Array.isArray(eventObj?.choices)
+    const choice = norm(eventObj?.id) === norm(eventId) && Array.isArray(eventObj?.choices)
       ? eventObj.choices.find(row => norm(row?.id) === norm(choiceId)) || null
       : null;
     const triggerId = norm(choice?.triggers_on_choice);

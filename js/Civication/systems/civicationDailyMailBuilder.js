@@ -834,7 +834,7 @@
 
   function toDailyPlannedMail(active, sourceMail, phase, slot) {
     const phaseId = norm(phase?.id || "morning");
-    return {
+    const event = {
       ...sourceMail,
       source_type: "planned",
       mail_class: "daily_workday",
@@ -860,6 +860,7 @@
         phaseId
       ])
     };
+    return window.CivicationSharedPriceCase?.preparePlannedEvent?.(event) || event;
   }
 
   // PR C: hvilke phase-/day_end-slot som skal fylles av dayEvents-generatorene
