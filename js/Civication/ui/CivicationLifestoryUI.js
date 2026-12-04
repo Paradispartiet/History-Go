@@ -797,7 +797,7 @@
   function renderStatusHtml(view) {
     const m = state.meters;
     const items = [
-      ["Rolle", content.role.navn], ["Dag", state.dag], ["Fase", view.dagFerdig ? "Dagen er over" : (view.fase ? view.fase.navn : state.fase)],
+      ["Rolle", content.role.navn], ["Dag", state.dag], ["Fase", view.dagFerdig ? "Dagens fortelling ferdig" : (view.fase ? view.fase.navn : state.fase)],
       ["Psyke", m.psyke], ["Energi", m.energi], ["Fortellingsøkonomi", m.penger]
     ];
     const stamp = lifestyleStamp();
@@ -1843,7 +1843,11 @@
       .map(([ids, label]) =>
         "<li><strong>" + escapeHtml(label) + ":</strong> " + ids.map((id) => escapeHtml(traadTittel(id))).join(", ") + "</li>"
       ).join("");
+    // Keep the recap factual: stored narrative choices, not an assertion
+    // that all work, travel, meals or inbox actions have been completed.
     const narrative = summary.valg.filter((entry) => entry.konsekvensTekst).slice(-2).map((entry) => entry.konsekvensTekst).join(" ");
+    const choiceCount = summary.valg.length;
+    const recapLabel = choiceCount === 1 ? "1 fortellingsvalg i dag" : choiceCount + " fortellingsvalg i dag";
     // Livsstilslinjen: dagens valg teller — vis hvem spilleren er i ferd med å bli.
     const stamp = lifestyleStamp();
     const stampHtml = stamp
@@ -1978,8 +1982,9 @@
     return ""
       + "<section class=\"civi-lifestory-summary\" aria-label=\"Dagsoppsummering\">"
       + "<div class=\"civi-lifestory-section-label\">Dagsoppsummering</div>"
-      + "<h3>Dag " + escapeHtml(summary.dag) + " er over</h3>"
-      + (narrative ? "<p>" + escapeHtml(narrative) + "</p>" : "<p class=\"muted\">Dagen er avsluttet og valgene dine er lagret i arkivet.</p>")
+      + "<h3>Dagens fortelling er ferdig</h3>"
+      + '<p class="muted">' + escapeHtml(recapLabel) + '. Arbeid og øvrige gjøremål følger dagens kalender.</p>'
+      + (narrative ? "<p>" + escapeHtml(narrative) + "</p>" : "<p class=\"muted\">Ingen nye fortellingsvalg er registrert.</p>")
       + dramatizationNote(summary.valg.some(entry => Object.keys(entry.personRepresentanter || {}).some(id => entry.personRepresentanter[id]?.personId)))
       + stampHtml
       + "<details class=\"civi-lifestory-disclosure\" data-lifestory-disclosure=\"day-recap\"><summary>Dagens valg, tråder og endringer</summary>"
@@ -2000,12 +2005,23 @@
     // The last documented consequence stays visible after a reload or day
     // change. This is a read-only excerpt from the canonical choice archive.
     if (sisteKonsekvens || view.dagFerdig) return "";
-    const previous = [...(view.arkiv || [])].reverse().find(entry => entry.konsekvensTekst);
+    const currentLifeDay = Number(state.livsdag || state.dag);
+    const entries = view.arkiv || [];
+    // On the first scene of a new day, look at yesterday's actual archive.
+    // Never call an older choice yesterday, and don't mix role-local days
+    // when a shared lifetime day is known.
+    const dayOf = entry => Number.isInteger(entry.livsdag) && entry.livsdag > 0
+      ? entry.livsdag
+      : ((!entry.rolle || entry.rolle === state.rolle) && currentLifeDay === state.dag ? entry.dag : null);
+    const todayHasChoices = entries.some(entry => dayOf(entry) === currentLifeDay);
+    const previous = [...entries].reverse().find(entry => entry.konsekvensTekst
+      && dayOf(entry) === (todayHasChoices ? currentLifeDay : currentLifeDay - 1));
     if (!previous) return "";
+    const heading = todayHasChoices ? "Tidligere i dag" : "Fra i går";
     const text = String(previous.konsekvensTekst).trim();
     const excerpt = text.length > 170 ? text.slice(0, 170).replace(/\s+\S*$/, "") + "…" : text;
-    return '<section class="civi-lifestory-previous" aria-label="Et tidligere valg har betydning">'
-      + '<strong>Et tidligere valg har betydning</strong><p>' + escapeHtml(excerpt)
+    return '<section class="civi-lifestory-previous" aria-label="' + heading + '">'
+      + '<strong>' + heading + '</strong><p>' + escapeHtml(excerpt)
       + '</p></section>';
   }
 
@@ -2232,7 +2248,7 @@
       // its circular score control once CivicationDashboardUI has loaded.
       ["role is-empty", "Ingen aktiv rolle"],
       ["day", "Dag " + state.dag],
-      ["phase", view.dagFerdig ? "Dagen er over" : (view.fase ? view.fase.navn : state.fase)]
+      ["phase", view.dagFerdig ? "Dagens fortelling ferdig" : (view.fase ? view.fase.navn : state.fase)]
     ];
     header.textContent = "";
     chips.map(function (chip) {
