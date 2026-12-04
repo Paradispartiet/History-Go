@@ -499,14 +499,20 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
   const end = source.indexOf("  function updateAtmosphereGain()", begin);
   let clip, timeout;
   const events = [];
+  const positions = new Map();
   const context = {
     Event, audioOwner: null,
     state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
     atmosphereDucked: false, storyClip: null, audioUtterance: null,
     AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
     window: {
+      localStorage: {
+        getItem: key => positions.get(key),
+        setItem: (key, value) => positions.set(key, value),
+        removeItem: key => positions.delete(key)
+      },
       Audio: class {
-        constructor(url) { this.url = url; clip = this; }
+        constructor(url) { this.url = url; this.duration = 20; this.currentTime = 0; clip = this; }
         play() { return Promise.resolve(); }
         pause() {}
       },
@@ -519,10 +525,22 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
   const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
   assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
   assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
-  const play = () => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"));
+  const play = (restart = false) => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"), restart);
   play();
   clip.onplaying();
+  clip.currentTime = 8.5;
+  api.stopStoryAudio();
+  play();
+  clip.onloadedmetadata();
+  assert.equal(clip.currentTime, 8);
+  api.stopStoryAudio();
+  play(true);
+  clip.onloadedmetadata();
+  assert.equal(clip.currentTime, 0);
+  clip.currentTime = 4;
+  clip.ontimeupdate();
   clip.onended();
+  assert.equal(positions.size, 0);
   play();
   timeout();
   play();
