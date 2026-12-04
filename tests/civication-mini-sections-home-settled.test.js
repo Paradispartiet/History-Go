@@ -365,6 +365,8 @@ run();
 
     board.decorateMinDay();
     assert.match($("#civiSpatialDayPlan").textContent, /Deichman Bjørvika.*12\.30/);
+    $("#civiLifestoryPanel").replaceChildren();
+    assert.ok($("#civiDayPlaces #civiSpatialDayPlan"), "story redraw cannot remove the appointment");
     $(`[data-civi-spatial-plan-id="${source.id}"]`).click();
     assert.equal($("#civiHgPlaceMenuTitle").textContent, "Deichman Bjørvika");
     $('[data-place-action="day"]').click();
@@ -460,6 +462,7 @@ run();
     assert.equal(selected(source.id).status, "resolved");
     assert.equal(selected(source.id).answeredChoiceId, "A");
     assert.ok(outcomes.some(text => /god prat/.test(text)));
+    assert.equal(clock.getClock().currentMinutes, 770, "only the stated 20 minutes are charged for lunch");
 
     clock.setClock({ dayIndex: 2, phase: "lunch", currentMinutes: 720 });
     assert.equal(board.describeAppointment(source).state, "unavailable", "yesterday's appointment cannot reopen");
@@ -484,6 +487,13 @@ run();
     await clickChoice("C");
     assert.equal(selected(late.id).answeredChoiceId, "C");
     assert.ok(outcomes.some(text => /gått videre/.test(text)));
+    assert.equal(clock.getClock().currentMinutes, 765, "sending an ordinary reply does not consume 45 minutes");
+    clock.setClock({ dayIndex: 2, currentMinutes: 1435, phase: "day_end" });
+    const beforeMidnight = { id: "fixture_midnight", duration_minutes: 20, choices: [{ id: "A", label: "Fullfør" }] };
+    engine.enqueueEvent(beforeMidnight);
+    assert.equal((await engine.answer(beforeMidnight.id, "A")).ok, true);
+    assert.equal(clock.getClock().dayIndex, 2, "an activity cannot acknowledge tomorrow on behalf of the player");
+    assert.equal(clock.getClock().currentMinutes, 1439);
     assert.equal(w.localStorage.getItem("visited_places"), null);
     console.log("PASS: the original Deichman lunch responds to place and time in the existing inbox.");
   } finally {

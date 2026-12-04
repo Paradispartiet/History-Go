@@ -56,3 +56,14 @@ Avgrensning: den ordinære private fasemalen velges ut fra eksisterende profilsi
 Min dag åpner det eksisterende Psykologrommet oppå den samme spillvisningen. «Til Min dag» er tilgjengelig også etter at du har bladd videre i rommet. Lukking og Escape går tilbake til knappen som åpnet rommet. Åpning, lesing og retur forskyver ikke klokka, endrer ikke reisested og svarer ikke på en ventende avtale. Bare knappen som skal få fokus igjen følger inn i rommet. Rommets egne private notater blir ikke del av Civications avtalestatus, reiselogg eller retur. Ingen nye ferdigheter, poeng eller tidsvirkninger gis av å åpne rommet. Ved en lastefeil kan spilleren fortsette dagen eller prøve igjen.
 
 Lokal DOM-kontroll åpner rommet ved Deichman kl. 12.30, blar i faginnholdet og returnerer til den samme, fortsatt ubesvarte avtalen. Faktisk appoppsett for Min dag og rommets egne data er brukt med fiktivt notat og testprofil. Dette er fortsatt ikke en innlogget gjennomspilling til neste morgen.
+
+### Gjennomspilling: klokke og rytme
+
+Før rettelsen: Ekspeditørens innboks viste kl. 11.15. «Åpne» på neste melding i samme formiddagsfase satte klokka tilbake til 09.00. Enkelte vanlige svar ble automatisk priset til 45 spillminutter uten oppgitt varighet. Begge deler gjorde en tidsfrist på kartet upålitelig. Faseinnlasting flytter nå aldri en allerede startet dags klokke bakover; en ny melding i samme fase lar klokka være i fred. Bare aktiviteter med oppgitt eller registrert varighet bruker minutter via svarmotoren. Lunsjmøtet ved Deichman viser sine 20 spillminutter før spilleren velger. Svarmotoren ruller ikke over i en ny dag bare fordi en handling når midnatt.
+
+To større rytmebrudd står fortsatt åpne, selv om dagen kan avsluttes:
+
+1. Life Story og innboksen kan fortelle om forskjellige tider samtidig. I prøvespillet kunne Ekspeditørens formiddags- og kveldsscener spilles mens kalenderen viste 06.00 og «Gå til jobb» fortsatt ventet. Løs dette med én prioritert handling per del av dagen og ved å samordne rekkefølgen på eksisterende scener, ikke med en ny klokke eller flere tekster. En ren tidsport for alle scener nå kan låse spillere dersom rekkefølgen er feil.
+2. Dagslutt viste fem runder med samme overskrift «Dag 1 er over». Samle de genererte delene i én oppsummering og én bekreftelse. Ikke fjern unike valg eller la en bekreftelse gjenutløse dags-/ukeoppgjør. Hold «Start ny dag» adskilt fra lesingen.
+
+Prøven kjører lokalt i Chromium med mobilvisning og en isolert Ekspeditør-profil med sosial kapital. Konkrete klikk, ordinær kø og spillklokke: ingen simulert fysisk innsjekking eller skriving til en ekte spillkonto. Dette er ikke en verifikasjon av alle yrker eller en fysisk iPhone.

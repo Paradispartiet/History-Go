@@ -519,7 +519,9 @@
 
   function stateLabel(value) { return value === "now" ? "Nå" : value === "next" ? "Neste" : "Senere"; }
   function decorateMinDay() {
-    const panel = document.getElementById("civiLifestoryPanel");
+    // Story renders replace their HTML on load, return and a fresh scene.
+    // The day itinerary must not disappear when the story panel redraws.
+    const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
     panel.querySelector(`#${PLAN_ID}`)?.remove();
     const plan = getDayPlan();
@@ -561,9 +563,11 @@
     backfillOpenTaskContexts();
     patchNextActionSelector();
     patchNextActionUI();
-    renderMapLayer();
-    decorateNextAction();
     decorateMinDay();
+    decorateNextAction();
+    // A renderer can be unready during a return. Never make the day or inbox
+    // wait on map projection, which is a separate view of the same data.
+    renderMapLayer();
   }
   let queued = false;
   function scheduleRender() {
@@ -617,7 +621,7 @@
   function boot() {
     if (typeof document === "undefined") return false;
     document.addEventListener("click", handleClick);
-    ["civi:dataReady", "civi:booted", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
+    ["civi:dataReady", "civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
     [0, 120, 500, 1400].forEach((ms) => setTimeout(scheduleRender, ms));
     return true;
   }

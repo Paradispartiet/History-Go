@@ -268,4 +268,6 @@ assert.match(welcome, /hg:onboardingClosed/);
 assert.match(welcome, /mission && mission.active === true/);
 assert.match(styles, /safe-area-inset-bottom/);
 assert.match(styles, /has\(#hgCivicationModeToast\)/);
+assert.match(styles, /body\.hg-app\.hg-load-failed > #hgCivicationModeToast\s*\{[^}]*opacity:\s*1[^}]*pointer-events:\s*auto/,
+  "a failed History Go load must not hide or disable the Civication return");
 console.log("history go toast, welcome and Civication handoff contracts ok");

@@ -42,15 +42,20 @@
 }
 
 function setPhase(phase) {
-  const current = getSafeClock();
+  const current = cal.getClock?.() || {};
   const next = DAY_PHASES.includes(String(phase))
     ? String(phase)
     : "morning";
-
+  // Delivering another mail in the current phase is not time travel. Phase
+  // boundaries can move the clock forward, never erase minutes already spent.
+  if (current.phase === next) return current;
+  const anchor = Math.max(0, Math.min(1439, getPhaseMinutes(next, current)));
+  const hasPhase = DAY_PHASES.includes(current.phase);
+  const minute = Number(current.currentMinutes);
   return cal.setClock({
     phase: next,
     phaseStatus: "open",
-    currentMinutes: getPhaseMinutes(next, current),
+    currentMinutes: hasPhase && Number.isFinite(minute) ? Math.max(anchor, minute) : anchor,
     lastAdvancedAt: Date.now()
   });
 }

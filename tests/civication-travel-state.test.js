@@ -259,3 +259,13 @@ assert.equal(travel.previewMapTravel(museum).reason,"phase","arrival on a phase 
 cal.setPhase("day_end");
 assert.equal(travel.previewMapTravel(museum).reason,"phase");
 assert.equal(cal.getClock().dayIndex,7);
+
+// Reopening an inbox mail in the same phase MUST NOT undo a journey.
+cal.setClock({ dayIndex: 7, phase: "lunch", currentMinutes: 735 });
+localStorage.writes.length = 0;
+assert.equal(cal.setPhase("lunch").currentMinutes, 735);
+assert.deepEqual(localStorage.writes, [], "re-entering the same phase is read-only");
+cal.setClock({ currentMinutes: 906 });
+assert.equal(cal.setPhase("afternoon").currentMinutes, 906, "a late transition never rewinds the clock");
+assert.equal(cal.setPhase("dinner").currentMinutes, 1020, "an early transition goes forward to its scheduled phase");
+assert.equal(cal.getClock().dayIndex, 7);

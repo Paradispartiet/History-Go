@@ -136,6 +136,9 @@
         id: norm(choice?.id) || String.fromCharCode(65 + index),
         label: norm(choice?.label || choice?.text || choice?.id),
         reply: norm(choice?.reply),
+        ...(Number.isInteger(choice?.duration_minutes) && choice.duration_minutes > 0
+          ? { duration_minutes: choice.duration_minutes }
+          : {}),
         effect: Number.isFinite(Number(choice?.effect)) ? Number(choice.effect) : 0,
         tags: Array.isArray(choice?.tags) ? choice.tags.map(norm).filter(Boolean) : [],
         feedback: norm(choice?.feedback)
