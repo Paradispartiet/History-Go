@@ -236,8 +236,9 @@
   function createWalkInvitationFromAction(actionResult, proposal) {
     const ctx = readActionContext(actionResult);
     const p = obj(proposal);
+    const definition=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p.kind);
     if (actionResult?.ok !== true || ctx.actionId !== "invite" || !ctx.friendId || !ctx.locationId
-      || p.kind !== "park_walk" || !norm(p.placeId) || !norm(p.placeName)
+      || !definition || window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(p)!==true || !norm(p.placeId) || !norm(p.placeName)
       || !Number.isSafeInteger(p.dayIndex) || p.dayIndex < 1
       || !Number.isInteger(p.startMinute) || p.startMinute < 0
       || p.endMinute !== p.startMinute + 30 || p.endMinute >= 1440) return null;
@@ -252,12 +253,12 @@
     const label = n => String(Math.floor(n / 60)).padStart(2, "0") + "." + String(n % 60).padStart(2, "0");
     return {
       ...createInviteMessageFromFriendAction(actionResult),
-      title: "Forslag om en gåtur med " + firstName(ctx.friendName),
-      body: "Vil du gå en tur i " + norm(p.placeName) + " kl. " + label(p.startMinute)
+      title: definition.label+" – forslag til "+firstName(ctx.friendName),
+      body: (p.kind==="park_walk"?"Vil du gå en tur":p.kind==="park_training"?"Vil du trene rolig utendørs":"Vil du se på skulpturene og snakke om dem")+" ved " + norm(p.placeName) + " kl. " + label(p.startMinute)
         + " i dag? Vi setter av 30 minutter. Gi beskjed om det passer.",
       status: "pending_response",
       sourcePlaceId: norm(p.placeId),
-      activityProposal: { kind: "park_walk", placeId: norm(p.placeId), placeName: norm(p.placeName),
+      activityProposal: { kind: p.kind, placeId: norm(p.placeId), placeName: norm(p.placeName),
         dayIndex: p.dayIndex, gameDate: date, phase: p.phase,
         startMinute: p.startMinute, endMinute: p.endMinute, durationMinutes: 30,
         costNok: 0, status: "proposed" }
@@ -271,7 +272,7 @@
     if (!Array.isArray(inbox)) return { ok: false, reason: "inbox_unavailable" };
     if (inbox.some(row => {
       const ev = row?.event || row;
-      return ev?.activityProposal?.kind === "park_walk"
+      return ["park_walk","park_training","park_art"].includes(ev?.activityProposal?.kind)
         && ev.activityProposal.dayIndex === message.activityProposal.dayIndex
         && ev.friendId === message.friendId;
     })) return { ok: false, reason: "already_proposed_today" };
@@ -287,7 +288,7 @@
     const p = ev?.activityProposal;
     const calendar = window.CivicationCalendar;
     const before = calendar?.getClock?.();
-    if (p?.kind !== "park_walk" || p.status !== "proposed")
+    if (!window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p?.kind) || p.status !== "proposed")
       return {ok:false, reason:"not_pending"};
     if (before?.dayIndex > p.dayIndex || (before?.dayIndex === p.dayIndex
       && (before.currentMinutes >= p.startMinute || before.phase !== p.phase)))
@@ -302,7 +303,7 @@
     const row = model.friends?.find(r => r.friend?.id === ev.friendId);
     const loc = model.locations?.find(l => l.id === ev.locationId && l.sourcePlaceId === p.placeId
       && l.socialPlaceType === "park_public_space");
-    const preference = row?.friend?.socialActivityPreferences?.park_walk;
+    const preference = row?.friend?.socialActivityPreferences?.[p.kind];
     if (!loc || !model.activeLocationIds?.includes(loc.id) || !preference
       || row.presence?.source !== "snapshot" || row.presence.locationId !== loc.id
       || row.presence.visibleOnMap !== true || !engine.isOpenToContact(row.presence)
@@ -886,7 +887,7 @@
   function reconcileSharedWalkRelationship(receiptId) {
     const calendar = window.CivicationCalendar;
     const receipt = calendar?.getClock?.()?.leisureHistory?.find?.(r => r.id === receiptId);
-    if (receipt?.kind !== "shared_walk" || !receipt.friendId || !receipt.mailId
+    if (!["shared_walk","shared_training","shared_art"].includes(receipt?.kind) || !receipt.friendId || !receipt.mailId
       || receipt.endMinute - receipt.startMinute !== 30) return {ok:false,reason:"no_receipt"};
     const engine = window.CivicationRelationshipEngine;
     if (!engine?.applyRelationshipDelta) return {ok:false,reason:"engine_unavailable"};
@@ -898,14 +899,14 @@
     if (!prior && (!Number.isInteger(seed) || seed < 0 || seed > 5)) return {ok:false,reason:"missing_seed"};
     const base = prior || {friendId:receipt.friendId,relationshipLevel:seed};
     const previousWalks = (Array.isArray(base.socialHistory) ? base.socialHistory : [])
-      .filter(h => h.actionId === "shared_walk").length;
+      .filter(h => ["shared_walk","shared_training","shared_art"].includes(h.actionId)).length;
     // Familiarity grows with a completed meeting. Every third meeting
     // advances the relationship one stage; trust and availability stay unchanged.
     const levelDelta = (previousWalks+1)%3===0 ? 1 : 0;
     const next = {...base,...engine.applyRelationshipDelta(base,{
       relationshipDelta:levelDelta,trustDelta:0,familiarityDelta:1,availabilityModifier:"unchanged"
     }),lastInteractionPhase:receipt.phase,lastInteractionLocationId:receipt.placeId};
-    next.socialHistory = [...next.socialHistory,{messageId,actionId:"shared_walk",
+    next.socialHistory = [...next.socialHistory,{messageId,actionId:receipt.kind,
       phase:receipt.phase,locationId:receipt.placeId,dayIndex:receipt.dayIndex,
       relationshipDelta:next.relationshipLevel-(Number(base.relationshipLevel)||0),
       trustDelta:0,familiarityDelta:next.familiarity-(Number(base.familiarity)||0)}];

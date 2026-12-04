@@ -468,18 +468,20 @@
     });
   }
 
-  function walkProposalAtPlace(place, contact) {
+  function walkProposalAtPlace(place, contact, kind="park_walk") {
     if (!contact?.here || contact.encounter.socialPlaceType !== "park_public_space") return null;
     const clock = window.CivicationCalendar?.getClock?.();
     const phaseEnd = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
-    const quote = window.CivicationSpatialDayBridge?.outdoorActivityQuote?.(String(place.id), "park_walk");
-    if (!quote || quote.completed || !Number.isFinite(phaseEnd)
+    const bridge=window.CivicationSpatialDayBridge;
+    if (!contact.friend?.socialActivityPreferences?.[kind]
+      || !bridge?.socialActivityPlaceAllowed?.(kind,String(place.id)) || !Number.isFinite(phaseEnd)
       || !Number.isInteger(clock?.currentMinutes)) return null;
     const startMinute = Math.ceil((clock.currentMinutes + 10) / 15) * 15;
     const endMinute = startMinute + 30;
     if (endMinute >= Math.min(1440, phaseEnd)) return null;
-    return { kind: "park_walk", placeId: String(place.id), placeName: String(place.name),
-      dayIndex: clock.dayIndex, phase: clock.phase, startMinute, endMinute };
+    const proposal={kind,placeId:String(place.id),placeName:String(place.name),
+      dayIndex:clock.dayIndex,phase:clock.phase,startMinute,endMinute};
+    return bridge.canScheduleSocialWalk?.(proposal)===true?proposal:null;
   }
 
   async function buildPeopleForPlaceHtml(place) {
@@ -492,11 +494,11 @@
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her.</p>';
       return note + "<ul>" + contacts.map(contact => {
         const { encounter: e, here } = contact;
-        const proposal = walkProposalAtPlace(place, contact);
+        const proposals = ["park_walk","park_training","park_art"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
         const alreadyProposed = (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
           const ev = row?.event || row;
-          return ev?.activityProposal?.kind === "park_walk" && ev.friendId === e.friendId
-            && ev.activityProposal.dayIndex === proposal?.dayIndex;
+          return ["park_walk","park_training","park_art"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
+            && ev.activityProposal.dayIndex === clock?.dayIndex;
         });
         const pending = pendingPlaceApproach(e);
         return "<li><strong>" + escapeHtml(e.friendName) + "</strong> – "
@@ -506,14 +508,14 @@
             ? '<button type="button" data-place-approach-friend="' + escapeHtml(e.friendId)
               + '" data-place-approach-location="' + escapeHtml(e.locationId) + '">Henvend deg</button>'
             : "<p>Reis til stedet i spillet for å henvende deg.</p>")
-          + (proposal && !alreadyProposed
-            && typeof window.CivicationFriendMessages?.registerWalkInvitation === "function"
-            ? '<button type="button" data-place-approach-friend="' + escapeHtml(e.friendId)
-              + '" data-place-approach-location="' + escapeHtml(e.locationId)
-              + '" data-place-walk-start="' + proposal.startMinute
-              + '">Foreslå gåtur kl. ' + escapeHtml(clockLabel(proposal.startMinute))
-              + ' (30 min)</button><small>Forslag, ikke bekreftet avtale.</small>'
-            : alreadyProposed ? "<p>Du har allerede foreslått en gåtur i dag.</p>" : "")
+          + (!alreadyProposed && typeof window.CivicationFriendMessages?.registerWalkInvitation === "function"
+            ? proposals.map(proposal=>'<button type="button" data-place-approach-friend="'+escapeHtml(e.friendId)
+              +'" data-place-approach-location="'+escapeHtml(e.locationId)
+              +'" data-place-walk-kind="'+escapeHtml(proposal.kind)+'" data-place-walk-start="'+proposal.startMinute
+              +'">Foreslå '+escapeHtml(window.CivicationSpatialDayBridge.socialActivityDefinition(proposal.kind).label.toLowerCase())
+              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' (30 min · 0 kr)</button>').join("")
+              +(proposals.length?'<small>Forslag, ikke bekreftet avtale.</small>':"")
+            : alreadyProposed ? "<p>Du har allerede foreslått en aktivitet i dag.</p>" : "")
           + "</li>";
       }).join("") + "</ul>";
     } catch (error) {
@@ -523,7 +525,7 @@
   }
 
   let approachInFlight = false;
-  async function approachAtPlace(place, friendId, locationId, walkStart = null) {
+  async function approachAtPlace(place, friendId, locationId, walkStart = null, kind="park_walk") {
     if (approachInFlight || !place || !_placeMenu || _placeMenu.root.hidden) return false;
     approachInFlight = true;
     try {
@@ -535,7 +537,7 @@
       const contact = contacts.find(c => c.here && c.encounter.friendId === friendId
         && c.encounter.locationId === locationId);
       if (!contact) return false;
-      const proposal = walkStart === null ? null : walkProposalAtPlace(place, contact);
+      const proposal = walkStart === null ? null : walkProposalAtPlace(place, contact,kind);
       if (walkStart !== null && (!proposal || proposal.startMinute !== walkStart)) return false;
       if (!proposal && pendingPlaceApproach(contact.encounter)) return false;
       const action = engine.handleFriendAction(proposal ? "invite" : "approach", friendId, {
@@ -680,11 +682,11 @@
       button.disabled = true;
       const walkStart = button.hasAttribute("data-place-walk-start") ? Number(button.getAttribute("data-place-walk-start")) : null;
       const ok = await approachAtPlace(place, button.getAttribute("data-place-approach-friend"),
-        button.getAttribute("data-place-approach-location"), walkStart);
+        button.getAttribute("data-place-approach-location"), walkStart,button.getAttribute("data-place-walk-kind")||"park_walk");
       if (token !== _peopleRequestToken || _activeMenuPlace?.id !== place.id || root.hidden) return;
       _placeMenu.feedback.textContent = ok
         ? (walkStart === null ? "Henvendelsen er lagt i Personlige meldinger. Vent på svar."
-          : "Gåturen er foreslått i Personlige meldinger. Ingen avtale er bekreftet.")
+          : "Aktiviteten er foreslått i Personlige meldinger. Ingen avtale er bekreftet.")
         : "Meldingen kunne ikke opprettes. Tid eller kontaktvilkår kan ha endret seg.";
       _placeMenu.feedback.hidden = false;
       const html = await buildPeopleForPlaceHtml(place);

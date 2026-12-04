@@ -501,7 +501,7 @@
       const p = ev?.activityProposal;
       if (!row || row.deleted || row.archived || row.resolved
         || ev?.actionId !== "invite" || ev?.channel !== "private"
-        || p?.kind !== "park_walk" || p.status !== "proposed") return { ok:false, reason:"not_pending" };
+        || !["park_walk","park_training","park_art"].includes(p?.kind) || p.status !== "proposed") return { ok:false, reason:"not_pending" };
       const kind = response?.kind;
       if (!["accepted", "declined", "counterproposed", "expired"].includes(kind))
         return { ok:false, reason:"invalid_response" };
@@ -530,7 +530,7 @@
       const proposal = { ...p, status:kind, respondedAtMinute:clock.currentMinutes,
         ...(Number.isInteger(seed) && seed >= 0 && seed <= 5 ? {relationshipSeed:seed} : {}),
         ...(kind === "counterproposed" ? { counterStartMinute:response.startMinute, counterEndMinute:response.startMinute+30 } : {}) };
-      const responseText = kind === "accepted" ? "Gåturen er avtalt."
+      const responseText = kind === "accepted" ? "Aktiviteten er avtalt."
         : kind === "declined" ? (response.reasonCode==="no_time_window"
           ? "Vennen har ikke en ledig halvtime i denne fasen." : "Vennen takket nei.")
         : kind === "expired" ? "Tidspunktet passerte uten svar."
@@ -550,7 +550,7 @@
       const row = (store.items || []).find(m => m.id === mailId && m.event?.id === mailId);
       const p = row?.event?.activityProposal;
       if (!row || row.deleted || row.archived || p?.status !== "counterproposed"
-        || p.kind !== "park_walk" || !Number.isInteger(p.counterStartMinute)
+        || !["park_walk","park_training","park_art"].includes(p.kind) || !Number.isInteger(p.counterStartMinute)
         || p.counterEndMinute !== p.counterStartMinute + 30) return {ok:false,reason:"not_pending"};
       const clock = window.CivicationCalendar?.getClock?.();
       const candidate = {...p,startMinute:p.counterStartMinute,endMinute:p.counterEndMinute};
@@ -572,14 +572,14 @@
     },
     getWalkInvitations(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
-        !row.deleted && !row.archived && row.event?.activityProposal?.kind === "park_walk"
+        !row.deleted && !row.archived && ["park_walk","park_training","park_art"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendName:row.event.friendName,
         responseText:row.event.activityResponseText || "", ...row.event.activityProposal }));
     },
     getAcceptedWalkAppointments(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
-        row.event?.activityProposal?.kind === "park_walk"
+        ["park_walk","park_training","park_art"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.status === "accepted"
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendId:row.event.friendId, friendName:row.event.friendName, ...row.event.activityProposal }));
