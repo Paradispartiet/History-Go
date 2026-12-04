@@ -156,11 +156,46 @@
     };
   }
 
+  // Upcoming bookings use game dates, never the device's current date.
+  // Strictly after the booking day so an evening choice cannot schedule
+  // a meeting retroactively for the same evening.
+  function nextWeekdayAfter(dayIndex, weekday) {
+    const iso = getGameDate(dayIndex);
+    if (!iso || !Number.isInteger(weekday) || weekday < 0 || weekday > 6) return null;
+    const actual = new Date(iso + "T00:00:00.000Z").getUTCDay();
+    const next = dayIndex + ((weekday - actual + 7) % 7 || 7);
+    return getGameDate(next) ? next : null;
+  }
+
+  // The signed-in Life Story archive is the source of this calendar
+  // projection. Do not duplicate the booking into another local save.
+  function getThursdayAgenda(story = /** @type {any} */ (window).CivicationLifestoryState?.load?.()) {
+    const items = story?.arkiv || [];
+    const booking = items.find((/** @type {any} */ e) => e.sceneId === "d3_kveld_jonas_fast_greie"
+      && e.valgId === "avtal_torsdag_seks");
+    const dayIndex = booking?.torsdagKalenderDag;
+    if (!Number.isSafeInteger(dayIndex) || !getGameDate(dayIndex)) return [];
+    const choice = items.find((/** @type {any} */ e) => e.sceneId === "wave_e_c01_torsdag_butikk")?.valgId;
+    const outcome = items.find((/** @type {any} */ e) => /^wave_e_c01_torsdag_(motes|forsinket|varslet|ikke_varslet)$/.test(e.sceneId))?.sceneId;
+    const acceptedShift = choice === "varsle" || choice === "ikke_varsle";
+    const late = getClock().dayIndex > dayIndex;
+    const dateISO = getGameDate(dayIndex);
+    const meetStatus = outcome?.endsWith("_motes") || outcome?.endsWith("_forsinket") ? "gjennomfort"
+      : choice === "varsle" ? "avlyst"
+      : outcome?.endsWith("_ikke_varslet") || late ? "ikke_gjennomfort" : "avtalt";
+    const entries = [{ id: "torsdag_jonas", dayIndex, dateISO, startMinutes: 18 * 60,
+      endMinutes: null, status: meetStatus }];
+    if (acceptedShift) entries.push({ id: "torsdag_ekstravakt", dayIndex, dateISO,
+      startMinutes: 18 * 60, endMinutes: 20 * 60, status: late ? "ikke_bekreftet_utfort" : "avtalt" });
+    return entries;
+  }
+
   function getDisplayModel() {
     const c = getClock();
 
     return {
       ...c,
+      thursdayAgenda: getThursdayAgenda(),
       currentLabel: minutesToLabel(c.currentMinutes),
       shiftStartLabel: minutesToLabel(c.shiftStartMinutes),
       shiftEndLabel: minutesToLabel(c.shiftEndMinutes)
@@ -196,6 +231,8 @@
     setClock,
     getDisplayModel,
     getGameDate,
+    nextWeekdayAfter,
+    getThursdayAgenda,
     getMonthPeriod,
     minutesToLabel,
     getWindow,
