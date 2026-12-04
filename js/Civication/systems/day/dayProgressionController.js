@@ -328,7 +328,14 @@
     let reason = "ready_to_advance";
     let canAdvance = true;
 
-    if (!nextPhase) {
+    // The calendar and selector load ahead of the day queue. A saved queue
+    // that is not readable yet is not an empty or completed day.
+    const restoringDayEnd = phase === "day_end" && !getBuilderInspect()
+      && Array.isArray(window.CivicationState?.getState?.()?.mail_day_runtime_v1?.items);
+    if (restoringDayEnd) {
+      canAdvance = false;
+      reason = "restoring_day_end";
+    } else if (!nextPhase) {
       canAdvance = false;
       reason = "at_last_phase";
     } else if (openRows.length > 0) {
