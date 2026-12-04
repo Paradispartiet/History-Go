@@ -443,6 +443,34 @@
     return { dayIndex, meal, mealLabel: MEALS[meal].label, recipeId: id, name: RECIPES[id].name, source: "user_week_plan", verifiedStoreAvailability: false };
   }
 
+  // Context for a meal choice in the current game day. This is a
+  // projection of the player's existing plan, never a meal or purchase.
+  function getCurrentMealContext(meal) {
+    const clock = window.CivicationCalendar?.getClock?.();
+    const dayIndex = clock?.dayIndex;
+    const minutes = clock?.currentMinutes;
+    if (!validMeal(meal) || !Number.isSafeInteger(dayIndex) || dayIndex < 1
+      || !Number.isInteger(minutes) || minutes < MEALS[meal].from || minutes >= MEALS[meal].to) return null;
+    const day = (dayIndex - 1) % 7;
+    const finance = getRestaurantFinanceSnapshot(getWeekKey(dayIndex));
+    const restaurant = finance.meals.find(entry => entry.day === day && entry.meal === meal);
+    if (restaurant) {
+      const paid = finance.purchasedSlots.includes(day + ":" + meal);
+      const totalMinor = restaurant.priceMinor === null ? null : restaurant.priceMinor * restaurant.portions;
+      return { meal, mealLabel: MEALS[meal].label, kind: "restaurant",
+        name: restaurant.dishName, restaurantName: restaurant.name, totalMinor,
+        priceKind: restaurant.priceKind, paid, nokActive: finance.nokActive,
+        balanceMinor: finance.balanceMinor, remainingMinor: finance.remainingMinor,
+        insufficientFunds: !paid && finance.nokActive && finance.balanceMinor !== null
+          && totalMinor !== null && totalMinor > finance.balanceMinor
+          && ["exact", "from", "multiple"].includes(restaurant.priceKind) };
+    }
+    const home = suggestionForTime({ dayIndex, currentMinutes: minutes });
+    return home?.meal === meal
+      ? { meal, mealLabel: MEALS[meal].label, kind: "home", name: home.name }
+      : { meal, mealLabel: MEALS[meal].label, kind: "unplanned" };
+  }
+
   window.CivicationMealPlan = Object.freeze({
     DAYS: Object.freeze(DAYS.slice()),
     MEALS: Object.freeze(clone(MEALS)),
@@ -450,6 +478,6 @@
     getWeekKey, getWeek, getRecipes, setMeal, setPeople, applyTemplate,
     getShoppingList, getIngredientIdsByMeal, suggestionForTime,
     setRestaurantBudgetNok, setRestaurantMeal, getRestaurantSummary,
-    getRestaurantFinanceSnapshot, purchaseRestaurantMeal
+    getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal
   });
 })();
