@@ -559,6 +559,47 @@
     return row;
   }
 
+  function currentMealContextHtml(action) {
+    if (isQueuedAction(action) || !isAnswerableAction(action)) return "";
+    const ev = findInboxEventById(String(action.id || ""));
+    if (ev?.source_type !== "daily_private_phase") return "";
+    // Only meal decisions, not unrelated conversations in a meal phase.
+    const meals = {
+      private_morning_frokost_004: "breakfast",
+      private_lunch_mat_001: "lunch",
+      private_lunch_okonomi_profile_003: "lunch",
+      private_dinner_mat_001: "dinner",
+      private_dinner_okonomi_profile_002: "dinner",
+      private_dinner_ro_profile_003: "dinner"
+    };
+    const meal = meals[ev.source_mail_id];
+    if (!meal) return "";
+    let info;
+    try { info = window.CivicationMealPlan?.getCurrentMealContext?.(meal); }
+    catch { return ""; }
+    if (!info) return "";
+    const notes = [];
+    const kr = amount => new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 2 }).format(amount / 100) + " kr";
+    if (info.kind === "restaurant") {
+      notes.push("Planlagt: " + info.name + " hos " + info.restaurantName + ".");
+      const prefix = info.priceKind === "from" || info.priceKind === "multiple" ? "Fra " : "";
+      notes.push(info.totalMinor === null ? "Pris ikke oppgitt."
+        : prefix + kr(info.totalMinor) + " for planlagte porsjoner"
+          + (info.priceKind === "unspecified" ? " (pristype ukjent)." : "."));
+      if (info.paid) notes.push("Allerede betalt i spillet.");
+      if (info.nokActive && info.balanceMinor !== null) notes.push("Kronekonto: " + kr(info.balanceMinor) + ".");
+      if (info.insufficientFunds) notes.push("Oppgitt pris overstiger saldoen.");
+      if (info.remainingMinor !== null && info.remainingMinor < 0) notes.push("Restaurantplanen er over ukesbudsjettet.");
+    } else if (info.kind === "home") {
+      notes.push("Planlagt hjemme: " + info.name + ". Ingredienser og pris må kontrolleres i matplanen.");
+    } else notes.push("Du har ikke planlagt dette måltidet.");
+    notes.push("Planlegging og fortellingssvar er ikke et kjøp.");
+    return '<section aria-label="Dagens matplan" class="civi-next-action-sub">'
+      + '<strong>' + escapeHtml(info.mealLabel + " i matplanen") + '</strong><p>'
+      + escapeHtml(notes.join(" ")) + '</p>'
+      + '<p class="muted">Se Kommers for matplan, handleliste og restaurantvalg.</p></section>';
+  }
+
   function activityForecastHtml(mailId, choiceId) {
     const forecast = /** @type {any} */ (window.CivicationSpatialDayBridge)?.previewActivityTime?.(mailId, choiceId);
     if (!forecast) return "";
@@ -782,6 +823,7 @@
       + (lines.length ? "<div class=\"civi-next-action-body\">" + lines.map(function (line) {
         return "<p>" + escapeHtml(line) + "</p>";
       }).join("") + "</div>" : "")
+      + currentMealContextHtml(action)
       + buildChoicesHtml(action)
       + "</article>");
     return action;
