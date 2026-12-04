@@ -68,6 +68,8 @@ const client=window.CivicationFysenLiveRestaurants;
   assert.equal((await client.lookup("pasta",{consent:true,now})).results[0].dish.priceMinor,null);
   mockData={...original,results:[{...candidate,dish:{...candidate.dish,priceMinor:-5}}]};
   assert.equal((await client.lookup("pasta",{consent:true,now})).results[0].dish.priceMinor,null);
+  mockData={...original,results:[{...candidate,dish:{...candidate.dish,priceKind:undefined}}]};
+  assert.equal((await client.lookup("pasta",{consent:true,now})).results[0].dish.priceKind,"unspecified");
   mockData={...original,city:"Trondheim"};
   assert.equal((await client.lookup("pasta",{consent:true,now})).status,"INVALID_RESPONSE");
   mockData={...original,query:"private request"};
