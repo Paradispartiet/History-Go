@@ -83,6 +83,37 @@ jobs:
       - name: Build canonical Knowledge data tooling
         run: npm run build:scripts
 
+      - name: Materialize Tigeren draft in isolated checkout
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 7680 && github.event.pull_request.head.ref == 'editorial/tigeren-existing-quiz-audit-7673' && github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/tigeren-materialize"
+          output="$RUNNER_TEMP/tigeren-materialization"
+          mkdir -p "$output"
+          git worktree add -b editorial/tigeren-existing-quiz-audit-7673 "$work" HEAD
+          trap 'git worktree remove --force "$work"' EXIT
+          # Reuse the existing installation; ignore the worktree symlink locally.
+          printf '\n/node_modules\n' >> "$(git rev-parse --git-path info/exclude)"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$work/node_modules"
+          cd "$work"
+          git rev-parse HEAD > "$output/base-commit.txt"
+          node reports/quiz-production/materialize-tigeren-runtime.mjs --write 2>&1 | tee "$output/materialize.log"
+          git diff --check
+          git diff --binary HEAD > "$output/runtime.patch"
+          git diff --name-only HEAD > "$output/changed-files.txt"
+          test -s "$output/runtime.patch"
+          test -z "$(git ls-files --others --exclude-standard)"
+          printf 'Materialization and canonical check passed; no push performed.\n' > "$output/result.txt"
+
+      - name: Upload Tigeren materialization
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.number == 7680 && github.event.pull_request.head.ref == 'editorial/tigeren-existing-quiz-audit-7673' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@v4
+        with:
+          name: tigeren-materialization
+          path: ${{ runner.temp }}/tigeren-materialization/
+          if-no-files-found: warn
+
       - name: Guard canonical Knowledge data
         run: npm run knowledge:canonical:check
 
