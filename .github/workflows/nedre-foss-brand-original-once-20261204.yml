@@ -1,0 +1,57 @@
+name: Nedre Foss original historic brand asset
+on:
+  push:
+    branches: [prep/nedre-foss-media-fagverk-20261204]
+    paths: ['.github/workflows/nedre-foss-brand-original-once-20261204.yml']
+permissions:
+  contents: write
+jobs:
+  asset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BRANCH: prep/nedre-foss-media-fagverk-20261204
+      SELF: .github/workflows/nedre-foss-brand-original-once-20261204.yml
+      ASSET: bilder/kort/brands/bjolsen_valsemolle_logo_1932.png
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch source-documented 1932 PNG and verify dimensions
+        run: |
+          set -euo pipefail
+          test ! -e "$ASSET"
+          mkdir -p "$(dirname "$ASSET")"
+          curl --fail --location --retry 2 --max-time 40 --user-agent 'HistoryGo/1.0 (historic educational asset attribution)' 'https://dev.lokalhistoriewiki.no/images/Bj%C3%B8lsen_Valsem%C3%B8lle_logo_Norges_landbruksn%C3%A6ringer_%281932%29_s_171.PNG' -o "$ASSET"
+          python3 - <<'PY'
+          import os, struct, hashlib, json
+          from pathlib import Path
+          f=Path(os.environ['ASSET'])
+          b=f.read_bytes()
+          assert b[:8]==b'\x89PNG\r\n\x1a\n'
+          assert b[12:16]==b'IHDR'
+          assert struct.unpack('>II',b[16:24])==(425,671)
+          assert 230000<len(b)<260000
+          assert b[-8:-4]==b'IEND'
+          report=Path('reports/place-production/nedre-foss-bjolsen-valsemolle-brand-verified-20261204.json')
+          data=json.loads(report.read_text())
+          assert data['candidate']['logo']==str(f)
+          data['status']='original_asset_downloaded_pending_canonical_integration'
+          data['candidate']['logoMeta']['sha256']=hashlib.sha256(b).hexdigest()
+          data['candidate']['logoMeta']['sourceBytes']=len(b)
+          data['candidate']['logoMeta']['sourcePageRevision']='1882396'
+          data['candidate']['logoMeta']['licenseUrl']='https://creativecommons.org/publicdomain/mark/1.0/'
+          data['source_review']['local_bytes']='Original PNG retained, signature, dimensions, size and SHA-256 checked.'
+          report.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          print('Original PNG:',len(b),'bytes;',hashlib.sha256(b).hexdigest())
+          PY
+      - name: Store only original and provenance on prep branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$ASSET" reports/place-production/nedre-foss-bjolsen-valsemolle-brand-verified-20261204.json
+          git rm -- "$SELF"
+          git diff --cached --check
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse "origin/$BRANCH")" = "$GITHUB_SHA"
+          git commit -m 'Store authentic 1932 Bjølsen Valsemølle logo and checksum'
+          git push origin "HEAD:refs/heads/$BRANCH"
