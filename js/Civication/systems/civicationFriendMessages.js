@@ -279,6 +279,42 @@
     return { ok: reg.registered, event: reg.event, reason: reg.registered ? null : "registration_failed" };
   }
 
+  // Fictional character policy, not an inference about a real person's
+  // calendar. Never fabricate a reply from an unavailable phase snapshot.
+  async function simulateWalkInvitationResponse(mailId) {
+    const mail = window.CivicationMailEngine;
+    const ev = mail?.getMail?.(mailId)?.event;
+    const p = ev?.activityProposal;
+    const calendar = window.CivicationCalendar;
+    const before = calendar?.getClock?.();
+    if (p?.kind !== "park_walk" || p.status !== "proposed")
+      return {ok:false, reason:"not_pending"};
+    if (before?.dayIndex > p.dayIndex || (before?.dayIndex === p.dayIndex
+      && (before.currentMinutes >= p.startMinute || before.phase !== p.phase)))
+      return mail.recordWalkInvitationResponse(mailId, {kind:"expired"});
+    if (before?.dayIndex !== p.dayIndex) return {ok:false, reason:"not_current_day"};
+    const engine = window.CivicationFriendsEngine;
+    const model = await engine?.getCityModel?.();
+    const clock = calendar?.getClock?.();
+    if (!model || model.dayIndex !== p.dayIndex || model.phase !== p.phase
+      || clock?.dayIndex !== before.dayIndex || clock.phase !== before.phase
+      || clock.currentMinutes !== before.currentMinutes) return {ok:false, reason:"stale"};
+    const row = model.friends?.find(r => r.friend?.id === ev.friendId);
+    const loc = model.locations?.find(l => l.id === ev.locationId && l.sourcePlaceId === p.placeId
+      && l.socialPlaceType === "park_public_space");
+    const preference = row?.friend?.socialActivityPreferences?.park_walk;
+    if (!loc || !model.activeLocationIds?.includes(loc.id) || !preference
+      || row.presence?.source !== "snapshot" || row.presence.locationId !== loc.id
+      || row.presence.visibleOnMap !== true || !engine.isOpenToContact(row.presence)
+      || row.presence.state !== preference.requiredState)
+      return {ok:false, reason:"no_simulated_response"};
+    if (preference.response === "decline") return mail.recordWalkInvitationResponse(mailId,{kind:"declined"});
+    if (preference.response === "accept") return mail.recordWalkInvitationResponse(mailId,{kind:"accepted"});
+    if (preference.response === "counter" && [15,30].includes(preference.counterOffsetMinutes))
+      return mail.recordWalkInvitationResponse(mailId,{kind:"counterproposed",startMinute:p.startMinute+preference.counterOffsetMinutes});
+    return {ok:false, reason:"no_simulated_response"};
+  }
+
   // Henvend deg: lager en personlig HENVENDELSE fra et sosialt sted (samme sted
   // i siste fase). Egen kilde (civication_social_encounter), status
   // "pending_response" og svarvalg reply/ignore/decline (Mål 4/5). Fortsatt en
@@ -1043,6 +1079,7 @@
     createInviteMessageFromFriendAction: createInviteMessageFromFriendAction,
     createWalkInvitationFromAction,
     registerWalkInvitation,
+    simulateWalkInvitationResponse,
     createApproachMessageFromEncounter: createApproachMessageFromEncounter,
     buildEncounterResponseModel: buildEncounterResponseModel,
     toMailEvent: toMailEvent,

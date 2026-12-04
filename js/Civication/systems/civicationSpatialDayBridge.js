@@ -710,6 +710,12 @@
     if (!Array.isArray(runtime?.items) || !calendar?.setClock) return null;
     const place = nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
     if (!place || place.phaseMinutesAfterTravel <= duration) return null;
+    // Other optional activities cannot occupy a confirmed appointment.
+    const nextWalk = acceptedSocialWalks().find(p => !p.completed && p.startMinute >= clock.currentMinutes);
+    if (nextWalk) {
+      const travelToWalk = W.CivicationTravelState?.estimateMapTravelMinutes?.(nextWalk.placeId);
+      if (!Number.isInteger(travelToWalk) || clock.currentMinutes + duration + travelToWalk > nextWalk.startMinute) return null;
+    }
     const key = "civi_leisure_" + kind + ":" + place.id;
     const trainingKey = "civi_leisure_training_day";
     const training = kind.startsWith("training_");
@@ -790,6 +796,20 @@
 
   // Accepted social invitations are read from the canonical mail record.
   // They are not new daily-runtime events or a second appointment store.
+  function canScheduleSocialWalk(proposal) {
+    const clock = W.CivicationCalendar?.getClock?.();
+    const end = W.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+    if (!proposal || proposal.dayIndex !== clock?.dayIndex || proposal.phase !== clock.phase
+      || !Number.isInteger(clock.currentMinutes) || !Number.isInteger(proposal.startMinute)
+      || proposal.startMinute <= clock.currentMinutes || proposal.endMinute !== proposal.startMinute + 30
+      || !Number.isFinite(end) || proposal.endMinute >= Math.min(end,1440)
+      || !isMappedPark(proposal.placeId)
+      || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return false;
+    const candidate = nearbyLeisurePlaces().find(p => p.id === proposal.placeId);
+    if (!candidate || clock.currentMinutes + candidate.travelMinutes > proposal.startMinute) return false;
+    return !acceptedSocialWalks().some(p => p.startMinute < proposal.endMinute && proposal.startMinute < p.endMinute);
+  }
+
   function acceptedSocialWalks() {
     const clock = W.CivicationCalendar?.getClock?.();
     if (!Number.isSafeInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes)) return [];
@@ -799,29 +819,77 @@
       && Number.isInteger(p.startMinute) && p.endMinute === p.startMinute + 30
       && p.startMinute >= 0 && p.endMinute < 1440 && norm(p.placeId) && norm(p.placeName))
       .sort((a,b) => a.startMinute - b.startMinute)
-      .map(p => ({ ...p, timeState: clock.currentMinutes < p.startMinute ? "upcoming"
-        : clock.currentMinutes < p.endMinute ? "current" : "elapsed" }));
+      .map(p => {
+        const completed = clock.dailyFlags?.["civi_shared_walk:"+p.id]?.day === clock.dayIndex;
+        return {...p,completed,timeState:completed?"completed":clock.currentMinutes < p.startMinute ? "upcoming"
+          : clock.currentMinutes === p.startMinute ? "current" : "elapsed"};
+      });
+  }
+
+  function socialWalkAction(mailId, action) {
+    const walk = acceptedSocialWalks().find(p => p.id === mailId);
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    if (!walk || walk.completed || walk.phase !== clock?.phase
+      || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
+      || !isMappedPark(walk.placeId)) return {ok:false,reason:"not_available"};
+    const here = nearbyLeisurePlaces().find(p=>p.id===walk.placeId && p.travelMinutes===0);
+    if (!here || !Number.isFinite(calendar.getCurrentPhaseEndMinute?.())
+      || walk.endMinute >= calendar.getCurrentPhaseEndMinute()) return {ok:false,reason:"not_available"};
+    const waiting = action === "wait" && clock.currentMinutes < walk.startMinute;
+    const completing = action === "complete" && clock.currentMinutes === walk.startMinute;
+    if (!waiting && !completing) return {ok:false,reason:"stale"};
+    const end = waiting ? walk.startMinute : walk.endMinute;
+    const key = "civi_shared_walk:"+walk.id;
+    const patch = {currentMinutes:end,lastAdvancedAt:Date.now()};
+    if (completing) patch.dailyFlags = {...(clock.dailyFlags||{}),
+      [key]:{day:clock.dayIndex,kind:"shared_walk",placeId:walk.placeId,friendName:walk.friendName,
+        startMinute:walk.startMinute,endMinute:walk.endMinute}};
+    try { calendar.setClock(patch); } catch { return {ok:false,reason:"storage"}; }
+    const saved = calendar.getClock();
+    if (saved.currentMinutes !== end || saved.dayIndex !== clock.dayIndex
+      || (completing && saved.dailyFlags?.[key]?.day !== clock.dayIndex)) return {ok:false,reason:"storage"};
+    try { W.dispatchEvent(new Event("updateProfile")); } catch {}
+    scheduleRender();
+    return {ok:true,minutes:end-clock.currentMinutes,completed:completing};
   }
 
   function decorateSocialWalks() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
     const old = panel.querySelector("#civiSpatialSocialWalks");
+    const clock = W.CivicationCalendar?.getClock?.();
+    const invites = W.CivicationMailEngine?.getWalkInvitations?.(clock?.dayIndex) || [];
     const walks = acceptedSocialWalks();
-    if (!walks.length) { old?.remove(); return false; }
+    if (!invites.length && !walks.length) { old?.remove(); return false; }
     const timeLabel = minute => String(Math.floor(minute / 60)).padStart(2, "0")
       + "." + String(minute % 60).padStart(2, "0");
-    const html = '<h4>Avtalte gåturer</h4><ul>' + walks.map(p =>
-      '<li><strong>' + escapeHtml("Gåtur med " + (p.friendName || "en venn"))
-      + '</strong><small>' + escapeHtml(p.placeName + " · " + timeLabel(p.startMinute)
-        + "–" + timeLabel(p.endMinute)) + '</small><small>'
-      + escapeHtml(p.timeState === "upcoming" ? "Kommende avtale"
-        : p.timeState === "current" ? "Avtaletid nå" : "Avtaletiden er passert")
-      + ' · Gjennomføring er ikke registrert.</small></li>').join("") + '</ul>';
+    const button = (id,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'
+      + escapeHtml(id) + '" data-civi-walk-action="' + escapeHtml(action) + '">'+escapeHtml(label)+'</button>';
+    const html = '<h4>Gåturer med venner</h4><p class="muted">Fiktive personers svar i simuleringen. Ikke sanntidskontakt.</p><ul>'
+      + invites.filter(p=>p.status!=="accepted").map(p=>{
+        const controls = p.status==="proposed" ? button(p.id,"reply","Sjekk simulert svar")
+          : p.status==="counterproposed" ? '<small>Nytt forslag kl. '+escapeHtml(timeLabel(p.counterStartMinute))
+            +'–'+escapeHtml(timeLabel(p.counterEndMinute))+'</small>'+button(p.id,"accept","Godta ny tid")+button(p.id,"decline","Takk nei") : "";
+        return '<li><strong>'+escapeHtml("Gåtur med "+(p.friendName||"en venn"))+'</strong><small>'
+          +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))
+          +'</small><small>'+escapeHtml(p.responseText||(p.status==="proposed"?"Venter på svar":"Ingen avtale"))+'</small>'+controls+'</li>';
+      }).join("")
+      + walks.map(p=>{
+        const here = W.CivicationTravelState?.getCurrentLocation?.();
+        const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
+        const controls = p.completed || p.timeState==="elapsed" ? "" : !atPlace ? button(p.id,"map","Se møtested")
+          : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
+          : button(p.id,"complete","Gå tur sammen · 30 min");
+        return '<li><strong>'+escapeHtml("Gåtur med "+(p.friendName||"en venn"))+'</strong><small>'
+          +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
+          +escapeHtml(p.completed?"Gjennomført":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
+          +'</small>'+controls+'</li>';
+      }).join("")+'</ul>';
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
     section.id = "civiSpatialSocialWalks";
-    section.setAttribute("aria-label", "Avtalte gåturer");
+    section.setAttribute("aria-label", "Gåturer med venner");
     section.innerHTML = html;
     if (!old) panel.appendChild(section);
     return true;
@@ -894,6 +962,27 @@
   function handleClick(event) {
     const target = event?.target;
     if (!target?.closest) return;
+    const walkBtn = target.closest("[data-civi-walk-id]");
+    if (walkBtn) {
+      event.preventDefault();
+      if (walkBtn.disabled) return;
+      const id = walkBtn.getAttribute("data-civi-walk-id");
+      const act = walkBtn.getAttribute("data-civi-walk-action");
+      if (act==="map") {
+        const p = acceptedSocialWalks().find(w=>w.id===id);
+        if (p) openPlannedPlace({place_id:p.placeId,label:p.placeName,purpose:"meeting"});
+        return;
+      }
+      walkBtn.disabled = true;
+      const result = act==="reply" ? W.CivicationFriendMessages?.simulateWalkInvitationResponse?.(id)
+        : ["accept","decline"].includes(act) ? W.CivicationMailEngine?.respondToWalkCounterproposal?.(id,act==="accept")
+        : socialWalkAction(id,act);
+      Promise.resolve(result).then(r=>{
+        try { W.showToast?.(r?.ok?(r.responseText||(r.completed?"Gåturen er gjennomført.":"Du ventet til avtalt tid."))
+          :"Ingen endring. Svar eller avtale er ikke tilgjengelig akkurat nå."); } catch {}
+      }).catch(()=>{}).finally(()=>{walkBtn.disabled=false;scheduleRender();});
+      return;
+    }
     const outdoorBtn = target.closest("[data-civi-outdoor-place]");
     if (outdoorBtn) {
       event.preventDefault();
@@ -975,6 +1064,8 @@
     getDayPlan,
     nearbyLeisurePlaces,
     acceptedSocialWalks,
+    canScheduleSocialWalk,
+    socialWalkAction,
     outdoorActivityQuote,
     completeOutdoorActivity,
     contextAnchor,

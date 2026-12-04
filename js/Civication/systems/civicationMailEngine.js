@@ -518,6 +518,8 @@
         if (!Number.isInteger(start) || start <= clock.currentMinutes
           || !Number.isFinite(end) || start + 30 >= Math.min(end,1440))
           return { ok:false, reason:"invalid_time" };
+        if (kind === "accepted" && window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(p) !== true)
+          return {ok:false, reason:"schedule_conflict"};
         if (kind === "accepted" && store.items.some(other => {
           const q = other.event?.activityProposal;
           return other.id !== id && q?.status === "accepted" && q.dayIndex === p.dayIndex
@@ -536,6 +538,41 @@
         saveStore({ ...store, items:store.items.map(m => m.id === id ? next : m) });
       } catch { return { ok:false, reason:"storage" }; }
       return { ok:true, proposal, responseText };
+    },
+    // Player explicitly accepts or rejects a counterproposal. Keep the same
+    // invitation record and do not spend time merely by agreeing.
+    respondToWalkCounterproposal(mailId, accept) {
+      if (typeof accept !== "boolean") return {ok:false,reason:"invalid_response"};
+      const store = migrateOldInboxIfNeeded();
+      const row = (store.items || []).find(m => m.id === mailId && m.event?.id === mailId);
+      const p = row?.event?.activityProposal;
+      if (!row || row.deleted || row.archived || p?.status !== "counterproposed"
+        || p.kind !== "park_walk" || !Number.isInteger(p.counterStartMinute)
+        || p.counterEndMinute !== p.counterStartMinute + 30) return {ok:false,reason:"not_pending"};
+      const clock = window.CivicationCalendar?.getClock?.();
+      const candidate = {...p,startMinute:p.counterStartMinute,endMinute:p.counterEndMinute};
+      if (accept && (clock?.dayIndex !== p.dayIndex || clock.phase !== p.phase
+        || clock.currentMinutes >= candidate.startMinute
+        || window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(candidate) !== true))
+        return {ok:false,reason:"schedule_conflict"};
+      if (accept && store.items.some(other => {
+        const q = other.event?.activityProposal;
+        return other.id !== mailId && q?.status === "accepted" && q.dayIndex === p.dayIndex
+          && q.startMinute < candidate.endMinute && candidate.startMinute < q.endMinute;
+      })) return {ok:false,reason:"overlap"};
+      const proposal = {...(accept ? candidate : p),status:accept?"accepted":"declined"};
+      const responseText = accept ? "Du godtok det nye tidspunktet." : "Du takket nei til det nye tidspunktet.";
+      const next = {...row,event:{...row.event,status:proposal.status,activityProposal:proposal,activityResponseText:responseText}};
+      try { saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)}); }
+      catch { return {ok:false,reason:"storage"}; }
+      return {ok:true,proposal,responseText};
+    },
+    getWalkInvitations(dayIndex) {
+      return (migrateOldInboxIfNeeded().items || []).filter(row =>
+        !row.deleted && !row.archived && row.event?.activityProposal?.kind === "park_walk"
+        && row.event.activityProposal.dayIndex === dayIndex
+      ).map(row => ({ id:row.id, friendName:row.event.friendName,
+        responseText:row.event.activityResponseText || "", ...row.event.activityProposal }));
     },
     getAcceptedWalkAppointments(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
