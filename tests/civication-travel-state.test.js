@@ -700,5 +700,23 @@ assert.equal(cal.getClock().dayIndex, 7);
   cal.resetForNewDay();
   assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_training"||r.kind==="shared_art").length,2);
   assert.equal(bridge().reconcileLeisureRelationships().every(r=>r.alreadyApplied),true);
+  // Verify the actual catalog entries and authored snapshots, not just
+  // the synthetic park fixture used to exercise the lifecycle.
+  vm.runInThisContext(read("js/Civication/systems/CivicationSocialPlaceResolver.js"));
+  const resolver=window.CivicationSocialPlaceResolver;
+  const realParks=["st_hanshaugen_park","vigelandsparken"].map(id=>{
+    const raw=JSON.parse(read("data/places/by/oslo/places/"+id+".json"));
+    return Array.isArray(raw)?raw[0]:raw.places?.[0]||raw;
+  });
+  const socialPlaces=realParks.map(resolver.buildSocialPlaceFromPlace);
+  assert.equal(socialPlaces.every(p=>p?.socialPlaceType==="park_public_space"),true);
+  const rawLocations=JSON.parse(read("data/Civication/map/phaseLocations.json"));
+  const locations=resolver.mergeSocialPlacesIntoLocations(rawLocations.locations||rawLocations.phaseLocations||[],socialPlaces);
+  const snapshots=JSON.parse(read("data/Civication/map/friendPhaseSnapshots.json")).friendPhaseSnapshots;
+  const actual=engine.friendSnapshotRows(friends,"leisure",snapshots,1,{locations,socialPlaces});
+  assert.equal(actual.find(r=>r.friend.id===mariam.id).presence.locationId,"place:vigelandsparken");
+  assert.equal(actual.find(r=>r.friend.id==="friend_demo_02").presence.locationId,"place:st_hanshaugen_park");
+  assert.equal(actual.slice(0,2).every(r=>r.presence.source==="snapshot"&&engine.isOpenToContact(r.presence)),true);
+  assert.equal(engine.activeLocations(locations,"afternoon").filter(x=>socialPlaces.some(p=>p.locationId===x.id)).length,2);
   console.log("Civication shared activity and persistent activity checks passed.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
