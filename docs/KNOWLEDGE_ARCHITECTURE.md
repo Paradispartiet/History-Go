@@ -156,6 +156,14 @@ Aktiv TypeScript-runtime håndterer legacy-data som mangler eksplisitte ID-er. D
 
 Dette er overgangskompatibilitet, ikke tillatelse til å produsere nye quizzer uten canonical koblinger. Runtime-fallback skal aldri omtales som kildeverifisert semantisk fasit.
 
+### Bevaring når en quiz revideres
+
+Spørsmåls-ID og kunnskaps-ID har ulike eiere. Et spørsmål kan beholde sin ID ved omskriving, men en ny påstand skal ikke overta en gammel kunnskaps-ID eller arve mestring av den gamle påstanden. Samme uendrede påstand kan fortsatt gjenbruke sin kunnskaps-ID.
+
+`scripts/knowledge-canonical-data.mts` leser eksplisitt registrerte snapshots fra `data/knowledge/preserved_units/`. Disse bevarer gamle enheter og nødvendige begreps-, term- og historiereferanser uavhengig av om spørsmåls-ID-ene fortsatt er aktive. Snapshotet skal vise kildecommit, opprinnelig register og quiz, eierskap og eksakte gamle poster. Det er bevaring av eksisterende Knowledge, ikke ny faglig godkjenning.
+
+`scripts/preserved-knowledge-units.mts` kontrollerer hele snapshotet før registrene endres. Samme kunnskaps-ID med en annen påstand avvises. Ingen spørsmålsrader, gameplay-registrering, aliaser eller personlige læringshendelser opprettes. Eksisterende bevaring av bortfalte spørsmåls-ID-er gjelder fortsatt for tidligere pensjonerte quizer.
+
 ## 8. Reading- og mastery-semantikk
 
 Maskinpolicyen skiller mellom:

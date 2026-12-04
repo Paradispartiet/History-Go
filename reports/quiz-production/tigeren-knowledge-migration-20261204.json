@@ -4721,7 +4721,7 @@
     "copy_personal_mastery": false,
     "automatic_old_new_aliases": [],
     "preserve_completed_quiz_and_rewards": true,
-    "preserved_source_needed_before_active_replacement": "Keep legacy claims as registry inputs; original quiz_ids are reused, so the current Grini preservation mechanism (only missing quiz_ids) would not preserve superseded claims without adaptation. Do not activate before exact registry replay proves all old claims retained."
+    "preserved_source_needed_before_active_replacement": "Implemented: data/knowledge/preserved_units/tigeren_legacy_v1.json is read by the canonical generator independently of active quiz IDs. Compiled isolated replay retains all 57 old claims plus all 33 new claims. Full repository CI and activation gates remain pending."
   },
   "gates_pending": [
     "Generated registry integration without dropping superseded units",
@@ -4735,5 +4735,17 @@
     "old_unit_snapshot": "57/57 records exactly equal to original global registry",
     "runtime_capture": "45 questions × correct and incorrect = 90 captures; exact primary ID and claim; incorrect never mastered; no read evidence before continuation",
     "runtime_scope": "Pinned canonical TypeScript engine loaded through Node type stripping; no UI, registry integration or personal-user store mutated."
+  },
+  "preservation_implementation": {
+    "snapshot": "data/knowledge/preserved_units/tigeren_legacy_v1.json",
+    "module": "scripts/preserved-knowledge-units.mts",
+    "pipeline": "scripts/knowledge-canonical-data.mts",
+    "regression": "tests/tigeren-knowledge-preservation.test.mjs",
+    "old_units": 57,
+    "old_concepts": 25,
+    "old_plus_new_unique_claims": 90,
+    "write_before_validation": false,
+    "tested_check_replay": "no drift in isolated fixture",
+    "full_catalog_replay": "pending ordinary CI"
   }
 }

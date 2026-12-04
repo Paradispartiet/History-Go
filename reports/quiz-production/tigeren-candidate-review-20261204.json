@@ -79,8 +79,8 @@
   ],
   "artifact_sha256": {
     "tigeren-source-brief-20261204.json": "d78b148c377fc0196eb9d96d0b58e9e5a5932ec1115d1bfbd68c47d70446adad",
-    "tigeren-45-question-candidate.json": "0d209fbc2548ea67d1b544121712f84d78a29916b78d0b1b39918d91be186e7b",
-    "tigeren-knowledge-migration-20261204.json": "d11a90576e2fe2ba754f5fd7f5d345d6df4ee4b8e5bf4a39f7badee147df4a42"
+    "tigeren-45-question-candidate.json": "b26a8a3bbbd7c96b618c5bf373cc841b3376cc20d16d07d36c43e6c394ba3e95",
+    "tigeren-knowledge-migration-20261204.json": "1ceff1082230b7891993eae8e523494e40a45fde824965d03734248fab8f6f00"
   },
   "knowledge_migration_counts": {
     "questions_linked_in_candidate": 45,
@@ -96,5 +96,6 @@
     "runtime_capture": "45 questions × correct and incorrect = 90 captures; exact primary ID and claim; incorrect never mastered; no read evidence before continuation",
     "runtime_scope": "Pinned canonical TypeScript engine loaded through Node type stripping; no UI, registry integration or personal-user store mutated."
   },
-  "known_activation_blocker": "The preservation pipeline only includes legacy questions whose quiz_ids disappear; Tigeren reuses question IDs. A tested preservation input or pipeline change must retain superseded claims before activation."
+  "known_activation_blocker": "The reused-quiz-ID preservation defect is fixed and regression-tested through the compiled builder. Ordinary full catalog CI, editorial profile approval, context registration, translations and QuizCard/runtime activation gates remain pending.",
+  "preservation_regression": "5/5 tests: original snapshot fingerprints; all 90 old/new claims; atomic ID-meaning collision rejection; invalid snapshot rejection; compiled generator replay retaining existing Grini and Minneparken sources with no manifest changes."
 }
