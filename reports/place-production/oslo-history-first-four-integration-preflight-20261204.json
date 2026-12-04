@@ -1,0 +1,2209 @@
+{
+  "schema": "history_go_staged_quiz_integration_preflight_v1",
+  "status": "draft_not_runtime",
+  "date": "2026-12-04",
+  "source_ref": "59cf7c9e284dfd831c0ed5b65e3358c79523cfd2",
+  "canonical_inputs": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "blob_sha": "848e02d0b08c131e7efd50fac1113a2339512379",
+      "characters": 93516
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "blob_sha": "9e5eeaf2bf79f54317a4f6936f29d42900dbff4a",
+      "characters": 2132653
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "blob_sha": "49778a3dd7156cde2080b6342f454a0dfeadd68f",
+      "characters": 1124794
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "blob_sha": "15b5eb6de204386dfff523ce4007aa2c8ec1491d",
+      "characters": 251484
+    },
+    "concepts": {
+      "path": "data/fag/historie/concepts_historie_canonical_v5_5.json",
+      "blob_sha": "63a419d0226e7a8d0962195a229c7e7283cd1528",
+      "characters": 1546535
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "blob_sha": "c2aa7e5ee0116f1849954c444b4c6ae69d9ee3d5",
+      "characters": 6897
+    }
+  },
+  "legacy_revisions": [
+    {
+      "id": "nonneseter_kloster_quiz_1",
+      "quiz_id": "historie_nonneseter_kloster_set_1_q1",
+      "primary_knowledge_unit_id": "ku_historie_nonneseter_kloster_viser_99c7767af0",
+      "knowledge_unit_ids": [
+        "ku_historie_nonneseter_kloster_viser_99c7767af0"
+      ],
+      "original_knowledge": "Nonneseter kloster viser at middelalderens Oslo også hadde religiøse institusjoner for kvinner, ikke bare kongsgård, handel og bispesete.",
+      "original_claim_basis": "Nonneseter kloster var et middelaldersk kvinnekloster i Oslo.",
+      "original_emne_id": "em_his_kirke_kloster_middelalder",
+      "original_method_id": "met_kildekritikk",
+      "proposed_patch": {
+        "question": "Hva slags kloster var Nonneseter i middelalderens Oslo?",
+        "answer": "Et kvinnekloster",
+        "options": [
+          "Et kvinnekloster",
+          "Et mannskloster",
+          "Et domkapittel"
+        ],
+        "answerIndex": 0,
+        "question_type": "fact",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_kirke_kloster_middelalder"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "nonneseter_kloster_quiz_2",
+      "quiz_id": "historie_nonneseter_kloster_set_1_q2",
+      "primary_knowledge_unit_id": "ku_historie_stedet_apner_for_a_se_mi_05f30edcb8",
+      "knowledge_unit_ids": [
+        "ku_historie_stedet_apner_for_a_se_mi_05f30edcb8"
+      ],
+      "original_knowledge": "Stedet åpner for å se middelalderen gjennom kvinners religiøse liv og klostrenes økonomiske og kirkelige rolle.",
+      "original_claim_basis": "Nonneseter kloster synliggjør kvinners religiøse institusjonsliv i middelalderen.",
+      "original_emne_id": "em_his_tilhorighet_ekskludering",
+      "original_method_id": "met_kildekritikk",
+      "proposed_patch": {
+        "question": "Hvilken rolle hadde Nonneseter i middelalderens Oslo?",
+        "answer": "Det ga kvinner et religiøst fellesskap og forvaltet jordegods",
+        "options": [
+          "Det organiserte byens sjøhandel",
+          "Det ga kvinner et religiøst fellesskap og forvaltet jordegods",
+          "Det var kongens militære hovedkvarter"
+        ],
+        "answerIndex": 1,
+        "question_type": "context",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_tilhorighet_ekskludering"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "nonneseter_kloster_quiz_3",
+      "quiz_id": "historie_nonneseter_kloster_set_1_q3",
+      "primary_knowledge_unit_id": "ku_historie_stedet_b_r_leses_som_ins_b48f344236",
+      "knowledge_unit_ids": [
+        "ku_historie_stedet_b_r_leses_som_ins_b48f344236"
+      ],
+      "original_knowledge": "Stedet bør leses som institusjon, kjønnshistorie og kirkelig makt, ikke bare som en løsrevet rest i byrommet.",
+      "original_claim_basis": "Stedets historiske verdi ligger i klosterliv, kjønn, eiendom og kirkelig institusjonshistorie.",
+      "original_emne_id": "em_his_spor_materialitet",
+      "original_method_id": "met_sporlesning",
+      "proposed_patch": {
+        "question": "Hvorfor var Nonneseter viktig også utenfor selve klosterbygningene?",
+        "answer": "Klosteret organiserte religiøst liv og hadde betydelige eiendommer",
+        "options": [
+          "Klosteret styrte hele byens handel",
+          "Klosteret var en kongelig festning",
+          "Klosteret organiserte religiøst liv og hadde betydelige eiendommer"
+        ],
+        "answerIndex": 2,
+        "question_type": "context",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_spor_materialitet"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "oslo_ladegard_quiz_1",
+      "quiz_id": "historie_oslo_ladegard_set_1_q1",
+      "primary_knowledge_unit_id": "ku_historie_oslo_ladegard_ligger_i_m_3f770cd953",
+      "knowledge_unit_ids": [
+        "ku_historie_oslo_ladegard_ligger_i_m_3f770cd953"
+      ],
+      "original_knowledge": "Oslo ladegård ligger i middelalderbyen og samler spor fra klosterlandskap, senere eiendomshistorie, 1700-tallsbygning og moderne formidling.",
+      "original_claim_basis": "Oslo ladegård ligger i Gamlebyen og fungerer som formidlingspunkt for middelalderbyen og senere historiske lag.",
+      "original_emne_id": "em_his_historiske_lag_i_byrom",
+      "original_method_id": "met_sporlesning",
+      "proposed_patch": {
+        "question": "Hvor i Oslo ligger Ladegården?",
+        "answer": "I Gamlebyen, i området der middelalderbyen lå",
+        "options": [
+          "I Gamlebyen, i området der middelalderbyen lå",
+          "Ved Akerselvas øvre løp",
+          "På Bygdøy ved fjorden"
+        ],
+        "answerIndex": 0,
+        "question_type": "fact",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_historiske_lag_i_byrom"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "oslo_ladegard_quiz_2",
+      "quiz_id": "historie_oslo_ladegard_set_1_q2",
+      "primary_knowledge_unit_id": "ku_historie_bygningen_viser_hvordan__345a6f6ec2",
+      "knowledge_unit_ids": [
+        "ku_historie_bygningen_viser_hvordan__345a6f6ec2"
+      ],
+      "original_knowledge": "Bygningen viser hvordan et senere bygningslag kan ligge oppå og ved siden av middelalderens kirkelige og urbane landskap.",
+      "original_claim_basis": "Oslo ladegård er en 1700-tallsbygning i middelalderbyens område.",
+      "original_emne_id": "em_his_spor_materialitet",
+      "original_method_id": "met_sporlesning",
+      "proposed_patch": {
+        "question": "Hvilken byggestil kjennetegner hovedbygningen på Oslo ladegård?",
+        "answer": "Barokk",
+        "options": [
+          "Jugendstil",
+          "Barokk",
+          "Funksjonalisme"
+        ],
+        "answerIndex": 1,
+        "question_type": "context",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_spor_materialitet"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "oslo_ladegard_quiz_3",
+      "quiz_id": "historie_oslo_ladegard_set_1_q3",
+      "primary_knowledge_unit_id": "ku_historie_oslo_ladegard_fungerer_s_df7a55aebe",
+      "knowledge_unit_ids": [
+        "ku_historie_oslo_ladegard_fungerer_s_df7a55aebe"
+      ],
+      "original_knowledge": "Oslo ladegård fungerer som en praktisk inngang til å lese flere historiske lag i Gamlebyen samlet.",
+      "original_claim_basis": "Oslo ladegård kobler middelalderbyen, 1700-tallsbygning og moderne kulturarvformidling.",
+      "original_emne_id": "em_his_samtid_ettertid_fortelling",
+      "original_method_id": "met_for_etter_historisk",
+      "proposed_patch": {
+        "question": "Hvilke perioder kan man lære om på Oslo ladegård?",
+        "answer": "Middelalderen og 1700-tallet",
+        "options": [
+          "Steinalderen og vikingtidens skipsbygging",
+          "Industrialiseringen og etterkrigstidens drabantbyer",
+          "Middelalderen og 1700-tallet"
+        ],
+        "answerIndex": 2,
+        "question_type": "context",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_samtid_ettertid_fortelling"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "galgeberg_quiz_1",
+      "quiz_id": "historie_galgeberg_set_1_q1",
+      "primary_knowledge_unit_id": "ku_historie_galgeberg_b_rer_et_steds_1f5eaf4360",
+      "knowledge_unit_ids": [
+        "ku_historie_galgeberg_b_rer_et_steds_1f5eaf4360"
+      ],
+      "original_knowledge": "Galgeberg bærer et stedsnavn som peker tilbake mot eldre straffe- og retterstedshistorie i Oslo.",
+      "original_claim_basis": "Galgeberg-navnet viser tilbake til eldre rettersted og offentlig straff.",
+      "original_emne_id": "em_his_spor_materialitet",
+      "original_method_id": "met_sporlesning",
+      "proposed_patch": {
+        "question": "Hva viser stedsnavnet Galgeberg tilbake til?",
+        "answer": "Et tidligere rettersted",
+        "options": [
+          "Et tidligere rettersted",
+          "En tidligere kongsgård",
+          "En tidligere handelsbrygge"
+        ],
+        "answerIndex": 0,
+        "question_type": "fact",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_spor_materialitet"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "galgeberg_quiz_2",
+      "quiz_id": "historie_galgeberg_set_1_q2",
+      "primary_knowledge_unit_id": "ku_historie_galgeberg_gj_r_det_mulig_24780521f9",
+      "knowledge_unit_ids": [
+        "ku_historie_galgeberg_gj_r_det_mulig_24780521f9"
+      ],
+      "original_knowledge": "Galgeberg gjør det mulig å forklare hvordan straff tidligere ble gjort synlig i landskapet og brukt som offentlig avskrekking.",
+      "original_claim_basis": "Galgeberg egner seg til å forklare eldre offentlig straff og sosial kontroll i bylandskapet.",
+      "original_emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "original_method_id": "met_kildekritikk",
+      "proposed_patch": {
+        "question": "Hvorfor foregikk straff ved det gamle retterstedet offentlig?",
+        "answer": "Straffen skulle virke avskrekkende på andre",
+        "options": [
+          "Straffen skulle skjules for innbyggerne",
+          "Straffen skulle virke avskrekkende på andre",
+          "Retterstedet var en markedsplass for handel"
+        ],
+        "answerIndex": 1,
+        "question_type": "context",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_sosialhistorie_hverdagsliv"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    },
+    {
+      "id": "galgeberg_quiz_3",
+      "quiz_id": "historie_galgeberg_set_1_q3",
+      "primary_knowledge_unit_id": "ku_historie_en_god_historisk_lesning_c67c6c8183",
+      "knowledge_unit_ids": [
+        "ku_historie_en_god_historisk_lesning_c67c6c8183"
+      ],
+      "original_knowledge": "En god historisk lesning av Galgeberg bør forklare makt, straff og offentlighet uten å gjøre vold og henrettelser til sensasjon.",
+      "original_claim_basis": "Galgeberg bør behandles som retts- og sosialhistorie, ikke sensasjonalisert kriminalhistorie.",
+      "original_emne_id": "em_his_kilder_taushet_blindsoner",
+      "original_method_id": "met_kildekritikk",
+      "proposed_patch": {
+        "question": "Hvilken del av Oslos historie belyser det gamle retterstedet på Galgeberg?",
+        "answer": "Hvordan offentlig straff og rettsmyndighet fungerte",
+        "options": [
+          "Hvordan byens vannforsyning ble bygd ut",
+          "Hvordan skipsverftene organiserte arbeidet",
+          "Hvordan offentlig straff og rettsmyndighet fungerte"
+        ],
+        "answerIndex": 2,
+        "question_type": "context",
+        "method_id": null,
+        "guidance_basis": {
+          "emne_id": "em_his_kilder_taushet_blindsoner"
+        }
+      },
+      "status": "draft_preserve_knowledge_text_and_ids",
+      "requires_claim_alignment_review": true
+    }
+  ],
+  "proposed_topic_links": [
+    {
+      "candidate_id": "nonneseter_kloster_set1_new_01",
+      "placeId": "nonneseter_kloster",
+      "set": 1,
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set1_new_02",
+      "placeId": "nonneseter_kloster",
+      "set": 1,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set1_new_03",
+      "placeId": "nonneseter_kloster",
+      "set": 1,
+      "emne_id": "em_his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set1_new_04",
+      "placeId": "nonneseter_kloster",
+      "set": 1,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set1_new_01",
+      "placeId": "oslo_ladegard",
+      "set": 1,
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set1_new_02",
+      "placeId": "oslo_ladegard",
+      "set": 1,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set1_new_03",
+      "placeId": "oslo_ladegard",
+      "set": 1,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set1_new_04",
+      "placeId": "oslo_ladegard",
+      "set": 1,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set1_new_01",
+      "placeId": "galgeberg",
+      "set": 1,
+      "emne_id": "em_his_rett_politi_fengsel",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set1_new_02",
+      "placeId": "galgeberg",
+      "set": 1,
+      "emne_id": "em_his_middelalder_oslo",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set1_new_03",
+      "placeId": "galgeberg",
+      "set": 1,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set1_new_04",
+      "placeId": "galgeberg",
+      "set": 1,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set1_new_01",
+      "placeId": "bankall_gard",
+      "set": 1,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set1_new_02",
+      "placeId": "bankall_gard",
+      "set": 1,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set1_new_03",
+      "placeId": "bankall_gard",
+      "set": 1,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set1_new_04",
+      "placeId": "bankall_gard",
+      "set": 1,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set1_new_05",
+      "placeId": "bankall_gard",
+      "set": 1,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set1_new_06",
+      "placeId": "bankall_gard",
+      "set": 1,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set1_new_07",
+      "placeId": "bankall_gard",
+      "set": 1,
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_01",
+      "placeId": "nonneseter_kloster",
+      "set": 2,
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_02",
+      "placeId": "nonneseter_kloster",
+      "set": 2,
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_03",
+      "placeId": "nonneseter_kloster",
+      "set": 2,
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_04",
+      "placeId": "nonneseter_kloster",
+      "set": 2,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_05",
+      "placeId": "nonneseter_kloster",
+      "set": 2,
+      "emne_id": "em_his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_06",
+      "placeId": "nonneseter_kloster",
+      "set": 2,
+      "emne_id": "em_his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_07",
+      "placeId": "nonneseter_kloster",
+      "set": 2,
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_01",
+      "placeId": "nonneseter_kloster",
+      "set": 3,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_02",
+      "placeId": "nonneseter_kloster",
+      "set": 3,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_03",
+      "placeId": "nonneseter_kloster",
+      "set": 3,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_04",
+      "placeId": "nonneseter_kloster",
+      "set": 3,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_05",
+      "placeId": "nonneseter_kloster",
+      "set": 3,
+      "emne_id": "em_his_restaurering_autentisitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_06",
+      "placeId": "nonneseter_kloster",
+      "set": 3,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_07",
+      "placeId": "nonneseter_kloster",
+      "set": 3,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_01",
+      "placeId": "oslo_ladegard",
+      "set": 2,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_02",
+      "placeId": "oslo_ladegard",
+      "set": 2,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_03",
+      "placeId": "oslo_ladegard",
+      "set": 2,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_04",
+      "placeId": "oslo_ladegard",
+      "set": 2,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_05",
+      "placeId": "oslo_ladegard",
+      "set": 2,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_06",
+      "placeId": "oslo_ladegard",
+      "set": 2,
+      "emne_id": "em_his_okonomi_handel_forbruk_priser_og_levestandard",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_07",
+      "placeId": "oslo_ladegard",
+      "set": 2,
+      "emne_id": "em_his_kjonn_familie_ekteskap_arv_og_eiendom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_01",
+      "placeId": "oslo_ladegard",
+      "set": 3,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_02",
+      "placeId": "oslo_ladegard",
+      "set": 3,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_03",
+      "placeId": "oslo_ladegard",
+      "set": 3,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_04",
+      "placeId": "oslo_ladegard",
+      "set": 3,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_05",
+      "placeId": "oslo_ladegard",
+      "set": 3,
+      "emne_id": "em_his_restaurering_autentisitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_06",
+      "placeId": "oslo_ladegard",
+      "set": 3,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_07",
+      "placeId": "oslo_ladegard",
+      "set": 3,
+      "emne_id": "em_his_restaurering_autentisitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_01",
+      "placeId": "galgeberg",
+      "set": 2,
+      "emne_id": "em_his_rett_politi_fengsel",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_02",
+      "placeId": "galgeberg",
+      "set": 2,
+      "emne_id": "em_his_rett_politi_fengsel",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_03",
+      "placeId": "galgeberg",
+      "set": 2,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_04",
+      "placeId": "galgeberg",
+      "set": 2,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_05",
+      "placeId": "galgeberg",
+      "set": 2,
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_06",
+      "placeId": "galgeberg",
+      "set": 2,
+      "emne_id": "em_his_rett_politi_fengsel",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_07",
+      "placeId": "galgeberg",
+      "set": 2,
+      "emne_id": "em_his_rett_politi_fengsel",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_01",
+      "placeId": "galgeberg",
+      "set": 3,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_02",
+      "placeId": "galgeberg",
+      "set": 3,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_03",
+      "placeId": "galgeberg",
+      "set": 3,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_04",
+      "placeId": "galgeberg",
+      "set": 3,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_05",
+      "placeId": "galgeberg",
+      "set": 3,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_06",
+      "placeId": "galgeberg",
+      "set": 3,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_07",
+      "placeId": "galgeberg",
+      "set": 3,
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_01",
+      "placeId": "bankall_gard",
+      "set": 2,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_02",
+      "placeId": "bankall_gard",
+      "set": 2,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_03",
+      "placeId": "bankall_gard",
+      "set": 2,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_04",
+      "placeId": "bankall_gard",
+      "set": 2,
+      "emne_id": "em_his_kjonn_familie_ekteskap_arv_og_eiendom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_05",
+      "placeId": "bankall_gard",
+      "set": 2,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_06",
+      "placeId": "bankall_gard",
+      "set": 2,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_07",
+      "placeId": "bankall_gard",
+      "set": 2,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "forbidden_in_opening",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_01",
+      "placeId": "bankall_gard",
+      "set": 3,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_02",
+      "placeId": "bankall_gard",
+      "set": 3,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_03",
+      "placeId": "bankall_gard",
+      "set": 3,
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_04",
+      "placeId": "bankall_gard",
+      "set": 3,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_05",
+      "placeId": "bankall_gard",
+      "set": 3,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_06",
+      "placeId": "bankall_gard",
+      "set": 3,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_07",
+      "placeId": "bankall_gard",
+      "set": 3,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_01",
+      "placeId": "nonneseter_kloster",
+      "set": 4,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_02",
+      "placeId": "nonneseter_kloster",
+      "set": 4,
+      "emne_id": "em_his_kilder_taushet_blindsoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_03",
+      "placeId": "nonneseter_kloster",
+      "set": 4,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_04",
+      "placeId": "nonneseter_kloster",
+      "set": 4,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_05",
+      "placeId": "nonneseter_kloster",
+      "set": 4,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_06",
+      "placeId": "nonneseter_kloster",
+      "set": 4,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_07",
+      "placeId": "nonneseter_kloster",
+      "set": 4,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_01",
+      "placeId": "nonneseter_kloster",
+      "set": 5,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_02",
+      "placeId": "nonneseter_kloster",
+      "set": 5,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_03",
+      "placeId": "nonneseter_kloster",
+      "set": 5,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_04",
+      "placeId": "nonneseter_kloster",
+      "set": 5,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_05",
+      "placeId": "nonneseter_kloster",
+      "set": 5,
+      "emne_id": "em_his_restaurering_autentisitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_06",
+      "placeId": "nonneseter_kloster",
+      "set": 5,
+      "emne_id": "em_his_middelalder_oslo",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_07",
+      "placeId": "nonneseter_kloster",
+      "set": 5,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_01",
+      "placeId": "oslo_ladegard",
+      "set": 4,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_02",
+      "placeId": "oslo_ladegard",
+      "set": 4,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_03",
+      "placeId": "oslo_ladegard",
+      "set": 4,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_04",
+      "placeId": "oslo_ladegard",
+      "set": 4,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_05",
+      "placeId": "oslo_ladegard",
+      "set": 4,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_06",
+      "placeId": "oslo_ladegard",
+      "set": 4,
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_07",
+      "placeId": "oslo_ladegard",
+      "set": 4,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_01",
+      "placeId": "oslo_ladegard",
+      "set": 5,
+      "emne_id": "em_his_kjonn_familie_ekteskap_arv_og_eiendom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_02",
+      "placeId": "oslo_ladegard",
+      "set": 5,
+      "emne_id": "em_his_kjonn_familie_ekteskap_arv_og_eiendom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_03",
+      "placeId": "oslo_ladegard",
+      "set": 5,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_04",
+      "placeId": "oslo_ladegard",
+      "set": 5,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_05",
+      "placeId": "oslo_ladegard",
+      "set": 5,
+      "emne_id": "em_his_restaurering_autentisitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_06",
+      "placeId": "oslo_ladegard",
+      "set": 5,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_07",
+      "placeId": "oslo_ladegard",
+      "set": 5,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_01",
+      "placeId": "galgeberg",
+      "set": 4,
+      "emne_id": "em_his_boligpolitikk_materiell_velferd",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_02",
+      "placeId": "galgeberg",
+      "set": 4,
+      "emne_id": "em_his_boligpolitikk_materiell_velferd",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_03",
+      "placeId": "galgeberg",
+      "set": 4,
+      "emne_id": "em_his_boligpolitikk_materiell_velferd",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_04",
+      "placeId": "galgeberg",
+      "set": 4,
+      "emne_id": "em_his_boligpolitikk_materiell_velferd",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_05",
+      "placeId": "galgeberg",
+      "set": 4,
+      "emne_id": "em_his_okonomi_handel_forbruk_priser_og_levestandard",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_06",
+      "placeId": "galgeberg",
+      "set": 4,
+      "emne_id": "em_his_okonomi_handel_forbruk_priser_og_levestandard",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_07",
+      "placeId": "galgeberg",
+      "set": 4,
+      "emne_id": "em_his_okonomi_handel_forbruk_priser_og_levestandard",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_01",
+      "placeId": "galgeberg",
+      "set": 5,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_02",
+      "placeId": "galgeberg",
+      "set": 5,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_03",
+      "placeId": "galgeberg",
+      "set": 5,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_04",
+      "placeId": "galgeberg",
+      "set": 5,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_05",
+      "placeId": "galgeberg",
+      "set": 5,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_06",
+      "placeId": "galgeberg",
+      "set": 5,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_07",
+      "placeId": "galgeberg",
+      "set": 5,
+      "emne_id": "em_his_rett_politi_fengsel",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_01",
+      "placeId": "bankall_gard",
+      "set": 4,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_02",
+      "placeId": "bankall_gard",
+      "set": 4,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_03",
+      "placeId": "bankall_gard",
+      "set": 4,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_04",
+      "placeId": "bankall_gard",
+      "set": 4,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_05",
+      "placeId": "bankall_gard",
+      "set": 4,
+      "emne_id": "em_his_industri_produksjon_energi",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_06",
+      "placeId": "bankall_gard",
+      "set": 4,
+      "emne_id": "em_his_industri_produksjon_energi",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_07",
+      "placeId": "bankall_gard",
+      "set": 4,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_01",
+      "placeId": "bankall_gard",
+      "set": 5,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_02",
+      "placeId": "bankall_gard",
+      "set": 5,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_03",
+      "placeId": "bankall_gard",
+      "set": 5,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_04",
+      "placeId": "bankall_gard",
+      "set": 5,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_05",
+      "placeId": "bankall_gard",
+      "set": 5,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_06",
+      "placeId": "bankall_gard",
+      "set": 5,
+      "emne_id": "em_his_industri_produksjon_energi",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_07",
+      "placeId": "bankall_gard",
+      "set": 5,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_01",
+      "placeId": "nonneseter_kloster",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_02",
+      "placeId": "nonneseter_kloster",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_03",
+      "placeId": "nonneseter_kloster",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_04",
+      "placeId": "nonneseter_kloster",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_05",
+      "placeId": "nonneseter_kloster",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_06",
+      "placeId": "nonneseter_kloster",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_07",
+      "placeId": "nonneseter_kloster",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_01",
+      "placeId": "nonneseter_kloster",
+      "set": 7,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_02",
+      "placeId": "nonneseter_kloster",
+      "set": 7,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_03",
+      "placeId": "nonneseter_kloster",
+      "set": 7,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_04",
+      "placeId": "nonneseter_kloster",
+      "set": 7,
+      "emne_id": "em_his_brudd_kontinuitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_05",
+      "placeId": "nonneseter_kloster",
+      "set": 7,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_06",
+      "placeId": "nonneseter_kloster",
+      "set": 7,
+      "emne_id": "em_his_kilder_taushet_blindsoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_07",
+      "placeId": "nonneseter_kloster",
+      "set": 7,
+      "emne_id": "em_his_kronologi_datering_usikkerhet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_01",
+      "placeId": "oslo_ladegard",
+      "set": 6,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_02",
+      "placeId": "oslo_ladegard",
+      "set": 6,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_03",
+      "placeId": "oslo_ladegard",
+      "set": 6,
+      "emne_id": "em_his_kongemakt_kirke_konflikt",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_04",
+      "placeId": "oslo_ladegard",
+      "set": 6,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_05",
+      "placeId": "oslo_ladegard",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_06",
+      "placeId": "oslo_ladegard",
+      "set": 6,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_07",
+      "placeId": "oslo_ladegard",
+      "set": 6,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_01",
+      "placeId": "oslo_ladegard",
+      "set": 7,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_02",
+      "placeId": "oslo_ladegard",
+      "set": 7,
+      "emne_id": "em_his_restaurering_autentisitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_03",
+      "placeId": "oslo_ladegard",
+      "set": 7,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_04",
+      "placeId": "oslo_ladegard",
+      "set": 7,
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_05",
+      "placeId": "oslo_ladegard",
+      "set": 7,
+      "emne_id": "em_his_middelalder_oslo",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_06",
+      "placeId": "oslo_ladegard",
+      "set": 7,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_07",
+      "placeId": "oslo_ladegard",
+      "set": 7,
+      "emne_id": "em_his_kronologi_datering_usikkerhet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_01",
+      "placeId": "galgeberg",
+      "set": 6,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_02",
+      "placeId": "galgeberg",
+      "set": 6,
+      "emne_id": "em_his_boligpolitikk_materiell_velferd",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_03",
+      "placeId": "galgeberg",
+      "set": 6,
+      "emne_id": "em_his_boligpolitikk_materiell_velferd",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_04",
+      "placeId": "galgeberg",
+      "set": 6,
+      "emne_id": "em_his_boligpolitikk_materiell_velferd",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_05",
+      "placeId": "galgeberg",
+      "set": 6,
+      "emne_id": "em_his_stedsnavn_navnepolitikk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_06",
+      "placeId": "galgeberg",
+      "set": 6,
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_07",
+      "placeId": "galgeberg",
+      "set": 6,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_01",
+      "placeId": "galgeberg",
+      "set": 7,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_02",
+      "placeId": "galgeberg",
+      "set": 7,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_03",
+      "placeId": "galgeberg",
+      "set": 7,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_04",
+      "placeId": "galgeberg",
+      "set": 7,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_05",
+      "placeId": "galgeberg",
+      "set": 7,
+      "emne_id": "em_his_okonomi_handel_forbruk_priser_og_levestandard",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_06",
+      "placeId": "galgeberg",
+      "set": 7,
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_07",
+      "placeId": "galgeberg",
+      "set": 7,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_01",
+      "placeId": "bankall_gard",
+      "set": 6,
+      "emne_id": "em_his_arkiv_og_dokumentasjon",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_02",
+      "placeId": "bankall_gard",
+      "set": 6,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_03",
+      "placeId": "bankall_gard",
+      "set": 6,
+      "emne_id": "em_his_sosialhistorie_hverdagsliv",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_04",
+      "placeId": "bankall_gard",
+      "set": 6,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_05",
+      "placeId": "bankall_gard",
+      "set": 6,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_06",
+      "placeId": "bankall_gard",
+      "set": 6,
+      "emne_id": "em_his_modernisering_1800",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_07",
+      "placeId": "bankall_gard",
+      "set": 6,
+      "emne_id": "em_his_spor_materialitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_01",
+      "placeId": "bankall_gard",
+      "set": 7,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_02",
+      "placeId": "bankall_gard",
+      "set": 7,
+      "emne_id": "em_his_kulturminner_bevaring",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_03",
+      "placeId": "bankall_gard",
+      "set": 7,
+      "emne_id": "em_his_okonomi_handel_jordbruk_fiske_og_ressursokonomi",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_04",
+      "placeId": "bankall_gard",
+      "set": 7,
+      "emne_id": "em_his_stat_institusjoner",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_05",
+      "placeId": "bankall_gard",
+      "set": 7,
+      "emne_id": "em_his_brudd_kontinuitet",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_06",
+      "placeId": "bankall_gard",
+      "set": 7,
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_07",
+      "placeId": "bankall_gard",
+      "set": 7,
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "status": "proposed_topic_only",
+      "method_id": null,
+      "method_selection_status": "pending_relevance_review",
+      "knowledge_status": "pending_global_dedup"
+    }
+  ],
+  "source_conflict_patches": [
+    {
+      "candidate_id": "oslo_ladegard_set3_new_04",
+      "question": "Hvilken offentlig eier overtok Oslo ladegård etter statens jernbaneperiode?",
+      "knowledge": "Oslo kommune overtok eiendommen på 1950-tallet.",
+      "source": [
+        "https://snl.no/Oslo_Ladeg%C3%A5rd",
+        "https://oslobyleksikon.no/side/Oslo_Ladeg%C3%A5rd"
+      ],
+      "note": "Sources disagree 1956 vs 1958. Do not settle date without ownership records."
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_07",
+      "status": "retain_no_year_pending_source_review",
+      "source": [
+        "https://baankallvenner.org/dugnader/bankalls-historie/",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/bankall-gard"
+      ],
+      "note": "1993 vs 1996. No date in question; investigate distinct events before integration."
+    }
+  ],
+  "validation": {
+    "legacy_count": 9,
+    "new_topic_proposals": 187,
+    "topic_ids_exist": true,
+    "legacy_knowledge_unchanged_in_proposals": true,
+    "opening_method_links_forbidden": true,
+    "full_fagpakke_files_loaded_and_parsed": true
+  },
+  "blockers": [
+    "Topic links are proposals, not final full fagpakke evaluation. Several subject IDs have misleading names vs titles; verify relevance by actual registry description.",
+    "No source-complete claim bank or theory bindings yet. Set 7 requires explicit justified theory linkage; current draft does not meet that gate.",
+    "Legacy claim alignment especially Galgeberg quiz 3 and Oslo ladegård quiz 3 needs adjudication; do not silently change primary Knowledge claim.",
+    "Remove forbidden binding fields (not merely null) from materialized opening questions as required by policy; preserve original records in audit.",
+    "Earlier candidate URLs not all opened; exact source review, semantic duplicates, content-family balance, runtime shuffle, concept/term and canonical knowledge mappings pending."
+  ]
+}
