@@ -1306,7 +1306,8 @@
       + (audioSupported() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-toggle aria-pressed="'
       + String(audioEnabled) + '">' + (audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag") + '</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-repeat'
-      + (audioEnabled ? "" : " hidden") + '>Les på nytt</button>' : "")
+      + (audioEnabled ? "" : " hidden") + '>Les på nytt</button>'
+      + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-rewind hidden>Spol 5 sek tilbake</button>' : "")
       + (voiceConstructor() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-voice aria-pressed="'
       + String(!!voiceSession) + '">' + (voiceSession ? "■ Avbryt mikrofon" : "🎙 Svar med stemmen") + '</button>' : "")
       + '</div><div class="civi-audio-status"><small data-lifestory-audio-status role="status"></small>'
@@ -1351,6 +1352,7 @@
     }
     if (repeat) /** @type {HTMLElement} */ (repeat).hidden = !audioEnabled;
     if (status) status.textContent = message;
+    updateClipControls(panel);
     updateAtmosphereControls(panel);
     const rate = panel.querySelector("[data-lifestory-audio-rate]");
     const cast = panel.querySelector("[data-lifestory-audio-cast]");
@@ -1361,6 +1363,12 @@
     }
   }
 
+  /** @param {HTMLElement|null} panel */
+  function updateClipControls(panel) {
+    const button = /** @type {HTMLElement|null} */ (panel?.querySelector("[data-lifestory-audio-rewind]") ?? null);
+    if (button) button.hidden = audioOwner !== panel || !storyClip || !Number.isFinite(storyClip.duration);
+  }
+
   function stopStoryAudio() {
     stopAtmosphere();
     audioGeneration += 1;
@@ -1368,8 +1376,10 @@
     window.clearTimeout(audioPauseTimer);
     audioPauseTimer = 0;
     if (storyClip) {
+      storyClip.ontimeupdate?.(new Event("timeupdate"));
       storyClip.pause();
       storyClip = null;
+      updateClipControls(audioOwner);
     }
     if (audioUtterance && audioSupported()) window.speechSynthesis.cancel();
     audioUtterance = null;
@@ -1386,21 +1396,44 @@
     return "audio/civication/renholder/" + sceneId + (choiceId ? "/" + choiceId : "/scene") + ".mp3";
   }
 
-  /** @param {string} url @param {() => void} done @param {() => void} fallback */
-  function playStoryClip(url, done, fallback) {
+  /** @param {string} url @param {() => void} done @param {() => void} fallback @param {boolean} [restart] */
+  function playStoryClip(url, done, fallback, restart = false) {
     const clip = new window.Audio(url);
     clip.playbackRate = AUDIO_RATES[audioRateIndex];
     storyClip = clip;
+    const key = "civi-audio-position:" + url;
+    let lastSecond = -1;
+    clip.ontimeupdate = () => {
+      if (storyClip !== clip || !Number.isFinite(clip.duration) || clip.ended) return;
+      const second = Math.floor(clip.currentTime);
+      if (second === lastSecond) return;
+      lastSecond = second;
+      try { window.localStorage.setItem(key, String(second)); } catch { /* Storage is optional. */ }
+    };
+    clip.onloadedmetadata = () => {
+      if (storyClip !== clip) return;
+      try {
+        const position = Number(window.localStorage.getItem(key));
+        if (restart) window.localStorage.removeItem(key);
+        else if (position > 0 && position < clip.duration) clip.currentTime = position;
+      } catch { /* Start normally if seeking or storage fails. */ }
+      updateClipControls(audioOwner);
+    };
     const settle = (/** @type {() => void} */ callback) => {
       if (storyClip !== clip) return;
       window.clearTimeout(audioPauseTimer);
       audioPauseTimer = 0;
       storyClip = null;
+      updateClipControls(audioOwner);
       clip.pause();
       callback();
     };
     const fail = () => settle(fallback);
-    clip.onended = () => settle(done);
+    clip.onended = () => {
+      if (storyClip !== clip) return;
+      try { window.localStorage.removeItem(key); } catch { /* Storage is optional. */ }
+      settle(done);
+    };
     clip.onerror = fail;
     clip.onplaying = () => {
       if (storyClip !== clip) return;
@@ -1446,7 +1479,7 @@
   }
 
   /** @param {HTMLElement} panel @param {boolean} [force] */
-  function readStoryAudio(panel, force = false) {
+  function readStoryAudio(panel, force = false, restartClips = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
     audioOwner = panel;
     if (!voiceSurfaceActive(panel)) {
@@ -1553,7 +1586,7 @@
         }, pause);
       };
       if (audioCastEnabled && segment.clip && typeof window.Audio === "function") {
-        playStoryClip(segment.clip, finishSegment, speakSegment);
+        playStoryClip(segment.clip, finishSegment, speakSegment, restartClips);
       } else {
         speakSegment();
       }
@@ -2455,11 +2488,17 @@
         else { stopStoryAudio(); updateAudioControls(/** @type {HTMLElement} */ (panel)); }
         return;
       }
+      if (target.closest("[data-lifestory-audio-rewind]")) {
+        if (audioOwner === panel && storyClip && Number.isFinite(storyClip.duration)) {
+          storyClip.currentTime = Math.max(0, storyClip.currentTime - 5);
+        }
+        return;
+      }
       if (target.closest("[data-lifestory-audio-repeat]")) {
         if (audioOwner && audioOwner !== panel) { stopVoiceInput(); stopStoryAudio(); audioKey = ""; }
         audioOwner = /** @type {HTMLElement} */ (panel);
         stopVoiceInput();
-        readStoryAudio(/** @type {HTMLElement} */ (panel), true);
+        readStoryAudio(/** @type {HTMLElement} */ (panel), true, true);
         return;
       }
       const choiceBtn = target.closest("[data-lifestory-choice]");
