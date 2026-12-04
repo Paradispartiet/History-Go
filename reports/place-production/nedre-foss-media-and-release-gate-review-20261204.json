@@ -3,7 +3,7 @@
   "targetId": "nedre_foss",
   "base_commit": "cfe8e4f94d315aaa2e2d23d0a8bcf6626a4d1252",
   "reviewed_at": "2026-12-04",
-  "status": "not_v1",
+  "status": "not_v1_final_collection_qa_pending",
   "media_gate": {
     "contract": "docs/PLACE_PRODUCTION_CHECKLIST.md",
     "profile_contract": "docs/PLACE_PRODUCTION_PROFILES.md",
@@ -79,7 +79,7 @@
   },
   "brand": {
     "candidate": "Bjølsen Valsemølle",
-    "status": "BLOCKED",
+    "status": "original_verified_in_prep_pending_final_integration",
     "evidence": {
       "url": "https://lokalhistoriewiki.no/Bj%C3%B8lsen_Valsem%C3%B8lle",
       "findings": [
@@ -93,17 +93,48 @@
       "width": 425,
       "height": 671,
       "catalog": "https://dev.lokalhistoriewiki.no/wiki/Kategori%3ALogoer",
-      "license_status": "unverified",
-      "review_note": "File-description page inaccessible on both wiki hosts; no approval or import."
+      "license_status": "Public domain per reviewed file page",
+      "review_note": "Original PNG committed on prep at e8c72f1830680d8f636ade7618b62eac3cc6a754. 244837 bytes, SHA-256 09e22da06db131c0f4a14feedc4a3b144a26672ae8e0b47c3429cbce1383fbf4. Canonical integration remains pending in run 47421335153."
     }
   },
   "remaining": [
-    "Portrait import #47311077763 queued",
-    "Historical event import staged",
-    "Objects signature millstone provenance and image",
-    "Brand logo license",
-    "Collection and final UI review",
-    "Full V1 release gates"
+    "Final collection integration and actual browser test (run 47421335153). Inspect screenshots, including collection previews and illustration disclosure; simulated iPad WebKit is not physical Safari.",
+    "Verify source-to-claim and editorial review of desc/popupDesc, and transfer independent quiz review only after confirming quiz parity.",
+    "Verify ordinary PR CI and record V1 status in canonical batch report only when all minimum gates pass.",
+    "Full vFerdig remains separate: no language payload, no confirmed production profile visible, no dedicated V3 production/workflow file found. Review chronology, badge routing and other applicable modules rather than infer complete status. Dedicated QuizCard artwork/flip gate must be checked against actual runtime and current contract."
   ],
-  "decision": "No extra Place cardImage. Do not start another browser job until substantive collections integrated. Preserve active branch during guarded portrait workflow."
+  "decision": "Preserve guarded working branch while final integration is pending. No extra Place cardImage (current checklist explicitly deprecates it). Do not start duplicate CI. No V1 or vFerdig declaration.",
+  "latest_review": {
+    "working_head": "9b76489899ef32671a8cb2af4b446039940a1c15",
+    "date": "2026-12-04",
+    "final_run": 47421335153,
+    "run_observed": "pending",
+    "scope": "Read-only check of current working branch and canonical contracts; no live data change."
+  },
+  "current_materialization": {
+    "people": [
+      "friedrich_gruner"
+    ],
+    "objects": [
+      "nedre_foss_privilegiebrev_1651",
+      "nedre_foss_park_mollestein"
+    ],
+    "historical_events": [
+      "nedre_foss_gard_brann_2015"
+    ],
+    "brands": [],
+    "fagverk": "curated / standard",
+    "coordStatus": "verified_geometry",
+    "runtime_category": "historie",
+    "stories": 1,
+    "leksikon": 2,
+    "language": null,
+    "lesespor": 0
+  },
+  "quiz_review": {
+    "report": "reports/place-production/nedre-foss-quiz-independent-source-review-20261204.json",
+    "supported": 28,
+    "answer_changes_required": 0,
+    "location": "prep branch; transfer evidence after checking quiz parity against final head"
+  }
 }
