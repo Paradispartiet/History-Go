@@ -65,6 +65,30 @@ on:
       - "tests/fagverk-psykologi-university-readiness.test.mjs"
       - "tests/fagverk-release-manifest.test.mjs"
       - ".github/workflows/fagverk-psykologi-phase3.yml"
+      - "data/fag/psykologi/biologisk_psykologi_university_v1.json"
+      - "data/fag/psykologi/psykologi_university_readiness_v1.json"
+      - "reports/fagverk/psykologi-biological-university-audit.json"
+      - ".github/workflows/fagverk-psykologi-biological-university.yml"
+      - "data/fag/psykologi/kognitiv_psykologi_university_v1.json"
+      - "reports/fagverk/psykologi-cognitive-university-audit.json"
+      - ".github/workflows/fagverk-psykologi-cognitive-university.yml"
+      - "data/fag/psykologi/utviklingspsykologi_university_v1.json"
+      - "reports/fagverk/psykologi-developmental-university-audit.json"
+      - ".github/workflows/fagverk-psykologi-developmental-university.yml"
+      - "data/fag/psykologi/psykologiens_historie_vitenskapsteori_university_v1.json"
+      - "reports/fagverk/psykologi-history-science-theory-university-audit.json"
+      - ".github/workflows/fagverk-psykologi-history-science-theory-university.yml"
+      - "data/fag/psykologi/metode_statistikk_psykologi_university_v1.json"
+      - "scripts/audit-fagverk-psykologi-methods-statistics-university.mjs"
+      - "tests/fagverk-psykologi-methods-statistics-university.test.mjs"
+      - "reports/fagverk/psykologi-methods-statistics-university-audit.json"
+      - ".github/workflows/fagverk-psykologi-methods-statistics.yml"
+      - "data/fag/psykologi/personlighetspsykologi_university_v1.json"
+      - "reports/fagverk/psykologi-personality-university-audit.json"
+      - ".github/workflows/fagverk-psykologi-personality-university.yml"
+      - "data/fag/psykologi/sosialpsykologi_university_v1.json"
+      - "reports/fagverk/psykologi-social-university-audit.json"
+      - ".github/workflows/fagverk-psykologi-social-university.yml"
   workflow_dispatch:
 
 permissions:
@@ -246,6 +270,13 @@ jobs:
 
       - name: Verify deterministic release
         run: node scripts/build-fagverk-release-manifest.mjs --check
+
+      - name: Preserve remaining standalone university contracts
+        run: |
+          node scripts/audit-fagverk-psykologi-university-readiness.mjs --no-check-report
+          node --check scripts/audit-fagverk-psykologi-methods-statistics-university.mjs
+          node scripts/audit-fagverk-psykologi-methods-statistics-university.mjs
+          node --test tests/fagverk-psykologi-methods-statistics-university.test.mjs
 
       - name: Reject uncommitted generated Psychology changes
         run: |
