@@ -416,4 +416,31 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika", "library_read"), null);
   cal.setClock({ dayIndex: 9, currentMinutes: 730 });
   assert.equal(leisure().length, 0, "yesterday's location is not today's confirmed arrival");
+
+  // MUNCH pilot: the canonical simulated date controls the free evening,
+  // not the computer clock or a claimed real-world ticket.
+  const museumPlace = { id: "munch_museet", name: "MUNCH", category: "kunst", lat: 59.9, lon: 10.75 };
+  scope.CivicationHistoryGoPlaceLayer = { getPlaces: () => [museumPlace] };
+  scope.CivicationCityMap = { get: id => id === museumPlace.id
+    ? { buildingTypeId: "building_highrise_art_museum", mapFunction: "cultural_landmark_place" } : null };
+  cal.setClock({ startDateISO: "2026-01-01", dayIndex: 35, phase: "evening", currentMinutes: 1140, dailyFlags: {} });
+  assert.equal(cal.getGameDate(35), "2026-02-04");
+  assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free"), null);
+  assert.equal(travel.takeMapTravel(museumPlace, travel.previewMapTravel(museumPlace)).ok, true);
+  const museumVisit = bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free");
+  assert.equal(museumVisit.duration, 60);
+  assert.equal(museumVisit.costNok, 0);
+  assert.equal(museumVisit.end, 1215);
+  localStorage.writes.length = 0;
+  assert.equal(bridge.completeOutdoorActivity(museumVisit).ok, true);
+  assert.equal(cal.getClock().currentMinutes, 1215);
+  assert.equal(bridge.completeOutdoorActivity(museumVisit).ok, false);
+  assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1"]);
+  cal.setClock({ dayIndex: 36, currentMinutes: 1140, dailyFlags: {} });
+  assert.equal(travel.takeMapTravel(museumPlace, travel.previewMapTravel(museumPlace)).ok, true);
+  assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free"), null, "Thursday");
+  cal.setClock({ dayIndex: 182, currentMinutes: 1140, dailyFlags: {} });
+  assert.equal(cal.getGameDate(182), "2026-07-01");
+  assert.equal(travel.takeMapTravel(museumPlace, travel.previewMapTravel(museumPlace)).ok, true);
+  assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free"), null, "July excluded");
 }
