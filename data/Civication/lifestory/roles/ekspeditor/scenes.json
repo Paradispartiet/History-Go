@@ -6767,6 +6767,66 @@
           }
         }
       ]
+    },
+    {
+      "id": "wave_e_c01_torsdag_butikk",
+      "threadId": "wave_e_torsdag",
+      "fase": "ettermiddag",
+      "dag": 4,
+      "livsdagFra": 4,
+      "etterValgDager": {
+        "flagg": "wa_e_c01_torsdag_avtalt",
+        "dager": 1
+      },
+      "visningstype": "melding",
+      "avsender": "butikksjef",
+      "tilgjengelighet": "start",
+      "prioritet": 13,
+      "conditions": {
+        "flagg": {
+          "wa_e_c01_torsdag_avtalt": true,
+          "wa_e_c01_torsdag_plan": {
+            "finnes": false
+          }
+        },
+        "shell": {
+          "harJobb": true
+        }
+      },
+      "tittel": "Lene trenger noen fra seks",
+      "tekst": "Amir må gå klokka seks. Lene holder opp vaktlista. «Jeg trenger noen i kassa fra seks til åtte. Hvis du ikke kan, ringer jeg videre.» Jonas skal stå ved kiosken når vakta begynner.",
+      "valg": [
+        {
+          "id": "varsle",
+          "tekst": "Si ja til vakta og gi Jonas beskjed før han går hjemmefra.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_plan": "varslet"
+            }
+          },
+          "konsekvensTekst": "Lene setter navnet ditt ved siden av tidsrommet. Du skriver til Jonas at du ikke rekker møtet."
+        },
+        {
+          "id": "behold",
+          "tekst": "Si nei til ekstravakta og behold avtalen.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_plan": "motes"
+            }
+          },
+          "konsekvensTekst": "«Da ringer jeg neste på lista», sier Lene. Hun legger pennen fra seg for å finne telefonen."
+        },
+        {
+          "id": "ikke_varsle",
+          "tekst": "Si ja til vakta og legg bort telefonen uten å sende beskjed.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_plan": "ikke_varslet"
+            }
+          },
+          "konsekvensTekst": "Lene setter navnet ditt på lista. Meldingen til Jonas blir stående som utkast."
+        }
+      ]
     }
   ]
 }
