@@ -569,8 +569,24 @@
       : "Beregnet ferdig kl. " + label(forecast.end) + ", før eventuelt faseskifte.";
     const notes = [end];
     if (forecast.crossesPhase && !forecast.crossesMidnight) notes.push("Aktiviteten når neste fase.");
-    if (forecast.appointment) notes.push("Kan kollidere med avtalen ved "
-      + forecast.appointment.placeName + " (senest kl. " + label(forecast.appointment.deadline) + ").");
+    const appointment = forecast.appointment;
+    if (appointment) {
+      const place = appointment.placeName + " (senest kl. " + label(appointment.deadline) + ")";
+      if (appointment.travelMinutes === 0) {
+        notes.push("Registrert framme ved " + place + ".");
+      } else if (appointment.travelMinutes !== null) {
+        notes.push("Til " + place + ": " + appointment.travelMinutes
+          + " min standard reisetid fra nåværende posisjon.");
+        if (appointment.latestDeparture >= 0) {
+          notes.push("Beregnet seneste avreise kl. " + label(appointment.latestDeparture) + ".");
+        }
+      } else {
+        notes.push("Avtale ved " + place + ". Reisetid er ikke tilgjengelig.");
+      }
+      if (appointment.conflict || appointment.phaseConflict) {
+        notes.push("Kan kollidere med avtalen, inkludert reise eller faseskifte.");
+      }
+    }
     return '<small class="civi-next-action-sub" data-civi-activity-forecast>'
       + escapeHtml(notes.join(" ")) + '</small>';
   }
