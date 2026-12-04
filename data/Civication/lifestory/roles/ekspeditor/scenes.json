@@ -748,12 +748,12 @@
       "tilgjengelighet": "laast",
       "prioritet": 9,
       "tittel": "Amir forteller hva han faktisk viste",
-      "tekst": "Amir svarer: «Jeg kontrollerte butikk og beløp på pantekvitteringen, skannet den én gang og viste vikaren hvor kasselinjen kom. Hun fikk forklart hvorfor den ikke skal registreres om igjen.» Dette er Amirs veiledning, ikke din egen demonstrasjon.",
+      "tekst": "Amir kommer tilbake til kassa. «Jeg sjekket beløpet og at kvitteringen var fra vår automat. Hun så hvordan jeg skannet den én gang, og hvor beløpet kom opp.»",
       "valg": [
         {
           "id": "registrer_amirs_hjelp",
           "tekst": "Registrer Amirs utførte veiledning og hvem som gjorde den",
-          "konsekvensTekst": "Du registrerer at Amir viste kontroll, engangsregistrering og resultat i kassa. Vikaren har fått hjelp, men du har ikke selv utført denne veiledningen.",
+          "konsekvensTekst": "Du fører Amirs navn og det han viste vikaren i oppgaveloggen.",
           "effekter": {
             "flagg": {
               "pant_amir_hjalp": true,
@@ -769,7 +769,7 @@
         {
           "id": "utsett_registreringen",
           "tekst": "Noter at Amir gjorde jobben, men la dokumentasjonen vente",
-          "konsekvensTekst": "Amir har forklart rutinen, men du har ikke ført hans hjelp i spillerens oppgavelogg. Den faktiske veiledningen er ikke din, og dokumentasjonen står åpen.",
+          "konsekvensTekst": "Amir har vist vikaren rutinen. Du lar oppgaveloggen stå uten notat om veiledningen.",
           "effekter": {
             "flagg": {
               "pant_amir_hjalp": true,
@@ -794,12 +794,12 @@
       "tilgjengelighet": "laast",
       "prioritet": 9,
       "tittel": "Kan vikaren nå forklare rutinen selv?",
-      "tekst": "Den første kvitteringen er ferdig registrert. For å unngå dobbel innløsning skal den ikke skannes om igjen. Vikaren kan i stedet forklare fremgangsmåten med en ny, ennå ikke innløst kvittering som eksempel.",
+      "tekst": "Vikaren legger den innløste kvitteringen til side. Den skal ikke skannes om igjen. Du finner en ny, uinnløst kvittering som hun kan bruke til å forklare rutinen.",
       "valg": [
         {
           "id": "sjekk_forklaringen",
           "tekst": "La vikaren peke ut kontrollpunktene og bekreft forståelsen",
-          "konsekvensTekst": "Vikaren forklarer at hun må kontrollere hvor kvitteringen kommer fra, lese beløpet, registrere den én gang i bemannet kasse og kontrollere resultatet. Du gir konkret tilbakemelding. Opplæringen er først nå dokumentert fullført.",
+          "konsekvensTekst": "«Først sjekker jeg hvilken butikk den er fra», sier vikaren. Hun peker på beløpet og forklarer hvordan det registreres én gang og kontrolleres på skjermen. Du bekrefter at hun har forstått.",
           "effekter": {
             "relasjoner": {
               "ny_kollega": 5
@@ -828,7 +828,7 @@
         {
           "id": "ikke_sjekk",
           "tekst": "La vikaren gå videre uten å kontrollere at metoden er forstått",
-          "konsekvensTekst": "Du har vist én registrering, men vet ikke om vikaren kan gjøre det riktig selv. Derfor skal ferdig opplæring ikke registreres.",
+          "konsekvensTekst": "Vikaren går tilbake til arbeidet. Hun har sett registreringen, men du har ikke kontrollert om hun kan gjøre den selv.",
           "effekter": {
             "flagg": {
               "pant_demo_uten_etterkontroll": true
@@ -852,7 +852,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "«Dere skulle jo ha den inne igjen»",
-      "tekst": "En stamkunde spør etter varen hun har ventet på. Hylla er tom, mens beholdningsbildet viser to av samme variant. Du har ennå ikke kontrollert bakrom eller siste varemottak. Kunden vil vite om hun kan få varen nå.",
+      "tekst": "En stamkunde kommer bort til disken. «Har dere fått inn den jeg spurte etter sist?» Du finner riktig variant på skjermen: to på lager. På hylla er det tomt.",
       "valg": [
         {
           "id": "aerlig_om_lageret",
@@ -882,7 +882,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du forklarer forskjellen mellom hylla og registrert beholdning, uten å love en levering. Kunden blir ved disken mens du ordner en fysisk kontroll. Ingen vare er funnet eller bestilt ennå.",
+          "konsekvensTekst": "«Her står det to, men hylla er tom. Jeg kan sjekke bakrommet.» Kunden blir ved disken.",
           "laaserOpp": [
             "varen_02_kontroller_beholdning"
           ]
@@ -905,7 +905,7 @@
               }
             }
           },
-          "konsekvensTekst": "Kunden noterer seg løftet og går mot utgangen. Du har ikke kontrollert lageret eller varemottaket. Ingen levering er bekreftet, og du kan ennå rekke å korrigere beskjeden.",
+          "konsekvensTekst": "«Den kommer i morgen», sier du. Kunden nikker og går mot utgangen. Du har ikke sjekket varemottaket.",
           "laaserOpp": [
             "varen_02_rett_ubegrunnet_lovnad"
           ]
@@ -956,7 +956,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Du lovet mer enn du visste",
-      "tekst": "Kunden er på vei ut. Du sa at varen kommer i morgen, men har verken sett en bekreftet leveranse eller kontrollert varen. Dette løftet kan ikke stå som dokumentert levering.",
+      "tekst": "Kunden nærmer seg utgangen. Du har sagt at varen kommer i morgen, men har ikke sjekket leveransen eller lageret.",
       "valg": [
         {
           "id": "rett_beskjeden",
@@ -975,7 +975,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du sier at du ikke vet når varen kommer, men kan undersøke hva som faktisk finnes nå. Kunden setter av noen minutter; det tidligere leveringsløftet er trukket tilbake.",
+          "konsekvensTekst": "Du tar igjen kunden. «Beklager, jeg vet faktisk ikke om den kommer i morgen. Har du tid til at jeg ser på lageret nå?» Hun blir med tilbake til disken.",
           "laaserOpp": [
             "varen_02_kontroller_beholdning"
           ]
@@ -1007,7 +1007,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Få et faktisk tall, ikke gjett fra skjermen",
-      "tekst": "Systemet viser to av varevarianten, men hylla er tom. Du må kontrollere riktig vare, bakrom og eventuell uoppfylt leveranse. Dersom Amir teller, er det han som utfører kontrollen.",
+      "tekst": "Du ser på varenummeret på skjermen. Det står fortsatt to på lager. Hylla er tom, og det er varer bak pallene på bakrommet. Kunden venter på svar.",
       "valg": [
         {
           "id": "tell_selv",
@@ -1026,7 +1026,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du teller hylle null og bakrom én av riktig variant, bak pallen. Systemet viste to før handelen. Du har et konkret avvik på én, men kunden har fortsatt ikke fått varen.",
+          "konsekvensTekst": "Amir overtar kassa. Du finner én pakke av riktig variant bak pallen og ingen i hylla. Systemet viser to. Du har ennå ikke gitt kunden pakken.",
           "laaserOpp": [
             "varen_03_avklar_kunden"
           ]
@@ -1079,7 +1079,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Amir har talt varevarianten",
-      "tekst": "Amir svarer: «Jeg fant én pakke bak pallen. Hylla er tom, og systemet viser to. Jeg har ikke kontrollert at varenummeret på pakken er riktig variant ennå.»",
+      "tekst": "Amir roper fra bakrommet: «Jeg fant én pakke bak pallen. Ingen på hylla. Kan du sjekke om varenummeret stemmer? Det står to i systemet.»",
       "valg": [
         {
           "id": "registrer_amirs_telling",
@@ -1127,7 +1127,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Én vare funnet – kunden venter",
-      "tekst": "Det er funnet én pakke av riktig varevariant. Kunden venter fortsatt. Før salg var faktisk antall én mot systemets to. Levering til kunden og rapportering av beholdningsavviket er ulike oppgaver.",
+      "tekst": "Kunden ser pakken med riktig varenummer. Før salget viste systemet to, men dere fant bare én. Hun står klar ved disken.",
       "valg": [
         {
           "id": "gjennomfor_salget",
@@ -1148,7 +1148,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du legger den funne pakken i kassa, gjennomfører handelen og gir kunden varen. Hun får den varen som faktisk var på lager. Avviket mellom opptalt én og registrert to før salget gjenstår.",
+          "konsekvensTekst": "Du skanner pakken, tar betalt og gir kunden varen. Hun takker og går. Forskjellen mellom de to registrerte og den ene opptalte pakken gjenstår å melde.",
           "laaserOpp": [
             "varen_04_meld_telleavvik"
           ]
@@ -1202,7 +1202,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Meld feil beholdning – ikke kall den rettet",
-      "tekst": "Før kunden kjøpte varen, var registrert beholdning to, mens fysisk telling av samme variant var én. Den ene pakken er nå solgt. Lene har ansvar for beholdningskorrigeringen. Opplys både tellegrunnlag, hvem som telte og hva kunden fikk.",
+      "tekst": "Kunden har fått varen. Før salget sto det to i systemet, men tellingen viste én. Lene trenger varenummer, telling, kontrollør og opplysning om salget for å kunne rette beholdningen.",
       "valg": [
         {
           "id": "send_tellenotat",
@@ -1217,7 +1217,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du sender det konkrete telleavviket til Lene. Notatet er sendt, men du har ikke fått bekreftet at Lene har overtatt eller at systemet er korrigert.",
+          "konsekvensTekst": "Du sender tallene og opplysningene til Lene. Hun har ennå ikke svart.",
           "laaserOpp": [
             "varen_05_lene_bekrefter"
           ]
@@ -1249,7 +1249,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Lene tar ansvar for beholdningen",
-      "tekst": "Lene svarer: «Jeg har mottatt notatet. Vi har ett fysisk eksemplar mot to registrert før salget, og varen er nå solgt. Jeg avstemmer beholdningen. Jeg melder fra når tallene er oppdatert; dere må kontrollere resultatet etterpå.»",
+      "tekst": "Lene svarer: «Jeg har notatet. To i systemet, én på lager før salget. Jeg retter beholdningen og sier fra når dere kan kontrollere tallene.»",
       "valg": [
         {
           "id": "avtal_egen_sjekk",
@@ -1300,7 +1300,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Oppdatert beholdning må prøves mot virkeligheten",
-      "tekst": "Lene melder at hun har korrigert telleavviket: etter salget viser beholdningsbildet null av den aktuelle varianten. En oppdatert systemverdi er ikke bevis på at hylla og bakrommet fortsatt er tomme.",
+      "tekst": "Lene melder: «Nå står beholdningen på null.» Du kan sammenligne det oppdaterte tallet med hylla og bakrommet.",
       "valg": [
         {
           "id": "sjekk_null_selv",
@@ -1320,7 +1320,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du teller null i hylla og null i bakrommet av samme variant, og kontrollerer at systemet viser null. Du dokumenterer utført etterkontroll til Lene."
+          "konsekvensTekst": "Du sjekker hylla og bakrommet: ingen pakker av varianten. Skjermen viser også null. Du sender Lene kontrollresultatet."
         },
         {
           "id": "be_amir_etterkontroll",
@@ -1369,7 +1369,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Amirs fysiske sluttkontroll",
-      "tekst": "Amir svarer: «Jeg kontrollerte samme variant etter salget. Det er null igjen i hylla og bakrommet, og systemet viser null.» Dette er Amirs undersøkelse, ikke din.",
+      "tekst": "Amir sender en melding: «Sjekket samme varenummer etter salget. Ingen igjen i hylla eller på bakrommet. Systemet viser også null.»",
       "valg": [
         {
           "id": "registrer_amir",
@@ -1415,7 +1415,7 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Retur uten kvittering: Angrer kunden, eller er det en feil?",
-      "tekst": "En kunde kommer med hodetelefoner i en åpnet eske, uten original kvittering. «Jeg fikk dem i gave. Jeg vil levere dem tilbake», sier kunden. Det er ennå uklart om varen er feilfri og kunden angrer, eller om kunden vil klage på en feil. Det må avklares før butikken avgjør saken.",
+      "tekst": "En kunde setter en åpnet eske med hodetelefoner på disken. «Jeg fikk dem i gave. Kan jeg levere dem tilbake?» Kunden har ikke originalkvitteringen. Det er uklart om varen er feilfri eller om noe er galt med den.",
       "valg": [
         {
           "id": "hold_regelen",
@@ -1445,7 +1445,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du forklarer at retur av en feilfri vare i fysisk butikk følger avtalt bytte- eller returordning, mens mulig feil ved varen skal vurderes som reklamasjon. Kunden får forklare hva som faktisk er galt. Du har ikke godkjent bytte, kontantutbetaling eller avvist en reklamasjon.",
+          "konsekvensTekst": "«Er det noe galt med dem, eller vil du bytte til noe annet?» Du forklarer at bytte av feilfrie varer avhenger av butikkens vilkår, mens en feil kan være grunnlag for reklamasjon. Kunden får fortelle hvorfor han eller hun kom.",
           "laaserOpp": [
             "retur_02_hva_er_grunnen"
           ]
@@ -1520,7 +1520,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Kunden sier hva som faktisk er galt",
-      "tekst": "Når du spør, svarer kunden: «Den venstre siden spiller nesten ikke lyd. Jeg fikk dem i gave, og giveren kan sende meg ordrebekreftelsen fra denne butikken.» Dette er en opplysning om en mulig feil, ikke dokumentasjon på at varen er undersøkt eller at kjøpet allerede er bekreftet.",
+      "tekst": "«Det kommer nesten ingen lyd på venstre side», sier kunden. «Den som ga meg dem, kan sende ordrebekreftelsen fra denne butikken.»",
       "valg": [
         {
           "id": "be_om_ordrebekreftelse",
@@ -1590,7 +1590,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Lene tar imot den mulige reklamasjonen",
-      "tekst": "Lene sier: «Ordrebekreftelsen viser kjøp hos oss og dato. Kunden opplyser om dårlig lyd på venstre side. Vi registrerer dette som en reklamasjon og undersøker varen før vi avgjør hva kunden har krav på. Du kan ta imot vare og grunnlag; jeg er ansvarlig for vurderingen.»",
+      "tekst": "Lene ser på ordrebekreftelsen. «Ja, de er kjøpt her. Vi tar imot reklamasjonen og tester lyden før vi bestemmer løsningen. Kan du registrere varen og kjøpet? Jeg tar undersøkelsen.»",
       "valg": [
         {
           "id": "overlever_varen",
@@ -1641,7 +1641,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Lene har undersøkt varen",
-      "tekst": "Lene melder: «Jeg har testet varen og bekreftet at lyden faller ut på venstre side. Vi tilbyr en tilsvarende ny vare som løsning på reklamasjonen, og kunden har takket ja. Registrer byttet og lever ut den nye varen etter rutinen.»",
+      "tekst": "Lene kommer tilbake. «Jeg har testet dem. Lyden faller ut på venstre side. Kunden har takket ja til nye hodetelefoner av samme type. Kan du registrere omleveringen og hente et nytt eksemplar?»",
       "valg": [
         {
           "id": "utlever_ny_vare",
@@ -1661,7 +1661,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du registrerer hvilken vare som ble mottatt og omlevert, knytter det til dokumentert kjøp og gir kunden den nye varen. Kundens reklamasjon er fulgt opp. Arbeidstråden kan fortsatt gi nye ansvarsspørsmål senere i uken."
+          "konsekvensTekst": "Du registrerer den defekte varen og omleveringen mot kjøpet. Kunden får de nye hodetelefonene."
         },
         {
           "id": "avvent_utlevering",
@@ -1691,7 +1691,7 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Fem minutter før vaktslutt",
-      "tekst": "Klokka er 19:55. Vakta di slutter klokka 20, og butikken er fortsatt åpen. En kunde trenger hjelp. Arbeidsplassen må ryddes og uferdige oppgaver overleveres. Amir er på neste skift og er tilgjengelig. Du har ikke fått ansvar for å låse butikken.",
+      "tekst": "Klokka er 19.55. Du er ferdig på jobb klokka åtte, men butikken holder fortsatt åpent. En kunde ber om hjelp. Det ligger emballasje ved kassa, og Amir er klar til å overta. Han må få vite hvilke oppgaver som gjenstår. Du har ikke låseansvar.",
       "valg": [
         {
           "id": "full_lukking",
@@ -1771,7 +1771,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du går, men emballasjen ligger igjen og ingen har fått oversikt over restoppgavene. Problemet er den manglende overleveringen, ikke at du avsluttet vakta til avtalt tid."
+          "konsekvensTekst": "Du går klokka åtte. Emballasjen ligger igjen ved kassa, og Amir har ikke fått beskjed om de uferdige oppgavene."
         }
       ]
     },
@@ -1786,7 +1786,7 @@
       "prioritet": 12,
       "stedId": "butikk",
       "tittel": "Etter en tung vakt",
-      "tekst": "Du kjenner gårsdagens kø og overlevering i kroppen. Før neste vakt har du tid til å si fra om at tempoet må være forsvarlig.",
+      "tekst": "Før neste vakt står en tralle med emballasje klar samtidig som kassa skal bemannes. Du kan avklare arbeidsfordelingen før økta starter.",
       "conditions": {
         "meters": {
           "energi": {
@@ -1813,7 +1813,7 @@
         {
           "id": "be_om_stotte",
           "tekst": "Avklar med Amir hvem som tar kassa og hvem som tar varetralla",
-          "konsekvensTekst": "Amir sier ja til å ta varetralla mens du betjener kassa den første timen. Dere fordeler varene og kundene før dere begynner. Du slipper å avbryte hvert salg for å hente varer. Amir har ikke dermed fått lederfullmakt.",
+          "konsekvensTekst": "Amir sier han kan ta varetralla den første timen mens du betjener kassa. Du slipper å gå fra kassa for å håndtere varene.",
           "effekter": {
             "meters": {
               "energi": 2,
@@ -1858,7 +1858,7 @@
         }
       },
       "tittel": "Morgenskiftet la merke til det",
-      "tekst": "Lene møter deg før neste vakt: «Amir sa du overleverte arbeidsplassen ryddig og ga oversikt over det som gjensto. Det gjorde det lettere å fortsette.»",
+      "tekst": "Lene møter deg før vakta. «Amir sa han fikk god oversikt da han overtok i går. Det sparte ham for en del arbeid.»",
       "valg": [
         {
           "id": "ta_imot",
@@ -1901,7 +1901,7 @@
               }
             }
           },
-          "konsekvensTekst": "Lene bekrefter at en ryddig overlevering er en del av arbeidet. Du trenger ikke gjøre den til en større prestasjon enn det var."
+          "konsekvensTekst": "«Jeg gjorde bare overleveringen vi hadde avtalt», sier du. Lene nikker."
         }
       ]
     },
@@ -1922,7 +1922,7 @@
         }
       },
       "tittel": "Neste skift manglet en overlevering",
-      "tekst": "Lene spør før neste vakt: «Amir måtte rydde emballasje og finne ut hvilke oppgaver som sto igjen. Hva rakk du, og hva ble ikke overlevert?»",
+      "tekst": "Lene stopper deg før vakta. «Amir måtte rydde emballasjen og finne ut hva som sto igjen i går. Hva rakk du før du gikk?»",
       "valg": [
         {
           "id": "innrom_og_fiks",
@@ -1969,7 +1969,7 @@
               }
             }
           },
-          "konsekvensTekst": "Lene hører på forklaringen uten å si noe. Det er verre enn om hun hadde sagt noe."
+          "konsekvensTekst": "Du legger skylden på kunden som kom rett før vaktslutt. Lene lytter, men gir ingen tilbakemelding."
         }
       ]
     },
@@ -1988,7 +1988,7 @@
         }
       },
       "tittel": "Vikaren spør deg først nå",
-      "tekst": "Vikaren kommer med en kunde som ønsker å bytte en ubrukt matboks til en annen farge. Kunden har en kvittering fra butikken og sier at det ikke er feil ved varen: «Jeg tok feil farge.» Vikaren spør: «Skal jeg bare gi pengene tilbake?» Butikkens byttevilkår ligger ved kassa, men ingen har kontrollert dem ennå.",
+      "tekst": "Vikaren står med en kunde og en ubrukt matboks. Kunden viser kvitteringen. «Jeg tok feil farge. Kan jeg bytte?» Vikaren vender seg mot deg: «Skal jeg bare gi pengene tilbake?» Butikkens byttevilkår ligger ved kassa.",
       "valg": [
         {
           "id": "laer_bort_metoden",
