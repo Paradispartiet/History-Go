@@ -312,6 +312,34 @@
     return window.CivicationLifestoryRunner.getCandidateScenes({ ...state, threadState }, content).length > 0;
   }
 
+  // Calendar owns time; the story runner owns its queue. A future scene
+  // waits for its phase instead of setting the clock or skipping mail.
+  const STORY_SHELL_PHASE = {
+    morgen: "morning", formiddag: "forenoon", arbeidsdag: "workday",
+    lunsj: "lunch", ettermiddag: "afternoon", middag: "dinner",
+    kveld: "evening", natt: "day_end"
+  };
+  function isFutureStoryScene(scene) {
+    const calendar = window.CivicationCalendar;
+    const order = calendar?.DAY_PHASES;
+    const phase = calendar?.getPhase?.();
+    const target = STORY_SHELL_PHASE[scene?.fase];
+    if (!Array.isArray(order) || !target) return false;
+    const current = order.indexOf(phase);
+    const due = order.indexOf(target);
+    return current >= 0 && due >= 0 && current < due;
+  }
+
+  function renderFutureStoryScene(scene) {
+    const phaseName = viewPhaseName(scene.fase);
+    const canOpenInbox = typeof window.CivicationNextActionUI?.open === "function";
+    return '<section class="civi-lifestory-scene" data-lifestory-future-phase role="status">'
+      + '<h3>Senere i dag</h3><p>Neste fortellingsscene er i fasen '
+      + escapeHtml(phaseName.toLowerCase()) + '. Dagens kalender bestemmer når den blir tilgjengelig.</p>'
+      + (canOpenInbox ? '<button class="civi-btn primary" type="button" data-lifestory-next-action>Åpne dagens oppgaver</button>' : "")
+      + '</section>';
+  }
+
   function prepareStoryDay() {
     const Runner = window.CivicationLifestoryRunner;
     if (!state.dagFerdig && !Runner.selectNextScene(state, content) && !hasPausedScene()) {
@@ -436,7 +464,17 @@
   // Skallet booter etter Min dag (shell-loaderen injiserer resolver +
   // CivicationState); jobbaksept dispatcher updateProfile.
   window.addEventListener("civi:booted", () => { syncQueuedSkills(); ensureCalendarCheckpoint(); syncToShellCalendar(); maybeAdoptShellRole(); refreshPersonTypes(); render(); });
-  window.addEventListener("civi:dayPhaseChanged", () => { syncToShellCalendar(); refreshDayEvent(); });
+  window.addEventListener("civi:dayPhaseChanged", () => {
+    const wasWaiting = !!getPanel()?.querySelector("[data-lifestory-future-phase]");
+    if (syncToShellCalendar()) return;
+    if (wasWaiting || (state && content && !state.dagFerdig
+      && isFutureStoryScene(window.CivicationLifestoryRunner?.selectNextScene?.(state, content)))) render();
+    else refreshDayEvent();
+  });
+  window.addEventListener("civi:dayCalendarReady", () => render());
+  window.addEventListener("civi:dayReady", () => {
+    if (getPanel()?.querySelector("[data-lifestory-future-phase]")) render();
+  });
   // A role without a Life Story package still lives in the canonical day
   // program. Its preview follows that program; it never answers or advances it.
   window.addEventListener("civi:inboxChanged", refreshDayEvent);
@@ -571,6 +609,7 @@
     try {
       const scene = content.scenes.find((s) => s.id === sceneId);
       const valg = scene ? (scene.valg || []).find((c) => c.id === choiceId) : null;
+      if (isFutureStoryScene(scene)) return false;
       const before = snapshotMetersAndRelations();
       const result = Runner.applyChoice(state, content, sceneId, choiceId);
       const deltas = diffMetersAndRelations(before);
@@ -2384,7 +2423,7 @@
     panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml()
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
-        : (view.dagFerdig ? summaryHtml : (view.scene ? renderSceneHtml(view.scene) : renderEmptyPhaseHtml())))
+        : (view.dagFerdig ? summaryHtml : (view.scene ? (isFutureStoryScene(view.scene) ? renderFutureStoryScene(view.scene) : renderSceneHtml(view.scene)) : renderEmptyPhaseHtml())))
       + renderPreviousChoiceHtml(view)
       + renderStatusHtml(view)
       + renderPanelsHtml(view);
@@ -2639,7 +2678,7 @@
     if (!content || !state || shellStoryUnavailable()) return null;
     const Runner = /** @type {any} */ (window).CivicationLifestoryRunner;
     const view = Runner.getView(state, content);
-    const scene = view.scene || null;
+    const scene = view.scene && !isFutureStoryScene(view.scene) ? view.scene : null;
     const thread = scene ? (content.threads || []).find((t) => t.id === scene.threadId) : null;
     return {
       sceneId: scene ? scene.id : null,
@@ -2672,18 +2711,15 @@
     if (!scene || !WAVE_A_SCENE_ID.test(scene.id)) return null;
     const storyId = scene.id.match(WAVE_A_SCENE_ID)[1];
     const isJob = storyId === "c06" || storyId === "c17";
-    const phases = {
-      morgen: "morning", formiddag: "forenoon", arbeidsdag: "workday",
-      lunsj: "lunch", ettermiddag: "afternoon",
-      middag: "dinner", kveld: "evening", natt: "day_end"
-    };
+    const phases = STORY_SHELL_PHASE;
     // The shell owns its phase clock. Never deliver an afternoon scene as
     // an actionable morning mail just because Min dag has reached it first.
+    // Preserve the older inbox guard even in a partial shell without DAY_PHASES.
     const shellPhase = window.CivicationCalendar?.getPhase?.();
     const order = ["morning", "forenoon", "workday", "lunch",
       "afternoon", "dinner", "evening", "day_end"];
-    if (shellPhase && order.includes(shellPhase) &&
-        order.indexOf(shellPhase) < order.indexOf(phases[scene.fase] || "afternoon")) return null;
+    if (isFutureStoryScene(scene) || (shellPhase && order.includes(shellPhase) &&
+        order.indexOf(shellPhase) < order.indexOf(phases[scene.fase] || "afternoon"))) return null;
     const text = State.presentText(state, content, scene.tekst || "");
     return {
       id: "wa_lifestory__" + state.rolle + "__" + scene.id,
