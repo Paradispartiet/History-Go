@@ -84,6 +84,15 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  const quiz=read(paths.quiz);
  const registry=read('data/knowledge/knowledge_units.generated.json');
  const claims=new Map(registry.units.map(u=>[u.knowledge_unit_id,u.canonical_claim]));
+ const delta=read('reports/quiz-production/tigeren-runtime-registry-delta-20261204.json');
+ const actualUnits=new Map(registry.units.map(u=>[u.knowledge_unit_id,u]));
+ const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+ for(const expected of delta.active_units){
+  const actual=actualUnits.get(expected.knowledge_unit_id);
+  if(JSON.stringify(canonical(actual))!==JSON.stringify(canonical(expected)))throw Error('Full generator differs from pinned incremental candidate: '+expected.knowledge_unit_id);
+ }
+ const queue=read('data/knowledge/knowledge_emne_review_queue.generated.json');
+ if(queue.items.some(item=>item.file===paths.quiz))throw Error('Tigeren has unresolved subject links after full build');
  for(const u of [...d.snapshot.units,...d.migration.proposed_units]){
   if(claims.get(u.knowledge_unit_id)!==u.canonical_claim)throw Error('Registry claim missing or changed: '+u.knowledge_unit_id);
  }
