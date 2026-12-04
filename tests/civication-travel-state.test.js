@@ -286,7 +286,7 @@ assert.equal(cal.getClock().dayIndex, 7);
   const scope = { CivicationCalendar: cal, CivicationTravelState: travel,
     CivicationNextActionSelector: { getCurrent: () => ({ id: activity.id, map_context: {} }) },
     CivicationDailyMailBuilder: { inspect: () => ({ runtime: { items: rows } }) } };
-  const ctx = { window: scope };
+  const ctx = { window: scope, setTimeout: () => 0 };
   vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"), ctx);
   const preview = choiceId => scope.CivicationSpatialDayBridge.previewActivityTime(activity.id, choiceId);
   localStorage.writes.length = 0;
@@ -345,6 +345,27 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(leisure().map(p => p.id).join(","), "deichman_bjorvika");
   cal.setClock({ currentMinutes: 890 });
   assert.equal(leisure().length, 0, "too little time left in the current phase");
+  // A concrete outdoor activity uses one calendar write, only after arrival.
+  const bridge = scope.CivicationSpatialDayBridge;
+  cal.setClock({ currentMinutes: 730, dailyFlags: {} });
+  assert.equal(bridge.outdoorActivityQuote("park_fixture"), null, "not yet arrived at the park");
+  const quote = bridge.outdoorActivityQuote("deichman_bjorvika");
+  assert.equal(quote.duration, 15);
+  assert.equal(quote.costNok, 0);
+  rows[1].status = "queued";
+  assert.equal(bridge.completeOutdoorActivity(quote).ok, false, "a pending appointment invalidates the offer");
+  rows[1].status = "answered";
+  localStorage.writes.length = 0;
+  const result = bridge.completeOutdoorActivity(quote);
+  assert.equal(result.ok, true);
+  assert.equal(cal.getClock().currentMinutes, 745);
+  assert.equal(cal.getClock().phase, "lunch");
+  assert.equal(cal.getClock().dayIndex, 8);
+  assert.equal(cal.getClock().dailyFlags[quote.key].endMinute, 745);
+  assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika").completed, true);
+  assert.equal(bridge.completeOutdoorActivity(quote).ok, false);
+  assert.equal(cal.getClock().currentMinutes, 745);
+  assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1"]);
   cal.setClock({ dayIndex: 9, currentMinutes: 730 });
   assert.equal(leisure().length, 0, "yesterday's location is not today's confirmed arrival");
 }
