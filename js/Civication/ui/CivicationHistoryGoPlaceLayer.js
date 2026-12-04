@@ -458,13 +458,42 @@
     }
   }
 
+  function travelMessage(reason) {
+    return ({
+      phase: "Reisen får ikke plass før neste del av dagen.",
+      already_here: "Du er allerede her i Civication.",
+      stale: "Spilltiden har endret seg. Se ny ankomsttid og velg på nytt.",
+      storage: "Reisen kunne ikke lagres."
+    })[reason] || "Reise er ikke tilgjengelig akkurat nå.";
+  }
+
+  function clockLabel(minute) {
+    return window.CivicationCalendar?.minutesToLabel?.(minute) || "—";
+  }
+
+  function refreshTravelChoice(place) {
+    const menu = _placeMenu;
+    const quote = window.CivicationTravelState?.previewMapTravel?.(place);
+    menu.travelQuote = quote;
+    menu.travel.disabled = !quote?.ok;
+    menu.travel.textContent = quote?.ok ? `Dra dit · ${quote.durationMinutes} spillmin` : "Dra dit";
+    menu.travelHint.textContent = quote?.ok
+      ? `Ankomst kl. ${clockLabel(quote.arrivalMinute)} i Civication. Ikke et fysisk besøk i History Go.`
+      : travelMessage(quote?.reason);
+  }
+
   function handleTravelToPlace(place) {
-    window.dispatchEvent(new CustomEvent("civi:historyGoPlaceTravelRequested", {
-      detail: { placeId: place.id, place, source: "CivicationHistoryGoPlaceLayer" }
-    }));
-    if (_placeMenu) {
-      _placeMenu.feedback.textContent = "Mål satt: " + (place.name || place.id);
-      _placeMenu.feedback.hidden = false;
+    const menu = _placeMenu;
+    if (!menu) return;
+    const result = window.CivicationTravelState?.takeMapTravel?.(place, menu.travelQuote);
+    menu.feedback.textContent = result?.ok
+      ? `Framme ved ${result.location.placeName} kl. ${clockLabel(result.arrivalMinute)}.`
+      : travelMessage(result?.reason);
+    menu.feedback.hidden = false;
+    refreshTravelChoice(place);
+    if (result?.ok) {
+      menu.dayAction.hidden = false;
+      menu.dayAction.focus();
     }
   }
 
@@ -496,7 +525,9 @@
           '<button type="button" data-place-action="activities">Se aktiviteter</button>' +
           '<button type="button" data-place-menu-close>Lukk</button>' +
         '</div>' +
+        '<p data-place-travel-hint></p>' +
         '<div class="civi-hg-place-menu-feedback" role="status" hidden></div>' +
+        '<button type="button" class="civi-btn" data-place-action="day" hidden>Til Min dag</button>' +
         '<div class="civi-hg-place-menu-section" data-place-section="people" hidden></div>' +
         '<div class="civi-hg-place-menu-section" data-place-section="activities" hidden></div>' +
       '</section>';
@@ -510,7 +541,11 @@
       role: root.querySelector('[data-place-section="role"]'),
       people: root.querySelector('[data-place-section="people"]'),
       activities: root.querySelector('[data-place-section="activities"]'),
-      firstAction: root.querySelector('[data-place-action="visit"]')
+      firstAction: root.querySelector('[data-place-action="visit"]'),
+      travel: root.querySelector('[data-place-action="travel"]'),
+      travelHint: root.querySelector("[data-place-travel-hint]"),
+      dayAction: root.querySelector('[data-place-action="day"]'),
+      travelQuote: null
     };
 
     root.querySelectorAll("[data-place-menu-close]").forEach((button) => button.addEventListener("click", closePlaceMenu));
@@ -519,6 +554,10 @@
     });
     root.querySelector('[data-place-action="travel"]').addEventListener("click", () => {
       if (_activeMenuPlace) handleTravelToPlace(_activeMenuPlace);
+    });
+    _placeMenu.dayAction.addEventListener("click", () => {
+      closePlaceMenu();
+      document.querySelector('.civi-footer button[data-category="minDag"]')?.click();
     });
     root.querySelector('[data-place-action="activities"]').addEventListener("click", () => {
       if (!_activeMenuPlace) return;
@@ -549,6 +588,8 @@
     applyRoleSection(place);
     menu.feedback.hidden = true;
     menu.feedback.textContent = "";
+    menu.dayAction.hidden = true;
+    refreshTravelChoice(place);
     menu.people.hidden = true;
     menu.people.innerHTML = "";
     menu.activities.hidden = true;
@@ -722,7 +763,24 @@
     scheduleRender();
   }
 
+  function renderDayArrival() {
+    const status = document.getElementById("civiDayArrival");
+    if (!status) return;
+    const location = window.CivicationTravelState?.getCurrentLocation?.();
+    const clock = window.CivicationCalendar?.getClock?.();
+    status.hidden = !location || location.status !== "arrived" ||
+      !Number.isInteger(location.calendarMinute) || location.dayIndex !== clock?.dayIndex;
+    status.textContent = status.hidden ? "" :
+      `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
+  }
+
   document.addEventListener("DOMContentLoaded", scheduleRender);
+  window.addEventListener("civi:dayCalendarReady", () => {
+    if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
+    renderDayArrival();
+  });
+  ["civi:booted", "civi:travelStateUpdated", "civi:dayPhaseChanged", "pageshow", "storage"]
+    .forEach(name => window.addEventListener(name, renderDayArrival));
   ["civi:dataReady", "civi:booted", "civi:mapRendered", "resize", "storage"]
     .forEach((eventName) => window.addEventListener(eventName, scheduleRender));
   window.addEventListener("civi:mapZoomChanged", scheduleZoomRender);

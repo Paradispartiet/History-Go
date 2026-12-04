@@ -1,9 +1,9 @@
 // ============================================================
 // CivicationTravelState – Civication-owned travel state v1
 // ------------------------------------------------------------
-// Owns only hg_civi_travel_v1. It records requested destinations
-// from Civication UI events without mutating History Go progression,
-// calendar/time, home, jobs, mail, active position, maps or UI.
+// Owns hg_civi_travel_v1. Preview and request-only events do not
+// change the clock. An explicitly confirmed map trip uses the existing
+// Civication calendar; it never advances a phase/day or History Go progress.
 // ============================================================
 
 (function () {
@@ -11,6 +11,7 @@
 
   const root = typeof window !== "undefined" ? window : globalThis;
   const SOURCE = "CivicationTravelState";
+  const MAP_TRAVEL_MINUTES = 15;
 
   const DEFAULT_STATE = Object.freeze({
     version: 1,
@@ -265,11 +266,14 @@
     const state = getState();
     const destination = state.currentDestination || state.pendingTravelRequest;
     if (!destination || typeof destination !== "object") return state;
-
     const safeOptions = options && typeof options === "object" && !Array.isArray(options) ? options : {};
+    return commitArrival(state, destination, safeOptions.tripId) || state;
+  }
+
+  function commitArrival(state, destination, requestedTripId) {
     const completedAt = nowIso();
     const tripId = String(
-      safeOptions.tripId ||
+      requestedTripId ||
       destination.tripId ||
       `travel-${destination.placeId || "destination"}-${completedAt}`
     );
@@ -303,7 +307,7 @@
       updatedAt: completedAt
     });
 
-    writeStoredState(next);
+    if (writeStoredState(next) === false) return null;
     dispatch("civi:travelCompleted", {
       tripId,
       currentLocation,
@@ -324,6 +328,64 @@
     });
 
     return next;
+  }
+
+  function previewMapTravel(place) {
+    const calendar = root.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const placeId = place?.id == null ? "" : String(place.id).trim();
+    const dayIndex = Number(clock?.dayIndex);
+    const departureMinute = Number(clock?.currentMinutes);
+    const phaseEndMinute = calendar?.getCurrentPhaseEndMinute?.();
+    if (!placeId || !Number.isInteger(dayIndex) || dayIndex < 1 ||
+      !Number.isInteger(departureMinute) || departureMinute < 0 ||
+      !Number.isFinite(phaseEndMinute) || !calendar?.advanceByMinutes || !calendar?.setClock) {
+      return { ok: false, reason: phaseEndMinute === null ? "phase" : "unavailable" };
+    }
+    const from = getCurrentLocation();
+    const arrivalMinute = departureMinute + MAP_TRAVEL_MINUTES;
+    const quote = { placeId, dayIndex, departureMinute, arrivalMinute,
+      durationMinutes: MAP_TRAVEL_MINUTES, fromId: from?.placeId || null, phaseEndMinute };
+    if (from?.dayIndex === dayIndex && from.placeId === placeId) {
+      return { ...quote, ok: false, reason: "already_here" };
+    }
+    if (arrivalMinute >= Math.min(1440, phaseEndMinute)) {
+      return { ...quote, ok: false, reason: "phase" };
+    }
+    return { ...quote, ok: true };
+  }
+
+  function takeMapTravel(place, quoted) {
+    const quote = previewMapTravel(place);
+    if (!quote.ok) return quote;
+    if (!quoted || !["placeId", "dayIndex", "departureMinute", "arrivalMinute", "fromId", "phaseEndMinute"]
+      .every(key => quoted[key] === quote[key])) return { ...quote, ok: false, reason: "stale" };
+
+    const calendar = root.CivicationCalendar;
+    const before = calendar.getClock();
+    const state = getState();
+    let movedClock = false;
+    try {
+      const arrival = calendar.advanceByMinutes(quote.durationMinutes);
+      movedClock = true;
+      if (arrival.dayIndex !== quote.dayIndex || arrival.currentMinutes !== quote.arrivalMinute) {
+        throw new Error("Map travel crossed its quoted clock window");
+      }
+      const { destination } = normalizeTravelRequest({
+        placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer"
+      });
+      const next = commitArrival(state, { ...destination, dayIndex: quote.dayIndex,
+        calendarMinute: quote.arrivalMinute, departureMinute: quote.departureMinute,
+        durationMinutes: quote.durationMinutes }, null);
+      if (!next) throw new Error("Unable to store map arrival");
+      return { ...quote, location: next.currentLocation };
+    } catch {
+      if (movedClock) {
+        try { calendar.setClock({ dayIndex: before.dayIndex, currentMinutes: before.currentMinutes,
+          lastAdvancedAt: before.lastAdvancedAt }); } catch {}
+      }
+      return { ...quote, ok: false, reason: "storage" };
+    }
   }
 
   function handleTravelRequest(eventOrDetail) {
@@ -367,6 +429,8 @@
     setState,
     updateState,
     handleTravelRequest,
+    previewMapTravel,
+    takeMapTravel,
     setPendingTravelRequest,
     setCurrentDestination,
     clearPendingTravelRequest,

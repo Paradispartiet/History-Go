@@ -239,3 +239,41 @@ run();
   civi.window.close();
   console.log("PASS: History Go map return restores the same place without advancing time or visit state.");
 })();
+
+(function checkConfirmedMapTrip() {
+  const files = [
+    "js/Civication/core/CivicationStorageAdapter.js", "js/Civication/core/civicationCalendar.js",
+    "js/Civication/systems/day/dayCalendarBridge.js", "js/Civication/core/CivicationTravelState.js",
+    "js/Civication/ui/CivicationMiniSectionsUI.js", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js"
+  ];
+  const html=fs.readFileSync(path.join(repoRoot,"Civication.html"),"utf8");
+  const dom=new JSDOM(html,{runScripts:"outside-only",pretendToBeVisual:true,url:"https://example.test/Civication.html"});
+  const w=dom.window;
+  for (const file of files) w.eval(fs.readFileSync(path.join(repoRoot,file),"utf8"));
+  w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+  w.CivicationMiniSectionsUI.boot();
+  w.CivicationCalendar.setClock({dayIndex:1,currentMinutes:480,phase:"morning",shiftStartMinutes:480});
+  w.document.body.classList.add("civi-mapmode");
+  w.CivicationHistoryGoPlaceLayer.openPlaceMenu({id:"jernbanetorget",name:"Jernbanetorget"});
+  const $ = s=>w.document.querySelector(s);
+  const trip=$('[data-place-action="travel"]');
+  assert.equal(trip.textContent,"Dra dit · 15 spillmin");
+  assert.match($("[data-place-travel-hint]").textContent,/08:15/);
+  assert.equal(w.CivicationCalendar.getClock().currentMinutes,480);
+  trip.click();
+  assert.match($(".civi-hg-place-menu-feedback").textContent,/Framme ved Jernbanetorget kl\. 08:15/);
+  assert.equal(w.CivicationTravelState.getState().travelLog.length,1);
+  assert.equal(w.CivicationCalendar.getClock().currentMinutes,495);
+  trip.click();
+  assert.equal(w.CivicationCalendar.getClock().currentMinutes,495);
+  $('[data-place-action="day"]').click();
+  assert.ok(!w.document.body.classList.contains("civi-mapmode"));
+  assert.match($("#civiDayArrival").textContent,/Jernbanetorget kl\. 08:15/);
+  assert.equal($("#civiDayArrival").hidden,false);
+  assert.equal(w.localStorage.getItem("visited_places"),null);
+  w.CivicationCalendar.setClock({dayIndex:2,currentMinutes:480});
+  w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+  assert.equal($("#civiDayArrival").hidden,true);
+  dom.window.close();
+  console.log("PASS: confirmed map action advances the same clock and reaches Min dag.");
+})();

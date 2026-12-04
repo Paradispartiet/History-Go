@@ -172,6 +172,12 @@ function advancePhase() {
     cal.getDailySummary = getDailySummary;
     cal.resetForNewDay = resetForNewDay;
     cal.getPhaseModel = getPhaseModel;
+    cal.getCurrentPhaseEndMinute = function () {
+      const clock = getSafeClock();
+      const index = DAY_PHASES.indexOf(clock.phase);
+      const next = DAY_PHASES[index + 1];
+      return index >= 0 && next ? Math.min(1440, getPhaseMinutes(next, clock)) : null;
+    };
 
     cal.startShiftForJob = function (active) {
       const res = originalStartShiftForJob

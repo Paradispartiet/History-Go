@@ -216,3 +216,46 @@ assert.strictEqual(adapter.writeMeritsByCategory, undefined, "writeMeritsByCateg
 assert.strictEqual(adapter.writeQuizProgress, undefined, "writeQuizProgress does not exist");
 
 console.log("CivicationTravelState checks passed.");
+
+// Confirmed map trip: real canonical clock + phase bridge, not a mocked clock.
+global.document = { readyState: "complete" };
+vm.runInThisContext(read("js/Civication/core/civicationCalendar.js"));
+vm.runInThisContext(read("js/Civication/systems/day/dayCalendarBridge.js"));
+const cal = global.CivicationCalendar;
+cal.setClock({dayIndex:7, currentMinutes:480, phase:"morning", shiftStartMinutes:480});
+const station = {id:"jernbanetorget",name:"Jernbanetorget"};
+const museum = {id:"munch",name:"MUNCH"};
+localStorage.writes.length = 0;
+const quote = travel.previewMapTravel(station);
+assert.equal(quote.ok, true);
+assert.equal(quote.arrivalMinute,495);
+assert.deepEqual(localStorage.writes,[], "reading a quote costs no time and makes no writes");
+const actual = travel.takeMapTravel(station,quote);
+assert.equal(actual.ok,true);
+assert.equal(actual.location.placeId,station.id);
+assert.equal(actual.location.calendarMinute,495);
+assert.equal(travel.getState().travelLog.length,1);
+assert.equal(cal.getClock().currentMinutes,495);
+assert.equal(cal.getPhase(),"morning");
+assert.equal(travel.takeMapTravel(station,quote).reason,"already_here");
+assert.equal(cal.getClock().currentMinutes,495);
+assert.equal(travel.getState().travelLog.length,1);
+assert.equal(cal.getClock().dayIndex,7);
+for(const [k,value] of [["visited_places",originalVisited],["merits_by_category",originalMerits],["quiz_progress",originalQuiz]]) {
+  assert.deepEqual(JSON.parse(localStorage.getItem(k)),value);
+}
+const old = travel.previewMapTravel(museum);
+cal.advanceByMinutes(5);
+assert.equal(travel.takeMapTravel(museum,old).reason,"stale");
+assert.equal(cal.getClock().currentMinutes,500);
+const savedWrite = adapter.writeTravelState;
+adapter.writeTravelState = () => false;
+assert.equal(travel.takeMapTravel(museum,travel.previewMapTravel(museum)).reason,"storage");
+adapter.writeTravelState = savedWrite;
+assert.equal(cal.getClock().currentMinutes,500,"failed arrival rolls back its clock charge");
+assert.equal(travel.getCurrentLocation().placeId,station.id);
+cal.setClock({currentMinutes:525});
+assert.equal(travel.previewMapTravel(museum).reason,"phase","arrival on a phase anchor must go through ordinary day progression");
+cal.setPhase("day_end");
+assert.equal(travel.previewMapTravel(museum).reason,"phase");
+assert.equal(cal.getClock().dayIndex,7);
