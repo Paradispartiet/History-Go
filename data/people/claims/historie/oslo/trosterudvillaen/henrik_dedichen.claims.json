@@ -22,7 +22,7 @@
       "status": "verified",
       "source_url": "https://snl.no/Henrik_Dedichen",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -33,7 +33,7 @@
       "status": "verified",
       "source_url": "https://snl.no/Henrik_Dedichen",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -44,7 +44,7 @@
       "status": "verified",
       "source_url": "https://snl.no/Henrik_Dedichen",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -55,7 +55,7 @@
       "status": "verified",
       "source_url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/trosterudvillaen/",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "institutional",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -66,7 +66,7 @@
       "status": "verified",
       "source_url": "https://snl.no/Aim%C3%A9e_Sommerfelt",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -77,7 +77,7 @@
       "status": "verified",
       "source_url": "https://snl.no/Henrik_Dedichen",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -88,9 +88,42 @@
       "status": "verified",
       "source_url": "https://commons.wikimedia.org/wiki/File:HenrikArnoldThaulowDedichen.jpg",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "archive",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "family_home",
+      "claim": "Dedichen bodde i Trosterudvillaen med Antoinette Nyblin og tre barn.",
+      "status": "verified",
+      "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+      "source_location": "Avsnitt om familien i villaen",
+      "source_type": "other_cross_checked",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "separate_buildings",
+      "claim": "Privatasylet åpnet i 1901 med to sykehusbygninger og en separat overlegevilla.",
+      "status": "verified",
+      "source_url": "https://lokalhistoriewiki.no/wiki/Henrik_Arnold_Thaulow_Dedichen_(1863%E2%80%931935)",
+      "source_location": "Avsnitt om åpningen 20. september 1901",
+      "source_type": "other_cross_checked",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "authorship",
+      "claim": "Dedichen grunnla et faglig tidsskrift i 1901, redigerte det frem til 1911 og utga medisinske artikler og bøker.",
+      "status": "verified",
+      "source_url": "https://snl.no/Henrik_Dedichen",
+      "source_location": "Forfatterskap",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
       "evidence_level": "direct"
     }
   ],
@@ -109,6 +142,10 @@
     ],
     "image": [
       "portrait"
+    ],
+    "kindLabel": [
+      "identity",
+      "establishment"
     ]
   },
   "sentence_claim_map": {
@@ -121,14 +158,56 @@
           "home"
         ]
       }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "reform"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "establishment",
+          "direction"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "home",
+          "family_home"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "separate_buildings"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claim_ids": [
+          "authorship"
+        ]
+      },
+      {
+        "sentence": 6,
+        "claim_ids": [
+          "portrait",
+          "establishment"
+        ]
+      }
     ]
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "7/7",
+    "claims_verified": "10/10",
     "fact_review": "passed",
     "editorial_review": "passed",
-    "source_verified_at": "2026-10-28",
+    "source_verified_at": "2026-12-04",
     "validator_version": "1.0.0",
     "current_status": "ready_people_v1"
   }
