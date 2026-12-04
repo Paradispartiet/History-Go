@@ -582,6 +582,29 @@
         "building_national_library", "building_neighborhood_library"].includes(entry.buildingTypeId);
   }
 
+  // Source snapshot checked 2026-12-04:
+  // https://www.munch.no/besok-oss/ and https://www.munch.no/besok-oss/apningstider/
+  // Reproduce the published regular free-admission rule in game time.
+  // This does not check real tickets, capacity, current closures or eligibility.
+  function isMunchFreeWindow(placeId, duration) {
+    if (placeId !== "munch_museet"
+      || W.CivicationCityMap?.get?.(placeId)?.buildingTypeId !== "building_highrise_art_museum") return false;
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const date = calendar?.getGameDate?.(clock?.dayIndex);
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const day = new Date(date + "T00:00:00Z");
+    if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date
+      || day.getUTCDay() !== 3 || day.getUTCDate() > 7) return false;
+    const month = day.getUTCMonth() + 1;
+    if ([7, 8, 9].includes(month)) return false;
+    // Exclude listed exceptional opening dates where a regular free evening
+    // might otherwise be falsely inferred. Other future exceptions unknown.
+    if (["01-01", "02-05", "05-01"].includes(date.slice(5))) return false;
+    const minute = clock?.currentMinutes;
+    return Number.isInteger(minute) && minute >= 18 * 60 && minute + duration <= 21 * 60;
+  }
+
   function nearbyLeisurePlaces() {
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
@@ -657,13 +680,16 @@
     library_read: { title: "Leseøkt", duration: 30,
       label: "Les eget fagstoff ved biblioteket", feedback: "Du satte av tid til å lese eget fagstoff." },
     library_project: { title: "Prosjektøkt", duration: 45,
-      label: "Arbeid med eget prosjekt ved biblioteket", feedback: "Du arbeidet en stund med ditt eget prosjekt." }
+      label: "Arbeid med eget prosjekt ved biblioteket", feedback: "Du arbeidet en stund med ditt eget prosjekt." },
+    museum_munch_free: { title: "Kunstbesøk", duration: 60,
+      label: "Simuler et kunstbesøk på MUNCH", feedback: "Du satte av en time til kunst på MUNCH." }
   });
   function outdoorActivityQuote(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
     if (kind === "park_walk" && !isMappedPark(placeId)) return null;
     if (["library_read", "library_project"].includes(kind) && !isMappedLibrary(placeId)) return null;
     const duration = LEISURE_ACTIVITIES[kind].duration;
+    if (kind === "museum_munch_free" && !isMunchFreeWindow(placeId, duration)) return null;
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
     // A not-yet-loaded day queue is not evidence of free time.
@@ -716,7 +742,8 @@
       + '" data-civi-outdoor-kind="' + escapeHtml(quote.kind)
       + '">' + escapeHtml(label + " · " + duration + " min")
       + ' · 0 kr i spillet</button>'
-      + (kind.startsWith("library_") ? '<small>Eget materiale. Tilgang til bibliotekets lokaler er ikke bekreftet.</small>' : "");
+      + (kind.startsWith("library_") ? '<small>Eget materiale. Tilgang til bibliotekets lokaler er ikke bekreftet.</small>' : "")
+      + (kind === "museum_munch_free" ? '<small>Simulert besøk etter gratiskveldsregelen kontrollert 04.12.2026. Ikke en ekte billett. <a href="https://www.munch.no/besok-oss/" target="_blank" rel="noopener noreferrer">Se museets besøksvilkår</a>.</small>' : "");
   }
 
   function decorateLeisure() {
