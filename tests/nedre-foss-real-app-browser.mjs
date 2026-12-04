@@ -111,6 +111,68 @@ try {
       await page.waitForFunction(() => document.querySelector('#pcFrontImage')?.complete &&
         document.querySelector('#pcFrontImage')?.naturalWidth > 0, null, {timeout:45000});
       await page.screenshot({path:`${outDir}/${mode.name}-front.png`});
+      // Opt-in final collections QA. Run only once all four canonical collections
+      // and the final PlaceCard profile have actually been materialized.
+      if (process.env.HG_NEDRE_FOSS_FINAL_COLLECTIONS === '1') {
+        const payload = read('data/runtime/place-open/' + id + '.json');
+        assert.deepEqual(sourcePlace.place_card_profile?.collection_ids,
+          ['people','objects','brands','historical_events']);
+        const person = payload.people.find(x=>x.id==='friedrich_gruner');
+        const objects = payload.place.objects;
+        const event = payload.place.historical_events.find(x=>x.id==='nedre_foss_gard_brann_2015');
+        const brand = payload.brands.find(x=>x.id==='bjolsen_valsemolle');
+        assert.ok(person?.image && objects?.length===2 && event?.image && brand?.logo);
+        // The gallery forwards its own visible buttons to the original round
+        // click handler. Prefer those buttons in Direct mode, otherwise use
+        // the real original icon. Do not invoke a renderer or inject content.
+        const openRound = async (icon) => {
+          const gallery = page.locator('[data-pc-round-gallery-item="'+icon+'"]:visible');
+          const original = page.locator('#'+icon+':visible');
+          const button = gallery.or(original).first();
+          await button.waitFor({state:'visible',timeout:45000});
+          await button.click({timeout:15000});
+        };
+        const loadedMember = async (asset) => {
+          const file = asset.split('/').at(-1);
+          const img = page.locator('img[src*="'+file+'"]:visible').first();
+          await img.waitFor({state:'visible',timeout:30000});
+          await img.scrollIntoViewIfNeeded();
+          await page.waitForFunction(file=>Array.from(document.images).some(i=>
+            i.src.includes(file)&&i.complete&&i.naturalWidth>0&&i.getClientRects().length>0),
+            file,{timeout:30000});
+          return img;
+        };
+        const freshPlace = async () => {
+          await page.reload({waitUntil:'domcontentloaded',timeout:90000});
+          await page.waitForFunction(id=>window.__HG_APP_READY__===true &&
+            window.__HG_ROUTER_STARTED__===true &&
+            document.querySelector('#placeCard')?.dataset.currentPlaceId===id,id,{timeout:90000});
+        };
+        await openRound('pcPeopleIcon');
+        await loadedMember(person.image);
+        await page.screenshot({path:`${outDir}/${mode.name}-people.png`});
+        await freshPlace();
+        await openRound('pcObjectsIcon');
+        for(const object of objects){
+          await loadedMember(object.image);
+          await page.getByText(object.name,{exact:true}).filter({visible:true}).first().waitFor({state:'visible',timeout:20000});
+        }
+        await page.getByText(/Illustrasjon – ikke fotografi/u).filter({visible:true}).first().waitFor({state:'visible',timeout:20000});
+        await page.screenshot({path:`${outDir}/${mode.name}-objects.png`});
+        await freshPlace();
+        await openRound('pcBrandsIcon');
+        await loadedMember(brand.logo);
+        await page.getByText(brand.name,{exact:true}).filter({visible:true}).first().waitFor({state:'visible',timeout:20000});
+        await page.screenshot({path:`${outDir}/${mode.name}-brands.png`});
+        await freshPlace();
+        await openRound('pcCategoryCollectionIcon');
+        await loadedMember(event.image);
+        await page.getByText(event.name,{exact:true}).filter({visible:true}).first().waitFor({state:'visible',timeout:20000});
+        await page.screenshot({path:`${outDir}/${mode.name}-historical-events.png`});
+        console.log('PASS',mode.name,'all four collection actions and local member images');
+        await freshPlace();
+      }
+
       const text = await page.locator('#placeCard').innerText();
       assert.ok(text.length > 120, id + ': PlaceCard lacks substantive text');
       await page.waitForFunction(() =>
