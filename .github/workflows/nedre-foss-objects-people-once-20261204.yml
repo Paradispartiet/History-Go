@@ -1,0 +1,81 @@
+name: Nedre Foss Objects and tested People repairs
+on:
+  push:
+    branches: [work/oslo-akerselva-v1-bolk-20261116]
+    paths: ['.github/workflows/nedre-foss-objects-people-once-20261204.yml']
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: work/oslo-akerselva-v1-bolk-20261116
+      SELF: .github/workflows/nedre-foss-objects-people-once-20261204.yml
+      BASE: 451cfafb045acefdf64c1a43e6c34a76b367e812
+      REPAIR: 07da361cac6121732209631261a1850ed1b4aaac
+      OBJECTS: 70047ec75126f2909a5bfadf17229da5424e87ed
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Transfer exactly the tested People changes
+        run: |
+          set -euo pipefail
+          git fetch origin prep/people-current-claim-word-boundaries-20261204 prep/nedre-foss-media-fagverk-20261204
+          git diff --name-only "$BASE" "$REPAIR" > /tmp/people-paths
+          test "$(wc -l < /tmp/people-paths)" -eq 13
+          while IFS= read -r file; do
+            case "$file" in
+              data/people/claims/*.claims.json|tools/audit-people-profile-canonical.mjs|tests/people-current-claim-word-boundaries.test.mjs) ;;
+              *) echo "Unexpected repair file: $file"; exit 1 ;;
+            esac
+            git diff --quiet "$BASE" HEAD -- "$file"
+            git restore --source="$REPAIR" --staged --worktree -- "$file"
+          done < /tmp/people-paths
+          node --test tests/people-current-claim-word-boundaries.test.mjs
+          node tools/audit-people-profile-canonical.mjs --require-claims
+      - name: Transfer and validate two original schematic Objects
+        run: |
+          set -euo pipefail
+          git restore --source="$OBJECTS" --staged --worktree -- \
+            bilder/illustrasjoner/objects/nedre_foss_privilegiebrev_1651_schematic.svg \
+            bilder/illustrasjoner/objects/nedre_foss_park_mollestein_schematic.svg \
+            reports/place-production/nedre-foss-objects-schematic-candidates-20261204.json \
+            scripts/import-nedre-foss-objects.mjs
+          node scripts/import-nedre-foss-objects.mjs
+          node scripts/import-nedre-foss-objects.mjs --write
+          npm run knowledge:canonical:check
+      - name: Verify imported portrait, event and objects remain separate
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('data/runtime/place-open/nedre_foss.json','utf8'));
+          assert.equal(r.people.find(p=>p.id==='friedrich_gruner').image,'bilder/kort/people/friedrich_gruner.jpg');
+          assert.equal(r.place.historical_events.find(e=>e.id==='nedre_foss_gard_brann_2015').image,'bilder/kort/historical_events/nedre_foss_gard_brann_2015.jpg');
+          assert.equal(r.place.objects.length,2);
+          assert.ok(r.place.objects.every(o=>o.imageKind==='illustration' && fs.existsSync(o.image)));
+          assert.ok(!r.place.place_card_profile,'Final profile must await collection QA');
+          JS
+      - name: Commit only reviewed data, assets and deterministic projections
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do
+            case "$file" in
+              data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json|data/places/places_index.json|data/quiz/production_context/historie/nedre_foss.json|data/runtime/place-open/nedre_foss.json) git add -A -- "$file" ;;
+              *) echo "Unexpected unstaged file: $file"; exit 1 ;;
+            esac
+          done < <(git ls-files -m -o --exclude-standard)
+          git rm -- "$SELF"
+          git diff --cached --check
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse "origin/$BRANCH")" = "$GITHUB_SHA"
+          git commit -m 'Integrate verified People claim repairs and Nedre Foss documented Objects'
+          git push origin "HEAD:refs/heads/$BRANCH"
