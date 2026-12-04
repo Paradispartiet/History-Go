@@ -629,6 +629,61 @@
       .slice(0, 4);
   }
 
+  // Pilot activity: spend time observing the surroundings outdoors at a
+  // confirmed arrival, not entry to a venue or a physical History Go visit.
+  const OUTDOOR_MINUTES = 15;
+  function outdoorActivityQuote(placeId) {
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    // A not-yet-loaded day queue is not evidence of free time.
+    const runtime = W.CivicationDailyMailBuilder?.inspect?.()?.runtime;
+    if (!Array.isArray(runtime?.items) || !calendar?.setClock) return null;
+    const place = nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
+    if (!place || place.phaseMinutesAfterTravel <= OUTDOOR_MINUTES) return null;
+    const key = "civi_leisure_outdoor:" + place.id;
+    return { placeId: place.id, name: place.name, day: clock.dayIndex,
+      start: clock.currentMinutes, end: clock.currentMinutes + OUTDOOR_MINUTES,
+      phase: clock.phase, duration: OUTDOOR_MINUTES, costNok: 0,
+      key, completed: !!clock.dailyFlags?.[key] };
+  }
+
+  function completeOutdoorActivity(quoted) {
+    if (!quoted?.placeId) return { ok: false, reason: "unavailable" };
+    const current = outdoorActivityQuote(quoted.placeId);
+    if (!current || current.completed || !["day", "start", "end", "phase"]
+        .every(key => current[key] === quoted[key])) return { ok: false, reason: "stale" };
+    const calendar = W.CivicationCalendar;
+    const before = calendar.getClock();
+    // Single canonical calendar write: time and completion are saved together.
+    // No wallet, merit, physical visit, relationship or skill writes.
+    try {
+      calendar.setClock({
+        currentMinutes: current.end,
+        lastAdvancedAt: Date.now(),
+        dailyFlags: { ...(before.dailyFlags || {}), [current.key]: {
+          day: current.day, startMinute: current.start, endMinute: current.end
+        } }
+      });
+    } catch { return { ok: false, reason: "storage" }; }
+    const saved = calendar.getClock();
+    if (saved.dayIndex !== current.day || saved.currentMinutes !== current.end
+        || !saved.dailyFlags?.[current.key]) return { ok: false, reason: "storage" };
+    try { W.dispatchEvent(new Event("updateProfile")); } catch {}
+    scheduleRender();
+    return { ok: true, activity: current };
+  }
+
+  function outdoorActivityHtml(place) {
+    const quote = outdoorActivityQuote(place.id);
+    if (!quote) return "";
+    if (quote.completed) return '<small>Utendørsavbrekk gjennomført i dag.</small>';
+    return '<button type="button" class="civi-spatial-map-btn" data-civi-outdoor-place="'
+      + escapeHtml(quote.placeId) + '" data-civi-outdoor-day="' + quote.day
+      + '" data-civi-outdoor-start="' + quote.start + '" data-civi-outdoor-end="' + quote.end
+      + '" data-civi-outdoor-phase="' + escapeHtml(quote.phase)
+      + '">Bruk 15 min på å se på omgivelsene · 0 kr i spillet</button>';
+  }
+
   function decorateLeisure() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
@@ -641,7 +696,7 @@
         + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " spillmin reise (standard)")
           + " · " + p.phaseMinutesAfterTravel + " min igjen i fasen etter reise")
         + '</small></span><button type="button" class="civi-spatial-map-btn" data-civi-leisure-place="'
-        + escapeHtml(p.id) + '">Se sted</button></li>').join("") + '</ul>';
+        + escapeHtml(p.id) + '">Se sted</button>' + outdoorActivityHtml(p) + '</li>').join("") + '</ul>';
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
     section.id = LEISURE_ID;
@@ -717,6 +772,21 @@
   function handleClick(event) {
     const target = event?.target;
     if (!target?.closest) return;
+    const outdoorBtn = target.closest("[data-civi-outdoor-place]");
+    if (outdoorBtn) {
+      event.preventDefault();
+      const result = completeOutdoorActivity({
+        placeId: outdoorBtn.getAttribute("data-civi-outdoor-place"),
+        day: Number(outdoorBtn.getAttribute("data-civi-outdoor-day")),
+        start: Number(outdoorBtn.getAttribute("data-civi-outdoor-start")),
+        end: Number(outdoorBtn.getAttribute("data-civi-outdoor-end")),
+        phase: outdoorBtn.getAttribute("data-civi-outdoor-phase")
+      });
+      try { W.showToast?.(result.ok ? "Du brukte 15 spillminutter på omgivelsene. Ingen kostnad."
+        : "Tiden eller stedet har endret seg. Se de tilgjengelige valgene på nytt."); } catch {}
+      scheduleRender();
+      return;
+    }
     const leisureBtn = target.closest("[data-civi-leisure-place]");
     if (leisureBtn) {
       event.preventDefault();
@@ -780,6 +850,8 @@
     enrichAction,
     getDayPlan,
     nearbyLeisurePlaces,
+    outdoorActivityQuote,
+    completeOutdoorActivity,
     contextAnchor,
     openMap,
     openAction,
