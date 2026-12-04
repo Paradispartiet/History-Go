@@ -25,12 +25,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et navn på riktig sted",
-      "tekst": "Du krevde at Arvid skilte programkontakt fra adgangsliste. Nå ser Mira navnet ditt i et tidlig utkast og spør om hun dermed er ventet som musiker. Det er hun ikke.",
+      "tekst": "Mira har sett navnet ditt på en tidlig versjon av Arvids invitasjon. «Betyr det at de har satt meg opp også?» spør hun. Du hadde avklart ansvaret for programkontakt og adgang, ikke bestilt musikk.",
       "valg": [
         {
           "id": "avklar",
           "tekst": "Forklar Mira at invitasjonen ikke er en booking",
-          "konsekvensTekst": "Mira får en konkret avklaring og kan svare arrangøren på egne vilkår.",
+          "konsekvensTekst": "Du forklarer Mira hva du vet om invitasjonen. Hun kan ta eventuelle spørsmål direkte med arrangøren.",
           "effekter": {
             "flagg": {
               "samspill_mira17_spor": "avklar"
@@ -73,12 +73,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Invitasjonen du gikk fra",
-      "tekst": "Du valgte avstand til Arvids arrangement og tok ikke på deg flere tjenester. Mira har fått se et gammelt utkast og spør om du vet hvem som har ansvar for musikken.",
+      "tekst": "Du har trukket deg fra oppgavene rundt Arvids arrangement. Mira sender deg et bilde av et gammelt utkast. «Vet du hvem jeg skal spørre om musikken?»",
       "valg": [
         {
           "id": "avklar",
           "tekst": "Forklar Mira at invitasjonen ikke er en booking",
-          "konsekvensTekst": "Mira får en konkret avklaring og kan svare arrangøren på egne vilkår.",
+          "konsekvensTekst": "Du forklarer Mira hva du vet om invitasjonen. Hun kan ta eventuelle spørsmål direkte med arrangøren.",
           "effekter": {
             "flagg": {
               "samspill_mira17_spor": "avklar"
@@ -121,12 +121,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Spørsmålet som fant Mira",
-      "tekst": "Du lot ansvaret rundt Arvids invitasjon forbli uklart. Mira spør nå om utkastet hun har sett, betyr at hun er satt opp. Ingen booking eller øving er avtalt.",
+      "tekst": "Mira viser deg utkastet til Arvids invitasjon. «Er jeg satt opp til å spille?» spør hun. Du lot det gamle kontaktspørsmålet stå åpent, og det finnes ingen musikkavtale.",
       "valg": [
         {
           "id": "avklar",
           "tekst": "Forklar Mira at invitasjonen ikke er en booking",
-          "konsekvensTekst": "Mira får en konkret avklaring og kan svare arrangøren på egne vilkår.",
+          "konsekvensTekst": "Du forklarer Mira hva du vet om invitasjonen. Hun kan ta eventuelle spørsmål direkte med arrangøren.",
           "effekter": {
             "flagg": {
               "samspill_mira17_spor": "avklar"
@@ -169,12 +169,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Mira vil se teksten selv",
-      "tekst": "Mira takker for presiseringen. Hun vil lese et eventuelt nytt forslag selv før hun svarer, og ber om at ingen bruker navnet hennes uten tillatelse.",
+      "tekst": "Mira takker for opplysningene. «Hvis de vil ha meg til å spille, får de spørre meg. Jeg vil lese forslaget selv.»",
       "valg": [
         {
           "id": "presiser",
           "tekst": "Skriv tydelig at Mira ikke er bekreftet",
-          "konsekvensTekst": "Du ber om at gamle og nye versjoner merkes med korrekt status. Ingen konsert oppstår av det.",
+          "konsekvensTekst": "Du ber Arvid skille den gamle versjonen fra den korrigerte, slik at Mira ikke står oppført som bekreftet.",
           "effekter": {
             "flagg": {
               "samspill_mira18_spor": "presiser"
@@ -217,12 +217,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Den gamle invitasjonen dukker opp",
-      "tekst": "Arvid sier at han har stanset delingen. Likevel har Mira mottatt en kopi uten rettelsen. Hun vil vite hva hun skal svare.",
+      "tekst": "Arvid sier at han har stanset delingen av utkastet. Mira har likevel fått en kopi. Hun spør hvilken versjon som gjelder.",
       "valg": [
         {
           "id": "presiser",
           "tekst": "Skriv tydelig at Mira ikke er bekreftet",
-          "konsekvensTekst": "Du ber om at gamle og nye versjoner merkes med korrekt status. Ingen konsert oppstår av det.",
+          "konsekvensTekst": "Du ber Arvid skille den gamle versjonen fra den korrigerte, slik at Mira ikke står oppført som bekreftet.",
           "effekter": {
             "flagg": {
               "samspill_mira18_spor": "presiser"
@@ -265,12 +265,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et navn blir tatt ut",
-      "tekst": "Arvid har rettet formuleringen. Mira står ikke som bekreftet musiker og beholder retten til å velge selv.",
+      "tekst": "Arvid har rettet teksten slik at Mira ikke står oppført som bekreftet musiker.",
       "valg": [
         {
           "id": "behold",
           "tekst": "Behold den presise formuleringen",
-          "konsekvensTekst": "Den konkrete rettelsen blir stående. Ingen automatisk avtale eller betaling følger med.",
+          "konsekvensTekst": "Du lar rettelsen stå uten å legge til en ny musikkpost.",
           "effekter": {
             "flagg": {
               "samspill_mira19_ending": "presiser",
@@ -284,7 +284,7 @@
         {
           "id": "arkiver",
           "tekst": "Arkiver beslutningen og gå videre",
-          "konsekvensTekst": "Du arkiverer saken som avsluttet, uten å skrive om det tidligere valget.",
+          "konsekvensTekst": "Du tar vare på den korrigerte invitasjonen.",
           "effekter": {
             "flagg": {
               "samspill_mira19_ending": "presiser",
@@ -312,12 +312,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En samtale uten scene",
-      "tekst": "Mira har fått grunnlaget for å svare selv. Ingen øving er innkalt, og den gamle invitasjonen kan ikke brukes som løfte.",
+      "tekst": "Mira har fått opplysningene om utkastet. Hun kan selv bestemme om hun vil svare arrangøren.",
       "valg": [
         {
           "id": "behold",
           "tekst": "Stå ved beslutningen om å holde tilbake",
-          "konsekvensTekst": "Du står ved grensen. Ingen har fått noen ny oppgave eller rettighet.",
+          "konsekvensTekst": "Du lar Mira avgjøre om hun vil kontakte arrangøren.",
           "effekter": {
             "flagg": {
               "samspill_mira19_ending": "stans",
@@ -331,7 +331,7 @@
         {
           "id": "arkiver",
           "tekst": "Arkiver beslutningen og gå videre",
-          "konsekvensTekst": "Du arkiverer saken som avsluttet, uten å skrive om det tidligere valget.",
+          "konsekvensTekst": "Du legger bort den gamle invitasjonen.",
           "effekter": {
             "flagg": {
               "samspill_mira19_ending": "stans",
@@ -359,12 +359,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Hva de andre tar med seg",
-      "tekst": "Historieboka viser hva du valgte, hvem som fikk en presisering, og hvilke planer som ble endret. Ingen møteplikt, booking, oppdrag eller betaling er opprettet.",
+      "tekst": "Du avslutter samtalene om invitasjonen. Mira har ingen avtalt prøve eller opptreden.",
       "valg": [
         {
           "id": "lukk",
           "tekst": "Avslutt kapitlet",
-          "konsekvensTekst": "Konsekvensene blir liggende i arkivet og kan brukes av senere kapitler.",
+          "konsekvensTekst": "Du legger bort meldingene om programmet.",
           "effekter": {
             "flagg": {
               "samspill_mira19_kapittel_avsluttet": true
