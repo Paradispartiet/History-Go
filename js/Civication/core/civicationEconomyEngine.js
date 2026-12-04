@@ -172,7 +172,8 @@ function getThursdayProofForClosedDay(day) {
 /** @param {any} proof */
 function getThursdayPC(proof) {
   const careerId = proof.employment.careerId;
-  const career = window.HG_CAREERS?.find((/** @type {CiviEconomyCareer} */ row) => row.career_id === careerId);
+  const career = Array.isArray(window.HG_CAREERS)
+    ? window.HG_CAREERS.find((/** @type {CiviEconomyCareer} */ row) => row.career_id === careerId) : null;
   const badge = window.BADGES?.find((/** @type {CiviEconomyBadge} */ row) => row.id === careerId);
   if (!career || !badge) return 0;
   try {
