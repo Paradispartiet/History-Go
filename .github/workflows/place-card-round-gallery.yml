@@ -10,6 +10,8 @@ on:
       - "tests/place-card-round-gallery.test.mjs"
       - "tests/place-card-aerial-photo.test.mjs"
       - "bilder/places/aerial/**"
+      - "bilder/places/historical-aerial/**"
+      - "tests/place-card-historical-aerial-photo.test.mjs"
       - ".github/workflows/place-card-round-gallery.yml"
   workflow_dispatch:
 
@@ -32,4 +34,4 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Verify full images, Brands placement and popup forwarding
-        run: node --test tests/place-card-round-gallery.test.mjs tests/place-card-aerial-photo.test.mjs
+        run: node --test tests/place-card-round-gallery.test.mjs tests/place-card-aerial-photo.test.mjs tests/place-card-historical-aerial-photo.test.mjs
