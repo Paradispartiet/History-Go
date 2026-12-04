@@ -187,7 +187,7 @@
         !Number.isSafeInteger(place.portions) || place.portions < 1 || place.portions > 12 ||
         (place.priceMinor !== null && place.priceMinor !== undefined &&
           (!Number.isSafeInteger(place.priceMinor) || place.priceMinor < 0 || place.priceMinor > 5000000)) ||
-        (place.priceKind !== undefined && !["exact", "from", "multiple"].includes(place.priceKind))) {
+        (place.priceKind !== undefined && !["exact", "from", "multiple", "unspecified"].includes(place.priceKind))) {
       throw new Error("Invalid restaurant meal");
     }
     // A restaurant replaces the pending home-cooked meal at this exact slot.
@@ -471,6 +471,38 @@
       : { meal, mealLabel: MEALS[meal].label, kind: "unplanned" };
   }
 
+  // Read-only budget estimate for one serving on a specific public menu.
+  // A quote is NOT a place mapping, payment, reservation or confirmed stock.
+  function previewCafeVisit(row, restaurantId, nowMillis=Date.now()) {
+    const r=row?.restaurant, d=row?.dish, m=row?.menu;
+    const fail=reason=>({ok:false,reason});
+    if(typeof restaurantId!=="string" || !restaurantId.trim() || r?.id!==restaurantId
+      || r?.city!=="Oslo" || typeof r.name!=="string" || !r.name.trim()
+      || typeof r.address!=="string" || !r.address.trim() || typeof d?.name!=="string" || !d.name.trim())
+      return fail("BRANCH_REQUIRED");
+    if(!["exact","canonical"].includes(row?.match?.type))return fail("DISH_MATCH_REQUIRED");
+    if(d.currency!=="NOK" || d.priceKind!=="exact" || !Number.isSafeInteger(d.priceMinor)
+      || d.priceMinor<=0 || d.priceMinor>5000000)return fail("EXACT_PRICE_REQUIRED");
+    const seen=Date.parse(m?.observedAt||""),checked=Date.parse(m?.lastCheckedAt||""),until=Date.parse(m?.freshUntil||"");
+    let source;
+    try {source=new URL(m?.sourceUrl);} catch{return fail("MENU_EVIDENCE_REQUIRED");}
+    if(source.protocol!=="https:"||source.username||source.password||!Number.isFinite(nowMillis)
+      || ![seen,checked,until].every(Number.isFinite) || seen>checked || checked>nowMillis || until<=nowMillis)
+      return fail("MENU_EVIDENCE_REQUIRED");
+    const dayIndex=window.CivicationCalendar?.getClock?.()?.dayIndex;
+    if(!Number.isSafeInteger(dayIndex)||dayIndex<1)return fail("INVALID_GAME_DAY");
+    const finance=getRestaurantFinanceSnapshot(getWeekKey(dayIndex));
+    if(!finance.nokActive||finance.balanceMinor===null)return fail("NOK_NOT_ACTIVE");
+    const amountMinor=d.priceMinor;
+    return {ok:true,restaurantId,restaurantName:r.name,address:r.address,dishName:d.name,amountMinor,
+      menuSourceUrl:source.href,menuCheckedAt:m.lastCheckedAt,menuFreshUntil:m.freshUntil,
+      dayIndex,balanceMinor:finance.balanceMinor,afterPurchaseMinor:finance.balanceMinor-amountMinor,
+      affordable:amountMinor<=finance.balanceMinor,
+      afterKnownPlansAndPurchaseMinor:finance.afterKnownPlansMinor===null?null:finance.afterKnownPlansMinor-amountMinor,
+      remainingRestaurantBudgetMinor:finance.remainingMinor===null?null:finance.remainingMinor-amountMinor,
+      hasUncertainPlans:finance.hasUncertainPrices,priceOnly:true};
+  }
+
   window.CivicationMealPlan = Object.freeze({
     DAYS: Object.freeze(DAYS.slice()),
     MEALS: Object.freeze(clone(MEALS)),
@@ -478,6 +510,6 @@
     getWeekKey, getWeek, getRecipes, setMeal, setPeople, applyTemplate,
     getShoppingList, getIngredientIdsByMeal, suggestionForTime,
     setRestaurantBudgetNok, setRestaurantMeal, getRestaurantSummary,
-    getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal
+    getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal, previewCafeVisit
   });
 })();

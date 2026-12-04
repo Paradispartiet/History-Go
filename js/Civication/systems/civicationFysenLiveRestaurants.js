@@ -47,7 +47,7 @@
       dish: { name: d.name.trim(),
         priceMinor: d.currency === "NOK" && Number.isSafeInteger(d.priceMinor) &&
           d.priceMinor >= 0 && d.priceMinor <= 5000000 ? d.priceMinor : null,
-        priceKind: ["exact", "from", "multiple"].includes(d.priceKind) ? d.priceKind : "exact",
+        priceKind: ["exact", "from", "multiple"].includes(d.priceKind) ? d.priceKind : "unspecified",
         currency: d.currency === "NOK" ? "NOK" : null
       },
       restaurant: {
