@@ -12361,21 +12361,22 @@
       "valg": [
         {
           "id": "svar",
-          "tekst": "Svar ja til søndag.",
+          "tekst": "Foreslå søndag klokka fire ved kiosken.",
           "effekter": {
             "flagg": {
-              "wa_e_c01_torsdag_kveld": "ny_avtale"
+              "wa_e_c01_torsdag_kveld": "ny_avtale",
+              "wa_e_c01_torsdag_sondag_avtalt": true
             },
             "relasjoner": {
               "venn": 1
             },
             "threads": {
               "wave_e_torsdag": {
-                "status": "completed"
+                "status": "active"
               }
             }
           },
-          "konsekvensTekst": "«Greit», skriver han. «Men da tar du med kaffe.»"
+          "konsekvensTekst": "«Fire passer», skriver Jonas. «Denne gangen tar du med kaffe.» Du legger avtalen inn på søndag."
         },
         {
           "id": "vent",
@@ -12428,7 +12429,7 @@
             },
             "threads": {
               "wave_e_torsdag": {
-                "status": "completed"
+                "status": "active"
               }
             }
           },
@@ -12451,6 +12452,126 @@
             }
           },
           "konsekvensTekst": "Da du tar opp telefonen igjen, er det ikke kommet flere meldinger."
+        }
+      ]
+    },
+    {
+      "id": "wave_e_c01_torsdag_fredag",
+      "threadId": "wave_e_torsdag",
+      "fase": "ettermiddag",
+      "dag": 5,
+      "livsdagFra": 5,
+      "etterValgDager": {
+        "flagg": "wa_e_c01_torsdag_avtalt",
+        "dager": 2
+      },
+      "visningstype": "samtale",
+      "avsender": "venn",
+      "tilgjengelighet": "start",
+      "prioritet": 5,
+      "conditions": {
+        "flagg": {
+          "wa_e_c01_torsdag_kveld": "beklaget"
+        }
+      },
+      "tittel": "Jonas spør ikke om vakta",
+      "tekst": "Jonas sender et bilde av den blå termosen på kjøkkenbenken. Under står det: «Jeg hadde med den i går.» Du leser meldingen en gang til før du svarer.",
+      "valg": [
+        {
+          "id": "foresla_sondag",
+          "tekst": "Si at du burde ha ringt før han gikk. Spør om søndag klokka fire.",
+          "konsekvensTekst": "«Ved kiosken», svarer Jonas. «Men ring hvis du ikke rekker det. Jeg går ikke hjemmefra før jeg har hørt fra deg.»",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_sondag_avtalt": true
+            },
+            "threads": {
+              "wave_e_torsdag": {
+                "status": "active"
+              }
+            },
+            "relasjoner": {
+              "venn": 1
+            }
+          }
+        },
+        {
+          "id": "gi_tid",
+          "tekst": "Svar at du skjønner hvorfor han ble irritert. Ikke be om en ny avtale ennå.",
+          "konsekvensTekst": "Han svarer ikke med en gang. Senere på kvelden kommer det: «Takk for at du sa det.»",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_fredag": "venter"
+            },
+            "threads": {
+              "wave_e_torsdag": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_c01_torsdag_sondag",
+      "threadId": "wave_e_torsdag",
+      "fase": "ettermiddag",
+      "dag": 7,
+      "livsdagFra": 7,
+      "etterValgDager": {
+        "flagg": "wa_e_c01_torsdag_avtalt",
+        "dager": 4
+      },
+      "visningstype": "samtale",
+      "avsender": "venn",
+      "tilgjengelighet": "start",
+      "prioritet": 5,
+      "conditions": {
+        "flagg": {
+          "wa_e_c01_torsdag_sondag_avtalt": true
+        }
+      },
+      "tittel": "To kopper, én termos",
+      "tekst": "Det er søndag, og kiosken har stengt tidlig. Jonas har spurt om du er på vei. Du kan se trappa fra hjørnet; det er plass til to, selv om luka er igjen.",
+      "valg": [
+        {
+          "id": "mot",
+          "tekst": "Svar at du er ved hjørnet. Sett deg med ham på trappa.",
+          "konsekvensTekst": "Du heller kaffe i begge koppene. Jonas prøver den med den skeive hanken. «Litt for sterk,» sier han. Han drikker den likevel.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_sondag": "mottes"
+            },
+            "threads": {
+              "wave_e_torsdag": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": 3
+            }
+          }
+        },
+        {
+          "id": "avlys",
+          "tekst": "Ring før han går. Si at det ikke blir noe møte i dag.",
+          "konsekvensTekst": "«Greit,» sier Jonas. Du hører at han stopper midt i et skritt. «Da rekker jeg å ta den andre bussen.» Dere avtaler ikke en ny dag.",
+          "effekter": {
+            "flagg": {
+              "wa_e_c01_torsdag_sondag": "avlyst"
+            },
+            "threads": {
+              "wave_e_torsdag": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": 0
+            }
+          }
         }
       ]
     }

@@ -118,7 +118,7 @@ for (const plan of ['varsle', 'behold', 'ikke_varsle']) {
     default: assert.equal(agenda[0].status, 'ikke_gjennomfort');
   }
   if (plan === 'behold') assert.equal(agenda.length, 1);
-  else assert.deepEqual(agenda.slice(1).map(x => [x.dayIndex, x.startMinutes, x.endMinutes, x.status]),
+  else assert.deepEqual(agenda.filter(x => x.id === 'torsdag_ekstravakt').map(x => [x.dayIndex, x.startMinutes, x.endMinutes, x.status]),
     [[8, 1080, 1200, 'avtalt']], 'acceptance never certifies a worked shift');
 }
 const withoutJob = S.selectRole(reload(saved, work), free);
@@ -165,7 +165,7 @@ day(attended, work, { [p + 'butikk']: 'varsle', [p + 'vakt']: 'jobb_og_overlever
 assert.deepEqual(witnessAtOffer, ['avtalt']);
 assert.deepEqual(played(attended), ['butikk', 'vakt', 'varslet']);
 assert.equal(calendar.getThursdayWorkProof(reload(attended, work)).minutes, 120);
-assert.equal(calendar.getThursdayAgenda(attended).at(-1).status, 'gjennomfort');
+assert.equal(calendar.getThursdayAgenda(attended).find(x => x.id === 'torsdag_ekstravakt').status, 'gjennomfort');
 
 const didNotWork = reload(saved, work);
 day(didNotWork, work, { [p + 'butikk']: 'ikke_varsle', [p + 'vakt']: 'meld_forfall' });
@@ -196,7 +196,8 @@ const vm = require('node:vm');
 global.deriveTierFromPoints = () => ({ tierIndex: 0 });
 global.weekKey = () => 'fixture';
 const careers = require('../data/Civication/hg_careers.json');
-global.HG_CAREERS = careers.careers;
+global.HG_CAREERS = careers.careers.map(c => ({ ...c, economy: { ...c.economy,
+  risk: { ...c.economy.risk, layoff_chance_per_week: 0 } } }));
 global.CIVI_CAREER_RULES = [careers];
 global.BADGES = [{ id: 'naeringsliv', tiers: [{ label: 'Ekspeditør' }] }];
 vm.runInThisContext(fs.readFileSync(require.resolve('../js/Civication/core/civicationEconomyEngine.js'), 'utf8'));
@@ -221,13 +222,13 @@ const earned = wallet.thursday_shift_v1;
 assert.equal(earned.extraPC, 1);
 assert.equal(earned.paidDayIndex, null);
 assert.equal(wallet.balance, 100, 'recording work is not payment');
-assert.equal(calendar.getThursdayAgenda(attended).at(-1).status, 'opptjent');
+assert.equal(calendar.getThursdayAgenda(attended).find(x => x.id === 'torsdag_ekstravakt').status, 'opptjent');
 economy.recordCompletedDay(8);
 active = null; // an ended job cannot erase completed work at the later payout
 economy.tickWeekly();
 assert.equal(wallet.thursday_shift_v1.paidDayIndex, 9);
 assert.equal(wallet.balance, 100 + Math.floor(5 / 7) + 1);
-assert.equal(calendar.getThursdayAgenda(attended).at(-1).status, 'utbetalt');
+assert.equal(calendar.getThursdayAgenda(attended).find(x => x.id === 'torsdag_ekstravakt').status, 'utbetalt');
 const afterPC = JSON.stringify(wallet);
 economy.tickWeekly();
 assert.equal(JSON.stringify(wallet), afterPC, 'weekly retry must be idempotent');
@@ -282,4 +283,41 @@ require('node:test')('actual day-end controller earns and settles the shift once
   assert.ok(events.includes('civi:dayPhaseChanged'));
   economy.tickWeekly();
   assert.equal(wallet.balance, 101);
+});
+
+require('node:test')('Jonas follows up Friday and keeps only confirmed Sunday plans across reload and job changes', () => {
+  active = actualPosition;
+  global.CivicationLifestoryShellState = { harJobb: true };
+  calendar.setClock({ dayIndex: 8 });
+  const letHimWait = reload(saved, work);
+  day(letHimWait, work, { [p + 'butikk']: 'ikke_varsle', [p + 'ikke_varslet']: 'beklag' });
+  assert.equal(calendar.getThursdayAgenda(letHimWait).some(r => r.id === 'sondag_jonas'), false);
+  function finishNext(s, c, dayIndex, choices = {}) {
+    s = reload(s, c);
+    R.startNextDay(s, c);
+    calendar.setClock({ dayIndex });
+    s.kalenderDag = dayIndex;
+    return day(s, c, choices);
+  }
+  const giveTime = finishNext(letHimWait, work, 9, { [p + 'fredag']: 'gi_tid' });
+  assert.equal(calendar.getThursdayAgenda(giveTime).some(r => r.id === 'sondag_jonas'), false);
+  const repair = finishNext(letHimWait, work, 9, { [p + 'fredag']: 'foresla_sondag' });
+  assert.deepEqual(calendar.getThursdayAgenda(repair).filter(r => r.id === 'sondag_jonas')
+    .map(r => [r.dateISO, r.startMinutes, r.status]), [['2026-01-11', 960, 'avtalt']]);
+  const saturday = finishNext(repair, work, 10);
+  assert.equal(played(saturday).includes('sondag'), false);
+  const sundayWork = finishNext(saturday, work, 11);
+  assert.equal(played(sundayWork).filter(x => x === 'sondag').length, 1);
+  assert.equal(calendar.getThursdayAgenda(reload(sundayWork, work)).at(-1).status, 'gjennomfort');
+
+  const unemployedSunday = S.selectRole(reload(saturday, work), free);
+  unemployedSunday.kalenderDag = 11;
+  unemployedSunday.livsdag = 11;
+  active = null;
+  global.CivicationLifestoryShellState = { harJobb: false };
+  day(unemployedSunday, free, { [p + 'sondag']: 'avlys' });
+  assert.ok(played(unemployedSunday).includes('sondag'));
+  assert.equal(calendar.getThursdayAgenda(unemployedSunday).at(-1).status, 'avlyst');
+  assert.equal(calendar.getThursdayWorkProof(unemployedSunday).minutes, 120,
+    'a later private cancellation never changes Thursday hours');
 });

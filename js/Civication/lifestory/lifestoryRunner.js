@@ -107,11 +107,20 @@
     return scene.threadId === "wave_e_torsdag";
   }
 
+  /** @param {any} state @param {any} scene */
+  function thursdaySceneCalendarDay(state, scene) {
+    const bookedDay = thursdayBooking(state)?.torsdagKalenderDag;
+    if (!Number.isSafeInteger(bookedDay)) return null;
+    if (scene.id === "wave_e_c01_torsdag_fredag") return bookedDay + 1;
+    if (scene.id === "wave_e_c01_torsdag_sondag") return bookedDay + 3;
+    return bookedDay;
+  }
+
   // Fortsettelser i delt privatliv bruker spillerens livsdag, ikke den
   // aktive jobbrollens lokale kapiteldag.
   function sceneDue(state, scene) {
     if (isThursdayPilot(scene)) {
-      const bookedDay = thursdayBooking(state)?.torsdagKalenderDag;
+      const bookedDay = thursdaySceneCalendarDay(state, scene);
       const calendar = /** @type {any} */ (globalScope).CivicationCalendar;
       const calendarDay = calendar?.getClock?.()?.dayIndex;
       if (Number.isSafeInteger(bookedDay) && (state.kalenderDag !== bookedDay
@@ -135,7 +144,8 @@
     return content.scenes.some(scene => Number.isInteger(scene.livsdagFra)
       && !content.fortsettelse
       && !state.spilteScener.includes(scene.id)
-      && (!isThursdayPilot(scene) || !(state.kalenderDag > thursdayBooking(state)?.torsdagKalenderDag))
+      && (!isThursdayPilot(scene) || thursdaySceneCalendarDay(state, scene) === null
+        || !(state.kalenderDag > thursdaySceneCalendarDay(state, scene)))
       && (!scene.etterValgDager || Number.isInteger(state.privatHistorie?.flaggDager?.[scene.etterValgDager.flagg]))
       && Object.entries(scene.conditions?.flagg || {}).every(([key, value]) => state.tidligereValg[key] === value));
   }

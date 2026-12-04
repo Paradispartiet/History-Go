@@ -2322,9 +2322,9 @@
       opptjent: "lønn opptjent", utbetalt: "lønn utbetalt",
       ikke_gjennomfort: "ikke gjennomført", ikke_bekreftet_utfort: "ikke bekreftet utført"
     });
-    return '<section data-lifestory-thursday-agenda aria-label="Torsdag i spillkalenderen"><h3>Torsdag i spillkalenderen</h3>'
+    return '<section data-lifestory-thursday-agenda aria-label="Avtaler og vakt"><h3>Avtaler og vakt</h3>'
       + rows.map((/** @type {any} */ row) => {
-        const title = row.id === "torsdag_jonas" ? "Møte med Jonas" : "Ekstravakt";
+        const title = row.id === "torsdag_ekstravakt" ? "Ekstravakt" : "Møte med Jonas";
         const date = new Intl.DateTimeFormat("nb-NO", { dateStyle: "long", timeZone: "UTC" })
           .format(new Date(row.dateISO + "T00:00:00.000Z"));
         const ends = row.endMinutes == null ? "" : "–" + calendar.minutesToLabel(row.endMinutes);

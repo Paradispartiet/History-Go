@@ -228,6 +228,18 @@
       entries.push({ id: "torsdag_ekstravakt", dayIndex, dateISO,
         startMinutes: 18 * 60, endMinutes: 20 * 60, status: shiftStatus });
     }
+    const agreedSunday = items.some((/** @type {any} */ row) =>
+      (row.sceneId === "wave_e_c01_torsdag_varslet" && row.valgId === "svar")
+      || (row.sceneId === "wave_e_c01_torsdag_fredag" && row.valgId === "foresla_sondag"));
+    const sunday = dayIndex + 3;
+    const sundayISO = getGameDate(sunday);
+    if (agreedSunday && story?.tidligereValg?.wa_e_c01_torsdag_sondag_avtalt === true && sundayISO) {
+      const result = items.find((/** @type {any} */ row) => row.sceneId === "wave_e_c01_torsdag_sondag");
+      entries.push({ id: "sondag_jonas", dayIndex: sunday, dateISO: sundayISO, startMinutes: 16 * 60,
+        endMinutes: null, status: result?.valgId === "mot" ? "gjennomfort"
+          : result?.valgId === "avlys" ? "avlyst"
+          : getClock().dayIndex > sunday ? "ikke_gjennomfort" : "avtalt" });
+    }
     return entries;
   }
 
