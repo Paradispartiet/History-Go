@@ -567,6 +567,14 @@
   function stateLabel(value) { return value === "now" ? "Nå" : value === "next" ? "Neste" : "Senere"; }
   // Optional exploration suggestions use only the loaded game map and a
   // confirmed simulated arrival. Distance is straight-line, not a route.
+  // Curated CityMap classification, not a name/category heuristic.
+  function isMappedPark(placeId) {
+    const entry = W.CivicationCityMap?.get?.(placeId);
+    return entry?.mapFunction === "urban_nature_place"
+      && typeof entry.buildingTypeId === "string"
+      && entry.buildingTypeId.endsWith("_park");
+  }
+
   function nearbyLeisurePlaces() {
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
@@ -614,11 +622,11 @@
       return Math.round(6371000 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, a)))));
     }
     return places.filter(p => validCoords(p) && norm(p.id) && norm(p.name)
-      && Object.prototype.hasOwnProperty.call(types, p.category))
+      && (Object.prototype.hasOwnProperty.call(types, p.category) || isMappedPark(p.id)))
       .map(p => {
         const minutes = travel.estimateMapTravelMinutes?.(p.id);
         const distanceMeters = airDistance(p);
-        return { id: norm(p.id), name: norm(p.name), type: types[p.category],
+        return { id: norm(p.id), name: norm(p.name), type: isMappedPark(p.id) ? "Park" : types[p.category],
           distanceMeters, travelMinutes: minutes,
           phaseMinutesAfterTravel: Number.isInteger(minutes) && minutes >= 0
             ? Math.min(1440, phaseEnd) - start - minutes : null };
@@ -632,24 +640,28 @@
   // Pilot activity: spend time observing the surroundings outdoors at a
   // confirmed arrival, not entry to a venue or a physical History Go visit.
   const OUTDOOR_MINUTES = 15;
-  function outdoorActivityQuote(placeId) {
+  const PARK_WALK_MINUTES = 30;
+  function outdoorActivityQuote(placeId, kind = "outdoor") {
+    if (kind !== "outdoor" && kind !== "park_walk") return null;
+    if (kind === "park_walk" && !isMappedPark(placeId)) return null;
+    const duration = kind === "park_walk" ? PARK_WALK_MINUTES : OUTDOOR_MINUTES;
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
     // A not-yet-loaded day queue is not evidence of free time.
     const runtime = W.CivicationDailyMailBuilder?.inspect?.()?.runtime;
     if (!Array.isArray(runtime?.items) || !calendar?.setClock) return null;
     const place = nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
-    if (!place || place.phaseMinutesAfterTravel <= OUTDOOR_MINUTES) return null;
-    const key = "civi_leisure_outdoor:" + place.id;
+    if (!place || place.phaseMinutesAfterTravel <= duration) return null;
+    const key = "civi_leisure_" + kind + ":" + place.id;
     return { placeId: place.id, name: place.name, day: clock.dayIndex,
-      start: clock.currentMinutes, end: clock.currentMinutes + OUTDOOR_MINUTES,
-      phase: clock.phase, duration: OUTDOOR_MINUTES, costNok: 0,
+      start: clock.currentMinutes, end: clock.currentMinutes + duration,
+      phase: clock.phase, kind, duration, costNok: 0,
       key, completed: !!clock.dailyFlags?.[key] };
   }
 
   function completeOutdoorActivity(quoted) {
     if (!quoted?.placeId) return { ok: false, reason: "unavailable" };
-    const current = outdoorActivityQuote(quoted.placeId);
+    const current = outdoorActivityQuote(quoted.placeId, quoted.kind || "outdoor");
     if (!current || current.completed || !["day", "start", "end", "phase"]
         .every(key => current[key] === quoted[key])) return { ok: false, reason: "stale" };
     const calendar = W.CivicationCalendar;
@@ -661,7 +673,7 @@
         currentMinutes: current.end,
         lastAdvancedAt: Date.now(),
         dailyFlags: { ...(before.dailyFlags || {}), [current.key]: {
-          day: current.day, startMinute: current.start, endMinute: current.end
+          day: current.day, startMinute: current.start, endMinute: current.end, kind: current.kind
         } }
       });
     } catch { return { ok: false, reason: "storage" }; }
@@ -673,15 +685,18 @@
     return { ok: true, activity: current };
   }
 
-  function outdoorActivityHtml(place) {
-    const quote = outdoorActivityQuote(place.id);
+  function outdoorActivityHtml(place, kind = "outdoor") {
+    const quote = outdoorActivityQuote(place.id, kind);
     if (!quote) return "";
-    if (quote.completed) return '<small>Utendørsavbrekk gjennomført i dag.</small>';
+    const title = kind === "park_walk" ? "Parkvandring" : "Utendørsavbrekk";
+    if (quote.completed) return '<small>' + title + ' gjennomført i dag.</small>';
     return '<button type="button" class="civi-spatial-map-btn" data-civi-outdoor-place="'
       + escapeHtml(quote.placeId) + '" data-civi-outdoor-day="' + quote.day
       + '" data-civi-outdoor-start="' + quote.start + '" data-civi-outdoor-end="' + quote.end
       + '" data-civi-outdoor-phase="' + escapeHtml(quote.phase)
-      + '">Bruk 15 min på å se på omgivelsene · 0 kr i spillet</button>';
+      + '" data-civi-outdoor-kind="' + escapeHtml(quote.kind)
+      + '">' + (kind === "park_walk" ? "Gå en tur i parken · 30 min" : "Bruk 15 min på å se på omgivelsene")
+      + ' · 0 kr i spillet</button>';
   }
 
   function decorateLeisure() {
@@ -696,7 +711,7 @@
         + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " spillmin reise (standard)")
           + " · " + p.phaseMinutesAfterTravel + " min igjen i fasen etter reise")
         + '</small></span><button type="button" class="civi-spatial-map-btn" data-civi-leisure-place="'
-        + escapeHtml(p.id) + '">Se sted</button>' + outdoorActivityHtml(p) + '</li>').join("") + '</ul>';
+        + escapeHtml(p.id) + '">Se sted</button>' + outdoorActivityHtml(p) + outdoorActivityHtml(p, "park_walk") + '</li>').join("") + '</ul>';
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
     section.id = LEISURE_ID;
@@ -780,9 +795,10 @@
         day: Number(outdoorBtn.getAttribute("data-civi-outdoor-day")),
         start: Number(outdoorBtn.getAttribute("data-civi-outdoor-start")),
         end: Number(outdoorBtn.getAttribute("data-civi-outdoor-end")),
-        phase: outdoorBtn.getAttribute("data-civi-outdoor-phase")
+        phase: outdoorBtn.getAttribute("data-civi-outdoor-phase"),
+        kind: outdoorBtn.getAttribute("data-civi-outdoor-kind") || "outdoor"
       });
-      try { W.showToast?.(result.ok ? "Du brukte 15 spillminutter på omgivelsene. Ingen kostnad."
+      try { W.showToast?.(result.ok ? (result.activity.kind === "park_walk" ? "Du gikk en tur i parken. 30 spillminutter, ingen kostnad." : "Du brukte 15 spillminutter på omgivelsene. Ingen kostnad.")
         : "Tiden eller stedet har endret seg. Se de tilgjengelige valgene på nytt."); } catch {}
       scheduleRender();
       return;
