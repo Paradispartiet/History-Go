@@ -1,0 +1,133 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "friedrich_gruner",
+  "profile_file": "data/people/historie/oslo/akerselva/friedrich_gruner.json",
+  "identity": {
+    "canonical_identity": "Friedrich Grüner, myntmester i Christiania og kjøper av Nedre Foss i 1672.",
+    "name_variants": [
+      "Friderich Grüner",
+      "Friederich Grüner"
+    ],
+    "not": [
+      "Peter Grüner (faren)",
+      "Hans Fredrik Grüner"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "mintmaster",
+      "claim": "Friedrich Grüner overtok myntmesterembetet etter faren Peter Grüner i 1651.",
+      "source_url": "https://snl.no/Friedrich_Gr%C3%BCner",
+      "source_location": "Første avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "purchase",
+      "claim": "I 1672 kjøpte Friedrich Grüner Nedre Foss med Kongens mølle av kronen.",
+      "source_url": "https://snl.no/Friedrich_Gr%C3%BCner",
+      "source_location": "Andre avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "estate",
+      "claim": "Eiendommen omfattet området som nå heter Grünerløkka.",
+      "source_url": "https://snl.no/Friedrich_Gr%C3%BCner",
+      "source_location": "Andre avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "portrait",
+      "claim": "Oslo Museum har et portrett av Friedrich Grüner, OB.00033, fra 1600-tallet, malt i olje på kobber.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Friderich_Gruner_OB.00033.jpg",
+      "source_location": "Summary: title, depicted people, date, medium, accession number",
+      "source_type": "archive",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "mintmaster"
+    ],
+    "year": [
+      "purchase"
+    ],
+    "placeId": [
+      "purchase"
+    ],
+    "places[nedre_foss]": [
+      "purchase"
+    ],
+    "image": [
+      "portrait"
+    ],
+    "cardImage": [
+      "portrait"
+    ],
+    "imageMeta": [
+      "portrait"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "mintmaster",
+          "purchase"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "mintmaster"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "purchase"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "estate"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "portrait"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "4/4",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2026-12-04",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}
