@@ -321,4 +321,30 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(preview("A").appointment.travelMinutes, null);
   assert.equal(preview("A").appointment.latestDeparture, null);
   assert.deepEqual(localStorage.writes, []);
+
+  // Read-only leisure suggestions from the same simulated arrival.
+  // Coordinates are test fixtures, not production locations.
+  scope.CivicationTravelState = travel;
+  scope.CivicationHistoryGoPlaceLayer = { getPlaces: () => [
+    { id: "deichman_bjorvika", name: "Bibliotek", category: "litteratur", lat: 59.9, lon: 10.75 },
+    { id: "park_fixture", name: "Park", category: "natur", lat: 59.901, lon: 10.75 },
+    { id: "museum_fixture", name: "Museum", category: "kunst", lat: 59.902, lon: 10.75 },
+    { id: "remote_fixture", name: "Museum langt unna", category: "kunst", lat: 60.1, lon: 10.75 },
+    { id: "shop_fixture", name: "Butikk", category: "naeringsliv", lat: 59.9001, lon: 10.75 },
+    { id: "unknown_fixture", name: "Ukjent sted", category: "natur", lat: null, lon: null }
+  ] };
+  const leisure = () => scope.CivicationSpatialDayBridge.nearbyLeisurePlaces();
+  assert.equal(leisure().length, 0, "an unresolved appointment in the same phase holds suggestions back");
+  rows[1].status = "answered";
+  assert.equal(leisure().map(p => p.id).join(","), "deichman_bjorvika,park_fixture,museum_fixture");
+  assert.equal(leisure()[0].travelMinutes, 0);
+  assert.equal(leisure()[1].travelMinutes, 15);
+  assert.equal(leisure()[1].phaseMinutesAfterTravel, 155);
+  assert.deepEqual(localStorage.writes, [], "reading leisure choices does not change the clock or place");
+  cal.setClock({ currentMinutes: 880 });
+  assert.equal(leisure().map(p => p.id).join(","), "deichman_bjorvika");
+  cal.setClock({ currentMinutes: 890 });
+  assert.equal(leisure().length, 0, "too little time left in the current phase");
+  cal.setClock({ dayIndex: 9, currentMinutes: 730 });
+  assert.equal(leisure().length, 0, "yesterday's location is not today's confirmed arrival");
 }
