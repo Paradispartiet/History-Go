@@ -86,7 +86,12 @@ assert.strictEqual(view.scene.id, "privat_morgen_start", "dagen starter privat (
 Runner.applyChoice(state, content, "privat_morgen_start", view.scene.valg[0].id);
 
 view = Runner.getView(state, content);
+assert.strictEqual(view.scene.id, "morgen_01_din_egen_plan", "egne planer før avreise");
+Runner.applyChoice(state, content, view.scene.id, "sette_av_en_time");
+assert.equal(state.tidligereValg.egen_time_satt, true);
+view = Runner.getView(state, content);
 assert.strictEqual(view.scene.id, "apning_01_forste_okt", "første jobbscene: første kasseøkt");
+assert.equal(view.scene.fase, "formiddag");
 
 // Grundig åpning låser opp prisfeil-krisen i formiddagsfasen.
 const result = Runner.applyChoice(state, content, "apning_01_forste_okt", "sjekk_plakatene");

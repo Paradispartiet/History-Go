@@ -561,6 +561,9 @@
 
   function buildChoicesHtml(action) {
     const mailId = String(action.id || "");
+    if (action.isStoryCheckpoint) {
+      return '<div class="civi-next-action-choices"><button class="civi-btn primary" type="button" data-civi-next-action-story>Til Min dag</button></div>';
+    }
     if (isQueuedAction(action)) {
       return ""
         + "<p class=\"civi-next-action-sub muted\">Saken er klar, men må åpnes i innboksen før den kan besvares.</p>"
@@ -1058,7 +1061,8 @@
         if (answerResult?.ok === false) {
           notifyFailure(answerResult.reason === "appointment_not_available"
             ? "Avtalen har endret seg. Se valgene som fortsatt er åpne."
-            : "Kunne ikke svare på mail", answerResult);
+            : answerResult.reason === "story_checkpoint_pending" ? "Fortsett i Min dag før du besvarer denne saken."
+              : "Kunne ikke svare på mail", answerResult);
           if (answerResult.reason === "not_found" && action?.source === "day_phase"
               && action?.status === "queued") {
             return deliverQueuedAction();
@@ -1183,6 +1187,21 @@
         return;
       }
 
+      const story = target.closest("[data-civi-next-action-story]");
+      if (story && modal.contains(story)) {
+        event.preventDefault();
+        if (!getCurrentAction()?.isStoryCheckpoint) return;
+        if (modal.closest("#civiSectionPopup.is-open")) window.CivicationMiniSectionsUI?.closePopup?.();
+        else close();
+        /** @type {HTMLButtonElement|null} */ (document.querySelector('.civi-footer button[data-category="minDag"]'))?.click();
+        const heading = /** @type {HTMLElement|null} */ (document.querySelector("#civiLifestoryPanel h3"));
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+        return;
+      }
+
       const retryBtn = target.closest("[data-civi-next-action-retry]");
       if (retryBtn && modal.contains(retryBtn) && !retryBtn.disabled && !answerInFlight) {
         event.preventDefault();
@@ -1281,7 +1300,7 @@
   }
 
   function setupEvents() {
-    ["civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "updateProfile"].forEach(function (eventName) {
+    ["civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "updateProfile"].forEach(function (eventName) {
       window.addEventListener(eventName, refresh);
     });
   }

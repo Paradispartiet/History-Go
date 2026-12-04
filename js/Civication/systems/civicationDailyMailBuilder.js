@@ -1416,7 +1416,10 @@
     // variant av samme case kunne plukkes fra katalogen samme dag.
     const plannedThreadKey = plannedPrimary ? threadKeyForMail(plannedPrimary) : "";
     const excludedThreadKeys = new Set(isCaseThreadKey(plannedThreadKey) ? [plannedThreadKey] : []);
-    const dayPool = collapsePoolToCanonicalThreads(pool, excludedThreadKeys, usedSourceIds);
+    const bridge = window.CivicationSharedPriceCase;
+    const supplementalPool = bridge?.useSupplementalMail
+      ? pool.filter(mail => bridge.useSupplementalMail(mail, plannedPrimary, roleScope)) : pool;
+    const dayPool = collapsePoolToCanonicalThreads(supplementalPool, excludedThreadKeys, usedSourceIds);
     const progressionContext = getDailyProgressionContext(active, state, plannedPrimary, null, plan);
     const items = [];
     const phases = Array.isArray(program?.day_structure?.phases)
@@ -2222,6 +2225,12 @@
     const eventId = norm(eventObj?.id || ctx?.eventId);
     const choiceId = norm(ctx?.choiceId);
     const daily = isDailyEvent(eventObj);
+    const kind = eventObj?.go_to_work === true ? "commute"
+      : window.CivicationSharedPriceCase?.isLinked?.(eventObj) ? "price" : null;
+    // Refuse stale buttons and direct inbox answers before any queue or clock write.
+    if (kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind)) {
+      return { ok: false, reason: "story_checkpoint_pending" };
+    }
     // Story flags are written by markAnswered before the inner answer. Keep
     // their original value so a rejected answer cannot unlock the next story.
     const narrativeBefore = daily && norm(eventObj?.source_type) === "narrative_stream"

@@ -183,7 +183,13 @@ async function report(h) {
     rolle: 'ekspeditor', dag: 1, spilteScener: ['prisfeil_02_koen']
   }) };
   assert.equal(bridge.preparePlannedEvent(candidate), candidate, 'do not guess the meaning of old story-only answers');
+  const closing = { id: 'ekspeditor_lukking_001' };
+  assert.equal(bridge.useSupplementalMail(closing, candidate, 'ekspeditor'), true, 'existing day is not reinterpreted');
   delete united.w.CivicationLifestoryState;
+  assert.equal(bridge.useSupplementalMail(closing, candidate, 'ekspeditor'), false, 'the first shift has its own handover');
+  assert.equal(bridge.useSupplementalMail(closing, { id: 'another-case' }, 'ekspeditor'), true);
+  assert.equal(bridge.useSupplementalMail(closing, candidate, 'renholder'), true);
+  assert.equal(bridge.useSupplementalMail(inventory, candidate, 'ekspeditor'), true);
 
   const event = bridge.preparePlannedEvent(candidate);
   assert.deepEqual(Array.from(event.choices, c => c.id), ['A', 'B', 'C', 'D', 'E']);

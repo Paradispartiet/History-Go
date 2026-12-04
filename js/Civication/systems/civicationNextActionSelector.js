@@ -293,8 +293,16 @@
   function getCurrent() {
     const inspection = getInspection();
     const phaseAction = getPhaseAction(inspection);
-    if (phaseAction) return phaseAction;
-    return getInboxAction();
+    const action = phaseAction || getInboxAction();
+    if (!action) return null;
+    const event = window.CivicationMailEngine?.getMail?.(action.id)?.event;
+    const kind = action.slot === "go_to_work" || event?.go_to_work === true ? "commute"
+      : window.CivicationSharedPriceCase?.isLinked?.(event) ? "price" : null;
+    const checkpoint = kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind);
+    return checkpoint ? {
+      ...action, ...checkpoint, summary: "", situation: [], choices: [], status: "story_checkpoint", isQueued: false,
+      isAnswerable: false, isStoryCheckpoint: true
+    } : action;
   }
 
   window.CivicationNextActionSelector = {

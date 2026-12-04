@@ -19,12 +19,23 @@
       event?.source_type === "planned" && event?.daily_mail_meta?.source_mail_id === MAIL;
   }
 
+  function canStartPilot() {
+    const saved = W.CivicationLifestoryState?.load?.();
+    return saved?.rolle !== "ekspeditor" || (saved.dag === 1 && !saved.spilteScener?.includes(SCENE));
+  }
+
+  // The authored first shift already has a handover. Don't draw the generic
+  // store-closing exercises into the morning work queue for that same shift.
+  function useSupplementalMail(mail, plannedMail, roleScope) {
+    if (roleScope !== "ekspeditor" || plannedMail?.id !== MAIL || !canStartPilot()) return true;
+    return !["ekspeditor_lukking_001", "ekspeditor_lukking_002"].includes(mail?.id);
+  }
+
   function preparePlannedEvent(event) {
     if (event?.id !== MAIL || event?.source_type !== "planned" || event?.role_scope !== "ekspeditor"
         || event?.daily_mail_meta?.source_mail_id !== MAIL) return event;
-    const saved = W.CivicationLifestoryState?.load?.();
     // Don't reinterpret an already-played story choice as a new work answer.
-    if (saved?.rolle === "ekspeditor" && (saved.dag !== 1 || saved.spilteScener?.includes(SCENE))) return event;
+    if (!canStartPilot()) return event;
     const choices = Array.isArray(event.choices) ? event.choices : [];
     const selfCheck = choices.find(choice => choice.id === "D");
     if (!selfCheck || choices.map(choice => choice.id).join(",") !== "A,B,C,D") return event;
@@ -122,7 +133,7 @@
   }
 
   W.CivicationSharedPriceCase = {
-    sceneId: SCENE, preparePlannedEvent, choiceAvailable, choiceAvailableForMail, findCase,
+    sceneId: SCENE, isLinked, preparePlannedEvent, useSupplementalMail, choiceAvailable, choiceAvailableForMail, findCase,
     currentChoiceSet, currentFollowUp, receipt, recordReceipt
   };
 })(window);

@@ -49,7 +49,79 @@ async function boot({ position = cleaner, save = null, configure = () => {} } = 
     setJob(next) { active = next; w.dispatchEvent(new w.Event("updateProfile")); }
   };
 }
+async function checkRetailRhythm() {
+  let phase = "morning";
+  const configure = (w) => {
+    const phases = ["morning", "forenoon", "workday", "lunch", "afternoon", "dinner", "evening", "day_end"];
+    w.CivicationCalendar = {
+      DAY_PHASES: phases,
+      getClock: () => ({ dayIndex: 1, phase }),
+      getPhase: () => phase
+    };
+    w.eval(fs.readFileSync(path.join(ROOT, "js/Civication/lifestory/civicationSharedPriceCase.js"), "utf8"));
+    w.CivicationNextActionSelector = {
+      getCurrent: () => ({ id: "start-shift", slot: "go_to_work", isAnswerable: true, choices: [{ id: "go_to_work" }] })
+    };
+    w.CivicationNextActionUI.answerCurrent = async (id, choice) => {
+      assert.equal(id, "start-shift");
+      assert.equal(choice, "go_to_work");
+      phase = "forenoon";
+      w.dispatchEvent(new w.Event("civi:workdayStarted"));
+      return { ok: true };
+    };
+  };
+  const app = await boot({ position: clerk, configure });
+  assert.equal(app.w.CivicationLifestoryUI.retailCheckpoint("commute").subject, "Før du går på jobb");
+  app.panel.querySelector("[data-lifestory-scene='privat_morgen_start']").click();
+  app.panel.querySelector("[data-lifestory-choice='sette_av_en_time']").click();
+  assert.equal(app.current().tidligereValg.egen_time_satt, true);
+  assert.equal(phase, "morning");
+  assert.ok(app.panel.querySelector('[data-retail-wait="forenoon"]'));
+  assert.equal(app.w.CivicationLifestoryUI.getCurrentSceneInfo().sceneId, null);
+  const saved = app.current();
+  app.close();
+
+  const restored = await boot({ position: clerk, save: saved, configure });
+  const morning = restored.w.CivicationLifestoryUI;
+  assert.ok(restored.panel.querySelector('[data-retail-wait="forenoon"]'));
+  assert.equal(morning.retailCheckpoint("commute"), null);
+  assert.equal(morning.retailCheckpoint("price"), null);
+  restored.panel.querySelector("[data-retail-departure]").click();
+  assert.equal(morning.getCurrentSceneInfo().sceneId, "apning_01_forste_okt");
+  assert.equal(morning.retailCheckpoint("price").subject, "Før du tar den første kunden");
+  restored.panel.querySelector("[data-lifestory-choice='sjekk_plakatene']").click();
+  assert.equal(morning.retailCheckpoint("price"), null);
+  assert.equal(restored.current().tidligereValg.sjekket_priser_foer_aapning, true);
+  assert.equal(restored.current().tidligereValg.egen_time_satt, true);
+  await new Promise(resolve => setTimeout(resolve, 0)); // finish the departure UI promise
+  restored.w.dispatchEvent(new restored.w.Event("civi:dayReady"));
+  const reachWait = (target) => {
+    for (let i = 0; i < 25; i++) {
+      if (restored.panel.querySelector('[data-retail-wait="' + target + '"]')) return;
+      const next = restored.panel.querySelector("[data-lifestory-choice]:not([disabled])");
+      assert.ok(next, "a playable scene before " + target);
+      next.click();
+    }
+    assert.fail("could not reach " + target);
+  };
+  const enter = (target) => {
+    phase = target;
+    restored.w.dispatchEvent(new restored.w.Event("civi:dayPhaseChanged"));
+  };
+  reachWait("lunch");
+  enter("lunch");
+  assert.equal(morning.getCurrentSceneInfo().sceneId, "lunsj_01_pausen");
+  reachWait("afternoon");
+  enter("afternoon");
+  assert.equal(morning.getCurrentSceneInfo().sceneId, "varen_01_som_ikke_finnes");
+  reachWait("evening");
+  enter("evening");
+  assert.ok(restored.panel.querySelector("[data-lifestory-choice]"));
+  restored.close();
+}
+
 async function main() {
+  await checkRetailRhythm();
   // The shell may already be ready before this UI subscribes to boot events.
   const app = await boot();
   assert.equal(app.current().rolle, "renholder");

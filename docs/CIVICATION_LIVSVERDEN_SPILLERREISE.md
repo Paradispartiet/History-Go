@@ -81,3 +81,9 @@ Første arbeidsdag som Ekspeditør prøver det samme prisavviket i Min dag og in
 De fem handlingene er fortsatt forskjellige. Å stå på kasseprisen er ikke å korrigere og melde avviket. Den kombinerte handlingen krever dokumentert praktisk mestring som før. Korrigert handel, sendt melding, bekreftet mottak og verifisert retting er fire forskjellige tilstander. Et svar på en annen jobboppgave kan ikke få prisavviket til å gå videre.
 
 Piloten er avgrenset til nye dagskøer med den eksakte saken og riktig rolle. Tidligere spilte utfall blir ikke tolket på nytt; frittstående fortelling beholder sin opprinnelige løype. Dette er ikke en generell sammenslåing av alle jobbfortellinger.
+
+### Pilot: hjemme, på jobb, lunsj og vaktslutt
+
+På Ekspeditørens første dag spilles morgenvalgene før avreise. Innboksen viser «Til Min dag» når morgenen ikke er ferdig. Deretter bruker «Gå til jobb» i Min dag det samme hendelsessvaret som innboksen: kalenderen går til formiddag, og først da møter spilleren Lene og kan ta over kassa. Valget om stikkprøve fortsetter å gi dokumentert praktisk mestring. Det samme prisavviket venter til kassevalget er tatt. Ingen separat jobbstart eller ekstra belønning skrives av Min dag.
+
+Lunsjpause, ettermiddagsscener og vaktslutt venter på riktig del av dagen. Ubesvarte eldre scener som er blitt forsinket kan fortsatt gjennomføres. Kjente klokkeslett kommer fra spillets klokke, ikke fra dialogtekst; frittstående Life Story beholder scenene og valgene uten å kreve en Civication-arbeidskø. Første arbeidsdag er piloten. Nye køer for denne første vakta trekker ikke butikkstenging inn som ekstra formiddagsoppgave: vaktslutten spilles i Min dag med alle tre eksisterende valg. Stengeøvelsene blir i katalogen for senere vakter; lagrede køer endres ikke. Piloten setter ikke kjøretid for jobbpendling og slår ikke sammen andre jobb- eller lunsjhendelser.
