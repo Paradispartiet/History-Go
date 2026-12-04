@@ -802,9 +802,11 @@ if (canTag) {
     const options = presentation.options;
     const answerIndex = presentation.answerIndex;
 
-    qs.q.textContent = q.question || q.text || "";
-    qs.choices.innerHTML = options.map((opt, idx) =>
-      '<button data-idx="' + idx + '">' + opt + '</button>'
+    // Display translated text only. recordAnswer below still receives canonical q/options.
+    const view = window.HG_I18N?.localizeQuizQuestion?.(q, presentation, targetId);
+    qs.q.textContent = view?.question ?? (q.question || q.text || "");
+    qs.choices.innerHTML = (view?.options ?? options).map((opt, idx) =>
+      '<button data-idx="' + idx + '">' + esc(opt) + '</button>'
     ).join("");
     qs.progress.textContent = progressPrefix
       ? progressPrefix + " • " + (i + 1) + "/" + questions.length
@@ -1068,7 +1070,8 @@ if (setList.length) {
   const remainingAfterThis = alreadyCompleted
     ? remainingBefore
     : Math.max(totalSets - (completedBefore + 1), 0);
-  const setName = s(block?.title || block?.name || block?.label || "");
+  const originalSetName = s(block?.title || block?.name || block?.label || "");
+  const setName = window.HG_I18N?.localizeQuizSetTitle?.(tid, block, originalSetName) ?? originalSetName;
   const setIndexLabel = tfUI("ui.quiz.setIndexOfTotal", "Sett {current}/{total}", { current: setIndex + 1, total: totalSets });
   const titleSuffix = setName
     ? `${setName} · ${setIndexLabel}`

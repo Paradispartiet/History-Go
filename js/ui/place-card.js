@@ -1021,6 +1021,8 @@ async function resolvePlaceCardQuizData(place) {
  * @returns {string}
  */
 function renderPlaceCardQuizData(cardData) {
+  // This is a display copy only; never change the cached collection.
+  cardData = window.HG_I18N?.localizeQuizCard?.(cardData) || cardData;
   const title = escapePlaceCardHTML(cardData?.title || "Quizkort");
   const subtitle = escapePlaceCardHTML(cardData?.subtitle || "");
   const categoryId = String(cardData?.categoryId || "").trim().toLowerCase();
@@ -1097,7 +1099,7 @@ async function setPlaceCardQuizBack(card, quizImgEl, quizContentEl, place) {
 
   if (cardData) {
     if (quizContentEl) {
-      const signature = JSON.stringify(cardData);
+      const signature = JSON.stringify([window.HG_I18N?.getLang?.() || "nb", cardData]);
       if (quizContentEl.dataset.quizCardSignature !== signature || !quizContentEl.querySelector(".pc-rendered-quiz-card")) {
         quizContentEl.innerHTML = renderPlaceCardQuizData(cardData);
         quizContentEl.dataset.quizCardSignature = signature;
