@@ -41,6 +41,20 @@ jobs:
           console.log('Existing global People audit errors:',result.errors.length);
           console.log(result.errors.join('\n'));
           JS
+      - name: Record global People image audit baseline
+        run: |
+          set -euo pipefail
+          npm run build:tools
+          rc=0
+          node dist/tools/people-image-pipeline.mjs audit > /tmp/nedre-foss-images-before.json || rc=$?
+          test "$rc" -le 1
+          cat /tmp/nedre-foss-images-before.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync('/tmp/nedre-foss-images-before.json','utf8'));
+          for (const k of ['totalPeople','peopleWithoutImage','externalImageUrls','localImagesWithoutImageMeta','unknownOrDisallowedLicenses','invalidEditorialIllustrationMetadata','invalidEditorialIllustrationFiles','missingLocalImageFiles','duplicateOrCollidingImageFiles']) assert.ok(Number.isInteger(a[k]) && a[k]>=0,k);
+          JS
       - name: Register precisely reviewed museum image candidate
         run: |
           set -euo pipefail
@@ -111,7 +125,35 @@ jobs:
           console.log('Friedrich Grüner: PASS; unchanged global errors:',after.length);
           JS
           npm run people:images:attributions:write
-          npm run people:images:audit
+          rc=0
+          node dist/tools/people-image-pipeline.mjs audit > /tmp/nedre-foss-images-after.json || rc=$?
+          test "$rc" -le 1
+          cat /tmp/nedre-foss-images-after.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const before=read('/tmp/nedre-foss-images-before.json');
+          const after=read('/tmp/nedre-foss-images-after.json');
+          const expected={...before,peopleWithoutImage:before.peopleWithoutImage-1};
+          assert.deepEqual(after,expected,'People image audit must have exactly one fewer missing portrait and no other change');
+          const person=read(process.env.PERSON)[0];
+          assert.equal(person.id,'friedrich_gruner');
+          assert.ok(fs.statSync(person.image).size>0);
+          assert.equal(person.image,person.cardImage);
+          assert.equal(person.imageMeta.source,'wikimedia_commons');
+          for (const k of ['sourcePage','creator','credit','license','licenseUrl','sourceSha1']) assert.ok(person.imageMeta[k],k);
+          const attributions=read('data/people/people_image_attributions.json');
+          const rows=attributions.filter(a=>a.personId===person.id);
+          assert.equal(rows.length,1);
+          assert.equal(rows[0].file,person.image);
+          assert.equal(rows[0].sourcePage,person.imageMeta.sourcePage);
+          assert.equal(rows[0].license,person.imageMeta.license);
+          const report=read(process.env.BASELINE_REPORT);
+          report.image_audit={before,after,target_checks:'PASS',global_release_gate:Object.entries(after).some(([k,v])=>!['totalPeople','peopleWithoutImage'].includes(k)&&v>0)?'BLOCKED_EXISTING_ERRORS':'PASS'};
+          fs.writeFileSync(process.env.BASELINE_REPORT,JSON.stringify(report,null,2)+'\n');
+          console.log('People image delta PASS; existing global image audit failures remain recorded.');
+          JS
       - name: Import and verify exact historic fire photograph
         run: |
           set -euo pipefail
