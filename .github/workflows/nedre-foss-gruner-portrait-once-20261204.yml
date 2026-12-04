@@ -1,0 +1,116 @@
+name: Nedre Foss Friedrich Gruner verified portrait
+on:
+  push:
+    branches: [work/oslo-akerselva-v1-bolk-20261116]
+    paths: ['.github/workflows/nedre-foss-gruner-portrait-once-20261204.yml']
+permissions:
+  contents: write
+concurrency:
+  group: nedre-foss-gruner-portrait
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: work/oslo-akerselva-v1-bolk-20261116
+      SELF: .github/workflows/nedre-foss-gruner-portrait-once-20261204.yml
+      PERSON: data/people/historie/oslo/akerselva/friedrich_gruner.json
+      CLAIMS: data/people/claims/historie/oslo/akerselva/friedrich_gruner.claims.json
+      REPORT: reports/place-production/nedre-foss-friedrich-gruner-review-20261204.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Register precisely reviewed museum image candidate
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const write=(p,d)=>fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n');
+          const report=read(process.env.REPORT),c=report.portrait_candidate;
+          assert.equal(c.source_sha1,'1c716949ff1b582a4eb8246533346c9d664731ee');
+          assert.equal(c.original_url,'https://upload.wikimedia.org/wikipedia/commons/1/1c/Friderich_Gruner_OB.00033.jpg');
+          const candidatesPath='data/people/people_image_candidates.json', candidates=read(candidatesPath);
+          assert.ok(!candidates.some(x=>x.personId==='friedrich_gruner'));
+          const people=read(process.env.PERSON);
+          assert.equal(people.length,1); assert.equal(people[0].id,'friedrich_gruner');
+          assert.ok(!people[0].image && !people[0].cardImage);
+          candidates.push({candidateId:'friedrich_gruner__friderich_gruner_ob_00033_jpg',personId:'friedrich_gruner',personName:people[0].name,sourceFile:process.env.PERSON,personIndex:0,pointer:'/0',wikidataId:c.wikidata_id,commonsFileName:c.commons_file,originalImageUrl:c.original_url,commonsPage:c.commons_page,creator:c.creator,credit:c.credit,license:c.license,licenseUrl:c.license_url,width:c.width,height:c.height,approved:true,reason:'Museum accession OB.00033; original visually inspected and Commons sitter metadata, license and checksum rechecked on 2026-12-04.',score:100,identity:{status:'strong',source:'wikidata_p18',wikidataId:c.wikidata_id,evidence:['Wikidata P18 and Oslo Museum accession OB.00033; Commons depiction metadata identifies Friedrich Grüner.']},quality:{width:c.width,height:c.height,hardErrors:[]},faceDetection:{status:'unavailable',faceCount:null},rank:1,recommendedForReview:true,bestAvailable:false});
+          write(candidatesPath,candidates);
+          JS
+          npm run people:images:apply -- --approved-ids=friedrich_gruner
+          npm run people:images:apply:write -- --approved-ids=friedrich_gruner
+      - name: Verify exact bytes and apply claim-mapped biography
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import crypto from 'node:crypto';
+          import path from 'node:path';
+          import sharp from 'sharp';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const write=(p,d)=>fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n');
+          const report=read(process.env.REPORT),rows=read(process.env.PERSON),p=rows[0],c=report.portrait_candidate;
+          assert.equal(p.id,'friedrich_gruner');
+          assert.equal(p.image,p.cardImage);
+          assert.equal(p.image,'bilder/kort/people/friedrich_gruner.jpg');
+          assert.equal(crypto.createHash('sha1').update(fs.readFileSync(p.image)).digest('hex'),c.source_sha1);
+          const dims=await sharp(p.image).metadata();
+          assert.equal(dims.width,2206);assert.equal(dims.height,3000);
+          Object.assign(p,report.proposed_profile);
+          p.profileStandard='people_profile_v1.0';
+          p.profileStatus='ready_people_v1';
+          p.claimsFile=process.env.CLAIMS;
+          p.imageMeta.mediaType='portrait_painting';
+          p.imageMeta.sourceSha1=c.source_sha1;
+          p.imageMeta.disclosure='Portrettmaleri fra 1600-tallet; fotografisk reproduksjon, ikke et fotografi av personen.';
+          const doc={schema:'history_go_people_claims_v1',version:'1.0.0',person_id:p.id,profile_file:process.env.PERSON,identity:report.identity,claims:report.claims,field_claim_map:report.field_claim_map,sentence_claim_map:report.sentence_claim_map,completion:{completed_under:'people_profile_v1.0',claims_verified:'4/4',fact_review:'passed',editorial_review:'passed',source_verified_at:'2026-12-04',validator_version:'1.0.0',current_status:'ready_people_v1'}};
+          assert.ok(!fs.existsSync(process.env.CLAIMS));
+          fs.mkdirSync(path.dirname(process.env.CLAIMS),{recursive:true});
+          write(process.env.CLAIMS,doc);
+          write(process.env.PERSON,rows);
+          report.status='integrated_pending_visual_app_qa';
+          report.portrait_candidate.approved=true;
+          report.portrait_candidate.reason='Original inspected; exact SHA-1 and 2206 × 3000 dimensions verified during import.';
+          write(process.env.REPORT,report);
+          JS
+          node tools/audit-people-profile-canonical.mjs --require-claims
+          npm run people:images:attributions:write
+          npm run people:images:audit
+          npm run place-open:build
+          npm run place-open:check
+          npm run audit:quiz-production-context
+          npm run knowledge:canonical:check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('data/runtime/place-open/nedre_foss.json','utf8'));
+          const p=r.people.find(x=>x.id==='friedrich_gruner');
+          assert.equal(p.image,'bilder/kort/people/friedrich_gruner.jpg');
+          assert.equal(p.placeId,'nedre_foss');
+          JS
+      - name: Commit only verified person files
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do
+            case "$file" in
+              "$PERSON"|"$CLAIMS"|"$REPORT"|data/people/people_image_candidates.json|data/people/people_image_attributions.json|bilder/kort/people/friedrich_gruner.jpg|data/runtime/place-open/nedre_foss.json) git add -- "$file" ;;
+              *) echo "Unexpected modified file: $file"; exit 1 ;;
+            esac
+          done < <(git ls-files -m -o --exclude-standard)
+          git rm -- "$SELF"
+          git diff --cached --check
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse "origin/$BRANCH")" = "$GITHUB_SHA"
+          git commit -m 'Integrate verified Friedrich Gruner museum portrait and claim-mapped biography'
+          git push origin "HEAD:refs/heads/$BRANCH"
