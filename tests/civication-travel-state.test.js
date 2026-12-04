@@ -443,4 +443,34 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(cal.getGameDate(182), "2026-07-01");
   assert.equal(travel.takeMapTravel(museumPlace, travel.previewMapTravel(museumPlace)).ok, true);
   assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free"), null, "July excluded");
+
+  // Training alternatives share a daily completion marker; a stadium or
+  // a museum is not automatically a place to train.
+  const field = { id: "field_fixture", name: "Idrettspark", category: "sport", lat: 59.901, lon: 10.75 };
+  scope.CivicationHistoryGoPlaceLayer = { getPlaces: () => [museumPlace, field] };
+  scope.CivicationCityMap = { get: id => id === field.id
+    ? { buildingTypeId: "building_district_sports_park", mapFunction: "sport_memory_place" }
+    : null };
+  cal.setClock({ dayIndex: 183, phase: "afternoon", currentMinutes: 900, dailyFlags: {} });
+  assert.equal(bridge.outdoorActivityQuote(field.id, "training_light"), null);
+  assert.equal(travel.takeMapTravel(field, travel.previewMapTravel(field)).ok, true);
+  assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "training_light"), null);
+  const light = bridge.outdoorActivityQuote(field.id, "training_light");
+  const endurance = bridge.outdoorActivityQuote(field.id, "training_endurance");
+  assert.equal(light.duration, 20);
+  assert.equal(endurance.duration, 40);
+  localStorage.writes.length = 0;
+  assert.equal(bridge.completeOutdoorActivity(light).ok, true);
+  assert.equal(cal.getClock().currentMinutes, 935);
+  assert.equal(cal.getClock().dailyFlags.civi_leisure_training_day.kind, "training_light");
+  assert.equal(bridge.outdoorActivityQuote(field.id, "training_endurance").completed, true);
+  assert.equal(bridge.completeOutdoorActivity(endurance).ok, false);
+  assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1"]);
+  cal.setClock({ dayIndex: 184, currentMinutes: 960, dailyFlags: {} });
+  assert.equal(travel.takeMapTravel(field, travel.previewMapTravel(field)).ok, true);
+  const second = bridge.outdoorActivityQuote(field.id, "training_endurance");
+  assert.equal(second.completed, false);
+  assert.equal(second.end, 1015);
+  assert.equal(bridge.completeOutdoorActivity(second).ok, true);
+  assert.equal(cal.getClock().dailyFlags.civi_leisure_training_day.duration, 40);
 }
