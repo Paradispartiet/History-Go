@@ -1,5 +1,5 @@
 {
-  "status": "editorial_candidates_with_staged_knowledge_integration_pending",
+  "status": "editorial_and_context_reviewed_staged_integration_pending",
   "date": "2026-12-04",
   "scope": "45 replacement candidates; no active quiz, Knowledge, description, runtime or manifest mutation",
   "supersedes": "Preliminary audit note about answer positions: canonical 3.4 §7.1 requires both runtime shuffle and distributed stored answers. Candidates have 15/15/15. Giver verification wall is now resolved.",
@@ -31,12 +31,11 @@
     "runtime_question_outcome_captures": 90
   },
   "editorial_review": {
-    "coverage": "Every replacement question, all options and feedback read. General narrativ/branding/capital claims replaced by concrete literary reference, actors and bounded applications.",
+    "coverage": "All 45 candidates, options and feedback reviewed again; three peripheral biography facts replaced by object-specific making/unveiling facts. Main 42 follows approved six-set relative plan; three original art questions retained separately.",
     "remaining_concerns": [
-      "Artist-biography breadth in set 3 needs final approval against a statue-specific profile.",
-      "Four successive Lynch applications retain conceptual depth but need final progression review.",
-      "Potential semantic overlap: location versus arrival context; gift motif versus reason for municipal choice.",
-      "Some earlier theoretical goals (capital/aesthetic politics) are held in the brief, not yet restored in Knowledge."
+      "Staged packages are not active runtime/Knowledge registration.",
+      "Descriptions still have a separately documented Godt mot/Sidste Sang discrepancy.",
+      "Translations and whole-catalog ordinary CI remain pending."
     ],
     "not_proven_by_checks": "Semantic quality, legitimate Knowledge ownership, runtime art binding and historical description corrections are not established by the content audit."
   },
@@ -48,7 +47,7 @@
     },
     "coverage_and_completion": {
       "score": 3,
-      "evidence": "45/45 drafts and old ID pairs; integration and final adaptive profile pending."
+      "evidence": "45 reviewed candidates; canonical main source brief/context plus separate art layer and ten mirrored QuizCard questions; active integration remains."
     },
     "editorial_quality": {
       "score": 4,
@@ -63,24 +62,28 @@
       "evidence": "Old Knowledge links only in inventory, not certified for new meanings; no award or activation changes."
     },
     "traceability": {
-      "score": 4,
-      "evidence": "Source brief with 7 input hashes, claim inventory and question-specific citations."
+      "score": 5,
+      "evidence": "Deterministic context from all source resolver inputs; canonical claim/kilde bindings, migration inventory and exact card mirror."
     },
-    "total": 24,
-    "conclusion": "Below 27/30 completion threshold. Editorial candidates produced; no production approval or merge-ready claim."
+    "total": 25,
+    "conclusion": "25/30 for the whole still-unactivated quiz delivery; local staging/source/context work is validated, active integration and translations remain."
   },
   "pending_gates": [
-    "canonical source_brief and target registration",
-    "generated production_context",
-    "full Knowledge and alias migration",
-    "QuizCard and runtime binding",
-    "translations",
-    "mandatory quiz/templates/context/progression/theory audits on activated package"
+    "Active Knowledge registry import",
+    "Active QuizCard and runtime art-layer binding",
+    "Translations",
+    "Description claim/hash correction",
+    "Ordinary CI and production review"
   ],
   "artifact_sha256": {
-    "tigeren-source-brief-20261204.json": "d78b148c377fc0196eb9d96d0b58e9e5a5932ec1115d1bfbd68c47d70446adad",
-    "tigeren-45-question-candidate.json": "b26a8a3bbbd7c96b618c5bf373cc841b3376cc20d16d07d36c43e6c394ba3e95",
-    "tigeren-knowledge-migration-20261204.json": "1ceff1082230b7891993eae8e523494e40a45fde824965d03734248fab8f6f00"
+    "data/quiz/production_briefs/by/tigeren.json": "76dba85432186e014bc93679bc116ce7f805f3f678618a818164655ae0bbec14",
+    "data/quiz/production_context/by/tigeren.json": "5bf2ce24899f72100aa0313d6225a6339a730ea010371a5b50f7470b1ea2c0c5",
+    "reports/quiz-production/tigeren-main-42-staged.json": "b5b174682332caeb5a7007a40db1cb4d3d5610e47a846e4c32fd672b55aadf03",
+    "reports/quiz-production/tigeren-art-3-staged.json": "887f84c12174e7692dcfaa4de8c97e47be9059c74488b046372aed125843b3e5",
+    "reports/quiz-production/tigeren-45-question-candidate.json": "d43066741d110b2ee3a52a9e2e72a416551a29a8dbde5e85c337240b56148e71",
+    "reports/quiz-production/tigeren-quizcard-staged.json": "fe8e65afff38dcea9e0c7e5f327003ba79b7f81c897b06ec1db3c3341c866139",
+    "reports/quiz-production/tigeren-knowledge-migration-20261204.json": "7bdd5f4ab19cdcb3589f63390434468d2c08ca9f838d2c65f2420688e888ca4d",
+    "reports/quiz-production/tigeren-source-brief-20261204.json": "d358948fd978cdd97d4fba1210a8542605780edfe5458587c143517fa6f13247"
   },
   "knowledge_migration_counts": {
     "questions_linked_in_candidate": 45,
@@ -96,6 +99,20 @@
     "runtime_capture": "45 questions × correct and incorrect = 90 captures; exact primary ID and claim; incorrect never mastered; no read evidence before continuation",
     "runtime_scope": "Pinned canonical TypeScript engine loaded through Node type stripping; no UI, registry integration or personal-user store mutated."
   },
-  "known_activation_blocker": "The reused-quiz-ID preservation defect is fixed and regression-tested through the compiled builder. Ordinary full catalog CI, editorial profile approval, context registration, translations and QuizCard/runtime activation gates remain pending.",
-  "preservation_regression": "5/5 tests: original snapshot fingerprints; all 90 old/new claims; atomic ID-meaning collision rejection; invalid snapshot rejection; compiled generator replay retaining existing Grini and Minneparken sources with no manifest changes."
+  "known_activation_blocker": "Runtime/active registry/QuizCard integration, translations and description claim/hash repair remain. Canonical source brief, target registration, deterministic context, progression and theory checks now pass.",
+  "preservation_regression": "6/6 current tests pass, including the staged QuizCard mirror and safe single-card replacement. Earlier five preservation cases remain covered.",
+  "production_context_validation": {
+    "profile": "rich_6x7",
+    "canonical_context": "data/quiz/production_context/by/tigeren.json",
+    "checks": "reports/quiz-production/tigeren-production-context-check-20261204.json",
+    "normal_opening": 14,
+    "fact": 21,
+    "context": 12,
+    "concept_theory": 9,
+    "theory_bound": 7,
+    "method_bound": 3,
+    "supplemental_art_questions": 3,
+    "quizcard_mirrored_questions": 10,
+    "original_id_pairs_retained": 45
+  }
 }

@@ -111,7 +111,8 @@
       "claim_id": "claim_tigeren_review_02",
       "statement": "Elena Engelsen laget skulpturen.",
       "source_ids": [
-        "visit"
+        "visit",
+        "kunstner"
       ],
       "family": "fact",
       "evidence_type": "source_statement"
@@ -262,27 +263,27 @@
     },
     {
       "claim_id": "claim_tigeren_review_19",
-      "statement": "Biografien nevner Rembrandt Bugatti i denne tradisjonen.",
+      "statement": "Elena Engelsen filmet tigre som del av forarbeidet til Tigeren i Oslo.",
       "source_ids": [
-        "kunstner"
+        "giver"
       ],
       "family": "fact",
       "evidence_type": "source_statement"
     },
     {
       "claim_id": "claim_tigeren_review_20",
-      "statement": "Oslo kommunes kunstsamling har ervervet verk av Engelsen.",
+      "statement": "Christian Ringnes leste et kåseri om Tigerstaden under avdukingen av Tigeren.",
       "source_ids": [
-        "kunstner"
+        "giver"
       ],
       "family": "fact",
       "evidence_type": "source_statement"
     },
     {
       "claim_id": "claim_tigeren_review_21",
-      "statement": "Amstelpark i Amsterdam er et offentlig sted med hennes kunst.",
+      "statement": "Giverens beretning om avdukingen av Tigeren nevner fremføring av sanger fra Cats.",
       "source_ids": [
-        "kunstner"
+        "giver"
       ],
       "family": "fact",
       "evidence_type": "source_statement"
@@ -411,7 +412,7 @@
       "source_ids": [
         "byleksikon"
       ],
-      "family": "analysis",
+      "family": "fact",
       "evidence_type": "teaching_application"
     },
     {
@@ -443,7 +444,7 @@
     },
     {
       "claim_id": "claim_tigeren_review_39",
-      "statement": "Den enkeltes mentale bybilde kan avvike fra andres; et landemerke er ikke universelt kjent.",
+      "statement": "Lynchs skille mellom individuelle bybilder kan brukes til å undersøke hvordan førstegangsbesøkende beskriver orientering ved Tigeren; dette er et tenkt intervjuscenario, ikke et gjennomført feltarbeid.",
       "source_ids": [
         "lynch"
       ],
@@ -524,7 +525,8 @@
     ],
     "selected_method_ids": [
       "met_feltobservasjon",
-      "met_dataanalyse"
+      "met_dataanalyse",
+      "met_intervju_brukerperspektiv"
     ],
     "selected_topic_hook_ids": [
       "urb_offentlig_rom_ide"
@@ -537,23 +539,26 @@
       "The Image of the City",
       "Life Between Buildings"
     ],
-    "not_selected": "Housing, climate, trade structure and political conflict are not supported by this object-specific research. Symbolic capital, aesthetic politics and branding claims held for proper theory sources; their explanatory goals are retained as documented representation and role questions."
+    "not_selected": "Housing, climate, trade structure and political conflict are not supported by this object-specific research. Symbolic capital, aesthetic politics and branding claims held for proper theory sources; their explanatory goals are retained as documented representation and role questions. Bugatti, ekstern kunstsamling og Amstelpark holdes utenfor fordi forarbeid og avduking gir tettere stedsforankring."
   },
   "plan": {
-    "profile": "provisional_rich_6x7_plus_3_art",
+    "profile": "rich_6x7_plus_existing_art_layer",
     "set_count_main": 6,
     "questions_per_main_set": 7,
     "art_layer_questions": 3,
     "titles": [
       "Statuen og jubileet",
       "Diktet og byen",
-      "Kunstneren og tilblivelsen",
+      "Arbeidet og avdukingen",
       "Symbol, bruk og kilder",
       "Dokumentasjon og undersøkelse",
       "Orientering og byliv",
       "Kunstlaget"
     ],
-    "justification": "Retain existing six main sets and separate art layer for editorial comparison. Artist facts and theoretical concentration need final scope review; this does not assert approved adaptive profile."
+    "justification": "Seks selvstendige læringsoppgaver: identitet/gave; dikt og historisk bybilde; kunstnerisk forarbeid og avduking; symbolbruk og dokumenterte sammenhenger; kildegrenser og registrering; orientering og aktivitetsteori. Tre perifere biografifakta er erstattet med stedets forarbeid og avduking. Ingen nye sett tilføyes; kunstlaget beholdes separat.",
+    "status": "editorially_reviewed_for_staged_production",
+    "canonical_main_brief": "data/quiz/production_briefs/by/tigeren.json",
+    "canonical_context": "data/quiz/production_context/by/tigeren.json"
   },
   "existing_audit": {
     "canonical_questions": 45,
@@ -562,12 +567,10 @@
     "archives": "No Tigeren matches in four global archives, historie archive, manifest additions or quiz_by18 additions. Other aliases not exhaustively excluded.",
     "knowledge": "Resolved: all 57 linked IDs found in the global registry (11,760 units); scoped By registry was not complete for this target. Proposed bindings and exact old-unit snapshot are in reports/quiz-production/tigeren-knowledge-migration-20261204.json.",
     "open_items": [
-      "canonical target/source_brief registration",
-      "generated context",
-      "complete cross-category aliases/Knowledge ownership",
-      "QuizCard/runtime art-layer binding",
+      "active Knowledge registry import and whole-catalog ordinary CI",
+      "active QuizCard replacement and runtime art-layer binding",
       "translations",
-      "all mandatory production gates"
+      "historical-description claim/hash parity repair"
     ],
     "runtime_note": "Place-open payload also contains a fictional Viggo tiger person relation and legacy text. No activation or removal of that relation performed; category/alias ownership needs separate audit."
   },

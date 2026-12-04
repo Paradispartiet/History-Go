@@ -121,3 +121,33 @@ test('actual register builder retains both generations and replays without drift
     fs.rmSync(temporary, { recursive: true, force: true });
   }
 });
+
+test('staged QuizCard mirrors ten actual source questions and replaces only the existing card', () => {
+  const staged = load('reports/quiz-production/tigeren-quizcard-staged.json');
+  const main = load('reports/quiz-production/tigeren-main-42-staged.json');
+  const legacy = load('reports/quiz-production/tigeren-quizcard-legacy-20261204.json');
+  const collection = load(staged.intended_operation.file);
+  const byId = new Map(main.sets.flatMap(set => set.questions).map(q => [q.id, q]));
+  const proposed = new Map(load('reports/quiz-production/tigeren-knowledge-migration-20261204.json').proposed_units.map(u => [u.knowledge_unit_id, u]));
+  assert.equal(staged.production_status, 'not_active_staged_replacement');
+  assert.equal(staged.cards.length, 1);
+  const card = staged.cards[0];
+  assert.equal(card.card_id, legacy.card.card_id);
+  assert.equal(card.questions.length, 10);
+  assert.equal(new Set(card.questions.map(q => q.sourceQuestionId)).size, 10);
+  for (const [index, question] of card.questions.entries()) {
+    const source = byId.get(question.sourceQuestionId);
+    assert.ok(source);
+    for (const key of ['id', 'quiz_id', 'question', 'options', 'answer', 'answerIndex',
+      'canonical_claim', 'knowledge_payload', 'primary_knowledge_unit_id', 'knowledge_unit_ids',
+      'source', 'source_urls', 'claim_id', 'claim_basis', 'feedback_basis']) assert.deepEqual(question[key], source[key]);
+    assert.equal(question.number, index + 1);
+    assert.equal(question.sourceQuizId, source.quiz_id);
+    assert.ok(proposed.has(question.primary_knowledge_unit_id));
+    assert.deepEqual(card.answerKey[index], { number: index + 1, answer: source.answer });
+  }
+  assert.equal(collection.cards.filter(c => c.card_id === card.card_id).length, 1);
+  const applied = collection.cards.map(c => c.card_id === card.card_id ? card : c);
+  assert.deepEqual(applied.filter(c => c.card_id !== card.card_id), collection.cards.filter(c => c.card_id !== card.card_id));
+  assert.equal(staged.intended_operation.register_new_collection, false);
+});
