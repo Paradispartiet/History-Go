@@ -468,6 +468,20 @@
     });
   }
 
+  function walkProposalAtPlace(place, contact) {
+    if (!contact?.here || contact.encounter.socialPlaceType !== "park_public_space") return null;
+    const clock = window.CivicationCalendar?.getClock?.();
+    const phaseEnd = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+    const quote = window.CivicationSpatialDayBridge?.outdoorActivityQuote?.(String(place.id), "park_walk");
+    if (!quote || quote.completed || !Number.isFinite(phaseEnd)
+      || !Number.isInteger(clock?.currentMinutes)) return null;
+    const startMinute = Math.ceil((clock.currentMinutes + 10) / 15) * 15;
+    const endMinute = startMinute + 30;
+    if (endMinute >= Math.min(1440, phaseEnd)) return null;
+    return { kind: "park_walk", placeId: String(place.id), placeName: String(place.name),
+      dayIndex: clock.dayIndex, phase: clock.phase, startMinute, endMinute };
+  }
+
   async function buildPeopleForPlaceHtml(place) {
     try {
       const model = await window.CivicationFriendsEngine?.getCityModel?.();
@@ -476,7 +490,14 @@
       const contacts = socialContactsAtPlace(place, model, clock, arrival);
       const note = '<p class="civi-hg-place-menu-empty">Siste delte fasevalg i simuleringen, ikke sanntidsposisjon.</p>';
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her.</p>';
-      return note + "<ul>" + contacts.map(({encounter: e, here}) => {
+      return note + "<ul>" + contacts.map(contact => {
+        const { encounter: e, here } = contact;
+        const proposal = walkProposalAtPlace(place, contact);
+        const alreadyProposed = (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
+          const ev = row?.event || row;
+          return ev?.activityProposal?.kind === "park_walk" && ev.friendId === e.friendId
+            && ev.activityProposal.dayIndex === proposal?.dayIndex;
+        });
         const pending = pendingPlaceApproach(e);
         return "<li><strong>" + escapeHtml(e.friendName) + "</strong> – "
           + escapeHtml(e.lastSeenText || "Siste fasevalg")
@@ -484,7 +505,16 @@
             && typeof window.CivicationFriendMessages?.handleCivicationFriendMessageAction === "function"
             ? '<button type="button" data-place-approach-friend="' + escapeHtml(e.friendId)
               + '" data-place-approach-location="' + escapeHtml(e.locationId) + '">Henvend deg</button>'
-            : "<p>Reis til stedet i spillet for å henvende deg.</p>") + "</li>";
+            : "<p>Reis til stedet i spillet for å henvende deg.</p>")
+          + (proposal && !alreadyProposed
+            && typeof window.CivicationFriendMessages?.registerWalkInvitation === "function"
+            ? '<button type="button" data-place-approach-friend="' + escapeHtml(e.friendId)
+              + '" data-place-approach-location="' + escapeHtml(e.locationId)
+              + '" data-place-walk-start="' + proposal.startMinute
+              + '">Foreslå gåtur kl. ' + escapeHtml(clockLabel(proposal.startMinute))
+              + ' (30 min)</button><small>Forslag, ikke bekreftet avtale.</small>'
+            : alreadyProposed ? "<p>Du har allerede foreslått en gåtur i dag.</p>" : "")
+          + "</li>";
       }).join("") + "</ul>";
     } catch (error) {
       console.warn("[CivicationHistoryGoPlaceLayer] kunne ikke hente sosial kontekst:", error);
@@ -493,7 +523,7 @@
   }
 
   let approachInFlight = false;
-  async function approachAtPlace(place, friendId, locationId) {
+  async function approachAtPlace(place, friendId, locationId, walkStart = null) {
     if (approachInFlight || !place || !_placeMenu || _placeMenu.root.hidden) return false;
     approachInFlight = true;
     try {
@@ -504,12 +534,16 @@
         window.CivicationTravelState?.getCurrentLocation?.());
       const contact = contacts.find(c => c.here && c.encounter.friendId === friendId
         && c.encounter.locationId === locationId);
-      if (!contact || pendingPlaceApproach(contact.encounter)) return false;
-      const action = engine.handleFriendAction("approach", friendId, {
+      if (!contact) return false;
+      const proposal = walkStart === null ? null : walkProposalAtPlace(place, contact);
+      if (walkStart !== null && (!proposal || proposal.startMinute !== walkStart)) return false;
+      if (!proposal && pendingPlaceApproach(contact.encounter)) return false;
+      const action = engine.handleFriendAction(proposal ? "invite" : "approach", friendId, {
         friend: contact.friend, snapshot: contact.snapshot, phase: model.snapshotPhase,
         locations: model.locations
       });
       if (!action?.ok || action.model?.locationId !== locationId) return false;
+      if (proposal) return window.CivicationFriendMessages?.registerWalkInvitation?.(action, proposal)?.ok === true;
       const result = window.CivicationFriendMessages?.handleCivicationFriendMessageAction?.(action);
       if (!result?.registered) return false;
       return true;
@@ -644,11 +678,14 @@
       const place = _activeMenuPlace;
       const token = ++_peopleRequestToken;
       button.disabled = true;
+      const walkStart = button.hasAttribute("data-place-walk-start") ? Number(button.getAttribute("data-place-walk-start")) : null;
       const ok = await approachAtPlace(place, button.getAttribute("data-place-approach-friend"),
-        button.getAttribute("data-place-approach-location"));
+        button.getAttribute("data-place-approach-location"), walkStart);
       if (token !== _peopleRequestToken || _activeMenuPlace?.id !== place.id || root.hidden) return;
-      _placeMenu.feedback.textContent = ok ? "Henvendelsen er lagt i Personlige meldinger. Vent på svar."
-        : "Henvendelsen kunne ikke opprettes. Kontaktvilkårene kan ha endret seg.";
+      _placeMenu.feedback.textContent = ok
+        ? (walkStart === null ? "Henvendelsen er lagt i Personlige meldinger. Vent på svar."
+          : "Gåturen er foreslått i Personlige meldinger. Ingen avtale er bekreftet.")
+        : "Meldingen kunne ikke opprettes. Tid eller kontaktvilkår kan ha endret seg.";
       _placeMenu.feedback.hidden = false;
       const html = await buildPeopleForPlaceHtml(place);
       if (token === _peopleRequestToken && _activeMenuPlace?.id === place.id && !root.hidden)
