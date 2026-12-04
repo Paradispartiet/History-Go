@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   integrate:
+    if: github.ref == 'refs/heads/content/toyen-trafo-oslo-teatersenter-brand-logo-20261105'
     name: Fetch official logo, build approved assets and run contractual tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
