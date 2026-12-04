@@ -323,24 +323,40 @@
   const AUTHORED_PHASES = { morgen: "morning", formiddag: "forenoon", ettermiddag: "afternoon", kveld: "evening" };
   // The shared four-part story format has no lunch chapter. Keep the original
   // scene and its saved ID, but use the calendar's actual lunch window.
+  const LUNCH_STORY_IDS = new Set(["lunsj_01_pausen", "d2_lunsj_02_ut_i_lufta", "d2_formiddag_maten"]);
   function storyTargetPhase(scene) {
-    return scene?.id === "lunsj_01_pausen" ? "lunch" : AUTHORED_PHASES[scene?.fase];
+    return LUNCH_STORY_IDS.has(scene?.id) ? "lunch" : AUTHORED_PHASES[scene?.fase];
   }
 
-  // Early boot may be rebuilding Min dag while the old life-mail adapter
-  // runs. On the fresh integrated first day, those exact stories belong to
-  // Min dag; the standalone/dev story does not own the app's inbox.
-  function reservesJoblessStories() {
-    if (EXPLICIT_ROLE_ID || !getPanel() || !window.CivicationState?.getActivePosition
-        || window.CivicationState.getActivePosition() || getShellDay() !== 1
-        || ["unavailable", "error"].includes(shellStory?.status)) return false;
+  const JOBLESS_STORY_BY_MAIL = Object.freeze({
+    arbeidsledig_nav_001: "d1_nav_dokumentene",
+    arbeidsledig_nav_002: "meldekort_01_fristen",
+    arbeidsledig_soknad_001: "soknad_01_hullet",
+    arbeidsledig_rytme_001: "rytme_01_dagen_flyter"
+  });
+
+  function hasIntegratedJoblessStory() {
+    return !EXPLICIT_ROLE_ID && !!getPanel() && !!window.CivicationState?.getActivePosition
+      && !window.CivicationState.getActivePosition() && getShellDay() !== null
+      && !["unavailable", "error"].includes(shellStory?.status);
+  }
+
+  // Reserve the authored choices while booting a fresh first day. After
+  // that, use that particular choice's saved receipt, not merely the day
+  // number: a fallback mail without an authored answer must stay available.
+  function reservesJoblessStoryMail(mailId) {
+    if (!Object.hasOwn(JOBLESS_STORY_BY_MAIL, mailId) || !hasIntegratedJoblessStory()) return false;
     const saved = state || window.CivicationLifestoryState?.load?.();
-    return !saved || (saved.rolle === DEFAULT_ROLE_ID && saved.dag === 1 && saved.livsdag === 1);
+    if (getShellDay() === 1 && (!saved || (saved.rolle === DEFAULT_ROLE_ID && saved.dag === 1 && saved.livsdag === 1))) {
+      return true;
+    }
+    return saved?.rolle === DEFAULT_ROLE_ID && saved.spilteScener?.includes(JOBLESS_STORY_BY_MAIL[mailId]) === true;
   }
 
   function isJoblessStoryDay() {
-    return reservesJoblessStories() && !shellStoryUnavailable() && state?.rolle === DEFAULT_ROLE_ID
-      && state.kalenderDag === getShellDay();
+    const day = getShellDay();
+    return hasIntegratedJoblessStory() && !shellStoryUnavailable() && state?.rolle === DEFAULT_ROLE_ID
+      && day >= 1 && day <= 3 && state.dag === day && state.livsdag === day && state.kalenderDag === day;
   }
 
   function isJoblessRhythmPilot() {
@@ -2960,7 +2976,7 @@
 
   window.CivicationLifestoryUI = {
     render, refresh: render, getCurrentSceneInfo, getRoleSuggestion, getDaySyncState,
-    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, joblessPhaseCheckpoint, reservesJoblessStories, isJoblessRhythmPilot
+    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, joblessPhaseCheckpoint, reservesJoblessStoryMail, isJoblessRhythmPilot
   };
 })();
 

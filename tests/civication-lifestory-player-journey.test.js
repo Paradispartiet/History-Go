@@ -166,9 +166,30 @@ async function checkJoblessRhythm() {
   app.close();
 }
 
+async function checkJoblessMailOwnershipAfterRollover() {
+  const first = await boot({ position: null, configure(w) {
+    w.CivicationCalendar = { getClock: () => ({ dayIndex: 2 }) };
+  } });
+  const save = first.current();
+  first.close();
+  save.dag = 2;
+  save.livsdag = 2;
+  save.kalenderDag = 2;
+  save.spilteScener.push("meldekort_01_fristen");
+  const restored = await boot({ position: null, save, configure(w) {
+    w.CivicationCalendar = { getClock: () => ({ dayIndex: 2 }) };
+  } });
+  const reserve = restored.w.CivicationLifestoryUI.reservesJoblessStoryMail;
+  assert.equal(reserve("arbeidsledig_nav_002"), true, "played report does not return as legacy mail");
+  assert.equal(reserve("arbeidsledig_nav_001"), false, "older save without a document choice keeps the fallback");
+  assert.equal(reserve("arbeidsledig_soknad_002"), false, "real job offer stays independent");
+  restored.close();
+}
+
 async function main() {
   await checkRetailRhythm();
   await checkJoblessRhythm();
+  await checkJoblessMailOwnershipAfterRollover();
   // The shell may already be ready before this UI subscribes to boot events.
   const app = await boot();
   assert.equal(app.current().rolle, "renholder");

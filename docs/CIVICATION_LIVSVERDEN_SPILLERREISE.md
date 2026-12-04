@@ -106,4 +106,11 @@ Uten aktivt arbeidsforhold starter den lokale prøveruta i Min dag kl. 08. Svar 
 
 På nye dager i denne avgrensede piloten trekker ikke den eldre livsinnboksen inn fire oppgaver Min dag allerede eier: meldekort, arbeidsdokumentasjon, CV-svar og å gi dagen retning. Det korte oppdraget er en egen mulighet. Endringen opphever ikke frister eller registrerer noe som sendt i spillerens sted. Allerede mottatte gamle meldinger omskrives ikke.
 
-En lokal mobilprøve tok en tur til kartet og en frivillig tur inn i Psykologrommet fra ettermiddagen, og fant tilbake til samme valg, klokke og arkiv både ved retur og etter gjeninnlasting. «Avslutt dagen» når dagslutt kl. 23 uten å åpne neste morgen; «Start neste dag» er et eget valg. Prøven bygger ikke på innlogging i en virkelig konto. Dette er et forløp for første dag uten jobb, ikke en ny faseport for alle roller eller alle dager.
+En lokal mobilprøve tok en tur til kartet og en frivillig tur inn i Psykologrommet fra ettermiddagen, og fant tilbake til samme valg, klokke og arkiv både ved retur og etter gjeninnlasting. «Avslutt dagen» når dagslutt kl. 23 uten å åpne neste morgen; «Start neste dag» er et eget valg. Prøven bygger ikke på innlogging i en virkelig konto. Faseporten gjelder de tre første dagene når spilleren starter uten jobb, ikke alle roller eller alle dager.
+
+
+### Dag to og tre uten jobb
+
+Registrert og utsatt meldekort får hver sin morgen på dag 2. En ny utsettelse kan gi en utløpt frist på dag 3, også når arbeidsdokumentasjonen ble sendt i tide. Dokumentene har sitt eget ettermiddagsløp: NAV bekrefter mottak etter opplasting; tidligere arbeidsgiver svarer bare hvis du ba om bekreftelsen. En mottakskvittering er ikke en avgjørelse om støtte. Veiledersamtale, lunsj og kveld følger spillklokka.
+
+Når Min dag allerede har registrert ett av de fire valgene fra første dag, lages ikke en ny kopi av akkurat det valget i den eldre innboksen. Gamle lagringer uten et registrert Min dag-valg beholder sin reservemelding, og meldinger som allerede ligger i innboksen endres ikke. Det korte oppdragstilbudet er uavhengig.
