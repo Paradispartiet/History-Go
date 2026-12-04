@@ -1,0 +1,20 @@
+name: People claims repair lightweight QA
+on:
+  push:
+    branches: [prep/people-current-claim-word-boundaries-20261204]
+    paths: ['.github/workflows/people-claims-repair-qa-20261204.yml', 'tools/audit-people-profile-canonical.mjs', 'data/people/claims/**', 'tests/people-current-claim-word-boundaries.test.mjs']
+permissions:
+  contents: read
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Current-claim word boundary regression
+        run: node --test tests/people-current-claim-word-boundaries.test.mjs
+      - name: Complete canonical People claim audit
+        run: node tools/audit-people-profile-canonical.mjs --require-claims
