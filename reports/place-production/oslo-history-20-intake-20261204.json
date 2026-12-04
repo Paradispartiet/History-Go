@@ -1155,7 +1155,7 @@
   },
   "firstFourQuizBaseline": {
     "checkedAt": "2026-12-04",
-    "status": "files_discovered_runtime_binding_unresolved",
+    "status": "three_manifest_set_bindings_confirmed_static",
     "sources": [
       "data/quiz/manifest.json",
       "data/quiz/manifest_additions.json",
@@ -1253,8 +1253,29 @@
         "directMainManifestEntry": false
       }
     ],
-    "bankall": "No Bånkall-named file found in the historie directory listing. Not proof of no quiz: aggregate files, alternate categories and runtime resolver remain to be inspected.",
+    "bankall": "No bankall_gard target in manifest.sets; no matching standalone historie file in prior directory inventory. Aggregate files and aliases still require content search; no claim of no quiz anywhere.",
     "limits": "Three legacy question files, nine questions total. Their runtime activation is not established by file presence. No IDs assigned to replacement drafts, no Knowledge or earned progress changed.",
-    "next": "Resolve aggregate manifest loading and canonical runtime binding; audit Knowledge ownership before reusing or replacing legacy identities."
+    "next": "Audit existing nine questions and Knowledge ownership; preserve legacy IDs during any replacement. Actual browser execution remains unverified.",
+    "correction": "Previous check inspected manifest.files but omitted manifest.sets. All three discovered files are registered in manifest.sets; earlier runtime-binding uncertainty was overstated. Static loader code supports these compact entries.",
+    "manifestSetEntries": [
+      {
+        "targetId": "galgeberg",
+        "file": "data/quiz/historie/galgeberg_sets.json"
+      },
+      {
+        "targetId": "nonneseter_kloster",
+        "file": "data/quiz/historie/nonneseter_kloster_sets.json"
+      },
+      {
+        "targetId": "oslo_ladegard",
+        "file": "data/quiz/historie/oslo_ladegard_sets.json"
+      }
+    ],
+    "loaderEvidence": {
+      "file": "js/quizzes.js",
+      "sha": "664011eb687144513688c076dc4a4dd5a08ccaf6",
+      "lines": "341–395",
+      "finding": "Compact {targetId,file} entries are read, loadSetFile(entry.file) fetches data and data.sets blocks are indexed."
+    }
   }
 }
