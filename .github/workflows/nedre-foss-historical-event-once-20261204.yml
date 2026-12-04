@@ -1,0 +1,117 @@
+name: Nedre Foss historical event import
+on:
+  push:
+    branches: [work/oslo-akerselva-v1-bolk-20261116]
+    paths: ['.github/workflows/nedre-foss-historical-event-once-20261204.yml']
+permissions:
+  contents: write
+concurrency:
+  group: nedre-foss-historical-event
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: work/oslo-akerselva-v1-bolk-20261116
+      SELF: .github/workflows/nedre-foss-historical-event-once-20261204.yml
+      PLACE: data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json
+      ASSET: bilder/kort/historical_events/nedre_foss_gard_brann_2015.jpg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Require portrait job finished and verify exact original
+        run: |
+          set -euo pipefail
+          test ! -e .github/workflows/nedre-foss-gruner-portrait-once-20261204.yml
+          test ! -e "$ASSET"
+          mkdir -p "$(dirname "$ASSET")"
+          curl --retry 3 -fsSL -A 'HistoryGo/1.0 (educational image attribution; github.com/Paradispartiet/History-Go)' 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Nedre_Foss_g%C3%A5rd_brenner_%28013108%29.jpg' -o "$ASSET"
+          echo "74e510795f5676b29e4b5f60865b25184748a685  $ASSET" | sha1sum --check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import sharp from 'sharp';
+          const path=process.env.PLACE, asset=process.env.ASSET;
+          const dims=await sharp(asset).metadata();
+          assert.equal(dims.width,900);
+          assert.equal(dims.height,526);
+          assert.equal(dims.format,'jpeg');
+          const p=JSON.parse(fs.readFileSync(path,'utf8'));
+          assert.equal(p.id,'nedre_foss');
+          assert.equal(p.fagverk.status,'curated');
+          assert.ok(!p.historical_events?.length);
+          const original='https://commons.wikimedia.org/wiki/File:Nedre_Foss_g%C3%A5rd_brenner_(013108).jpg';
+          const credit='Photo: Tore Sætre / Wikimedia';
+          p.historical_events=[{
+            id:'nedre_foss_gard_brann_2015',
+            name:'Brannen på Nedre Foss gård',
+            title:'Brannen på Nedre Foss gård',
+            year:2015,
+            date:'2015-12-30',
+            type:'historical_event',
+            kind:'fire',
+            desc:'Den historiske hovedbygningen ble sterkt skadet i en brann 30. desember 2015, bare måneder etter åpningen av restauranten. Etter ny restaurering åpnet restauranten igjen i november 2017.',
+            image:asset,
+            imageMeta:{
+              source:'wikimedia_commons',
+              sourcePage:original,
+              originalUrl:'https://upload.wikimedia.org/wikipedia/commons/f/f1/Nedre_Foss_g%C3%A5rd_brenner_%28013108%29.jpg',
+              creator:'Tore Sætre',credit,
+              license:'CC BY-SA 4.0',
+              licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',
+              rightsBasis:'CC BY-SA 4.0, explicit photographer credit instruction',
+              assetType:'historical_event_photo',
+              date:'2015-12-31',
+              note:'Originalfoto av selve brannen, tatt etter midnatt. Hendelsen startet 30. desember; fotografiet er datert 31. desember 2015.',
+              transformation:'Ingen. Original JPEG beholdt uendret.',
+              sourceSha1:'74e510795f5676b29e4b5f60865b25184748a685',
+              verifiedAt:'2026-12-04'
+            },
+            source_urls:['https://oslobyleksikon.no/side/Foss_g%C3%A5rd',original]
+          }];
+          // Do not mark a collection profile PASS before full collection audit
+          // and the actual UI attribution test. Preserve all other fields.
+          fs.writeFileSync(path,JSON.stringify(p,null,2)+'\n');
+          JS
+      - name: Synchronize projections and validate
+        run: |
+          set -euo pipefail
+          npm run places:index:build
+          npm run places:index:check
+          npm run place-open:build
+          npm run place-open:check
+          npm run quiz:context -- --category historie --target nedre_foss --output data/quiz/production_context/historie/nedre_foss.json
+          npm run audit:quiz-production-context
+          npm run knowledge:canonical:check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p=JSON.parse(fs.readFileSync(process.env.PLACE,'utf8'));
+          const r=JSON.parse(fs.readFileSync('data/runtime/place-open/nedre_foss.json','utf8'));
+          assert.deepEqual(r.place.historical_events,p.historical_events);
+          assert.equal(r.place.historical_events[0].imageMeta.credit,'Photo: Tore Sætre / Wikimedia');
+          assert.ok(!r.events.some(e=>e.id==='nedre_foss_gard_brann_2015'));
+          JS
+      - name: Commit only verified event files
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do
+            case "$file" in
+              "$PLACE"|"$ASSET"|data/places/places_index.json|data/runtime/place-open/nedre_foss.json|data/quiz/production_context/historie/nedre_foss.json) git add -- "$file" ;;
+              *) echo "Unexpected modified file: $file"; exit 1 ;;
+            esac
+          done < <(git ls-files -m -o --exclude-standard)
+          git rm -- "$SELF"
+          git diff --cached --check
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse "origin/$BRANCH")" = "$GITHUB_SHA"
+          git commit -m 'Add documented Nedre Foss 2015 fire event with original credited photograph'
+          git push origin "HEAD:refs/heads/$BRANCH"
