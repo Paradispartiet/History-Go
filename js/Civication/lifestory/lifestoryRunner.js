@@ -98,9 +98,40 @@
     return true;
   }
 
+  function thursdayBooking(state) {
+    return state.arkiv?.find((/** @type {any} */ row) => row.sceneId === "d3_kveld_jonas_fast_greie"
+      && row.valgId === "avtal_torsdag_seks");
+  }
+
+  function isThursdayPilot(scene) {
+    return scene.threadId === "wave_e_torsdag";
+  }
+
+  /** @param {any} state @param {any} scene */
+  function thursdaySceneCalendarDay(state, scene) {
+    const bookedDay = thursdayBooking(state)?.torsdagKalenderDag;
+    if (!Number.isSafeInteger(bookedDay)) return null;
+    if (scene.id === "wave_e_c01_torsdag_fredag") return bookedDay + 1;
+    if (scene.id === "wave_e_c01_torsdag_sondag") return bookedDay + 3;
+    return bookedDay;
+  }
+
   // Fortsettelser i delt privatliv bruker spillerens livsdag, ikke den
   // aktive jobbrollens lokale kapiteldag.
   function sceneDue(state, scene) {
+    if (isThursdayPilot(scene)) {
+      const bookedDay = thursdaySceneCalendarDay(state, scene);
+      const calendar = /** @type {any} */ (globalScope).CivicationCalendar;
+      const calendarDay = calendar?.getClock?.()?.dayIndex;
+      if (Number.isSafeInteger(bookedDay) && (state.kalenderDag !== bookedDay
+          || (Number.isSafeInteger(calendarDay) && calendarDay !== bookedDay))) return false;
+      if (scene.id === "wave_e_c01_torsdag_vakt") {
+        const offer = state.arkiv?.find((/** @type {any} */ row) => row.sceneId === "wave_e_c01_torsdag_butikk");
+        const active = calendar?.snapshotThursdayEmployment?.();
+        if (!Number.isSafeInteger(bookedDay) || calendar?.getClock?.()?.dayIndex !== bookedDay
+            || !active || offer?.torsdagArbeidsforhold?.key !== active.key) return false;
+      }
+    }
     if (!Number.isInteger(scene.livsdagFra)) return scene.dag === state.dag;
     if ((state.livsdag || state.dag) < scene.livsdagFra) return false;
     if (scene.etterValgDager) {
@@ -113,6 +144,8 @@
     return content.scenes.some(scene => Number.isInteger(scene.livsdagFra)
       && !content.fortsettelse
       && !state.spilteScener.includes(scene.id)
+      && (!isThursdayPilot(scene) || thursdaySceneCalendarDay(state, scene) === null
+        || !(state.kalenderDag > thursdaySceneCalendarDay(state, scene)))
       && (!scene.etterValgDager || Number.isInteger(state.privatHistorie?.flaggDager?.[scene.etterValgDager.flagg]))
       && Object.entries(scene.conditions?.flagg || {}).every(([key, value]) => state.tidligereValg[key] === value));
   }
@@ -258,6 +291,21 @@
       valgId: choice.id,
       valgTekst: State.presentText(state, content, choice.tekst)
     };
+    if (scene.id === "d3_kveld_jonas_fast_greie" && choice.id === "avtal_torsdag_seks") {
+      const calendar = /** @type {any} */ (globalScope).CivicationCalendar;
+      const day = calendar?.getClock?.()?.dayIndex;
+      const bookedDay = Number.isSafeInteger(day) && day === state.kalenderDag
+        ? calendar?.nextWeekdayAfter?.(day, 4) : null;
+      if (Number.isSafeInteger(bookedDay)) Object.assign(entry, { torsdagKalenderDag: bookedDay });
+    }
+    if (scene.id === "wave_e_c01_torsdag_butikk" || scene.id === "wave_e_c01_torsdag_vakt") {
+      const calendar = /** @type {any} */ (globalScope).CivicationCalendar;
+      const day = thursdayBooking(state)?.torsdagKalenderDag;
+      if (Number.isSafeInteger(day) && calendar?.getClock?.()?.dayIndex === day && state.kalenderDag === day) {
+        const employment = calendar.snapshotThursdayEmployment?.();
+        if (employment) Object.assign(entry, { torsdagArbeidsdag: day, torsdagArbeidsforhold: employment });
+      }
+    }
     if (Object.keys(people).length) entry.personRepresentanter = people;
     if (consequenceText) entry.konsekvensTekst = consequenceText;
     state.arkiv.push(entry);
