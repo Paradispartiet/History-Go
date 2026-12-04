@@ -526,7 +526,9 @@
             && q.startMinute < p.endMinute && p.startMinute < q.endMinute;
         })) return { ok:false, reason:"overlap" };
       }
+      const seed = response.baseRelationshipLevel;
       const proposal = { ...p, status:kind, respondedAtMinute:clock.currentMinutes,
+        ...(Number.isInteger(seed) && seed >= 0 && seed <= 5 ? {relationshipSeed:seed} : {}),
         ...(kind === "counterproposed" ? { counterStartMinute:response.startMinute, counterEndMinute:response.startMinute+30 } : {}) };
       const responseText = kind === "accepted" ? "Gåturen er avtalt."
         : kind === "declined" ? "Vennen takket nei."
@@ -579,7 +581,7 @@
         row.event?.activityProposal?.kind === "park_walk"
         && row.event.activityProposal.status === "accepted"
         && row.event.activityProposal.dayIndex === dayIndex
-      ).map(row => ({ id:row.id, friendName:row.event.friendName, ...row.event.activityProposal }));
+      ).map(row => ({ id:row.id, friendId:row.event.friendId, friendName:row.event.friendName, ...row.event.activityProposal }));
     },
     markRead(mailId) {
       const store = migrateOldInboxIfNeeded();

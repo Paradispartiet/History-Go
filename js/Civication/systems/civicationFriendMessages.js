@@ -309,9 +309,10 @@
       || row.presence.state !== preference.requiredState)
       return {ok:false, reason:"no_simulated_response"};
     if (preference.response === "decline") return mail.recordWalkInvitationResponse(mailId,{kind:"declined"});
-    if (preference.response === "accept") return mail.recordWalkInvitationResponse(mailId,{kind:"accepted"});
+    if (preference.response === "accept") return mail.recordWalkInvitationResponse(mailId,{kind:"accepted",baseRelationshipLevel:row.friend.relationshipLevel});
     if (preference.response === "counter" && [15,30].includes(preference.counterOffsetMinutes))
-      return mail.recordWalkInvitationResponse(mailId,{kind:"counterproposed",startMinute:p.startMinute+preference.counterOffsetMinutes});
+      return mail.recordWalkInvitationResponse(mailId,{kind:"counterproposed",startMinute:p.startMinute+preference.counterOffsetMinutes,
+        baseRelationshipLevel:row.friend.relationshipLevel});
     return {ok:false, reason:"no_simulated_response"};
   }
 
@@ -864,6 +865,43 @@
     return { ...rec, socialHistory: Array.isArray(rec.socialHistory) ? rec.socialHistory.slice() : [] };
   }
 
+  // Shared activity effects are replayable from the committed calendar
+  // receipt. Never reward an invitation, a reply or a missed appointment.
+  function reconcileSharedWalkRelationship(receiptId) {
+    const calendar = window.CivicationCalendar;
+    const receipt = calendar?.getClock?.()?.leisureHistory?.find?.(r => r.id === receiptId);
+    if (receipt?.kind !== "shared_walk" || !receipt.friendId || !receipt.mailId
+      || receipt.endMinute - receipt.startMinute !== 30) return {ok:false,reason:"no_receipt"};
+    const engine = window.CivicationRelationshipEngine;
+    if (!engine?.applyRelationshipDelta) return {ok:false,reason:"engine_unavailable"};
+    const store = loadRelationshipStore();
+    const prior = store[receipt.friendId];
+    const messageId = "shared_walk:" + receipt.mailId;
+    if (prior?.socialHistory?.some(h => h.messageId === messageId)) return {ok:true,alreadyApplied:true};
+    const seed = receipt.relationshipSeed;
+    if (!prior && (!Number.isInteger(seed) || seed < 0 || seed > 5)) return {ok:false,reason:"missing_seed"};
+    const base = prior || {friendId:receipt.friendId,relationshipLevel:seed};
+    const previousWalks = (Array.isArray(base.socialHistory) ? base.socialHistory : [])
+      .filter(h => h.actionId === "shared_walk").length;
+    // Familiarity grows with a completed meeting. Every third meeting
+    // advances the relationship one stage; trust and availability stay unchanged.
+    const levelDelta = (previousWalks+1)%3===0 ? 1 : 0;
+    const next = {...base,...engine.applyRelationshipDelta(base,{
+      relationshipDelta:levelDelta,trustDelta:0,familiarityDelta:1,availabilityModifier:"unchanged"
+    }),lastInteractionPhase:receipt.phase,lastInteractionLocationId:receipt.placeId};
+    next.socialHistory = [...next.socialHistory,{messageId,actionId:"shared_walk",
+      phase:receipt.phase,locationId:receipt.placeId,dayIndex:receipt.dayIndex,
+      relationshipDelta:next.relationshipLevel-(Number(base.relationshipLevel)||0),
+      trustDelta:0,familiarityDelta:next.familiarity-(Number(base.familiarity)||0)}];
+    const updated = {...store,[receipt.friendId]:next};
+    // Store the effect and its deduplication marker in one write. Do not
+    // update the in-memory cache if persistence fails; reconciliation can retry.
+    try { window.localStorage.setItem(RELATIONSHIP_STORE_KEY,JSON.stringify(updated)); }
+    catch { return {ok:false,reason:"storage"}; }
+    _relationshipStore = updated;
+    return {ok:true,relationship:next};
+  }
+
   // Brukervendt relasjonssammendrag via relasjonsmotoren. Returnerer null når
   // motoren ikke er lastet eller relasjonen mangler – trygt for kallsteder.
   function buildRelationshipSummary(relationship) {
@@ -1103,6 +1141,7 @@
     saveSocialRelationship: saveSocialRelationship,
     buildRelationshipSummary: buildRelationshipSummary,
     getRelationshipSummaryForFriend: getRelationshipSummaryForFriend,
+    reconcileSharedWalkRelationship,
     getSocialResponseRecord: getSocialResponseRecord,
     clearSocialRelationshipsForTesting: clearSocialRelationshipsForTesting,
     clearSocialResponsesForTesting: clearSocialResponsesForTesting
