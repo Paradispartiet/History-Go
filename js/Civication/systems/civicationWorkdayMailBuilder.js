@@ -834,7 +834,7 @@
     const excludedThreadKeys = new Set(isCaseThreadKey(plannedThreadKey) ? [plannedThreadKey] : []);
     const roleScope = resolveRoleScope(active);
     const bridge = window.CivicationSharedPriceCase;
-    const supplementalPool = options.consumer === "daily_mail_builder_extra_slots" && bridge?.isLinked?.(plannedPrimary)
+    const supplementalPool = options.consumer === "daily_mail_builder_extra_slots" && bridge?.useSupplementalMail
       ? sourcePool.filter(mail => bridge.useSupplementalMail(mail, plannedPrimary, roleScope)) : sourcePool;
     const dayPool = collapsePoolToCanonicalThreads(supplementalPool, excludedThreadKeys, usedSourceIds);
     const stepIndex = stepIndexFromState(currentState, plan);

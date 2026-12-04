@@ -120,3 +120,11 @@ Når Min dag allerede har registrert ett av de fire valgene fra første dag, lag
 En ryddig overlevering til Amir gir en konkret tilbakemelding fra Lene på neste vakt. Gikk du uten å avtale hvem som tok restoppgavene, forteller hun hva Amir faktisk måtte rydde og avklare, og du får velge hvordan du svarer. En eldre lagring uten noe dokumentert valg får ikke automatisk skylden. Ingen av valgene handler om å låse butikken, og det er ikke feil å gå til avtalt tid.
 
 Morgenen hjemme spilles før den ordinære «Gå til jobb»-handlingen. Butikksamtalene og åpen oppfølging av prisavvik hører til formiddagen på jobb, deretter kommer lunsj, ettermiddag og kveld. Innboksen sender spilleren til Min dag når en ferdig planlagt scene står for tur; utestående oppgaver og meldinger beholdes i innboksen. Ved å gå via innboksen kunne du tidligere komme til dagslutt før den første vakta var overlevert. Den kanoniske kalenderen venter nå på aktive kveldsscener også på første vakt. Å avslutte dagen og å starte neste dag er to forskjellige valg. Kalenderporten gjelder bare de to første spilte Ekspeditør-vaktene; senere vakter, andre roller og manuell frittstående rollevisning bruker ikke denne porten.
+
+### Hjem etter butikkvakta
+
+«Du begynner å lese ansikter hjemme» er et planlagt steg i Ekspeditør-fortellingen, men ikke en arbeidsoppgave. Det legges i kveldsfasen som privat melding, med de opprinnelige svarene og privat oppfølging fra samme tråd. Kvelden kan også ha en egen avtale med en person; hvis det bare er en generell kveldsplassholder, erstatter hjemmesamtalen den. Arbeidsdagen kan fullføres uten å svare hjemme. Først et godtatt svar flytter fortellingsplanen ett steg, ikke visning, gjeninnlasting eller et gjentatt svar.
+
+Overgangen flytter bare den identifiserte, uleverte raden i en eldre kø før dagslutt. Allerede leverte meldinger og svar blir stående. Andre planlagte steg og deres rekkefølge endres ikke.
+
+På den andre vakta trekkes ikke en generisk stengetidsøvelse, en ekstra variant av retursaken eller en ferdig ukeoppsummering inn som tilfeldig jobbpost før lunsj. Det planlagte arbeidet, lageroppgaver og den egentlige returoppfølgingen beholdes. Filteret gjelder valg av ekstrameldinger i nye køer, ikke historikken og ikke senere vakter.

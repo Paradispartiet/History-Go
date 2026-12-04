@@ -64,8 +64,35 @@
   // av private faser selv om et gammelt save eller en ekstern generator skulle
   // ha lagt dem der. En mail regnes som jobbinnhold hvis den bærer jobbklassen,
   // er en planlagt rollemail, eller åpenbart tilhører en rolle/arbeidsgiver.
+  const HOME_PLAN_MAIL = "personal_ekspeditor_week1_reading_faces_at_home";
+  const HOME_PLAN_SLOT = "private_planned";
+
+  function projectHomePlanMail(event, label = "Kveld") {
+    return {
+      ...event,
+      mail_class: PRIVATE_MAIL_CLASS,
+      channel: "private",
+      messageChannel: "private",
+      workday_related: false,
+      phase_tag: "evening",
+      role_scope: "",
+      role_id: "",
+      career_id: "",
+      employer_id: "",
+      mail_tags: uniqueStrings([...(event.mail_tags || []).filter(tag => tag !== event.phase_tag), "evening"]),
+      daily_mail_meta: { ...event.daily_mail_meta, phase: "evening", phase_label: label, slot: HOME_PLAN_SLOT }
+    };
+  }
+
+  function isHomePlanMail(event) {
+    return event?.id === HOME_PLAN_MAIL && event?.source_type === "planned"
+      && event?.daily_mail_meta?.advances_role_plan === true
+      && event?.daily_mail_meta?.slot === HOME_PLAN_SLOT
+      && event?.mail_class === PRIVATE_MAIL_CLASS;
+  }
+
   function isWorkContentEvent(event) {
-    if (!event || typeof event !== "object") return false;
+    if (!event || typeof event !== "object" || isHomePlanMail(event)) return false;
     const mailClass = String(event.mail_class || "").trim();
     if (mailClass === WORK_MAIL_CLASS) return true;
     const sourceType = String(event.source_type || "").trim();
@@ -1490,10 +1517,16 @@
     // Dagens planmail eier sin tråd: er den en case-variant, skal ingen annen
     // variant av samme case kunne plukkes fra katalogen samme dag.
     const plannedThreadKey = plannedPrimary ? threadKeyForMail(plannedPrimary) : "";
+    const homePrimary = roleScope === "ekspeditor" && plannedPrimary?.id === HOME_PLAN_MAIL
+      && (plannedPrimary.channel === "private" || plannedPrimary.mail_class === "private_message")
+      && !usedSourceIds.has(HOME_PLAN_MAIL)
+      && (!Array.isArray(program?.day_structure?.phases) || program.day_structure.phases.some(phase => phase?.id === "evening"))
+      ? plannedPrimary : null;
+    if (homePrimary) usedSourceIds.add(HOME_PLAN_MAIL);
     const excludedThreadKeys = new Set(isCaseThreadKey(plannedThreadKey) ? [plannedThreadKey] : []);
     const bridge = window.CivicationSharedPriceCase;
-    const supplementalPool = bridge?.useSupplementalMail
-      ? pool.filter(mail => bridge.useSupplementalMail(mail, plannedPrimary, roleScope)) : pool;
+    const supplementalPool = pool.filter(mail => (roleScope !== "ekspeditor" || mail?.id !== HOME_PLAN_MAIL)
+      && (!bridge?.useSupplementalMail || bridge.useSupplementalMail(mail, plannedPrimary, roleScope)));
     const dayPool = collapsePoolToCanonicalThreads(supplementalPool, excludedThreadKeys, usedSourceIds);
     const progressionContext = getDailyProgressionContext(active, state, plannedPrimary, null, plan);
     const items = [];
@@ -1568,6 +1601,18 @@
         });
       }
 
+      if (phaseId === "evening" && homePrimary && !plannedUsed) {
+        const slot = { slot: HOME_PLAN_SLOT };
+        const event = projectHomePlanMail(toDailyPlannedMail(active, homePrimary, phase, slot), phaseLabel(phase));
+        plannedUsed = true;
+        ordinal += 1;
+        items.push({ status: "queued", phase: phaseId, slot: HOME_PLAN_SLOT, event });
+        // Keep a real NPC appointment, not a second generic evening filler.
+        const npc = await narrativeForSlot(phase, { slot: "private_npc" }, true);
+        if (npc) items.push({ status: "queued", phase: phaseId, slot: "private_npc", event: npc });
+        continue;
+      }
+
       // Hent privat scene gjennom SceneCatalogs registrerte `private`-adapter.
       // Morgenen med aktiv jobb eies av «Gå til jobb»-overgangen alene.
       // day_end beholder sin egen dagslutt-/oppsummeringsgenerator (allerede
@@ -1608,7 +1653,7 @@
           const seed = `${date}:${roleScope}:${phase?.id}:${slot?.slot}:${i}:${ordinal}`;
 
           // Planlagt rollemail (jobbprogresjon) hører KUN til arbeidsfasene.
-          if (!privatePhase && !plannedUsed && (slotType === "job" || slotType === "primary_work_mail") && plannedPrimary) {
+          if (!privatePhase && !homePrimary && !plannedUsed && (slotType === "job" || slotType === "primary_work_mail") && plannedPrimary) {
             plannedUsed = true;
             usedSourceIds.add(norm(plannedPrimary.id));
             items.push({
@@ -1764,6 +1809,22 @@
     return { runtime: { ...runtime, items: nextItems, updated_at: new Date().toISOString() }, changed: true };
   }
 
+  function moveQueuedHomePlanMail(runtime) {
+    if (runtime.role_scope !== "ekspeditor" || window.CivicationCalendar?.getPhase?.() === "day_end") return runtime;
+    const row = runtime.items.find(item => item?.phase === "forenoon" && item?.status === "queued"
+      && item?.event?.id === HOME_PLAN_MAIL && item.event.source_type === "planned"
+      && item.event.daily_mail_meta?.advances_role_plan === true);
+    if (!row || getInbox(null).some(item => norm(item?.event?.id || item?.id) === HOME_PLAN_MAIL)) return runtime;
+    const current = runtime.items[runtime.current_index];
+    const items = runtime.items.filter(item => item !== row);
+    const next = items.findIndex(item => ["evening", "day_end"].includes(item.phase));
+    items.splice(next < 0 ? items.length : next, 0, {
+      ...row, phase: "evening", slot: HOME_PLAN_SLOT, event: projectHomePlanMail(row.event)
+    });
+    const cursor = items.indexOf(current);
+    return { ...runtime, items, current_index: cursor >= 0 ? cursor : runtime.current_index };
+  }
+
   async function ensureRuntime(active, options = {}) {
     const roleScope = resolveRoleScope(active);
     const date = norm(options.date || todayKey());
@@ -1778,8 +1839,9 @@
       options.forceNew !== true;
 
     if (reusable) {
-      const swept = sweepDuplicateThreadRows(existing);
-      if (swept.changed) {
+      const moved = moveQueuedHomePlanMail(existing);
+      const swept = sweepDuplicateThreadRows(moved);
+      if (swept.changed || moved !== existing) {
         setRuntime(swept.runtime);
         return swept.runtime;
       }
@@ -2574,6 +2636,7 @@
     threadKeyForMail,
     isPrivatePhase,
     isWorkContentEvent,
+    isHomePlanMail,
     workPhaseRequiredComplete,
     makeGoToWorkTransition,
     isDailyEvent,
