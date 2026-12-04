@@ -214,6 +214,44 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   assert.equal(old.context.HGCivicationMode.render(),null,"old plain visits cannot keep the return strip alive");
 }
 
+// Min dag uses the same plain-return strip, without a fake place or mission.
+{
+  const file = path.join(__dirname, "..", "js/Civication/ui/CivicationLifestoryActions.js");
+  const civi = harness({ isCivication: true });
+  vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, { filename: file });
+  civi.storage.set("civication_lifestory_role_v1", '{"rolle":"arbeidsledig"}');
+  const before = civi.storage.get("civication_lifestory_role_v1");
+  assert.equal(civi.context.CivicationLifestoryActions.perform({type:"gaa_til_quiz"}).utfoert, true);
+  assert.equal(civi.context.location.href, "index.html#/map");
+  assert.equal(civi.storage.get("civication_lifestory_role_v1"), before);
+  assert.equal(JSON.parse(civi.storage.get("hg_civi_map_return_v1")).source, "min_day");
+  assert.ok(!civi.storage.has("hg_civication_mode_v1"));
+  assert.ok(!civi.storage.has("visited_places"));
+  assert.ok(!civi.storage.has("merits_by_category"));
+  const history = harness({storage:civi.storage});
+  assert.match(history.context.HGCivicationMode.render().innerHTML, /Fra Min dag/);
+  assert.match(history.context.HGCivicationMode.render().innerHTML, /Til Min dag/);
+  assert.doesNotMatch(history.context.HGCivicationMode.render().innerHTML, /oppdrag|1\/3/);
+  history.context.HGCivicationMode.returnToCivication();
+  assert.equal(history.context.location.href, "Civication.html");
+  assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
+  assert.equal(history.context.HGCivicationMode.render(), null);
+  assert.equal(civi.storage.get("civication_lifestory_role_v1"), before);
+
+  // A genuine mission keeps its existing return destination and progress.
+  civi.context.HGCivicationMode.saveSession({active:true,title:"Aktivt oppdrag",return_href:"Civication.html?oppdrag=1"});
+  const mission = civi.storage.get("hg_civication_mode_v1");
+  civi.context.CivicationLifestoryActions.perform({type:"gaa_til_byen"});
+  assert.equal(civi.storage.get("hg_civication_mode_v1"), mission);
+  assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
+  history.context.HGCivicationMode.returnToCivication();
+  assert.equal(history.context.location.href,"Civication.html?oppdrag=1");
+
+  const expired = harness();
+  expired.storage.set("hg_civi_map_return_v1",JSON.stringify({source:"min_day",started_ts:Date.now()-1800001}));
+  assert.equal(expired.context.HGCivicationMode.render(),null);
+}
+
 // Only evidence for the requested quiz may complete a correct-answer mission.
 {
   const t = harness();
