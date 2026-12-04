@@ -11,12 +11,12 @@
       "avsender": "venn",
       "tilgjengelighet": "start",
       "prioritet": 9,
-      "tittel": "Jonas sier at ikke alt trenger et kontrollspor",
-      "tekst": "Du spør hvem som sa hva, når det skjedde og om han har meldingen. Jonas blir stille og sier at han fortalte deg hvordan han hadde det, ikke leverte dokumentasjon til et møte.",
+      "tittel": "Den hvite konvolutten",
+      "tekst": "Jonas legger en konvolutt fra borettslaget mellom kaffekoppene. Naboen har klaget på støy. «Det er jo ikke dét som er verst. Han tok det opp foran alle i oppgangen.» Du har allerede spurt om datoen to ganger.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Legg konvolutten ned og be Jonas fortelle hva som skjedde i oppgangen.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -35,14 +35,14 @@
               "venn": 4
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Jonas tar av seg jakka igjen. «Han ventet til de andre kom ned.» Han blir til kaffen er kald.",
           "laaserOpp": [
             "controller_ls_home_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Be Jonas vise deg klagen. Du kan hjelpe ham å finne ut hva styret faktisk har fått.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -50,7 +50,8 @@
               "energi": -1
             },
             "flagg": {
-              "controller_presset_bevis": true
+              "controller_presset_bevis": true,
+              "controller_ls_home_alternativt_spor": true
             },
             "threads": {
               "controller_control_home": {
@@ -61,9 +62,9 @@
               "venn": -3
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Jonas lar deg lese ferdig. «Det var ikke styret jeg kom for å snakke om.» Han tar konvolutten med seg hjem.",
           "laaserOpp": [
-            "controller_ls_home_02"
+            "controller_ls_home_02_alternativ"
           ]
         }
       ]
@@ -77,12 +78,12 @@
       "avsender": "venn",
       "tilgjengelighet": "laast",
       "prioritet": 7,
-      "tittel": "Samtalen uten fotnoter",
-      "tekst": "Jonas tar opp temaet igjen. Denne gangen spør han om du kan høre hele historien før du begynner å teste om delene henger sammen.",
+      "tittel": "Før møtet med styret",
+      "tekst": "Jonas står utenfor oppgangen med den hvite konvolutten. «Husker du hvem som sto i trappa?» Styret møter ham om ti minutter. Han vil ha deg med opp, men vil snakke selv.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Bli med opp, men la Jonas fortelle først.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -101,11 +102,11 @@
               "venn": 4
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "Styrelederen vender seg mot deg. Du peker på Jonas. Han forteller ferdig før dere åpner konvolutten."
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Be Jonas ta to minutter til å gjennomgå klagen og rekkefølgen før dere går opp.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -124,9 +125,81 @@
               "venn": -3
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "Jonas hører på det første punktet og tar brevet tilbake. «Jeg går opp nå. Vi snakkes etterpå.»"
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_home_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "controller_ls_home_02_alternativ",
+      "threadId": "controller_control_home",
+      "fase": "kveld",
+      "dag": 3,
+      "visningstype": "samtale",
+      "avsender": "venn",
+      "tilgjengelighet": "laast",
+      "prioritet": 7,
+      "tittel": "På den andre siden av døra",
+      "tekst": "Jonas sender et bilde av den hvite konvolutten på kjøkkenbordet. «Jeg går til styret alene. Kan du la være å sende dem noe?» Utkastet ditt til en e-post er fortsatt åpent.",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Slett utkastet og si at du gjerne hører hvordan det gikk, hvis han vil fortelle.",
+          "effekter": {
+            "meters": {
+              "integritet": 3,
+              "psyke": 1,
+              "energi": -2
+            },
+            "flagg": {
+              "controller_lyttet_for_konklusjon": true
+            },
+            "threads": {
+              "controller_control_home": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": 4
+            }
+          },
+          "konsekvensTekst": "Det går en time før han svarer. «Kaffe i morgen? Uten brevet.»"
+        },
+        {
+          "id": "B",
+          "tekst": "Tilby å sende Jonas tidslinja, men la ham bestemme om styret får den.",
+          "effekter": {
+            "meters": {
+              "integritet": -2,
+              "synlighet": 2,
+              "energi": -1
+            },
+            "flagg": {
+              "controller_gjorde_samtalen_til_revisjon": true
+            },
+            "threads": {
+              "controller_control_home": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": -3
+            }
+          },
+          "konsekvensTekst": "«Ikke i kveld», svarer Jonas. Du lar utkastet ligge og får ikke vite hvordan møtet gikk."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_home_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "controller_ls_friend_01",
@@ -137,12 +210,12 @@
       "avsender": "venn",
       "tilgjengelighet": "start",
       "prioritet": 9,
-      "tittel": "«Du tror meg jo ikke før alt kan bevises»",
-      "tekst": "En kort melding fra Jonas treffer hardere enn en lang rapport. Han har lagt merke til at du svarer med kontrollspørsmål når han egentlig trenger at noen tror på opplevelsen hans.",
+      "tittel": "To billetter til åtte",
+      "tekst": "Jonas har to kinobilletter. Du kan bli holdt igjen på jobb, men får ikke vite det før sju. «Sist satt jeg på benken til reklamen var ferdig. Skal jeg heller spørre noen andre?»",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Si at du ikke vet ennå, og be ham gi bort den andre billetten.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -161,14 +234,14 @@
               "venn": 4
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "«Greit. Da spør jeg Nora nå.» Før dere legger på, foreslår han en ny kveld.",
           "laaserOpp": [
             "controller_ls_friend_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Si at du regner med å rekke det og be ham holde av plassen.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -176,7 +249,8 @@
               "energi": -1
             },
             "flagg": {
-              "controller_svarte_med_kontroll": true
+              "controller_svarte_med_kontroll": true,
+              "controller_ls_friend_alternativt_spor": true
             },
             "threads": {
               "controller_friend_trust": {
@@ -187,9 +261,9 @@
               "venn": -3
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Jonas legger billetten i jakkelomma. Da du kommer, er dørene stengt. Han har gått inn med den andre billetten ubrukt.",
           "laaserOpp": [
-            "controller_ls_friend_02"
+            "controller_ls_friend_02_alternativ"
           ]
         }
       ]
@@ -203,12 +277,12 @@
       "avsender": "venn",
       "tilgjengelighet": "laast",
       "prioritet": 7,
-      "tittel": "Tillit uten avstemming",
-      "tekst": "Dere møtes igjen. Jonas spør ikke om du kan slutte å være controller, bare om du kan la noen setninger få være sanne før de blir analysert.",
+      "tittel": "Bordet ved vinduet",
+      "tekst": "Jonas foreslår kaffe etter jobb. «Jeg sitter der fra fem til halv seks uansett. Hvis du ikke rekker det, går jeg videre.» På skjermen har du akkurat fått et nytt møteinnkallingsvarsel.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Si at du ikke kan love fem, og be ham gå når han hadde tenkt.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -227,11 +301,11 @@
               "venn": 4
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "Du rekker de siste ti minuttene. Han har drukket opp kaffen, men lar deg få stolen ved vinduet."
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Be ham holde av en halvtime til mens du prøver å flytte møtet.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -250,9 +324,81 @@
               "venn": -3
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "«Ikke i dag.» Han sender et bilde av bordet før han går. Du får ikke flyttet møtet."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_friend_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "controller_ls_friend_02_alternativ",
+      "threadId": "controller_friend_trust",
+      "fase": "kveld",
+      "dag": 4,
+      "visningstype": "samtale",
+      "avsender": "venn",
+      "tilgjengelighet": "laast",
+      "prioritet": 7,
+      "tittel": "Billetten ved koppen",
+      "tekst": "Jonas legger den ubrukte kinobilletten ved koppen din. «Jeg mistet første scenen fordi jeg ble sittende ute. Det er dét jeg er sur for.»",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Beklag at du ba ham vente, og foreslå et møte du vet du rekker.",
+          "effekter": {
+            "meters": {
+              "integritet": 3,
+              "psyke": 1,
+              "energi": -2
+            },
+            "flagg": {
+              "controller_reparerte_tillit": true
+            },
+            "threads": {
+              "controller_friend_trust": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": 4
+            }
+          },
+          "konsekvensTekst": "Han river billetten i to. «Lørdag klokka ett. Da har jeg bare en halvtime.»"
+        },
+        {
+          "id": "B",
+          "tekst": "Forklar hva som holdt deg igjen på kontoret, før du foreslår en ny kveld.",
+          "effekter": {
+            "meters": {
+              "integritet": -2,
+              "synlighet": 2,
+              "energi": -1
+            },
+            "flagg": {
+              "controller_forsvarte_kontrollblikket": true
+            },
+            "threads": {
+              "controller_friend_trust": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": -3
+            }
+          },
+          "konsekvensTekst": "Han legger billetten tilbake i lomma. «Jeg vet at du var på jobb.» Han bestiller ikke noe nytt."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_friend_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "controller_ls_family_01",
@@ -263,12 +409,12 @@
       "avsender": "familie",
       "tilgjengelighet": "start",
       "prioritet": 9,
-      "tittel": "Søsteren din ber deg snakke vanlig",
-      "tekst": "Du forklarer en familiesak med ord som premiss, avvik og handlingsrom. Søsteren din ler først, før hun spør om du kan snakke med henne som søster og ikke som et beslutningsgrunnlag.",
+      "tittel": "En nøkkel til hytta",
+      "tekst": "Søsteren din legger hyttenøkkelen ved smørfatet. Faren deres brukte hytta to helger sist måned, du brukte den én. Hun vil vite hvem som kan møte rørleggeren, ikke hvem som skylder hvem en helg.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Si at du kan ta fredagen, og spør om det passer med rørleggeren.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -287,14 +433,14 @@
               "familie": 4
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Hun skyver nøkkelen over bordet. «Han kommer mellom åtte og ti. Jeg sender nummeret.»",
           "laaserOpp": [
             "controller_ls_family_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Foreslå at dere regner ut helgene hver har brukt før dere fordeler oppgavene.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -302,7 +448,8 @@
               "energi": -1
             },
             "flagg": {
-              "controller_underviste_familien": true
+              "controller_underviste_familien": true,
+              "controller_ls_family_alternativt_spor": true
             },
             "threads": {
               "controller_family_status": {
@@ -313,9 +460,9 @@
               "familie": -3
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Hun tar nøkkelen tilbake. «Da bestiller jeg en annen dag. Jeg må svare rørleggeren nå.»",
           "laaserOpp": [
-            "controller_ls_family_02"
+            "controller_ls_family_02_alternativ"
           ]
         }
       ]
@@ -329,12 +476,12 @@
       "avsender": "familie",
       "tilgjengelighet": "laast",
       "prioritet": 7,
-      "tittel": "Hvem har egentlig status i rommet?",
-      "tekst": "Søsteren din sier hun er stolt av jobben din, men at hun merker når fagspråket gjør det vanskeligere å motsi deg. Du må velge om statusen skal forsvare deg eller åpne samtalen.",
+      "tittel": "Arbeidsordren",
+      "tekst": "Rørleggeren har sendt en arbeidsordre: han kan bytte ventilen nå, men må komme igjen for å skifte røret. Søsteren din ringer før hun svarer.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Si hva som blir gjort i dag, og spør om hun kan ta imot ved neste besøk.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -353,11 +500,11 @@
               "familie": 4
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "«Onsdag går.» Hun legger datoen inn på telefonen mens dere snakker."
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Send hele arbeidsordren og be henne velge ut fra det som står der.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -376,9 +523,81 @@
               "familie": -3
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "Hun ringer tilbake. «Var det ventilen eller røret han skulle ta i dag?» Dere bruker et kvarter til på det samme."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_family_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "controller_ls_family_02_alternativ",
+      "threadId": "controller_family_status",
+      "fase": "kveld",
+      "dag": 5,
+      "visningstype": "samtale",
+      "avsender": "familie",
+      "tilgjengelighet": "laast",
+      "prioritet": 7,
+      "tittel": "Nøkkelen under potta",
+      "tekst": "Søsteren din har tatt fri for å møte rørleggeren. Hun sender et bilde av nøkkelen under blomsterpotta. «Jeg trengte at du tok fredag, ikke et oppgjør om hytta.»",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Spør hva du kan ta neste gang, og la helgeregnskapet ligge.",
+          "effekter": {
+            "meters": {
+              "integritet": 3,
+              "psyke": 1,
+              "energi": -2
+            },
+            "flagg": {
+              "controller_spurte_tilbake": true
+            },
+            "threads": {
+              "controller_family_status": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "familie": 4
+            }
+          },
+          "konsekvensTekst": "Hun ber deg ta neste besøk. Denne gangen sender du bare en dato."
+        },
+        {
+          "id": "B",
+          "tekst": "Send en enkel fordeling av både helger og vedlikehold og be henne se på den senere.",
+          "effekter": {
+            "meters": {
+              "integritet": -2,
+              "synlighet": 2,
+              "energi": -1
+            },
+            "flagg": {
+              "controller_brukte_statussprak": true
+            },
+            "threads": {
+              "controller_family_status": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "familie": -3
+            }
+          },
+          "konsekvensTekst": "«Send den på søndag. I dag vil jeg bare at vannet skal virke.» Dere har fortsatt ikke fordelt neste besøk."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_family_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "controller_ls_pressure_01",
@@ -389,12 +608,12 @@
       "avsender": "ingrid_okonomisjef",
       "tilgjengelighet": "start",
       "prioritet": 9,
-      "tittel": "Ingrid trenger ett tall før møtet",
-      "tekst": "Ingrid trenger en prognose hun kan ta inn i ledergruppen. Du har et intervall og tre usikre premisser. Hun spør hvilket tall hun skal bruke på førstesiden.",
+      "tittel": "Tallet på forsiden",
+      "tekst": "Klokka er 11.50. Ingrid må sende månedsprognosen om ti minutter. Du har 8,4 millioner i forventet omsetning. Hvis leveransen som står på terminalen, glipper, blir det 8,1.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Sett 8,4 på forsiden sammen med vilkåret om leveransen.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -413,14 +632,14 @@
               "ingrid_okonomisjef": 4
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Ingrid får tallet inn i arket. Hun beholder linja om terminalen, men kutter den siste figuren for å få plass.",
           "laaserOpp": [
             "controller_ls_pressure_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Bruk 8,4 på forsiden og legg lavere anslag i vedlegget.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -428,7 +647,8 @@
               "energi": -1
             },
             "flagg": {
-              "controller_valgte_ro": true
+              "controller_valgte_ro": true,
+              "controller_ls_pressure_alternativt_spor": true
             },
             "threads": {
               "controller_pressure_identity": {
@@ -439,9 +659,9 @@
               "ingrid_okonomisjef": -3
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Ingrid rekker utsendingen. På skjermen i møterommet ligger bare forsiden oppe.",
           "laaserOpp": [
-            "controller_ls_pressure_02"
+            "controller_ls_pressure_02_alternativ"
           ]
         }
       ]
@@ -455,12 +675,12 @@
       "avsender": "driftsleder",
       "tilgjengelighet": "laast",
       "prioritet": 7,
-      "tittel": "Det sikre tallet blir sitert som sannhet",
-      "tekst": "Et tall du formulerte for å gjøre møtet håndterlig er nå gjentatt som sikker prognose. Driftsleder spør hvor sikker økonomi egentlig var da beslutningen ble tatt.",
+      "tittel": "Bilen står fortsatt",
+      "tekst": "Elin ringer fra terminalen. Bilen ble stående over natta. Bemanningsplanen for neste uke er ikke sendt. «Får jeg et nytt tall før jeg bestiller lørdagsvakta?»",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Send Elin det oppdaterte anslaget og merk hva som endret det.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -479,11 +699,11 @@
               "driftsleder": 4
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "Hun holder igjen bestillingen og legger det nye tallet ved planen. «Nå ser jeg hvorfor det flyttet seg.»"
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Be Elin vente med planen til Ingrid har sett det oppdaterte tallet.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -502,9 +722,81 @@
               "driftsleder": -3
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "Elin holder igjen bestillingen. Ingrid er i møte, så Elin må be folk vente på svar til neste morgen."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_pressure_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "controller_ls_pressure_02_alternativ",
+      "threadId": "controller_pressure_identity",
+      "fase": "ettermiddag",
+      "dag": 5,
+      "visningstype": "intern vurdering",
+      "avsender": "driftsleder",
+      "tilgjengelighet": "laast",
+      "prioritet": 7,
+      "tittel": "Forsiden uten vedlegget",
+      "tekst": "Elin har skrevet ut 8,4 fra forsiden og brukt det til å bestille lørdagsvakt. Leveransen står fortsatt på terminalen. «Ingen sendte meg vedlegget», sier hun.",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Send en rettelse til alle som fikk forsiden, og ring Elin før hun fordeler vakta.",
+          "effekter": {
+            "meters": {
+              "integritet": 3,
+              "psyke": 1,
+              "energi": -2
+            },
+            "flagg": {
+              "controller_korrigerte_sikkerheten": true
+            },
+            "threads": {
+              "controller_pressure_identity": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "driftsleder": 4
+            }
+          },
+          "konsekvensTekst": "Elin rekker å stoppe den siste bestillingen. To personer har allerede fått beskjed og må ringes opp."
+        },
+        {
+          "id": "B",
+          "tekst": "Vent på bekreftelse fra terminalen før du ber Ingrid sende ny forside.",
+          "effekter": {
+            "meters": {
+              "integritet": -2,
+              "synlighet": 2,
+              "energi": -1
+            },
+            "flagg": {
+              "controller_forsvarte_det_sikre_tallet": true
+            },
+            "threads": {
+              "controller_pressure_identity": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "driftsleder": -3
+            }
+          },
+          "konsekvensTekst": "Elin beholder vakta i planen. Neste morgen må hun endre den etter at alle har fått beskjed."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_pressure_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "controller_ls_audit_01",
@@ -515,17 +807,16 @@
       "avsender": "revisor",
       "tilgjengelighet": "start",
       "prioritet": 9,
-      "tittel": "Revisor ber om grunnen, ikke bare beløpet",
-      "tekst": "Posten kan forklares muntlig av Marius, men underlaget er spredt. Revisor spør etter dokumentasjonen som viser hvem som visste hva da posten ble vurdert.",
+      "tittel": "Kvitteringen som mangler",
+      "tekst": "Revisor peker på én post på 86 000 kroner. Marius husker at delene kom før månedsskiftet. Fakturaen kom etterpå, og mottakskvitteringen ligger ikke ved posten.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Be lageret hente mottakskvitteringen og koble den til posten.",
           "effekter": {
             "meters": {
               "integritet": 3,
-              "psyke": 1,
-              "energi": -2
+              "energi": -3
             },
             "flagg": {
               "controller_bygde_revisjonsspor": true
@@ -539,22 +830,22 @@
               "revisor": 4
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Lageret finner kvitteringen fra 29. september. Du legger den ved fakturaen før du svarer revisor.",
           "laaserOpp": [
             "controller_ls_audit_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Send forklaringen fra Marius nå og merk tydelig at kvitteringen mangler.",
           "effekter": {
             "meters": {
-              "integritet": -2,
-              "synlighet": 2,
-              "energi": -1
+              "energi": -1,
+              "synlighet": 1
             },
             "flagg": {
-              "controller_stolte_paa_muntlig_hukommelse": true
+              "controller_stolte_paa_muntlig_hukommelse": true,
+              "controller_ls_audit_alternativt_spor": true
             },
             "threads": {
               "controller_audit_memory": {
@@ -562,12 +853,12 @@
               }
             },
             "relasjoner": {
-              "revisor": -3
+              "revisor": 0
             }
           },
-          "konsekvensTekst": "Du merker at måten du svarer på nå vil forme den neste samtalen mer enn selve formuleringen.",
+          "konsekvensTekst": "Revisor fører posten som åpen. Du rekker neste sak, men beløpet kommer tilbake på lista.",
           "laaserOpp": [
-            "controller_ls_audit_02"
+            "controller_ls_audit_02_alternativ"
           ]
         }
       ]
@@ -581,17 +872,16 @@
       "avsender": "marius_regnskap",
       "tilgjengelighet": "laast",
       "prioritet": 7,
-      "tittel": "Marius spør om kontrollen skal lære noe",
-      "tekst": "Når underlaget endelig er samlet, viser det et tilbakevendende hull mellom mottak og periodisering. Marius spør om dere bare skal lukke avviket eller endre prosessen som lager det.",
+      "tittel": "En linje på mottakslista",
+      "tekst": "Marius legger fakturaen og mottakskvitteringen ved siden av hverandre. De har samme ordrenummer, men systemet kobler dem ikke. Han har tre poster til på lista før lunsj.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si tydelig hva du vet, hva du ikke vet, og hva du trenger fra den andre før du konkluderer.",
+          "tekst": "Avtal å teste samme kobling på de tre andre postene før neste månedsavslutning.",
           "effekter": {
             "meters": {
-              "integritet": 3,
-              "psyke": 1,
-              "energi": -2
+              "integritet": 2,
+              "energi": -3
             },
             "flagg": {
               "controller_endret_prosessen": true
@@ -605,15 +895,13 @@
               "marius_regnskap": 4
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "På den andre posten finner dere en faktura fra feil måned. Marius setter av tid til å gå gjennom resten."
         },
         {
           "id": "B",
-          "tekst": "Gjør situasjonen enklere ved å presse fram én forklaring eller ett svar som kan lukkes nå.",
+          "tekst": "Lukk denne posten med bilagene dere har, og la de andre gå i vanlig kontroll.",
           "effekter": {
             "meters": {
-              "integritet": -2,
-              "synlighet": 2,
               "energi": -1
             },
             "flagg": {
@@ -625,12 +913,81 @@
               }
             },
             "relasjoner": {
-              "marius_regnskap": -3
+              "marius_regnskap": 1
             }
           },
-          "konsekvensTekst": "Valget blir stående som en liten, men tydelig endring i hvordan du bærer rollen videre."
+          "konsekvensTekst": "Revisor får svaret sitt. De tre andre postene står på lista til Marius når dere går til lunsj."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_audit_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "controller_ls_audit_02_alternativ",
+      "threadId": "controller_audit_memory",
+      "fase": "ettermiddag",
+      "dag": 6,
+      "visningstype": "samtale",
+      "avsender": "marius_regnskap",
+      "tilgjengelighet": "laast",
+      "prioritet": 7,
+      "tittel": "Åpen neste morgen",
+      "tekst": "Den åpne posten står øverst i e-posten fra revisor. Marius har nå fått kvitteringen fra lageret. Den viser riktig måned. «Neste gang står vi her igjen hvis ingen legger den ved.»",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Send bilagene og be Marius prøve én ny rutine på de tre andre postene.",
+          "effekter": {
+            "meters": {
+              "integritet": 2,
+              "energi": -3
+            },
+            "flagg": {
+              "controller_endret_prosessen": true
+            },
+            "threads": {
+              "controller_audit_memory": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "marius_regnskap": 4
+            }
+          },
+          "konsekvensTekst": "Revisor stryker posten. Marius finner to kvitteringer på lageret før han lukker måneden."
+        },
+        {
+          "id": "B",
+          "tekst": "Send bilagene og lukk bare posten revisor spurte om.",
+          "effekter": {
+            "meters": {
+              "energi": -1
+            },
+            "flagg": {
+              "controller_lukket_bare_avviket": true
+            },
+            "threads": {
+              "controller_audit_memory": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "marius_regnskap": 1
+            }
+          },
+          "konsekvensTekst": "Revisor stryker posten. Marius merker den neste manglende kvitteringen i gult og fortsetter."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "controller_ls_audit_alternativt_spor": true
+        }
+      }
     }
   ]
 }
