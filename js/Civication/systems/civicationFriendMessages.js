@@ -308,12 +308,28 @@
       || row.presence.visibleOnMap !== true || !engine.isOpenToContact(row.presence)
       || row.presence.state !== preference.requiredState)
       return {ok:false, reason:"no_simulated_response"};
+    const relationship = getSocialRelationship(ev.friendId);
+    if (window.CivicationRelationshipEngine?.shouldShowFriendAsSocialEncounter?.(ev.friendId,model.snapshotPhase,loc.id,relationship)===false)
+      return {ok:false,reason:"no_simulated_response"};
     if (preference.response === "decline") return mail.recordWalkInvitationResponse(mailId,{kind:"declined"});
-    if (preference.response === "accept") return mail.recordWalkInvitationResponse(mailId,{kind:"accepted",baseRelationshipLevel:row.friend.relationshipLevel});
-    if (preference.response === "counter" && [15,30].includes(preference.counterOffsetMinutes))
-      return mail.recordWalkInvitationResponse(mailId,{kind:"counterproposed",startMinute:p.startMinute+preference.counterOffsetMinutes,
-        baseRelationshipLevel:row.friend.relationshipLevel});
-    return {ok:false, reason:"no_simulated_response"};
+    if (!["accept","counter"].includes(preference.response)) return {ok:false,reason:"no_simulated_response"};
+    const windows = (Array.isArray(preference.availabilityWindows)?preference.availabilityWindows:[])
+      .filter(w=>w.phase===p.phase && Number.isInteger(w.fromMinute) && Number.isInteger(w.toMinute)
+        && w.fromMinute>=0 && w.toMinute<1440 && w.toMinute-w.fromMinute>=30)
+      .sort((a,b)=>a.fromMinute-b.fromMinute);
+    if (!windows.length) return {ok:false,reason:"no_simulated_response"};
+    const offset = preference.response==="counter" && [15,30].includes(preference.counterOffsetMinutes)
+      ? preference.counterOffsetMinutes : 0;
+    const phaseEnd = calendar.getCurrentPhaseEndMinute?.();
+    if (!Number.isFinite(phaseEnd)) return {ok:false,reason:"clock_unavailable"};
+    for (const w of windows) {
+      const start = Math.ceil(Math.max(p.startMinute+offset,w.fromMinute,clock.currentMinutes+1)/15)*15;
+      if (start+30>w.toMinute || start+30>=phaseEnd) continue;
+      return mail.recordWalkInvitationResponse(mailId,start===p.startMinute
+        ? {kind:"accepted",baseRelationshipLevel:row.friend.relationshipLevel}
+        : {kind:"counterproposed",startMinute:start,baseRelationshipLevel:row.friend.relationshipLevel});
+    }
+    return mail.recordWalkInvitationResponse(mailId,{kind:"declined",reasonCode:"no_time_window"});
   }
 
   // Henvend deg: lager en personlig HENVENDELSE fra et sosialt sted (samme sted

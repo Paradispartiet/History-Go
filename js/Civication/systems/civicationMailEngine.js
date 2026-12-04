@@ -531,7 +531,8 @@
         ...(Number.isInteger(seed) && seed >= 0 && seed <= 5 ? {relationshipSeed:seed} : {}),
         ...(kind === "counterproposed" ? { counterStartMinute:response.startMinute, counterEndMinute:response.startMinute+30 } : {}) };
       const responseText = kind === "accepted" ? "Gåturen er avtalt."
-        : kind === "declined" ? "Vennen takket nei."
+        : kind === "declined" ? (response.reasonCode==="no_time_window"
+          ? "Vennen har ikke en ledig halvtime i denne fasen." : "Vennen takket nei.")
         : kind === "expired" ? "Tidspunktet passerte uten svar."
         : "Vennen foreslo et annet tidspunkt. Ingen ny avtale er bekreftet.";
       const next = { ...row, read:true, resolved:true, status:"resolved", resolvedAt:new Date().toISOString(),

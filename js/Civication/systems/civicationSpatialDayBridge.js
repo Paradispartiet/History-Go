@@ -698,7 +698,9 @@
     training_light: { title: "Lett treningsøkt", duration: 20,
       label: "Lett bevegelse og mobilitet utendørs", feedback: "Du gjennomførte en rolig økt med bevegelse og mobilitet." },
     training_endurance: { title: "Utholdenhetsøkt", duration: 40,
-      label: "Gå eller jogg i eget tempo utendørs", feedback: "Du satte av tid til en utholdenhetsøkt i eget tempo." }
+      label: "Gå eller jogg i eget tempo utendørs", feedback: "Du satte av tid til en utholdenhetsøkt i eget tempo." },
+    recovery_break: { title:"Hvile etter trening",duration:15,
+      label:"Sett av tid til å hvile etter treningen",feedback:"Du tok et rolig avbrekk etter treningen." }
   });
   function outdoorActivityQuote(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
@@ -725,7 +727,10 @@
     const training = kind.startsWith("training_");
     // The two pilot intensities are alternatives, not stackable workouts.
     const history = getLeisureHistory();
-    const completed = clock.dailyFlags?.[key]?.day === clock.dayIndex || history.some(r=>r.id===clock.dayIndex+":"+key)
+    if (kind==="recovery_break" && ((!isMappedPark(placeId) && !isMappedTrainingArea(placeId))
+      || !history.some(r=>r.dayIndex===clock.dayIndex && r.kind.startsWith("training_") && r.endMinute<=clock.currentMinutes))) return null;
+    const recovered = kind==="recovery_break" && history.some(r=>r.dayIndex===clock.dayIndex && r.kind==="recovery_break");
+    const completed = recovered || clock.dailyFlags?.[key]?.day === clock.dayIndex || history.some(r=>r.id===clock.dayIndex+":"+key)
       || (training && (clock.dailyFlags?.[trainingKey]?.day === clock.dayIndex
         || history.some(r=>r.dayIndex===clock.dayIndex && r.kind.startsWith("training_"))));
     return { placeId: place.id, name: place.name, day: clock.dayIndex,
@@ -759,7 +764,9 @@
       movementMinutes:entries.filter(r=>movement.has(r.kind)).reduce((n,r)=>n+r.endMinute-r.startMinute,0),
       trainingMinutes:training.reduce((n,r)=>n+r.endMinute-r.startMinute,0),
       movementDays:days.size,trainingDays:new Set(training.map(r=>r.dayIndex)).size,
-      sharedWalks:entries.filter(r=>r.kind==="shared_walk").length};
+      sharedWalks:entries.filter(r=>r.kind==="shared_walk").length,
+      recoveryMinutes:entries.filter(r=>r.kind==="recovery_break").reduce((n,r)=>n+r.endMinute-r.startMinute,0),
+      recoveryDays:new Set(entries.filter(r=>r.kind==="recovery_break").map(r=>r.dayIndex)).size};
   }
   function reconcileLeisureRelationships() {
     const reconcile = W.CivicationFriendMessages?.reconcileSharedWalkRelationship;
@@ -812,6 +819,7 @@
       + '" data-civi-outdoor-kind="' + escapeHtml(quote.kind)
       + '">' + escapeHtml(label + " · " + duration + " min")
       + ' · 0 kr i spillet</button>'
+      + (kind==="recovery_break" ? '<small>Frivillig avbrekk etter en registrert treningsøkt. Ingen garantert økning i energi.</small>' : "")
       + (kind.startsWith("training_") ? '<small>Simulert utendørsøkt. Ingen bane, utstyr eller adgang reserveres. Velg én av dagens to treningsøkter.</small>' : "")
       + (kind.startsWith("library_") ? '<small>Eget materiale. Tilgang til bibliotekets lokaler er ikke bekreftet.</small>' : "")
       + (kind === "museum_munch_free" ? '<small>Simulert besøk etter gratiskveldsregelen kontrollert 04.12.2026. Ikke en ekte billett. <a href="https://www.munch.no/besok-oss/" target="_blank" rel="noopener noreferrer">Se museets besøksvilkår</a>.</small>' : "");
@@ -963,7 +971,7 @@
     const html = '<h4>Aktivitetshistorikk</h4><p>'+summary.activityCount+' aktiviteter · '
       +summary.activityMinutes+' spillminutter de siste sju spilldagene.</p><p>'
       +summary.movementMinutes+' min fysisk aktivitet fordelt på '+summary.movementDays+' dager. '
-      +summary.trainingMinutes+' min planlagt trening.</p><ul>'+rows.map(r=>{
+      +summary.trainingMinutes+' min gjennomført trening · '+summary.recoveryMinutes+' min hvile etter trening.</p><ul>'+rows.map(r=>{
         const title = r.kind==="shared_walk" ? "Gåtur med "+(r.friendName||"en venn") : LEISURE_ACTIVITIES[r.kind].title;
         return '<li><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml("Dag "+r.dayIndex+" · "
           +(r.placeName||r.placeId)+" · "+(r.endMinute-r.startMinute)+" min")+'</small></li>';
