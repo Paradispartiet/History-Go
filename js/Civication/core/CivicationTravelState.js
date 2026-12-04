@@ -330,6 +330,20 @@
     return next;
   }
 
+  // Shared duration policy for forecasts only. This is not a travel
+  // authorization: the actual phase and quote checks still apply on departure.
+  function estimateMapTravelMinutes(placeId) {
+    const clock = root.CivicationCalendar?.getClock?.();
+    const id = String(placeId || "").trim();
+    if (!id || !Number.isInteger(clock?.dayIndex) || clock.dayIndex < 1
+        || !Number.isInteger(clock?.currentMinutes)) return null;
+    const from = getCurrentLocation();
+    const here = from?.status === "arrived" && from.dayIndex === clock.dayIndex
+      && from.placeId === id && Number.isInteger(from.calendarMinute)
+      && from.calendarMinute <= clock.currentMinutes;
+    return here ? 0 : MAP_TRAVEL_MINUTES;
+  }
+
   function previewMapTravel(place) {
     const calendar = root.CivicationCalendar;
     const clock = calendar?.getClock?.();
@@ -430,6 +444,7 @@
     updateState,
     handleTravelRequest,
     previewMapTravel,
+    estimateMapTravelMinutes,
     takeMapTravel,
     setPendingTravelRequest,
     setCurrentDestination,
