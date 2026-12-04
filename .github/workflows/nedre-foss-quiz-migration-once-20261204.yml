@@ -102,7 +102,7 @@ jobs:
             return data;
           });
           const sets=c.set_plan.map((s,i)=>({set_id:s.set_id,order:i+1,level:i+1,xp:50+i*10,phase:s.phase,title:titles[i],mode:['place_intro_story','place_life_people_events','emne_based_foundation','advanced_synthesis'][i],questions:qs.slice(i*7,i*7+7)}));
-          write(qp,{targetId:'nedre_foss',categoryId:'historie',title:'Nedre Foss – kvern, mølle og elverom',generator_version:'history_go_sourced_4x7_20261204',generated_from:[bp,cp],sources:b.sources,production_context:{manifest_category:'historie',profile:c.profile,standard_version:'3.4',source_brief:bp,context_artifact:cp,resolved_files:Object.fromEntries(Object.entries(c.resolved_files).map(([k,v])=>[k,v.path])),required_inputs_loaded:c.required_inputs_loaded,pensum_module_ids:sel.module_ids,emne_ids:sel.emne_ids,topic_hook_ids:sel.topic_hook_ids,method_ids:sel.method_ids,thinker_ids:sel.thinker_ids,works:sel.works,source_review_status:c.source_review_status,existing_quiz_audit:b.existing_quiz_audit,profile_decision:b.profile_decision,held_back_candidates:b.held_back_candidates,theory_start_phase:'final',method_start_phase:'bridge',release_gate:'pending_full_PR_and_real_app_QA'},sets});
+          write(qp,{targetId:'nedre_foss',categoryId:'historie',title:'Nedre Foss – kvern, mølle og elverom',generator_version:'history_go_sourced_4x7_20261204',generated_from:[bp,cp],sources:Object.fromEntries(Object.entries(b.sources).map(([id,source])=>[id,source.url])),production_context:{manifest_category:'historie',profile:c.profile,standard_version:'3.4',source_brief:bp,context_artifact:cp,resolved_files:Object.fromEntries(Object.entries(c.resolved_files).map(([k,v])=>[k,v.path])),required_inputs_loaded:c.required_inputs_loaded,pensum_module_ids:sel.module_ids,emne_ids:sel.emne_ids,topic_hook_ids:sel.topic_hook_ids,method_ids:sel.method_ids,thinker_ids:sel.thinker_ids,works:sel.works,source_review_status:c.source_review_status,existing_quiz_audit:b.existing_quiz_audit,profile_decision:b.profile_decision,held_back_candidates:b.held_back_candidates,theory_start_phase:'final',method_start_phase:'bridge',release_gate:'pending_full_PR_and_real_app_QA'},sets});
           const mp='data/quiz/manifest.json',m=read(mp);
           const old=m.sets.filter(s=>s.targetId==='nedre_foss');assert.equal(old.length,1);assert.equal(old[0].file,qp);
           m.sets=m.sets.flatMap(s=>s.targetId==='nedre_foss'?sets.map(t=>({targetId:'nedre_foss',file:qp,set_id:t.set_id,order:t.order})):[s]);write(mp,m);
@@ -135,6 +135,21 @@ jobs:
           console.log('Validated 42 archived questions, 48 legacy KU IDs, 28 active questions and 10 exact QuizCard links.');
           JS
           npm run quiz:context -- --category historie --target nedre_foss --output data/quiz/production_context/historie/nedre_foss.json --check
+          # Repair only the pre-existing generated context drift, not editorial content.
+          npm run quiz:context -- --category politikk --target regjeringskvartalet --output /tmp/regjeringskvartalet-context.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {isDeepStrictEqual} from 'node:util';
+          const path='data/quiz/production_context/politikk/regjeringskvartalet.json';
+          const temp='/tmp/regjeringskvartalet-context.json';
+          const before=JSON.parse(fs.readFileSync(path,'utf8'));
+          const after=JSON.parse(fs.readFileSync(temp,'utf8'));
+          const changed=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>!isDeepStrictEqual(before[k],after[k]));
+          console.log('Regjeringskvartalet generated context changes:',changed);
+          assert.ok(changed.every(k=>['source_files','manifest','resolved_files'].includes(k)),'Unexpected editorial context drift: '+changed.join(', '));
+          if(changed.length) fs.copyFileSync(temp,path);
+          JS
           npm run audit:quiz-production-context
           npm run audit:quiz-progression
           npm run audit:quiz-theory-binding
@@ -147,7 +162,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           while IFS= read -r file; do
             case "$file" in
-              data/fag/fag_manifest.json|data/quiz/historie/nedre_foss_sets.json|data/quiz/manifest.json|data/quizcards/historie/manifest.json|data/quizcards/historie/nedre_foss_quizcard_v1.json|data/quiz/production_briefs/historie/nedre_foss.json|data/quiz/production_context/historie/nedre_foss.json|data/knowledge/preserved_quiz_sources/nedre_foss_legacy_20261204.json|scripts/knowledge-canonical-data.mts|data/knowledge/*.generated.json|reports/knowledge-contract-audit.json|reports/knowledge-universe-readers.json) git add -- "$file" ;;
+              data/fag/fag_manifest.json|data/quiz/historie/nedre_foss_sets.json|data/quiz/manifest.json|data/quizcards/historie/manifest.json|data/quizcards/historie/nedre_foss_quizcard_v1.json|data/quiz/production_briefs/historie/nedre_foss.json|data/quiz/production_context/historie/nedre_foss.json|data/knowledge/preserved_quiz_sources/nedre_foss_legacy_20261204.json|scripts/knowledge-canonical-data.mts|data/knowledge/*.generated.json|reports/knowledge-contract-audit.json|reports/knowledge-universe-readers.json|reports/knowledge-id-backfill.json|data/quiz/production_context/politikk/regjeringskvartalet.json) git add -- "$file" ;;
               *) echo "Unexpected modified file: $file"; exit 1 ;;
             esac
           done < <(git ls-files -m -o --exclude-standard)
