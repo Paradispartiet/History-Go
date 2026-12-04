@@ -488,6 +488,50 @@ export function auditWorkflowRouting() {
     if (!eventBlock(source, 'workflow_dispatch')) failures.push(`${file}: manual full acceptance entrypoint is missing`);
   }
 
+  // Heavy production browser matrices retain their complete ready-PR jobs.
+  // Draft checks must not be mistaken for final browser evidence.
+  for (const [file, browserJob, staticJob, requiredStatic] of [
+  [
+    "by03-regional-real-app-qa.yml",
+    "regional-app-qa",
+    "draft-focused",
+    "node --test tests/by-bolk03-quizcard-source-contract.test.mjs tests/by-bolk04-regional-source-contract.test.mjs"
+  ],
+  [
+    "oslo-fagverk-rapid-batch.yml",
+    "five-oslo-real-app",
+    "validate-batch",
+    "node --test tests/oslo-next-six-quiz-parity.test.mjs"
+  ],
+  [
+    "oslo-bolk05-real-app-qa.yml",
+    "browser",
+    "static",
+    "node --test tests/oslo-bolk05-v42-knowledge-regression.test.mjs"
+  ],
+  [
+    "oslo-sentrum-six-v1-6586-qa.yml",
+    "browser",
+    "static",
+    "node --test tests/oslo-sentrum-six-6586-integrity.test.mjs"
+  ]
+]) {
+    const source = workflows.find(w => w.file === file)?.source ?? '';
+    const trigger = eventBlock(source, 'pull_request') ?? '';
+    if (!trigger.includes('types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]')) {
+      failures.push(file + ': draft/ready transition triggers missing');
+    }
+    const browserCondition = "github.event_name != 'pull_request' || github.event.pull_request.draft == false";
+    if (!source.includes('  ' + browserJob + ':\n    if: ' + browserCondition + '\n')) {
+      failures.push(file + ': final browser gate condition missing');
+    }
+    const jobStart = source.indexOf('\n  ' + staticJob + ':\n');
+    const rest = jobStart < 0 ? '' : source.slice(jobStart + 1);
+    const next = rest.indexOf('\n  ' + browserJob + ':\n');
+    const staticSource = next < 0 ? rest : rest.slice(0,next);
+    if (jobStart < 0 || !staticSource.includes(requiredStatic)) failures.push(file + ': static draft contract missing');
+  }
+
   const scenarios = [];
   for (const scenario of routingScenarios) {
     const routes = scenarioRoutes(workflows, scenario.paths);
