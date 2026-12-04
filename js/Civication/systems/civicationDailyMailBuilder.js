@@ -1384,6 +1384,81 @@
     });
   }
 
+  const SHARED_LUNCH_SOURCE = "private_lunch_hvile_002";
+  const SHARED_LUNCH_SCENE = "lunsj_01_pausen";
+  const SHARED_LUNCH_VERSION = "ekspeditor_day1_lunch_v1";
+  const SHARED_LUNCH_CHOICES = new Set(["ordentlig_pause", "raskt_staaende", "hopp_over"]);
+
+  function isSharedLunchSource(event) {
+    return event?.source_type === "daily_private_phase" && event.source_mail_id === SHARED_LUNCH_SOURCE
+      && norm(event.id).startsWith(SHARED_LUNCH_SOURCE + "__private_")
+      && event.daily_mail_meta?.source_mail_id === SHARED_LUNCH_SOURCE
+      && event.daily_mail_meta?.phase === "lunch" && !event.spatial_appointment;
+  }
+
+  function isSharedLunch(event) {
+    return event?.shared_lunch === SHARED_LUNCH_VERSION && isSharedLunchSource(event);
+  }
+
+  function prepareSharedLunch(event, roleScope, plannedPrimary) {
+    const saved = window.CivicationLifestoryState?.load?.();
+    if (roleScope !== "ekspeditor" || plannedPrimary?.id !== "job_ekspeditor_week1_price_error_in_queue"
+        || (saved?.rolle === "ekspeditor" && (saved.dag !== 1 || saved.spilteScener?.includes(SHARED_LUNCH_SCENE)))
+        || !isSharedLunchSource(event)) return event;
+    // The original pause choice and effects live in Life Story. This event is
+    // only the inbox entry to the same pause, not a second set of answers.
+    return {
+      ...event, shared_lunch: SHARED_LUNCH_VERSION, requiresAction: true,
+      subject: "Lunsjpausen", summary: "Velg hvordan du tar pausen i Min dag.",
+      situation: [], choices: []
+    };
+  }
+
+  function sharedLunchRow(runtime = getRuntime(), id = "") {
+    const day = calendarDay();
+    if (day == null || runtime?.calendar_day !== day || runtime.role_scope !== "ekspeditor"
+        || resolveRoleScope(getActive()) !== runtime.role_scope) return null;
+    return runtime.items?.find(row => row.phase === "lunch" && isSharedLunch(row.event)
+      && !row.suppressed_duplicate && (!id || row.event.id === id)) || null;
+  }
+
+  function isSharedLunchAction(id) {
+    return norm(id).startsWith(SHARED_LUNCH_SOURCE + "__private_") && !!sharedLunchRow(getRuntime(), id);
+  }
+
+  let settlingSharedLunch = false;
+  async function reconcileSharedLunch(trigger = null) {
+    if (settlingSharedLunch) return false;
+    const row = sharedLunchRow();
+    if (!row) return false;
+    const saved = window.CivicationLifestoryState?.load?.();
+    if (saved?.rolle !== "ekspeditor" || saved.dag !== 1 || saved.kalenderDag !== calendarDay()
+        || !saved.spilteScener?.includes(SHARED_LUNCH_SCENE)) return false;
+    const answer = saved.arkiv?.find(entry => entry.dag === saved.dag && entry.livsdag === saved.livsdag
+      && entry.rolle === saved.rolle && entry.sceneId === SHARED_LUNCH_SCENE && SHARED_LUNCH_CHOICES.has(entry.valgId));
+    if (!answer) return false;
+    const id = row.event.id;
+    settlingSharedLunch = true;
+    try {
+      if (row.status === "answered") {
+        // A restored queue can be newer than its inbox. Repair only the
+        // envelope tied to the exact archived choice; never replay effects.
+        const envelope = window.CivicationMailEngine?.getMail?.(id);
+        return row.choice_id === answer.valgId && !!envelope && !envelope.resolved
+          && window.CivicationMailEngine?.markResolved?.(id, id, answer.valgId) === true;
+      }
+      if (!["queued", "delivered"].includes(row.status)) return false;
+      await markHandled(id, answer.valgId);
+      if (trigger?.type === "civi:lifestoryChanged" && window.CivicationCalendar?.getPhase?.() === "lunch") {
+        // Exactly the standard phase runner used after answering in the inbox.
+        await window.CivicationNextActionUI?.advanceUntilNextRealAction?.();
+      }
+      return true;
+    } finally {
+      settlingSharedLunch = false;
+    }
+  }
+
   async function buildQueue(active, options = {}) {
     const state = getState();
     const date = norm(options.date || todayKey());
@@ -1516,7 +1591,7 @@
               phase: phaseId,
               slot: norm(privateEvent?.daily_mail_meta?.slot) || `private_${phaseId}`,
               optional: phaseId === "day_end",
-              event: privateEvent
+              event: prepareSharedLunch(privateEvent, roleScope, plannedPrimary)
             });
           }
         }
@@ -2225,6 +2300,7 @@
     const eventId = norm(eventObj?.id || ctx?.eventId);
     const choiceId = norm(ctx?.choiceId);
     const daily = isDailyEvent(eventObj);
+    if (isSharedLunch(eventObj)) return { ok: false, reason: "story_checkpoint_pending" };
     const kind = eventObj?.go_to_work === true ? "commute"
       : window.CivicationSharedPriceCase?.isLinked?.(eventObj) ? "price" : null;
     // Refuse stale buttons and direct inbox answers before any queue or clock write.
@@ -2485,6 +2561,8 @@
     answerBundleItem: markAnswered,
     registerAnswerMiddleware,
     markHandled,
+    isSharedLunchAction,
+    reconcileSharedLunch,
     threadKeyForMail,
     isPrivatePhase,
     isWorkContentEvent,
@@ -2504,6 +2582,11 @@
     boot();
   }
 
+  for (const event of ["civi:lifestoryChanged", "civi:dayReady", "civi:inboxChanged"]) {
+    window.addEventListener(event, trigger => {
+      reconcileSharedLunch(trigger).catch(error => console.warn("[Civication] Kunne ikke synkronisere lunsjpausen", error));
+    });
+  }
   window.addEventListener("civi:dataReady", boot);
   window.addEventListener("civi:booted", boot);
 })();

@@ -216,6 +216,7 @@ async function run() {
       choices: [{ id: 'A', label: 'Svar' }]
     }
   };
+  const originalGetInbox = global.CivicationMailEngine.getInbox;
   global.CivicationMailEngine.getInbox = () => [openJobMail];
 
   for (const phase of ['lunch', 'dinner', 'evening', 'day_end']) {
@@ -263,6 +264,48 @@ async function run() {
       assert.notStrictEqual(current.id, 'lekk_jobbmail_1', `etter arbeidsdagen skal «${phase}» ikke ha aktiv jobbmail`);
     }
   }
+
+  // The exact rest duplicate is a route to the authored choice, not a
+  // second choice, and does not consume a distinct appointment.
+  global.CivicationMailEngine.getInbox = originalGetInbox;
+  const clerk = { career_id: 'naeringsliv', title: 'Ekspeditør', role_key: 'ekspeditor', role_id: 'naer_ekspeditor' };
+  global.CivicationState.setActivePosition(clerk);
+  calendar.setClock({ dayIndex: 1, phase: 'lunch', currentMinutes: 720 });
+  let story = { rolle: 'ekspeditor', dag: 1, livsdag: 1, kalenderDag: 1, spilteScener: [], arkiv: [] };
+  global.CivicationLifestoryState = { load: () => story };
+  const ordinary = await builder.buildQueue(clerk, { date: '2026-12-04' });
+  const lunch = ordinary.items.find(row => row.phase === 'lunch').event;
+  assert.strictEqual(lunch.source_mail_id, 'private_lunch_hvile_002');
+  assert.equal(lunch.shared_lunch, 'ekspeditor_day1_lunch_v1');
+  assert.equal(lunch.choices.length, 0);
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: ordinary });
+  assert.equal(global.CivicationNextActionSelector.getCurrent().isStoryCheckpoint, true);
+  assert.equal(await builder.reconcileSharedLunch(), false, 'nothing was answered just by reaching lunch');
+
+  const restored = { ...story, spilteScener: ['lunsj_01_pausen'], arkiv: [
+    { rolle: 'ekspeditor', dag: 1, livsdag: 1, sceneId: 'lunsj_01_pausen', valgId: 'hopp_over' }
+  ] };
+  story = { ...restored, kalenderDag: 2 };
+  assert.equal(await builder.reconcileSharedLunch(), false, 'an archive from another day cannot close the event');
+  story = restored;
+  global.CivicationMailEngine.sendMail({ id: lunch.id, status: 'pending', event: lunch });
+  assert.equal(await builder.reconcileSharedLunch(), true);
+  assert.equal(await builder.reconcileSharedLunch(), false, 'reconciliation is idempotent');
+  assert.equal(builder.inspect().runtime.items.find(row => row.event.id === lunch.id).choice_id, 'hopp_over');
+  assert.equal(global.CivicationMailEngine.getMail(lunch.id).answeredChoiceId, 'hopp_over');
+
+  story = { ...restored, spilteScener: [], arkiv: [] };
+  global.CivicationProfileSignalBridge = { getSignals: async () => ({ profileTags: ['social'], capital: { social: 90 }, privatePhaseWeights: { social: 2 } }) };
+  const social = await builder.buildQueue(clerk, { date: '2026-12-04' });
+  const invitation = social.items.find(row => row.phase === 'lunch').event;
+  assert.equal(invitation.source_mail_id, 'private_lunch_nettverk_profile_002');
+  assert.equal(invitation.spatial_appointment.place_id, 'deichman_bjorvika');
+  assert.equal(invitation.spatial_appointment.deadline_minute, 750);
+  assert.equal(invitation.shared_lunch, undefined);
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: social });
+  story = restored;
+  assert.equal(await builder.reconcileSharedLunch(), false);
+  assert.equal(builder.inspect().runtime.items.find(row => row.event.id === invitation.id).status, 'queued');
 
   console.log('civication-private-phase-mailers.test.js passed');
 }

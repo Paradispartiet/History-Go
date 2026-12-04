@@ -298,7 +298,9 @@
     const event = window.CivicationMailEngine?.getMail?.(action.id)?.event;
     const kind = action.slot === "go_to_work" || event?.go_to_work === true ? "commute"
       : window.CivicationSharedPriceCase?.isLinked?.(event) ? "price" : null;
-    const checkpoint = kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind);
+    const checkpoint = window.CivicationDailyMailBuilder?.isSharedLunchAction?.(action.id)
+      ? { subject: "Lunsjpausen", body: "Velg i Min dag. Du trenger ikke svare her etterpå." }
+      : kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind);
     return checkpoint ? {
       ...action, ...checkpoint, summary: "", situation: [], choices: [], status: "story_checkpoint", isQueued: false,
       isAnswerable: false, isStoryCheckpoint: true
