@@ -279,5 +279,41 @@
     "Historical sources for questions do not establish current image rights or collection completeness.",
     "No changes to active question identities, Knowledge or quizcards."
   ],
-  "release_status": "source_review_completed_collection_and_import_gates_remain"
+  "release_status": "source_review_completed_collection_and_import_gates_remain",
+  "parity_verification": {
+    "working_commit": "9b76489899ef32671a8cb2af4b446039940a1c15",
+    "reviewed_commit": "cfe8e4f94d315aaa2e2d23d0a8bcf6626a4d1252",
+    "git_blob_sha": "a28f3e33c7e58e7646ef905261a7fdb3bd65cd10",
+    "identical_quiz_file": true,
+    "matched_questions": 28,
+    "matched_quiz_ids": 28,
+    "matched_answers": 28,
+    "knowledge_linked": 28,
+    "matched_primary_review_source_urls": 26,
+    "source_metadata_followup": [
+      {
+        "id": "nedre_foss_v1_s1_q7",
+        "quiz_id": "historie_nedre_foss_v1_s1_q7",
+        "review_source": "https://blogg.oslobyarkiv.no/blog/2016/02/25/kongelig-bevilling-fra-1651/",
+        "existing_source_urls": [
+          "https://snl.no/Foss_-_Oslo",
+          "https://oslobyleksikon.no/side/Foss_g%C3%A5rd"
+        ],
+        "additional_review_source": "https://snl.no/Foss_-_Oslo",
+        "action": "Add independently reviewed Byarkivet URL as supplementary source through canonical quiz and Knowledge synchronization after guarded run; preserve IDs and answer."
+      },
+      {
+        "id": "nedre_foss_v1_s3_q1",
+        "quiz_id": "historie_nedre_foss_v1_s3_q1",
+        "review_source": "https://blogg.oslobyarkiv.no/blog/2016/02/25/kongelig-bevilling-fra-1651/",
+        "existing_source_urls": [
+          "https://snl.no/Foss_-_Oslo",
+          "https://oslobyleksikon.no/side/Foss_g%C3%A5rd"
+        ],
+        "additional_review_source": null,
+        "action": "Add independently reviewed Byarkivet URL as supplementary source through canonical quiz and Knowledge synchronization after guarded run; preserve IDs and answer."
+      }
+    ],
+    "scope": "Exact Git blob identity and review-row parity. Two additional independently reviewed source URLs are not yet included in canonical question metadata; this is not an answer discrepancy. No change to guarded branch."
+  }
 }
