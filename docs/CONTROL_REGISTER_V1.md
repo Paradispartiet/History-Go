@@ -26,3 +26,10 @@ Behold canonical ownership, eksisterende fan-out-budsjetter (16 full Place, 12 U
 
 ## Reconciled candidate ownership
 HG-OSLO-BROWSER: placecard-oslo-browser.yml selects Aker Brygge/Tjuvholmen/Akerselva through scripts/placecard-oslo-browser-routing.mjs. Static checks on drafts and ready heads; full selected browser evidence on ready/manual only; independent per-site artifacts. Existing place-open and Rockefeller draft/ready guards retained. Original check context migration and composed inventory remain blockers. This section describes the candidate, not live main.
+
+## Kandidatinventar – samlet integrering (pulje 26)
+Maskinlesbar [kandidatoversikt](control-workflow-inventory-v2-candidate.json) er avledet fra fire låste Git-snapshots (main, #7698, #7703, #7679), med eksakte blob-SHA-er for hver oppføring. 324 → 273 workflow-filer, 53 foreslått fjernet, 2 lagt til, 29 endret. Ingen filkollisjoner mellom de tre kandidatsluttheads på workflow-nivå. Dette er en projeksjon, ikke en sammensatt main-tree eller bekreftelse av branch protection.
+
+Avviklingssporet #7694/#7696/#7698 har seks vellykkede PR-runs (routing og dokumentasjon). 17 fjerningskandidater og 11 grenlåser. En full paginert queued-snapshot viste 419 unike runs uten treff på de 28 filnavnene; en separat pending-snapshot viste fem, ingen treff. In-progress-endepunktet ga skiftende øyeblikkstall (92 og 0), derfor ikke attestert fri for aktive kjøringer. Ingen aktive writer-kjøringer stoppet. Gjenbruk på historiske refs, downstream-avhengigheter og effektive required contexts må fortsatt avklares før merge. Ikke bruk en grønn rutingsaudit som bevis for full funksjonell paritet.
+
+Oppdater faktisk register etter integrering; behold v1-baseline som historikk. Ingen nye workflow-filer, ingen ekstra CI-jobb.
