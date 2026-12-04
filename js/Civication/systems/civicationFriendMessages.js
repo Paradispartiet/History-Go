@@ -231,6 +231,53 @@
     return message;
   }
 
+  // A proposal is private correspondence, not a confirmed appointment.
+  // The place UI revalidates arrival and the other person's phase snapshot.
+  function createWalkInvitationFromAction(actionResult, proposal) {
+    const ctx = readActionContext(actionResult);
+    const p = obj(proposal);
+    if (actionResult?.ok !== true || ctx.actionId !== "invite" || !ctx.friendId || !ctx.locationId
+      || p.kind !== "park_walk" || !norm(p.placeId) || !norm(p.placeName)
+      || !Number.isSafeInteger(p.dayIndex) || p.dayIndex < 1
+      || !Number.isInteger(p.startMinute) || p.startMinute < 0
+      || p.endMinute !== p.startMinute + 30 || p.endMinute >= 1440) return null;
+    const calendar = window.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const date = calendar?.getGameDate?.(p.dayIndex);
+    if (clock?.dayIndex !== p.dayIndex || clock.phase !== p.phase
+      || !Number.isInteger(clock.currentMinutes) || p.startMinute <= clock.currentMinutes
+      || p.endMinute >= calendar?.getCurrentPhaseEndMinute?.()
+      || !/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return null;
+    const label = n => String(Math.floor(n / 60)).padStart(2, "0") + "." + String(n % 60).padStart(2, "0");
+    return {
+      ...createInviteMessageFromFriendAction(actionResult),
+      title: "Forslag om en gåtur med " + firstName(ctx.friendName),
+      body: "Vil du gå en tur i " + norm(p.placeName) + " kl. " + label(p.startMinute)
+        + " i dag? Vi setter av 30 minutter. Gi beskjed om det passer.",
+      status: "pending_response",
+      sourcePlaceId: norm(p.placeId),
+      activityProposal: { kind: "park_walk", placeId: norm(p.placeId), placeName: norm(p.placeName),
+        dayIndex: p.dayIndex, gameDate: date, phase: p.phase,
+        startMinute: p.startMinute, endMinute: p.endMinute, durationMinutes: 30,
+        costNok: 0, status: "proposed" }
+    };
+  }
+
+  function registerWalkInvitation(actionResult, proposal) {
+    const message = createWalkInvitationFromAction(actionResult, proposal);
+    if (!message) return { ok: false, reason: "invalid_proposal" };
+    const inbox = window.CivicationMailEngine?.getInbox?.();
+    if (!Array.isArray(inbox)) return { ok: false, reason: "inbox_unavailable" };
+    if (inbox.some(row => {
+      const ev = row?.event || row;
+      return ev?.activityProposal?.kind === "park_walk"
+        && ev.activityProposal.dayIndex === message.activityProposal.dayIndex
+        && ev.friendId === message.friendId;
+    })) return { ok: false, reason: "already_proposed_today" };
+    const reg = registerPrivateMessage(message);
+    return { ok: reg.registered, event: reg.event, reason: reg.registered ? null : "registration_failed" };
+  }
+
   // Henvend deg: lager en personlig HENVENDELSE fra et sosialt sted (samme sted
   // i siste fase). Egen kilde (civication_social_encounter), status
   // "pending_response" og svarvalg reply/ignore/decline (Mål 4/5). Fortsatt en
@@ -335,6 +382,11 @@
     if (norm(m.brandId)) event.brandId = norm(m.brandId);
     if (norm(m.socialPlaceType)) event.socialPlaceType = norm(m.socialPlaceType);
     if (norm(m.placeLabel)) event.placeLabel = norm(m.placeLabel);
+    if (m.activityProposal) {
+      event.activityProposal = { ...m.activityProposal };
+      // Stable id survives reload for the same friend and game day.
+      event.id = event.mail_key = threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex;
+    }
     return event;
   }
 
@@ -988,6 +1040,8 @@
     resolvePrivateThreadForFriend: resolvePrivateThreadForFriend,
     createPrivateMessageFromFriendAction: createPrivateMessageFromFriendAction,
     createInviteMessageFromFriendAction: createInviteMessageFromFriendAction,
+    createWalkInvitationFromAction,
+    registerWalkInvitation,
     createApproachMessageFromEncounter: createApproachMessageFromEncounter,
     buildEncounterResponseModel: buildEncounterResponseModel,
     toMailEvent: toMailEvent,
