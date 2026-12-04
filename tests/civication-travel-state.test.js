@@ -269,3 +269,56 @@ cal.setClock({ currentMinutes: 906 });
 assert.equal(cal.setPhase("afternoon").currentMinutes, 906, "a late transition never rewinds the clock");
 assert.equal(cal.setPhase("dinner").currentMinutes, 1020, "an early transition goes forward to its scheduled phase");
 assert.equal(cal.getClock().dayIndex, 7);
+
+// Activity forecast uses the real calendar and travel policy, but never
+// registers an activity, trip, appointment answer or calendar write.
+{
+  cal.setClock({ dayIndex: 8, phase: "lunch", currentMinutes: 730 });
+  const activity = { id: "private_time_fixture", source_type: "daily_private_phase",
+    phase_tag: "lunch", choices: [
+      { id: "A", duration_minutes: 10 }, { id: "B", duration_minutes: 5 },
+      { id: "C" }
+    ] };
+  const appointment = { id: "appointment_fixture", phase_tag: "lunch",
+    spatial_appointment: { place_id: "deichman_bjorvika",
+      place_name: "Deichman Bjørvika", deadline_minute: 750, day_index: 8 } };
+  const rows = [{ status: "delivered", event: activity }, { status: "queued", event: appointment }];
+  const scope = { CivicationCalendar: cal, CivicationTravelState: travel,
+    CivicationNextActionSelector: { getCurrent: () => ({ id: activity.id, map_context: {} }) },
+    CivicationDailyMailBuilder: { inspect: () => ({ runtime: { items: rows } }) } };
+  const ctx = { window: scope };
+  vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"), ctx);
+  const preview = choiceId => scope.CivicationSpatialDayBridge.previewActivityTime(activity.id, choiceId);
+  localStorage.writes.length = 0;
+  assert.equal(preview("A").end, 740);
+  assert.equal(preview("A").appointment.travelMinutes, 15);
+  assert.equal(preview("A").appointment.arrival, 755);
+  assert.equal(preview("A").appointment.latestDeparture, 735);
+  assert.equal(preview("A").appointment.conflict, true);
+  assert.equal(preview("B").appointment.arrival, 750);
+  assert.equal(preview("B").appointment.conflict, false);
+  assert.equal(preview("C"), null);
+  assert.equal(cal.getClock().currentMinutes, 730);
+  assert.deepEqual(localStorage.writes, []);
+  // A confirmed arrival at the meeting place eliminates the extra travel.
+  cal.setClock({ currentMinutes: 715 });
+  const destination = { id: "deichman_bjorvika", name: "Deichman Bjørvika" };
+  assert.equal(travel.takeMapTravel(destination, travel.previewMapTravel(destination)).ok, true);
+  assert.equal(cal.getClock().currentMinutes, 730);
+  localStorage.writes.length = 0;
+  assert.equal(preview("A").appointment.travelMinutes, 0);
+  assert.equal(preview("A").appointment.arrival, 740);
+  assert.equal(preview("A").appointment.conflict, false);
+  assert.deepEqual(localStorage.writes, []);
+  // Resolved and previous-day appointments must not produce warnings.
+  rows[1].status = "answered";
+  assert.equal(preview("A").appointment, null);
+  rows[1].status = "queued";
+  appointment.spatial_appointment.day_index = 7;
+  assert.equal(preview("A").appointment, null);
+  appointment.spatial_appointment.day_index = 8;
+  scope.CivicationTravelState = {};
+  assert.equal(preview("A").appointment.travelMinutes, null);
+  assert.equal(preview("A").appointment.latestDeparture, null);
+  assert.deepEqual(localStorage.writes, []);
+}
