@@ -233,7 +233,7 @@ earlyToastQueue.forEach((args) => {
     n.setAttribute("aria-label", "Tilbake fra History Go");
     const minDay = v.source === "min_day" && !v.place_id;
     const origin = minDay ? "Fra Min dag" : "Fra Civication-kartet";
-    const title = minDay ? "Utforsk History Go" : (v.place_name || v.place_id);
+    const title = minDay ? (v.destination === "psychology" ? "Psykologirommet" : "Utforsk History Go") : (v.place_name || v.place_id);
     const returnLabel = minDay ? "Til Min dag" : "Tilbake til Civication";
     n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>${esc(origin)}</small><strong>${esc(title)}</strong></span></div><button type="button" class="return" data-return>${esc(returnLabel)}</button></div>`;
     n.style.bottom = "calc(env(safe-area-inset-bottom,0px) + 86px)";
