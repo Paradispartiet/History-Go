@@ -92,6 +92,17 @@
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
+    },
+    {
+      "id": "symbolic_image_asset",
+      "claim": "Den registrerte SVG-filen er en symbolsk redaksjonell illustrasjon. Filens tittel og beskrivelse avgrenser motivet fra autentisk portrett eller dokumentert historisk likhet.",
+      "status": "verified",
+      "source_url": "https://github.com/Paradispartiet/History-Go/blob/1ea53dcc5ee2696c5ed2dcb28c0e642f6515e94a/bilder/illustrasjoner/people/claus_tullin_historygo_editorial.svg",
+      "source_location": "SVG <title> and <desc>; existing versioned repository asset",
+      "source_type": "primary",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -109,7 +120,12 @@
       "eponym",
       "purchase"
     ],
-    "image": []
+    "image": [
+      "symbolic_image_asset"
+    ],
+    "cardImage": [
+      "symbolic_image_asset"
+    ]
   },
   "sentence_claim_map": {
     "desc": [
@@ -173,7 +189,7 @@
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "7/7",
+    "claims_verified": "8/8",
     "fact_review": "passed",
     "editorial_review": "passed",
     "source_verified_at": "2026-10-28",
