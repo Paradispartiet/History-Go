@@ -419,43 +419,102 @@
     return "<ul>" + items.map((item) => "<li>" + escapeHtml(itemLabel(item)) + "</li>").join("") + "</ul>";
   }
 
-  async function buildPeopleForPlaceHtml(place) {
+  // Social presence means the last shared phase snapshot, never live
+  // location. Use the canonical encounter filter, not presence fallbacks.
+  function socialContactsAtPlace(place, model, clock, arrival) {
+    if (!place?.id || !Number.isInteger(clock?.dayIndex)
+      || model?.dayIndex !== clock.dayIndex || model?.phase !== clock.phase
+      || !model.snapshotPhase || !Number.isInteger(clock.currentMinutes)) return [];
     const engine = window.CivicationFriendsEngine;
-    if (!engine || typeof engine.getCityModel !== "function") {
-      return '<p class="civi-hg-place-menu-empty">Ingen personer registrert her ennå.</p>';
-    }
-
-    try {
-      const model = await engine.getCityModel();
-      const placeId = String(place.id || "");
-      const matchingLocations = (model && model.locations || []).filter((location) =>
-        String(location && location.sourcePlaceId || "") === placeId ||
-        String(location && location.id || "") === placeId ||
-        String(location && location.locationId || "") === placeId);
-      const locationIds = new Set();
-      matchingLocations.forEach((location) => {
-        if (location.id != null) locationIds.add(String(location.id));
-        if (location.locationId != null) locationIds.add(String(location.locationId));
+    if (typeof engine?.getSocialEncountersForLocation !== "function") return [];
+    const here = arrival?.status === "arrived" && arrival.dayIndex === clock.dayIndex
+      && String(arrival.placeId) === String(place.id)
+      && Number.isInteger(arrival.calendarMinute) && arrival.calendarMinute <= clock.currentMinutes;
+    const rows = Array.isArray(model.friends) ? model.friends : [];
+    const locations = (model.locations || []).filter(loc =>
+      String(loc?.sourcePlaceId || "") === String(place.id)
+      && (model.activeLocationIds || []).includes(String(loc.id)));
+    const contacts = [];
+    const seen = new Set();
+    for (const loc of locations) {
+      const encounters = engine.getSocialEncountersForLocation(model.snapshotPhase, loc.id, {
+        friends: rows.map(row => row.friend), snapshots: model.snapshots,
+        locations: model.locations, socialPlaces: model.socialPlaces, dayIndex: model.dayIndex
       });
-      if ((model && model.locations || []).some((location) => String(location && location.id || "") === placeId)) {
-        locationIds.add(placeId);
+      for (const encounter of encounters) {
+        if (!encounter.friendId || seen.has(encounter.friendId)) continue;
+        const row = rows.find(r => String(r.friend?.id) === String(encounter.friendId)
+          && r.presence?.source === "snapshot" && String(r.presence.locationId) === String(loc.id));
+        if (!row || row.presence.visibleOnMap !== true || !engine.isOpenToContact(row.presence)) continue;
+        seen.add(encounter.friendId);
+        contacts.push({ encounter, friend: row.friend, snapshot: row.presence, here });
       }
+    }
+    return contacts;
+  }
 
-      const people = (model && model.friends || []).filter((row) => {
-        const presence = row && row.presence;
-        return presence && locationIds.has(String(presence.locationId || ""));
-      });
-      if (!people.length) return '<p class="civi-hg-place-menu-empty">Ingen personer registrert her ennå.</p>';
-      return "<ul>" + people.map((row) => {
-        const friend = row.friend || {};
-        const presence = row.presence || {};
-        const detail = presence.statusText || presence.activity || "Registrert her";
-        return "<li><strong>" + escapeHtml(friend.name || friend.id || "Person") + "</strong> – " + escapeHtml(detail) + "</li>";
+  function pendingPlaceApproach(encounter) {
+    const inbox = window.CivicationMailEngine?.getInbox?.();
+    if (!Array.isArray(inbox)) return false;
+    return inbox.some(row => {
+      const ev = row?.event || row;
+      const status = String(row?.status || ev?.status || "").toLowerCase();
+      return ev?.source === "civication_social_encounter" && ev?.actionId === "approach"
+        && String(ev.friendId) === String(encounter.friendId)
+        && String(ev.locationId) === String(encounter.locationId)
+        && String(ev.phase) === String(encounter.phase)
+        && !["answered", "read", "closed", "archived", "ignored", "declined", "resolved"].includes(status)
+        && !window.CivicationFriendMessages?.getSocialResponseRecord?.(ev.id);
+    });
+  }
+
+  async function buildPeopleForPlaceHtml(place) {
+    try {
+      const model = await window.CivicationFriendsEngine?.getCityModel?.();
+      const clock = window.CivicationCalendar?.getClock?.();
+      const arrival = window.CivicationTravelState?.getCurrentLocation?.();
+      const contacts = socialContactsAtPlace(place, model, clock, arrival);
+      const note = '<p class="civi-hg-place-menu-empty">Siste delte fasevalg i simuleringen, ikke sanntidsposisjon.</p>';
+      if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her.</p>';
+      return note + "<ul>" + contacts.map(({encounter: e, here}) => {
+        const pending = pendingPlaceApproach(e);
+        return "<li><strong>" + escapeHtml(e.friendName) + "</strong> – "
+          + escapeHtml(e.lastSeenText || "Siste fasevalg")
+          + (pending ? "<p>Henvendelse venter på svar.</p>" : here
+            && typeof window.CivicationFriendMessages?.handleCivicationFriendMessageAction === "function"
+            ? '<button type="button" data-place-approach-friend="' + escapeHtml(e.friendId)
+              + '" data-place-approach-location="' + escapeHtml(e.locationId) + '">Henvend deg</button>'
+            : "<p>Reis til stedet i spillet for å henvende deg.</p>") + "</li>";
       }).join("") + "</ul>";
     } catch (error) {
-      console.warn("[CivicationHistoryGoPlaceLayer] kunne ikke hente personer for stedet:", error && error.message || error);
-      return '<p class="civi-hg-place-menu-empty">Ingen personer registrert her ennå.</p>';
+      console.warn("[CivicationHistoryGoPlaceLayer] kunne ikke hente sosial kontekst:", error);
+      return '<p class="civi-hg-place-menu-empty">Sosial kontekst er ikke tilgjengelig nå.</p>';
     }
+  }
+
+  let approachInFlight = false;
+  async function approachAtPlace(place, friendId, locationId) {
+    if (approachInFlight || !place || !_placeMenu || _placeMenu.root.hidden) return false;
+    approachInFlight = true;
+    try {
+      const engine = window.CivicationFriendsEngine;
+      const model = await engine?.getCityModel?.();
+      if (_activeMenuPlace?.id !== place.id || _placeMenu.root.hidden) return false;
+      const contacts = socialContactsAtPlace(place, model, window.CivicationCalendar?.getClock?.(),
+        window.CivicationTravelState?.getCurrentLocation?.());
+      const contact = contacts.find(c => c.here && c.encounter.friendId === friendId
+        && c.encounter.locationId === locationId);
+      if (!contact || pendingPlaceApproach(contact.encounter)) return false;
+      const action = engine.handleFriendAction("approach", friendId, {
+        friend: contact.friend, snapshot: contact.snapshot, phase: model.snapshotPhase,
+        locations: model.locations
+      });
+      if (!action?.ok || action.model?.locationId !== locationId) return false;
+      const result = window.CivicationFriendMessages?.handleCivicationFriendMessageAction?.(action);
+      if (!result?.registered) return false;
+      return true;
+    } catch { return false; }
+    finally { approachInFlight = false; }
   }
 
   function travelMessage(reason) {
@@ -578,6 +637,22 @@
       if (token === _peopleRequestToken && _activeMenuPlace && _activeMenuPlace.id === place.id) {
         _placeMenu.people.innerHTML = "<h3>Hvem er her?</h3>" + html;
       }
+    });
+    root.addEventListener("click", async event => {
+      const button = event.target?.closest?.("[data-place-approach-friend]");
+      if (!button || button.disabled || !_activeMenuPlace || approachInFlight) return;
+      const place = _activeMenuPlace;
+      const token = ++_peopleRequestToken;
+      button.disabled = true;
+      const ok = await approachAtPlace(place, button.getAttribute("data-place-approach-friend"),
+        button.getAttribute("data-place-approach-location"));
+      if (token !== _peopleRequestToken || _activeMenuPlace?.id !== place.id || root.hidden) return;
+      _placeMenu.feedback.textContent = ok ? "Henvendelsen er lagt i Personlige meldinger. Vent på svar."
+        : "Henvendelsen kunne ikke opprettes. Kontaktvilkårene kan ha endret seg.";
+      _placeMenu.feedback.hidden = false;
+      const html = await buildPeopleForPlaceHtml(place);
+      if (token === _peopleRequestToken && _activeMenuPlace?.id === place.id && !root.hidden)
+        _placeMenu.people.innerHTML = "<h3>Hvem er her?</h3>" + html;
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && _placeMenu && !_placeMenu.root.hidden) closePlaceMenu();
@@ -796,6 +871,7 @@
     render: scheduleRender,
     getPlaces: () => _places,
     openPlaceMenu,
+    socialContactsAtPlace,
     closePlaceMenu,
     visitHistoryGoPlace,
     projectOsloLatLonToCiviXY,
