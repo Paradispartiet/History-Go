@@ -217,7 +217,8 @@ earlyToastQueue.forEach((args) => {
   function getMapReturn() {
     const v = j(MAP_RETURN_KEY, null);
     const age = Date.now() - Number(v?.started_ts);
-    return v?.place_id && Number.isFinite(age) && age >= 0 && age < MAP_RETURN_MAX_AGE ? v : null;
+    const isMinDay = v?.source === "min_day" && !v?.place_id && !v?.returning;
+    return (isMinDay || v?.place_id) && Number.isFinite(age) && age >= 0 && age < MAP_RETURN_MAX_AGE ? v : null;
   }
   function clearMapReturn() { try { localStorage.removeItem(MAP_RETURN_KEY); } catch {} }
   function renderMapReturn(v) {
@@ -230,7 +231,11 @@ earlyToastQueue.forEach((args) => {
     }
     n.classList.remove("open", "pc");
     n.setAttribute("aria-label", "Tilbake fra History Go");
-    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>Fra Civication-kartet</small><strong>${esc(v.place_name || v.place_id)}</strong></span></div><button type="button" class="return" data-return>Tilbake til Civication</button></div>`;
+    const minDay = v.source === "min_day" && !v.place_id;
+    const origin = minDay ? "Fra Min dag" : "Fra Civication-kartet";
+    const title = minDay ? (v.destination === "psychology" ? "Psykologirommet" : "Utforsk History Go") : (v.place_name || v.place_id);
+    const returnLabel = minDay ? "Til Min dag" : "Tilbake til Civication";
+    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>${esc(origin)}</small><strong>${esc(title)}</strong></span></div><button type="button" class="return" data-return>${esc(returnLabel)}</button></div>`;
     n.style.bottom = "calc(env(safe-area-inset-bottom,0px) + 86px)";
     setNotificationOffset(n);
     return n;
@@ -285,6 +290,11 @@ earlyToastQueue.forEach((args) => {
   function back() {
     const mission = get();
     const mapReturn = getMapReturn();
+    if (!mission && mapReturn?.source === "min_day" && !mapReturn.place_id) {
+      clearMapReturn();
+      location.href = "Civication.html";
+      return true;
+    }
     if (!mission && mapReturn) {
       try {
         localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...mapReturn, returning: true }));

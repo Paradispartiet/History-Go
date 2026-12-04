@@ -35,6 +35,43 @@
     gaa_til_debatt: "går til debatten i History GO"
   };
 
+  // Samme lokale returbillett som kartbesøk. Ingen ny oppdrags- eller lagringsmotor.
+  const RETURN_KEY = "hg_civi_map_return_v1";
+  const MISSION_KEY = "hg_civication_mode_v1";
+
+  function prepareMinDayReturn(g, destination = "history_go") {
+    try {
+      const storage = g.localStorage;
+      if (!storage) return null;
+      const mission = JSON.parse(storage.getItem(MISSION_KEY) || "null");
+      if (mission && typeof mission === "object" && mission.active !== false) return null;
+      const previous = storage.getItem(RETURN_KEY);
+      storage.setItem(RETURN_KEY, JSON.stringify({ source: "min_day", destination, started_ts: Date.now() }));
+      // If navigation itself throws, restore the former ticket.
+      return () => {
+        try {
+          if (previous === null) storage.removeItem(RETURN_KEY);
+          else storage.setItem(RETURN_KEY, previous);
+        } catch {}
+      };
+    } catch { return null; }
+  }
+
+  // Voluntary navigation, never a narrative choice or an automatic psychology activity.
+  function openPsychologyRoom() {
+    const g = /** @type {any} */ (globalScope);
+    let rollback = null;
+    try {
+      if (!g.location) return false;
+      rollback = prepareMinDayReturn(g, "psychology");
+      g.location.href = "index.html?room=psychology#/map";
+      return true;
+    } catch {
+      rollback?.();
+      return false;
+    }
+  }
+
   /** Handling -> skallkategori (footer-fanene i Civication.html). */
   const HANDLING_TO_CATEGORY = {
     velg_bosted: "personlig",
@@ -94,12 +131,16 @@
         if (!id) return { utfoert: false, type }; // validatoren skal ha stoppet dette
         href = "index.html#/debate/" + encodeURIComponent(id);
       }
+      let rollback = null;
       try {
         if (g.location) {
+          rollback = prepareMinDayReturn(g);
           g.location.href = href;
           return { utfoert: true, type };
         }
-      } catch { /* uten navigerbar kontekst (Node) */ }
+      } catch {
+        rollback?.();
+      }
       return { utfoert: false, type };
     }
 
@@ -108,7 +149,7 @@
     return { utfoert: false, type };
   }
 
-  const api = { HANDLING_LABELS, HANDLING_TO_CATEGORY, openCategory, perform };
+  const api = { HANDLING_LABELS, HANDLING_TO_CATEGORY, openCategory, perform, openPsychologyRoom };
   /** @type {any} */ (globalScope).CivicationLifestoryActions = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
