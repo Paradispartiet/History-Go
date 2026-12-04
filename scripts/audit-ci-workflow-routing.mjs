@@ -331,6 +331,35 @@ export function auditWorkflowRouting() {
     failures.push('oslo-batch04-quiz-parity.yml: canonical quiz changes must not be hidden by production_context exclusion');
   }
 
+  // Keep the 17-Place static parity gate on every routed draft/ready PR.
+  // Native-browser acceptance is deferred, never removed, on draft PRs.
+  const osloBatchSource = osloQuizWorkflow.source;
+  const osloBatchTrigger = eventBlock(osloBatchSource, 'pull_request') ?? '';
+  if (!osloBatchTrigger.includes('types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]')) {
+    failures.push('oslo-batch04-quiz-parity.yml: readiness transition triggers are missing');
+  }
+  if (!/^  quiz-parity:\s*\n    runs-on:/m.test(osloBatchSource)
+      || !osloBatchSource.includes('node --test tests/oslo-batch04-v1-quiz-parity.test.mjs')
+      || !osloBatchSource.includes('node --test tests/vinmonopolet-lager-v1-parity.test.mjs')) {
+    failures.push('oslo-batch04-quiz-parity.yml: unconditional static parity gate is missing');
+  }
+  for (const [job, condition] of [
+    ['real-browser', "(github.event_name == 'pull_request' && github.event.pull_request.draft == false && github.event.pull_request.head.ref != 'content/vinmonopolet-lager-fagverk-v1-20261027') || (github.event_name == 'workflow_dispatch' && inputs.full_browser == true)"],
+    ['vinmonopolet-browser', "github.event_name == 'pull_request' && github.event.pull_request.draft == false && github.event.pull_request.head.ref == 'content/vinmonopolet-lager-fagverk-v1-20261027'"],
+  ]) {
+    if (!osloBatchSource.includes('  ' + job + ':\n    if: ' + condition + '\n')) {
+      failures.push('oslo-batch04-quiz-parity.yml: final-head browser gate changed for ' + job);
+    }
+  }
+  if (!osloBatchSource.includes('shard: [0, 1, 2, 3]')
+      || !osloBatchSource.includes('node tests/oslo-batch04-v1-real-browser.mjs')
+      || !osloBatchSource.includes('node scripts/verify-place-quiz-browser.mjs vinmonopolet_lager')) {
+    failures.push('oslo-batch04-quiz-parity.yml: full or focused browser acceptance is missing');
+  }
+  if (!eventBlock(osloBatchSource, 'workflow_dispatch')?.includes('full_browser:')) {
+    failures.push('oslo-batch04-quiz-parity.yml: manual full-browser option is missing');
+  }
+
   const releaseSource = workflows.find(({ file }) => file === 'fagverk-release.yml').source;
   if (!/^permissions:\s*\n\s{2}contents:\s*read\s*$/m.test(releaseSource)) {
     failures.push('fagverk-release.yml: release validation must be contents-read-only');
