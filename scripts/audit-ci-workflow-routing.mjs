@@ -532,6 +532,101 @@ export function auditWorkflowRouting() {
     if (jobStart < 0 || !staticSource.includes(requiredStatic)) failures.push(file + ': static draft contract missing');
   }
 
+  // Place-open retains its generated-data and runtime contract checks during
+  // drafts. The existing four-place browser job is deferred, never removed.
+  const placeOpenSource = workflows.find((workflow) => workflow.file === 'place-open-payloads.yml')?.source ?? '';
+  const placeOpenTrigger = eventBlock(placeOpenSource, 'pull_request') ?? '';
+  if (!placeOpenTrigger.includes('types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]')) {
+    failures.push('place-open-payloads.yml: final browser proof must rerun when ready and on later pushes');
+  }
+  if (!placeOpenSource.includes(['  oslo_four_browser:', '    # Generated payload and runtime contract checks above still run on drafts.', '    # Full browser evidence is required on the final ready head.', "    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false"].join('\n'))) {
+    failures.push('place-open-payloads.yml: final browser job is not correctly draft-gated');
+  }
+  if (!/^  verify:\s*\n    name: Verify generated place-open data\s*\n    runs-on:/m.test(placeOpenSource)) {
+    failures.push('place-open-payloads.yml: always-on generated data gate is missing');
+  }
+  for (const required of ['npm run place-open:check', 'npm run test:place-open', 'npm run typecheck:web', 'npm run build:web:check', 'node tests/oslo-four-canonical-app-browser.mjs']) {
+    if (!placeOpenSource.includes(required)) failures.push('place-open-payloads.yml: missing existing check ' + required);
+  }
+  if (!eventBlock(placeOpenSource, 'workflow_dispatch')) failures.push('place-open-payloads.yml: manual full proof is missing');
+
+  // Reconciled #7670/#7693: one scoped owner, static on draft, browser on ready.
+  const osloOwner = workflows.find(w => w.file === 'placecard-oslo-browser.yml')?.source ?? '';
+  const readiness = 'types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]';
+  if (!(eventBlock(osloOwner, 'pull_request') ?? '').includes(readiness)
+      || !eventBlock(osloOwner, 'workflow_dispatch')) {
+    failures.push('placecard-oslo-browser.yml: readiness or dispatch trigger missing');
+  }
+  const ownerSteps = [
+  [
+    "aker",
+    "!cancelled() && steps.route.outputs.aker == 'true' && steps.dependencies.outcome == 'success'",
+    "!cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.aker == 'true' && steps.static_aker.outcome == 'success' && steps.chromium.outcome == 'success'",
+    [
+      "npm run place-open:check",
+      "node --test tests/aker-brygge-niels-torp-portrait.test.mjs tests/person-popup-root-placement.test.mjs",
+      "node --test tests/aker-brygge-brand-publication.test.mjs tests/aker-brygge-brand-place-boundaries.test.mjs tests/aker-brygge-brand-logo-candidates.test.mjs tests/aker-brygge-inline-svg-candidates.test.mjs tests/aker-brygge-svw-pdf-wordmark.test.mjs tests/aker-brygge-tiger-press-wordmark.test.mjs tests/aker-brygge-v1-contract.test.mjs"
+    ],
+    "node tests/aker-brygge-structures-real-browser.test.mjs"
+  ],
+  [
+    "tjuv",
+    "!cancelled() && steps.route.outputs.tjuv == 'true' && steps.dependencies.outcome == 'success'",
+    "!cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.tjuv == 'true' && steps.static_tjuv.outcome == 'success' && steps.chromium.outcome == 'success'",
+    [
+      "npm run place-open:check",
+      "node --test tests/tjuvholmen-people-portrait-rights.test.mjs",
+      "node tests/tjuvholmen-generated-people-illustrations-candidates.test.mjs",
+      "node tests/tjuvholmen-people-illustration-visual-qa.test.mjs",
+      "node tests/tjuvholmen-people-illustration-ui-disclosure.test.mjs",
+      "node tests/tjuvholmen-people-illustration-importer.test.mjs",
+      "node tests/tjuvholmen-objects-artworks-source-audit.test.mjs"
+    ],
+    "node tests/tjuvholmen-structures-placecard-real-browser.test.mjs"
+  ],
+  [
+    "akerselva",
+    "!cancelled() && steps.route.outputs.akerselva == 'true' && steps.dependencies.outcome == 'success'",
+    "!cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.akerselva == 'true' && steps.static_akerselva.outcome == 'success'",
+    [
+      "node --test tests/akerselva-vferdig-existing-quiz-contract.test.mjs tests/akerselva-quizcard-v1-contract.test.mjs tests/akerselva-fagverk-people-contract.test.mjs tests/akerselva-i18n-media-contract.test.mjs"
+    ],
+    "node tests/akerselva-placecard-real-browser.test.mjs"
+  ]
+];
+  const getOwnerStep = (name) => {
+    const start = osloOwner.indexOf('      - name: ' + name + '\n');
+    if (start < 0) return '';
+    const end = osloOwner.indexOf('\n      - ', start + 1);
+    return end < 0 ? osloOwner.slice(start) : osloOwner.slice(start,end);
+  };
+  for (const [key, staticGuard, browserGuard, staticCommands, browserCommand] of ownerSteps) {
+    const staticStep = getOwnerStep(key + ' static acceptance');
+    const browserStep = getOwnerStep(key + ' final browser acceptance');
+    if (!staticStep.includes('id: static_' + key)
+        || !staticStep.includes('if: ${{ ' + staticGuard + ' }}')
+        || staticCommands.some(command => !staticStep.includes(command))) {
+      failures.push('placecard-oslo-browser.yml: missing draft-safe static gate for ' + key);
+    }
+    if (!browserStep.includes('if: ${{ ' + browserGuard + ' }}')
+        || !browserStep.includes(browserCommand)) {
+      failures.push('placecard-oslo-browser.yml: missing final browser gate for ' + key);
+    }
+    if (!osloOwner.includes("if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs." + key + " == 'true' }}")) {
+      failures.push('placecard-oslo-browser.yml: missing final artifact guard for ' + key);
+    }
+  }
+  const sharedChromium = getOwnerStep('Install shared Playwright Chromium');
+  if (!sharedChromium.includes("if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (steps.static_aker.outcome == 'success' || steps.static_tjuv.outcome == 'success') }}")
+      || !sharedChromium.includes('npx playwright install --with-deps chromium')) {
+    failures.push('placecard-oslo-browser.yml: missing shared final Chromium guard');
+  }
+  const rockefellerSource = workflows.find(w => w.file === 'rockefeller-v1-browser.yml')?.source ?? '';
+  if (!(eventBlock(rockefellerSource, 'pull_request') ?? '').includes(readiness)
+      || !rockefellerSource.includes("  browser:\n    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false")) {
+    failures.push('rockefeller-v1-browser.yml: missing final browser gate');
+  }
+
   const scenarios = [];
   for (const scenario of routingScenarios) {
     const routes = scenarioRoutes(workflows, scenario.paths);

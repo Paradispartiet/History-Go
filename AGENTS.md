@@ -2,6 +2,11 @@
 
 Disse reglene gjelder for hele repositoriet.
 
+## Felles kontrollstandard — obligatorisk arbeidsflyt
+
+Les `docs/COMMON_CONTROL_STANDARD_V1.md` før kontrollplan, CI eller mergearbeid. Klassifiser K0–K4, velg relevante kontroller, behold alle eksisterende canonical krav og obligatoriske gates, og dokumenter kontrollbevis i PR. Ikke start duplikatkjøringer eller vent passivt på kø; fortsett uavhengig produksjon. Standarden endrer ikke READ-FIRST, faglige krav, seksdimensjonal kvalitetsport eller final-head/fresh-main-krav.
+
+
 ## GitHub-arbeid: lokal checkout/`gh` foretrukket, connector tillatt
 
 - Canonical repository er `Paradispartiet/History-Go`.
