@@ -79,6 +79,8 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  if(branch!=='editorial/tigeren-existing-quiz-audit-7673')throw Error('Use existing Tigeren draft branch');
  if(execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim())throw Error('Clean checkout required');
  execFileSync('npm',['run','build:scripts'],{stdio:'inherit'});
+ const registryPath='data/knowledge/knowledge_units.generated.json';
+ const baseline=read(registryPath);
  write(paths.quiz,result.quiz);
  execFileSync(process.execPath,['dist/scripts/knowledge-canonical-data.mjs','--write'],{stdio:'inherit'});
  const quiz=read(paths.quiz);
@@ -86,6 +88,13 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  const claims=new Map(registry.units.map(u=>[u.knowledge_unit_id,u.canonical_claim]));
  const delta=read('reports/quiz-production/tigeren-runtime-registry-delta-20261204.json');
  const actualUnits=new Map(registry.units.map(u=>[u.knowledge_unit_id,u]));
+ const editedIds=new Set(delta.active_units.map(u=>u.knowledge_unit_id));
+ for(const prior of baseline.units){
+  if(editedIds.has(prior.knowledge_unit_id))continue;
+  const next=actualUnits.get(prior.knowledge_unit_id);
+  if(!next||JSON.stringify(next)!==JSON.stringify(prior))throw Error('Unrelated or preserved Knowledge changed: '+prior.knowledge_unit_id);
+ }
+ if(registry.units.length!==baseline.units.length+delta.new_unit_ids.length)throw Error('Unexpected global Knowledge count');
  const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
  for(const expected of delta.active_units){
   const actual=actualUnits.get(expected.knowledge_unit_id);
@@ -106,6 +115,9 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  // The corrected Place index and Place-open payload are already committed.
  execFileSync(process.execPath,['scripts/build-epoke-place-index.mjs'],{stdio:'inherit'});
  execFileSync(process.execPath,['scripts/build-epoke-place-index.mjs','--check'],{stdio:'inherit'});
+ // The story was revised after the original context was generated.
+ execFileSync(process.execPath,['scripts/build-quiz-production-context.mjs','--category','by','--target','tigeren','--output','data/quiz/production_context/by/tigeren.json'],{stdio:'inherit'});
+ execFileSync(process.execPath,['scripts/build-quiz-production-context.mjs','--category','by','--target','tigeren','--output','data/quiz/production_context/by/tigeren.json','--check'],{stdio:'inherit'});
  execFileSync(process.execPath,['reports/quiz-production/verify-tigeren-runtime-localization.mjs'],{stdio:'inherit'});
  execFileSync('git',['diff','--check'],{stdio:'inherit'});
  console.log('Local materialization complete; inspect full diff, translations, production profile, place text and existing CI gates before commit/merge.');
