@@ -495,11 +495,12 @@ test("phone dialogue is read faster than a letter from the same sender", () => {
 });
 
 test("recorded pilot clips finish, fall back, and ignore errors after stop", () => {
-  const begin = source.indexOf("  function stopStoryAudio()");
+  const begin = source.indexOf("  function updateClipControls(");
   const end = source.indexOf("  function updateAtmosphereGain()", begin);
   let clip, timeout;
   const events = [];
   const context = {
+    Event, audioOwner: null,
     state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
     atmosphereDucked: false, storyClip: null, audioUtterance: null,
     AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
