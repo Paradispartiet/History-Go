@@ -575,6 +575,14 @@
       && entry.buildingTypeId.endsWith("_park");
   }
 
+  function isMappedTrainingArea(placeId) {
+    const entry = W.CivicationCityMap?.get?.(placeId);
+    return ["building_district_sports_park", "building_sports_field_commons",
+      "building_outdoor_training_park", "building_forest_training_loop"].includes(entry?.buildingTypeId)
+      || (isMappedPark(placeId) && Array.isArray(entry?.phaseTypes)
+        && entry.phaseTypes.includes("outdoor_training"));
+  }
+
   function isMappedLibrary(placeId) {
     const entry = W.CivicationCityMap?.get?.(placeId);
     return entry?.mapFunction === "learning_and_reflection_place"
@@ -652,7 +660,7 @@
       return Math.round(6371000 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, a)))));
     }
     return places.filter(p => validCoords(p) && norm(p.id) && norm(p.name)
-      && (Object.prototype.hasOwnProperty.call(types, p.category) || isMappedPark(p.id) || isMappedLibrary(p.id)))
+      && (Object.prototype.hasOwnProperty.call(types, p.category) || isMappedPark(p.id) || isMappedLibrary(p.id) || isMappedTrainingArea(p.id)))
       .map(p => {
         const minutes = travel.estimateMapTravelMinutes?.(p.id);
         const distanceMeters = airDistance(p);
@@ -682,12 +690,17 @@
     library_project: { title: "Prosjektøkt", duration: 45,
       label: "Arbeid med eget prosjekt ved biblioteket", feedback: "Du arbeidet en stund med ditt eget prosjekt." },
     museum_munch_free: { title: "Kunstbesøk", duration: 60,
-      label: "Simuler et kunstbesøk på MUNCH", feedback: "Du satte av en time til kunst på MUNCH." }
+      label: "Simuler et kunstbesøk på MUNCH", feedback: "Du satte av en time til kunst på MUNCH." },
+    training_light: { title: "Lett treningsøkt", duration: 20,
+      label: "Lett bevegelse og mobilitet utendørs", feedback: "Du gjennomførte en rolig økt med bevegelse og mobilitet." },
+    training_endurance: { title: "Utholdenhetsøkt", duration: 40,
+      label: "Gå eller jogg i eget tempo utendørs", feedback: "Du satte av tid til en utholdenhetsøkt i eget tempo." }
   });
   function outdoorActivityQuote(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
     if (kind === "park_walk" && !isMappedPark(placeId)) return null;
     if (["library_read", "library_project"].includes(kind) && !isMappedLibrary(placeId)) return null;
+    if (kind.startsWith("training_") && !isMappedTrainingArea(placeId)) return null;
     const duration = LEISURE_ACTIVITIES[kind].duration;
     if (kind === "museum_munch_free" && !isMunchFreeWindow(placeId, duration)) return null;
     const calendar = W.CivicationCalendar;
@@ -698,10 +711,14 @@
     const place = nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
     if (!place || place.phaseMinutesAfterTravel <= duration) return null;
     const key = "civi_leisure_" + kind + ":" + place.id;
+    const trainingKey = "civi_leisure_training_day";
+    const training = kind.startsWith("training_");
+    // The two pilot intensities are alternatives, not stackable workouts.
+    const completed = !!clock.dailyFlags?.[key] || (training && !!clock.dailyFlags?.[trainingKey]);
     return { placeId: place.id, name: place.name, day: clock.dayIndex,
       start: clock.currentMinutes, end: clock.currentMinutes + duration,
       phase: clock.phase, kind, duration, costNok: 0,
-      key, completed: !!clock.dailyFlags?.[key] };
+      key, completed, ...(training ? { trainingKey } : {}) };
   }
 
   function completeOutdoorActivity(quoted) {
@@ -719,7 +736,9 @@
         lastAdvancedAt: Date.now(),
         dailyFlags: { ...(before.dailyFlags || {}), [current.key]: {
           day: current.day, startMinute: current.start, endMinute: current.end, kind: current.kind
-        } }
+        }, ...(current.trainingKey ? { [current.trainingKey]: {
+          day: current.day, kind: current.kind, duration: current.duration, placeId: current.placeId
+        } } : {}) }
       });
     } catch { return { ok: false, reason: "storage" }; }
     const saved = calendar.getClock();
@@ -734,7 +753,7 @@
     const quote = outdoorActivityQuote(place.id, kind);
     if (!quote) return "";
     const { title, label, duration } = LEISURE_ACTIVITIES[kind];
-    if (quote.completed) return '<small>' + title + ' gjennomført i dag.</small>';
+    if (quote.completed) return '<small>' + (kind.startsWith("training_") ? "Dagens treningsøkt er registrert." : title + " gjennomført i dag.") + '</small>';
     return '<button type="button" class="civi-spatial-map-btn" data-civi-outdoor-place="'
       + escapeHtml(quote.placeId) + '" data-civi-outdoor-day="' + quote.day
       + '" data-civi-outdoor-start="' + quote.start + '" data-civi-outdoor-end="' + quote.end
@@ -742,6 +761,7 @@
       + '" data-civi-outdoor-kind="' + escapeHtml(quote.kind)
       + '">' + escapeHtml(label + " · " + duration + " min")
       + ' · 0 kr i spillet</button>'
+      + (kind.startsWith("training_") ? '<small>Simulert utendørsøkt. Ingen bane, utstyr eller adgang reserveres. Velg én av dagens to treningsøkter.</small>' : "")
       + (kind.startsWith("library_") ? '<small>Eget materiale. Tilgang til bibliotekets lokaler er ikke bekreftet.</small>' : "")
       + (kind === "museum_munch_free" ? '<small>Simulert besøk etter gratiskveldsregelen kontrollert 04.12.2026. Ikke en ekte billett. <a href="https://www.munch.no/besok-oss/" target="_blank" rel="noopener noreferrer">Se museets besøksvilkår</a>.</small>' : "");
   }
