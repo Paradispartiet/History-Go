@@ -480,6 +480,7 @@ assert.equal(cal.getClock().dayIndex, 7);
 (async function testSharedWalk() {
   for (const file of [
     "js/Civication/systems/civicationFriendsEngine.js",
+    "js/Civication/systems/civicationRelationshipEngine.js",
     "js/Civication/systems/civicationFriendMessages.js",
     "js/Civication/systems/civicationMailEngine.js"
   ]) vm.runInThisContext(read(file));
@@ -542,11 +543,24 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(cal.getClock().currentMinutes,960);
   assert.equal(bridge().acceptedSocialWalks()[0].completed,true);
   assert.equal(bridge().socialWalkAction(id,"complete").ok,false);
-  assert.deepEqual(localStorage.writes,["hg_civi_calendar_v1","hg_civi_calendar_v1"]);
+  assert.deepEqual(localStorage.writes,["hg_civi_calendar_v1","hg_civi_calendar_v1","civi.socialRelationships.v1"]);
+  assert.equal(messages.getSocialRelationship(mariam.id).relationshipLevel,2);
+  assert.equal(messages.getSocialRelationship(mariam.id).familiarity,1);
+  assert.equal(messages.getSocialRelationship(mariam.id).socialHistory.length,1);
+  assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_walk").length,1);
   vm.runInThisContext(read("js/Civication/systems/civicationMailEngine.js"));
   reloadBridge();
   assert.equal(bridge().acceptedSocialWalks()[0].completed,true);
   assert.equal(bridge().socialWalkAction(id,"complete").ok,false);
+  localStorage.writes.length=0;
+  assert.equal(bridge().reconcileLeisureRelationships()[0].alreadyApplied,true);
+  assert.deepEqual(localStorage.writes,[]);
+  // Calendar's actual next-day transition must preserve receipts.
+  cal.resetForNewDay();
+  assert.equal(cal.getClock().dayIndex,186);
+  assert.equal(Object.keys(cal.getClock().dailyFlags).length,0);
+  assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_walk").length,1);
+  assert.equal(bridge().leisureSummary().sharedWalks,1);
   // Different profile with deliberately simulated park snapshot.
   const counter=begin(186,friends.find(f=>f.id==="friend_demo_02"));
   const counterReply=await messages.simulateWalkInvitationResponse(counter);
@@ -576,5 +590,43 @@ assert.equal(cal.getClock().dayIndex, 7);
   cal.setClock({currentMinutes:931});
   assert.equal(bridge().socialWalkAction(blocked,"complete").ok,false);
   assert.equal(bridge().acceptedSocialWalks()[0].timeState,"elapsed");
-  console.log("Civication shared walk checks passed.");
+  assert.equal(messages.getSocialRelationship(mariam.id).familiarity,1,"missed walk is not rewarded");
+  // The second completed meeting is durable even if the relationship
+  // store fails. Reconciliation on a later render must apply it once.
+  const secondId=begin(190);
+  assert.equal((await messages.simulateWalkInvitationResponse(secondId)).ok,true);
+  assert.equal(bridge().socialWalkAction(secondId,"wait").ok,true);
+  const realWrite=localStorage.setItem;
+  localStorage.setItem=function(key,value){
+    if(key==="civi.socialRelationships.v1")throw Error("fixture storage error");
+    return realWrite.call(this,key,value);
+  };
+  assert.equal(bridge().socialWalkAction(secondId,"complete").ok,true);
+  assert.equal(cal.getClock().currentMinutes,960);
+  assert.equal(messages.getSocialRelationship(mariam.id).familiarity,1);
+  localStorage.setItem=realWrite;
+  cal.resetForNewDay();
+  assert.equal(bridge().reconcileLeisureRelationships().length,2);
+  assert.equal(messages.getSocialRelationship(mariam.id).familiarity,2);
+  bridge().reconcileLeisureRelationships();
+  assert.equal(messages.getSocialRelationship(mariam.id).familiarity,2);
+  const thirdId=begin(191);
+  assert.equal((await messages.simulateWalkInvitationResponse(thirdId)).ok,true);
+  assert.equal(bridge().socialWalkAction(thirdId,"wait").ok,true);
+  assert.equal(bridge().socialWalkAction(thirdId,"complete").ok,true);
+  const relationship=messages.getSocialRelationship(mariam.id);
+  assert.equal(relationship.relationshipLevel,3);
+  assert.equal(relationship.familiarity,3);
+  assert.equal(relationship.trust,0);
+  assert.equal(relationship.socialHistory.filter(h=>h.actionId==="shared_walk").length,3);
+  assert.equal(bridge().leisureSummary().sharedWalks,3);
+  assert.equal(bridge().leisureSummary().movementMinutes,90);
+  assert.equal(bridge().leisureSummary().movementDays,3);
+  assert.equal(bridge().leisureSummary(200).sharedWalks,0);
+  assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_walk").length,3);
+  assert.equal(bridge().getLeisureHistory().filter(r=>r.kind.startsWith("training_")).length,2);
+  assert.equal(bridge().leisureSummary(184).trainingMinutes,60);
+  assert.equal(bridge().leisureSummary(184).trainingDays,2);
+  assert.equal(messages.getSocialRelationship(friends.find(f=>f.id==="friend_demo_02").id),null);
+  console.log("Civication shared walk and persistent activity checks passed.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
