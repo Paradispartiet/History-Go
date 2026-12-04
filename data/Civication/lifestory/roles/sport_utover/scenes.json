@@ -11,12 +11,12 @@
       "avsender": "fysio_elias",
       "tilgjengelighet": "start",
       "prioritet": 8,
-      "tittel": "Elias spør om plagen før økta",
-      "tekst": "Plagen er liten nok til at du kan skjule den og stor nok til at Elias spør. Nå avgjør du om støtteapparatet får riktig informasjon før belastningen øker.",
+      "tittel": "Før første vending",
+      "tekst": "Du kjenner det på utsiden av kneet når du vender ved den første kjegla. Ingen andre har lagt merke til at du tar svingen videre enn vanlig. Elias står ved sidelinja med treningslista.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Si når det gjør vondt og vis Elias hvor du merket det.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -35,14 +35,14 @@
               "fysio_elias": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Elias tar deg ut av vendingene og snakker med Maja. Elias sier han vil se på kneet før du blir med på vendinger igjen.",
           "laaserOpp": [
             "sport_ls_body_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Si at du rekker én serie til, uten å nevne kneet.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -50,7 +50,8 @@
               "synlighet": 2
             },
             "flagg": {
-              "sport_presset_videre": true
+              "sport_presset_videre": true,
+              "sport_ls_body_alternativt_spor": true
             },
             "threads": {
               "sport_ls_body": {
@@ -61,9 +62,9 @@
               "fysio_elias": -3
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Du kommer sist rundt den siste kjegla. Maja tror du holder igjen og ber deg komme opp i fart neste gang.",
           "laaserOpp": [
-            "sport_ls_body_02"
+            "sport_ls_body_02_alternativ"
           ]
         }
       ]
@@ -77,17 +78,16 @@
       "avsender": "fysio_elias",
       "tilgjengelighet": "laast",
       "prioritet": 8,
-      "tittel": "Kroppen husker første valget",
-      "tekst": "Belastningen har utviklet seg. Elias viser deg hvordan den første rapporteringen — eller mangelen på den — påvirket hvor mye handlingsrom dere har nå.",
+      "tittel": "Plass i treningslista",
+      "tekst": "Vendingene står på treningslista igjen. Elias har tid til å se på kneet før økta. Maja trenger å vite om hun må sette inn en annen i øvelsen. Hun står med pennespissen over navnet ditt.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Be om vurderingen før Maja bestemmer hva du blir med på.",
           "effekter": {
             "meters": {
-              "integritet": 3,
-              "energi": 1,
-              "psyke": 2
+              "integritet": 2,
+              "energi": 1
             },
             "flagg": {
               "sport_bygde_kroppstillit": true
@@ -101,16 +101,14 @@
               "fysio_elias": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Maja setter opp en reserve for øvelsen. «Bare kom til meg når dere er ferdige.»"
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Si at Maja gjerne kan sette inn reserven allerede nå, så du slipper å holde plassen åpen.",
           "effekter": {
             "meters": {
-              "integritet": -2,
-              "energi": -4,
-              "synlighet": 2
+              "energi": 2
             },
             "flagg": {
               "sport_skjulte_belastning": true
@@ -121,12 +119,81 @@
               }
             },
             "relasjoner": {
-              "fysio_elias": -3
+              "fysio_elias": 1
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Navnet ditt flyttes ut av øvelsen. Elias beholder timen din, og Maja slipper å vente på svar."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_body_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sport_ls_body_02_alternativ",
+      "threadId": "sport_ls_body",
+      "fase": "ettermiddag",
+      "dag": 4,
+      "visningstype": "samtale",
+      "avsender": "fysio_elias",
+      "tilgjengelighet": "laast",
+      "prioritet": 8,
+      "tittel": "Navnet ditt står fortsatt der",
+      "tekst": "Elias så at du endret steget rundt den siste kjegla. Maja har satt deg opp til samme øvelse igjen. «Jeg så ikke at det var kneet», sier hun.",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Fortell hva som skjedde sist, og be Elias vurdere det før økta.",
+          "effekter": {
+            "meters": {
+              "integritet": 2,
+              "energi": 1
+            },
+            "flagg": {
+              "sport_bygde_kroppstillit": true
+            },
+            "threads": {
+              "sport_ls_body": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "fysio_elias": 4
+            }
+          },
+          "konsekvensTekst": "Maja stryker navnet ditt fra øvelsen. En lagkamerat må skifte plass i oppsettet mens du går med Elias."
+        },
+        {
+          "id": "B",
+          "tekst": "Si at du står over øvelsen og be om en vurdering etterpå.",
+          "effekter": {
+            "meters": {
+              "energi": 2
+            },
+            "flagg": {
+              "sport_skjulte_belastning": true
+            },
+            "threads": {
+              "sport_ls_body": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "fysio_elias": 1
+            }
+          },
+          "konsekvensTekst": "Maja setter inn reserven med én gang. Elias finner en ledig tid etter økta. Du blir på sidelinja."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_body_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "sport_ls_coach_01",
@@ -137,12 +204,12 @@
       "avsender": "trener_maja",
       "tilgjengelighet": "start",
       "prioritet": 8,
-      "tittel": "Maja gir deg en mindre rolle enn du vil ha",
-      "tekst": "Du har ambisjon om mer ansvar. Maja ber deg eie en smal oppgave i stedet for å bruke økta til å bevise at vurderingen er feil.",
+      "tittel": "Kjegla ved sidelinja",
+      "tekst": "Maja setter deg inn som reserve i den siste øvelsen. Du skal dekke rommet ved sidelinja, ikke følge ballen inn. Fra benken ser du at spilleren i midten mister den to ganger.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Gjør oppgaven hun ba om, og spør om du får prøve i midten ved neste stopp.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -161,14 +228,14 @@
               "trener_maja": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Maja stopper øvelsen etter tre minutter. «Du holdt sida. Bytt med Samir den siste runden.»",
           "laaserOpp": [
             "sport_ls_coach_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Gå inn og ta ballen når du ser at pasningen i midten er på vei til å glippe.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -176,7 +243,8 @@
               "synlighet": 2
             },
             "flagg": {
-              "sport_jaget_status": true
+              "sport_jaget_status": true,
+              "sport_ls_coach_alternativt_spor": true
             },
             "threads": {
               "sport_ls_coach": {
@@ -187,9 +255,9 @@
               "trener_maja": -3
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Du vinner ballen, men Samir må løpe ut i rommet du forlot. Maja blåser av og setter dere tilbake.",
           "laaserOpp": [
-            "sport_ls_coach_02"
+            "sport_ls_coach_02_alternativ"
           ]
         }
       ]
@@ -203,12 +271,12 @@
       "avsender": "trener_maja",
       "tilgjengelighet": "laast",
       "prioritet": 8,
-      "tittel": "Rollen blir vurdert på nytt",
-      "tekst": "Maja kommer tilbake til hvordan du bar den lille rollen. Samtalen handler nå om tillit og timing, ikke bare om ønsket om mer.",
+      "tittel": "Den siste runden",
+      "tekst": "Maja setter to navn på tavla til neste økt. Ditt står både ved sidelinja og i midten. «Jeg har tid til én prøve før vi låser oppsettet. Hva vil du bruke den på?»",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Be om én runde i midten med samme oppgave som Samir hadde.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -227,11 +295,11 @@
               "trener_maja": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Du får runden. Maja skriver to ting hun vil se en gang til, men lover ingenting om uttaket."
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Be om å øve overgangen mellom plassene sammen med Samir.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -250,9 +318,81 @@
               "trener_maja": -3
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Samir stiller seg ved siden av deg. Dere får prøvd byttet to ganger før Maja visker ut tavla."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_coach_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sport_ls_coach_02_alternativ",
+      "threadId": "sport_ls_coach",
+      "fase": "ettermiddag",
+      "dag": 5,
+      "visningstype": "samtale",
+      "avsender": "trener_maja",
+      "tilgjengelighet": "laast",
+      "prioritet": 8,
+      "tittel": "Rommet du forlot",
+      "tekst": "Maja stopper videoen idet Samir må løpe ut mot sidelinja. «Det var bra at du så pasningen. Hvem hadde du avtalt å bytte med?»",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Be Samir ta en runde med deg så dere kan avtale når dere bytter.",
+          "effekter": {
+            "meters": {
+              "integritet": 3,
+              "energi": 1,
+              "psyke": 2
+            },
+            "flagg": {
+              "sport_bygde_trenertillit": true
+            },
+            "threads": {
+              "sport_ls_coach": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "trener_maja": 4
+            }
+          },
+          "konsekvensTekst": "Han markerer stedet med en kjegle. Første forsøk går tregt; i det andre er rommet dekket."
+        },
+        {
+          "id": "B",
+          "tekst": "Be Maja om en egen prøve i midten i stedet for å bytte under øvelsen.",
+          "effekter": {
+            "meters": {
+              "integritet": -2,
+              "energi": -4,
+              "synlighet": 2
+            },
+            "flagg": {
+              "sport_gjorde_alt_til_uttak": true
+            },
+            "threads": {
+              "sport_ls_coach": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "trener_maja": -3
+            }
+          },
+          "konsekvensTekst": "Du får tre minutter etter lagøkta. De andre gjennomfører oppsettet uten å flytte på noen."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_coach_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "sport_ls_team_01",
@@ -263,12 +403,12 @@
       "avsender": "lagkontakt_samir",
       "tilgjengelighet": "start",
       "prioritet": 8,
-      "tittel": "Samir ler av smerten som alle andre",
-      "tekst": "Garderoben bruker humor til å gjøre belastning mindre farlig sosialt. Du merker samtidig at noen blir stillere om det de faktisk kjenner.",
+      "tittel": "Teipen i garderoben",
+      "tekst": "Nora ber Samir rekke henne en ny rull med teip. «Snart må vi legge inn egen teipkonto for deg», sier han. Et par stykker ler. Hun legger rullen uåpnet i bagen.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Spør Nora lavt om hun vil at du blir igjen etterpå.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -287,14 +427,14 @@
               "lagkontakt_samir": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "«Bare fem minutter», sier hun. Når de andre har gått, spør hun hvor hun kan finne Elias.",
           "laaserOpp": [
             "sport_ls_team_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "La spøken passere og gå ut med de andre.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -302,7 +442,8 @@
               "synlighet": 2
             },
             "flagg": {
-              "sport_lojal_til_taushet": true
+              "sport_lojal_til_taushet": true,
+              "sport_ls_team_alternativt_spor": true
             },
             "threads": {
               "sport_ls_team": {
@@ -313,9 +454,9 @@
               "lagkontakt_samir": -3
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Nora blir sittende med bagen lukket. Samir holder døra for deg, og dere går uten henne.",
           "laaserOpp": [
-            "sport_ls_team_02"
+            "sport_ls_team_02_alternativ"
           ]
         }
       ]
@@ -329,12 +470,12 @@
       "avsender": "lagkamerat_nora",
       "tilgjengelighet": "laast",
       "prioritet": 8,
-      "tittel": "Nora forteller hva kulturen kostet",
-      "tekst": "Nora sier hun ventet for lenge med å si fra fordi hun ikke ville være den forsiktige. Det gjør den gamle garderobespøken til en faktisk konsekvens.",
+      "tittel": "På vei til Elias",
+      "tekst": "Nora står utenfor rommet til Elias. Hun har bestemt seg for å snakke med ham, men vil slippe å forklare garderoben hvor hun ble av.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Tilby å bli med til døra, og la henne gå inn alene.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -353,11 +494,11 @@
               "lagkamerat_nora": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Du venter til Elias åpner. Nora hilser og lukker døra selv."
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Si at du kan gå tilbake til de andre mens hun tar praten selv.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -376,9 +517,81 @@
               "lagkamerat_nora": -3
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "«Fint. Bare si at jeg kommer etter.» Det er alt du sier til Samir."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_team_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sport_ls_team_02_alternativ",
+      "threadId": "sport_ls_team",
+      "fase": "formiddag",
+      "dag": 6,
+      "visningstype": "samtale",
+      "avsender": "lagkamerat_nora",
+      "tilgjengelighet": "laast",
+      "prioritet": 8,
+      "tittel": "Under vannflaska",
+      "tekst": "Nora skyver teiprullen mot deg over benken. «Jeg gikk hjem med den uåpnet. Jeg visste ikke om jeg orket flere kommentarer.» Samir står i gangen og snører skoene.",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Spør Nora hva hun vil gjøre, uten å fortelle Samir hvorfor.",
+          "effekter": {
+            "meters": {
+              "integritet": 3,
+              "energi": 1,
+              "psyke": 2
+            },
+            "flagg": {
+              "sport_bygde_teamtillit": true
+            },
+            "threads": {
+              "sport_ls_team": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "lagkamerat_nora": 4
+            }
+          },
+          "konsekvensTekst": "«Jeg tar det med Elias. Du kan si fra hvis de begynner igjen, men hold meg utenfor.»"
+        },
+        {
+          "id": "B",
+          "tekst": "Si at du kan ta opp teipspøken med Samir når dere er alene, hvis hun vil.",
+          "effekter": {
+            "meters": {
+              "integritet": -2,
+              "energi": -4,
+              "synlighet": 2
+            },
+            "flagg": {
+              "sport_forsvarte_normen": true
+            },
+            "threads": {
+              "sport_ls_team": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "lagkamerat_nora": -3
+            }
+          },
+          "konsekvensTekst": "Nora ber deg vente til hun har snakket med Elias. Neste gang Samir roper fra gangen, bytter du heller tema."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_team_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "sport_ls_status_01",
@@ -389,12 +602,12 @@
       "avsender": "sportslig_leder",
       "tilgjengelighet": "start",
       "prioritet": 8,
-      "tittel": "Troppen er ute — kontrakten består",
-      "tekst": "Navnet ditt mangler i uttaket. Ragnhild minner om at arbeidsforhold og sportslig uttak er to forskjellige beslutninger, selv om de kjennes som samme statusfall.",
+      "tittel": "Ingen plass på lista",
+      "tekst": "Navnet ditt mangler på helgelista. Ragnhild sier at du fortsatt møter på trening som avtalt. Du hadde allerede sagt til søsteren din at hun kunne komme og se.",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Spør når Maja kan gi deg en konkret begrunnelse for uttaket.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -413,14 +626,14 @@
               "sportslig_leder": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Ragnhild avtaler ti minutter med Maja etter økta. Du rekker å ringe søsteren din før hun kjøper billett.",
           "laaserOpp": [
             "sport_ls_status_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Be Ragnhild ta uttaket opp igjen før lista sendes til arrangøren.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -428,7 +641,8 @@
               "synlighet": 2
             },
             "flagg": {
-              "sport_krevde_uttak": true
+              "sport_krevde_uttak": true,
+              "sport_ls_status_alternativt_spor": true
             },
             "threads": {
               "sport_ls_status": {
@@ -439,9 +653,9 @@
               "sportslig_leder": -3
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Hun tar spørsmålet videre, men fristen går uten endring. Søsteren din sender bilde av billetten hun rakk å kjøpe.",
           "laaserOpp": [
-            "sport_ls_status_02"
+            "sport_ls_status_02_alternativ"
           ]
         }
       ]
@@ -455,12 +669,12 @@
       "avsender": "kontraktansvarlig",
       "tilgjengelighet": "laast",
       "prioritet": 8,
-      "tittel": "Henrik skiller jobb, profil og prestisje",
-      "tekst": "En profilmulighet kommer samtidig som nytt uttak diskuteres. Henrik ber deg holde avtale, sportslig status og kommersiell synlighet som tre forskjellige spor.",
+      "tittel": "Klubben trenger et bilde",
+      "tekst": "Henrik har fått spørsmål fra en sponsor om et bilde med to utøvere. Det er samme dag som neste økt, men ikke under trening. «Du kan si nei. Maja bestemmer uttaket uansett.»",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Be om tidspunkt og hva bildet skal brukes til før du svarer.",
           "effekter": {
             "meters": {
               "integritet": 3,
@@ -479,11 +693,11 @@
               "kontraktansvarlig": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Henrik sender et utkast. Bildet blir brukt i klubbens nyhetsbrev, og du kan svare etter middag."
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Si nei denne gangen og be Maja vurdere deg på det du gjør på økta.",
           "effekter": {
             "meters": {
               "integritet": -2,
@@ -502,9 +716,81 @@
               "kontraktansvarlig": -3
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Henrik spør en annen. Maja setter opp samme øvelse for deg som for de andre."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_status_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sport_ls_status_02_alternativ",
+      "threadId": "sport_ls_status",
+      "fase": "ettermiddag",
+      "dag": 6,
+      "visningstype": "møte",
+      "avsender": "kontraktansvarlig",
+      "tilgjengelighet": "laast",
+      "prioritet": 8,
+      "tittel": "Ett bilde, ingen plass",
+      "tekst": "Henrik viser deg utkastet til et sponsorbilde. Du spør om du da også får være med neste helg. Han snur arket. «Det kan ikke jeg love deg.» Søsteren din har fremdeles billetten fra sist.",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Hold avtalen om bildet adskilt fra uttaket Maja gjør og be om detaljene.",
+          "effekter": {
+            "meters": {
+              "integritet": 3,
+              "energi": 1,
+              "psyke": 2
+            },
+            "flagg": {
+              "sport_holdt_mandatgrenser": true
+            },
+            "threads": {
+              "sport_ls_status": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "kontraktansvarlig": 4
+            }
+          },
+          "konsekvensTekst": "Henrik sender tidspunktet skriftlig. Du lover søsteren din å ikke be henne kjøpe ny billett før lista er ute."
+        },
+        {
+          "id": "B",
+          "tekst": "Takk nei til bildet og spør Maja når neste uttak blir offentlig.",
+          "effekter": {
+            "meters": {
+              "integritet": -2,
+              "energi": -4,
+              "synlighet": 2
+            },
+            "flagg": {
+              "sport_blandet_status_og_avtale": true
+            },
+            "threads": {
+              "sport_ls_status": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "kontraktansvarlig": -3
+            }
+          },
+          "konsekvensTekst": "Henrik tar navnet ditt ut av bildeplanen. Maja gir deg datoen, ikke plassen."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_status_alternativt_spor": true
+        }
+      }
     },
     {
       "id": "sport_ls_private_01",
@@ -515,16 +801,14 @@
       "avsender": "venn",
       "tilgjengelighet": "start",
       "prioritet": 8,
-      "tittel": "Jonas vil spise middag uten restitusjonsanalyse",
-      "tekst": "Du begynner å vurdere måltidet, tidspunktet og morgendagens økt mens Jonas prøver å fortelle om sin egen dag. Han spør om dere kan være venner før dere er optimaliseringsprosjekt.",
+      "tittel": "To gafler",
+      "tekst": "Jonas har dekket på til middag. Du ser på klokka og begynner å regne baklengs fra morgenøkta. «Maten er varm nå», sier han. «Hvis du må gå, vil jeg heller vite det før vi setter oss.»",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Bli til middag og si når du må gå.",
           "effekter": {
             "meters": {
-              "integritet": 3,
-              "energi": 1,
               "psyke": 2
             },
             "flagg": {
@@ -539,22 +823,21 @@
               "venn": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Jonas fyller begge glassene. Når klokka nærmer seg, pakker han det som er igjen i en boks.",
           "laaserOpp": [
             "sport_ls_private_02"
           ]
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Si at du må hjem tidlig i kveld og spør om dere kan flytte middagen.",
           "effekter": {
             "meters": {
-              "integritet": -2,
-              "energi": -4,
-              "synlighet": 2
+              "energi": 2
             },
             "flagg": {
-              "sport_optimaliserte_alt": true
+              "sport_optimaliserte_alt": true,
+              "sport_ls_private_alternativt_spor": true
             },
             "threads": {
               "sport_ls_private": {
@@ -562,12 +845,12 @@
               }
             },
             "relasjoner": {
-              "venn": -3
+              "venn": -1
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg.",
+          "konsekvensTekst": "Han setter den ene tallerkenen i kjøleskapet. «Neste gang vil jeg vite det før jeg lager til to.»",
           "laaserOpp": [
-            "sport_ls_private_02"
+            "sport_ls_private_02_alternativ"
           ]
         }
       ]
@@ -578,19 +861,17 @@
       "fase": "kveld",
       "dag": 6,
       "visningstype": "samtale",
-      "avsender": "familie",
+      "avsender": "venn",
       "tilgjengelighet": "laast",
       "prioritet": 8,
-      "tittel": "Søsteren spør hvem du er på en hviledag",
-      "tekst": "Etter to uker med kropp, uttak og resultat spør søsteren din hva som er igjen når dagens plan sier fri. Spørsmålet handler ikke om å gi opp ambisjonen, men om hvem som eier den.",
+      "tittel": "Matboksen fra sist",
+      "tekst": "Jonas skyller matboksen fra sist og spør om du vil spise hos ham på fridagen. «Jeg kan lage det samme som sist. Men da må jeg vite om du blir til maten.»",
       "valg": [
         {
           "id": "A",
-          "tekst": "Si det som faktisk skjer og velg en løsning som tåler at kroppen eller relasjonen har grenser.",
+          "tekst": "Si ja til middag og avtal når du går hjem.",
           "effekter": {
             "meters": {
-              "integritet": 3,
-              "energi": 1,
               "psyke": 2
             },
             "flagg": {
@@ -602,19 +883,17 @@
               }
             },
             "relasjoner": {
-              "familie": 4
+              "venn": 4
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Jonas handler til to. Dere rekker en kopp kaffe før du skal gå."
         },
         {
           "id": "B",
-          "tekst": "Press videre eller gjør situasjonen til et spørsmål om status og vilje.",
+          "tekst": "Foreslå kaffe i stedet. Da slipper Jonas å handle inn til middag.",
           "effekter": {
             "meters": {
-              "integritet": -2,
-              "energi": -4,
-              "synlighet": 2
+              "energi": 2
             },
             "flagg": {
               "sport_ble_bare_resultat": true
@@ -625,12 +904,80 @@
               }
             },
             "relasjoner": {
-              "familie": -3
+              "venn": 1
             }
           },
-          "konsekvensTekst": "Måten du håndterer dette på blir husket av både kroppen og menneskene rundt deg."
+          "konsekvensTekst": "Jonas setter på kaffen. Den tomme matboksen blir stående på benken."
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_private_alternativt_spor": {
+            "finnes": false
+          }
+        }
+      }
+    },
+    {
+      "id": "sport_ls_private_02_alternativ",
+      "threadId": "sport_ls_private",
+      "fase": "kveld",
+      "dag": 6,
+      "visningstype": "samtale",
+      "avsender": "venn",
+      "tilgjengelighet": "laast",
+      "prioritet": 8,
+      "tittel": "Middag til én eller to",
+      "tekst": "Jonas spør om lørdag. «Jeg lager gjerne middag igjen. Er det én eller to jeg skal handle til?» Du skal ikke på trening den kvelden, men har lyst på en rolig time hjemme først.",
+      "valg": [
+        {
+          "id": "A",
+          "tekst": "Si ja og foreslå et konkret klokkeslett som gir deg tid hjemme.",
+          "effekter": {
+            "meters": {
+              "psyke": 2
+            },
+            "flagg": {
+              "sport_beholdt_eget_liv": true
+            },
+            "threads": {
+              "sport_ls_private": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": 4
+            }
+          },
+          "konsekvensTekst": "Han handler til to og sender «halv sju» før han går inn i butikken. Du kommer mens han tar maten ut av ovnen."
+        },
+        {
+          "id": "B",
+          "tekst": "Si nei til middag og foreslå kaffe tidligere på dagen.",
+          "effekter": {
+            "meters": {
+              "energi": 2
+            },
+            "flagg": {
+              "sport_ble_bare_resultat": true
+            },
+            "threads": {
+              "sport_ls_private": {
+                "status": "completed"
+              }
+            },
+            "relasjoner": {
+              "venn": 1
+            }
+          },
+          "konsekvensTekst": "«Kaffe funker.» Når dere går hvert til sitt, kjøper han bare én porsjon til kvelden."
+        }
+      ],
+      "conditions": {
+        "flagg": {
+          "sport_ls_private_alternativt_spor": true
+        }
+      }
     }
   ]
 }
