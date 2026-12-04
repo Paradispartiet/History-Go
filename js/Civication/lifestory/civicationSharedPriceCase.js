@@ -14,6 +14,23 @@
   ]);
   const ADVANCED_REQUIREMENT = { skill_id: "practical_mastery", min_score: 2 };
 
+  // Only optional catalog draws on the new first shift. The authored cases
+  // keep their choices and the role plan can still select these on later days.
+  const FIRST_SHIFT_RESERVED_SOURCES = new Set([
+    // Min dag owns the last customer and handover on this shift.
+    "ekspeditor_lukking_001", "ekspeditor_lukking_002",
+    // Empty shelf despite a stock count / return without the original receipt:
+    // Min dag already has richer, causally connected cases for both.
+    "ekspeditor_lager_001", "ekspeditor_conflict_lager_001",
+    "job_ekspeditor_week1_item_not_available",
+    "ekspeditor_kundemote_001", "job_ekspeditor_week1_customer_thinks_you_decide",
+    // Don't invent past attempts or a Friday review before the shift is over.
+    "ekspeditor_event_lager_001", "ekspeditor_people_lager_001",
+    "job_ekspeditor_week1_first_week_behind_counter",
+    // Two tellings of a returning customer who credits earlier advice.
+    "ekspeditor_people_salg_001", "ekspeditor_salg_003"
+  ]);
+
   function isLinked(event) {
     return event?.id === MAIL && event?.shared_price_case === VERSION &&
       event?.source_type === "planned" && event?.daily_mail_meta?.source_mail_id === MAIL;
@@ -24,11 +41,12 @@
     return saved?.rolle !== "ekspeditor" || (saved.dag === 1 && !saved.spilteScener?.includes(SCENE));
   }
 
-  // The authored first shift already has a handover. Don't draw the generic
-  // store-closing exercises into the morning work queue for that same shift.
   function useSupplementalMail(mail, plannedMail, roleScope) {
     if (roleScope !== "ekspeditor" || plannedMail?.id !== MAIL || !canStartPilot()) return true;
-    return !["ekspeditor_lukking_001", "ekspeditor_lukking_002"].includes(mail?.id);
+    // Some "people" candidates are explicitly private even though their
+    // catalog belongs to a role. Don't turn dinner at home into paid work.
+    if (mail?.channel === "private" || mail?.messageChannel === "private" || mail?.mail_class === "private_message") return false;
+    return !FIRST_SHIFT_RESERVED_SOURCES.has(mail?.id);
   }
 
   function preparePlannedEvent(event) {

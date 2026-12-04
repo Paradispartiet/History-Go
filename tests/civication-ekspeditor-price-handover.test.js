@@ -190,6 +190,24 @@ async function report(h) {
   assert.equal(bridge.useSupplementalMail(closing, { id: 'another-case' }, 'ekspeditor'), true);
   assert.equal(bridge.useSupplementalMail(closing, candidate, 'renholder'), true);
   assert.equal(bridge.useSupplementalMail(inventory, candidate, 'ekspeditor'), true);
+  const sameShiftDuplicates = [
+    'ekspeditor_lager_001', 'ekspeditor_conflict_lager_001', 'job_ekspeditor_week1_item_not_available',
+    'ekspeditor_kundemote_001', 'job_ekspeditor_week1_customer_thinks_you_decide',
+    'ekspeditor_event_lager_001', 'ekspeditor_people_lager_001', 'job_ekspeditor_week1_first_week_behind_counter',
+    'ekspeditor_people_salg_001', 'ekspeditor_salg_003'
+  ];
+  for (const id of sameShiftDuplicates) {
+    assert.equal(bridge.useSupplementalMail({ id }, candidate, 'ekspeditor'), false, id + ' is not a first-shift extra');
+    assert.equal(bridge.useSupplementalMail({ id }, { id: 'another-case' }, 'ekspeditor'), true, id + ' remains in the catalog');
+  }
+  for (const id of ['personal_ekspeditor_week1_reading_faces_at_home', 'personal_ekspeditor_week1_customer_service_dinner']) {
+    const privateMail = { id, channel: 'private', mail_class: 'private_message' };
+    assert.equal(bridge.useSupplementalMail(privateMail, candidate, 'ekspeditor'), false);
+    assert.equal(bridge.useSupplementalMail(privateMail, { id: 'another-case' }, 'ekspeditor'), true);
+  }
+  for (const id of ['ekspeditor_lager_002', 'ekspeditor_lager_003', 'ekspeditor_people_kollega_001']) {
+    assert.equal(bridge.useSupplementalMail({ id }, candidate, 'ekspeditor'), true, id + ' is a distinct task');
+  }
 
   const event = bridge.preparePlannedEvent(candidate);
   assert.deepEqual(Array.from(event.choices, c => c.id), ['A', 'B', 'C', 'D', 'E']);

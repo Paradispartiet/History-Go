@@ -273,7 +273,19 @@ async function run() {
   calendar.setClock({ dayIndex: 1, phase: 'lunch', currentMinutes: 720 });
   let story = { rolle: 'ekspeditor', dag: 1, livsdag: 1, kalenderDag: 1, spilteScener: [], arkiv: [] };
   global.CivicationLifestoryState = { load: () => story };
+  loadScript('js/Civication/lifestory/civicationSharedPriceCase.js');
   const ordinary = await builder.buildQueue(clerk, { date: '2026-12-04' });
+  const firstShiftWork = ordinary.items.filter(row => WORK_PHASES.includes(row.phase));
+  assert(firstShiftWork.some(row => row.event.shared_price_case), 'the first planned price case stays in the work queue');
+  assert(firstShiftWork.some(row => row.event.source_type === 'daily_extra'), 'distinct supplemental work stays eligible');
+  const workSources = new Set(firstShiftWork.map(row => row.event.daily_mail_meta?.source_mail_id));
+  for (const duplicate of [
+    'ekspeditor_lager_001', 'ekspeditor_conflict_lager_001', 'job_ekspeditor_week1_item_not_available',
+    'ekspeditor_kundemote_001', 'job_ekspeditor_week1_customer_thinks_you_decide',
+    'ekspeditor_event_lager_001', 'ekspeditor_people_lager_001', 'job_ekspeditor_week1_first_week_behind_counter',
+    'ekspeditor_people_salg_001', 'ekspeditor_salg_003',
+    'personal_ekspeditor_week1_reading_faces_at_home', 'personal_ekspeditor_week1_customer_service_dinner'
+  ]) assert(!workSources.has(duplicate), duplicate + ' must not appear in the first work queue');
   const lunch = ordinary.items.find(row => row.phase === 'lunch').event;
   assert.strictEqual(lunch.source_mail_id, 'private_lunch_hvile_002');
   assert.equal(lunch.shared_lunch, 'ekspeditor_day1_lunch_v1');
