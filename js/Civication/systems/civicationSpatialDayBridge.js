@@ -960,14 +960,20 @@
     return true;
   }
 
+  let leisureHistoryVisible = 5;
+  function getLeisureHistoryPage(limit=5) {
+    const rows = getLeisureHistory().slice().sort((a,b)=>b.dayIndex-a.dayIndex || b.endMinute-a.endMinute || a.id.localeCompare(b.id));
+    const size = Number.isSafeInteger(limit) && limit>0 ? limit : 5;
+    return {total:rows.length,items:rows.slice(0,size),hasMore:rows.length>size};
+  }
   function decorateLeisureHistory() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
     const old = panel.querySelector("#civiLeisureHistory");
-    const history = getLeisureHistory();
-    if (!history.length) {old?.remove();return false;}
+    const history = getLeisureHistoryPage(leisureHistoryVisible);
+    if (!history.total) {old?.remove();return false;}
     const summary = leisureSummary();
-    const rows = history.slice().sort((a,b)=>b.dayIndex-a.dayIndex || b.endMinute-a.endMinute).slice(0,5);
+    const rows = history.items;
     const html = '<h4>Aktivitetshistorikk</h4><p>'+summary.activityCount+' aktiviteter · '
       +summary.activityMinutes+' spillminutter de siste sju spilldagene.</p><p>'
       +summary.movementMinutes+' min fysisk aktivitet fordelt på '+summary.movementDays+' dager. '
@@ -975,7 +981,10 @@
         const title = r.kind==="shared_walk" ? "Gåtur med "+(r.friendName||"en venn") : LEISURE_ACTIVITIES[r.kind].title;
         return '<li><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml("Dag "+r.dayIndex+" · "
           +(r.placeName||r.placeId)+" · "+(r.endMinute-r.startMinute)+" min")+'</small></li>';
-      }).join("")+'</ul><small>Registrert aktivitet i spillet, ikke målt kondisjon, energinivå eller helseeffekt.</small>';
+      }).join("")+'</ul><small>Viser '+rows.length+' av '+history.total+' registrerte aktiviteter.</small>'
+      +(history.hasMore?'<button type="button" class="civi-spatial-map-btn" data-civi-history-more="1">Vis flere aktiviteter</button>':"")
+      +(leisureHistoryVisible>5?'<button type="button" class="civi-spatial-map-btn" data-civi-history-collapse="1">Vis bare de siste fem</button>':"")
+      +'<small>Registrert aktivitet i spillet, ikke målt kondisjon, energinivå eller helseeffekt.</small>';
     if (old && old.innerHTML===html) return true;
     const section = old || document.createElement("section");
     section.id="civiLeisureHistory";section.setAttribute("aria-label","Aktivitetshistorikk");
@@ -1051,6 +1060,14 @@
   function handleClick(event) {
     const target = event?.target;
     if (!target?.closest) return;
+    const historyBtn = target.closest("[data-civi-history-more], [data-civi-history-collapse]");
+    if (historyBtn) {
+      event.preventDefault();
+      leisureHistoryVisible = historyBtn.hasAttribute("data-civi-history-more")
+        ? Math.min(leisureHistoryVisible+10,getLeisureHistory().length) : 5;
+      decorateLeisureHistory();
+      return;
+    }
     const walkBtn = target.closest("[data-civi-walk-id]");
     if (walkBtn) {
       event.preventDefault();
@@ -1158,6 +1175,7 @@
     outdoorActivityQuote,
     completeOutdoorActivity,
     getLeisureHistory,
+    getLeisureHistoryPage,
     leisureSummary,
     reconcileLeisureRelationships,
     contextAnchor,
