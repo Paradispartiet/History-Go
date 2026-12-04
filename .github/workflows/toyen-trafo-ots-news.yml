@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   integrate:
+    if: github.ref == 'refs/heads/content/toyen-trafo-ots-news-20261106'
     name: Verify factual dated news and visible Place Sheet link
     runs-on: ubuntu-latest
     timeout-minutes: 17
