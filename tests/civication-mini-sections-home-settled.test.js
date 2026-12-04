@@ -387,6 +387,68 @@ run();
     assert.equal($("#civiHgPlaceMenuTitle").textContent, "Deichman Bjørvika");
     $('[data-place-action="travel"]').click();
     $('[data-place-action="day"]').click();
+
+    // Open the real room by the lazy-loading entry from Min dag. No note,
+    // time, or appointment data may be transferred by opening or closing.
+    const opener = $("#btnCiviDayPsychology");
+    const noteKey = "hg_psychology_workbench_v1";
+    const note = JSON.stringify([{ id: "private-test", title: "Privat fiktivt testnotat" }]);
+    w.localStorage.setItem(noteKey, note);
+    const snapshot = () => JSON.stringify(Object.keys(w.localStorage).sort().map(key => [key, w.localStorage.getItem(key)]));
+    const beforeRoom = snapshot();
+    const clockBeforeRoom = JSON.stringify(clock.getClock());
+    const travelBeforeRoom = JSON.stringify(travel.getState());
+    const roomFetches = [];
+    w.fetch = async function (url) {
+      assert.match(url, /^data\/psychology\//);
+      roomFetches.push(url);
+      return { ok: true, json: async () => JSON.parse(read(url)) };
+    };
+    opener.focus();
+    opener.click();
+    const failed = $("#psychology-room-script");
+    assert.ok(failed);
+    const warn = w.console.warn;
+    w.console.warn = () => {};
+    failed.dispatchEvent(new w.Event("error"));
+    await tick();
+    w.console.warn = warn;
+    assert.match($("#civiDayPsychologyStatus").textContent, /Prøv igjen/);
+    assert.equal($("#psychology-room-script"), null, "failed loader can be retried");
+    opener.click();
+    const loading = $("#psychology-room-script");
+    assert.notEqual(loading, failed);
+    w.eval(read("js/psychologyRoom.js"));
+    loading.dispatchEvent(new w.Event("load"));
+    await tick();
+    assert.ok(roomFetches.length > 0, "room loaded its actual public content");
+    assert.equal($("#psychologyRoomOverlay").getAttribute("aria-hidden"), "false");
+    const back = $(".psychology-room-day-return");
+    assert.equal(back.textContent, "Til Min dag");
+    assert.equal(back.hidden, false);
+    $('[data-psych-nav="phenomena"]').click();
+    assert.equal(back.hidden, false, "return stays available inside the room");
+    back.click();
+    assert.equal($("#psychologyRoomOverlay").getAttribute("aria-hidden"), "true");
+    assert.equal(w.document.activeElement, opener);
+    assert.equal(JSON.stringify(clock.getClock()), clockBeforeRoom);
+    assert.equal(JSON.stringify(travel.getState()), travelBeforeRoom);
+    assert.equal(snapshot(), beforeRoom, "opening and reading did not change storage");
+    assert.equal(w.localStorage.getItem(noteKey), note);
+    assert.equal(w.CivicationNextActionSelector.getCurrent().id, source.id);
+    assert.equal(selected(source.id).status, "pending");
+
+    // Ordinary room entry must not inherit the Civication-specific return.
+    await w.PsychologyRoom.open();
+    assert.equal(back.hidden, true);
+    w.PsychologyRoom.close();
+    opener.click();
+    await tick();
+    assert.equal(back.hidden, false);
+    w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    assert.equal(back.hidden, true);
+    assert.equal(w.document.activeElement, opener);
+
     board.decorateMinDay();
     $('[data-civi-spatial-appointment-id]').click();
     assert.equal(clock.getClock().currentMinutes, 750, "deadline is inclusive");
