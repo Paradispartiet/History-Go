@@ -67,3 +67,9 @@ To større rytmebrudd står fortsatt åpne, selv om dagen kan avsluttes:
 2. Dagslutt viste fem runder med samme overskrift «Dag 1 er over». Samle de genererte delene i én oppsummering og én bekreftelse. Ikke fjern unike valg eller la en bekreftelse gjenutløse dags-/ukeoppgjør. Hold «Start ny dag» adskilt fra lesingen.
 
 Prøven kjører lokalt i Chromium med mobilvisning og en isolert Ekspeditør-profil med sosial kapital. Konkrete klikk, ordinær kø og spillklokke: ingen simulert fysisk innsjekking eller skriving til en ekte spillkonto. Dette er ikke en verifikasjon av alle yrker eller en fysisk iPhone.
+
+### Dagslutt: én oppsummering
+
+De fem standardplassene for dagslutt kalte samme oppsummeringsgenerator. Dagskøen viser nå bare én generert oppsummering. De samme siste valgene, statusen og følgene for neste morgen kommer fortsatt fra den opprinnelige generatoren. En faktisk fortellingsscene eller oppgave på kvelden blir ikke filtrert ut.
+
+For lagrede dager beholdes en oppsummering som allerede er åpnet eller lest. Like, ennå ikke leverte plassholdere blir ikke vist på rad etterpå. Ingen tidligere svar eller historikk opprettes, slettes eller besvares av denne forenklingen. «Lest oppsummeringen» flytter ikke datoen. «Start ny dag» håndterer overgangen og det eksisterende oppgjøret.

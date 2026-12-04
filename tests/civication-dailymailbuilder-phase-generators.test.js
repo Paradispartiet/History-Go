@@ -127,6 +127,10 @@ async function run() {
   assert(lunchIdx >= 0, 'lunch phase slot should be marked phase_generator=lunch');
   assert(eveningIdx >= 0, 'evening phase slot should be marked phase_generator=evening');
   assert(dayEndIdx >= 0, 'day_end slot should be marked phase_generator=day_end');
+  const dayRows = built.items.filter(row => row.phase_generator === 'day_end');
+  assert.equal(dayRows.length, 1, 'only one generated summary enters a fresh queue');
+  assert.equal(dayRows[0].slot, 'day_summary');
+
 
   async function deliverAt(idx) {
     const runtime = global.CivicationState.getState().mail_day_runtime_v1;
@@ -173,6 +177,38 @@ async function run() {
   assert.strictEqual(calls.day_end, 1, 'makeDayEndEvent should run exactly once at delivery');
   assert.strictEqual(dayEnd.subject, 'Dag 1 er over – avviket fikk en forklaring, men ikke fred', 'day_end should carry controller day-1 generator text verbatim');
   assertDailyEnvelope(dayEnd, 'day_end');
+  assert.deepStrictEqual(dayEnd.choices, [], 'the real summary is read-only');
+  assert.ok(dayEnd.day_end_context?.nextDayCarryover, 'carryover still comes from the actual summary');
+  const builder = global.CivicationDailyMailBuilder;
+  const oldPrimary = { ...dayRows[0], status: 'answered', event: dayEnd };
+  const oldExtra = { ...dayRows[0], slot: 'carryover',
+    event: { ...dayRows[0].event, id: 'old_carryover_placeholder' } };
+  const unique = {
+    ...oldExtra, slot: 'sleep_or_recovery', event: {
+      ...oldExtra.event, id: 'authored_sleep_choice', source_type: 'narrative_stream',
+      choices: [{ id: 'rest', label: 'Legg deg tidlig' }]
+    }
+  };
+  const task = {
+    ...oldExtra, event: { ...oldExtra.event, id: 'separate_task', task_payload: { task: 'own_task' } }
+  };
+  const save = {
+    ...built, items: [oldPrimary, oldExtra, unique, task], current_index: 2,
+    answered_ids: [dayEnd.id], delivered_ids: [dayEnd.id]
+  };
+  global.CivicationState.setState({ mail_day_runtime_v1: save });
+  const restored = builder.inspect().runtime;
+  assert.deepStrictEqual(restored.items.map(row => row.event.id), [dayEnd.id, 'authored_sleep_choice', 'separate_task']);
+  assert.equal(restored.current_index, 1, 'saved cursor still points to its original action');
+  assert.deepStrictEqual(restored.answered_ids,[dayEnd.id], 'no fake summary acknowledgement');
+  assert.deepStrictEqual(restored.delivered_ids,[dayEnd.id], 'delivered history is not rewritten');
+  assert.equal(global.CivicationState.getState().mail_day_runtime_v1.items.length, 4,
+    'reading a restored plan never rewrites a save just to remove redundant placeholders');
+  const delivered = { ...oldPrimary, status: 'delivered' };
+  global.CivicationState.setState({ mail_day_runtime_v1: { ...save, items: [oldExtra, delivered, unique] } });
+  assert.deepStrictEqual(builder.inspect().runtime.items.map(row => row.event.id), [dayEnd.id, unique.event.id],
+    'reload keeps an already opened summary instead of opening a duplicate');
+
 
   // Generatorene skal fortsatt ikke ha kjørt for andre faser enn de leverte.
   assert.deepStrictEqual(calls, { lunch: 1, evening: 1, day_end: 1 }, 'each phase generator should run exactly once, only on delivery');

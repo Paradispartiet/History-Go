@@ -37,6 +37,9 @@
   // people, story, conflict, event) er egne scener med unik tråd per kildemail.
   const CASE_THREAD_TYPES = new Set(["micro", "followup", "knowledge", "consequence"]);
   const DAY_PHASE_ORDER = ["morning", "forenoon", "workday", "lunch", "afternoon", "dinner", "evening", "day_end"];
+  const DAY_END_SUMMARY_SLOTS = new Set([
+    "day_summary", "score_summary", "role_progress_summary", "sleep_or_recovery", "carryover"
+  ]);
 
   // To rytmer (se js/Civication/README.md): de private døgnfasene eier livsrytmen
   // og skal ALDRI inneholde jobbmailer. Arbeidsfasene (forenoon+workday) eier
@@ -1574,7 +1577,7 @@
       }
     }
 
-    return {
+    return compactDayEndSummaries({
       version: 1,
       date,
       calendar_day: calendarDay(),
@@ -1590,13 +1593,47 @@
       current_index: 0,
       runtime_instance_key: runtimeInstanceKey,
       items
-    };
+    });
+  }
+
+  function isGeneratedDayEndSummary(row) {
+    const event = row?.event;
+    if (row?.phase !== "day_end" || row?.phase_generator !== "day_end" ||
+        !DAY_END_SUMMARY_SLOTS.has(row.slot) || event?.source_type !== "daily_generated" ||
+        event.task_id || event.task_payload) return false;
+    // These placeholders all call the same makeDayEndEvent at delivery.
+    // A separately authored decision (even in one of these slots) is not a summary.
+    return event.mail_family === "daily_day_end" && event.mail_type === "day_end" ||
+      (event.daily_mail_meta?.source_generator === "day_events_day_end" &&
+        Array.isArray(event.choices) && event.choices.length === 0);
+  }
+
+  function compactDayEndSummaries(runtime) {
+    const items = runtime?.items;
+    if (!Array.isArray(items)) return runtime;
+    // Never remove an already delivered/read mail from the player's history.
+    // For an in-progress save, that copy is the summary; otherwise keep the first.
+    let hasSummary = items.some((row) => row?.status !== "queued" &&
+      row?.suppressed_duplicate !== true && isGeneratedDayEndSummary(row));
+    const cursor = Math.max(0, Number(runtime.current_index) || 0);
+    let removedBeforeCursor = 0;
+    const next = items.filter((row, index) => {
+      if (row?.status !== "queued" || !isGeneratedDayEndSummary(row)) return true;
+      if (!hasSummary) {
+        hasSummary = true;
+        return true;
+      }
+      if (index < cursor) removedBeforeCursor += 1;
+      return false;
+    });
+    if (next.length === items.length) return runtime;
+    return { ...runtime, items: next, current_index: cursor - removedBeforeCursor };
   }
 
   function getRuntime() {
     const state = getState();
     const rt = state?.[DAY_RUNTIME_KEY];
-    return rt && typeof rt === "object" ? rt : null;
+    return rt && typeof rt === "object" ? compactDayEndSummaries(rt) : null;
   }
 
   // Read-only: er det bygd en dag (mail_day_runtime_v1 med items) for aktiv rolle i dag?
