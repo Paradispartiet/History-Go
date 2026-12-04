@@ -1,0 +1,1108 @@
+{
+  "schema": "history_go_research_claim_candidates_v1",
+  "status": "draft_not_runtime",
+  "date": "2026-12-04",
+  "sourceIntakeCommit": "c8413d39b66f4b67b44ec5d8e1d879a8788c2a28",
+  "scope": "Four historical text candidates with evidence, sentence references and quiz-readiness. Not canonical production schema; no active Place or quiz changed.",
+  "quality": {
+    "correctness": 4,
+    "coverage": 3,
+    "editorial": 4,
+    "technical": 3,
+    "responsibility": 5,
+    "traceability": 4,
+    "total": 23,
+    "conclusion": "Not production-ready; candidate texts are short partial drafts, not full replacement articles."
+  },
+  "packages": [
+    {
+      "placeId": "nonneseter_kloster",
+      "placeFile": "data/places/historie/oslo/places_historie_added_batch_01/nonneseter_kloster.json",
+      "originalBlobSha": "568719c97bc639c466dd7eadb92d75ba3dabd488",
+      "status": "draft_not_runtime",
+      "identity": {
+        "definition": "Historisk kvinnekloster på Leiran i Oslo; ingen stående klosterbygninger.",
+        "status": "candidate"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://oslobyleksikon.no/side/Nonneseter",
+          "inspectedAt": "2026-12-04",
+          "type": "reference",
+          "status": "read"
+        },
+        {
+          "id": "S2",
+          "url": "https://www.katolsk.no/pl/node/112164",
+          "type": "institutional",
+          "inspectedAt": "2026-12-04",
+          "status": "read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "nonneseter_kloster_research_01",
+          "statement": "Nonneseter var et benediktinerkloster for kvinner i middelalderens Oslo.",
+          "sourceId": "S1",
+          "sourceLocation": "Innledning",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "nonneseter_kloster_research_02",
+          "statement": "Klosteret er nevnt i 1161 og eide på et tidspunkt 272 gårder på Østlandet, blant dem Store Aker.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt 1–2: omtale og jordegods",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "nonneseter_kloster_research_03",
+          "statement": "Etter reformasjonen ble klosteret lagt under Akershus slott.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt 2: etter reformasjonen",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "nonneseter_kloster_research_04",
+          "statement": "Kirken ble revet i 1616, mens hovedbygningen ble brukt til kanonstøperi før også den forsvant.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt 2: riving og støperi",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "nonneseter_kloster_research_05",
+          "statement": "Da Peter Blix undersøkte området i 1879, kom skjeletter og et hjørne av kvaderstein frem.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt 3: utgravninger",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "nonneseter_kloster_research_06",
+          "statement": "Murhjørnet kan ha tilhørt klosterkirken.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt 3: usikker identifikasjon",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "Preserve source uncertainty"
+        },
+        {
+          "id": "nonneseter_kloster_research_07",
+          "statement": "Ingen klosterbygninger står synlige i dag.",
+          "sourceId": "S2",
+          "sourceLocation": "Avsnitt om synlige bygningsrester",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "current",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        }
+      ],
+      "textCandidate": {
+        "desc": "Nonneseter var et benediktinerkloster for kvinner i middelalderens Oslo. Etter reformasjonen ble hovedbygningen brukt til kanonstøperi.",
+        "popupDesc": "Nonneseter var et benediktinerkloster for kvinner i middelalderens Oslo. Klosteret er nevnt i 1161 og eide på et tidspunkt 272 gårder på Østlandet, blant dem Store Aker.\n\nEtter reformasjonen ble klosteret lagt under Akershus slott. Kirken ble revet i 1616, mens hovedbygningen ble brukt til kanonstøperi før også den forsvant.\n\nDa Peter Blix undersøkte området i 1879, kom skjeletter og et hjørne av kvaderstein frem. Murhjørnet kan ha tilhørt klosterkirken. Ingen klosterbygninger står synlige i dag.",
+        "descSha256": "6b946a09baa70ab99fc45322a32e3202817c48ac7568a533f9379a87ab15f190",
+        "popupDescSha256": "e4a67eab860635235ab6bf4ac93725e4c91f4dfa563b6f92a4d406a8ae0864e9"
+      },
+      "sentenceCoverage": {
+        "desc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "Nonneseter var et benediktinerkloster for kvinner i middelalderens Oslo.",
+            "claimIds": [
+              "nonneseter_kloster_research_01",
+              "nonneseter_kloster_research_03",
+              "nonneseter_kloster_research_04"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "Etter reformasjonen ble hovedbygningen brukt til kanonstøperi.",
+            "claimIds": [
+              "nonneseter_kloster_research_01",
+              "nonneseter_kloster_research_03",
+              "nonneseter_kloster_research_04"
+            ]
+          }
+        ],
+        "popupDesc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "Nonneseter var et benediktinerkloster for kvinner i middelalderens Oslo.",
+            "claimIds": [
+              "nonneseter_kloster_research_01"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "Klosteret er nevnt i 1161 og eide på et tidspunkt 272 gårder på Østlandet, blant dem Store Aker.",
+            "claimIds": [
+              "nonneseter_kloster_research_02"
+            ]
+          },
+          {
+            "sentenceNumber": 3,
+            "sentence": "Etter reformasjonen ble klosteret lagt under Akershus slott.",
+            "claimIds": [
+              "nonneseter_kloster_research_03"
+            ]
+          },
+          {
+            "sentenceNumber": 4,
+            "sentence": "Kirken ble revet i 1616, mens hovedbygningen ble brukt til kanonstøperi før også den forsvant.",
+            "claimIds": [
+              "nonneseter_kloster_research_04"
+            ]
+          },
+          {
+            "sentenceNumber": 5,
+            "sentence": "Da Peter Blix undersøkte området i 1879, kom skjeletter og et hjørne av kvaderstein frem.",
+            "claimIds": [
+              "nonneseter_kloster_research_05"
+            ]
+          },
+          {
+            "sentenceNumber": 6,
+            "sentence": "Murhjørnet kan ha tilhørt klosterkirken.",
+            "claimIds": [
+              "nonneseter_kloster_research_06"
+            ]
+          },
+          {
+            "sentenceNumber": 7,
+            "sentence": "Ingen klosterbygninger står synlige i dag.",
+            "claimIds": [
+              "nonneseter_kloster_research_07"
+            ]
+          }
+        ]
+      },
+      "quizReadiness": {
+        "status": "candidate_not_active_quiz",
+        "questions": [
+          {
+            "id": "nonneseter_kloster_research_question_1",
+            "question": "Hvilken orden tilhørte klosteret?",
+            "answer": "Benediktinerordenen",
+            "claimIds": [
+              "nonneseter_kloster_research_01"
+            ]
+          },
+          {
+            "id": "nonneseter_kloster_research_question_2",
+            "question": "Hvem var klostersamfunnet for?",
+            "answer": "Kvinner",
+            "claimIds": [
+              "nonneseter_kloster_research_01"
+            ]
+          },
+          {
+            "id": "nonneseter_kloster_research_question_3",
+            "question": "Hvilken gård var blant klosterets eiendommer?",
+            "answer": "Store Aker",
+            "claimIds": [
+              "nonneseter_kloster_research_02"
+            ]
+          },
+          {
+            "id": "nonneseter_kloster_research_question_4",
+            "question": "Hva ble klosteret lagt under etter reformasjonen?",
+            "answer": "Akershus slott",
+            "claimIds": [
+              "nonneseter_kloster_research_03"
+            ]
+          },
+          {
+            "id": "nonneseter_kloster_research_question_5",
+            "question": "Hva ble hovedbygningen brukt til etter klostertiden?",
+            "answer": "Kanonstøperi",
+            "claimIds": [
+              "nonneseter_kloster_research_04"
+            ]
+          },
+          {
+            "id": "nonneseter_kloster_research_question_6",
+            "question": "Hvem undersøkte området i 1879?",
+            "answer": "Peter Blix",
+            "claimIds": [
+              "nonneseter_kloster_research_05"
+            ]
+          },
+          {
+            "id": "nonneseter_kloster_research_question_7",
+            "question": "Hva fant man ved utgravningene?",
+            "answer": "Skjeletter og et hjørne av kvaderstein",
+            "claimIds": [
+              "nonneseter_kloster_research_05"
+            ]
+          },
+          {
+            "id": "nonneseter_kloster_research_question_8",
+            "question": "Når ble klosterkirken revet?",
+            "answer": "1616",
+            "claimIds": [
+              "nonneseter_kloster_research_04"
+            ]
+          }
+        ]
+      },
+      "reviews": {
+        "factual": {
+          "status": "provisional",
+          "notes": "Kandidat basert på Oslo byleksikon; grunnleggelsesår og nøyaktig adresse bestemmes ikke. Katolsk.no beskriver videreført klostersamfunn etter reformasjonen. Ingen brå avvikling i 1537 påstås."
+        },
+        "editorial": {
+          "status": "provisional",
+          "notes": "Delutkast med konkrete hendelser. Ingen ordkvote eller produksjonsinstruks i teksten. Ikke godkjent som full erstatning for eksisterende artikkel."
+        }
+      },
+      "remaining": [
+        "Full READ-FIRST and Badge/source/profile preflight before canonical writes",
+        "Canonical production schema and metadata review",
+        "Independent or institutional identity source where missing",
+        "Full historical coverage before replacing existing article",
+        "Active quiz/Knowledge audit, translations and runtime integration"
+      ]
+    },
+    {
+      "placeId": "oslo_ladegard",
+      "placeFile": "data/places/historie/oslo/places_historie_added_batch_01/oslo_ladegard.json",
+      "originalBlobSha": "b37390a42b8021c08c20dc2b0448109b256135b4",
+      "status": "draft_not_runtime",
+      "identity": {
+        "definition": "Hovedbygningen fra 1725 med historisk kontekst fra forgjengerbygningene; bryllupet fant ikke sted i dagens hovedhus.",
+        "status": "candidate"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://oslobyleksikon.no/side/Den_gamle_bispeg%C3%A5rden",
+          "inspectedAt": "2026-12-04",
+          "type": "reference",
+          "status": "read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "oslo_ladegard_research_01",
+          "statement": "Da Karen Toller fikk reist en ny hovedbygning i 1725, ble Christen Mules eldre hus revet.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: Karen Tollers nybygg",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "oslo_ladegard_research_02",
+          "statement": "Under huset lå murene etter Oslos bispegård, som på 1200-tallet var bygd som både bolig og borg.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: steinanlegget på 1200-tallet",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "oslo_ladegard_research_03",
+          "statement": "Mule hadde overtatt den forfalne bispegården i 1579 og reist sitt hus på de gamle murene.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: Christen Mule",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "oslo_ladegard_research_04",
+          "statement": "Der feiret Jakob VI av Skottland og prinsesse Anna bryllup i 1589.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: bryllup i Mules hus",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "oslo_ladegard_research_05",
+          "statement": "Bryllupet ble feiret i Mules eldre hus, som senere ble revet.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: bryllup og Karen Tollers nybygg",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "oslo_ladegard_research_06",
+          "statement": "Etter bybrannen i 1624 overtok kjøpmannen Niels Toller anlegget.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: brann og kjøp",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "oslo_ladegard_research_07",
+          "statement": "Han satte Mules hus i stand og fikk tillatelse til å skjenke vin i kjelleren.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: restaurering og vinrett",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "oslo_ladegard_research_08",
+          "statement": "Eiendommen ble i familien gjennom flere generasjoner.",
+          "sourceId": "S1",
+          "sourceLocation": "Historikk: Tollers etterkommere",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        }
+      ],
+      "textCandidate": {
+        "desc": "Karen Toller lot reise Oslo ladegårds nye hovedbygning i 1725 på stedet der Christen Mules hus hadde stått. I Mules eldre bygning hadde Jakob VI av Skottland og prinsesse Anna feiret bryllup.",
+        "popupDesc": "Da Karen Toller fikk reist en ny hovedbygning i 1725, ble Christen Mules eldre hus revet. Under huset lå murene etter Oslos bispegård, som på 1200-tallet var bygd som både bolig og borg.\n\nMule hadde overtatt den forfalne bispegården i 1579 og reist sitt hus på de gamle murene. Der feiret Jakob VI av Skottland og prinsesse Anna bryllup i 1589. Bryllupet ble feiret i Mules eldre hus, som senere ble revet.\n\nEtter bybrannen i 1624 overtok kjøpmannen Niels Toller anlegget. Han satte Mules hus i stand og fikk tillatelse til å skjenke vin i kjelleren. Eiendommen ble i familien gjennom flere generasjoner.",
+        "descSha256": "8087e75c61d930fb295fc9956faed1ec1ad5886bc87a13ffabe123f02a7aa18d",
+        "popupDescSha256": "376634af1d91f8b97dc90170833f9e494bf8c3e27e36ea9e2306195f01723c32"
+      },
+      "sentenceCoverage": {
+        "desc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "Karen Toller lot reise Oslo ladegårds nye hovedbygning i 1725 på stedet der Christen Mules hus hadde stått.",
+            "claimIds": [
+              "oslo_ladegard_research_01",
+              "oslo_ladegard_research_04",
+              "oslo_ladegard_research_05"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "I Mules eldre bygning hadde Jakob VI av Skottland og prinsesse Anna feiret bryllup.",
+            "claimIds": [
+              "oslo_ladegard_research_01",
+              "oslo_ladegard_research_04",
+              "oslo_ladegard_research_05"
+            ]
+          }
+        ],
+        "popupDesc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "Da Karen Toller fikk reist en ny hovedbygning i 1725, ble Christen Mules eldre hus revet.",
+            "claimIds": [
+              "oslo_ladegard_research_01"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "Under huset lå murene etter Oslos bispegård, som på 1200-tallet var bygd som både bolig og borg.",
+            "claimIds": [
+              "oslo_ladegard_research_02"
+            ]
+          },
+          {
+            "sentenceNumber": 3,
+            "sentence": "Mule hadde overtatt den forfalne bispegården i 1579 og reist sitt hus på de gamle murene.",
+            "claimIds": [
+              "oslo_ladegard_research_03"
+            ]
+          },
+          {
+            "sentenceNumber": 4,
+            "sentence": "Der feiret Jakob VI av Skottland og prinsesse Anna bryllup i 1589.",
+            "claimIds": [
+              "oslo_ladegard_research_04"
+            ]
+          },
+          {
+            "sentenceNumber": 5,
+            "sentence": "Bryllupet ble feiret i Mules eldre hus, som senere ble revet.",
+            "claimIds": [
+              "oslo_ladegard_research_05"
+            ]
+          },
+          {
+            "sentenceNumber": 6,
+            "sentence": "Etter bybrannen i 1624 overtok kjøpmannen Niels Toller anlegget.",
+            "claimIds": [
+              "oslo_ladegard_research_06"
+            ]
+          },
+          {
+            "sentenceNumber": 7,
+            "sentence": "Han satte Mules hus i stand og fikk tillatelse til å skjenke vin i kjelleren.",
+            "claimIds": [
+              "oslo_ladegard_research_07"
+            ]
+          },
+          {
+            "sentenceNumber": 8,
+            "sentence": "Eiendommen ble i familien gjennom flere generasjoner.",
+            "claimIds": [
+              "oslo_ladegard_research_08"
+            ]
+          }
+        ]
+      },
+      "quizReadiness": {
+        "status": "candidate_not_active_quiz",
+        "questions": [
+          {
+            "id": "oslo_ladegard_research_question_1",
+            "question": "Hvem fikk reist den nye hovedbygningen i 1725?",
+            "answer": "Karen Toller",
+            "claimIds": [
+              "oslo_ladegard_research_01"
+            ]
+          },
+          {
+            "id": "oslo_ladegard_research_question_2",
+            "question": "Hva slags anlegg var middelalderens bispegård?",
+            "answer": "Både bolig og borg",
+            "claimIds": [
+              "oslo_ladegard_research_02"
+            ]
+          },
+          {
+            "id": "oslo_ladegard_research_question_3",
+            "question": "Hvem fikk bispegården i 1579 og bygde på de gamle murene?",
+            "answer": "Christen Mule",
+            "claimIds": [
+              "oslo_ladegard_research_03"
+            ]
+          },
+          {
+            "id": "oslo_ladegard_research_question_4",
+            "question": "Hvilken skotsk konge feiret bryllup i Mules hus?",
+            "answer": "Jakob VI",
+            "claimIds": [
+              "oslo_ladegard_research_04"
+            ]
+          },
+          {
+            "id": "oslo_ladegard_research_question_5",
+            "question": "Hvem giftet den skotske kongen seg med?",
+            "answer": "Prinsesse Anna",
+            "claimIds": [
+              "oslo_ladegard_research_04"
+            ]
+          },
+          {
+            "id": "oslo_ladegard_research_question_6",
+            "question": "Hva skadet anlegget før Niels Tollers overtakelse?",
+            "answer": "Bybrannen i 1624",
+            "claimIds": [
+              "oslo_ladegard_research_06"
+            ]
+          },
+          {
+            "id": "oslo_ladegard_research_question_7",
+            "question": "Hvem satte Mules hus i stand etter brannen?",
+            "answer": "Niels Toller",
+            "claimIds": [
+              "oslo_ladegard_research_06",
+              "oslo_ladegard_research_07"
+            ]
+          },
+          {
+            "id": "oslo_ladegard_research_question_8",
+            "question": "Hva fikk Toller tillatelse til å gjøre i kjelleren?",
+            "answer": "Skjenke vin",
+            "claimIds": [
+              "oslo_ladegard_research_07"
+            ]
+          }
+        ]
+      },
+      "reviews": {
+        "factual": {
+          "status": "provisional",
+          "notes": "Kort historisk delutkast. Dagens hage, vinterhall, tilgang og drift er ikke validert i denne teksten."
+        },
+        "editorial": {
+          "status": "provisional",
+          "notes": "Delutkast med konkrete hendelser. Ingen ordkvote eller produksjonsinstruks i teksten. Ikke godkjent som full erstatning for eksisterende artikkel."
+        }
+      },
+      "remaining": [
+        "Full READ-FIRST and Badge/source/profile preflight before canonical writes",
+        "Canonical production schema and metadata review",
+        "Independent or institutional identity source where missing",
+        "Full historical coverage before replacing existing article",
+        "Active quiz/Knowledge audit, translations and runtime integration"
+      ]
+    },
+    {
+      "placeId": "galgeberg",
+      "placeFile": "data/places/historie/oslo/places_historie_added_batch_01/galgeberg.json",
+      "originalBlobSha": "7e9c8e95370888e983a09b23325d65f210be9ca8",
+      "status": "draft_not_runtime",
+      "identity": {
+        "definition": "Historisk rettersted og dagens Galgeberg; ikke en bevart galge eller et bevist eksakt galgepunkt.",
+        "status": "candidate"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://oslobyleksikon.no/side/Galgeberg",
+          "inspectedAt": "2026-12-04",
+          "type": "reference",
+          "status": "read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "galgeberg_research_01",
+          "statement": "På kartet fra 1745 er galge og steile tegnet inn på Galgeberg.",
+          "sourceId": "S1",
+          "sourceLocation": "Innledning: kart fra 1745",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "galgeberg_research_02",
+          "statement": "Retterstedet, kjent som Martestokker i middelalderen, lå ved veiene som førte nordover fra Oslo.",
+          "sourceId": "S1",
+          "sourceLocation": "Innledning samt avsnitt om Justiskroken og veideling",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "galgeberg_research_03",
+          "statement": "Store deler av berget ble sprengt bort ved boligbyggingen.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt om Justisplassen og boligbyggingen",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "galgeberg_research_04",
+          "statement": "I 1935 fant man knokler etter henrettede under gravearbeid.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt om funn i 1935",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "galgeberg_research_05",
+          "statement": "Galgen skal ha stått der borettslagets gårdsplass ligger.",
+          "sourceId": "S1",
+          "sourceLocation": "Innledning: kildeattribuert mulig plassering",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "current",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "Preserve source uncertainty"
+        },
+        {
+          "id": "galgeberg_research_06",
+          "statement": "En liten fjellknaus står igjen ved gangveien Justiskroken.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt om gjenværende fjellknaus",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "current",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "galgeberg_research_07",
+          "statement": "Gangveien Justiskroken følger en del av det gamle veinettet.",
+          "sourceId": "S1",
+          "sourceLocation": "Samme avsnitt: middelaldersk veinett",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "current",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "galgeberg_research_08",
+          "statement": "Et blått skilt på boligblokken minner om retterstedet.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt om blått skilt",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "current",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        }
+      ],
+      "textCandidate": {
+        "desc": "Galgeberg har navn etter Oslos gamle rettersted, kjent som Martestokker i middelalderen. Ved boligbyggingen ble store deler av berget sprengt bort, og i 1935 fant man knokler etter henrettede.",
+        "popupDesc": "På kartet fra 1745 er galge og steile tegnet inn på Galgeberg. Retterstedet, kjent som Martestokker i middelalderen, lå ved veiene som førte nordover fra Oslo.\n\nStore deler av berget ble sprengt bort ved boligbyggingen. I 1935 fant man knokler etter henrettede under gravearbeid. Galgen skal ha stått der borettslagets gårdsplass ligger.\n\nEn liten fjellknaus står igjen ved gangveien Justiskroken. Gangveien Justiskroken følger en del av det gamle veinettet. Et blått skilt på boligblokken minner om retterstedet.",
+        "descSha256": "cec974d45685f026231b5f71222a09b297c9754d8f2df4fe8bee33b9eb0ac7ba",
+        "popupDescSha256": "7c9b3861f5084d315e3314fc6b9c2bf1a99a74b5223d34d4c6750f985b0aca01"
+      },
+      "sentenceCoverage": {
+        "desc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "Galgeberg har navn etter Oslos gamle rettersted, kjent som Martestokker i middelalderen.",
+            "claimIds": [
+              "galgeberg_research_02",
+              "galgeberg_research_03",
+              "galgeberg_research_04"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "Ved boligbyggingen ble store deler av berget sprengt bort, og i 1935 fant man knokler etter henrettede.",
+            "claimIds": [
+              "galgeberg_research_02",
+              "galgeberg_research_03",
+              "galgeberg_research_04"
+            ]
+          }
+        ],
+        "popupDesc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "På kartet fra 1745 er galge og steile tegnet inn på Galgeberg.",
+            "claimIds": [
+              "galgeberg_research_01"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "Retterstedet, kjent som Martestokker i middelalderen, lå ved veiene som førte nordover fra Oslo.",
+            "claimIds": [
+              "galgeberg_research_02"
+            ]
+          },
+          {
+            "sentenceNumber": 3,
+            "sentence": "Store deler av berget ble sprengt bort ved boligbyggingen.",
+            "claimIds": [
+              "galgeberg_research_03"
+            ]
+          },
+          {
+            "sentenceNumber": 4,
+            "sentence": "I 1935 fant man knokler etter henrettede under gravearbeid.",
+            "claimIds": [
+              "galgeberg_research_04"
+            ]
+          },
+          {
+            "sentenceNumber": 5,
+            "sentence": "Galgen skal ha stått der borettslagets gårdsplass ligger.",
+            "claimIds": [
+              "galgeberg_research_05"
+            ]
+          },
+          {
+            "sentenceNumber": 6,
+            "sentence": "En liten fjellknaus står igjen ved gangveien Justiskroken.",
+            "claimIds": [
+              "galgeberg_research_06"
+            ]
+          },
+          {
+            "sentenceNumber": 7,
+            "sentence": "Gangveien Justiskroken følger en del av det gamle veinettet.",
+            "claimIds": [
+              "galgeberg_research_07"
+            ]
+          },
+          {
+            "sentenceNumber": 8,
+            "sentence": "Et blått skilt på boligblokken minner om retterstedet.",
+            "claimIds": [
+              "galgeberg_research_08"
+            ]
+          }
+        ]
+      },
+      "quizReadiness": {
+        "status": "candidate_not_active_quiz",
+        "questions": [
+          {
+            "id": "galgeberg_research_question_1",
+            "question": "Hva ble retterstedet kalt i middelalderen?",
+            "answer": "Martestokker",
+            "claimIds": [
+              "galgeberg_research_02"
+            ]
+          },
+          {
+            "id": "galgeberg_research_question_2",
+            "question": "Hvilke strafferedskaper er inntegnet på kartet fra 1745?",
+            "answer": "Galge og steile",
+            "claimIds": [
+              "galgeberg_research_01"
+            ]
+          },
+          {
+            "id": "galgeberg_research_question_3",
+            "question": "I hvilken retning førte veiene fra middelalderbyen forbi Galgeberg?",
+            "answer": "Nordover",
+            "claimIds": [
+              "galgeberg_research_02"
+            ]
+          },
+          {
+            "id": "galgeberg_research_question_4",
+            "question": "Hva skjedde med store deler av berget ved boligbyggingen?",
+            "answer": "Det ble sprengt bort",
+            "claimIds": [
+              "galgeberg_research_03"
+            ]
+          },
+          {
+            "id": "galgeberg_research_question_5",
+            "question": "Hva fant man ved gravearbeid i 1935?",
+            "answer": "Knokler etter henrettede",
+            "claimIds": [
+              "galgeberg_research_04"
+            ]
+          },
+          {
+            "id": "galgeberg_research_question_6",
+            "question": "Hva er bevart av selve Galgeberget?",
+            "answer": "En liten fjellknaus",
+            "claimIds": [
+              "galgeberg_research_06"
+            ]
+          },
+          {
+            "id": "galgeberg_research_question_7",
+            "question": "Hvilken gangvei er del av det gamle veinettet?",
+            "answer": "Justiskroken",
+            "claimIds": [
+              "galgeberg_research_07"
+            ]
+          },
+          {
+            "id": "galgeberg_research_question_8",
+            "question": "Hva minner om retterstedet på boligblokken?",
+            "answer": "Et blått skilt",
+            "claimIds": [
+              "galgeberg_research_08"
+            ]
+          }
+        ]
+      },
+      "reviews": {
+        "factual": {
+          "status": "provisional",
+          "notes": "Historisk mulig plassering beholdes som «skal ha». Ingen påstått eksakt galgepinne eller ubrutt overgang fra henrettelse til fengselsstraff."
+        },
+        "editorial": {
+          "status": "provisional",
+          "notes": "Delutkast med konkrete hendelser. Ingen ordkvote eller produksjonsinstruks i teksten. Ikke godkjent som full erstatning for eksisterende artikkel."
+        }
+      },
+      "remaining": [
+        "Full READ-FIRST and Badge/source/profile preflight before canonical writes",
+        "Canonical production schema and metadata review",
+        "Independent or institutional identity source where missing",
+        "Full historical coverage before replacing existing article",
+        "Active quiz/Knowledge audit, translations and runtime integration"
+      ]
+    },
+    {
+      "placeId": "bankall_gard",
+      "placeFile": "data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_13/bankall_gard.json",
+      "originalBlobSha": "c576a3caf4ab73ffdc345bef785e716a00584fcc",
+      "status": "draft_not_runtime",
+      "identity": {
+        "definition": "Bånkall gårdsanlegg; ikke Bånkallenga eller hele kongeveien.",
+        "status": "candidate"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://oslobyleksikon.no/side/B%C3%A5nkall_(g%C3%A5rd)",
+          "inspectedAt": "2026-12-04",
+          "type": "reference",
+          "status": "read"
+        },
+        {
+          "id": "S2",
+          "url": "https://baankallvenner.org/dugnader/bankalls-historie/",
+          "type": "local_history_association",
+          "inspectedAt": "2026-12-04",
+          "status": "read"
+        }
+      ],
+      "claims": [
+        {
+          "id": "bankall_gard_research_01",
+          "statement": "Bånkall var skysstasjon ved Trondheimsveien fra 1836 til 1846.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt om skysstasjon",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "bankall_gard_research_02",
+          "statement": "Skysstasjonsrettighetene kom fra Romsås i 1836 og ble flyttet videre til Grorud i 1846.",
+          "sourceId": "S1",
+          "sourceLocation": "Samme avsnitt: rettighetenes flytting",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "bankall_gard_research_03",
+          "statement": "Bånkall fortsatte som hvilested for bønder og plankekjørere på vei til byen.",
+          "sourceId": "S1",
+          "sourceLocation": "Samme avsnitt: senere bruk",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "bankall_gard_research_04",
+          "statement": "Våningshuset består av to sammenbygde stuer med et portrom mellom.",
+          "sourceId": "S1",
+          "sourceLocation": "Samme avsnitt: våningshusets utforming",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "current",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "bankall_gard_research_05",
+          "statement": "Den gamle kongeveien gikk langs huset etter at traseen ble lagt om i 1770.",
+          "sourceId": "S2",
+          "sourceLocation": "Avsnitt om kongeveiens omlegging",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "bankall_gard_research_06",
+          "statement": "Gården hadde både skysstasjon og skjenkested.",
+          "sourceId": "S1",
+          "sourceLocation": "Avsnitt om skysstasjon og skjenkested",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        },
+        {
+          "id": "bankall_gard_research_07",
+          "statement": "Gården er nevnt i middelalderen og ble solgt fra kronen til borgermester Nils Lauritssøn i 1662.",
+          "sourceId": "S1",
+          "sourceLocation": "Innledning: middelalderomtale og salg",
+          "reviewStatus": "evidence_checked_package_not_approved",
+          "temporalStatus": "historical",
+          "verifiedAt": "2026-12-04",
+          "uncertainty": "none asserted"
+        }
+      ],
+      "textCandidate": {
+        "desc": "Bånkall var skysstasjon ved Trondheimsveien fra 1836 til 1846. Da rettighetene ble flyttet til Grorud, fortsatte gården som hvilested for bønder og plankekjørere på vei til byen.",
+        "popupDesc": "Bånkall var skysstasjon ved Trondheimsveien fra 1836 til 1846. Skysstasjonsrettighetene kom fra Romsås i 1836 og ble flyttet videre til Grorud i 1846. Bånkall fortsatte som hvilested for bønder og plankekjørere på vei til byen.\n\nVåningshuset består av to sammenbygde stuer med et portrom mellom. Den gamle kongeveien gikk langs huset etter at traseen ble lagt om i 1770. Gården hadde både skysstasjon og skjenkested.\n\nGården er nevnt i middelalderen og ble solgt fra kronen til borgermester Nils Lauritssøn i 1662.",
+        "descSha256": "db4c505f025b9a054080f7ea0b3a8a605dbf7a4f36ee4e720a0b6f677861e3a1",
+        "popupDescSha256": "58137e09a5e31f30e710250df0c9c2dd83eee05fccc8e3d1de999aa25f0cf303"
+      },
+      "sentenceCoverage": {
+        "desc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "Bånkall var skysstasjon ved Trondheimsveien fra 1836 til 1846.",
+            "claimIds": [
+              "bankall_gard_research_01",
+              "bankall_gard_research_02",
+              "bankall_gard_research_03"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "Da rettighetene ble flyttet til Grorud, fortsatte gården som hvilested for bønder og plankekjørere på vei til byen.",
+            "claimIds": [
+              "bankall_gard_research_01",
+              "bankall_gard_research_02",
+              "bankall_gard_research_03"
+            ]
+          }
+        ],
+        "popupDesc": [
+          {
+            "sentenceNumber": 1,
+            "sentence": "Bånkall var skysstasjon ved Trondheimsveien fra 1836 til 1846.",
+            "claimIds": [
+              "bankall_gard_research_01"
+            ]
+          },
+          {
+            "sentenceNumber": 2,
+            "sentence": "Skysstasjonsrettighetene kom fra Romsås i 1836 og ble flyttet videre til Grorud i 1846.",
+            "claimIds": [
+              "bankall_gard_research_02"
+            ]
+          },
+          {
+            "sentenceNumber": 3,
+            "sentence": "Bånkall fortsatte som hvilested for bønder og plankekjørere på vei til byen.",
+            "claimIds": [
+              "bankall_gard_research_03"
+            ]
+          },
+          {
+            "sentenceNumber": 4,
+            "sentence": "Våningshuset består av to sammenbygde stuer med et portrom mellom.",
+            "claimIds": [
+              "bankall_gard_research_04"
+            ]
+          },
+          {
+            "sentenceNumber": 5,
+            "sentence": "Den gamle kongeveien gikk langs huset etter at traseen ble lagt om i 1770.",
+            "claimIds": [
+              "bankall_gard_research_05"
+            ]
+          },
+          {
+            "sentenceNumber": 6,
+            "sentence": "Gården hadde både skysstasjon og skjenkested.",
+            "claimIds": [
+              "bankall_gard_research_06"
+            ]
+          },
+          {
+            "sentenceNumber": 7,
+            "sentence": "Gården er nevnt i middelalderen og ble solgt fra kronen til borgermester Nils Lauritssøn i 1662.",
+            "claimIds": [
+              "bankall_gard_research_07"
+            ]
+          }
+        ]
+      },
+      "quizReadiness": {
+        "status": "candidate_not_active_quiz",
+        "questions": [
+          {
+            "id": "bankall_gard_research_question_1",
+            "question": "Hvilken transportfunksjon hadde Bånkall fra 1836 til 1846?",
+            "answer": "Skysstasjon",
+            "claimIds": [
+              "bankall_gard_research_01"
+            ]
+          },
+          {
+            "id": "bankall_gard_research_question_2",
+            "question": "Hvor kom skysstasjonsrettighetene fra?",
+            "answer": "Romsås",
+            "claimIds": [
+              "bankall_gard_research_02"
+            ]
+          },
+          {
+            "id": "bankall_gard_research_question_3",
+            "question": "Hvor ble rettighetene flyttet videre?",
+            "answer": "Grorud",
+            "claimIds": [
+              "bankall_gard_research_02"
+            ]
+          },
+          {
+            "id": "bankall_gard_research_question_4",
+            "question": "Hvem brukte Bånkall som hvilested etter skysstasjonsperioden?",
+            "answer": "Bønder og plankekjørere",
+            "claimIds": [
+              "bankall_gard_research_03"
+            ]
+          },
+          {
+            "id": "bankall_gard_research_question_5",
+            "question": "Hva ligger mellom de to stuene i våningshuset?",
+            "answer": "Et portrom",
+            "claimIds": [
+              "bankall_gard_research_04"
+            ]
+          },
+          {
+            "id": "bankall_gard_research_question_6",
+            "question": "Hvilken vei ble lagt om over Bånkall i 1770?",
+            "answer": "Den gamle kongeveien",
+            "claimIds": [
+              "bankall_gard_research_05"
+            ]
+          },
+          {
+            "id": "bankall_gard_research_question_7",
+            "question": "Hvilken virksomhet fantes i tillegg til skysstasjonen?",
+            "answer": "Skjenkested",
+            "claimIds": [
+              "bankall_gard_research_06"
+            ]
+          },
+          {
+            "id": "bankall_gard_research_question_8",
+            "question": "Hvem kjøpte gården fra kronen i 1662?",
+            "answer": "Borgermester Nils Lauritssøn",
+            "claimIds": [
+              "bankall_gard_research_07"
+            ]
+          }
+        ]
+      },
+      "reviews": {
+        "factual": {
+          "status": "provisional",
+          "notes": "Kongeveiens omlegging støttes av Bånkall Gårds Venner. Konflikt om brannår: venneforeningen oppgir 25.12.1993, byleksikonet omtaler brann 1996. Brannår utelates inntil originalkilde er kontrollert."
+        },
+        "editorial": {
+          "status": "provisional",
+          "notes": "Delutkast med konkrete hendelser. Ingen ordkvote eller produksjonsinstruks i teksten. Ikke godkjent som full erstatning for eksisterende artikkel."
+        }
+      },
+      "remaining": [
+        "Full READ-FIRST and Badge/source/profile preflight before canonical writes",
+        "Canonical production schema and metadata review",
+        "Independent or institutional identity source where missing",
+        "Full historical coverage before replacing existing article",
+        "Active quiz/Knowledge audit, translations and runtime integration"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "structural_checks_passed",
+    "checks": [
+      "Exact nonempty Intl.Segmenter nb sentence parity for both fields",
+      "All sentence and question claim IDs resolve",
+      "Unique claim IDs and questions per package",
+      "Eight question-answer candidates per package",
+      "SHA-256 computed for exact UTF-8 candidate texts"
+    ],
+    "totals": {
+      "packages": 4,
+      "claims": 30,
+      "sentences": 38,
+      "questions": 32
+    }
+  }
+}
