@@ -1,6 +1,7 @@
 name: Oslo sentrum six v1 — real app and quiz QA
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'data/quiz/politikk/arbeidersamfunnets_plass_sets.json'
       - 'data/quiz/politikk/politihuset_gronland_sets.json'
@@ -44,6 +45,7 @@ jobs:
           npm run test:politikk-place-production
           npm run audit:politikk-place-production
   browser:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: ${{ matrix.place }} — mobile + desktop Playwright
     strategy:
       fail-fast: false
