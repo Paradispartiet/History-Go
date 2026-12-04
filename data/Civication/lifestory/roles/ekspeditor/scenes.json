@@ -11,7 +11,7 @@
       "tilgjengelighet": "start",
       "prioritet": 10,
       "tittel": "Første ordentlige kasseøkt",
-      "tekst": "Klokka er 12, og du skal overta kassa. Lene avklarer oppgavene: «Du har ikke låseansvar. Kontroller samme vare, størrelse og gyldige kampanjevilkår før du korrigerer en kampanjepris i handelen. Meld avviket til meg; endring av prisgrunnlaget tar jeg ansvar for.» Amir kan hjelpe eller avløse etter avtale.",
+      "tekst": "Lene møter deg ved kassa før du skal overta. «Du har ikke låseansvar. Er det feil kampanjepris, sjekk pakken og at tilbudet gjelder før du endrer beløpet. Send meg beskjed etterpå, så tar jeg selve prisendringen.» Hun peker mot Amir. «Avtal med ham hvis du trenger avløsning.»",
       "valg": [
         {
           "id": "sjekk_plakatene",
@@ -62,7 +62,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du overtar kassa som avtalt. Det er ikke i seg selv en forsømmelse å starte kundebehandlingen til rett tid.",
+          "konsekvensTekst": "Du overtar kassa til avtalt tid. Lene går videre med sine oppgaver.",
           "laaserOpp": [
             "prisfeil_02_koen"
           ]
@@ -105,7 +105,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 9,
       "tittel": "Kassa sier 49, plakaten sier 39 — og køen vokser",
-      "tekst": "Kunden legger kampanjekaffen på båndet. Kassa viser 49, hylleetiketten viser 39. Kaffen inngikk ikke i stikkprøven av brød og juice. Fem personer venter i kø, og Amir er opptatt med varepåfyll.",
+      "tekst": "En kunde legger en pakke kampanjekaffe på båndet. Kassa viser 49 kroner. «Det står 39 på hylla», sier kunden. Du har ennå ikke kontrollert tilbudet på kaffen. Fem personer står i kø, og Amir fyller på varer.",
       "valg": [
         {
           "id": "rett_synlig",
@@ -245,7 +245,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 12,
       "tittel": "39 kroner uten kontroll – følg opp",
-      "tekst": "Du tok 39 for kaffen for å få køen videre, uten å sjekke om etiketten gjaldt denne pakken. Handelen er gjennomført, men du kan fortsatt kontrollere varen og dokumentere avviket.",
+      "tekst": "Kunden med kaffen har gått. Du tok 39 kroner uten å undersøke tilbudet. På hylla kan du nå sammenligne etiketten med pakken som ble solgt.",
       "valg": [
         {
           "id": "sjekk_selv",
@@ -323,7 +323,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 12,
       "tittel": "Meld prisavviket, ikke bare kundens handel",
-      "tekst": "Kunden har betalt 39, og kontrollen har bekreftet tilbudet for samme pakke. Kassa viser fortsatt 49 som prisgrunnlag. Lene har ansvaret for retting av butikkens oppsett. Oppgi hvem som undersøkte varen, vareidentifikasjon, beløp og kampanjeperiode.",
+      "tekst": "Kunden har betalt 39 kroner, og tilbudet er kontrollert. Men kassa vil fortsatt ta 49 for neste pakke. Lene trenger å vite hvilken vare det gjelder, begge prisene, kampanjeperioden og hvem som sjekket.",
       "valg": [
         {
           "id": "send_notat",
@@ -371,7 +371,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 12,
       "tittel": "Lene bekrefter ansvar – kontrollen gjenstår",
-      "tekst": "Lene svarer på prisavviket: «Jeg har mottatt notatet om kaffen og tar ansvar for prisgrunnlaget. Jeg sier fra når endringen er lagt inn. Avtal hvem som kontrollerer samme vare etterpå.» Mottak er ikke det samme som utført retting.",
+      "tekst": "Lene sender en melding: «Jeg har fått notatet om kaffen. Jeg endrer prisen og sier fra når det er gjort. Kan du eller Amir sjekke pakken etterpå?»",
       "valg": [
         {
           "id": "kontroller_selv",
@@ -387,7 +387,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du registrerer at Lene har overtatt feilen og avtaler å kontrollere samme vare etter oppdateringen. Retting og etterkontroll er ennå ikke dokumentert utført.",
+          "konsekvensTekst": "Du svarer at du skal skanne pakken når Lene har meldt at prisen er endret.",
           "laaserOpp": [
             "prisfeil_05_sjekk_selv"
           ]
@@ -406,7 +406,7 @@
               }
             }
           },
-          "konsekvensTekst": "Lene har overtatt feilen. Amir bekrefter at han tar etterkontrollen når prisgrunnlaget er oppdatert. Avtalen alene betyr ikke at kontrollen er gjennomført.",
+          "konsekvensTekst": "Amir sier han kan skanne pakken når Lene er ferdig. Dere venter på melding fra henne.",
           "laaserOpp": [
             "prisfeil_05_amir_sjekker"
           ]
@@ -423,7 +423,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 12,
       "tittel": "Kaffens nye pris – egen etterkontroll",
-      "tekst": "Lene melder nå at butikkens prisgrunnlag for den aktuelle kaffepakken er endret til 39. Det er hennes bekreftelse på rettingen. Din etterkontroll av samme pakke er en egen handling.",
+      "tekst": "Lene sender en ny melding: «Kaffepakken ligger nå inne til 39.» Du har avtalt å kontrollere varen ved kassa.",
       "valg": [
         {
           "id": "kontroller_39",
@@ -441,7 +441,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du skanner den aktuelle kaffepakken. Kassa viser nå 39, etiketten viser 39 og kampanjen gjelder. Du melder den utførte kontrollen til Lene og kan dokumentere at avviket er løst."
+          "konsekvensTekst": "Du skanner pakken: 39 kroner. Tilbudsetiketten stemmer også. Du sender Lene resultatet."
         },
         {
           "id": "ikke_kontrollert",
@@ -471,7 +471,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 12,
       "tittel": "Amir melder etterkontroll",
-      "tekst": "Lene har meldt retting av prisgrunnlaget. Amir svarer: «Jeg skannet samme kaffepakke. Registrert pris og gyldig etikett viser begge 39.» Dette er Amirs kontroll, ikke spillerens.",
+      "tekst": "Etter at Lene har meldt prisendringen, kommer det en melding fra Amir: «Skannet samme kaffepakke nå. 39 i kassa, 39 på hylla. Tilbudet gjelder.»",
       "valg": [
         {
           "id": "registrer_amir",
@@ -523,7 +523,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Vikaren stopper ved kassa di",
-      "tekst": "Vikaren står ved kassa med en pantekvittering på 14 kroner. Tre kunder venter. Hun spør hvordan kvitteringen skal kontrolleres og registreres uten at beløpet utbetales eller trekkes fra to ganger. Denne fiktive butikken bruker skanning i bemannet kasse.",
+      "tekst": "Vikaren holder en pantekvittering på 14 kroner. «Skal jeg skanne den her? Hvordan ser jeg at beløpet ikke blir trukket to ganger?» Tre kunder venter ved kassa. I denne butikken innløses kvitteringen ved skanning i bemannet kasse.",
       "valg": [
         {
           "id": "hjelp_kort",
@@ -594,7 +594,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du ber Amir kontrollere pantekvitteringen og vise vikaren rutinen, men vet ennå ikke om oppgaven er utført. En henvisning er ikke det samme som bekreftet hjelp.",
+          "konsekvensTekst": "Du ber Amir vise vikaren hvordan kvitteringen kontrolleres og skannes. Du venter på svar fra ham.",
           "laaserOpp": [
             "ny_kollega_02_amir_bekrefter"
           ]
@@ -611,7 +611,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 9,
       "tittel": "Køen er unna – hva skjer med pantekortet?",
-      "tekst": "De tre kundene er ekspedert, men vikaren har fortsatt pantekvitteringen. Hun har ikke fått opplæring ennå. Du kan nå organisere et konkret svar i stedet for å anta at noen ordnet det.",
+      "tekst": "De tre kundene er ekspedert. Vikaren står fortsatt med kvitteringen i hånda. «Har du tid nå?» spør hun.",
       "valg": [
         {
           "id": "vis_etter_ko",
@@ -679,7 +679,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 9,
       "tittel": "Vis kontrollen før kvitteringen innløses",
-      "tekst": "Pantekvitteringen viser 14 kroner og kommer fra butikkens egen automat. I denne butikkens bemannede kasse kan beløpet innløses ved å skanne kvitteringen én gang. Vikaren må se at registreringen er gyldig og ikke gjøres to ganger.",
+      "tekst": "Du ser på kvitteringen sammen med vikaren. Den er på 14 kroner og kommer fra butikkens egen automat. Vikaren følger med på kasseskjermen.",
       "valg": [
         {
           "id": "vis_en_gang",
