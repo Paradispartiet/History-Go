@@ -155,9 +155,15 @@ try {
         await openRound('pcObjectsIcon');
         for(const object of objects){
           await loadedMember(object.image);
-          await page.getByText(object.name,{exact:true}).filter({visible:true}).first().waitFor({state:'visible',timeout:20000});
+          const member = page.locator('.pc-object-member[data-visual-round-item="'+object.id+'"]:visible');
+          await member.waitFor({state:'visible',timeout:20000});
+          assert.equal(await member.getAttribute('data-image-kind'),'illustration');
+          await member.getByText(object.name,{exact:true}).waitFor({state:'visible',timeout:20000});
+          await member.locator('.pc-object-disclosure').filter({hasText:/^Illustrasjon$/u}).waitFor({state:'visible',timeout:20000});
+          await member.locator('img.pc-object-member-image').waitFor({state:'visible',timeout:20000});
+          // The full disclosure is painted inside the original SVG, not a DOM text node.
+          assert.ok(object.imageMeta.disclosure.includes('Illustrasjon – ikke fotografi'));
         }
-        await page.getByText(/Illustrasjon – ikke fotografi/u).filter({visible:true}).first().waitFor({state:'visible',timeout:20000});
         await page.screenshot({path:`${outDir}/${mode.name}-objects.png`});
         await freshPlace();
         await openRound('pcBrandsIcon');
