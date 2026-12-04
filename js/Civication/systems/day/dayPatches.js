@@ -554,7 +554,9 @@ async function dayPatchesAnswerMiddleware(ctx, proceed) {
   // Legacy/non-daily events beholder den historiske per-svar-avanseringen.
   const dailyRuntimeEvent = isDailyRuntimeEvent(pending?.event);
 
-  if (!dailyRuntimeEvent) {
+  // In the integrated jobless pilot, a reply is not permission to skip
+  // Min dag's formiddag. The same phase controller owns both mail and story.
+  if (!dailyRuntimeEvent && window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() !== true) {
     if (phaseTag === "morning") {
       cal.markDailyFlag?.("morning_done", true);
       cal.setPhase?.("lunch");

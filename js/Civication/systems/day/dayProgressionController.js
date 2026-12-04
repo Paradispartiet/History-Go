@@ -352,6 +352,11 @@
       reason = "delivered_items_in_phase";
     }
 
+    const storyCheckpoint = canAdvance ? window.CivicationLifestoryUI?.joblessPhaseCheckpoint?.(phase) : null;
+    if (storyCheckpoint) {
+      canAdvance = false;
+      reason = "lifestory_phase_checkpoint";
+    }
     const bundle = getCurrentPhaseBundle();
     const nextActionableItem = deliveredRows[0] ? summarizeRow(deliveredRows[0]) : (nextQueuedRow ? summarizeRow(nextQueuedRow) : null);
 
@@ -375,6 +380,7 @@
       nextActionableItem,
       nextPhase,
       canAdvance,
+      storyCheckpoint,
       reason
     };
   }
@@ -468,7 +474,10 @@
     // Dagsrullnings (day_end → ny dag) gjenbruker IKKE gårsdagens (ferdigbesvarte) bunke:
     // runtime er datokeyet (todayKey), så en ny in-game-dag i samme kalenderdøgn må tvinge en
     // ny buildQueue. Uten forceNew finner enqueueNext ingen ubesvarte items → tom/fast ny dag.
-    try { await window.CivicationDailyMailBuilder?.enqueueNext?.(window.HG_CiviEngine || null, { ignorePending: false, forceNew: fromPhase === "day_end" }); } catch {}
+    try { await window.CivicationDailyMailBuilder?.enqueueNext?.(window.HG_CiviEngine || null, {
+      ignorePending: false, forceNew: fromPhase === "day_end",
+      samePhaseOnly: window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
+    }); } catch {}
     try { window.dispatchEvent(new Event("updateProfile")); } catch {}
 
     return { advanced: true, fromPhase, toPhase };

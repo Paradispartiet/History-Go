@@ -294,7 +294,11 @@
     const inspection = getInspection();
     const phaseAction = getPhaseAction(inspection);
     const action = phaseAction || getInboxAction();
-    if (!action) return null;
+    const story = inspection?.storyCheckpoint;
+    if (!action) return story ? {
+      ...story, source: "lifestory", phase: inspection.phase, phaseLabel: inspection.phaseLabel,
+      status: "story_checkpoint", isStoryCheckpoint: true, isQueued: false, isAnswerable: false, choices: []
+    } : null;
     const event = window.CivicationMailEngine?.getMail?.(action.id)?.event;
     const kind = action.slot === "go_to_work" || event?.go_to_work === true ? "commute"
       : window.CivicationSharedPriceCase?.isLinked?.(event) ? "price" : null;

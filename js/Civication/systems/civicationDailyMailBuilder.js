@@ -2093,7 +2093,10 @@
     if (requestedId && targetIndex < 0) {
       return { enqueued: false, reason: "queued_target_not_available", requested_id: requestedId, runtime: runtimeWithBlock };
     }
-    const idx = requestedId ? targetIndex : findNextIndex(runtimeWithBlock);
+    const idx = requestedId ? targetIndex : options.samePhaseOnly === true
+      ? runtimeWithBlock.items.findIndex(row => norm(row?.status) === "queued"
+        && norm(row?.phase || row?.event?.phase_tag) === phaseNow)
+      : findNextIndex(runtimeWithBlock);
     if (idx < 0) return { enqueued: false, reason: "day_complete", runtime };
 
     const item = runtimeWithBlock.items[idx];

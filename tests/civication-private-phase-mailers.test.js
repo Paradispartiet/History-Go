@@ -319,6 +319,18 @@ async function run() {
   assert.equal(await builder.reconcileSharedLunch(), false);
   assert.equal(builder.inspect().runtime.items.find(row => row.event.id === invitation.id).status, 'queued');
 
+  // In a staged transition into formiddag, don't deliver a later invitation
+  // and let its delivery jump the clock straight to lunsj.
+  calendar.setClock({ dayIndex: 1, phase: 'forenoon', currentMinutes: 540 });
+  const today = new Date().toISOString().slice(0, 10);
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: {
+    ...social, date: today, calendar_day: 1, items: social.items.filter(row => row.phase === 'lunch')
+  } });
+  const futurePhase = await builder.enqueueNext(null, { samePhaseOnly: true });
+  assert.equal(futurePhase.enqueued, false);
+  assert.equal(calendar.getPhase(), 'forenoon');
+  assert.equal(builder.inspect().runtime.items[0].status, 'queued');
+
   console.log('civication-private-phase-mailers.test.js passed');
 }
 

@@ -120,8 +120,55 @@ async function checkRetailRhythm() {
   restored.close();
 }
 
+async function checkJoblessRhythm() {
+  let phase = "morning";
+  const phases = ["morning", "forenoon", "workday", "lunch", "afternoon", "dinner", "evening", "day_end"];
+  const app = await boot({ position: null, configure(w) {
+    w.CivicationCalendar = {
+      DAY_PHASES: phases, getClock: () => ({ dayIndex: 1, phase }), getPhase: () => phase,
+      advancePhase() { phase = phases[phases.indexOf(phase) + 1]; }
+    };
+    w.CivicationDailyMailBuilder = {
+      inspect: () => ({ runtime: { items: [] } }),
+      async enqueueNext(_engine, options) { assert.equal(options.samePhaseOnly, true); }
+    };
+    for (const name of ["day/dayProgressionController", "civicationNextActionSelector"]) {
+      w.eval(fs.readFileSync(path.join(ROOT, "js/Civication/systems", name + ".js"), "utf8"));
+    }
+  } });
+  const progress = app.w.CivicationDayProgression;
+  assert.equal(progress.inspect().reason, "lifestory_phase_checkpoint");
+  assert.equal((await progress.advancePhaseIfReady()).advanced, false);
+  assert.equal(app.w.CivicationNextActionSelector.getCurrent().isStoryCheckpoint, true);
+  for (const [scene, choice] of [
+    ["privat_morgen_start", null], ["morgen_01_din_egen_plan", "sette_av_en_time"], ["meldekort_01_fristen", "utsett"]
+  ]) {
+    assert.equal(app.w.CivicationLifestoryUI.getCurrentSceneInfo().sceneId, scene);
+    const button = app.panel.querySelector(choice ? '[data-lifestory-choice="' + choice + '"]' : "[data-lifestory-choice]");
+    button.click();
+  }
+  assert.equal(phase, "morning");
+  assert.equal(app.w.CivicationLifestoryUI.getCurrentSceneInfo().sceneId, null);
+  assert.ok(app.panel.querySelector('[data-jobless-wait="forenoon"]'));
+  app.panel.querySelector('[data-jobless-advance="forenoon"]').click();
+  await waitFor(() => app.w.CivicationLifestoryUI.getCurrentSceneInfo()?.sceneId === "soknad_01_hullet", "explicit formiddag");
+  assert.equal(phase, "forenoon");
+  assert.equal((await progress.advancePhaseIfReady()).advanced, false);
+  app.panel.querySelector("[data-lifestory-choice]").click();
+  app.panel.querySelector('[data-lifestory-choice="mangler_bekreftelsen"]').click();
+  assert.equal(app.current().tidligereValg.utsatte_meldekortet, true);
+  assert.ok(app.panel.querySelector('[data-jobless-wait="lunch"]'));
+  await waitFor(() => app.panel.querySelector('[data-jobless-advance="lunch"]:not([disabled])'), "lunch button ready");
+  app.panel.querySelector('[data-jobless-advance="lunch"]').click();
+  await waitFor(() => app.w.CivicationLifestoryUI.getCurrentSceneInfo()?.sceneId === "lunsj_01_pausen", "explicit lunch");
+  assert.equal(phase, "lunch");
+  assert.equal(progress.inspect().canAdvance, false);
+  app.close();
+}
+
 async function main() {
   await checkRetailRhythm();
+  await checkJoblessRhythm();
   // The shell may already be ready before this UI subscribes to boot events.
   const app = await boot();
   assert.equal(app.current().rolle, "renholder");
