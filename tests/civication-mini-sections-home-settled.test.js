@@ -244,7 +244,8 @@ run();
   const files = [
     "js/Civication/core/CivicationStorageAdapter.js", "js/Civication/core/civicationCalendar.js",
     "js/Civication/systems/day/dayCalendarBridge.js", "js/Civication/core/CivicationTravelState.js",
-    "js/Civication/ui/CivicationMiniSectionsUI.js", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js"
+    "js/Civication/ui/CivicationMiniSectionsUI.js", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js",
+    "js/Civication/systems/civicationSpatialDayBridge.js"
   ];
   const html=fs.readFileSync(path.join(repoRoot,"Civication.html"),"utf8");
   const dom=new JSDOM(html,{runScripts:"outside-only",pretendToBeVisual:true,url:"https://example.test/Civication.html"});
@@ -253,9 +254,35 @@ run();
   w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
   w.CivicationMiniSectionsUI.boot();
   w.CivicationCalendar.setClock({dayIndex:1,currentMinutes:480,phase:"morning",shiftStartMinutes:480});
-  w.document.body.classList.add("civi-mapmode");
-  w.CivicationHistoryGoPlaceLayer.openPlaceMenu({id:"jernbanetorget",name:"Jernbanetorget"});
+  // Fixture supplies an existing inbox action and catalog; the real day bridge
+  // finds the exact destination, and the real place menu/clock handles arrival.
+  w.PLACES = [{id:"jernbanetorget", name:"Jernbanetorget", lat:59.912, lon:10.751}];
+  let context = {district_id:"sentrum",label:"Sentrum"};
+  w.CivicationNextActionSelector = {
+    getCurrent: () => ({id:"planned-meeting", subject:"Møte i byen", map_context:context})
+  };
   const $ = s=>w.document.querySelector(s);
+  const planButton = ()=>$('[data-civi-spatial-plan-id="planned-meeting"]');
+  const goToPlannedPlace = () => {
+    w.CivicationSpatialDayBridge.decorateMinDay();
+    planButton().click();
+    assert.ok(w.document.body.classList.contains("civi-mapmode"));
+  };
+  goToPlannedPlace();
+  assert.equal($(".civi-hg-place-menu"),null,"district only opens the map");
+  context = {place_id:"missing_place",label:"Ukjent sted"};
+  goToPlannedPlace();
+  assert.equal($(".civi-hg-place-menu"),null,"unknown ID cannot create a destination");
+  context = {place_id:"jernbanetorget",label:"Jernbanetorget"};
+  goToPlannedPlace();
+  assert.equal($("#civiHgPlaceMenuTitle").textContent,"Jernbanetorget");
+  const day = $('[data-place-action="day"]');
+  assert.equal(day.hidden,false,"return works even without a trip");
+  day.click();
+  assert.ok(!w.document.body.classList.contains("civi-mapmode"));
+  assert.equal(w.CivicationCalendar.getClock().currentMinutes,480);
+  assert.equal(w.CivicationTravelState.getState().travelLog.length,0);
+  goToPlannedPlace();
   const trip=$('[data-place-action="travel"]');
   assert.equal(trip.textContent,"Dra dit · 15 spillmin");
   assert.match($("[data-place-travel-hint]").textContent,/08:15/);
@@ -271,6 +298,8 @@ run();
   assert.match($("#civiDayArrival").textContent,/Jernbanetorget kl\. 08:15/);
   assert.equal($("#civiDayArrival").hidden,false);
   assert.equal(w.localStorage.getItem("visited_places"),null);
+  assert.equal(w.CivicationNextActionSelector.getCurrent().id,"planned-meeting",
+    "arriving does not consume or finish the pending activity");
   w.CivicationCalendar.setClock({dayIndex:2,currentMinutes:480});
   w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
   assert.equal($("#civiDayArrival").hidden,true);

@@ -492,7 +492,6 @@
     menu.feedback.hidden = false;
     refreshTravelChoice(place);
     if (result?.ok) {
-      menu.dayAction.hidden = false;
       menu.dayAction.focus();
     }
   }
@@ -527,7 +526,7 @@
         '</div>' +
         '<p data-place-travel-hint></p>' +
         '<div class="civi-hg-place-menu-feedback" role="status" hidden></div>' +
-        '<button type="button" class="civi-btn" data-place-action="day" hidden>Til Min dag</button>' +
+        '<button type="button" class="civi-btn" data-place-action="day">Til Min dag</button>' +
         '<div class="civi-hg-place-menu-section" data-place-section="people" hidden></div>' +
         '<div class="civi-hg-place-menu-section" data-place-section="activities" hidden></div>' +
       '</section>';
@@ -588,7 +587,6 @@
     applyRoleSection(place);
     menu.feedback.hidden = true;
     menu.feedback.textContent = "";
-    menu.dayAction.hidden = true;
     refreshTravelChoice(place);
     menu.people.hidden = true;
     menu.people.innerHTML = "";

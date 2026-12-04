@@ -283,6 +283,20 @@
     scheduleRender();
     return true;
   }
+  function openPlannedPlace(context) {
+    const ctx = normalizeMapContext(context);
+    if (!ctx || !openMap(ctx)) return false;
+    const layer = W.CivicationHistoryGoPlaceLayer;
+    // A district, label, or unloaded catalog entry is not a named destination.
+    // Leave the existing map markers as the fallback; never create a synthetic place.
+    if (ctx.place_id && layer?.openPlaceMenu) {
+      const known = layer.getPlaces?.()?.find((place) => norm(place?.id) === ctx.place_id)
+        || (Array.isArray(W.PLACES) ? W.PLACES.find((place) => norm(place?.id) === ctx.place_id) : null);
+      if (known) layer.openPlaceMenu(known);
+    }
+    return true;
+  }
+
   function openAction(action) {
     const enriched = enrichAction(action || getCurrentAction());
     if (!enriched?.map_context) return false;
@@ -518,7 +532,7 @@
     if (planBtn) {
       event.preventDefault();
       const row = findPlanRow(planBtn.getAttribute("data-civi-spatial-plan-id"));
-      if (row?.map_context) openMap(row.map_context);
+      if (row?.map_context) openPlannedPlace(row.map_context);
       return;
     }
     const marker = target.closest("[data-spatial-mail-id]");
