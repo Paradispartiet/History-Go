@@ -9,6 +9,7 @@
   const ROOT_ID = "civiSpatialDayLayer";
   const PLAN_ID = "civiSpatialDayPlan";
   const ACTION_ID = "civiSpatialActionContext";
+  const LEISURE_ID = "civiSpatialLeisure";
   const PATCH = Symbol.for("civicationSpatialDayBridgePatch");
 
   function norm(value) { return String(value == null ? "" : value).trim(); }
@@ -564,6 +565,92 @@
   }
 
   function stateLabel(value) { return value === "now" ? "Nå" : value === "next" ? "Neste" : "Senere"; }
+  // Optional exploration suggestions use only the loaded game map and a
+  // confirmed simulated arrival. Distance is straight-line, not a route.
+  function nearbyLeisurePlaces() {
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const start = clock?.currentMinutes;
+    const day = clock?.dayIndex;
+    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
+    if (!["lunch", "afternoon", "evening"].includes(clock?.phase)
+      || !Number.isInteger(start) || start < 0 || start >= 1440
+      || !Number.isInteger(day) || day < 1
+      || !Number.isFinite(phaseEnd) || phaseEnd <= start) return [];
+
+    const current = getCurrentAction();
+    // Do not suggest a leisure detour as if a pending job or appointment
+    // had been completed. The existing inbox remains authoritative.
+    if (current?.isTaskGate || current?.workday_related === true
+        || isWorkMail(findRawMailById(current?.id), clock.phase)
+        || getAppointmentForAction(current?.id)?.state === "ready"
+        || getAppointmentForAction(current?.id)?.state === "travel") return [];
+    if (rawRuntimeRows().some(row => {
+      const ev = eventOf(row);
+      const spec = ev.spatial_appointment;
+      return isOpenStatus(statusOf(row)) && spec?.day_index === day
+        && phaseOf(ev) === clock.phase;
+    })) return [];
+
+    const travel = W.CivicationTravelState;
+    const location = travel?.getCurrentLocation?.();
+    if (location?.status !== "arrived" || location.dayIndex !== day
+        || !Number.isInteger(location.calendarMinute) || location.calendarMinute > start) return [];
+    const places = W.CivicationHistoryGoPlaceLayer?.getPlaces?.();
+    if (!Array.isArray(places)) return [];
+    const validCoords = p => Number.isFinite(p?.lat) && Number.isFinite(p?.lon)
+      && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
+    const origin = places.find(p => norm(p.id) === norm(location.placeId));
+    if (!validCoords(origin)) return [];
+    const types = {
+      natur: "Natur", kunst: "Kunst", litteratur: "Litteratur", historie: "Historie",
+      sport: "Sport", musikk: "Musikk", film_tv: "Film og TV",
+      populaerkultur: "Populærkultur", subkultur: "Subkultur"
+    };
+    const rad = n => n * Math.PI / 180;
+    function airDistance(p) {
+      const a = Math.sin(rad(p.lat - origin.lat) / 2) ** 2
+        + Math.cos(rad(origin.lat)) * Math.cos(rad(p.lat)) * Math.sin(rad(p.lon - origin.lon) / 2) ** 2;
+      return Math.round(6371000 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, a)))));
+    }
+    return places.filter(p => validCoords(p) && norm(p.id) && norm(p.name)
+      && Object.prototype.hasOwnProperty.call(types, p.category))
+      .map(p => {
+        const minutes = travel.estimateMapTravelMinutes?.(p.id);
+        const distanceMeters = airDistance(p);
+        return { id: norm(p.id), name: norm(p.name), type: types[p.category],
+          distanceMeters, travelMinutes: minutes,
+          phaseMinutesAfterTravel: Number.isInteger(minutes) && minutes >= 0
+            ? Math.min(1440, phaseEnd) - start - minutes : null };
+      })
+      .filter(p => p.distanceMeters <= 1000 && p.phaseMinutesAfterTravel !== null
+        && p.phaseMinutesAfterTravel >= 15)
+      .sort((a,b) => a.distanceMeters - b.distanceMeters || a.id.localeCompare(b.id))
+      .slice(0, 4);
+  }
+
+  function decorateLeisure() {
+    const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
+    if (!panel) return false;
+    const old = panel.querySelector("#" + LEISURE_ID);
+    const suggestions = nearbyLeisurePlaces();
+    if (!suggestions.length) { old?.remove(); return false; }
+    const html = '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
+      + suggestions.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
+        + '</strong><small>' + escapeHtml(p.type + " · " + p.distanceMeters + " m i luftlinje")
+        + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " spillmin reise (standard)")
+          + " · " + p.phaseMinutesAfterTravel + " min igjen i fasen etter reise")
+        + '</small></span><button type="button" class="civi-spatial-map-btn" data-civi-leisure-place="'
+        + escapeHtml(p.id) + '">Se sted</button></li>').join("") + '</ul>';
+    if (old && old.innerHTML === html) return true;
+    const section = old || document.createElement("section");
+    section.id = LEISURE_ID;
+    section.setAttribute("aria-label", "Steder å utforske");
+    section.innerHTML = html;
+    if (!old) panel.appendChild(section);
+    return true;
+  }
+
   function decorateMinDay() {
     // Story renders replace their HTML on load, return and a fresh scene.
     // The day itinerary must not disappear when the story panel redraws.
@@ -610,6 +697,7 @@
     patchNextActionSelector();
     patchNextActionUI();
     decorateMinDay();
+    decorateLeisure();
     decorateNextAction();
     // A renderer can be unready during a return. Never make the day or inbox
     // wait on map projection, which is a separate view of the same data.
@@ -629,6 +717,15 @@
   function handleClick(event) {
     const target = event?.target;
     if (!target?.closest) return;
+    const leisureBtn = target.closest("[data-civi-leisure-place]");
+    if (leisureBtn) {
+      event.preventDefault();
+      const id = leisureBtn.getAttribute("data-civi-leisure-place");
+      const place = nearbyLeisurePlaces().find(p => p.id === id);
+      if (place) openPlannedPlace({ place_id: place.id, label: place.name, purpose: "activity" });
+      else scheduleRender();
+      return;
+    }
     const mapBtn = target.closest("[data-civi-spatial-open-map]");
     if (mapBtn) {
       event.preventDefault();
@@ -682,6 +779,7 @@
     getCurrentAppointmentAt,
     enrichAction,
     getDayPlan,
+    nearbyLeisurePlaces,
     contextAnchor,
     openMap,
     openAction,
