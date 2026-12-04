@@ -1,0 +1,500 @@
+{
+  "base": "0f1e046ac8b591eb998d4bcad98ad50e3bf2017c",
+  "report": [
+    {
+      "domain": "kunst",
+      "owner": "fagverk-kunst-complete.yml",
+      "files": [
+        {
+          "file": "fagverk-kunst-complete.yml",
+          "paths": [
+            "data/fag/kunst/**",
+            "data/fagverk/kunst/**",
+            "scripts/audit-fagverk-kunst-*.mjs",
+            "tests/fagverk-kunst-*.test.mjs",
+            "reports/fagverk/kunst-*-audit.json",
+            ".github/workflows/fagverk-kunst-complete.yml"
+          ],
+          "commands": [
+            "node scripts/audit-fagverk-kunst-complete.mjs",
+            "node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check"
+          ]
+        },
+        {
+          "file": "fagverk-kunst-estetisk-sprak-form-phase4.yml",
+          "paths": [
+            "data/fagverk/kunst/estetisk-sprak-og-form.json",
+            "data/fagverk/kunst/estetisk-sprak-og-form/**",
+            "reports/fagverk/kunst-phase3-audit.json",
+            "reports/fagverk/kunst-*-phase4-audit.json",
+            "scripts/audit-fagverk-kunst-*.mjs",
+            "scripts/materialize-kunst-estetisk-sprak-form-phase4.mjs",
+            "tests/fagverk-kunst-*.test.mjs",
+            ".github/workflows/fagverk-kunst-estetisk-sprak-form-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-kunst-estetisk-sprak-form-phase4.mjs",
+            "node --check scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-phase3.mjs",
+            "node scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-kunst-felt-institusjon-phase4.yml",
+          "paths": [
+            "data/fagverk/kunst/felt-og-institusjon.json",
+            "data/fagverk/kunst/felt-og-institusjon/**",
+            "reports/fagverk/kunst-phase3-audit.json",
+            "reports/fagverk/kunst-felt-institusjon-phase4-audit.json",
+            "reports/fagverk/subject-baseline.json",
+            "scripts/audit-fagverk-kunst-phase3.mjs",
+            "scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+            "scripts/materialize-kunst-felt-institusjon-phase4.mjs",
+            "tests/fagverk-kunst-phase3.test.mjs",
+            "tests/fagverk-kunst-felt-institusjon-phase4.test.mjs",
+            ".github/workflows/fagverk-kunst-felt-institusjon-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-kunst-felt-institusjon-phase4.mjs",
+            "node --check scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-phase3.mjs",
+            "node scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-kunst-phase3.test.mjs tests/fagverk-kunst-felt-institusjon-phase4.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-kunst-makt-legitimitet-phase4.yml",
+          "paths": [
+            "data/fagverk/kunst/makt-og-legitimitet.json",
+            "data/fagverk/kunst/makt-og-legitimitet/**",
+            "reports/fagverk/kunst-phase3-audit.json",
+            "reports/fagverk/kunst-*-phase4-audit.json",
+            "scripts/audit-fagverk-kunst-*.mjs",
+            "scripts/materialize-kunst-makt-legitimitet-phase4.mjs",
+            "tests/fagverk-kunst-*.test.mjs",
+            ".github/workflows/fagverk-kunst-makt-legitimitet-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-kunst-makt-legitimitet-phase4.mjs",
+            "node --check scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-phase3.mjs",
+            "node scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-kunst-produksjon-praksis-phase4.yml",
+          "paths": [
+            "data/fagverk/kunst/produksjon-og-praksis.json",
+            "data/fagverk/kunst/produksjon-og-praksis/**",
+            "reports/fagverk/kunst-phase3-audit.json",
+            "reports/fagverk/kunst-produksjon-praksis-phase4-audit.json",
+            "reports/fagverk/subject-baseline.json",
+            "scripts/audit-fagverk-kunst-phase3.mjs",
+            "scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+            "scripts/materialize-kunst-produksjon-praksis-phase4.mjs",
+            "tests/fagverk-kunst-phase3.test.mjs",
+            "tests/fagverk-kunst-produksjon-praksis-phase4.test.mjs",
+            ".github/workflows/fagverk-kunst-produksjon-praksis-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-kunst-produksjon-praksis-phase4.mjs",
+            "node --check scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-phase3.mjs",
+            "node scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-kunst-phase3.test.mjs tests/fagverk-kunst-produksjon-praksis-phase4.test.mjs tests/fagverk-general-engine.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-kunst-publikum-offentlighet-phase4.yml",
+          "paths": [
+            "data/fagverk/kunst/publikum-og-offentlighet.json",
+            "data/fagverk/kunst/publikum-og-offentlighet/**",
+            "reports/fagverk/kunst-phase3-audit.json",
+            "reports/fagverk/kunst-*-phase4-audit.json",
+            "scripts/audit-fagverk-kunst-*.mjs",
+            "scripts/materialize-kunst-publikum-offentlighet-phase4.mjs",
+            "tests/fagverk-kunst-*.test.mjs",
+            ".github/workflows/fagverk-kunst-publikum-offentlighet-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-kunst-publikum-offentlighet-phase4.mjs",
+            "node --check scripts/audit-fagverk-kunst-publikum-offentlighet-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-phase3.mjs",
+            "node scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-publikum-offentlighet-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-kunst-tid-transformasjon-phase4.yml",
+          "paths": [
+            "data/fagverk/kunst/tid-og-transformasjon.json",
+            "data/fagverk/kunst/tid-og-transformasjon/**",
+            "reports/fagverk/kunst-*-audit.json",
+            "scripts/audit-fagverk-kunst-*.mjs",
+            "scripts/materialize-kunst-tid-transformasjon-phase4.mjs",
+            "tests/fagverk-kunst-*.test.mjs",
+            ".github/workflows/fagverk-kunst-tid-transformasjon-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-kunst-tid-transformasjon-phase4.mjs",
+            "node --check scripts/audit-fagverk-kunst-tid-transformasjon-phase4.mjs",
+            "node --check scripts/audit-fagverk-kunst-complete.mjs",
+            "node scripts/audit-fagverk-kunst-phase3.mjs",
+            "node scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-publikum-offentlighet-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-tid-transformasjon-phase4.mjs",
+            "node scripts/audit-fagverk-kunst-complete.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs"
+          ]
+        }
+      ],
+      "paths": [
+        "data/fag/kunst/**",
+        "data/fagverk/kunst/**",
+        "scripts/audit-fagverk-kunst-*.mjs",
+        "tests/fagverk-kunst-*.test.mjs",
+        "reports/fagverk/kunst-*-audit.json",
+        ".github/workflows/fagverk-kunst-complete.yml",
+        "data/fagverk/kunst/estetisk-sprak-og-form.json",
+        "data/fagverk/kunst/estetisk-sprak-og-form/**",
+        "reports/fagverk/kunst-phase3-audit.json",
+        "reports/fagverk/kunst-*-phase4-audit.json",
+        "scripts/materialize-kunst-estetisk-sprak-form-phase4.mjs",
+        ".github/workflows/fagverk-kunst-estetisk-sprak-form-phase4.yml",
+        "data/fagverk/kunst/felt-og-institusjon.json",
+        "data/fagverk/kunst/felt-og-institusjon/**",
+        "reports/fagverk/kunst-felt-institusjon-phase4-audit.json",
+        "reports/fagverk/subject-baseline.json",
+        "scripts/audit-fagverk-kunst-phase3.mjs",
+        "scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+        "scripts/materialize-kunst-felt-institusjon-phase4.mjs",
+        "tests/fagverk-kunst-phase3.test.mjs",
+        "tests/fagverk-kunst-felt-institusjon-phase4.test.mjs",
+        ".github/workflows/fagverk-kunst-felt-institusjon-phase4.yml",
+        "data/fagverk/kunst/makt-og-legitimitet.json",
+        "data/fagverk/kunst/makt-og-legitimitet/**",
+        "scripts/materialize-kunst-makt-legitimitet-phase4.mjs",
+        ".github/workflows/fagverk-kunst-makt-legitimitet-phase4.yml",
+        "data/fagverk/kunst/produksjon-og-praksis.json",
+        "data/fagverk/kunst/produksjon-og-praksis/**",
+        "reports/fagverk/kunst-produksjon-praksis-phase4-audit.json",
+        "scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+        "scripts/materialize-kunst-produksjon-praksis-phase4.mjs",
+        "tests/fagverk-kunst-produksjon-praksis-phase4.test.mjs",
+        ".github/workflows/fagverk-kunst-produksjon-praksis-phase4.yml",
+        "data/fagverk/kunst/publikum-og-offentlighet.json",
+        "data/fagverk/kunst/publikum-og-offentlighet/**",
+        "scripts/materialize-kunst-publikum-offentlighet-phase4.mjs",
+        ".github/workflows/fagverk-kunst-publikum-offentlighet-phase4.yml",
+        "data/fagverk/kunst/tid-og-transformasjon.json",
+        "data/fagverk/kunst/tid-og-transformasjon/**",
+        "scripts/materialize-kunst-tid-transformasjon-phase4.mjs",
+        ".github/workflows/fagverk-kunst-tid-transformasjon-phase4.yml"
+      ],
+      "consolidated": [
+        "node --check scripts/materialize-kunst-estetisk-sprak-form-phase4.mjs",
+        "node --check scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs",
+        "node --check scripts/materialize-kunst-felt-institusjon-phase4.mjs",
+        "node --check scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+        "node --check scripts/materialize-kunst-makt-legitimitet-phase4.mjs",
+        "node --check scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs",
+        "node --check scripts/materialize-kunst-produksjon-praksis-phase4.mjs",
+        "node --check scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+        "node --check scripts/materialize-kunst-publikum-offentlighet-phase4.mjs",
+        "node --check scripts/audit-fagverk-kunst-publikum-offentlighet-phase4.mjs",
+        "node --check scripts/materialize-kunst-tid-transformasjon-phase4.mjs",
+        "node --check scripts/audit-fagverk-kunst-tid-transformasjon-phase4.mjs",
+        "node --check scripts/audit-fagverk-kunst-complete.mjs",
+        "node scripts/audit-fagverk-kunst-phase3.mjs",
+        "node scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs",
+        "node scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs",
+        "node scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs",
+        "node scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs",
+        "node scripts/audit-fagverk-kunst-publikum-offentlighet-phase4.mjs",
+        "node scripts/audit-fagverk-kunst-tid-transformasjon-phase4.mjs",
+        "node scripts/audit-fagverk-kunst-complete.mjs",
+        "node scripts/build-fagverk-release-manifest.mjs --check",
+        "node scripts/audit-fagverk-general-engine.mjs",
+        "node scripts/audit-fagverk-subject-inventory.mjs",
+        "node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs tests/fagverk-kunst-phase3.test.mjs tests/fagverk-kunst-felt-institusjon-phase4.test.mjs tests/fagverk-kunst-produksjon-praksis-phase4.test.mjs"
+      ],
+      "oldCommandCount": 66,
+      "newCommandCount": 25,
+      "coverage": true
+    },
+    {
+      "domain": "media",
+      "owner": "fagverk-media-complete.yml",
+      "files": [
+        {
+          "file": "fagverk-media-complete.yml",
+          "paths": [
+            "data/fag/media/**",
+            "data/fagverk/media/**",
+            "scripts/audit-fagverk-media-*.mjs",
+            "tools/audit-media-theory-integrity.mjs",
+            "tests/fagverk-media-*.test.mjs",
+            "tests/media-theory-integrity.test.mjs",
+            "reports/fagverk/media-*-audit.json",
+            ".github/workflows/fagverk-media-complete.yml"
+          ],
+          "commands": [
+            "node scripts/audit-fagverk-media-complete.mjs",
+            "node --check tools/audit-media-theory-integrity.mjs",
+            "node tools/audit-media-theory-integrity.mjs",
+            "node --test tests/media-theory-integrity.test.mjs",
+            "node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check"
+          ]
+        },
+        {
+          "file": "fagverk-media-kilder-kritikk-sannhet-phase4.yml",
+          "paths": [
+            "data/fagverk/media/kilder-kritikk-og-sannhet.json",
+            "data/fagverk/media/kilder-kritikk-og-sannhet/**",
+            "reports/fagverk/media-*-audit.json",
+            "scripts/audit-fagverk-media-*.mjs",
+            "scripts/materialize-media-kilder-kritikk-sannhet-phase4.mjs",
+            "tests/fagverk-media-*.test.mjs",
+            ".github/workflows/fagverk-media-kilder-kritikk-sannhet-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-media-kilder-kritikk-sannhet-phase4.mjs",
+            "node --check scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs",
+            "node scripts/audit-fagverk-media-phase3.mjs",
+            "node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "node scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-media-medieokonomi-eierskap-arbeid-phase4.yml",
+          "paths": [
+            "data/fagverk/media/medieokonomi-eierskap-og-arbeid.json",
+            "data/fagverk/media/medieokonomi-eierskap-og-arbeid/**",
+            "reports/fagverk/media-*-audit.json",
+            "scripts/audit-fagverk-media-*.mjs",
+            "scripts/materialize-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+            "tests/fagverk-media-*.test.mjs",
+            ".github/workflows/fagverk-media-medieokonomi-eierskap-arbeid-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+            "node --check scripts/audit-fagverk-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+            "node --check scripts/audit-fagverk-media-complete.mjs",
+            "node scripts/audit-fagverk-media-phase3.mjs",
+            "node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "node scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs",
+            "node scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+            "node scripts/audit-fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+            "node scripts/audit-fagverk-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+            "node scripts/audit-fagverk-media-complete.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs tests/fagverk-release-manifest.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.yml",
+          "paths": [
+            "data/fagverk/media/offentlighet-ytringsfrihet-og-medieetikk.json",
+            "data/fagverk/media/offentlighet-ytringsfrihet-og-medieetikk/**",
+            "reports/fagverk/media-*-audit.json",
+            "scripts/audit-fagverk-media-*.mjs",
+            "scripts/materialize-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "tests/fagverk-media-*.test.mjs",
+            ".github/workflows/fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "node --check scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "node scripts/audit-fagverk-media-phase3.mjs",
+            "node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-media-plattformer-algoritmer-distribusjon-phase4.yml",
+          "paths": [
+            "data/fagverk/media/plattformer-algoritmer-og-distribusjon.json",
+            "data/fagverk/media/plattformer-algoritmer-og-distribusjon/**",
+            "reports/fagverk/media-*-audit.json",
+            "scripts/audit-fagverk-media-*.mjs",
+            "scripts/materialize-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+            "tests/fagverk-media-*.test.mjs",
+            ".github/workflows/fagverk-media-plattformer-algoritmer-distribusjon-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+            "node --check scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+            "node scripts/audit-fagverk-media-phase3.mjs",
+            "node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "node scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs",
+            "node scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-media-presse-redaksjoner-avishus-phase4.yml",
+          "paths": [
+            "data/fagverk/media/presse-redaksjoner-og-avishus.json",
+            "data/fagverk/media/presse-redaksjoner-og-avishus/**",
+            "reports/fagverk/media-*-audit.json",
+            "scripts/audit-fagverk-media-*.mjs",
+            "scripts/materialize-media-presse-redaksjoner-avishus-phase4.mjs",
+            "tests/fagverk-media-*.test.mjs",
+            ".github/workflows/fagverk-media-presse-redaksjoner-avishus-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node --check scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node scripts/audit-fagverk-media-phase3.mjs",
+            "node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs"
+          ]
+        },
+        {
+          "file": "fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.yml",
+          "paths": [
+            "data/fagverk/media/propaganda-pavirkning-og-informasjonskrig.json",
+            "data/fagverk/media/propaganda-pavirkning-og-informasjonskrig/**",
+            "reports/fagverk/media-*-audit.json",
+            "scripts/audit-fagverk-media-*.mjs",
+            "scripts/materialize-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+            "tests/fagverk-media-*.test.mjs",
+            ".github/workflows/fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.yml"
+          ],
+          "commands": [
+            "node --check scripts/materialize-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+            "node --check scripts/audit-fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+            "node scripts/audit-fagverk-media-phase3.mjs",
+            "node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+            "node scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+            "node scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs",
+            "node scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+            "node scripts/audit-fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+            "node scripts/audit-fagverk-general-engine.mjs",
+            "node scripts/audit-fagverk-subject-inventory.mjs",
+            "node scripts/build-fagverk-release-manifest.mjs --check",
+            "node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs"
+          ]
+        }
+      ],
+      "paths": [
+        "data/fag/media/**",
+        "data/fagverk/media/**",
+        "scripts/audit-fagverk-media-*.mjs",
+        "tools/audit-media-theory-integrity.mjs",
+        "tests/fagverk-media-*.test.mjs",
+        "tests/media-theory-integrity.test.mjs",
+        "reports/fagverk/media-*-audit.json",
+        ".github/workflows/fagverk-media-complete.yml",
+        "data/fagverk/media/kilder-kritikk-og-sannhet.json",
+        "data/fagverk/media/kilder-kritikk-og-sannhet/**",
+        "scripts/materialize-media-kilder-kritikk-sannhet-phase4.mjs",
+        ".github/workflows/fagverk-media-kilder-kritikk-sannhet-phase4.yml",
+        "data/fagverk/media/medieokonomi-eierskap-og-arbeid.json",
+        "data/fagverk/media/medieokonomi-eierskap-og-arbeid/**",
+        "scripts/materialize-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+        ".github/workflows/fagverk-media-medieokonomi-eierskap-arbeid-phase4.yml",
+        "data/fagverk/media/offentlighet-ytringsfrihet-og-medieetikk.json",
+        "data/fagverk/media/offentlighet-ytringsfrihet-og-medieetikk/**",
+        "scripts/materialize-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+        ".github/workflows/fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.yml",
+        "data/fagverk/media/plattformer-algoritmer-og-distribusjon.json",
+        "data/fagverk/media/plattformer-algoritmer-og-distribusjon/**",
+        "scripts/materialize-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+        ".github/workflows/fagverk-media-plattformer-algoritmer-distribusjon-phase4.yml",
+        "data/fagverk/media/presse-redaksjoner-og-avishus.json",
+        "data/fagverk/media/presse-redaksjoner-og-avishus/**",
+        "scripts/materialize-media-presse-redaksjoner-avishus-phase4.mjs",
+        ".github/workflows/fagverk-media-presse-redaksjoner-avishus-phase4.yml",
+        "data/fagverk/media/propaganda-pavirkning-og-informasjonskrig.json",
+        "data/fagverk/media/propaganda-pavirkning-og-informasjonskrig/**",
+        "scripts/materialize-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+        ".github/workflows/fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.yml"
+      ],
+      "consolidated": [
+        "node --check tools/audit-media-theory-integrity.mjs",
+        "node --check scripts/materialize-media-kilder-kritikk-sannhet-phase4.mjs",
+        "node --check scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs",
+        "node --check scripts/materialize-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+        "node --check scripts/audit-fagverk-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+        "node --check scripts/audit-fagverk-media-complete.mjs",
+        "node --check scripts/materialize-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+        "node --check scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+        "node --check scripts/materialize-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+        "node --check scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+        "node --check scripts/materialize-media-presse-redaksjoner-avishus-phase4.mjs",
+        "node --check scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+        "node --check scripts/materialize-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+        "node --check scripts/audit-fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+        "node scripts/audit-fagverk-media-phase3.mjs",
+        "node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs",
+        "node scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs",
+        "node scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs",
+        "node scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs",
+        "node scripts/audit-fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.mjs",
+        "node scripts/audit-fagverk-media-medieokonomi-eierskap-arbeid-phase4.mjs",
+        "node tools/audit-media-theory-integrity.mjs",
+        "node scripts/audit-fagverk-media-complete.mjs",
+        "node scripts/build-fagverk-release-manifest.mjs --check",
+        "node scripts/audit-fagverk-general-engine.mjs",
+        "node scripts/audit-fagverk-subject-inventory.mjs",
+        "node --test tests/media-theory-integrity.test.mjs tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs tests/fagverk-release-manifest.test.mjs"
+      ],
+      "oldCommandCount": 71,
+      "newCommandCount": 27,
+      "coverage": true
+    }
+  ]
+}
