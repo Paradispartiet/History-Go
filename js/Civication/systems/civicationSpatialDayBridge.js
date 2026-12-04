@@ -138,6 +138,38 @@
     return describeAppointment(findRawMailById(id));
   }
 
+  // Read-only forecast of explicit private choice duration. Never guesses
+  // travel time, consumes minutes, or interprets an ordinary reply as a task.
+  function previewActivityTime(mailId, choiceId) {
+    const current = getCurrentAction();
+    if (norm(current?.id) !== norm(mailId)) return null;
+    const ev = findRawMailById(mailId);
+    if (ev?.source_type !== "daily_private_phase" || ev.workday_related === true
+        || ev.work_minutes || ev.duration_minutes || ev.task_id || ev.task_payload
+        || W.CivicationTaskEngine?.getTaskByMailId?.(mailId)) return null;
+    const choice = (ev.choices || []).find(c => norm(c.id) === norm(choiceId));
+    const duration = choice?.duration_minutes;
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const start = clock?.currentMinutes;
+    if (!Number.isInteger(duration) || duration <= 0 || !Number.isInteger(start)
+        || start < 0 || start > 1439 || !Number.isInteger(clock?.dayIndex)) return null;
+    const end = start + duration;
+    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
+    const conflicts = rawRuntimeRows().filter(row => isOpenStatus(statusOf(row)))
+      .map(row => eventOf(row))
+      .filter(other => norm(other.id) !== norm(mailId))
+      .map(other => other.spatial_appointment)
+      .filter(spec => spec?.day_index === clock.dayIndex && norm(spec.place_id)
+        && norm(spec.place_name) && Number.isInteger(spec.deadline_minute)
+        && spec.deadline_minute >= start && spec.deadline_minute < end
+        && spec.deadline_minute < 1440)
+      .sort((a,b) => a.deadline_minute - b.deadline_minute);
+    return { duration, start, end, crossesMidnight: end >= 1440,
+      crossesPhase: Number.isFinite(phaseEnd) && end >= phaseEnd,
+      appointment: conflicts[0] ? { placeName: conflicts[0].place_name, deadline: conflicts[0].deadline_minute } : null };
+  }
+
   function getCurrentAppointmentAt(placeId) {
     const action = getCurrentAction();
     if (!action || action.map_context?.place_id !== norm(placeId)) return null;
@@ -632,6 +664,7 @@
     resolveMailContext,
     describeAppointment,
     getAppointmentForAction,
+    previewActivityTime,
     getCurrentAppointmentAt,
     enrichAction,
     getDayPlan,
