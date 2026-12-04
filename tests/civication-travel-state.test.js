@@ -474,3 +474,98 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(bridge.completeOutdoorActivity(second).ok, true);
   assert.equal(cal.getClock().dailyFlags.civi_leisure_training_day.duration, 40);
 }
+
+// Shared walk: actual clock, travel, mail and invitation modules;
+// fixture only for the already-resolved city model.
+(async function testSharedWalk() {
+  for (const file of [
+    "js/Civication/systems/civicationFriendsEngine.js",
+    "js/Civication/systems/civicationFriendMessages.js",
+    "js/Civication/systems/civicationMailEngine.js"
+  ]) vm.runInThisContext(read(file));
+  const reloadBridge=()=>vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),
+    {window:global,setTimeout:()=>0});
+  reloadBridge();
+  const engine=window.CivicationFriendsEngine, messages=window.CivicationFriendMessages;
+  const mail=()=>window.CivicationMailEngine, bridge=()=>window.CivicationSpatialDayBridge;
+  const park={id:"shared_park_fixture",name:"Byparken",category:"by",lat:59.9,lon:10.75};
+  const loc={id:"place:"+park.id,sourcePlaceId:park.id,socialPlaceType:"park_public_space",label:park.name};
+  const friends=JSON.parse(read("data/Civication/map/friends.json")).friends;
+  const mariam=friends.find(f=>f.id==="friend_demo_01");
+  const original=JSON.parse(read("data/Civication/map/friendPhaseSnapshots.json")).friendPhaseSnapshots
+    .find(f=>f.friendId===mariam.id).snapshots.leisure;
+  const rows=[];
+  window.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:rows}})};
+  window.CivicationNextActionSelector={getCurrent:()=>null};
+  window.CivicationHistoryGoPlaceLayer={getPlaces:()=>[park]};
+  window.CivicationCityMap={get:id=>id===park.id?{buildingTypeId:"building_urban_hill_park",mapFunction:"urban_nature_place"}:null};
+  let friend=mariam, presence={...original,locationId:loc.id,source:"snapshot"};
+  engine.getCityModel=async()=>({dayIndex:cal.getClock().dayIndex,phase:cal.getPhase(),snapshotPhase:"leisure",
+    friends:[{friend,presence}],locations:[loc],activeLocationIds:[loc.id]});
+  function begin(day,person=mariam,availability="open_to_contact") {
+    friend=person;
+    presence={...original,source:"snapshot",locationId:loc.id,socialAvailability:availability};
+    cal.setClock({dayIndex:day,phase:"afternoon",currentMinutes:900,dailyFlags:{}});
+    assert.equal(travel.takeMapTravel(park,travel.previewMapTravel(park)).ok,true);
+    const action=engine.handleFriendAction("invite",friend.id,{friend,snapshot:presence,phase:"leisure",locations:[loc]});
+    const proposal={kind:"park_walk",placeId:park.id,placeName:park.name,dayIndex:day,phase:"afternoon",startMinute:930,endMinute:960};
+    const invite=messages.registerWalkInvitation(action,proposal);
+    assert.equal(invite.ok,true);
+    assert.equal(messages.registerWalkInvitation(action,proposal).ok,false);
+    assert.equal(cal.getClock().currentMinutes,915);
+    assert.equal(mail().getAcceptedWalkAppointments(day).length,0);
+    return invite.event.id;
+  }
+  const id=begin(185);
+  assert.equal(mail().getMail(id).event.activityProposal.status,"proposed");
+  const reply=await messages.simulateWalkInvitationResponse(id);
+  assert.equal(reply.ok,true);
+  assert.equal(reply.proposal.status,"accepted");
+  assert.equal(cal.getClock().currentMinutes,915);
+  assert.equal(bridge().acceptedSocialWalks()[0].timeState,"upcoming");
+  assert.equal(bridge().outdoorActivityQuote(park.id,"park_walk"),null);
+  assert.equal(bridge().socialWalkAction(id,"complete").ok,false);
+  localStorage.writes.length=0;
+  assert.equal(bridge().socialWalkAction(id,"wait").ok,true);
+  assert.equal(cal.getClock().currentMinutes,930);
+  assert.equal(bridge().acceptedSocialWalks()[0].timeState,"current");
+  assert.equal(bridge().socialWalkAction(id,"complete").ok,true);
+  assert.equal(cal.getClock().currentMinutes,960);
+  assert.equal(bridge().acceptedSocialWalks()[0].completed,true);
+  assert.equal(bridge().socialWalkAction(id,"complete").ok,false);
+  assert.deepEqual(localStorage.writes,["hg_civi_calendar_v1","hg_civi_calendar_v1"]);
+  vm.runInThisContext(read("js/Civication/systems/civicationMailEngine.js"));
+  reloadBridge();
+  assert.equal(bridge().acceptedSocialWalks()[0].completed,true);
+  assert.equal(bridge().socialWalkAction(id,"complete").ok,false);
+  // Different profile with deliberately simulated park snapshot.
+  const counter=begin(186,friends.find(f=>f.id==="friend_demo_02"));
+  const counterReply=await messages.simulateWalkInvitationResponse(counter);
+  assert.equal(counterReply.ok,true);
+  assert.equal(counterReply.proposal.status,"counterproposed");
+  assert.equal(counterReply.proposal.counterStartMinute,945);
+  assert.equal(mail().getAcceptedWalkAppointments(186).length,0);
+  assert.equal(mail().respondToWalkCounterproposal(counter,true).ok,true);
+  assert.equal(mail().getAcceptedWalkAppointments(186)[0].startMinute,945);
+  assert.equal(mail().respondToWalkCounterproposal(counter,true).ok,false);
+  assert.equal(cal.getClock().currentMinutes,915);
+  const declined=begin(187,friends.find(f=>f.id==="friend_demo_04"));
+  assert.equal((await messages.simulateWalkInvitationResponse(declined)).proposal.status,"declined");
+  assert.equal(mail().getAcceptedWalkAppointments(187).length,0);
+  const noReply=begin(188,mariam,"busy");
+  assert.equal((await messages.simulateWalkInvitationResponse(noReply)).reason,"no_simulated_response");
+  assert.equal(mail().getMail(noReply).event.activityProposal.status,"proposed");
+  cal.setClock({currentMinutes:930});
+  assert.equal((await messages.simulateWalkInvitationResponse(noReply)).proposal.status,"expired");
+  const blocked=begin(189);
+  rows.push({status:"queued",event:{id:"other_appointment_fixture",phase_tag:"afternoon",
+    spatial_appointment:{place_id:"other_place",place_name:"Annet sted",day_index:189,deadline_minute:940}}});
+  assert.equal((await messages.simulateWalkInvitationResponse(blocked)).reason,"schedule_conflict");
+  assert.equal(mail().getAcceptedWalkAppointments(189).length,0);
+  rows.length=0;
+  assert.equal((await messages.simulateWalkInvitationResponse(blocked)).ok,true);
+  cal.setClock({currentMinutes:931});
+  assert.equal(bridge().socialWalkAction(blocked,"complete").ok,false);
+  assert.equal(bridge().acceptedSocialWalks()[0].timeState,"elapsed");
+  console.log("Civication shared walk checks passed.");
+})().catch(error=>{console.error(error);process.exitCode=1;});
