@@ -366,6 +366,28 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(bridge.completeOutdoorActivity(quote).ok, false);
   assert.equal(cal.getClock().currentMinutes, 745);
   assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1"]);
+  // Park walks need a curated park type and a separate confirmed arrival.
+  scope.CivicationCityMap = { get: id => id === "park_fixture"
+    ? { buildingTypeId: "building_urban_hill_park", mapFunction: "urban_nature_place" }
+    : null };
+  assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika", "park_walk"), null);
+  assert.equal(bridge.outdoorActivityQuote("park_fixture", "park_walk"), null);
+  const park = { id: "park_fixture", name: "Park" };
+  assert.equal(travel.takeMapTravel(park, travel.previewMapTravel(park)).ok, true);
+  const walk = bridge.outdoorActivityQuote("park_fixture", "park_walk");
+  assert.equal(walk.duration, 30);
+  assert.equal(walk.costNok, 0);
+  assert.equal(walk.start, 760);
+  assert.equal(walk.end, 790);
+  localStorage.writes.length = 0;
+  assert.equal(bridge.completeOutdoorActivity(walk).ok, true);
+  assert.equal(cal.getClock().currentMinutes, 790);
+  assert.equal(cal.getClock().dailyFlags[walk.key].kind, "park_walk");
+  assert.equal(bridge.completeOutdoorActivity(walk).ok, false);
+  assert.equal(bridge.outdoorActivityQuote("park_fixture", "park_walk").completed, true);
+  assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1"]);
+  cal.setClock({ currentMinutes: 875 });
+  assert.equal(bridge.outdoorActivityQuote("park_fixture", "park_walk"), null, "not enough phase time");
   cal.setClock({ dayIndex: 9, currentMinutes: 730 });
   assert.equal(leisure().length, 0, "yesterday's location is not today's confirmed arrival");
 }
