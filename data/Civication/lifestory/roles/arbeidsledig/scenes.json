@@ -214,11 +214,11 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Dagen flyter uten ramme",
-      "tekst": "Klokka er 14.30. Etter dagens gjøremål har du resten av ettermiddagen til rådighet. På bordet ligger telefonen, en notatbok og PC-en.",
+      "tekst": "Det er ettermiddag. På bordet ligger notatboka og telefonen. Du har lyst til å komme deg litt ut, men du kan også bruke tida på noe hjemme. Hva vil du gjøre?",
       "valg": [
         {
           "id": "bygg_ramme",
-          "tekst": "Sett opp en enkel plan for resten av dagen og i morgen",
+          "tekst": "Legg en enkel plan for resten av dagen og i morgen",
           "tone": "strukturert",
           "skills_practice": {
             "skill_id": "agency",
@@ -242,14 +242,14 @@
               }
             }
           },
-          "konsekvensTekst": "Du skriver ned tre gjøremål og setter av tid til dem i dag og i morgen.",
+          "konsekvensTekst": "Du skriver ned tre gjøremål og velger hva du vil begynne med.",
           "livsstil": [
             "process"
           ]
         },
         {
           "id": "bruk_tiden_paa_kunnskap",
-          "tekst": "Bruk resten av dagen på å lære noe — kunnskap er det som åpner dører",
+          "tekst": "Utforsk History Go og finn noe du vil lære mer om",
           "tone": "byggende",
           "effekter": {
             "meters": {
@@ -267,14 +267,14 @@
               }
             }
           },
-          "konsekvensTekst": "Du bruker et par timer på et emne du ønsker å lære mer om. Du kan bygge videre på det senere.",
+          "konsekvensTekst": "Du bestemmer deg for å utforske History Go. Der kan du velge hva du vil undersøke.",
           "handling": {
             "type": "gaa_til_quiz"
           }
         },
         {
           "id": "eget_prosjekt",
-          "tekst": "Bruke ettermiddagen på et eget prosjekt — skrive, male, lage noe",
+          "tekst": "Bruk litt tid på å skrive, tegne eller lage noe",
           "tone": "skapende",
           "skills_practice": {
             "skill_id": "creativity",
@@ -298,14 +298,14 @@
               }
             }
           },
-          "konsekvensTekst": "Du arbeider med prosjektet i tre timer. Det blir noe konkret å bygge videre på, men du har ingen avtale om betaling.",
+          "konsekvensTekst": "Du tar fram det du trenger og arbeider med noe eget. Du har ingen avtale om betaling.",
           "livsstil": [
             "craft"
           ]
         },
         {
           "id": "ta_en_oel_paa_puben",
-          "tekst": "Gå ned på puben og ta en øl — du trenger å se folk",
+          "tekst": "Gå på puben og kjøp en øl (90 kroner i fortellingen)",
           "tone": "sosial",
           "effekter": {
             "meters": {
@@ -326,14 +326,14 @@
               }
             }
           },
-          "konsekvensTekst": "Bekjenten sitter der som vanlig og kjenner noen som «kanskje trenger folk». Ølen koster nitti kroner. Du blir sittende litt lenger enn du hadde tenkt.",
+          "konsekvensTekst": "Du treffer bekjenten på puben. Han kjenner noen som «kanskje trenger folk». Ølen koster nitti kroner.",
           "livsstil": [
             "nightlife"
           ]
         },
         {
           "id": "la_skli",
-          "tekst": "La dagen skli — du orker ikke mer i dag",
+          "tekst": "Ta det rolig uten å legge en ny plan",
           "tone": "resignert",
           "effekter": {
             "meters": {
@@ -350,7 +350,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du blir sittende med skjermen til det mørkner ute. Det du hadde tenkt å gjøre, blir liggende.",
+          "konsekvensTekst": "Du blir sittende en stund med telefonen. Notatboka ligger fortsatt åpen på bordet.",
           "livsstil": [
             "avoidance"
           ]
@@ -517,7 +517,7 @@
       "valg": [
         {
           "id": "sats_paa_kunnskap",
-          "tekst": "Bygg på det du kan — og lær mer av byen rundt deg",
+          "tekst": "Fortell hva du vil lære, og utforsk det i History Go",
           "tone": "byggende",
           "effekter": {
             "relasjoner": {
@@ -537,7 +537,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du velger én ferdighet du vil arbeide videre med, og skriver den ned før samtalen avsluttes.",
+          "konsekvensTekst": "Du forteller veilederen hva du vil lære mer om. Etter samtalen vil du undersøke emnet i History Go.",
           "handling": {
             "type": "gaa_til_quiz"
           }
@@ -652,7 +652,7 @@
       "valg": [
         {
           "id": "les_hva_de_saa_etter",
-          "tekst": "Se over kravene i annonsen og velg én ferdighet du kan dokumentere bedre",
+          "tekst": "Undersøk jobbkravene i karrierepanelet",
           "tone": "byggende",
           "livsstil": [
             "legitimacy",
@@ -678,7 +678,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du leser utlysningen på nytt og finner ett krav du kan bli bedre til å dokumentere. Du noterer det for neste søknad.",
+          "konsekvensTekst": "Du bestemmer deg for å se nærmere på kravene til aktuelle stillinger.",
           "handling": {
             "type": "aapne_karriere"
           }
@@ -754,7 +754,7 @@
       "valg": [
         {
           "id": "velg_ett_hull",
-          "tekst": "Velge ett hull i lista og begynne å tette det med kunnskap",
+          "tekst": "Velg én ferdighet og utforsk fagstoff i History Go",
           "tone": "målrettet",
           "livsstil": [
             "craft",
@@ -774,7 +774,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du velger én ferdighet og finner en oppgave du kan begynne med.",
+          "konsekvensTekst": "Du velger én ferdighet du vil utvikle. I History Go kan du lete etter relevant fagstoff.",
           "handling": {
             "type": "gaa_til_quiz"
           }
@@ -1127,7 +1127,7 @@
       "valg": [
         {
           "id": "musikk",
-          "tekst": "Be Jonas sette deg i kontakt med medmusikeren",
+          "tekst": "Be Jonas sette deg i kontakt med Mira",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "musikken_og_mira",
@@ -1151,7 +1151,7 @@
         },
         {
           "id": "miljo",
-          "tekst": "Be bekjenten introdusere deg for miljøkontakten",
+          "tekst": "Be bekjenten introdusere deg for Arvid",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "miljoet_og_amir",
@@ -1194,7 +1194,7 @@
         },
         {
           "id": "prosjekt",
-          "tekst": "Snakk med prosjektbyggeren om et eget prosjekt",
+          "tekst": "Snakk med Lea om et eget prosjekt",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "prosjektet_og_lea"
@@ -1254,7 +1254,7 @@
         },
         {
           "id": "byhistorie",
-          "tekst": "Bli kjent med Ivar gjennom by og historie",
+          "tekst": "Spør Ivar om byhistorie og en mulig byvandring",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "byvandringen_og_ivar"
@@ -2268,7 +2268,7 @@
       "valg": [
         {
           "id": "laer",
-          "tekst": "Følg opp læringspunktet i History Go",
+          "tekst": "Utforsk fagstoff om ferdigheten i History Go",
           "effekter": {
             "flagg": {
               "kunnskap_folgt_opp": true
@@ -2277,7 +2277,7 @@
               "handlingsrom": 1
             }
           },
-          "konsekvensTekst": "Du går videre til læringsoppgavene i History Go.",
+          "konsekvensTekst": "Du bestemmer deg for å følge opp læringspunktet i History Go.",
           "handling": {
             "type": "gaa_til_quiz"
           }
@@ -2746,7 +2746,7 @@
         },
         {
           "id": "laering",
-          "tekst": "Fortsett med læringspunktet i History Go",
+          "tekst": "Fortsett å utforske fagstoff i History Go",
           "effekter": {
             "flagg": {
               "fortsetter_laeringspunkt": true
@@ -2755,7 +2755,7 @@
               "psyke": 1
             }
           },
-          "konsekvensTekst": "Du går videre til de faktiske læringsoppgavene. Historien har ikke gitt deg et merke på forskudd.",
+          "konsekvensTekst": "Du vil undersøke fagstoffet videre i History Go.",
           "handling": {
             "type": "gaa_til_quiz"
           }
