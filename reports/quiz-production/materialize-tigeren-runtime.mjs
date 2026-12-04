@@ -100,6 +100,8 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  if(JSON.stringify(ids(quiz))!==JSON.stringify(ids(result.quiz)))throw Error('Question identity drift');
  write(paths.collection,replaceCard(d.collection,result.card,quiz,paths.quiz));
  execFileSync(process.execPath,['dist/scripts/knowledge-canonical-data.mjs','--check'],{stdio:'inherit'});
+ // Verify the existing canonical projection of the revised story and leksikon.
+ execFileSync(process.execPath,['scripts/build-place-open-payloads.mjs','--check'],{stdio:'inherit'});
  // Rebuild the large derived timeline in the same isolated worktree.
  // The corrected Place index and Place-open payload are already committed.
  execFileSync(process.execPath,['scripts/build-epoke-place-index.mjs'],{stdio:'inherit'});
