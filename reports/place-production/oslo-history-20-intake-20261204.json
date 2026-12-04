@@ -1152,5 +1152,109 @@
       "total": 23,
       "conclusion": "Inventory verified, production incomplete. No v1 or canonical completion claimed."
     }
+  },
+  "firstFourQuizBaseline": {
+    "checkedAt": "2026-12-04",
+    "status": "files_discovered_runtime_binding_unresolved",
+    "sources": [
+      "data/quiz/manifest.json",
+      "data/quiz/manifest_additions.json",
+      "data/fag/fag_manifest.json"
+    ],
+    "findings": [
+      {
+        "placeId": "galgeberg",
+        "path": "data/quiz/historie/galgeberg_sets.json",
+        "blobSha": "15c7397c6fbb705529eae79738f2f960d707a309",
+        "sets": 1,
+        "questions": [
+          {
+            "id": "galgeberg_quiz_1",
+            "quiz_id": "historie_galgeberg_set_1_q1",
+            "question": "Hva viser navnet Galgeberg tilbake til?",
+            "answer": "Et eldre rettersted og offentlig straff",
+            "primary_knowledge_unit_id": "ku_historie_galgeberg_b_rer_et_steds_1f5eaf4360"
+          },
+          {
+            "id": "galgeberg_quiz_2",
+            "quiz_id": "historie_galgeberg_set_1_q2",
+            "question": "Hva slags historisk tema passer Galgeberg særlig godt til?",
+            "answer": "Straff, sosial kontroll og offentlig makt",
+            "primary_knowledge_unit_id": "ku_historie_galgeberg_gj_r_det_mulig_24780521f9"
+          },
+          {
+            "id": "galgeberg_quiz_3",
+            "quiz_id": "historie_galgeberg_set_1_q3",
+            "question": "Hvorfor må Galgeberg behandles nøkternt i en quiz?",
+            "answer": "Fordi stedet handler om retts- og sosialhistorie, ikke sensasjonell kriminalhistorie",
+            "primary_knowledge_unit_id": "ku_historie_en_god_historisk_lesning_c67c6c8183"
+          }
+        ],
+        "directMainManifestEntry": false
+      },
+      {
+        "placeId": "nonneseter_kloster",
+        "path": "data/quiz/historie/nonneseter_kloster_sets.json",
+        "blobSha": "13dc00c56f35217d701f1ff72dc299a9f4bd973a",
+        "sets": 1,
+        "questions": [
+          {
+            "id": "nonneseter_kloster_quiz_1",
+            "quiz_id": "historie_nonneseter_kloster_set_1_q1",
+            "question": "Hva slags institusjon var Nonneseter kloster i middelalderens Oslo?",
+            "answer": "Et kvinnekloster",
+            "primary_knowledge_unit_id": "ku_historie_nonneseter_kloster_viser_99c7767af0"
+          },
+          {
+            "id": "nonneseter_kloster_quiz_2",
+            "quiz_id": "historie_nonneseter_kloster_set_1_q2",
+            "question": "Hvorfor gir Nonneseter kloster en viktig inngang til middelalderhistorien?",
+            "answer": "Det viser klosterliv, kjønn, eiendom og kirkelig makt i bylandskapet",
+            "primary_knowledge_unit_id": "ku_historie_stedet_apner_for_a_se_mi_05f30edcb8"
+          },
+          {
+            "id": "nonneseter_kloster_quiz_3",
+            "quiz_id": "historie_nonneseter_kloster_set_1_q3",
+            "question": "Hva bør en god quiz om Nonneseter kloster unngå?",
+            "answer": "Å redusere stedet til bare en anonym ruin uten sosial og kirkelig betydning",
+            "primary_knowledge_unit_id": "ku_historie_stedet_b_r_leses_som_ins_b48f344236"
+          }
+        ],
+        "directMainManifestEntry": false
+      },
+      {
+        "placeId": "oslo_ladegard",
+        "path": "data/quiz/historie/oslo_ladegard_sets.json",
+        "blobSha": "d999ecf19ec0d67aa79715dc0182be101f343733",
+        "sets": 1,
+        "questions": [
+          {
+            "id": "oslo_ladegard_quiz_1",
+            "quiz_id": "historie_oslo_ladegard_set_1_q1",
+            "question": "Hva gjør Oslo ladegård viktig i formidlingen av middelalderbyen?",
+            "answer": "Den ligger i Gamlebyen og fungerer som inngang til flere historiske lag",
+            "primary_knowledge_unit_id": "ku_historie_oslo_ladegard_ligger_i_m_3f770cd953"
+          },
+          {
+            "id": "oslo_ladegard_quiz_2",
+            "quiz_id": "historie_oslo_ladegard_set_1_q2",
+            "question": "Hvilken type bygning er Oslo ladegård i dagens historiske landskap?",
+            "answer": "En barokkbygning fra 1700-tallet i et eldre middelalderområde",
+            "primary_knowledge_unit_id": "ku_historie_bygningen_viser_hvordan__345a6f6ec2"
+          },
+          {
+            "id": "oslo_ladegard_quiz_3",
+            "quiz_id": "historie_oslo_ladegard_set_1_q3",
+            "question": "Hvorfor passer Oslo ladegård godt i History Go?",
+            "answer": "Fordi stedet kobler middelalderbyen, senere bygningshistorie og moderne kulturarvformidling",
+            "primary_knowledge_unit_id": "ku_historie_oslo_ladegard_fungerer_s_df7a55aebe"
+          }
+        ],
+        "directMainManifestEntry": false
+      }
+    ],
+    "bankall": "No Bånkall-named file found in the historie directory listing. Not proof of no quiz: aggregate files, alternate categories and runtime resolver remain to be inspected.",
+    "limits": "Three legacy question files, nine questions total. Their runtime activation is not established by file presence. No IDs assigned to replacement drafts, no Knowledge or earned progress changed.",
+    "next": "Resolve aggregate manifest loading and canonical runtime binding; audit Knowledge ownership before reusing or replacing legacy identities."
   }
 }
