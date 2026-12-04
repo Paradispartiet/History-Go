@@ -826,6 +826,7 @@
   /** @type {SpeechSynthesisUtterance|null} */
   let audioUtterance = null;
   /** @type {HTMLAudioElement|null} */ let storyClip = null;
+  /** @type {AbortController|null} */ let piperRequest = null;
 
   function audioSupported() {
     return typeof window.speechSynthesis?.speak === "function" &&
@@ -1367,7 +1368,10 @@
     atmosphereDucked = false;
     window.clearTimeout(audioPauseTimer);
     audioPauseTimer = 0;
+    piperRequest?.abort();
+    piperRequest = null;
     if (storyClip) {
+      if (storyClip.src?.startsWith("blob:")) URL.revokeObjectURL(storyClip.src);
       storyClip.pause();
       storyClip = null;
     }
@@ -1386,10 +1390,10 @@
     return "audio/civication/renholder/" + sceneId + (choiceId ? "/" + choiceId : "/scene") + ".mp3";
   }
 
-  /** @param {string} url @param {() => void} done @param {() => void} fallback */
-  function playStoryClip(url, done, fallback) {
+  /** @param {string} url @param {() => void} done @param {() => void} fallback @param {number} [rate] */
+  function playStoryClip(url, done, fallback, rate = AUDIO_RATES[audioRateIndex]) {
     const clip = new window.Audio(url);
-    clip.playbackRate = AUDIO_RATES[audioRateIndex];
+    clip.playbackRate = rate;
     storyClip = clip;
     const settle = (/** @type {() => void} */ callback) => {
       if (storyClip !== clip) return;
@@ -1397,6 +1401,7 @@
       audioPauseTimer = 0;
       storyClip = null;
       clip.pause();
+      if (url.startsWith("blob:")) URL.revokeObjectURL(url);
       callback();
     };
     const fail = () => settle(fallback);
@@ -1409,6 +1414,32 @@
     };
     audioPauseTimer = window.setTimeout(fail, 1800);
     try { clip.play().catch(fail); } catch { fail(); }
+  }
+
+  /** @param {string} text @param {number} rate @param {() => void} done @param {() => void} fallback */
+  async function playPiperSegment(text, rate, done, fallback) {
+    const request = new AbortController();
+    piperRequest = request;
+    const timeout = window.setTimeout(() => request.abort(), 3500);
+    let wav;
+    try {
+      const response = await fetch("http://127.0.0.1:8760/speech", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text}), signal: request.signal
+      });
+      if (!response.ok || response.headers.get("Content-Type") !== "audio/wav") {
+        throw new Error("Piper audio unavailable");
+      }
+      wav = await response.blob();
+    } catch {
+      // An unavailable local engine falls back for this segment.
+    } finally {
+      window.clearTimeout(timeout);
+    }
+    if (piperRequest !== request) return;
+    piperRequest = null;
+    if (wav?.size) playStoryClip(URL.createObjectURL(wav), done, fallback, rate);
+    else fallback();
   }
 
   function updateAtmosphereGain() {
@@ -1483,6 +1514,14 @@
     startAtmosphere(panel);
     const generation = audioGeneration;
     const spokenSceneKey = voiceSceneKey(panel);
+    const localPiper = state?.rolle === "renholder"
+      && scene?.getAttribute("data-lifestory-audio-scene") === "rommet_01_melding"
+      && !mail
+      && window.location?.hostname === "127.0.0.1"
+      && window.location.port === "8000"
+      && new URLSearchParams(window.location.search).get("civiPiper") === "1"
+      && typeof window.Audio === "function";
+    let piperAvailable = localPiper;
     const sender = scene?.getAttribute("data-lifestory-speaker") || "";
     // Only authored messages with a sender get a character voice. The
     // narrator reads scene descriptions and choices; no invented dialogue.
@@ -1552,18 +1591,23 @@
           next();
         }, pause);
       };
-      if (audioCastEnabled && segment.clip && typeof window.Audio === "function") {
+      const speaker = audioCastEnabled ? segment.speaker : "";
+      const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
+      if (piperAvailable && segment.text.length <= 600) {
+        playPiperSegment(segment.text, delivery.rate, finishSegment, () => {
+          piperAvailable = false;
+          speakSegment();
+        });
+      } else if (!localPiper && audioCastEnabled && segment.clip && typeof window.Audio === "function") {
         playStoryClip(segment.clip, finishSegment, speakSegment);
       } else {
         speakSegment();
       }
       function speakSegment() {
         const utterance = new window.SpeechSynthesisUtterance(segment.text);
-        const speaker = audioCastEnabled ? segment.speaker : "";
         const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
         if (voice) utterance.voice = voice;
         utterance.lang = voice?.lang || "nb-NO";
-        const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
         utterance.rate = delivery.rate;
         utterance.pitch = delivery.pitch;
         utterance.onend = finishSegment;
