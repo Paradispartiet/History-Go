@@ -1,0 +1,454 @@
+{
+  "schema": "history_go_people_audit_repair_patch_v1",
+  "status": "prepared_not_applied",
+  "base_commit": "451cfafb045acefdf64c1a43e6c34a76b367e812",
+  "expected_resolved_errors": 17,
+  "scope": "Two Trosterudvillaen claims files only; no profile or validator changes. Requires SHA guards and actual validator run. Other 17 baseline errors remain.",
+  "changes": [
+    {
+      "path": "data/people/claims/historie/oslo/trosterudvillaen/henrik_dedichen.claims.json",
+      "expected_file_sha": "217f381917e8bf1a522855cc346dbb3bcbf10274",
+      "profile_file": "data/people/historie/oslo/trosterudvillaen/henrik_dedichen.json",
+      "expected_profile_sha": "218a5c62309fba9dd3f3546742472dcb8b23866f",
+      "profile_text_unchanged": {
+        "desc": "Psykiateren Henrik Dedichen (1863–1935) fikk oppført Trosterudvillaen som hjem ved privatasyl han grunnla i 1901.",
+        "popupDesc": "Henrik Arnold Thaulow Dedichen (1863–1935) var norsk psykiater og arbeidet for reformer i behandling og lovgivning innen psykisk helse. Han etablerte en privat behandlingsinstitusjon på Trosterud i 1901 og ledet den fram til 1933. Villaen som bærer hans navn, var hans hjem sammen med kona Antoinette Nyblin og deres barn. Klinikkens behandlingsbygninger lå ved siden av, slik at legebolig og klinikk ikke skal blandes. Dedichen var også redaktør og forfatter av medisinsk faglitteratur. Portrettfotoet av ham fra omkring 1883 er en historisk avbildning, ikke et bilde fra institusjonen på Trosterud.",
+        "kindLabel": "Psykiater og institusjonsgrunnlegger"
+      },
+      "replacement": {
+        "schema": "history_go_people_claims_v1",
+        "version": "1.0.0",
+        "person_id": "henrik_dedichen",
+        "place_id": "trosterudvillaen",
+        "profile_file": "data/people/historie/oslo/trosterudvillaen/henrik_dedichen.json",
+        "identity": {
+          "canonical_identity": "Henrik Arnold Thaulow Dedichen",
+          "name_variants": [
+            "Henrik Dedichen",
+            "Henrik A. Th. Dedichen"
+          ],
+          "not": [
+            "Hans Gabriel Sundt Dedichen"
+          ],
+          "identity_status": "verified"
+        },
+        "claims": [
+          {
+            "id": "identity",
+            "claim": "Henrik Arnold Thaulow Dedichen (1863–1935) var norsk psykiater.",
+            "status": "verified",
+            "source_url": "https://snl.no/Henrik_Dedichen",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "establishment",
+            "claim": "Han grunnla privatasyl på Trosterud i 1901.",
+            "status": "verified",
+            "source_url": "https://snl.no/Henrik_Dedichen",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "direction",
+            "claim": "Dedichen ledet institusjonen på Trosterud til 1933.",
+            "status": "verified",
+            "source_url": "https://snl.no/Henrik_Dedichen",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "home",
+            "claim": "Trosterudvillaen var Dedichens private hjem, ikke en klinikkbygning.",
+            "status": "verified",
+            "source_url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/trosterudvillaen/",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "institutional",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "family",
+            "claim": "Henrik Dedichen og Antoinette Nyblin var foreldrene til Aimée Sommerfelt.",
+            "status": "verified",
+            "source_url": "https://snl.no/Aim%C3%A9e_Sommerfelt",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "reform",
+            "claim": "Dedichen arbeidet for reformer innen psykiatrisk behandling og lovgivning.",
+            "status": "verified",
+            "source_url": "https://snl.no/Henrik_Dedichen",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "portrait",
+            "claim": "Commons-filen OB.F12819ak viser Henrik Dedichen, fotografert av Joh. Thorsen omkring 1883, lisensiert CC BY-SA 3.0.",
+            "status": "verified",
+            "source_url": "https://commons.wikimedia.org/wiki/File:HenrikArnoldThaulowDedichen.jpg",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "archive",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "family_home",
+            "claim": "Dedichen bodde i Trosterudvillaen med Antoinette Nyblin og tre barn.",
+            "status": "verified",
+            "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+            "source_location": "Avsnitt om familien i villaen",
+            "source_type": "other_cross_checked",
+            "temporal_status": "historical",
+            "verified_at": "2026-12-04",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "separate_buildings",
+            "claim": "Privatasylet åpnet i 1901 med to sykehusbygninger og en separat overlegevilla.",
+            "status": "verified",
+            "source_url": "https://lokalhistoriewiki.no/wiki/Henrik_Arnold_Thaulow_Dedichen_(1863%E2%80%931935)",
+            "source_location": "Avsnitt om åpningen 20. september 1901",
+            "source_type": "other_cross_checked",
+            "temporal_status": "historical",
+            "verified_at": "2026-12-04",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "authorship",
+            "claim": "Dedichen grunnla et faglig tidsskrift i 1901, redigerte det frem til 1911 og utga medisinske artikler og bøker.",
+            "status": "verified",
+            "source_url": "https://snl.no/Henrik_Dedichen",
+            "source_location": "Forfatterskap",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-12-04",
+            "evidence_level": "direct"
+          }
+        ],
+        "field_claim_map": {
+          "name": [
+            "identity"
+          ],
+          "year": [
+            "establishment"
+          ],
+          "placeId": [
+            "home"
+          ],
+          "places[trosterudvillaen]": [
+            "home"
+          ],
+          "image": [
+            "portrait"
+          ],
+          "kindLabel": [
+            "identity",
+            "establishment"
+          ]
+        },
+        "sentence_claim_map": {
+          "desc": [
+            {
+              "sentence": 1,
+              "claim_ids": [
+                "identity",
+                "establishment",
+                "home"
+              ]
+            }
+          ],
+          "popupDesc": [
+            {
+              "sentence": 1,
+              "claim_ids": [
+                "identity",
+                "reform"
+              ]
+            },
+            {
+              "sentence": 2,
+              "claim_ids": [
+                "establishment",
+                "direction"
+              ]
+            },
+            {
+              "sentence": 3,
+              "claim_ids": [
+                "home",
+                "family_home"
+              ]
+            },
+            {
+              "sentence": 4,
+              "claim_ids": [
+                "separate_buildings"
+              ]
+            },
+            {
+              "sentence": 5,
+              "claim_ids": [
+                "authorship"
+              ]
+            },
+            {
+              "sentence": 6,
+              "claim_ids": [
+                "portrait",
+                "establishment"
+              ]
+            }
+          ]
+        },
+        "completion": {
+          "completed_under": "people_profile_v1.0",
+          "claims_verified": "10/10",
+          "fact_review": "passed",
+          "editorial_review": "passed",
+          "source_verified_at": "2026-12-04",
+          "validator_version": "1.0.0",
+          "current_status": "ready_people_v1"
+        }
+      }
+    },
+    {
+      "path": "data/people/claims/historie/oslo/trosterudvillaen/kristian_biong.claims.json",
+      "expected_file_sha": "a4f94c3a84639998830a5a09ff0b767609a50bc5",
+      "profile_file": "data/people/historie/oslo/trosterudvillaen/kristian_biong.json",
+      "expected_profile_sha": "b886a600765f676744f6da71cc27e30766c6a884",
+      "profile_text_unchanged": {
+        "desc": "Arkitekten Kristian Biong (1870–1959) tegnet Trosterudvillaen og den tilhørende klinikken.",
+        "popupDesc": "Kristian Hjalmar Biong (1870–1959) var norsk arkitekt, utdannet i Kristiania og med arbeidsopphold i England. Han etablerte egen praksis i 1900. På Trosterud tegnet han både den private overlegeboligen til Henrik Dedichen og institusjonens behandlingsbygninger, som stod ferdige omkring 1901. Byggene hadde ulike funksjoner selv om de var del av samme anlegg. Biong arbeidet senere i flere stilretninger, og er blant annet kjent for Kongsseteren. Trosterudvillaen er ett konkret sted som kan knyttes til hans tidlige arkitektpraksis. Portrettet er hentet fra en arkitektbiografisk publikasjon fra før 1916 og er i det fri.",
+        "kindLabel": "Arkitekt"
+      },
+      "replacement": {
+        "schema": "history_go_people_claims_v1",
+        "version": "1.0.0",
+        "person_id": "kristian_biong",
+        "place_id": "trosterudvillaen",
+        "profile_file": "data/people/historie/oslo/trosterudvillaen/kristian_biong.json",
+        "identity": {
+          "canonical_identity": "Kristian Hjalmar Biong",
+          "name_variants": [
+            "Kristian Biong",
+            "Kristian Hjalmar Biong"
+          ],
+          "not": [
+            "Henrik Nissen Biong"
+          ],
+          "identity_status": "verified"
+        },
+        "claims": [
+          {
+            "id": "identity",
+            "claim": "Kristian Hjalmar Biong (1870–1959) var arkitekt.",
+            "status": "verified",
+            "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "practice",
+            "claim": "Kristian Biong startet egen praksis i Kristiania i 1900.",
+            "status": "verified",
+            "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "villa",
+            "claim": "Kristian Biong var arkitekt for Trosterudvillaen.",
+            "status": "verified",
+            "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "other_cross_checked",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "clinic",
+            "claim": "Kristian Biong tegnet også det tilknyttede privatasyl-komplekset.",
+            "status": "verified",
+            "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "other_cross_checked",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "other",
+            "claim": "Biong er også kjent for vinnerutkastet til Kongsseteren.",
+            "status": "verified",
+            "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "portrait",
+            "claim": "Commons-bildet Kristian Biong.jpg viser Biong i en publikasjon fra før 1916 og er merket Public domain.",
+            "status": "verified",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Kristian_Biong.jpg",
+            "source_location": "Navngitt historisk kilde/biografi",
+            "source_type": "archive",
+            "temporal_status": "historical",
+            "verified_at": "2026-10-28",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "training",
+            "claim": "Biong gikk på Den kgl. Tegneskole i 1890–92 og arbeidet i England fra 1895.",
+            "status": "verified",
+            "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+            "source_location": "Biografi og Utdannelse",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-12-04",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "stylistic_range",
+            "claim": "Biongs arbeider omfatter engelsk nyklassisisme, engelsk romantikk og funksjonalisme.",
+            "status": "verified",
+            "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+            "source_location": "Innledende biografi",
+            "source_type": "recognized_reference",
+            "temporal_status": "historical",
+            "verified_at": "2026-12-04",
+            "evidence_level": "direct"
+          },
+          {
+            "id": "complex_1901",
+            "claim": "Trosterudasylet åpnet i 1901 med nyoppførte sykehusbygninger og en egen overlegevilla; Biong var arkitekt.",
+            "status": "verified",
+            "source_url": "https://lokalhistoriewiki.no/wiki/Henrik_Arnold_Thaulow_Dedichen_(1863%E2%80%931935)",
+            "source_location": "Avsnitt om åpningen 20. september 1901",
+            "source_type": "other_cross_checked",
+            "temporal_status": "historical",
+            "verified_at": "2026-12-04",
+            "evidence_level": "direct"
+          }
+        ],
+        "field_claim_map": {
+          "name": [
+            "identity"
+          ],
+          "year": [
+            "villa"
+          ],
+          "placeId": [
+            "villa"
+          ],
+          "places[trosterudvillaen]": [
+            "villa"
+          ],
+          "image": [
+            "portrait"
+          ],
+          "kindLabel": [
+            "identity"
+          ]
+        },
+        "sentence_claim_map": {
+          "desc": [
+            {
+              "sentence": 1,
+              "claim_ids": [
+                "identity",
+                "villa",
+                "clinic"
+              ]
+            }
+          ],
+          "popupDesc": [
+            {
+              "sentence": 1,
+              "claim_ids": [
+                "identity",
+                "training"
+              ]
+            },
+            {
+              "sentence": 2,
+              "claim_ids": [
+                "practice"
+              ]
+            },
+            {
+              "sentence": 3,
+              "claim_ids": [
+                "villa",
+                "clinic",
+                "complex_1901"
+              ]
+            },
+            {
+              "sentence": 4,
+              "claim_ids": [
+                "complex_1901"
+              ]
+            },
+            {
+              "sentence": 5,
+              "claim_ids": [
+                "stylistic_range",
+                "other"
+              ]
+            },
+            {
+              "sentence": 6,
+              "claim_ids": [
+                "villa",
+                "practice"
+              ]
+            },
+            {
+              "sentence": 7,
+              "claim_ids": [
+                "portrait"
+              ]
+            }
+          ]
+        },
+        "completion": {
+          "completed_under": "people_profile_v1.0",
+          "claims_verified": "9/9",
+          "fact_review": "passed",
+          "editorial_review": "passed",
+          "source_verified_at": "2026-12-04",
+          "validator_version": "1.0.0",
+          "current_status": "ready_people_v1"
+        }
+      }
+    }
+  ]
+}
