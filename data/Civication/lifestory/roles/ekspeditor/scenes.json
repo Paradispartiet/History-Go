@@ -5515,7 +5515,7 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Skal ukesrapporten sendes eller forbli et utkast?",
-      "tekst": "Rapporten må skille egne kontroller fra Amirs arbeid, kundens spørsmål fra beslutninger og sendt status fra mottak. Den kan ikke gi deg nye fullmakter.",
+      "tekst": "Før du sender ukesrapporten, går du gjennom hvem som utførte kontrollene, hva kundene har fått beskjed om, og hvilke saker som fortsatt venter på svar.",
       "valg": [
         {
           "id": "send_rapport",
@@ -5556,7 +5556,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Lene bekrefter mottak av rapporten",
-      "tekst": "Lene bekrefter uttrykkelig at hun har mottatt rapporten. Hun har ennå ikke godkjent alle pris-, vare- og retursaker.",
+      "tekst": "Rapporten er sendt til Lene. Du kan føre mottaksbekreftelsen eller la rapporten stå som sendt uten registrert kvittering.",
       "conditions": {
         "flagg": {
           "eksp_u2_d14_rapport": "sendt"
@@ -5566,7 +5566,7 @@
         {
           "id": "registrer_kvittering",
           "tekst": "Registrer mottaket og behold åpne saker tydelige",
-          "konsekvensTekst": "Mottak er dokumentert, men ingen annen sak er dermed rettet.",
+          "konsekvensTekst": "Lene bekrefter mottaket. Du fører bekreftelsen, mens de uavklarte pris-, vare- og retursakene står åpne.",
           "effekter": {
             "flagg": {
               "eksp_u2_d14_lene_mottatt": true
@@ -5601,12 +5601,12 @@
       "tilgjengelighet": "start",
       "prioritet": 1,
       "tittel": "Andre uke er avsluttet – ikke alle saker",
-      "tekst": "Du arkiverer de faktiske valgene fra dag 8–14. Lønn styres av økonomisystemets registrerte arbeidsdager, ikke av samtalene. En fremtidig vakt og åpne avvik krever egne bekreftelser.",
+      "tekst": "Andre arbeidsuke er over. Du samler notatene fra dag åtte til fjorten. Timelista føres separat, og eventuelle nye vakter må fortsatt avtales.",
       "valg": [
         {
           "id": "arkiver_fakta",
           "tekst": "Arkiver arbeidssporene og de åpne restpostene",
-          "konsekvensTekst": "Andre uke er oppsummert uten oppdiktet ferdigmelding eller ekstra lønn.",
+          "konsekvensTekst": "Du arkiverer ukas arbeid og restoppgavene.",
           "effekter": {
             "flagg": {
               "eksp_u2_d14_ukeavsluttet": true
@@ -5619,7 +5619,7 @@
         {
           "id": "etterspor_oppfolging",
           "tekst": "Arkiver uken og be om ansvarlig for restpostene",
-          "konsekvensTekst": "Andre uke er oppsummert. Oppfølging er etterspurt, ikke utført.",
+          "konsekvensTekst": "Du arkiverer uka og spør Lene hvem som skal følge opp de åpne oppgavene.",
           "effekter": {
             "flagg": {
               "eksp_u2_d14_ukeavsluttet": true,
@@ -5642,12 +5642,12 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Uke tre starter med åpne oppgaver",
-      "tekst": "Tredje uke. Lene legger rapportene på bordet, men begynner med å spørre hvordan du synes de første vaktene har vært. Du svarer ikke helt med én gang. Du vil ha flere timer, men ser også at Amir og vikaren trenger tydelig avløsning og støtte. Lene ber deg skille bekreftet arbeid fra åpne saker før dere planlegger dagen.",
+      "tekst": "Tredje uke. Lene legger skiftlista på bordet. «Hvordan synes du de første vaktene har vært?» Hun peker på de åpne postene. «Vi må også se på hva som gjenstår før vi fordeler dagens arbeid.»",
       "valg": [
         {
           "id": "skill_status",
           "tekst": "Skill utført kontroll, sendt melding og uavklart ansvar i skiftlista",
-          "konsekvensTekst": "Du lager en etterprøvbar liste og forteller Lene hva du selv fortsatt trenger hjelp med. Hun lytter, men ingen åpne poster er lukket.",
+          "konsekvensTekst": "Du sorterer lista etter utført arbeid, meldinger og uavklart ansvar, og forteller Lene hvor du trenger hjelp.",
           "effekter": {
             "flagg": {
               "eksp_u3_d15_start": "sporbar"
@@ -5682,7 +5682,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lene har mottatt rapporten fra uke to",
-      "tekst": "Lene viser mottakskvitteringen du faktisk registrerte. Hun har mottatt rapporten, men sier at beholdning og retur fortsatt trenger særskilt vurdering.",
+      "tekst": "Lene finner mottakskvitteringen fra forrige uke. «Rapporten har jeg fått. Jeg må fortsatt se på lager- og retursakene», sier hun.",
       "conditions": {
         "flagg": {
           "eksp_u2_d14_lene_mottatt": true
@@ -5727,7 +5727,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Ingen registrert mottakskvittering fra uke to",
-      "tekst": "Lene ser ikke en bekreftet mottakskvittering i din historikk. Har du bare sendt eller lagret et utkast, må du avklare faktisk mottak før det kan føres.",
+      "tekst": "Lene går gjennom rapportoversikten. Det finnes ingen registrert mottaksbekreftelse fra forrige uke. Dere må avklare om rapporten er kommet fram.",
       "conditions": {
         "flagg": {
           "eksp_u2_d14_lene_mottatt": {
@@ -5752,7 +5752,7 @@
         {
           "id": "foer_ukjent",
           "tekst": "Før rapportstatus som ubekreftet og vis de konkrete restpostene",
-          "konsekvensTekst": "Loggen er ærlig om usikkerheten. Ingen gammel godkjenning er oppfunnet.",
+          "konsekvensTekst": "Du merker rapportstatusen som ubekreftet og viser hvilke saker som står åpne.",
           "effekter": {
             "flagg": {
               "eksp_u3_d15_rapport": "ubekreftet"
@@ -5774,7 +5774,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "En uavklart oppgave overlever vaktslutt",
-      "tekst": "Du har avtalt sluttid. Hvis du ikke rakk de åpne oppgavene, er det viktigere å gi neste skift riktig status enn å stå igjen uten avtalt avløsning.",
+      "tekst": "Vakta nærmer seg slutten. Neste skift trenger en oversikt over det som gjenstår, og du har en avtalt sluttid.",
       "valg": [
         {
           "id": "overlever_aapent",
@@ -5814,7 +5814,7 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "To tellinger må ikke bli én ubekreftet systemretting",
-      "tekst": "Amir viser lagersaken fra uke to. Systemet kan ha endret seg siden sist. Før noen korrigerer beholdningen, må dere se hvilket varenummer som faktisk ble telt.",
+      "tekst": "Amir tar fram notatene om lagersaken fra forrige uke. «Vi må finne riktig varenummer før vi bruker de gamle tallene. Beholdningen kan ha endret seg.»",
       "valg": [
         {
           "id": "samle_telling",
@@ -5855,7 +5855,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Den gamle tellemeldingen er et spor, ikke en korreksjon",
-      "tekst": "Lene finner meldingen fra dag 9. Hun kan nå kontrollere referansen mot dagens beholdning, men dette betyr ikke at de to manglende enhetene er funnet.",
+      "tekst": "Lene finner meldingen fra dag ni: tre pakker telt, fem registrert. Hun kan sammenligne referansen med dagens beholdning. Årsaken til forskjellen er fortsatt ukjent.",
       "conditions": {
         "flagg": {
           "eksp_u2_d9_avvik_sendt": true
@@ -5900,7 +5900,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Ingen tidligere tellemelding kan brukes som bevis",
-      "tekst": "Lene finner ikke noe bekreftet avvik fra dag 9. Da er det feil å skrive at systemet har ligget to varer over faktisk antall siden da.",
+      "tekst": "Lene leter etter en melding om tellingen fra dag ni. «Jeg finner ikke et registrert avvik. Har vi grunnlaget for å kontrollere varen på nytt?»",
       "conditions": {
         "flagg": {
           "eksp_u2_d9_avvik_sendt": {
@@ -5947,7 +5947,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Riktig tall må ha en ansvarlig avstemming",
-      "tekst": "Du skriver status før du går. En registrert kontroll, en melding og en systemretting er tre ulike trinn; i dag har ingen dokumentert det siste.",
+      "tekst": "Før vaktslutt går du gjennom lagernotatene. Neste skift må vite hvilke opplysninger som finnes og om det fortsatt trengs en kontroll eller korrigering.",
       "valg": [
         {
           "id": "foer_apen_retting",
@@ -5987,7 +5987,7 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Retursaken trenger et konkret svar",
-      "tekst": "Kunden spør igjen om matboksen. Du kan vise hva som er dokumentert, men selv en gammel returfullmakt gir ikke rett til å love utbetaling i denne saken.",
+      "tekst": "Kunden kommer innom igjen. «Har dere fått sett på returen av matboksen?» Denne saken må fortsatt avgjøres av Lene, selv om du kan ha fått fullmakt til andre returer.",
       "valg": [
         {
           "id": "be_om_beslutning",
@@ -6027,7 +6027,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lene finner innsendt dokumentasjon",
-      "tekst": "Lene har bilagene som faktisk ble sendt i uke to. Hun kan kontrollere vare og vilkår, men mottatt dokumentasjon er ennå ikke en godkjent eller gjennomført refusjon.",
+      "tekst": "Lene har bilagene som ble sendt forrige uke. «Jeg kan sjekke varen mot vilkårene nå, men har ikke avgjort refusjonen ennå.»",
       "conditions": {
         "flagg": {
           "eksp_u2_d10_retur_sendt": true
@@ -6037,7 +6037,7 @@
         {
           "id": "registrer_bilag",
           "tekst": "Registrer dokumentmottak og noter at beslutningen fortsatt er åpen",
-          "konsekvensTekst": "Du knytter saken til reelt tidligere innsende bilag uten å registrere betaling.",
+          "konsekvensTekst": "Du fører mottaket av de tidligere innsendte bilagene og lar avgjørelsen stå åpen.",
           "effekter": {
             "flagg": {
               "eksp_u3_d17_bilag": "mottatt_men_uavgjort"
@@ -6072,7 +6072,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det finnes ingen innsendt returvurdering",
-      "tekst": "Lene har ikke et fullstendig dokumentert grunnlag fra uke to. En muntlig omtale skal ikke bli til en fiktiv godkjenning eller et registrert utlegg.",
+      "tekst": "Lene finner ikke et fullstendig dokumentert grunnlag fra forrige uke. «Vi trenger kjøpsbeviset før vi kan komme videre med denne saken.»",
       "conditions": {
         "flagg": {
           "eksp_u2_d10_retur_sendt": {
@@ -6119,12 +6119,12 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "En kundesak krever riktig status ved skiftbytte",
-      "tekst": "Du har ikke mottatt en dokumentert refusjonsbeslutning i dag. Det er ikke god kundebehandling å gi et sikkert løfte for å få køen unna.",
+      "tekst": "Kundens refusjon er fortsatt ikke avgjort. Du har ikke et bekreftet svar å gi henne før du avslutter vakta.",
       "valg": [
         {
           "id": "send_ikke_avgjort",
           "tekst": "Send skriftlig status til ansvarlig med åpne vilkår",
-          "konsekvensTekst": "Kunden får en etterprøvbar oppfølging. Ingen refusjon er ført som utført.",
+          "konsekvensTekst": "Du sender ansvarlig en status med det som fortsatt må avklares. Ingen refusjon er registrert.",
           "effekter": {
             "flagg": {
               "eksp_u3_d17_status": "ikke_avgjort"
@@ -6159,7 +6159,7 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Kjøledisken trenger en faktisk temperaturkontroll",
-      "tekst": "Amir viser temperaturjournalen. En tidligere avlesning er ikke bevis på dagens forhold. Du må kontrollere riktig skap, tidspunkt og verdi før det kan stå som utført.",
+      "tekst": "Amir åpner temperaturjournalen ved kjøledisken. «Her er den forrige avlesningen. Vi trenger dagens tall for riktig skap.» Du kan lese av temperaturen og føre tidspunktet, eller be om avløsning.",
       "valg": [
         {
           "id": "mal_og_noter",
@@ -6200,7 +6200,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Målingen må vurderes av ansvarlig",
-      "tekst": "Den dokumenterte målingen avviker fra instruksen for disken. Lene må vurdere varenes håndtering. Du kan ikke avgjøre trygg bruk på egen hånd.",
+      "tekst": "Temperaturen du nettopp leste av, er utenfor grensen i instruksen for disken. Lene må avgjøre hvordan de berørte varene skal håndteres. Salget fra disken må holdes tilbake.",
       "conditions": {
         "flagg": {
           "eksp_u3_d18_temp": "maalt"
@@ -6245,7 +6245,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En manglende måling skal ikke fylles inn i ettertid",
-      "tekst": "Lene finner ingen ny dokumentert temperaturavlesning. Det er ikke forsvarlig å kopiere et gammelt tall til dagens journal.",
+      "tekst": "Lene blar i temperaturjournalen. «Jeg finner ikke dagens avlesning. Hvem kan ta kontrollen?» Du har ikke fått målt temperaturen.",
       "conditions": {
         "flagg": {
           "eksp_u3_d18_temp": "venter"
@@ -6290,7 +6290,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Mattrygghet krever et eget avviksspor",
-      "tekst": "Ved vaktslutt må du skille måling, melding og Lenes beslutning. Ingen av samtalene dine har dokumentert at varene kan selges videre.",
+      "tekst": "Før vaktslutt går dere gjennom temperaturjournalen. Det må komme fram om dagens måling er utført, om avvik er meldt, og om varene fortsatt venter på vurdering.",
       "valg": [
         {
           "id": "send_status",
@@ -6330,12 +6330,12 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Vikaren vil gjennomføre en kontroll selv",
-      "tekst": "Vikaren kommer med samme type varekontroll som hun strevde med i uke to. «Denne gangen vil jeg prøve uten at du sier svaret», sier hun. Amir smiler skjevt: «Det der har jeg hørt før.» Du kan gi henne rom til å vise hva hun kan, eller sikre en ny opplæringsøkt hvis det er for travelt til å følge opp ordentlig.",
+      "tekst": "Vikaren kommer bort med en pakke og peker på hylleetiketten. «Kan jeg få prøve å finne riktig varenummer uten at du sier svaret?» Amir står i nærheten. Dere må også holde kassa bemannet.",
       "valg": [
         {
           "id": "la_prove",
           "tekst": "Be vikaren sammenligne et konkret varenummer selv og kontroller svaret",
-          "konsekvensTekst": "Hun sammenligner varenummer og etikett, nøler, og velger riktig. Du kontrollerer resultatet. «Nå kan jeg gjøre denne selv», sier hun. Du kjenner igjen hvor godt det var første gang du fikk det til. Mestringen gjelder denne oppgaven, ikke generell fullmakt.",
+          "konsekvensTekst": "Hun sammenligner varenummeret med etiketten, nøler og velger riktig. Du kontrollerer svaret. «Jeg kan gjøre denne selv nå», sier hun.",
           "effekter": {
             "flagg": {
               "eksp_u3_d19_vikar": "observert"
@@ -6349,7 +6349,7 @@
         {
           "id": "avtal_oppfolging",
           "tekst": "Be Amir eller Lene sette av en konkret opplæringsøkt",
-          "konsekvensTekst": "Du sier at hun fortjener en ordentlig økt, ikke et halvt svar mens køen vokser. Hun nikker. Ny opplæring er etterspurt, men ingen kontroll er gjennomført i denne scenen.",
+          "konsekvensTekst": "Du spør Amir eller Lene om dere kan sette av tid til å øve. Vikaren nikker. Dere har ennå ikke gjennomført kontrollen.",
           "effekter": {
             "flagg": {
               "eksp_u3_d19_vikar": "opplaering_venter"
@@ -6371,12 +6371,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kunden er misfornøyd med ventetiden",
-      "tekst": "En kunde kommer tilbake. Hun er irritert over at prisavviket tok lang tid, men sier også at hun ikke liker å måtte heve stemmen for å bli hørt. Du merker hvor fort du selv får lyst til å forsvare deg. Kundens frustrasjon er virkelig, men du kan ikke love rabatt eller refusjon uten fullmakt.",
+      "tekst": "En kunde kommer bort til kassa. «Jeg har ventet lenge på et svar om prisen. Jeg vil helst slippe å heve stemmen for å bli hørt.» Du kan forklare hva som er kjent om saken, men kan ikke love rabatt eller refusjon uten fullmakt.",
       "valg": [
         {
           "id": "beklag_og_forklar",
           "tekst": "Beklag ventetiden, vis sakens dokumenterte status og be om ansvarlig svar",
-          "konsekvensTekst": "Du lar kunden snakke ut før du forklarer hva som er kontrollert og hvem som må svare. Hun senker stemmen: «Takk for at du faktisk hørte etter.» Det er et godt kundemøte, men ingen rabatt eller refusjon er godkjent.",
+          "konsekvensTekst": "Du lar kunden snakke ut, beklager ventetiden og forklarer hva som er kontrollert og hvem som må svare. Hun senker stemmen. «Takk for at du faktisk hørte etter.» Saken er fortsatt ikke avgjort.",
           "effekter": {
             "flagg": {
               "eksp_u3_d19_klage": "forklart"
@@ -6411,7 +6411,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Trening og tilbakemelding er to ulike resultater",
-      "tekst": "Du kan dokumentere hva vikaren faktisk prøvde, og hvilke kundebeskjeder som ble gitt. Ingen kan utlede forfremmelse eller ekstra lønn av at du støttet kollegene.",
+      "tekst": "Ved vaktslutt ber Lene om en kort oversikt over dagens opplæring og kundeklagen. Hun trenger å vite hva vikaren faktisk gjorde, og hvilke spørsmål kunden fortsatt venter på svar på.",
       "valg": [
         {
           "id": "skill_opplaering_klage",
@@ -6451,7 +6451,7 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Nye vakter må avtales, ikke antas",
-      "tekst": "Lene spør hva du ønsker å kunne gjøre mer selvstendig neste måned. Første uka ville du kanskje bare sagt «alt» for å få flere vakter. Nå ser du forskjellen mellom å hjelpe til og å stå ansvarlig for noe du ikke har fått opplæring i. Lene nevner at neste uke kan bli travel, men har ennå ikke tilbudt en bestemt vakt.",
+      "tekst": "Lene tar fram vaktplanen. «Hvilke oppgaver vil du gjerne lære å gjøre mer selvstendig neste måned?» Hun nevner at neste uke kan bli travel, men har ennå ikke tilbudt deg en bestemt vakt.",
       "valg": [
         {
           "id": "be_om_bekreftelse",
@@ -6469,7 +6469,7 @@
         {
           "id": "si_naar_du_kan",
           "tekst": "Oppgi når du kan jobbe, og presiser at vakten må avtales",
-          "konsekvensTekst": "Du sier når du kan jobbe, og hva du fremdeles trenger hjelp med. Det er lettere enn for tre uker siden å være tydelig. Tilgjengelighet er meldt, ikke tildelt som vakt.",
+          "konsekvensTekst": "Du oppgir når du er tilgjengelig og hvilke oppgaver du fortsatt trenger hjelp med. Lene har ikke bekreftet noen ny vakt.",
           "effekter": {
             "flagg": {
               "eksp_u3_d20_plan": "tilgjengelighet"
@@ -6491,12 +6491,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lønn kommer fra registrert arbeid, ikke gode valg",
-      "tekst": "Vikaren spør hva som teller som arbeidstid. Faktisk arbeidstid og godkjente tillegg føres i egne systemer. Life Story kan vise dilemmaet, men ikke tildele lønn fra et tekstvalg.",
+      "tekst": "Vikaren ser på timelista. «Hvordan fører jeg det hvis jeg må jobbe lenger enn vakta?» Du kan forklare registreringen av faktisk arbeidstid og pauser, og henvise konkrete tidsavvik til Lene.",
       "valg": [
         {
           "id": "forklar_rutinen",
           "tekst": "Forklar registrering av utført tid, pause og godkjenning",
-          "konsekvensTekst": "Du viser korrekt praksis uten å opprette nye lønnskrav.",
+          "konsekvensTekst": "Du viser hvor utført arbeidstid og pauser registreres, og forklarer hvordan avvik fra vaktplanen avklares med Lene.",
           "effekter": {
             "flagg": {
               "eksp_u3_d20_tid": "forklart"
@@ -6531,7 +6531,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Planer og utført arbeid skal ikke blandes",
-      "tekst": "Lenes skiftnotat skal skille de timene som faktisk er jobbet fra vaktønsker og uavklarte tillegg. Et dokumentert ønsker om flere timer er ingen lønnsutbetaling.",
+      "tekst": "Lene trenger en oversikt over utført arbeidstid og eventuelle vaktønsker før hun går videre med planleggingen. Uavklarte tillegg må holdes atskilt fra registrerte timer.",
       "valg": [
         {
           "id": "send_faktisk",
@@ -6571,7 +6571,7 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Tre uker – vurder det som faktisk er gjort",
-      "tekst": "Lene ber om et kort sammendrag fra kassa, lageret, returhenvendelser, mattrygghet og opplæring. For hver post skal det stå hvem som handlet og hva som fortsatt mangler.",
+      "tekst": "Det er siste dag i den tredje arbeidsuka. Lene ber om en oppsummering av arbeidet ved kassa, lageret, returer, mattrygghet og opplæring. Hun vil se hvem som gjorde hva, og hva som gjenstår.",
       "valg": [
         {
           "id": "bygg_sporbar_oversikt",
@@ -6611,7 +6611,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "De åpne sakene trenger ansvar etter uke tre",
-      "tekst": "Amir ser på gammel leveranse, mulig lagerdifferanse og kundesaker. Det er viktig å tildele oppfølging uten å påstå at et ukjent utfall allerede er bestemt.",
+      "tekst": "Amir blar gjennom lista over leveransen, lageret og kundesakene. «Hvem tar disse etter at vi går?» Dere trenger å avklare oppfølgingen av det som fortsatt står åpent.",
       "valg": [
         {
           "id": "send_restliste",
@@ -6651,7 +6651,7 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Den siste ukesrapporten må ha riktig status",
-      "tekst": "Rapporten om de tre ukene skal kunne lagres som utkast eller sendes til Lene. Selv en grundig rapport får ikke automatisk mottakskvittering eller ledergodkjenning.",
+      "tekst": "Du har opplysningene til rapporten om de tre ukene foran deg. Du kan sende det du har dokumentert, med åpne saker, eller lagre rapporten som utkast hvis den trenger mer arbeid.",
       "valg": [
         {
           "id": "send_rapport",
@@ -6692,7 +6692,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Lene bekrefter mottak – ikke alle resultatene",
-      "tekst": "Lene sier uttrykkelig at den sendte rapporten er mottatt. Uavklarte beholdnings- og retursaker må likevel avgjøres særskilt.",
+      "tekst": "Rapporten er sendt. Du kan registrere Lenes mottaksbekreftelse eller la den stå uten registrert kvittering. Lager- og retursakene må avgjøres separat.",
       "conditions": {
         "flagg": {
           "eksp_u3_d21_rapport": "sendt"
@@ -6702,7 +6702,7 @@
         {
           "id": "registrer_mottak",
           "tekst": "Før mottakskvittering og la restpostene fortsatt stå åpne",
-          "konsekvensTekst": "Mottaket er dokumentert, mens uavklarte saker forblir uavgjort.",
+          "konsekvensTekst": "Lene bekrefter mottaket. Du fører kvitteringen, men lar uavklarte saker stå åpne.",
           "effekter": {
             "flagg": {
               "eksp_u3_d21_lene_mottatt": true
@@ -6715,7 +6715,7 @@
         {
           "id": "avvent_loggføring",
           "tekst": "La rapporten stå som sendt uten registrert kvittering",
-          "konsekvensTekst": "Du registrerer ikke et mottak du har valgt å ikke føre i din egen historikk.",
+          "konsekvensTekst": "Du lar rapporten stå som sendt uten registrert mottaksbekreftelse.",
           "effekter": {
             "flagg": {
               "eksp_u3_d21_kvittering_venter": true
@@ -6737,12 +6737,12 @@
       "tilgjengelighet": "start",
       "prioritet": 1,
       "tittel": "Tre uker i butikken – et spor, ikke en oppdiktet premie",
-      "tekst": "Siste vakt i denne historien. Du kjenner lyden fra kassa, vet hvor du finner følgeseddelen og tør å si «det må jeg undersøke». Amir spør om du husker hvor usikker du var første dag. Vikaren vil vise deg en kontroll hun selv har lært. Lene har ennå ikke lovet flere vakter. Noen saker er åpne, men du har lært forskjellen mellom å skjule en feil og å ta ansvar for den.",
+      "tekst": "Du avslutter den tredje arbeidsuka. Kassa piper i butikken, og Amir gjør seg klar til neste skift. På disken ligger notatene fra de tre ukene. Lene spør: «Hva vil du ta med deg videre?» Hun har ennå ikke tilbudt en ny vakt.",
       "valg": [
         {
           "id": "arkiver_fakta",
           "tekst": "Arkiver valgene med åpne restposter og faktisk dokumentert arbeid",
-          "konsekvensTekst": "Du avslutter med å arkivere det du faktisk gjorde, og det du fortsatt skylder svar på. Du vet mer enn på første vakt, uten at spillet gir deg en ufortjent stilling, lønn eller ferdigmelding.",
+          "konsekvensTekst": "Du arkiverer arbeidet og de åpne oppgavene. Du leverer fra deg arbeidsplassen ved vaktslutt.",
           "effekter": {
             "flagg": {
               "eksp_u3_d21_fullfort": true
@@ -6755,7 +6755,7 @@
         {
           "id": "etterspor_videre",
           "tekst": "Arkiver gjennomføringen og spør Lene om neste avtalte steg",
-          "konsekvensTekst": "Du sier til Lene hva du har lært, og spør hvilke oppgaver du kan få øve mer på. Hun tar imot spørsmålet, men lover ingen ny stilling eller vakt. Du avslutter med et eget, ærlig mål.",
+          "konsekvensTekst": "Du går gjennom arbeidet med Lene og spør hvilke oppgaver du kan øve mer på. Hun lytter, men avtaler ingen ny vakt eller stilling i denne samtalen.",
           "effekter": {
             "flagg": {
               "eksp_u3_d21_fullfort": true,
