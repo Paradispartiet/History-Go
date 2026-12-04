@@ -44,3 +44,9 @@ Du våkner et sted. Du har noe du må gjøre, noe du kan gjøre, og tid til å o
 ## Hva som er observert
 
 Den tidligere lokale gjennomgangen fant at kartknapper byttet visning uten å ta spilleren videre, og at en lagret scene kunne overleve History Go uten at spilleren ble tatt tilbake til den. Den private klikkprototypen demonstrerte en mulig rytme med avstikker, forsinkelse og valg om pause; den er ikke Civication-appen. Den gamle integrerte planen dokumenterer en organisk 21-dagers nettlesertest med simulert kontotransport; den beviser ikke denne nye kart- og romruta. Oppdatert vurdering på #7702: verifiser hvert overgangsledd for seg i test. Hele dagen, ordentlig tidsstyrt avtale og faktisk mobil-/kontogjennomgang står åpne.
+
+### Avtalepilot: lunsj ved Deichman Bjørvika
+
+Den eksisterende private lunsjhendelsen for spillere med sosial profil har nå et konkret sted og en siste møtetid i #7702. Min dag viser sted og frist. Kartet viser beregnet ankomst og sier fra før en reise som blir for sen. Den opprinnelige innboksen lar spilleren møte kjenningen hvis figuren faktisk er framme og klokka ikke har passert 12.30. Ved forsinkelse kan spilleren sende beskjed. Det ordinære alternativet om å ta pausen alene er alltid tilgjengelig. Ankomst og navigasjon er ikke svar; møtet og meldingen er to ulike, uttrykkelige utfall. Endringen bruker sjekk ved svar, ikke et nytt register for avtaler.
+
+Avgrensning: den ordinære private fasemalen velges ut fra eksisterende profilsignaler når den brukes av dagskøen, og vil ikke dukke opp hos alle. Piloten legger ikke en ny hendelse i arbeidsledigløpet og påtvinger ingen en lunsj. DOM-prøven bruker den publiserte kildetypen med testprofil, appens markup, stedskort, spillklokke og faktiske svarmotor. Den beviser ikke en komplett, innlogget spilldag eller bred mobilakseptanse.

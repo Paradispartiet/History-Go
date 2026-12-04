@@ -634,11 +634,19 @@
         + "</div>";
     }
 
-    return ""
+    const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    const appointment = spatial?.getAppointmentForAction?.(mailId);
+    return (appointment?.message
+      ? '<p class="civi-next-action-sub" role="status">' + escapeHtml(appointment.message) + '</p>'
+      : "")
       + "<div class=\"civi-next-action-choices\" role=\"group\" aria-label=\"Svaralternativer\">"
       + choices.map(function (choice) {
         const choiceId = String(choice?.id || "").trim();
         if (!choiceId) return "";
+        if (appointment && (
+          (choiceId === appointment.meetChoice && appointment.state !== "ready") ||
+          (choiceId === appointment.lateChoice && appointment.state !== "late")
+        )) return "";
         return "<button class=\"civi-btn\" type=\"button\" data-civi-next-action-answer=\"1\" data-mail-id=\""
           + escapeHtml(mailId) + "\" data-choice-id=\"" + escapeHtml(choiceId) + "\">"
           + escapeHtml(choice?.label || choiceId) + "</button>";
@@ -972,6 +980,8 @@
     disableAnswerButtons();
 
     const action = getCurrentAction();
+    const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    const appointment = spatial?.getAppointmentForAction?.(mailId);
     answerDebugContext = {
       mailId,
       choiceId,
@@ -1042,13 +1052,18 @@
               });
           }
         if (answerResult?.ok === false) {
-          notifyFailure("Kunne ikke svare på mail", answerResult);
+          notifyFailure(answerResult.reason === "appointment_not_available"
+            ? "Avtalen har endret seg. Se valgene som fortsatt er åpne."
+            : "Kunne ikke svare på mail", answerResult);
           if (answerResult.reason === "not_found" && action?.source === "day_phase"
               && action?.status === "queued") {
             return deliverQueuedAction();
           }
           render();
           return answerResult;
+        }
+        if (appointment && answerResult?.ok === true && answerResult.feedback) {
+          try { window.showToast?.(String(answerResult.feedback)); } catch (_e) {}
         }
         dispatchNextActionUpdates();
         return advanceUntilNextRealAction().then(function (progressResult) {
@@ -1262,7 +1277,7 @@
   }
 
   function setupEvents() {
-    ["civi:dayPhaseChanged", "civi:inboxChanged", "updateProfile"].forEach(function (eventName) {
+    ["civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "updateProfile"].forEach(function (eventName) {
       window.addEventListener(eventName, refresh);
     });
   }

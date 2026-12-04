@@ -477,8 +477,13 @@
     menu.travelQuote = quote;
     menu.travel.disabled = !quote?.ok;
     menu.travel.textContent = quote?.ok ? `Dra dit · ${quote.durationMinutes} spillmin` : "Dra dit";
+    const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    const appointment = spatial?.getCurrentAppointmentAt?.(place.id);
+    const arrivesLate = appointment && quote?.ok && quote.arrivalMinute > appointment.deadline;
     menu.travelHint.textContent = quote?.ok
       ? `Ankomst kl. ${clockLabel(quote.arrivalMinute)} i Civication. Ikke et fysisk besøk i History Go.`
+        + (appointment ? ` ${appointment.deadlineText} for møtet.` : "")
+        + (arrivesLate ? " Denne reisen rekker ikke møtet." : "")
       : travelMessage(quote?.reason);
   }
 

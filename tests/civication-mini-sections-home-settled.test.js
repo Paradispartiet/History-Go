@@ -306,3 +306,125 @@ run();
   dom.window.close();
   console.log("PASS: confirmed map action advances the same clock and reaches Min dag.");
 })();
+
+// The real authored lunch event, original app DOM, shared clock, travel,
+// inbox and answer pipeline. Profile signals are a fixture, not earned merits.
+(async function checkDeichmanAppointment() {
+  const read = rel => fs.readFileSync(path.join(repoRoot, rel), "utf8");
+  const dom = new JSDOM(read("Civication.html"), {
+    runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.test/Civication.html"
+  });
+  const w = dom.window;
+  const scripts = [
+    "core/CivicationStorageAdapter.js", "core/civicationState.js", "core/civicationCalendar.js",
+    "systems/day/dayCalendarBridge.js", "core/CivicationTravelState.js",
+    "systems/civicationMailEngine.js", "core/civicationEventEngine.js",
+    "systems/civicationSceneInteraction.js", "systems/day/dayChoiceDirector.js",
+    "systems/civicationPrivatePhaseMailBuilder.js", "systems/civicationNextActionSelector.js",
+    "ui/CivicationMiniSectionsUI.js", "ui/CivicationNextActionUI.js",
+    "systems/civicationSpatialDayBridge.js", "ui/CivicationHistoryGoPlaceLayer.js"
+  ];
+  try {
+    scripts.forEach(name => w.eval(read("js/Civication/" + name)));
+    w.CivicationJsonStore = { fetchJson: async path => JSON.parse(read(path)) };
+    w.dispatchEvent(new w.Event("civi:booted"));
+    w.CivicationMiniSectionsUI.boot();
+    w.CivicationCalendar.setClock({ dayIndex: 1, phase: "lunch", currentMinutes: 720, shiftStartMinutes: 480 });
+    const source = await w.CivicationPrivatePhaseMailBuilder.buildPhaseMail("lunch", null, {
+      date: "2026-12-04", signals: { profileTags: ["social"], privatePhaseWeights: { social: 1 } }
+    });
+    assert.equal(source.source_mail_id, "private_lunch_nettverk_profile_002");
+    const deichman = { id: "deichman_bjorvika", name: "Deichman Bjørvika", lat: 59.9087, lon: 10.7521 };
+    const station = { id: "jernbanetorget", name: "Jernbanetorget", lat: 59.911, lon: 10.750 };
+    w.PLACES = [deichman, station];
+    const engine = new w.CivicationEventEngine({ maxInbox: 8 });
+    w.HG_CiviEngine = engine;
+    const clock = w.CivicationCalendar;
+    const travel = w.CivicationTravelState;
+    const board = w.CivicationSpatialDayBridge;
+    const ui = w.CivicationNextActionUI;
+    const $ = selector => w.document.querySelector(selector);
+    const $choice = id => $(`#civiNextActionModalBody [data-choice-id="${id}"]`);
+    const tick = () => new Promise(resolve => require("node:timers").setTimeout(resolve, 60));
+    const selected = id => w.CivicationMailEngine.getMail(id);
+    const outcomes = [];
+    w.showToast = text => outcomes.push(text);
+    async function clickChoice(id) {
+      $choice(id).click();
+      for (let retry = 0; retry < 8 && ui.isAnswerInFlight(); retry += 1) await tick();
+      assert.equal(ui.isAnswerInFlight(), false, "answer completed");
+    }
+    engine.enqueueEvent(source);
+    const second = { id: "other_pending", phase_tag: "lunch", subject: "Før lunsj", choices: [{ id: "ok", label: "OK" }] };
+    engine.enqueueEvent(second);
+    assert.equal(engine.getPendingEvent().event.id, second.id);
+    const blocked = await engine.answer(source.id, "A");
+    assert.equal(blocked.reason, "appointment_not_available");
+    assert.equal(selected(source.id).status, "pending", "no implicit meeting from looking at the map");
+    engine.setInbox(engine.getInbox().filter(row => row.event?.id !== second.id));
+
+    board.decorateMinDay();
+    assert.match($("#civiSpatialDayPlan").textContent, /Deichman Bjørvika.*12\.30/);
+    $(`[data-civi-spatial-plan-id="${source.id}"]`).click();
+    assert.equal($("#civiHgPlaceMenuTitle").textContent, "Deichman Bjørvika");
+    $('[data-place-action="day"]').click();
+    assert.equal(clock.getClock().currentMinutes, 720);
+    assert.equal(travel.getCurrentLocation(), null);
+    board.decorateMinDay();
+    $('[data-civi-spatial-appointment-id]').click();
+    await tick();
+    assert.equal($choice("A"), null);
+    assert.equal($choice("C"), null);
+    assert.ok($choice("B"), "declining always remains possible");
+    const take = place => {
+      const result = travel.takeMapTravel(place, travel.previewMapTravel(place));
+      assert.equal(result.ok, true);
+    };
+    take(station);
+    assert.equal(board.getAppointmentForAction(source.id).state, "travel");
+    board.decorateNextAction();
+    $("[data-civi-spatial-open-map]").click();
+    assert.equal($("#civiHgPlaceMenuTitle").textContent, "Deichman Bjørvika");
+    $('[data-place-action="travel"]').click();
+    $('[data-place-action="day"]').click();
+    board.decorateMinDay();
+    $('[data-civi-spatial-appointment-id]').click();
+    assert.equal(clock.getClock().currentMinutes, 750, "deadline is inclusive");
+    assert.equal(selected(source.id).status, "pending", "physical arrival in the simulation does not answer the mail");
+    ui.render();
+    assert.ok($choice("A"));
+    assert.equal($choice("C"), null);
+    await clickChoice("A");
+    assert.equal(selected(source.id).status, "resolved");
+    assert.equal(selected(source.id).answeredChoiceId, "A");
+    assert.ok(outcomes.some(text => /god prat/.test(text)));
+
+    clock.setClock({ dayIndex: 2, phase: "lunch", currentMinutes: 720 });
+    assert.equal(board.describeAppointment(source).state, "unavailable", "yesterday's appointment cannot reopen");
+    const late = await w.CivicationPrivatePhaseMailBuilder.buildPhaseMail("lunch", null, {
+      date: "2026-12-04", runtimeInstanceKey: "__game_day_2",
+      signals: { profileTags: ["social"], privatePhaseWeights: { social: 1 } }
+    });
+    engine.enqueueEvent(late);
+    assert.equal(board.getAppointmentForAction(late.id).state, "travel", "yesterday's place is not today's arrival");
+    take(station);
+    take({ id: "gamle_deichman", name: "Gamle Deichman" });
+    w.CivicationHistoryGoPlaceLayer.openPlaceMenu(deichman);
+    assert.match($("[data-place-travel-hint]").textContent, /12:45.*12\.30.*rekker ikke/);
+    $('[data-place-action="travel"]').click();
+    $('[data-place-action="day"]').click();
+    assert.equal(clock.getClock().currentMinutes, 765);
+    ui.render();
+    assert.equal($choice("A"), null);
+    assert.ok($choice("C"));
+    assert.ok($choice("B"));
+    assert.equal((await engine.answer(late.id, "A")).reason, "appointment_not_available");
+    await clickChoice("C");
+    assert.equal(selected(late.id).answeredChoiceId, "C");
+    assert.ok(outcomes.some(text => /gått videre/.test(text)));
+    assert.equal(w.localStorage.getItem("visited_places"), null);
+    console.log("PASS: the original Deichman lunch responds to place and time in the existing inbox.");
+  } finally {
+    dom.window.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

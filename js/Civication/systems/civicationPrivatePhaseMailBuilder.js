@@ -307,6 +307,8 @@
     const baseId = slugify(chosen?.id || `${phase}_private`);
     const eventId = `${baseId}__private_${date}_${phase}${runtimeInstanceKey}`;
 
+    const appointment = chosen?.spatial_appointment;
+    const dayIndex = window.CivicationCalendar?.getClock?.()?.dayIndex;
     const event = stampPrivateFields({
       id: eventId,
       thread_key: `private.mail.${slugify(eventId)}`,
@@ -322,6 +324,7 @@
         ? chosen.situation.map(norm).filter(Boolean)
         : [norm(chosen?.situation)].filter(Boolean),
       choices: normalizeChoices(chosen?.choices),
+      ...(appointment ? { spatial_appointment: { ...appointment, day_index: dayIndex } } : {}),
       narrative_arc: `privat_${phase}`,
       daily_mail_meta: {
         date,

@@ -108,11 +108,56 @@
     };
   }
 
+  function describeAppointment(value) {
+    const event = eventOf(value);
+    const spec = event.spatial_appointment;
+    if (!spec) return null;
+    const placeId = norm(spec.place_id);
+    const deadline = spec.deadline_minute;
+    const meetChoice = norm(spec.meet_choice);
+    const lateChoice = norm(spec.late_choice);
+    const valid = placeId && norm(spec.place_name) && Number.isInteger(deadline) && deadline >= 0 && deadline < 1440;
+    const clock = W.CivicationCalendar?.getClock?.();
+    const time = clock?.currentMinutes;
+    const phase = phaseOf(event);
+    const active = phase && phase === clock?.phase && Number.isInteger(time) &&
+      Number.isInteger(spec.day_index) && spec.day_index === clock?.dayIndex;
+    const location = W.CivicationTravelState?.getCurrentLocation?.();
+    const here = location?.status === "arrived" && location.dayIndex === clock?.dayIndex &&
+      location.placeId === placeId && Number.isInteger(location.calendarMinute) && location.calendarMinute <= time;
+    const deadlineText = valid ? `Senest kl. ${String(Math.floor(deadline / 60)).padStart(2, "0")}.${String(deadline % 60).padStart(2, "0")}` : "";
+    if (!valid || !active) return { deadlineText, meetChoice, lateChoice, state: "unavailable", message: "" };
+    const state = time > deadline ? "late" : here ? "ready" : "travel";
+    const message = state === "late" ? "Du rakk ikke møtet. Du kan sende en beskjed."
+      : state === "ready" ? "Du er framme i tide. Du kan møte kjenningen."
+        : "Du er ikke framme. Se reisetid på kartet.";
+    return { deadline, deadlineText, meetChoice, lateChoice, state, message };
+  }
+
+  function getAppointmentForAction(id) {
+    return describeAppointment(findRawMailById(id));
+  }
+
+  function getCurrentAppointmentAt(placeId) {
+    const action = getCurrentAction();
+    if (!action || action.map_context?.place_id !== norm(placeId)) return null;
+    const appointment = getAppointmentForAction(action.id);
+    return appointment?.state !== "unavailable" ? appointment : null;
+  }
+
   function resolveMailContext(mail, activeOverride) {
     const ev = eventOf(mail);
     const active = activeOverride || activePosition() || {};
     const explicit = normalizeMapContext(ev.map_context || mail?.map_context);
     if (explicit) return explicit;
+
+    const appointment = ev.spatial_appointment;
+    if (norm(appointment?.place_id) && norm(appointment?.place_name)) {
+      return normalizeMapContext({
+        place_id: appointment.place_id, label: appointment.place_name,
+        purpose: "møte", relevance: "optional", source: "appointment"
+      });
+    }
 
     const taskPayload = cleanObject(ev.task_payload || mail?.task_payload);
     const phase = phaseOf(ev) || phaseOf(mail);
@@ -482,7 +527,15 @@
     const section = document.createElement("section");
     section.id = PLAN_ID;
     section.setAttribute("aria-label", "Dagens steder");
-    section.innerHTML = `<h4>Dagens steder</h4><ul>${plan.map((row) => `<li><span class="civi-spatial-state">${stateLabel(row.state)}</span><span class="civi-spatial-copy"><strong>${escapeHtml(row.subject)}</strong><small>📍 ${escapeHtml(row.map_context.label || row.map_context.place_id || row.map_context.district_id || "Sted")}</small></span><button type="button" class="civi-spatial-map-btn" data-civi-spatial-plan-id="${escapeHtml(row.id || "")}">Kart</button></li>`).join("")}</ul>`;
+    section.innerHTML = `<h4>Dagens steder</h4><ul>${plan.map((row) => {
+      const appointment = getAppointmentForAction(row.id);
+      const when = appointment?.deadlineText ? ` · ${escapeHtml(appointment.deadlineText)}` : "";
+      const message = row.action && appointment?.message ? `<small>${escapeHtml(appointment.message)}</small>` : "";
+      const open = row.action && appointment
+        ? `<button type="button" class="civi-spatial-map-btn" data-civi-spatial-appointment-id="${escapeHtml(row.id)}">Åpne avtalen</button>`
+        : "";
+      return `<li><span class="civi-spatial-state">${stateLabel(row.state)}</span><span class="civi-spatial-copy"><strong>${escapeHtml(row.subject)}</strong><small>📍 ${escapeHtml(row.map_context.label || row.map_context.place_id || row.map_context.district_id || "Sted")}${when}</small>${message}</span><span><button type="button" class="civi-spatial-map-btn" data-civi-spatial-plan-id="${escapeHtml(row.id || "")}">Kart</button>${open}</span></li>`;
+    }).join("")}</ul>`;
     panel.appendChild(section);
     return true;
   }
@@ -527,7 +580,23 @@
     const target = event?.target;
     if (!target?.closest) return;
     const mapBtn = target.closest("[data-civi-spatial-open-map]");
-    if (mapBtn) { event.preventDefault(); openAction(getCurrentAction()); return; }
+    if (mapBtn) {
+      event.preventDefault();
+      const action = getCurrentAction();
+      if (action?.map_context && getAppointmentForAction(action.id)) {
+        W.CivicationMiniSectionsUI?.closePopup?.();
+        openPlannedPlace(action.map_context);
+      } else openAction(action);
+      return;
+    }
+    const appointmentBtn = target.closest("[data-civi-spatial-appointment-id]");
+    if (appointmentBtn) {
+      event.preventDefault();
+      const action = getCurrentAction();
+      const id = appointmentBtn.getAttribute("data-civi-spatial-appointment-id");
+      if (action?.id === id && getAppointmentForAction(id)) W.CivicationNextActionUI?.open?.();
+      return;
+    }
     const planBtn = target.closest("[data-civi-spatial-plan-id]");
     if (planBtn) {
       event.preventDefault();
@@ -548,7 +617,7 @@
   function boot() {
     if (typeof document === "undefined") return false;
     document.addEventListener("click", handleClick);
-    ["civi:dataReady", "civi:booted", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:lifestoryChanged", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
+    ["civi:dataReady", "civi:booted", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
     [0, 120, 500, 1400].forEach((ms) => setTimeout(scheduleRender, ms));
     return true;
   }
@@ -557,6 +626,9 @@
     PHASES,
     normalizeMapContext,
     resolveMailContext,
+    describeAppointment,
+    getAppointmentForAction,
+    getCurrentAppointmentAt,
     enrichAction,
     getDayPlan,
     contextAnchor,
