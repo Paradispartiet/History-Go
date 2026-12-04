@@ -65,6 +65,17 @@ function containsTerm(sentence, terms) {
   return terms.some((term) => lower.includes(term));
 }
 
+
+// Match complete words/phrases. A name such as Göteborg, Løvborg or
+// Kaltenborn is not the current-residence verb "bor".
+export function containsCurrentTerm(sentence) {
+  const words = sentence.toLocaleLowerCase('nb').match(/[\p{L}\p{M}\p{N}_]+/gu) ?? [];
+  return CURRENT_TERMS.some(term => {
+    const parts = term.split(' ');
+    return words.some((_, start) => parts.every((part, offset) => words[start + offset] === part));
+  });
+}
+
 function daysBetween(later, earlier) {
   return Math.floor((later.getTime() - earlier.getTime()) / 86_400_000);
 }
@@ -268,7 +279,7 @@ export function validatePeopleClaimsDocument(document, profile, options = {}) {
       if (containsTerm(sentence, STRONG_TERMS) && !mappedClaims.some((claim) => claim.evidence_level === 'explicit')) {
         errors.push(`${prefix}: sterk påstand i ${surface} setning ${number} mangler explicit claim`);
       }
-      if (containsTerm(sentence, CURRENT_TERMS)) {
+      if (containsCurrentTerm(sentence)) {
         const currentClaims = mappedClaims.filter((claim) => claim.temporal_status === 'current');
         if (!currentClaims.length) {
           errors.push(`${prefix}: nåtidspåstand i ${surface} setning ${number} mangler current claim`);
