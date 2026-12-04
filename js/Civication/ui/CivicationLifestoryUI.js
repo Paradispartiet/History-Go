@@ -1707,6 +1707,9 @@
     const canPreviewMap = state.rolle === "arbeidsledig"
       && scene.id === "rytme_01_dagen_flyter"
       && typeof document.getElementById("btnCiviMap")?.click === "function";
+    const canVisitPsychology = state.rolle === "arbeidsledig"
+      && scene.id === "rytme_01_dagen_flyter"
+      && typeof window.CivicationLifestoryActions?.openPsychologyRoom === "function";
     const representative = state.personRepresentanter?.[scene.avsender];
     const Runner = /** @type {any} */ (window).CivicationLifestoryRunner;
     const valgHtml = (scene.valg || []).map((valg, index) => {
@@ -1743,7 +1746,10 @@
         ? '<p class="muted"><strong>Fra History Go:</strong> ' + escapeLiteral(representative.beskrivelse) + '</p>' : "")
       + dramatizationNote(sceneHasRepresentative(scene))
       + "<div class=\"civi-lifestory-threadline\">Tråd: <strong>" + escapeHtml(formatThreadTitle(thread || { id: scene.threadId })) + "</strong>" + (ts ? " <span class=\"civi-thread-badge is-" + escapeHtml(ts.status) + "\">" + escapeHtml(formatThreadStatus(ts.status)) + "</span>" : "") + "</div>"
-      + (canPreviewMap ? '<div data-lifestory-map-preview><button class="civi-btn" type="button" data-lifestory-preview-map>Se kartet før du velger</button></div>' : "")
+      + (canPreviewMap || canVisitPsychology ? '<div data-lifestory-map-preview>'
+        + (canPreviewMap ? '<button class="civi-btn" type="button" data-lifestory-preview-map>Se kartet før du velger</button>' : "")
+        + (canVisitPsychology ? '<button class="civi-btn" type="button" data-lifestory-psychology>Åpne Psykologirommet</button>' : "")
+        + '</div>' : "")
       + "<div class=\"civi-lifestory-choices\" aria-label=\"Valg\">" + valgHtml + "</div>"
       + "</article>";
   }
@@ -2469,6 +2475,16 @@
         audioOwner = /** @type {HTMLElement} */ (panel);
         stopVoiceInput();
         readStoryAudio(/** @type {HTMLElement} */ (panel), true);
+        return;
+      }
+      if (target.closest("[data-lifestory-psychology]")) {
+        if (typeof window.CivicationLifestoryActions?.openPsychologyRoom !== "function") return;
+        if (typeof stopVoiceInput === "function") {
+          handsFreeEnabled = false; audioEnabled = false; audioKey = "";
+          stopVoiceInput(); stopStoryAudio(); updateAudioControls(/** @type {HTMLElement} */ (panel));
+        }
+        // This optional detour neither answers a scene nor imports reflections.
+        window.CivicationLifestoryActions.openPsychologyRoom();
         return;
       }
       if (target.closest("[data-lifestory-preview-map]")) {
