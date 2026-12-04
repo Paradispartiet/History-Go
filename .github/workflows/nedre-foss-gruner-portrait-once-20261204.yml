@@ -55,6 +55,19 @@ jobs:
           const a=JSON.parse(fs.readFileSync('/tmp/nedre-foss-images-before.json','utf8'));
           for (const k of ['totalPeople','peopleWithoutImage','externalImageUrls','localImagesWithoutImageMeta','unknownOrDisallowedLicenses','invalidEditorialIllustrationMetadata','invalidEditorialIllustrationFiles','missingLocalImageFiles','duplicateOrCollidingImageFiles']) assert.ok(Number.isInteger(a[k]) && a[k]>=0,k);
           JS
+      - name: Snapshot existing generated People rows
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const manifest=read('data/runtime/people-all.json');
+          assert.equal(manifest.schema,'history-go-runtime-shards-v1');
+          const rows=manifest.files.flatMap(p=>read(p));
+          assert.equal(rows.filter(p=>p.id==='friedrich_gruner').length,1);
+          fs.writeFileSync('/tmp/nedre-foss-people-runtime-before.json',JSON.stringify(rows));
+          JS
       - name: Register precisely reviewed museum image candidate
         run: |
           set -euo pipefail
@@ -228,6 +241,14 @@ jobs:
           assert.deepEqual(r.place.historical_events,source.historical_events);
           assert.equal(r.place.historical_events[0].imageMeta.credit,'Photo: Tore Sætre / Wikimedia');
           assert.ok(!r.events.some(e=>e.id==='nedre_foss_gard_brann_2015'));
+          const manifest=JSON.parse(fs.readFileSync('data/runtime/people-all.json','utf8'));
+          assert.equal(manifest.schema,'history-go-runtime-shards-v1');
+          const all=manifest.files.flatMap(p=>JSON.parse(fs.readFileSync(p,'utf8')));
+          const before=JSON.parse(fs.readFileSync('/tmp/nedre-foss-people-runtime-before.json','utf8'));
+          assert.equal(all.filter(p=>p.id==='friedrich_gruner').length,1);
+          assert.deepEqual(all.filter(p=>p.id!=='friedrich_gruner'),before.filter(p=>p.id!=='friedrich_gruner'),'Unrelated runtime People rows changed');
+          assert.deepEqual(all.find(p=>p.id==='friedrich_gruner'),r.people.find(p=>p.id==='friedrich_gruner'));
+          console.log('People shard regeneration: only Friedrich Gruner changed');
           JS
       - name: Commit only verified portrait and event files
         run: |
@@ -236,7 +257,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           while IFS= read -r file; do
             case "$file" in
-              "$PERSON"|"$CLAIMS"|"$REPORT"|"$BASELINE_REPORT"|"$PLACE"|"$ASSET"|data/places/places_index.json|data/quiz/production_context/historie/nedre_foss.json|data/people/people_image_candidates.json|data/people/people_image_attributions.json|bilder/kort/people/friedrich_gruner.jpg|data/runtime/place-open/nedre_foss.json) git add -- "$file" ;;
+              "$PERSON"|"$CLAIMS"|"$REPORT"|"$BASELINE_REPORT"|"$PLACE"|"$ASSET"|data/places/places_index.json|data/quiz/production_context/historie/nedre_foss.json|data/people/people_image_candidates.json|data/people/people_image_attributions.json|bilder/kort/people/friedrich_gruner.jpg|data/runtime/place-open/nedre_foss.json|data/runtime/people-all.json|data/runtime/people-all/part-[0-9][0-9][0-9].json) git add -A -- "$file" ;;
               *) echo "Unexpected modified file: $file"; exit 1 ;;
             esac
           done < <(git ls-files -m -o --exclude-standard)
