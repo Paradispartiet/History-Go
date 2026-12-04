@@ -1700,6 +1700,13 @@
   function renderSceneHtml(scene) {
     const thread = content.threads.find((t) => t.id === scene.threadId);
     const ts = state.threadState[scene.threadId];
+    // A story setting is not the player's actual position on the city map.
+    const sceneSetting = (content.role.symposium?.steder || []).find((place) => place.id === scene.stedId);
+    // Day-one dramaturgy pilot: let the player inspect the city before committing
+    // a narrative choice. The existing map control owns the mode transition.
+    const canPreviewMap = state.rolle === "arbeidsledig"
+      && scene.id === "rytme_01_dagen_flyter"
+      && typeof document.getElementById("btnCiviMap")?.click === "function";
     const representative = state.personRepresentanter?.[scene.avsender];
     const Runner = /** @type {any} */ (window).CivicationLifestoryRunner;
     const valgHtml = (scene.valg || []).map((valg, index) => {
@@ -1730,11 +1737,13 @@
       + " data-lifestory-spoken-message=\"" + (scene.avsender ? /^(melding|sms|mail|e-post|telefon|dialog|samtale|brev)$/i.exec(String(scene.visningstype || ""))?.[0].toLowerCase() || "" : "") + "\">"
       + "<div class=\"civi-lifestory-kicker\"><span>NÅ</span><span>" + escapeHtml(viewPhaseName(scene.fase)) + "</span><span>" + escapeHtml(scene.visningstype) + "</span>" + (scene.avsender ? "<span>Fra " + escapeHtml(personNavn(scene.avsender)) + "</span>" : "") + "</div>"
       + "<h3>" + escapeHtml(scene.tittel) + "</h3>"
+      + (sceneSetting?.navn ? '<p class="muted">Scenested: ' + escapeHtml(sceneSetting.navn) + '</p>' : "")
       + "<p>" + escapeHtml(scene.tekst) + "</p>"
       + (representative?.personId && representative.beskrivelse
         ? '<p class="muted"><strong>Fra History Go:</strong> ' + escapeLiteral(representative.beskrivelse) + '</p>' : "")
       + dramatizationNote(sceneHasRepresentative(scene))
       + "<div class=\"civi-lifestory-threadline\">Tråd: <strong>" + escapeHtml(formatThreadTitle(thread || { id: scene.threadId })) + "</strong>" + (ts ? " <span class=\"civi-thread-badge is-" + escapeHtml(ts.status) + "\">" + escapeHtml(formatThreadStatus(ts.status)) + "</span>" : "") + "</div>"
+      + (canPreviewMap ? '<div data-lifestory-map-preview><button class="civi-btn" type="button" data-lifestory-preview-map>Se kartet før du velger</button></div>' : "")
       + "<div class=\"civi-lifestory-choices\" aria-label=\"Valg\">" + valgHtml + "</div>"
       + "</article>";
   }
@@ -2460,6 +2469,17 @@
         audioOwner = /** @type {HTMLElement} */ (panel);
         stopVoiceInput();
         readStoryAudio(/** @type {HTMLElement} */ (panel), true);
+        return;
+      }
+      if (target.closest("[data-lifestory-preview-map]")) {
+        const mapButton = document.getElementById("btnCiviMap");
+        if (!mapButton || typeof mapButton.click !== "function") return;
+        // This is navigation only, not onChoose(), travel, quiz or day advancement.
+        if (typeof stopVoiceInput === "function") {
+          handsFreeEnabled = false; audioEnabled = false; audioKey = "";
+          stopVoiceInput(); stopStoryAudio(); updateAudioControls(/** @type {HTMLElement} */ (panel));
+        }
+        mapButton.click();
         return;
       }
       const choiceBtn = target.closest("[data-lifestory-choice]");
