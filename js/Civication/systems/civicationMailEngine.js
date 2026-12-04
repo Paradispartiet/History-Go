@@ -491,6 +491,59 @@
       }
       return { ok: true, mail: envelope };
     },
+    // Resolve only the exact private invitation. No generic job answer,
+    // thread suppression, relationship effect or elapsed time.
+    recordWalkInvitationResponse(mailId, response) {
+      const id = String(mailId || "").trim();
+      const store = migrateOldInboxIfNeeded();
+      const row = (store.items || []).find(m => m.id === id && m.event?.id === id);
+      const ev = row?.event;
+      const p = ev?.activityProposal;
+      if (!row || row.deleted || row.archived || row.resolved
+        || ev?.actionId !== "invite" || ev?.channel !== "private"
+        || p?.kind !== "park_walk" || p.status !== "proposed") return { ok:false, reason:"not_pending" };
+      const kind = response?.kind;
+      if (!["accepted", "declined", "counterproposed", "expired"].includes(kind))
+        return { ok:false, reason:"invalid_response" };
+      const clock = window.CivicationCalendar?.getClock?.();
+      if (!Number.isSafeInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes))
+        return { ok:false, reason:"clock_unavailable" };
+      const expired = clock.dayIndex > p.dayIndex
+        || (clock.dayIndex === p.dayIndex && (clock.currentMinutes >= p.startMinute || clock.phase !== p.phase));
+      if (kind === "expired" ? !expired : expired || clock.dayIndex !== p.dayIndex)
+        return { ok:false, reason:"stale" };
+      if (kind === "accepted" || kind === "counterproposed") {
+        const end = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+        const start = kind === "accepted" ? p.startMinute : response.startMinute;
+        if (!Number.isInteger(start) || start <= clock.currentMinutes
+          || !Number.isFinite(end) || start + 30 >= Math.min(end,1440))
+          return { ok:false, reason:"invalid_time" };
+        if (kind === "accepted" && store.items.some(other => {
+          const q = other.event?.activityProposal;
+          return other.id !== id && q?.status === "accepted" && q.dayIndex === p.dayIndex
+            && q.startMinute < p.endMinute && p.startMinute < q.endMinute;
+        })) return { ok:false, reason:"overlap" };
+      }
+      const proposal = { ...p, status:kind, respondedAtMinute:clock.currentMinutes,
+        ...(kind === "counterproposed" ? { counterStartMinute:response.startMinute, counterEndMinute:response.startMinute+30 } : {}) };
+      const responseText = kind === "accepted" ? "Gåturen er avtalt."
+        : kind === "declined" ? "Vennen takket nei."
+        : kind === "expired" ? "Tidspunktet passerte uten svar."
+        : "Vennen foreslo et annet tidspunkt. Ingen ny avtale er bekreftet.";
+      const next = { ...row, read:true, resolved:true, status:"resolved", resolvedAt:new Date().toISOString(),
+        event:{ ...ev, status:kind, activityProposal:proposal, activityResponseText:responseText } };
+      try {
+        saveStore({ ...store, items:store.items.map(m => m.id === id ? next : m) });
+      } catch { return { ok:false, reason:"storage" }; }
+      return { ok:true, proposal, responseText };
+    },
+    getAcceptedWalkAppointments(dayIndex) {
+      return (migrateOldInboxIfNeeded().items || []).filter(row =>
+        row.event?.activityProposal?.kind === "park_walk"
+        && row.event.activityProposal.status === "accepted"
+        && row.event.activityProposal.dayIndex === dayIndex
+      ).map(row => ({ id:row.id, friendName:row.event.friendName, ...row.event.activityProposal }));
+    },
     markRead(mailId) {
       const store = migrateOldInboxIfNeeded();
       const readIds = [mailId];
