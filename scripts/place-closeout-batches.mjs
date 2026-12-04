@@ -5,6 +5,21 @@ import { pathToFileURL } from 'node:url';
 export const BATCH_SIZE = 4;
 export const PLACE_TIMEOUT_MS = 20 * 60 * 1000;
 
+// On the Linux Actions runner, GNU timeout signals the command's process
+// group, including ordinary descendants of npm/node. Killing only the direct
+// child can leave descendants running into the next Place. This is not a
+// guarantee for processes that deliberately create a separate session.
+export function spawnCloseoutCommand(command, args, options) {
+  if (process.platform !== 'linux') return spawnSync(command, args, options);
+  const result = spawnSync('timeout', ['--signal=KILL', `${options.timeout / 1000}s`, command, ...args], {
+    stdio: options.stdio,
+  });
+  if (result.signal === 'SIGKILL' || result.status === 137) {
+    return { ...result, error: { code: 'ETIMEDOUT' } };
+  }
+  return result;
+}
+
 function validateIds(ids) {
   if (!Array.isArray(ids) || ids.some(id => typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id))) {
     throw new Error('Invalid Place IDs');
@@ -21,7 +36,7 @@ export function makeBatches(ids) {
   return batches;
 }
 
-export function runBatch(ids, { spawn = spawnSync, now = Date.now, log = console.log } = {}) {
+export function runBatch(ids, { spawn = spawnCloseoutCommand, now = Date.now, log = console.log } = {}) {
   validateIds(ids);
   if (ids.length < 1 || ids.length > BATCH_SIZE) throw new Error('Invalid batch size');
   const results = [];

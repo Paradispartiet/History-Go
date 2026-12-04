@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeBatches, runBatch, PLACE_TIMEOUT_MS } from '../scripts/place-closeout-batches.mjs';
+import { makeBatches, runBatch, PLACE_TIMEOUT_MS, spawnCloseoutCommand } from '../scripts/place-closeout-batches.mjs';
+import { mkdtempSync, existsSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 
 test('empty, single, and uneven batch plans preserve order and exact coverage', () => {
   assert.deepEqual(makeBatches([]), []);
@@ -45,4 +49,24 @@ test('timeout fails the affected Place and continues with other targets', () => 
   const results = runBatch(['a','b'], { now: () => 0, log: () => {}, spawn: (cmd,args) => args.at(-1)==='a' ? {error:{code:'ETIMEDOUT'},status:null} : {status:0} });
   assert.equal(results[0].failure,'ETIMEDOUT');
   assert.equal(results[1].ok,true);
+});
+
+test('Linux timeout stops ordinary descendants before the next Place', { skip: process.platform !== 'linux' }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'place-closeout-timeout-'));
+  const ready = join(dir, 'ready');
+  const survived = join(dir, 'survived');
+  try {
+    const child = `const fs = require('node:fs'); fs.writeFileSync(${JSON.stringify(ready)}, 'ready'); setTimeout(() => fs.writeFileSync(${JSON.stringify(survived)}, 'survived'), 1600);`;
+    const parent = `require('node:child_process').spawn(process.execPath, ['-e', ${JSON.stringify(child)}], { stdio: 'ignore' }); setInterval(() => {}, 1000);`;
+    const options = { stdio: 'ignore', timeout: 800, killSignal: 'SIGKILL' };
+    const result = spawnCloseoutCommand(process.execPath, ['-e', parent], options);
+    assert.equal(result.error?.code, 'ETIMEDOUT');
+    assert.ok(existsSync(ready), 'descendant must actually have started');
+    await delay(1800);
+    assert.equal(existsSync(survived), false, 'ordinary descendant must not survive timeout');
+    assert.equal(spawnCloseoutCommand(process.execPath, ['-e', 'process.exit(0)'], options).status, 0);
+    assert.equal(spawnCloseoutCommand(process.execPath, ['-e', 'process.exit(3)'], options).status, 3);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
