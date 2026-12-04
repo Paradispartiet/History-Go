@@ -252,6 +252,28 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   assert.equal(expired.context.HGCivicationMode.render(),null);
 }
 
+// Voluntary psychology-room detour: only the existing route and return ticket.
+{
+  const file = path.join(__dirname, "..", "js/Civication/ui/CivicationLifestoryActions.js");
+  const civi = harness({isCivication:true});
+  vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, {filename:file});
+  const before = new Map(civi.storage);
+  assert.equal(civi.context.CivicationLifestoryActions.openPsychologyRoom(),true);
+  assert.equal(civi.context.location.href,"index.html?room=psychology#/map");
+  assert.equal(JSON.parse(civi.storage.get("hg_civi_map_return_v1")).destination,"psychology");
+  assert.deepEqual([...civi.storage].filter(([key]) => key !== "hg_civi_map_return_v1"),[...before]);
+  const history = harness({storage:civi.storage});
+  assert.match(history.context.HGCivicationMode.render().innerHTML,/Psykologirommet/);
+  history.context.HGCivicationMode.returnToCivication();
+  assert.equal(history.context.location.href,"Civication.html");
+  assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
+  civi.context.HGCivicationMode.saveSession({active:true,title:"Aktivt oppdrag"});
+  const mission = civi.storage.get("hg_civication_mode_v1");
+  assert.equal(civi.context.CivicationLifestoryActions.openPsychologyRoom(),true);
+  assert.equal(civi.storage.get("hg_civication_mode_v1"),mission);
+  assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
+}
+
 // Only evidence for the requested quiz may complete a correct-answer mission.
 {
   const t = harness();
