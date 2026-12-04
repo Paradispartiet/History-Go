@@ -788,6 +788,45 @@
     return true;
   }
 
+  // Accepted social invitations are read from the canonical mail record.
+  // They are not new daily-runtime events or a second appointment store.
+  function acceptedSocialWalks() {
+    const clock = W.CivicationCalendar?.getClock?.();
+    if (!Number.isSafeInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes)) return [];
+    const appointments = W.CivicationMailEngine?.getAcceptedWalkAppointments?.(clock.dayIndex);
+    if (!Array.isArray(appointments)) return [];
+    return appointments.filter(p => p?.status === "accepted" && p.dayIndex === clock.dayIndex
+      && Number.isInteger(p.startMinute) && p.endMinute === p.startMinute + 30
+      && p.startMinute >= 0 && p.endMinute < 1440 && norm(p.placeId) && norm(p.placeName))
+      .sort((a,b) => a.startMinute - b.startMinute)
+      .map(p => ({ ...p, timeState: clock.currentMinutes < p.startMinute ? "upcoming"
+        : clock.currentMinutes < p.endMinute ? "current" : "elapsed" }));
+  }
+
+  function decorateSocialWalks() {
+    const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
+    if (!panel) return false;
+    const old = panel.querySelector("#civiSpatialSocialWalks");
+    const walks = acceptedSocialWalks();
+    if (!walks.length) { old?.remove(); return false; }
+    const timeLabel = minute => String(Math.floor(minute / 60)).padStart(2, "0")
+      + "." + String(minute % 60).padStart(2, "0");
+    const html = '<h4>Avtalte gåturer</h4><ul>' + walks.map(p =>
+      '<li><strong>' + escapeHtml("Gåtur med " + (p.friendName || "en venn"))
+      + '</strong><small>' + escapeHtml(p.placeName + " · " + timeLabel(p.startMinute)
+        + "–" + timeLabel(p.endMinute)) + '</small><small>'
+      + escapeHtml(p.timeState === "upcoming" ? "Kommende avtale"
+        : p.timeState === "current" ? "Avtaletid nå" : "Avtaletiden er passert")
+      + ' · Gjennomføring er ikke registrert.</small></li>').join("") + '</ul>';
+    if (old && old.innerHTML === html) return true;
+    const section = old || document.createElement("section");
+    section.id = "civiSpatialSocialWalks";
+    section.setAttribute("aria-label", "Avtalte gåturer");
+    section.innerHTML = html;
+    if (!old) panel.appendChild(section);
+    return true;
+  }
+
   function decorateMinDay() {
     // Story renders replace their HTML on load, return and a fresh scene.
     // The day itinerary must not disappear when the story panel redraws.
@@ -834,6 +873,7 @@
     patchNextActionSelector();
     patchNextActionUI();
     decorateMinDay();
+    decorateSocialWalks();
     decorateLeisure();
     decorateNextAction();
     // A renderer can be unready during a return. Never make the day or inbox
@@ -934,6 +974,7 @@
     enrichAction,
     getDayPlan,
     nearbyLeisurePlaces,
+    acceptedSocialWalks,
     outdoorActivityQuote,
     completeOutdoorActivity,
     contextAnchor,
