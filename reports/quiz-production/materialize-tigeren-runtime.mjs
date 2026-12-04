@@ -100,6 +100,11 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  if(JSON.stringify(ids(quiz))!==JSON.stringify(ids(result.quiz)))throw Error('Question identity drift');
  write(paths.collection,replaceCard(d.collection,result.card,quiz,paths.quiz));
  execFileSync(process.execPath,['dist/scripts/knowledge-canonical-data.mjs','--check'],{stdio:'inherit'});
+ // Rebuild the large derived timeline in the same isolated worktree.
+ // The corrected Place index and Place-open payload are already committed.
+ execFileSync(process.execPath,['scripts/build-epoke-place-index.mjs'],{stdio:'inherit'});
+ execFileSync(process.execPath,['scripts/build-epoke-place-index.mjs','--check'],{stdio:'inherit'});
+ execFileSync(process.execPath,['reports/quiz-production/verify-tigeren-runtime-localization.mjs'],{stdio:'inherit'});
  execFileSync('git',['diff','--check'],{stdio:'inherit'});
  console.log('Local materialization complete; inspect full diff, translations, production profile, place text and existing CI gates before commit/merge.');
 }else throw Error('Usage: node reports/quiz-production/materialize-tigeren-runtime.mjs [--write]');

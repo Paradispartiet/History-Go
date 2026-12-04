@@ -129,7 +129,7 @@
 
   function quizCardView(card,pack){
    const title=pack?.cards?.[card?.card_id];
-   if(!pack||card.targetId!==pack.targetId||!title||title.sourceTitle!==card.title||title.sourceSubtitle!==card.subtitle||!Array.isArray(card.questions)||!card.questions.length)return card;
+   if(!card||!pack||card.targetId!==pack.targetId||!title||title.sourceTitle!==card.title||title.sourceSubtitle!==card.subtitle||!Array.isArray(card.questions)||!card.questions.length)return card;
    const questions=[];
    for(const q of card.questions){
     if(q.sourceQuestionId!==q.id||q.sourceQuizId!==q.quiz_id||!findQuizEntry(q,pack))return card;
