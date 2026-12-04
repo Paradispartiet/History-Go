@@ -1,4 +1,4 @@
-name: Nedre Foss Friedrich Gruner verified portrait
+name: Nedre Foss verified portrait and historic event
 on:
   push:
     branches: [work/oslo-akerselva-v1-bolk-20261116]
@@ -11,13 +11,16 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       BRANCH: work/oslo-akerselva-v1-bolk-20261116
       SELF: .github/workflows/nedre-foss-gruner-portrait-once-20261204.yml
       PERSON: data/people/historie/oslo/akerselva/friedrich_gruner.json
       CLAIMS: data/people/claims/historie/oslo/akerselva/friedrich_gruner.claims.json
       REPORT: reports/place-production/nedre-foss-friedrich-gruner-review-20261204.json
+      PLACE: data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json
+      ASSET: bilder/kort/historical_events/nedre_foss_gard_brann_2015.jpg
+      BASELINE_REPORT: reports/place-production/nedre-foss-people-audit-baseline-20261204.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +29,18 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - name: Record unchanged repository People audit baseline
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import { auditRepository } from './tools/audit-people-profile-canonical.mjs';
+          const result=auditRepository(process.cwd(),{requireClaims:true});
+          assert.ok(!result.errors.some(e=>e.startsWith('friedrich_gruner')));
+          fs.writeFileSync('/tmp/nedre-foss-people-baseline.json',JSON.stringify(result.errors.sort()));
+          console.log('Existing global People audit errors:',result.errors.length);
+          console.log(result.errors.join('\n'));
+          JS
       - name: Register precisely reviewed museum image candidate
         run: |
           set -euo pipefail
@@ -82,10 +97,81 @@ jobs:
           report.portrait_candidate.reason='Original inspected; exact SHA-1 and 2206 × 3000 dimensions verified during import.';
           write(process.env.REPORT,report);
           JS
-          node tools/audit-people-profile-canonical.mjs --require-claims
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import { auditRepository, validatePeopleClaimsDocument } from './tools/audit-people-profile-canonical.mjs';
+          const before=JSON.parse(fs.readFileSync('/tmp/nedre-foss-people-baseline.json','utf8'));
+          const doc=JSON.parse(fs.readFileSync(process.env.CLAIMS,'utf8'));
+          const person=JSON.parse(fs.readFileSync(process.env.PERSON,'utf8'))[0];
+          assert.deepEqual(validatePeopleClaimsDocument(doc,person,{claimsPath:process.env.CLAIMS}),[]);
+          const after=auditRepository(process.cwd(),{requireClaims:true}).errors.sort();
+          assert.deepEqual(after,before,'Global People audit regression');
+          fs.writeFileSync(process.env.BASELINE_REPORT,JSON.stringify({schema:'history_go_people_audit_baseline_v1',target:'friedrich_gruner',baseline_commit:process.env.GITHUB_SHA,local_errors:0,global_before:before,global_after:after,global_release_gate:after.length?'BLOCKED_EXISTING_ERRORS':'PASS'},null,2)+'\n');
+          console.log('Friedrich Grüner: PASS; unchanged global errors:',after.length);
+          JS
           npm run people:images:attributions:write
           npm run people:images:audit
+      - name: Import and verify exact historic fire photograph
+        run: |
+          set -euo pipefail
+          test ! -e "$ASSET"
+          mkdir -p "$(dirname "$ASSET")"
+          curl --retry 3 -fsSL -A 'HistoryGo/1.0 (educational image attribution; github.com/Paradispartiet/History-Go)' 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Nedre_Foss_g%C3%A5rd_brenner_%28013108%29.jpg' -o "$ASSET"
+          echo "74e510795f5676b29e4b5f60865b25184748a685  $ASSET" | sha1sum --check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import sharp from 'sharp';
+          const path=process.env.PLACE, asset=process.env.ASSET;
+          const dims=await sharp(asset).metadata();
+          assert.equal(dims.width,900);
+          assert.equal(dims.height,526);
+          assert.equal(dims.format,'jpeg');
+          const p=JSON.parse(fs.readFileSync(path,'utf8'));
+          assert.equal(p.id,'nedre_foss');
+          assert.equal(p.fagverk.status,'curated');
+          assert.ok(!p.historical_events?.length);
+          const original='https://commons.wikimedia.org/wiki/File:Nedre_Foss_g%C3%A5rd_brenner_(013108).jpg';
+          const credit='Photo: Tore Sætre / Wikimedia';
+          p.historical_events=[{
+            id:'nedre_foss_gard_brann_2015',
+            name:'Brannen på Nedre Foss gård',
+            title:'Brannen på Nedre Foss gård',
+            year:2015,
+            date:'2015-12-30',
+            type:'historical_event',
+            kind:'fire',
+            desc:'Den historiske hovedbygningen ble sterkt skadet i en brann 30. desember 2015, bare måneder etter åpningen av restauranten. Etter ny restaurering åpnet restauranten igjen i november 2017.',
+            image:asset,
+            imageMeta:{
+              source:'wikimedia_commons',
+              sourcePage:original,
+              originalUrl:'https://upload.wikimedia.org/wikipedia/commons/f/f1/Nedre_Foss_g%C3%A5rd_brenner_%28013108%29.jpg',
+              creator:'Tore Sætre',credit,
+              license:'CC BY-SA 4.0',
+              licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',
+              rightsBasis:'CC BY-SA 4.0, explicit photographer credit instruction',
+              assetType:'historical_event_photo',
+              date:'2015-12-31',
+              note:'Originalfoto av selve brannen, tatt etter midnatt. Hendelsen startet 30. desember; fotografiet er datert 31. desember 2015.',
+              transformation:'Ingen. Original JPEG beholdt uendret.',
+              sourceSha1:'74e510795f5676b29e4b5f60865b25184748a685',
+              verifiedAt:'2026-12-04'
+            },
+            source_urls:['https://oslobyleksikon.no/side/Foss_g%C3%A5rd',original]
+          }];
+          // Do not mark a collection profile PASS before full collection audit
+          // and the actual UI attribution test. Preserve all other fields.
+          fs.writeFileSync(path,JSON.stringify(p,null,2)+'\n');
+          JS
+      - name: Synchronize portrait and event projections
+        run: |
+          set -euo pipefail
+          npm run places:index:build
+          npm run places:index:check
           npm run place-open:build
+          npm run quiz:context -- --category historie --target nedre_foss --output data/quiz/production_context/historie/nedre_foss.json
           npm run place-open:check
           npm run audit:quiz-production-context
           npm run knowledge:canonical:check
@@ -96,15 +182,19 @@ jobs:
           const p=r.people.find(x=>x.id==='friedrich_gruner');
           assert.equal(p.image,'bilder/kort/people/friedrich_gruner.jpg');
           assert.equal(p.placeId,'nedre_foss');
+          const source=JSON.parse(fs.readFileSync(process.env.PLACE,'utf8'));
+          assert.deepEqual(r.place.historical_events,source.historical_events);
+          assert.equal(r.place.historical_events[0].imageMeta.credit,'Photo: Tore Sætre / Wikimedia');
+          assert.ok(!r.events.some(e=>e.id==='nedre_foss_gard_brann_2015'));
           JS
-      - name: Commit only verified person files
+      - name: Commit only verified portrait and event files
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           while IFS= read -r file; do
             case "$file" in
-              "$PERSON"|"$CLAIMS"|"$REPORT"|data/people/people_image_candidates.json|data/people/people_image_attributions.json|bilder/kort/people/friedrich_gruner.jpg|data/runtime/place-open/nedre_foss.json) git add -- "$file" ;;
+              "$PERSON"|"$CLAIMS"|"$REPORT"|"$BASELINE_REPORT"|"$PLACE"|"$ASSET"|data/places/places_index.json|data/quiz/production_context/historie/nedre_foss.json|data/people/people_image_candidates.json|data/people/people_image_attributions.json|bilder/kort/people/friedrich_gruner.jpg|data/runtime/place-open/nedre_foss.json) git add -- "$file" ;;
               *) echo "Unexpected modified file: $file"; exit 1 ;;
             esac
           done < <(git ls-files -m -o --exclude-standard)
@@ -112,5 +202,5 @@ jobs:
           git diff --cached --check
           git fetch origin "$BRANCH"
           test "$(git rev-parse "origin/$BRANCH")" = "$GITHUB_SHA"
-          git commit -m 'Integrate verified Friedrich Gruner museum portrait and claim-mapped biography'
+          git commit -m 'Integrate verified Nedre Foss portrait and historic fire event without new People audit errors'
           git push origin "HEAD:refs/heads/$BRANCH"
