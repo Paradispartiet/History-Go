@@ -559,6 +559,22 @@
     return row;
   }
 
+  function activityForecastHtml(mailId, choiceId) {
+    const forecast = /** @type {any} */ (window.CivicationSpatialDayBridge)?.previewActivityTime?.(mailId, choiceId);
+    if (!forecast) return "";
+    const label = minute => String(Math.floor(minute / 60)).padStart(2, "0")
+      + "." + String(minute % 60).padStart(2, "0");
+    const end = forecast.crossesMidnight
+      ? "Varigheten rekker forbi dagslutt."
+      : "Beregnet ferdig kl. " + label(forecast.end) + ", før eventuelt faseskifte.";
+    const notes = [end];
+    if (forecast.crossesPhase && !forecast.crossesMidnight) notes.push("Aktiviteten når neste fase.");
+    if (forecast.appointment) notes.push("Kan kollidere med avtalen ved "
+      + forecast.appointment.placeName + " (senest kl. " + label(forecast.appointment.deadline) + ").");
+    return '<small class="civi-next-action-sub" data-civi-activity-forecast>'
+      + escapeHtml(notes.join(" ")) + '</small>';
+  }
+
   function buildChoicesHtml(action) {
     const mailId = String(action.id || "");
     if (isQueuedAction(action)) {
@@ -647,9 +663,10 @@
           (choiceId === appointment.meetChoice && appointment.state !== "ready") ||
           (choiceId === appointment.lateChoice && appointment.state !== "late")
         )) return "";
+        const forecast = activityForecastHtml(mailId, choiceId);
         return "<button class=\"civi-btn\" type=\"button\" data-civi-next-action-answer=\"1\" data-mail-id=\""
           + escapeHtml(mailId) + "\" data-choice-id=\"" + escapeHtml(choiceId) + "\">"
-          + escapeHtml(choice?.label || choiceId) + "</button>";
+          + escapeHtml(choice?.label || choiceId) + (forecast ? "<br>" + forecast : "") + "</button>";
       }).join("")
       + "</div>";
   }
