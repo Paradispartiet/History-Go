@@ -2,6 +2,7 @@
 import argparse
 import io
 import json
+import re
 import wave
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from ipaddress import IPv4Address, IPv4Network
@@ -38,7 +39,8 @@ def main():
     scenes = json.loads(SCENES.read_text(encoding="utf-8"))["scenes"]
     scene = next(scene for scene in scenes if scene["id"] == SCENE_ID)
     if args.export_wav:
-        args.export_wav.write_bytes(synthesize(voice, scene["tekst"]))
+        spoken_text = re.sub(r"\blukt\b", "lokt", scene["tekst"])
+        args.export_wav.write_bytes(synthesize(voice, spoken_text))
         return
     page = Path(__file__).with_name("civication-tts-pilot.html").read_bytes()
 
