@@ -5932,12 +5932,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Du har allerede sagt nei",
-      "tekst": "«Greit. Jeg spør en annen gang», skriver Jonas. Det er alt. Ingen spørsmål om penger, ingen dårlig samvittighet fra ham. Du sitter likevel med telefonen i hånden og leter etter en forklaring som kan få deg til å virke mindre avvisende. Kanskje kan et nei få være nok.",
+      "tekst": "«Greit. Jeg spør en annen gang», skriver Jonas. Han spør ikke hvorfor du takket nei. Du begynner på en forklaring, men kan også la svaret stå som det er.",
       "valg": [
         {
           "id": "behold_privatsak",
           "tekst": "Takk for forståelsen og behold grunnen for deg selv",
-          "konsekvensTekst": "Du sender et kort takk. Jonas vet fortsatt ikke om strømregningen. Du merker at du kan ha et vennskap uten å åpne hele privatøkonomien.",
+          "konsekvensTekst": "Du sender et kort takk. Du forteller ikke Jonas om strømregningen.",
           "effekter": {
             "flagg": {
               "wa_c01_privatsak": true
@@ -5972,12 +5972,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Ved kafeen står Jonas og venter",
-      "tekst": "På den andre siden av gata får du øye på Jonas. Han står utenfor kafeen med hendene dypt i jakkelommene og ser etter deg. Dere hadde tenkt å gå langs elva, men etter en dårlig natt kjennes hvert skritt tungt. Du har lyst til å være sammen med ham. Samtidig vet du at du ikke orker å late som alt er fint hele kvelden. Han har allerede reist hit for å møte deg.",
+      "tekst": "Jonas står utenfor kafeen med hendene i jakkelommene. Han ser etter deg fra den andre siden av gata. Dere har avtalt å gå langs elva, men du har sovet dårlig og er sliten. Han har allerede kommet fram.",
       "valg": [
         {
           "id": "gaa",
           "tekst": "Gå bort og bli med Jonas langs elva",
-          "konsekvensTekst": "Dere går langs elva. Jonas forteller om en merkelig kollega, og du ler for første gang den dagen. Det er godt å være sammen uten å bruke penger.",
+          "konsekvensTekst": "Dere går langs elva. Jonas forteller om en merkelig kollega, og du ler. Turen koster ingenting.",
           "effekter": {
             "flagg": {
               "wa_c01_tur_gjennomfort": true
@@ -5987,7 +5987,7 @@
         {
           "id": "avlys",
           "tekst": "Ring før du går bort og si at du ikke orker turen",
-          "konsekvensTekst": "Du ringer mens han står utenfor kafeen. Jonas høres skuffet ut, og med god grunn: Han har reist dit for å møte deg. Du får hvile, men vet at tidspunktet kostet ham noe.",
+          "konsekvensTekst": "Du ringer før du går bort. «Jeg orker ikke turen i dag.» Jonas svarer at han allerede har kommet fram, og høres skuffet ut. Du går hjem.",
           "effekter": {
             "flagg": {
               "wa_c01_tur_avlyst": true
@@ -6012,12 +6012,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Én side mangler, og klokka går",
-      "tekst": "Du åpner NAV-portalen mens frokosten blir kald. «Vi mangler siden med avtalt ukentlig arbeidstid. Frist i morgen klokka tolv.» Du finner arbeidsavtalen i mappa, men kvitteringen sier ikke hvilke sider som var med sist. Det irriterer deg å måtte bevise noe du trodde var sendt. Du kan likevel ikke bruke irritasjonen som dokumentasjon.",
+      "tekst": "Du åpner NAV-portalen ved frokostbordet. «Vi mangler siden med avtalt ukentlig arbeidstid. Frist i morgen klokka tolv.» Arbeidsavtalen ligger i mappa, men den gamle kvitteringen viser ikke hvilke sider du sendte.",
       "valg": [
         {
           "id": "ny_innsending",
           "tekst": "Send den riktige siden nå, og ta vare på mottakskvitteringen",
-          "konsekvensTekst": "Du kontrollerer at siden viser arbeidstida og sender den via dokumentkanalen. Kvitteringen dukker opp. Det kjennes godt, men ingen har behandlet innholdet eller avgjort saken.",
+          "konsekvensTekst": "Du finner siden med ukentlig arbeidstid, sender den og lagrer mottakskvitteringen. Saken er fortsatt ikke avgjort.",
           "effekter": {
             "flagg": {
               "wa_c05_valg": "sendt",
@@ -6028,7 +6028,7 @@
         {
           "id": "ring_forst",
           "tekst": "Ring først for å finne ut hvilken side de mener",
-          "konsekvensTekst": "Du ringer og hører ventemusikken til telefontida er over. Siden er ikke sendt, og du sitter igjen med samme frist. Forsøket på kontakt var virkelig; samtalen ble det ikke.",
+          "konsekvensTekst": "Du ringer og blir sittende i telefonkø til telefontida er over. Ingen svarer. Du har ennå ikke sendt siden.",
           "effekter": {
             "flagg": {
               "wa_c05_valg": "ringt"
@@ -6048,12 +6048,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Klokka nærmer seg tolv",
-      "tekst": "Du våkner og tenker på telefonen som aldri ble besvart i går. Klokka tolv er fristen for arbeidstidsvedlegget. På kjøkkenbordet ligger siden med ukentlig arbeidstid, og i den gamle dokumentmappa finner du ingen sikker bekreftelse på at akkurat denne siden er mottatt. Nå må du velge mellom handling og enda et spørsmål.",
+      "tekst": "Ingen svarte på telefonen i går. Fristen for arbeidstidsvedlegget er klokka tolv i dag. Du finner siden med ukentlig arbeidstid i arbeidsavtalen, men ingen bekreftelse på at akkurat denne siden er kommet fram tidligere.",
       "valg": [
         {
           "id": "send",
           "tekst": "Send arbeidstidssiden før fristen og lagre kvitteringen",
-          "konsekvensTekst": "Du får siden inn før klokka tolv og lagrer kvitteringen. Skuldrene synker litt, men du vet fortsatt ikke hva NAV vil mene om dokumentet.",
+          "konsekvensTekst": "Du sender siden før klokka tolv og lagrer kvitteringen. Innholdet er ennå ikke vurdert.",
           "effekter": {
             "flagg": {
               "wa_c05_kvittering": true,
@@ -6064,7 +6064,7 @@
         {
           "id": "be_presisering",
           "tekst": "Send et presist spørsmål om hvilket dokument de ønsker",
-          "konsekvensTekst": "Du spør skriftlig før fristen. Spørsmålet er sendt, men vedlegget er det ikke. Ingen har gitt deg mer tid, og usikkerheten følger deg ut av kjøkkenet.",
+          "konsekvensTekst": "Du sender et spørsmål om hvilket dokument de mener. Vedlegget er ikke sendt, og fristen er ikke forlenget.",
           "effekter": {
             "flagg": {
               "wa_c05_oppfolging": "spurt"
@@ -6088,12 +6088,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Det står mottatt, ikke innvilget",
-      "tekst": "En ny melding ligger i portalen: «Siden med ukentlig arbeidstid vises nå i dokumentoversikten. Den følger saken videre.» Du leser ordet «vises» tre ganger. Det er fristende å ringe en venn og si at saken er ordnet. Kvitteringen fra innsendingen ligger i samme mappe. Men det som er bekreftet, er bare mottaket.",
+      "tekst": "Det ligger en ny melding i portalen: «Siden med ukentlig arbeidstid vises nå i dokumentoversikten. Den følger saken videre.» Mottakskvitteringen ligger i mappa. Det har ennå ikke kommet noe vedtak.",
       "valg": [
         {
           "id": "arkiver",
           "tekst": "Legg meldingen sammen med kvitteringen og lukk portalen",
-          "konsekvensTekst": "Du samler dokumentene og lukker nettleseren. Du vet hva som kom fram, selv om avgjørelsen fortsatt mangler.",
+          "konsekvensTekst": "Du lagrer meldingen sammen med kvitteringen og lukker portalen.",
           "effekter": {
             "flagg": {
               "wa_c05_avslutning": "mottak_dokumentert"
@@ -6128,12 +6128,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Svaret kom etter fristen",
-      "tekst": "Veilederen svarer endelig: Det gjelder siden med ukentlig arbeidstid. Du stirrer på den korte setningen og kjenner et stikk av sinne. Akkurat det du ville vite, har du fått svar på først nå som fristen fra i går har passert. Arbeidsavtalen ligger på bordet, og du må velge hva du gjør med den.",
+      "tekst": "Veilederen svarer at det gjelder siden med ukentlig arbeidstid. Fristen gikk ut i går. Du tar fram arbeidsavtalen.",
       "valg": [
         {
           "id": "ettersend",
           "tekst": "Ettersend siden med henvisning til meldingen du fikk",
-          "konsekvensTekst": "Du sender dokumentet og får en kvittering, men innsendingen er sen. Du vet ikke hvordan det påvirker saken, og kvitteringen er ingen avgjørelse.",
+          "konsekvensTekst": "Du sender siden med henvisning til meldingen og får en mottakskvittering. Innsendingen er etter fristen; følgene er ikke avklart.",
           "effekter": {
             "flagg": {
               "wa_c05_sen_kvittering": true,
@@ -6144,7 +6144,7 @@
         {
           "id": "be_hjelp",
           "tekst": "Be om hjelp til å finne og kontrollere riktig side før du sender",
-          "konsekvensTekst": "Du spør om konkret dokumenthjelp i stedet for å gjette. Siden er fortsatt ikke levert; problemet er ikke løst bare fordi du har bedt om hjelp.",
+          "konsekvensTekst": "Du ber om hjelp til å kontrollere hvilken side som skal sendes. Dokumentet er fremdeles ikke levert.",
           "effekter": {
             "flagg": {
               "wa_c05_avslutning": "aapent"
@@ -6170,7 +6170,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "«Skal jeg spørre, eller la deg slippe?»",
-      "tekst": "Etter turen sender Jonas en melding: «Vil du at jeg skal spørre hvordan det går med jobb, eller vil du helst tenke på andre ting når vi møtes?» Du husker hvor godt det var å le langs elva. Da du foreslo turen, fortalte du at du måtte spare penger. Det betyr ikke at du ba ham følge med på alle søknadene dine.",
+      "tekst": "Jonas skriver etter turen: «Vil du at jeg skal spørre om hvordan det går med jobb, eller vil du heller snakke om andre ting når vi møtes?» Du fortalte ham tidligere at du måtte spare penger.",
       "conditions": {
         "flagg": {
           "wa_c01_tur_gjennomfort": true
@@ -6190,7 +6190,7 @@
         {
           "id": "fortell_litt",
           "tekst": "Fortell at jobbspørsmålene får deg til å føle deg vurdert",
-          "konsekvensTekst": "Du forklarer hvorfor velmente spørsmål kan treffe feil. Jonas svarer at han prøvde å vise interesse. Dere forstår hverandre litt bedre, selv om det fortsatt er sårt.",
+          "konsekvensTekst": "Du forteller at spørsmål om søknadene kan få deg til å føle deg vurdert. Jonas svarer at han forsøkte å vise interesse.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "fortalt"
@@ -6210,7 +6210,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Jonas ventet ute i kulda",
-      "tekst": "«Kunne du sagt fra tidligere?» skriver Jonas dagen etter at du avlyste turen. Han var allerede på vei da du ringte. Du var virkelig utslitt, men han kastet også bort tid på å vente. Du stirrer på svaret og merker at begge ting kan være sanne uten at dere er uvenner.",
+      "tekst": "«Kunne du sagt fra tidligere?» skriver Jonas dagen etter turen ble avlyst. Han hadde allerede kommet til kafeen da du ringte. Du hadde sovet dårlig og orket ikke gå turen.",
       "conditions": {
         "flagg": {
           "wa_c01_tur_avlyst": true
@@ -6230,7 +6230,7 @@
         {
           "id": "be_om_pause",
           "tekst": "Beklag og si at du trenger en pause fra planer",
-          "konsekvensTekst": "Du sier at han hadde grunn til å bli skuffet, men at du trenger noen dager uten avtaler. Jonas svarer kort at han forstår. Du har sagt sannheten uten å love mer enn du orker.",
+          "konsekvensTekst": "Du beklager at han måtte reise dit forgjeves og ber om noen dager uten nye avtaler. Jonas svarer at han forstår.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "pause"
@@ -6250,7 +6250,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Hunden med den altfor store pinnen",
-      "tekst": "En hund kommer gjennom parken med en pinne som er lengre enn kroppen. Den nekter å slippe taket. Jonas ville ha ledd høyt. Du foreslo en tur med ham, men trakk deg før dere avtalte noe. Nå savner du å fortelle ham akkurat slike små ting, mer enn du savner en kalenderavtale.",
+      "tekst": "En hund kommer gjennom parken med en pinne som er lengre enn kroppen. Den får ikke pinnen mellom to trær, men nekter å slippe den. Du tenker at Jonas ville ha ledd. Dere har ingen turavtale.",
       "conditions": {
         "flagg": {
           "wa_c01_tur_avtalt": false
@@ -6260,7 +6260,7 @@
         {
           "id": "aapne",
           "tekst": "Send Jonas en melding om hunden",
-          "konsekvensTekst": "Du skriver om den håpløse pinnen og smiler av din egen beskjed. Han har ikke svart, men du har delt noe uten å love et møte.",
+          "konsekvensTekst": "Du sender Jonas en melding om hunden. Han har ikke svart ennå.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "hilsen"
@@ -6270,7 +6270,7 @@
         {
           "id": "la_hvile",
           "tekst": "Sett deg på benken og la kvelden være din",
-          "konsekvensTekst": "Du ser hunden forsvinne rundt hjørnet. Du velger ro, selv om det stikker litt å ikke dele øyeblikket.",
+          "konsekvensTekst": "Du setter deg på benken og ser hunden forsvinne rundt hjørnet.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "hvile"
@@ -6289,7 +6289,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Bildet du nesten sendte",
-      "tekst": "Du takket nei til Jonas uten å forklare strømregningen. Han lot det ligge. Senere finner du et bilde av en skjev parkbenk, akkurat den typen han alltid ler av. Du begynner å skrive en morsom tekst under bildet, men stopper. Det er rart at det å ville snakke med en venn kan føles som om du må forsvare hvorfor du sa nei.",
+      "tekst": "Du takket nei til Jonas uten å fortelle om strømregningen. Nå finner du et bilde av en skjev parkbenk, akkurat den typen han pleier å le av. Du kan sende ham bildet uten å foreslå et nytt møte.",
       "conditions": {
         "flagg": {
           "wa_c01_svar": "nei"
@@ -6299,7 +6299,7 @@
         {
           "id": "send_bilde",
           "tekst": "Send ham bildet og en kort hilsen",
-          "konsekvensTekst": "Du sender bildet uten noen forklaring om penger. Jonas har ennå ikke svart, men du har valgt kontakt på dine egne premisser.",
+          "konsekvensTekst": "Du sender bildet med en kort hilsen. Jonas har ennå ikke svart.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "bilde"
@@ -6309,7 +6309,7 @@
         {
           "id": "behold_ro",
           "tekst": "Legg telefonen bort og la avslaget stå",
-          "konsekvensTekst": "Du lar bildet bli på din egen skjerm. I kveld vil du slippe både forklaringer og forventninger om et nytt møte.",
+          "konsekvensTekst": "Du lar bildet ligge på telefonen og fortsetter med kvelden.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "ro"
@@ -6328,7 +6328,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Portalen sier det samme som i går",
-      "tekst": "Kvitteringen for arbeidstidssiden ligger på datamaskinen. Når du åpner portalen, står det fortsatt «under behandling». Du skulle egentlig på biblioteket og finne en stilling å søke på. Nå sitter du og ser på den samme linjen som i går, som om den skal endre seg mens du stirrer.",
+      "tekst": "Kvitteringen for arbeidstidssiden er lagret. I portalen står det fortsatt «under behandling». Du hadde tenkt å dra til biblioteket for å se etter en stilling. Jakka henger ved døra.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "mottak_dokumentert"
@@ -6338,7 +6338,7 @@
         {
           "id": "lag_oversikt",
           "tekst": "Skriv ned mottaksdatoen, og gå til biblioteket",
-          "konsekvensTekst": "Du noterer det du vet, lukker portalen og tar på deg jakka. Saksbehandlingen fortsetter uten svar, men dagen din får også fortsette.",
+          "konsekvensTekst": "Du noterer mottaksdatoen, lukker portalen og drar til biblioteket.",
           "effekter": {
             "flagg": {
               "wa_b_c05_status": "ordnet"
@@ -6348,7 +6348,7 @@
         {
           "id": "spor_lesbarhet",
           "tekst": "Spør om filen er lesbar og registrert i riktig sak",
-          "konsekvensTekst": "Du sender ett konkret spørsmål med kvitteringsnummeret. Det er en forespørsel om kontroll, ikke bekreftelse på at kontrollen er gjort.",
+          "konsekvensTekst": "Du sender kvitteringsnummeret og spør om filen er lesbar og registrert i riktig sak.",
           "effekter": {
             "flagg": {
               "wa_b_c05_status": "spurt_lesbarhet"
@@ -6367,7 +6367,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Et svar som ikke betaler strømregningen",
-      "tekst": "NAV svarer at vedlegget er registrert, men at de ikke kan gi noen dato for avgjørelsen. Du leser meldingen to ganger. Det er bedre enn stillhet, men strømregningen har ikke flyttet seg av den grunn. Jakka ligger klar ved døra. Du kan fortsette med dagen eller bruke mer av den på å spørre.",
+      "tekst": "NAV svarer at vedlegget er registrert, men kan ikke gi noen dato for avgjørelsen. Strømregningen ligger fortsatt på bordet. Jakka er klar ved døra.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "venter_status"
@@ -6407,7 +6407,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Kvitteringen kom for sent",
-      "tekst": "Klokkeslettet på kvitteringen er senere enn fristen i NAV-meldingen. Du er lettet over at arbeidstidssiden kom fram, og irritert over at telefonforsøket ikke hjalp. Du vet at forsinkelsen kan bety noe, men portalen sier ingenting om konsekvensene. Det frister å skrive et langt forsvar; kanskje holder det med det som kan dokumenteres.",
+      "tekst": "Kvitteringen viser at arbeidstidssiden kom inn etter fristen. Portalen sier ikke hvilke følger forsinkelsen får. Du har tidspunktene for telefonforsøket og innsendingen.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "sent_mottak"
@@ -6446,7 +6446,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Riktig side, fortsatt ditt valg",
-      "tekst": "NAV-veilederen svarer at det er siden med avtalt arbeidstid og stillingsprosent som mangler, ikke siden med sluttdatoen. Du finner den etter litt leting i arbeidsavtalen. Du kjenner på irritasjonen over alle sidene du allerede har sett gjennom, men nå vet du i det minste hvilken fil du må sende.",
+      "tekst": "NAV-veilederen svarer at siden med avtalt arbeidstid og stillingsprosent mangler. Du blar i arbeidsavtalen og finner den.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "aapent"
@@ -6487,7 +6487,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "Et tilbud om te, og alt det ikke sier",
-      "tekst": "Jonas skriver: «Du kan komme innom for en kopp te en dag. Vi trenger ikke snakke om jobb.» Du leser det mens du rydder middagstallerkenen. Etter mange spørsmål som føltes som en kontroll, er det vanskelig å ta imot omtanke uten å grue seg. Han foreslår ingen dato. Nå må du selv si hva slags kontakt du ønsker.",
+      "tekst": "Jonas skriver: «Du kan komme innom for en kopp te en dag. Vi trenger ikke snakke om jobb.» Du leser meldingen mens du rydder av middagstallerkenen. Han har ikke foreslått en dato.",
       "conditions": {
         "flagg": {
           "wa_b_c01_kontakt": "selskap"
@@ -6527,7 +6527,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "«Jeg visste ikke at det kjentes sånn»",
-      "tekst": "Jonas skriver at han stilte spørsmål om jobb fordi han bryr seg. «Jeg visste ikke at du hørte det som en vurdering.» Du blir glad for at han prøver, men vil heller ikke måtte lære ham en hel regelbok om vennskap. Kanskje holder det å fortelle hva du faktisk trenger når dere er sammen.",
+      "tekst": "Jonas skriver: «Jeg spurte om jobb fordi jeg bryr meg. Jeg visste ikke at du hørte det som en vurdering.» Du kan svare på hva du heller vil snakke om, eller la samtalen vente.",
       "conditions": {
         "flagg": {
           "wa_b_c01_kontakt": "fortalt"
@@ -6537,7 +6537,7 @@
         {
           "id": "sett_ord",
           "tekst": "Si at du heller vil bli spurt om dagen enn om antall søknader",
-          "konsekvensTekst": "Jonas sier han skal prøve å spørre annerledes. Dere har forstått hverandre bedre uten at jobb- eller pengeproblemene er løst.",
+          "konsekvensTekst": "Du skriver at du heller vil bli spurt om hvordan dagen har vært. Jonas svarer at han skal prøve å spørre annerledes.",
           "effekter": {
             "flagg": {
               "wa_c_c01_etterspill": "grense_forklart"
@@ -6547,7 +6547,7 @@
         {
           "id": "ta_tiden",
           "tekst": "Takk for at han lytter, men be om noen rolige dager",
-          "konsekvensTekst": "Du sier at det betyr noe å bli hørt, men at du trenger en pause. Jonas respekterer den uten å gjøre pausen til et brudd.",
+          "konsekvensTekst": "Du takker ham for svaret og ber om noen rolige dager. Jonas sier at det er greit.",
           "effekter": {
             "flagg": {
               "wa_c_c01_etterspill": "pause_respektert"
@@ -6567,7 +6567,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "«Da er det vel ordnet?»",
-      "tekst": "En venn ser NAV-kvitteringen ligge på kjøkkenbordet. «Da er det vel ordnet?» spør hun. Du vil så gjerne si ja. På portalen står det fortsatt «under behandling». Du merker at vennen prøver å gi deg håp, mens du forsøker å planlegge regningene uten penger som ennå ikke har kommet.",
+      "tekst": "En venn ser NAV-kvitteringen på kjøkkenbordet. «Da er det vel ordnet?» spør hun. På skjermen står det fortsatt «under behandling». Du har ennå ingen dato for avgjørelsen eller utbetalingen.",
       "conditions": {
         "flagg": {
           "wa_b_c05_status": "ordnet"
@@ -6577,7 +6577,7 @@
         {
           "id": "skill_mottak",
           "tekst": "Si at dokumentet er mottatt, men at du fortsatt venter på avgjørelsen",
-          "konsekvensTekst": "Du forteller hva du vet og lar være å love at saken ordner seg. Vennen forstår litt bedre hvorfor du er sliten.",
+          "konsekvensTekst": "Du viser henne kvitteringen og sier at vedlegget er kommet fram, men at du fortsatt venter på vedtaket.",
           "effekter": {
             "flagg": {
               "wa_c_c05_saksstatus": "mottak_ikke_vedtak"
@@ -6587,7 +6587,7 @@
         {
           "id": "sjekk_riktig_tid",
           "tekst": "Lag en påminnelse til deg selv om å se etter faktisk ny status",
-          "konsekvensTekst": "Du legger inn et tidspunkt for egen kontroll. Ingen ny melding eller beslutning blir skapt av påminnelsen.",
+          "konsekvensTekst": "Du legger inn et tidspunkt i kalenderen for å sjekke portalen senere.",
           "effekter": {
             "flagg": {
               "wa_c_c05_saksstatus": "egen_paminnelse"
@@ -6607,7 +6607,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "Filnavnet som ikke forteller nok",
-      "tekst": "NAV svarer at vedlegget er registrert, men at saksbehandler ikke har kontrollert innholdet. Du åpner arbeidstidsavtalen igjen. Skriften er liten, og du blir usikker på om siden er lesbar på deres skjerm. Filnavnet står i portalen; det sier likevel ingenting om noen faktisk kan bruke dokumentet.",
+      "tekst": "NAV svarer at vedlegget er registrert, men at saksbehandleren ikke har kontrollert innholdet. Du åpner arbeidsavtalen igjen. Skriften er liten, og du vet ikke om siden er lesbar hos NAV.",
       "conditions": {
         "flagg": {
           "wa_b_c05_status": "spurt_lesbarhet"
@@ -6647,12 +6647,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Ingen dato er det samme som ingen avtale",
-      "tekst": "Jonas sender et bilde av to kopper på kafébordet. «Husker du hvor mye vi klagde på den kaffen?» skriver han. Deretter: «Jeg vil gjerne ses igjen, men vet ikke når jeg får en ledig kveld.» Bildet får deg til å smile. Det er hyggelig at han vil møtes, og vanskelig å vite hvor lenge du skal holde av plass til noe dere ennå ikke har avtalt.",
+      "tekst": "Jonas sender et bilde av to kaffekopper. «Husker du hvor mye vi klagde på den kaffen?» Så skriver han at han gjerne vil ses igjen, men ikke vet når han får en ledig kveld.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Svar med en spøk om kaffen og la neste avtale vente",
-          "konsekvensTekst": "Du sender en spøk tilbake. Det er godt å kunne le sammen uten å lage nye planer. Kalenderen forblir din.",
+          "konsekvensTekst": "Du sender en spøk om kaffen tilbake. Dere avtaler ingen dato.",
           "effekter": {
             "flagg": {
               "wa_d_c01_status": "hilsen_uten_avtale"
@@ -6687,7 +6687,7 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "En telefon er heller ikke et besøk",
-      "tekst": "Jonas skriver: «Kunne vært fint å ringes en kveld. Jeg skal bare få ungene i seng først.» Du kjenner igjen formuleringen: Han mener det godt, men en kveld uten klokkeslett kan fort forsvinne. Du vil gjerne høre stemmen hans og samtidig slippe å sitte og vente ved telefonen.",
+      "tekst": "Jonas skriver: «Kunne vært fint å ringes en kveld. Jeg skal bare få ungene i seng først.» Han har ikke oppgitt noe klokkeslett.",
       "valg": [
         {
           "id": "forankre",
@@ -6727,7 +6727,7 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Han prøver å stille et annet spørsmål",
-      "tekst": "Du leser meldingen fra Jonas mens du henger fra deg jakka. Han skriver at han skal spørre mer om hvordan du har det og mindre om hvor mange søknader du har sendt. Det er et lite løfte, og du kjenner lettelse. Samtidig husker du hvor anspent du ble under de gamle spørsmålene. Du vil ikke gjøre ham til en fiende, men trenger at det han sier også merkes neste gang dere snakker.",
+      "tekst": "Jonas skriver at han skal spørre mer om hvordan du har det, og mindre om antall søknader. Du leser meldingen mens du henger fra deg jakka. Dere har ennå ikke hatt en ny samtale.",
       "valg": [
         {
           "id": "forankre",
@@ -6767,12 +6767,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Kvelden du fikk tilbake",
-      "tekst": "Du har bedt Jonas om ro, og det har vært stille fra ham siden. Telefonen ligger på stuebordet mens du forsøker å følge med på en film. Du tar den opp likevel, av gammel vane. Det er litt godt at han har respektert ønsket ditt, og litt vondt å savne noen du selv ba om avstand fra. Du kan la begge følelsene finnes.",
+      "tekst": "Du har bedt Jonas om noen rolige dager. Han har ikke sendt flere meldinger. Du sitter og ser på en film da du tar opp telefonen av gammel vane.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Legg vekk mobilen og se filmen ferdig",
-          "konsekvensTekst": "Du lar pausen vare en kveld til. Du verken inviterer eller avviser Jonas på nytt.",
+          "konsekvensTekst": "Du legger fra deg telefonen og ser filmen ferdig.",
           "effekter": {
             "flagg": {
               "wa_d_c01_status": "pause_holdes"
@@ -6782,7 +6782,7 @@
         {
           "id": "avgrense",
           "tekst": "Send en enkel takk for at han ga deg rom",
-          "konsekvensTekst": "Du skriver noen få ord og lar det bli med dem. Meldingen åpner ikke en ny samtale om jobbsøkingen.",
+          "konsekvensTekst": "Du sender en kort takk for at han respekterte pausen.",
           "effekter": {
             "flagg": {
               "wa_d_c01_status": "takk_uten_krav"
@@ -6807,12 +6807,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Bollene på bordet og det ene ordet",
-      "tekst": "Vennen som kom innom med boller, peker på NAV-brevet mens hun tar av seg jakka. «Da ordner det seg snart?» spør hun. Du ser hvor gjerne hun vil gi deg gode nyheter. Det er slitsomt å korrigere noen som mener det godt, men enda tyngre å la dem tro at pengene er på vei.",
+      "tekst": "Vennen ser på kvitteringen igjen. «Vet du i hvert fall når de kommer til å bestemme seg?» spør hun. Det har ikke kommet noen dato fra NAV.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Forklar forskjellen på mottatt og avgjort over kaffen",
-          "konsekvensTekst": "Du lar henne forstå hvorfor du fortsatt er spent. Svaret fra NAV har ikke forandret seg.",
+          "konsekvensTekst": "Du forklarer over kaffen at dokumentet er mottatt, men at saken fortsatt er under behandling.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "under_behandling_presisert"
@@ -6822,7 +6822,7 @@
         {
           "id": "avgrense",
           "tekst": "Vis datoen på kvitteringen og fortell hva du venter på",
-          "konsekvensTekst": "Du deler den delen av historien du vet noe om. En registrering blir ikke et løfte om utbetaling.",
+          "konsekvensTekst": "Du viser datoen på kvitteringen og forklarer at du fortsatt venter på avgjørelsen.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "kvittering_delt"
@@ -6847,12 +6847,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Varslet midt i klesvasken",
-      "tekst": "Du står med en våt genser i hånda når kalenderen minner deg om å sjekke NAV. Du laget varselet for å få ro, men kroppen reagerer som om et nytt krav har kommet. På skjermen står det bare navnet på en påminnelse. Du kan avgjøre hvor mye av denne ettermiddagen saken skal få.",
+      "tekst": "Du står med en våt genser i hånda da kalenderen minner deg om å sjekke NAV. Det er påminnelsen du selv la inn, ikke en ny melding fra veilederen.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Heng opp klærne før du tar en avgrenset sjekk",
-          "konsekvensTekst": "Du lar ditt eget varsel vente noen minutter. Det er ikke en ny beskjed fra NAV.",
+          "konsekvensTekst": "Du henger opp genseren før du tar fram telefonen. Saksstatusen er ennå ikke kontrollert.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "privat_paminnelse"
@@ -6887,7 +6887,7 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Du forstørrer siden enda en gang",
-      "tekst": "Det lille tallet for ukentlig arbeidstid blir uklart når du zoomer inn. Du har spurt om akkurat denne siden, men svaret fra NAV sier fremdeles bare «registrert». Du blir fristet til å sende samme spørsmål på nytt med store bokstaver. Det du trenger, er en vurdering av lesbarheten, ikke enda en kvittering.",
+      "tekst": "Tallet for ukentlig arbeidstid blir uklart når du zoomer inn på dokumentet. Du har allerede spurt om siden, men har bare fått bekreftelse på at vedlegget er registrert.",
       "valg": [
         {
           "id": "forankre",
@@ -6927,12 +6927,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Det var vanskelig å si det enkelt",
-      "tekst": "Du skal forklare dokumentproblemet til en veileder. Ved kjøkkenbordet øver du på én setning, men havner i en lang forklaring om filer, datoer og portalmeldinger. Egentlig er saken enkel: NAV har registrert siden, og du vet ikke om den er lesbar. Du vil bli forstått uten å høres ut som om du skjuler noe.",
+      "tekst": "Ved kjøkkenbordet prøver du å formulere en kort forklaring til veilederen. Vedlegget er registrert, men du vet ikke om teksten på siden kan leses.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Vis den faktiske meldingen når du forklarer saken",
-          "konsekvensTekst": "Du holder deg til det du kan dokumentere. Veilederen får ikke et oppdiktet kontrollresultat.",
+          "konsekvensTekst": "Du tar fram meldingen fra NAV og forklarer hvilken kontroll du fortsatt venter på.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "melding_vist"
@@ -6942,7 +6942,7 @@
         {
           "id": "avgrense",
           "tekst": "Skriv en kort forklaring på det som ennå mangler svar",
-          "konsekvensTekst": "Du har ordene klare, men får ikke en bekreftelse bare fordi du formulerer deg tydelig.",
+          "konsekvensTekst": "Du skriver ned hva som er bekreftet og hva du fortsatt trenger svar på.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "mangel_oppsummert"
