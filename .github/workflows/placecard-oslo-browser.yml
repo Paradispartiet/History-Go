@@ -1,6 +1,7 @@
 name: Oslo PlaceCards — real browser acceptance
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'data/places/by/oslo/places/aker_brygge.json'
       - 'data/runtime/place-open/aker_brygge.json'
@@ -112,35 +113,23 @@ jobs:
       - name: Install pinned dependencies once
         id: dependencies
         run: npm ci --no-audit --no-fund
-      - name: Install shared Playwright Chromium
-        id: chromium
-        if: steps.route.outputs.aker == 'true' || steps.route.outputs.tjuv == 'true'
-        run: npx playwright install --with-deps chromium
-      - name: aker-brygge-structures-placecard-browser — original checks
-        if: ${{ !cancelled() && steps.route.outputs.aker == 'true' && steps.dependencies.outcome == 'success' && steps.chromium.outcome == 'success' }}
+      - name: aker static acceptance
+        id: static_aker
+        if: ${{ !cancelled() && steps.route.outputs.aker == 'true' && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 18
         shell: bash
         run: |
           set -euo pipefail
-          unset CHROME_BIN
           npm run place-open:check
           node --test tests/aker-brygge-niels-torp-portrait.test.mjs tests/person-popup-root-placement.test.mjs
           node --test tests/aker-brygge-brand-publication.test.mjs tests/aker-brygge-brand-place-boundaries.test.mjs tests/aker-brygge-brand-logo-candidates.test.mjs tests/aker-brygge-inline-svg-candidates.test.mjs tests/aker-brygge-svw-pdf-wordmark.test.mjs tests/aker-brygge-tiger-press-wordmark.test.mjs tests/aker-brygge-v1-contract.test.mjs
-          node tests/aker-brygge-structures-real-browser.test.mjs
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.route.outputs.aker == 'true' }}
-        with:
-          name: aker-brygge-structures-real-browser
-          path: artifacts/aker-brygge-structures-browser/
-          if-no-files-found: warn
-          retention-days: 14
-      - name: tjuvholmen-structures-placecard-browser — original checks
-        if: ${{ !cancelled() && steps.route.outputs.tjuv == 'true' && steps.dependencies.outcome == 'success' && steps.chromium.outcome == 'success' }}
+      - name: tjuv static acceptance
+        id: static_tjuv
+        if: ${{ !cancelled() && steps.route.outputs.tjuv == 'true' && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 18
         shell: bash
         run: |
           set -euo pipefail
-          unset CHROME_BIN
           npm run place-open:check
           node --test tests/tjuvholmen-people-portrait-rights.test.mjs
           node tests/tjuvholmen-generated-people-illustrations-candidates.test.mjs
@@ -148,16 +137,50 @@ jobs:
           node tests/tjuvholmen-people-illustration-ui-disclosure.test.mjs
           node tests/tjuvholmen-people-illustration-importer.test.mjs
           node tests/tjuvholmen-objects-artworks-source-audit.test.mjs
+      - name: akerselva static acceptance
+        id: static_akerselva
+        if: ${{ !cancelled() && steps.route.outputs.akerselva == 'true' && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/akerselva-vferdig-existing-quiz-contract.test.mjs tests/akerselva-quizcard-v1-contract.test.mjs tests/akerselva-fagverk-people-contract.test.mjs tests/akerselva-i18n-media-contract.test.mjs
+      - name: Install shared Playwright Chromium
+        id: chromium
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (steps.static_aker.outcome == 'success' || steps.static_tjuv.outcome == 'success') }}
+        run: npx playwright install --with-deps chromium
+      - name: aker final browser acceptance
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.aker == 'true' && steps.static_aker.outcome == 'success' && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset CHROME_BIN
+          node tests/aker-brygge-structures-real-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.aker == 'true' }}
+        with:
+          name: aker-brygge-structures-real-browser
+          path: artifacts/aker-brygge-structures-browser/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: tjuv final browser acceptance
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.tjuv == 'true' && steps.static_tjuv.outcome == 'success' && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset CHROME_BIN
           node tests/tjuvholmen-structures-placecard-real-browser.test.mjs
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.route.outputs.tjuv == 'true' }}
+        if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.tjuv == 'true' }}
         with:
           name: tjuvholmen-structures-real-browser
           path: artifacts/tjuvholmen-structures-browser/
           if-no-files-found: warn
           retention-days: 14
-      - name: akerselva-placecard-browser — original checks
-        if: ${{ !cancelled() && steps.route.outputs.akerselva == 'true' && steps.dependencies.outcome == 'success' }}
+      - name: akerselva final browser acceptance
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.akerselva == 'true' && steps.static_akerselva.outcome == 'success' }}
         timeout-minutes: 20
         shell: bash
         run: |
@@ -166,10 +189,9 @@ jobs:
           test -n "$CHROME_BIN"
           export CHROME_BIN
           "$CHROME_BIN" --version
-          node --test tests/akerselva-vferdig-existing-quiz-contract.test.mjs tests/akerselva-quizcard-v1-contract.test.mjs tests/akerselva-fagverk-people-contract.test.mjs tests/akerselva-i18n-media-contract.test.mjs
           node tests/akerselva-placecard-real-browser.test.mjs
       - name: Upload screenshot and failure evidence
-        if: ${{ always() && steps.route.outputs.akerselva == 'true' }}
+        if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.akerselva == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: akerselva-placecard-browser
