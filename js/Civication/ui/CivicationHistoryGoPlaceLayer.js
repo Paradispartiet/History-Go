@@ -294,6 +294,14 @@
 
   function visitHistoryGoPlace(placeId) {
     if (placeId == null) return;
+    // A map visit is a return trip, not a formal mission or a physical check-in.
+    const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
+    try {
+      localStorage.setItem("hg_civi_map_return_v1", JSON.stringify({
+        place_id: String(placeId), place_name: String(place?.name || placeId),
+        started_ts: Date.now()
+      }));
+    } catch {}
     window.location.href = `index.html#/place/${encodeURIComponent(placeId)}`;
   }
 
