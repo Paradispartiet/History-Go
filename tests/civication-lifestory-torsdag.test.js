@@ -133,3 +133,153 @@ day(missed, work);
 assert.deepEqual(played(missed), [], 'yesterday’s shift cannot be offered on Friday');
 assert.equal(calendar.getThursdayAgenda(missed)[0].status, 'ikke_gjennomfort');
 assert.equal(store.has('hg_civi_wallet_v1'), false, 'the calendar never generates a payment');
+
+// Complete the shift by playing the counter/receipt and handover scene in
+// Min dag. Choosing the earlier offer must not be an employment time record.
+global.CivicationLifestoryShellState = { harJobb: true };
+const nokConfig = require('../data/Civication/economy/nok-budget-prototype-2026.json');
+const contract = { jobId: nokConfig.job.id, sourceId: nokConfig.job.source, employmentPercent: 100 };
+const actualPosition = { career_id: 'naeringsliv', role_id: 'naer_ekspeditor', brand_id: 'butikk_fixture',
+  hired_at: '2026-01-01', nok_salary_contract: contract };
+let active = actualPosition;
+let wallet = {};
+let shell = {};
+let testMode = false;
+global.CivicationState = { getActivePosition: () => active, isTestMode: () => testMode,
+  getState: () => shell, setState: p => { shell = { ...shell, ...p }; },
+  getWallet: () => JSON.parse(JSON.stringify(wallet)),
+  updateWallet: w => { wallet = JSON.parse(JSON.stringify(w)); }
+};
+require('../js/Civication/systems/civicationCareerRoleResolver.js');
+assert.equal(global.CivicationCareerRoleResolver.resolveCareerRoleScope(actualPosition), 'ekspeditor');
+
+calendar.setClock({ dayIndex: 8 });
+const witnessAtOffer = [];
+const attended = reload(saved, work);
+day(attended, work, { [p + 'butikk']: 'varsle', [p + 'vakt']: 'jobb_og_overlever' }, (scene, current) => {
+  if (scene.id === p + 'vakt') {
+    witnessAtOffer.push(calendar.getThursdayAgenda(current).at(-1).status);
+    assert.equal(calendar.getThursdayWorkProof(current), null);
+  }
+});
+assert.deepEqual(witnessAtOffer, ['avtalt']);
+assert.deepEqual(played(attended), ['butikk', 'vakt', 'varslet']);
+assert.equal(calendar.getThursdayWorkProof(reload(attended, work)).minutes, 120);
+assert.equal(calendar.getThursdayAgenda(attended).at(-1).status, 'gjennomfort');
+
+const didNotWork = reload(saved, work);
+day(didNotWork, work, { [p + 'butikk']: 'ikke_varsle', [p + 'vakt']: 'meld_forfall' });
+assert.equal(calendar.getThursdayWorkProof(didNotWork), null);
+assert.equal(calendar.getThursdayAgenda(didNotWork).at(-1).status, 'avlyst');
+const changedJob = reload(saved, work);
+const interrupted = new Error('fixture: pause after accepting');
+assert.throws(() => day(changedJob, work, { [p + 'butikk']: 'varsle' }, (_, current) => {
+  if (current.arkiv.some(e => e.sceneId === p + 'butikk')) throw interrupted;
+}), e => e === interrupted);
+active = { ...actualPosition, brand_id: 'replacement' };
+day(changedJob, work);
+assert.deepEqual(played(changedJob), ['butikk', 'varslet']);
+assert.equal(calendar.getThursdayWorkProof(changedJob), null);
+active = actualPosition;
+const declined = reload(saved, work);
+day(declined, work, { [p + 'butikk']: 'behold' });
+assert.equal(calendar.getThursdayWorkProof(declined), null);
+testMode = true;
+const debug = reload(saved, work);
+day(debug, work, { [p + 'butikk']: 'varsle' });
+assert.equal(calendar.getThursdayWorkProof(debug), null);
+testMode = false;
+
+const fs = require('node:fs');
+const vm = require('node:vm');
+// The economy file expects existing shell helpers as browser globals.
+global.deriveTierFromPoints = () => ({ tierIndex: 0 });
+global.weekKey = () => 'fixture';
+const careers = require('../data/Civication/hg_careers.json');
+global.HG_CAREERS = careers.careers;
+global.CIVI_CAREER_RULES = [careers];
+global.BADGES = [{ id: 'naeringsliv', tiers: [{ label: 'Ekspeditør' }] }];
+vm.runInThisContext(fs.readFileSync(require.resolve('../js/Civication/core/civicationEconomyEngine.js'), 'utf8'));
+const economy = global.CivicationEconomyEngine;
+const archive = s => { global.CivicationLifestoryState = { load: () => s }; };
+for (const noProof of [declined, didNotWork, changedJob, debug, withoutJob]) {
+  archive(noProof);
+  wallet = { balance: 100, last_tick_day_index: 2 };
+  calendar.setClock({ dayIndex: 9 });
+  economy.recordCompletedDay(8);
+  assert.equal(wallet.thursday_shift_v1, undefined);
+}
+archive(attended);
+wallet = { balance: 100, last_tick_day_index: 2 };
+calendar.setClock({ dayIndex: 8 });
+economy.recordCompletedDay(8);
+assert.equal(wallet.thursday_shift_v1, undefined, 'cannot accrue before the scheduled day closes');
+wallet = { balance: 100, last_tick_day_index: 2 };
+calendar.setClock({ dayIndex: 9 });
+economy.recordCompletedDay(8);
+const earned = wallet.thursday_shift_v1;
+assert.equal(earned.extraPC, 1);
+assert.equal(earned.paidDayIndex, null);
+assert.equal(wallet.balance, 100, 'recording work is not payment');
+assert.equal(calendar.getThursdayAgenda(attended).at(-1).status, 'opptjent');
+economy.recordCompletedDay(8);
+active = null; // an ended job cannot erase completed work at the later payout
+economy.tickWeekly();
+assert.equal(wallet.thursday_shift_v1.paidDayIndex, 9);
+assert.equal(wallet.balance, 100 + Math.floor(5 / 7) + 1);
+assert.equal(calendar.getThursdayAgenda(attended).at(-1).status, 'utbetalt');
+const afterPC = JSON.stringify(wallet);
+economy.tickWeekly();
+assert.equal(JSON.stringify(wallet), afterPC, 'weekly retry must be idempotent');
+active = actualPosition;
+
+global.CivicationNokBudget = require('../js/Civication/core/civicationNokBudget.js');
+wallet = { balance: 200, nok_v1: { active: true, version: 1, startedDayIndex: 1,
+  lastRecordedDayIndex: 7, config: nokConfig, earnedDays: [], invoices: [], payrollLedger: [] } };
+economy.recordCompletedDay(8);
+const earnedNok = wallet.thursday_shift_v1;
+assert.equal(earnedNok.mode, 'NOK');
+assert.equal(earnedNok.grossCents, Math.round(nokConfig.job.grossMonthlyNok * 12 / (52 * 37.5) * 200));
+assert.ok(earnedNok.taxCents > 0);
+assert.equal(earnedNok.sourceId, contract.sourceId);
+assert.equal(wallet.nok_v1.earnedDays[0].extraShiftId, earnedNok.id);
+assert.equal(wallet.balance, 200);
+economy.tickWeekly();
+assert.equal(wallet.balance, 200, 'not payable before the next game month');
+calendar.setClock({ dayIndex: 32 });
+const due = wallet.nok_v1.earnedDays[0];
+economy.tickWeekly();
+assert.equal(wallet.thursday_shift_v1.paidDayIndex, 32);
+assert.equal(wallet.balance, (20000 + due.grossCents - due.taxCents) / 100);
+const afterNok = JSON.stringify(wallet);
+economy.tickWeekly();
+assert.equal(JSON.stringify(wallet), afterNok, 'monthly retry must be idempotent');
+
+require('node:test')('actual day-end controller earns and settles the shift once', async () => {
+  global.document = { readyState: 'complete' };
+  const events = [];
+  global.dispatchEvent = event => { events.push(event.type); };
+  require('../js/Civication/systems/day/dayCalendarBridge.js');
+  require('../js/Civication/systems/day/dayProgressionController.js');
+  archive(JSON.parse(JSON.stringify(attended)));
+  calendar.setClock({ dayIndex: 8 });
+  calendar.setPhase('day_end');
+  wallet = { balance: 100, last_tick_day_index: 2 };
+  let completed = false;
+  global.CivicationLifestoryUI = { getDaySyncState: () => ({ dagFerdig: completed }) };
+  const progression = global.CivicationDayProgression;
+  const blocked = await progression.advancePhaseIfReady();
+  assert.equal(blocked.reason, 'lifestory_day_incomplete');
+  assert.equal(calendar.getClock().dayIndex, 8);
+  assert.equal(wallet.thursday_shift_v1, undefined);
+  completed = true;
+  const [advance, retry] = await Promise.all([progression.advancePhaseIfReady(), progression.advancePhaseIfReady()]);
+  assert.equal(advance.advanced, true);
+  assert.equal(retry.reason, 'advance_in_flight');
+  assert.equal(calendar.getClock().dayIndex, 9);
+  assert.equal(wallet.thursday_shift_v1.paidDayIndex, 9);
+  assert.equal(wallet.balance, 101);
+  assert.ok(events.includes('civi:dayPhaseChanged'));
+  economy.tickWeekly();
+  assert.equal(wallet.balance, 101);
+});

@@ -2319,6 +2319,7 @@
     if (!rows.length) return "";
     const status = /** @type {Record<string, string>} */ ({
       avtalt: "avtalt", avlyst: "avlyst", gjennomfort: "gjennomført",
+      opptjent: "lønn opptjent", utbetalt: "lønn utbetalt",
       ikke_gjennomfort: "ikke gjennomført", ikke_bekreftet_utfort: "ikke bekreftet utført"
     });
     return '<section data-lifestory-thursday-agenda aria-label="Torsdag i spillkalenderen"><h3>Torsdag i spillkalenderen</h3>'

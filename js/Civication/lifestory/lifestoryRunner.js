@@ -112,7 +112,16 @@
   function sceneDue(state, scene) {
     if (isThursdayPilot(scene)) {
       const bookedDay = thursdayBooking(state)?.torsdagKalenderDag;
-      if (Number.isSafeInteger(bookedDay) && state.kalenderDag !== bookedDay) return false;
+      const calendar = /** @type {any} */ (globalScope).CivicationCalendar;
+      const calendarDay = calendar?.getClock?.()?.dayIndex;
+      if (Number.isSafeInteger(bookedDay) && (state.kalenderDag !== bookedDay
+          || (Number.isSafeInteger(calendarDay) && calendarDay !== bookedDay))) return false;
+      if (scene.id === "wave_e_c01_torsdag_vakt") {
+        const offer = state.arkiv?.find((/** @type {any} */ row) => row.sceneId === "wave_e_c01_torsdag_butikk");
+        const active = calendar?.snapshotThursdayEmployment?.();
+        if (!Number.isSafeInteger(bookedDay) || calendar?.getClock?.()?.dayIndex !== bookedDay
+            || !active || offer?.torsdagArbeidsforhold?.key !== active.key) return false;
+      }
     }
     if (!Number.isInteger(scene.livsdagFra)) return scene.dag === state.dag;
     if ((state.livsdag || state.dag) < scene.livsdagFra) return false;
@@ -278,6 +287,14 @@
       const bookedDay = Number.isSafeInteger(day) && day === state.kalenderDag
         ? calendar?.nextWeekdayAfter?.(day, 4) : null;
       if (Number.isSafeInteger(bookedDay)) Object.assign(entry, { torsdagKalenderDag: bookedDay });
+    }
+    if (scene.id === "wave_e_c01_torsdag_butikk" || scene.id === "wave_e_c01_torsdag_vakt") {
+      const calendar = /** @type {any} */ (globalScope).CivicationCalendar;
+      const day = thursdayBooking(state)?.torsdagKalenderDag;
+      if (Number.isSafeInteger(day) && calendar?.getClock?.()?.dayIndex === day && state.kalenderDag === day) {
+        const employment = calendar.snapshotThursdayEmployment?.();
+        if (employment) Object.assign(entry, { torsdagArbeidsdag: day, torsdagArbeidsforhold: employment });
+      }
     }
     if (Object.keys(people).length) entry.personRepresentanter = people;
     if (consequenceText) entry.konsekvensTekst = consequenceText;
