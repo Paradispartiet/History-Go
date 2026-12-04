@@ -388,6 +388,32 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1"]);
   cal.setClock({ currentMinutes: 875 });
   assert.equal(bridge.outdoorActivityQuote("park_fixture", "park_walk"), null, "not enough phase time");
+  // Library reading and project time are simulated; a historic library
+  // building is not an active library, and category alone is insufficient.
+  scope.CivicationCityMap = { get: id => id === "deichman_bjorvika"
+    ? { buildingTypeId: "building_public_library_knowledge_house", mapFunction: "learning_and_reflection_place" }
+    : id === "park_fixture" ? { buildingTypeId: "building_historic_library_building", mapFunction: "historic_memory_place" }
+    : null };
+  cal.setClock({ currentMinutes: 790 });
+  assert.equal(bridge.outdoorActivityQuote("park_fixture", "library_read"), null);
+  assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika", "library_read"), null);
+  assert.equal(travel.takeMapTravel(destination, travel.previewMapTravel(destination)).ok, true);
+  const reading = bridge.outdoorActivityQuote("deichman_bjorvika", "library_read");
+  assert.equal(reading.duration, 30);
+  assert.equal(reading.costNok, 0);
+  assert.equal(reading.end, 835);
+  localStorage.writes.length = 0;
+  assert.equal(bridge.completeOutdoorActivity(reading).ok, true);
+  assert.equal(bridge.completeOutdoorActivity(reading).ok, false);
+  assert.equal(cal.getClock().dailyFlags[reading.key].kind, "library_read");
+  const project = bridge.outdoorActivityQuote("deichman_bjorvika", "library_project");
+  assert.equal(project.duration, 45);
+  assert.equal(project.end, 880);
+  assert.equal(bridge.completeOutdoorActivity(project).ok, true);
+  assert.equal(cal.getClock().currentMinutes, 880);
+  assert.equal(cal.getClock().dailyFlags[project.key].kind, "library_project");
+  assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1", "hg_civi_calendar_v1"]);
+  assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika", "library_read"), null);
   cal.setClock({ dayIndex: 9, currentMinutes: 730 });
   assert.equal(leisure().length, 0, "yesterday's location is not today's confirmed arrival");
 }
