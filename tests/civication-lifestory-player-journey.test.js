@@ -186,8 +186,89 @@ async function checkJoblessMailOwnershipAfterRollover() {
   restored.close();
 }
 
+async function checkSecondShiftHandover() {
+  const Content = require("../js/Civication/lifestory/lifestoryContent.js");
+  const State = require("../js/Civication/lifestory/lifestoryState.js");
+  const Runner = require("../js/Civication/lifestory/lifestoryRunner.js");
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+  const manifest = read("data/Civication/lifestory/manifest.json");
+  const entry = manifest.roles.ekspeditor;
+  const content = Content.buildContent({
+    role: read(entry.role), roleScenes: read(entry.scenes), roleThreads: read(entry.threads),
+    phaseDefinitions: read(manifest.shared.phaseDefinitions), lifeScenes: read(manifest.life.scenes),
+    lifeThreads: read(manifest.life.threads)
+  });
+
+  for (const cut of [false, true]) {
+    const save = State.createInitialState(content);
+    for (let i = 0; !save.dagFerdig; i++) {
+      assert.ok(i < 55, "first shift must terminate");
+      const scene = Runner.selectNextScene(save, content);
+      Runner.applyChoice(save, content, scene.id,
+        scene.id === "lukking_01_fem_minutter" && cut ? "kutt_hjornene" : scene.valg[0].id);
+    }
+    Runner.startNextDay(save, content);
+    save.kalenderDag = 2;
+    let phase = "morning";
+    const phases = ["morning", "forenoon", "workday", "lunch", "afternoon", "dinner", "evening", "day_end"];
+    const configure = (w) => {
+      w.CivicationCalendar = {
+        DAY_PHASES: phases, getClock: () => ({ dayIndex: 2, phase }), getPhase: () => phase,
+        advancePhase() { phase = phases[phases.indexOf(phase) + 1]; }
+      };
+      w.CivicationDailyMailBuilder = {
+        inspect: () => ({ runtime: { items: [] } }),
+        async enqueueNext(_engine, options) { assert.equal(options.samePhaseOnly, true); }
+      };
+      w.eval(fs.readFileSync(path.join(ROOT, "js/Civication/systems/day/dayProgressionController.js"), "utf8"));
+      w.CivicationNextActionSelector = {
+        getCurrent: () => phase === "morning" ? {
+          id: "start-second-shift", slot: "go_to_work", isAnswerable: true, choices: [{ id: "go_to_work" }]
+        } : null
+      };
+      w.CivicationNextActionUI.answerCurrent = async (id, choice) => {
+        assert.equal(id, "start-second-shift");
+        assert.equal(choice, "go_to_work");
+        phase = "forenoon";
+        w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+        return { ok: true };
+      };
+    };
+
+    const app = await boot({ position: clerk, save, configure });
+    const ui = app.w.CivicationLifestoryUI;
+    const followup = cut ? "d2_morgen_rotet_etter_deg" : "d2_morgen_lukkingen_synes";
+    for (let i = 0; !app.panel.querySelector("[data-retail-departure]"); i++) {
+      assert.ok(i < 20, "private morning should reach the departure button");
+      assert.ok(ui.retailCheckpoint("commute"), "commute waits for private morning");
+      assert.notEqual(ui.getCurrentSceneInfo().sceneId, followup, "no handover conversation at home");
+      app.panel.querySelector("[data-lifestory-choice]:not([disabled])").click();
+    }
+    app.panel.querySelector("[data-retail-departure]").click();
+    await waitFor(() => phase === "forenoon", "second shift begins");
+    for (let i = 0; ui.getCurrentSceneInfo().sceneId !== followup; i++) {
+      assert.ok(i < 15, "second shift must lead to the actual handover outcome");
+      app.panel.querySelector("[data-lifestory-choice]:not([disabled])").click();
+    }
+    const progress = app.w.CivicationDayProgression;
+    assert.equal(progress.inspect().storyCheckpoint.id, "retail-story:" + followup);
+    assert.equal((await progress.advancePhaseIfReady()).advanced, false);
+    const before = app.current();
+    app.close();
+
+    const restored = await boot({ position: clerk, save: before, configure });
+    assert.equal(restored.w.CivicationLifestoryUI.getCurrentSceneInfo().sceneId, followup);
+    const selected = cut ? "innrom_og_fiks" : "ta_imot";
+    restored.panel.querySelector('[data-lifestory-choice="' + selected + '"]').click();
+    assert.ok(restored.current().tidligereValg[cut ? "innrommet_snarveien" : "fortalte_om_lukkingen"]);
+    assert.equal(restored.current().arkiv.filter(row => row.sceneId === followup).length, 1);
+    restored.close();
+  }
+}
+
 async function main() {
   await checkRetailRhythm();
+  await checkSecondShiftHandover();
   await checkJoblessRhythm();
   await checkJoblessMailOwnershipAfterRollover();
   // The shell may already be ready before this UI subscribes to boot events.

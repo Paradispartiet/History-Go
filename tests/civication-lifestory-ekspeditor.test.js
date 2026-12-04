@@ -118,6 +118,16 @@ assert.strictEqual(state.tidligereValg.ryddet_for_neste_skift, true, "første va
 
 state = Runner.startNextDay(state, content);
 assert.strictEqual(state.dag, 2);
+function finishPrivateMorning(s) {
+  while (s.fase === "morgen") {
+    const scene = Runner.selectNextScene(s, content);
+    assert.ok(scene);
+    assert.notEqual(scene.threadId, "lukkingen", "feedback belongs to the next shift, not the morning at home");
+    Runner.applyChoice(s, content, scene.id, scene.valg[0].id);
+  }
+  assert.equal(s.fase, "formiddag");
+}
+finishPrivateMorning(state);
 const dag2Kandidater = Runner.getCandidateScenes(state, content).map((s) => s.id);
 assert.ok(dag2Kandidater.includes("d2_morgen_lukkingen_synes"),
   "full lukking => Lene har lagt merke til det");
@@ -150,11 +160,19 @@ assert.ok(!("ryddet_for_neste_skift" in state2.tidligereValg), "lukkingen ble ku
 assert.strictEqual(state2.threadState.kunden_som_tror_du_bestemmer.status, "escalated");
 
 state2 = Runner.startNextDay(state2, content);
+finishPrivateMorning(state2);
 const gren2Kandidater = Runner.getCandidateScenes(state2, content).map((s) => s.id);
 assert.ok(gren2Kandidater.includes("d2_morgen_rotet_etter_deg"),
   "kuttet lukking => Lene spør om åpningen som ble tung");
 assert.ok(!gren2Kandidater.includes("d2_morgen_lukkingen_synes"),
   "ros-scenen skal ikke være kandidat etter kuttet lukking");
+
+// Migrated saves can have neither handover flag. Absence of praise is
+// not evidence that the player left without handing over.
+const olderSave = JSON.parse(JSON.stringify(state2));
+delete olderSave.tidligereValg.kuttet_lukkingen;
+delete olderSave.tidligereValg.ekspeditor_gikk_uten_overlevering;
+assert.ok(!Runner.getCandidateScenes(olderSave, content).some(s => s.id === "d2_morgen_rotet_etter_deg"));
 
 // Kvelden: den eskalerte returen gir kassadifferanse-refleksjonen.
 guard = 0;

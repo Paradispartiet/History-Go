@@ -363,34 +363,40 @@
     return isJoblessStoryDay() && typeof window.CivicationDayProgression?.advancePhaseIfReady === "function";
   }
 
-  function joblessPhaseCheckpoint(phase) {
-    if (!isJoblessRhythmPilot() || state.dagFerdig || phase === "day_end") return null;
+  function calendarStoryCheckpoint(phase) {
+    const jobless = isJoblessRhythmPilot();
+    if ((!jobless && !hasRetailCalendarRhythm()) || state.dagFerdig || phase === "day_end") return null;
     const scene = window.CivicationLifestoryRunner?.selectNextScene?.(state, content);
     return scene && !storyWaitPhase(scene) ? {
-      id: "jobless-story:" + scene.id,
+      id: (jobless ? "jobless-story:" : "retail-story:") + scene.id,
       subject: window.CivicationLifestoryState.presentText(state, content, scene.tittel),
       body: "Denne hendelsen spilles i Min dag."
     } : null;
   }
 
-  let joblessAdvanceInFlight = false;
-  function renderJoblessWait(phase) {
+  function ownsCalendarWait() {
+    return isJoblessRhythmPilot() || hasRetailCalendarRhythm();
+  }
+
+  let calendarAdvanceInFlight = false;
+  function renderCalendarWait(phase) {
+    const attr = hasRetailCalendarRhythm() ? "retail" : "jobless";
     const ready = window.CivicationDayProgression?.inspect?.()?.canAdvance;
     const target = { forenoon: "formiddagen", lunch: "lunsjen", afternoon: "ettermiddagen", evening: "kvelden", day_end: "dagslutt" }[phase];
     const label = phase === "day_end" ? "Avslutt dagen" : "Fortsett til " + target;
-    return '<section class="civi-lifestory-scene" data-jobless-wait="' + phase + '">'
+    return '<section class="civi-lifestory-scene" data-' + attr + '-wait="' + phase + '">'
       + '<h3>' + (phase === "day_end" ? "Kvelden er ferdig" : "Neste: " + target) + '</h3>'
-      + (!isJoblessRhythmPilot()
+      + (!ownsCalendarWait()
         ? '<p role="status">Henter dagens hendelser …</p>'
         : !ready && window.CivicationNextActionUI?.open
           ? '<p>Se om det er en melding eller oppgave å følge opp før du går videre.</p><button class="civi-btn primary" type="button" data-lifestory-next-action>Se hva som gjenstår</button>'
-          : '<button class="civi-btn primary" type="button" data-jobless-advance="' + phase + '"'
-          + (joblessAdvanceInFlight ? ' disabled' : '') + '>' + label + '</button>')
+          : '<button class="civi-btn primary" type="button" data-' + attr + '-advance="' + phase + '"'
+          + (calendarAdvanceInFlight ? ' disabled' : '') + '>' + label + '</button>')
       + '</section>';
   }
 
-  async function advanceJoblessTo(target, panel, keyboardActivated) {
-    if (joblessAdvanceInFlight || !isJoblessRhythmPilot()) return;
+  async function advanceCalendarTo(target, panel, keyboardActivated) {
+    if (calendarAdvanceInFlight || !ownsCalendarWait()) return;
     const cal = window.CivicationCalendar;
     const progression = window.CivicationDayProgression;
     const day = getShellDay();
@@ -398,19 +404,19 @@
     const to = phases.indexOf(target);
     const story = window.CivicationLifestoryRunner.getView(state, content);
     if (to < 0 || (target === "day_end" ? !story.dagFerdig : storyWaitPhase(story.scene) !== target)) return;
-    joblessAdvanceInFlight = true;
+    calendarAdvanceInFlight = true;
     render();
     try {
       for (let i = 0; i < phases.length; i++) {
         const from = phases.indexOf(cal.getPhase());
-        if (!isJoblessRhythmPilot() || getShellDay() !== day || from < 0 || from >= to || !progression.inspect()?.canAdvance) break;
+        if (!ownsCalendarWait() || getShellDay() !== day || from < 0 || from >= to || !progression.inspect()?.canAdvance) break;
         const result = await progression.advancePhaseIfReady();
         if (!result?.advanced) break;
       }
     } catch (error) {
-      console.warn("[Civication] Kunne ikke fortsette den ledige dagen", error);
+      console.warn("[Civication] Kunne ikke fortsette spilldagen", error);
     } finally {
-      joblessAdvanceInFlight = false;
+      calendarAdvanceInFlight = false;
       render();
       if (!document.body.classList.contains("civi-mapmode") && !document.querySelector("#civiSectionPopup.is-open")) {
         revealNextDay(panel, keyboardActivated);
@@ -419,7 +425,7 @@
   }
 
   function isRetailRhythmPilot() {
-    if (shellStoryUnavailable() || state?.rolle !== "ekspeditor" || state.dag !== 1) return false;
+    if (EXPLICIT_ROLE_ID || shellStoryUnavailable() || state?.rolle !== "ekspeditor" || ![1, 2].includes(state.dag)) return false;
     const active = window.CivicationState?.getActivePosition?.();
     return window.CivicationCareerRoleResolver?.resolveCareerRoleScope?.(active) === "ekspeditor";
   }
@@ -430,6 +436,11 @@
     const phase = cal?.getPhase?.();
     if (!cal?.DAY_PHASES?.includes(phase) || getShellDay() !== state.kalenderDag) return null;
     return { list: cal.DAY_PHASES, phase, cal };
+  }
+
+  function hasRetailCalendarRhythm() {
+    return !!retailClock() && getShellDay() !== null
+      && typeof window.CivicationDayProgression?.advancePhaseIfReady === "function";
   }
 
   // Authored order is not a second clock. An overdue choice stays playable
@@ -456,7 +467,7 @@
     if (kind === "commute" && clock.phase === "morning" && scene?.fase === "morgen") {
       return { subject: "Før du går på jobb", body: "Gjør ferdig morgenen i Min dag før du drar til butikken." };
     }
-    if (kind === "price" && scene?.id === RETAIL_OPENING && !storyWaitPhase(scene)) {
+    if (kind === "price" && state.dag === 1 && scene?.id === RETAIL_OPENING && !storyWaitPhase(scene)) {
       return { subject: "Før du tar den første kunden", body: "Gå til Min dag og ta over kassa før du håndterer prisavviket." };
     }
     return null;
@@ -468,11 +479,11 @@
       && current.choices?.some(choice => choice.id === "go_to_work")
       && typeof window.CivicationNextActionUI?.answerCurrent === "function";
     const title = {
-      forenoon: "Kassa venter på jobb", lunch: "Pausen kommer til lunsj",
+      forenoon: state.dag === 2 ? "Neste vakt i butikken" : "Kassa venter på jobb", lunch: "Pausen kommer til lunsj",
       afternoon: "Ettermiddagen kommer etter lunsj", evening: "Kvelden kommer senere"
     }[phase];
     const body = {
-      forenoon: "Morgenen er ferdig. Lene tar imot deg i butikken når du går på jobb.",
+      forenoon: state.dag === 2 ? "Morgenen er ferdig. Fortsett i butikken når vakta begynner." : "Morgenen er ferdig. Lene tar imot deg i butikken når du går på jobb.",
       lunch: "Gjør det som gjenstår før lunsj. Når pausen kommer, velger du hvordan du vil bruke den.",
       afternoon: "Fortsett med det som gjenstår før ettermiddagen.",
       evening: "Du har fortsatt tid igjen før kvelden. Se hva som gjenstår i løpet av dagen."
@@ -623,7 +634,8 @@
   window.addEventListener("civi:lifePositionChanged", refreshDayEvent);
 
   function refreshDayEvent() {
-    if (isJoblessRhythmPilot() && getPanel()?.querySelector("[data-jobless-wait]")) { render(); return; }
+    if ((isJoblessRhythmPilot() && getPanel()?.querySelector("[data-jobless-wait]"))
+        || (hasRetailCalendarRhythm() && getPanel()?.querySelector("[data-retail-wait]"))) { render(); return; }
     if (shellStory?.status === "unavailable") { render(); return; }
     // A day-end inbox action can become pending after Min dag was first
     // rendered. Refresh only the finished-day summary so the real "Åpne
@@ -2586,7 +2598,8 @@
     const paused = Runner.isContinuationPaused?.(state, content);
     const storyWait = storyWaitPhase(view.scene);
     const jobless = isJoblessStoryDay();
-    const needsClose = jobless && view.dagFerdig && window.CivicationCalendar?.getPhase?.() !== "day_end";
+    const retail = hasRetailCalendarRhythm();
+    const needsClose = (jobless || retail) && view.dagFerdig && window.CivicationCalendar?.getPhase?.() !== "day_end";
     const summaryHtml = view.dagFerdig && !paused && !needsClose ? renderSummaryHtml(view) : "";
     const personalBanner = shellStory?.status === "private-only"
       ? '<section class="civi-lifestory-personal-mode" data-lifestory-personal-only>'
@@ -2598,8 +2611,9 @@
     panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml() + priceFollowUpHtml
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
-        : (view.dagFerdig ? (needsClose ? renderJoblessWait("day_end") : summaryHtml)
-          : (view.scene ? (storyWait ? (jobless ? renderJoblessWait(storyWait) : renderRetailWait(storyWait))
+        : (view.dagFerdig ? (needsClose ? renderCalendarWait("day_end") : summaryHtml)
+          : (view.scene ? (storyWait ? (jobless || (retail && storyWait !== "forenoon")
+            ? renderCalendarWait(storyWait) : renderRetailWait(storyWait))
           : sharedPrice || sharedPriceLoading(view.scene)
             ? renderSharedPriceCase(sharedPrice) : renderSceneHtml(view.scene)) : renderEmptyPhaseHtml())))
       + renderPreviousChoiceHtml(view)
@@ -2717,7 +2731,8 @@
         if (action?.slot !== "go_to_work" || action.isAnswerable !== true || retailCheckpoint("commute")) return;
         /** @type {HTMLButtonElement} */ (departure).disabled = true;
         window.CivicationNextActionUI?.answerCurrent?.(action.id, "go_to_work")?.then(result => {
-          refreshSharedPriceCase();
+          if (state?.dag === 2) render();
+          else refreshSharedPriceCase();
           if (result?.ok && !document.body.classList.contains("civi-mapmode")
               && !document.querySelector("#civiSectionPopup.is-open")) revealChoiceOutcome(panel, event.detail === 0);
         });
@@ -2766,10 +2781,10 @@
           threadBtn.getAttribute("data-wave-a-command") || "");
         return;
       }
-      const joblessAdvance = target.closest("[data-jobless-advance]");
-      if (joblessAdvance && !joblessAdvance.disabled) {
+      const phaseAdvance = target.closest("[data-jobless-advance], [data-retail-advance]");
+      if (phaseAdvance && !phaseAdvance.disabled) {
         event.preventDefault();
-        advanceJoblessTo(joblessAdvance.getAttribute("data-jobless-advance"), panel, event.detail === 0);
+        advanceCalendarTo(phaseAdvance.getAttribute("data-jobless-advance") || phaseAdvance.getAttribute("data-retail-advance"), panel, event.detail === 0);
         return;
       }
       if (target.closest("[data-lifestory-next-action]")) {
@@ -2976,7 +2991,7 @@
 
   window.CivicationLifestoryUI = {
     render, refresh: render, getCurrentSceneInfo, getRoleSuggestion, getDaySyncState,
-    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, joblessPhaseCheckpoint, reservesJoblessStoryMail, isJoblessRhythmPilot
+    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, calendarStoryCheckpoint, reservesJoblessStoryMail, isJoblessRhythmPilot, hasRetailCalendarRhythm
   };
 })();
 

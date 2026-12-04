@@ -2093,7 +2093,12 @@
     if (requestedId && targetIndex < 0) {
       return { enqueued: false, reason: "queued_target_not_available", requested_id: requestedId, runtime: runtimeWithBlock };
     }
-    const idx = requestedId ? targetIndex : options.samePhaseOnly === true
+    // Automatic refill also runs after answering mail. On clock-owned
+    // days only the phase controller may take the player to a future row.
+    const stayInPhase = options.samePhaseOnly === true
+      || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
+      || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true;
+    const idx = requestedId ? targetIndex : stayInPhase
       ? runtimeWithBlock.items.findIndex(row => norm(row?.status) === "queued"
         && norm(row?.phase || row?.event?.phase_tag) === phaseNow)
       : findNextIndex(runtimeWithBlock);
