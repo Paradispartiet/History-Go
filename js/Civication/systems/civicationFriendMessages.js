@@ -244,9 +244,10 @@
     const calendar = window.CivicationCalendar;
     const clock = calendar?.getClock?.();
     const date = calendar?.getGameDate?.(p.dayIndex);
+    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
     if (clock?.dayIndex !== p.dayIndex || clock.phase !== p.phase
       || !Number.isInteger(clock.currentMinutes) || p.startMinute <= clock.currentMinutes
-      || p.endMinute >= calendar?.getCurrentPhaseEndMinute?.()
+      || !Number.isFinite(phaseEnd) || p.endMinute >= phaseEnd
       || !/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return null;
     const label = n => String(Math.floor(n / 60)).padStart(2, "0") + "." + String(n % 60).padStart(2, "0");
     return {
