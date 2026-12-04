@@ -138,8 +138,8 @@
     return describeAppointment(findRawMailById(id));
   }
 
-  // Read-only forecast of explicit private choice duration. Never guesses
-  // travel time, consumes minutes, or interprets an ordinary reply as a task.
+  // Read-only forecast of explicit private choice duration and the existing
+  // travel estimate. Never consumes time or authorizes a trip.
   function previewActivityTime(mailId, choiceId) {
     const current = getCurrentAction();
     if (norm(current?.id) !== norm(mailId)) return null;
@@ -156,18 +156,32 @@
         || start < 0 || start > 1439 || !Number.isInteger(clock?.dayIndex)) return null;
     const end = start + duration;
     const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
-    const conflicts = rawRuntimeRows().filter(row => isOpenStatus(statusOf(row)))
+    const appointments = rawRuntimeRows().filter(row => isOpenStatus(statusOf(row)))
       .map(row => eventOf(row))
-      .filter(other => norm(other.id) !== norm(mailId))
-      .map(other => other.spatial_appointment)
-      .filter(spec => spec?.day_index === clock.dayIndex && norm(spec.place_id)
+      .filter(other => norm(other.id) !== norm(mailId)
+        && phaseRank(phaseOf(other)) < PHASES.length
+        && phaseRank(phaseOf(other)) >= phaseRank(clock.phase))
+      .map(other => ({ spec: other.spatial_appointment, phase: phaseOf(other) }))
+      .filter(({spec}) => spec?.day_index === clock.dayIndex && norm(spec.place_id)
         && norm(spec.place_name) && Number.isInteger(spec.deadline_minute)
-        && spec.deadline_minute >= start && spec.deadline_minute < end
-        && spec.deadline_minute < 1440)
-      .sort((a,b) => a.deadline_minute - b.deadline_minute);
+        && spec.deadline_minute >= start && spec.deadline_minute < 1440)
+      .map(({spec, phase}) => {
+        const travelMinutes = W.CivicationTravelState?.estimateMapTravelMinutes?.(spec.place_id);
+        const hasEstimate = Number.isInteger(travelMinutes) && travelMinutes >= 0;
+        const arrival = hasEstimate ? end + travelMinutes : null;
+        const deadline = spec.deadline_minute;
+        const conflict = end > deadline || (arrival !== null && arrival > deadline);
+        const phaseConflict = phase === clock.phase && Number.isFinite(phaseEnd)
+          && (end >= phaseEnd || (arrival !== null && travelMinutes > 0 && arrival >= phaseEnd));
+        return { placeName: spec.place_name, deadline, travelMinutes: hasEstimate ? travelMinutes : null,
+          arrival, conflict, phaseConflict,
+          latestDeparture: hasEstimate ? deadline - travelMinutes : null };
+      })
+      .sort((a,b) => Number(b.conflict || b.phaseConflict) - Number(a.conflict || a.phaseConflict)
+        || (a.latestDeparture ?? a.deadline) - (b.latestDeparture ?? b.deadline));
     return { duration, start, end, crossesMidnight: end >= 1440,
       crossesPhase: Number.isFinite(phaseEnd) && end >= phaseEnd,
-      appointment: conflicts[0] ? { placeName: conflicts[0].place_name, deadline: conflicts[0].deadline_minute } : null };
+      appointment: appointments[0] || null };
   }
 
   function getCurrentAppointmentAt(placeId) {
