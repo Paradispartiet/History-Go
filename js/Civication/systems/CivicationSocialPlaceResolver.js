@@ -276,6 +276,10 @@
     const id = lower(p.id);
     const name = lower(p.name);
 
+    // Explicit crosswalk-backed restaurant pilot, not a generic historic
+    // restaurant or brand-name match.
+    if(id==="cafe_engebret"&&category==="naeringsliv"&&pt==="historisk_restaurant")return "hospitality_food";
+
     // Ekte biblioteksteder (Deichman m.fl.) – uavhengig av kategori.
     if (/deichman|bibliotek/.test(id) || /deichman|bibliotek/.test(name)) return "book_library";
 

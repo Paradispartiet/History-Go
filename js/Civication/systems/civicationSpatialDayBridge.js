@@ -9,6 +9,7 @@
   const ROOT_ID = "civiSpatialDayLayer";
   const PLAN_ID = "civiSpatialDayPlan";
   const ACTION_ID = "civiSpatialActionContext";
+  const LEISURE_ID = "civiSpatialLeisure";
   const PATCH = Symbol.for("civicationSpatialDayBridgePatch");
 
   function norm(value) { return String(value == null ? "" : value).trim(); }
@@ -136,6 +137,56 @@
 
   function getAppointmentForAction(id) {
     return describeAppointment(findRawMailById(id));
+  }
+
+  // Read-only forecast of explicit private choice duration and the existing
+  // travel estimate. Never consumes time or authorizes a trip.
+  function previewActivityTime(mailId, choiceId) {
+    const current = getCurrentAction();
+    if (norm(current?.id) !== norm(mailId)) return null;
+    const ev = findRawMailById(mailId);
+    if (ev?.source_type !== "daily_private_phase" || ev.workday_related === true
+        || ev.work_minutes || ev.duration_minutes || ev.task_id || ev.task_payload
+        || W.CivicationTaskEngine?.getTaskByMailId?.(mailId)) return null;
+    const choice = (ev.choices || []).find(c => norm(c.id) === norm(choiceId));
+    const duration = choice?.duration_minutes;
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const start = clock?.currentMinutes;
+    if (!Number.isInteger(duration) || duration <= 0 || !Number.isInteger(start)
+        || start < 0 || start > 1439 || !Number.isInteger(clock?.dayIndex)) return null;
+    const end = start + duration;
+    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
+    const appointments = rawRuntimeRows().filter(row => isOpenStatus(statusOf(row)))
+      .map(row => eventOf(row))
+      .filter(other => norm(other.id) !== norm(mailId)
+        && phaseRank(phaseOf(other)) < PHASES.length
+        && phaseRank(phaseOf(other)) >= phaseRank(clock.phase))
+      .map(other => ({ spec: other.spatial_appointment, phase: phaseOf(other) }))
+      .concat(acceptedSocialWalks().filter(p => !p.completed && p.timeState !== "elapsed").map(p => ({
+        phase: p.phase, spec: { day_index:p.dayIndex, place_id:p.placeId,
+          place_name:(socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn")+" ved "+p.placeName, deadline_minute:p.startMinute }
+      })))
+      .filter(({spec}) => spec?.day_index === clock.dayIndex && norm(spec.place_id)
+        && norm(spec.place_name) && Number.isInteger(spec.deadline_minute)
+        && spec.deadline_minute >= start && spec.deadline_minute < 1440)
+      .map(({spec, phase}) => {
+        const travelMinutes = W.CivicationTravelState?.estimateMapTravelMinutes?.(spec.place_id);
+        const hasEstimate = Number.isInteger(travelMinutes) && travelMinutes >= 0;
+        const arrival = hasEstimate ? end + travelMinutes : null;
+        const deadline = spec.deadline_minute;
+        const conflict = end > deadline || (arrival !== null && arrival > deadline);
+        const phaseConflict = phase === clock.phase && Number.isFinite(phaseEnd)
+          && (end >= phaseEnd || (arrival !== null && travelMinutes > 0 && arrival >= phaseEnd));
+        return { placeName: spec.place_name, deadline, travelMinutes: hasEstimate ? travelMinutes : null,
+          arrival, conflict, phaseConflict,
+          latestDeparture: hasEstimate ? deadline - travelMinutes : null };
+      })
+      .sort((a,b) => Number(b.conflict || b.phaseConflict) - Number(a.conflict || a.phaseConflict)
+        || (a.latestDeparture ?? a.deadline) - (b.latestDeparture ?? b.deadline));
+    return { duration, start, end, crossesMidnight: end >= 1440,
+      crossesPhase: Number.isFinite(phaseEnd) && end >= phaseEnd,
+      appointment: appointments[0] || null };
   }
 
   function getCurrentAppointmentAt(placeId) {
@@ -518,6 +569,552 @@
   }
 
   function stateLabel(value) { return value === "now" ? "Nå" : value === "next" ? "Neste" : "Senere"; }
+  // Optional exploration suggestions use only the loaded game map and a
+  // confirmed simulated arrival. Distance is straight-line, not a route.
+  // Curated CityMap classification, not a name/category heuristic.
+  function isMappedPark(placeId) {
+    const entry = W.CivicationCityMap?.get?.(placeId);
+    return entry?.mapFunction === "urban_nature_place"
+      && typeof entry.buildingTypeId === "string"
+      && entry.buildingTypeId.endsWith("_park");
+  }
+
+  function isMappedTrainingArea(placeId) {
+    const entry = W.CivicationCityMap?.get?.(placeId);
+    return ["building_district_sports_park", "building_sports_field_commons",
+      "building_outdoor_training_park", "building_forest_training_loop"].includes(entry?.buildingTypeId)
+      || (isMappedPark(placeId) && Array.isArray(entry?.phaseTypes)
+        && entry.phaseTypes.includes("outdoor_training"));
+  }
+
+  function isMappedLibrary(placeId) {
+    const entry = W.CivicationCityMap?.get?.(placeId);
+    return entry?.mapFunction === "learning_and_reflection_place"
+      && ["building_library_urban", "building_public_library_knowledge_house",
+        "building_national_library", "building_neighborhood_library"].includes(entry.buildingTypeId);
+  }
+
+  // Source snapshot checked 2026-12-04:
+  // https://www.munch.no/besok-oss/ and https://www.munch.no/besok-oss/apningstider/
+  // Reproduce the published regular free-admission rule in game time.
+  // This does not check real tickets, capacity, current closures or eligibility.
+  function isMunchFreeWindow(placeId, duration) {
+    if (placeId !== "munch_museet"
+      || W.CivicationCityMap?.get?.(placeId)?.buildingTypeId !== "building_highrise_art_museum") return false;
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const date = calendar?.getGameDate?.(clock?.dayIndex);
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const day = new Date(date + "T00:00:00Z");
+    if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date
+      || day.getUTCDay() !== 3 || day.getUTCDate() > 7) return false;
+    const month = day.getUTCMonth() + 1;
+    if ([7, 8, 9].includes(month)) return false;
+    // Exclude listed exceptional opening dates where a regular free evening
+    // might otherwise be falsely inferred. Other future exceptions unknown.
+    if (["01-01", "02-05", "05-01"].includes(date.slice(5))) return false;
+    const minute = clock?.currentMinutes;
+    return Number.isInteger(minute) && minute >= 18 * 60 && minute + duration <= 21 * 60;
+  }
+
+  function leisurePhaseAvailable() {
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const start = clock?.currentMinutes;
+    const day = clock?.dayIndex;
+    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
+    if (!["lunch", "afternoon", "evening"].includes(clock?.phase)
+      || !Number.isInteger(start) || start < 0 || start >= 1440
+      || !Number.isInteger(day) || day < 1
+      || !Number.isFinite(phaseEnd) || phaseEnd <= start) return false;
+
+    const current = getCurrentAction();
+    // Do not suggest a leisure detour as if a pending job or appointment
+    // had been completed. The existing inbox remains authoritative.
+    if (current?.isTaskGate || current?.workday_related === true
+        || isWorkMail(findRawMailById(current?.id), clock.phase)
+        || getAppointmentForAction(current?.id)?.state === "ready"
+        || getAppointmentForAction(current?.id)?.state === "travel") return false;
+    if (rawRuntimeRows().some(row => {
+      const ev = eventOf(row);
+      const spec = ev.spatial_appointment;
+      return isOpenStatus(statusOf(row)) && spec?.day_index === day
+        && phaseOf(ev) === clock.phase;
+    })) return false;
+
+    return true;
+  }
+
+  function nearbyLeisurePlaces() {
+    if (!leisurePhaseAvailable()) return [];
+    const calendar=W.CivicationCalendar,clock=calendar.getClock();
+    const start=clock.currentMinutes,day=clock.dayIndex,phaseEnd=calendar.getCurrentPhaseEndMinute();
+    const travel = W.CivicationTravelState;
+    const location = travel?.getCurrentLocation?.();
+    if (location?.status !== "arrived" || location.dayIndex !== day
+        || !Number.isInteger(location.calendarMinute) || location.calendarMinute > start) return [];
+    const places = W.CivicationHistoryGoPlaceLayer?.getPlaces?.();
+    if (!Array.isArray(places)) return [];
+    const validCoords = p => Number.isFinite(p?.lat) && Number.isFinite(p?.lon)
+      && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
+    const origin = places.find(p => norm(p.id) === norm(location.placeId));
+    if (!validCoords(origin)) return [];
+    const types = {
+      natur: "Natur", kunst: "Kunst", litteratur: "Litteratur", historie: "Historie",
+      sport: "Sport", musikk: "Musikk", film_tv: "Film og TV",
+      populaerkultur: "Populærkultur", subkultur: "Subkultur"
+    };
+    const rad = n => n * Math.PI / 180;
+    function airDistance(p) {
+      const a = Math.sin(rad(p.lat - origin.lat) / 2) ** 2
+        + Math.cos(rad(origin.lat)) * Math.cos(rad(p.lat)) * Math.sin(rad(p.lon - origin.lon) / 2) ** 2;
+      return Math.round(6371000 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, a)))));
+    }
+    return places.filter(p => validCoords(p) && norm(p.id) && norm(p.name)
+      && (Object.prototype.hasOwnProperty.call(types, p.category) || isMappedPark(p.id) || isMappedLibrary(p.id) || isMappedTrainingArea(p.id)))
+      .map(p => {
+        const minutes = travel.estimateMapTravelMinutes?.(p.id);
+        const distanceMeters = airDistance(p);
+        return { id: norm(p.id), name: norm(p.name), type: isMappedPark(p.id) ? "Park" : isMappedLibrary(p.id) ? "Bibliotek" : types[p.category],
+          distanceMeters, travelMinutes: minutes,
+          phaseMinutesAfterTravel: Number.isInteger(minutes) && minutes >= 0
+            ? Math.min(1440, phaseEnd) - start - minutes : null };
+      })
+      .filter(p => p.distanceMeters <= 1000 && p.phaseMinutesAfterTravel !== null
+        && p.phaseMinutesAfterTravel >= 15)
+      .sort((a,b) => a.distanceMeters - b.distanceMeters || a.id.localeCompare(b.id))
+      .slice(0, 4);
+  }
+
+  // Pilot activity: spend time observing the surroundings outdoors at a
+  // confirmed arrival, not entry to a venue or a physical History Go visit.
+  // Shared activity definitions; each action is a simulated time allocation.
+  // Reading/project work uses one's own material near a library. It does
+  // not authorize entry, reserve a seat, borrow a book or verify learning.
+  const LEISURE_ACTIVITIES = Object.freeze({
+    outdoor: { title: "Utendørsavbrekk", duration: 15,
+      label: "Se på omgivelsene", feedback: "Du tok et avbrekk utendørs." },
+    park_walk: { title: "Parkvandring", duration: 30,
+      label: "Gå en tur i parken", feedback: "Du gikk en tur i parken." },
+    library_read: { title: "Leseøkt", duration: 30,
+      label: "Les eget fagstoff ved biblioteket", feedback: "Du satte av tid til å lese eget fagstoff." },
+    library_project: { title: "Prosjektøkt", duration: 45,
+      label: "Arbeid med eget prosjekt ved biblioteket", feedback: "Du arbeidet en stund med ditt eget prosjekt." },
+    museum_munch_free: { title: "Kunstbesøk", duration: 60,
+      label: "Simuler et kunstbesøk på MUNCH", feedback: "Du satte av en time til kunst på MUNCH." },
+    training_light: { title: "Lett treningsøkt", duration: 20,
+      label: "Lett bevegelse og mobilitet utendørs", feedback: "Du gjennomførte en rolig økt med bevegelse og mobilitet." },
+    training_endurance: { title: "Utholdenhetsøkt", duration: 40,
+      label: "Gå eller jogg i eget tempo utendørs", feedback: "Du satte av tid til en utholdenhetsøkt i eget tempo." },
+    recovery_break: { title:"Hvile etter trening",duration:15,
+      label:"Sett av tid til å hvile etter treningen",feedback:"Du tok et rolig avbrekk etter treningen." }
+  });
+  function outdoorActivityQuote(placeId, kind = "outdoor") {
+    if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
+    if (kind === "park_walk" && !isMappedPark(placeId)) return null;
+    if (["library_read", "library_project"].includes(kind) && !isMappedLibrary(placeId)) return null;
+    if (kind.startsWith("training_") && !isMappedTrainingArea(placeId)) return null;
+    const duration = LEISURE_ACTIVITIES[kind].duration;
+    if (kind === "museum_munch_free" && !isMunchFreeWindow(placeId, duration)) return null;
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    // A not-yet-loaded day queue is not evidence of free time.
+    const runtime = W.CivicationDailyMailBuilder?.inspect?.()?.runtime;
+    if (!Array.isArray(runtime?.items) || !calendar?.setClock) return null;
+    const place = nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
+    if (!place || place.phaseMinutesAfterTravel <= duration) return null;
+    // Other optional activities cannot occupy a confirmed appointment.
+    const nextWalk = acceptedSocialWalks().find(p => !p.completed && p.startMinute >= clock.currentMinutes);
+    if (nextWalk) {
+      const travelToWalk = W.CivicationTravelState?.estimateMapTravelMinutes?.(nextWalk.placeId);
+      if (!Number.isInteger(travelToWalk) || clock.currentMinutes + duration + travelToWalk > nextWalk.startMinute) return null;
+    }
+    const key = "civi_leisure_" + kind + ":" + place.id;
+    const trainingKey = "civi_leisure_training_day";
+    const training = kind.startsWith("training_");
+    // The two pilot intensities are alternatives, not stackable workouts.
+    const history = getLeisureHistory();
+    if (kind==="recovery_break" && ((!isMappedPark(placeId) && !isMappedTrainingArea(placeId))
+      || !history.some(r=>r.dayIndex===clock.dayIndex && (r.kind.startsWith("training_")||r.kind==="shared_training") && r.endMinute<=clock.currentMinutes))) return null;
+    if(training && acceptedSocialWalks().some(p=>p.kind==="park_training"&&!p.completed&&p.timeState!=="elapsed"))return null;
+    const recovered = kind==="recovery_break" && history.some(r=>r.dayIndex===clock.dayIndex && r.kind==="recovery_break");
+    const completed = recovered || clock.dailyFlags?.[key]?.day === clock.dayIndex || history.some(r=>r.id===clock.dayIndex+":"+key)
+      || (training && (clock.dailyFlags?.[trainingKey]?.day === clock.dayIndex
+        || history.some(r=>r.dayIndex===clock.dayIndex && (r.kind.startsWith("training_")||r.kind==="shared_training"))));
+    return { placeId: place.id, name: place.name, day: clock.dayIndex,
+      start: clock.currentMinutes, end: clock.currentMinutes + duration,
+      phase: clock.phase, kind, duration, costNok: 0,
+      key, completed, ...(training ? { trainingKey } : {}) };
+  }
+
+  // A receipt is part of the same calendar write as elapsed time.
+  // It survives resetForNewDay(), which clears only the daily flags.
+  function getLeisureHistory() {
+    const raw = W.CivicationCalendar?.getClock?.()?.leisureHistory;
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    return raw.filter(r => {
+      if (!r || !norm(r.id) || seen.has(r.id) || !Number.isSafeInteger(r.dayIndex)
+        || r.dayIndex < 1 || !norm(r.placeId) || !Number.isInteger(r.startMinute)
+        || !Number.isInteger(r.endMinute) || r.startMinute < 0 || r.endMinute >= 1440
+        || r.endMinute <= r.startMinute || !(isSharedReceipt(r)
+          || Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES,r.kind))) return false;
+      seen.add(r.id); return true;
+    });
+  }
+  function leisureSummary(dayIndex = W.CivicationCalendar?.getClock?.()?.dayIndex) {
+    const entries = getLeisureHistory().filter(r=>r.dayIndex<=dayIndex && r.dayIndex>=dayIndex-6);
+    const movement = new Set(["park_walk","shared_walk","shared_training","training_light","training_endurance"]);
+    const training = entries.filter(r=>r.kind.startsWith("training_")||r.kind==="shared_training");
+    const days = new Set(entries.filter(r=>movement.has(r.kind)).map(r=>r.dayIndex));
+    return {dayIndex,activityCount:entries.length,
+      activityMinutes:entries.reduce((n,r)=>n+r.endMinute-r.startMinute,0),
+      movementMinutes:entries.filter(r=>movement.has(r.kind)).reduce((n,r)=>n+r.endMinute-r.startMinute,0),
+      trainingMinutes:training.reduce((n,r)=>n+r.endMinute-r.startMinute,0),
+      movementDays:days.size,trainingDays:new Set(training.map(r=>r.dayIndex)).size,
+      sharedWalks:entries.filter(r=>r.kind==="shared_walk").length,
+      recoveryMinutes:entries.filter(r=>r.kind==="recovery_break").reduce((n,r)=>n+r.endMinute-r.startMinute,0),
+      recoveryDays:new Set(entries.filter(r=>r.kind==="recovery_break").map(r=>r.dayIndex)).size};
+  }
+  function reconcileLeisureRelationships() {
+    const reconcile = W.CivicationFriendMessages?.reconcileSharedWalkRelationship;
+    if (typeof reconcile!=="function") return [];
+    return getLeisureHistory().filter(isSharedReceipt).map(r=>reconcile(r.id));
+  }
+
+  function completeOutdoorActivity(quoted) {
+    if (!quoted?.placeId) return { ok: false, reason: "unavailable" };
+    const current = outdoorActivityQuote(quoted.placeId, quoted.kind || "outdoor");
+    if (!current || current.completed || !["day", "start", "end", "phase"]
+        .every(key => current[key] === quoted[key])) return { ok: false, reason: "stale" };
+    const calendar = W.CivicationCalendar;
+    const before = calendar.getClock();
+    // Single canonical calendar write: time, daily flag and permanent receipt.
+    const id = current.day+":"+current.key;
+    const history = getLeisureHistory();
+    if (history.some(r=>r.id===id)) return {ok:false,reason:"already_completed"};
+    const receipt = {id,dayIndex:current.day,kind:current.kind,placeId:current.placeId,
+      placeName:current.name,phase:current.phase,startMinute:current.start,endMinute:current.end,costNok:0};
+    try {
+      calendar.setClock({
+        currentMinutes: current.end,
+        lastAdvancedAt: Date.now(),
+        leisureHistory: [...history,receipt],
+        dailyFlags: { ...(before.dailyFlags || {}), [current.key]: {
+          day: current.day, startMinute: current.start, endMinute: current.end, kind: current.kind
+        }, ...(current.trainingKey ? { [current.trainingKey]: {
+          day: current.day, kind: current.kind, duration: current.duration, placeId: current.placeId
+        } } : {}) }
+      });
+    } catch { return { ok: false, reason: "storage" }; }
+    const saved = calendar.getClock();
+    if (saved.dayIndex !== current.day || saved.currentMinutes !== current.end
+        || !saved.dailyFlags?.[current.key] || !saved.leisureHistory?.some(r=>r.id===id)) return { ok: false, reason: "storage" };
+    try { W.dispatchEvent(new Event("updateProfile")); } catch {}
+    scheduleRender();
+    return { ok: true, activity: current };
+  }
+
+  function outdoorActivityHtml(place, kind = "outdoor") {
+    const quote = outdoorActivityQuote(place.id, kind);
+    if (!quote) return "";
+    const { title, label, duration } = LEISURE_ACTIVITIES[kind];
+    if (quote.completed) return '<small>' + (kind.startsWith("training_") ? "Dagens treningsøkt er registrert." : title + " gjennomført i dag.") + '</small>';
+    return '<button type="button" class="civi-spatial-map-btn" data-civi-outdoor-place="'
+      + escapeHtml(quote.placeId) + '" data-civi-outdoor-day="' + quote.day
+      + '" data-civi-outdoor-start="' + quote.start + '" data-civi-outdoor-end="' + quote.end
+      + '" data-civi-outdoor-phase="' + escapeHtml(quote.phase)
+      + '" data-civi-outdoor-kind="' + escapeHtml(quote.kind)
+      + '">' + escapeHtml(label + " · " + duration + " min")
+      + ' · 0 kr i spillet</button>'
+      + (kind==="recovery_break" ? '<small>Frivillig avbrekk etter en registrert treningsøkt. Ingen garantert økning i energi.</small>' : "")
+      + (kind.startsWith("training_") ? '<small>Simulert utendørsøkt. Ingen bane, utstyr eller adgang reserveres. Velg én av dagens to treningsøkter.</small>' : "")
+      + (kind.startsWith("library_") ? '<small>Eget materiale. Tilgang til bibliotekets lokaler er ikke bekreftet.</small>' : "")
+      + (kind === "museum_munch_free" ? '<small>Simulert besøk etter gratiskveldsregelen kontrollert 04.12.2026. Ikke en ekte billett. <a href="https://www.munch.no/besok-oss/" target="_blank" rel="noopener noreferrer">Se museets besøksvilkår</a>.</small>' : "");
+  }
+
+  function decorateLeisure() {
+    const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
+    if (!panel) return false;
+    const old = panel.querySelector("#" + LEISURE_ID);
+    const suggestions = nearbyLeisurePlaces();
+    if (!suggestions.length) { old?.remove(); return false; }
+    const html = '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
+      + suggestions.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
+        + '</strong><small>' + escapeHtml(p.type + " · " + p.distanceMeters + " m i luftlinje")
+        + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " spillmin reise (standard)")
+          + " · " + p.phaseMinutesAfterTravel + " min igjen i fasen etter reise")
+        + '</small></span><button type="button" class="civi-spatial-map-btn" data-civi-leisure-place="'
+        + escapeHtml(p.id) + '">Se sted</button>' + Object.keys(LEISURE_ACTIVITIES).map(kind => outdoorActivityHtml(p, kind)).join("") + '</li>').join("") + '</ul>';
+    if (old && old.innerHTML === html) return true;
+    const section = old || document.createElement("section");
+    section.id = LEISURE_ID;
+    section.setAttribute("aria-label", "Steder å utforske");
+    section.innerHTML = html;
+    if (!old) panel.appendChild(section);
+    return true;
+  }
+
+  // Accepted social invitations are read from the canonical mail record.
+  // They are not new daily-runtime events or a second appointment store.
+  // Shared activities deliberately share one 30-minute, zero-cost
+  // appointment contract. The place and character gates differ by kind.
+  const SOCIAL_ACTIVITY_KINDS = Object.freeze({
+    park_walk:{label:"Gåtur",receiptKind:"shared_walk",completionLabel:"Gå tur sammen"},
+    park_training:{label:"Trening",receiptKind:"shared_training",completionLabel:"Tren sammen utendørs"},
+    park_art:{label:"Kunstsamtale",receiptKind:"shared_art",completionLabel:"Se på skulpturer og snakk sammen"},
+    restaurant_visit:{label:"Serveringsbesøk",receiptKind:"shared_dining",completionLabel:"Gjennomfør serveringsbesøk"}
+  });
+  function socialActivityDefinition(kind) {
+    return Object.prototype.hasOwnProperty.call(SOCIAL_ACTIVITY_KINDS,kind)?SOCIAL_ACTIVITY_KINDS[kind]:null;
+  }
+  function socialActivityPlaceAllowed(kind,placeId) {
+    if(kind==="restaurant_visit")return placeId==="cafe_engebret"
+      && W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
+    if(!isMappedPark(placeId))return false;
+    if(kind==="park_walk")return true;
+    if(kind==="park_training")return isMappedTrainingArea(placeId);
+    if(kind==="park_art")return W.CivicationCityMap?.get?.(placeId)?.buildingTypeId==="building_axial_sculpture_park";
+    return false;
+  }
+  function isSharedReceipt(r) {
+    return ["shared_walk","shared_training","shared_art","shared_dining"].includes(r?.kind);
+  }
+  function canScheduleSocialWalk(proposal) {
+    const clock = W.CivicationCalendar?.getClock?.();
+    const end = W.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+    if (!proposal || proposal.dayIndex !== clock?.dayIndex || proposal.phase !== clock.phase
+      || !Number.isInteger(clock.currentMinutes) || !Number.isInteger(proposal.startMinute)
+      || proposal.startMinute <= clock.currentMinutes || proposal.endMinute !== proposal.startMinute + 30
+      || !Number.isFinite(end) || proposal.endMinute >= Math.min(end,1440)
+      || !socialActivityPlaceAllowed(proposal.kind,proposal.placeId)
+      || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return false;
+    const candidate = proposal.kind==="restaurant_visit"
+      ? (leisurePhaseAvailable() ? {travelMinutes:W.CivicationTravelState?.estimateMapTravelMinutes?.(proposal.placeId)}:null)
+      : nearbyLeisurePlaces().find(p => p.id === proposal.placeId);
+    if (!candidate || !Number.isInteger(candidate.travelMinutes) || candidate.travelMinutes<0
+      || clock.currentMinutes + candidate.travelMinutes > proposal.startMinute) return false;
+    if(proposal.kind==="restaurant_visit"){
+      const q=W.CivicationMealPlan?.validateDiningSelection?.(proposal.diningRow,proposal.placeId);
+      if(!q?.ok||!q.affordable||q.restaurantId!==proposal.restaurantId
+        ||q.dishName!==proposal.dishName||q.amountMinor!==proposal.amountMinor)return false;
+    }
+    if(proposal.kind==="park_training" && (getLeisureHistory().some(r=>r.dayIndex===clock.dayIndex
+      && (r.kind.startsWith("training_")||r.kind==="shared_training"))
+      || acceptedSocialWalks().some(p=>p.kind==="park_training"&&!p.completed&&p.timeState!=="elapsed")))return false;
+    return !acceptedSocialWalks().some(p => p.startMinute < proposal.endMinute && proposal.startMinute < p.endMinute);
+  }
+
+  function acceptedSocialWalks() {
+    const clock = W.CivicationCalendar?.getClock?.();
+    if (!Number.isSafeInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes)) return [];
+    const appointments = W.CivicationMailEngine?.getAcceptedWalkAppointments?.(clock.dayIndex);
+    if (!Array.isArray(appointments)) return [];
+    return appointments.filter(p => p?.status === "accepted" && p.dayIndex === clock.dayIndex
+      && socialActivityDefinition(p.kind) && Number.isInteger(p.startMinute) && p.endMinute === p.startMinute + 30
+      && p.startMinute >= 0 && p.endMinute < 1440 && norm(p.placeId) && norm(p.placeName))
+      .sort((a,b) => a.startMinute - b.startMinute)
+      .map(p => {
+        const completed = clock.dailyFlags?.["civi_shared_walk:"+p.id]?.day === clock.dayIndex
+          || getLeisureHistory().some(r=>isSharedReceipt(r) && r.mailId===p.id && r.dayIndex===clock.dayIndex);
+        return {...p,completed,timeState:completed?"completed":phaseRank(clock.phase)>phaseRank(p.phase)?"elapsed":clock.currentMinutes < p.startMinute ? "upcoming"
+          : clock.currentMinutes === p.startMinute ? "current" : "elapsed"};
+      });
+  }
+
+  function canCompleteSocialDining(appt) {
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.(),end=cal?.getCurrentPhaseEndMinute?.();
+    if(appt?.kind!=="restaurant_visit"||appt.status!=="accepted"||appt.dayIndex!==clock?.dayIndex
+      ||appt.phase!==clock.phase||!Number.isInteger(appt.startMinute)||clock.currentMinutes!==appt.startMinute
+      ||appt.endMinute!==appt.startMinute+30||!Number.isFinite(end)||appt.endMinute>=Math.min(end,1440)
+      ||!socialActivityPlaceAllowed(appt.kind,appt.placeId)||!leisurePhaseAvailable()
+      ||!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items))return false;
+    const pos=W.CivicationTravelState?.getCurrentLocation?.();
+    if(pos?.status!=="arrived"||pos.dayIndex!==clock.dayIndex||pos.placeId!==appt.placeId
+      ||!Number.isInteger(pos.calendarMinute)||pos.calendarMinute>clock.currentMinutes)return false;
+    const accepted=W.CivicationMailEngine?.getAcceptedWalkAppointments?.(clock.dayIndex);
+    if(!Array.isArray(accepted)||!accepted.some(p=>p.id===appt.id&&p.kind===appt.kind
+      &&p.startMinute===appt.startMinute&&p.endMinute===appt.endMinute&&p.placeId===appt.placeId))return false;
+    return !accepted.some(p=>p.id!==appt.id&&p.startMinute<appt.endMinute&&appt.startMinute<p.endMinute);
+  }
+
+  // Wallet receipt is authoritative after debit. Repair missing calendar
+  // history without ever charging again or moving the clock backwards.
+  function reconcileDiningPayments() {
+    const paid=W.CivicationMealPlan?.getSettledDiningReceipts?.();
+    if(!Array.isArray(paid))return {ok:false,reason:"payment_history_unavailable"};
+    if(!paid.length)return {ok:true,applied:0};
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.();
+    if(!Number.isSafeInteger(clock?.dayIndex)||!Number.isInteger(clock.currentMinutes))
+      return {ok:false,reason:"clock_unavailable"};
+    const history=getLeisureHistory(), ids=new Set(history.map(r=>r.id)), missing=[];
+    let end=clock.currentMinutes;
+    const flags={...(clock.dailyFlags||{})};
+    for(const payment of paid){
+      const a=payment.activity;
+      if(!a||a.kind!=="shared_dining"||a.mailId!==payment.mailId||a.dayIndex!==payment.dayIndex
+        ||a.id!==a.dayIndex+":civi_shared_walk:"+a.mailId||a.dayIndex>clock.dayIndex
+        ||!Number.isInteger(a.startMinute)||a.startMinute<0||!Number.isInteger(a.endMinute)
+        ||a.endMinute!==a.startMinute+30||a.endMinute>=1440||a.placeId!=="cafe_engebret"
+        ||!norm(a.friendId)||!["lunch","afternoon","evening"].includes(a.phase)
+        ||a.costNok!==payment.amountMinor/100)return {ok:false,reason:"invalid_receipt"};
+      if(ids.has(a.id))continue;
+      ids.add(a.id);missing.push(a);
+      if(a.dayIndex===clock.dayIndex){
+        // Later phase/day transitions are not replayed or reversed.
+        if(a.phase===clock.phase)end=Math.max(end,a.endMinute);
+        flags["civi_shared_walk:"+a.mailId]={day:a.dayIndex,kind:a.kind,placeId:a.placeId,
+          friendName:a.friendName,startMinute:a.startMinute,endMinute:a.endMinute};
+      }
+    }
+    if(!missing.length)return {ok:true,applied:0};
+    try{cal.setClock({leisureHistory:[...history,...missing],dailyFlags:flags,currentMinutes:end});}
+    catch{return {ok:false,reason:"calendar_recovery_pending"};}
+    const saved=cal.getClock();
+    if(saved.dayIndex!==clock.dayIndex||saved.currentMinutes!==end
+      ||!missing.every(a=>saved.leisureHistory?.some(r=>r.id===a.id)))return {ok:false,reason:"calendar_recovery_pending"};
+    for(const a of missing)W.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(a.id);
+    return {ok:true,applied:missing.length};
+  }
+
+  function socialWalkAction(mailId, action) {
+    const walk = acceptedSocialWalks().find(p => p.id === mailId);
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    if (!walk || walk.completed || walk.phase !== clock?.phase
+      || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
+      || !socialActivityPlaceAllowed(walk.kind,walk.placeId)) return {ok:false,reason:"not_available"};
+    const pos=W.CivicationTravelState?.getCurrentLocation?.();
+    const here=walk.kind==="restaurant_visit"
+      ? leisurePhaseAvailable()&&pos?.status==="arrived"&&pos.dayIndex===clock.dayIndex&&pos.placeId===walk.placeId
+        &&Number.isInteger(pos.calendarMinute)&&pos.calendarMinute<=clock.currentMinutes
+      : nearbyLeisurePlaces().find(p=>p.id===walk.placeId && p.travelMinutes===0);
+    if (!here || !Number.isFinite(calendar.getCurrentPhaseEndMinute?.())
+      || walk.endMinute >= calendar.getCurrentPhaseEndMinute()) return {ok:false,reason:"not_available"};
+    if(walk.kind==="park_training" && getLeisureHistory().some(r=>r.dayIndex===clock.dayIndex
+      && (r.kind.startsWith("training_")||r.kind==="shared_training")))return {ok:false,reason:"training_already_completed"};
+    const definition=socialActivityDefinition(walk.kind);
+    const waiting = action === "wait" && clock.currentMinutes < walk.startMinute;
+    const completing = action === "complete" && clock.currentMinutes === walk.startMinute;
+    if (!waiting && !completing) return {ok:false,reason:"stale"};
+    if(completing&&walk.kind==="restaurant_visit"){
+      const payment=W.CivicationMealPlan?.settleSocialDining?.(mailId);
+      if(!payment?.ok)return {ok:false,reason:payment?.reason||"payment_unavailable",responseText:"Ingen ny betaling. Menypris, saldo eller avtale må kontrolleres."};
+      const recovery=reconcileDiningPayments();
+      scheduleRender();
+      return recovery.ok?{ok:true,completed:true,minutes:30,responseText:"Serveringsbesøket er gjennomført. "+(payment.receipt.amountMinor/100)+" kr er registrert i spillregnskapet."}
+        :{ok:false,reason:"calendar_recovery_pending",responseText:"Spillbetalingen er registrert. Tidsføringen må gjenopprettes; ikke betal på nytt."};
+    }
+    const end = waiting ? walk.startMinute : walk.endMinute;
+    const key = "civi_shared_walk:"+walk.id;
+    const patch = {currentMinutes:end,lastAdvancedAt:Date.now()};
+    const receiptId = clock.dayIndex+":"+key;
+    if (completing) {
+      const history = getLeisureHistory();
+      if (history.some(r=>r.id===receiptId)) return {ok:false,reason:"already_completed"};
+      patch.leisureHistory = [...history,{id:receiptId,dayIndex:clock.dayIndex,kind:definition.receiptKind,
+        mailId:walk.id,friendId:walk.friendId,friendName:walk.friendName,relationshipSeed:walk.relationshipSeed,
+        placeId:walk.placeId,placeName:walk.placeName,phase:walk.phase,
+        startMinute:walk.startMinute,endMinute:walk.endMinute,costNok:0}];
+      patch.dailyFlags = {...(clock.dailyFlags||{}),
+        [key]:{day:clock.dayIndex,kind:definition.receiptKind,placeId:walk.placeId,friendName:walk.friendName,
+          startMinute:walk.startMinute,endMinute:walk.endMinute}};
+    }
+    try { calendar.setClock(patch); } catch { return {ok:false,reason:"storage"}; }
+    const saved = calendar.getClock();
+    if (saved.currentMinutes !== end || saved.dayIndex !== clock.dayIndex
+      || (completing && (saved.dailyFlags?.[key]?.day !== clock.dayIndex
+        || !saved.leisureHistory?.some(r=>r.id===receiptId)))) return {ok:false,reason:"storage"};
+    if (completing) W.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(receiptId);
+    try { W.dispatchEvent(new Event("updateProfile")); } catch {}
+    scheduleRender();
+    return {ok:true,minutes:end-clock.currentMinutes,completed:completing};
+  }
+
+  function decorateSocialWalks() {
+    const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
+    if (!panel) return false;
+    const old = panel.querySelector("#civiSpatialSocialWalks");
+    const clock = W.CivicationCalendar?.getClock?.();
+    const invites = W.CivicationMailEngine?.getWalkInvitations?.(clock?.dayIndex) || [];
+    const walks = acceptedSocialWalks();
+    if (!invites.length && !walks.length) { old?.remove(); return false; }
+    const timeLabel = minute => String(Math.floor(minute / 60)).padStart(2, "0")
+      + "." + String(minute % 60).padStart(2, "0");
+    const button = (id,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'
+      + escapeHtml(id) + '" data-civi-walk-action="' + escapeHtml(action) + '">'+escapeHtml(label)+'</button>';
+    const paid=W.CivicationMealPlan?.getSettledDiningReceipts?.();
+    const cancelButton=p=>{
+      const start=p.status==="counterproposed"?p.counterStartMinute:p.startMinute;
+      return p.kind==="restaurant_visit"&&["proposed","counterproposed","accepted"].includes(p.status)
+        &&Array.isArray(paid)&&!paid.some(r=>r.mailId===p.id)&&!p.completed
+        &&p.dayIndex===clock?.dayIndex&&p.phase===clock.phase&&Number.isInteger(start)
+        &&clock.currentMinutes<=start?button(p.id,"cancel_dining","Avlys ubetalt besøk"):"";
+    };
+    const diningLabel=p=>p.kind==="restaurant_visit"&&Number.isSafeInteger(p.amountMinor)
+      ?'<small>'+escapeHtml(p.dishName+" · "+(p.amountMinor/100)+" kr for egen servering · ingen ekte bestilling")+'</small>':"";
+    const html = '<h4>Felles aktiviteter</h4><p class="muted">Fiktive personers svar i simuleringen. Ikke sanntidskontakt.</p><ul>'
+      + invites.filter(p=>p.status!=="accepted").map(p=>{
+        const controls = p.status==="proposed" ? button(p.id,"reply","Sjekk simulert svar")
+          : p.status==="counterproposed" ? '<small>Nytt forslag kl. '+escapeHtml(timeLabel(p.counterStartMinute))
+            +'–'+escapeHtml(timeLabel(p.counterEndMinute))+'</small>'+button(p.id,"accept","Godta ny tid")+button(p.id,"decline","Takk nei") : "";
+        return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
+          +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))
+          +'</small><small>'+escapeHtml(p.responseText||(p.status==="proposed"?"Venter på svar":"Ingen avtale"))+'</small>'+diningLabel(p)+controls+cancelButton(p)+'</li>';
+      }).join("")
+      + walks.map(p=>{
+        const here = W.CivicationTravelState?.getCurrentLocation?.();
+        const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
+        const controls = p.completed || p.timeState==="elapsed" ? "" : !atPlace ? button(p.id,"map","Se møtested")
+          : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
+          : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · 30 min"
+            +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
+        return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
+          +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
+          +escapeHtml(p.completed?"Gjennomført":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
+          +'</small>'+diningLabel(p)+controls+cancelButton(p)+'</li>';
+      }).join("")+'</ul>';
+    if (old && old.innerHTML === html) return true;
+    const section = old || document.createElement("section");
+    section.id = "civiSpatialSocialWalks";
+    section.setAttribute("aria-label", "Felles aktiviteter");
+    section.innerHTML = html;
+    if (!old) panel.appendChild(section);
+    return true;
+  }
+
+  let leisureHistoryVisible = 5;
+  function getLeisureHistoryPage(limit=5) {
+    const rows = getLeisureHistory().slice().sort((a,b)=>b.dayIndex-a.dayIndex || b.endMinute-a.endMinute || a.id.localeCompare(b.id));
+    const size = Number.isSafeInteger(limit) && limit>0 ? limit : 5;
+    return {total:rows.length,items:rows.slice(0,size),hasMore:rows.length>size};
+  }
+  function decorateLeisureHistory() {
+    const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
+    if (!panel) return false;
+    const old = panel.querySelector("#civiLeisureHistory");
+    const history = getLeisureHistoryPage(leisureHistoryVisible);
+    if (!history.total) {old?.remove();return false;}
+    const summary = leisureSummary();
+    const rows = history.items;
+    const html = '<h4>Aktivitetshistorikk</h4><p>'+summary.activityCount+' aktiviteter · '
+      +summary.activityMinutes+' spillminutter de siste sju spilldagene.</p><p>'
+      +summary.movementMinutes+' min fysisk aktivitet fordelt på '+summary.movementDays+' dager. '
+      +summary.trainingMinutes+' min gjennomført trening · '+summary.recoveryMinutes+' min hvile etter trening.</p><ul>'+rows.map(r=>{
+        const shared=Object.values(SOCIAL_ACTIVITY_KINDS).find(a=>a.receiptKind===r.kind);
+        const title = shared ? shared.label+" med "+(r.friendName||"en venn") : LEISURE_ACTIVITIES[r.kind].title;
+        return '<li><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml("Dag "+r.dayIndex+" · "
+          +(r.placeName||r.placeId)+" · "+(r.endMinute-r.startMinute)+" min")+'</small></li>';
+      }).join("")+'</ul><small>Viser '+rows.length+' av '+history.total+' registrerte aktiviteter.</small>'
+      +(history.hasMore?'<button type="button" class="civi-spatial-map-btn" data-civi-history-more="1">Vis flere aktiviteter</button>':"")
+      +(leisureHistoryVisible>5?'<button type="button" class="civi-spatial-map-btn" data-civi-history-collapse="1">Vis bare de siste fem</button>':"")
+      +'<small>Registrert aktivitet i spillet, ikke målt kondisjon, energinivå eller helseeffekt.</small>';
+    if (old && old.innerHTML===html) return true;
+    const section = old || document.createElement("section");
+    section.id="civiLeisureHistory";section.setAttribute("aria-label","Aktivitetshistorikk");
+    section.innerHTML=html;if(!old)panel.appendChild(section);return true;
+  }
+
   function decorateMinDay() {
     // Story renders replace their HTML on load, return and a fresh scene.
     // The day itinerary must not disappear when the story panel redraws.
@@ -564,6 +1161,11 @@
     patchNextActionSelector();
     patchNextActionUI();
     decorateMinDay();
+    reconcileDiningPayments();
+    reconcileLeisureRelationships();
+    decorateSocialWalks();
+    decorateLeisure();
+    decorateLeisureHistory();
     decorateNextAction();
     // A renderer can be unready during a return. Never make the day or inbox
     // wait on map projection, which is a separate view of the same data.
@@ -583,6 +1185,62 @@
   function handleClick(event) {
     const target = event?.target;
     if (!target?.closest) return;
+    const historyBtn = target.closest("[data-civi-history-more], [data-civi-history-collapse]");
+    if (historyBtn) {
+      event.preventDefault();
+      leisureHistoryVisible = historyBtn.hasAttribute("data-civi-history-more")
+        ? Math.min(leisureHistoryVisible+10,getLeisureHistory().length) : 5;
+      decorateLeisureHistory();
+      return;
+    }
+    const walkBtn = target.closest("[data-civi-walk-id]");
+    if (walkBtn) {
+      event.preventDefault();
+      if (walkBtn.disabled) return;
+      const id = walkBtn.getAttribute("data-civi-walk-id");
+      const act = walkBtn.getAttribute("data-civi-walk-action");
+      if (act==="map") {
+        const p = acceptedSocialWalks().find(w=>w.id===id);
+        if (p) openPlannedPlace({place_id:p.placeId,label:p.placeName,purpose:"meeting"});
+        return;
+      }
+      walkBtn.disabled = true;
+      const result = act==="reply" ? W.CivicationFriendMessages?.simulateWalkInvitationResponse?.(id)
+        : ["accept","decline"].includes(act) ? W.CivicationMailEngine?.respondToWalkCounterproposal?.(id,act==="accept")
+        : act==="cancel_dining" ? W.CivicationMailEngine?.cancelDiningInvitation?.(id)
+        : socialWalkAction(id,act);
+      Promise.resolve(result).then(r=>{
+        try { W.showToast?.(r?.ok?(r.responseText||(r.completed?"Aktiviteten er gjennomført.":"Du ventet til avtalt tid."))
+          :(r?.responseText||"Ingen endring. Svar eller avtale er ikke tilgjengelig akkurat nå.")); } catch {}
+      }).catch(()=>{}).finally(()=>{walkBtn.disabled=false;scheduleRender();});
+      return;
+    }
+    const outdoorBtn = target.closest("[data-civi-outdoor-place]");
+    if (outdoorBtn) {
+      event.preventDefault();
+      const result = completeOutdoorActivity({
+        placeId: outdoorBtn.getAttribute("data-civi-outdoor-place"),
+        day: Number(outdoorBtn.getAttribute("data-civi-outdoor-day")),
+        start: Number(outdoorBtn.getAttribute("data-civi-outdoor-start")),
+        end: Number(outdoorBtn.getAttribute("data-civi-outdoor-end")),
+        phase: outdoorBtn.getAttribute("data-civi-outdoor-phase"),
+        kind: outdoorBtn.getAttribute("data-civi-outdoor-kind") || "outdoor"
+      });
+      try { W.showToast?.(result.ok ? (LEISURE_ACTIVITIES[result.activity.kind].feedback
+        + " " + result.activity.duration + " spillminutter, ingen kostnad.")
+        : "Tiden eller stedet har endret seg. Se de tilgjengelige valgene på nytt."); } catch {}
+      scheduleRender();
+      return;
+    }
+    const leisureBtn = target.closest("[data-civi-leisure-place]");
+    if (leisureBtn) {
+      event.preventDefault();
+      const id = leisureBtn.getAttribute("data-civi-leisure-place");
+      const place = nearbyLeisurePlaces().find(p => p.id === id);
+      if (place) openPlannedPlace({ place_id: place.id, label: place.name, purpose: "activity" });
+      else scheduleRender();
+      return;
+    }
     const mapBtn = target.closest("[data-civi-spatial-open-map]");
     if (mapBtn) {
       event.preventDefault();
@@ -632,9 +1290,24 @@
     resolveMailContext,
     describeAppointment,
     getAppointmentForAction,
+    previewActivityTime,
     getCurrentAppointmentAt,
     enrichAction,
     getDayPlan,
+    nearbyLeisurePlaces,
+    acceptedSocialWalks,
+    canScheduleSocialWalk,
+    canCompleteSocialDining,
+    reconcileDiningPayments,
+    socialActivityDefinition,
+    socialActivityPlaceAllowed,
+    socialWalkAction,
+    outdoorActivityQuote,
+    completeOutdoorActivity,
+    getLeisureHistory,
+    getLeisureHistoryPage,
+    leisureSummary,
+    reconcileLeisureRelationships,
     contextAnchor,
     openMap,
     openAction,
