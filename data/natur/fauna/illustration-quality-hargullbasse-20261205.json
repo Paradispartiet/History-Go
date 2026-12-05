@@ -1,0 +1,57 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-05",
+  "speciesNumber": 69,
+  "baselineApproved": 68,
+  "approvedCountAfterRelease": 69,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Published count only after final-head QA, merge and deployment; preserve all 68 earlier originals.",
+  "items": [
+    {
+      "name": "Hårgullbasse",
+      "catalogId": "emne_fauna_bille_gullbasse",
+      "scientificName": "Cetonia aurata",
+      "family": "Scarabaeidae",
+      "existingQuizId": "quiz_fauna_biller_gullbasse",
+      "src": "bilder/natur/fauna/godkjent/69_hargullbasse_v2.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sizeBytes": 1040198,
+      "sha256": "b5f7102f1af9e89769802858a11c8b12f2ad0f4cde86e4b74ec9ad8a42d9a49a",
+      "gitBlobSha": "53c70f5ccba4d79dcf301f8ec937e46b17742e4f",
+      "sourcePngSha256": "69b9f3968b1dc0cd3dcc7adb649f75b1e1f8886c4c8b3e28b49d99698f3e2317",
+      "encoding": "Lossless WebP; decoded RGB identical to PNG without resizing or cropping.",
+      "background": "black",
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/10568",
+        "https://coleonet.de/coleo/texte/cetonia.htm"
+      ],
+      "limitations": "AI natural history illustration, not a field photograph or reliable identification key. Exact microstructures, proportions and individual variation are not validated. Both earlier and revised illustrations reviewed in full; general visible body plan and key color features assessed, not diagnostic certification.",
+      "exampleLabel": "Hårgullbasse (Cetonia aurata).",
+      "observations": "Revised against dorsal Cetonia reference: broader blunt posterior, shorter antennae and smaller scutellum, dark bronze legs and fewer thin white markings. Six separated legs and two antennae. Existing common title Gullbasse retained; specific Norwegian name is visible and searchable in the caption.",
+      "referenceImageReview": {
+        "url": "https://coleonet.de/coleo/bilder/cetonia_aurata_hab.jpg",
+        "page": "https://coleonet.de/coleo/texte/cetonia.htm",
+        "credit": "Cetonia reference hosted by Käfer Europas / Arved Lompe; individual photographer not established.",
+        "reviewed": true,
+        "sha256": "e8c290de338d83940ae171bd3b6e800096c9d1316a6b86e40b5bfc5a73ee4346"
+      }
+    }
+  ],
+  "qualityReview": {
+    "correctness": 5,
+    "coverage": 4,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "73 fauna contracts and the Nature atlas contract passed (74 total). Full unchanged-assertion browser suite passed for 70 illustrations at 390 and 1440 px. All eight new-species card/detail screenshots manually inspected. This is local QA; dependent branch has not completed GitHub CI or publication."
+  }
+}
