@@ -2,6 +2,7 @@
 (function () {
  "use strict";
  const images=Object.freeze({
+  emne_fauna_bille_sjuprikket_marihone:Object.freeze({"scientificName": "Coccinella septempunctata", "src": "bilder/natur/fauna/godkjent/68_sjuprikket_marihone_v1.webp", "gitBlobSha": "c46c6431471813a4cf695c15a2b6e0f46f69b359", "reviewedAt": "2026-12-05", "stage": "adult_dorsal_seven_spots_closed_elytra_isolated_black", "evidence": "data/natur/fauna/illustration-quality-sjuprikket-marihone-20261205.json"}),
   emne_fauna_sandveps:Object.freeze({"scientificName": "Ammophila-typen", "depictedScientificName": "Ammophila sabulosa", "depictedName": "Nattflylarvegraver", "exampleLabel": "Bildet viser nattflylarvegraver (Ammophila sabulosa), én av flere arter i Ammophila-gruppen.", "src": "bilder/natur/fauna/godkjent/67_sandveps_v3.webp", "gitBlobSha": "8bfc1ed4578a4250e5bababaa6dfee3b743b7431", "reviewedAt": "2026-12-05", "stage": "dorsal_ammophila_example_three_leg_pairs_two_wing_pairs_isolated_black", "evidence": "data/natur/fauna/illustration-quality-sandveps-20261205.json"}),
   emne_fauna_graveveps:Object.freeze({
    scientificName:"Sphecidae-typen",
