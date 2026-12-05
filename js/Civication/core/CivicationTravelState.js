@@ -11,7 +11,11 @@
 
   const root = typeof window !== "undefined" ? window : globalThis;
   const SOURCE = "CivicationTravelState";
-  const MAP_TRAVEL_MINUTES = 15;
+  // The simulated home district in phaseLocations.json is Sagene. This is a
+  // public neighbourhood anchor, not the player's GPS or private address.
+  const MAP_HOME = Object.freeze({ lat: 59.9379, lon: 10.7516, placeName: "Sagene" });
+  const WALK_METERS_PER_MINUTE = 75; // 4.5 km/h in the simulation
+  const WALK_DETOUR_FACTOR = 1.25; // street detours; not a calculated footpath
 
   const DEFAULT_STATE = Object.freeze({
     version: 1,
@@ -341,7 +345,32 @@
     const here = from?.status === "arrived" && from.dayIndex === clock.dayIndex
       && from.placeId === id && Number.isInteger(from.calendarMinute)
       && from.calendarMinute <= clock.currentMinutes;
-    return here ? 0 : MAP_TRAVEL_MINUTES;
+    if (here) return 0;
+    const catalog = root.CivicationHistoryGoPlaceLayer;
+    const target = catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
+      || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
+    const quote = previewMapTravel(target);
+    // For forecasts retain the duration when today's phase is too short.
+    // Callers independently check the relevant deadline/phase boundary.
+    return Number.isInteger(quote?.durationMinutes)?quote.durationMinutes:null;
+  }
+
+  function mapCoordinates(place) {
+    const { lat, lon } = place || {};
+    // This layer models Oslo. Reject missing coordinates and points from an
+    // unrelated city, even if a catalog entry carries an Oslo tag.
+    return Number.isFinite(lat) && Number.isFinite(lon) &&
+      lat >= 59.75 && lat <= 60.10 && lon >= 10.45 && lon <= 11.00 ? { lat, lon } : null;
+  }
+
+  function estimateWalk(from, to) {
+    const rad = Math.PI / 180;
+    const a = Math.sin((to.lat - from.lat) * rad / 2) ** 2 +
+      Math.cos(from.lat * rad) * Math.cos(to.lat * rad) *
+      Math.sin((to.lon - from.lon) * rad / 2) ** 2;
+    const directMeters = 6371000 * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
+    const distanceMeters = Math.round(directMeters * WALK_DETOUR_FACTOR);
+    return { distanceMeters, durationMinutes: Math.max(1, Math.ceil(distanceMeters / WALK_METERS_PER_MINUTE)) };
   }
 
   function previewMapTravel(place) {
@@ -356,13 +385,21 @@
       !Number.isFinite(phaseEndMinute) || !calendar?.advanceByMinutes || !calendar?.setClock) {
       return { ok: false, reason: phaseEndMinute === null ? "phase" : "unavailable" };
     }
-    const from = getCurrentLocation();
-    const arrivalMinute = departureMinute + MAP_TRAVEL_MINUTES;
-    const quote = { placeId, dayIndex, departureMinute, arrivalMinute,
-      durationMinutes: MAP_TRAVEL_MINUTES, fromId: from?.placeId || null, phaseEndMinute };
-    if (from?.dayIndex === dayIndex && from.placeId === placeId) {
-      return { ...quote, ok: false, reason: "already_here" };
-    }
+    const location = getCurrentLocation();
+    const from = location?.dayIndex === dayIndex && location.placeId ? location : null;
+    if (from?.placeId === placeId) return { ok: false, reason: "already_here" };
+    const origin = from
+      ? mapCoordinates(from.mapCoordinates) ||
+        mapCoordinates(root.CivicationHistoryGoPlaceLayer?.getCatalogPlace?.(from.placeId))
+      : MAP_HOME;
+    if (!origin) return { ok: false, reason: "origin_coordinates" };
+    const target = mapCoordinates(place);
+    if (!target) return { ok: false, reason: "destination_coordinates" };
+    const { distanceMeters, durationMinutes } = estimateWalk(origin, target);
+    const arrivalMinute = departureMinute + durationMinutes;
+    const quote = { placeId, dayIndex, departureMinute, arrivalMinute, distanceMeters,
+      durationMinutes, fromId: from?.placeId || null, fromName: from?.placeName || MAP_HOME.placeName,
+      phaseEndMinute, routeKey: [origin.lat, origin.lon, target.lat, target.lon].join(",") };
     if (arrivalMinute >= Math.min(1440, phaseEndMinute)) {
       return { ...quote, ok: false, reason: "phase" };
     }
@@ -372,7 +409,7 @@
   function takeMapTravel(place, quoted) {
     const quote = previewMapTravel(place);
     if (!quote.ok) return quote;
-    if (!quoted || !["placeId", "dayIndex", "departureMinute", "arrivalMinute", "fromId", "phaseEndMinute"]
+    if (!quoted || !["placeId", "dayIndex", "departureMinute", "arrivalMinute", "fromId", "phaseEndMinute", "routeKey"]
       .every(key => quoted[key] === quote[key])) return { ...quote, ok: false, reason: "stale" };
 
     const calendar = root.CivicationCalendar;
@@ -390,7 +427,8 @@
       });
       const next = commitArrival(state, { ...destination, dayIndex: quote.dayIndex,
         calendarMinute: quote.arrivalMinute, departureMinute: quote.departureMinute,
-        durationMinutes: quote.durationMinutes }, null);
+        durationMinutes: quote.durationMinutes, distanceMeters: quote.distanceMeters,
+        mapCoordinates: mapCoordinates(place) }, null);
       if (!next) throw new Error("Unable to store map arrival");
       return { ...quote, location: next.currentLocation };
     } catch {

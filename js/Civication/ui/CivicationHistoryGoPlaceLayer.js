@@ -30,6 +30,7 @@
 
   const node = (tag) => document.createElementNS(SVG_NS, tag);
   const num = (v) => {
+    if (v == null || (typeof v === "string" && !v.trim()) || typeof v === "boolean") return null;
     const n = Number(v);
     return Number.isFinite(n) ? n : null;
   };
@@ -312,11 +313,19 @@
     window.location.href = `index.html#/place/${encodeURIComponent(placeId)}`;
   }
 
+  function getCatalogPlace(placeId) {
+    const id = String(placeId);
+    const loaded = (_places || []).find(place => String(place.id) === id);
+    if (loaded) return loaded;
+    const fallback = Array.isArray(window.PLACES) && window.PLACES.find(place => String(place?.id) === id);
+    return fallback ? normalize(fallback) : null;
+  }
+
   function placeFromInput(placeOrId) {
     if (placeOrId == null) return null;
     if (typeof placeOrId === "string" || typeof placeOrId === "number") {
       const id = String(placeOrId);
-      return (_places || []).find((place) => String(place.id) === id) || { id, name: id, category: "Sted", raw: {} };
+      return getCatalogPlace(id) || { id, name: id, category: "Sted", raw: {} };
     }
 
     const raw = placeOrId.raw && typeof placeOrId.raw === "object" ? placeOrId.raw : placeOrId;
@@ -572,7 +581,9 @@
     return ({
       phase: "Reisen får ikke plass før neste del av dagen.",
       already_here: "Du er allerede her i Civication.",
-      stale: "Spilltiden har endret seg. Se ny ankomsttid og velg på nytt.",
+      stale: "Avreisestedet, reiseruten eller spilltiden har endret seg. Sjekk ny ankomsttid.",
+      origin_coordinates: "Kan ikke beregne gangtid fra stedet der du er. Kartposisjonen mangler.",
+      destination_coordinates: "Kan ikke beregne gangtid hit. Kartposisjonen mangler.",
       storage: "Reisen kunne ikke lagres."
     })[reason] || "Reise er ikke tilgjengelig akkurat nå.";
   }
@@ -586,16 +597,27 @@
     const quote = window.CivicationTravelState?.previewMapTravel?.(place);
     menu.travelQuote = quote;
     menu.travel.disabled = !quote?.ok;
-    menu.travel.textContent = quote?.ok ? `Dra dit · ${quote.durationMinutes} spillmin` : "Dra dit";
+    const hasEstimate = Number.isInteger(quote?.durationMinutes);
+    menu.travel.textContent = hasEstimate ? `Gå dit · ca. ${quote.durationMinutes} min` : "Gå dit";
     const appointment = getMapAppointment(place);
     const activeAppointment = appointment && appointment.state !== "unavailable";
-    const arrivesLate = activeAppointment && quote?.ok && quote.arrivalMinute > appointment.deadline;
-    const lastDeparture = activeAppointment && quote?.ok && Math.min(appointment.deadline, quote.phaseEndMinute - 1) - quote.durationMinutes;
-    menu.travelHint.textContent = quote?.ok
-      ? `Ankomst kl. ${clockLabel(quote.arrivalMinute)} i Civication. Ikke et fysisk besøk i History Go.`
-        + (appointment ? ` ${appointment.deadlineText} for møtet.` : "")
-        + (arrivesLate ? " Denne reisen rekker ikke møtet."
-          : Number.isInteger(lastDeparture) ? ` Dra senest kl. ${clockLabel(lastDeparture)}.` : "")
+    const arrivesLate = activeAppointment && hasEstimate && quote.arrivalMinute > appointment.deadline;
+    const lastDeparture = activeAppointment && hasEstimate
+      ? Math.min(appointment.deadline, quote.phaseEndMinute - 1) - quote.durationMinutes
+      : null;
+    const meters = quote?.distanceMeters;
+    const distance = !hasEstimate ? "" : meters < 10 ? "under 10 m" : meters < 1000
+      ? `ca. ${Math.round(meters / 10) * 10} m`
+      : `ca. ${(meters / 1000).toLocaleString("nb-NO", { maximumFractionDigits: 1 })} km`;
+    const from = quote?.fromId ? `Fra ${quote.fromName}` : "Fra spillets startpunkt på Sagene";
+    menu.travelHint.textContent = hasEstimate
+      ? `${from} · ${distance} til fots (kartanslag). `
+        + (quote.ok ? `Ankomst kl. ${clockLabel(quote.arrivalMinute)} i Civication. Ikke et fysisk besøk i History Go.`
+          : travelMessage(quote.reason))
+        + (activeAppointment ? ` ${appointment.deadlineText} for møtet.` : "")
+        + (arrivesLate ? " Til fots rekker du ikke møtet."
+          : quote.ok && Number.isInteger(lastDeparture) && lastDeparture >= quote.departureMinute
+            ? ` Dra senest kl. ${clockLabel(lastDeparture)}.` : "")
       : travelMessage(quote?.reason);
     refreshAppointment(appointment);
   }
@@ -607,7 +629,7 @@
 
   function canReviewWithoutTravel(appointment, quote) {
     return appointment?.isCurrent && appointment.state === "travel" &&
-      quote?.ok && quote.arrivalMinute > appointment.deadline;
+      Number.isInteger(quote?.arrivalMinute) && quote.arrivalMinute > appointment.deadline;
   }
 
   function refreshAppointment(appointment) {
@@ -617,7 +639,7 @@
     menu.appointmentAction.hidden = !appointment?.available && !review;
     menu.appointmentAction.textContent = review ? "Se svar uten å dra"
       : appointment?.state === "late" ? "Åpne avtalen og gi beskjed" : "Åpne avtalen";
-    menu.appointmentHint.hidden = !appointment || (menu.travelQuote?.ok && appointment.state === "travel");
+    menu.appointmentHint.hidden = !appointment || (Number.isInteger(menu.travelQuote?.arrivalMinute) && appointment.state === "travel");
     menu.appointmentHint.textContent = !appointment ? "" :
       appointment.deadlineText + "." + (appointment.message ? " " + appointment.message : "");
   }
@@ -659,13 +681,13 @@
         '<h2 class="civi-hg-place-menu-title" id="civiHgPlaceMenuTitle"></h2>' +
         '<div class="civi-hg-place-menu-role" data-place-section="role" hidden></div>' +
         '<div class="civi-hg-place-menu-actions">' +
-          '<button type="button" data-place-action="travel">Dra dit</button>' +
+          '<button type="button" data-place-action="travel" aria-describedby="civiHgTravelHint">Gå dit</button>' +
           '<button type="button" data-place-action="visit" aria-describedby="civiHgVisitHint">Besøk i History Go</button>' +
           '<button type="button" data-place-action="people">Se hvem som er der</button>' +
           '<button type="button" data-place-action="activities">Se aktiviteter</button>' +
           '<button type="button" data-place-menu-close>Lukk</button>' +
         '</div>' +
-        '<p data-place-travel-hint></p>' +
+        '<p id="civiHgTravelHint" data-place-travel-hint></p>' +
         '<p id="civiHgVisitHint" class="muted">Se stedskortet i History Go uten å bruke spilltid.</p>' +
         '<div class="civi-hg-place-menu-feedback" role="status" hidden></div>' +
         '<p data-place-appointment-hint hidden></p>' +
@@ -782,6 +804,8 @@
     _activeAppointmentId = typeof appointmentId === "string" ? appointmentId : "";
     _peopleRequestToken += 1;
     renderPlaceMenu(place);
+    const reason = _placeMenu.travelQuote?.reason;
+    if (place.lat == null || place.lon == null || reason === "origin_coordinates") ensureLoaded();
     // Read-modellen kan være ulastet ved første åpning; last den (memoisert) og
     // fyll inn rolleseksjonen når den er klar – kun hvis menyen fortsatt viser
     // samme sted.
@@ -807,8 +831,7 @@
     // The URL alone cannot set a location or open a fabricated place card.
     if (!target || saved?.returning !== true || saved.place_id !== target ||
         !Number.isFinite(age) || age < 0 || age >= MAP_RETURN_MAX_AGE) return false;
-    const place = (_places || []).find(row => String(row.id) === target)
-      || (Array.isArray(window.PLACES) ? window.PLACES.find(row => String(row?.id) === target) : null)
+    const place = getCatalogPlace(target)
       || { id: target, name: String(saved.place_name || target), category: String(saved.category || "Sted") };
     document.body.classList.add("civi-mapmode");
     window.CivicationSystemMap?.scheduleRender?.();
@@ -908,6 +931,10 @@
       out.push(place);
     });
     _places = out;
+    if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) {
+      _activeMenuPlace = getCatalogPlace(_activeMenuPlace.id) || _activeMenuPlace;
+      refreshTravelChoice(_activeMenuPlace);
+    }
     scheduleRender();
   }
 
@@ -956,9 +983,10 @@
     if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
     renderDayArrival();
   });
-  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged"].forEach(name => window.addEventListener(name, () => {
-    if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshAppointment(getMapAppointment(_activeMenuPlace));
-  }));
+  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:travelStateUpdated", "storage"].forEach(name =>
+    window.addEventListener(name, () => {
+      if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
+    }));
   ["civi:booted", "civi:travelStateUpdated", "civi:dayPhaseChanged", "pageshow", "storage"]
     .forEach(name => window.addEventListener(name, renderDayArrival));
   ["civi:dataReady", "civi:booted", "civi:mapRendered", "resize", "storage"]
@@ -972,6 +1000,7 @@
   window.CivicationHistoryGoPlaceLayer = {
     render: scheduleRender,
     getPlaces: () => _places,
+    getCatalogPlace,
     openPlaceMenu,
     socialContactsAtPlace,
     closePlaceMenu,
