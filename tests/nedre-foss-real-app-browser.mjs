@@ -135,8 +135,17 @@ try {
         const loadedMember = async (asset) => {
           const file = asset.split('/').at(-1);
           const img = page.locator('img[src*="'+file+'"]:visible').first();
-          await img.waitFor({state:'visible',timeout:30000});
-          await img.scrollIntoViewIfNeeded();
+          // Brand panels may re-render while WebKit is scrolling. Re-resolve
+          // the locator only for a detached element; never ignore a missing image.
+          for(let attempt=0;;attempt++){
+            await img.waitFor({state:'visible',timeout:30000});
+            try{
+              await img.scrollIntoViewIfNeeded({timeout:15000});
+              break;
+            }catch(error){
+              if(attempt>=2 || !/not attached to the DOM|detached/i.test(String(error))) throw error;
+            }
+          }
           await page.waitForFunction(file=>Array.from(document.images).some(i=>
             i.src.includes(file)&&i.complete&&i.naturalWidth>0&&i.getClientRects().length>0),
             file,{timeout:30000});
