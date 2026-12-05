@@ -298,10 +298,12 @@
     if (placeId == null) return;
     // A map visit is a return trip, not a formal mission or a physical check-in.
     const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
+    const minute = window.CivicationCalendar?.getClock?.()?.currentMinutes;
     try {
       localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({
         place_id: String(placeId), place_name: String(place?.name || placeId),
         category: place?.category,
+        ...(Number.isInteger(minute) && minute >= 0 && minute < 1440 ? { clock_minute: minute } : {}),
         started_ts: Date.now()
       }));
     } catch {}
@@ -523,13 +525,14 @@
         '<h2 class="civi-hg-place-menu-title" id="civiHgPlaceMenuTitle"></h2>' +
         '<div class="civi-hg-place-menu-role" data-place-section="role" hidden></div>' +
         '<div class="civi-hg-place-menu-actions">' +
-          '<button type="button" data-place-action="visit">Besøk i History Go</button>' +
           '<button type="button" data-place-action="travel">Dra dit</button>' +
+          '<button type="button" data-place-action="visit" aria-describedby="civiHgVisitHint">Besøk i History Go</button>' +
           '<button type="button" data-place-action="people">Se hvem som er der</button>' +
           '<button type="button" data-place-action="activities">Se aktiviteter</button>' +
           '<button type="button" data-place-menu-close>Lukk</button>' +
         '</div>' +
         '<p data-place-travel-hint></p>' +
+        '<p id="civiHgVisitHint" class="muted">Se stedskortet i History Go uten å bruke spilltid.</p>' +
         '<div class="civi-hg-place-menu-feedback" role="status" hidden></div>' +
         '<button type="button" class="civi-btn" data-place-action="day">Til Min dag</button>' +
         '<div class="civi-hg-place-menu-section" data-place-section="people" hidden></div>' +
@@ -562,6 +565,7 @@
     _placeMenu.dayAction.addEventListener("click", () => {
       closePlaceMenu();
       document.querySelector('.civi-footer button[data-category="minDag"]')?.click();
+      document.getElementById("civiDayHeading")?.focus({ preventScroll: true });
     });
     root.querySelector('[data-place-action="activities"]').addEventListener("click", () => {
       if (!_activeMenuPlace) return;

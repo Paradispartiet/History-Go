@@ -1238,6 +1238,15 @@
     ensureHomeControls();
     bindFooterNav();
     bindDayPsychology();
+    const dayMap = document.getElementById("btnCiviDayMap");
+    if (dayMap && dayMap.dataset.mapBound !== "1") {
+      dayMap.dataset.mapBound = "1";
+      dayMap.addEventListener("click", () => {
+        const map = document.getElementById("btnCiviMap");
+        map?.click();
+        map?.focus({ preventScroll: true });
+      });
+    }
 
     if (!selectedCategory) setSelectedCategory(getSelectedCategory());
 

@@ -46,6 +46,7 @@ function onboardingBlocksToasts() {
     const mission = JSON.parse(localStorage.getItem("hg_civication_mode_v1") || "null");
     if (mission && mission.active === true) return false;
   } catch {}
+  if (/** @type {any} */ (window).HGCivicationMode?.isMapArrivalRoute?.()) return false;
   // A first-visit modal is scheduled shortly after appReady. Do not consume
   // queued messages invisibly behind it before it has had time to open.
   try {
@@ -219,6 +220,17 @@ earlyToastQueue.forEach((args) => {
     const age = Date.now() - Number(v?.started_ts);
     return v?.place_id && Number.isFinite(age) && age >= 0 && age < MAP_RETURN_MAX_AGE ? v : null;
   }
+  function isMapArrivalRoute(v = getMapReturn()) {
+    if (!v || v.returning === true || !(W.location?.pathname || "").endsWith("/index.html")) return false;
+    const route = (W.location?.hash || "").match(/^#\/place\/([^/?#]+)$/);
+    try { return !!route && decodeURIComponent(route[1]) === v.place_id; }
+    catch { return false; }
+  }
+  function pausedClock(v) {
+    const minute = v.clock_minute;
+    if (!Number.isInteger(minute) || minute < 0 || minute >= 1440) return "";
+    return String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
+  }
   function clearMapReturn() { try { localStorage.removeItem(MAP_RETURN_KEY); } catch {} }
   function renderMapReturn(v) {
     css();
@@ -230,7 +242,18 @@ earlyToastQueue.forEach((args) => {
     }
     n.classList.remove("open", "pc");
     n.setAttribute("aria-label", "Tilbake fra History Go");
-    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>Fra Civication-kartet</small><strong>${esc(v.place_name || v.place_id)}</strong></span></div><button type="button" class="return" data-return>Tilbake til Civication</button></div>`;
+    const clock = pausedClock(v);
+    // A fresh inbound map trip can carry its own short message. Do not
+    // replay pending job/private toasts or count it as a physical visit.
+    if (clock && !isWaitingForIndexAppReady() && v.clock_notice_shown !== true && isMapArrivalRoute(v)) {
+      try {
+        localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...v, clock_notice_shown: true }));
+        showToast(`Spillklokka i Civication står på ${clock}. Denne avstikkeren bruker ikke spilltid.`);
+      } catch {}
+    }
+    const returnFocused = n.contains?.(document.activeElement);
+    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>Fra Civication-kartet${clock ? ` · kl. ${clock}` : ""}</small><strong>${esc(v.place_name || v.place_id)}</strong></span></div><button type="button" class="return" data-return>Tilbake til Civication</button></div>`;
+    if (returnFocused) n.querySelector?.("[data-return]")?.focus({ preventScroll: true });
     n.style.bottom = "calc(env(safe-area-inset-bottom,0px) + 86px)";
     setNotificationOffset(n);
     return n;
@@ -311,6 +334,6 @@ earlyToastQueue.forEach((args) => {
     document.body?.style?.removeProperty?.("--hg-mission-notification-bottom");
   }
   let queued=false;function schedule(){if(queued)return;queued=true;setTimeout(()=>{queued=false;try{render();}catch{}},0);}let booted=false;function boot(){if(booted||typeof document==="undefined")return false;booted=true;document.addEventListener("click",click);["hashchange","hg:appReady","hg:routerReady","hg:geo","hg:placeDiscovered","hg:target-unlock","hg:unlocks","hg:debate-participated","updateProfile","resize","storage","pageshow"].forEach(n=>window.addEventListener(n,schedule));render();setTimeout(schedule,1000);return true;}
-  W.HGCivicationMode={SESSION_KEY:KEY,normalizeSession:norm,getSession:get,saveSession:save,endSession:end,readHistoryGoState:state,evaluateCompletion:done,getProgress:progress,scorePlace:score,suggestPlaces:suggestions,formatDistance:fd,navigatePrimary:primary,returnToCivication:back,render,boot,remove};
+  W.HGCivicationMode={SESSION_KEY:KEY,normalizeSession:norm,getSession:get,saveSession:save,endSession:end,readHistoryGoState:state,evaluateCompletion:done,getProgress:progress,scorePlace:score,suggestPlaces:suggestions,formatDistance:fd,navigatePrimary:primary,returnToCivication:back,isMapArrivalRoute,render,boot,remove};
   if(typeof document!=="undefined")document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot,{once:true}):boot();
 })();

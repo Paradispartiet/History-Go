@@ -39,7 +39,7 @@ check("SVG-miniatyrer åpner meny ved klikk og tastatur", () => {
 
 check("History Go-navigasjon ligger bak menyvalget Besøk i History Go", () => {
   assert.match(layer, /function visitHistoryGoPlace\(placeId\)[\s\S]*?window\.location\.href/);
-  assert.match(layer, /data-place-action="visit">Besøk i History Go/);
+  assert.match(layer, /data-place-action="visit" aria-describedby="civiHgVisitHint">Besøk i History Go/);
   assert.match(layer, /data-place-action="visit"[\s\S]*?visitHistoryGoPlace\(_activeMenuPlace\.id\)/);
 });
 

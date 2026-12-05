@@ -1601,3 +1601,26 @@ body.civi-app:has(#civiSectionPopup.is-open) #toast{
 }
 .civi-audio-focus-toggle { text-align: center; min-height: 44px; }
 .civi-audio-focus-toggle[aria-pressed="true"] { font-weight: 700; }
+
+
+/* Detours belong to Min dag, not below the story archive. */
+.civi-day-detours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.civi-day-detours .civi-btn {
+  min-height: 44px;
+}
+
+#civiDayDetourHint,
+#civiDayPsychologyStatus {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+#civiDayPsychologyStatus:empty {
+  display: none;
+}
