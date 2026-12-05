@@ -44,8 +44,13 @@
   const SECOND_SHIFT_RESERVED_SOURCES = new Set([
     "ekspeditor_lukking_001", "ekspeditor_lukking_002",
     "job_ekspeditor_week1_first_week_behind_counter",
-    "ekspeditor_kundemote_001", "job_ekspeditor_week1_customer_thinks_you_decide"
+    "ekspeditor_kundemote_001", "job_ekspeditor_week1_customer_thinks_you_decide",
+    // If an older save needs an empty-shelf case, keep the fuller one with
+    // Lene and Amir. Keep Anne's named version of the returning customer.
+    "ekspeditor_lager_001", "ekspeditor_conflict_lager_001", "ekspeditor_salg_003"
   ]);
+  const EMPTY_SHELF_MAIL = "job_ekspeditor_week1_item_not_available";
+  const EMPTY_SHELF_SCENE = "varen_01_som_ikke_finnes";
 
   function useSupplementalMail(mail, plannedMail, roleScope) {
     if (roleScope !== "ekspeditor") return true;
@@ -57,7 +62,13 @@
     // Some "people" candidates are explicitly private even though their
     // catalog belongs to a role. Don't turn dinner at home into paid work.
     if (mail?.channel === "private" || mail?.messageChannel === "private" || mail?.mail_class === "private_message") return false;
-    return !(firstShift ? FIRST_SHIFT_RESERVED_SOURCES : SECOND_SHIFT_RESERVED_SOURCES).has(mail?.id);
+    if (secondShift) {
+      const playedEmptyShelf = saved.arkiv?.some(row => row.rolle === "ekspeditor" && row.dag === 1 &&
+        row.livsdag === saved.livsdag - 1 && row.sceneId === EMPTY_SHELF_SCENE);
+      if (mail?.id === EMPTY_SHELF_MAIL && playedEmptyShelf) return false;
+      return !SECOND_SHIFT_RESERVED_SOURCES.has(mail?.id);
+    }
+    return !FIRST_SHIFT_RESERVED_SOURCES.has(mail?.id);
   }
 
   function preparePlannedEvent(event) {

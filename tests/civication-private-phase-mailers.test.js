@@ -339,7 +339,9 @@ async function run() {
   const home = { ...source, source_type: 'planned', mail_plan_meta: { plan_id: 'ekspeditor', step_index: 1 } };
   global.CivicationMailRuntime.makeCandidateMailsForActiveRole = async () => [home];
   calendar.setClock({ dayIndex: 2, phase: 'forenoon', currentMinutes: 540 });
-  story = { ...story, dag: 2, livsdag: 2, kalenderDag: 2 };
+  story = { ...story, dag: 2, livsdag: 2, kalenderDag: 2, arkiv: [
+    { rolle: 'ekspeditor', dag: 1, livsdag: 1, sceneId: 'varen_01_som_ikke_finnes', valgId: 'sjekk_selv' }
+  ] };
   const second = await builder.buildQueue(clerk, { date: today });
   const homeRows = second.items.filter(row => row.event.id === homeId || row.event.daily_mail_meta?.source_mail_id === homeId);
   assert.equal(homeRows.length, 1);
@@ -358,13 +360,27 @@ async function run() {
   assert(second.items.some(row => WORK_PHASES.includes(row.phase) && channels.isJobMail(row.event)));
   const reserved = [
     'ekspeditor_lukking_001', 'ekspeditor_lukking_002', 'job_ekspeditor_week1_first_week_behind_counter',
-    'ekspeditor_kundemote_001', 'job_ekspeditor_week1_customer_thinks_you_decide'
+    'ekspeditor_kundemote_001', 'job_ekspeditor_week1_customer_thinks_you_decide',
+    'ekspeditor_lager_001', 'ekspeditor_conflict_lager_001', 'job_ekspeditor_week1_item_not_available',
+    'ekspeditor_salg_003'
   ];
   for (const id of reserved) {
     assert.equal(global.CivicationSharedPriceCase.useSupplementalMail({ id }, home, 'ekspeditor'), false);
     assert(!second.items.some(row => row.event.daily_mail_meta?.source_mail_id === id), JSON.stringify(second.items.filter(row => row.event.daily_mail_meta?.source_mail_id === id).map(row => [row.phase,row.event.id,row.event.source_type])));
   }
-  assert.equal(global.CivicationSharedPriceCase.useSupplementalMail({ id: 'ekspeditor_lager_001' }, home, 'ekspeditor'), true);
+  const stock = { id: 'job_ekspeditor_week1_item_not_available' };
+  const archived = story.arkiv;
+  for (const id of ['ekspeditor_people_salg_001', 'ekspeditor_lager_002']) {
+    assert.equal(global.CivicationSharedPriceCase.useSupplementalMail({ id }, home, 'ekspeditor'), true);
+  }
+  story = { ...story, arkiv: [{ ...archived[0], livsdag: 0 }] };
+  assert.equal(global.CivicationSharedPriceCase.useSupplementalMail(stock, home, 'ekspeditor'), true,
+    'without an exact earlier answer this fuller variant remains eligible');
+  story = { ...story, arkiv: archived };
+  calendar.setClock({ dayIndex: 3, phase: 'morning', currentMinutes: 480 });
+  assert.equal(global.CivicationSharedPriceCase.useSupplementalMail(stock, home, 'ekspeditor'), true,
+    'do not apply the second shift filter to an unsynced day');
+  calendar.setClock({ dayIndex: 2, phase: 'forenoon', currentMinutes: 540 });
   story = { ...story, dag: 3 };
   for (const id of reserved) {
     assert.equal(global.CivicationSharedPriceCase.useSupplementalMail({ id }, home, 'ekspeditor'), true,
