@@ -81,6 +81,8 @@ async function main(){
   assert.equal(bridge().acceptedSocialWalks()[0].completed,true);
   assert.equal(bridge().socialWalkAction(id,"complete").ok,false);
   assert.equal(writes.filter(k=>k==="hg_civi_wallet_v1").length,1);
+  assert.equal(mail().cancelDiningInvitation(id).ok,false);
+  assert.equal(state.getWallet().balance,191);
   assert.equal(window.CivicationNokBudget.monthlyCashFlow(state.getWallet(),"2026-01").restaurantCents,4900);
   for(const p of [scripts[1],scripts[8],scripts[9],scripts[10],scripts[11]])load(p);
   assert.equal(window.CivicationState.getWallet().balance,191);
@@ -93,6 +95,30 @@ async function main(){
   assert.equal(window.CivicationMealPlan.getDiningSelection(place.id),null);
   assert.equal(window.CivicationState.getWallet().balance,191);
   assert.equal(bridge().reconcileLeisureRelationships().every(r=>r.alreadyApplied),true);
-  console.log("PASS: actual dining invitation, reply, payment, calendar, relationship and next day");
+  // An accepted but unpaid invitation may be cancelled at the agreed time.
+  const currentMeal=window.CivicationMealPlan;
+  cal.setClock({phase:"evening",currentMinutes:1140});
+  assert.equal(currentMeal.prepareDiningSelection(menu).ok,true);
+  assert.equal(travel.takeMapTravel(place,travel.previewMapTravel(place)).ok,true);
+  const nextAction=engine.handleFriendAction("invite",oda.id,{friend:oda,snapshot:rowForDay(2).presence,phase:"evening",locations});
+  const nextInvite=window.CivicationFriendMessages.registerWalkInvitation(nextAction,{...proposal,dayIndex:2,
+    diningRow:currentMeal.getDiningSelection(place.id).row});
+  assert.equal(nextInvite.ok,true);
+  const nextId=nextInvite.event.id;
+  assert.equal((await window.CivicationFriendMessages.simulateWalkInvitationResponse(nextId)).proposal.status,"accepted");
+  assert.equal(bridge().socialWalkAction(nextId,"wait").ok,true);
+  assert.equal(cal.getClock().currentMinutes,1170);
+  const balanceBefore=window.CivicationState.getWallet().balance;
+  writes.length=0;
+  assert.equal(mail().cancelDiningInvitation(nextId).ok,true);
+  assert.equal(mail().getMail(nextId).event.activityProposal.status,"cancelled");
+  assert.equal(mail().getAcceptedWalkAppointments(2).length,0);
+  assert.equal(bridge().socialWalkAction(nextId,"complete").ok,false);
+  assert.equal(mail().cancelDiningInvitation(nextId).ok,false);
+  assert.equal(window.CivicationState.getWallet().balance,balanceBefore);
+  assert.equal(cal.getClock().currentMinutes,1170);
+  assert.equal(writes.filter(k=>k==="hg_civi_wallet_v1"||k==="hg_civi_calendar_v1"||k==="civi.socialRelationships.v1").length,0);
+  assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_dining").length,1);
+  console.log("PASS: actual dining invitation, reply, payment, calendar, relationship, next day and cancellation");
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

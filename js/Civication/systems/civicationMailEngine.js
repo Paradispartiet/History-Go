@@ -570,6 +570,32 @@
       catch { return {ok:false,reason:"storage"}; }
       return {ok:true,proposal,responseText};
     },
+    // An unpaid restaurant proposal can be withdrawn without a refund,
+    // time expenditure or relationship effect. A committed wallet receipt
+    // wins even if its calendar projection is still being recovered.
+    cancelDiningInvitation(mailId) {
+      const store=migrateOldInboxIfNeeded();
+      const row=(store.items||[]).find(m=>m.id===mailId&&m.event?.id===mailId);
+      const p=row?.event?.activityProposal;
+      if(!row||row.deleted||row.archived||p?.kind!=="restaurant_visit"
+        ||!["proposed","counterproposed","accepted"].includes(p.status))
+        return {ok:false,reason:"not_pending"};
+      const clock=window.CivicationCalendar?.getClock?.();
+      if(clock?.dayIndex!==p.dayIndex||clock.phase!==p.phase
+        ||!Number.isInteger(clock.currentMinutes)
+        ||clock.currentMinutes>(p.status==="counterproposed"?p.counterStartMinute:p.startMinute))
+        return {ok:false,reason:"stale"};
+      const paid=window.CivicationMealPlan?.getSettledDiningReceipts?.();
+      if(!Array.isArray(paid))return {ok:false,reason:"payment_history_unavailable"};
+      if(paid.some(r=>r.mailId===mailId)||clock.leisureHistory?.some(r=>r.mailId===mailId&&r.kind==="shared_dining"))
+        return {ok:false,reason:"already_paid",responseText:"Betalingen er allerede registrert. Avtalen kan ikke avlyses som ubetalt."};
+      const proposal={...p,status:"cancelled",cancelledAtMinute:clock.currentMinutes};
+      const responseText="Du avlyste serveringsbesøket. Ingen penger ble trukket.";
+      const next={...row,read:true,resolved:true,status:"resolved",resolvedAt:new Date().toISOString(),
+        event:{...row.event,status:"cancelled",activityProposal:proposal,activityResponseText:responseText}};
+      try{saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)});}catch{return {ok:false,reason:"storage"};}
+      return {ok:true,proposal,responseText};
+    },
     getWalkInvitations(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
         !row.deleted && !row.archived && ["park_walk","park_training","park_art","restaurant_visit"].includes(row.event?.activityProposal?.kind)
