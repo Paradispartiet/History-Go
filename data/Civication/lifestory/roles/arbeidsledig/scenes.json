@@ -214,7 +214,7 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Dagen flyter uten ramme",
-      "tekst": "Klokka er 14:30. Søknadssvaret og meldekortet har tatt oppmerksomhet; resten av ettermiddagen er din. Hva vil du bruke den til?",
+      "tekst": "Søknaden og meldingen fra NAV har tatt oppmerksomhet i dag. Nå er ettermiddagen din. Hva vil du bruke den til?",
       "valg": [
         {
           "id": "bygg_ramme",
@@ -451,7 +451,7 @@
         }
       },
       "tittel": "Meldekortet er registrert",
-      "tekst": "Telefonen vibrerer mens du tar på deg skoene. Meldekortet du sendte i går, står som registrert. Du kjenner skuldrene senke seg et øyeblikk. Så ser du arbeidsavtalen som fortsatt ligger på bordet. Den må leveres for seg; et registrert meldekort betyr ikke at resten av saken er ferdig.",
+      "tekst": "Telefonen vibrerer mens du tar på deg skoene. Meldekortet du sendte i går, står som registrert. Du leser kvitteringen én gang til før du legger telefonen i lomma.",
       "valg": [
         {
           "id": "svar_takk",
@@ -498,7 +498,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du legger dokumentene i en mappe for senere. Meldekortet er registrert, men du har fortsatt noe å gjøre."
+          "konsekvensTekst": "Meldekortet er registrert. Du legger fra deg telefonen og gjør deg klar til samtalen med veilederen."
         }
       ],
       "stedId": "hjem"
@@ -890,7 +890,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Dokumentene er mottatt",
-      "tekst": "NAV kvitterer for dokumentene som faktisk er sendt. Meldekortet behandles separat. Du trenger ikke gå gjennom dokumentinnsendingen en gang til.",
+      "tekst": "Du får en melding fra NAV. De har mottatt arbeidsavtalen og vedlegget med sluttdatoen som du sendte i går.",
       "valg": [
         {
           "id": "arkiver",
@@ -906,7 +906,7 @@
               }
             }
           },
-          "konsekvensTekst": "Dokumentkravet er ryddet for denne uka. NAV tar mindre plass; meldekortfristen forsvinner ikke dersom kortet fortsatt er utsatt."
+          "konsekvensTekst": "Du arkiverer kvitteringen sammen med arbeidsavtalen. Den bekrefter bare at dokumentene er mottatt."
         }
       ],
       "conditions": {
@@ -921,7 +921,7 @@
       "fase": "ettermiddag",
       "dag": 2,
       "visningstype": "samtale",
-      "avsender": "nav_veileder",
+      "avsender": null,
       "stedId": "hjem",
       "tilgjengelighet": "start",
       "prioritet": 6,
@@ -970,6 +970,7 @@
       ],
       "conditions": {
         "flagg": {
+          "etterspurte_dokumentasjon": true,
           "ryddet_dokumentasjon": {
             "finnes": false
           }

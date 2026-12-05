@@ -45,6 +45,21 @@
       candidate && normStr(candidate.id) === resolvedChoiceId
     )) || null;
 
+    // Check the live place and clock before daily mail records a response.
+    const spec = eventObj?.spatial_appointment;
+    if (spec && (resolvedChoiceId === spec.meet_choice || resolvedChoiceId === spec.late_choice)) {
+      const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
+      const appointment = spatial?.describeAppointment?.(eventObj);
+      const needed = resolvedChoiceId === spec.meet_choice ? "ready" : "late";
+      if (appointment?.state !== needed) return {
+        ok: false, reason: "appointment_not_available", interaction, choice: null
+      };
+    }
+
+    if (window.CivicationSharedPriceCase?.choiceAvailable?.(eventObj, resolvedChoiceId) === false) {
+      return { ok: false, reason: "price_choice_requires_practice", interaction, choice: null };
+    }
+
     // Legacy/test contexts that have not loaded SceneInteraction yet retain their old path.
     // Production Civication loads SceneInteraction before ChoiceDirector.
     if (!interaction) {
@@ -283,7 +298,15 @@
     adoptDeferredAnswerMiddlewares();
 
     proto.answer = async function (eventId, choiceId) {
-      const pending = this.getPendingEvent ? this.getPendingEvent() : null;
+      let pending = this.getPendingEvent ? this.getPendingEvent() : null;
+      // All middleware must see the exact event the engine will answer, even
+      // when a different pending follow-up is first in the inbox.
+      if (normStr(pending?.event?.id) !== normStr(eventId)) {
+        const requested = this.getInbox?.()?.find((row) =>
+          row?.status === "pending" && row.event &&
+          normStr(row.event.id) === normStr(eventId));
+        if (requested) pending = requested;
+      }
       const eventObj = pending?.event || null;
       const ctx = {
         engine: this,

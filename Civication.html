@@ -113,7 +113,13 @@
            panelene under (dashboard, kart, kapital, psyke, folk, rolle
            …) er resten av Civication-produktet, ikke legacy. -->
       <section id="civiLifestorySection">
-        <h2>Min dag</h2>
+        <h2 id="civiDayHeading" tabindex="-1">Min dag</h2>
+        <nav class="civi-day-detours" aria-label="Avstikkere fra Min dag">
+          <button id="btnCiviDayMap" type="button" class="civi-btn" aria-controls="civiMapWorld">Utforsk kartet</button>
+          <button id="btnCiviDayPsychology" type="button" class="civi-btn" aria-haspopup="dialog" aria-describedby="civiDayDetourHint">Psykologrommet</button>
+          <small id="civiDayDetourHint" class="muted">Å åpne rommet bruker ikke spilltid.</small>
+          <p id="civiDayPsychologyStatus" role="status"></p>
+        </nav>
         <div class="civi-day-miniature-header" aria-label="Visuell døgnstemning">
           <div class="civi-day-miniature-label">Byen nå
             <span class="civi-day-miniature-period">Morgen</span>
@@ -121,6 +127,8 @@
           </div>
           <div class="civi-day-miniature-art" aria-hidden="true"></div>
         </div>
+        <p id="civiDayArrival" class="muted" role="status" hidden></p>
+        <div id="civiDayPlaces"></div>
         <div id="civiLifestoryPanel"></div>
       </section>
 
@@ -273,6 +281,9 @@
       data-lifestory-restart>Start livet på nytt</button>
   </div>
 
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/ui/toast.js"></script>
+
   <!-- ============ MIN DAG (Life Story) — primærpanelet, lastes først ============
        config (canvas/3D-bryter) -> lagring/JSON -> Life Story System -> Min dag-UI.
        Disse rendrer Min dag raskt og uavhengig av resten av skallet. -->
@@ -288,6 +299,7 @@
   <script src="js/Civication/lifestory/lifestoryEndings.js"></script>
   <script src="js/Civication/lifestory/lifestoryShellBridge.js"></script>
   <script src="js/Civication/ui/CivicationLifestoryActions.js"></script>
+  <script src="js/Civication/lifestory/civicationSharedPriceCase.js"></script>
   <script src="js/Civication/ui/CivicationLifestoryUI.js"></script>
   <script src="js/Civication/lifestory/civicationWaveAInboxBridge.js"></script>
   <script src="js/Civication/lifestory/civicationWaveAPrivateRoleBridge.js"></script>

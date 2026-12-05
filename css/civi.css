@@ -827,10 +827,19 @@ body.civi-mapmode .civi-panels{
   border: 1px solid rgba(255,255,255,0.16);
   box-shadow: 0 16px 40px rgba(0,0,0,0.5);
   color: #fff;
+  pointer-events: none;
+}
+
+/* Toast feedback must not cover the active panel's top-right Lukk action.
+   Keep the message visible while leaving the inbox/map actions tappable. */
+body.civi-app:has(#civiSectionPopup.is-open) #toast{
+  top: auto;
+  bottom: max(10px, env(safe-area-inset-bottom));
 }
 
 #toast .toast-close{
   position: absolute;
+  pointer-events: auto;
   top: 12px;
   right: 12px;
   width: 32px;
@@ -1592,3 +1601,26 @@ body.civi-mapmode .civi-panels{
 }
 .civi-audio-focus-toggle { text-align: center; min-height: 44px; }
 .civi-audio-focus-toggle[aria-pressed="true"] { font-weight: 700; }
+
+
+/* Detours belong to Min dag, not below the story archive. */
+.civi-day-detours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.civi-day-detours .civi-btn {
+  min-height: 44px;
+}
+
+#civiDayDetourHint,
+#civiDayPsychologyStatus {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+#civiDayPsychologyStatus:empty {
+  display: none;
+}

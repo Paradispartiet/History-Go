@@ -855,7 +855,7 @@
     const link = document.createElement("link");
     link.id = "psychology-room-css";
     link.rel = "stylesheet";
-    link.href = "css/psychologyRoom.css";
+    link.href = "css/psychologyRoom.css?v=20261204-day-return";
     document.head.appendChild(link);
   }
 
@@ -868,28 +868,56 @@
       const existing = document.getElementById("psychology-room-script");
       if (existing) {
         existing.addEventListener("load", resolve, { once: true });
-        existing.addEventListener("error", reject, { once: true });
+        existing.addEventListener("error", function (error) {
+          existing.remove();
+          reject(error);
+        }, { once: true });
         return;
       }
       const script = document.createElement("script");
       script.id = "psychology-room-script";
-      script.src = "js/psychologyRoom.js";
+      script.src = "js/psychologyRoom.js?v=20261204-day-return";
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = function (error) {
+        script.remove();
+        reject(error);
+      };
       document.body.appendChild(script);
     });
   }
 
-  async function openPsychologyRoom() {
+  async function openPsychologyRoom(fromDay = null) {
     ensurePsychologyRoomCss();
-    closePopup();
+    if (!fromDay) closePopup();
     try {
       await loadPsychologyRoomScript();
-      await window.PsychologyRoom?.open?.();
+      const room = /** @type {any} */ (window.PsychologyRoom);
+      if (!room?.open) throw new Error("Psykologrommet mangler");
+      return fromDay ? await room.open({ dayReturnTarget: fromDay }) : await room.open();
     } catch (error) {
       console.warn("[CivicationMiniSectionsUI.openPsychologyRoom]", error);
-      window.showToast?.("Psykologrommet kunne ikke lastes");
+      if (!fromDay) window.showToast?.("Psykologrommet kunne ikke lastes");
+      return false;
     }
+  }
+
+  function bindDayPsychology() {
+    const opener = document.getElementById("btnCiviDayPsychology");
+    const status = document.getElementById("civiDayPsychologyStatus");
+    if (!opener || !status || opener.dataset.roomBound === "1") return;
+    opener.dataset.roomBound = "1";
+    opener.addEventListener("click", async function () {
+      if (opener.getAttribute("aria-busy") === "true") return;
+      opener.setAttribute("aria-busy", "true");
+      status.textContent = "";
+      try {
+        if (!await openPsychologyRoom(opener)) {
+          status.textContent = "Psykologrommet kunne ikke åpnes. Prøv igjen.";
+        }
+      } finally {
+        opener.removeAttribute("aria-busy");
+      }
+    });
   }
 
   function ensureModal() {
@@ -1209,6 +1237,16 @@
     ensureModal();
     ensureHomeControls();
     bindFooterNav();
+    bindDayPsychology();
+    const dayMap = document.getElementById("btnCiviDayMap");
+    if (dayMap && dayMap.dataset.mapBound !== "1") {
+      dayMap.dataset.mapBound = "1";
+      dayMap.addEventListener("click", () => {
+        const map = document.getElementById("btnCiviMap");
+        map?.click();
+        map?.focus({ preventScroll: true });
+      });
+    }
 
     if (!selectedCategory) setSelectedCategory(getSelectedCategory());
 

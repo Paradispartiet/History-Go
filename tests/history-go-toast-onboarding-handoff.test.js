@@ -8,13 +8,15 @@ const src = fs.readFileSync(path.join(__dirname, "..", "js/ui/toast.js"), "utf8"
 const welcome = fs.readFileSync(path.join(__dirname, "..", "js/ui/onboarding-welcome.js"), "utf8");
 const styles = fs.readFileSync(path.join(__dirname, "..", "css/onboarding.css"), "utf8");
 
-function harness({ ready = true, greeted = true } = {}) {
-  const timers = new Map(), listeners = new Map(), elements = new Map(), storage = new Map();
+function harness({ ready = true, greeted = true, isCivication = false, storage = new Map() } = {}) {
+  const timers = new Map(), listeners = new Map(), elements = new Map();
   let clock = 0, nextId = 1;
   const style = () => ({ display: "", removeProperty(key) { delete this[key]; } });
   function element(tag = "div") {
     return {
       tagName: tag, style: style(), children: [], attributes: {},
+      classList: { remove(){}, toggle(){} },
+      remove() { if(this.id) elements.delete(this.id); },
       setAttribute(k,v) { this.attributes[k] = v; },
       getAttribute(k) { return this.attributes[k] ?? null; },
       appendChild(e) { this.children.push(e); if(e.id) elements.set(e.id,e); return e; },
@@ -24,7 +26,7 @@ function harness({ ready = true, greeted = true } = {}) {
     };
   }
   const body = element("body");
-  body.classList = { contains(k) { return k === "hg-app" || (ready && k === "hg-loaded"); } };
+  body.classList = { contains(k) { return isCivication ? k === "civi-app" : k === "hg-app" || (ready && k === "hg-loaded"); } };
   const toast = element();
   toast.id = "toast";
   body.appendChild(toast);
@@ -32,9 +34,10 @@ function harness({ ready = true, greeted = true } = {}) {
   const context = {
     window: null,
     document: {
-      body, readyState: "loading",
+      body, head: element("head"), readyState: "loading",
       createElement: element,
       getElementById(id) { return elements.get(id) || null; },
+      querySelector() { return null; },
       addEventListener() {}
     },
     localStorage: {
@@ -51,7 +54,8 @@ function harness({ ready = true, greeted = true } = {}) {
     location: { hash: "" }
   };
   context.window = context;
-  vm.runInNewContext(src, context, { filename: "js/ui/toast.js" });
+  vm.createContext(context);
+  vm.runInContext(src, context, { filename: "js/ui/toast.js" });
   function tick(delta) {
     const stop = clock + delta;
     for(let i=0;i<1000;i++) {
@@ -166,6 +170,82 @@ function harness({ ready = true, greeted = true } = {}) {
   assert.equal(t.storage.has("hg_civication_mode_v1"), false);
 }
 
+// Civication must load the real ordinary queue before its first producers.
+{
+  const html = fs.readFileSync(path.join(__dirname, "..", "Civication.html"), "utf8");
+  assert.ok(html.includes('id="toast"'));
+  assert.ok(html.indexOf('src="js/ui/toast.js"') >= 0);
+  assert.ok(html.indexOf('src="js/ui/toast.js"') < html.indexOf('src="js/Civication/lifestory/lifestoryRunner.js"'));
+  const civi = harness({ isCivication:true });
+  civi.context.showToast("Melding i Civication", 1600);
+  civi.tick(260);
+  assert.equal(civi.toastText(),"Melding i Civication");
+}
+
+// The actual map route carries a labelled return strip across documents.
+// It is not an earned visit or a mission and cannot replace an active mission.
+{
+  const file = path.join(__dirname, "..", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  const civi = harness({ isCivication:true });
+  vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, { filename: file });
+  civi.context.CivicationCalendar = { getClock: () => ({ currentMinutes: 495 }) };
+  civi.context.showToast("Privat påminnelse fra Civication", 1600);
+  civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("jernbanetorget");
+  assert.equal(civi.context.location.href, "index.html#/place/jernbanetorget");
+  assert.ok(!civi.storage.has("visited_places"));
+  assert.ok(!civi.storage.has("hg_civication_mode_v1"));
+  assert.equal(civi.context.HGCivicationMode.render(), null,"return strip belongs to History Go, not Civication");
+  const mapReturn = JSON.parse(civi.storage.get("hg_civi_map_return_v1"));
+  civi.storage.set("hg_civi_map_return_v1", JSON.stringify({...mapReturn, place_name:"<Jernbanetorget>"}));
+  assert.equal(mapReturn.clock_minute, 495);
+  const different = harness({ storage: new Map(civi.storage), greeted: false });
+  Object.assign(different.context.location, { pathname: "/index.html", hash: "#/place/aker_brygge" });
+  assert.equal(different.context.HGCivicationMode.isMapArrivalRoute(), false);
+  different.context.HGCivicationMode.render();
+  different.tick(600);
+  assert.equal(different.toastText(), undefined, "a different URL does not announce the trip");
+
+  const history = harness({ storage: civi.storage, greeted: false, ready: false });
+  history.storage.delete("hg_onboarding_shown_v1");
+  Object.assign(history.context.location, { pathname: "/History-Go/index.html", hash: "#/place/jernbanetorget" });
+  assert.equal(history.context.HGCivicationMode.isMapArrivalRoute(), true);
+  const strip = history.context.HGCivicationMode.render();
+  assert.match(strip.innerHTML, /&lt;Jernbanetorget&gt;/);
+  assert.match(strip.innerHTML, /Tilbake til Civication/);
+  assert.doesNotMatch(strip.innerHTML, /oppdrag|1\/3/);
+  assert.match(strip.innerHTML, /08:15/);
+  history.tick(1000);
+  assert.equal(history.toastText(), undefined, "ready gate still holds");
+  history.context.HGOnboarding = { FLAG_KEY: "hg_onboarding_shown_v1" };
+  history.context.__HG_APP_READY__ = true;
+  history.fire("hg:appReady");
+  history.context.HGCivicationMode.render();
+  history.tick(500);
+  assert.match(history.toastText(), /Spillklokka i Civication står på 08:15/);
+  history.context.HGCivicationMode.render();
+  history.fire("hashchange");
+  history.tick(16000);
+  assert.equal(history.toast.style.display, "none");
+  assert.equal(history.storage.has("hg_onboarding_shown_v1"), false, "the ordinary welcome is not consumed");
+  const reload = harness({ storage: civi.storage, greeted: false });
+  Object.assign(reload.context.location, history.context.location);
+  reload.context.HGCivicationMode.render();
+  reload.tick(1000);
+  assert.equal(reload.toastText(), undefined, "reload does not repeat the notice");
+  history.context.HGCivicationMode.returnToCivication();
+  assert.equal(history.context.location.href, "Civication.html?civiReturnPlace=jernbanetorget");
+  assert.equal(JSON.parse(civi.storage.get("hg_civi_map_return_v1")).returning, true);
+  history.context.HGCivicationMode.saveSession({active:true,title:"Tidligere oppdrag",target_type:"place",place_id:"akershus",return_href:"Civication.html?oppdrag=1"});
+  assert.match(history.context.HGCivicationMode.render().innerHTML, /Tidligere oppdrag/);
+  history.context.HGCivicationMode.returnToCivication();
+  assert.equal(history.context.location.href, "Civication.html?oppdrag=1");
+  assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
+  assert.equal(history.context.HGCivicationMode.getSession().title, "Tidligere oppdrag");
+  const old = harness();
+  old.storage.set("hg_civi_map_return_v1", JSON.stringify({place_id:"old", started_ts: Date.now()-1800001}));
+  assert.equal(old.context.HGCivicationMode.render(),null,"old plain visits cannot keep the return strip alive");
+}
+
 // Only evidence for the requested quiz may complete a correct-answer mission.
 {
   const t = harness();
@@ -220,4 +300,6 @@ assert.match(welcome, /hg:onboardingClosed/);
 assert.match(welcome, /mission && mission.active === true/);
 assert.match(styles, /safe-area-inset-bottom/);
 assert.match(styles, /has\(#hgCivicationModeToast\)/);
+assert.match(styles, /body\.hg-app\.hg-load-failed > #hgCivicationModeToast\s*\{[^}]*opacity:\s*1[^}]*pointer-events:\s*auto/,
+  "a failed History Go load must not hide or disable the Civication return");
 console.log("history go toast, welcome and Civication handoff contracts ok");

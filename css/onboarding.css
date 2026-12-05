@@ -12,6 +12,14 @@ body.hg-app:not(.hg-loaded) > * {
   user-select: none;
 }
 
+/* A failed destination must not trap a player who arrived from Civication.
+   Leave the rest of the loading/error gate and authentication untouched. */
+body.hg-app.hg-load-failed > #hgCivicationModeToast {
+  opacity: 1;
+  pointer-events: auto;
+  user-select: auto;
+}
+
 body.hg-app:not(.hg-loaded)::before {
   content: "";
   position: fixed;

@@ -832,10 +832,14 @@
     if (plannedId) usedSourceIds.add(plannedId);
     const plannedThreadKey = plannedPrimary ? threadKeyForMail(plannedPrimary) : "";
     const excludedThreadKeys = new Set(isCaseThreadKey(plannedThreadKey) ? [plannedThreadKey] : []);
-    const dayPool = collapsePoolToCanonicalThreads(sourcePool, excludedThreadKeys, usedSourceIds);
+    const roleScope = resolveRoleScope(active);
+    const bridge = window.CivicationSharedPriceCase;
+    const supplementalPool = options.consumer === "daily_mail_builder_extra_slots" && bridge?.useSupplementalMail
+      ? sourcePool.filter(mail => bridge.useSupplementalMail(mail, plannedPrimary, roleScope)) : sourcePool;
+    const dayPool = collapsePoolToCanonicalThreads(supplementalPool, excludedThreadKeys, usedSourceIds);
     const stepIndex = stepIndexFromState(currentState, plan);
     const context = {
-      role_scope: resolveRoleScope(active),
+      role_scope: roleScope,
       step_index: stepIndex,
       max_week: Math.max(1, inferMaxWeekFromPlan(plan, stepIndex, plannedPrimary)),
       planned_primary_id: plannedId,

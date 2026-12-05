@@ -86,7 +86,12 @@ assert.strictEqual(view.scene.id, "privat_morgen_start", "dagen starter privat (
 Runner.applyChoice(state, content, "privat_morgen_start", view.scene.valg[0].id);
 
 view = Runner.getView(state, content);
+assert.strictEqual(view.scene.id, "morgen_01_din_egen_plan", "egne planer før avreise");
+Runner.applyChoice(state, content, view.scene.id, "sette_av_en_time");
+assert.equal(state.tidligereValg.egen_time_satt, true);
+view = Runner.getView(state, content);
 assert.strictEqual(view.scene.id, "apning_01_forste_okt", "første jobbscene: første kasseøkt");
+assert.equal(view.scene.fase, "formiddag");
 
 // Grundig åpning låser opp prisfeil-krisen i formiddagsfasen.
 const result = Runner.applyChoice(state, content, "apning_01_forste_okt", "sjekk_plakatene");
@@ -113,6 +118,16 @@ assert.strictEqual(state.tidligereValg.ryddet_for_neste_skift, true, "første va
 
 state = Runner.startNextDay(state, content);
 assert.strictEqual(state.dag, 2);
+function finishPrivateMorning(s) {
+  while (s.fase === "morgen") {
+    const scene = Runner.selectNextScene(s, content);
+    assert.ok(scene);
+    assert.notEqual(scene.threadId, "lukkingen", "feedback belongs to the next shift, not the morning at home");
+    Runner.applyChoice(s, content, scene.id, scene.valg[0].id);
+  }
+  assert.equal(s.fase, "formiddag");
+}
+finishPrivateMorning(state);
 const dag2Kandidater = Runner.getCandidateScenes(state, content).map((s) => s.id);
 assert.ok(dag2Kandidater.includes("d2_morgen_lukkingen_synes"),
   "full lukking => Lene har lagt merke til det");
@@ -145,11 +160,19 @@ assert.ok(!("ryddet_for_neste_skift" in state2.tidligereValg), "lukkingen ble ku
 assert.strictEqual(state2.threadState.kunden_som_tror_du_bestemmer.status, "escalated");
 
 state2 = Runner.startNextDay(state2, content);
+finishPrivateMorning(state2);
 const gren2Kandidater = Runner.getCandidateScenes(state2, content).map((s) => s.id);
 assert.ok(gren2Kandidater.includes("d2_morgen_rotet_etter_deg"),
   "kuttet lukking => Lene spør om åpningen som ble tung");
 assert.ok(!gren2Kandidater.includes("d2_morgen_lukkingen_synes"),
   "ros-scenen skal ikke være kandidat etter kuttet lukking");
+
+// Migrated saves can have neither handover flag. Absence of praise is
+// not evidence that the player left without handing over.
+const olderSave = JSON.parse(JSON.stringify(state2));
+delete olderSave.tidligereValg.kuttet_lukkingen;
+delete olderSave.tidligereValg.ekspeditor_gikk_uten_overlevering;
+assert.ok(!Runner.getCandidateScenes(olderSave, content).some(s => s.id === "d2_morgen_rotet_etter_deg"));
 
 // Kvelden: den eskalerte returen gir kassadifferanse-refleksjonen.
 guard = 0;
