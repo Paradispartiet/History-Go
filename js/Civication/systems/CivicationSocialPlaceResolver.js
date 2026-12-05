@@ -279,6 +279,8 @@
     // Explicit crosswalk-backed restaurant pilot, not a generic historic
     // restaurant or brand-name match.
     if(id==="cafe_engebret"&&category==="naeringsliv"&&pt==="historisk_restaurant")return "hospitality_food";
+    // The historic building hosts the separately curated Finstua restaurant.
+    if(id==="frognerseteren"&&category==="historie")return "hospitality_food";
 
     // Ekte biblioteksteder (Deichman m.fl.) – uavhengig av kategori.
     if (/deichman|bibliotek/.test(id) || /deichman|bibliotek/.test(name)) return "book_library";

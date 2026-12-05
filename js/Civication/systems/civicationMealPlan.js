@@ -490,6 +490,16 @@
       buildingAddress:"Bankplassen 1B, 0151 Oslo",
       latitude:59.9089512,longitude:10.742127100000062,
       menuHosts:Object.freeze(["engebret-cafe.no","www.engebret-cafe.no"])
+    }),
+    // Fysen master blob d07119f7455d204a2239a267aa214dd5be27b1ee;
+    // HG frognerseteren blob 977d2b59346f43e192aa079a36d0ab7e3bac949a.
+    // Same building, different concepts: only the Finstua menu is authorized.
+    "frognerseteren-finstua-oslo": Object.freeze({
+      placeId:"frognerseteren",placeName:"Frognerseteren – Restaurant Finstua",
+      restaurantAddress:"Holmenkollveien 200, 0791 Oslo",buildingAddress:"Holmenkollveien 200, 0791 Oslo",
+      latitude:59.97754451986929,longitude:10.677378363757521,
+      menuHosts:Object.freeze(["frognerseteren.no","www.frognerseteren.no"]),
+      menuPaths:Object.freeze(["/restaurant-finstua-meny","/restaurant-finstua-meny/"])
     })
   });
   function hasCuratedDiningPlace(placeId) {
@@ -557,7 +567,8 @@
     if(!q.ok)return q;
     if(!q.mapLink||q.mapLink.placeId!==placeId)return {ok:false,reason:"BRANCH_REQUIRED"};
     const source=new URL(q.menuSourceUrl),link=FYSEN_PLACE_LINKS[q.mapLink.restaurantSlug];
-    if(source.port||!link.menuHosts.includes(source.hostname))
+    if(source.port||!link.menuHosts.includes(source.hostname)
+      ||(link.menuPaths&&!link.menuPaths.includes(source.pathname)))
       return {ok:false,reason:"DIRECT_MENU_REQUIRED"};
     return q;
   }
