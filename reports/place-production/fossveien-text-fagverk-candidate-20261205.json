@@ -570,7 +570,8 @@
     "Metadata year 1890 remains legacy and must be reviewed rather than silently changed",
     "Rebuild place index, place-open and translations/source hashes",
     "Fagverk release/Knowledge QA",
-    "Image import and actual app browser review"
+    "Image import and actual app browser review",
+    "Run new scoped text evidence test; readiness questions are evidence candidates, not an active quiz replacement."
   ],
   "note": "Place source text is materialized on this isolated candidate branch; no changes to PR #7342 or production. Canonical production packet not registered until formal validator/review succeeds.",
   "textHashes": {
@@ -588,5 +589,118 @@
   "review": {
     "factual": "Rechecked eight sources against their original web pages on 2026-12-05; expanded working-life claims and restricted ecological claims to documented general processes.",
     "editorial": "Rewrote to foreground bridge/mill, worker housing, park redevelopment and river ecology; no in-game production prose."
+  },
+  "quizReadiness": {
+    "questions": [
+      {
+        "question": "Hvilken mølle førte den gamle Grünerbrua til?",
+        "answer": "Kongens mølle",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_03"
+        ]
+      },
+      {
+        "question": "Når ble brua overtatt av byen?",
+        "answer": "1865",
+        "type": "når",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_04"
+        ]
+      },
+      {
+        "question": "Hva er Fossveien oppkalt etter?",
+        "answer": "Nedre Foss gård",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_01"
+        ]
+      },
+      {
+        "question": "Hva var seilduksfabrikkens opprinnelige produkt?",
+        "answer": "Seilduk",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_05"
+        ]
+      },
+      {
+        "question": "Hvor mange ansatte hadde fabrikken omtrent før første verdenskrig?",
+        "answer": "900",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_23"
+        ]
+      },
+      {
+        "question": "Hva fikk bedriften bygd for arbeiderne i slutten av 1870-årene?",
+        "answer": "Fem leiegårder",
+        "type": "hva_ble_bygget_produsert_eller_endret",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_24"
+        ]
+      },
+      {
+        "question": "Hvilken institusjon holder til på det tidligere fabrikkområdet?",
+        "answer": "Kunsthøgskolen i Oslo",
+        "type": "hvilket_verk_eller_objekt",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_08"
+        ]
+      },
+      {
+        "question": "Hvem er gangbrua mellom Vulkan og Grünerløkka oppkalt etter?",
+        "answer": "Anne Bolette Holsen",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_09",
+          "claim_fossveien_elvestrekning_10"
+        ]
+      },
+      {
+        "question": "Hva ble anlagt i parken for å begrense overvann?",
+        "answer": "Regnbed",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_14"
+        ]
+      },
+      {
+        "question": "Hvor ligger fisketrappa ved Nedre Foss?",
+        "answer": "På østsiden av fossen",
+        "type": "hvor",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_15"
+        ]
+      }
+    ]
+  },
+  "candidateChecks": {
+    "sentenceCount": 17,
+    "claimCount": 25,
+    "quizReadinessCount": 10,
+    "questionTypes": [
+      "hva",
+      "når",
+      "hva_ble_bygget_produsert_eller_endret",
+      "hvilket_verk_eller_objekt",
+      "hvem",
+      "hvor"
+    ],
+    "articleWordCount": 196,
+    "placeGeometryUnchanged": true,
+    "sourceClaimReferencesValid": true,
+    "canonicalValidator": "not_run",
+    "releaseStatus": "not_published"
   }
 }
