@@ -189,11 +189,25 @@
       appointment: appointments[0] || null };
   }
 
-  function getCurrentAppointmentAt(placeId) {
-    const action = getCurrentAction();
-    if (!action || action.map_context?.place_id !== norm(placeId)) return null;
-    const appointment = getAppointmentForAction(action.id);
-    return appointment?.state !== "unavailable" ? appointment : null;
+  function getMapAppointmentAt(placeId, selectedId = "") {
+    const current = getCurrentAction();
+    const id = norm(selectedId || current?.id);
+    const place = norm(placeId);
+    if (!id || !place) return null;
+    // Explicit itinerary selection can show its deadline before it is first
+    // in the inbox. It must not borrow the controls of another appointment.
+    const row = [...inboxRows(), ...rawRuntimeRows()]
+      .find(item => norm(eventOf(item).id || item?.id) === id);
+    const event = eventOf(row);
+    const spec = event.spatial_appointment;
+    const clock = W.CivicationCalendar?.getClock?.();
+    if (!row || !isOpenStatus(statusOf(row)) || !spec || norm(spec.place_id) !== place ||
+        spec.day_index !== clock?.dayIndex) return null;
+    const appointment = describeAppointment(event);
+    if (!appointment?.deadlineText) return null;
+    const isCurrent = current?.id === id && current.map_context?.place_id === place;
+    const available = isCurrent && ["ready", "late"].includes(appointment.state);
+    return { ...appointment, deadline: spec.deadline_minute, id, isCurrent, available };
   }
 
   function resolveMailContext(mail, activeOverride) {
@@ -379,7 +393,7 @@
     scheduleRender();
     return true;
   }
-  function openPlannedPlace(context) {
+  function openPlannedPlace(context, appointmentId = "") {
     const ctx = normalizeMapContext(context);
     if (!ctx || !openMap(ctx)) return false;
     const layer = W.CivicationHistoryGoPlaceLayer;
@@ -388,7 +402,7 @@
     if (ctx.place_id && layer?.openPlaceMenu) {
       const known = layer.getPlaces?.()?.find((place) => norm(place?.id) === ctx.place_id)
         || (Array.isArray(W.PLACES) ? W.PLACES.find((place) => norm(place?.id) === ctx.place_id) : null);
-      if (known) layer.openPlaceMenu(known);
+      if (known) layer.openPlaceMenu(known, appointmentId);
     }
     return true;
   }
@@ -1248,7 +1262,7 @@
       const action = getCurrentAction();
       if (action?.map_context && getAppointmentForAction(action.id)) {
         W.CivicationMiniSectionsUI?.closePopup?.();
-        openPlannedPlace(action.map_context);
+        openPlannedPlace(action.map_context, action.id);
       } else openAction(action);
       return;
     }
@@ -1264,7 +1278,7 @@
     if (planBtn) {
       event.preventDefault();
       const row = findPlanRow(planBtn.getAttribute("data-civi-spatial-plan-id"));
-      if (row?.map_context) openPlannedPlace(row.map_context);
+      if (row?.map_context) openPlannedPlace(row.map_context, getAppointmentForAction(row.id) ? row.id : "");
       return;
     }
     const marker = target.closest("[data-spatial-mail-id]");
@@ -1292,7 +1306,7 @@
     describeAppointment,
     getAppointmentForAction,
     previewActivityTime,
-    getCurrentAppointmentAt,
+    getMapAppointmentAt,
     enrichAction,
     getDayPlan,
     nearbyLeisurePlaces,
