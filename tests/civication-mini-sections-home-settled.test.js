@@ -189,7 +189,8 @@ run();
   const hg = make("index.html#/place/jernbanetorget", "<body class=hg-app></body>");
   const hw = hg.window;
   hw.localStorage.setItem(key, JSON.stringify({
-    place_id: "jernbanetorget", place_name: "Jernbanetorget", category: "by", started_ts: Date.now(), returning: false
+    place_id: "jernbanetorget", place_name: "Jernbanetorget", category: "by",
+    appointment_id: "lunch-1", started_ts: Date.now(), returning: false
   }));
   hw.eval(toastRuntime);
   assert.ok(hw.HGCivicationMode.render().querySelector("[data-return]"));
@@ -203,12 +204,17 @@ run();
   const w = civi.window;
   w.localStorage.setItem(key, saved);
   w.localStorage.setItem("hg_civi_calendar_v1",state);
+  let restoredContext = null;
+  w.CivicationSpatialDayBridge = { getMapAppointmentAt(placeId, id) { restoredContext = [placeId, id]; } };
   w.eval(layer);
   w.dispatchEvent(new w.Event("civi:booted"));
   const menu = w.document.querySelector(".civi-hg-place-menu");
   assert.ok(w.document.body.classList.contains("civi-mapmode"));
   assert.ok(menu && !menu.hidden);
   assert.equal(menu.querySelector("h2").textContent, "Jernbanetorget");
+  assert.deepEqual(restoredContext, ["jernbanetorget", "lunch-1"]);
+  assert.equal(menu.querySelector('[data-place-action="appointment"]').hidden, true,
+    "a ticket cannot create an appointment without the current day");
   assert.equal(w.document.activeElement.dataset.placeAction,"visit");
   assert.equal(w.localStorage.getItem(key),null);
   assert.equal(w.location.search,"?civicationLite=1");
@@ -361,6 +367,9 @@ run();
     const blocked = await engine.answer(source.id, "A");
     assert.equal(blocked.reason, "appointment_not_available");
     assert.equal(selected(source.id).status, "pending", "no implicit meeting from looking at the map");
+    assert.equal(board.getMapAppointmentAt(deichman.id), null, "unrelated next action is not a map appointment");
+    assert.equal(board.getMapAppointmentAt(deichman.id, source.id).available, false);
+    assert.equal(board.getMapAppointmentAt(station.id, source.id), null, "explicit selection cannot bind a different place");
     engine.setInbox(engine.getInbox().filter(row => row.event?.id !== second.id));
 
     board.decorateMinDay();
@@ -387,8 +396,17 @@ run();
     board.decorateNextAction();
     $("[data-civi-spatial-open-map]").click();
     assert.equal($("#civiHgPlaceMenuTitle").textContent, "Deichman Bjørvika");
+    const mapAppointment = $('[data-place-action="appointment"]');
+    assert.equal(mapAppointment.hidden, true);
+    assert.match($("[data-place-travel-hint]").textContent, /Dra senest kl\. 12:15/);
     $('[data-place-action="travel"]').click();
-    $('[data-place-action="day"]').click();
+    assert.equal(mapAppointment.hidden, false);
+    assert.equal(w.document.activeElement, mapAppointment);
+    assert.match($("[data-place-appointment-hint]").textContent, /framme i tide/);
+    assert.equal(selected(source.id).status, "pending");
+    mapAppointment.click();
+    assert.ok($choice("A"), "the map opens the existing answer, not another event");
+    w.CivicationMiniSectionsUI.closePopup();
 
     // Open the real room by the lazy-loading entry from Min dag. No note,
     // time, or appointment data may be transferred by opening or closing.
@@ -461,6 +479,7 @@ run();
     await clickChoice("A");
     assert.equal(selected(source.id).status, "resolved");
     assert.equal(selected(source.id).answeredChoiceId, "A");
+    assert.equal(board.getMapAppointmentAt(deichman.id, source.id), null, "a completed lunch cannot reopen from its old map context");
     assert.ok(outcomes.some(text => /god prat/.test(text)));
     assert.equal(clock.getClock().currentMinutes, 770, "only the stated 20 minutes are charged for lunch");
 
@@ -476,8 +495,17 @@ run();
     take({ id: "gamle_deichman", name: "Gamle Deichman" });
     w.CivicationHistoryGoPlaceLayer.openPlaceMenu(deichman);
     assert.match($("[data-place-travel-hint]").textContent, /12:45.*12\.30.*rekker ikke/);
+    assert.equal(mapAppointment.textContent, "Se svar uten å dra");
+    mapAppointment.click();
+    assert.equal($choice("A"), null);
+    assert.ok($choice("B"), "you can decline without spending travel time");
+    assert.equal(clock.getClock().currentMinutes, 750);
+    assert.equal(selected(late.id).status, "pending", "opening never answers the appointment");
+    w.CivicationMiniSectionsUI.closePopup();
+    w.CivicationHistoryGoPlaceLayer.openPlaceMenu(deichman);
     $('[data-place-action="travel"]').click();
-    $('[data-place-action="day"]').click();
+    assert.match(mapAppointment.textContent, /gi beskjed/);
+    mapAppointment.click();
     assert.equal(clock.getClock().currentMinutes, 765);
     ui.render();
     assert.equal($choice("A"), null);
