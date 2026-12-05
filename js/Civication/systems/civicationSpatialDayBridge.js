@@ -637,6 +637,8 @@
     const start = clock?.currentMinutes;
     const day = clock?.dayIndex;
     const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
+    // A started culture event occupies the optional leisure slot.
+    if(!allowDinner&&clock?.cultureEventProgress?.dayIndex===day)return false;
     if (!(allowDinner?["lunch","afternoon","dinner","evening"]:["lunch","afternoon","evening"]).includes(clock?.phase)
       || !Number.isInteger(start) || start < 0 || start >= 1440
       || !Number.isInteger(day) || day < 1
@@ -736,6 +738,29 @@
       title:"Fra NRK-arkivet: Julekalender spesial",category:"screening",date:"2026-12-08",startMinute:1080,duration:120,
       priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/fra-nrk-arkivet-julekalender-spesial",sourceChecked:"2026-12-05",ticketRequired:true})
   ]);
+  function cultureGateOpen(phase,nextPhase=null){
+    const progression=W.CivicationDayProgression;
+    if(progression?.isAdvanceInFlight?.()!==false)return false;
+    const state=progression.inspect?.();
+    if(state?.phase!==phase||state.canAdvance!==true||state.phaseBundle?.isComplete!==true)return false;
+    if(nextPhase){
+      const nextOpen=progression.getOpenItemsForPhase?.(nextPhase);
+      if(!Array.isArray(nextOpen)||nextOpen.length
+        ||progression.getPhaseCompletion?.(nextPhase)?.isComplete!==true
+        ||W.CivicationLifestoryUI?.calendarStoryCheckpoint?.(nextPhase))return false;
+    }
+    return true;
+  }
+  function cultureConflicts(now,end,atPlace,travel){
+    for(const appt of acceptedSocialWalks().filter(p=>!p.completed&&p.timeState!=="elapsed")){
+      if(appt.startMinute<end&&appt.endMinute>now)return true;
+      if(appt.startMinute>=end){
+        const onward=atPlace?travel.estimateMapTravelMinutes?.(appt.placeId):null;
+        if(!Number.isInteger(onward)||end+onward>appt.startMinute)return true;
+      }
+    }
+    return false;
+  }
   function cultureEventQuote(eventId) {
     const event=CULTURE_PROGRAM.find(e=>e.id===eventId);
     const cal=W.CivicationCalendar,clock=cal?.getClock?.(),now=clock?.currentMinutes;
@@ -750,54 +775,87 @@
     const result={...event,endMinute:end,key,receiptId,dayIndex:clock.dayIndex,phase:clock.phase,
       currentMinute:now,travelMinutes:Number.isInteger(minutes)?minutes:null,
       latestDeparture:Number.isInteger(minutes)?event.startMinute-minutes:null};
-    const withState=state=>({...result,state});
+    const withState=(state,extra={})=>({...result,...extra,state});
     if(getLeisureHistory().some(r=>r.id===receiptId)||clock.dailyFlags?.[key]?.day===clock.dayIndex)return withState("completed");
+    const active=clock.cultureEventProgress;
+    if(active?.dayIndex===clock.dayIndex){
+      if(active.id!==event.id)return withState("blocked");
+      const extra={inProgress:true,boundary:active.boundary,fromPhase:active.fromPhase,toPhase:active.toPhase};
+      const state=s=>withState(s,extra);
+      if(active.startMinute!==event.startMinute||active.endMinute!==end||active.fromPhase!=="dinner"||active.toPhase!=="evening"
+        ||active.boundary!==cal.getPhaseEndMinute?.("dinner")||active.boundary<=event.startMinute
+        ||end<=active.boundary||end>=cal.getPhaseEndMinute?.("evening")||!atPlace||!place||now!==active.boundary
+        ||![active.fromPhase,active.toPhase].includes(clock.phase))return state("interrupted");
+      if(W.CivicationDayProgression?.isAdvanceInFlight?.()===true)return state("transitioning");
+      if(!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)||cultureConflicts(now,end,atPlace,travel))return state("paused");
+      if(clock.phase===active.fromPhase)return state(cultureGateOpen(active.fromPhase,active.toPhase)?"phase_transition":"paused");
+      if(!leisurePhaseAvailable(true)||!cultureGateOpen(active.toPhase))return state("paused");
+      return state("resume");
+    }
     if(now>event.startMinute)return withState("missed");
     if(!place||!Number.isInteger(minutes)||minutes<0)return withState("unavailable");
     if(now+minutes>event.startMinute)return withState("too_late");
-    // Never silently cross a phase anchor or treat an unknown day queue as free.
     const phaseEnd=cal.getCurrentPhaseEndMinute?.();
-    if(!Number.isFinite(phaseEnd)||end>=phaseEnd)return withState("phase_boundary");
+    if(!Number.isFinite(phaseEnd)||event.startMinute>=phaseEnd)return withState("phase_boundary");
+    // Exactly one same-day dinner-to-evening boundary; no work/night skip.
+    const eveningEnd=cal.getPhaseEndMinute?.("evening");
+    const crosses=end>phaseEnd&&clock.phase==="dinner"&&Number.isFinite(eveningEnd)&&end<eveningEnd;
+    if(end>=phaseEnd&&!crosses)return withState("phase_boundary");
     if(!leisurePhaseAvailable(true)||!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items))return withState("blocked");
-    // Waiting at the venue must not consume another appointment's time.
-    for(const appt of acceptedSocialWalks().filter(p=>!p.completed&&p.timeState!=="elapsed")){
-      if(appt.startMinute<end&&appt.endMinute>now)return withState("schedule_conflict");
-      if(appt.startMinute>=end){
-        // At the event venue, use the same route estimate as the travel UI.
-        // Until arrival the outbound origin for a later appointment is not known.
-        const onward=atPlace?travel.estimateMapTravelMinutes?.(appt.placeId):null;
-        if(!Number.isInteger(onward)||end+onward>appt.startMinute)return withState("schedule_conflict");
-      }
-    }
-    if(!atPlace)return withState("travel");
-    return withState(now<event.startMinute?"wait":"ready");
+    if(crosses&&!cultureGateOpen("dinner","evening"))return withState("blocked");
+    if(cultureConflicts(now,end,atPlace,travel))return withState("schedule_conflict");
+    const extra=crosses?{boundary:phaseEnd,fromPhase:"dinner",toPhase:"evening"}:{};
+    if(!atPlace)return withState("travel",extra);
+    return withState(now<event.startMinute?"wait":"ready",extra);
   }
   function cultureEventsToday(){
     return CULTURE_PROGRAM.map(e=>cultureEventQuote(e.id)).filter(Boolean);
   }
+  function sameCultureQuote(q,quoted){
+    return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase"].every(k=>q[k]===quoted[k]);
+  }
+  async function advanceCultureEventPhase(quoted){
+    const q=cultureEventQuote(quoted?.id);
+    if(!sameCultureQuote(q,quoted)||q.state!=="phase_transition")return {ok:false,reason:"stale"};
+    // The ordinary controller owns phase changes, gates and inbox delivery.
+    const result=await W.CivicationDayProgression.advancePhaseIfReady();
+    scheduleRender();
+    return {ok:result?.advanced===true,reason:result?.reason,completed:false,transition:true,minutes:0};
+  }
   function performCultureEvent(quoted,action){
     const q=cultureEventQuote(quoted?.id);
-    if(!q||!["dayIndex","phase","currentMinute","startMinute","endMinute","state"].every(k=>q[k]===quoted[k])
-      ||!((action==="wait"&&q.state==="wait")||(action==="complete"&&q.state==="ready")))
+    if(!sameCultureQuote(q,quoted))return {ok:false,reason:"stale"};
+    const cal=W.CivicationCalendar,before=cal.getClock();
+    if(action==="cancel"&&q.inProgress&&q.state!=="transitioning"){
+      try{cal.setClock({cultureEventProgress:null});}catch{return {ok:false,reason:"storage"};}
+      if(cal.getClock().cultureEventProgress!==null)return {ok:false,reason:"storage"};
+      scheduleRender();return {ok:true,cancelled:true,completed:false,minutes:0};
+    }
+    if(!((action==="wait"&&q.state==="wait")||(action==="complete"&&["ready","resume"].includes(q.state))))
       return {ok:false,reason:"stale"};
-    const cal=W.CivicationCalendar,before=cal.getClock(),complete=action==="complete";
-    const nextMinute=complete?q.endMinute:q.startMinute;
+    const startCross=action==="complete"&&q.state==="ready"&&Number.isInteger(q.boundary);
+    const complete=action==="complete"&&!startCross;
+    const nextMinute=startCross?q.boundary:complete?q.endMinute:q.startMinute;
     const patch={currentMinutes:nextMinute,lastAdvancedAt:Date.now()};
+    if((startCross||complete)&&(q.priceMinor!==0||q.currency!=="NOK"))return {ok:false,reason:"payment_unavailable"};
+    if(startCross)patch.cultureEventProgress={id:q.id,dayIndex:q.dayIndex,startMinute:q.startMinute,endMinute:q.endMinute,
+      boundary:q.boundary,fromPhase:q.fromPhase,toPhase:q.toPhase};
     if(complete){
-      // Free-event pilot only; do not use the dining wallet or book real tickets.
-      if(q.priceMinor!==0||q.currency!=="NOK")return {ok:false,reason:"payment_unavailable"};
       patch.leisureHistory=[...getLeisureHistory(),{id:q.receiptId,dayIndex:q.dayIndex,kind:"culture_event",
-        eventId:q.id,eventTitle:q.title,placeId:q.placeId,placeName:q.venue,phase:q.phase,
+        eventId:q.id,eventTitle:q.title,placeId:q.placeId,placeName:q.venue,phase:q.fromPhase||q.phase,
+        ...(q.inProgress?{phases:[q.fromPhase,q.toPhase]}:{}),
         startMinute:q.startMinute,endMinute:q.endMinute,costNok:0,sourceUrl:q.sourceUrl}];
       patch.dailyFlags={...(before.dailyFlags||{}),[q.key]:{day:q.dayIndex,kind:"culture_event",startMinute:q.startMinute,endMinute:q.endMinute}};
+      if(q.inProgress)patch.cultureEventProgress=null;
     }
     try{cal.setClock(patch);}catch{return {ok:false,reason:"storage"};}
     const saved=cal.getClock();
     if(saved.dayIndex!==q.dayIndex||saved.currentMinutes!==nextMinute
-      ||(complete&&(!saved.dailyFlags?.[q.key]||!saved.leisureHistory?.some(r=>r.id===q.receiptId))))
-      return {ok:false,reason:"storage"};
+      ||(startCross&&saved.cultureEventProgress?.id!==q.id)
+      ||(complete&&(!saved.dailyFlags?.[q.key]||!saved.leisureHistory?.some(r=>r.id===q.receiptId)
+        ||(q.inProgress&&saved.cultureEventProgress!==null))))return {ok:false,reason:"storage"};
     scheduleRender();
-    return {ok:true,completed:complete,minutes:nextMinute-q.currentMinute};
+    return {ok:true,completed:complete,inProgress:startCross,minutes:nextMinute-q.currentMinute};
   }
   function cultureEventsHtml(){
     const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
@@ -806,15 +864,20 @@
     const states={completed:"Gjennomført",missed:"Arrangementet har startet",too_late:"Du rekker ikke fram til start",
       unavailable:"Reisetid eller sted ikke tilgjengelig",phase_boundary:"Arrangementet går over en fasegrense eller ligger i en senere fase",
       blocked:"Andre gjøremål eller manglende dagsplan",schedule_conflict:"Avtalen kolliderer med et annet møte",
-      travel:"Reis til stedet før start",wait:"Framme – vent til start",ready:"Klar til gjennomføring"};
+      travel:"Reis til stedet før start",wait:"Framme – vent til start",ready:"Klar til gjennomføring",
+      phase_transition:"Pågående arrangement – gå videre til kveldsfasen",transitioning:"Dagsfasen oppdateres",
+      resume:"Fortsett arrangementet",paused:"Arrangementet er satt på vent av dagsoppgaver eller en avtale",
+      interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
+    const button=(q,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'" data-civi-culture-action="'+action+'">'+escapeHtml(label)+'</button>';
     return '<h4>Kulturprogram på dagens spilldato</h4><p class="muted">Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><ul>'
       +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+q.duration+" min · 0 kr")+'</small>'
         +'<small>'+escapeHtml(states[q.state]||"Ikke tilgjengelig")+'</small>'
         +(q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
-        +(Number.isInteger(q.latestDeparture)&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
+        +(Number.isInteger(q.latestDeparture)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
         +'<small><a href="'+escapeHtml(q.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small>'
         +(["travel","phase_boundary"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-map="'+escapeHtml(q.id)+'">Se sted</button>':"")
-        +(["wait","ready"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'">'+(q.state==="wait"?"Vent til programstart":"Gjennomfør i spillet")+'</button>':"")
+        +(q.state==="wait"?button(q,"wait","Vent til programstart"):q.state==="ready"?button(q,"complete",q.boundary?"Start arrangementet":"Gjennomfør i spillet"):q.state==="phase_transition"?button(q,"advance","Gå videre til kvelden"):q.state==="resume"?button(q,"complete","Fullfør arrangementet"):"")
+        +(q.inProgress&&q.state!=="transitioning"?button(q,"cancel","Avbryt arrangementet"):"")
         +'</li>').join("")+'</ul>';
   }
   function outdoorActivityQuote(placeId, kind = "outdoor") {
@@ -1341,9 +1404,12 @@
       const q=cultureEventQuote(cultureBtn.getAttribute("data-civi-culture-event"));
       const valid=q&&q.state===cultureBtn.getAttribute("data-civi-culture-state")&&q.dayIndex===Number(cultureBtn.getAttribute("data-civi-culture-day"))
         &&q.currentMinute===Number(cultureBtn.getAttribute("data-civi-culture-minute"))&&q.phase===cultureBtn.getAttribute("data-civi-culture-phase");
-      const result=valid?performCultureEvent(q,q.state==="wait"?"wait":"complete"):{ok:false};
-      try{W.showToast?.(result.ok?(result.completed?"Kulturarrangementet er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
-      scheduleRender();return;
+      const action=cultureBtn.getAttribute("data-civi-culture-action");
+      cultureBtn.disabled=true;
+      Promise.resolve(valid?(action==="advance"?advanceCultureEventPhase(q):performCultureEvent(q,action)):{ok:false}).then(result=>{
+        try{W.showToast?.(result.ok?(result.completed?"Kulturarrangementet er gjennomført.":result.cancelled?"Arrangementet er avbrutt.":result.transition?"Kveldsfasen er åpnet.":result.inProgress?"Første del er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
+      }).catch(()=>{}).finally(()=>{cultureBtn.disabled=false;scheduleRender();});
+      return;
     }
     const outdoorBtn = target.closest("[data-civi-outdoor-place]");
     if (outdoorBtn) {
@@ -1435,6 +1501,7 @@
     outdoorActivityQuote,
     cultureEventsToday,
     cultureEventQuote,
+    advanceCultureEventPhase,
     performCultureEvent,
     completeOutdoorActivity,
     getLeisureHistory,

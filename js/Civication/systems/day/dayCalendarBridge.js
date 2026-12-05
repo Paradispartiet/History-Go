@@ -139,6 +139,7 @@ function advancePhase() {
     phase: "morning",
     phaseStatus: "open",
     dailyFlags: {},
+    cultureEventProgress: null,
     dailySummary: {
       choiceLog: [],
       nextDayCarryover: carryover
@@ -177,12 +178,14 @@ function advancePhase() {
     cal.getDailySummary = getDailySummary;
     cal.resetForNewDay = resetForNewDay;
     cal.getPhaseModel = getPhaseModel;
-    cal.getCurrentPhaseEndMinute = function () {
+    cal.getPhaseEndMinute = function (phase) {
       const clock = getSafeClock();
-      const index = DAY_PHASES.indexOf(clock.phase);
+      const index = DAY_PHASES.indexOf(phase);
       const next = DAY_PHASES[index + 1];
       return index >= 0 && next ? Math.min(1440, getPhaseMinutes(next, clock)) : null;
     };
+
+    cal.getCurrentPhaseEndMinute = () => cal.getPhaseEndMinute(getSafeClock().phase);
 
     cal.startShiftForJob = function (active) {
       const res = originalStartShiftForJob
