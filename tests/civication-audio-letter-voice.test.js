@@ -500,8 +500,12 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
   let clip, timeout;
   const events = [];
   const positions = new Map();
+  const rewindButton = {hidden: true};
+  const otherButton = {hidden: false};
+  const panel = {querySelector: selector => selector === "[data-lifestory-audio-rewind]" ? rewindButton : null};
+  const otherPanel = {querySelector: selector => selector === "[data-lifestory-audio-rewind]" ? otherButton : null};
   const context = {
-    Event, audioOwner: null,
+    Event, audioOwner: panel,
     state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
     atmosphereDucked: false, storyClip: null, audioUtterance: null,
     AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
@@ -521,18 +525,28 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
     }
   };
   const api = vm.runInNewContext(source.slice(begin, end) +
-    "; ({renholderPilotClip, playStoryClip, stopStoryAudio})", context);
+    "; ({renholderPilotClip, playStoryClip, stopStoryAudio, updateClipControls})", context);
   const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
   assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
   assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
   const play = (restart = false) => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"), restart);
   play();
+  clip.duration = NaN;
+  api.updateClipControls(panel);
+  assert.equal(rewindButton.hidden, true);
+  clip.duration = 20;
+  clip.onloadedmetadata();
+  assert.equal(rewindButton.hidden, false);
+  api.updateClipControls(otherPanel);
+  assert.equal(otherButton.hidden, true);
   clip.onplaying();
   clip.currentTime = 8.5;
   api.stopStoryAudio();
+  assert.equal(rewindButton.hidden, true);
   play();
   clip.onloadedmetadata();
   assert.equal(clip.currentTime, 8);
+  assert.equal(rewindButton.hidden, false);
   api.stopStoryAudio();
   play(true);
   clip.onloadedmetadata();
@@ -541,11 +555,16 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
   clip.ontimeupdate();
   clip.onended();
   assert.equal(positions.size, 0);
+  assert.equal(rewindButton.hidden, true);
   play();
+  clip.onloadedmetadata();
+  assert.equal(rewindButton.hidden, false);
   timeout();
+  assert.equal(rewindButton.hidden, true);
   play();
   api.stopStoryAudio();
   clip.onerror();
+  assert.equal(rewindButton.hidden, true);
   assert.deepEqual(events, ["ended", "fallback"]);
 });
 
