@@ -617,7 +617,7 @@
     return Number.isInteger(minute) && minute >= 18 * 60 && minute + duration <= 21 * 60;
   }
 
-  function nearbyLeisurePlaces() {
+  function leisurePhaseAvailable() {
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
     const start = clock?.currentMinutes;
@@ -626,7 +626,7 @@
     if (!["lunch", "afternoon", "evening"].includes(clock?.phase)
       || !Number.isInteger(start) || start < 0 || start >= 1440
       || !Number.isInteger(day) || day < 1
-      || !Number.isFinite(phaseEnd) || phaseEnd <= start) return [];
+      || !Number.isFinite(phaseEnd) || phaseEnd <= start) return false;
 
     const current = getCurrentAction();
     // Do not suggest a leisure detour as if a pending job or appointment
@@ -634,14 +634,21 @@
     if (current?.isTaskGate || current?.workday_related === true
         || isWorkMail(findRawMailById(current?.id), clock.phase)
         || getAppointmentForAction(current?.id)?.state === "ready"
-        || getAppointmentForAction(current?.id)?.state === "travel") return [];
+        || getAppointmentForAction(current?.id)?.state === "travel") return false;
     if (rawRuntimeRows().some(row => {
       const ev = eventOf(row);
       const spec = ev.spatial_appointment;
       return isOpenStatus(statusOf(row)) && spec?.day_index === day
         && phaseOf(ev) === clock.phase;
-    })) return [];
+    })) return false;
 
+    return true;
+  }
+
+  function nearbyLeisurePlaces() {
+    if (!leisurePhaseAvailable()) return [];
+    const calendar=W.CivicationCalendar,clock=calendar.getClock();
+    const start=clock.currentMinutes,day=clock.dayIndex,phaseEnd=calendar.getCurrentPhaseEndMinute();
     const travel = W.CivicationTravelState;
     const location = travel?.getCurrentLocation?.();
     if (location?.status !== "arrived" || location.dayIndex !== day
@@ -855,12 +862,15 @@
   const SOCIAL_ACTIVITY_KINDS = Object.freeze({
     park_walk:{label:"Gåtur",receiptKind:"shared_walk",completionLabel:"Gå tur sammen"},
     park_training:{label:"Trening",receiptKind:"shared_training",completionLabel:"Tren sammen utendørs"},
-    park_art:{label:"Kunstsamtale",receiptKind:"shared_art",completionLabel:"Se på skulpturer og snakk sammen"}
+    park_art:{label:"Kunstsamtale",receiptKind:"shared_art",completionLabel:"Se på skulpturer og snakk sammen"},
+    restaurant_visit:{label:"Serveringsbesøk",receiptKind:"shared_dining",completionLabel:"Gjennomfør serveringsbesøk"}
   });
   function socialActivityDefinition(kind) {
     return Object.prototype.hasOwnProperty.call(SOCIAL_ACTIVITY_KINDS,kind)?SOCIAL_ACTIVITY_KINDS[kind]:null;
   }
   function socialActivityPlaceAllowed(kind,placeId) {
+    if(kind==="restaurant_visit")return placeId==="cafe_engebret"
+      && W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
     if(!isMappedPark(placeId))return false;
     if(kind==="park_walk")return true;
     if(kind==="park_training")return isMappedTrainingArea(placeId);
@@ -868,7 +878,7 @@
     return false;
   }
   function isSharedReceipt(r) {
-    return ["shared_walk","shared_training","shared_art"].includes(r?.kind);
+    return ["shared_walk","shared_training","shared_art","shared_dining"].includes(r?.kind);
   }
   function canScheduleSocialWalk(proposal) {
     const clock = W.CivicationCalendar?.getClock?.();
@@ -879,8 +889,16 @@
       || !Number.isFinite(end) || proposal.endMinute >= Math.min(end,1440)
       || !socialActivityPlaceAllowed(proposal.kind,proposal.placeId)
       || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return false;
-    const candidate = nearbyLeisurePlaces().find(p => p.id === proposal.placeId);
-    if (!candidate || clock.currentMinutes + candidate.travelMinutes > proposal.startMinute) return false;
+    const candidate = proposal.kind==="restaurant_visit"
+      ? (leisurePhaseAvailable() ? {travelMinutes:W.CivicationTravelState?.estimateMapTravelMinutes?.(proposal.placeId)}:null)
+      : nearbyLeisurePlaces().find(p => p.id === proposal.placeId);
+    if (!candidate || !Number.isInteger(candidate.travelMinutes) || candidate.travelMinutes<0
+      || clock.currentMinutes + candidate.travelMinutes > proposal.startMinute) return false;
+    if(proposal.kind==="restaurant_visit"){
+      const q=W.CivicationMealPlan?.validateDiningSelection?.(proposal.diningRow,proposal.placeId);
+      if(!q?.ok||!q.affordable||q.restaurantId!==proposal.restaurantId
+        ||q.dishName!==proposal.dishName||q.amountMinor!==proposal.amountMinor)return false;
+    }
     if(proposal.kind==="park_training" && (getLeisureHistory().some(r=>r.dayIndex===clock.dayIndex
       && (r.kind.startsWith("training_")||r.kind==="shared_training"))
       || acceptedSocialWalks().some(p=>p.kind==="park_training"&&!p.completed&&p.timeState!=="elapsed")))return false;
@@ -904,6 +922,61 @@
       });
   }
 
+  function canCompleteSocialDining(appt) {
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.(),end=cal?.getCurrentPhaseEndMinute?.();
+    if(appt?.kind!=="restaurant_visit"||appt.status!=="accepted"||appt.dayIndex!==clock?.dayIndex
+      ||appt.phase!==clock.phase||!Number.isInteger(appt.startMinute)||clock.currentMinutes!==appt.startMinute
+      ||appt.endMinute!==appt.startMinute+30||!Number.isFinite(end)||appt.endMinute>=Math.min(end,1440)
+      ||!socialActivityPlaceAllowed(appt.kind,appt.placeId)||!leisurePhaseAvailable()
+      ||!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items))return false;
+    const pos=W.CivicationTravelState?.getCurrentLocation?.();
+    if(pos?.status!=="arrived"||pos.dayIndex!==clock.dayIndex||pos.placeId!==appt.placeId
+      ||!Number.isInteger(pos.calendarMinute)||pos.calendarMinute>clock.currentMinutes)return false;
+    const accepted=W.CivicationMailEngine?.getAcceptedWalkAppointments?.(clock.dayIndex);
+    if(!Array.isArray(accepted)||!accepted.some(p=>p.id===appt.id&&p.kind===appt.kind
+      &&p.startMinute===appt.startMinute&&p.endMinute===appt.endMinute&&p.placeId===appt.placeId))return false;
+    return !accepted.some(p=>p.id!==appt.id&&p.startMinute<appt.endMinute&&appt.startMinute<p.endMinute);
+  }
+
+  // Wallet receipt is authoritative after debit. Repair missing calendar
+  // history without ever charging again or moving the clock backwards.
+  function reconcileDiningPayments() {
+    const paid=W.CivicationMealPlan?.getSettledDiningReceipts?.();
+    if(!Array.isArray(paid))return {ok:false,reason:"payment_history_unavailable"};
+    if(!paid.length)return {ok:true,applied:0};
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.();
+    if(!Number.isSafeInteger(clock?.dayIndex)||!Number.isInteger(clock.currentMinutes))
+      return {ok:false,reason:"clock_unavailable"};
+    const history=getLeisureHistory(), ids=new Set(history.map(r=>r.id)), missing=[];
+    let end=clock.currentMinutes;
+    const flags={...(clock.dailyFlags||{})};
+    for(const payment of paid){
+      const a=payment.activity;
+      if(!a||a.kind!=="shared_dining"||a.mailId!==payment.mailId||a.dayIndex!==payment.dayIndex
+        ||a.id!==a.dayIndex+":civi_shared_walk:"+a.mailId||a.dayIndex>clock.dayIndex
+        ||!Number.isInteger(a.startMinute)||a.startMinute<0||!Number.isInteger(a.endMinute)
+        ||a.endMinute!==a.startMinute+30||a.endMinute>=1440||a.placeId!=="cafe_engebret"
+        ||!norm(a.friendId)||!["lunch","afternoon","evening"].includes(a.phase)
+        ||a.costNok!==payment.amountMinor/100)return {ok:false,reason:"invalid_receipt"};
+      if(ids.has(a.id))continue;
+      ids.add(a.id);missing.push(a);
+      if(a.dayIndex===clock.dayIndex){
+        // Later phase/day transitions are not replayed or reversed.
+        if(a.phase===clock.phase)end=Math.max(end,a.endMinute);
+        flags["civi_shared_walk:"+a.mailId]={day:a.dayIndex,kind:a.kind,placeId:a.placeId,
+          friendName:a.friendName,startMinute:a.startMinute,endMinute:a.endMinute};
+      }
+    }
+    if(!missing.length)return {ok:true,applied:0};
+    try{cal.setClock({leisureHistory:[...history,...missing],dailyFlags:flags,currentMinutes:end});}
+    catch{return {ok:false,reason:"calendar_recovery_pending"};}
+    const saved=cal.getClock();
+    if(saved.dayIndex!==clock.dayIndex||saved.currentMinutes!==end
+      ||!missing.every(a=>saved.leisureHistory?.some(r=>r.id===a.id)))return {ok:false,reason:"calendar_recovery_pending"};
+    for(const a of missing)W.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(a.id);
+    return {ok:true,applied:missing.length};
+  }
+
   function socialWalkAction(mailId, action) {
     const walk = acceptedSocialWalks().find(p => p.id === mailId);
     const calendar = W.CivicationCalendar;
@@ -911,7 +984,11 @@
     if (!walk || walk.completed || walk.phase !== clock?.phase
       || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
       || !socialActivityPlaceAllowed(walk.kind,walk.placeId)) return {ok:false,reason:"not_available"};
-    const here = nearbyLeisurePlaces().find(p=>p.id===walk.placeId && p.travelMinutes===0);
+    const pos=W.CivicationTravelState?.getCurrentLocation?.();
+    const here=walk.kind==="restaurant_visit"
+      ? leisurePhaseAvailable()&&pos?.status==="arrived"&&pos.dayIndex===clock.dayIndex&&pos.placeId===walk.placeId
+        &&Number.isInteger(pos.calendarMinute)&&pos.calendarMinute<=clock.currentMinutes
+      : nearbyLeisurePlaces().find(p=>p.id===walk.placeId && p.travelMinutes===0);
     if (!here || !Number.isFinite(calendar.getCurrentPhaseEndMinute?.())
       || walk.endMinute >= calendar.getCurrentPhaseEndMinute()) return {ok:false,reason:"not_available"};
     if(walk.kind==="park_training" && getLeisureHistory().some(r=>r.dayIndex===clock.dayIndex
@@ -920,6 +997,14 @@
     const waiting = action === "wait" && clock.currentMinutes < walk.startMinute;
     const completing = action === "complete" && clock.currentMinutes === walk.startMinute;
     if (!waiting && !completing) return {ok:false,reason:"stale"};
+    if(completing&&walk.kind==="restaurant_visit"){
+      const payment=W.CivicationMealPlan?.settleSocialDining?.(mailId);
+      if(!payment?.ok)return {ok:false,reason:payment?.reason||"payment_unavailable",responseText:"Ingen ny betaling. Menypris, saldo eller avtale må kontrolleres."};
+      const recovery=reconcileDiningPayments();
+      scheduleRender();
+      return recovery.ok?{ok:true,completed:true,minutes:30,responseText:"Serveringsbesøket er gjennomført. "+(payment.receipt.amountMinor/100)+" kr er registrert i spillregnskapet."}
+        :{ok:false,reason:"calendar_recovery_pending",responseText:"Spillbetalingen er registrert. Tidsføringen må gjenopprettes; ikke betal på nytt."};
+    }
     const end = waiting ? walk.startMinute : walk.endMinute;
     const key = "civi_shared_walk:"+walk.id;
     const patch = {currentMinutes:end,lastAdvancedAt:Date.now()};
@@ -1065,6 +1150,7 @@
     patchNextActionSelector();
     patchNextActionUI();
     decorateMinDay();
+    reconcileDiningPayments();
     reconcileLeisureRelationships();
     decorateSocialWalks();
     decorateLeisure();
@@ -1113,7 +1199,7 @@
         : socialWalkAction(id,act);
       Promise.resolve(result).then(r=>{
         try { W.showToast?.(r?.ok?(r.responseText||(r.completed?"Aktiviteten er gjennomført.":"Du ventet til avtalt tid."))
-          :"Ingen endring. Svar eller avtale er ikke tilgjengelig akkurat nå."); } catch {}
+          :(r?.responseText||"Ingen endring. Svar eller avtale er ikke tilgjengelig akkurat nå.")); } catch {}
       }).catch(()=>{}).finally(()=>{walkBtn.disabled=false;scheduleRender();});
       return;
     }
@@ -1199,6 +1285,8 @@
     nearbyLeisurePlaces,
     acceptedSocialWalks,
     canScheduleSocialWalk,
+    canCompleteSocialDining,
+    reconcileDiningPayments,
     socialActivityDefinition,
     socialActivityPlaceAllowed,
     socialWalkAction,

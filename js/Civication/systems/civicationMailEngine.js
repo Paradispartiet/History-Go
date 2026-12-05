@@ -579,7 +579,7 @@
     },
     getAcceptedWalkAppointments(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
-        ["park_walk","park_training","park_art"].includes(row.event?.activityProposal?.kind)
+        ["park_walk","park_training","park_art","restaurant_visit"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.status === "accepted"
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendId:row.event.friendId, friendName:row.event.friendName, ...row.event.activityProposal }));

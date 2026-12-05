@@ -887,7 +887,7 @@
   function reconcileSharedWalkRelationship(receiptId) {
     const calendar = window.CivicationCalendar;
     const receipt = calendar?.getClock?.()?.leisureHistory?.find?.(r => r.id === receiptId);
-    if (!["shared_walk","shared_training","shared_art"].includes(receipt?.kind) || !receipt.friendId || !receipt.mailId
+    if (!["shared_walk","shared_training","shared_art","shared_dining"].includes(receipt?.kind) || !receipt.friendId || !receipt.mailId
       || receipt.endMinute - receipt.startMinute !== 30) return {ok:false,reason:"no_receipt"};
     const engine = window.CivicationRelationshipEngine;
     if (!engine?.applyRelationshipDelta) return {ok:false,reason:"engine_unavailable"};
@@ -899,7 +899,7 @@
     if (!prior && (!Number.isInteger(seed) || seed < 0 || seed > 5)) return {ok:false,reason:"missing_seed"};
     const base = prior || {friendId:receipt.friendId,relationshipLevel:seed};
     const previousWalks = (Array.isArray(base.socialHistory) ? base.socialHistory : [])
-      .filter(h => ["shared_walk","shared_training","shared_art"].includes(h.actionId)).length;
+      .filter(h => ["shared_walk","shared_training","shared_art","shared_dining"].includes(h.actionId)).length;
     // Familiarity grows with a completed meeting. Every third meeting
     // advances the relationship one stage; trust and availability stay unchanged.
     const levelDelta = (previousWalks+1)%3===0 ? 1 : 0;
