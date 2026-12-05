@@ -1,0 +1,51 @@
+name: Stories revision integration (temporary)
+on:
+  push:
+    branches:
+      - stories/integration-20261205
+    paths:
+      - '.github/workflows/stage-story-revisions-20261205.yml'
+      - 'scripts/stage-story-revisions-20261205.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: stories-integration-20261205
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/stories/integration-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          show-progress: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Integrate pinned story sources
+        run: |
+          node --check scripts/stage-story-revisions-20261205.mjs
+          node scripts/stage-story-revisions-20261205.mjs
+      - name: Preserve canonical Stories gates
+        run: |
+          node --experimental-strip-types tools/check_stories_integrity.mts
+          node --test tests/birkelunden-phase7c-story.test.mjs tests/oslo-tinghuset-story-phase.test.mjs
+      - name: Build and verify runtime data once
+        run: |
+          node scripts/build-place-open-payloads.mjs
+          node scripts/build-place-open-payloads.mjs --check
+          git diff --check 0f1e046ac8b591eb998d4bcad98ad50e3bf2017c
+      - name: Commit only verified integration to the staging branch
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = "refs/heads/stories/integration-20261205"
+          node --input-type=module -e 'import {execFileSync} from "node:child_process"; const files=execFileSync("git",["diff","--name-only","-z","0f1e046ac8b591eb998d4bcad98ad50e3bf2017c"],{encoding:"utf8"}).split("\0").filter(Boolean); const allowed=p=>/^data\/stories\/stories_(?!manifest|episode_v1_manifest)[^/]+\.json$/u.test(p)||/^data\/runtime\/(?:stories-all\.json|stories-all\/part-\d+\.json|place-open\/[^/]+\.json)$/u.test(p)||p==="scripts/stage-story-revisions-20261205.mjs"||p===".github/workflows/stage-story-revisions-20261205.yml"; if(files.some(p=>!allowed(p)))throw Error("Unexpected changed paths: "+files.filter(p=>!allowed(p)).join(", "));'
+          git rm -- scripts/stage-story-revisions-20261205.mjs .github/workflows/stage-story-revisions-20261205.yml
+          git add -A -- data/stories data/runtime
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --check
+          git commit -m "Integrer 204 historier og bygg verifiserte visningsdata"
+          git push origin HEAD:refs/heads/stories/integration-20261205
