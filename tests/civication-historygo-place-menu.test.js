@@ -43,7 +43,7 @@ check("History Go-navigasjon ligger bak menyvalget Besøk i History Go", () => {
   assert.match(layer, /data-place-action="visit"[\s\S]*?visitHistoryGoPlace\(_activeMenuPlace\.id\)/);
 });
 
-check("Dra dit bruker den viste reisetiden uten History Go-progresjon", () => {
+check("Gå dit bruker den viste reisetiden uten History Go-progresjon", () => {
   const travelHandler = layer.match(/function handleTravelToPlace\(place\) \{[\s\S]*?\n  \}/);
   assert.ok(travelHandler, "fant ikke handleTravelToPlace");
   assert.match(travelHandler[0], /takeMapTravel\?\.\(place, menu.travelQuote\)/);
