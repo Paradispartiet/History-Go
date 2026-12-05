@@ -1,0 +1,125 @@
+{
+  "placeId": "fossveien_elvestrekning",
+  "status": "collection_candidates_not_active",
+  "reviewedAt": "2026-12-05",
+  "identityGuard": "The river segment ends at the crossing near Kunsthøgskolen; never reuse the misleading legacy ID seilduksfabrikken_nydalen for Christiania Seildugsfabrik at Øvre Foss.",
+  "repositoryAudit": {
+    "peopleFiles": [
+      "data/people/historie/oslo/people_historie_oslo.json",
+      "data/people/politikk/oslo/people_politikk_oslo.json",
+      "data/people/by/oslo/people_by_oslo.json",
+      "data/people/naeringsliv/oslo/people_naeringsliv_oslo.json"
+    ],
+    "brandFiles": [
+      "data/brands/brands_by_place.json",
+      "data/brands/brands_catalog.json",
+      "data/brands/brands_master.json",
+      "data/brands/brands_catalog_v17.json"
+    ],
+    "natureMaps": [
+      "data/natur/nature_place_map.json",
+      "data/natur/nature_oslo_expansion_place_map.json",
+      "data/natur/nature_routes_place_map.json",
+      "data/natur/nature_bird_place_map.json"
+    ],
+    "result": "No direct Fossveien/Anne Holsen/Christiania Seildugsfabrik match in inspected files. Not a comprehensive identity search across all manifests; verify runtime and canonical indexes before adding new IDs."
+  },
+  "people": [
+    {
+      "proposedId": "anne_bolette_holsen",
+      "name": "Anne Bolette Holsen",
+      "years": "1856–1913",
+      "categoryCandidate": "politikk",
+      "text": "Lærer og kvinnesaksforkjemper. Medstifter av Kvindestemmeretsforeningen i 1885 og leder fra 1897. Arbeidet for bedre utdannings- og arbeidsvilkår for kvinnelige lærere. Gangbrua mellom Vulkan og Grünerløkka fikk hennes navn i 2013.",
+      "relationship": {
+        "type": "commemorative_name",
+        "description": "Brua bærer hennes navn; ingen påstand om bosted, eierskap eller virksomhet på brostedet.",
+        "sources": [
+          "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+          "https://snl.no/Anne_Bolette_Holsen"
+        ]
+      },
+      "portrait": {
+        "status": "verified_source_pending_binary_import",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Anne_Bolette_Holsen.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Anne_Bolette_Holsen.jpg",
+        "institution": "Nasjonalbiblioteket",
+        "originalCollection": "https://www.flickr.com/photos/national_library_of_norway/11114050214/",
+        "rights": "No known copyright restrictions; Commons notes earlier CC BY-SA 2.0 tag is uncertain. Do not assert CC0.",
+        "width": 3249,
+        "height": 4900,
+        "credit": "Nasjonalbiblioteket / Wikimedia Commons",
+        "date": "Unknown (portrait subject died 1913; digital capture metadata is not the photograph date)",
+        "next": "Download exact original, hash, validate, visually review, then use existing portrait attribution contract."
+      }
+    }
+  ],
+  "brands": [
+    {
+      "name": "Christiania Seildugsfabrik",
+      "proposedId": "christiania_seildugsfabrik",
+      "status": "blocked_original_logo_unverified",
+      "text": "Industribedriften ble etablert ved Øvre Foss i 1856 for å produsere seilduk til skipsflåten. Fabrikkdriften ved Akerselva opphørte i 1960 etter fusjon; den videre virksomheten under navnet Fortex må skilles fra dette stedet.",
+      "sources": [
+        "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+        "https://snl.no/Christiania_Seildugsfabrik",
+        "https://byggogbevar.no/blogg/seilduksfabrikken/seilduken-en-grunderhistorie/"
+      ],
+      "assetCandidates": [
+        {
+          "url": "https://www.oslobilder.no/NF/NF.21429-228-004",
+          "note": "Album fra fabrikken; metadata search match for skilt. Not visually checked; not evidence of a logo."
+        }
+      ],
+      "identityExcludes": [
+        "Øvre spinneri i Nydalen (seilduksfabrikken_nydalen)",
+        "Fortex på Bryn"
+      ],
+      "rule": "Do not invent a logo or present a factory photo as the historic logo."
+    }
+  ],
+  "historicalEvents": [
+    {
+      "name": "Åpningen av fisketrappa ved Nedre Foss",
+      "year": 2014,
+      "status": "candidate_pending_duplicate_check_and_documentary_image",
+      "text": "Fisketrappa åpnet i 2014 med mål om å gjøre elva videre opp til Seilduksfossen tilgjengelig for oppvandrende fisk.",
+      "sources": [
+        "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6",
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/"
+      ]
+    },
+    {
+      "name": "Nedre Foss park åpner",
+      "year": 2017,
+      "status": "candidate_pending_duplicate_check",
+      "source": "https://oslobyleksikon.no/side/Nedre_Foss_park"
+    }
+  ],
+  "nature": [
+    {
+      "name": "Laks",
+      "scientificName": "Salmo salar",
+      "status": "historical_local_research_evidence_pending_species_registry_and_exact_station_check"
+    },
+    {
+      "name": "Ørret",
+      "scientificName": "Salmo trutta",
+      "note": "Sjøørret er vandrende form av ørret, ikke separat art.",
+      "status": "river_reach_evidence_pending_exact_station_check"
+    }
+  ],
+  "natureEvidence": {
+    "sources": [
+      "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6",
+      "https://www.nhm.uio.no/english/about/organization/research-collections/people/emeriti/sjsa/index.html",
+      "https://www.akerselvasvenner.no/2023/04/16/fiske-i-akerselva/"
+    ],
+    "limit": "Research summary and project description document dated evidence and distinguish Nedre Foss–Seilduksfossen from the stretch farther upstream. Do not equate a general fishing zone with an occurrence within this precise segment; obtain station or observation provenance before activation."
+  },
+  "objects": {
+    "status": "no_verified_candidate",
+    "next": "Inspect museum collections for original textile tools, woven products or company documentation with precise Fossveien provenance; no fabricated artefacts."
+  },
+  "next": "Integrate only qualifying canonical IDs after portrait import, exact site association and rights review. No runtime changes or CI triggered intentionally."
+}
