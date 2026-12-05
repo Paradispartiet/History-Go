@@ -16,6 +16,8 @@ test('Fossveien: 3x7 single Natur quiz with reviewed claims',()=>{
   assert.deepEqual([0,1,2].map(i=>qs.filter(q=>q.answerIndex===i).length),[7,7,7]);
   for(const [i,q] of qs.entries()){
     assert.equal(q.options[q.answerIndex],q.answer);
+    assert.equal(q.knowledge_unit_ids.length,1);
+    assert.equal(q.primary_knowledge_unit_id,q.knowledge_unit_ids[0]);
     assert.equal(new Set(q.options).size,3);
     assert.ok(emner.has(q.emne_id));
     assert.ok(q.source_urls.every(u=>u.startsWith('https://')));

@@ -1,0 +1,66 @@
+name: Fossveien Knowledge scoped preparation
+on:
+  push:
+    branches: [prep/fossveien-quiz-review-20261205]
+    paths: ['.github/workflows/fossveien-knowledge-preflight-20261205.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fossveien-knowledge-preparation
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Check original candidate and archive before generation
+        run: |
+          node --test tests/fossveien-quiz-migration.test.mjs tests/fossveien-text-evidence.test.mjs tests/fossveien-fagverk-candidate.test.mjs tests/fossveien-canonical-packet-preview.test.mjs
+          cp data/knowledge/knowledge_units.generated.json /tmp/fossveien-units-before.json
+      - name: Regenerate canonical Knowledge, then verify references and repeatability
+        run: |
+          npm run knowledge:canonical:write
+          HG_FOSSVEIEN_VERIFY_KNOWLEDGE=1 node --test tests/fossveien-quiz-migration.test.mjs
+          npm run knowledge:canonical:check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+          const old=read('/tmp/fossveien-units-before.json').units;
+          const current=read('data/knowledge/knowledge_units.generated.json').units;
+          const byId=new Map(current.map(u=>[u.knowledge_unit_id,u]));
+          const missing=old.flatMap(u=>!byId.has(u.knowledge_unit_id)?[u.knowledge_unit_id]:[]);
+          const lostRefs=old.flatMap(u=>(u.quiz_refs||[]).filter(id=>!byId.get(u.knowledge_unit_id)?.quiz_refs.includes(id)).map(id=>[u.knowledge_unit_id,id]));
+          assert.deepEqual(missing,[],'Lost canonical KU IDs');
+          assert.deepEqual(lostRefs,[],'Lost existing reverse references');
+          const quiz=read('data/quiz/natur/fossveien_elvestrekning_sets.json').sets.flatMap(s=>s.questions);
+          const legacy=read('data/knowledge/preserved_quiz_sources/fossveien_elvestrekning_legacy_20261205.json').questions;
+          const activeIds=new Set(quiz.flatMap(q=>q.knowledge_unit_ids));
+          const legacyIds=new Set(legacy.flatMap(q=>q.knowledge_unit_ids));
+          assert.equal(activeIds.size,21);
+          assert.equal(legacyIds.size,43);
+          const audit=read('reports/knowledge-contract-audit.json');
+          assert.equal(audit.questions_with_errors,0);
+          fs.mkdirSync('artifacts/fossveien-knowledge',{recursive:true});
+          const result={status:'passed',base:process.env.GITHUB_SHA,activeQuestions:quiz.length,activeKnowledgeIds:activeIds.size,archivedQuestions:legacy.length,archivedKnowledgeIds:legacyIds.size,oldTotal:old.length,newTotal:current.length,lostIds:missing.length,lostReferences:lostRefs.length,contractErrors:audit.questions_with_errors};
+          fs.writeFileSync('artifacts/fossveien-knowledge/result.json',JSON.stringify(result,null,2)+'\n');
+          console.log(result);
+          JS
+      - name: Preserve candidate diff for review without writing to repository
+        if: always()
+        run: |
+          mkdir -p artifacts/fossveien-knowledge
+          git status --short > artifacts/fossveien-knowledge/changed-files.txt
+          git diff --binary > artifacts/fossveien-knowledge/generated.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fossveien-knowledge-preflight
+          path: artifacts/fossveien-knowledge/
+          if-no-files-found: error
