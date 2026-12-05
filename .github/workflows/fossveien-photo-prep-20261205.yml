@@ -1,0 +1,36 @@
+name: Fossveien verified photo preparation
+on:
+  push:
+    branches: [prep/fossveien-elvestrekning-v1-20261205]
+    paths: ['.github/workflows/fossveien-photo-prep-20261205.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fossveien-photo-prep
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/prepare-fossveien-images-20261205.py --preview-dir /tmp/fossveien-preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fossveien-image-review
+          path: |
+            /tmp/fossveien-preview/
+            reports/place-production/fossveien-photo-review-20261205.json
+      - name: Commit only prepared assets to preparation branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bilder/places/fossveien_elvestrekning_hero_20261205.webp bilder/places/fossveien_elvestrekning_front_20261205.webp bilder/places/fossveien_elvestrekning_card_20261205.webp reports/place-production/fossveien-photo-review-20261205.json
+          git diff --cached --check
+          git commit -m 'Prepare three checksum-verified Fossveien photo variants'
+          git push origin HEAD:refs/heads/prep/fossveien-elvestrekning-v1-20261205
