@@ -1,0 +1,76 @@
+name: Fossveien Holsen portrait and identity preflight
+on:
+  push:
+    branches: [prep/fossveien-quiz-review-20261205]
+    paths: ['.github/workflows/fossveien-holsen-portrait-prep-20261205.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fossveien-holsen-portrait-prep
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Search canonical and legacy People data for duplicate identity
+        run: |
+          mkdir -p artifacts/holsen-portrait
+          python - <<'PY'
+          import json, re, unicodedata
+          from pathlib import Path
+          root=Path('data/people')
+          manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+          listed={Path('data')/x for x in manifest['files']}
+          def norm(s):
+              return re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode()).strip()
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for value in x.values(): yield from walk(value)
+              elif isinstance(x,list):
+                  for value in x: yield from walk(value)
+          files=sorted(set(root.rglob('*.json')) | listed)
+          matches=[]; errors=[]
+          for f in files:
+              try: obj=json.loads(f.read_text(encoding='utf-8'))
+              except Exception as e:
+                  errors.append({'file':str(f),'error':str(e)}); continue
+              for row in walk(obj):
+                  values=[row.get(k,'') for k in ('id','person_id','name','full_name','displayName','canonical_id')]
+                  if any('holsen' in norm(v).split() for v in values):
+                      matches.append({'file':str(f),'listed':f in listed,'id':row.get('id',row.get('person_id')),'name':row.get('name',row.get('full_name'))})
+          result={'manifest_files':len(listed),'files_scanned':len(files),'matches':matches,'parse_errors':errors,'status':'review_required' if matches or errors else 'no_identity_match'}
+          Path('artifacts/holsen-portrait/identity-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(result,ensure_ascii=False))
+          PY
+      - name: Download and verify documentary portrait
+        run: python scripts/prepare-anne-holsen-portrait-20261205.py --output-dir artifacts/holsen-portrait
+      - name: Save verified portrait on preparation branch only
+        run: |
+          set -euo pipefail
+          mkdir -p bilder/people reports/place-production
+          test ! -e bilder/people/anne_bolette_holsen.webp
+          test ! -e reports/place-production/anne-bolette-holsen-portrait-provenance-20261205.json
+          cp artifacts/holsen-portrait/anne_bolette_holsen.webp bilder/people/anne_bolette_holsen.webp
+          cp artifacts/holsen-portrait/anne_bolette_holsen.provenance.json reports/place-production/anne-bolette-holsen-portrait-provenance-20261205.json
+          cp artifacts/holsen-portrait/identity-audit.json reports/place-production/anne-bolette-holsen-identity-audit-20261205.json
+          git add -- bilder/people/anne_bolette_holsen.webp reports/place-production/anne-bolette-holsen-portrait-provenance-20261205.json reports/place-production/anne-bolette-holsen-identity-audit-20261205.json
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin 'prep/fossveien-quiz-review-20261205'
+          test "$(git rev-parse 'origin/prep/fossveien-quiz-review-20261205')" = "$GITHUB_SHA"
+          git commit -m 'Prepare verified Anne Holsen portrait and comprehensive People identity audit'
+          git push origin "HEAD:refs/heads/prep/fossveien-quiz-review-20261205"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anne-holsen-portrait-preflight
+          path: artifacts/holsen-portrait/
+          if-no-files-found: warn
