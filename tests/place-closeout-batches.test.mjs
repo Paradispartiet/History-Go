@@ -15,16 +15,16 @@ test('empty, single, and uneven batch plans preserve order and exact coverage', 
   assert.deepEqual(batches.flatMap(b => b.places), ids);
 });
 
-test('reject duplicate, invalid and oversized targets', () => {
+test('reject duplicate, invalid and oversized targets', async () => {
   assert.throws(() => makeBatches(['a','a']));
   assert.throws(() => makeBatches(['../escape']));
-  assert.throws(() => runBatch([]));
-  assert.throws(() => runBatch(['a','b','c','d','e']));
+  await assert.rejects(() => runBatch([]));
+  await assert.rejects(() => runBatch(['a','b','c','d','e']));
 });
 
-test('verify before browser; failure prevents that browser only and fails result', () => {
+test('verify before browser; failure prevents that browser only and fails result', async () => {
   const calls = [];
-  const results = runBatch(['a','b'], { now: () => 0, log: () => {}, spawn: (cmd,args,opts) => {
+  const results = await runBatch(['a','b'], { now: () => 0, log: () => {}, spawn: (cmd,args,opts) => {
     calls.push([cmd,args,opts.timeout]);
     return {status: args.at(-1) === 'a' ? 1 : 0};
   }});
@@ -34,10 +34,10 @@ test('verify before browser; failure prevents that browser only and fails result
   assert.ok(calls.every(c=>c[2]===PLACE_TIMEOUT_MS));
 });
 
-test('browser failure does not suppress following target; timeout budget shared', () => {
+test('browser failure does not suppress following target; timeout budget shared', async () => {
   let time = 0;
   const calls = [];
-  const results = runBatch(['a','b'], { now: () => time, log: () => {}, spawn: (cmd,args,opts) => {
+  const results = await runBatch(['a','b'], { now: () => time, log: () => {}, spawn: (cmd,args,opts) => {
     calls.push(opts.timeout); time += 1000;
     return {status: args.at(-1) === 'a' && args[0].startsWith('scripts/') ? 1 : 0};
   }});
@@ -45,8 +45,8 @@ test('browser failure does not suppress following target; timeout budget shared'
   assert.deepEqual(results.map(r=>r.ok),[false,true]);
 });
 
-test('timeout fails the affected Place and continues with other targets', () => {
-  const results = runBatch(['a','b'], { now: () => 0, log: () => {}, spawn: (cmd,args) => args.at(-1)==='a' ? {error:{code:'ETIMEDOUT'},status:null} : {status:0} });
+test('timeout fails the affected Place and continues with other targets', async () => {
+  const results = await runBatch(['a','b'], { now: () => 0, log: () => {}, spawn: (cmd,args) => args.at(-1)==='a' ? {error:{code:'ETIMEDOUT'},status:null} : {status:0} });
   assert.equal(results[0].failure,'ETIMEDOUT');
   assert.equal(results[1].ok,true);
 });
@@ -56,17 +56,44 @@ test('Linux timeout stops ordinary descendants before the next Place', { skip: p
   const ready = join(dir, 'ready');
   const survived = join(dir, 'survived');
   try {
-    const child = `const fs = require('node:fs'); fs.writeFileSync(${JSON.stringify(ready)}, 'ready'); setTimeout(() => fs.writeFileSync(${JSON.stringify(survived)}, 'survived'), 1600);`;
+    const child = `const fs = require('node:fs'); fs.writeFileSync(${JSON.stringify(ready)}, 'ready'); setTimeout(() => fs.writeFileSync(${JSON.stringify(survived)}, 'survived'), 3000);`;
     const parent = `require('node:child_process').spawn(process.execPath, ['-e', ${JSON.stringify(child)}], { stdio: 'ignore' }); setInterval(() => {}, 1000);`;
-    const options = { stdio: 'ignore', timeout: 800, killSignal: 'SIGKILL' };
-    const result = spawnCloseoutCommand(process.execPath, ['-e', parent], options);
+    const options = { stdio: 'ignore', timeout: 1500, killSignal: 'SIGKILL' };
+    const result = await spawnCloseoutCommand(process.execPath, ['-e', parent], options);
     assert.equal(result.error?.code, 'ETIMEDOUT');
     assert.ok(existsSync(ready), 'descendant must actually have started');
-    await delay(1800);
+    await delay(3200);
     assert.equal(existsSync(survived), false, 'ordinary descendant must not survive timeout');
-    assert.equal(spawnCloseoutCommand(process.execPath, ['-e', 'process.exit(0)'], options).status, 0);
-    assert.equal(spawnCloseoutCommand(process.execPath, ['-e', 'process.exit(3)'], options).status, 3);
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('preserve real exit codes and report spawn errors without timeout inference', async () => {
+  const options = { stdio: 'ignore', timeout: 3000, killSignal: 'SIGKILL' };
+  for (const status of [0, 3, 124, 137]) {
+    const result = await spawnCloseoutCommand(process.execPath, ['-e', `process.exit(${status})`], options);
+    assert.equal(result.status, status);
+    assert.equal(result.error, undefined);
+  }
+  const absent = await spawnCloseoutCommand('/nonexistent/place-closeout-test-executable', [], options);
+  assert.equal(absent.error?.code, 'ENOENT');
+});
+
+test('four and five target plans execute every real child in order despite a failure', async () => {
+  for (const ids of [['a','b','c','d'], ['a','b','c','d','e']]) {
+    const calls = [];
+    const results = [];
+    for (const batch of makeBatches(ids)) {
+      results.push(...await runBatch(batch.places, { log: () => {}, spawn: async (cmd,args) => {
+        const id = args.at(-1);
+        const browser = args[0].startsWith('scripts/');
+        calls.push([id, browser]);
+        return spawnCloseoutCommand(process.execPath, ['-e', `process.exit(${id === 'b' && browser ? 3 : 0})`], {stdio:'ignore', timeout:3000});
+      }}));
+    }
+    assert.deepEqual(calls, ids.flatMap(id => [[id,false],[id,true]]));
+    assert.deepEqual(results.map(r => r.id), ids);
+    assert.deepEqual(results.map(r => r.ok), ids.map(id => id !== 'b'));
   }
 });
