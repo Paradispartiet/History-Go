@@ -796,5 +796,62 @@
       "imageCaption": "Illustrasjon – ikke fotografi. Skjematisk motiv; originalens utseende er ikke dokumentert.",
       "accessibleDescription": "Illustrasjon – ikke fotografi. Skjematisk motiv; originalens utseende er ikke dokumentert. Møllesteinen i parkdekket"
     }
-  ]
+  ],
+  "place_card_profile": {
+    "schema": "history_go_place_card_profile_v2",
+    "collection_ids": [
+      "people",
+      "objects",
+      "brands",
+      "historical_events"
+    ],
+    "category_collection_label": "Historiske hendelser",
+    "reason": "Fire selvstendige, kildebelagte samlinger med egne visuelle ressurser. Gjenstandsbildene er skjematiske illustrasjoner, ikke fotografier. Merket er historisk.",
+    "verifiedAt": "2026-12-04"
+  },
+  "collection_audit": {
+    "schema": "history_go_place_collection_candidate_audit_v1",
+    "date": "2026-12-04",
+    "candidates": {
+      "people": {
+        "status": "PASS",
+        "member_ids": [
+          "friedrich_gruner"
+        ],
+        "reason": "Dokumentert stedstilknytning og kildebelagt portrett."
+      },
+      "objects": {
+        "status": "PASS",
+        "member_ids": [
+          "nedre_foss_privilegiebrev_1651",
+          "nedre_foss_park_mollestein"
+        ],
+        "reason": "Dokumentert privilegiebrev og møllestein; begge har tydelig merket skjematisk illustrasjon."
+      },
+      "brands": {
+        "status": "PASS",
+        "member_ids": [
+          "bjolsen_valsemolle"
+        ],
+        "reason": "Historisk møllebedrift overtok Nedre Foss mølle i 1927; original logo fra 1932, kildekreditert og kontrollsummert."
+      },
+      "historical_events": {
+        "status": "PASS",
+        "member_ids": [
+          "nedre_foss_gard_brann_2015"
+        ],
+        "reason": "Brannen ved Nedre Foss gård i 2015 med dokumentarisk fotografi og kilde."
+      }
+    },
+    "references": [
+      "https://blogg.oslobyarkiv.no/blog/2016/02/25/kongelig-bevilling-fra-1651/",
+      "https://news.cision.com/no/norconsult-asa/r/nedre-foss-bypark-apnet-for-publikum,c3781409",
+      "https://norconsult.no/prosjekter/nedre-foss/",
+      "https://oslobyleksikon.no/side/Foss_g%C3%A5rd",
+      "https://commons.wikimedia.org/wiki/File:Nedre_Foss_g%C3%A5rd_brenner_(013108).jpg",
+      "https://lokalhistoriewiki.no/Bj%C3%B8lsen_Valsem%C3%B8lle",
+      "https://dev.lokalhistoriewiki.no/wiki/Fil:Bj%C3%B8lsen_Valsem%C3%B8lle_logo_Norges_landbruksn%C3%A6ringer_(1932)_s_171.PNG",
+      "https://commons.wikimedia.org/wiki/File:Friderich_Gruner_OB.00033.jpg"
+    ]
+  }
 }
