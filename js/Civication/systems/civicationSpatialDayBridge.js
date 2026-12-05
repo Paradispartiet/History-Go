@@ -631,13 +631,13 @@
     return Number.isInteger(minute) && minute >= 18 * 60 && minute + duration <= 21 * 60;
   }
 
-  function leisurePhaseAvailable() {
+  function leisurePhaseAvailable(allowDinner=false) {
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
     const start = clock?.currentMinutes;
     const day = clock?.dayIndex;
     const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
-    if (!["lunch", "afternoon", "evening"].includes(clock?.phase)
+    if (!(allowDinner?["lunch","afternoon","dinner","evening"]:["lunch","afternoon","evening"]).includes(clock?.phase)
       || !Number.isInteger(start) || start < 0 || start >= 1440
       || !Number.isInteger(day) || day < 1
       || !Number.isFinite(phaseEnd) || phaseEnd <= start) return false;
@@ -723,6 +723,100 @@
     recovery_break: { title:"Hvile etter trening",duration:15,
       label:"Sett av tid til å hvile etter treningen",feedback:"Du tok et rolig avbrekk etter treningen." }
   });
+  // Dated programme snapshots, not a live ticket feed. A price of zero
+  // is permitted only when the source explicitly offers free public entry.
+  const CULTURE_PROGRAM = Object.freeze([
+    Object.freeze({id:"cinemateket_milonga_20261107",placeId:"cinemateket_oslo",venue:"Cinemateket – Lemongrass",
+      title:"Milonga Buenos Aires Style",category:"dance",date:"2026-11-07",startMinute:1200,duration:90,
+      priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/milonga-buenos-aires-style",sourceChecked:"2026-12-05",ticketRequired:false}),
+    Object.freeze({id:"cinemateket_norsk_mangfold_20261201",placeId:"cinemateket_oslo",venue:"Cinemateket – Lillebil",
+      title:"Filmhistorie: Norsk mangfold",category:"lecture",date:"2026-12-01",startMinute:1020,duration:45,
+      priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/norsk-mangfold",sourceChecked:"2026-12-05",ticketRequired:true}),
+    Object.freeze({id:"cinemateket_nrk_jul_20261208",placeId:"cinemateket_oslo",venue:"Cinemateket – Tancred",
+      title:"Fra NRK-arkivet: Julekalender spesial",category:"screening",date:"2026-12-08",startMinute:1080,duration:120,
+      priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/fra-nrk-arkivet-julekalender-spesial",sourceChecked:"2026-12-05",ticketRequired:true})
+  ]);
+  function cultureEventQuote(eventId) {
+    const event=CULTURE_PROGRAM.find(e=>e.id===eventId);
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.(),now=clock?.currentMinutes;
+    if(!event||!Number.isSafeInteger(clock?.dayIndex)||!Number.isInteger(now)
+      ||cal.getGameDate?.(clock.dayIndex)!==event.date)return null;
+    const end=event.startMinute+event.duration;
+    const key="civi_culture:"+event.id,receiptId=clock.dayIndex+":"+key;
+    const place=W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.find(p=>p.id===event.placeId);
+    const travel=W.CivicationTravelState;
+    const minutes=travel?.estimateMapTravelMinutes?.(event.placeId);
+    const atPlace=minutes===0&&travel?.getCurrentLocation?.()?.placeId===event.placeId;
+    const result={...event,endMinute:end,key,receiptId,dayIndex:clock.dayIndex,phase:clock.phase,
+      currentMinute:now,travelMinutes:Number.isInteger(minutes)?minutes:null,
+      latestDeparture:Number.isInteger(minutes)?event.startMinute-minutes:null};
+    const withState=state=>({...result,state});
+    if(getLeisureHistory().some(r=>r.id===receiptId)||clock.dailyFlags?.[key]?.day===clock.dayIndex)return withState("completed");
+    if(now>event.startMinute)return withState("missed");
+    if(!place||!Number.isInteger(minutes)||minutes<0)return withState("unavailable");
+    if(now+minutes>event.startMinute)return withState("too_late");
+    // Never silently cross a phase anchor or treat an unknown day queue as free.
+    const phaseEnd=cal.getCurrentPhaseEndMinute?.();
+    if(!Number.isFinite(phaseEnd)||end>=phaseEnd)return withState("phase_boundary");
+    if(!leisurePhaseAvailable(true)||!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items))return withState("blocked");
+    // Waiting at the venue must not consume another appointment's time.
+    for(const appt of acceptedSocialWalks().filter(p=>!p.completed&&p.timeState!=="elapsed")){
+      if(appt.startMinute<end&&appt.endMinute>now)return withState("schedule_conflict");
+      if(appt.startMinute>=end){
+        // At the event venue, use the same route estimate as the travel UI.
+        // Until arrival the outbound origin for a later appointment is not known.
+        const onward=atPlace?travel.estimateMapTravelMinutes?.(appt.placeId):null;
+        if(!Number.isInteger(onward)||end+onward>appt.startMinute)return withState("schedule_conflict");
+      }
+    }
+    if(!atPlace)return withState("travel");
+    return withState(now<event.startMinute?"wait":"ready");
+  }
+  function cultureEventsToday(){
+    return CULTURE_PROGRAM.map(e=>cultureEventQuote(e.id)).filter(Boolean);
+  }
+  function performCultureEvent(quoted,action){
+    const q=cultureEventQuote(quoted?.id);
+    if(!q||!["dayIndex","phase","currentMinute","startMinute","endMinute","state"].every(k=>q[k]===quoted[k])
+      ||!((action==="wait"&&q.state==="wait")||(action==="complete"&&q.state==="ready")))
+      return {ok:false,reason:"stale"};
+    const cal=W.CivicationCalendar,before=cal.getClock(),complete=action==="complete";
+    const nextMinute=complete?q.endMinute:q.startMinute;
+    const patch={currentMinutes:nextMinute,lastAdvancedAt:Date.now()};
+    if(complete){
+      // Free-event pilot only; do not use the dining wallet or book real tickets.
+      if(q.priceMinor!==0||q.currency!=="NOK")return {ok:false,reason:"payment_unavailable"};
+      patch.leisureHistory=[...getLeisureHistory(),{id:q.receiptId,dayIndex:q.dayIndex,kind:"culture_event",
+        eventId:q.id,eventTitle:q.title,placeId:q.placeId,placeName:q.venue,phase:q.phase,
+        startMinute:q.startMinute,endMinute:q.endMinute,costNok:0,sourceUrl:q.sourceUrl}];
+      patch.dailyFlags={...(before.dailyFlags||{}),[q.key]:{day:q.dayIndex,kind:"culture_event",startMinute:q.startMinute,endMinute:q.endMinute}};
+    }
+    try{cal.setClock(patch);}catch{return {ok:false,reason:"storage"};}
+    const saved=cal.getClock();
+    if(saved.dayIndex!==q.dayIndex||saved.currentMinutes!==nextMinute
+      ||(complete&&(!saved.dailyFlags?.[q.key]||!saved.leisureHistory?.some(r=>r.id===q.receiptId))))
+      return {ok:false,reason:"storage"};
+    scheduleRender();
+    return {ok:true,completed:complete,minutes:nextMinute-q.currentMinute};
+  }
+  function cultureEventsHtml(){
+    const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
+    const events=cultureEventsToday();
+    if(!events.length)return "";
+    const states={completed:"Gjennomført",missed:"Arrangementet har startet",too_late:"Du rekker ikke fram til start",
+      unavailable:"Reisetid eller sted ikke tilgjengelig",phase_boundary:"Arrangementet går over en fasegrense eller ligger i en senere fase",
+      blocked:"Andre gjøremål eller manglende dagsplan",schedule_conflict:"Avtalen kolliderer med et annet møte",
+      travel:"Reis til stedet før start",wait:"Framme – vent til start",ready:"Klar til gjennomføring"};
+    return '<h4>Kulturprogram på dagens spilldato</h4><p class="muted">Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><ul>'
+      +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+q.duration+" min · 0 kr")+'</small>'
+        +'<small>'+escapeHtml(states[q.state]||"Ikke tilgjengelig")+'</small>'
+        +(q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
+        +(Number.isInteger(q.latestDeparture)&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
+        +'<small><a href="'+escapeHtml(q.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small>'
+        +(["travel","phase_boundary"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-map="'+escapeHtml(q.id)+'">Se sted</button>':"")
+        +(["wait","ready"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'">'+(q.state==="wait"?"Vent til programstart":"Gjennomfør i spillet")+'</button>':"")
+        +'</li>').join("")+'</ul>';
+  }
   function outdoorActivityQuote(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
     if (kind === "park_walk" && !isMappedPark(placeId)) return null;
@@ -772,7 +866,7 @@
         || r.dayIndex < 1 || !norm(r.placeId) || !Number.isInteger(r.startMinute)
         || !Number.isInteger(r.endMinute) || r.startMinute < 0 || r.endMinute >= 1440
         || r.endMinute <= r.startMinute || !(isSharedReceipt(r)
-          || Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES,r.kind))) return false;
+          || r.kind==="culture_event" || Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES,r.kind))) return false;
       seen.add(r.id); return true;
     });
   }
@@ -852,14 +946,15 @@
     if (!panel) return false;
     const old = panel.querySelector("#" + LEISURE_ID);
     const suggestions = nearbyLeisurePlaces();
-    if (!suggestions.length) { old?.remove(); return false; }
-    const html = '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
+    const culture=cultureEventsHtml();
+    if (!suggestions.length&&!culture) { old?.remove(); return false; }
+    const html =culture+(suggestions.length? '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
       + suggestions.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
         + '</strong><small>' + escapeHtml(p.type + " · " + p.distanceMeters + " m i luftlinje")
-        + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " spillmin reise (standard)")
+        + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " min gange (anslag)")
           + " · " + p.phaseMinutesAfterTravel + " min igjen i fasen etter reise")
         + '</small></span><button type="button" class="civi-spatial-map-btn" data-civi-leisure-place="'
-        + escapeHtml(p.id) + '">Se sted</button>' + Object.keys(LEISURE_ACTIVITIES).map(kind => outdoorActivityHtml(p, kind)).join("") + '</li>').join("") + '</ul>';
+        + escapeHtml(p.id) + '">Se sted</button>' + Object.keys(LEISURE_ACTIVITIES).map(kind => outdoorActivityHtml(p, kind)).join("") + '</li>').join("") + '</ul>':"");
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
     section.id = LEISURE_ID;
@@ -1120,7 +1215,7 @@
       +summary.movementMinutes+' min fysisk aktivitet fordelt på '+summary.movementDays+' dager. '
       +summary.trainingMinutes+' min gjennomført trening · '+summary.recoveryMinutes+' min hvile etter trening.</p><ul>'+rows.map(r=>{
         const shared=Object.values(SOCIAL_ACTIVITY_KINDS).find(a=>a.receiptKind===r.kind);
-        const title = shared ? shared.label+" med "+(r.friendName||"en venn") : LEISURE_ACTIVITIES[r.kind].title;
+        const title = shared ? shared.label+" med "+(r.friendName||"en venn") : r.kind==="culture_event"?(r.eventTitle||"Kulturarrangement"):LEISURE_ACTIVITIES[r.kind].title;
         return '<li><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml("Dag "+r.dayIndex+" · "
           +(r.placeName||r.placeId)+" · "+(r.endMinute-r.startMinute)+" min")+'</small></li>';
       }).join("")+'</ul><small>Viser '+rows.length+' av '+history.total+' registrerte aktiviteter.</small>'
@@ -1233,6 +1328,23 @@
       }).catch(()=>{}).finally(()=>{walkBtn.disabled=false;scheduleRender();});
       return;
     }
+    const cultureMap=target.closest("[data-civi-culture-map]");
+    if(cultureMap){
+      event.preventDefault();
+      const q=cultureEventQuote(cultureMap.getAttribute("data-civi-culture-map"));
+      if(q&&["travel","phase_boundary"].includes(q.state))openPlannedPlace({place_id:q.placeId,label:q.venue,purpose:"activity"});
+      return;
+    }
+    const cultureBtn=target.closest("[data-civi-culture-event]");
+    if(cultureBtn){
+      event.preventDefault();
+      const q=cultureEventQuote(cultureBtn.getAttribute("data-civi-culture-event"));
+      const valid=q&&q.state===cultureBtn.getAttribute("data-civi-culture-state")&&q.dayIndex===Number(cultureBtn.getAttribute("data-civi-culture-day"))
+        &&q.currentMinute===Number(cultureBtn.getAttribute("data-civi-culture-minute"))&&q.phase===cultureBtn.getAttribute("data-civi-culture-phase");
+      const result=valid?performCultureEvent(q,q.state==="wait"?"wait":"complete"):{ok:false};
+      try{W.showToast?.(result.ok?(result.completed?"Kulturarrangementet er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
+      scheduleRender();return;
+    }
     const outdoorBtn = target.closest("[data-civi-outdoor-place]");
     if (outdoorBtn) {
       event.preventDefault();
@@ -1321,6 +1433,9 @@
     socialActivityPlaceAllowed,
     socialWalkAction,
     outdoorActivityQuote,
+    cultureEventsToday,
+    cultureEventQuote,
+    performCultureEvent,
     completeOutdoorActivity,
     getLeisureHistory,
     getLeisureHistoryPage,
