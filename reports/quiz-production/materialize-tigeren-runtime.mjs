@@ -109,7 +109,11 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  if(JSON.stringify(ids(quiz))!==JSON.stringify(ids(result.quiz)))throw Error('Question identity drift');
  write(paths.collection,replaceCard(d.collection,result.card,quiz,paths.quiz));
  execFileSync(process.execPath,['dist/scripts/knowledge-canonical-data.mjs','--check'],{stdio:'inherit'});
- // Verify the existing canonical projection of the revised story and leksikon.
+ // Existing full Place-open check exposed stale projections outside Tigeren.
+ // Rebuild from the existing canonical inputs, then require exact parity.
+ // The integration guard permits only existing derived Place-open JSON files;
+ // any other source or unexpected shard changes abort publication.
+ execFileSync(process.execPath,['scripts/build-place-open-payloads.mjs'],{stdio:'inherit'});
  execFileSync(process.execPath,['scripts/build-place-open-payloads.mjs','--check'],{stdio:'inherit'});
  // Rebuild the large derived timeline in the same isolated worktree.
  // The corrected Place index and Place-open payload are already committed.
@@ -118,6 +122,10 @@ else if(process.argv.length===3&&process.argv[2]==='--write'){
  // The story was revised after the original context was generated.
  execFileSync(process.execPath,['scripts/build-quiz-production-context.mjs','--category','by','--target','tigeren','--output','data/quiz/production_context/by/tigeren.json'],{stdio:'inherit'});
  execFileSync(process.execPath,['scripts/build-quiz-production-context.mjs','--category','by','--target','tigeren','--output','data/quiz/production_context/by/tigeren.json','--check'],{stdio:'inherit'});
+ // The manifest references the Tigeren brief, context and staged quiz; refresh
+ // the existing release manifest only after their final contents are present.
+ execFileSync(process.execPath,['scripts/build-fagverk-release-manifest.mjs'],{stdio:'inherit'});
+ execFileSync(process.execPath,['scripts/build-fagverk-release-manifest.mjs','--check'],{stdio:'inherit'});
  execFileSync(process.execPath,['reports/quiz-production/verify-tigeren-runtime-localization.mjs'],{stdio:'inherit'});
  execFileSync('git',['diff','--check'],{stdio:'inherit'});
  console.log('Local materialization complete; inspect full diff, translations, production profile, place text and existing CI gates before commit/merge.');
