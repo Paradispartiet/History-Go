@@ -425,7 +425,7 @@
   }
 
   function isRetailRhythmPilot() {
-    if (EXPLICIT_ROLE_ID || shellStoryUnavailable() || state?.rolle !== "ekspeditor" || ![1, 2].includes(state.dag)) return false;
+    if (EXPLICIT_ROLE_ID || shellStoryUnavailable() || state?.rolle !== "ekspeditor" || ![1, 2, 3].includes(state.dag)) return false;
     const active = window.CivicationState?.getActivePosition?.();
     return window.CivicationCareerRoleResolver?.resolveCareerRoleScope?.(active) === "ekspeditor";
   }
@@ -479,11 +479,11 @@
       && current.choices?.some(choice => choice.id === "go_to_work")
       && typeof window.CivicationNextActionUI?.answerCurrent === "function";
     const title = {
-      forenoon: state.dag === 2 ? "Neste vakt i butikken" : "Kassa venter på jobb", lunch: "Pausen kommer til lunsj",
+      forenoon: state.dag > 1 ? "Neste vakt i butikken" : "Kassa venter på jobb", lunch: "Pausen kommer til lunsj",
       afternoon: "Ettermiddagen kommer etter lunsj", evening: "Kvelden kommer senere"
     }[phase];
     const body = {
-      forenoon: state.dag === 2 ? "Morgenen er ferdig. Fortsett i butikken når vakta begynner." : "Morgenen er ferdig. Lene tar imot deg i butikken når du går på jobb.",
+      forenoon: state.dag > 1 ? "Morgenen er ferdig. Fortsett i butikken når vakta begynner." : "Morgenen er ferdig. Lene tar imot deg i butikken når du går på jobb.",
       lunch: "Gjør det som gjenstår før lunsj. Når pausen kommer, velger du hvordan du vil bruke den.",
       afternoon: "Fortsett med det som gjenstår før ettermiddagen.",
       evening: "Du har fortsatt tid igjen før kvelden. Se hva som gjenstår i løpet av dagen."
