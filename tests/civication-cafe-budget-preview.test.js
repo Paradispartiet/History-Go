@@ -74,6 +74,16 @@ const direct={...row,restaurant:engebret,menu:{sourceUrl:"https://www.engebret-c
   observedAt:new Date(today-7200000).toISOString(),lastCheckedAt:new Date(today-3600000).toISOString(),
   freshUntil:new Date(today+7200000).toISOString()}};
 assert.equal(api.prepareDiningSelection({...direct,menu:{...direct.menu,sourceUrl:"https://wolt.com/fixture"}}).reason,"DIRECT_MENU_REQUIRED");
+assert.equal(api.hasCuratedDiningPlace("cafe_engebret"),true);
+assert.equal(api.hasCuratedDiningPlace("unverified"),false);
+assert.equal(api.matchesDiningPlace("cafe_engebret","engebret-cafe-oslo"),true);
+assert.equal(api.matchesDiningPlace("cafe_engebret","other-branch"),false);
+assert.equal(api.matchesDiningPlace("cafe_engebret",undefined),false);
+assert.equal(api.validateDiningSelection(direct,"other").reason,"BRANCH_REQUIRED");
+assert.equal(api.validateDiningSelection({...direct,restaurant:row.restaurant},undefined).reason,"BRANCH_REQUIRED");
+assert.equal(api.prepareDiningSelection({...direct,restaurant:{...engebret,slug:"other-branch"}}).reason,"BRANCH_REQUIRED");
+assert.equal(api.prepareDiningSelection({...direct,menu:{...direct.menu,sourceUrl:"https://www.engebret-cafe.no.example.org/menu"}}).reason,"DIRECT_MENU_REQUIRED");
+assert.equal(api.prepareDiningSelection({...direct,menu:{...direct.menu,sourceUrl:"https://engebret-cafe.no:8443/menu"}}).reason,"DIRECT_MENU_REQUIRED");
 assert.equal(api.prepareDiningSelection(direct).ok,true);
 assert.equal(walletWrites,0);
 assert.equal(api.getDiningSelection("cafe_engebret").quote.amountMinor,4900);
@@ -129,6 +139,11 @@ walletFailure="";calendarFailure=false;
 // Simulate reload of the bridge, then recover from the original receipt.
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..","js/Civication/systems/civicationSpatialDayBridge.js"),"utf8"),{window,setTimeout:()=>0,URL});
 const reloaded=window.CivicationSpatialDayBridge;
+wallet.nok_v1.socialDiningPurchases[0].restaurantSlug="wrong-branch";
+assert.equal(reloaded.reconcileDiningPayments().reason,"invalid_receipt");
+assert.equal(clock.currentMinutes,930);
+assert.equal(walletWrites,1);
+wallet.nok_v1.socialDiningPurchases[0].restaurantSlug="engebret-cafe-oslo";
 assert.equal(reloaded.reconcileDiningPayments().applied,1);
 assert.equal(clock.currentMinutes,960);
 assert.equal(reloaded.getLeisureHistory().length,1);

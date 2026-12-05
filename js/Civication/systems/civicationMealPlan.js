@@ -488,9 +488,17 @@
       placeId:"cafe_engebret", placeName:"Café Engebret",
       restaurantAddress:"Bankplassen 1, 0151 Oslo",
       buildingAddress:"Bankplassen 1B, 0151 Oslo",
-      latitude:59.9089512,longitude:10.742127100000062
+      latitude:59.9089512,longitude:10.742127100000062,
+      menuHosts:Object.freeze(["engebret-cafe.no","www.engebret-cafe.no"])
     })
   });
+  function hasCuratedDiningPlace(placeId) {
+    return typeof placeId==="string"&&Object.values(FYSEN_PLACE_LINKS).some(link=>link.placeId===placeId);
+  }
+  function matchesDiningPlace(placeId,slug) {
+    return typeof slug==="string"&&Object.prototype.hasOwnProperty.call(FYSEN_PLACE_LINKS,slug)
+      &&FYSEN_PLACE_LINKS[slug].placeId===placeId;
+  }
   function normalizedAddress(value) {
     return typeof value==="string" ? value.toLowerCase().trim().replace(/\s+/g," ").replace(/\s*,\s*/g,",") : "";
   }
@@ -547,13 +555,14 @@
   function validateDiningSelection(row, placeId, nowMillis=Date.now()) {
     const q=previewCafeVisit(row,row?.restaurant?.id,nowMillis);
     if(!q.ok)return q;
-    if(q.mapLink?.placeId!==placeId)return {ok:false,reason:"BRANCH_REQUIRED"};
-    if(!/^https:\/\/(www\.)?engebret-cafe\.no\//i.test(q.menuSourceUrl))
+    if(!q.mapLink||q.mapLink.placeId!==placeId)return {ok:false,reason:"BRANCH_REQUIRED"};
+    const source=new URL(q.menuSourceUrl),link=FYSEN_PLACE_LINKS[q.mapLink.restaurantSlug];
+    if(source.port||!link.menuHosts.includes(source.hostname))
       return {ok:false,reason:"DIRECT_MENU_REQUIRED"};
     return q;
   }
   function prepareDiningSelection(row, nowMillis=Date.now()) {
-    const q=validateDiningSelection(row,"cafe_engebret",nowMillis);
+    const q=validateDiningSelection(row,resolveFysenPlace(row?.restaurant)?.placeId,nowMillis);
     if(!q.ok)return q;
     const calendar=window.CivicationCalendar;
     if(typeof calendar?.setClock!=="function")return {ok:false,reason:"CALENDAR_UNAVAILABLE"};
@@ -655,6 +664,6 @@
     getShoppingList, getIngredientIdsByMeal, suggestionForTime,
     setRestaurantBudgetNok, setRestaurantMeal, getRestaurantSummary,
     getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal, previewCafeVisit, resolveFysenPlace, prepareDiningSelection, getDiningSelection,
-    validateDiningSelection, getSettledDiningReceipts, settleSocialDining
+    validateDiningSelection, hasCuratedDiningPlace, matchesDiningPlace, getSettledDiningReceipts, settleSocialDining
   });
 })();

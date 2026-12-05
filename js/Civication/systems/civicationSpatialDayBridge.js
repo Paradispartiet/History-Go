@@ -869,7 +869,7 @@
     return Object.prototype.hasOwnProperty.call(SOCIAL_ACTIVITY_KINDS,kind)?SOCIAL_ACTIVITY_KINDS[kind]:null;
   }
   function socialActivityPlaceAllowed(kind,placeId) {
-    if(kind==="restaurant_visit")return placeId==="cafe_engebret"
+    if(kind==="restaurant_visit")return W.CivicationMealPlan?.hasCuratedDiningPlace?.(placeId)===true
       && W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
     if(!isMappedPark(placeId))return false;
     if(kind==="park_walk")return true;
@@ -955,7 +955,8 @@
       if(!a||a.kind!=="shared_dining"||a.mailId!==payment.mailId||a.dayIndex!==payment.dayIndex
         ||a.id!==a.dayIndex+":civi_shared_walk:"+a.mailId||a.dayIndex>clock.dayIndex
         ||!Number.isInteger(a.startMinute)||a.startMinute<0||!Number.isInteger(a.endMinute)
-        ||a.endMinute!==a.startMinute+30||a.endMinute>=1440||a.placeId!=="cafe_engebret"
+        ||a.endMinute!==a.startMinute+30||a.endMinute>=1440
+        ||W.CivicationMealPlan?.matchesDiningPlace?.(a.placeId,payment.restaurantSlug)!==true
         ||!norm(a.friendId)||!["lunch","afternoon","evening"].includes(a.phase)
         ||a.costNok!==payment.amountMinor/100)return {ok:false,reason:"invalid_receipt"};
       if(ids.has(a.id))continue;
