@@ -210,6 +210,15 @@ function monthlyCashFlow(wallet, monthId, gameDateForDayIndex) {
       add('restaurant:' + row.requestId, row.gameDateISO, 'restaurants',
         'Restaurant: ' + row.dishName, row.amountMinor);
     }
+    // Social restaurant checkout is a settled expense, not a meal slot.
+    for (const row of list(nok.socialDiningPurchases, 'mailId')) {
+      if (typeof row.restaurantId !== 'string' || !row.restaurantId.trim()
+          || typeof row.dishName !== 'string' || !row.dishName.trim()
+          || !Number.isSafeInteger(row.amountMinor) || row.amountMinor <= 0)
+        throw new Error('Invalid social dining receipt');
+      add('social-dining:' + row.mailId, row.gameDateISO, 'restaurants',
+        'Serveringsbesøk: ' + row.dishName, row.amountMinor);
+    }
     for (const row of list(nok.transportPasses, 'id')) {
       if (!Number.isSafeInteger(row.startsAtGameMinute) || row.startsAtGameMinute < 1440
           || typeof gameDateForDayIndex !== 'function') throw new Error('Invalid transport date');

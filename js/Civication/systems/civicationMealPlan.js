@@ -350,6 +350,9 @@
     const unpaidPlannedMinor = restaurant.meals.reduce((sum, entry) =>
       paidSlots.has(entry.day + ":" + entry.meal) || entry.priceMinor === null
         ? sum : sum + entry.priceMinor * entry.portions, 0);
+    const dining = nokActive ? settledDiningReceipts(wallet) : [];
+    const diningMinor = Array.isArray(dining) ? dining.filter(r=>r.weekKey===weekKey(rawKey))
+      .reduce((sum,r)=>sum+r.amountMinor,0) : null;
     const purchasedMinor = purchased.reduce((sum, row) => sum + row.amountMinor, 0);
     const rawBalance = nokActive ? wallet.balance : null;
     const rounded = typeof rawBalance === "number" && Number.isFinite(rawBalance)
@@ -361,8 +364,9 @@
       nokActive,
       balanceMinor,
       afterKnownPlansMinor: balanceMinor === null ? null : balanceMinor - unpaidPlannedMinor,
-      unpaidPlannedMinor, purchasedMinor, purchasedSlots,
-      hasUncertainPrices: restaurant.unpricedMeals > 0 || restaurant.fromMeals > 0 ||
+      unpaidPlannedMinor, purchasedMinor, purchasedSlots, diningPurchasedMinor:diningMinor,
+      remainingMinor:restaurant.remainingMinor===null||diningMinor===null?null:restaurant.remainingMinor-diningMinor,
+      hasUncertainPrices: diningMinor===null || restaurant.unpricedMeals > 0 || restaurant.fromMeals > 0 ||
         restaurant.unspecifiedPriceKindMeals > 0,
       // This projection does not edit balance or create any payment history.
     };
@@ -538,6 +542,110 @@
       hasUncertainPlans:finance.hasUncertainPrices,priceOnly:true};
   }
 
+  // Only the curated branch's own menu can authorize an eventual
+  // simulated restaurant purchase. Price-only lookups remain more general.
+  function validateDiningSelection(row, placeId, nowMillis=Date.now()) {
+    const q=previewCafeVisit(row,row?.restaurant?.id,nowMillis);
+    if(!q.ok)return q;
+    if(q.mapLink?.placeId!==placeId)return {ok:false,reason:"BRANCH_REQUIRED"};
+    if(!/^https:\/\/(www\.)?engebret-cafe\.no\//i.test(q.menuSourceUrl))
+      return {ok:false,reason:"DIRECT_MENU_REQUIRED"};
+    return q;
+  }
+  function prepareDiningSelection(row, nowMillis=Date.now()) {
+    const q=validateDiningSelection(row,"cafe_engebret",nowMillis);
+    if(!q.ok)return q;
+    const calendar=window.CivicationCalendar;
+    if(typeof calendar?.setClock!=="function")return {ok:false,reason:"CALENDAR_UNAVAILABLE"};
+    // Copy only the normalized public fields, never live user/profile data.
+    const r=row.restaurant,d=row.dish,m=row.menu;
+    const selection={dayIndex:q.dayIndex,placeId:q.mapLink.placeId,row:{
+      restaurant:{id:r.id,slug:r.slug,name:r.name,city:r.city,address:r.address,latitude:r.latitude,longitude:r.longitude},
+      dish:{name:d.name,priceMinor:d.priceMinor,priceKind:d.priceKind,currency:d.currency},
+      menu:{sourceUrl:m.sourceUrl,observedAt:m.observedAt,lastCheckedAt:m.lastCheckedAt,freshUntil:m.freshUntil},
+      match:{type:row.match.type}
+    }};
+    try{calendar.setClock({diningSelection:selection});}catch{return {ok:false,reason:"CALENDAR_WRITE_FAILED"};}
+    const stored=calendar.getClock()?.diningSelection;
+    if(JSON.stringify(stored)!==JSON.stringify(selection))return {ok:false,reason:"CALENDAR_WRITE_FAILED"};
+    return {ok:true,selection,quote:q};
+  }
+  function getDiningSelection(placeId,nowMillis=Date.now()) {
+    const clock=window.CivicationCalendar?.getClock?.();
+    const selected=clock?.diningSelection;
+    if(selected?.dayIndex!==clock?.dayIndex||selected?.placeId!==placeId)return null;
+    const q=validateDiningSelection(selected.row,placeId,nowMillis);
+    return q.ok?{...clone(selected),quote:q}:null;
+  }
+  // One authoritative payment receipt per accepted appointment, distinct
+  // from planned breakfast/lunch/dinner. Stored together with wallet debit.
+  function settledDiningReceipts(wallet) {
+    const rows=wallet?.nok_v1?.socialDiningPurchases??[];
+    if(!Array.isArray(rows)||rows.some(r=>!r||typeof r.mailId!=="string"||!r.mailId
+      ||typeof r.weekKey!=="string"||!/^game-week-[0-9]{6}$/.test(r.weekKey)
+      ||!Number.isSafeInteger(r.dayIndex)||r.dayIndex<1
+      ||typeof r.gameDateISO!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(r.gameDateISO)
+      ||typeof r.restaurantId!=="string"||!r.restaurantId||typeof r.dishName!=="string"||!r.dishName
+      ||!Number.isSafeInteger(r.amountMinor)||r.amountMinor<=0||r.amountMinor>5000000
+      ||r.activity?.mailId!==r.mailId||r.activity?.dayIndex!==r.dayIndex
+      ||r.activity?.kind!=="shared_dining"||r.activity?.endMinute-r.activity?.startMinute!==30
+      ||r.activity?.costNok!==r.amountMinor/100)
+      ||new Set(rows.map(r=>r.mailId)).size!==rows.length)return null;
+    return rows;
+  }
+  function getSettledDiningReceipts() {
+    try{const rows=settledDiningReceipts(window.CivicationState?.getWallet?.());return rows?clone(rows):null;}
+    catch{return null;}
+  }
+  let diningPaymentInFlight=false;
+  // This core is deliberately not called by any UI until the social
+  // appointment and calendar recovery integration are enabled.
+  function settleSocialDining(mailId,nowMillis=Date.now()) {
+    const fail=reason=>({ok:false,reason});
+    if(typeof mailId!=="string"||!mailId.trim()||mailId.length>240)return fail("INVALID_APPOINTMENT");
+    if(diningPaymentInFlight)return fail("PAYMENT_IN_FLIGHT");
+    diningPaymentInFlight=true;
+    try {
+      const state=window.CivicationState,calendar=window.CivicationCalendar;
+      const wallet=state?.getWallet?.(),clock=calendar?.getClock?.();
+      if(wallet?.nok_v1?.active!==true||wallet.nok_v1.version!==1||typeof state.updateWallet!=="function")return fail("NOK_NOT_ACTIVE");
+      const receipts=settledDiningReceipts(wallet);
+      if(!receipts)return fail("INVALID_PURCHASE_HISTORY");
+      const existing=receipts.find(r=>r.mailId===mailId);
+      if(existing)return {ok:true,applied:false,receipt:clone(existing)};
+      const appt=window.CivicationMailEngine?.getAcceptedWalkAppointments?.(clock?.dayIndex)?.find(p=>p.id===mailId);
+      if(appt?.kind!=="restaurant_visit"||appt.status!=="accepted"||appt.dayIndex!==clock?.dayIndex
+        ||appt.phase!==clock.phase||clock.currentMinutes!==appt.startMinute||appt.endMinute!==appt.startMinute+30
+        ||!appt.friendId||!appt.placeName||window.CivicationSpatialDayBridge?.canCompleteSocialDining?.(appt)!==true)
+        return fail("INVALID_APPOINTMENT");
+      const pos=window.CivicationTravelState?.getCurrentLocation?.();
+      if(pos?.status!=="arrived"||pos.dayIndex!==clock.dayIndex||pos.placeId!==appt.placeId
+        ||!Number.isInteger(pos.calendarMinute)||pos.calendarMinute>clock.currentMinutes)return fail("NOT_AT_RESTAURANT");
+      const q=validateDiningSelection(appt.diningRow,appt.placeId,nowMillis);
+      if(!q.ok)return q;
+      if(!q.affordable)return fail("INSUFFICIENT_FUNDS");
+      if(q.amountMinor!==appt.amountMinor||q.restaurantId!==appt.restaurantId||q.dishName!==appt.dishName)return fail("QUOTE_CHANGED");
+      const date=calendar.getGameDate?.(clock.dayIndex);
+      if(typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date))return fail("INVALID_GAME_DATE");
+      const receipt={mailId,dayIndex:clock.dayIndex,weekKey:getWeekKey(clock.dayIndex),gameDateISO:date,
+        restaurantId:q.restaurantId,restaurantSlug:q.mapLink.restaurantSlug,dishName:q.dishName,amountMinor:q.amountMinor,
+        sourceUrl:q.menuSourceUrl,checkedAt:q.menuCheckedAt,activity:{
+          id:clock.dayIndex+":civi_shared_walk:"+mailId,mailId,dayIndex:clock.dayIndex,kind:"shared_dining",
+          friendId:appt.friendId,friendName:appt.friendName,relationshipSeed:appt.relationshipSeed,
+          placeId:appt.placeId,placeName:appt.placeName,phase:appt.phase,
+          startMinute:appt.startMinute,endMinute:appt.endMinute,costNok:q.amountMinor/100}};
+      try{state.updateWallet({...wallet,balance:q.afterPurchaseMinor/100,
+        nok_v1:{...wallet.nok_v1,socialDiningPurchases:[...receipts,receipt]}});}catch{}
+      // updateWallet may persist before a UI event handler throws. Verify
+      // the receipt rather than assuming that a thrown call did not pay.
+      const saved=settledDiningReceipts(state.getWallet());
+      const committed=saved?.find(r=>r.mailId===mailId);
+      return committed&&JSON.stringify(committed)===JSON.stringify(clone(receipt))
+        ? {ok:true,applied:true,receipt:clone(committed)}:fail("WALLET_WRITE_FAILED");
+    }catch{return fail("PAYMENT_UNAVAILABLE");}
+    finally{diningPaymentInFlight=false;}
+  }
+
   window.CivicationMealPlan = Object.freeze({
     DAYS: Object.freeze(DAYS.slice()),
     MEALS: Object.freeze(clone(MEALS)),
@@ -545,6 +653,7 @@
     getWeekKey, getWeek, getRecipes, setMeal, setPeople, applyTemplate,
     getShoppingList, getIngredientIdsByMeal, suggestionForTime,
     setRestaurantBudgetNok, setRestaurantMeal, getRestaurantSummary,
-    getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal, previewCafeVisit, resolveFysenPlace
+    getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal, previewCafeVisit, resolveFysenPlace, prepareDiningSelection, getDiningSelection,
+    validateDiningSelection, getSettledDiningReceipts, settleSocialDining
   });
 })();

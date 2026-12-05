@@ -395,6 +395,13 @@
           const mapLink=model.resolveFysenPlace?.(row.restaurant);
           if(mapLink){
             create("p","Kartsted: "+mapLink.placeName+" · "+mapLink.buildingAddress,item).className="muted";
+            const select=create("button","Husk servering for dagens besøk",item);select.type="button";select.className="btn";
+            select.addEventListener("click",()=>{
+              const prepared=model.prepareDiningSelection?.(row,Date.now());
+              result.textContent=prepared?.ok
+                ? "Serveringen er valgt for dagens spilldag: "+prepared.quote.dishName+" · "+kr(prepared.quote.amountMinor)+". Ingen betaling eller avtale. Sosial gjennomføring kommer senere."
+                : "Valget kunne ikke lagres. Krever fersk, eksakt pris fra restaurantens egen menykilde.";
+            });
             const map=create("button","Se serveringssted på spillkartet",item);map.type="button";map.className="btn";
             map.addEventListener("click",()=>{
               const link=model.resolveFysenPlace(row.restaurant);
