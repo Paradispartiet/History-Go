@@ -303,6 +303,9 @@ assert.equal(cal.getClock().dayIndex, 7);
 // registers an activity, trip, appointment answer or calendar write.
 {
   cal.setClock({ dayIndex: 8, phase: "lunch", currentMinutes: 730 });
+  // Synthetic coordinates intentionally give 15 minutes from the simulated home.
+  const destination = { id:"deichman_bjorvika",name:"Deichman Bjørvika",lat:59.9299,lon:10.7516 };
+  global.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>id===destination.id?destination:null};
   const activity = { id: "private_time_fixture", source_type: "daily_private_phase",
     phase_tag: "lunch", choices: [
       { id: "A", duration_minutes: 10 }, { id: "B", duration_minutes: 5 },
@@ -331,7 +334,6 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.deepEqual(localStorage.writes, []);
   // A confirmed arrival at the meeting place eliminates the extra travel.
   cal.setClock({ currentMinutes: 715 });
-  const destination = { id: "deichman_bjorvika", name: "Deichman Bjørvika" };
   assert.equal(travel.takeMapTravel(destination, travel.previewMapTravel(destination)).ok, true);
   assert.equal(cal.getClock().currentMinutes, 730);
   localStorage.writes.length = 0;
@@ -355,13 +357,14 @@ assert.equal(cal.getClock().dayIndex, 7);
   // Coordinates are test fixtures, not production locations.
   scope.CivicationTravelState = travel;
   scope.CivicationHistoryGoPlaceLayer = { getPlaces: () => [
-    { id: "deichman_bjorvika", name: "Bibliotek", category: "litteratur", lat: 59.9, lon: 10.75 },
-    { id: "park_fixture", name: "Park", category: "natur", lat: 59.901, lon: 10.75 },
-    { id: "museum_fixture", name: "Museum", category: "kunst", lat: 59.902, lon: 10.75 },
+    { ...destination, name:"Bibliotek",category:"litteratur" },
+    { id:"park_fixture",name:"Park",category:"natur",lat:59.9219,lon:10.7516 },
+    { id:"museum_fixture",name:"Museum",category:"kunst",lat:59.9210,lon:10.7516 },
     { id: "remote_fixture", name: "Museum langt unna", category: "kunst", lat: 60.1, lon: 10.75 },
-    { id: "shop_fixture", name: "Butikk", category: "naeringsliv", lat: 59.9001, lon: 10.75 },
+    { id:"shop_fixture",name:"Butikk",category:"naeringsliv",lat:59.9298,lon:10.7516 },
     { id: "unknown_fixture", name: "Ukjent sted", category: "natur", lat: null, lon: null }
   ] };
+  global.CivicationHistoryGoPlaceLayer=scope.CivicationHistoryGoPlaceLayer;
   const leisure = () => scope.CivicationSpatialDayBridge.nearbyLeisurePlaces();
   assert.equal(leisure().length, 0, "an unresolved appointment in the same phase holds suggestions back");
   rows[1].status = "answered";
@@ -401,7 +404,7 @@ assert.equal(cal.getClock().dayIndex, 7);
     : null };
   assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika", "park_walk"), null);
   assert.equal(bridge.outdoorActivityQuote("park_fixture", "park_walk"), null);
-  const park = { id: "park_fixture", name: "Park" };
+  const park = scope.CivicationHistoryGoPlaceLayer.getPlaces().find(p=>p.id==="park_fixture");
   assert.equal(travel.takeMapTravel(park, travel.previewMapTravel(park)).ok, true);
   const walk = bridge.outdoorActivityQuote("park_fixture", "park_walk");
   assert.equal(walk.duration, 30);
@@ -448,14 +451,23 @@ assert.equal(cal.getClock().dayIndex, 7);
 
   // MUNCH pilot: the canonical simulated date controls the free evening,
   // not the computer clock or a claimed real-world ticket.
-  const museumPlace = { id: "munch_museet", name: "MUNCH", category: "kunst", lat: 59.9, lon: 10.75 };
+  const museumPlace = { id: "munch_museet", name: "MUNCH", category: "kunst", lat: 59.906106, lon: 10.755350 };
+  function arriveMuseumEarlier(){
+    cal.setClock({phase:"lunch",currentMinutes:780});
+    const q=travel.previewMapTravel(museumPlace);
+    assert.equal(q.ok,true);
+    assert.equal(q.durationMinutes>15,true);
+    assert.equal(travel.takeMapTravel(museumPlace,q).ok,true);
+    assert.equal(cal.getClock().currentMinutes,780+q.durationMinutes);
+    cal.setClock({phase:"evening",currentMinutes:1155});
+  }
   scope.CivicationHistoryGoPlaceLayer = { getPlaces: () => [museumPlace] };
   scope.CivicationCityMap = { get: id => id === museumPlace.id
     ? { buildingTypeId: "building_highrise_art_museum", mapFunction: "cultural_landmark_place" } : null };
   cal.setClock({ startDateISO: "2026-01-01", dayIndex: 35, phase: "evening", currentMinutes: 1140, dailyFlags: {} });
   assert.equal(cal.getGameDate(35), "2026-02-04");
   assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free"), null);
-  assert.equal(travel.takeMapTravel(museumPlace, travel.previewMapTravel(museumPlace)).ok, true);
+  arriveMuseumEarlier();
   const museumVisit = bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free");
   assert.equal(museumVisit.duration, 60);
   assert.equal(museumVisit.costNok, 0);
@@ -466,16 +478,16 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(bridge.completeOutdoorActivity(museumVisit).ok, false);
   assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1"]);
   cal.setClock({ dayIndex: 36, currentMinutes: 1140, dailyFlags: {} });
-  assert.equal(travel.takeMapTravel(museumPlace, travel.previewMapTravel(museumPlace)).ok, true);
+  arriveMuseumEarlier();
   assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free"), null, "Thursday");
   cal.setClock({ dayIndex: 182, currentMinutes: 1140, dailyFlags: {} });
   assert.equal(cal.getGameDate(182), "2026-07-01");
-  assert.equal(travel.takeMapTravel(museumPlace, travel.previewMapTravel(museumPlace)).ok, true);
+  arriveMuseumEarlier();
   assert.equal(bridge.outdoorActivityQuote(museumPlace.id, "museum_munch_free"), null, "July excluded");
 
   // Training alternatives share a daily completion marker; a stadium or
   // a museum is not automatically a place to train.
-  const field = { id: "field_fixture", name: "Idrettspark", category: "sport", lat: 59.901, lon: 10.75 };
+  const field = { id: "field_fixture", name: "Idrettspark", category: "sport", lat: 59.9299, lon: 10.7516 };
   scope.CivicationHistoryGoPlaceLayer = { getPlaces: () => [museumPlace, field] };
   scope.CivicationCityMap = { get: id => id === field.id
     ? { buildingTypeId: "building_district_sports_park", mapFunction: "sport_memory_place" }
@@ -527,7 +539,7 @@ assert.equal(cal.getClock().dayIndex, 7);
   reloadBridge();
   const engine=window.CivicationFriendsEngine, messages=window.CivicationFriendMessages;
   const mail=()=>window.CivicationMailEngine, bridge=()=>window.CivicationSpatialDayBridge;
-  const park={id:"shared_park_fixture",name:"Byparken",category:"by",lat:59.9,lon:10.75};
+  const park={id:"shared_park_fixture",name:"Byparken",category:"by",lat:59.9299,lon:10.7516};
   const loc={id:"place:"+park.id,sourcePlaceId:park.id,socialPlaceType:"park_public_space",label:park.name};
   const friends=JSON.parse(read("data/Civication/map/friends.json")).friends;
   const mariam=friends.find(f=>f.id==="friend_demo_01");
@@ -673,7 +685,7 @@ assert.equal(cal.getClock().dayIndex, 7);
   const noWindow=await messages.simulateWalkInvitationResponse(late);
   assert.equal(noWindow.ok,true);
   assert.equal(noWindow.proposal.status,"declined");
-  assert.match(noWindow.responseText,/ikke en ledig halvtime/);
+  assert.match(noWindow.responseText,/ikke nok ledig tid/);
   assert.equal(mail().getAcceptedWalkAppointments(192).length,0);
   const sara=begin(193,friends.find(f=>f.id==="friend_demo_03"),"open_to_contact",930);
   const saraReply=await messages.simulateWalkInvitationResponse(sara);
@@ -772,9 +784,13 @@ assert.equal(cal.getClock().dayIndex, 7);
   let diningWallet={balance:240,nok_v1:{active:true,version:1,restaurantPurchases:[]}},debits=0;
   window.CivicationState={getWallet:()=>JSON.parse(JSON.stringify(diningWallet)),
     updateWallet:w=>{debits++;diningWallet=JSON.parse(JSON.stringify(w));}};
-  cal.setClock({dayIndex:196,phase:"evening",currentMinutes:1140,dailyFlags:{}});
-  assert.equal(travel.takeMapTravel(venue,travel.previewMapTravel(venue)).ok,true);
-  assert.equal(cal.getClock().currentMinutes,1155);
+  cal.setClock({dayIndex:196,phase:"lunch",currentMinutes:780,dailyFlags:{}});
+  const diningTrip=travel.previewMapTravel(venue);
+  assert.equal(diningTrip.ok,true);
+  assert.equal(diningTrip.durationMinutes>15,true);
+  assert.equal(travel.takeMapTravel(venue,diningTrip).ok,true);
+  assert.equal(cal.getClock().currentMinutes,780+diningTrip.durationMinutes);
+  cal.setClock({phase:"evening",currentMinutes:1155});
   const now=Date.now();
   const menu={restaurant:{id:"fixture-db-id",slug:"engebret-cafe-oslo",name:"Engebret Café",city:"Oslo",
     address:"Bankplassen 1, 0151 Oslo",latitude:59.9089512,longitude:10.742127100000062},
