@@ -30,3 +30,10 @@ assert.deepEqual(runtime,canonical,'Existing runtime and canonical group must st
 assert.equal(review.qualityReview.gatePassed,false);
 assert.equal(review.qualityReview.total,22);
 console.log('Sandveps #67 candidate: exact lossless binary, group/quiz preservation, pending gate and no premature activation verified');
+
+for (const variant of review.revisionCandidates || []) {
+ const b=fs.readFileSync(new URL(variant.path,root));
+ assert.equal(b.length,variant.sizeBytes);
+ assert.equal(crypto.createHash("sha256").update(b).digest("hex"),variant.sha256);
+ assert.equal(variant.reviewStatus,"not_approved");
+}
