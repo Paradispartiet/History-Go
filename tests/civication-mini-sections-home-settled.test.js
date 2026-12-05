@@ -215,7 +215,7 @@ run();
   assert.deepEqual(restoredContext, ["jernbanetorget", "lunch-1"]);
   assert.equal(menu.querySelector('[data-place-action="appointment"]').hidden, true,
     "a ticket cannot create an appointment without the current day");
-  assert.equal(w.document.activeElement.dataset.placeAction,"visit");
+  assert.equal(w.document.activeElement.id,"civiHgPlaceMenuTitle");
   assert.equal(w.localStorage.getItem(key),null);
   assert.equal(w.location.search,"?civicationLite=1");
   assert.equal(w.location.hash,"#minDag");
@@ -241,6 +241,65 @@ run();
     assert.equal(bad.window.document.querySelector(".civi-hg-place-menu"),null);
     bad.window.close();
   }
+  const tabStateKey = "civicationMapReturnEntry";
+  const token = "entry-token-deichman";
+  for (const [label, navigation, marker, ticket, shouldRestore] of [
+    ["ordinary Back", "back_forward", token, { entry_token: token }, true],
+    ["opening another tab", "navigate", null, { entry_token: token }, false],
+    ["reload, even with history state", "reload", token, { entry_token: token }, false],
+    ["a different tab's visit", "back_forward", token, { entry_token: "other-token" }, false],
+    ["expired handoff", "back_forward", token, { entry_token: token, started_ts: Date.now()-1800001 }, false],
+    ["explicit return cannot be replayed", "back_forward", token, { entry_token: token, returning: true }, false]
+  ]) {
+    const native = make("Civication.html?civicationLite=1#minDag",
+      "<body class=civi-app><div id=civiMapWorld></div><button id=btnCiviMap>Kart</button></body>");
+    const nw = native.window;
+    const nativeTicket = JSON.stringify({ ...snapshot, started_ts: Date.now(), ...ticket });
+    nw.localStorage.setItem(key, nativeTicket);
+    nw.localStorage.setItem("hg_civi_calendar_v1", state);
+    nw.history.replaceState({ keep: "other navigation state", ...(marker ? { [tabStateKey]: marker } : {}) }, "");
+    nw.performance.getEntriesByType = type => type === "navigation" ? [{ type: navigation }] : [];
+    let seenAppointment = "";
+    nw.CivicationSpatialDayBridge = { getMapAppointmentAt(_placeId, appointmentId) { seenAppointment = appointmentId; } };
+    nw.PLACES = [{ id: "jernbanetorget", name: "Jernbanetorget", lat: 59.91094, lon: 10.75034 }];
+    nw.eval(layer);
+    nw.dispatchEvent(new nw.Event("civi:booted"));
+    const nativeMenu = nw.document.querySelector(".civi-hg-place-menu:not([hidden])");
+    assert.equal(!!nativeMenu, shouldRestore, label);
+    assert.equal(nw.localStorage.getItem(key), shouldRestore ? null : nativeTicket, label);
+    assert.equal(nw.history.state.keep, "other navigation state", label);
+    assert.equal(nw.history.state[tabStateKey], shouldRestore ? undefined : marker || undefined, label);
+    assert.equal(nw.location.search, "?civicationLite=1", label);
+    assert.equal(nw.location.hash, "#minDag", label);
+    assert.equal(nw.localStorage.getItem("hg_civi_calendar_v1"), state, label);
+    assert.equal(nw.localStorage.getItem("visited_places"), null, label);
+    if (shouldRestore) {
+      assert.equal(seenAppointment, "lunch-1", label);
+      assert.equal(nw.document.activeElement.id, "civiHgPlaceMenuTitle");
+      nativeMenu.querySelector("button[data-place-menu-close]").click();
+      nw.dispatchEvent(new nw.PageTransitionEvent("pageshow", { persisted: true }));
+      assert.ok(nativeMenu.hidden, "the consumed handoff cannot open the dialog twice");
+    }
+    native.window.close();
+  }
+
+  const cached = make("Civication.html",
+    "<body class=civi-app><div id=civiMapWorld></div><button id=btnCiviMap>Kart</button></body>");
+  const cw = cached.window;
+  cw.performance.getEntriesByType = () => [{ type: "navigate" }];
+  cw.eval(layer);
+  cw.CivicationHistoryGoPlaceLayer.openPlaceMenu({
+    id: "jernbanetorget", name: "Jernbanetorget", lat: 59.91094, lon: 10.75034
+  }, "lunch-1");
+  const focused = cw.document.querySelector('[data-place-action="visit"]');
+  focused.focus();
+  cw.history.replaceState({ [tabStateKey]: token }, "");
+  cw.localStorage.setItem(key, JSON.stringify({ ...snapshot, started_ts: Date.now(), entry_token: token }));
+  cw.dispatchEvent(new cw.PageTransitionEvent("pageshow", { persisted: true }));
+  assert.equal(cw.document.querySelectorAll(".civi-hg-place-menu").length, 1, "same dialog in BFCache");
+  assert.equal(cw.document.activeElement, focused, "BFCache preserves the action that had focus");
+  assert.equal(cw.localStorage.getItem(key), null);
+  cached.window.close();
   hg.window.close();
   civi.window.close();
   console.log("PASS: History Go map return restores the same place without advancing time or visit state.");

@@ -6,6 +6,7 @@
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const MAP_RETURN_KEY = "hg_civi_map_return_v1";
+  const MAP_RETURN_ENTRY_KEY = "civicationMapReturnEntry";
   const MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
   const LAYER_ID = "civi-map-hg-places";
 
@@ -301,14 +302,19 @@
     // A map visit is a return trip, not a formal mission or a physical check-in.
     const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
     const minute = window.CivicationCalendar?.getClock?.()?.currentMinutes;
+    const entryToken = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
     try {
       localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({
+        entry_token: entryToken,
         place_id: String(placeId), place_name: String(place?.name || placeId),
         category: place?.category,
         ...(_activeMenuPlace?.id === placeId && _activeAppointmentId ? { appointment_id: _activeAppointmentId } : {}),
         ...(Number.isInteger(minute) && minute >= 0 && minute < 1440 ? { clock_minute: minute } : {}),
         started_ts: Date.now()
       }));
+      // Mark only the existing Civication history entry. No extra Back step
+      // and no place, appointment, clock or location state in the URL.
+      window.history.replaceState({ ...window.history.state, [MAP_RETURN_ENTRY_KEY]: entryToken }, "");
     } catch {}
     window.location.href = `index.html#/place/${encodeURIComponent(placeId)}`;
   }
@@ -572,7 +578,7 @@
       '<div class="civi-hg-place-menu-backdrop" data-place-menu-close></div>' +
       '<section class="civi-hg-place-menu-card" role="dialog" aria-modal="true" aria-labelledby="civiHgPlaceMenuTitle">' +
         '<p class="civi-hg-place-menu-kicker"></p>' +
-        '<h2 class="civi-hg-place-menu-title" id="civiHgPlaceMenuTitle"></h2>' +
+        '<h2 class="civi-hg-place-menu-title" id="civiHgPlaceMenuTitle" tabindex="-1"></h2>' +
         '<div class="civi-hg-place-menu-role" data-place-section="role" hidden></div>' +
         '<div class="civi-hg-place-menu-actions">' +
           '<button type="button" data-place-action="travel" aria-describedby="civiHgTravelHint">Gå dit</button>' +
@@ -691,29 +697,60 @@
     });
   }
 
-  function restoreMapReturn() {
+  function restoreMapReturn(event) {
     const host = document.getElementById("civiMapWorld");
     if (!host || !document.body?.classList.contains("civi-app")) return false;
+    const historyState = window.history.state;
+    const entryToken = historyState?.[MAP_RETURN_ENTRY_KEY];
     let url, saved;
     try {
       url = new URL(window.location.href);
-      if (!url.searchParams.has("civiReturnPlace")) return false;
+      if (!entryToken && !url.searchParams.has("civiReturnPlace")) return false;
       saved = JSON.parse(localStorage.getItem(MAP_RETURN_KEY) || "null");
     } catch { return false; }
-    const target = url.searchParams.get("civiReturnPlace");
+    const target = saved?.place_id;
     const age = Date.now() - Number(saved?.started_ts);
-    // The URL alone cannot set a location or open a fabricated place card.
-    if (!target || saved?.returning !== true || saved.place_id !== target ||
-        !Number.isFinite(age) || age < 0 || age >= MAP_RETURN_MAX_AGE) return false;
-    const place = getCatalogPlace(target)
-      || { id: target, name: String(saved.place_name || target), category: String(saved.category || "Sted") };
+    if (typeof target !== "string" || !target || !Number.isFinite(age) ||
+        age < 0 || age >= MAP_RETURN_MAX_AGE) return false;
+
+    const explicit = url.searchParams.has("civiReturnPlace");
+    if (explicit) {
+      if (saved.returning !== true || url.searchParams.get("civiReturnPlace") !== target) return false;
+    } else {
+      // pageshow.persisted is the signal for a preserved page. A reloaded
+      // document instead gets a back_forward navigation timing entry.
+      const historyTraversal = (event?.type === "pageshow" && event.persisted === true) ||
+        window.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward";
+      if (!historyTraversal || saved.returning === true ||
+          typeof entryToken !== "string" || !entryToken || entryToken !== saved.entry_token) return false;
+    }
+
+    const alreadyOpen = !explicit && _activeMenuPlace?.id === target &&
+      _activeAppointmentId === (saved.appointment_id || "") && _placeMenu && !_placeMenu.root.hidden;
     document.body.classList.add("civi-mapmode");
     window.CivicationSystemMap?.scheduleRender?.();
-    document.getElementById("btnCiviMap")?.focus?.({ preventScroll: true });
-    openPlaceMenu(place, saved.appointment_id);
+    if (alreadyOpen) {
+      // BFCache kept the dialog and its focus; refresh only live day details.
+      refreshTravelChoice(_activeMenuPlace);
+    } else {
+      const place = getCatalogPlace(target)
+        || { id: target, name: String(saved.place_name || target), category: String(saved.category || "Sted") };
+      document.getElementById("btnCiviMap")?.focus?.({ preventScroll: true });
+      openPlaceMenu(place, saved.appointment_id);
+      _placeMenu?.title.focus({ preventScroll: true });
+    }
+
     try { localStorage.removeItem(MAP_RETURN_KEY); } catch {}
-    url.searchParams.delete("civiReturnPlace");
-    try { window.history.replaceState(window.history.state, "", url.href); } catch {}
+    const nextHistoryState = entryToken ? { ...historyState } : historyState;
+    if (entryToken) delete nextHistoryState[MAP_RETURN_ENTRY_KEY];
+    try {
+      if (explicit) {
+        url.searchParams.delete("civiReturnPlace");
+        window.history.replaceState(nextHistoryState, "", url.href);
+      } else {
+        window.history.replaceState(nextHistoryState, "");
+      }
+    } catch {}
     return true;
   }
 
