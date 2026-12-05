@@ -104,6 +104,40 @@ try {
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(String(error)));
+      const pendingQuizRequests = new Set();
+      const quizFailures = [];
+      const isLocalQuizRequest = request => {
+        const url = new URL(request.url());
+        return url.origin === base && url.pathname.startsWith('/data/quiz/');
+      };
+      page.on('request', request => {
+        if (isLocalQuizRequest(request)) pendingQuizRequests.add(request);
+      });
+      page.on('requestfinished', request => pendingQuizRequests.delete(request));
+      page.on('requestfailed', request => {
+        if (isLocalQuizRequest(request)) quizFailures.push({
+          url:request.url(), error:request.failure()?.errorText || 'unknown'
+        });
+        pendingQuizRequests.delete(request);
+      });
+      // A PlaceCard summary can initiate the manifest/index load. Do not
+      // destroy the current document while the real quiz engine is fetching
+      // its files. Await the existing public API, not a mock or fixed sleep.
+      const settleQuizBeforeNavigation = async () => {
+        await page.waitForFunction(() => typeof window.QuizEngine?.getTargetSummary === 'function',
+          null,{timeout:45000});
+        const summary = await page.evaluate(id => window.QuizEngine.getTargetSummary(id), id);
+        assert.equal(summary.targetId,id);
+        assert.equal(summary.totalSets,4);
+        assert.equal(summary.hasAny,true);
+        const deadline=Date.now()+45000;
+        while(pendingQuizRequests.size){
+          if(Date.now()>deadline)throw Error('Quiz requests still pending before navigation: '+
+            [...pendingQuizRequests].map(request=>request.url()).join(', '));
+          await new Promise(resolve=>setTimeout(resolve,50));
+        }
+        assert.deepEqual(quizFailures,[],mode.name+': failed local quiz requests before navigation');
+      };
       await page.goto(base + '/index.html?hgTest=1#/place/' + id, {waitUntil:'domcontentloaded',timeout:90000});
       await page.waitForFunction(id => window.__HG_APP_READY__ === true &&
         window.__HG_ROUTER_STARTED__ === true &&
@@ -152,6 +186,7 @@ try {
           return img;
         };
         const freshPlace = async () => {
+          await settleQuizBeforeNavigation();
           await page.reload({waitUntil:'domcontentloaded',timeout:90000});
           await page.waitForFunction(id=>window.__HG_APP_READY__===true &&
             window.__HG_ROUTER_STARTED__===true &&
@@ -214,6 +249,7 @@ try {
       const shown = (await page.locator('#quizQuestion').innerText()).trim();
       assert.ok(questions.some(q => q.question === shown), 'Quiz question not in canonical Nedre Foss fullquiz: ' + shown);
       await page.screenshot({path:`${outDir}/${mode.name}-quiz.png`});
+      await settleQuizBeforeNavigation();
       await page.goto(base + '/fagverk-sted.html?place=' + id,{waitUntil:'domcontentloaded',timeout:90000});
       await page.waitForFunction(() => document.querySelector('#fagverkPlaceContent')?.hidden === false,
         null,{timeout:45000});
@@ -243,6 +279,7 @@ try {
       if (errors.length !== actualAppErrors.length) {
         console.warn(mode.name, 'external CARTO basemap font unavailable in test runner');
       }
+      assert.deepEqual(quizFailures,[],mode.name + ': failed local quiz requests');
       assert.deepEqual(actualAppErrors,[],mode.name + ': page errors');
       console.log('PASS', mode.name, 'PlaceCard photo, QuizCard flip/expand, fullquiz route, Fagverk');
     } finally {
