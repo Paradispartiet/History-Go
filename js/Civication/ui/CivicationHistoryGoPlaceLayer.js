@@ -473,7 +473,8 @@
   }
 
   function walkProposalAtPlace(place, contact, kind="park_walk") {
-    if (!contact?.here || contact.encounter.socialPlaceType !== (kind==="restaurant_visit"?"hospitality_food":"park_public_space")) return null;
+    const definition=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(kind);
+    if (!definition || !contact?.here || contact.encounter.socialPlaceType !== definition.socialPlaceType) return null;
     const clock = window.CivicationCalendar?.getClock?.();
     const phaseEnd = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
     const bridge=window.CivicationSpatialDayBridge;
@@ -481,7 +482,7 @@
       || !bridge?.socialActivityPlaceAllowed?.(kind,String(place.id)) || !Number.isFinite(phaseEnd)
       || !Number.isInteger(clock?.currentMinutes)) return null;
     const startMinute = Math.ceil((clock.currentMinutes + 10) / 15) * 15;
-    const endMinute = startMinute + 30;
+    const endMinute = startMinute + definition.duration;
     if (endMinute >= Math.min(1440, phaseEnd)) return null;
     const proposal={kind,placeId:String(place.id),placeName:String(place.name),
       dayIndex:clock.dayIndex,phase:clock.phase,startMinute,endMinute};
@@ -504,10 +505,10 @@
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her.</p>';
       return note + "<ul>" + contacts.map(contact => {
         const { encounter: e, here } = contact;
-        const proposals = ["park_walk","park_training","park_art","restaurant_visit"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
+        const proposals = ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
         const alreadyProposed = (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
           const ev = row?.event || row;
-          return ["park_walk","park_training","park_art","restaurant_visit"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
+          return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
             && ev.activityProposal.dayIndex === clock?.dayIndex;
         });
         const pending = pendingPlaceApproach(e);
@@ -524,7 +525,7 @@
               +'" data-place-walk-kind="'+escapeHtml(proposal.kind)+'" data-place-walk-start="'+proposal.startMinute
               +'" data-place-amount="'+escapeHtml(String(proposal.amountMinor??0))+'" data-place-dish="'+escapeHtml(proposal.dishName||"")
               +'">Foreslå '+escapeHtml(window.CivicationSpatialDayBridge.socialActivityDefinition(proposal.kind).label.toLowerCase())
-              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' (30 min · '+escapeHtml(proposal.kind==="restaurant_visit"?proposal.dishName+" · "+(proposal.amountMinor/100)+" kr for deg":"0 kr")+')</button>').join("")
+              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' ('+(proposal.endMinute-proposal.startMinute)+' min · '+escapeHtml(proposal.kind==="restaurant_visit"?proposal.dishName+" · "+(proposal.amountMinor/100)+" kr for deg":"0 kr")+')</button>').join("")
               +(proposals.length?'<small>Forslag, ikke bekreftet avtale.</small>':"")
             : alreadyProposed ? "<p>Du har allerede foreslått en aktivitet i dag.</p>" : "")
           + (here&&e.socialPlaceType==="hospitality_food"&&!alreadyProposed&&!proposals.length

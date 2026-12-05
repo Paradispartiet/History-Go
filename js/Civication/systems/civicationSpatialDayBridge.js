@@ -874,10 +874,12 @@
   // Shared activities deliberately share one 30-minute, zero-cost
   // appointment contract. The place and character gates differ by kind.
   const SOCIAL_ACTIVITY_KINDS = Object.freeze({
-    park_walk:{label:"Gåtur",receiptKind:"shared_walk",completionLabel:"Gå tur sammen"},
-    park_training:{label:"Trening",receiptKind:"shared_training",completionLabel:"Tren sammen utendørs"},
-    park_art:{label:"Kunstsamtale",receiptKind:"shared_art",completionLabel:"Se på skulpturer og snakk sammen"},
-    restaurant_visit:{label:"Serveringsbesøk",receiptKind:"shared_dining",completionLabel:"Gjennomfør serveringsbesøk"}
+    park_walk:{label:"Gåtur",receiptKind:"shared_walk",completionLabel:"Gå tur sammen",duration:30,socialPlaceType:"park_public_space"},
+    park_training:{label:"Trening",receiptKind:"shared_training",completionLabel:"Tren sammen utendørs",duration:30,socialPlaceType:"park_public_space"},
+    park_art:{label:"Kunstsamtale",receiptKind:"shared_art",completionLabel:"Se på skulpturer og snakk sammen",duration:30,socialPlaceType:"park_public_space"},
+    restaurant_visit:{label:"Serveringsbesøk",receiptKind:"shared_dining",completionLabel:"Gjennomfør serveringsbesøk",duration:30,socialPlaceType:"hospitality_food"},
+    library_shared_read:{label:"Felles lesing",receiptKind:"shared_reading",completionLabel:"Les sammen",duration:45,socialPlaceType:"book_library"},
+    library_shared_study:{label:"Faglig fordypning",receiptKind:"shared_study",completionLabel:"Arbeid med et faglig tema sammen",duration:60,socialPlaceType:"book_library"}
   });
   function socialActivityDefinition(kind) {
     return Object.prototype.hasOwnProperty.call(SOCIAL_ACTIVITY_KINDS,kind)?SOCIAL_ACTIVITY_KINDS[kind]:null;
@@ -885,6 +887,7 @@
   function socialActivityPlaceAllowed(kind,placeId) {
     if(kind==="restaurant_visit")return W.CivicationMealPlan?.hasCuratedDiningPlace?.(placeId)===true
       && W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
+    if(["library_shared_read","library_shared_study"].includes(kind))return isMappedLibrary(placeId);
     if(!isMappedPark(placeId))return false;
     if(kind==="park_walk")return true;
     if(kind==="park_training")return isMappedTrainingArea(placeId);
@@ -892,14 +895,14 @@
     return false;
   }
   function isSharedReceipt(r) {
-    return ["shared_walk","shared_training","shared_art","shared_dining"].includes(r?.kind);
+    return ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study"].includes(r?.kind);
   }
   function canScheduleSocialWalk(proposal) {
     const clock = W.CivicationCalendar?.getClock?.();
     const end = W.CivicationCalendar?.getCurrentPhaseEndMinute?.();
     if (!proposal || proposal.dayIndex !== clock?.dayIndex || proposal.phase !== clock.phase
       || !Number.isInteger(clock.currentMinutes) || !Number.isInteger(proposal.startMinute)
-      || proposal.startMinute <= clock.currentMinutes || proposal.endMinute !== proposal.startMinute + 30
+      || proposal.startMinute <= clock.currentMinutes || !socialActivityDefinition(proposal.kind) || proposal.endMinute !== proposal.startMinute + socialActivityDefinition(proposal.kind).duration
       || !Number.isFinite(end) || proposal.endMinute >= Math.min(end,1440)
       || !socialActivityPlaceAllowed(proposal.kind,proposal.placeId)
       || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return false;
@@ -925,7 +928,7 @@
     const appointments = W.CivicationMailEngine?.getAcceptedWalkAppointments?.(clock.dayIndex);
     if (!Array.isArray(appointments)) return [];
     return appointments.filter(p => p?.status === "accepted" && p.dayIndex === clock.dayIndex
-      && socialActivityDefinition(p.kind) && Number.isInteger(p.startMinute) && p.endMinute === p.startMinute + 30
+      && socialActivityDefinition(p.kind) && Number.isInteger(p.startMinute) && p.endMinute === p.startMinute + socialActivityDefinition(p.kind).duration
       && p.startMinute >= 0 && p.endMinute < 1440 && norm(p.placeId) && norm(p.placeName))
       .sort((a,b) => a.startMinute - b.startMinute)
       .map(p => {
@@ -1082,7 +1085,7 @@
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
         const controls = p.completed || p.timeState==="elapsed" ? "" : !atPlace ? button(p.id,"map","Se møtested")
           : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
-          : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · 30 min"
+          : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'

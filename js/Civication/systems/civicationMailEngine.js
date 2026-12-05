@@ -501,7 +501,9 @@
       const p = ev?.activityProposal;
       if (!row || row.deleted || row.archived || row.resolved
         || ev?.actionId !== "invite" || ev?.channel !== "private"
-        || !["park_walk","park_training","park_art","restaurant_visit"].includes(p?.kind) || p.status !== "proposed") return { ok:false, reason:"not_pending" };
+        || !["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].includes(p?.kind) || p.status !== "proposed") return { ok:false, reason:"not_pending" };
+      const duration=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p.kind)?.duration ?? (p.kind==="library_shared_read"?45:p.kind==="library_shared_study"?60:30);
+      if(p.endMinute-p.startMinute!==duration)return {ok:false,reason:"invalid_time"};
       const kind = response?.kind;
       if (!["accepted", "declined", "counterproposed", "expired"].includes(kind))
         return { ok:false, reason:"invalid_response" };
@@ -516,7 +518,7 @@
         const end = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
         const start = kind === "accepted" ? p.startMinute : response.startMinute;
         if (!Number.isInteger(start) || start <= clock.currentMinutes
-          || !Number.isFinite(end) || start + 30 >= Math.min(end,1440))
+          || !Number.isFinite(end) || start + duration >= Math.min(end,1440))
           return { ok:false, reason:"invalid_time" };
         if (kind === "accepted" && window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(p) !== true)
           return {ok:false, reason:"schedule_conflict"};
@@ -529,10 +531,10 @@
       const seed = response.baseRelationshipLevel;
       const proposal = { ...p, status:kind, respondedAtMinute:clock.currentMinutes,
         ...(Number.isInteger(seed) && seed >= 0 && seed <= 5 ? {relationshipSeed:seed} : {}),
-        ...(kind === "counterproposed" ? { counterStartMinute:response.startMinute, counterEndMinute:response.startMinute+30 } : {}) };
+        ...(kind === "counterproposed" ? { counterStartMinute:response.startMinute, counterEndMinute:response.startMinute+duration } : {}) };
       const responseText = kind === "accepted" ? "Aktiviteten er avtalt."
         : kind === "declined" ? (response.reasonCode==="no_time_window"
-          ? "Vennen har ikke en ledig halvtime i denne fasen." : "Vennen takket nei.")
+          ? "Vennen har ikke nok ledig tid i denne fasen." : "Vennen takket nei.")
         : kind === "expired" ? "Tidspunktet passerte uten svar."
         : "Vennen foreslo et annet tidspunkt. Ingen ny avtale er bekreftet.";
       const next = { ...row, read:true, resolved:true, status:"resolved", resolvedAt:new Date().toISOString(),
@@ -550,8 +552,8 @@
       const row = (store.items || []).find(m => m.id === mailId && m.event?.id === mailId);
       const p = row?.event?.activityProposal;
       if (!row || row.deleted || row.archived || p?.status !== "counterproposed"
-        || !["park_walk","park_training","park_art","restaurant_visit"].includes(p.kind) || !Number.isInteger(p.counterStartMinute)
-        || p.counterEndMinute !== p.counterStartMinute + 30) return {ok:false,reason:"not_pending"};
+        || !["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].includes(p.kind) || !Number.isInteger(p.counterStartMinute)
+        || p.counterEndMinute !== p.counterStartMinute + (window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p.kind)?.duration ?? (p.kind==="library_shared_read"?45:p.kind==="library_shared_study"?60:30))) return {ok:false,reason:"not_pending"};
       const clock = window.CivicationCalendar?.getClock?.();
       const candidate = {...p,startMinute:p.counterStartMinute,endMinute:p.counterEndMinute};
       if (accept && (clock?.dayIndex !== p.dayIndex || clock.phase !== p.phase
@@ -598,14 +600,14 @@
     },
     getWalkInvitations(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
-        !row.deleted && !row.archived && ["park_walk","park_training","park_art","restaurant_visit"].includes(row.event?.activityProposal?.kind)
+        !row.deleted && !row.archived && ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendName:row.event.friendName,
         responseText:row.event.activityResponseText || "", ...row.event.activityProposal }));
     },
     getAcceptedWalkAppointments(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
-        ["park_walk","park_training","park_art","restaurant_visit"].includes(row.event?.activityProposal?.kind)
+        ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.status === "accepted"
         && (row.event.activityProposal.kind!=="restaurant_visit"||(!row.deleted&&!row.archived))
         && row.event.activityProposal.dayIndex === dayIndex
