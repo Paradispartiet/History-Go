@@ -718,5 +718,72 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(actual.find(r=>r.friend.id==="friend_demo_02").presence.locationId,"place:st_hanshaugen_park");
   assert.equal(actual.slice(0,2).every(r=>r.presence.source==="snapshot"&&engine.isOpenToContact(r.presence)),true);
   assert.equal(engine.activeLocations(locations,"afternoon").filter(x=>socialPlaces.some(p=>p.locationId===x.id)).length,2);
-  console.log("Civication shared activity and persistent activity checks passed.");
+  // Actual authored restaurant and friend profile, real invitation and
+  // calendar modules. Menu response and NOK wallet are explicit fixtures.
+  const venue=JSON.parse(read("data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json"));
+  const diningLoc=resolver.buildSocialPlaceFromPlace(venue);
+  assert.equal(diningLoc.socialPlaceType,"hospitality_food");
+  assert.equal(diningLoc.id,"place:cafe_engebret");
+  const diningLocations=resolver.mergeSocialPlacesIntoLocations(locations,[diningLoc]);
+  const diningSocial=[...socialPlaces,diningLoc];
+  const oda=friends.find(f=>f.id==="friend_demo_04");
+  const diningRows=engine.friendSnapshotRows(friends,"evening",snapshots,196,{locations:diningLocations,socialPlaces:diningSocial});
+  const odaRow=diningRows.find(r=>r.friend.id===oda.id);
+  assert.equal(odaRow.presence.locationId,diningLoc.id);
+  assert.equal(odaRow.presence.source,"snapshot");
+  assert.equal(engine.isOpenToContact(odaRow.presence),true);
+  assert.equal(engine.getSocialEncountersForLocation("evening",diningLoc.id,{friends,snapshots,locations:diningLocations,socialPlaces:diningSocial,dayIndex:196}).some(e=>e.friendId===oda.id),true);
+  window.CivicationHistoryGoPlaceLayer={getPlaces:()=>[venue]};
+  engine.getCityModel=async()=>({dayIndex:cal.getClock().dayIndex,phase:cal.getPhase(),snapshotPhase:"evening",
+    friends:engine.friendSnapshotRows(friends,"evening",snapshots,cal.getClock().dayIndex,{locations:diningLocations,socialPlaces:diningSocial}),
+    locations:diningLocations,socialPlaces:diningSocial,activeLocationIds:engine.activeLocations(diningLocations,cal.getPhase()).map(x=>x.id)});
+  vm.runInThisContext(read("js/Civication/systems/civicationMealPlan.js"));
+  vm.runInThisContext(read("js/Civication/core/civicationNokBudget.js"));
+  const mealPlan=window.CivicationMealPlan;
+  let diningWallet={balance:240,nok_v1:{active:true,version:1,restaurantPurchases:[]}},debits=0;
+  window.CivicationState={getWallet:()=>JSON.parse(JSON.stringify(diningWallet)),
+    updateWallet:w=>{debits++;diningWallet=JSON.parse(JSON.stringify(w));}};
+  cal.setClock({dayIndex:196,phase:"evening",currentMinutes:1140,dailyFlags:{}});
+  assert.equal(travel.takeMapTravel(venue,travel.previewMapTravel(venue)).ok,true);
+  assert.equal(cal.getClock().currentMinutes,1155);
+  const now=Date.now();
+  const menu={restaurant:{id:"fixture-db-id",slug:"engebret-cafe-oslo",name:"Engebret Café",city:"Oslo",
+    address:"Bankplassen 1, 0151 Oslo",latitude:59.9089512,longitude:10.742127100000062},
+    dish:{name:"Fixture servering",currency:"NOK",priceMinor:4900,priceKind:"exact"},match:{type:"exact"},
+    menu:{sourceUrl:"https://www.engebret-cafe.no/menymenu",observedAt:new Date(now-7200000).toISOString(),
+      lastCheckedAt:new Date(now-3600000).toISOString(),freshUntil:new Date(now+7200000).toISOString()}};
+  assert.equal(mealPlan.prepareDiningSelection(menu).ok,true);
+  const choice=mealPlan.getDiningSelection(venue.id);
+  assert.equal(choice.quote.amountMinor,4900);
+  const diningAction=engine.handleFriendAction("invite",oda.id,{friend:oda,snapshot:odaRow.presence,phase:"evening",locations:diningLocations});
+  const diningProposal={kind:"restaurant_visit",placeId:venue.id,placeName:venue.name,
+    dayIndex:196,phase:"evening",startMinute:1170,endMinute:1200,diningRow:choice.row,
+    restaurantId:choice.quote.restaurantId,dishName:choice.quote.dishName,amountMinor:choice.quote.amountMinor};
+  const diningInvite=messages.registerWalkInvitation(diningAction,diningProposal);
+  assert.equal(diningInvite.ok,true);
+  assert.equal(mail().getWalkInvitations(196)[0].amountMinor,4900);
+  assert.equal(messages.registerWalkInvitation(diningAction,diningProposal).ok,false);
+  assert.equal(debits,0);
+  assert.equal((await messages.simulateWalkInvitationResponse(diningInvite.event.id)).proposal.status,"accepted");
+  assert.equal(mail().getAcceptedWalkAppointments(196)[0].kind,"restaurant_visit");
+  assert.equal(debits,0);
+  assert.equal(bridge().socialWalkAction(diningInvite.event.id,"wait").ok,true);
+  assert.equal(cal.getClock().currentMinutes,1170);
+  assert.equal(debits,0);
+  assert.equal(bridge().socialWalkAction(diningInvite.event.id,"complete").ok,true);
+  assert.equal(cal.getClock().currentMinutes,1200);
+  assert.equal(diningWallet.balance,191);
+  assert.equal(debits,1);
+  assert.equal(bridge().acceptedSocialWalks()[0].completed,true);
+  assert.equal(bridge().socialWalkAction(diningInvite.event.id,"complete").ok,false);
+  assert.equal(debits,1);
+  assert.equal(bridge().getLeisureHistoryPage().items[0].kind,"shared_dining");
+  assert.equal(bridge().getLeisureHistoryPage().items[0].costNok,49);
+  assert.equal(messages.getSocialRelationship(oda.id).familiarity,1);
+  assert.equal(window.CivicationNokBudget.monthlyCashFlow(diningWallet,cal.getGameDate(196).slice(0,7)).restaurantCents,4900);
+  cal.resetForNewDay();
+  assert.equal(bridge().reconcileDiningPayments().applied,0);
+  assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_dining").length,1);
+  assert.equal(messages.getSocialRelationship(oda.id).familiarity,1);
+  console.log("Civication shared activity and paid restaurant checks passed.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
