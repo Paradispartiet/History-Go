@@ -119,6 +119,39 @@ async function main(){
   assert.equal(cal.getClock().currentMinutes,1170);
   assert.equal(writes.filter(k=>k==="hg_civi_wallet_v1"||k==="hg_civi_calendar_v1"||k==="civi.socialRelationships.v1").length,0);
   assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_dining").length,1);
-  console.log("PASS: actual dining invitation, reply, payment, calendar, relationship, next day and cancellation");
+  // Fail the actual calendar's storage write after the wallet debit.
+  // Cancellation must consult the wallet even before calendar recovery.
+  cal.resetForNewDay();
+  cal.setClock({phase:"evening",currentMinutes:1140});
+  assert.equal(currentMeal.prepareDiningSelection(menu).ok,true);
+  assert.equal(travel.takeMapTravel(place,travel.previewMapTravel(place)).ok,true);
+  const thirdAction=engine.handleFriendAction("invite",oda.id,{friend:oda,snapshot:rowForDay(3).presence,phase:"evening",locations});
+  const thirdInvite=window.CivicationFriendMessages.registerWalkInvitation(thirdAction,{...proposal,dayIndex:3,
+    diningRow:currentMeal.getDiningSelection(place.id).row});
+  assert.equal(thirdInvite.ok,true);
+  const thirdId=thirdInvite.event.id;
+  assert.equal((await window.CivicationFriendMessages.simulateWalkInvitationResponse(thirdId)).proposal.status,"accepted");
+  assert.equal(bridge().socialWalkAction(thirdId,"wait").ok,true);
+  const originalWrite=localStorage.setItem;
+  localStorage.setItem=function(key,value){
+    if(key==="hg_civi_calendar_v1")throw Error("calendar storage fixture");
+    return originalWrite.call(this,key,value);
+  };
+  writes.length=0;
+  const partial=bridge().socialWalkAction(thirdId,"complete");
+  assert.equal(partial.reason,"calendar_recovery_pending");
+  assert.equal(window.CivicationState.getWallet().balance,142);
+  assert.equal(cal.getClock().currentMinutes,1170);
+  assert.equal(mail().cancelDiningInvitation(thirdId).reason,"already_paid");
+  assert.equal(window.CivicationState.getWallet().balance,142);
+  assert.equal(writes.filter(k=>k==="hg_civi_wallet_v1").length,1);
+  localStorage.setItem=originalWrite;
+  assert.equal(bridge().reconcileDiningPayments().applied,1);
+  assert.equal(cal.getClock().currentMinutes,1200);
+  assert.equal(bridge().getLeisureHistory().filter(r=>r.kind==="shared_dining").length,2);
+  assert.equal(bridge().reconcileDiningPayments().applied,0);
+  assert.equal(window.CivicationFriendMessages.getSocialRelationship(oda.id).familiarity,2);
+  assert.equal(writes.filter(k=>k==="hg_civi_wallet_v1").length,1);
+  console.log("PASS: actual dining invitation, payment, cancellation and recovery after storage failure");
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
