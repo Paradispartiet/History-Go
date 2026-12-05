@@ -495,17 +495,28 @@ test("phone dialogue is read faster than a letter from the same sender", () => {
 });
 
 test("recorded pilot clips finish, fall back, and ignore errors after stop", () => {
-  const begin = source.indexOf("  function stopStoryAudio()");
+  const begin = source.indexOf("  function updateClipControls(");
   const end = source.indexOf("  function updateAtmosphereGain()", begin);
   let clip, timeout;
   const events = [];
+  const positions = new Map();
+  const rewindButton = {hidden: true};
+  const otherButton = {hidden: false};
+  const panel = {querySelector: selector => selector === "[data-lifestory-audio-rewind]" ? rewindButton : null};
+  const otherPanel = {querySelector: selector => selector === "[data-lifestory-audio-rewind]" ? otherButton : null};
   const context = {
+    Event, audioOwner: panel,
     state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
     atmosphereDucked: false, storyClip: null, audioUtterance: null,
     AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
     window: {
+      localStorage: {
+        getItem: key => positions.get(key),
+        setItem: (key, value) => positions.set(key, value),
+        removeItem: key => positions.delete(key)
+      },
       Audio: class {
-        constructor(url) { this.url = url; clip = this; }
+        constructor(url) { this.url = url; this.duration = 20; this.currentTime = 0; clip = this; }
         play() { return Promise.resolve(); }
         pause() {}
       },
@@ -514,19 +525,46 @@ test("recorded pilot clips finish, fall back, and ignore errors after stop", () 
     }
   };
   const api = vm.runInNewContext(source.slice(begin, end) +
-    "; ({renholderPilotClip, playStoryClip, stopStoryAudio})", context);
+    "; ({renholderPilotClip, playStoryClip, stopStoryAudio, updateClipControls})", context);
   const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
   assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
   assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
-  const play = () => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"));
+  const play = (restart = false) => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"), restart);
   play();
+  clip.duration = NaN;
+  api.updateClipControls(panel);
+  assert.equal(rewindButton.hidden, true);
+  clip.duration = 20;
+  clip.onloadedmetadata();
+  assert.equal(rewindButton.hidden, false);
+  api.updateClipControls(otherPanel);
+  assert.equal(otherButton.hidden, true);
   clip.onplaying();
-  clip.onended();
+  clip.currentTime = 8.5;
+  api.stopStoryAudio();
+  assert.equal(rewindButton.hidden, true);
   play();
+  clip.onloadedmetadata();
+  assert.equal(clip.currentTime, 8);
+  assert.equal(rewindButton.hidden, false);
+  api.stopStoryAudio();
+  play(true);
+  clip.onloadedmetadata();
+  assert.equal(clip.currentTime, 0);
+  clip.currentTime = 4;
+  clip.ontimeupdate();
+  clip.onended();
+  assert.equal(positions.size, 0);
+  assert.equal(rewindButton.hidden, true);
+  play();
+  clip.onloadedmetadata();
+  assert.equal(rewindButton.hidden, false);
   timeout();
+  assert.equal(rewindButton.hidden, true);
   play();
   api.stopStoryAudio();
   clip.onerror();
+  assert.equal(rewindButton.hidden, true);
   assert.deepEqual(events, ["ended", "fallback"]);
 });
 
