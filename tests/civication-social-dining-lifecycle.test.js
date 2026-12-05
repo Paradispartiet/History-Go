@@ -39,7 +39,7 @@ assert.equal(row.presence.locationId,social.locationId);
 assert.equal(row.presence.source,"snapshot");
 assert.equal(engine.isOpenToContact(row.presence),true);
 assert.equal(engine.activeLocations(locations,"evening").some(l=>l.id===social.locationId),true);
-window.CivicationHistoryGoPlaceLayer={getPlaces:()=>[place,finPlace]};
+window.CivicationHistoryGoPlaceLayer={getPlaces:()=>[place,finPlace],getCatalogPlace:id=>[place,finPlace].find(p=>p.id===id)};
 window.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
 window.CivicationNextActionSelector={getCurrent:()=>null};
 engine.getCityModel=async()=>({dayIndex:cal.getClock().dayIndex,phase:cal.getPhase(),snapshotPhase:"evening",
@@ -49,11 +49,23 @@ const menu={restaurant:{id:"fixture-db-engebret",slug:"engebret-cafe-oslo",name:
   dish:{name:"Testservering",priceMinor:4900,priceKind:"exact",currency:"NOK"},match:{type:"exact"},
   menu:{sourceUrl:"https://www.engebret-cafe.no/menymenu",observedAt:new Date(now-7200000).toISOString(),
     lastCheckedAt:new Date(now-3600000).toISOString(),freshUntil:new Date(now+7200000).toISOString()}};
+function arriveEarlier(place,phase,minute){
+  cal.setClock({phase:"lunch",currentMinutes:780});
+  const q=travel.previewMapTravel(place);
+  assert.equal(q.ok,true);
+  assert.equal(travel.estimateMapTravelMinutes(place.id),q.durationMinutes);
+  assert.equal(q.durationMinutes>15,true,"real catalog travel is not a fixed 15-minute trip");
+  assert.equal(travel.takeMapTravel(place,q).ok,true);
+  assert.equal(cal.getClock().currentMinutes,780+q.durationMinutes);
+  assert.equal(travel.estimateMapTravelMinutes(place.id),0);
+  assert.equal(cal.getClock().currentMinutes<minute,true);
+  cal.setClock({phase,currentMinutes:minute});
+}
 async function main(){
   state.updateWallet({balance:240,nok_v1:{active:true,version:1,restaurantPurchases:[]},legacy:{preserved:true}});
   cal.setClock({startDateISO:"2026-01-01",dayIndex:1,phase:"evening",currentMinutes:1140,dailyFlags:{}});
   assert.equal(meal.prepareDiningSelection(menu).ok,true);
-  assert.equal(travel.takeMapTravel(place,travel.previewMapTravel(place)).ok,true);
+  arriveEarlier(place,"evening",1155);
   assert.equal(cal.getClock().currentMinutes,1155);
   const action=engine.handleFriendAction("invite",oda.id,{friend:oda,snapshot:rowForDay(1).presence,phase:"evening",locations});
   assert.equal(action.ok,true);
@@ -105,7 +117,7 @@ async function main(){
   const currentMeal=window.CivicationMealPlan;
   cal.setClock({phase:"evening",currentMinutes:1140});
   assert.equal(currentMeal.prepareDiningSelection(menu).ok,true);
-  assert.equal(travel.takeMapTravel(place,travel.previewMapTravel(place)).ok,true);
+  arriveEarlier(place,"evening",1155);
   const nextAction=engine.handleFriendAction("invite",oda.id,{friend:oda,snapshot:rowForDay(2).presence,phase:"evening",locations});
   const nextInvite=window.CivicationFriendMessages.registerWalkInvitation(nextAction,{...proposal,dayIndex:2,
     diningRow:currentMeal.getDiningSelection(place.id).row});
@@ -130,7 +142,7 @@ async function main(){
   cal.resetForNewDay();
   cal.setClock({phase:"evening",currentMinutes:1140});
   assert.equal(currentMeal.prepareDiningSelection(menu).ok,true);
-  assert.equal(travel.takeMapTravel(place,travel.previewMapTravel(place)).ok,true);
+  arriveEarlier(place,"evening",1155);
   const thirdAction=engine.handleFriendAction("invite",oda.id,{friend:oda,snapshot:rowForDay(3).presence,phase:"evening",locations});
   const thirdInvite=window.CivicationFriendMessages.registerWalkInvitation(thirdAction,{...proposal,dayIndex:3,
     diningRow:currentMeal.getDiningSelection(place.id).row});
@@ -175,7 +187,7 @@ async function main(){
   assert.equal(currentMeal.prepareDiningSelection(finMenu).ok,true);
   assert.equal(currentMeal.getDiningSelection(place.id),null);
   assert.equal(currentMeal.getDiningSelection(finPlace.id).quote.amountMinor,7900);
-  assert.equal(travel.takeMapTravel(finPlace,travel.previewMapTravel(finPlace)).ok,true);
+  arriveEarlier(finPlace,"evening",1155);
   const finAction=engine.handleFriendAction("invite",mariam.id,{friend:mariam,snapshot:finRow(4).presence,phase:"evening",locations});
   assert.equal(finAction.ok,true);
   const finInvite=window.CivicationFriendMessages.registerWalkInvitation(finAction,{...proposal,

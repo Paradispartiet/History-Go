@@ -48,11 +48,23 @@ function prepare(place,kind,start,duration){
   assert.equal(invite.event.activityProposal.costNok,0);
   return invite.event.id;
 }
+function arriveEarlier(place,phase,minute){
+  cal.setClock({phase:"lunch",currentMinutes:780});
+  const q=travel.previewMapTravel(place);
+  assert.equal(q.ok,true);
+  assert.equal(travel.estimateMapTravelMinutes(place.id),q.durationMinutes);
+  assert.equal(q.durationMinutes>15,true,"real catalog travel is not a fixed 15-minute trip");
+  assert.equal(travel.takeMapTravel(place,q).ok,true);
+  assert.equal(cal.getClock().currentMinutes,780+q.durationMinutes);
+  assert.equal(travel.estimateMapTravelMinutes(place.id),0);
+  assert.equal(cal.getClock().currentMinutes<minute,true);
+  cal.setClock({phase,currentMinutes:minute});
+}
 async function main(){
   state.updateWallet({balance:240,nok_v1:{active:true,version:1,restaurantPurchases:[]}});
   cal.setClock({startDateISO:"2026-01-01",dayIndex:1,phase:"afternoon",currentMinutes:900,dailyFlags:{}});
   assert.equal(bridge.socialActivityPlaceAllowed("library_shared_read","gamle_deichman"),false);
-  assert.equal(travel.takeMapTravel(places[0],travel.previewMapTravel(places[0])).ok,true);
+  arriveEarlier(places[0],"afternoon",915);
   const id=prepare(places[0],"library_shared_read",930,45);
   assert.equal((await messages.simulateWalkInvitationResponse(id)).proposal.status,"accepted");
   assert.equal(bridge.canScheduleSocialWalk({kind:"library_shared_study",placeId:places[0].id,placeName:places[0].name,dayIndex:1,phase:"afternoon",startMinute:945,endMinute:1005}),false);
@@ -66,7 +78,7 @@ async function main(){
   assert.equal(state.getWallet().balance,240);
   cal.resetForNewDay();
   cal.setClock({phase:"evening",currentMinutes:1140});
-  assert.equal(travel.takeMapTravel(places[1],travel.previewMapTravel(places[1])).ok,true);
+  arriveEarlier(places[1],"evening",1155);
   const sid=prepare(places[1],"library_shared_study",1170,60);
   const reply=await messages.simulateWalkInvitationResponse(sid);
   assert.equal(reply.proposal.status,"counterproposed");
