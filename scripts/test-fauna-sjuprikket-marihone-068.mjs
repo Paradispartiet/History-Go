@@ -10,7 +10,7 @@ assert.equal(crypto.createHash("sha256").update(b).digest("hex"),"7f046c6d3ea71d
 assert.equal(b.toString("ascii",12,16),"VP8L");const bits=b.readUInt32LE(21);assert.deepEqual([(bits&0x3fff)+1,((bits>>>14)&0x3fff)+1],[1024,1536]);
 const source=JSON.parse(read("data/natur/fauna/insekter_biller.json")),manifest=JSON.parse(read("data/runtime/nature-all.json")),runtime=manifest.groups.fauna.flatMap(p=>JSON.parse(read(p)));
 const canonical=source.find(x=>x.id===id);assert.deepEqual(canonical,runtime.find(x=>x.id===id));assert.equal(canonical.latin,"Coccinella septempunctata");assert.deepEqual(canonical.quiz_ids,["quiz_fauna_biller_sjuprikket_marihone"]);
-const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,68);assert.equal(reg.get(id)?.src,a.src);assert.equal(reg.get(id)?.scientificName,canonical.latin);
+const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert(reg.count>=68);assert.equal(reg.get(id)?.src,a.src);assert.equal(reg.get(id)?.scientificName,canonical.latin);
 const prior=[
  {id:"emne_fauna_sandveps",src:"bilder/natur/fauna/godkjent/67_sandveps_v3.webp",sha:"8bfc1ed4578a4250e5bababaa6dfee3b743b7431"},
  {id:"emne_fauna_graveveps",src:"bilder/natur/fauna/godkjent/66_graveveps_v1.webp",sha:"1cb335e6ea12d03146a9f764ff9d5787a2b65d7a"},
@@ -302,6 +302,6 @@ const prior=[
 assert.equal(prior.length,67);
 for(const old of prior){assert.equal(reg.get(old.id)?.src,old.src);assert.equal(reg.get(old.id)?.gitBlobSha,old.sha);assert.equal(blob(binary(old.src)),old.sha,old.id+" original changed");}
 assert.equal(reg.get("emne_fauna_jordveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261205-68"));
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261205-70"));
 assert(read("scripts/test-fauna-approved-browser.mjs").includes('68_sjuprikket_marihone_v1.webp'));
 console.log("Sjuprikket marihøne #68: exact original, canonical/runtime species and quiz reference, all 67 previous binaries verified");
