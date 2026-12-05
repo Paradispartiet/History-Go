@@ -126,6 +126,7 @@
         create("p", "Restaurantkjøp gjennomført denne spilluken: " +
           kr(summary.purchasedMinor) + " (allerede trukket fra kontoen).", details);
       }
+      if(summary.diningPurchasedMinor>0)create("p","Gjennomførte sosiale serveringsbesøk denne spilluken: "+kr(summary.diningPurchasedMinor)+" (allerede trukket fra kontoen).",details);
       if (summary.hasUncertainPrices) {
         create("p", "Restbeløpet er en øvre grense basert på kjente og laveste priser. " +
           "Ukjente priser kan øke kostnaden.", details).className = "muted";
@@ -399,7 +400,7 @@
             select.addEventListener("click",()=>{
               const prepared=model.prepareDiningSelection?.(row,Date.now());
               result.textContent=prepared?.ok
-                ? "Serveringen er valgt for dagens spilldag: "+prepared.quote.dishName+" · "+kr(prepared.quote.amountMinor)+". Ingen betaling eller avtale. Sosial gjennomføring kommer senere."
+                ? "Serveringen er valgt for dagens spilldag: "+prepared.quote.dishName+" · "+kr(prepared.quote.amountMinor)+". Ingen betaling eller avtale ennå. Se stedskortet for mulige fiktive møter."
                 : "Valget kunne ikke lagres. Krever fersk, eksakt pris fra restaurantens egen menykilde.";
             });
             const map=create("button","Se serveringssted på spillkartet",item);map.type="button";map.className="btn";

@@ -254,14 +254,16 @@
     return {
       ...createInviteMessageFromFriendAction(actionResult),
       title: definition.label+" – forslag til "+firstName(ctx.friendName),
-      body: (p.kind==="park_walk"?"Vil du gå en tur":p.kind==="park_training"?"Vil du trene rolig utendørs":"Vil du se på skulpturene og snakke om dem")+" ved " + norm(p.placeName) + " kl. " + label(p.startMinute)
+      body: (p.kind==="park_walk"?"Vil du gå en tur":p.kind==="park_training"?"Vil du trene rolig utendørs":p.kind==="restaurant_visit"?"Vil du ta en halvtime til et serveringsbesøk":"Vil du se på skulpturene og snakke om dem")+" ved " + norm(p.placeName) + " kl. " + label(p.startMinute)
         + " i dag? Vi setter av 30 minutter. Gi beskjed om det passer.",
       status: "pending_response",
       sourcePlaceId: norm(p.placeId),
       activityProposal: { kind: p.kind, placeId: norm(p.placeId), placeName: norm(p.placeName),
         dayIndex: p.dayIndex, gameDate: date, phase: p.phase,
         startMinute: p.startMinute, endMinute: p.endMinute, durationMinutes: 30,
-        costNok: 0, status: "proposed" }
+        costNok: p.kind==="restaurant_visit"?p.amountMinor/100:0, status: "proposed",
+        ...(p.kind==="restaurant_visit"?{diningRow:JSON.parse(JSON.stringify(p.diningRow)),
+          restaurantId:p.restaurantId,dishName:p.dishName,amountMinor:p.amountMinor}:{}) }
     };
   }
 
@@ -272,7 +274,7 @@
     if (!Array.isArray(inbox)) return { ok: false, reason: "inbox_unavailable" };
     if (inbox.some(row => {
       const ev = row?.event || row;
-      return ["park_walk","park_training","park_art"].includes(ev?.activityProposal?.kind)
+      return ["park_walk","park_training","park_art","restaurant_visit"].includes(ev?.activityProposal?.kind)
         && ev.activityProposal.dayIndex === message.activityProposal.dayIndex
         && ev.friendId === message.friendId;
     })) return { ok: false, reason: "already_proposed_today" };
@@ -302,7 +304,7 @@
       || clock.currentMinutes !== before.currentMinutes) return {ok:false, reason:"stale"};
     const row = model.friends?.find(r => r.friend?.id === ev.friendId);
     const loc = model.locations?.find(l => l.id === ev.locationId && l.sourcePlaceId === p.placeId
-      && l.socialPlaceType === "park_public_space");
+      && l.socialPlaceType === (p.kind==="restaurant_visit"?"hospitality_food":"park_public_space"));
     const preference = row?.friend?.socialActivityPreferences?.[p.kind];
     if (!loc || !model.activeLocationIds?.includes(loc.id) || !preference
       || row.presence?.source !== "snapshot" || row.presence.locationId !== loc.id

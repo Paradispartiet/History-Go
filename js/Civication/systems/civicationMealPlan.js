@@ -598,8 +598,7 @@
     catch{return null;}
   }
   let diningPaymentInFlight=false;
-  // This core is deliberately not called by any UI until the social
-  // appointment and calendar recovery integration are enabled.
+  // Called only at completion of an accepted simulated appointment.
   function settleSocialDining(mailId,nowMillis=Date.now()) {
     const fail=reason=>({ok:false,reason});
     if(typeof mailId!=="string"||!mailId.trim()||mailId.length>240)return fail("INVALID_APPOINTMENT");
@@ -613,6 +612,8 @@
       if(!receipts)return fail("INVALID_PURCHASE_HISTORY");
       const existing=receipts.find(r=>r.mailId===mailId);
       if(existing)return {ok:true,applied:false,receipt:clone(existing)};
+      if(receipts.some(r=>!clock?.leisureHistory?.some(a=>a.id===r.activity.id)))
+        return fail("CALENDAR_RECOVERY_PENDING");
       const appt=window.CivicationMailEngine?.getAcceptedWalkAppointments?.(clock?.dayIndex)?.find(p=>p.id===mailId);
       if(appt?.kind!=="restaurant_visit"||appt.status!=="accepted"||appt.dayIndex!==clock?.dayIndex
         ||appt.phase!==clock.phase||clock.currentMinutes!==appt.startMinute||appt.endMinute!==appt.startMinute+30

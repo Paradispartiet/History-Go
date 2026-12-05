@@ -1043,6 +1043,8 @@
       + "." + String(minute % 60).padStart(2, "0");
     const button = (id,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'
       + escapeHtml(id) + '" data-civi-walk-action="' + escapeHtml(action) + '">'+escapeHtml(label)+'</button>';
+    const diningLabel=p=>p.kind==="restaurant_visit"&&Number.isSafeInteger(p.amountMinor)
+      ?'<small>'+escapeHtml(p.dishName+" · "+(p.amountMinor/100)+" kr for egen servering · ingen ekte bestilling")+'</small>':"";
     const html = '<h4>Felles aktiviteter</h4><p class="muted">Fiktive personers svar i simuleringen. Ikke sanntidskontakt.</p><ul>'
       + invites.filter(p=>p.status!=="accepted").map(p=>{
         const controls = p.status==="proposed" ? button(p.id,"reply","Sjekk simulert svar")
@@ -1050,18 +1052,19 @@
             +'–'+escapeHtml(timeLabel(p.counterEndMinute))+'</small>'+button(p.id,"accept","Godta ny tid")+button(p.id,"decline","Takk nei") : "";
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))
-          +'</small><small>'+escapeHtml(p.responseText||(p.status==="proposed"?"Venter på svar":"Ingen avtale"))+'</small>'+controls+'</li>';
+          +'</small><small>'+escapeHtml(p.responseText||(p.status==="proposed"?"Venter på svar":"Ingen avtale"))+'</small>'+diningLabel(p)+controls+'</li>';
       }).join("")
       + walks.map(p=>{
         const here = W.CivicationTravelState?.getCurrentLocation?.();
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
         const controls = p.completed || p.timeState==="elapsed" ? "" : !atPlace ? button(p.id,"map","Se møtested")
           : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
-          : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · 30 min");
+          : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · 30 min"
+            +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
           +escapeHtml(p.completed?"Gjennomført":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
-          +'</small>'+controls+'</li>';
+          +'</small>'+diningLabel(p)+controls+'</li>';
       }).join("")+'</ul>';
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");

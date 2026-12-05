@@ -469,7 +469,7 @@
   }
 
   function walkProposalAtPlace(place, contact, kind="park_walk") {
-    if (!contact?.here || contact.encounter.socialPlaceType !== "park_public_space") return null;
+    if (!contact?.here || contact.encounter.socialPlaceType !== (kind==="restaurant_visit"?"hospitality_food":"park_public_space")) return null;
     const clock = window.CivicationCalendar?.getClock?.();
     const phaseEnd = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
     const bridge=window.CivicationSpatialDayBridge;
@@ -481,6 +481,12 @@
     if (endMinute >= Math.min(1440, phaseEnd)) return null;
     const proposal={kind,placeId:String(place.id),placeName:String(place.name),
       dayIndex:clock.dayIndex,phase:clock.phase,startMinute,endMinute};
+    if(kind==="restaurant_visit"){
+      const selection=window.CivicationMealPlan?.getDiningSelection?.(String(place.id));
+      if(!selection?.quote?.affordable)return null;
+      Object.assign(proposal,{diningRow:selection.row,restaurantId:selection.quote.restaurantId,
+        dishName:selection.quote.dishName,amountMinor:selection.quote.amountMinor});
+    }
     return bridge.canScheduleSocialWalk?.(proposal)===true?proposal:null;
   }
 
@@ -494,10 +500,10 @@
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her.</p>';
       return note + "<ul>" + contacts.map(contact => {
         const { encounter: e, here } = contact;
-        const proposals = ["park_walk","park_training","park_art"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
+        const proposals = ["park_walk","park_training","park_art","restaurant_visit"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
         const alreadyProposed = (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
           const ev = row?.event || row;
-          return ["park_walk","park_training","park_art"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
+          return ["park_walk","park_training","park_art","restaurant_visit"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
             && ev.activityProposal.dayIndex === clock?.dayIndex;
         });
         const pending = pendingPlaceApproach(e);
@@ -512,10 +518,13 @@
             ? proposals.map(proposal=>'<button type="button" data-place-approach-friend="'+escapeHtml(e.friendId)
               +'" data-place-approach-location="'+escapeHtml(e.locationId)
               +'" data-place-walk-kind="'+escapeHtml(proposal.kind)+'" data-place-walk-start="'+proposal.startMinute
+              +'" data-place-amount="'+escapeHtml(String(proposal.amountMinor??0))+'" data-place-dish="'+escapeHtml(proposal.dishName||"")
               +'">Foreslå '+escapeHtml(window.CivicationSpatialDayBridge.socialActivityDefinition(proposal.kind).label.toLowerCase())
-              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' (30 min · 0 kr)</button>').join("")
+              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' (30 min · '+escapeHtml(proposal.kind==="restaurant_visit"?proposal.dishName+" · "+(proposal.amountMinor/100)+" kr for deg":"0 kr")+')</button>').join("")
               +(proposals.length?'<small>Forslag, ikke bekreftet avtale.</small>':"")
             : alreadyProposed ? "<p>Du har allerede foreslått en aktivitet i dag.</p>" : "")
+          + (here&&e.socialPlaceType==="hospitality_food"&&!alreadyProposed&&!proposals.length
+            ?'<small>Velg en fersk, eksakt priset servering i Kommers før du foreslår besøket. Sjekk også saldo og ledig tid.</small>':"")
           + "</li>";
       }).join("") + "</ul>";
     } catch (error) {
@@ -525,7 +534,7 @@
   }
 
   let approachInFlight = false;
-  async function approachAtPlace(place, friendId, locationId, walkStart = null, kind="park_walk") {
+  async function approachAtPlace(place, friendId, locationId, walkStart = null, kind="park_walk", quotedAmount=0,quotedDish="") {
     if (approachInFlight || !place || !_placeMenu || _placeMenu.root.hidden) return false;
     approachInFlight = true;
     try {
@@ -539,6 +548,7 @@
       if (!contact) return false;
       const proposal = walkStart === null ? null : walkProposalAtPlace(place, contact,kind);
       if (walkStart !== null && (!proposal || proposal.startMinute !== walkStart)) return false;
+      if(kind==="restaurant_visit"&&(!proposal||proposal.amountMinor!==quotedAmount||proposal.dishName!==quotedDish))return false;
       if (!proposal && pendingPlaceApproach(contact.encounter)) return false;
       const action = engine.handleFriendAction(proposal ? "invite" : "approach", friendId, {
         friend: contact.friend, snapshot: contact.snapshot, phase: model.snapshotPhase,
@@ -682,7 +692,8 @@
       button.disabled = true;
       const walkStart = button.hasAttribute("data-place-walk-start") ? Number(button.getAttribute("data-place-walk-start")) : null;
       const ok = await approachAtPlace(place, button.getAttribute("data-place-approach-friend"),
-        button.getAttribute("data-place-approach-location"), walkStart,button.getAttribute("data-place-walk-kind")||"park_walk");
+        button.getAttribute("data-place-approach-location"), walkStart,button.getAttribute("data-place-walk-kind")||"park_walk",
+        Number(button.getAttribute("data-place-amount")||0),button.getAttribute("data-place-dish")||"");
       if (token !== _peopleRequestToken || _activeMenuPlace?.id !== place.id || root.hidden) return;
       _placeMenu.feedback.textContent = ok
         ? (walkStart === null ? "Henvendelsen er lagt i Personlige meldinger. Vent på svar."
