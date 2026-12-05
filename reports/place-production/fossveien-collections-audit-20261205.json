@@ -50,7 +50,16 @@
         "height": 4900,
         "credit": "Nasjonalbiblioteket / Wikimedia Commons",
         "date": "Unknown (portrait subject died 1913; digital capture metadata is not the photograph date)",
-        "next": "Download exact original, hash, validate, visually review, then use existing portrait attribution contract."
+        "next": "Download exact original, hash, validate, visually review, then use existing portrait attribution contract.",
+        "licenseEvidence": {
+          "reviewedAt": "2026-12-05",
+          "commonsReviewDate": "2015-06-13",
+          "license": "No known copyright restrictions",
+          "licenseUrl": "https://www.flickr.com/commons/usage/",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Anne_Bolette_Holsen.jpg",
+          "notice": "Previous CC BY-SA 2.0 label expressly uncertain; preserve rights statement rather than replacing with CC0."
+        },
+        "importBlocker": "Direct original download unavailable in current environment (DNS resolution failed). Prepared importer requires network and compares the original against Wikimedia imageinfo SHA-1 and dimensions; no app activation."
       }
     }
   ],
@@ -58,7 +67,7 @@
     {
       "name": "Christiania Seildugsfabrik",
       "proposedId": "christiania_seildugsfabrik",
-      "status": "blocked_original_logo_unverified",
+      "status": "historical_emblem_located_rights_and_derivative_pending",
       "text": "Industribedriften ble etablert ved Øvre Foss i 1856 for å produsere seilduk til skipsflåten. Fabrikkdriften ved Akerselva opphørte i 1960 etter fusjon; den videre virksomheten under navnet Fortex må skilles fra dette stedet.",
       "sources": [
         "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
@@ -66,6 +75,15 @@
         "https://byggogbevar.no/blogg/seilduksfabrikken/seilduken-en-grunderhistorie/"
       ],
       "assetCandidates": [
+        {
+          "url": "https://www.golfhistorie.no/assets/files/jubileumsboker/oslo-golfklubb-1924-1949.pdf#page=125",
+          "publication": "Oslo Golfklubb 1924–1949, jubileumsbok",
+          "year": 1949,
+          "pdfPage": 125,
+          "visualReview": "Reviewed actual PDF page screenshot: lower advertisement explicitly names Christiania Seildugsfabrik, Oslo; diamond-shaped emblem superimposed on factory aerial photograph. Do not reconstruct unclear monogram from low-resolution scan.",
+          "rights": "Not cleared for app reproduction. Author and rights status of advertisement/emblem not established.",
+          "status": "reference_only_not_publishable"
+        },
         {
           "url": "https://www.oslobilder.no/NF/NF.21429-228-004",
           "note": "Album fra fabrikken; metadata search match for skilt. Not visually checked; not evidence of a logo."
@@ -75,7 +93,12 @@
         "Øvre spinneri i Nydalen (seilduksfabrikken_nydalen)",
         "Fortex på Bryn"
       ],
-      "rule": "Do not invent a logo or present a factory photo as the historic logo."
+      "rule": "Do not invent a logo or present a factory photo as the historic logo.",
+      "additionalAuthority": {
+        "wikidata": "Q11963730",
+        "source": "https://commons.wikimedia.org/wiki/Category:Christiania_Seildugsfabrik",
+        "note": "Category identifies Fossveien 24 and provides contemporary and historical building photographs; these are not substitutes for the historic company emblem."
+      }
     }
   ],
   "historicalEvents": [
