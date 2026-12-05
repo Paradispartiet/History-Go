@@ -41,12 +41,23 @@
     return saved?.rolle !== "ekspeditor" || (saved.dag === 1 && !saved.spilteScener?.includes(SCENE));
   }
 
+  const SECOND_SHIFT_RESERVED_SOURCES = new Set([
+    "ekspeditor_lukking_001", "ekspeditor_lukking_002",
+    "job_ekspeditor_week1_first_week_behind_counter",
+    "ekspeditor_kundemote_001", "job_ekspeditor_week1_customer_thinks_you_decide"
+  ]);
+
   function useSupplementalMail(mail, plannedMail, roleScope) {
-    if (roleScope !== "ekspeditor" || plannedMail?.id !== MAIL || !canStartPilot()) return true;
+    if (roleScope !== "ekspeditor") return true;
+    const saved = W.CivicationLifestoryState?.load?.();
+    const secondShift = saved?.rolle === "ekspeditor" && saved.dag === 2 &&
+      saved.kalenderDag === Number(W.CivicationCalendar?.getClock?.()?.dayIndex);
+    const firstShift = plannedMail?.id === MAIL && canStartPilot();
+    if (!firstShift && !secondShift) return true;
     // Some "people" candidates are explicitly private even though their
     // catalog belongs to a role. Don't turn dinner at home into paid work.
     if (mail?.channel === "private" || mail?.messageChannel === "private" || mail?.mail_class === "private_message") return false;
-    return !FIRST_SHIFT_RESERVED_SOURCES.has(mail?.id);
+    return !(firstShift ? FIRST_SHIFT_RESERVED_SOURCES : SECOND_SHIFT_RESERVED_SOURCES).has(mail?.id);
   }
 
   function preparePlannedEvent(event) {

@@ -352,7 +352,7 @@
       reason = "delivered_items_in_phase";
     }
 
-    const storyCheckpoint = canAdvance ? window.CivicationLifestoryUI?.joblessPhaseCheckpoint?.(phase) : null;
+    const storyCheckpoint = canAdvance ? window.CivicationLifestoryUI?.calendarStoryCheckpoint?.(phase) : null;
     if (storyCheckpoint) {
       canAdvance = false;
       reason = "lifestory_phase_checkpoint";
@@ -477,6 +477,7 @@
     try { await window.CivicationDailyMailBuilder?.enqueueNext?.(window.HG_CiviEngine || null, {
       ignorePending: false, forceNew: fromPhase === "day_end",
       samePhaseOnly: window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
+        || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
     }); } catch {}
     try { window.dispatchEvent(new Event("updateProfile")); } catch {}
 

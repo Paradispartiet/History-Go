@@ -98,6 +98,47 @@ kandidater = Runner.getCandidateScenes(state2, content).map((s) => s.id);
 assert.ok(kandidater.includes("d2_meldekort_ok"), "sendt meldekort => alt i orden-scenen");
 assert.ok(!kandidater.includes("d2_frist_stress"), "frist-stress skal ikke være kandidat når kortet ble sendt");
 
+// The two obligations are independent. Exercise all four combinations through
+// days 1–3, then prove confirmation cannot arrive without the prior request.
+function playDay(state, choices) {
+  const played = [];
+  for (let i = 0; !state.dagFerdig; i++) {
+    assert.ok(i < 50, "day must terminate");
+    const scene = Runner.selectNextScene(state, content);
+    assert.ok(scene);
+    played.push(scene.id);
+    Runner.applyChoice(state, content, scene.id, choices[scene.id] || scene.valg[0].id);
+  }
+  return played;
+}
+for (const defer of [false, true]) {
+  for (const request of [false, true]) {
+    const today = State.createInitialState(content);
+    playDay(today, {
+      meldekort_01_fristen: defer ? "utsett" : "send_naa",
+      d1_nav_dokumentene: request ? "mangler_bekreftelsen" : "last_opp"
+    });
+    Runner.startNextDay(today, content);
+    const day2 = playDay(today, { d2_frist_stress: "utsett_igjen", d2_nav_dokumenter_venter: "send_videre" });
+    for (const [sceneId, expected] of [
+      ["d2_frist_stress", defer], ["d2_meldekort_ok", !defer],
+      ["d2_nav_dokumenter_venter", request], ["d2_nav_dokumenter_mottatt", !request]
+    ]) assert.equal(day2.includes(sceneId), expected, sceneId);
+    assert.equal(today.tidligereValg.dokumenter_mottatt, true);
+    assert.equal(today.tidligereValg.sendte_meldekortet === true, !defer, "documents do not submit a report");
+    Runner.startNextDay(today, content);
+    assert.equal(Runner.getCandidateScenes(today, content).some(s => s.id === "d3_nav_etter_fristen"), defer);
+  }
+}
+{
+  const oldSave = State.createInitialState(content);
+  oldSave.dag = 2;
+  oldSave.fase = "ettermiddag";
+  assert.ok(Runner.selectNextScene(oldSave, content), "old saves still have other choices");
+  assert.ok(!Runner.getCandidateScenes(oldSave, content).some(s => s.id === "d2_nav_dokumenter_venter"),
+    "no invented employer reply if the player never requested one");
+}
+
 // --- 6. Delte livsscener er livssituasjon-nøytrale ---
 // De spilles av ALLE roller — også arbeidsledig. Ingen delt scene/tråd kan
 // anta jobb, pendling, lønning eller en bestemt rolle (bugen som ble funnet:
