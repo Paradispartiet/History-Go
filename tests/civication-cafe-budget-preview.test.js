@@ -44,3 +44,111 @@ assert.equal(api.previewCafeVisit({...row,restaurant:engebret},row.restaurant.id
 assert.equal(api.previewCafeVisit(row,row.restaurant.id,now).mapLink,null);
 assert.equal(writes,0);
 console.log("PASS: read-only cafe budget and curated map linkage");
+
+// Paid restaurant lifecycle fixture. The existing appointment generator is
+// deliberately not enabled yet; the accepted record below is synthetic.
+const copy=x=>JSON.parse(JSON.stringify(x));
+let clock={dayIndex:1,phase:"afternoon",currentMinutes:915,dailyFlags:{}};
+let calendarFailure=false,walletFailure="",walletWrites=0,calendarWrites=0;
+let position={status:"arrived",dayIndex:1,placeId:"cafe_engebret",calendarMinute:915};
+let appointments=[],runtimeRows=[];
+window.CivicationCalendar={getClock:()=>copy(clock),getCurrentPhaseEndMinute:()=>1020,
+  getGameDate:day=>day===1?"2026-01-01":"2026-01-02",
+  setClock:patch=>{if(calendarFailure)throw Error("calendar fixture");calendarWrites++;clock=copy({...clock,...patch});return copy(clock);}};
+window.CivicationState={getWallet:()=>copy(wallet),updateWallet:next=>{
+  if(walletFailure==="before")throw Error("wallet fixture");
+  walletWrites++;wallet=copy(next);
+  if(walletFailure==="after")throw Error("post-persist event fixture");
+}};
+window.CivicationTravelState={getCurrentLocation:()=>copy(position),estimateMapTravelMinutes:()=>0};
+window.CivicationHistoryGoPlaceLayer={getPlaces:()=>[{id:"cafe_engebret",name:"Café Engebret",lat:59.9089234456751,lon:10.742103623159887,category:"naeringsliv"}]};
+window.CivicationMailEngine={getAcceptedWalkAppointments:day=>appointments.filter(a=>a.dayIndex===day&&a.status==="accepted")};
+window.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:runtimeRows}})};
+window.CivicationNextActionSelector={getCurrent:()=>null};
+for(const p of ["js/Civication/systems/civicationSpatialDayBridge.js","js/Civication/core/civicationNokBudget.js"])
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..",p),"utf8"),{window,setTimeout:()=>0,URL});
+const bridge=window.CivicationSpatialDayBridge,budget=window.CivicationNokBudget;
+wallet={balance:240,nok_v1:{active:true,version:1,restaurantPurchases:[]},preserved:{legacy:true}};
+const today=Date.now();
+const direct={...row,restaurant:engebret,menu:{sourceUrl:"https://www.engebret-cafe.no/menymenu",
+  observedAt:new Date(today-7200000).toISOString(),lastCheckedAt:new Date(today-3600000).toISOString(),
+  freshUntil:new Date(today+7200000).toISOString()}};
+assert.equal(api.prepareDiningSelection({...direct,menu:{...direct.menu,sourceUrl:"https://wolt.com/fixture"}}).reason,"DIRECT_MENU_REQUIRED");
+assert.equal(api.prepareDiningSelection(direct).ok,true);
+assert.equal(walletWrites,0);
+assert.equal(api.getDiningSelection("cafe_engebret").quote.amountMinor,4900);
+assert.equal(api.getDiningSelection("other"),null);
+const selected=api.getDiningSelection("cafe_engebret");
+selected.row.dish.priceMinor=1;
+assert.equal(api.getDiningSelection("cafe_engebret").row.dish.priceMinor,4900);
+assert.equal(api.settleSocialDining("fixture-appointment").reason,"INVALID_APPOINTMENT");
+assert.equal(wallet.balance,240);
+const appt={id:"fixture-appointment",kind:"restaurant_visit",status:"accepted",friendId:"fixture-friend",
+  friendName:"Fixture",relationshipSeed:1,placeId:"cafe_engebret",placeName:"Café Engebret",dayIndex:1,
+  phase:"afternoon",startMinute:930,endMinute:960,diningRow:direct,restaurantId:engebret.id,dishName:"Kaffe",amountMinor:4900};
+appointments=[appt];
+assert.equal(bridge.canScheduleSocialWalk({...appt,id:"new",startMinute:960,endMinute:990}),true);
+assert.equal(api.settleSocialDining(appt.id).reason,"INVALID_APPOINTMENT","early payment forbidden");
+assert.equal(bridge.socialWalkAction(appt.id,"wait").ok,true);
+assert.equal(clock.currentMinutes,930);
+assert.equal(wallet.balance,240);
+position.placeId="elsewhere";
+assert.equal(bridge.canCompleteSocialDining(appt),false);
+assert.equal(api.settleSocialDining(appt.id).ok,false);
+position.placeId="cafe_engebret";
+runtimeRows=[{status:"queued",event:{id:"other",phase_tag:"afternoon",spatial_appointment:{day_index:1,place_id:"other",place_name:"Other",deadline_minute:940}}}];
+assert.equal(bridge.canCompleteSocialDining(appt),false);
+runtimeRows=[];
+wallet.balance=20;
+assert.equal(api.settleSocialDining(appt.id).reason,"INSUFFICIENT_FUNDS");
+wallet.balance=240;
+appt.amountMinor=4800;
+assert.equal(api.settleSocialDining(appt.id).reason,"QUOTE_CHANGED");
+appt.amountMinor=4900;
+assert.equal(api.settleSocialDining(appt.id,today+10800000).reason,"MENU_EVIDENCE_REQUIRED");
+assert.equal(walletWrites,0);
+walletFailure="before";
+assert.equal(api.settleSocialDining(appt.id).reason,"WALLET_WRITE_FAILED");
+assert.equal(wallet.balance,240);
+assert.equal(clock.currentMinutes,930);
+walletFailure="after";calendarFailure=true;
+const partial=bridge.socialWalkAction(appt.id,"complete");
+assert.equal(partial.reason,"calendar_recovery_pending");
+assert.equal(wallet.balance,191);
+assert.equal(walletWrites,1);
+assert.equal(wallet.nok_v1.socialDiningPurchases.length,1);
+assert.equal(clock.currentMinutes,930);
+assert.equal(bridge.getLeisureHistory().length,0);
+assert.equal(api.settleSocialDining(appt.id).applied,false);
+assert.equal(walletWrites,1);
+assert.equal(budget.monthlyCashFlow(wallet,"2026-01").restaurantCents,4900);
+assert.equal(budget.monthlyCashFlow(wallet,"2026-01").entries.length,1);
+assert.equal(api.getRestaurantFinanceSnapshot().diningPurchasedMinor,4900);
+assert.equal(api.getRestaurantFinanceSnapshot().purchasedSlots.length,0);
+walletFailure="";calendarFailure=false;
+// Simulate reload of the bridge, then recover from the original receipt.
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..","js/Civication/systems/civicationSpatialDayBridge.js"),"utf8"),{window,setTimeout:()=>0,URL});
+const reloaded=window.CivicationSpatialDayBridge;
+assert.equal(reloaded.reconcileDiningPayments().applied,1);
+assert.equal(clock.currentMinutes,960);
+assert.equal(reloaded.getLeisureHistory().length,1);
+assert.equal(reloaded.getLeisureHistory()[0].costNok,49);
+assert.equal(reloaded.acceptedSocialWalks()[0].completed,true);
+assert.equal(reloaded.socialWalkAction(appt.id,"complete").ok,false);
+assert.equal(reloaded.reconcileDiningPayments().applied,0);
+assert.equal(walletWrites,1);
+assert.equal(wallet.preserved.legacy,true);
+clock={...clock,dayIndex:2,phase:"morning",currentMinutes:480,dailyFlags:{},leisureHistory:[]};
+assert.equal(api.getDiningSelection("cafe_engebret"),null);
+assert.equal(reloaded.reconcileDiningPayments().applied,1);
+assert.equal(clock.currentMinutes,480);
+assert.equal(clock.dayIndex,2);
+assert.equal(reloaded.getLeisureHistory()[0].dayIndex,1);
+assert.equal(walletWrites,1);
+assert.equal(api.getSettledDiningReceipts().length,1);
+wallet.nok_v1.socialDiningPurchases.push(copy(wallet.nok_v1.socialDiningPurchases[0]));
+assert.equal(api.getSettledDiningReceipts(),null);
+assert.equal(budget.monthlyCashFlow(wallet,"2026-01").ok,false);
+assert.equal(api.settleSocialDining(appt.id).reason,"INVALID_PURCHASE_HISTORY");
+assert.equal(writes,0,"no private plan-store writes");
+console.log("PASS: paid restaurant fixture, one debit, calendar recovery, budget");
