@@ -473,6 +473,40 @@
 
   // Read-only budget estimate for one serving on a specific public menu.
   // A quote is NOT a place mapping, payment, reservation or confirmed stock.
+  // Curated identity crosswalk: Fysen catalog slug is distinct from its
+  // database id. The building and restaurant may use different addresses.
+  // Sources: Fysen docs/oslo-restaurant-master-2026-10-13.csv
+  // (blob d07119f7455d204a2239a267aa214dd5be27b1ee);
+  // HG data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json
+  // (blob 2d6686584ae825991211be239257027e0667f4d7).
+  const FYSEN_PLACE_LINKS = Object.freeze({
+    "engebret-cafe-oslo": Object.freeze({
+      placeId:"cafe_engebret", placeName:"Café Engebret",
+      restaurantAddress:"Bankplassen 1, 0151 Oslo",
+      buildingAddress:"Bankplassen 1B, 0151 Oslo",
+      latitude:59.9089512,longitude:10.742127100000062
+    })
+  });
+  function normalizedAddress(value) {
+    return typeof value==="string" ? value.toLowerCase().trim().replace(/\s+/g," ").replace(/\s*,\s*/g,",") : "";
+  }
+  function resolveFysenPlace(restaurant) {
+    const slug=restaurant?.slug;
+    if(typeof slug!=="string"||!Object.prototype.hasOwnProperty.call(FYSEN_PLACE_LINKS,slug))return null;
+    const link=FYSEN_PLACE_LINKS[slug];
+    if(restaurant.city!=="Oslo"||typeof restaurant.id!=="string"||!restaurant.id.trim()
+      || ![link.restaurantAddress,link.buildingAddress].map(normalizedAddress).includes(normalizedAddress(restaurant.address))
+      || !Number.isFinite(restaurant.latitude)||!Number.isFinite(restaurant.longitude)
+      || Math.abs(restaurant.latitude)>90||Math.abs(restaurant.longitude)>180)return null;
+    const radians=n=>n*Math.PI/180;
+    const a=Math.sin(radians(restaurant.latitude-link.latitude)/2)**2
+      +Math.cos(radians(link.latitude))*Math.cos(radians(restaurant.latitude))*Math.sin(radians(restaurant.longitude-link.longitude)/2)**2;
+    const meters=6371000*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,a))));
+    if(meters>50)return null;
+    return {placeId:link.placeId,placeName:link.placeName,restaurantId:restaurant.id,restaurantSlug:slug,
+      restaurantAddress:link.restaurantAddress,buildingAddress:link.buildingAddress,
+      source:"curated_fysen_historygo_crosswalk"};
+  }
   function previewCafeVisit(row, restaurantId, nowMillis=Date.now()) {
     const r=row?.restaurant, d=row?.dish, m=row?.menu;
     const fail=reason=>({ok:false,reason});
@@ -495,6 +529,7 @@
     if(!finance.nokActive||finance.balanceMinor===null)return fail("NOK_NOT_ACTIVE");
     const amountMinor=d.priceMinor;
     return {ok:true,restaurantId,restaurantName:r.name,address:r.address,dishName:d.name,amountMinor,
+      mapLink:resolveFysenPlace(r),
       menuSourceUrl:source.href,menuCheckedAt:m.lastCheckedAt,menuFreshUntil:m.freshUntil,
       dayIndex,balanceMinor:finance.balanceMinor,afterPurchaseMinor:finance.balanceMinor-amountMinor,
       affordable:amountMinor<=finance.balanceMinor,
@@ -510,6 +545,6 @@
     getWeekKey, getWeek, getRecipes, setMeal, setPeople, applyTemplate,
     getShoppingList, getIngredientIdsByMeal, suggestionForTime,
     setRestaurantBudgetNok, setRestaurantMeal, getRestaurantSummary,
-    getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal, previewCafeVisit
+    getRestaurantFinanceSnapshot, getCurrentMealContext, purchaseRestaurantMeal, previewCafeVisit, resolveFysenPlace
   });
 })();

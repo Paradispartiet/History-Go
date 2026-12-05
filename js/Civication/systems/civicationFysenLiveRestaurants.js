@@ -51,7 +51,8 @@
         currency: d.currency === "NOK" ? "NOK" : null
       },
       restaurant: {
-        id:r.id, name:r.name.trim(), address:r.address.trim(), city:"Oslo",
+        id:r.id, slug:validText(r.slug,150)?r.slug.trim():null,
+        name:r.name.trim(), address:r.address.trim(), city:"Oslo",
         latitude:r.latitude, longitude:r.longitude
       },
       menu: {

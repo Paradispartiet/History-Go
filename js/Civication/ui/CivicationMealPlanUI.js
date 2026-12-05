@@ -392,6 +392,21 @@
           const source=create("a","Menykilde",item);source.href=row.menu.sourceUrl;source.target="_blank";source.rel="noopener noreferrer";
           const preview=create("button","Beregn kostnad for meg",item);preview.type="button";preview.className="btn";
           const result=create("p","",item);result.setAttribute("role","status");
+          const mapLink=model.resolveFysenPlace?.(row.restaurant);
+          if(mapLink){
+            create("p","Kartsted: "+mapLink.placeName+" · "+mapLink.buildingAddress,item).className="muted";
+            const map=create("button","Se serveringssted på spillkartet",item);map.type="button";map.className="btn";
+            map.addEventListener("click",()=>{
+              const link=model.resolveFysenPlace(row.restaurant);
+              const layer=window.CivicationHistoryGoPlaceLayer;
+              const known=layer?.getPlaces?.()?.find(p=>p.id===link?.placeId);
+              if(!known||typeof layer.openPlaceMenu!=="function"||typeof window.CivicationSpatialDayBridge?.openMap!=="function"){
+                result.textContent="Det registrerte kartstedet er ikke lastet ennå.";return;
+              }
+              window.CivicationSpatialDayBridge.openMap({place_id:known.id,label:known.name,purpose:"activity",source:"fysen_curated_link"});
+              layer.openPlaceMenu(known);
+            });
+          }else create("p","Ingen entydig kobling til et spillsted ennå.",item).className="muted";
           preview.addEventListener("click",()=>{
             const quote=model.previewCafeVisit(row,row.restaurant.id,Date.now());
             if(!quote.ok){
