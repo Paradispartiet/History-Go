@@ -1,7 +1,7 @@
 {
   "place_id": "fossveien_elvestrekning",
   "category_id": "natur",
-  "status": "editorial_draft_not_runtime",
+  "status": "migration_candidate_on_isolated_preparation_branch_not_published",
   "audit": {
     "source_file": "data/quiz/natur/fossveien_elvestrekning_sets.json",
     "existing_sets": 6,
@@ -15,7 +15,7 @@
       "Verify canonical QuizCard, production profile and authoritative Knowledge resolver before migration."
     ]
   },
-  "proposed_profile": "3x7 focused natur with history context; pending canonical review",
+  "proposed_profile": "3x7 Natur, first two sets ordinary questions, final set nature concepts and local context",
   "sources": [
     {
       "id": "K1",
@@ -492,105 +492,125 @@
   ],
   "candidates": [
     {
-      "draft_id": "draft_1",
+      "ordinal": 1,
       "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_01",
       "question": "Hva er Fossveien oppkalt etter?",
       "options": [
-        "Nedre Foss gård",
         "Foss skole",
+        "Nedre Foss gård",
         "Fossum gård"
       ],
       "answer": "Nedre Foss gård",
-      "answerIndex": 0,
+      "answerIndex": 1,
       "explanation": "Gaten har navn etter gården ved Nedre Foss.",
       "source_ids": [
         "K1"
-      ]
-    },
-    {
-      "draft_id": "draft_2",
-      "set": 1,
-      "question": "Hvilken elv følger strekningen ved Fossveien?",
-      "options": [
-        "Alna",
-        "Akerselva",
-        "Hovinbekken"
       ],
-      "answer": "Akerselva",
-      "answerIndex": 1,
-      "explanation": "Grünerbrua og industrimiljøet ved Fossveien ligger ved Akerselva.",
-      "source_ids": [
-        "K1",
-        "K3"
-      ]
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q1"
     },
     {
-      "draft_id": "draft_3",
+      "ordinal": 2,
       "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_02",
       "question": "Hvilke fisk kan vandre lenger opp i elva takket være fisketrappa ved Nedre Foss?",
       "options": [
+        "Laks og sjøørret",
         "Gjedde og abbor",
-        "Torsk og sei",
-        "Laks og sjøørret"
+        "Torsk og sei"
       ],
       "answer": "Laks og sjøørret",
-      "answerIndex": 2,
+      "answerIndex": 0,
       "explanation": "Trappa øker tilgjengelig elvestrekning for laks og sjøørret.",
       "source_ids": [
         "K8"
-      ]
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q2"
     },
     {
-      "draft_id": "draft_4",
+      "ordinal": 3,
       "set": 1,
-      "question": "Hva var den eldre Grünerbrua opprinnelig adkomst til?",
+      "claim_id": "claim_fossveien_elvestrekning_v1_03",
+      "question": "Hvor ligger laksetrappa ved Nedre Foss?",
       "options": [
-        "Kongens Mølle",
-        "Christiania Seildugsfabrik",
-        "Vulkan jernstøperi"
+        "På vestsiden av fossen",
+        "Ved utløpet av Maridalsvannet",
+        "På østsiden av fossen"
       ],
-      "answer": "Kongens Mølle",
-      "answerIndex": 0,
-      "explanation": "Den gamle private brua førte til mølla.",
-      "source_ids": [
-        "K3"
-      ]
-    },
-    {
-      "draft_id": "draft_5",
-      "set": 1,
-      "question": "Hva produserte fabrikken ved Øvre Foss opprinnelig?",
-      "options": [
-        "Avispapir",
-        "Seilduk",
-        "Støpejernsrør"
-      ],
-      "answer": "Seilduk",
-      "answerIndex": 1,
-      "explanation": "Fabrikken ble etablert for å forsyne seilskipsflåten.",
-      "source_ids": [
-        "K2"
-      ]
-    },
-    {
-      "draft_id": "draft_6",
-      "set": 1,
-      "question": "Hva ligger i det tidligere seilduksfabrikkens område i dag?",
-      "options": [
-        "Arkitektur- og designhøgskolen",
-        "Norsk Teknisk Museum",
-        "Kunsthøgskolen i Oslo"
-      ],
-      "answer": "Kunsthøgskolen i Oslo",
+      "answer": "På østsiden av fossen",
       "answerIndex": 2,
-      "explanation": "Kunsthøgskolen har holdt til på området siden 2003.",
+      "explanation": "Fisketrappa ligger på østsiden, slik at fisk kan passere fossen.",
       "source_ids": [
-        "K2"
-      ]
+        "K6"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q3"
     },
     {
-      "draft_id": "draft_7",
+      "ordinal": 4,
       "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_04",
+      "question": "Hvor langt opp i Akerselva oppgis den anadrome sonen å nå?",
+      "options": [
+        "Nydalsdammen",
+        "Maridalsvannet",
+        "Øvre Foss"
+      ],
+      "answer": "Øvre Foss",
+      "answerIndex": 2,
+      "explanation": "Øvre Foss er oppgitt øvre grense. Det er ikke en påstand om fisk observert på en bestemt dag.",
+      "source_ids": [
+        "K5",
+        "K8"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q4"
+    },
+    {
+      "ordinal": 5,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_05",
+      "question": "Hva gjør regnbedene ved Nedre Foss?",
+      "options": [
+        "Reduserer overvann",
+        "Øker vannuttaket fra elva",
+        "Leder regnvann inn i mølla"
+      ],
+      "answer": "Reduserer overvann",
+      "answerIndex": 0,
+      "explanation": "Regnbed er del av områdets håndtering av kraftig nedbør.",
+      "source_ids": [
+        "K6"
+      ],
+      "emne_id": "em_natur_bekkeapning_overvann",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q5"
+    },
+    {
+      "ordinal": 6,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_06",
+      "question": "Hva forbinder den utkragede bryggestien ved Nedre Foss?",
+      "options": [
+        "En bilrampe inn i fabrikken",
+        "Turveien videre langs fossepartiet",
+        "En jernbanetrasé over elva"
+      ],
+      "answer": "Turveien videre langs fossepartiet",
+      "answerIndex": 1,
+      "explanation": "Bryggestien lar gående følge elvekanten nær fossen.",
+      "source_ids": [
+        "K4",
+        "K6"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q6"
+    },
+    {
+      "ordinal": 7,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_07",
       "question": "Hvilken type ferdsel er Anne Holsens bru laget for?",
       "options": [
         "Gangferdsel",
@@ -602,124 +622,90 @@
       "explanation": "Brua gir en gangforbindelse mellom Vulkan og Grünerløkka.",
       "source_ids": [
         "K7"
-      ]
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q7"
     },
     {
-      "draft_id": "draft_8",
+      "ordinal": 8,
       "set": 2,
-      "question": "Hvorfor har Nedre Foss fått en laksetrapp?",
+      "claim_id": "claim_fossveien_elvestrekning_v1_08",
+      "question": "Hva ligger ved elva mellom gangbrua til Mathallen og Grünerbrua?",
       "options": [
-        "For å regulere drikkevannsinntaket",
-        "For å hjelpe fisk opp forbi fossen",
-        "For å stanse fiskens oppvandring"
+        "Et industrielt kaiområde",
+        "En overbygd kanal",
+        "En gresslette"
       ],
-      "answer": "For å hjelpe fisk opp forbi fossen",
-      "answerIndex": 1,
-      "explanation": "Den gir laksen mulighet til å passere vandringshinderet og gyte ovenfor.",
-      "source_ids": [
-        "K6"
-      ]
-    },
-    {
-      "draft_id": "draft_9",
-      "set": 2,
-      "question": "Hva gjør regnbedene ved Nedre Foss?",
-      "options": [
-        "Øker vannuttaket fra elva",
-        "Leder regnvann inn i mølla",
-        "Reduserer overvann"
-      ],
-      "answer": "Reduserer overvann",
+      "answer": "En gresslette",
       "answerIndex": 2,
-      "explanation": "Regnbed er del av områdets håndtering av kraftig nedbør.",
+      "explanation": "Gressletta i Nedre Foss park har vegetasjon og trapp ned mot vannet.",
       "source_ids": [
         "K6"
-      ]
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q1"
     },
     {
-      "draft_id": "draft_10",
+      "ordinal": 9,
       "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_09",
       "question": "Hvorfor er vegetasjon langs elvekanten viktig mot erosjon?",
       "options": [
-        "Røttene holder jordmassene på plass",
         "Greinene gjør elvebunnen dypere",
+        "Røttene holder jordmassene på plass",
         "Bladene øker strømstyrken"
       ],
       "answer": "Røttene holder jordmassene på plass",
-      "answerIndex": 0,
+      "answerIndex": 1,
       "explanation": "Rotnettet kan begrense utvasking av jord. Dette er en generell mekanisme, ikke en lokal måling.",
       "source_ids": [
         "K5"
-      ]
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q2"
     },
     {
-      "draft_id": "draft_11",
+      "ordinal": 10,
       "set": 2,
-      "question": "Hvordan kan trær langs elva påvirke vanntemperaturen?",
+      "claim_id": "claim_fossveien_elvestrekning_v1_10",
+      "question": "Hva kan kantsonen langs elva gi insekter som har livsstadier i vann og på land?",
       "options": [
-        "Røttene varmer opp vannet",
-        "Skyggen begrenser oppvarming",
-        "Løvet stanser all vannføring"
+        "Sammenhengende leveområder",
+        "Bare et vinterhi under vann",
+        "Et habitat uten kontakt med vann"
       ],
-      "answer": "Skyggen begrenser oppvarming",
-      "answerIndex": 1,
-      "explanation": "Skygge fra kantvegetasjon kan begrense oppvarming av vannet.",
+      "answer": "Sammenhengende leveområder",
+      "answerIndex": 0,
+      "explanation": "Mange vannlevende insekter er avhengige av miljøet både i elva og langs bredden.",
       "source_ids": [
         "K5"
-      ]
+      ],
+      "emne_id": "em_natur_okosystem_nettverk",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q3"
     },
     {
-      "draft_id": "draft_12",
+      "ordinal": 11,
       "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_11",
       "question": "Hva kan nedfall av løv bidra med i en elvs næringskjede?",
       "options": [
         "Økt saltinnhold",
-        "Mat direkte til all voksen fisk",
-        "Mat til små bunndyr"
+        "Mat til små bunndyr",
+        "Mat direkte til all voksen fisk"
       ],
       "answer": "Mat til små bunndyr",
-      "answerIndex": 2,
+      "answerIndex": 1,
       "explanation": "Små bunndyr kan spise løv og selv bli spist av fisk.",
       "source_ids": [
         "K5"
-      ]
-    },
-    {
-      "draft_id": "draft_13",
-      "set": 2,
-      "question": "Hva kjennetegner et anadromt fiskeliv?",
-      "options": [
-        "Vandring mellom ferskvann og hav med gyting i ferskvann",
-        "Hele livet i en innsjø",
-        "Gyting i havet uten ferskvannsopphold"
       ],
-      "answer": "Vandring mellom ferskvann og hav med gyting i ferskvann",
-      "answerIndex": 0,
-      "explanation": "Kommunen beskriver sjøørretens vandring ut i havet og tilbake til gyteområdet.",
-      "source_ids": [
-        "K5"
-      ]
+      "emne_id": "em_natur_okosystem_nettverk",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q4"
     },
     {
-      "draft_id": "draft_14",
+      "ordinal": 12,
       "set": 2,
-      "question": "Hvor langt opp i Akerselva oppgis den anadrome sonen å nå?",
-      "options": [
-        "Nydalsdammen",
-        "Øvre Foss",
-        "Maridalsvannet"
-      ],
-      "answer": "Øvre Foss",
-      "answerIndex": 1,
-      "explanation": "Øvre Foss er oppgitt øvre grense. Det er ikke en påstand om fisk observert på en bestemt dag.",
-      "source_ids": [
-        "K5",
-        "K8"
-      ]
-    },
-    {
-      "draft_id": "draft_15",
-      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_12",
       "question": "Hva leverte fossen til den gamle kornmølla ved Nedre Foss?",
       "options": [
         "Kjøling til et fryselager",
@@ -731,11 +717,14 @@
       "explanation": "Fossefallet ga energi til mølledriften.",
       "source_ids": [
         "K6"
-      ]
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q5"
     },
     {
-      "draft_id": "draft_16",
-      "set": 3,
+      "ordinal": 13,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_13",
       "question": "Hva ble gjort med forurensede jordmasser under parkutbyggingen?",
       "options": [
         "De ble transportert til godkjent deponi",
@@ -747,104 +736,192 @@
       "explanation": "Kommunen beskriver fjerning av forurensede masser som en del av arbeidet.",
       "source_ids": [
         "K6"
-      ]
-    },
-    {
-      "draft_id": "draft_17",
-      "set": 3,
-      "question": "Hvilket element i lekelandskapet minner om mølledriften?",
-      "options": [
-        "Et skipsanker",
-        "Møllehjulet",
-        "En jernbanevogn"
       ],
-      "answer": "Møllehjulet",
-      "answerIndex": 1,
-      "explanation": "Lekeinstallasjonene henter motiv fra møllehistorien.",
-      "source_ids": [
-        "K6"
-      ]
+      "emne_id": "em_natur_vannkvalitet_forurensning",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q6"
     },
     {
-      "draft_id": "draft_18",
+      "ordinal": 14,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_14",
+      "question": "Hva produserte fabrikken ved Øvre Foss opprinnelig?",
+      "options": [
+        "Avispapir",
+        "Støpejernsrør",
+        "Seilduk"
+      ],
+      "answer": "Seilduk",
+      "answerIndex": 2,
+      "explanation": "Fabrikken ble etablert for å forsyne seilskipsflåten.",
+      "source_ids": [
+        "K2"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q7"
+    },
+    {
+      "ordinal": 15,
       "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_15",
+      "question": "Hva kjennetegner et anadromt fiskeliv?",
+      "options": [
+        "Hele livet i en innsjø",
+        "Vandring mellom ferskvann og hav med gyting i ferskvann",
+        "Gyting i havet uten ferskvannsopphold"
+      ],
+      "answer": "Vandring mellom ferskvann og hav med gyting i ferskvann",
+      "answerIndex": 1,
+      "explanation": "Kommunen beskriver sjøørretens vandring ut i havet og tilbake til gyteområdet.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_dyreatferd_formering_tilpasning",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q1"
+    },
+    {
+      "ordinal": 16,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_16",
+      "question": "Hva kan vegetasjon langs Akerselva fange opp før avrenningen når vannet?",
+      "options": [
+        "Jordpartikler og næringssalter",
+        "Bare vannløselig oksygen",
+        "Bare mineraler i fast berggrunn"
+      ],
+      "answer": "Jordpartikler og næringssalter",
+      "answerIndex": 0,
+      "explanation": "Kantsonen kan holde tilbake jord og næringsstoffer som ellers transporteres til vassdraget.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_vannkvalitet_forurensning",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q2"
+    },
+    {
+      "ordinal": 17,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_17",
+      "question": "Hvorfor kan greiner over vannet være nyttige for fisk?",
+      "options": [
+        "De øker vanntemperaturen",
+        "De gir skygge og skjul",
+        "De fjerner behovet for oksygen"
+      ],
+      "answer": "De gir skygge og skjul",
+      "answerIndex": 1,
+      "explanation": "Vegetasjon kan gi fisken skjul samtidig som skyggen begrenser oppvarmingen.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_okosystem_nettverk",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q3"
+    },
+    {
+      "ordinal": 18,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_18",
+      "question": "Hva var den eldre Grünerbrua opprinnelig adkomst til?",
+      "options": [
+        "Christiania Seildugsfabrik",
+        "Vulkan jernstøperi",
+        "Kongens Mølle"
+      ],
+      "answer": "Kongens Mølle",
+      "answerIndex": 2,
+      "explanation": "Den gamle private brua førte til mølla.",
+      "source_ids": [
+        "K3"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q4"
+    },
+    {
+      "ordinal": 19,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_19",
       "question": "Hvilke to gater knytter Grünerbrua sammen?",
       "options": [
         "Sannergata og Waldemar Thranes gate",
-        "Markveien og Seilduksgata",
-        "Møllerveien og Nordre gate"
+        "Møllerveien og Nordre gate",
+        "Markveien og Seilduksgata"
       ],
       "answer": "Møllerveien og Nordre gate",
-      "answerIndex": 2,
+      "answerIndex": 1,
       "explanation": "Brua krysser elva ved Nedre Foss.",
       "source_ids": [
         "K3"
-      ]
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q5"
     },
     {
-      "draft_id": "draft_19",
+      "ordinal": 20,
       "set": 3,
-      "question": "Hva ble Anne Holsen kjent for?",
+      "claim_id": "claim_fossveien_elvestrekning_v1_20",
+      "question": "Hva ligger i det tidligere seilduksfabrikkens område i dag?",
       "options": [
-        "Arbeid for kvinners stemmerett",
-        "Utforming av seilduksfabrikken",
-        "Grunnlegging av kornmølla"
+        "Arkitektur- og designhøgskolen",
+        "Norsk Teknisk Museum",
+        "Kunsthøgskolen i Oslo"
       ],
-      "answer": "Arbeid for kvinners stemmerett",
-      "answerIndex": 0,
-      "explanation": "Hun var med på å stifte Kvindestemmeretsforeningen.",
-      "source_ids": [
-        "K7"
-      ]
-    },
-    {
-      "draft_id": "draft_20",
-      "set": 3,
-      "question": "Hva er et kjennetegn ved den gamle seilduksfabrikkens bygninger?",
-      "options": [
-        "Laftet tømmer",
-        "Rød tegl",
-        "Glassfasader fra oppstarten"
-      ],
-      "answer": "Rød tegl",
-      "answerIndex": 1,
-      "explanation": "Det historiske fabrikkanlegget ble oppført i tegl.",
+      "answer": "Kunsthøgskolen i Oslo",
+      "answerIndex": 2,
+      "explanation": "Kunsthøgskolen har holdt til på området siden 2003.",
       "source_ids": [
         "K2"
-      ]
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q6"
     },
     {
-      "draft_id": "draft_21",
+      "ordinal": 21,
       "set": 3,
-      "question": "Hva forbinder den utkragede bryggestien ved Nedre Foss?",
+      "claim_id": "claim_fossveien_elvestrekning_v1_21",
+      "question": "Hvilket element i lekelandskapet minner om mølledriften?",
       "options": [
-        "En bilrampe inn i fabrikken",
-        "En jernbanetrasé over elva",
-        "Turveien videre langs fossepartiet"
+        "Møllehjulet",
+        "Et skipsanker",
+        "En jernbanevogn"
       ],
-      "answer": "Turveien videre langs fossepartiet",
-      "answerIndex": 2,
-      "explanation": "Bryggestien lar gående følge elvekanten nær fossen.",
+      "answer": "Møllehjulet",
+      "answerIndex": 0,
+      "explanation": "Lekeinstallasjonene henter motiv fra møllehistorien.",
       "source_ids": [
-        "K4",
         "K6"
-      ]
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q7"
     }
   ],
   "quizcard_candidate_ids": [
-    "draft_1",
-    "draft_2",
-    "draft_3",
-    "draft_4",
-    "draft_5",
-    "draft_6",
-    "draft_7",
-    "draft_8",
-    "draft_9",
-    "draft_10"
+    "fossveien_elvestrekning_v1_s1_q1",
+    "fossveien_elvestrekning_v1_s1_q2",
+    "fossveien_elvestrekning_v1_s1_q3",
+    "fossveien_elvestrekning_v1_s1_q4",
+    "fossveien_elvestrekning_v1_s1_q5",
+    "fossveien_elvestrekning_v1_s1_q6",
+    "fossveien_elvestrekning_v1_s1_q7",
+    "fossveien_elvestrekning_v1_s2_q1",
+    "fossveien_elvestrekning_v1_s2_q2",
+    "fossveien_elvestrekning_v1_s2_q3"
   ],
   "notes": [
-    "Only verified general ecology is included; no unsupported local species observations or measurements.",
-    "Draft is not a runtime migration; no active data or status changed."
-  ]
+    "The migration has been materialized only on the preparation branch. Do not merge before generated Knowledge, source review and app QA are green.",
+    "No changes to the place coordinates, source data or existing production PR."
+  ],
+  "source_review": "Eight sources rechecked; duplicate questions replaced; local ecology separated from general mechanisms.",
+  "archive_file": "data/knowledge/preserved_quiz_sources/fossveien_elvestrekning_legacy_20261205.json",
+  "migration": {
+    "archived": 42,
+    "new_questions": 21,
+    "distinct_legacy_knowledge_ids": 43,
+    "retained_set_ids": [
+      "natur_fossveien_elvestrekning_set_1",
+      "natur_fossveien_elvestrekning_set_2",
+      "natur_fossveien_elvestrekning_set_3"
+    ],
+    "quizcard_count": 10,
+    "knowledge_registry_regeneration": "pending",
+    "runtime_status": "not_published"
+  }
 }
