@@ -210,6 +210,32 @@ function monthlyCashFlow(wallet, monthId, gameDateForDayIndex) {
       add('restaurant:' + row.requestId, row.gameDateISO, 'restaurants',
         'Restaurant: ' + row.dishName, row.amountMinor);
     }
+    // Social restaurant checkout is a settled expense, not a meal slot.
+    for (const row of list(nok.socialDiningPurchases, 'mailId')) {
+      if (typeof row.restaurantId !== 'string' || !row.restaurantId.trim()
+          || typeof row.dishName !== 'string' || !row.dishName.trim()
+          || !Number.isSafeInteger(row.amountMinor) || row.amountMinor <= 0)
+        throw new Error('Invalid social dining receipt');
+      add('social-dining:' + row.mailId, row.gameDateISO, 'restaurants',
+        'Serveringsbesøk: ' + row.dishName, row.amountMinor);
+    }
+    // A cultural ticket is a separate settled expense, never food or transit.
+    // An unfinished attendance may already have a ticket; attendance and
+    // payment are separate facts. Reservations without payment are excluded.
+    for (const row of list(nok.cultureTicketPurchases, 'id')) {
+      if (typeof row.eventId !== 'string' || !row.eventId.trim()
+          || typeof row.eventTitle !== 'string' || !row.eventTitle.trim()
+          || !Number.isSafeInteger(row.dayIndex) || row.dayIndex < 1
+          || row.id !== row.dayIndex + ':culture-ticket:' + row.eventId
+          || !Number.isSafeInteger(row.amountMinor) || row.amountMinor <= 0
+          || row.currency !== 'NOK' || row.status !== 'paid'
+          || !validDate(row.eventDateISO) || row.gameDateISO > row.eventDateISO
+          || typeof row.sourceUrl !== 'string' || !/^https:\/\/[^\s/]+\//.test(row.sourceUrl)
+          || typeof row.priceSourceUrl !== 'string' || !/^https:\/\/[^\s/]+\//.test(row.priceSourceUrl))
+        throw new Error('Invalid cultural ticket receipt');
+      add('culture-ticket:' + row.id, row.gameDateISO, 'culture',
+        'Kultur: ' + row.eventTitle, row.amountMinor);
+    }
     for (const row of list(nok.transportPasses, 'id')) {
       if (!Number.isSafeInteger(row.startsAtGameMinute) || row.startsAtGameMinute < 1440
           || typeof gameDateForDayIndex !== 'function') throw new Error('Invalid transport date');
@@ -228,12 +254,13 @@ function monthlyCashFlow(wallet, monthId, gameDateForDayIndex) {
     const groceryCents = sum('groceries');
     const transportCents = sum('transport');
     const restaurantCents = sum('restaurants');
-    const expenseCents = invoiceCents + groceryCents + transportCents + restaurantCents;
+    const cultureCents = sum('culture');
+    const expenseCents = invoiceCents + groceryCents + transportCents + restaurantCents + cultureCents;
     const netCents = incomeCents - expenseCents;
     if (!Number.isSafeInteger(expenseCents) || !Number.isSafeInteger(netCents)) throw new Error('Total outside supported range');
     entries.sort((a, b) => a.dateISO.localeCompare(b.dateISO) || a.id.localeCompare(b.id));
     return { ok: true, monthId, incomeCents, invoiceCents, groceryCents, transportCents,
-      restaurantCents, expenseCents, netCents, entries };
+      restaurantCents, cultureCents, expenseCents, netCents, entries };
   } catch { return { ok: false, reason: 'INVALID_PAYMENT_HISTORY' }; }
 }
 const api = { preview, projectMonths, getElectricityProfile, monthlyCashFlow, getSalaryJobs, resolveSalaryJob, costOfLivingScenario };

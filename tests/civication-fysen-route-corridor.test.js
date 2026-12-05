@@ -52,6 +52,7 @@ const priced={...near,dish:{...near.dish,priceMinor:16900,priceKind:"exact",curr
 assert.equal(select({response:{...response,results:[priced]}}).candidates[0].priceMinor,16900,
   "Fysens NOK menu price reaches the local corridor candidate");
 assert.equal(select({response:{...response,results:[{...priced,dish:{...priced.dish,currency:"EUR"}}]}}).candidates[0].priceMinor,null);
+assert.equal(select({response:{...response,results:[{...priced,dish:{...priced.dish,priceKind:undefined}}]}}).candidates[0].priceKind,"unspecified");
 assert.equal(select({response:{...response,city:"Bergen"}}).status,"verified_public_results_required");
 assert.equal(select({route:{...route,roadGeometry:{}}}).status,"verified_route_required");
 assert.equal(select({route:{...route,routeEvidence:null}}).status,"verified_route_required");

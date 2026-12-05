@@ -16,7 +16,7 @@ const menu={
   freshUntil:"2026-11-18T17:00:00+01:00"
 };
 const candidate={
-  restaurant:{id:"demo-restaurant",name:"Prøverestaurant",address:"Syntetisk adresse, Oslo",
+  restaurant:{id:"demo-restaurant",slug:"demo-restaurant-slug",name:"Prøverestaurant",address:"Syntetisk adresse, Oslo",
     city:"Oslo",latitude:59.91,longitude:10.75},
   dish:{name:"Pasta",priceMinor:19900,priceKind:"exact",currency:"NOK"},
   menu,match:{type:"exact"},
@@ -46,6 +46,7 @@ const client=window.CivicationFysenLiveRestaurants;
   assert.equal(result.status,"DOCUMENTED_PUBLIC_MENUS");
   assert.equal(result.results.length,1);
   assert.equal(result.results[0].restaurant.id,"demo-restaurant");
+  assert.equal(result.results[0].restaurant.slug,"demo-restaurant-slug");
   assert.equal(result.results[0].menu.sourceUrl,menu.sourceUrl);
   assert.equal(result.results[0].dish.priceMinor,19900,"Fysens oppgitte pris brukes som veiledende NOK-menypris");
   assert.equal(result.results[0].dish.currency,"NOK");
@@ -68,6 +69,8 @@ const client=window.CivicationFysenLiveRestaurants;
   assert.equal((await client.lookup("pasta",{consent:true,now})).results[0].dish.priceMinor,null);
   mockData={...original,results:[{...candidate,dish:{...candidate.dish,priceMinor:-5}}]};
   assert.equal((await client.lookup("pasta",{consent:true,now})).results[0].dish.priceMinor,null);
+  mockData={...original,results:[{...candidate,dish:{...candidate.dish,priceKind:undefined}}]};
+  assert.equal((await client.lookup("pasta",{consent:true,now})).results[0].dish.priceKind,"unspecified");
   mockData={...original,city:"Trondheim"};
   assert.equal((await client.lookup("pasta",{consent:true,now})).status,"INVALID_RESPONSE");
   mockData={...original,query:"private request"};

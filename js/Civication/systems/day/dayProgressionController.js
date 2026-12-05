@@ -525,6 +525,7 @@
     inspect,
     canAdvancePhase,
     advancePhaseIfReady,
+    isAdvanceInFlight: () => phaseAdvanceInFlight,
     getCurrentPhaseItems,
     getCurrentPhaseBundle,
     getOpenItemsForPhase: (phase) => getPhaseItems(phase).filter(isOpenRow).map(summarizeRow),
