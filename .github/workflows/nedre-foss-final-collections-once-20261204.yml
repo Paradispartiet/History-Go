@@ -15,7 +15,7 @@ jobs:
     env:
       BRANCH: work/oslo-akerselva-v1-bolk-20261116
       SELF: .github/workflows/nedre-foss-final-collections-once-20261204.yml
-      BASE: 682ec162d6bdc532a54f4042c0f861914d2e44d9
+      BASE: c0c679f508947d1c7d266900e6f39e162af88fee
       PREP: e8c72f1830680d8f636ade7618b62eac3cc6a754
       HG_NEDRE_FOSS_FINAL_COLLECTIONS: '1'
     steps:
@@ -85,8 +85,14 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # build:web deliberately copies this generated TS bundle to the legacy
+          # URL. Preserve exactly the tested build, not unrelated source edits.
+          cmp -s dist/web/place-card-quizcards-patch.js js/ui/place-card-quizcards-patch.js
+          git diff --exit-code -- js/ui/place-card-quizcards-patch.ts build/build-web.mjs
+          git status --short
           while IFS= read -r file; do
             case "$file" in
+              dist/web/place-card-quizcards-patch.js|js/ui/place-card-quizcards-patch.js) git add -A -- "$file" ;;
               dist/web/*|artifacts/nedre_foss-real-app/*) ;;
               scripts/import-nedre-foss-bjolsen-brand.mjs|reports/place-production/nedre-foss-bjolsen-valsemolle-brand-verified-20261204.json|bilder/kort/brands/bjolsen_valsemolle_logo_1932.png|data/brands/brands_master.json|data/brands/brands_by_place.json|data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json|data/places/places_index.json|data/quiz/production_context/historie/nedre_foss.json|data/runtime/place-open/nedre_foss.json) git add -A -- "$file" ;;
               *) echo "Unexpected changed path: $file"; exit 1 ;;
