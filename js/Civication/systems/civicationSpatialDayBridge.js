@@ -736,8 +736,76 @@
       priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/norsk-mangfold",sourceChecked:"2026-12-05",ticketRequired:true}),
     Object.freeze({id:"cinemateket_nrk_jul_20261208",placeId:"cinemateket_oslo",venue:"Cinemateket – Tancred",
       title:"Fra NRK-arkivet: Julekalender spesial",category:"screening",date:"2026-12-08",startMinute:1080,duration:120,
-      priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/fra-nrk-arkivet-julekalender-spesial",sourceChecked:"2026-12-05",ticketRequired:true})
+      priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/fra-nrk-arkivet-julekalender-spesial",sourceChecked:"2026-12-05",ticketRequired:true}),
+    Object.freeze({"id":"cinemateket_mongoland_20261210","title":"Mongoland","venue":"Cinemateket – Tancred","date":"2026-12-10","startMinute":1245,"duration":84,"priceMinor":10000,"priceCategory":"Ordinær billett","sourceUrl":"https://www.cinemateket.no/filmer/mongoland","placeId":"cinemateket_oslo","category":"screening","currency":"NOK","sourceChecked":"2026-12-06","priceSourceUrl":"https://www.cinemateket.no/om-cinemateket/priser-og-praktisk-informasjon","priceKind":"published_category","ticketRequired":true}),
+    Object.freeze({"id":"cinemateket_mongoland_20261218","title":"Mongoland","venue":"Cinemateket – Tancred","date":"2026-12-18","startMinute":1080,"duration":84,"priceMinor":10000,"priceCategory":"Ordinær billett","sourceUrl":"https://www.cinemateket.no/filmer/mongoland","placeId":"cinemateket_oslo","category":"screening","currency":"NOK","sourceChecked":"2026-12-06","priceSourceUrl":"https://www.cinemateket.no/om-cinemateket/priser-og-praktisk-informasjon","priceKind":"published_category","ticketRequired":true}),
+    Object.freeze({"id":"cinemateket_julestjernen_20261219","title":"Reisen til julestjernen","venue":"Cinemateket – Lillebil","date":"2026-12-19","startMinute":900,"duration":92,"priceMinor":6000,"priceCategory":"Barnas cinematek","sourceUrl":"https://www.cinemateket.no/filmer/reisen-til-julestjernen","placeId":"cinemateket_oslo","category":"screening","currency":"NOK","sourceChecked":"2026-12-06","priceSourceUrl":"https://www.cinemateket.no/om-cinemateket/priser-og-praktisk-informasjon","priceKind":"published_category","ticketRequired":true})
   ]);
+  // Keep a settled ticket separate from the attendance receipt. Calendar
+  // recovery, abandonment and repeated clicks must not debit a second ticket.
+  function validCultureDate(value){
+    if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+    const date=new Date(value+"T00:00:00Z");
+    return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
+  }
+  function cultureTicketRows(wallet){
+    const rows=wallet?.nok_v1?.cultureTicketPurchases??[];
+    if(!Array.isArray(rows)||rows.some(r=>!r||typeof r.eventId!=="string"||!r.eventId.trim()
+      ||typeof r.eventTitle!=="string"||!r.eventTitle.trim()
+      ||!Number.isSafeInteger(r.dayIndex)||r.dayIndex<1||r.id!==r.dayIndex+":culture-ticket:"+r.eventId
+      ||!Number.isSafeInteger(r.amountMinor)||r.amountMinor<=0||r.currency!=="NOK"||r.status!=="paid"
+      ||!validCultureDate(r.gameDateISO)||!validCultureDate(r.eventDateISO)||r.gameDateISO>r.eventDateISO
+      ||typeof r.sourceUrl!=="string"||!r.sourceUrl.startsWith("https://")
+      ||typeof r.priceSourceUrl!=="string"||!r.priceSourceUrl.startsWith("https://"))
+      ||new Set(rows.map(r=>r.id)).size!==rows.length)return null;
+    return rows;
+  }
+  function cultureBalanceMinor(wallet){
+    const balance=wallet?.balance,minor=Math.round(balance*100);
+    return typeof balance==="number"&&Number.isFinite(balance)&&balance>=0&&Number.isSafeInteger(minor)
+      &&Math.abs(balance*100-minor)<0.000001?minor:null;
+  }
+  function cultureTicketStatus(event,dayIndex,wallet){
+    if(event.priceMinor===0)return {ticketStatus:"free"};
+    const ticketId=dayIndex+":culture-ticket:"+event.id;
+    const rows=cultureTicketRows(wallet);
+    if(!rows)return {ticketId,ticketStatus:"invalid_history"};
+    const paid=rows.find(r=>r.id===ticketId);
+    if(paid)return {ticketId,ticketStatus:paid.eventId===event.id&&paid.eventTitle===event.title
+      &&paid.eventDateISO===event.date&&paid.gameDateISO===event.date&&paid.amountMinor===event.priceMinor
+      &&paid.sourceUrl===event.sourceUrl&&paid.priceSourceUrl===event.priceSourceUrl?"paid":"invalid_history"};
+    if(wallet?.nok_v1?.active!==true||wallet.nok_v1.version!==1)return {ticketId,ticketStatus:"nok_inactive"};
+    const balanceMinor=cultureBalanceMinor(wallet);
+    if(balanceMinor===null)return {ticketId,ticketStatus:"invalid_balance"};
+    return {ticketId,ticketStatus:balanceMinor>=event.priceMinor?"available":"insufficient_funds",balanceMinor};
+  }
+  let culturePurchaseInFlight=false;
+  function purchaseCultureTicket(quoted){
+    if(culturePurchaseInFlight)return {ok:false,reason:"purchase_in_flight"};
+    culturePurchaseInFlight=true;
+    try{
+      const q=cultureEventQuote(quoted?.id);
+      if(!sameCultureQuote(q,quoted)||!["wait","ready"].includes(q.state)||q.travelMinutes!==0||q.priceMinor<=0)
+        return {ok:false,reason:"stale"};
+      if(q.ticketStatus!=="available")return {ok:false,reason:q.ticketStatus};
+      const state=W.CivicationState,wallet=state?.getWallet?.();
+      const fresh=cultureTicketStatus(q,q.dayIndex,wallet);
+      if(fresh.ticketStatus!=="available"||fresh.balanceMinor!==q.balanceMinor||typeof state?.updateWallet!=="function")
+        return {ok:false,reason:"stale"};
+      const receipt={id:q.ticketId,eventId:q.id,eventTitle:q.title,dayIndex:q.dayIndex,
+        eventDateISO:q.date,gameDateISO:q.date,currency:"NOK",status:"paid",amountMinor:q.priceMinor,
+        sourceUrl:q.sourceUrl,priceSourceUrl:q.priceSourceUrl,priceKind:q.priceKind,
+        sourceChecked:q.sourceChecked,priceCategory:q.priceCategory};
+      try{state.updateWallet({...wallet,balance:(fresh.balanceMinor-q.priceMinor)/100,
+        nok_v1:{...wallet.nok_v1,cultureTicketPurchases:[...cultureTicketRows(wallet),receipt]}});}catch{}
+      const saved=state.getWallet();
+      const paid=cultureTicketRows(saved)?.find(r=>r.id===q.ticketId);
+      if(!paid||JSON.stringify(paid)!==JSON.stringify(receipt))return {ok:false,reason:"wallet_write_failed"};
+      scheduleRender();
+      return {ok:true,purchased:true,receipt,minutes:0};
+    }catch{return {ok:false,reason:"payment_unavailable"};}
+    finally{culturePurchaseInFlight=false;}
+  }
   function cultureGateOpen(phase,nextPhase=null){
     const progression=W.CivicationDayProgression;
     if(progression?.isAdvanceInFlight?.()!==false)return false;
@@ -772,7 +840,7 @@
     const travel=W.CivicationTravelState;
     const minutes=travel?.estimateMapTravelMinutes?.(event.placeId);
     const atPlace=minutes===0&&travel?.getCurrentLocation?.()?.placeId===event.placeId;
-    const result={...event,endMinute:end,key,receiptId,dayIndex:clock.dayIndex,phase:clock.phase,
+    const result={...event,...cultureTicketStatus(event,clock.dayIndex,W.CivicationState?.getWallet?.()),endMinute:end,key,receiptId,dayIndex:clock.dayIndex,phase:clock.phase,
       currentMinute:now,travelMinutes:Number.isInteger(minutes)?minutes:null,
       latestDeparture:Number.isInteger(minutes)?event.startMinute-minutes:null};
     const withState=(state,extra={})=>({...result,...extra,state});
@@ -812,7 +880,7 @@
     return CULTURE_PROGRAM.map(e=>cultureEventQuote(e.id)).filter(Boolean);
   }
   function sameCultureQuote(q,quoted){
-    return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase"].every(k=>q[k]===quoted[k]);
+    return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase","ticketId","ticketStatus","priceMinor","balanceMinor"].every(k=>q[k]===quoted[k]);
   }
   async function advanceCultureEventPhase(quoted){
     const q=cultureEventQuote(quoted?.id);
@@ -837,14 +905,15 @@
     const complete=action==="complete"&&!startCross;
     const nextMinute=startCross?q.boundary:complete?q.endMinute:q.startMinute;
     const patch={currentMinutes:nextMinute,lastAdvancedAt:Date.now()};
-    if((startCross||complete)&&(q.priceMinor!==0||q.currency!=="NOK"))return {ok:false,reason:"payment_unavailable"};
+    if((startCross||complete)&&(q.currency!=="NOK"||(q.priceMinor>0&&q.ticketStatus!=="paid")))return {ok:false,reason:"ticket_required"};
     if(startCross)patch.cultureEventProgress={id:q.id,dayIndex:q.dayIndex,startMinute:q.startMinute,endMinute:q.endMinute,
       boundary:q.boundary,fromPhase:q.fromPhase,toPhase:q.toPhase};
     if(complete){
       patch.leisureHistory=[...getLeisureHistory(),{id:q.receiptId,dayIndex:q.dayIndex,kind:"culture_event",
         eventId:q.id,eventTitle:q.title,placeId:q.placeId,placeName:q.venue,phase:q.fromPhase||q.phase,
         ...(q.inProgress?{phases:[q.fromPhase,q.toPhase]}:{}),
-        startMinute:q.startMinute,endMinute:q.endMinute,costNok:0,sourceUrl:q.sourceUrl}];
+        startMinute:q.startMinute,endMinute:q.endMinute,costNok:q.priceMinor/100,sourceUrl:q.sourceUrl,
+        ...(q.priceMinor>0?{ticketId:q.ticketId,priceSourceUrl:q.priceSourceUrl}:{})}];
       patch.dailyFlags={...(before.dailyFlags||{}),[q.key]:{day:q.dayIndex,kind:"culture_event",startMinute:q.startMinute,endMinute:q.endMinute}};
       if(q.inProgress)patch.cultureEventProgress=null;
     }
@@ -868,16 +937,19 @@
       phase_transition:"Pågående arrangement – gå videre til kveldsfasen",transitioning:"Dagsfasen oppdateres",
       resume:"Fortsett arrangementet",paused:"Arrangementet er satt på vent av dagsoppgaver eller en avtale",
       interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
+    const ticketText={paid:"Spillbillett kjøpt",available:"Billett må kjøpes før start",insufficient_funds:"Ikke nok penger",nok_inactive:"Aktiver kroneøkonomien for å kjøpe billett",invalid_history:"Billettregnskapet kan ikke bekreftes",invalid_balance:"Saldoen kan ikke bekreftes"};
     const button=(q,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'" data-civi-culture-action="'+action+'">'+escapeHtml(label)+'</button>';
     return '<h4>Kulturprogram på dagens spilldato</h4><p class="muted">Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><ul>'
-      +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+q.duration+" min · 0 kr")+'</small>'
+      +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+q.duration+" min · "+(q.priceMinor/100)+" kr")+'</small>'
         +'<small>'+escapeHtml(states[q.state]||"Ikke tilgjengelig")+'</small>'
-        +(q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
+        +(q.priceMinor>0?'<small>'+escapeHtml(q.priceCategory+" · "+(ticketText[q.ticketStatus]||"Billettstatus ukjent"))+'</small><small>Spillpris fra publisert priskategori. Ingen virkelig billett kjøpes. <a href="'+escapeHtml(q.priceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Priskilde</a></small>':q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
+        +(q.priceMinor>0&&q.ticketStatus==="available"&&["wait","ready"].includes(q.state)?button(q,"buy","Kjøp spillbillett · "+q.priceMinor/100+" kr"):"")
         +(Number.isInteger(q.latestDeparture)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
         +'<small><a href="'+escapeHtml(q.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small>'
         +(["travel","phase_boundary"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-map="'+escapeHtml(q.id)+'">Se sted</button>':"")
-        +(q.state==="wait"?button(q,"wait","Vent til programstart"):q.state==="ready"?button(q,"complete",q.boundary?"Start arrangementet":"Gjennomfør i spillet"):q.state==="phase_transition"?button(q,"advance","Gå videre til kvelden"):q.state==="resume"?button(q,"complete","Fullfør arrangementet"):"")
+        +(q.state==="wait"?button(q,"wait","Vent til programstart"):q.state==="ready"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete",q.boundary?"Start arrangementet":"Gjennomfør i spillet"):q.state==="phase_transition"?button(q,"advance","Gå videre til kvelden"):q.state==="resume"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete","Fullfør arrangementet"):"")
         +(q.inProgress&&q.state!=="transitioning"?button(q,"cancel","Avbryt arrangementet"):"")
+        +(q.ticketStatus==="paid"&&q.state!=="completed"?'<small>Betalt spillbillett tilbakeføres ikke automatisk ved avbrudd eller uteblivelse.</small>':"")
         +'</li>').join("")+'</ul>';
   }
   function outdoorActivityQuote(placeId, kind = "outdoor") {
@@ -1406,8 +1478,8 @@
         &&q.currentMinute===Number(cultureBtn.getAttribute("data-civi-culture-minute"))&&q.phase===cultureBtn.getAttribute("data-civi-culture-phase");
       const action=cultureBtn.getAttribute("data-civi-culture-action");
       cultureBtn.disabled=true;
-      Promise.resolve(valid?(action==="advance"?advanceCultureEventPhase(q):performCultureEvent(q,action)):{ok:false}).then(result=>{
-        try{W.showToast?.(result.ok?(result.completed?"Kulturarrangementet er gjennomført.":result.cancelled?"Arrangementet er avbrutt.":result.transition?"Kveldsfasen er åpnet.":result.inProgress?"Første del er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
+      Promise.resolve(valid?(action==="advance"?advanceCultureEventPhase(q):action==="buy"?purchaseCultureTicket(q):performCultureEvent(q,action)):{ok:false}).then(result=>{
+        try{W.showToast?.(result.ok?(result.purchased?"Spillbilletten er kjøpt.":result.completed?"Kulturarrangementet er gjennomført.":result.cancelled?"Arrangementet er avbrutt.":result.transition?"Kveldsfasen er åpnet.":result.inProgress?"Første del er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
       }).catch(()=>{}).finally(()=>{cultureBtn.disabled=false;scheduleRender();});
       return;
     }
@@ -1501,6 +1573,7 @@
     outdoorActivityQuote,
     cultureEventsToday,
     cultureEventQuote,
+    purchaseCultureTicket,
     advanceCultureEventPhase,
     performCultureEvent,
     completeOutdoorActivity,
