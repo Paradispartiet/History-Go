@@ -1253,7 +1253,8 @@
       .map(p => {
         const completed = clock.dailyFlags?.["civi_shared_walk:"+p.id]?.day === clock.dayIndex
           || getLeisureHistory().some(r=>isSharedReceipt(r) && r.mailId===p.id && r.dayIndex===clock.dayIndex);
-        return {...p,completed,timeState:completed?"completed":phaseRank(clock.phase)>phaseRank(p.phase)?"elapsed":clock.currentMinutes < p.startMinute ? "upcoming"
+        const inProgress=fixedCultureEvent(p.kind)&&clock.cultureEventProgress?.dayIndex===clock.dayIndex&&clock.cultureEventProgress?.socialMailId===p.id;
+        return {...p,completed,timeState:completed?"completed":inProgress?"in_progress":phaseRank(clock.phase)>phaseRank(p.phase)?"elapsed":clock.currentMinutes < p.startMinute ? "upcoming"
           : clock.currentMinutes === p.startMinute ? "current" : "elapsed"};
       });
   }
@@ -1407,8 +1408,8 @@
         const travel = W.CivicationTravelState;
         const here = travel?.getCurrentLocation?.();
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
-        const controls = p.completed || p.timeState==="elapsed" ? "" : !atPlace ? button(p.id,"map","Se møtested")
-          : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
+        const controls = p.completed || p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Kulturprogram.</small>' : !atPlace ? button(p.id,"map","Se møtested")
+          : p.timeState==="upcoming" && p.phase!==clock.phase ? '<small>Avtalen er i en senere dagsfase.</small>' : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
           : fixedCultureEvent(p.kind)&&!["paid","free"].includes(cultureEventQuote(p.eventId)?.ticketStatus)?'<small>Kjøp egen billett under Kulturprogram før gjennomføring.</small>'
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
@@ -1420,7 +1421,7 @@
             : "Dra senest kl. "+timeLabel(p.startMinute-travelMinutes)+" til fots (anslag).")+'</small>' : "";
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
-          +escapeHtml(p.completed?"Gjennomført":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
+          +escapeHtml(p.completed?"Gjennomført":p.timeState==="in_progress"?"Pågående arrangement":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
           +'</small>'+diningLabel(p)+departure+controls+cancelButton(p)+'</li>';
       }).join("")+'</ul>';
     if (old && old.innerHTML === html) return true;

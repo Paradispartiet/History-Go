@@ -90,11 +90,13 @@ async function main(){
   assert.equal(clock().currentMinutes,1080);
   assert.equal(bridge.socialWalkAction(sid,"complete").minutes,60);
   assert.equal(clock().cultureEventProgress.socialMailId,sid);
+  assert.equal(bridge.acceptedSocialWalks().find(p=>p.id===sid).timeState,"in_progress");
   assert.equal(q(sn).state,"phase_transition");
   assert.equal((await bridge.advanceCultureEventPhase(q(sn))).ok,true);
   assert.equal(clock().phase,"evening");
   assert.equal(q(sn).socialMailId,sid);
   assert.equal(q(sn).state,"resume");
+  assert.equal(bridge.acceptedSocialWalks().find(p=>p.id===sid).timeState,"in_progress");
   assert.equal(bridge.performCultureEvent(q(sn),"complete").minutes,65);
   const receipt=bridge.getLeisureHistory()[0];
   assert.equal(receipt.kind,"shared_culture");

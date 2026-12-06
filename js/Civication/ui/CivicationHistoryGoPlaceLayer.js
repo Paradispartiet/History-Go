@@ -638,7 +638,7 @@
       const here = arrival?.status === "arrived" && arrival.dayIndex === clock?.dayIndex && arrival.placeId === place.id;
       const plans = (await diningPlanContacts(place,clock)).filter(({proposal})=>!here || proposal.phase !== clock.phase);
       const curated = window.CivicationMealPlan?.hasCuratedDiningPlace?.(String(place.id));
-      const culturePlans=await culturePlanContacts(place,clock);
+      const culturePlans=(await culturePlanContacts(place,clock)).filter(({proposal})=>!here||proposal.phase!==clock.phase);
       const planning = culturePlanHtml(culturePlans)+(diningPlanHtml(plans) || (curated && !here
         ? "<p>For å planlegge et besøk må du ha valgt en servering i Kommers, ha råd og kunne rekke avtalen. Det må også være en venn med et delt tidsvindu.</p>" : ""));
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her akkurat nå.</p>' + planning;
