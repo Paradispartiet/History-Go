@@ -267,6 +267,12 @@ test("ambience uses known scene or calendar context, not invented weather", () =
   assert.equal(profile("morgen", "", "rommet_01_melding").fan, 58);
   assert.equal(profile("formiddag", "", "rommet_02_standard").fan, 42);
   assert.equal(profile("formiddag", "", "ukjent").name, "Dag");
+  for (const [location, name] of [["renholdssone","Renholdssone"],["butikk","Butikk"],["bibliotek","Bibliotek"],["ovingsrom","Øvingsrom"],["pub","Pub"],["bakrom","Bakrom"]]) {
+    assert.equal(profile("dag", location).name, name);
+  }
+  assert.equal(profile("morgen", "", "", "barnehageassistent", "overgang_01").name, "Garderobe");
+  assert.equal(profile("morgen", "", "", "unknown", "overgang_01").name, "Morgen");
+  assert.equal(profile("morgen", "hjem", "", "barnehageassistent", "overgang_01").name, "Hjemme");
 });
 test("environment sound is opt-in and stops before listening", () => {
   assert.match(source, /let atmosphereEnabled = false/);
@@ -640,6 +646,7 @@ test("Renholder pilot cues play in two short vibration pulses or a door and thre
     return samples.reduce((count, value, i) => count + (value && !samples[i - 1] ? 1 : 0), 0);
   };
   assert.equal(runs("rommet_01_melding"), 2);
+  assert.equal(runs("tidsvindu_01_telefon"), 2);
   assert.equal(runs("rommet_02_standard"), 4);
   assert.equal(cue(ctx, "unknown"), null);
 });

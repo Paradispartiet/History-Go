@@ -1209,12 +1209,20 @@
     return browser.AudioContext || browser.webkitAudioContext;
   }
 
-  /** @param {string} phase @param {string} location @param {string} [pilotScene] */
-  function atmosphereProfile(phase, location, pilotScene = "") {
+  /** @param {string} phase @param {string} location @param {string} [pilotScene] @param {string} [role] @param {string} [sceneId] */
+  function atmosphereProfile(phase, location, pilotScene = "", role = "", sceneId = "") {
     if (pilotScene === "rommet_01_melding") return {name:"Møterom", cutoff:520, type:"lowpass", fan:58};
     if (pilotScene === "rommet_02_standard") return {name:"Etter møtet", cutoff:340, type:"lowpass", fan:42};
     const place = String(location || "").toLowerCase();
     const time = String(phase || "").toLowerCase();
+    // Known authored location IDs, not inferred actions or weather.
+    if (place === "renholdssone") return {name:"Renholdssone", cutoff:470, type:"lowpass", fan:48};
+    if (place === "butikk") return {name:"Butikk", cutoff:720, type:"lowpass", fan:55};
+    if (place === "bibliotek") return {name:"Bibliotek", cutoff:210, type:"lowpass"};
+    if (place === "ovingsrom") return {name:"Øvingsrom", cutoff:390, type:"lowpass"};
+    if (place === "pub") return {name:"Pub", cutoff:610, type:"bandpass"};
+    if (place === "bakrom") return {name:"Bakrom", cutoff:280, type:"lowpass", fan:44};
+    if (!place && role === "barnehageassistent" && sceneId === "overgang_01") return {name:"Garderobe", cutoff:640, type:"lowpass"};
     if (/(kafe|kafé|cafe|restaurant)/.test(place)) return {name:"Kafé", cutoff:680, type:"bandpass"};
     if (/(kontor|office|arbeid|jobb)/.test(place)) return {name:"Arbeidsmiljø", cutoff:290, type:"lowpass"};
     if (/(gate|trafikk|sentrum|street|byrom)/.test(place)) return {name:"Bymiljø", cutoff:420, type:"lowpass"};
@@ -1251,8 +1259,8 @@
 
   /** @param {AudioContext} ctx @param {string} sceneId */
   function createRenholderCue(ctx, sceneId) {
-    if (sceneId !== "rommet_01_melding" && sceneId !== "rommet_02_standard") return null;
-    const phone = sceneId === "rommet_01_melding";
+    if (sceneId !== "rommet_01_melding" && sceneId !== "rommet_02_standard" && sceneId !== "tidsvindu_01_telefon") return null;
+    const phone = sceneId === "rommet_01_melding" || sceneId === "tidsvindu_01_telefon";
     const events = phone ? [[0.05, 0.13], [0.24, 0.13]]
       : [[0.08, 0.14], [0.43, 0.09], [0.68, 0.09], [0.93, 0.09]];
     const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 1.05), ctx.sampleRate);
@@ -1280,8 +1288,10 @@
     try {
       const ctx = atmosphereContext;
       const scene = panel.querySelector(".civi-lifestory-scene");
-      const pilotScene = state?.rolle === "renholder" ? scene?.getAttribute("data-lifestory-audio-scene") || "" : "";
-      const profile = atmosphereProfile(String(state?.fase || ""), scene?.getAttribute("data-lifestory-location") || "", pilotScene);
+      const sceneId = scene?.getAttribute("data-lifestory-audio-scene") || "";
+      const role = String(state?.rolle || "");
+      const pilotScene = role === "renholder" ? sceneId : "";
+      const profile = atmosphereProfile(String(state?.fase || ""), scene?.getAttribute("data-lifestory-location") || "", pilotScene, role, sceneId);
       const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       // Smoothed noise: a restrained impression of a room or outside air,

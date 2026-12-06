@@ -92,18 +92,28 @@ async function play(browser, fixture) {
   const {label,viewport,choices,flags,status}=fixture;
   const dayLimit=fixture.targetDay||targetDay;
   const context=await browser.newContext({viewport,isMobile:viewport.width<600,hasTouch:true});
-  if (label === 'toaletter-mobile') {
+  const verifySpeech = ['toaletter-mobile', 'delt-ipad-portrait'].includes(label);
+  if (verifySpeech) {
     await context.addInitScript(() => {
       // Exercise the actual player with a deterministic Web Speech substitute:
-      // CI has no installed Norwegian voice. Hold the utterance until stop.
+      // CI has no installed Norwegian voice. Complete utterances explicitly.
       window.renholderSpeech = {spoken: [], cancelled: 0, active: false, mp3Requests: []};
+      let currentUtterance = null;
+      window.finishRenholderUtterance = () => {
+        const utterance = currentUtterance;
+        currentUtterance = null;
+        window.renholderSpeech.active = false;
+        utterance?.onend?.();
+      };
       Object.defineProperty(window, 'speechSynthesis', {value: {
         getVoices: () => [],
         speak: utterance => {
+          currentUtterance = utterance;
           window.renholderSpeech.spoken.push(utterance.text);
           window.renholderSpeech.active = true;
         },
         cancel() {
+          currentUtterance = null;
           window.renholderSpeech.cancelled++;
           window.renholderSpeech.active = false;
         }
@@ -138,10 +148,22 @@ async function play(browser, fixture) {
       }
       const info=await page.evaluate(()=>globalThis.CivicationLifestoryUI.getCurrentSceneInfo());
       const id=info?.sceneId;assert.ok(id,label+': actual next scene');
-      if (label === 'toaletter-mobile' && !sawPilotSpeech && id === 'rommet_01_melding') {
+      if (verifySpeech && !sawPilotSpeech && id === 'rommet_01_melding') {
         const toggle = page.locator('#civiLifestoryPanel [data-lifestory-audio-toggle]');
+        const story = (await page.locator('#civiLifestoryPanel .civi-lifestory-scene p').first().textContent()).trim();
+        assert.ok(story, label+': authored scene text is present');
+        assert.equal(await page.evaluate(() => window.renholderSpeech.spoken.length), 0, label+': narration does not autoplay');
         await toggle.click({timeout:20000});
         await page.waitForFunction(() => window.renholderSpeech?.active && window.renholderSpeech.spoken.length > 0, null, {timeout:20000});
+        for (let segment = 0; segment < 12; segment++) {
+          const spoken = await page.evaluate(() => window.renholderSpeech.spoken.slice());
+          if (spoken.some(text => /^Alternativ A\b/.test(text))) break;
+          await page.evaluate(() => window.finishRenholderUtterance());
+          await page.waitForFunction(count => window.renholderSpeech.active && window.renholderSpeech.spoken.length > count, spoken.length, {timeout:10000});
+        }
+        const spoken = await page.evaluate(() => window.renholderSpeech.spoken.slice());
+        assert.ok(spoken.includes(story), label+': actual scene text is narrated');
+        assert.ok(spoken.some(text => /^Alternativ A\b/.test(text)), label+': first choice is narrated');
         const beforeStop = await page.evaluate(() => window.renholderSpeech.cancelled);
         await toggle.click({timeout:20000});
         const speech = await page.evaluate(() => window.renholderSpeech);
@@ -239,7 +261,7 @@ async function play(browser, fixture) {
     await withCurrentElement(()=>result.scrollIntoViewIfNeeded());
     await withCurrentElement(()=>result.screenshot({path:path.join(output,label+'-symposium-result.png')}));
     assert.deepEqual(errors,[],label+': no uncaught browser exceptions');
-    if (label === 'toaletter-mobile') assert.ok(sawPilotSpeech, 'Renholder scene used Web Speech and stopped cleanly');
+    if (verifySpeech) assert.ok(sawPilotSpeech, label+': Renholder scene used Web Speech and stopped cleanly');
     return {label,viewport,dayTransitionMode,days:dayLimit,calendarMode:organic?'ui-inbox':'story-fixture',ending:fixture.ending,flags:{...baseFlags,...flags},status,trace,archiveLength:saved.arkiv.length,detachedRetries};
   } catch(error) {
     await page.screenshot({path:path.join(output,label+'-failure.png'),fullPage:true}).catch(()=>{});
