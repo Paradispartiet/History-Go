@@ -1,0 +1,37 @@
+name: Civication Piper listening sample
+
+on:
+  push:
+    branches: [civication/norsk-talesyntese-prototype]
+    paths:
+      - 'scripts/civication-tts-pilot.py'
+      - 'data/Civication/lifestory/roles/renholder/scenes.json'
+      - '.github/workflows/civication-piper-listening-sample.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate Norwegian sample from the Renholder script
+        run: |
+          python -m pip install piper-tts==1.8.0
+          mkdir -p "$RUNNER_TEMP/piper"
+          model="$RUNNER_TEMP/piper/nb_NO-vox-medium.onnx"
+          source_url="https://huggingface.co/rasmusjs/nb_NO-vox-medium/resolve/main"
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 "$source_url/$(basename "$model")" --output "$model"
+          curl --fail --silent --show-error --location --retry 2 --max-time 30 "$source_url/$(basename "$model").json" --output "$model.json"
+          python scripts/civication-tts-pilot.py "$model" --export-wav renholder-vox.wav
+          python -c 'import wave; audio = wave.open("renholder-vox.wav"); assert audio.getnframes() > 0'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renholder-vox
+          path: renholder-vox.wav
+          if-no-files-found: error
