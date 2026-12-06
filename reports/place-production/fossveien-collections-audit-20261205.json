@@ -59,7 +59,11 @@
           "sourcePage": "https://commons.wikimedia.org/wiki/File:Anne_Bolette_Holsen.jpg",
           "notice": "Previous CC BY-SA 2.0 label expressly uncertain; preserve rights statement rather than replacing with CC0."
         },
-        "importBlocker": "Network-enabled preparation workflow configured, original bytes not yet verified."
+        "importBlocker": "Run 47543187604 rejected API metadata at original identity guard; exact Commons original is still listed in file history (13 June 2015, 02:50 UTC, 3249 × 4900). Retry pins revision, compares decoded URL path and dimensions, retains metadata on failure; no guard relaxation.",
+        "additionalRightsSource": {
+          "url": "https://snl.no/Anne_Bolette_Holsen",
+          "note": "SNL identifies the same portrait as unknown photographer/Nasjonalbiblioteket and labels it public domain. Keep original Commons rights statement until derivative is reviewed."
+        }
       },
       "profileCandidate": {
         "path": "reports/place-production/anne-bolette-holsen-profile-candidate-20261205.json",
@@ -72,6 +76,14 @@
           "not": "No claim of personal activity at river reach during lifetime."
         },
         "sourceReview": "Rechecked NBL, Oslo byleksikon and Stortinget; corrected individual petition attribution."
+      },
+      "identityAudit": {
+        "run": 47543187604,
+        "manifestFiles": 795,
+        "filesScanned": 1005,
+        "matches": 0,
+        "parseErrors": 0,
+        "status": "no_identity_match"
       }
     }
   ],
@@ -137,24 +149,40 @@
   ],
   "nature": [
     {
+      "id": "emne_fauna_laks",
       "name": "Laks",
-      "scientificName": "Salmo salar",
-      "status": "historical_local_research_evidence_pending_species_registry_and_exact_station_check"
+      "latin": "Salmo salar",
+      "evidence": "101 laksunger fanget på delstrekning 2 i oktober 2015; gytefisk observert ved snorkling.",
+      "stationCounts": [
+        50,
+        28,
+        23
+      ],
+      "limitation": "Rapporten vurderer naturlig rekruttering som sannsynlig for årsungene, men utsettinger gjør opphavet til eldre fisk usikkert.",
+      "status": "documented_2015_reach_occurrence_pending_species_card_and_runtime_review",
+      "source": "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6/filer/493dd956-2776-4788-92eb-55092d62da2d.pdf"
     },
     {
+      "id": "emne_fauna_orret",
       "name": "Ørret",
-      "scientificName": "Salmo trutta",
-      "note": "Sjøørret er vandrende form av ørret, ikke separat art.",
-      "status": "river_reach_evidence_pending_exact_station_check"
+      "latin": "Salmo trutta",
+      "evidence": "Sjøørret observert ved snorkling på delstrekning 2 i 2015.",
+      "limitation": "Sjøørret og stasjonær ørret er samme art. Undersøkelsen kan ikke sikkert skille opphavet til ungfisk.",
+      "status": "documented_2015_reach_occurrence_pending_species_card_and_runtime_review",
+      "source": "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6/filer/493dd956-2776-4788-92eb-55092d62da2d.pdf"
     }
   ],
   "natureEvidence": {
     "sources": [
       "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6",
       "https://www.nhm.uio.no/english/about/organization/research-collections/people/emeriti/sjsa/index.html",
-      "https://www.akerselvasvenner.no/2023/04/16/fiske-i-akerselva/"
+      "https://www.akerselvasvenner.no/2023/04/16/fiske-i-akerselva/",
+      "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6/filer/493dd956-2776-4788-92eb-55092d62da2d.pdf",
+      "https://www.nhm.uio.no/forskning/ressurser/publikasjoner/nhm-rapporter/nhm-rapport-108-2022.pdf"
     ],
-    "limit": "Research summary and project description document dated evidence and distinguish Nedre Foss–Seilduksfossen from the stretch farther upstream. Do not equate a general fishing zone with an occurrence within this precise segment; obtain station or observation provenance before activation."
+    "limit": "Figure 1 places stations 4–6 between the two waterfalls. This is reach-level historical evidence, not a precise GPS observation or a current abundance estimate.",
+    "localEvidenceReport": "reports/place-production/fossveien-fauna-evidence-20261206.json",
+    "legacyCoordinateErrorMetres": 810
   },
   "objects": {
     "status": "no_verified_candidate",

@@ -157,7 +157,16 @@ try {
       assert.equal(frontPhoto.width,900);
       assert.equal(frontPhoto.height,1350);
       await page.screenshot({path:`${outDir}/${mode.name}-front.png`});
-      // Open the real Nature collection and each linked species card.
+      const story = page.locator('#placeCard [data-story-id="st_fossveien_elvestrekning_elva_mellom_byggene"]:visible').first();
+      await story.waitFor({state:'visible',timeout:15000});
+      assert.match(await story.innerText(), /Fra seilduk til arbeiderboliger/u);
+      await page.evaluate(placeId => window.HGLeksikon.openPlace(placeId), id);
+      const leksikon = page.locator('.leksikon-entry-popup:visible');
+      await leksikon.locator('[data-leksikon-detail="place"]').click({timeout:15000});
+      await leksikon.getByText('Røtter og erosjon', {exact:true}).waitFor({state:'visible',timeout:15000});
+      await leksikon.locator('[data-close-popup]').click({timeout:15000});
+      console.log('PASS', mode.name, 'rendered Fossveien story and Leksikon fact');
+      // Open the Fauna collection and each linked species card.
       const fishRefs=read('reports/place-production/fossveien-fish-image-provenance-20261206.json');
       const natureButton = () => page.locator("#pcFaunaIcon:visible");
       await natureButton().waitFor({state:'visible',timeout:45000});
