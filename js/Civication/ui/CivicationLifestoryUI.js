@@ -1527,6 +1527,22 @@
     return {rate: rate * pace, pitch};
   }
 
+  // Only a single explicitly quoted line with authored sender metadata
+  // can use the sender's voice. Indirect or multi-speaker prose remains
+  // narration, rather than guessing who said each line.
+  /** @param {string} text @param {string} sender @param {string} format @param {string} clip */
+  function storySpeechSegments(text, sender, format, clip = "") {
+    const plain = {text, speaker: "", pauseBefore: 360, format: "", clip};
+    if (clip || !sender || !format || !text) return [plain];
+    const match = /^([^«»]*)«([^«»]+)»([^«»]*)$/u.exec(text);
+    if (!match || !match[2].trim()) return [plain];
+    return [
+      {text: match[1].trim(), speaker: "", pauseBefore: 360, format: "", clip: ""},
+      {text: match[2].trim(), speaker: sender, pauseBefore: 240, format, clip: ""},
+      {text: match[3].trim(), speaker: "", pauseBefore: 240, format: "", clip: ""}
+    ].filter(segment => segment.text);
+  }
+
   /** @param {HTMLElement} panel @param {boolean} [force] */
   function readStoryAudio(panel, force = false, restartClips = false, choicesOnly = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
@@ -1589,7 +1605,8 @@
       {text: consequence ? "Konsekvens. " + consequence : "", speaker: "", clip: consequenceClip},
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
-      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format, clip: sceneClip},
+      ...(mail ? [{text: story, speaker: "innboks", pauseBefore: 360, format, clip: ""}]
+        : storySpeechSegments(story, sender, format, sceneClip)),
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
       choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),

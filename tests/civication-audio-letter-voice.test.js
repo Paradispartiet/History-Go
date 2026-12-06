@@ -453,7 +453,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   let handsFreeStarts = 0;
   const gainTargets = [];
   const scene = {
-    querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "Kan du komme inn?"}),
+    querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "«Kan du komme inn?»"}),
     getAttribute: name => name === "data-lifestory-speaker" ? "kollega" : "true"
   };
   const panel = {querySelector: selector => selector === ".civi-lifestory-scene" ? scene : null};
@@ -548,6 +548,28 @@ test("pronunciation preference is limited to standalone words in speech", () => 
   assert.equal(speech("lukten, luktfri, frukt, ålukt, lukt2, LUKT"), "lukten, luktfri, frukt, ålukt, lukt2, LUKT");
   assert.equal(speech("A. Velg lukt"), "A. Velg lokt");
   assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text\)\)/);
+});
+test("dramatised scenes separate authored single quotes from narration without inventing dialogue", () => {
+  const begin = source.indexOf("  function storySpeechSegments(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storySpeechSegments");
+  const text = "Kari ringer: «Kan du ta tredje etasje?» Du ser på lista.";
+  const segments = split(text, "driftsleder", "telefon", "");
+  assert.deepEqual(Array.from(segments, s => [s.text, s.speaker]), [
+    ["Kari ringer:", ""], ["Kan du ta tredje etasje?", "driftsleder"], ["Du ser på lista.", ""]
+  ]);
+  for (const text of ["Kari ber om hjelp.", "Kari sier «Hei», og Ole svarer «Ja».", "Kari sier «Hei.", "Du ser ordet » på arket."]) {
+    assert.equal(split(text, "driftsleder", "samtale", "").length, 1);
+    assert.equal(split(text, "driftsleder", "samtale", "")[0].speaker, "");
+    assert.equal(split(text, "driftsleder", "samtale", "")[0].text, text);
+  }
+  assert.equal(split(text, "", "telefon", "")[0].speaker, "");
+  assert.equal(split(text, "driftsleder", "", "")[0].speaker, "");
+  const recorded = split(text, "driftsleder", "telefon", "audio/pilot.mp3");
+  assert.equal(recorded.length, 1);
+  assert.equal(recorded[0].clip, "audio/pilot.mp3");
+  assert.equal(recorded[0].text, text);
+  assert.equal(recorded[0].speaker, "");
 });
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
