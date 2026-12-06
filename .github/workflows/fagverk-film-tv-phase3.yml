@@ -38,6 +38,14 @@ on:
       - "tests/film-tv-unit15-fulltext-predecessor-monotonicity-v1.test.mjs"
       - "tests/fagverk-release-manifest.test.mjs"
       - ".github/workflows/fagverk-film-tv-phase3.yml"
+      - "scripts/audit-film-tv-holistic-completion-v1.mjs"
+      - "tests/film-tv-holistic-completion-v1.test.mjs"
+      - "tests/film-tv-final-gate-monotonicity-v1.test.mjs"
+      - "reports/fagverk/film-tv-holistic-completion-v1-audit.json"
+      - ".github/workflows/fagverk-film-tv-holistic-completion.yml"
+      - "scripts/audit-film-tv-source-authority-quality-v1.mjs"
+      - "tests/film-tv-source-authority-quality-v1.test.mjs"
+      - ".github/workflows/fagverk-film-tv-source-authority-quality.yml"
   workflow_dispatch:
 
 permissions:
@@ -105,3 +113,15 @@ jobs:
           node --test tests/film-tv-cultural-heritage-canon-stars-memory-registry-v1.test.mjs
           node --test tests/film-tv-unit15-fulltext-predecessor-monotonicity-v1.test.mjs
           node --test tests/fagverk-release-manifest.test.mjs
+
+      - name: Validate holistic completion and source authority
+        run: |
+          node --check scripts/audit-film-tv-holistic-completion-v1.mjs
+          node --check tests/film-tv-holistic-completion-v1.test.mjs
+          node --check scripts/audit-film-tv-source-authority-quality-v1.mjs
+          node --check tests/film-tv-source-authority-quality-v1.test.mjs
+          node scripts/audit-film-tv-holistic-completion-v1.mjs
+          node --test tests/film-tv-holistic-completion-v1.test.mjs
+          node --test tests/film-tv-final-gate-monotonicity-v1.test.mjs
+          node scripts/audit-film-tv-source-authority-quality-v1.mjs
+          node --test tests/film-tv-source-authority-quality-v1.test.mjs
