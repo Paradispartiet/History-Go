@@ -22,3 +22,10 @@ Alle fire nettdifferanser har felles mergebase og ingen filoverlapp. Bevar blobi
 - Etter gjennomført merge: bekreft composed-main, oppdater register fra faktisk main og lukk bare del-PR-er som virkelig er erstattet.
 
 Ingen manuell CI-dispatch. Ingen påstand om målt runnerinnsparing eller fullført integrering.
+## Oppdatert integreringsgrunnlag – 2026-12-06
+
+Den historiske puljen ovenfor beskriver den opprinnelige basen `0f1e046ac8b591eb998d4bcad98ad50e3bf2017c`. Ny låst observasjon av main: `7f96e0af7eb14ca75386cc9eba650dbd84f97456`. Den separate sammensetningen `c70d0d8f5d2b8a2a1c6e2202b011cf21d7b677dc` bevarer begge foreldre og alle nye Finn Fauna-filer. Seks Lisboa-payloads finnes allerede med identiske blobber i main; de er ikke lenger en del av integreringsdiffen. Det gjenstår 112 styringsrelaterte filendringer mot ny base.
+
+V2-inventaret er oppdatert mot den nye basen: 324 → 273 workflow-filer, 53 fjernet, 2 lagt til, 29 modifisert. Den eneste workflow-blobben som avviker fra den tidligere beståtte kandidaten er `fauna-illustrations.yml`, bevart eksakt fra ny main. De opprinnelige kildesporene og deres lister er historiske; `source_refs.original_projection_main` identifiserer deres opprinnelige sammenligningsgrunnlag. `base` og `source_refs.main` identifiserer nå den nye integreringsbasen. Ingen nye workflows eller fagdata introduseres av registeroppdateringen.
+
+Tidligere 25/25 CI og separat flerplasskontroll gjelder f982a64, ikke dette nye tree. Ingen mergegodkjenning; fresh-head-kontroller, effektiv branch-beskyttelse, øvrige avhengighetsporter og rollback mot ny base må dokumenteres. Ingen refendring eller ny kjøring i denne oppdateringen.
