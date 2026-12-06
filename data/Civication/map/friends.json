@@ -6,6 +6,68 @@
     {
       "id": "friend_demo_01",
       "name": "Mariam Holt",
+      "socialActivityPreferences": {
+        "park_walk": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 930,
+              "toMinute": 990
+            }
+          ]
+        },
+        "park_training": {
+          "response": "counter",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 15,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 930,
+              "toMinute": 990
+            }
+          ]
+        },
+        "park_art": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 930,
+              "toMinute": 990
+            }
+          ]
+        },
+        "restaurant_visit": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "evening",
+              "fromMinute": 1170,
+              "toMinute": 1230
+            }
+          ]
+        },
+        "culture_arja": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "evening",
+              "fromMinute": 1140,
+              "toMinute": 1320
+            }
+          ]
+        }
+      },
       "role": "Barista",
       "relationshipLevel": 2,
       "avatar": {
@@ -16,16 +78,86 @@
         "color": "#e8a0c0"
       },
       "presenceByPhase": {
-        "morning":   { "state": "at_home",        "locationId": "friend_home_demo_01", "activity": "rolig morgen hjemme" },
-        "lunch":     { "state": "at_work",         "locationId": "cafe",                "activity": "tar imot lunsjrushet" },
-        "afternoon": { "state": "at_work",         "locationId": "cafe",                "activity": "jobber vakt på kaféen" },
-        "evening":   { "state": "walking_in_city", "locationId": "culture",             "activity": "på vei til et kulturarrangement" },
-        "day_end":   { "state": "at_home",         "locationId": "friend_home_demo_01", "activity": "hjemme igjen etter vakten" }
+        "morning": {
+          "state": "at_home",
+          "locationId": "friend_home_demo_01",
+          "activity": "rolig morgen hjemme"
+        },
+        "lunch": {
+          "state": "at_work",
+          "locationId": "cafe",
+          "activity": "tar imot lunsjrushet"
+        },
+        "afternoon": {
+          "state": "at_work",
+          "locationId": "cafe",
+          "activity": "jobber vakt på kaféen"
+        },
+        "evening": {
+          "state": "walking_in_city",
+          "locationId": "culture",
+          "activity": "på vei til et kulturarrangement"
+        },
+        "day_end": {
+          "state": "at_home",
+          "locationId": "friend_home_demo_01",
+          "activity": "hjemme igjen etter vakten"
+        }
       }
     },
     {
       "id": "friend_demo_02",
       "name": "Jonas Eide",
+      "socialActivityPreferences": {
+        "park_walk": {
+          "response": "counter",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 15,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 945,
+              "toMinute": 1020
+            }
+          ]
+        },
+        "park_training": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 945,
+              "toMinute": 1020
+            }
+          ]
+        },
+        "cinema_mongoland": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "evening",
+              "fromMinute": 1200,
+              "toMinute": 1350
+            }
+          ]
+        },
+        "sport_jordal": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "dinner",
+              "fromMinute": 1080,
+              "toMinute": 1290
+            }
+          ]
+        }
+      },
       "role": "Lagermedarbeider",
       "relationshipLevel": 3,
       "avatar": {
@@ -36,16 +168,110 @@
         "color": "#dcbf97"
       },
       "presenceByPhase": {
-        "morning":   { "state": "travelling",  "locationId": "workplace",           "activity": "på vei til tidligvakt" },
-        "lunch":     { "state": "at_work",      "locationId": "workplace",           "activity": "midt i en lagerøkt" },
-        "afternoon": { "state": "at_work",      "locationId": "workplace",           "activity": "rydder etter dagens leveranser" },
-        "evening":   { "state": "training",     "locationId": "gym",                 "activity": "tar en treningsøkt" },
-        "day_end":   { "state": "at_home",      "locationId": "friend_home_demo_02", "activity": "lader opp hjemme" }
+        "morning": {
+          "state": "travelling",
+          "locationId": "workplace",
+          "activity": "på vei til tidligvakt"
+        },
+        "lunch": {
+          "state": "at_work",
+          "locationId": "workplace",
+          "activity": "midt i en lagerøkt"
+        },
+        "afternoon": {
+          "state": "at_work",
+          "locationId": "workplace",
+          "activity": "rydder etter dagens leveranser"
+        },
+        "evening": {
+          "state": "training",
+          "locationId": "gym",
+          "activity": "tar en treningsøkt"
+        },
+        "day_end": {
+          "state": "at_home",
+          "locationId": "friend_home_demo_02",
+          "activity": "lader opp hjemme"
+        }
       }
     },
     {
       "id": "friend_demo_03",
       "name": "Sara Nguyen",
+      "socialActivityPreferences": {
+        "park_walk": {
+          "response": "counter",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 30,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 960,
+              "toMinute": 1020
+            }
+          ]
+        },
+        "park_art": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 960,
+              "toMinute": 1020
+            }
+          ]
+        },
+        "library_shared_read": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "afternoon",
+              "fromMinute": 930,
+              "toMinute": 1010
+            }
+          ]
+        },
+        "library_shared_study": {
+          "response": "counter",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 15,
+          "availabilityWindows": [
+            {
+              "phase": "evening",
+              "fromMinute": 1170,
+              "toMinute": 1260
+            }
+          ]
+        },
+        "culture_snofall": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "dinner",
+              "fromMinute": 1050,
+              "toMinute": 1230
+            }
+          ]
+        },
+        "museum_munch": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "lunch",
+              "fromMinute": 765,
+              "toMinute": 835
+            }
+          ]
+        }
+      },
       "role": "Student",
       "relationshipLevel": 1,
       "avatar": {
@@ -56,16 +282,55 @@
         "color": "#9fb5ce"
       },
       "presenceByPhase": {
-        "morning":   { "state": "at_home",         "locationId": "friend_home_demo_03", "activity": "leser til eksamen" },
-        "lunch":     { "state": "walking_in_city",  "locationId": "store",               "activity": "stikker innom butikken" },
-        "afternoon": { "state": "in_event",         "locationId": "football",            "activity": "ser en lokal fotballkamp" },
-        "evening":   { "state": "visiting_player",  "locationId": "home",                "activity": "er innom hjemme hos deg" },
-        "day_end":   { "state": "at_home",          "locationId": "friend_home_demo_03", "activity": "ringer hjem" }
+        "morning": {
+          "state": "at_home",
+          "locationId": "friend_home_demo_03",
+          "activity": "leser til eksamen"
+        },
+        "lunch": {
+          "state": "walking_in_city",
+          "locationId": "store",
+          "activity": "stikker innom butikken"
+        },
+        "afternoon": {
+          "state": "in_event",
+          "locationId": "football",
+          "activity": "ser en lokal fotballkamp"
+        },
+        "evening": {
+          "state": "visiting_player",
+          "locationId": "home",
+          "activity": "er innom hjemme hos deg"
+        },
+        "day_end": {
+          "state": "at_home",
+          "locationId": "friend_home_demo_03",
+          "activity": "ringer hjem"
+        }
       }
     },
     {
       "id": "friend_demo_04",
       "name": "Oda Berg",
+      "socialActivityPreferences": {
+        "park_walk": {
+          "response": "decline",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0
+        },
+        "restaurant_visit": {
+          "response": "accept",
+          "requiredState": "walking_in_city",
+          "counterOffsetMinutes": 0,
+          "availabilityWindows": [
+            {
+              "phase": "evening",
+              "fromMinute": 1170,
+              "toMinute": 1230
+            }
+          ]
+        }
+      },
       "role": "Hjelpepleier",
       "relationshipLevel": 2,
       "avatar": {
@@ -76,11 +341,33 @@
         "color": "#86be8f"
       },
       "presenceByPhase": {
-        "morning":   { "state": "at_work",          "locationId": "workplace",           "activity": "tidlig vakt" },
-        "lunch":     { "state": "unavailable",      "locationId": "workplace",           "activity": "opptatt på vakt", "visibleOnMap": false },
-        "afternoon": { "state": "at_work",          "locationId": "workplace",           "activity": "fortsatt på vakt" },
-        "evening":   { "state": "at_home",          "locationId": "friend_home_demo_01", "activity": "endelig fri" },
-        "day_end":   { "state": "offline_simulated", "locationId": "friend_home_demo_01", "activity": "har logget av for kvelden", "visibleOnMap": false }
+        "morning": {
+          "state": "at_work",
+          "locationId": "workplace",
+          "activity": "tidlig vakt"
+        },
+        "lunch": {
+          "state": "unavailable",
+          "locationId": "workplace",
+          "activity": "opptatt på vakt",
+          "visibleOnMap": false
+        },
+        "afternoon": {
+          "state": "at_work",
+          "locationId": "workplace",
+          "activity": "fortsatt på vakt"
+        },
+        "evening": {
+          "state": "at_home",
+          "locationId": "friend_home_demo_01",
+          "activity": "endelig fri"
+        },
+        "day_end": {
+          "state": "offline_simulated",
+          "locationId": "friend_home_demo_01",
+          "activity": "har logget av for kvelden",
+          "visibleOnMap": false
+        }
       }
     }
   ]
