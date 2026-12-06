@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import crypto from "node:crypto";
+import vm from "node:vm";
+const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8"),json=p=>JSON.parse(read(p));
+const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);
+const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,78);
+const source=json("data/natur/fauna/sommerfugler_oslo.json");assert.equal(source.length,7);
+const flat=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flat(x.items):[x]);
+const runtime=flat(json("data/runtime/nature-all.json").groups.fauna.flatMap(json));
+assert.equal(runtime.length,442);assert.equal(new Set(runtime.map(x=>x.id)).size,442);
+const legacy=json("data/natur/fauna/insekter_sommerfugler_og_larver.json")[0].items;
+const specs=[[75, "admiral", "Vanessa atalanta", "db29545bef8eb3d3a9cd904fb5b718605dcea883"], [76, "tistelsommerfugl", "Vanessa cardui", "830fed9573edf8422d89666743046c281bbbaf81"], [77, "aurorasommerfugl", "Anthocharis cardamines", "6cb2beb32ff0f074c987b9df3869775066e4a89d"], [78, "stor_kalsommerfugl", "Pieris brassicae", "4d8ffea18198857f0c674d4342ae4953db27fce8"]];
+for(const [n,slug,latin,sha] of specs){
+ const id="emne_fauna_sommerfugl_"+slug,a=source.find(x=>x.id===id),old=legacy.find(x=>x.id===id);
+ assert(a);assert.equal(a.latin,latin);assert.deepEqual(a.quiz_ids,old.quiz_ids);assert.equal(a.related_fauna_id,old.related_fauna_id);
+ assert.deepEqual(a,runtime.find(x=>x.id===id));assert.equal(a.source_urls.length,1);
+ const review=json("data/natur/fauna/illustration-quality-"+slug+"-20261206.json"),b=review.items[0];
+ assert.equal(review.speciesNumber,n);assert.equal(reg.get(id).scientificName,latin);assert.equal(reg.get(id).src,b.src);assert.equal(reg.get(id).gitBlobSha,sha);
+ const bytes=fs.readFileSync(new URL("../"+b.src,import.meta.url));assert.equal(bytes.length,b.sizeBytes);
+ assert.equal(crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+bytes.length+"\0"),bytes])).digest("hex"),sha);
+ assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"),b.sha256);assert.equal(bytes.toString("ascii",12,16),"VP8L");
+ const bits=bytes.readUInt32LE(21);assert.deepEqual([(bits&0x3fff)+1,((bits>>>14)&0x3fff)+1],[1536,1024]);
+ const candidate=json("data/natur/fauna/illustration-candidate-"+slug+"-20261206.json");
+ assert.deepEqual(bytes,fs.readFileSync(new URL("../"+candidate.src,import.meta.url)),"Candidate pixels/binary must remain unchanged at activation");
+}
+assert.equal(reg.get("emne_fauna_sommerfugl_aurorasommerfugl").exampleLabel,"Hann av aurorasommerfugl (Anthocharis cardamines).");
+assert.equal(reg.get("emne_fauna_sommerfugl_stor_kalsommerfugl").exampleLabel,"Hunn av stor kålsommerfugl (Pieris brassicae).");
+assert.equal(source.find(x=>x.id==="emne_fauna_sommerfugl_stor_kalsommerfugl").title,"Stor kålsommerfugl");
+assert.deepEqual(source.find(x=>x.id==="emne_fauna_sommerfugl_aurorasommerfugl").fenologi.flytid,["mai","juni"]);
+assert.equal(reg.get("emne_fauna_jordveps"),null);
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-78"));
+console.log("Butterflies 75–78: exact originals, 442 runtime IDs, source/quiz preservation, curated title and sex labels verified");
