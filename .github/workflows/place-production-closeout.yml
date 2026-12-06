@@ -19,6 +19,10 @@ on:
       - 'scripts/place-production-v3-lib.mjs'
       - 'scripts/place-production-v3.mjs'
       - 'scripts/verify-place-closeout-browser.mjs'
+      - 'scripts/place-closeout-gallery-action.mjs'
+      - 'scripts/check-places.sh'
+      - 'tools/build_places_index.mts'
+      - 'tests/places-index-json-order.test.mjs'
       - 'scripts/place-closeout-batches.mjs'
       - 'tests/place-closeout-batches.test.mjs'
       - '.github/ci/place-production-routing-v2.json'
@@ -93,6 +97,10 @@ jobs:
               'scripts/place-production-v3-lib.mjs',
               'scripts/place-production-v3.mjs',
               'scripts/verify-place-closeout-browser.mjs',
+              'scripts/place-closeout-gallery-action.mjs',
+              'scripts/check-places.sh',
+              'tools/build_places_index.mts',
+              'tests/places-index-json-order.test.mjs',
               'scripts/place-closeout-batches.mjs',
               'tests/place-closeout-batches.test.mjs',
               '.github/workflows/place-production-closeout.yml',

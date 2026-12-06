@@ -6,6 +6,7 @@ import http from 'node:http';
 import path from 'node:path';
 import process from 'node:process';
 import { chromium } from 'playwright';
+import { scrollGalleryAction } from './place-closeout-gallery-action.mjs';
 
 const root = process.cwd();
 const [placeId] = process.argv.slice(2);
@@ -270,7 +271,7 @@ try {
           await section.waitFor({state:'visible',timeout:15000});
         }
         const action=page.locator(gallery.selector);
-        await action.scrollIntoViewIfNeeded({timeout:15000});
+        await scrollGalleryAction(action);
         await page.waitForFunction(selector=>{
           const button=document.querySelector(selector), img=button?.querySelector('img'), rect=button?.getBoundingClientRect();
           return button instanceof HTMLButtonElement && rect?.width>0 && rect?.height>0 && img instanceof HTMLImageElement && img.complete && img.naturalWidth>0;

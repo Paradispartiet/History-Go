@@ -5,6 +5,7 @@ import { mkdtempSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { scrollGalleryAction } from '../scripts/place-closeout-gallery-action.mjs';
 
 test('empty, single, and uneven batch plans preserve order and exact coverage', () => {
   assert.deepEqual(makeBatches([]), []);
@@ -96,4 +97,26 @@ test('four and five target plans execute every real child in order despite a fai
     assert.deepEqual(results.map(r => r.id), ids);
     assert.deepEqual(results.map(r => r.ok), ids.map(id => id !== 'b'));
   }
+});
+
+test('gallery scroll re-resolves detached nodes with a shared deadline', async () => {
+  let time = 0;
+  const calls = [];
+  await scrollGalleryAction({async scrollIntoViewIfNeeded({timeout}) {
+    calls.push(timeout); time += 100;
+    if (calls.length < 3) throw Error('locator.scrollIntoViewIfNeeded: Element is not attached to the DOM');
+  }}, {now:()=>time,timeout:1000});
+  assert.deepEqual(calls,[1000,900,800]);
+});
+test('gallery scroll fails closed on non-detach errors and repeated detach', async () => {
+  for (const [message,expected] of [['Timeout exceeded',1],['Element is not attached to the DOM',3]]) {
+    let calls = 0;
+    await assert.rejects(scrollGalleryAction({async scrollIntoViewIfNeeded() { calls++; throw Error(message); } }),{message});
+    assert.equal(calls,expected);
+  }
+  let time=0,calls=0;
+  await assert.rejects(scrollGalleryAction({async scrollIntoViewIfNeeded() {
+    calls++; time=1000; throw Error('Element is not attached to the DOM');
+  }},{now:()=>time,timeout:1000}),/not attached/);
+  assert.equal(calls,1);
 });

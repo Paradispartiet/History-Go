@@ -149,8 +149,17 @@ if (offenders.length) {
 console.log('active subkultur place concreteness ok');
 NODE
 
-echo "== Build places index =="
-npm run places:index:build
+if [[ "${1:-}" == "--verify-only" ]]; then
+  echo "== Verify generated places index without writing =="
+  npm run build:tools
+  node dist/tools/build_places_index.mjs --check
+elif [[ "$#" == 0 ]]; then
+  echo "== Build places index =="
+  npm run places:index:build
+else
+  echo "Unknown check-places argument" >&2
+  exit 2
+fi
 
 echo "== Birkelunden image and frontImage regression =="
 node --test tests/birkelunden-place-images.test.mjs

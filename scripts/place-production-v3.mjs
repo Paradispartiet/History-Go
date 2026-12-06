@@ -110,7 +110,7 @@ export function verifyPlace(placeId, repoRoot = DEFAULT_REPO_ROOT) {
     if (status !== 0) return status;
   }
 
-  status = run('bash', ['scripts/check-places.sh'], repoRoot);
+  status = run('bash', ['scripts/check-places.sh', '--verify-only'], repoRoot);
   if (status !== 0) return status;
 
   const plan = selectPlaceRegressionPlan([`data/places/workflow/${placeId}.json`]);

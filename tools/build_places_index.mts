@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { applyCategoryOverride, readCategoryOverrides } from './lib/placeCategoryOverrides.mjs';
 
 const ROOT = process.cwd();
@@ -242,7 +243,17 @@ async function main(): Promise<void> {
     }
   }
 
-  await fs.writeFile(OUTPUT_PATH, JSON.stringify(out, null, 2) + '\n', 'utf8');
+  const serialized = JSON.stringify(out, null, 2) + '\n';
+  if (process.argv.includes('--check')) {
+    const actual: unknown = JSON.parse(await fs.readFile(OUTPUT_PATH, 'utf8'));
+    const generated: unknown = JSON.parse(serialized);
+    if (!isDeepStrictEqual(actual, generated)) {
+      throw new Error('places_index.json differs from generated content; run npm run places:index:build and review the diff.');
+    }
+    console.log('Generated places index matches committed JSON content (no write).');
+    return;
+  }
+  await fs.writeFile(OUTPUT_PATH, serialized, 'utf8');
   const skippedText = skipped ? `; skipped ${skipped} disabled place(s)` : '';
   const coordinateOverrideText = coordinateOverrides.size ? `; loaded ${coordinateOverrides.size} coordinate override(s)` : '';
   const categoryOverrideText = categoryOverridesApplied ? `; applied ${categoryOverridesApplied} category override(s)` : '';
