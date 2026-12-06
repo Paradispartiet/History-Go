@@ -1,0 +1,62 @@
+name: Fossveien verified fish image preparation
+on:
+  push:
+    branches: [prep/fossveien-browser-qa-20261206]
+    paths: ['.github/workflows/fossveien-fish-image-prep-20261206.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fossveien-fish-image-prep
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Check existing fauna mapping without building app
+        run: node --test tests/fossveien-fauna-candidate.test.mjs
+      - name: Download exact original files and prepare uncropped WebP references
+        run: python scripts/prepare-fossveien-fish-images-20261206.py --output-dir artifacts/fossveien-fish
+      - name: Copy only verified images and provenance, no runtime changes
+        run: |
+          python - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+          source=Path('artifacts/fossveien-fish')
+          rows=json.loads((source/'fish-image-provenance.json').read_text())
+          expected=json.loads(Path('reports/place-production/fossveien-fish-image-sources-20261206.json').read_text())['assets']
+          assert len(rows)==len(expected)==2
+          assert {r['id'] for r in rows}=={r['id'] for r in expected}
+          for row in rows:
+              wanted=next(r for r in expected if r['id']==row['id'])
+              assert all(row[key]==wanted[key] for key in wanted)
+              dest=Path(row['path'])
+              assert dest.parent==Path('bilder/natur/fauna')
+              assert not dest.exists()
+              f=source/dest.name
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==row['outputSha256']
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(f,dest)
+          report=Path('reports/place-production/fossveien-fish-image-provenance-20261206.json')
+          assert not report.exists()
+          shutil.copyfile(source/'fish-image-provenance.json',report)
+          PY
+          git add -- bilder/natur/fauna/laks_reference_20261206.webp bilder/natur/fauna/orret_reference_20261206.webp reports/place-production/fossveien-fish-image-provenance-20261206.json
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin 'prep/fossveien-browser-qa-20261206'
+          test "$(git rev-parse 'origin/prep/fossveien-browser-qa-20261206')" = "$GITHUB_SHA"
+          git commit -m 'Prepare two verified Fossveien fish reference images for visual review'
+          git push origin "HEAD:refs/heads/prep/fossveien-browser-qa-20261206"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fossveien-fish-image-review
+          path: artifacts/fossveien-fish/
+          if-no-files-found: warn
