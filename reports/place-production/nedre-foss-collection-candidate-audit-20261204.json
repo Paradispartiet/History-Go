@@ -1,0 +1,137 @@
+{
+  "schema": "history_go_collection_candidate_audit_v1",
+  "targetId": "nedre_foss",
+  "reviewed_at": "2026-12-04",
+  "base_commit": "c18e938acf225e6bc29ab4f60b2136e23e797237",
+  "status": "research_open_not_v1",
+  "canonical_source": "data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json",
+  "contracts": [
+    "docs/PLACE_OBJECTS_CANONICAL.md",
+    "data/places/README_place_rounds.md",
+    "data/brands/brand_rules_v1_1.json",
+    "docs/PEOPLE_PROFILE_CANONICAL.md"
+  ],
+  "runtime_audit": {
+    "people": [
+      "friedrich_gruner"
+    ],
+    "brands": [],
+    "calendar_events": [],
+    "note": "Calendar events are not historical_events; existing embedded brands and Civication models are not canonical members by themselves."
+  },
+  "collections": {
+    "people": {
+      "status": "BLOCKED",
+      "candidates": [
+        {
+          "id": "friedrich_gruner",
+          "evidence": "https://snl.no/Friedrich_Gr%C3%BCner",
+          "finding": "SNL confirms mintmaster succession in 1651 and purchase of Nedre Foss with Kongens mølle in 1672. Oslo Museum portrait OB.00033 identified by collection metadata; do not infer artist from inscription.",
+          "portrait": {
+            "source_page": "https://commons.wikimedia.org/wiki/File:Friderich_Gruner_OB.00033.jpg",
+            "museum_record": "https://digitaltmuseum.no/021045470519/portrett",
+            "accession": "OB.00033",
+            "medium": "oil on copper",
+            "date_precision": "17th century",
+            "width": 2206,
+            "height": 3000,
+            "license": "CC BY-SA 3.0 NO",
+            "license_url": "https://creativecommons.org/licenses/by-sa/3.0/no/",
+            "credit": "Oslo Museum, OB.00033",
+            "status": "metadata_verified_import_and_visual_QA_pending"
+          },
+          "identity_boundary": "SNL gives birth year 1628; MMLO gives 1618. Hold birth year from new canonical material pending conflict resolution. Do not assert artist attribution."
+        }
+      ]
+    },
+    "objects": {
+      "status": "SOURCE_BOUNDED_HOLDBACK",
+      "primary_function": "Water-powered grain milling",
+      "accepted": [],
+      "candidates": [
+        {
+          "id": "nedre_foss_park_mollestein",
+          "title": "Møllesteinen i parkdekket",
+          "source_urls": [
+            "https://norconsult.no/aktuelt/nedre-foss-bypark-aapnet-for-publikum/"
+          ],
+          "evidence": "The design firm states an authentic millstone was installed in the pavement in cooperation with the city heritage authority.",
+          "limits": "Specific former mill, date, dimensions, exact appearance and independently licensed image are unverified. Possible signature object if provenance and interpretive scope are resolved; no claim that it came from Kongens mølle. Norconsult project page separately describes a newly interpreted millstone water feature; do not conflate it with authentic stone in pavement.",
+          "next": "Identify exact stone with Byantikvaren/park documentation and obtain source-bound image or clearly labelled illustration."
+        }
+      ],
+      "rejected": [
+        {
+          "id": "nedre_foss_fossen",
+          "reason": "Natural feature, not a discrete historical artefact."
+        },
+        {
+          "id": "nedre_foss_hovedbygning_objekt",
+          "reason": "Imagined miniature of a building; building belongs to Structures, not an authenticated artefact."
+        },
+        {
+          "id": "nedre_foss_kornsilo_objekt",
+          "reason": "Imagined model of silo, not authenticated physical object."
+        },
+        {
+          "id": "nedre_foss_fisketrapp",
+          "reason": "Fixed infrastructure; Structures or observation, not movable milling artefact."
+        }
+      ],
+      "preservation": "Do not remove existing Civication store items or identities merely because they do not qualify as canonical Objects."
+    },
+    "brands": {
+      "status": "BLOCKED",
+      "candidates": [
+        {
+          "name": "Bjølsen Valsemølle",
+          "source_urls": [
+            "https://oslobyleksikon.no/index.php?title=Bj%C3%B8lsen_Valsem%C3%B8lle",
+            "https://snl.no/Bj%C3%B8lsen_Valsem%C3%B8lle"
+          ],
+          "finding": "Documented independent commercial milling company, purchased Nedre Foss Mølle in 1927. No exact canonical brand entry found in inspected master or local mapping; logo/wordmark evidence and alias audit required."
+        }
+      ],
+      "not_automatically_brands": [
+        "Hovedøya kloster",
+        "Kongens mølle",
+        "Grüner-familien",
+        "Oslo kommune"
+      ]
+    },
+    "historical_events": {
+      "status": "BLOCKED",
+      "candidates": [
+        {
+          "title": "Friedrich Grüners kjøp av mølla",
+          "year": 1672,
+          "source_urls": [
+            "https://snl.no/Friedrich_Gr%C3%BCner",
+            "https://snl.no/Foss_-_Oslo"
+          ],
+          "limit": "Event member image and specific source review required."
+        },
+        {
+          "title": "Bjølsen Valsemølle overtar Nedre Foss mølle",
+          "year": 1927,
+          "source_urls": [
+            "https://oslobyleksikon.no/index.php?title=Bj%C3%B8lsen_Valsem%C3%B8lle",
+            "https://snl.no/Bj%C3%B8lsen_Valsem%C3%B8lle"
+          ],
+          "limit": "Event member image and specific source review required."
+        },
+        {
+          "title": "Åpningen av Nedre Foss park",
+          "year": 2017,
+          "source_urls": [
+            "https://oslobyleksikon.no/side/Nedre_Foss_park",
+            "https://norconsult.no/aktuelt/nedre-foss-bypark-aapnet-for-publikum/"
+          ],
+          "limit": "Event member image must represent opening, not an unrelated present-day photo."
+        }
+      ],
+      "alternative_structures": "Existing main building, silo and park are plausible, but no decision to replace historical_events until candidate audit and independent member images are complete."
+    }
+  },
+  "release_gate": "No V1 approval; browser run 47308134721 queued at audit start; card art and collections pending."
+}

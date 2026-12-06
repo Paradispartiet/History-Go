@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import sharp from 'sharp';
+import { execFileSync } from 'node:child_process';
+
+// Run from a clean checkout after copying the reviewed report into this branch.
+// Fetch ONLY the original PNG cited by the file page. No reconstructed logo.
+const reportFile='reports/place-production/nedre-foss-bjolsen-valsemolle-brand-verified-20261204.json';
+const masterFile='data/brands/brands_master.json';
+const mapFile='data/brands/brands_by_place.json';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const write=(p,v)=>fs.writeFileSync(p,JSON.stringify(v,null,2)+'\n');
+const report=read(reportFile);
+const b=structuredClone(report.candidate);
+assert.equal(b.id,'bjolsen_valsemolle');
+assert.deepEqual(b.place_ids,['nedre_foss']);
+assert.equal(b.logoMeta.license,'Public domain');
+assert.equal(b.logoMeta.originalUrl,'https://dev.lokalhistoriewiki.no/images/Bj%C3%B8lsen_Valsem%C3%B8lle_logo_Norges_landbruksn%C3%A6ringer_%281932%29_s_171.PNG');
+assert.equal(b.logoMeta.temporalScope,'historical_1932');
+assert.ok(!fs.existsSync(b.logo),'Do not overwrite local logo');
+const master=read(masterFile), mapping=read(mapFile);
+const normalize=s=>String(s??'').normalize('NFKD').toLowerCase().replace(/ø/g,'o').replace(/[^a-z0-9]/g,'');
+assert.ok(!master.some(x=>[x.id,x.name,...(x.aliases??[])].some(n=>normalize(n)===normalize(b.name))||x.id===b.id),'Existing canonical identity: reuse, do not duplicate');
+const previous=mapping.nedre_foss??[];
+assert.ok(Array.isArray(previous));
+assert.ok(!previous.includes(b.id));
+const input=process.argv[2];
+assert.ok(input && fs.existsSync(input),'Supply the downloaded original PNG as argument 1');
+const bytes=fs.readFileSync(input);
+assert.ok(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),'Not PNG');
+const dims=await sharp(bytes).metadata();
+assert.equal(dims.format,'png');
+assert.equal(dims.width,425);
+assert.equal(dims.height,671);
+assert.ok(bytes.length>230000 && bytes.length<260000,'Unexpected original file size');
+b.logoMeta.sha256=crypto.createHash('sha256').update(bytes).digest('hex');
+b.logoMeta.sourceBytes=bytes.length;
+b.logoMeta.licenseUrl='https://creativecommons.org/publicdomain/mark/1.0/';
+b.logoMeta.sourcePageRevision='1882396';
+console.log(JSON.stringify({id:b.id,logo:b.logo,sha256:b.logoMeta.sha256,bytes:bytes.length,originalDimensions:[425,671],mode:process.argv.includes('--write')?'write':'dry-run'},null,2));
+if (!process.argv.includes('--write')) process.exit(0);
+// Before writing, verify that the source file and checked asset are from the
+// same reviewed file page; visually compare if the remote revision changes.
+fs.mkdirSync(path.dirname(b.logo),{recursive:true});
+fs.writeFileSync(b.logo,bytes,{flag:'wx'});
+write(masterFile,[...master,b]);
+write(mapFile,{...mapping,nedre_foss:[...previous,b.id]});
+report.status='integrated_pending_runtime_and_collection_qa';
+report.candidate=b;
+report.source_review.local_bytes='PNG format, dimensions, source byte range and SHA-256 recorded; original retained';
+write(reportFile,report);
+execFileSync(process.execPath,['scripts/build-place-open-payloads.mjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['scripts/build-place-open-payloads.mjs','--check'],{stdio:'inherit'});
+const r=read('data/runtime/place-open/nedre_foss.json');
+assert.deepEqual(r.brands.find(x=>x.id===b.id),b);
+assert.ok(previous.every(id=>r.brands.some(x=>x.id===id)),'Previously mapped brand lost');
+assert.ok(fs.readFileSync(b.logo).equals(bytes));
+assert.deepEqual(read(masterFile).slice(0,-1),master);
+console.log('Bjølsen Valsemølle: canonical record, original logo and place mapping synchronized. No V1 approval.');
