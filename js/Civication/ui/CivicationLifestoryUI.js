@@ -1468,6 +1468,14 @@
     return { key: JSON.stringify([role, day, label]), text: "Dag " + day + ". " + label + "." };
   }
 
+  // Speech-only pronunciation preference. Never modify the authored text,
+  // game state, choice identifiers or recorded audio.
+  /** @param {string} text */
+  function storySpeechText(text) {
+    return text.replace(/(^|[^\p{L}\p{N}_])([Ll]ukt)(?=$|[^\p{L}\p{N}_])/gu,
+      (_, prefix, word) => prefix + (word === "Lukt" ? "Lokt" : "lokt"));
+  }
+
   /** @param {string} speaker @param {string} text @param {number} rate @param {string} [format] */
   function storyDelivery(speaker, text, rate, format = "") {
     if (!speaker) return {rate, pitch: 1};
@@ -1598,7 +1606,7 @@
         speakSegment();
       }
       function speakSegment() {
-        const utterance = new window.SpeechSynthesisUtterance(segment.text);
+        const utterance = new window.SpeechSynthesisUtterance(storySpeechText(segment.text));
         const speaker = audioCastEnabled ? segment.speaker : "";
         const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
         if (voice) utterance.voice = voice;

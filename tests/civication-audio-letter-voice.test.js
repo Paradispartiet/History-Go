@@ -504,6 +504,16 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).pitch, 1);
 });
 
+test("pronunciation preference is limited to standalone words in speech", () => {
+  const begin = source.indexOf("  function storySpeechText(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  assert.ok(begin > 0 && end > begin);
+  const speech = vm.runInNewContext(source.slice(begin, end) + "; storySpeechText");
+  assert.equal(speech("Lukt, lukt. En lukt!"), "Lokt, lokt. En lokt!");
+  assert.equal(speech("lukten, luktfri, frukt, ålukt, lukt2, LUKT"), "lukten, luktfri, frukt, ålukt, lukt2, LUKT");
+  assert.equal(speech("A. Velg lukt"), "A. Velg lokt");
+  assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text\)\)/);
+});
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
