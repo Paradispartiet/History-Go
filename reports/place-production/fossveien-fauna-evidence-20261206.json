@@ -1,6 +1,6 @@
 {
   "placeId": "fossveien_elvestrekning",
-  "status": "reach_evidence_verified_candidate_pending_runtime_and_species_card_review",
+  "status": "candidate_fauna_mapping_materialized_pending_visual_and_runtime_review",
   "checkedAt": "2026-12-06",
   "canonicalLocator": {
     "lat": 59.9232309947939,
@@ -167,7 +167,13 @@
       "emne_fauna_laks",
       "emne_fauna_orret"
     ],
-    "conflict": "Existing species cards are Etne-specific, including explicit statements that the Oslo observation is not documented by that card. Reuse canonical taxon IDs, do not duplicate or present Etne observations as Oslo observations."
+    "conflict": "Existing species cards are Etne-specific, including explicit statements that the Oslo observation is not documented by that card. Reuse canonical taxon IDs, do not duplicate or present Etne observations as Oslo observations.",
+    "reusedIds": [
+      "emne_fauna_laks",
+      "emne_fauna_orret"
+    ],
+    "etneEvidencePreserved": true,
+    "assetReview": "No salmon or trout image file found in inspected complete bilder Git tree; need verified documentary image or explicitly labelled illustration."
   },
   "newerReport": {
     "url": "https://www.nhm.uio.no/forskning/ressurser/publikasjoner/nhm-rapporter/nhm-rapport-108-2022.pdf",
@@ -179,8 +185,18 @@
     "limit": "2021 fixed-station survey uses a different sampling network and does not establish contemporary abundance on the exact 2015 reach. Names Seilduksfossen and Øvre Foss differ between sources; use explicit research reach."
   },
   "remaining": [
-    "Review and update shared species profiles with independent place evidence without erasing Etne provenance.",
-    "Check canonical segment boundaries against report map; bind species only as dated reach-level occurrence.",
-    "Verify species image availability and app presentation; no active fauna mapping yet."
-  ]
+    "Verify exact research station map against canonical geometry before release (PDF not accessible in current web retrieval; previously reviewed report evidence retained).",
+    "Obtain and review species images.",
+    "Regenerate runtime, check actual app and transfer only after core workflow completes."
+  ],
+  "candidateMapping": {
+    "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json",
+    "mapFile": "data/natur/nature_oslo_expansion_place_map.json",
+    "ids": [
+      "emne_fauna_laks",
+      "emne_fauna_orret"
+    ],
+    "flora": [],
+    "activeInProduction": false
+  }
 }
