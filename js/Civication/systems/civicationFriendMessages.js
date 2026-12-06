@@ -254,15 +254,15 @@
     return {
       ...createInviteMessageFromFriendAction(actionResult),
       title: definition.label+" – forslag til "+firstName(ctx.friendName),
-      body: (p.kind==="cinema_mongoland"?"Vil du se Mongoland sammen, med hver vår billett":p.kind==="park_walk"?"Vil du gå en tur":p.kind==="park_training"?"Vil du trene rolig utendørs":p.kind==="restaurant_visit"?"Vil du ta en halvtime til et serveringsbesøk":p.kind==="library_shared_read"?"Vil du lese sammen":p.kind==="library_shared_study"?"Vil du fordype deg i et faglig tema sammen":"Vil du se på skulpturene og snakke om dem")+" ved " + norm(p.placeName) + " kl. " + label(p.startMinute)
+      body: (definition.eventId?"Vil du oppleve "+definition.label+" sammen, med hver vår billett":p.kind==="park_walk"?"Vil du gå en tur":p.kind==="park_training"?"Vil du trene rolig utendørs":p.kind==="restaurant_visit"?"Vil du ta en halvtime til et serveringsbesøk":p.kind==="library_shared_read"?"Vil du lese sammen":p.kind==="library_shared_study"?"Vil du fordype deg i et faglig tema sammen":"Vil du se på skulpturene og snakke om dem")+" ved " + norm(p.placeName) + " kl. " + label(p.startMinute)
         + " i dag? Vi setter av "+definition.duration+" minutter. Gi beskjed om det passer.",
       status: "pending_response",
       sourcePlaceId: norm(p.placeId),
       activityProposal: { kind: p.kind, placeId: norm(p.placeId), placeName: norm(p.placeName),
         dayIndex: p.dayIndex, gameDate: date, phase: p.phase,
         startMinute: p.startMinute, endMinute: p.endMinute, durationMinutes: definition.duration,
-        costNok: ["restaurant_visit","cinema_mongoland"].includes(p.kind)?p.amountMinor/100:0, status: "proposed",
-        ...(p.kind==="cinema_mongoland"?{eventId:p.eventId,amountMinor:p.amountMinor}:{}),
+        costNok: p.kind==="restaurant_visit"||definition.eventId?p.amountMinor/100:0, status: "proposed",
+        ...(definition.eventId?{eventId:p.eventId,amountMinor:p.amountMinor}:{}),
         ...(p.kind==="restaurant_visit"?{diningRow:JSON.parse(JSON.stringify(p.diningRow)),
           restaurantId:p.restaurantId,dishName:p.dishName,amountMinor:p.amountMinor}:{}) }
     };
@@ -275,7 +275,7 @@
     if (!Array.isArray(inbox)) return { ok: false, reason: "inbox_unavailable" };
     if (inbox.some(row => {
       const ev = row?.event || row;
-      return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland"].includes(ev?.activityProposal?.kind)
+      return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja"].includes(ev?.activityProposal?.kind)
         && ev.activityProposal.dayIndex === message.activityProposal.dayIndex
         && ev.friendId === message.friendId;
     })) return { ok: false, reason: "already_proposed_today" };
@@ -300,7 +300,7 @@
       return mail.recordWalkInvitationResponse(mailId, {kind:"expired"});
     if (before?.dayIndex !== p.dayIndex) return {ok:false, reason:"not_current_day"};
     const engine = window.CivicationFriendsEngine;
-    const model = await engine?.getCityModel?.(p.kind === "restaurant_visit" ? { diningPhase: p.phase } : undefined);
+    const model = await engine?.getCityModel?.(p.kind === "restaurant_visit" ? { diningPhase: p.phase } : definition.eventId ? {activityKind:p.kind,activityPhase:p.phase} : undefined);
     const clock = calendar?.getClock?.();
     if (!model || model.dayIndex !== p.dayIndex || model.phase !== p.phase
       || clock?.dayIndex !== before.dayIndex || clock.phase !== before.phase
@@ -328,7 +328,7 @@
       ? preference.counterOffsetMinutes : 0;
     const meeting = bridge.socialAppointmentWindow(p.kind, p.phase, clock);
     if (!meeting) return {ok:false,reason:"clock_unavailable"};
-    if(p.kind==="cinema_mongoland"){
+    if(definition.eventId){
       const fits=preference.response==="accept"&&windows.some(w=>w.fromMinute<=p.startMinute&&w.toMinute>=p.endMinute)&&p.endMinute<meeting.end;
       return mail.recordWalkInvitationResponse(mailId,fits?{kind:"accepted",baseRelationshipLevel:row.friend.relationshipLevel}:{kind:"declined",reasonCode:"no_time_window"});
     }
@@ -896,9 +896,9 @@
   function reconcileSharedWalkRelationship(receiptId) {
     const calendar = window.CivicationCalendar;
     const receipt = calendar?.getClock?.()?.leisureHistory?.find?.(r => r.id === receiptId);
-    if (!["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema"].includes(receipt?.kind) || !receipt.friendId || !receipt.mailId
-      || receipt.endMinute - receipt.startMinute !== (receipt.kind==="shared_reading"?45:receipt.kind==="shared_study"?60:receipt.kind==="shared_cinema"?84:30)) return {ok:false,reason:"no_receipt"};
-    if(receipt.kind==="shared_cinema"&&(receipt.eventId!=="cinemateket_mongoland_20261210"||receipt.startMinute!==1245||receipt.endMinute!==1329||receipt.costNok!==100||receipt.ticketId!==receipt.dayIndex+":culture-ticket:"+receipt.eventId))return {ok:false,reason:"invalid_cinema_receipt"};
+    if (!["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema","shared_culture"].includes(receipt?.kind) || !receipt.friendId || !receipt.mailId
+      || (!["shared_cinema","shared_culture"].includes(receipt.kind)&&receipt.endMinute - receipt.startMinute !== (receipt.kind==="shared_reading"?45:receipt.kind==="shared_study"?60:30))) return {ok:false,reason:"no_receipt"};
+    if(["shared_cinema","shared_culture"].includes(receipt.kind)&&window.CivicationSpatialDayBridge?.validateSharedCultureReceipt?.(receipt)!==true)return {ok:false,reason:"invalid_culture_receipt"};
     const engine = window.CivicationRelationshipEngine;
     if (!engine?.applyRelationshipDelta) return {ok:false,reason:"engine_unavailable"};
     const store = loadRelationshipStore();
@@ -909,7 +909,7 @@
     if (!prior && (!Number.isInteger(seed) || seed < 0 || seed > 5)) return {ok:false,reason:"missing_seed"};
     const base = prior || {friendId:receipt.friendId,relationshipLevel:seed};
     const previousWalks = (Array.isArray(base.socialHistory) ? base.socialHistory : [])
-      .filter(h => ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema"].includes(h.actionId)).length;
+      .filter(h => ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema","shared_culture"].includes(h.actionId)).length;
     // Familiarity grows with a completed meeting. Every third meeting
     // advances the relationship one stage; trust and availability stay unchanged.
     const levelDelta = (previousWalks+1)%3===0 ? 1 : 0;
