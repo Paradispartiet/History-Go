@@ -1,7 +1,7 @@
 [
   {
     "id": "st_lisbon_castelo_de_sao_jorge_borgen_som_leste_byen_ovenfra",
-    "type": "historical_place",
+    "type": "turning_point",
     "title": "Fra maurisk borg til kongelig residens",
     "year": 1147,
     "place_id": "lisbon_castelo_de_sao_jorge",
@@ -9,10 +9,6 @@
     "summary": "På borgens høyde ligger rester av boliger fra jernalderen og den muslimske middelalderen. Etter erobringen i 1147 fikk området nye kongelige og kirkelige bygninger.",
     "story": "De eldste kjente bosetningsrestene på høyden ved Castelo de São Jorge stammer fra 600-tallet f.Kr. På 1000-tallet ble det anlagt et boligområde for den muslimske eliten øst for borgen. Arkeologene har avdekket deler av dette kvartalet ved Praça Nova.\n\nDa Afonso Henriques erobret Lisboa i 1147, overdro han grunn øst for borgen til biskop Gilberto. Her lå senere en av biskopenes residenser, nær kongepalasset. Etter sammenslutningen av Portugal og Spania i 1580 ble borgområdet gradvis tatt i militær bruk.\n\nEtter jordskjelvet i 1755 ble deler av det gamle palassområdet innlemmet i et større kaserneanlegg. Under restaureringen i 1938–1940 ble flere av disse militærbygningene revet. Dagens borg har derfor både middelalderske murpartier og preg av restaureringen på 1900-tallet.",
     "sources": [
-      {
-        "title": "History Go place registry: lisbon_castelo_de_sao_jorge",
-        "url": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie.json"
-      },
       {
         "title": "Castelo de São Jorge – Núcleo Arqueológico",
         "url": "https://castelodesaojorge.pt/educacao/escolas/conteudos-pedagogicos/nucleo-arqueologico/"
@@ -41,12 +37,12 @@
       "lisbon_torre_de_belem"
     ],
     "score": {
-      "narrative": 5,
-      "historical": 5,
-      "source": 4,
-      "play_value": 5,
-      "originality": 4,
-      "total": 23
+      "narrative": 3,
+      "historical": 2,
+      "source": 5,
+      "play_value": 3,
+      "originality": 3,
+      "total": 16
     },
     "arc": {
       "start": "En bosetning vokser frem på høyden, med et muslimsk boligområde i middelalderen.",
@@ -56,8 +52,18 @@
     "next_scenes": [
       {
         "place_id": "lisbon_se_de_lisboa",
-        "reason": "Gå ned fra borgen til katedralen og se hvordan religiøs makt markerte erobringen."
+        "reason": "Erobringen i 1147 førte også til opprettelsen av Lisboas nye bispesete og katedral."
       }
-    ]
+    ],
+    "quality_profile": "episode_v1",
+    "episode": {
+      "actors": [
+        "Afonso Henriques",
+        "biskop Gilberto"
+      ],
+      "date": "1147",
+      "action": "Etter erobringen av Lisboa overdrar Afonso Henriques grunn øst for borgen til biskop Gilberto.",
+      "consequence": "Området ved borgen får nye kongelige og kirkelige bygninger."
+    }
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "id": "st_lisbon_estacao_do_rossio_jernbane_i_ny_manuelinsk_drakt",
-    "type": "history_place",
+    "type": "turning_point",
     "title": "Jernbanen under Lisboa",
     "year": 1890,
     "place_id": "lisbon_estacao_do_rossio",
@@ -9,10 +9,6 @@
     "summary": "Rossio-stasjonen åpnet i 1890 med en 2 610 meter lang tunnel til Campolide. José Luís Monteiro tegnet passasjerbygget i ny-manuelinsk stil.",
     "story": "Det kongelige portugisiske jernbanekompaniet ville føre togene helt inn til Lisboa sentrum. Arkitekten José Luís Monteiro fikk i oppdrag å utforme stasjonsbygningen ved Rossio, der terrenget stiger bratt bak fasaden.\n\nDen 11. juni 1890 ble stasjonen offisielt åpnet. En 2 610 meter lang tunnel førte togene fra perrongene til Campolide og videre ut på jernbanenettet. Over sporene ble det reist et stort tak av jern og glass. Adkomsten til perrongene ble lagt høyere enn gaten foran stasjonen.\n\nFasaden har armillarsfærer, utskårne blomster og spir, side om side med klokke og portrettmedaljonger knyttet til jernbanens historie. Jernbaneselskapet hadde bedt om en portugisisk historisk stil, mens Monteiros nabobygg, Hotel Avenida Palace, åpnet i 1892 med en klassisk, franskinspirert fasade.",
     "sources": [
-      {
-        "title": "History Go place registry: lisbon_estacao_do_rossio",
-        "url": "data/places/historie/europe/portugal/lisbon/places_lisbon_historie.json"
-      },
       {
         "title": "Infraestruturas de Portugal – Estação de Lisboa-Rossio faz 130 anos",
         "url": "https://www.infraestruturasdeportugal.pt/pt-pt/node/3938"
@@ -30,30 +26,37 @@
       "nasjonal_identitet",
       "infrastruktur"
     ],
-    "related_people": [],
+    "related_people": [
+      "jose_luis_monteiro"
+    ],
     "related_places": [
       "lisbon_rossio",
       "lisbon_mosteiro_dos_jeronimos",
       "lisbon_teatro_romano"
     ],
     "score": {
-      "narrative": 5,
-      "historical": 4,
+      "narrative": 3,
+      "historical": 2,
       "source": 4,
-      "play_value": 5,
-      "originality": 5,
-      "total": 23
+      "play_value": 3,
+      "originality": 3,
+      "total": 15
     },
     "arc": {
       "start": "Jernbaneselskapet bestiller en sentralstasjon tegnet av José Luís Monteiro.",
       "middle": "Stasjonen og forbindelsen gjennom tunnelen tas i bruk i 1890.",
       "end": "Hotel Avenida Palace åpner ved stasjonen i 1892."
     },
-    "next_scenes": [
-      {
-        "place_id": "lisbon_teatro_romano",
-        "reason": "Gå videre fra 1800-tallets historisme til byens dypeste synlige romerske lag."
-      }
-    ]
+    "next_scenes": [],
+    "quality_profile": "episode_v1",
+    "episode": {
+      "actors": [
+        "José Luís Monteiro",
+        "det portugisiske jernbanekompaniet"
+      ],
+      "date": "11. juni 1890",
+      "action": "Rossio-stasjonen åpner med jernbaneforbindelsen gjennom tunnelen til Campolide.",
+      "consequence": "Togene får direkte adgang til sentrum, bak stasjonens ny-manuelinske fasade."
+    }
   }
 ]
