@@ -27,6 +27,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     querySelectorAll: selector => dayActions && selector.includes(".civi-lifestory-scene") ? [] : buttons, querySelector: () => null };
   let recognition;
   let repeated = 0;
+  let repeatArgs = [];
   let aborted = 0;
   let started = 0;
   class Recognition {
@@ -39,7 +40,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     window: { SpeechRecognition: Recognition, setTimeout: () => 1, clearTimeout() {} },
     document: { visibilityState: "visible", body: { classList: { contains: () => false } } },
     state, getPanel: () => panel, stopStoryAudio() {}, updateAudioControls() {},
-    audioEnabled: true, audioKey: "active", readStoryAudio() { repeated++; }
+    audioEnabled: true, audioKey: "active", readStoryAudio(...args) { repeated++; repeatArgs = args.slice(1); }
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start, end) +
     "; return {parseVoiceCommand, audioChoiceLetter, startVoiceInput, openHandsFreeAfterSpeech, voiceSceneKey, setHandsFree: value => { handsFreeEnabled = value; }}; })()", context);
@@ -49,7 +50,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     result.isFinal = true;
     rec.onresult({results: [result], resultIndex: 0});
   }
-  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
+  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, repeatArgs: () => repeatArgs, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
 }
 
 test("single letters and exact Norwegian letter names work", () => {
@@ -88,6 +89,10 @@ test("repeat command is not a game choice", () => {
   const s = setup();
   s.answer(s.listen(), "gjenta");
   assert.equal(s.repeated(), 1);
+  assert.deepEqual(s.repeatArgs(), [true, true, false]);
+  s.answer(s.listen(), "gjenta alternativene");
+  assert.equal(s.repeated(), 2);
+  assert.deepEqual(s.repeatArgs(), [true, false, true]);
   assert.deepEqual(s.clicks, []);
 });
 test("letter attribute and visible label share the same position", () => {
@@ -526,6 +531,12 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
+  api.readStoryAudio(panel, true, false, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ B. Nei");
 });
 
 test("pronunciation preference is limited to standalone words in speech", () => {

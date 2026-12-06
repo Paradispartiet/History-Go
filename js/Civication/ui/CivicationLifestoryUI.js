@@ -857,7 +857,8 @@
   /** @param {string} raw */
   function parseVoiceCommand(raw) {
     const phrase = raw.toLocaleLowerCase("nb-NO").trim().replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
-    if (/^(gjenta|gjenta alternativene|les på nytt)$/.test(phrase)) return { kind: "repeat" };
+    if (/^(gjenta alternativene|gjenta valgene)$/.test(phrase)) return { kind: "repeatChoices" };
+    if (/^(gjenta|les på nytt)$/.test(phrase)) return { kind: "repeat" };
     if (/^(stopp|avbryt|pause)$/.test(phrase)) return { kind: "stop" };
     if (/^(fortsett|fortsett dagen)$/.test(phrase)) return { kind: "advance" };
     if (/^(neste dag|start neste dag)$/.test(phrase)) return { kind: "nextDay" };
@@ -1033,9 +1034,9 @@
       if (!command || commands.some(other => JSON.stringify(other) !== JSON.stringify(command))) {
         stopVoiceInput("Uklart svar. Si bare bokstaven, for eksempel B, eller trykk svarboksen."); return;
       }
-      if (command.kind === "repeat") {
+      if (command.kind === "repeat" || command.kind === "repeatChoices") {
         stopVoiceInput();
-        if (audioEnabled) readStoryAudio(panel, true);
+        if (audioEnabled) readStoryAudio(panel, true, command.kind === "repeat", command.kind === "repeatChoices");
         return;
       }
       if (command.kind === "stop") {
@@ -1341,6 +1342,7 @@
       + String(audioEnabled) + '">' + (audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag") + '</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-repeat'
       + (audioEnabled ? "" : " hidden") + '>Les på nytt</button>'
+      + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-repeat-choices hidden>Gjenta alternativene</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-rewind hidden>Spol 5 sek tilbake</button>' : "")
       + (voiceConstructor() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-voice aria-pressed="'
       + String(!!voiceSession) + '">' + (voiceSession ? "■ Avbryt mikrofon" : "🎙 Svar med stemmen") + '</button>' : "")
@@ -1386,6 +1388,8 @@
       toggle.textContent = audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag";
     }
     if (repeat) /** @type {HTMLElement} */ (repeat).hidden = !audioEnabled;
+    const repeatChoices = panel.querySelector("[data-lifestory-audio-repeat-choices]");
+    if (repeatChoices) /** @type {HTMLElement} */ (repeatChoices).hidden = !audioEnabled || !voiceChoices(panel).length;
     if (status) status.textContent = message;
     updateClipControls(panel);
     updateAtmosphereControls(panel);
@@ -1524,7 +1528,7 @@
   }
 
   /** @param {HTMLElement} panel @param {boolean} [force] */
-  function readStoryAudio(panel, force = false, restartClips = false) {
+  function readStoryAudio(panel, force = false, restartClips = false, choicesOnly = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
     audioOwner = panel;
     if (!voiceSurfaceActive(panel)) {
@@ -1553,6 +1557,10 @@
     const choices = buttons.map(button => "Alternativ "
       + (button.querySelector("span")?.textContent?.trim() || button.textContent?.trim() || "")
       + (button.hasAttribute("disabled") ? ". Ikke tilgjengelig. " + (button.querySelector(".civi-lifestory-skill-hint")?.textContent || button.getAttribute("title") || "") : ""));
+    if (choicesOnly && !choices.length) {
+      updateAudioControls(panel, "Ingen alternativer å gjenta.");
+      return;
+    }
     const key = JSON.stringify([state?.rolle, state?.dag, state?.fase,
       voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices]);
     if (!force && key === audioKey) return;
@@ -1591,7 +1599,8 @@
           : voiceConstructor() ? "Trykk på mikrofonen og si bare bokstaven, eller trykk på svaret." : "Velg et tilgjengelig svar på skjermen.")
         : "Fortsett med handlingene som vises på skjermen.", speaker: "", pauseBefore: 420}
     ].filter(segment => segment.text);
-    let index = 0;
+    // Reuse the canonical answer list without replaying scene or consequence.
+    let index = choicesOnly ? segments.indexOf(choiceIntro) : 0;
     function next() {
       if (generation !== audioGeneration || !audioEnabled) return;
       if (!voiceSurfaceActive(panel)) {
@@ -1715,7 +1724,7 @@
   /** @param {HTMLElement} panel @param {HTMLElement} target */
   function handleInboxAudioClick(panel, target) {
     if (handleAudioPreferences(panel, target)) return true;
-    const command = target.closest("[data-lifestory-voice], [data-lifestory-audio-toggle], [data-lifestory-audio-repeat], [data-lifestory-handsfree]");
+    const command = target.closest("[data-lifestory-voice], [data-lifestory-audio-toggle], [data-lifestory-audio-repeat], [data-lifestory-audio-repeat-choices], [data-lifestory-handsfree]");
     if (!command) {
       if (target.closest("[data-civi-next-action-answer], [data-civi-next-action-open-queued], [data-civi-next-action-acknowledge], [data-civi-next-action-advance]") && audioOwner === panel) {
         stopVoiceInput(); stopStoryAudio();
@@ -1732,7 +1741,11 @@
       audioKey = "";
       if (audioEnabled) readStoryAudio(panel, true);
       else { stopStoryAudio(); updateAudioControls(panel); }
-    } else { stopVoiceInput(); readStoryAudio(panel, true); }
+    } else {
+      stopVoiceInput();
+      const onlyChoices = command.hasAttribute("data-lifestory-audio-repeat-choices");
+      readStoryAudio(panel, true, !onlyChoices, onlyChoices);
+    }
     return true;
   }
 
@@ -2537,6 +2550,12 @@
         if (audioOwner === panel && storyClip && Number.isFinite(storyClip.duration)) {
           storyClip.currentTime = Math.max(0, storyClip.currentTime - 5);
         }
+        return;
+      }
+      if (target.closest("[data-lifestory-audio-repeat-choices]")) {
+        if (audioOwner !== panel || !audioEnabled) return;
+        stopVoiceInput();
+        readStoryAudio(/** @type {HTMLElement} */ (panel), true, false, true);
         return;
       }
       if (target.closest("[data-lifestory-audio-repeat]")) {
