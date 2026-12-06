@@ -88,8 +88,8 @@ async function main(){
   assert.equal(travel.takeMapTravel(museum,route).ok,true);
   assert.equal(clock().currentMinutes,route.arrivalMinute);
   assert.equal(q(tour14).socialMailId,sid);
-  assert.equal(q(tour14).state,"wait");
-  assert.equal(bridge.socialWalkAction(sid,"wait").ok,true);
+  assert.equal(q(tour14).state,"ready");
+  assert.equal(bridge.socialWalkAction(sid,"wait").ok,false);
   assert.equal(clock().currentMinutes,780);
   assert.equal(bridge.socialWalkAction(sid,"complete").reason,"ticket_required");
   assert.equal(bridge.purchaseCultureTicket(q(tour14)).ok,true);
