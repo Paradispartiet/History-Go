@@ -408,7 +408,10 @@ test("narration spaces character speech and choices and cancels a pending pause"
   const gainTargets = [];
   const scene = {
     querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "Kan du komme inn?"}),
-    getAttribute: name => name === "data-lifestory-speaker" ? "kollega" : "true"
+    getAttribute: name => ({
+      "data-lifestory-speaker": "kollega",
+      "data-lifestory-audio-scene": "rommet_01_melding"
+    })[name] || "true"
   };
   const panel = {querySelector: selector => selector === ".civi-lifestory-scene" ? scene : null};
   const buttons = ["A. Ja", "B. Nei"].map(textContent => ({
@@ -416,13 +419,13 @@ test("narration spaces character speech and choices and cancels a pending pause"
   }));
   const context = {
     window: {
+      Audio: class { constructor() { throw new Error("Renholder skal bruke oppleseren"); } },
       SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
       speechSynthesis: {speak: utterance => spoken.push(utterance), cancel() {}},
       setTimeout(callback, delay) { timers.set(++timerId, {callback, delay}); return timerId; },
       clearTimeout: id => timers.delete(id)
     },
-    state: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
-    storyClip: null, sisteKonsekvens: null,
+    state: {rolle: "renholder"}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
     audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
@@ -451,6 +454,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   advance(520);
   assert.equal(spoken.at(-1).voice.name, "kollega");
+  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
   assert.notEqual(spoken.at(-1).rate, 0.95);
   assert.notEqual(spoken.at(-1).pitch, 1);
   advance(600);
@@ -484,6 +488,11 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
+
+  const consequence = {textContent: "Kari fordeler rommene på nytt."};
+  panel.querySelector = selector => selector === ".civi-lifestory-konsekvens > p" ? consequence : null;
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
 });
 
 test("phone dialogue is read faster than a letter from the same sender", () => {
@@ -492,42 +501,6 @@ test("phone dialogue is read faster than a letter from the same sender", () => {
   const delivery = vm.runInNewContext(source.slice(begin, end) + "; storyDelivery");
   assert.ok(delivery("kollega", "Hei.", 0.95, "telefon").rate > delivery("kollega", "Hei.", 0.95, "brev").rate);
   assert.equal(delivery("", "Hei.", 0.95, "telefon").rate, 0.95);
-});
-
-test("recorded pilot clips finish, fall back, and ignore errors after stop", () => {
-  const begin = source.indexOf("  function stopStoryAudio()");
-  const end = source.indexOf("  function updateAtmosphereGain()", begin);
-  let clip, timeout;
-  const events = [];
-  const context = {
-    state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
-    atmosphereDucked: false, storyClip: null, audioUtterance: null,
-    AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
-    window: {
-      Audio: class {
-        constructor(url) { this.url = url; clip = this; }
-        play() { return Promise.resolve(); }
-        pause() {}
-      },
-      setTimeout(callback) { timeout = callback; return 1; },
-      clearTimeout() {}
-    }
-  };
-  const api = vm.runInNewContext(source.slice(begin, end) +
-    "; ({renholderPilotClip, playStoryClip, stopStoryAudio})", context);
-  const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
-  assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
-  assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
-  const play = () => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"));
-  play();
-  clip.onplaying();
-  clip.onended();
-  play();
-  timeout();
-  play();
-  api.stopStoryAudio();
-  clip.onerror();
-  assert.deepEqual(events, ["ended", "fallback"]);
 });
 
 test("Renholder pilot cues play in two short vibration pulses or a door and three steps", () => {
