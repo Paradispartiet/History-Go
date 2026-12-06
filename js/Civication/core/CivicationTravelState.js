@@ -3,7 +3,8 @@
 // ------------------------------------------------------------
 // Owns hg_civi_travel_v1. Preview and request-only events do not
 // change the clock. An explicitly confirmed map trip uses the existing
-// Civication calendar; it never advances a phase/day or History Go progress.
+// Civication calendar. Same-day phase changes go through DayProgression.
+// Travel never rolls over to another day or grants History Go progress.
 // ============================================================
 
 (function () {
@@ -15,6 +16,7 @@
   // public neighbourhood anchor, not the player's GPS or private address.
   const MAP_HOME = Object.freeze({ lat: 59.9379, lon: 10.7516, placeName: "Sagene" });
   const WALK_METERS_PER_MINUTE = 75; // 4.5 km/h in the simulation
+  let mapTripInFlight = false;
   const WALK_DETOUR_FACTOR = 1.25; // street detours; not a calculated footpath
 
   const DEFAULT_STATE = Object.freeze({
@@ -352,6 +354,47 @@
     return { distanceMeters, durationMinutes: Math.max(1, Math.ceil(distanceMeters / WALK_METERS_PER_MINUTE)) };
   }
 
+  function getActiveMapTrip() {
+    const trip = getState().activeTrip;
+    return trip?.kind === "map_walk" &&
+      trip.quote?.dayIndex === root.CivicationCalendar?.getClock?.()?.dayIndex ? trip : null;
+  }
+
+  function mapTransition() {
+    const progression = root.CivicationDayProgression;
+    return progression?.advancePhaseIfReady ? progression : null;
+  }
+
+  function tripQuoteAtClock(quote, clock, phaseEndMinute) {
+    const crossesPhase = quote.arrivalMinute >= phaseEndMinute;
+    const dayEnd = root.CivicationCalendar?.getMapTravelDayEndMinute?.() ?? 1440;
+    const output = { ...quote, phase: clock.phase, phaseEndMinute, crossesPhase };
+    if (!Number.isFinite(phaseEndMinute) || quote.arrivalMinute >= dayEnd ||
+      (crossesPhase && !mapTransition())) return { ...output, ok: false, reason: "phase" };
+    if (crossesPhase && !mapTransition().inspect?.()?.canAdvance) {
+      return { ...output, ok: false, reason: "phase_tasks" };
+    }
+    return { ...output, ok: true };
+  }
+
+  function pendingMinutes(trip, clock) {
+    const leg = trip.leg;
+    return leg && clock.phase !== leg.phase && clock.currentMinutes >= leg.boundary
+      ? trip.remaining - leg.minutes : trip.remaining;
+  }
+
+  function resumeQuote(trip, clock, phaseEndMinute) {
+    const remaining = pendingMinutes(trip, clock);
+    return tripQuoteAtClock({ ...trip.quote, departureMinute: clock.currentMinutes,
+      arrivalMinute: clock.currentMinutes + remaining, durationMinutes: remaining,
+      resume: true }, clock, phaseEndMinute);
+  }
+
+  function sameQuote(quoted, quote) {
+    return quoted && ["placeId", "dayIndex", "departureMinute", "arrivalMinute", "fromId",
+      "phase", "phaseEndMinute", "routeKey", "resume"].every(key => quoted[key] === quote[key]);
+  }
+
   function previewMapTravel(place) {
     const calendar = root.CivicationCalendar;
     const clock = calendar?.getClock?.();
@@ -364,6 +407,10 @@
       !Number.isFinite(phaseEndMinute) || !calendar?.advanceByMinutes || !calendar?.setClock) {
       return { ok: false, reason: phaseEndMinute === null ? "phase" : "unavailable" };
     }
+    const active = getActiveMapTrip();
+    if (mapTripInFlight) return { ok: false, reason: "in_flight" };
+    if (active) return active.quote.placeId === placeId ? resumeQuote(active, clock, phaseEndMinute)
+      : { ok: false, reason: "other_trip" };
     const location = getCurrentLocation();
     const from = location?.dayIndex === dayIndex && location.placeId ? location : null;
     if (from?.placeId === placeId) return { ok: false, reason: "already_here" };
@@ -379,35 +426,36 @@
     const quote = { placeId, dayIndex, departureMinute, arrivalMinute, distanceMeters,
       durationMinutes, fromId: from?.placeId || null, fromName: from?.placeName || MAP_HOME.placeName,
       phaseEndMinute, routeKey: [origin.lat, origin.lon, target.lat, target.lon].join(",") };
-    if (arrivalMinute >= Math.min(1440, phaseEndMinute)) {
-      return { ...quote, ok: false, reason: "phase" };
-    }
-    return { ...quote, ok: true };
+    return tripQuoteAtClock(quote, clock, phaseEndMinute);
   }
 
   function takeMapTravel(place, quoted) {
     const quote = previewMapTravel(place);
     if (!quote.ok) return quote;
-    if (!quoted || !["placeId", "dayIndex", "departureMinute", "arrivalMinute", "fromId", "phaseEndMinute", "routeKey"]
-      .every(key => quoted[key] === quote[key])) return { ...quote, ok: false, reason: "stale" };
+    if (!sameQuote(quoted, quote)) return { ...quote, ok: false, reason: "stale" };
+    if (quote.crossesPhase || quote.resume) return { ...quote, ok: false, reason: "use_day_progression" };
+    return finishMapTravel(quote, place);
+  }
 
+  function finishMapTravel(quote, place, trip) {
     const calendar = root.CivicationCalendar;
     const before = calendar.getClock();
     const state = getState();
     let movedClock = false;
     try {
-      const arrival = calendar.advanceByMinutes(quote.durationMinutes);
-      movedClock = true;
+      const arrival = quote.durationMinutes ? calendar.advanceByMinutes(quote.durationMinutes) : before;
+      movedClock = quote.durationMinutes > 0;
       if (arrival.dayIndex !== quote.dayIndex || arrival.currentMinutes !== quote.arrivalMinute) {
         throw new Error("Map travel crossed its quoted clock window");
       }
       const { destination } = normalizeTravelRequest({
         placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer"
       });
+      const original = trip?.quote || quote;
       const next = commitArrival(state, { ...destination, dayIndex: quote.dayIndex,
-        calendarMinute: quote.arrivalMinute, departureMinute: quote.departureMinute,
-        durationMinutes: quote.durationMinutes, distanceMeters: quote.distanceMeters,
-        mapCoordinates: mapCoordinates(place) }, null);
+        calendarMinute: quote.arrivalMinute, departureMinute: original.departureMinute,
+        durationMinutes: original.durationMinutes, distanceMeters: original.distanceMeters,
+        mapCoordinates: mapCoordinates(place) }, trip?.tripId);
       if (!next) throw new Error("Unable to store map arrival");
       return { ...quote, location: next.currentLocation };
     } catch {
@@ -417,6 +465,81 @@
       }
       return { ...quote, ok: false, reason: "storage" };
     }
+  }
+
+  function storeMapTrip(trip) {
+    const state = getState();
+    return writeStoredState({ ...state, activeTrip: trip, updatedAt: nowIso() }) !== false;
+  }
+
+  async function travelAcrossDayPhase(place, quoted, appointmentId = "") {
+    const quote = previewMapTravel(place);
+    if (!quote.ok) return quote;
+    if (!sameQuote(quoted, quote)) return { ...quote, ok: false, reason: "stale" };
+    if (!quote.crossesPhase && !quote.resume) return takeMapTravel(place, quote);
+
+    const calendar = root.CivicationCalendar;
+    const progression = mapTransition();
+    let trip = getActiveMapTrip() || {
+      kind: "map_walk", tripId: `walk-${quote.dayIndex}-${quote.departureMinute}-${quote.placeId}`,
+      quote, remaining: quote.durationMinutes,
+      appointmentId: typeof appointmentId === "string" ? appointmentId : "",
+      place: { id: quote.placeId, name: placeName(place, quote.placeId),
+        category: placeCategory(place), ...mapCoordinates(place) },
+      leg: null
+    };
+    mapTripInFlight = true;
+    const fail = reason => ({ ok: false, reason, paused: !!getActiveMapTrip() });
+    try {
+      if (!storeMapTrip(trip)) return fail("storage");
+      // Each reached boundary must use the existing day controller. It can
+      // expose a required choice in the next phase, before we may cross again.
+      for (let n = 0; n <= (calendar.DAY_PHASES?.length || 8); n += 1) {
+        const clock = calendar.getClock();
+        if (clock.dayIndex !== trip.quote.dayIndex) return fail("phase");
+        if (trip.leg) {
+          trip = { ...trip, remaining: pendingMinutes(trip, clock), leg: null };
+          if (!storeMapTrip(trip)) return fail("storage");
+        }
+        const boundary = calendar.getCurrentPhaseEndMinute();
+        const next = resumeQuote(trip, clock, boundary);
+        if (!next.ok) return fail(next.reason);
+        if (!next.crossesPhase) {
+          const result = finishMapTravel(next, trip.place, trip);
+          return result.ok ? result : fail(result.reason);
+        }
+
+        // Keep a single checkpoint before the awaited phase change. If
+        // reloaded, the calendar phase says whether these minutes were used.
+        trip = { ...trip, leg: { phase: clock.phase, boundary,
+          minutes: Math.min(trip.remaining, Math.max(0, boundary - clock.currentMinutes)) } };
+        if (!storeMapTrip(trip)) return fail("storage");
+        const moved = await progression.advancePhaseIfReady();
+        if (!moved?.advanced || calendar.getClock().phase === clock.phase) {
+          if (calendar.getClock().phase === clock.phase) storeMapTrip({ ...trip, leg: null });
+          return fail("phase_tasks");
+        }
+      }
+      return fail("phase");
+    } catch {
+      return fail("storage");
+    } finally {
+      mapTripInFlight = false;
+      dispatch("civi:travelStateUpdated", { state: getState(), source: SOURCE, reason: "map_trip_progress" });
+    }
+  }
+
+  function recoverMapTripCheckpoint() {
+    const trip = getActiveMapTrip();
+    if (mapTripInFlight || !trip?.leg) return;
+    const clock = root.CivicationCalendar.getClock();
+    storeMapTrip({ ...trip, remaining: pendingMinutes(trip, clock), leg: null });
+  }
+
+  function cancelMapTrip() {
+    if (mapTripInFlight || !getActiveMapTrip() || !storeMapTrip(null)) return false;
+    dispatch("civi:travelStateUpdated", { state: getState(), source: SOURCE, reason: "map_trip_cancelled" });
+    return true;
   }
 
   function handleTravelRequest(eventOrDetail) {
@@ -462,6 +585,9 @@
     handleTravelRequest,
     previewMapTravel,
     takeMapTravel,
+    travelAcrossDayPhase,
+    getActiveMapTrip,
+    cancelMapTrip,
     setPendingTravelRequest,
     setCurrentDestination,
     clearPendingTravelRequest,
@@ -475,5 +601,6 @@
 
   if (typeof root.addEventListener === "function") {
     root.addEventListener("civi:historyGoPlaceTravelRequested", handleTravelRequest);
+    root.addEventListener("civi:dayCalendarReady", recoverMapTripCheckpoint);
   }
 })();

@@ -46,7 +46,8 @@ check("History Go-navigasjon ligger bak menyvalget Besøk i History Go", () => {
 check("Gå dit bruker den viste reisetiden uten History Go-progresjon", () => {
   const travelHandler = layer.match(/function handleTravelToPlace\(place\) \{[\s\S]*?\n  \}/);
   assert.ok(travelHandler, "fant ikke handleTravelToPlace");
-  assert.match(travelHandler[0], /takeMapTravel\?\.\(place, menu.travelQuote\)/);
+  assert.match(travelHandler[0], /takeMapTravel\?\.\(place, quote\)/);
+  assert.match(travelHandler[0], /travelAcrossDayPhase\(place, quote, _activeAppointmentId\)/);
   assert.match(layer, /Ankomst kl.*Ikke et fysisk besøk i History Go/);
   assert.doesNotMatch(travelHandler[0], /localStorage|visited_places|merits_by_category|quiz_progress/);
 });

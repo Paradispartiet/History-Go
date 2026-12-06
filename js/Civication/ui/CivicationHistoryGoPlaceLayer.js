@@ -479,7 +479,10 @@
 
   function travelMessage(reason) {
     return ({
-      phase: "Reisen får ikke plass før neste del av dagen.",
+      phase: "Reisen får ikke plass før dagslutt.",
+      phase_tasks: "Et valg i Min dag må tas før du kan gå videre.",
+      other_trip: "Du har allerede en reise på vent. Åpne den fra Min dag.",
+      in_flight: "Du er på vei.",
       already_here: "Du er allerede her i Civication.",
       stale: "Avreisestedet, reiseruten eller spilltiden har endret seg. Sjekk ny ankomsttid.",
       origin_coordinates: "Kan ikke beregne gangtid fra stedet der du er. Kartposisjonen mangler.",
@@ -498,12 +501,13 @@
     menu.travelQuote = quote;
     menu.travel.disabled = !quote?.ok;
     const hasEstimate = Number.isInteger(quote?.durationMinutes);
-    menu.travel.textContent = hasEstimate ? `Gå dit · ca. ${quote.durationMinutes} min` : "Gå dit";
+    const verb = quote?.resume ? "Fortsett reisen" : "Gå dit";
+    menu.travel.textContent = hasEstimate ? `${verb} · ca. ${quote.durationMinutes} min` : verb;
     const appointment = getMapAppointment(place);
     const activeAppointment = appointment && appointment.state !== "unavailable";
     const arrivesLate = activeAppointment && hasEstimate && quote.arrivalMinute > appointment.deadline;
     const lastDeparture = activeAppointment && hasEstimate
-      ? Math.min(appointment.deadline, quote.phaseEndMinute - 1) - quote.durationMinutes
+      ? appointment.deadline - quote.durationMinutes
       : null;
     const meters = quote?.distanceMeters;
     const distance = !hasEstimate ? "" : meters < 10 ? "under 10 m" : meters < 1000
@@ -511,9 +515,10 @@
       : `ca. ${(meters / 1000).toLocaleString("nb-NO", { maximumFractionDigits: 1 })} km`;
     const from = quote?.fromId ? `Fra ${quote.fromName}` : "Fra spillets startpunkt på Sagene";
     menu.travelHint.textContent = hasEstimate
-      ? `${from} · ${distance} til fots (kartanslag). `
+      ? (quote.resume ? `Ca. ${quote.durationMinutes} min igjen. ` : `${from} · ${distance} til fots (kartanslag). `)
         + (quote.ok ? `Ankomst kl. ${clockLabel(quote.arrivalMinute)} i Civication. Ikke et fysisk besøk i History Go.`
           : travelMessage(quote.reason))
+        + (quote.ok && quote.crossesPhase ? " Reisen kan ta en pause hvis neste del av dagen krever et valg." : "")
         + (activeAppointment ? ` ${appointment.deadlineText} for møtet.` : "")
         + (arrivesLate ? " Til fots rekker du ikke møtet."
           : quote.ok && Number.isInteger(lastDeparture) && lastDeparture >= quote.departureMinute
@@ -547,14 +552,26 @@
   function handleTravelToPlace(place) {
     const menu = _placeMenu;
     if (!menu) return;
-    const result = window.CivicationTravelState?.takeMapTravel?.(place, menu.travelQuote);
-    menu.feedback.textContent = result?.ok
-      ? `Framme ved ${result.location.placeName} kl. ${clockLabel(result.arrivalMinute)}.`
-      : travelMessage(result?.reason);
-    menu.feedback.hidden = false;
-    refreshTravelChoice(place);
-    if (result?.ok) {
-      (menu.appointmentAction.hidden ? menu.dayAction : menu.appointmentAction).focus();
+    const travel = window.CivicationTravelState;
+    const quote = menu.travelQuote;
+    const showResult = result => {
+      if (_activeMenuPlace?.id !== place.id || menu.root.hidden) return;
+      menu.feedback.textContent = result?.ok
+        ? `Framme ved ${result.location.placeName} kl. ${clockLabel(result.arrivalMinute)}.`
+        : (result?.paused ? "Reisen er satt på pause. " : "") + travelMessage(result?.reason);
+      menu.feedback.hidden = false;
+      refreshTravelChoice(_activeMenuPlace);
+      if (result?.ok || result?.paused) {
+        (result?.paused || menu.appointmentAction.hidden ? menu.dayAction : menu.appointmentAction).focus();
+      }
+    };
+    if (quote?.crossesPhase || quote?.resume) {
+      menu.travel.disabled = true;
+      menu.feedback.textContent = "Du er på vei.";
+      menu.feedback.hidden = false;
+      travel.travelAcrossDayPhase(place, quote, _activeAppointmentId).then(showResult);
+    } else {
+      showResult(travel?.takeMapTravel?.(place, quote));
     }
   }
 
@@ -881,7 +898,32 @@
   function renderDayArrival() {
     const status = document.getElementById("civiDayArrival");
     if (!status) return;
-    const location = window.CivicationTravelState?.getCurrentLocation?.();
+    const travel = window.CivicationTravelState;
+    const trip = travel?.getActiveMapTrip?.();
+    if (trip) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "civi-btn";
+      button.textContent = "Åpne reisen på kartet";
+      button.addEventListener("click", () => {
+        document.getElementById("btnCiviDayMap")?.click();
+        openPlaceMenu(getCatalogPlace(trip.place.id) || trip.place, trip.appointmentId);
+      });
+      const refocus = status.contains(document.activeElement);
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "civi-btn";
+      cancel.textContent = "Avbryt reisen";
+      cancel.title = "Spilltid du har brukt, blir ikke lagt tilbake.";
+      cancel.addEventListener("click", () => {
+        if (travel.cancelMapTrip?.()) document.getElementById("btnCiviDayMap")?.focus();
+      });
+      status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
+      status.hidden = false;
+      if (refocus) button.focus({ preventScroll: true });
+      return;
+    }
+    const location = travel?.getCurrentLocation?.();
     const clock = window.CivicationCalendar?.getClock?.();
     status.hidden = !location || location.status !== "arrived" ||
       !Number.isInteger(location.calendarMinute) || location.dayIndex !== clock?.dayIndex;
