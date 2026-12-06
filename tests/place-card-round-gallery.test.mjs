@@ -91,7 +91,7 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   assert.equal(people.querySelector("img").getAttribute("src"), "/people-portrait.jpg");
   assert.match(htmlEntry, /css\/place-card-editorial-polish\.css\?v=20261103-editorial1/,
     "The editorial stylesheet loads in the entrypoint");
-  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261202-aerial-local1/,
+  assert.match(htmlEntry, /js\/ui\/place-card-round-gallery\.js\?v=20261203-historical-aerial1/,
     "The gallery script is cache-busted for updated captions");
   assert.doesNotMatch(editorialStylesheet, /#pcPeopleIcon|#pcBadgesIcon|\.pc-side-stack|\.pc-icons-quad/,
     "Editorial polish does not change the original People and Badges layout");
@@ -185,5 +185,35 @@ test("PlaceCard keeps People and Badges in the right-hand collection grid while 
   assert.equal(people.parentElement, originalGrid);
   assert.equal(badges.parentElement, originalGrid);
 
+  card.dataset.currentPlaceId = "myralokka";
+  shell.dataset.placeId = "myralokka";
+  await flush();
+  const historic = shell.querySelector('[data-pc-historical-aerial-photo="myralokka"]');
+  assert.ok(historic);
+  assert.equal(shell.querySelector('[data-pc-round-gallery-section="before-after"]').nextElementSibling, historic);
+  assert.equal(historic.querySelector("img").getAttribute("src"), "bilder/places/historical-aerial/myralokka_historical_aerial_01.jpg");
+  assert.equal(historic.querySelector("img").parentElement.getAttribute("href"), historic.querySelector("img").getAttribute("src"));
+  assert.equal(historic.querySelector("img").width, 768);
+  assert.match(historic.textContent, /1953/);
+  assert.match(historic.textContent, /Otto Hansen/);
+  assert.match(historic.textContent, /CC BY-SA 3.0/);
+  assert.equal(shell.querySelector("[data-pc-aerial-photo]"), null);
+  historic.querySelector("img").dispatchEvent(new window.Event("error"));
+  assert.equal(historic.querySelector("figure > a").hidden, true);
+  assert.equal(historic.querySelector("p").hidden, false);
+  card.dataset.currentPlaceId = "bjoelsenparken_elvenaer";
+  shell.dataset.placeId = "bjoelsenparken_elvenaer";
+  await flush();
+  assert.equal(shell.querySelector('[data-pc-historical-aerial-photo="myralokka"]'), null);
+  const bjoelsen = shell.querySelector('[data-pc-historical-aerial-photo="bjoelsenparken_elvenaer"]');
+  assert.ok(bjoelsen);
+  assert.match(bjoelsen.textContent, /Opptaksdato ukjent/);
+  assert.match(bjoelsen.textContent, /ikke dokumentasjon av parkens nøyaktige omriss/);
+  assert.equal(bjoelsen.querySelector("img").width, 960);
+  card.dataset.currentPlaceId = "kuba_parken";
+  shell.dataset.placeId = "kuba_parken";
+  await flush();
+  assert.equal(shell.querySelector("[data-pc-historical-aerial-photo]"), null);
+  assert.ok(document.getElementById("pcForNaIcon"));
   dom.window.close();
 });
