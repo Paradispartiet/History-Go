@@ -888,7 +888,10 @@
     });
     function returnToDay() {
       closePlaceMenu();
-      document.querySelector('.civi-footer button[data-category="minDag"]')?.click();
+      const dayButton = /** @type {HTMLButtonElement | null} */ (
+        document.querySelector('.civi-footer button[data-category="minDag"]')
+      );
+      dayButton?.click();
       document.getElementById("civiDayHeading")?.focus({ preventScroll: true });
     }
     _placeMenu.dayAction.addEventListener("click", returnToDay);
@@ -1007,8 +1010,9 @@
     } else {
       // pageshow.persisted is the signal for a preserved page. A reloaded
       // document instead gets a back_forward navigation timing entry.
+      const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
       const historyTraversal = (event?.type === "pageshow" && event.persisted === true) ||
-        window.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward";
+        (navigation != null && "type" in navigation && navigation.type === "back_forward");
       if (!historyTraversal || saved.returning === true ||
           typeof entryToken !== "string" || !entryToken || entryToken !== saved.entry_token) return false;
     }
@@ -1130,6 +1134,7 @@
       out.push(place);
     });
     _places = out;
+    window.dispatchEvent(new Event("civi:placeCatalogLoaded"));
     if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) {
       _activeMenuPlace = getCatalogPlace(_activeMenuPlace.id) || _activeMenuPlace;
       refreshTravelChoice(_activeMenuPlace);
@@ -1148,10 +1153,7 @@
         .catch((error) => {
           console.warn("[CivicationHistoryGoPlaceLayer] loadPlacesBase feilet:", error && error.message || error);
           if (Array.isArray(window.PLACES)) setPlaces(window.PLACES);
-          else {
-            _places = [];
-            scheduleRender();
-          }
+          else setPlaces([]);
         });
       return;
     }
@@ -1162,8 +1164,7 @@
     }
 
     console.warn("[CivicationHistoryGoPlaceLayer] DataHub.loadPlacesBase mangler og window.PLACES finnes ikke – tegner tomt lag.");
-    _places = [];
-    scheduleRender();
+    setPlaces([]);
   }
 
   function renderDayArrival() {
@@ -1224,6 +1225,7 @@
   window.CivicationHistoryGoPlaceLayer = {
     render: scheduleRender,
     getPlaces: () => _places,
+    ensureLoaded,
     getCatalogPlace,
     openPlaceMenu,
     socialContactsAtPlace,

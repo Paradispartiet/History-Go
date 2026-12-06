@@ -253,7 +253,10 @@ earlyToastQueue.forEach((args) => {
     }
     const returnFocused = n.contains?.(document.activeElement);
     n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>Fra Civication-kartet${clock ? ` · kl. ${clock}` : ""}</small><strong>${esc(v.place_name || v.place_id)}</strong></span></div><button type="button" class="return" data-return>Tilbake til Civication</button></div>`;
-    if (returnFocused) n.querySelector?.("[data-return]")?.focus({ preventScroll: true });
+    if (returnFocused) {
+      const returnButton = /** @type {HTMLButtonElement | null} */ (n.querySelector("button[data-return]"));
+      returnButton?.focus({ preventScroll: true });
+    }
     n.style.bottom = "calc(env(safe-area-inset-bottom,0px) + 86px)";
     setNotificationOffset(n);
     return n;

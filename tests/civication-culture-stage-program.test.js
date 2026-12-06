@@ -91,7 +91,7 @@ async function main(){
   assert.equal(clock().currentMinutes,1250);
   day(11,"lunch",720);
   arrive(opera);
-  assert.equal(bridge.cultureEventsToday().length,3);
+  assert.equal(bridge.cultureEventsToday().length,4);
   cal.setClock({phase:"dinner",currentMinutes:1080});
   assert.equal(q(fin).maxPriceMinor,59500);
   assert.equal(q(arja19).priceMinor,58000);

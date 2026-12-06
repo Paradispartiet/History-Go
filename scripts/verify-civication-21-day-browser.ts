@@ -103,9 +103,6 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
                 !app.CivicationDayProgression.isAdvanceInFlight() &&
                 !app.document.querySelector('[data-jobless-advance][disabled], [data-retail-advance][disabled]');
             }, clockBefore.phase, { timeout: 15000 });
-            const clockAfter = await readClock();
-            assert.ok(clockAfter.currentMinutes >= clockBefore.currentMinutes, 'phase advance cannot rewind the clock');
-            phaseTrace.push({ day, from: clockBefore.phase, to: clockAfter.phase });
           } else {
             await followUp.click({ timeout: 12000 });
             const inbox = page.locator('#civiNextActionModal.is-open');
@@ -123,7 +120,10 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
             }, { id: next.id, status: next.status }, { timeout: 15000 });
             await closeTransientDialogs();
           }
-          assert.equal((await readClock()).dayIndex, day, 'a phase action cannot roll the day');
+          const clockAfter = await readClock();
+          assert.equal(clockAfter.dayIndex, day, 'a phase action cannot roll the day');
+          assert.ok(clockAfter.currentMinutes >= clockBefore.currentMinutes, 'phase action cannot rewind the clock');
+          if (clockBefore.phase !== clockAfter.phase) phaseTrace.push({ day, from: clockBefore.phase, to: clockAfter.phase });
           assert.equal((await readState()).arkiv.length, before.arkiv.length, 'a phase action does not play a story choice');
           continue;
         }
@@ -189,6 +189,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
         assert.ok(++totalSteps < 950, '21 days terminate without repeated scenes');
       }
       assert.ok(scenesPlayedToday > 0, 'no empty Life Story day ' + day);
+      assert.equal((await readClock()).phase, 'day_end', 'the calendar closes before day ' + day + ' can roll over');
       dayCounts.push(scenesPlayedToday);
       // Follow the canonical wallet and calendar, not narrative meters.
       // A seven-day salary/NAV settlement occurs on day 8 and 15; the
@@ -221,9 +222,6 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
     assert.equal(final.livsdag, 21);
     assert.deepEqual([...timedScenes], Object.keys(earliestSceneMinute),
       'the run plays morning-to-evening phase gates after the first three days');
-    assert.deepEqual(phaseTrace.filter(step => step.to === 'day_end').map(step => step.day),
-      Array.from({ length: 21 }, (_, index) => index + 1),
-      'all 21 story days close the shared calendar before advancing');
     assert.ok(phaseTrace.some(step => step.day === 1 && step.from === 'morning'),
       'day 1 follows the visible phase action after the morning choices');
     assert.equal(final.rolle, 'arbeidsledig', 'voluntary personal path does not invent employment');
