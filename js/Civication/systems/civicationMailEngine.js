@@ -515,13 +515,14 @@
       const phaseAllowed = bridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock.phase === p.phase);
       const expired = clock.dayIndex > p.dayIndex
         || (clock.dayIndex === p.dayIndex && (clock.currentMinutes >= p.startMinute || !phaseAllowed));
-      if (kind === "expired" ? !expired : expired || clock.dayIndex !== p.dayIndex)
+      const future=!!bridge?.canPlanFutureCulture?.(p,clock);
+      if (kind === "expired" ? !expired : expired || (clock.dayIndex !== p.dayIndex&&!future))
         return { ok:false, reason:"stale" };
       if (kind === "accepted" || kind === "counterproposed") {
         const meeting = bridge?.socialAppointmentWindow?.(p.kind,p.phase,clock);
         const start = kind === "accepted" ? p.startMinute : response.startMinute;
-        if (!Number.isInteger(start) || start <= clock.currentMinutes
-          || !meeting || start < meeting.start || start + duration >= meeting.end)
+        if (!Number.isInteger(start) || (!future&&(start <= clock.currentMinutes
+          || !meeting || start < meeting.start || start + duration >= meeting.end)))
           return { ok:false, reason:"invalid_time" };
         if (kind === "accepted" && window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(p) !== true)
           return {ok:false, reason:"schedule_conflict"};
@@ -603,6 +604,28 @@
         event:{...row.event,status:"cancelled",activityProposal:proposal,activityResponseText:responseText}};
       try{saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)});}catch{return {ok:false,reason:"storage"};}
       return {ok:true,proposal,responseText};
+    },
+    cancelCultureInvitation(mailId) {
+      const store=migrateOldInboxIfNeeded(),row=(store.items||[]).find(m=>m.id===mailId&&m.event?.id===mailId);
+      const p=row?.event?.activityProposal,bridge=window.CivicationSpatialDayBridge;
+      if(!row||row.deleted||row.archived||!bridge?.canCancelCultureInvitation?.({...p,id:mailId}))
+        return {ok:false,reason:"not_cancellable"};
+      const clock=window.CivicationCalendar.getClock();
+      const proposal={...p,status:"cancelled",cancelledAtDayIndex:clock.dayIndex,cancelledAtMinute:clock.currentMinutes};
+      const responseText="Du avlyste avtalen. Ingen penger ble trukket.";
+      const next={...row,read:true,resolved:true,status:"resolved",resolvedAt:new Date().toISOString(),
+        event:{...row.event,status:"cancelled",activityProposal:proposal,activityResponseText:responseText}};
+      try{saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)});}catch{return {ok:false,reason:"storage"};}
+      return {ok:true,proposal,responseText};
+    },
+    getFutureCultureInvitations(){
+      const day=window.CivicationCalendar?.getClock?.()?.dayIndex;
+      if(!Number.isSafeInteger(day))return [];
+      return (migrateOldInboxIfNeeded().items||[]).filter(row=>{
+        const p=row.event?.activityProposal;
+        return !row.deleted&&!row.archived&&p?.dayIndex>day&&p.dayIndex<=day+14
+          &&!!window.CivicationSpatialDayBridge?.futureCultureTarget?.(p.kind,p.dayIndex);
+      }).map(row=>({id:row.id,friendId:row.event.friendId,friendName:row.event.friendName,...row.event.activityProposal}));
     },
     getWalkInvitations(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>

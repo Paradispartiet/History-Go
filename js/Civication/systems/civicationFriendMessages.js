@@ -246,16 +246,17 @@
     const clock = calendar?.getClock?.();
     const date = calendar?.getGameDate?.(p.dayIndex);
     const meeting = window.CivicationSpatialDayBridge?.socialAppointmentWindow?.(p.kind, p.phase, clock);
-    if (clock?.dayIndex !== p.dayIndex || !meeting
+    const future=definition.eventId&&window.CivicationSpatialDayBridge?.canPlanFutureCulture?.(p,clock);
+    if ((!future&&(clock?.dayIndex !== p.dayIndex || !meeting
       || !Number.isInteger(clock.currentMinutes) || p.startMinute <= clock.currentMinutes
-      || p.startMinute < meeting.start || p.endMinute >= meeting.end
+      || p.startMinute < meeting.start || p.endMinute >= meeting.end))
       || !/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return null;
     const label = n => String(Math.floor(n / 60)).padStart(2, "0") + "." + String(n % 60).padStart(2, "0");
     return {
       ...createInviteMessageFromFriendAction(actionResult),
       title: definition.label+" – forslag til "+firstName(ctx.friendName),
       body: (definition.eventId?"Vil du oppleve "+definition.label+" sammen, med hver vår billett":p.kind==="park_walk"?"Vil du gå en tur":p.kind==="park_training"?"Vil du trene rolig utendørs":p.kind==="restaurant_visit"?"Vil du ta en halvtime til et serveringsbesøk":p.kind==="library_shared_read"?"Vil du lese sammen":p.kind==="library_shared_study"?"Vil du fordype deg i et faglig tema sammen":"Vil du se på skulpturene og snakke om dem")+" ved " + norm(p.placeName) + " kl. " + label(p.startMinute)
-        + " i dag? Vi setter av "+definition.duration+" minutter. Gi beskjed om det passer.",
+        + (future?" den "+date+"?":" i dag?")+" Vi setter av "+definition.duration+" minutter. Gi beskjed om det passer.",
       status: "pending_response",
       sourcePlaceId: norm(p.placeId),
       activityProposal: { kind: p.kind, placeId: norm(p.placeId), placeName: norm(p.placeName),
@@ -298,9 +299,10 @@
     if (before?.dayIndex > p.dayIndex || (before?.dayIndex === p.dayIndex
       && (before.currentMinutes >= p.startMinute || !bridge.socialAppointmentPhaseAllowed(p.kind, p.phase, before))))
       return mail.recordWalkInvitationResponse(mailId, {kind:"expired"});
-    if (before?.dayIndex !== p.dayIndex) return {ok:false, reason:"not_current_day"};
+    const future=definition.eventId&&bridge.canPlanFutureCulture?.(p,before);
+    if (before?.dayIndex !== p.dayIndex&&!future) return {ok:false, reason:"not_current_day"};
     const engine = window.CivicationFriendsEngine;
-    const model = await engine?.getCityModel?.(p.kind === "restaurant_visit" ? { diningPhase: p.phase } : definition.eventId ? {activityKind:p.kind,activityPhase:p.phase} : undefined);
+    const model = await engine?.getCityModel?.(p.kind === "restaurant_visit" ? { diningPhase: p.phase } : definition.eventId ? {activityKind:p.kind,activityPhase:p.phase,...(future?{activityDayIndex:p.dayIndex}:{})} : undefined);
     const clock = calendar?.getClock?.();
     if (!model || model.dayIndex !== p.dayIndex || model.phase !== p.phase
       || clock?.dayIndex !== before.dayIndex || clock.phase !== before.phase
@@ -309,7 +311,8 @@
     const loc = model.locations?.find(l => l.id === ev.locationId && l.sourcePlaceId === p.placeId
       && l.socialPlaceType === definition.socialPlaceType);
     const preference = row?.friend?.socialActivityPreferences?.[p.kind];
-    if (!loc || !model.activeLocationIds?.includes(loc.id) || !preference
+    const dateSpecific=model.snapshots?.find(s=>s.friendId===ev.friendId)?.datedSnapshots?.[p.gameDate]?.[model.snapshotPhase];
+    if ((future&&(!dateSpecific||dateSpecific.locationId!==ev.locationId))||!loc || !model.activeLocationIds?.includes(loc.id) || !preference
       || row.presence?.source !== "snapshot" || row.presence.locationId !== loc.id
       || row.presence.visibleOnMap !== true || !engine.isOpenToContact(row.presence)
       || row.presence.state !== preference.requiredState)
@@ -327,9 +330,9 @@
     const offset = preference.response==="counter" && [15,30].includes(preference.counterOffsetMinutes)
       ? preference.counterOffsetMinutes : 0;
     const meeting = bridge.socialAppointmentWindow(p.kind, p.phase, clock);
-    if (!meeting) return {ok:false,reason:"clock_unavailable"};
+    if (!meeting&&!future) return {ok:false,reason:"clock_unavailable"};
     if(definition.eventId){
-      const fits=preference.response==="accept"&&windows.some(w=>w.fromMinute<=p.startMinute&&w.toMinute>=p.endMinute)&&p.endMinute<meeting.end;
+      const fits=preference.response==="accept"&&windows.some(w=>w.fromMinute<=p.startMinute&&w.toMinute>=p.endMinute)&&(future||p.endMinute<meeting.end);
       return mail.recordWalkInvitationResponse(mailId,fits?{kind:"accepted",baseRelationshipLevel:row.friend.relationshipLevel}:{kind:"declined",reasonCode:"no_time_window"});
     }
     for (const w of windows) {

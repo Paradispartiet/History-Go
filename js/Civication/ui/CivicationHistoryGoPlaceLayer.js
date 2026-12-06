@@ -599,18 +599,23 @@
     const bridge=window.CivicationSpatialDayBridge,engine=window.CivicationFriendsEngine;
     if(!clock||window.CivicationTravelState?.getActiveMapTrip?.())return [];
     const result=[];
-    for(const kind of ["culture_snofall","culture_arja","museum_munch","sport_jordal"]){
+    for(const kind of ["cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"]){
       const event=bridge?.fixedCultureEvent?.(kind),def=bridge?.socialActivityDefinition?.(kind);
-      if(event?.placeId!==place.id||!bridge.socialAppointmentWindow(kind,def.phase,clock))continue;
-      const p={kind,eventId:event.id,placeId:place.id,placeName:place.name,dayIndex:clock.dayIndex,phase:def.phase,
+      if(event?.placeId!==place.id)continue;
+      const program=bridge.cultureProgramme?.()?.find(e=>e.id===event.id);
+      if(!program)continue;
+      const future=program.daysUntil>0,dayIndex=clock.dayIndex+program.daysUntil;
+      if(!future&&(kind==="cinema_mongoland"||!bridge.socialAppointmentWindow(kind,def.phase,clock)))continue;
+      const p={kind,eventId:event.id,placeId:place.id,placeName:place.name,dayIndex,phase:def.phase,
         startMinute:event.startMinute,endMinute:event.startMinute+event.duration,amountMinor:event.priceMinor};
       if(!bridge.canScheduleSocialWalk(p))continue;
-      const model=await engine?.getCityModel?.({activityKind:kind,activityPhase:def.phase});
+      const model=await engine?.getCityModel?.({activityKind:kind,activityPhase:def.phase,...(future?{activityDayIndex:dayIndex}:{})});
       const latest=window.CivicationCalendar?.getClock?.();
       if(latest?.dayIndex!==clock.dayIndex||latest.phase!==clock.phase||latest.currentMinutes!==clock.currentMinutes)return [];
-      for(const contact of socialContactsAtPlace(place,model,{...clock,phase:def.phase},null)){
+      for(const contact of socialContactsAtPlace(place,model,{...clock,dayIndex,phase:def.phase},null)){
         const pref=contact.friend?.socialActivityPreferences?.[kind];
-        if(!pref||pref.requiredState!==contact.snapshot?.state||alreadyProposedFor(contact.encounter.friendId,clock.dayIndex))continue;
+        const dated=model.snapshots?.find(s=>s.friendId===contact.encounter.friendId)?.datedSnapshots?.[event.date]?.[model.snapshotPhase];
+        if((future&&dated?.locationId!==contact.encounter.locationId)||!pref||pref.requiredState!==contact.snapshot?.state||alreadyProposedFor(contact.encounter.friendId,dayIndex))continue;
         if(!pref.availabilityWindows?.some(w=>w.phase===def.phase&&w.fromMinute<=p.startMinute&&w.toMinute>=p.endMinute))continue;
         result.push({contact,model,proposal:p});
       }
@@ -625,7 +630,7 @@
         +'" data-place-approach-location="'+escapeHtml(e.locationId)+'" data-place-plan-phase="'+escapeHtml(p.phase)
         +'" data-place-walk-kind="'+escapeHtml(p.kind)+'" data-place-walk-start="'+p.startMinute
         +'" data-place-amount="'+p.amountMinor+'">Inviter '+escapeHtml(e.friendName)+' til '+escapeHtml(def.label)
-        +' kl. '+escapeHtml(clockLabel(p.startMinute))+' ('+p.amountMinor/100+' kr for deg)</button></li>';
+        +' '+escapeHtml(window.CivicationCalendar.getGameDate(p.dayIndex))+' kl. '+escapeHtml(clockLabel(p.startMinute))+' ('+p.amountMinor/100+' kr for deg)</button></li>';
     }).join("")+"</ul>";
   }
   async function buildPeopleForPlaceHtml(place) {
@@ -638,7 +643,7 @@
       const here = arrival?.status === "arrived" && arrival.dayIndex === clock?.dayIndex && arrival.placeId === place.id;
       const plans = (await diningPlanContacts(place,clock)).filter(({proposal})=>!here || proposal.phase !== clock.phase);
       const curated = window.CivicationMealPlan?.hasCuratedDiningPlace?.(String(place.id));
-      const culturePlans=(await culturePlanContacts(place,clock)).filter(({proposal})=>!here||proposal.phase!==clock.phase);
+      const culturePlans=(await culturePlanContacts(place,clock)).filter(({proposal})=>!here||proposal.dayIndex!==clock.dayIndex||proposal.phase!==clock.phase);
       const planning = culturePlanHtml(culturePlans)+(diningPlanHtml(plans) || (curated && !here
         ? "<p>For å planlegge et besøk må du ha valgt en servering i Kommers, ha råd og kunne rekke avtalen. Det må også være en venn med et delt tidsvindu.</p>" : ""));
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her akkurat nå.</p>' + planning;

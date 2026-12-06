@@ -2089,10 +2089,11 @@
     const clock = window.CivicationCalendar?.getClock?.();
     const requested = options?.activityPhase || options?.diningPhase;
     const kind=options?.activityKind || "restaurant_visit";
-    const dayPhase = requested && window.CivicationSpatialDayBridge?.socialAppointmentPhaseAllowed?.(kind, requested, clock)
+    const future=window.CivicationSpatialDayBridge?.futureCultureTarget?.(kind,options?.activityDayIndex,clock);
+    const dayPhase = future?future.phase:requested && window.CivicationSpatialDayBridge?.socialAppointmentPhaseAllowed?.(kind, requested, clock)
       ? requested : getCurrentPhase();
     const snapshotPhase = getActivePhase(dayPhase);
-    const dayIndex = getDayIndex();
+    const dayIndex = future?future.dayIndex:getDayIndex();
 
     // Del B: slå sammen ekte sosiale steder (resolver) med fasepunktene, og
     // bygg en render-liste der generiske sosiale fallback-noder skjules når
