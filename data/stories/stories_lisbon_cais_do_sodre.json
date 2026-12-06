@@ -1,18 +1,14 @@
 [
   {
     "id": "st_lisbon_cais_do_sodre_fra_havnearbeid_til_transit_og_uteliv",
-    "type": "urban_place",
+    "type": "turning_point",
     "title": "Markedet og jernbanen ved elven",
-    "year": 1875,
+    "year": 1882,
     "place_id": "lisbon_cais_do_sodre",
     "person_id": null,
     "summary": "Mercado da Ribeira åpnet i 1882. Jernbanestasjonen tegnet av Porfírio Pardal Monteiro åpnet i 1928.",
     "story": "Langs elvebredden ved Cais do Sodré ble Mercado da Ribeira åpnet 1. januar 1882. Markedet videreførte handelen fra Ribeira Velha, der det fra 1771 hadde vært solgt grønnsaker og andre ferskvarer. En omfattende brann i 1902 ødela store deler av den nye markedshallen. Gjenoppbyggingen strakte seg over nærmere tre tiår.\n\nI august 1928 åpnet jernbanestasjonen Cais do Sodré, tegnet av arkitekten Porfírio Pardal Monteiro. Moderniseringen av Cascais-banen i denne perioden omfattet elektrisk drift og nye tekniske løsninger for togene. Stasjonen ble forbindelsen mellom sentrum og tettstedene langs kysten vest for Lisboa.\n\nTidlig på 2000-tallet mistet Mercado da Ribeira rollen som hovedstadens engrosmarked da et nytt regionalt forsyningsmarked åpnet. Handelen med ferskvarer fortsatte i hallen, som i 2014 også fikk nye serveringslokaler.",
     "sources": [
-      {
-        "title": "History Go place registry: lisbon_cais_do_sodre",
-        "url": "data/places/by/europe/portugal/lisbon/places_lisbon_by.json"
-      },
       {
         "title": "Câmara Municipal de Lisboa – Feiras e Mercados",
         "url": "https://comercio.lisboa.pt/feiras-e-mercados/"
@@ -30,19 +26,21 @@
       "ombruk",
       "uteliv"
     ],
-    "related_people": [],
+    "related_people": [
+      "porfirio_pardal_monteiro"
+    ],
     "related_places": [
       "lisbon_pink_street",
       "lisbon_mercado_da_ribeira",
       "lisbon_doca_de_alcantara"
     ],
     "score": {
-      "narrative": 5,
-      "historical": 4,
+      "narrative": 3,
+      "historical": 2,
       "source": 4,
-      "play_value": 5,
-      "originality": 5,
-      "total": 23
+      "play_value": 3,
+      "originality": 3,
+      "total": 15
     },
     "arc": {
       "start": "Det nye markedet åpner i 1882 og gjenoppbygges etter brannen i 1902.",
@@ -51,9 +49,19 @@
     },
     "next_scenes": [
       {
-        "place_id": "lisbon_principe_real",
-        "reason": "Gå videre fra havneknutepunktet til en høyere borgerbydel der identitet, handel og parkbruk møtes."
+        "place_id": "lisbon_mercado_da_ribeira",
+        "reason": "Markedshallen fra 1882 er det sentrale bygningsankeret i fortellingen."
       }
-    ]
+    ],
+    "quality_profile": "episode_v1",
+    "episode": {
+      "actors": [
+        "Mercado da Ribeira",
+        "markedshandlerne"
+      ],
+      "date": "1. januar 1882",
+      "action": "Den nye markedshallen ved Cais do Sodré åpner.",
+      "consequence": "Handelen med ferskvarer får et nytt lokale ved elvebredden."
+    }
   }
 ]

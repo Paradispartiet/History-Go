@@ -1,7 +1,7 @@
 [
   {
     "id": "st_lisbon_baixa_pombalina_rutenettet_etter_katastrofen",
-    "type": "urban_place",
+    "type": "turning_point",
     "title": "Trekonstruksjonen bak murfasadene",
     "year": 1758,
     "place_id": "lisbon_baixa_pombalina",
@@ -9,10 +9,6 @@
     "summary": "Gjenoppbyggingsplanen fra 1758 ga Baixa rette gater, ensartede fasader, brannskillevegger og et indre rammeverk av tre.",
     "story": "Etter jordskjelvet i 1755 ledet rikets sjefingeniør Manuel da Maia arbeidet med en ny plan for Lisboa. Planen ble godkjent i 1758. Eugénio dos Santos og Carlos Mardel utformet blant annet gatenettet som binder Praça do Comércio sammen med Rossio. Rua Augusta følger den sentrale aksen.\n\nDe nye husene ble reist etter detaljerte byggeforskrifter. Inne i murbygningene ble det brukt en avstivet treramme, gaiola pombalina, som skulle bidra til stabilitet under jordskjelv. Mellom husene ble det reist brannskiller som raget over takene.\n\nGatene fikk offisielle navn gjennom en forordning av 5. november 1760. Flere av dem viser til håndverkernes virksomhet: Rua dos Sapateiros til skomakerne, Rua dos Correeiros til remmakerne og Rua dos Douradores til forgyllerne. Under gatene ble det samtidig anlagt et sammenhengende avløpssystem. Omkring tolv kilometer av det pombalinske avløpsnettet er fortsatt i bruk ifølge kommunen.",
     "sources": [
-      {
-        "title": "History Go place registry: lisbon_baixa_pombalina",
-        "url": "data/places/by/europe/portugal/lisbon/places_lisbon_by.json"
-      },
       {
         "title": "Património Cultural – Lisboa Pombalina",
         "url": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=10011325"
@@ -38,19 +34,22 @@
       "jordskjelv",
       "pombal"
     ],
-    "related_people": [],
+    "related_people": [
+      "manuel_da_maia",
+      "carlos_mardel"
+    ],
     "related_places": [
       "lisbon_praca_do_comercio",
       "lisbon_rossio",
       "lisbon_alfama"
     ],
     "score": {
-      "narrative": 5,
-      "historical": 5,
-      "source": 4,
-      "play_value": 5,
-      "originality": 5,
-      "total": 24
+      "narrative": 3,
+      "historical": 2,
+      "source": 5,
+      "play_value": 3,
+      "originality": 3,
+      "total": 16
     },
     "arc": {
       "start": "Jordskjelvet ødelegger sentrum i 1755.",
@@ -59,9 +58,20 @@
     },
     "next_scenes": [
       {
-        "place_id": "lisbon_avenida_da_liberdade",
-        "reason": "Start ruten på nytt og sammenlign Pombals 1700-tallsrutenett med 1800-tallets boulevardakse."
+        "place_id": "lisbon_praca_do_comercio",
+        "reason": "Det nye handelstorget utgjør den sørlige avslutningen av gjenoppbyggingsplanen."
       }
-    ]
+    ],
+    "quality_profile": "episode_v1",
+    "episode": {
+      "actors": [
+        "Manuel da Maia",
+        "Eugénio dos Santos",
+        "Carlos Mardel"
+      ],
+      "date": "1758",
+      "action": "Gjenoppbyggingsplanen for Lisboa godkjennes med nye gateløp og byggeprinsipper.",
+      "consequence": "Kvartalene får avstivede trerammer, brannskiller og et sammenhengende avløpssystem."
+    }
   }
 ]
