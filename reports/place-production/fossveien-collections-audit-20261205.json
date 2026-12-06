@@ -40,7 +40,7 @@
         ]
       },
       "portrait": {
-        "status": "verified_source_pending_binary_import",
+        "status": "portrait_imported_candidate",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Anne_Bolette_Holsen.jpg",
         "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Anne_Bolette_Holsen.jpg",
         "institution": "Nasjonalbiblioteket",
@@ -50,7 +50,7 @@
         "height": 4900,
         "credit": "Nasjonalbiblioteket / Wikimedia Commons",
         "date": "Unknown (portrait subject died 1913; digital capture metadata is not the photograph date)",
-        "next": "Download exact original, hash, validate, visually review, then use existing portrait attribution contract.",
+        "next": "Complete duplicate audit and register the profile with its portrait attribution.",
         "licenseEvidence": {
           "reviewedAt": "2026-12-05",
           "commonsReviewDate": "2015-06-13",
@@ -59,11 +59,16 @@
           "sourcePage": "https://commons.wikimedia.org/wiki/File:Anne_Bolette_Holsen.jpg",
           "notice": "Previous CC BY-SA 2.0 label expressly uncertain; preserve rights statement rather than replacing with CC0."
         },
-        "importBlocker": "Run 47543187604 rejected API metadata at original identity guard; exact Commons original is still listed in file history (13 June 2015, 02:50 UTC, 3249 × 4900). Retry pins revision, compares decoded URL path and dimensions, retains metadata on failure; no guard relaxation.",
         "additionalRightsSource": {
           "url": "https://snl.no/Anne_Bolette_Holsen",
           "note": "SNL identifies the same portrait as unknown photographer/Nasjonalbiblioteket and labels it public domain. Keep original Commons rights statement until derivative is reviewed."
-        }
+        },
+        "path": "bilder/kort/people/anne_bolette_holsen.webp",
+        "sourceSha256": "cc258785f288430a435bb4ebd4628805a1f73cc0fa22f906064e65e466abc62a",
+        "outputSha256": "e089ca1318e54bfb33148fb472c34710e993690aa198cc2be13700dd79369523",
+        "outputWidth": 995,
+        "outputHeight": 1500,
+        "visualReview": "Verified the complete archival portrait and its mounting in the original composition. The WebP is scaled without cropping."
       },
       "profileCandidate": {
         "path": "reports/place-production/anne-bolette-holsen-profile-candidate-20261205.json",
@@ -188,5 +193,5 @@
     "status": "no_verified_candidate",
     "next": "Inspect museum collections for original textile tools, woven products or company documentation with precise Fossveien provenance; no fabricated artefacts."
   },
-  "next": "Complete portrait import, full duplicate audit and final canonical integration; no active collection changes."
+  "next": "Complete full duplicate audit and final canonical integration; no active collection changes."
 }
