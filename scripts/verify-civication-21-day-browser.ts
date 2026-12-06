@@ -65,6 +65,13 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
       wave_e_life21_d15_tredje_uke: 'skape',
       wave_e_life21_d21_skape_veien: 'skaper'
     };
+    const earliestSceneMinute: Record<string, number> = {
+      d4_kveld_loggen: 19 * 60,
+      d7_skape_videre: 15 * 60,
+      wave_e_life21_d9_utkastet: 9 * 60,
+      wave_e_life21_d21_skape_veien: 19 * 60
+    };
+    const timedScenes = new Set<string>();
     let totalSteps = 0;
     for (let day = 1; day <= 21; day++) {
       let scenesPlayedToday = 0;
@@ -96,9 +103,6 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
                 !app.CivicationDayProgression.isAdvanceInFlight() &&
                 !app.document.querySelector('[data-jobless-advance][disabled], [data-retail-advance][disabled]');
             }, clockBefore.phase, { timeout: 15000 });
-            const clockAfter = await readClock();
-            assert.ok(clockAfter.currentMinutes >= clockBefore.currentMinutes, 'phase advance cannot rewind the clock');
-            phaseTrace.push({ day, from: clockBefore.phase, to: clockAfter.phase });
           } else {
             await followUp.click({ timeout: 12000 });
             const inbox = page.locator('#civiNextActionModal.is-open');
@@ -116,7 +120,10 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
             }, { id: next.id, status: next.status }, { timeout: 15000 });
             await closeTransientDialogs();
           }
-          assert.equal((await readClock()).dayIndex, day, 'a phase action cannot roll the day');
+          const clockAfter = await readClock();
+          assert.equal(clockAfter.dayIndex, day, 'a phase action cannot roll the day');
+          assert.ok(clockAfter.currentMinutes >= clockBefore.currentMinutes, 'phase action cannot rewind the clock');
+          if (clockBefore.phase !== clockAfter.phase) phaseTrace.push({ day, from: clockBefore.phase, to: clockAfter.phase });
           assert.equal((await readState()).arkiv.length, before.arkiv.length, 'a phase action does not play a story choice');
           continue;
         }
@@ -129,6 +136,13 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
           ? page.locator('[data-lifestory-scene="' + sceneId + '"][data-lifestory-choice="' + selected + '"]:not([disabled])')
           : candidates.first();
         assert.equal(await choice.count(), 1, 'day ' + day + ': expected choice is available: ' + (selected || sceneId));
+        if (Object.prototype.hasOwnProperty.call(earliestSceneMinute, sceneId)) {
+          const sceneClock = await readClock();
+          assert.equal(sceneClock.dayIndex, day, 'authored phase uses the shared calendar day');
+          assert.ok(sceneClock.currentMinutes >= earliestSceneMinute[sceneId],
+            sceneId + ' must not be playable before its authored phase');
+          timedScenes.add(sceneId);
+        }
         const choiceId = await choice.getAttribute('data-lifestory-choice');
         assert.ok(choiceId);
         await choice.click({ timeout: 20000 });
@@ -175,6 +189,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
         assert.ok(++totalSteps < 950, '21 days terminate without repeated scenes');
       }
       assert.ok(scenesPlayedToday > 0, 'no empty Life Story day ' + day);
+      assert.equal((await readClock()).phase, 'day_end', 'the calendar closes before day ' + day + ' can roll over');
       dayCounts.push(scenesPlayedToday);
       // Follow the canonical wallet and calendar, not narrative meters.
       // A seven-day salary/NAV settlement occurs on day 8 and 15; the
@@ -205,6 +220,8 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
     }
     const final = await readState();
     assert.equal(final.livsdag, 21);
+    assert.deepEqual([...timedScenes], Object.keys(earliestSceneMinute),
+      'the run plays morning-to-evening phase gates after the first three days');
     assert.ok(phaseTrace.some(step => step.day === 1 && step.from === 'morning'),
       'day 1 follows the visible phase action after the morning choices');
     assert.equal(final.rolle, 'arbeidsledig', 'voluntary personal path does not invent employment');

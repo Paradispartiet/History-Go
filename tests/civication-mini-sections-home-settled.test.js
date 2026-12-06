@@ -593,3 +593,46 @@ run();
     dom.window.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+// The culture agenda must be useful on Min dag before the rich map has
+// caused its first catalog load. Both layers use the real app DOM.
+(async function checkColdCultureAgenda() {
+  const read = rel => fs.readFileSync(path.join(repoRoot, rel), "utf8");
+  const dom = new JSDOM(read("Civication.html"), {
+    runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.test/Civication.html"
+  });
+  const w = dom.window;
+  try {
+    let calls = 0;
+    w.setTimeout = require("node:timers").setTimeout;
+    let finishCatalog;
+    const load = new Promise(resolve => { finishCatalog = resolve; });
+    w.CIVICATION_CANVAS_MAP_ENABLED = true;
+    w.DataHub = { loadPlacesBase: () => { calls++; return load; } };
+    [
+      "core/CivicationStorageAdapter.js", "core/civicationState.js", "core/civicationCalendar.js",
+      "systems/day/dayCalendarBridge.js", "core/CivicationTravelState.js",
+      "ui/CivicationHistoryGoPlaceLayer.js", "systems/civicationSpatialDayBridge.js"
+    ].forEach(name => w.eval(read("js/Civication/" + name)));
+    w.CivicationCalendar.setClock({ startDateISO: "2026-12-05", dayIndex: 5, phase: "lunch", currentMinutes: 720 });
+    assert.equal(w.CivicationSpatialDayBridge.setCulturePlan("oslonye_snofall_20261209", true).ok, true);
+    const agenda = () => w.document.getElementById("civiCultureDayAgenda");
+    const tickUntil = async check => {
+      for (let i = 0; i < 30 && !check(); i++) await new Promise(resolve => require("node:timers").setTimeout(resolve, 20));
+      assert.ok(check(), "agenda should update without opening the map");
+    };
+    await tickUntil(() => !!agenda() && calls === 1);
+    assert.match(agenda().textContent, /Beregner gangtid/);
+    const raw = JSON.parse(read("data/places/scenekunst/oslo/places_scenekunst/oslo_nye_teater_hovedscenen.json"));
+    finishCatalog(Array.isArray(raw) ? raw : raw.places || [raw]);
+    await tickUntil(() => /Anbefalt avreise kl\./.test(agenda()?.textContent || ""));
+    assert.match(agenda().textContent, /senest kl\. \d{2}\.\d{2}/);
+    assert.ok(agenda().querySelector("[data-civi-culture-agenda-map]"));
+    assert.equal(calls, 1);
+    assert.equal(w.CivicationCalendar.getClock().currentMinutes, 720);
+    assert.equal(w.document.body.classList.contains("civi-mapmode"), false);
+    console.log("PASS: Min dag loads the venue catalog for an agenda without opening the map.");
+  } finally {
+    dom.window.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

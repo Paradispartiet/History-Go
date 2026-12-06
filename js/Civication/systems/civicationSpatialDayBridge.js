@@ -989,6 +989,8 @@
       arrived:"Framme",other_trip:"En annen reise pågår",unknown:"Gangtid kan ikke beregnes",late:"For sent til fots etter dagens anslag",
       travelling:"På vei",depart_now:"Dra nå",depart_soon:"Snart tid for avreise",later:"Senere i dag"};
     if(!rows.length)return "";
+    const catalog=W.CivicationHistoryGoPlaceLayer;
+    if(typeof catalog?.ensureLoaded==="function"&&catalog.getPlaces?.()===null)labels.unknown="Beregner gangtid …";
     return '<h4>Dagens planlagte arrangementer</h4><p class="muted">Huskeliste og bekreftede venneavtaler. Ingen obligatoriske valg hoppes over.</p><ul>'+rows.map(q=>{
       const open=["later","depart_soon","depart_now","arrived","travelling"].includes(q.agendaStatus);
       const time=["later","depart_soon","depart_now","travelling"].includes(q.agendaStatus)&&Number.isInteger(q.recommendedDeparture)
@@ -1020,7 +1022,11 @@
     const panel=document.getElementById("civiDayPlaces")||document.getElementById("civiLifestoryPanel");
     if(!panel)return false;
     const old=panel.querySelector("#civiCultureDayAgenda");
-    const rows=cultureDayAgenda(),html=cultureDayAgendaHtml(rows);
+    const rows=cultureDayAgenda();
+    const catalog=W.CivicationHistoryGoPlaceLayer;
+    // Min dag also needs coordinates when the map has never been opened.
+    if(rows.some(row=>row.agendaStatus==="unknown")&&catalog?.getPlaces?.()===null)catalog.ensureLoaded?.();
+    const html=cultureDayAgendaHtml(rows);
     if(!html){old?.remove();return false;}
     if(!old||old.innerHTML!==html){
       const section=old||document.createElement("section");
@@ -1875,7 +1881,7 @@
   function boot() {
     if (typeof document === "undefined") return false;
     document.addEventListener("click", handleClick);
-    ["civi:dataReady", "civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
+    ["civi:dataReady", "civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:placeCatalogLoaded", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
     [0, 120, 500, 1400].forEach((ms) => setTimeout(scheduleRender, ms));
     return true;
   }
