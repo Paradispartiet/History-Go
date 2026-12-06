@@ -1,0 +1,1291 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "by",
+  "targetId": "tigeren",
+  "profile": "rich_6x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1175,
+    "selection_sha256": "f9511dcfaffeeeb66899ef42fa42a076e26ba081a07a88fe7fd395e2a4e072d5",
+    "category_id": "by",
+    "target_id": "tigeren"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/by/pensum_by.json",
+      "bytes": 16713,
+      "sha256": "8de40f1af13426445083f0f3339cb4892f4833921c3614747c29656d165a0b2b",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/by/emner_by.json",
+      "bytes": 594396,
+      "sha256": "7019313fc4b9efa3aa5393a0dd3180b12abba00b0672cb65b44efd0e5c27e8c6",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/by/fagkart_by.json",
+      "bytes": 374396,
+      "sha256": "88d4d9a5e23f60e88da6542d55d84cae5ae4516fb2130163e6de013f88c50127",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/by/methods_by.json",
+      "bytes": 44201,
+      "sha256": "14f3c0fd567a4a43c4d151867bb3d01bdb73da8c95ce6f3e3128fee0964dfd76",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/by/supersetQUIZMAL_by.json",
+      "bytes": 6860,
+      "sha256": "a42443c293a254519c489a705662c46ae8593f348b329c34c3f4f3eda129945a",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/by/tigeren.json",
+      "bytes": 33783,
+      "sha256": "76dba85432186e014bc93679bc116ce7f805f3f678618a818164655ae0bbec14"
+    },
+    "target": {
+      "path": "data/places/by/oslo/places/tigeren.json",
+      "bytes": 15361,
+      "sha256": "61df038686700100626093e7442007362803ce36c5b89753764c1f54a030b155"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 1263,
+      "selection_sha256": "6d4f91d3dc5d8f19735e0a7a1877c2c9fe00c273af992d9eec8822e00c7101f8"
+    },
+    "relations": [
+      {
+        "path": "data/relations.json",
+        "matches": 1,
+        "selection_bytes": 184,
+        "selection_sha256": "d7364260fa4abfb63d054b86d52bc813c8108d4d3bb663f343b52ab57e349945"
+      }
+    ],
+    "stories": [
+      {
+        "path": "data/stories/stories_tigeren.json",
+        "matches": 1,
+        "selection_bytes": 2326,
+        "selection_sha256": "674e6f3e9048416dedb1f0918717aac8072d5c4053448928756899e5c6183bbf"
+      }
+    ]
+  },
+  "planned_quiz_file": "reports/quiz-production/tigeren-main-42-staged.json",
+  "source_registry": {
+    "visit": {
+      "url": "https://www.visitoslo.com/no/attraksjon/tigeren-p-jernbanetorget",
+      "source_type": "institutional_reference",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    "byleksikon": {
+      "url": "https://oslobyleksikon.no/side/Tigerstaden",
+      "source_type": "institutional_reference",
+      "review_status": "reviewed",
+      "review_note": "Read entire Tigerstaden entry; probable origin is explicitly uncertain."
+    },
+    "giver": {
+      "url": "https://eiendomsspar.no/donasjoner/tigeren/",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Verification wall resolved on this visit. Read art research, unveiling, dimensions and use sections."
+    },
+    "kunstner": {
+      "url": "https://elenaengelsen.com/biography",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    "tur": {
+      "url": "https://www.visitoslo.com/no/aktivitet/free-tour-oslo",
+      "source_type": "institutional_reference",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    "lynch": {
+      "url": "https://artandecology.earth/wp-content/uploads/2021/08/the-image-of-the-city.pdf",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Original work excerpt, chapter III, printed pp. 46–48. Applications to Tigeren are teaching examples."
+    },
+    "mit": {
+      "url": "https://mitpress.mit.edu/9780262620017/the-image-of-the-city/",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    "gehl": {
+      "url": "https://cus.ubt-uni.net/wp-content/uploads/2024/11/Jan-Gehl-Life-Between-Buildings_-Using-Public-Space-2011-Island-Press.pdf",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "Original work, 2011 edition, printed pp. 9–13. Applications are hypothetical."
+    },
+    "pldp": {
+      "url": "https://github.com/gehl-institute/pldp",
+      "source_type": "primary",
+      "review_status": "reviewed",
+      "review_note": "README read: movement/staying, surveys and common data format; no completed fieldwork asserted."
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/manifest.json",
+      "data/quiz/by/tigeren_sets.json",
+      "data/quiz/manifest_additions.json",
+      "data/quiz/manifest_sets_from_quiz_by18.json",
+      "data/quiz/arkiv/quiz_by.json",
+      "data/quiz/arkiv/quiz_historie.json",
+      "data/quiz/arkiv/quiz_historie_plus_from_by.json",
+      "data/quiz/arkiv/quiz_orphans_unassigned.json",
+      "data/quiz/historie/arkiv/quiz_historie.json",
+      "data/knowledge/knowledge_units.generated.json",
+      "data/quizcards/by/manifest.json",
+      "data/runtime/place-open/tigeren.json"
+    ],
+    "active_before": {
+      "main_sets": 6,
+      "main_questions": 42,
+      "supplemental_art_sets": 1,
+      "supplemental_art_questions": 3,
+      "unit_ids": 57,
+      "runtime_file": "data/quiz/by/tigeren_sets.json"
+    },
+    "decisions": [
+      {
+        "id": "tigeren_quiz_1",
+        "quiz_id": "by_tigeren_set_1_q1",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_2",
+        "quiz_id": "by_tigeren_set_1_q2",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_3",
+        "quiz_id": "by_tigeren_set_1_q3",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_4",
+        "quiz_id": "by_tigeren_set_1_q4",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_5",
+        "quiz_id": "by_tigeren_set_1_q5",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_6",
+        "quiz_id": "by_tigeren_set_1_q6",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_7",
+        "quiz_id": "by_tigeren_set_1_q7",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_8",
+        "quiz_id": "by_tigeren_set_2_q1",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_9",
+        "quiz_id": "by_tigeren_set_2_q2",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_10",
+        "quiz_id": "by_tigeren_set_2_q3",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_11",
+        "quiz_id": "by_tigeren_set_2_q4",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_12",
+        "quiz_id": "by_tigeren_set_2_q5",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_13",
+        "quiz_id": "by_tigeren_set_2_q6",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_14",
+        "quiz_id": "by_tigeren_set_2_q7",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_15",
+        "quiz_id": "by_tigeren_set_3_q1",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_16",
+        "quiz_id": "by_tigeren_set_3_q2",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_17",
+        "quiz_id": "by_tigeren_set_3_q3",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_18",
+        "quiz_id": "by_tigeren_set_3_q4",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_19",
+        "quiz_id": "by_tigeren_set_3_q5",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_20",
+        "quiz_id": "by_tigeren_set_3_q6",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_21",
+        "quiz_id": "by_tigeren_set_3_q7",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_22",
+        "quiz_id": "by_tigeren_set_4_q1",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_23",
+        "quiz_id": "by_tigeren_set_4_q2",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_24",
+        "quiz_id": "by_tigeren_set_4_q3",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_25",
+        "quiz_id": "by_tigeren_set_4_q4",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_26",
+        "quiz_id": "by_tigeren_set_4_q5",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_27",
+        "quiz_id": "by_tigeren_set_4_q6",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_28",
+        "quiz_id": "by_tigeren_set_4_q7",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_29",
+        "quiz_id": "by_tigeren_set_5_q1",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_30",
+        "quiz_id": "by_tigeren_set_5_q2",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_31",
+        "quiz_id": "by_tigeren_set_5_q3",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_32",
+        "quiz_id": "by_tigeren_set_5_q4",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_33",
+        "quiz_id": "by_tigeren_set_5_q5",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_34",
+        "quiz_id": "by_tigeren_set_5_q6",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_35",
+        "quiz_id": "by_tigeren_set_5_q7",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_36",
+        "quiz_id": "by_tigeren_set_6_q1",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "reuse_existing_claim"
+      },
+      {
+        "id": "tigeren_quiz_37",
+        "quiz_id": "by_tigeren_set_6_q2",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_38",
+        "quiz_id": "by_tigeren_set_6_q3",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_39",
+        "quiz_id": "by_tigeren_set_6_q4",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_40",
+        "quiz_id": "by_tigeren_set_6_q5",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_41",
+        "quiz_id": "by_tigeren_set_6_q6",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_quiz_42",
+        "quiz_id": "by_tigeren_set_6_q7",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_kunst_quiz_1",
+        "quiz_id": "by_tigeren_kunst_set_1_q1",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_kunst_quiz_2",
+        "quiz_id": "by_tigeren_kunst_set_1_q2",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      },
+      {
+        "id": "tigeren_kunst_quiz_3",
+        "quiz_id": "by_tigeren_kunst_set_1_q3",
+        "decision": "rewrite_preserve_question_id",
+        "knowledge_action": "separate_claim_new_id"
+      }
+    ],
+    "knowledge_migration": {
+      "plan": "reports/quiz-production/tigeren-knowledge-migration-20261204.json",
+      "preserved_source": "data/knowledge/preserved_units/tigeren_legacy_v1.json",
+      "old_units_retained": 57,
+      "new_claim_ids": 33,
+      "alias_old_evidence_to_new_claims": false
+    }
+  },
+  "profile_decision": {
+    "profile": "rich",
+    "set_count": 6,
+    "questions_per_set": 7,
+    "justification": "Seks selvstendige læringsoppgaver: identitet/gave; dikt og historisk bybilde; kunstnerisk forarbeid og avduking; symbolbruk og dokumenterte sammenhenger; kildegrenser og registrering; orientering og aktivitetsteori. Tre perifere biografifakta er erstattet med stedets forarbeid og avduking. Ingen nye sett tilføyes; kunstlaget beholdes separat."
+  },
+  "held_back_candidates": [
+    {
+      "topic": "symbolsk kapital og estetisk politikk",
+      "reason": "The previous unsupported claims remain preserved as legacy material; no new claim of prestige or political effect is made without a precise external theory source."
+    },
+    {
+      "topic": "ekstern kunstsamling, Bugatti og Amstelpark",
+      "reason": "Removed from the revised quiz scope in favor of the making and unveiling of this statue."
+    },
+    {
+      "topic": "flere hovedsett",
+      "reason": "No additional independent object-specific learning task justifies extending the existing six sets."
+    }
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 7,
+      "emner": 82,
+      "topic_hooks": 81,
+      "methods": 14
+    },
+    "candidate_emner": [
+      {
+        "id": "em_by_offentlige_rom_motesteder",
+        "title": "Offentlige rom og møtesteder",
+        "score": 100
+      },
+      {
+        "id": "em_by_symbolsk_makt_og_representasjon",
+        "title": "Symbolsk makt og representasjon",
+        "score": 100
+      },
+      {
+        "id": "em_by_torg_plasser_som_scene",
+        "title": "Torg og plasser som scene",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "arb_turisme",
+        "title": "Turisme",
+        "category_id": "arbeid_og_naering",
+        "score": 10
+      },
+      {
+        "id": "ark_makt",
+        "title": "Arkitektur og makt",
+        "category_id": "arkitektur",
+        "score": 10
+      },
+      {
+        "id": "ark_symbolbygg",
+        "title": "Symbolbygg",
+        "category_id": "arkitektur",
+        "score": 10
+      },
+      {
+        "id": "bolig_identitet",
+        "title": "Lokal identitet",
+        "category_id": "bolig_og_nabolag",
+        "score": 10
+      },
+      {
+        "id": "byliv_aapne_rom",
+        "title": "Bruk av åpne rom",
+        "category_id": "byliv",
+        "score": 10
+      },
+      {
+        "id": "his_navn_symboler",
+        "title": "Navn og symboler",
+        "category_id": "historiske_lag",
+        "score": 10
+      },
+      {
+        "id": "makt_politisk_symbolikk",
+        "title": "Politisk symbolikk",
+        "category_id": "makt_og_konflikt",
+        "score": 10
+      },
+      {
+        "id": "plan_skilting_regulering",
+        "title": "Skilting og regulering",
+        "category_id": "administrasjon_og_plan",
+        "score": 10
+      },
+      {
+        "id": "urb_offentlig_rom_ide",
+        "title": "Offentlig rom som idé",
+        "category_id": "urbanisme",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "kur_by_01_byrom_akser_knutepunkt",
+      "kur_by_06_makt_symboler_og_representasjon"
+    ],
+    "emne_ids": [
+      "em_by_symbolsk_makt_og_representasjon",
+      "em_by_torg_plasser_som_scene",
+      "em_by_offentlige_rom_motesteder"
+    ],
+    "topic_hook_ids": [
+      "urb_offentlig_rom_ide"
+    ],
+    "method_ids": [
+      "met_feltobservasjon",
+      "met_dataanalyse",
+      "met_intervju_brukerperspektiv"
+    ],
+    "thinker_ids": [
+      "kevin_lynch",
+      "jan_gehl"
+    ],
+    "works": [
+      "The Image of the City",
+      "Life Between Buildings"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_tigeren_review_01",
+      "statement": "Tigeren står på Jernbanetorget foran Oslo S.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 1,
+      "planned_phase": "opening",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_02",
+      "statement": "Elena Engelsen laget skulpturen.",
+      "source_ids": [
+        "visit",
+        "kunstner"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 2,
+      "planned_phase": "opening",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_03",
+      "statement": "Skulpturen ble satt opp i 2000.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 3,
+      "planned_phase": "opening",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_04",
+      "statement": "Materialet er bronse.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 4,
+      "planned_phase": "opening",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_05",
+      "statement": "Gaven markerte Oslos tusenårsjubileum.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 5,
+      "planned_phase": "opening",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_06",
+      "statement": "Motivet viser til kallenavnet Tigerstaden.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 6,
+      "planned_phase": "opening",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_07",
+      "statement": "Eiendomsspar ga skulpturen.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 7,
+      "planned_phase": "opening",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_08",
+      "statement": "Bjørnstjerne Bjørnson knyttes til navneopprinnelsen.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 8,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_09",
+      "statement": "Den sannsynlige litterære forbindelsen er Sidste Sang.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 9,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_10",
+      "statement": "Tigeren representerer den farlige byen i diktforklaringen.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 10,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_11",
+      "statement": "Hesten representerer landsbygda i diktforklaringen.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 11,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_12",
+      "statement": "VisitOSLO oppgir 4,5 meter; dette er en attribuert lengde.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 12,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_13",
+      "statement": "Betegnelsen ble senere også positiv.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement",
+      "order": 13,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_14",
+      "statement": "Free Tour Oslo bruker skulpturen som startsted.",
+      "source_ids": [
+        "tur"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 14,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_15",
+      "statement": "Engelsen studerte tigre i en dyrehage i Amsterdam.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 15,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_16",
+      "statement": "Ordfører Per Ditlev-Simonsen foretok avdukingen.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 16,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_17",
+      "statement": "Engelsen fikk opplæring i steinskulptur i Nederland.",
+      "source_ids": [
+        "kunstner"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 17,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_18",
+      "statement": "Kunstnerens biografi knytter arbeidet hennes til animalisme.",
+      "source_ids": [
+        "kunstner"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 18,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_19",
+      "statement": "Elena Engelsen filmet tigre som del av forarbeidet til Tigeren i Oslo.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 19,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_20",
+      "statement": "Christian Ringnes leste et kåseri om Tigerstaden under avdukingen av Tigeren.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 20,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_21",
+      "statement": "Giverens beretning om avdukingen av Tigeren nevner fremføring av sanger fra Cats.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement",
+      "order": 21,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_22",
+      "statement": "Kommunens valg av tiger forklares med byens kallenavn.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement",
+      "order": 22,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_23",
+      "statement": "Et eldre, negativt bybilde ble senere brukt som jubileumssymbol.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement",
+      "order": 23,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_24",
+      "statement": "Å klappe og klatre er beskrevne bruksmåter, uten rangering.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement",
+      "order": 24,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_25",
+      "statement": "Plasseringen foran sentralstasjonen knytter verket til ankomst.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement",
+      "order": 25,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_26",
+      "statement": "Dyrestudiene gir form- og bevegelsesgrunnlag, ikke dokumentasjon av støpeteknikk.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application",
+      "order": 26,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_27",
+      "statement": "Giver oppgir vel fem meter; VisitOSLO oppgir 4,5. Ulik målemetode er ikke dokumentert.",
+      "source_ids": [
+        "giver",
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement",
+      "order": 27,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_28",
+      "statement": "En annonsert turstart dokumenterer en bestemt bruk, ikke alle besøkendes vaner.",
+      "source_ids": [
+        "tur"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application",
+      "order": 28,
+      "planned_phase": "middle",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_29",
+      "statement": "Berøring er beskrevet bruk; kilden må ikke gjøres til årsstatistikk.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application",
+      "order": 29,
+      "planned_phase": "bridge",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder"
+    },
+    {
+      "claim_id": "claim_tigeren_review_30",
+      "statement": "Protokollen skiller data om folk i bevegelse og folk som oppholder seg på stedet.",
+      "source_ids": [
+        "pldp"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "source_statement",
+      "order": 30,
+      "planned_phase": "bridge",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "method_id": "met_feltobservasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_31",
+      "statement": "En oppgitt turstart gjør skulpturen til praktisk referanse for denne turen.",
+      "source_ids": [
+        "tur"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application",
+      "order": 31,
+      "planned_phase": "bridge",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder"
+    },
+    {
+      "claim_id": "claim_tigeren_review_32",
+      "statement": "At noen fotograferer skulpturen dokumenterer ikke kjennskap til diktet.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application",
+      "order": 32,
+      "planned_phase": "bridge",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder"
+    },
+    {
+      "claim_id": "claim_tigeren_review_33",
+      "statement": "Kunstner, giver og gavemottaker har ulike dokumenterte roller.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement",
+      "order": 33,
+      "planned_phase": "bridge",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder"
+    },
+    {
+      "claim_id": "claim_tigeren_review_34",
+      "statement": "Sammenlignbare registreringer krever et felles dataformat og avgrensede observasjoner.",
+      "source_ids": [
+        "pldp"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 34,
+      "planned_phase": "bridge",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "method_id": "met_dataanalyse"
+    },
+    {
+      "claim_id": "claim_tigeren_review_35",
+      "statement": "Sannsynlig navneopprinnelse må ikke omskrives til bevist første ordbruk.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "teaching_application",
+      "order": 35,
+      "planned_phase": "bridge",
+      "source_origin": "external",
+      "emne_id": "em_by_symbolsk_makt_og_representasjon"
+    },
+    {
+      "claim_id": "claim_tigeren_review_36",
+      "statement": "Landemerker er ytre referanseobjekter; Tigeren kan brukes slik ved en avtale.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 36,
+      "planned_phase": "final",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "topic_hook_id": "urb_offentlig_rom_ide",
+      "thinker_id": "kevin_lynch",
+      "work": "The Image of the City"
+    },
+    {
+      "claim_id": "claim_tigeren_review_37",
+      "statement": "Knutepunkt er et sted man går inn i på reisen, ikke bare et objekt man peker på.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 37,
+      "planned_phase": "final",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "topic_hook_id": "urb_offentlig_rom_ide",
+      "thinker_id": "kevin_lynch",
+      "work": "The Image of the City"
+    },
+    {
+      "claim_id": "claim_tigeren_review_38",
+      "statement": "En gangforbindelse som brukes på vei til Tigeren er en path i Lynchs klassifikasjon.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 38,
+      "planned_phase": "final",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "topic_hook_id": "urb_offentlig_rom_ide",
+      "thinker_id": "kevin_lynch",
+      "work": "The Image of the City"
+    },
+    {
+      "claim_id": "claim_tigeren_review_39",
+      "statement": "Lynchs skille mellom individuelle bybilder kan brukes til å undersøke hvordan førstegangsbesøkende beskriver orientering ved Tigeren; dette er et tenkt intervjuscenario, ikke et gjennomført feltarbeid.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 39,
+      "planned_phase": "final",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "method_id": "met_intervju_brukerperspektiv",
+      "topic_hook_id": "urb_offentlig_rom_ide",
+      "thinker_id": "kevin_lynch",
+      "work": "The Image of the City"
+    },
+    {
+      "claim_id": "claim_tigeren_review_40",
+      "statement": "Å gå til et tog man må rekke er et undervisningseksempel på nødvendig aktivitet.",
+      "source_ids": [
+        "gehl"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 40,
+      "planned_phase": "final",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "topic_hook_id": "urb_offentlig_rom_ide",
+      "thinker_id": "jan_gehl",
+      "work": "Life Between Buildings"
+    },
+    {
+      "claim_id": "claim_tigeren_review_41",
+      "statement": "Å stanse for et selvvalgt foto er et undervisningseksempel på valgfri aktivitet.",
+      "source_ids": [
+        "gehl"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 41,
+      "planned_phase": "final",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "topic_hook_id": "urb_offentlig_rom_ide",
+      "thinker_id": "jan_gehl",
+      "work": "Life Between Buildings"
+    },
+    {
+      "claim_id": "claim_tigeren_review_42",
+      "statement": "Å hilse på en venn er sosial aktivitet i Gehls inndeling.",
+      "source_ids": [
+        "gehl"
+      ],
+      "family": "concept_theory",
+      "evidence_type": "teaching_application",
+      "order": 42,
+      "planned_phase": "final",
+      "source_origin": "external",
+      "emne_id": "em_by_offentlige_rom_motesteder",
+      "topic_hook_id": "urb_offentlig_rom_ide",
+      "thinker_id": "jan_gehl",
+      "work": "Life Between Buildings"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "relation",
+      "id": "mig_viggo_tigeren_tigeren_9a6e10dba0",
+      "source_file": "data/relations.json",
+      "summary": "Migrert fra people.placeId/people.places."
+    },
+    {
+      "type": "story",
+      "id": "st_tigeren_tigerstaden_2000",
+      "source_file": "data/stories/stories_tigeren.json",
+      "summary": "Eiendomsspar ga Oslo en bronsetiger til tusenårsjubileet i 2000. Elena Engelsen hadde studert levende tigre i Amsterdam før hun laget skulpturen."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "by_tigeren_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_tigeren_review_01",
+        "claim_tigeren_review_02",
+        "claim_tigeren_review_03",
+        "claim_tigeren_review_04",
+        "claim_tigeren_review_05",
+        "claim_tigeren_review_06",
+        "claim_tigeren_review_07"
+      ]
+    },
+    {
+      "set_id": "by_tigeren_set_2",
+      "order": 2,
+      "phase": "middle",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_tigeren_review_08",
+        "claim_tigeren_review_09",
+        "claim_tigeren_review_10",
+        "claim_tigeren_review_11",
+        "claim_tigeren_review_12",
+        "claim_tigeren_review_13",
+        "claim_tigeren_review_14"
+      ]
+    },
+    {
+      "set_id": "by_tigeren_set_3",
+      "order": 3,
+      "phase": "middle",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_tigeren_review_15",
+        "claim_tigeren_review_16",
+        "claim_tigeren_review_17",
+        "claim_tigeren_review_18",
+        "claim_tigeren_review_19",
+        "claim_tigeren_review_20",
+        "claim_tigeren_review_21"
+      ]
+    },
+    {
+      "set_id": "by_tigeren_set_4",
+      "order": 4,
+      "phase": "middle",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_tigeren_review_22",
+        "claim_tigeren_review_23",
+        "claim_tigeren_review_24",
+        "claim_tigeren_review_25",
+        "claim_tigeren_review_26",
+        "claim_tigeren_review_27",
+        "claim_tigeren_review_28"
+      ]
+    },
+    {
+      "set_id": "by_tigeren_set_5",
+      "order": 5,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_tigeren_review_29",
+        "claim_tigeren_review_30",
+        "claim_tigeren_review_31",
+        "claim_tigeren_review_32",
+        "claim_tigeren_review_33",
+        "claim_tigeren_review_34",
+        "claim_tigeren_review_35"
+      ]
+    },
+    {
+      "set_id": "by_tigeren_set_6",
+      "order": 6,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_tigeren_review_36",
+        "claim_tigeren_review_37",
+        "claim_tigeren_review_38",
+        "claim_tigeren_review_39",
+        "claim_tigeren_review_40",
+        "claim_tigeren_review_41",
+        "claim_tigeren_review_42"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 42,
+    "counts": {
+      "fact": 21,
+      "context": 12,
+      "concept_theory": 9
+    },
+    "ratios": {
+      "fact": 0.5,
+      "context": 0.286,
+      "concept_theory": 0.214
+    }
+  }
+}

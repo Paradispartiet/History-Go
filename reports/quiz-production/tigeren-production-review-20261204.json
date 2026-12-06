@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-04",
+  "scope": "Tigeren source review, production context and staged QuizCard",
+  "status": "staged_not_active",
+  "profile": "rich_6x7",
+  "main_questions": 42,
+  "supplemental_art_questions": 3,
+  "id_pairs_preserved": 45,
+  "quizcard_questions": 10,
+  "canonical_checks": {
+    "scope": "by/tigeren main 6x7 only; supplemental art layer and all other targets excluded explicitly",
+    "status": "passed",
+    "context": {
+      "status": "passed",
+      "categoriesWithQuizProduction": 1,
+      "quizFilesChecked": 1,
+      "checked": [
+        {
+          "categoryId": "by",
+          "file": "reports/quiz-production/tigeren-main-42-staged.json",
+          "targetId": "tigeren",
+          "questions": 42
+        }
+      ],
+      "failures": []
+    },
+    "progression": {
+      "status": "passed",
+      "quizFilesChecked": 1,
+      "openingPolicy": "data/quiz/regler/QUIZ_NORMAL_OPENING_POLICY_V1.json",
+      "checked": [
+        {
+          "file": "reports/quiz-production/tigeren-main-42-staged.json",
+          "profile": "rich_6x7",
+          "balance": {
+            "total": 42,
+            "counts": {
+              "fact": 21,
+              "context": 12,
+              "concept_theory": 9
+            },
+            "ratios": {
+              "fact": 0.5,
+              "context": 0.286,
+              "concept_theory": 0.214
+            }
+          },
+          "normalOpening": {
+            "status": "checked",
+            "checkedSets": 2,
+            "checkedQuestions": 14
+          }
+        }
+      ],
+      "failures": []
+    },
+    "theory": {
+      "status": "passed",
+      "quizFilesChecked": 1,
+      "checked": [
+        {
+          "file": "reports/quiz-production/tigeren-main-42-staged.json",
+          "questions": 42,
+          "theoryQuestions": 7,
+          "methodQuestions": 3
+        }
+      ],
+      "failures": []
+    }
+  },
+  "additional_checks": {
+    "strict_content_main": "passed 42 questions, zero findings",
+    "strict_content_art": "passed 3 questions, zero findings",
+    "template_governance": "passed 19 categories/profiles and 1 specialization",
+    "content_audit_tests": "4/4 passed; initial missing prerequisite caused by upstream 503 was restored through connector and rerun successfully",
+    "knowledge_motor": "90 captures passed on all 45 current candidates",
+    "knowledge_preservation_and_card_tests": "6/6 passed",
+    "unit_schema": "43/43 current proposed units pass canonical schema",
+    "source_id_parity": "All original 45 id/quiz_id pairs exactly retained across main and art packages",
+    "diff_check": "passed"
+  },
+  "editorial_changes": [
+    "Three peripheral biography questions replaced by filming, Ringnes and Cats from the giver’s account of this sculpture.",
+    "Source uncertainty question made a direct attributed source fact.",
+    "Lynch applications now have individual rationales and one explicitly hypothetical interview method.",
+    "Old QuizCard with emne/quiz-production wording archived; replacement mirrors ten actual quiz questions and preserves card ID."
+  ],
+  "legacy_quizcard": "data/quizcards/by/topp10_by_kort_batch2.json",
+  "active_runtime_changed": false,
+  "next": [
+    "Active registry and runtime art-layer integration",
+    "Active single-card replacement after review",
+    "Translations",
+    "Description source/claim/hash parity correction",
+    "Ordinary CI and publication approval"
+  ],
+  "quality_assessment": {
+    "correctness_and_evidence": {
+      "score": 4,
+      "evidence": "9 opened sources, source locators and 45 claim IDs; explicit measurement discrepancy."
+    },
+    "coverage_and_completion": {
+      "score": 3,
+      "evidence": "45 reviewed candidates; canonical main source brief/context plus separate art layer and ten mirrored QuizCard questions; active integration remains."
+    },
+    "editorial_quality": {
+      "score": 4,
+      "evidence": "All rows individually rewritten; bounded teaching applications and plausible alternatives; remaining scope concerns declared."
+    },
+    "technical_integrity": {
+      "score": 4,
+      "evidence": "Strict content audit and bindings, 43 unit schemas, 90 exact ID/claim runtime captures; registry replay and UI gates pending."
+    },
+    "responsibility": {
+      "score": 5,
+      "evidence": "Old Knowledge links only in inventory, not certified for new meanings; no award or activation changes."
+    },
+    "traceability": {
+      "score": 5,
+      "evidence": "Deterministic context from all source resolver inputs; canonical claim/kilde bindings, migration inventory and exact card mirror."
+    },
+    "total": 25,
+    "conclusion": "25/30 for the whole still-unactivated quiz delivery; local staging/source/context work is validated, active integration and translations remain."
+  },
+  "artifact_sha256": {
+    "data/quiz/production_briefs/by/tigeren.json": "76dba85432186e014bc93679bc116ce7f805f3f678618a818164655ae0bbec14",
+    "data/quiz/production_context/by/tigeren.json": "5bf2ce24899f72100aa0313d6225a6339a730ea010371a5b50f7470b1ea2c0c5",
+    "reports/quiz-production/tigeren-main-42-staged.json": "b5b174682332caeb5a7007a40db1cb4d3d5610e47a846e4c32fd672b55aadf03",
+    "reports/quiz-production/tigeren-art-3-staged.json": "887f84c12174e7692dcfaa4de8c97e47be9059c74488b046372aed125843b3e5",
+    "reports/quiz-production/tigeren-45-question-candidate.json": "d43066741d110b2ee3a52a9e2e72a416551a29a8dbde5e85c337240b56148e71",
+    "reports/quiz-production/tigeren-quizcard-staged.json": "fe8e65afff38dcea9e0c7e5f327003ba79b7f81c897b06ec1db3c3341c866139",
+    "reports/quiz-production/tigeren-knowledge-migration-20261204.json": "7bdd5f4ab19cdcb3589f63390434468d2c08ca9f838d2c65f2420688e888ca4d",
+    "reports/quiz-production/tigeren-source-brief-20261204.json": "d358948fd978cdd97d4fba1210a8542605780edfe5458587c143517fa6f13247"
+  }
+}

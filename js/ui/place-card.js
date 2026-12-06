@@ -1021,18 +1021,20 @@ async function resolvePlaceCardQuizData(place) {
  * @returns {string}
  */
 function renderPlaceCardQuizData(cardData) {
-  const title = escapePlaceCardHTML(cardData?.title || "Quizkort");
+  // This is a display copy only; never change the cached collection.
+  cardData = window.HG_I18N?.localizeQuizCard?.(cardData) || cardData;
+  const title = escapePlaceCardHTML(cardData?.title || tUI("ui.place.quizCard", "Quizkort"));
   const subtitle = escapePlaceCardHTML(cardData?.subtitle || "");
   const categoryId = String(cardData?.categoryId || "").trim().toLowerCase();
   const kicker = categoryId === "by"
-    ? "Byquiz"
+    ? tUI("ui.place.cityQuiz", "Byquiz")
     : categoryId === "historie"
-      ? "Historiequiz"
+      ? tUI("ui.place.historyQuiz", "Historiequiz")
       : categoryId === "litteratur"
         ? tUI("ui.place.litteratureQuiz", "Litteraturquiz")
         : categoryId === "scenekunst"
-          ? "Scenekunstquiz"
-          : "Quizkort";
+          ? tUI("ui.place.performingArtsQuiz", "Scenekunstquiz")
+          : tUI("ui.place.quizCard", "Quizkort");
 
   const questions = Array.isArray(cardData?.questions) ? cardData.questions : [];
   const optionLetters = ["A", "B", "C", "D", "E", "F"];
@@ -1067,7 +1069,7 @@ function renderPlaceCardQuizData(cardData) {
         ${questionsHtml}
       </ol>
       <div class="pc-rendered-quiz-answer-key">
-        <strong>Fasit:</strong> ${answerHtml}
+        <strong>${escapePlaceCardHTML(tUI("ui.place.answerKey", "Fasit:"))}</strong> ${answerHtml}
       </div>
     </div>
   `;
@@ -1097,7 +1099,7 @@ async function setPlaceCardQuizBack(card, quizImgEl, quizContentEl, place) {
 
   if (cardData) {
     if (quizContentEl) {
-      const signature = JSON.stringify(cardData);
+      const signature = JSON.stringify([window.HG_I18N?.getLang?.() || "nb", cardData]);
       if (quizContentEl.dataset.quizCardSignature !== signature || !quizContentEl.querySelector(".pc-rendered-quiz-card")) {
         quizContentEl.innerHTML = renderPlaceCardQuizData(cardData);
         quizContentEl.dataset.quizCardSignature = signature;
