@@ -1,0 +1,99 @@
+name: Fossveien verified core integration
+on:
+  push:
+    branches: [work/oslo-akerselva-v1-bolk-20261116]
+    paths: ['.github/workflows/fossveien-core-integration-once-20261206.yml']
+permissions:
+  contents: write
+concurrency:
+  group: akerselva-place-core-integration
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE: 22baff5f2ce18cee4e0564bc3f189394e986530d
+      PREP: db7a059e1e4fdc95fa39774b3a5e1ba700cd5f2c
+      BRANCH: work/oslo-akerselva-v1-bolk-20261116
+      SELF: .github/workflows/fossveien-core-integration-once-20261206.yml
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Transfer only the tested Fossveien candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          git fetch origin prep/fossveien-quiz-review-20261205
+          # No shared source file was changed by the Nedre Foss closeout.
+          git diff --exit-code 682ec162d6bdc532a54f4042c0f861914d2e44d9 "$BASE" -- data/fagverk/fagverk_registry.json data/quiz/manifest.json data/quizcards/natur/manifest.json scripts/knowledge-canonical-data.mts
+          git restore --source="$PREP" --staged --worktree -- data/fagverk/fagverk_registry.json data/knowledge/preserved_quiz_sources/fossveien_elvestrekning_legacy_20261205.json data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json data/quiz/manifest.json data/quiz/natur/fossveien_elvestrekning_sets.json data/quizcards/natur/fossveien_elvestrekning_quizcard_v1.json data/quizcards/natur/manifest.json scripts/knowledge-canonical-data.mts bilder/places/fossveien_elvestrekning_hero_20261205.webp bilder/places/fossveien_elvestrekning_front_20261205.webp bilder/places/fossveien_elvestrekning_card_20261205.webp reports/place-production/fossveien-canonical-packet-preview-20261205.json reports/place-production/fossveien-photo-review-20261205.json reports/place-production/fossveien-quiz-audit-20261205.json reports/place-production/fossveien-text-fagverk-candidate-20261205.json reports/place-production/fossveien-collections-audit-20261205.json reports/place-production/anne-bolette-holsen-profile-candidate-20261205.json reports/place-production/fossveien-elvestrekning-draft-20261205.md tests/fossveien-canonical-packet-preview.test.mjs tests/fossveien-fagverk-candidate.test.mjs tests/fossveien-quiz-migration.test.mjs tests/fossveien-text-evidence.test.mjs
+          cp data/knowledge/knowledge_units.generated.json /tmp/fossveien-before.json
+          node --test tests/fossveien-quiz-migration.test.mjs tests/fossveien-text-evidence.test.mjs tests/fossveien-fagverk-candidate.test.mjs tests/fossveien-canonical-packet-preview.test.mjs
+      - name: Generate Knowledge and verify lossless migration
+        run: |
+          npm run knowledge:canonical:write
+          HG_FOSSVEIEN_VERIFY_KNOWLEDGE=1 node --test tests/fossveien-quiz-migration.test.mjs
+          npm run knowledge:canonical:check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+          const before=read('/tmp/fossveien-before.json').units;
+          const after=read('data/knowledge/knowledge_units.generated.json').units;
+          const units=new Map(after.map(u=>[u.knowledge_unit_id,u]));
+          for(const old of before){
+            assert.ok(units.has(old.knowledge_unit_id),old.knowledge_unit_id);
+            for(const ref of old.quiz_refs||[])assert.ok(units.get(old.knowledge_unit_id).quiz_refs.includes(ref),old.knowledge_unit_id+' / '+ref);
+          }
+          assert.equal(after.length-before.length,21);
+          const photo=read('reports/place-production/fossveien-photo-review-20261205.json');
+          for(const asset of Object.values(photo.assets)){
+            assert.equal(createHash('sha256').update(fs.readFileSync(asset.path)).digest('hex'),asset.outputSha256);
+          }
+          console.log('Preserved all previous Knowledge IDs and references; verified all three photo hashes.');
+          JS
+      - name: Build runtime and Fagverk release data
+        run: |
+          npm run places:index:build
+          npm run places:index:check
+          npm run place-open:build
+          npm run place-open:check
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+          const source=read('data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json');
+          const runtime=read('data/runtime/place-open/fossveien_elvestrekning.json').place;
+          for(const key of ['id','desc','popupDesc','image','frontImage'])assert.equal(runtime[key],source[key],key);
+          assert.equal(runtime.fagverk.status,'in_production');
+          // Do not mark the site finished before People/collections and browser review.
+          assert.equal(source.fagverk.status,'in_production');
+          JS
+      - name: Verify exact changed paths and save core data only
+        run: |
+          set -euo pipefail
+          git status --short
+          while IFS= read -r file; do
+            case "$file" in
+              data/fagverk/fagverk_registry.json|data/knowledge/preserved_quiz_sources/fossveien_elvestrekning_legacy_20261205.json|data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json|data/quiz/manifest.json|data/quiz/natur/fossveien_elvestrekning_sets.json|data/quizcards/natur/fossveien_elvestrekning_quizcard_v1.json|data/quizcards/natur/manifest.json|scripts/knowledge-canonical-data.mts|bilder/places/fossveien_elvestrekning_hero_20261205.webp|bilder/places/fossveien_elvestrekning_front_20261205.webp|bilder/places/fossveien_elvestrekning_card_20261205.webp|reports/place-production/fossveien-canonical-packet-preview-20261205.json|reports/place-production/fossveien-photo-review-20261205.json|reports/place-production/fossveien-quiz-audit-20261205.json|reports/place-production/fossveien-text-fagverk-candidate-20261205.json|reports/place-production/fossveien-collections-audit-20261205.json|reports/place-production/anne-bolette-holsen-profile-candidate-20261205.json|reports/place-production/fossveien-elvestrekning-draft-20261205.md|tests/fossveien-canonical-packet-preview.test.mjs|tests/fossveien-fagverk-candidate.test.mjs|tests/fossveien-quiz-migration.test.mjs|tests/fossveien-text-evidence.test.mjs|data/knowledge/knowledge_units.generated.json|data/knowledge/knowledge_emne_review_queue.generated.json|reports/knowledge-id-backfill.json|reports/knowledge-contract-audit.json|reports/knowledge-universe-readers.json|data/places/places_index.json|data/runtime/place-open/fossveien_elvestrekning.json|data/fagverk/fagverk_release.json) git add -A -- "$file" ;;
+              *) echo "Unexpected changed file: $file"; exit 1 ;;
+            esac
+          done < <(git diff --name-only HEAD; git ls-files -o --exclude-standard)
+          git rm -- "$SELF"
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "$BRANCH"
+          test "$(git rev-parse "origin/$BRANCH")" = "$GITHUB_SHA"
+          git commit -m 'Integrate verified Fossveien core data and regenerated Knowledge; collections pending'
+          git push origin "HEAD:refs/heads/$BRANCH"
