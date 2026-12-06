@@ -496,7 +496,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
 
   api.readStoryAudio(panel);
   assert.equal(spoken.at(-1).voice.name, "forteller");
-  advance(520);
+  advance(320);
   assert.equal(spoken.at(-1).voice.name, "kollega");
   assert.notEqual(spoken.at(-1).rate, 0.95);
   assert.notEqual(spoken.at(-1).pitch, 1);
@@ -527,7 +527,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
 
   context.audioCastEnabled = false;
   api.readStoryAudio(panel, true);
-  advance(520);
+  advance(240);
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
@@ -544,7 +544,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   // A stopped utterance is repeated; a completed one is not.
   panel.querySelector = selector => selector === ".civi-lifestory-scene" ? scene : null;
   api.readStoryAudio(panel, true);
-  advance(520);
+  advance(240);
   const interrupted = spoken.at(-1);
   api.stopStoryAudio();
   interrupted.onend();
@@ -557,7 +557,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   api.stopStoryAudio();
   api.readStoryAudio(panel, true);
   assert.equal(spoken.at(-1).text, "På kontoret");
-  advance(520);
+  advance(240);
   api.stopStoryAudio();
   context.state.dag = 2;
   api.readStoryAudio(panel, true, false, true);
@@ -570,7 +570,7 @@ test("pronunciation preference is limited to standalone words in speech", () => 
   assert.ok(begin > 0 && end > begin);
   const speech = vm.runInNewContext(source.slice(begin, end) + "; storySpeechText");
   assert.equal(speech("Lukt, lukt. En lukt!"), "Lokt, lokt. En lokt!");
-  assert.equal(speech("lukten, luktfri, frukt, ålukt, lukt2, LUKT"), "lukten, luktfri, frukt, ålukt, lukt2, LUKT");
+  assert.equal(speech("Lukten, lukten, luktfri, frukt, ålukt, lukt2, LUKT"), "Lokten, lokten, luktfri, frukt, ålukt, lukt2, LUKT");
   assert.equal(speech("A. Velg lukt"), "A. Velg lokt");
   assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text\)\)/);
 });
@@ -591,6 +591,17 @@ test("dramatised scenes separate authored single quotes from narration without i
   assert.equal(split(text, "", "telefon", "")[0].speaker, "");
   assert.equal(split(text, "driftsleder", "", "")[0].speaker, "");
   assert.doesNotMatch(source, /new window\.Audio\(|renholderPilotClip|playStoryClip|storyClip/);
+});
+test("dialogue transitions are short while decision pauses and selected rates remain intact", () => {
+  const begin = source.indexOf("  function storyPause(");
+  const end = source.indexOf("  // Only a single explicitly quoted", begin);
+  const pause = vm.runInNewContext(source.slice(begin, end) + "; storyPause");
+  assert.equal(pause({speaker:""}, {speaker:"kari",pauseBefore:240}, true), 320);
+  assert.equal(pause({speaker:"kari"}, {speaker:"",pauseBefore:240}, true), 320);
+  assert.equal(pause({speaker:"kari"}, {speaker:"",pauseBefore:240}, false), 240);
+  assert.equal(pause({speaker:"kari"}, {speaker:"",pauseBefore:600}, true), 600);
+  assert.equal(pause({speaker:""}, {speaker:"",pauseBefore:380}, true), 380);
+  assert.equal(pause({speaker:""}, {speaker:""}, false), 240);
 });
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");

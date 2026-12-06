@@ -1432,11 +1432,11 @@
   }
 
   // Speech-only pronunciation preference. Never modify the authored text,
-  // game state, choice identifiers or recorded audio.
+  // game state or choice identifiers.
   /** @param {string} text */
   function storySpeechText(text) {
-    return text.replace(/(^|[^\p{L}\p{N}_])([Ll]ukt)(?=$|[^\p{L}\p{N}_])/gu,
-      (_, prefix, word) => prefix + (word === "Lukt" ? "Lokt" : "lokt"));
+    return text.replace(/(^|[^\p{L}\p{N}_])([Ll]ukt(?:en)?)(?=$|[^\p{L}\p{N}_])/gu,
+      (_, prefix, word) => prefix + word.replace(/[Ll]ukt/, stem => stem === "Lukt" ? "Lokt" : "lokt"));
   }
 
   /** @param {string} speaker @param {string} text @param {number} rate @param {string} [format] */
@@ -1454,6 +1454,14 @@
     if (/!$/.test(text)) return {rate: rate * pace * 1.04, pitch: pitch + 0.06};
     if (/\?$/.test(text)) return {rate: rate * pace * 0.97, pitch};
     return {rate: rate * pace, pitch};
+  }
+
+  // Let the speech engine handle punctuation inside each utterance. Use
+  // short external pauses for dialogue, and keep the longer decision break.
+  /** @param {{speaker: string}} previous @param {{speaker: string, pauseBefore?: number}} next @param {boolean} castEnabled */
+  function storyPause(previous, next, castEnabled) {
+    const base = next.pauseBefore ?? 240;
+    return castEnabled && previous.speaker !== next.speaker ? Math.max(320, base) : base;
   }
 
   // Only a single explicitly quoted line with authored sender metadata
@@ -1600,7 +1608,7 @@
           next();
           return;
         }
-        const pause = following.speaker !== segment.speaker ? Math.max(520, following.pauseBefore ?? 0) : following.pauseBefore ?? 240;
+        const pause = storyPause(segment, following, audioCastEnabled);
         audioPauseTimer = window.setTimeout(() => {
           audioPauseTimer = 0;
           next();
