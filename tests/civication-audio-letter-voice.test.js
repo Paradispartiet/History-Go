@@ -468,7 +468,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       setTimeout(callback, delay) { timers.set(++timerId, {callback, delay}); return timerId; },
       clearTimeout: id => timers.delete(id)
     },
-    state: {rolle: "renholder"}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
+    state: {rolle: "renholder"}, content: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
     audioUtterance: null, audioKey: "", audioResume: null, audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
@@ -579,22 +579,38 @@ test("dramatised scenes separate authored single quotes from narration without i
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
   const split = vm.runInNewContext(source.slice(begin, end) + "; storySpeechSegments");
   const text = "Kari ringer: «Kan du ta tredje etasje?» Du ser på lista.";
-  const segments = split(text, "driftsleder", "telefon", "");
+  const segments = split(text, "driftsleder", "telefon", [{id:"driftsleder",navn:"Kari"}]);
   assert.deepEqual(Array.from(segments, s => [s.text, s.speaker]), [
     ["Kari ringer:", ""], ["Kan du ta tredje etasje?", "driftsleder"], ["Du ser på lista.", ""]
   ]);
   for (const text of ["Kari ber om hjelp.", "Kari sier «Hei», og Ole svarer «Ja».", "Kari sier «Hei.", "Du ser ordet » på arket."]) {
-    assert.equal(split(text, "driftsleder", "samtale", "").length, 1);
-    assert.equal(split(text, "driftsleder", "samtale", "")[0].speaker, "");
-    assert.equal(split(text, "driftsleder", "samtale", "")[0].text, text);
+    assert.equal(split(text, "driftsleder", "samtale").length, 1);
+    assert.equal(split(text, "driftsleder", "samtale")[0].speaker, "");
+    assert.equal(split(text, "driftsleder", "samtale")[0].text, text);
   }
   assert.equal(split(text, "", "telefon", "")[0].speaker, "");
   assert.equal(split(text, "driftsleder", "", "")[0].speaker, "");
   assert.doesNotMatch(source, /new window\.Audio\(|renholderPilotClip|playStoryClip|storyClip/);
 });
+test("multiple explicit named speakers use their own authored role identifiers", () => {
+  const begin = source.indexOf("  function storySpeechSegments(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storySpeechSegments");
+  const cast = [{id:"erfaren_assistent",navn:"Kari, erfaren assistent"}, {id:"forelder_samir",navn:"Samir, forelder"}];
+  const text = "Samir står i garderoben med jakken halvveis på. Noah holder hardt rundt hånden hans. Kari peker inn mot frokosten: «Vi må få resten videre.» Samir ser på deg: «Kan du være den som tar imot ham i dag?»";
+  const parts = split(text, "forelder_samir", "samtale", cast);
+  assert.deepEqual(Array.from(parts, part => part.speaker), ["", "erfaren_assistent", "", "forelder_samir"]);
+  assert.equal(parts[1].text, "Vi må få resten videre.");
+  assert.equal(parts[3].text, "Kan du være den som tar imot ham i dag?");
+  assert.equal(split(text, "forelder_samir", "samtale", cast.slice(1))[0].text, text);
+  assert.equal(split(text, "forelder_samir", "samtale", [...cast, {id:"another",navn:"Kari, vikar"}])[0].speaker, "");
+  assert.equal(split("Kari sier: «Hei.» Du leser ordet «ja».", "forelder_samir", "samtale", cast).length, 1);
+  assert.equal(split("Kari sier: «Hei.»", "forelder_samir", "samtale", cast)[1].speaker, "erfaren_assistent");
+  assert.equal(split("Ole sier: «Hei.»", "forelder_samir", "samtale", cast)[0].speaker, "");
+});
 test("dialogue transitions are short while decision pauses and selected rates remain intact", () => {
   const begin = source.indexOf("  function storyPause(");
-  const end = source.indexOf("  // Only a single explicitly quoted", begin);
+  const end = source.indexOf("  // Resolve explicit names", begin);
   const pause = vm.runInNewContext(source.slice(begin, end) + "; storyPause");
   assert.equal(pause({speaker:""}, {speaker:"kari",pauseBefore:240}, true), 320);
   assert.equal(pause({speaker:"kari"}, {speaker:"",pauseBefore:240}, true), 320);

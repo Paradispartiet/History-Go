@@ -1464,20 +1464,40 @@
     return castEnabled && previous.speaker !== next.speaker ? Math.max(320, base) : base;
   }
 
-  // Only a single explicitly quoted line with authored sender metadata
-  // can use the sender's voice. Indirect or multi-speaker prose remains
-  // narration, rather than guessing who said each line.
-  /** @param {string} text @param {string} sender @param {string} format */
-  function storySpeechSegments(text, sender, format) {
+  // Resolve explicit names against the authored role cast. A multi-quote
+  // scene is dramatised only if every quote has an unambiguous named cue.
+  /** @param {string} text @param {string} sender @param {string} format @param {{id:string,navn:string}[]} [people] */
+  function storySpeechSegments(text, sender, format, people = []) {
     const plain = {text, speaker: "", pauseBefore: 360, format: ""};
     if (!sender || !format || !text) return [plain];
-    const match = /^([^«»]*)«([^«»]+)»([^«»]*)$/u.exec(text);
-    if (!match || !match[2].trim()) return [plain];
-    return [
-      {text: match[1].trim(), speaker: "", pauseBefore: 360, format: ""},
-      {text: match[2].trim(), speaker: sender, pauseBefore: 240, format},
-      {text: match[3].trim(), speaker: "", pauseBefore: 240, format: ""}
-    ].filter(segment => segment.text);
+    const quotes = Array.from(text.matchAll(/«([^«»]+)»/gu));
+    const outside = text.replace(/«[^«»]+»/gu, "");
+    if (!quotes.length || /[«»]/u.test(outside)) return [plain];
+    /** @param {string} prefix */
+    function explicitSpeaker(prefix) {
+      const sentences = prefix.trim().split(/[.!?]\s+/u);
+      const cue = sentences[sentences.length - 1];
+      const match = /^([\p{L}\p{M}'’-]+)\s+(?:sier|spør|svarer|skriver|ringer|roper|hvisker|melder|ser på deg|peker (?:inn )?mot [\p{L}\p{M} ]{1,45}):\s*$/u.exec(cue);
+      if (!match) return null;
+      const named = people.filter(person => person.navn.split(",")[0].trim() === match[1]);
+      return named.length === 1 ? named[0].id : "";
+    }
+    const segments = [];
+    let offset = 0;
+    for (const quote of quotes) {
+      const start = quote.index ?? 0;
+      const prefix = text.slice(offset, start);
+      const explicit = explicitSpeaker(prefix);
+      // An explicit but unknown/ambiguous name must not inherit the sender.
+      const speaker = explicit ?? (quotes.length === 1 ? sender : "");
+      if (!speaker || !quote[1].trim()) return [plain];
+      if (prefix.trim()) segments.push({text: prefix.trim(), speaker: "", pauseBefore: offset ? 240 : 360, format: ""});
+      segments.push({text: quote[1].trim(), speaker, pauseBefore: 240, format});
+      offset = start + quote[0].length;
+    }
+    const tail = text.slice(offset).trim();
+    if (tail) segments.push({text: tail, speaker: "", pauseBefore: 240, format: ""});
+    return segments;
   }
 
   /** @param {HTMLElement} panel @param {boolean} [force] @param {boolean} [choicesOnly] @param {boolean} [resume] */
@@ -1523,8 +1543,8 @@
     const generation = audioGeneration;
     const spokenSceneKey = voiceSceneKey(panel);
     const sender = scene?.getAttribute("data-lifestory-speaker") || "";
-    // Only authored messages with a sender get a character voice. The
-    // narrator reads scene descriptions and choices; no invented dialogue.
+    // The authored role cast resolves explicit speaker cues; the narrator
+    // reads scene descriptions and unresolved multi-speaker prose.
     const format = scene?.getAttribute("data-lifestory-spoken-message") || "";
     const marker = !mail && (scene || summary) && state?.fase
       ? audioDayPhase(Number(getShellDay() ?? state.livsdag ?? state.dag),
@@ -1540,7 +1560,7 @@
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
       ...(mail ? [{text: story, speaker: "innboks", pauseBefore: 360, format}]
-        : storySpeechSegments(story, sender, format)),
+        : storySpeechSegments(story, sender, format, content?.role?.personer || [])),
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
       choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),
