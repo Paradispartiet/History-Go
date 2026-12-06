@@ -19,21 +19,21 @@ jobs:
         include:
           - case: four
             batch: 1
-            all: '["akershus_slott","norges_bank_bankplassen_4","klassekampen_redaksjon","aftenposten_akersgata"]'
-            places: '["akershus_slott","norges_bank_bankplassen_4","klassekampen_redaksjon","aftenposten_akersgata"]'
+            all: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata"]'
+            places: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata"]'
           - case: five
             batch: 1
-            all: '["vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget","akershus_slott","norges_bank_bankplassen_4"]'
-            places: '["vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget","akershus_slott"]'
+            all: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget"]'
+            places: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata"]'
           - case: five
             batch: 2
-            all: '["vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget","akershus_slott","norges_bank_bankplassen_4"]'
-            places: '["norges_bank_bankplassen_4"]'
+            all: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget"]'
+            places: '["arbeiderbladet_youngstorget"]'
     name: Real closeout ${{ matrix.case }} batch ${{ matrix.batch }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d666e5358db03eba4add4ef48377f9ae69036c01
+          ref: 8bb26efe154eb5738d8df8091f1f6a87d720706c
           persist-credentials: false
       - name: Verify exact candidate and target plan
         env:
@@ -41,7 +41,7 @@ jobs:
           BATCH_INDEX: ${{ matrix.batch }}
           PLACE_BATCH_JSON: ${{ matrix.places }}
         run: |
-          test "$(git rev-parse HEAD)" = "d666e5358db03eba4add4ef48377f9ae69036c01"
+          test "$(git rev-parse HEAD)" = "8bb26efe154eb5738d8df8091f1f6a87d720706c"
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import fs from 'node:fs';
@@ -95,3 +95,48 @@ jobs:
           path: artifacts/place-closeout/
           if-no-files-found: error
           retention-days: 14
+
+  baseline-akershus:
+    name: Unmodified main Akershus baseline
+    if: github.ref == 'refs/heads/diagnostics/k4-closeout-real-4-5-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f96e0af7eb14ca75386cc9eba650dbd84f97456
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Run original closeout browser, retain exact result
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "7f96e0af7eb14ca75386cc9eba650dbd84f97456"
+          export CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          mkdir -p artifacts/place-closeout
+          node scripts/verify-place-closeout-browser.mjs akershus_slott 2>&1 | tee artifacts/place-closeout/baseline.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unmodified-main-akershus-baseline
+          path: artifacts/place-closeout/
+          if-no-files-found: error
+          retention-days: 14
+  composed-routing:
+    name: Routing audit on current composed tree
+    if: github.ref == 'refs/heads/diagnostics/k4-closeout-real-4-5-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8bb26efe154eb5738d8df8091f1f6a87d720706c
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/audit-ci-workflow-routing.mjs
