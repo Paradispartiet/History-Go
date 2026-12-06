@@ -820,6 +820,9 @@
   // of the player. Session-only by design; a reload never starts speaking.
   let audioEnabled = false;
   let audioKey = "";
+  // Session-only checkpoint. Never persist narrative text or autoplay on reload.
+  /** @type {{key: string, index: number}|null} */
+  let audioResume = null;
   let narratedDayPhaseKey = "";
   let audioGeneration = 0;
   let audioPauseTimer = 0;
@@ -1469,8 +1472,8 @@
     ].filter(segment => segment.text);
   }
 
-  /** @param {HTMLElement} panel @param {boolean} [force] */
-  function readStoryAudio(panel, force = false, choicesOnly = false) {
+  /** @param {HTMLElement} panel @param {boolean} [force] @param {boolean} [choicesOnly] @param {boolean} [resume] */
+  function readStoryAudio(panel, force = false, choicesOnly = false, resume = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
     audioOwner = panel;
     if (!voiceSurfaceActive(panel)) {
@@ -1504,7 +1507,7 @@
       return;
     }
     const key = JSON.stringify([state?.rolle, state?.dag, state?.fase,
-      voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices]);
+      voiceSceneKey(panel), scene?.getAttribute("data-lifestory-audio-scene"), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices]);
     if (!force && key === audioKey) return;
     audioKey = key;
     stopStoryAudio();
@@ -1540,7 +1543,21 @@
         : "Fortsett med handlingene som vises på skjermen.", speaker: "", pauseBefore: 420}
     ].filter(segment => segment.text);
     // Reuse the canonical answer list without replaying scene or consequence.
+    const stableSegments = segments.filter(segment => segment !== markerSegment);
+    const resumeIndex = resume && audioResume?.key === key ? audioResume.index : -1;
     let index = choicesOnly ? segments.indexOf(choiceIntro) : 0;
+    if (!choicesOnly && resumeIndex >= 0 && resumeIndex < stableSegments.length) {
+      index = segments.indexOf(stableSegments[resumeIndex]);
+      // Do not omit a chapter marker interrupted before it was announced.
+      if (markerSegment && marker?.key !== narratedDayPhaseKey && segments.indexOf(markerSegment) < index) {
+        index = segments.indexOf(markerSegment);
+      }
+    }
+    audioResume = null;
+    if (choices.length && index > segments.indexOf(choiceIntro)) {
+      atmosphereDucked = true;
+      updateAtmosphereGain();
+    }
     function next() {
       if (generation !== audioGeneration || !audioEnabled) return;
       if (!voiceSurfaceActive(panel)) {
@@ -1554,12 +1571,18 @@
       }
       if (index >= segments.length) {
         stopAtmosphere();
+        audioResume = null;
         audioUtterance = null;
         updateAudioControls(panel, "Opplesningen er ferdig.");
         openHandsFreeAfterSpeech(panel, spokenSceneKey);
         return;
       }
       const segment = segments[index++];
+      if (!choicesOnly) {
+        const stableIndex = stableSegments.indexOf(segment);
+        const nextStable = segments.slice(index).find(item => item !== markerSegment);
+        audioResume = {key, index: stableIndex >= 0 ? stableIndex : nextStable ? stableSegments.indexOf(nextStable) : stableSegments.length};
+      }
       if (segment === choiceIntro) {
         atmosphereDucked = true;
         updateAtmosphereGain();
@@ -1569,6 +1592,10 @@
         if (generation !== audioGeneration || !audioEnabled) return;
         if (marker && segment === markerSegment) narratedDayPhaseKey = marker.key;
         const following = segments[index];
+        if (!choicesOnly) {
+          const nextStable = segments.slice(index).find(item => item !== markerSegment);
+          audioResume = {key, index: nextStable ? stableSegments.indexOf(nextStable) : stableSegments.length};
+        }
         if (!following) {
           next();
           return;
@@ -1672,7 +1699,7 @@
     } else if (command.hasAttribute("data-lifestory-audio-toggle")) {
       handsFreeEnabled = false; stopVoiceInput(); audioEnabled = !audioEnabled;
       audioKey = "";
-      if (audioEnabled) readStoryAudio(panel, true);
+      if (audioEnabled) readStoryAudio(panel, true, false, true);
       else { stopStoryAudio(); updateAudioControls(panel); }
     } else {
       stopVoiceInput();
@@ -2475,7 +2502,7 @@
         stopVoiceInput();
         audioEnabled = !audioEnabled && audioSupported();
         audioKey = "";
-        if (audioEnabled) readStoryAudio(/** @type {HTMLElement} */ (panel), true);
+        if (audioEnabled) readStoryAudio(/** @type {HTMLElement} */ (panel), true, false, true);
         else { stopStoryAudio(); updateAudioControls(/** @type {HTMLElement} */ (panel)); }
         return;
       }

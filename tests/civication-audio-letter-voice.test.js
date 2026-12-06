@@ -322,7 +322,7 @@ test("explicit inbox handoff survives delayed mail loading but not cancellation 
 
 test("spoken calendar markers follow the actual day, authored phase and role", () => {
   const start = source.indexOf("  function audioDayPhase(");
-  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force] */", start);
+  const end = source.indexOf("  function readStoryAudio(", start);
   assert.ok(start > 0 && end > start);
   const marker = vm.runInNewContext("(function() {" + source.slice(start, end) + "; return audioDayPhase; })()");
   const morning = marker(7, "Morgen", "worker", false);
@@ -469,7 +469,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       clearTimeout: id => timers.delete(id)
     },
     state: {rolle: "renholder"}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
-    audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
+    audioUtterance: null, audioKey: "", audioResume: null, audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
     atmosphereGain: {gain: {cancelScheduledValues() {}, setTargetAtTime: value => gainTargets.push(value)}},
@@ -541,6 +541,27 @@ test("narration spaces character speech and choices and cancels a pending pause"
   panel.querySelector = selector => selector === ".civi-lifestory-konsekvens > p" ? consequence : null;
   api.readStoryAudio(panel, true);
   assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
+  // A stopped utterance is repeated; a completed one is not.
+  panel.querySelector = selector => selector === ".civi-lifestory-scene" ? scene : null;
+  api.readStoryAudio(panel, true);
+  advance(520);
+  const interrupted = spoken.at(-1);
+  api.stopStoryAudio();
+  interrupted.onend();
+  api.readStoryAudio(panel, true, false, true);
+  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
+  spoken.at(-1).onend();
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true, false, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  advance(520);
+  api.stopStoryAudio();
+  context.state.dag = 2;
+  api.readStoryAudio(panel, true, false, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
 });
 
 test("pronunciation preference is limited to standalone words in speech", () => {
