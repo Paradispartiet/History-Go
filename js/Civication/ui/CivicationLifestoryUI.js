@@ -1079,8 +1079,15 @@
 
   /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker */
   function chooseStoryVoice(voices, speaker) {
+    // The authored Norwegian story text is Bokmål. Prefer a matching
+    // voice, then offline availability and the device's default voice.
+    /** @param {SpeechSynthesisVoice} voice */
+    const languageRank = voice => /^nb(-|_|$)/i.test(voice.lang) ? 0
+      : /^no(-|_|$)/i.test(voice.lang) ? 1 : 2;
     const norwegian = voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
-      .sort((a, b) => Number(b.localService) - Number(a.localService)
+      .sort((a, b) => languageRank(a) - languageRank(b)
+        || Number(Boolean(b.localService)) - Number(Boolean(a.localService))
+        || Number(Boolean(b.default)) - Number(Boolean(a.default))
         || a.voiceURI.localeCompare(b.voiceURI));
     if (!norwegian.length) return null;
     if (!speaker || norwegian.length === 1) return norwegian[0];
@@ -1461,6 +1468,14 @@
     return { key: JSON.stringify([role, day, label]), text: "Dag " + day + ". " + label + "." };
   }
 
+  // Speech-only pronunciation preference. Never modify the authored text,
+  // game state, choice identifiers or recorded audio.
+  /** @param {string} text */
+  function storySpeechText(text) {
+    return text.replace(/(^|[^\p{L}\p{N}_])([Ll]ukt)(?=$|[^\p{L}\p{N}_])/gu,
+      (_, prefix, word) => prefix + (word === "Lukt" ? "Lokt" : "lokt"));
+  }
+
   /** @param {string} speaker @param {string} text @param {number} rate @param {string} [format] */
   function storyDelivery(speaker, text, rate, format = "") {
     if (!speaker) return {rate, pitch: 1};
@@ -1591,7 +1606,7 @@
         speakSegment();
       }
       function speakSegment() {
-        const utterance = new window.SpeechSynthesisUtterance(segment.text);
+        const utterance = new window.SpeechSynthesisUtterance(storySpeechText(segment.text));
         const speaker = audioCastEnabled ? segment.speaker : "";
         const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
         if (voice) utterance.voice = voice;

@@ -202,6 +202,24 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
   assert.equal(pick([voices[1]], "kollega-1").voiceURI, "A");
   assert.equal(pick([voices[0]], "kollega-1"), null);
 });
+test("Bokmal narrator prefers local default voice and falls back to other Norwegian voices", () => {
+  const begin = source.indexOf("  function chooseStoryVoice(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
+  const pick = vm.runInNewContext("(function() {" + source.slice(begin, end) + "; return chooseStoryVoice; })()");
+  const voices = [
+    {lang:"nn-NO",voiceURI:"A",localService:true,default:true},
+    {lang:"no-NO",voiceURI:"B",localService:true,default:true},
+    {lang:"nb-NO",voiceURI:"C",localService:false,default:true},
+    {lang:"nb-NO",voiceURI:"D",localService:true,default:false},
+    {lang:"nb-NO",voiceURI:"E",localService:true,default:true}
+  ];
+  assert.equal(pick(voices, "").voiceURI, "E");
+  assert.equal(pick(voices.slice(0, 3), "").voiceURI, "C");
+  assert.equal(pick(voices.slice(0, 2), "").voiceURI, "B");
+  assert.equal(pick(voices.slice(0, 1), "").voiceURI, "A");
+  assert.equal(pick([...voices].reverse(), "").voiceURI, "E");
+  assert.equal(pick([], ""), null);
+});
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
   assert.match(source, /storyDelivery\(speaker, segment\.text, AUDIO_RATES\[audioRateIndex\], segment\.format\)/);
@@ -486,6 +504,16 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).pitch, 1);
 });
 
+test("pronunciation preference is limited to standalone words in speech", () => {
+  const begin = source.indexOf("  function storySpeechText(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  assert.ok(begin > 0 && end > begin);
+  const speech = vm.runInNewContext(source.slice(begin, end) + "; storySpeechText");
+  assert.equal(speech("Lukt, lukt. En lukt!"), "Lokt, lokt. En lokt!");
+  assert.equal(speech("lukten, luktfri, frukt, ålukt, lukt2, LUKT"), "lukten, luktfri, frukt, ålukt, lukt2, LUKT");
+  assert.equal(speech("A. Velg lukt"), "A. Velg lokt");
+  assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text\)\)/);
+});
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
