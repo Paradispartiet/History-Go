@@ -1,0 +1,25 @@
+# Kontrollregister v1 — History Go (første operative adapter)
+
+Følger COMMON_CONTROL_STANDARD_V1.md, AGENTS.md og eksisterende [CI_WORKFLOW_ROUTING.md](CI_WORKFLOW_ROUTING.md). Full filinventar: [control-workflow-inventory-v1.json](control-workflow-inventory-v1.json). Denne adapteren er en første kartlegging, ikke en erstatning for eksisterende gates eller et komplett required-check-register.
+
+| ID | Eier/workflow | Faktisk kontroll | Risiko/utløser | Evidens |
+|---|---|---|---|---|
+| HG-ROUTE | ci-workflow-routing.yml | node scripts/audit-ci-workflow-routing.mjs | K4, workflow/routing-policy | routing-jobb |
+| HG-DATA | data-checks.yml | scripts/check-people.sh, scripts/check-places.sh, scripts/run-place-regressions-v1.mjs; scope job ruter people/places/quiz/knowledge | K1–K4, berørte datakontrakter | domenejobber |
+| HG-PREFLIGHT | place-production-read-first.yml | node scripts/place-production-rule-preflight.mjs check --base origin/<base> | K1–K4, Place-regler/data | Mandatory rule preflight |
+| HG-TEXT | place-description-governance.yml | scripts/validate-place-description-production-v4_2_policy.mjs --changed (PR), --all (etter workflowens vilkår) | K1, Place-påstander og scope | Canonical 4.2 claim and scope gate |
+| HG-OPEN | place-open-payloads.yml | npm run place-open:check; npm run test:place-open; øvrige workflow-steg | K1–K4, runtime/data | relevante jobber, appbevis |
+| HG-CLOSE | place-production-closeout.yml | npm run place:verify; node scripts/verify-place-closeout-browser.mjs per berørt Place | K1–K4, fullprofil | desktop/mobile artifacts |
+| HG-KNOW | knowledge-checks.yml | typecheck:web, knowledge:canonical:check, knowledge:legacy:check, test:knowledge-core, test:knowledge-browser, audit:knowledge | K2–K4, Knowledge-runtime | Knowledge UI, model and links |
+| HG-MAIN | main-integrity.yml | audit-ci-workflow-routing, build:web:check, places:index:check, knowledge:canonical:check, Fagverk release manifest --check | etter merge, composed SHA | composition |
+| HG-HYGIENE | repository-hygiene.yml | node scripts/audit-repository-hygiene-v1.mjs | rapporter/hygiene-kontrakt | audit |
+
+## Bindende eksisterende ruting
+Behold canonical ownership, eksisterende fan-out-budsjetter (16 full Place, 12 Utdanning, 16 Oslo Micro), og draft/ready-flyten for Civication og PlaceCard/By v1. Eksisterende .github/ci/place-production-routing-v2.json er aktiv; v1-registry er deprecated. Ikke bygg et konkurrerende rutingsystem. K0–K4 er planleggingsmetadata over eksisterende gates. V3, READ-FIRST, full faglig vurdering og fresh-main/final-head skal ikke svekkes.
+
+## Neste migrasjonskandidater
+- Inventer alle permanente og engangsworkflows med event, sideeffekt, required checks og eier; ikke slett basert på filnavn.
+- Samordne enkeltsteders engangsbevis under eksisterende V2-routing når alle assertions, artefakter og check-kontrakter er bevart. Utvid eksisterende routing-audit, ikke opprett en ekstra CI-jobb.
+- Gjennomgå om post-merge push og PR closed for samme SHA kan kjøre begge sekvensielt etter at første jobb er ferdig; concurrency alene garanterer ikke historisk deduplisering. Behold composed-state gate.
+- Registrer faktisk køtid og runner-minutter før/etter, ikke bare filantall.
+- Branch protection-endepunktet ga 403. Required check-identitet og organisasjonens eventuelle regler må bekreftes før migrasjon. Ingen YAML eller obligatorisk check er endret i denne puljen.
