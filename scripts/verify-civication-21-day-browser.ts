@@ -65,6 +65,13 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
       wave_e_life21_d15_tredje_uke: 'skape',
       wave_e_life21_d21_skape_veien: 'skaper'
     };
+    const earliestSceneMinute: Record<string, number> = {
+      d4_kveld_loggen: 19 * 60,
+      d7_skape_videre: 15 * 60,
+      wave_e_life21_d9_utkastet: 9 * 60,
+      wave_e_life21_d21_skape_veien: 19 * 60
+    };
+    const timedScenes = new Set<string>();
     let totalSteps = 0;
     for (let day = 1; day <= 21; day++) {
       let scenesPlayedToday = 0;
@@ -129,6 +136,13 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
           ? page.locator('[data-lifestory-scene="' + sceneId + '"][data-lifestory-choice="' + selected + '"]:not([disabled])')
           : candidates.first();
         assert.equal(await choice.count(), 1, 'day ' + day + ': expected choice is available: ' + (selected || sceneId));
+        if (Object.prototype.hasOwnProperty.call(earliestSceneMinute, sceneId)) {
+          const sceneClock = await readClock();
+          assert.equal(sceneClock.dayIndex, day, 'authored phase uses the shared calendar day');
+          assert.ok(sceneClock.currentMinutes >= earliestSceneMinute[sceneId],
+            sceneId + ' must not be playable before its authored phase');
+          timedScenes.add(sceneId);
+        }
         const choiceId = await choice.getAttribute('data-lifestory-choice');
         assert.ok(choiceId);
         await choice.click({ timeout: 20000 });
@@ -205,6 +219,11 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
     }
     const final = await readState();
     assert.equal(final.livsdag, 21);
+    assert.deepEqual([...timedScenes], Object.keys(earliestSceneMinute),
+      'the run plays morning-to-evening phase gates after the first three days');
+    assert.deepEqual(phaseTrace.filter(step => step.to === 'day_end').map(step => step.day),
+      Array.from({ length: 21 }, (_, index) => index + 1),
+      'all 21 story days close the shared calendar before advancing');
     assert.ok(phaseTrace.some(step => step.day === 1 && step.from === 'morning'),
       'day 1 follows the visible phase action after the morning choices');
     assert.equal(final.rolle, 'arbeidsledig', 'voluntary personal path does not invent employment');

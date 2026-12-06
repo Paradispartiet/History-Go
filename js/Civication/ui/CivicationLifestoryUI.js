@@ -356,7 +356,7 @@
   function isJoblessStoryDay() {
     const day = getShellDay();
     return hasIntegratedJoblessStory() && !shellStoryUnavailable() && state?.rolle === DEFAULT_ROLE_ID
-      && day >= 1 && day <= 3 && state.dag === day && state.livsdag === day && state.kalenderDag === day;
+      && day !== null && state.dag === day && state.livsdag === day && state.kalenderDag === day;
   }
 
   function isJoblessRhythmPilot() {
