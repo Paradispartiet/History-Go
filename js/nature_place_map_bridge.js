@@ -208,6 +208,7 @@
         ${img ? `<img src="${esc(img)}" class="pc-person-img" alt="">` : `<span class="pc-nature-emoji">${esc(emoji)}</span>`}
         <span class="pc-nature-name">${esc(title)}</span>
         ${latin ? `<span class="pc-nature-latin">${esc(latin)}</span>` : ""}
+        ${img && item.imageMeta?.disclosure ? `<span class="pc-nature-latin">${esc(item.imageMeta.kind === "photograph" ? "Artsfoto" : "Artsillustrasjon")}</span>` : ""}
       </button>
     `;
   }
@@ -303,6 +304,7 @@
       html: `
         <div class="hg-flora-popup hg-fauna-popup">
           ${img ? `<img src="${esc(img)}" class="hg-flora-img" alt="">` : `<div class="pc-nature-emoji">${kind === "fauna" ? faunaEmoji(item) : "🌿"}</div>`}
+          ${img && item.imageMeta?.disclosure ? `<p class="hg-muted">${esc([item.imageMeta.disclosure,item.imageMeta.credit].filter(Boolean).join(" · "))}</p>` : ""}
           ${desc ? `<p class="hg-popup-desc">${esc(desc)}</p>` : `<p class="hg-muted">Ingen beskrivelse ennå.</p>`}
         </div>
       `

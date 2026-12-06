@@ -33,7 +33,7 @@ function media(a){
  const art=drawings?.resolve(id);
  if(art)return {src:art,type:"illustration"};
  const src=a.image || a.imageCard || a.img;
- if(typeof src==="string" && /^(https:\/\/|\.?\.?\/|bilder\/|assets\/)/.test(src))return {src,type:"catalog"};
+ if(typeof src==="string" && /^(https:\/\/|\.?\.?\/|bilder\/|assets\/)/.test(src))return {src,type:"catalog",reference:a.imageMeta?.disclosure ? a.imageMeta : null};
  return null;
 }
 function illustrated(a){
@@ -73,6 +73,7 @@ function openArt(a){
   if(imageInfo.type==="illustration"){
    wrap.appendChild(node("p","ne-image-credit",kind==="flora"?"Individuelt kvalitetsgodkjent botanisk illustrasjon":imageInfo.approved?"Individuelt kvalitetsgodkjent faunaillustrasjon":"Forenklet originalillustrasjon · ikke et artsbestemmelsesfoto"));
   }
+  if(imageInfo.reference)wrap.appendChild(node("p","ne-image-credit",[imageInfo.reference.disclosure,imageInfo.reference.credit].filter(Boolean).join(" · ")));
   details.appendChild(wrap);
   if(imageInfo.exampleLabel)details.appendChild(node("p","ne-image-credit",imageInfo.exampleLabel));
  }else if(kind==="flora"){
@@ -97,8 +98,8 @@ function card(a,have){
  const imageInfo=media(a);
  if(imageInfo){image.textContent="";appendImage(image,imageInfo,name(a));}
  else if(kind==="flora") image.appendChild(node("span","ne-image-fallback","Illustrasjon under arbeid"));
- if(imageInfo?.type==="illustration")
-  image.appendChild(node("span","ne-image-label","Illustrasjon"));
+ if(imageInfo?.type==="illustration" || imageInfo?.reference)
+  image.appendChild(node("span","ne-image-label",imageInfo?.reference?.kind==="photograph"?"Artsfoto":"Illustrasjon"));
  b.appendChild(image);
  const body=node("div","ne-card-body");body.appendChild(node("span","ne-card-title",name(a)));
  if(latin(a))body.appendChild(node("span","ne-latin",latin(a)));
