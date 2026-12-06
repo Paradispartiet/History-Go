@@ -819,8 +819,9 @@
     }
     return true;
   }
-  function cultureConflicts(now,end,atPlace,travel){
+  function cultureConflicts(now,end,atPlace,travel,ignoreMailId=null){
     for(const appt of acceptedSocialWalks().filter(p=>!p.completed&&p.timeState!=="elapsed")){
+      if(appt.id===ignoreMailId)continue;
       if(appt.startMinute<end&&appt.endMinute>now)return true;
       if(appt.startMinute>=end){
         const onward=atPlace?travel.estimateMapTravelMinutes?.(appt.placeId):null;
@@ -840,7 +841,8 @@
     const travel=W.CivicationTravelState;
     const minutes=travel?.estimateMapTravelMinutes?.(event.placeId);
     const atPlace=minutes===0&&travel?.getCurrentLocation?.()?.placeId===event.placeId;
-    const result={...event,...cultureTicketStatus(event,clock.dayIndex,W.CivicationState?.getWallet?.()),endMinute:end,key,receiptId,dayIndex:clock.dayIndex,phase:clock.phase,
+    const social=acceptedSocialWalks().find(p=>p.kind==="cinema_mongoland"&&p.eventId===event.id&&!p.completed&&p.startMinute===event.startMinute&&p.endMinute===end&&p.placeId===event.placeId&&p.phase===clock.phase);
+    const result={...event,socialMailId:social?.id||null,socialFriendName:social?.friendName||null,...cultureTicketStatus(event,clock.dayIndex,W.CivicationState?.getWallet?.()),endMinute:end,key,receiptId,dayIndex:clock.dayIndex,phase:clock.phase,
       currentMinute:now,travelMinutes:Number.isInteger(minutes)?minutes:null,
       latestDeparture:Number.isInteger(minutes)?event.startMinute-minutes:null};
     const withState=(state,extra={})=>({...result,...extra,state});
@@ -871,7 +873,7 @@
     if(end>=phaseEnd&&!crosses)return withState("phase_boundary");
     if(!leisurePhaseAvailable(true)||!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items))return withState("blocked");
     if(crosses&&!cultureGateOpen("dinner","evening"))return withState("blocked");
-    if(cultureConflicts(now,end,atPlace,travel))return withState("schedule_conflict");
+    if(cultureConflicts(now,end,atPlace,travel,social?.id))return withState("schedule_conflict");
     const extra=crosses?{boundary:phaseEnd,fromPhase:"dinner",toPhase:"evening"}:{};
     if(!atPlace)return withState("travel",extra);
     return withState(now<event.startMinute?"wait":"ready",extra);
@@ -880,7 +882,7 @@
     return CULTURE_PROGRAM.map(e=>cultureEventQuote(e.id)).filter(Boolean);
   }
   function sameCultureQuote(q,quoted){
-    return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase","ticketId","ticketStatus","priceMinor","balanceMinor"].every(k=>q[k]===quoted[k]);
+    return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase","ticketId","ticketStatus","priceMinor","balanceMinor","socialMailId"].every(k=>q[k]===quoted[k]);
   }
   async function advanceCultureEventPhase(quoted){
     const q=cultureEventQuote(quoted?.id);
@@ -909,7 +911,10 @@
     if(startCross)patch.cultureEventProgress={id:q.id,dayIndex:q.dayIndex,startMinute:q.startMinute,endMinute:q.endMinute,
       boundary:q.boundary,fromPhase:q.fromPhase,toPhase:q.toPhase};
     if(complete){
-      patch.leisureHistory=[...getLeisureHistory(),{id:q.receiptId,dayIndex:q.dayIndex,kind:"culture_event",
+      const shared=q.socialMailId?acceptedSocialWalks().find(p=>p.id===q.socialMailId):null;
+      if(q.socialMailId&&!shared)return {ok:false,reason:"stale"};
+      patch.leisureHistory=[...getLeisureHistory(),{id:q.receiptId,dayIndex:q.dayIndex,kind:shared?"shared_cinema":"culture_event",
+        ...(shared?{mailId:shared.id,friendId:shared.friendId,friendName:shared.friendName,relationshipSeed:shared.relationshipSeed}:{}),
         eventId:q.id,eventTitle:q.title,placeId:q.placeId,placeName:q.venue,phase:q.fromPhase||q.phase,
         ...(q.inProgress?{phases:[q.fromPhase,q.toPhase]}:{}),
         startMinute:q.startMinute,endMinute:q.endMinute,costNok:q.priceMinor/100,sourceUrl:q.sourceUrl,
@@ -923,6 +928,7 @@
       ||(startCross&&saved.cultureEventProgress?.id!==q.id)
       ||(complete&&(!saved.dailyFlags?.[q.key]||!saved.leisureHistory?.some(r=>r.id===q.receiptId)
         ||(q.inProgress&&saved.cultureEventProgress!==null))))return {ok:false,reason:"storage"};
+    if(complete&&q.socialMailId)W.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(q.receiptId);
     scheduleRender();
     return {ok:true,completed:complete,inProgress:startCross,minutes:nextMinute-q.currentMinute};
   }
@@ -942,6 +948,7 @@
     return '<h4>Kulturprogram på dagens spilldato</h4><p class="muted">Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><ul>'
       +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+q.duration+" min · "+(q.priceMinor/100)+" kr")+'</small>'
         +'<small>'+escapeHtml(states[q.state]||"Ikke tilgjengelig")+'</small>'
+        +(q.socialFriendName?'<small>'+escapeHtml("Avtalt med "+q.socialFriendName+" · hver betaler sin egen billett")+'</small>':"")
         +(q.priceMinor>0?'<small>'+escapeHtml(q.priceCategory+" · "+(ticketText[q.ticketStatus]||"Billettstatus ukjent"))+'</small><small>Spillpris fra publisert priskategori. Ingen virkelig billett kjøpes. <a href="'+escapeHtml(q.priceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Priskilde</a></small>':q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
         +(q.priceMinor>0&&q.ticketStatus==="available"&&["wait","ready"].includes(q.state)?button(q,"buy","Kjøp spillbillett · "+q.priceMinor/100+" kr"):"")
         +(Number.isInteger(q.latestDeparture)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
@@ -1109,12 +1116,14 @@
     park_art:{label:"Kunstsamtale",receiptKind:"shared_art",completionLabel:"Se på skulpturer og snakk sammen",duration:30,socialPlaceType:"park_public_space"},
     restaurant_visit:{label:"Serveringsbesøk",receiptKind:"shared_dining",completionLabel:"Gjennomfør serveringsbesøk",duration:30,socialPlaceType:"hospitality_food"},
     library_shared_read:{label:"Felles lesing",receiptKind:"shared_reading",completionLabel:"Les sammen",duration:45,socialPlaceType:"book_library"},
-    library_shared_study:{label:"Faglig fordypning",receiptKind:"shared_study",completionLabel:"Arbeid med et faglig tema sammen",duration:60,socialPlaceType:"book_library"}
+    library_shared_study:{label:"Faglig fordypning",receiptKind:"shared_study",completionLabel:"Arbeid med et faglig tema sammen",duration:60,socialPlaceType:"book_library"},
+    cinema_mongoland:{label:"Kino – Mongoland",receiptKind:"shared_cinema",completionLabel:"Se Mongoland sammen",duration:84,socialPlaceType:"culture",eventId:"cinemateket_mongoland_20261210"}
   });
   function socialActivityDefinition(kind) {
     return Object.prototype.hasOwnProperty.call(SOCIAL_ACTIVITY_KINDS,kind)?SOCIAL_ACTIVITY_KINDS[kind]:null;
   }
   function socialActivityPlaceAllowed(kind,placeId) {
+    if(kind==="cinema_mongoland")return placeId==="cinemateket_oslo"&&W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
     if(kind==="restaurant_visit")return W.CivicationMealPlan?.hasCuratedDiningPlace?.(placeId)===true
       && W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
     if(["library_shared_read","library_shared_study"].includes(kind))return isMappedLibrary(placeId);
@@ -1125,9 +1134,15 @@
     return false;
   }
   function isSharedReceipt(r) {
-    return ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study"].includes(r?.kind);
+    return ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema"].includes(r?.kind);
   }
   function canScheduleSocialWalk(proposal) {
+    if(proposal?.kind==="cinema_mongoland"){
+      const q=cultureEventQuote("cinemateket_mongoland_20261210");
+      return !!q&&q.state==="wait"&&q.travelMinutes===0&&!q.socialMailId&&["available","paid"].includes(q.ticketStatus)
+        &&proposal.eventId===q.id&&proposal.placeId===q.placeId&&proposal.dayIndex===q.dayIndex&&proposal.phase===q.phase
+        &&proposal.startMinute===q.startMinute&&proposal.endMinute===q.endMinute&&proposal.amountMinor===q.priceMinor;
+    }
     const clock = W.CivicationCalendar?.getClock?.();
     const end = W.CivicationCalendar?.getCurrentPhaseEndMinute?.();
     if (!proposal || proposal.dayIndex !== clock?.dayIndex || proposal.phase !== clock.phase
@@ -1159,6 +1174,7 @@
     if (!Array.isArray(appointments)) return [];
     return appointments.filter(p => p?.status === "accepted" && p.dayIndex === clock.dayIndex
       && socialActivityDefinition(p.kind) && Number.isInteger(p.startMinute) && p.endMinute === p.startMinute + socialActivityDefinition(p.kind).duration
+      && (p.kind!=="cinema_mongoland"||(p.eventId==="cinemateket_mongoland_20261210"&&p.placeId==="cinemateket_oslo"&&p.startMinute===1245&&p.endMinute===1329&&p.amountMinor===10000&&p.gameDate===W.CivicationCalendar?.getGameDate?.(clock.dayIndex)&&p.gameDate==="2026-12-10"))
       && p.startMinute >= 0 && p.endMinute < 1440 && norm(p.placeId) && norm(p.placeName))
       .sort((a,b) => a.startMinute - b.startMinute)
       .map(p => {
@@ -1232,6 +1248,10 @@
     if (!walk || walk.completed || walk.phase !== clock?.phase
       || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
       || !socialActivityPlaceAllowed(walk.kind,walk.placeId)) return {ok:false,reason:"not_available"};
+    if(walk.kind==="cinema_mongoland"){
+      const q=cultureEventQuote(walk.eventId);
+      return q?.socialMailId===mailId?performCultureEvent(q,action):{ok:false,reason:"not_available"};
+    }
     const pos=W.CivicationTravelState?.getCurrentLocation?.();
     const here=walk.kind==="restaurant_visit"
       ? leisurePhaseAvailable()&&pos?.status==="arrived"&&pos.dayIndex===clock.dayIndex&&pos.placeId===walk.placeId
@@ -1299,7 +1319,7 @@
         &&p.dayIndex===clock?.dayIndex&&p.phase===clock.phase&&Number.isInteger(start)
         &&clock.currentMinutes<=start?button(p.id,"cancel_dining","Avlys ubetalt besøk"):"";
     };
-    const diningLabel=p=>p.kind==="restaurant_visit"&&Number.isSafeInteger(p.amountMinor)
+    const diningLabel=p=>p.kind==="cinema_mongoland"?'<small>Mongoland · 100 kr for egen spillbillett</small>':p.kind==="restaurant_visit"&&Number.isSafeInteger(p.amountMinor)
       ?'<small>'+escapeHtml(p.dishName+" · "+(p.amountMinor/100)+" kr for egen servering · ingen ekte bestilling")+'</small>':"";
     const html = '<h4>Felles aktiviteter</h4><p class="muted">Fiktive personers svar i simuleringen. Ikke sanntidskontakt.</p><ul>'
       + invites.filter(p=>p.status!=="accepted").map(p=>{
@@ -1315,6 +1335,7 @@
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
         const controls = p.completed || p.timeState==="elapsed" ? "" : !atPlace ? button(p.id,"map","Se møtested")
           : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
+          : p.kind==="cinema_mongoland"&&cultureEventQuote(p.eventId)?.ticketStatus!=="paid"?'<small>Kjøp egen billett under Kulturprogram før gjennomføring.</small>'
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
