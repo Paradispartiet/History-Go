@@ -202,6 +202,24 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
   assert.equal(pick([voices[1]], "kollega-1").voiceURI, "A");
   assert.equal(pick([voices[0]], "kollega-1"), null);
 });
+test("Bokmal narrator prefers local default voice and falls back to other Norwegian voices", () => {
+  const begin = source.indexOf("  function chooseStoryVoice(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
+  const pick = vm.runInNewContext("(function() {" + source.slice(begin, end) + "; return chooseStoryVoice; })()");
+  const voices = [
+    {lang:"nn-NO",voiceURI:"A",localService:true,default:true},
+    {lang:"no-NO",voiceURI:"B",localService:true,default:true},
+    {lang:"nb-NO",voiceURI:"C",localService:false,default:true},
+    {lang:"nb-NO",voiceURI:"D",localService:true,default:false},
+    {lang:"nb-NO",voiceURI:"E",localService:true,default:true}
+  ];
+  assert.equal(pick(voices, "").voiceURI, "E");
+  assert.equal(pick(voices.slice(0, 3), "").voiceURI, "C");
+  assert.equal(pick(voices.slice(0, 2), "").voiceURI, "B");
+  assert.equal(pick(voices.slice(0, 1), "").voiceURI, "A");
+  assert.equal(pick([...voices].reverse(), "").voiceURI, "E");
+  assert.equal(pick([], ""), null);
+});
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
   assert.match(source, /storyDelivery\(speaker, segment\.text, AUDIO_RATES\[audioRateIndex\], segment\.format\)/);

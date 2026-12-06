@@ -1079,8 +1079,15 @@
 
   /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker */
   function chooseStoryVoice(voices, speaker) {
+    // The authored Norwegian story text is Bokmål. Prefer a matching
+    // voice, then offline availability and the device's default voice.
+    /** @param {SpeechSynthesisVoice} voice */
+    const languageRank = voice => /^nb(-|_|$)/i.test(voice.lang) ? 0
+      : /^no(-|_|$)/i.test(voice.lang) ? 1 : 2;
     const norwegian = voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
-      .sort((a, b) => Number(b.localService) - Number(a.localService)
+      .sort((a, b) => languageRank(a) - languageRank(b)
+        || Number(Boolean(b.localService)) - Number(Boolean(a.localService))
+        || Number(Boolean(b.default)) - Number(Boolean(a.default))
         || a.voiceURI.localeCompare(b.voiceURI));
     if (!norwegian.length) return null;
     if (!speaker || norwegian.length === 1) return norwegian[0];
