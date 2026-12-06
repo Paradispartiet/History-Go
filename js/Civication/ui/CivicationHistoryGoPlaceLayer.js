@@ -490,6 +490,13 @@
     if (!contact.friend?.socialActivityPreferences?.[kind]
       || !bridge?.socialActivityPlaceAllowed?.(kind,String(place.id)) || !Number.isFinite(phaseEnd)
       || !Number.isInteger(clock?.currentMinutes)) return null;
+    if(kind==="cinema_mongoland"){
+      const q=bridge.cultureEventQuote?.(definition.eventId);
+      if(!q)return null;
+      const p={kind,placeId:String(place.id),placeName:String(place.name),dayIndex:clock.dayIndex,phase:clock.phase,
+        eventId:q.id,startMinute:q.startMinute,endMinute:q.endMinute,amountMinor:q.priceMinor};
+      return bridge.canScheduleSocialWalk?.(p)===true?p:null;
+    }
     const startMinute = Math.ceil((clock.currentMinutes + 10) / 15) * 15;
     const endMinute = startMinute + definition.duration;
     if (endMinute >= Math.min(1440, phaseEnd)) return null;
@@ -514,10 +521,10 @@
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her.</p>';
       return note + "<ul>" + contacts.map(contact => {
         const { encounter: e, here } = contact;
-        const proposals = ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
+        const proposals = ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
         const alreadyProposed = (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
           const ev = row?.event || row;
-          return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
+          return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
             && ev.activityProposal.dayIndex === clock?.dayIndex;
         });
         const pending = pendingPlaceApproach(e);
@@ -534,7 +541,7 @@
               +'" data-place-walk-kind="'+escapeHtml(proposal.kind)+'" data-place-walk-start="'+proposal.startMinute
               +'" data-place-amount="'+escapeHtml(String(proposal.amountMinor??0))+'" data-place-dish="'+escapeHtml(proposal.dishName||"")
               +'">Foreslå '+escapeHtml(window.CivicationSpatialDayBridge.socialActivityDefinition(proposal.kind).label.toLowerCase())
-              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' ('+(proposal.endMinute-proposal.startMinute)+' min · '+escapeHtml(proposal.kind==="restaurant_visit"?proposal.dishName+" · "+(proposal.amountMinor/100)+" kr for deg":"0 kr")+')</button>').join("")
+              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' ('+(proposal.endMinute-proposal.startMinute)+' min · '+escapeHtml(proposal.kind==="cinema_mongoland"?(proposal.amountMinor/100)+" kr for egen billett":proposal.kind==="restaurant_visit"?proposal.dishName+" · "+(proposal.amountMinor/100)+" kr for deg":"0 kr")+')</button>').join("")
               +(proposals.length?'<small>Forslag, ikke bekreftet avtale.</small>':"")
             : alreadyProposed ? "<p>Du har allerede foreslått en aktivitet i dag.</p>" : "")
           + (here&&e.socialPlaceType==="hospitality_food"&&!alreadyProposed&&!proposals.length
@@ -562,6 +569,7 @@
       if (!contact) return false;
       const proposal = walkStart === null ? null : walkProposalAtPlace(place, contact,kind);
       if (walkStart !== null && (!proposal || proposal.startMinute !== walkStart)) return false;
+      if(kind==="cinema_mongoland"&&(!proposal||proposal.amountMinor!==quotedAmount))return false;
       if(kind==="restaurant_visit"&&(!proposal||proposal.amountMinor!==quotedAmount||proposal.dishName!==quotedDish))return false;
       if (!proposal && pendingPlaceApproach(contact.encounter)) return false;
       const action = engine.handleFriendAction(proposal ? "invite" : "approach", friendId, {
