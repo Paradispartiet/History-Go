@@ -19,6 +19,8 @@ on:
       - 'scripts/place-production-v3-lib.mjs'
       - 'scripts/place-production-v3.mjs'
       - 'scripts/verify-place-closeout-browser.mjs'
+      - 'scripts/place-closeout-batches.mjs'
+      - 'tests/place-closeout-batches.test.mjs'
       - '.github/ci/place-production-routing-v2.json'
       - '.github/workflows/place-production-closeout.yml'
   workflow_dispatch:
@@ -40,7 +42,7 @@ jobs:
     name: Discover Place closeout targets
     runs-on: ubuntu-latest
     outputs:
-      places: ${{ steps.targets.outputs.places }}
+      batches: ${{ steps.targets.outputs.batches }}
       has_targets: ${{ steps.targets.outputs.has_targets }}
     steps:
       - name: Check out repository
@@ -60,6 +62,7 @@ jobs:
           node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
           import fs from 'node:fs';
           import { execFileSync } from 'node:child_process';
+          import { makeBatches } from './scripts/place-closeout-batches.mjs';
 
           const targets = new Set();
           const dispatch = String(process.env.DISPATCH_PLACE_ID || '').trim();
@@ -90,6 +93,8 @@ jobs:
               'scripts/place-production-v3-lib.mjs',
               'scripts/place-production-v3.mjs',
               'scripts/verify-place-closeout-browser.mjs',
+              'scripts/place-closeout-batches.mjs',
+              'tests/place-closeout-batches.test.mjs',
               '.github/workflows/place-production-closeout.yml',
             ].includes(file));
             if (sharedCloseoutChange && targets.size === 0) targets.add('klassekampen_redaksjon');
@@ -99,20 +104,20 @@ jobs:
             .filter((id) => fs.existsSync(`data/places/workflow/${id}.json`))
             .sort();
 
-          console.log(`places=${JSON.stringify(existing)}`);
+          console.log(`batches=${JSON.stringify(makeBatches(existing))}`);
           console.log(`has_targets=${existing.length ? 'true' : 'false'}`);
           NODE
 
   browser-closeout:
-    name: Browser closeout — ${{ matrix.place }}
+    name: Browser closeout batch ${{ matrix.batch.index }}
     needs: discover
     if: needs.discover.outputs.has_targets == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        place: ${{ fromJSON(needs.discover.outputs.places) }}
+        batch: ${{ fromJSON(needs.discover.outputs.batches) }}
     steps:
       - name: Check out exact PR head
         uses: actions/checkout@v4
@@ -138,17 +143,19 @@ jobs:
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           "$CHROME_BIN" --version
 
-      - name: Verify deterministic Place outputs first
-        run: npm run place:verify -- "${{ matrix.place }}"
+      - name: Verify batch routing and failure handling
+        run: node --test tests/place-closeout-batches.test.mjs
 
-      - name: Run desktop and mobile closeout
-        run: node scripts/verify-place-closeout-browser.mjs "${{ matrix.place }}"
+      - name: Verify deterministic outputs and desktop/mobile closeout for each Place
+        env:
+          PLACE_BATCH_JSON: ${{ toJSON(matrix.batch.places) }}
+        run: node scripts/place-closeout-batches.mjs
 
       - name: Upload closeout evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: place-closeout-${{ matrix.place }}-${{ github.sha }}
-          path: artifacts/place-closeout/${{ matrix.place }}
+          name: place-closeout-batch-${{ matrix.batch.index }}-${{ github.sha }}
+          path: artifacts/place-closeout/
           if-no-files-found: ignore
           retention-days: 14

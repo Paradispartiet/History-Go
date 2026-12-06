@@ -1,6 +1,7 @@
 name: Regional By03+04 Places real app QA
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - '.github/workflows/by03-regional-real-app-qa.yml'
       - 'tests/by-v1-twenty-real-app-browser-20261024.mjs'
@@ -10,6 +11,7 @@ on:
       - 'data/places/by/innlandet/**'
       - 'data/places/by/vestfold/**'
       - 'tests/by-bolk04-regional-source-contract.test.mjs'
+      - 'tests/by-bolk03-quizcard-source-contract.test.mjs'
       - 'data/quizcards/by/regional_bolk04_*'
       - 'data/quiz/by/*_regional_v1_sets.json'
       - 'data/quizcards/by/regional_bolk03_*'
@@ -22,7 +24,20 @@ concurrency:
   group: by03-regional-real-app-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  draft-focused:
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == true
+    name: Regional By03+04 source contracts (draft)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate both regional quiz-source contracts
+        run: node --test tests/by-bolk03-quizcard-source-contract.test.mjs tests/by-bolk04-regional-source-contract.test.mjs
   regional-app-qa:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Five regional Places real app — ${{ matrix.batch }} shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 22
