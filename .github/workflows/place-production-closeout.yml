@@ -1,169 +1,126 @@
 name: Place production closeout
-
+# Isolated K4 evidence branch. Never merge this workflow into main.
 on:
-  pull_request:
-    paths:
-      - 'data/places/workflow/**'
-      - 'data/places/**'
-      - 'data/i18n/content/places/**'
-      - 'data/runtime/place-open/**'
-      - 'data/runtime/stories-all/**'
-      - 'data/quiz/**'
-      - 'data/quizcards/**'
-      - 'js/ui/place-card.js'
-      - 'js/ui/place-rounds-visual-collections.js'
-      - 'js/ui/place-rounds-fill-layout.js'
-      - 'js/ui/place-card-quizcards-patch.js'
-      - 'js/ui/placeQuizCards.ts'
-      - 'css/place-rounds-fill-layout.css'
-      - 'scripts/place-production-v3-lib.mjs'
-      - 'scripts/place-production-v3.mjs'
-      - 'scripts/verify-place-closeout-browser.mjs'
-      - 'scripts/place-closeout-gallery-action.mjs'
-      - 'scripts/check-places.sh'
-      - 'tools/build_places_index.mts'
-      - 'tests/places-index-json-order.test.mjs'
-      - 'scripts/place-closeout-batches.mjs'
-      - 'tests/place-closeout-batches.test.mjs'
-      - '.github/ci/place-production-routing-v2.json'
-      - '.github/workflows/place-production-closeout.yml'
   workflow_dispatch:
     inputs:
       place_id:
-        description: 'Place ID to verify'
+        description: 'Enter k4-five to verify the locked five-place plan'
         required: true
         type: string
-
 permissions:
   contents: read
-
 concurrency:
-  group: place-production-closeout-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
+  group: k4-closeout-proof-fd7bbc6
+  cancel-in-progress: false
 jobs:
-  discover:
-    name: Discover Place closeout targets
-    runs-on: ubuntu-latest
-    outputs:
-      batches: ${{ steps.targets.outputs.batches }}
-      has_targets: ${{ steps.targets.outputs.has_targets }}
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - id: targets
-        name: Resolve affected v3 Places
-        shell: bash
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          DISPATCH_PLACE_ID: ${{ inputs.place_id }}
-        run: |
-          set -euo pipefail
-          node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
-          import fs from 'node:fs';
-          import { execFileSync } from 'node:child_process';
-          import { makeBatches } from './scripts/place-closeout-batches.mjs';
-
-          const targets = new Set();
-          const dispatch = String(process.env.DISPATCH_PLACE_ID || '').trim();
-          if (dispatch) {
-            targets.add(dispatch);
-          } else {
-            const base = process.env.BASE_SHA;
-            const head = process.env.HEAD_SHA;
-            const changed = execFileSync('git', ['diff', '--name-only', base, head], { encoding: 'utf8' })
-              .split(/\r?\n/u)
-              .map((value) => value.trim())
-              .filter(Boolean);
-            const registry = JSON.parse(fs.readFileSync('.github/ci/place-production-routing-v2.json', 'utf8'));
-
-            for (const file of changed) {
-              const workflowMatch = file.match(/^data\/places\/workflow\/([^/]+)\.json$/u);
-              if (workflowMatch) targets.add(workflowMatch[1]);
-
-              const lower = file.toLowerCase();
-              for (const place of registry.places || []) {
-                if ((place.match || []).some((needle) => lower.includes(String(needle).toLowerCase()))) {
-                  targets.add(place.id);
-                }
-              }
-            }
-
-            const sharedCloseoutChange = changed.some((file) => [
-              'scripts/place-production-v3-lib.mjs',
-              'scripts/place-production-v3.mjs',
-              'scripts/verify-place-closeout-browser.mjs',
-              'scripts/place-closeout-gallery-action.mjs',
-              'scripts/check-places.sh',
-              'tools/build_places_index.mts',
-              'tests/places-index-json-order.test.mjs',
-              'scripts/place-closeout-batches.mjs',
-              'tests/place-closeout-batches.test.mjs',
-              '.github/workflows/place-production-closeout.yml',
-            ].includes(file));
-            if (sharedCloseoutChange && targets.size === 0) targets.add('klassekampen_redaksjon');
-          }
-
-          const existing = [...targets]
-            .filter((id) => fs.existsSync(`data/places/workflow/${id}.json`))
-            .sort();
-
-          console.log(`batches=${JSON.stringify(makeBatches(existing))}`);
-          console.log(`has_targets=${existing.length ? 'true' : 'false'}`);
-          NODE
-
   browser-closeout:
-    name: Browser closeout batch ${{ matrix.batch.index }}
-    needs: discover
-    if: needs.discover.outputs.has_targets == 'true'
+    name: K4 exact-tree browser closeout batch ${{ matrix.batch.index }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        batch: ${{ fromJSON(needs.discover.outputs.batches) }}
+        batch:
+          - index: 1
+            places: [aftenposten_akersgata, arbeiderbladet_youngstorget, dagbladet_akersgata, klassekampen_redaksjon]
+          - index: 2
+            places: [vg_huset]
     steps:
-      - name: Check out exact PR head
+      - name: Verify intentional dispatch
+        env:
+          REQUEST: ${{ inputs.place_id }}
+          PROOF_REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$REQUEST" = k4-five
+          test "$PROOF_REF" = refs/heads/governance/k4-closeout-proof-fd7bbc6
+      - name: Check out locked final candidate (not evidence branch)
         uses: actions/checkout@v4
-
+        with:
+          ref: 'fd7bbc6c0981efa58d27787497a311020faa48cb'
+          persist-credentials: false
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
+      - name: Verify exact tree and complete target eligibility
+        env:
+          PLACE_BATCH_JSON: ${{ toJSON(matrix.batch.places) }}
+          BATCH_INDEX: ${{ matrix.batch.index }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'fd7bbc6c0981efa58d27787497a311020faa48cb'
+          test "$(git rev-parse HEAD^{tree})" = 'e0a07d03d2ce09d8f0d21a4ca355c91e4918e650'
+          test -z "$(git status --porcelain)"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { makeBatches } from './scripts/place-closeout-batches.mjs';
+          const planned = makeBatches(["aftenposten_akersgata","arbeiderbladet_youngstorget","dagbladet_akersgata","klassekampen_redaksjon","vg_huset"]);
+          const ids = JSON.parse(process.env.PLACE_BATCH_JSON);
+          assert.deepEqual(ids, planned[Number(process.env.BATCH_INDEX)-1].places);
+          for (const id of ids) {
+            const w=JSON.parse(fs.readFileSync('data/places/workflow/'+id+'.json','utf8'));
+            assert.equal(w.manual_reviews?.final_ui?.status,'PASS',id+' must not skip browser');
+            const p=JSON.parse(fs.readFileSync('data/runtime/place-open/'+id+'.json','utf8')).place;
+            assert.equal(p.id,id);
+            assert.equal(p.place_card_profile.schema,'history_go_place_card_profile_v2');
+          }
+          assert.ok(!fs.existsSync('artifacts/place-closeout'),'stale evidence directory');
+          NODE
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
-
       - name: Resolve runner Chrome
         shell: bash
         run: |
           set -euo pipefail
-          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
-          if [ -z "$CHROME_BIN" ]; then
-            echo "::error::Chrome/Chromium is not installed on this runner"
-            exit 1
-          fi
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           "$CHROME_BIN" --version
-
       - name: Verify batch routing and failure handling
         run: node --test tests/place-closeout-batches.test.mjs
-
-      - name: Verify deterministic outputs and desktop/mobile closeout for each Place
+      - name: Build tools and verify read-only generator regression
+        run: npm run build:tools && node --test tests/places-index-json-order.test.mjs
+      - name: Run exact candidate Closeout batch
         env:
           PLACE_BATCH_JSON: ${{ toJSON(matrix.batch.places) }}
         run: node scripts/place-closeout-batches.mjs
-
-      - name: Upload closeout evidence
+      - name: Verify all real browser evidence (no skipped place)
+        env:
+          PLACE_BATCH_JSON: ${{ toJSON(matrix.batch.places) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const ids=JSON.parse(process.env.PLACE_BATCH_JSON);
+          const root='artifacts/place-closeout';
+          assert.deepEqual(fs.readdirSync(root).sort(),ids.slice().sort());
+          for (const id of ids) {
+            const reports=JSON.parse(fs.readFileSync(root+'/'+id+'/summary.json','utf8'));
+            assert.deepEqual(reports.map(r=>r.profile),['desktop','mobile']);
+            for (const r of reports) {
+              assert.equal(r.placeId,id);
+              assert.ok(Object.keys(r.required).length>=14);
+              assert.ok(Object.values(r.required).every(v=>v===true),id+' '+r.profile);
+              assert.equal(r.pageErrors.length,0);
+              assert.ok(fs.statSync(root+'/'+id+'/'+r.profile+'-placecard.png').size>0);
+            }
+            console.log('K4 browser evidence PASS: '+id+' desktop/mobile');
+          }
+          NODE
+          test "$(git rev-parse HEAD)" = 'fd7bbc6c0981efa58d27787497a311020faa48cb'
+          git diff --exit-code HEAD --
+      - name: Upload proof artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: place-closeout-batch-${{ matrix.batch.index }}-${{ github.sha }}
+          name: k4-fd7bbc6-closeout-batch-${{ matrix.batch.index }}
           path: artifacts/place-closeout/
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 14
