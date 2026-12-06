@@ -275,7 +275,7 @@
     if (!Array.isArray(inbox)) return { ok: false, reason: "inbox_unavailable" };
     if (inbox.some(row => {
       const ev = row?.event || row;
-      return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja"].includes(ev?.activityProposal?.kind)
+      return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(ev?.activityProposal?.kind)
         && ev.activityProposal.dayIndex === message.activityProposal.dayIndex
         && ev.friendId === message.friendId;
     })) return { ok: false, reason: "already_proposed_today" };

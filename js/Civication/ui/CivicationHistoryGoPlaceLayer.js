@@ -599,7 +599,7 @@
     const bridge=window.CivicationSpatialDayBridge,engine=window.CivicationFriendsEngine;
     if(!clock||window.CivicationTravelState?.getActiveMapTrip?.())return [];
     const result=[];
-    for(const kind of ["culture_snofall","culture_arja"]){
+    for(const kind of ["culture_snofall","culture_arja","museum_munch","sport_jordal"]){
       const event=bridge?.fixedCultureEvent?.(kind),def=bridge?.socialActivityDefinition?.(kind);
       if(event?.placeId!==place.id||!bridge.socialAppointmentWindow(kind,def.phase,clock))continue;
       const p={kind,eventId:event.id,placeId:place.id,placeName:place.name,dayIndex:clock.dayIndex,phase:def.phase,
@@ -644,10 +644,10 @@
       if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her akkurat nå.</p>' + planning;
       return note + "<ul>" + contacts.map(contact => {
         const { encounter: e, here } = contact;
-        const proposals = ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
+        const proposals = ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
         const alreadyProposed = (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
           const ev = row?.event || row;
-          return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
+          return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
             && ev.activityProposal.dayIndex === clock?.dayIndex;
         });
         const pending = pendingPlaceApproach(e);

@@ -1631,6 +1631,7 @@
     book_library: "Bok / bibliotek",
     park_public_space: "Park / byrom",
     sport_football: "Sport / fotball",
+    sport_spectator: "Idrettsarrangement",
     hospitality_food: "Servering",
     retail_social: "Butikk / møteplass",
     city_walk: "Byvandring"

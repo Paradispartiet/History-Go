@@ -120,6 +120,15 @@
       tone: ["aktiv", "engasjert", "sosial"],
       activities: ["watch_match", "play", "meet_people"]
     },
+    sport_spectator: {
+      engineType: "training",
+      icon: "🏒",
+      labelNb: "idrettsarrangement",
+      phaseAffinity: ["leisure","evening"],
+      activePhases: ["afternoon","dinner","evening"],
+      tone: ["engasjert","sosial"],
+      activities: ["watch_match","meet_people"]
+    },
     hospitality_food: {
       engineType: "cafe",
       icon: "🍽️",
@@ -153,7 +162,7 @@
 
   // Stedstyper som er brand-baserte (krever brand-kobling) vs place-baserte.
   const BRAND_BASED_TYPES = new Set(["coffee", "culture", "book_library", "hospitality_food", "retail_social"]);
-  const PLACE_BASED_TYPES = new Set(["park_public_space", "city_walk", "sport_football", "book_library"]);
+  const PLACE_BASED_TYPES = new Set(["park_public_space", "city_walk", "sport_football", "sport_spectator", "book_library"]);
 
   // Sektorer som regnes som servering/uteliv når et brand er café-/kaffe-navngitt
   // (beholdt for bakoverkompatibel isCafeVenueBrand).
@@ -283,6 +292,8 @@
     if(id==="frognerseteren"&&category==="historie")return "hospitality_food";
     if(id==="cinemateket_oslo"&&category==="film_tv")return "culture";
     if(["operahuset","oslo_nye_teater_hovedscenen"].includes(id)&&category==="scenekunst")return "culture";
+    if(id==="munch_museet"&&category==="kunst")return "culture";
+    if(id==="jordal_amfi"&&category==="sport")return "sport_spectator";
 
     // Ekte biblioteksteder (Deichman m.fl.) – uavhengig av kategori.
     if (/deichman|bibliotek/.test(id) || /deichman|bibliotek/.test(name)) return "book_library";
@@ -380,6 +391,7 @@
       book_library: "Bok- og lesested" + where + ".",
       park_public_space: "Åpent byrom" + where + " – park eller plass.",
       sport_football: "Idrettssted" + where + ".",
+      sport_spectator: "Arena for idrettsarrangementer" + where + ".",
       hospitality_food: "Serveringssted" + where + ".",
       retail_social: "Butikk som møteplass" + where + ".",
       city_walk: "Urbant byrom" + where + " for byvandring."
@@ -502,7 +514,7 @@
       icon: cfg.icon || "📍",
       channel: SOCIAL_CHANNEL,
       phaseAffinity: (cfg.phaseAffinity || []).slice(),
-      activePhases: (cfg.activePhases || []).slice(),
+      activePhases: f.sourcePlaceId==="munch_museet"&&socialPlaceType==="culture"?["lunch","afternoon","dinner","evening"]:(cfg.activePhases || []).slice(),
       availableActivities: (cfg.activities || []).slice(),
       conversationTone: (cfg.tone || []).slice(),
       brandType: norm(f.brandType),
