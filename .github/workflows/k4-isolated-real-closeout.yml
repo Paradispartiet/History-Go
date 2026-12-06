@@ -1,4 +1,4 @@
-name: K4 isolated real closeout acceptance
+name: K4 paired Akershus closeout comparison
 on:
   push:
     branches: [diagnostics/k4-closeout-real-4-5-20261206]
@@ -9,134 +9,87 @@ concurrency:
   group: k4-isolated-real-closeout-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  real-closeout:
+  paired:
     if: github.ref == 'refs/heads/diagnostics/k4-closeout-real-4-5-20261206'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - case: four
-            batch: 1
-            all: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata"]'
-            places: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata"]'
-          - case: five
-            batch: 1
-            all: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget"]'
-            places: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata"]'
-          - case: five
-            batch: 2
-            all: '["klassekampen_redaksjon","aftenposten_akersgata","vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget"]'
-            places: '["arbeiderbladet_youngstorget"]'
-    name: Real closeout ${{ matrix.case }} batch ${{ matrix.batch }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 8bb26efe154eb5738d8df8091f1f6a87d720706c
-          persist-credentials: false
-      - name: Verify exact candidate and target plan
-        env:
-          ALL_TARGETS: ${{ matrix.all }}
-          BATCH_INDEX: ${{ matrix.batch }}
-          PLACE_BATCH_JSON: ${{ matrix.places }}
-        run: |
-          test "$(git rev-parse HEAD)" = "8bb26efe154eb5738d8df8091f1f6a87d720706c"
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import fs from 'node:fs';
-          import { makeBatches } from './scripts/place-closeout-batches.mjs';
-          const all = JSON.parse(process.env.ALL_TARGETS);
-          const batches = makeBatches(all);
-          assert.deepEqual(batches.flatMap(b => b.places), all);
-          assert.deepEqual(batches.map(b => b.places.length), all.length === 4 ? [4] : [4,1]);
-          const places = JSON.parse(process.env.PLACE_BATCH_JSON);
-          assert.deepEqual(batches[Number(process.env.BATCH_INDEX)-1].places, places);
-          for (const id of places) assert.equal(JSON.parse(fs.readFileSync('data/places/workflow/'+id+'.json')).manual_reviews.final_ui.status,'PASS');
-          console.log('Verified exact candidate and batch', JSON.stringify(batches));
-          NODE
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - name: Resolve Chrome
-        run: |
-          chrome="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
-          test -n "$chrome"
-          echo "CHROME_BIN=$chrome" >> "$GITHUB_ENV"
-          "$chrome" --version
-      - name: Verify real multi-Place batch, no skip accepted
-        env:
-          PLACE_BATCH_JSON: ${{ matrix.places }}
-        run: |
-          set -euo pipefail
-          mkdir -p artifacts/place-closeout
-          node scripts/place-closeout-batches.mjs | tee artifacts/place-closeout/batch.log
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import fs from 'node:fs';
-          const places = JSON.parse(process.env.PLACE_BATCH_JSON);
-          const log = fs.readFileSync('artifacts/place-closeout/batch.log','utf8');
-          for (const id of places) {
-            assert.ok(log.split('\n').includes('Place closeout browser QA OK: '+id), 'Missing actual browser PASS for '+id);
-            for (const profile of ['desktop','mobile']) {
-              for (const file of [profile+'.json',profile+'-placecard.png']) assert.ok(fs.statSync('artifacts/place-closeout/'+id+'/'+file).size>0);
-            }
-            assert.ok(fs.statSync('artifacts/place-closeout/'+id+'/summary.json').size>0);
-          }
-          console.log('Actual mobile/desktop evidence verified:', places.join(', '));
-          NODE
-      - name: Upload batch evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: k4-closeout-${{ matrix.case }}-batch-${{ matrix.batch }}
-          path: artifacts/place-closeout/
-          if-no-files-found: error
-          retention-days: 14
-
-  baseline-akershus:
-    name: Unmodified main Akershus baseline
-    if: github.ref == 'refs/heads/diagnostics/k4-closeout-real-4-5-20261206'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 7f96e0af7eb14ca75386cc9eba650dbd84f97456
+          path: baseline
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --no-audit --no-fund
-      - name: Run original closeout browser, retain exact result
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "7f96e0af7eb14ca75386cc9eba650dbd84f97456"
-          export CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
-          mkdir -p artifacts/place-closeout
-          node scripts/verify-place-closeout-browser.mjs akershus_slott 2>&1 | tee artifacts/place-closeout/baseline.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: unmodified-main-akershus-baseline
-          path: artifacts/place-closeout/
-          if-no-files-found: error
-          retention-days: 14
-  composed-routing:
-    name: Routing audit on current composed tree
-    if: github.ref == 'refs/heads/diagnostics/k4-closeout-real-4-5-20261206'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
       - uses: actions/checkout@v4
         with:
           ref: 8bb26efe154eb5738d8df8091f1f6a87d720706c
+          path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/audit-ci-workflow-routing.mjs
+      - name: Verify identical runtime inputs and install pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C baseline rev-parse HEAD)" = "7f96e0af7eb14ca75386cc9eba650dbd84f97456"
+          test "$(git -C candidate rev-parse HEAD)" = "8bb26efe154eb5738d8df8091f1f6a87d720706c"
+          for f in package.json package-lock.json index.html scripts/place-production-v3.mjs data/places/workflow/akershus_slott.json data/runtime/place-open/akershus_slott.json; do
+            cmp "baseline/$f" "candidate/$f"
+          done
+          (cd baseline && npm ci --no-audit --no-fund)
+          (cd candidate && npm ci --no-audit --no-fund)
+          chrome="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          test -n "$chrome"
+          echo "CHROME_BIN=$chrome" >> "$GITHUB_ENV"
+          "$chrome" --version
+      - name: Paired original and candidate browser, then actual candidate wrapper
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p evidence
+          for trial in baseline-direct candidate-direct candidate-wrapper; do
+            case "$trial" in
+              baseline-direct) repo=baseline;;
+              *) repo=candidate;;
+            esac
+            mkdir -p "evidence/$trial"
+            (
+              cd "$repo"
+              if [ "$trial" = "candidate-wrapper" ]; then
+                PLACE_BATCH_JSON='["akershus_slott"]' node scripts/place-closeout-batches.mjs
+              else
+                node scripts/verify-place-closeout-browser.mjs akershus_slott
+              fi
+            ) 2>&1 | tee "evidence/$trial/run.log"
+            status=${PIPESTATUS[0]}
+            echo "$status" > "evidence/$trial/exit.txt"
+            if [ -d "$repo/artifacts/place-closeout/akershus_slott" ]; then
+              mv "$repo/artifacts/place-closeout/akershus_slott" "evidence/$trial/"
+            fi
+            echo "$trial exit=$status"
+          done
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const trials = ['baseline-direct','candidate-direct','candidate-wrapper'];
+          const results = trials.map(trial=>{
+            const root='evidence/'+trial;
+            const exit=Number(fs.readFileSync(root+'/exit.txt','utf8').trim());
+            const log=fs.readFileSync(root+'/run.log','utf8');
+            const actual=log.includes('Place closeout browser QA OK: akershus_slott');
+            const files=['desktop.json','mobile.json','desktop-placecard.png','mobile-placecard.png','summary.json'];
+            const evidence=files.every(file=>{try{return fs.statSync(root+'/akershus_slott/'+file).size>0}catch{return false}});
+            return {trial,exit,actual,evidence};
+          });
+          fs.writeFileSync('evidence/comparison.json',JSON.stringify(results,null,2)+'\n');
+          console.log(JSON.stringify(results));
+          assert.ok(results.every(x=>x.exit===0&&x.actual&&x.evidence),'Paired Akershus comparison has unresolved failure');
+          NODE
+      - name: Upload paired evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k4-akershus-paired-baseline-candidate
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14
