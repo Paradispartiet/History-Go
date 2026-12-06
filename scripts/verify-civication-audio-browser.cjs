@@ -11,10 +11,16 @@ async function verify(engine) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
     await page.addInitScript(() => {
       window.spokenLines = [];
+      window.spokenVoices = [];
       Object.defineProperty(window, 'speechSynthesis', { value: {
-        getVoices: () => [],
+        getVoices: () => [
+          { voiceURI: 'nb-first', lang: 'nb-NO', name: 'Bokmål', localService: true },
+          { voiceURI: 'nn-second', lang: 'nn-NO', name: 'Nynorsk', localService: true },
+          { voiceURI: 'en-third', lang: 'en-GB', name: 'English', localService: true }
+        ],
         speak(line) {
           window.spokenLines.push(line.text);
+          window.spokenVoices.push(line.voice?.voiceURI);
           setTimeout(() => line.onend?.(), 0);
         },
         cancel() {}
@@ -40,8 +46,21 @@ async function verify(engine) {
     const sizes = await choices.evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().height));
     assert.ok(sizes.every(height => height >= 44), 'Story choices have touch-sized controls');
 
+    const narrator = page.locator(panel + ' [data-lifestory-narrator-voice]');
+    await narrator.waitFor();
+    assert.deepEqual(await narrator.locator('option').evaluateAll(options => options.map(option => option.value)),
+      ['', 'nb-first', 'nn-second']);
+    await narrator.selectOption('nn-second');
+    await page.reload({ timeout: 60000 });
+    await narrator.waitFor();
+    assert.equal(await narrator.inputValue(), 'nn-second', 'The narrator voice survives a reload');
+
     await page.locator(panel + ' [data-lifestory-audio-toggle]').click();
     await page.waitForFunction(() => window.spokenLines.some(line => /^Alternativ A\b/.test(line)));
+    assert.equal(await page.evaluate(() => {
+      const firstChoice = window.spokenLines.findIndex(line => /^Alternativ A\b/.test(line));
+      return window.spokenVoices[firstChoice];
+    }), 'nn-second', 'The selected narrator voice reads the choices');
     await page.locator(panel + ' [data-lifestory-voice]').click();
     await page.locator(panel + ' .civi-lifestory-konsekvens').waitFor();
   } finally {
