@@ -919,6 +919,41 @@
       };
     }).sort((a,b)=>a.date.localeCompare(b.date)||a.startMinute-b.startMinute||a.id.localeCompare(b.id));
   }
+  // A plan is a personal shortlist, never an appointment or a purchase.
+  function culturePlanIds(clock){
+    const raw=clock?.culturePlanIds;
+    if(raw==null)return [];
+    if(!Array.isArray(raw)||raw.some(id=>typeof id!=="string")||new Set(raw).size!==raw.length)return null;
+    return raw;
+  }
+  function culturePlan(daysAhead=14){
+    const ids=culturePlanIds(W.CivicationCalendar?.getClock?.());
+    if(!ids)return {ok:false,events:[],remainingMinor:0};
+    const events=cultureProgramme(daysAhead).filter(e=>ids.includes(e.id)).map(e=>{
+      const closed=["completed","missed","too_late","interrupted"].includes(e.state);
+      return {...e,remainingMinor:closed||e.ticketStatus==="paid"?0:e.priceMinor};
+    });
+    return {ok:true,events,remainingMinor:events.reduce((sum,e)=>sum+e.remainingMinor,0)};
+  }
+  function setCulturePlan(eventId,selected){
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.();
+    const ids=culturePlanIds(clock);
+    if(typeof selected!=="boolean"||typeof eventId!=="string"||!ids||!cal?.setClock)return {ok:false,reason:"invalid_plan"};
+    const event=CULTURE_PROGRAM.find(e=>e.id===eventId);
+    if(!event)return {ok:false,reason:"unknown_event"};
+    if(ids.includes(eventId)===selected)return {ok:true,unchanged:true,selected};
+    const q=cultureProgramme().find(e=>e.id===eventId);
+    if(selected&&(!q||["completed","missed","too_late","interrupted"].includes(q.state)||q.inProgress))return {ok:false,reason:"unavailable"};
+    if(selected&&CULTURE_PROGRAM.some(e=>ids.includes(e.id)&&e.date===event.date
+      &&e.startMinute<event.startMinute+event.duration&&event.startMinute<e.startMinute+e.duration))
+      return {ok:false,reason:"overlap"};
+    const next=selected?[...ids,eventId]:ids.filter(id=>id!==eventId);
+    try{cal.setClock({culturePlanIds:next});}catch{return {ok:false,reason:"storage"};}
+    const saved=culturePlanIds(cal.getClock());
+    if(!saved||saved.length!==next.length||next.some((id,i)=>saved[i]!==id))return {ok:false,reason:"storage"};
+    scheduleRender();
+    return {ok:true,selected};
+  }
   function sameCultureQuote(q,quoted){
     return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase","ticketId","ticketStatus","priceMinor","balanceMinor","socialMailId"].every(k=>q[k]===quoted[k]);
   }
@@ -974,6 +1009,7 @@
     const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
     const programme=cultureProgramme();
     const events=programme.filter(e=>e.daysUntil===0),upcoming=programme.filter(e=>e.daysUntil>0);
+    const plan=culturePlan(),selectedIds=new Set(plan.events.map(e=>e.id));
     if(!programme.length)return "";
     const states={completed:"Gjennomført",missed:"Arrangementet har startet",too_late:"Du rekker ikke fram til start",
       unavailable:"Reisetid eller sted ikke tilgjengelig",phase_boundary:"Arrangementet går over en fasegrense eller ligger i en senere fase",
@@ -984,9 +1020,21 @@
       interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
     const ticketText={paid:"Spillbillett kjøpt",available:"Billett må kjøpes før start",insufficient_funds:"Ikke nok penger",nok_inactive:"Aktiver kroneøkonomien for å kjøpe billett",invalid_history:"Billettregnskapet kan ikke bekreftes",invalid_balance:"Saldoen kan ikke bekreftes"};
     const button=(q,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'" data-civi-culture-action="'+action+'">'+escapeHtml(label)+'</button>';
-    return '<h4>Arrangementer</h4><p class="muted">Kultur og idrett på spilldatoen. Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><h5>I dag</h5>'
+    const planButton=q=>{
+      if(!plan.ok)return "";
+      const selected=selectedIds.has(q.id);
+      if(!selected&&(["completed","missed","too_late","interrupted"].includes(q.state)||q.inProgress))return "";
+      return '<button type="button" class="civi-spatial-map-btn" data-civi-culture-plan-id="'+escapeHtml(q.id)
+        +'" data-civi-culture-plan-action="'+(selected?"remove":"add")+'">'+(selected?"Fjern fra min plan":"Legg i min plan")+'</button>';
+    };
+    const planSummary=plan.ok?'<p><strong>Min arrangementsplan</strong> · '+plan.events.length
+      +' valgte · '+(plan.remainingMinor/100)+' kr i gjenstående anslåtte billettutgifter</p>'
+      +'<p class="muted">En personlig huskeliste, ikke en bekreftet avtale. Ingen betaling, invitasjon eller reise registreres. Reisetid vurderes på dagen.</p>'
+      :'<p class="muted">Arrangementsplanen kan ikke leses.</p>';
+    return '<h4>Arrangementer</h4><p class="muted">Kultur og idrett på spilldatoen. Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p>'+planSummary+'<h5>I dag</h5>'
       +(events.length?'<ul>'+events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+(q.approximateDuration?"ca. ":"")+q.duration+" min · "+(q.priceMinor/100)+" kr")+'</small>'
         +'<small>'+escapeHtml(states[q.state]||"Ikke tilgjengelig")+'</small>'
+        +(selectedIds.has(q.id)?'<small>I min arrangementsplan</small>':"")+planButton(q)
         +(q.socialFriendName?'<small>'+escapeHtml("Avtalt med "+q.socialFriendName+" · hver betaler sin egen billett")+'</small>':"")
         +(q.priceMinor>0?'<small>'+escapeHtml(q.priceCategory+" · "+(ticketText[q.ticketStatus]||"Billettstatus ukjent"))+'</small><small>Spillpris fra publisert priskategori. Ingen virkelig billett kjøpes. <a href="'+escapeHtml(q.priceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Priskilde</a></small>':q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
         +(q.category==="museum_tour"?'<small>Omvisningen er gratis, men krever gyldig inngangsbillett. Spillbilletten dekker inngang. Ingen ekte drop-in-plass reserveres.</small>':"")
@@ -1003,7 +1051,7 @@
         +(q.inProgress&&q.state!=="transitioning"?button(q,"cancel","Avbryt arrangementet"):"")
         +(q.ticketStatus==="paid"&&q.state!=="completed"?'<small>Betalt spillbillett tilbakeføres ikke automatisk ved avbrudd eller uteblivelse.</small>':"")
         +'</li>').join("")+'</ul>':'<p>Ingen registrerte arrangementer på dagens spilldato.</p>')
-      +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Ingen forhåndskjøp eller avtaler her.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small><small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
+      +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Ingen forhåndskjøp eller bekreftede avtaler her.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small>'+(selectedIds.has(e.id)?'<small>I min arrangementsplan</small>':"")+planButton(e)+'<small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
   }
   function outdoorActivityQuote(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
@@ -1600,6 +1648,17 @@
       }).catch(()=>{}).finally(()=>{walkBtn.disabled=false;scheduleRender();});
       return;
     }
+    const culturePlanBtn=target.closest("[data-civi-culture-plan-id]");
+    if(culturePlanBtn){
+      event.preventDefault();
+      const action=culturePlanBtn.getAttribute("data-civi-culture-plan-action");
+      if(!["add","remove"].includes(action))return;
+      const result=setCulturePlan(culturePlanBtn.getAttribute("data-civi-culture-plan-id"),action==="add");
+      try{W.showToast?.(result.ok?(result.selected?"Lagt i min arrangementsplan.":"Fjernet fra min arrangementsplan.")
+        :result.reason==="overlap"?"Tidsrommet overlapper et arrangement du allerede har valgt.":"Arrangementsplanen kunne ikke endres.");}catch{}
+      scheduleRender();
+      return;
+    }
     const cultureMap=target.closest("[data-civi-culture-map]");
     if(cultureMap){
       event.preventDefault();
@@ -1714,6 +1773,8 @@
     outdoorActivityQuote,
     cultureEventsToday,
     cultureProgramme,
+    culturePlan,
+    setCulturePlan,
     cultureEventsHtml,
     cultureEventQuote,
     purchaseCultureTicket,
