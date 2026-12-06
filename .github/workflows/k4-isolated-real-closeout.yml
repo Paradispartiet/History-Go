@@ -1,0 +1,97 @@
+name: K4 isolated real closeout acceptance
+on:
+  push:
+    branches: [diagnostics/k4-closeout-real-4-5-20261206]
+    paths: ['.github/workflows/k4-isolated-real-closeout.yml']
+permissions:
+  contents: read
+concurrency:
+  group: k4-isolated-real-closeout-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  real-closeout:
+    if: github.ref == 'refs/heads/diagnostics/k4-closeout-real-4-5-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: four
+            batch: 1
+            all: '["akershus_slott","norges_bank_bankplassen_4","klassekampen_redaksjon","aftenposten_akersgata"]'
+            places: '["akershus_slott","norges_bank_bankplassen_4","klassekampen_redaksjon","aftenposten_akersgata"]'
+          - case: five
+            batch: 1
+            all: '["vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget","akershus_slott","norges_bank_bankplassen_4"]'
+            places: '["vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget","akershus_slott"]'
+          - case: five
+            batch: 2
+            all: '["vg_huset","dagbladet_akersgata","arbeiderbladet_youngstorget","akershus_slott","norges_bank_bankplassen_4"]'
+            places: '["norges_bank_bankplassen_4"]'
+    name: Real closeout ${{ matrix.case }} batch ${{ matrix.batch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d666e5358db03eba4add4ef48377f9ae69036c01
+          persist-credentials: false
+      - name: Verify exact candidate and target plan
+        env:
+          ALL_TARGETS: ${{ matrix.all }}
+          BATCH_INDEX: ${{ matrix.batch }}
+          PLACE_BATCH_JSON: ${{ matrix.places }}
+        run: |
+          test "$(git rev-parse HEAD)" = "d666e5358db03eba4add4ef48377f9ae69036c01"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { makeBatches } from './scripts/place-closeout-batches.mjs';
+          const all = JSON.parse(process.env.ALL_TARGETS);
+          const batches = makeBatches(all);
+          assert.deepEqual(batches.flatMap(b => b.places), all);
+          assert.deepEqual(batches.map(b => b.places.length), all.length === 4 ? [4] : [4,1]);
+          const places = JSON.parse(process.env.PLACE_BATCH_JSON);
+          assert.deepEqual(batches[Number(process.env.BATCH_INDEX)-1].places, places);
+          for (const id of places) assert.equal(JSON.parse(fs.readFileSync('data/places/workflow/'+id+'.json')).manual_reviews.final_ui.status,'PASS');
+          console.log('Verified exact candidate and batch', JSON.stringify(batches));
+          NODE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Resolve Chrome
+        run: |
+          chrome="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          test -n "$chrome"
+          echo "CHROME_BIN=$chrome" >> "$GITHUB_ENV"
+          "$chrome" --version
+      - name: Verify real multi-Place batch, no skip accepted
+        env:
+          PLACE_BATCH_JSON: ${{ matrix.places }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/place-closeout
+          node scripts/place-closeout-batches.mjs | tee artifacts/place-closeout/batch.log
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const places = JSON.parse(process.env.PLACE_BATCH_JSON);
+          const log = fs.readFileSync('artifacts/place-closeout/batch.log','utf8');
+          for (const id of places) {
+            assert.ok(log.split('\n').includes('Place closeout browser QA OK: '+id), 'Missing actual browser PASS for '+id);
+            for (const profile of ['desktop','mobile']) {
+              for (const file of [profile+'.json',profile+'-placecard.png']) assert.ok(fs.statSync('artifacts/place-closeout/'+id+'/'+file).size>0);
+            }
+            assert.ok(fs.statSync('artifacts/place-closeout/'+id+'/summary.json').size>0);
+          }
+          console.log('Actual mobile/desktop evidence verified:', places.join(', '));
+          NODE
+      - name: Upload batch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k4-closeout-${{ matrix.case }}-batch-${{ matrix.batch }}
+          path: artifacts/place-closeout/
+          if-no-files-found: error
+          retention-days: 14
