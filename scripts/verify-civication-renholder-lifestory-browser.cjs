@@ -94,21 +94,26 @@ async function play(browser, fixture) {
   const context=await browser.newContext({viewport,isMobile:viewport.width<600,hasTouch:true});
   if (label === 'toaletter-mobile') {
     await context.addInitScript(() => {
-      // Keep the live MP3 path under test without depending on OS speech voices.
+      // Exercise the actual player with a deterministic Web Speech substitute:
+      // CI has no installed Norwegian voice. Hold the utterance until stop.
+      window.renholderSpeech = {spoken: [], cancelled: 0, active: false, mp3Requests: []};
       Object.defineProperty(window, 'speechSynthesis', {value: {
         getVoices: () => [],
-        speak: utterance => setTimeout(() => utterance.onend?.(), 0),
-        cancel() {}
+        speak: utterance => {
+          window.renholderSpeech.spoken.push(utterance.text);
+          window.renholderSpeech.active = true;
+        },
+        cancel() {
+          window.renholderSpeech.cancelled++;
+          window.renholderSpeech.active = false;
+        }
       }});
       window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
-      window.renholderPilotAudio = null;
       const BrowserAudio = window.Audio;
       window.Audio = class extends BrowserAudio {
         constructor(url) {
           super(url);
-          if (url?.endsWith('/rommet_01_melding/scene.mp3')) {
-            this.addEventListener('playing', () => { window.renholderPilotAudio = this; }, {once:true});
-          }
+          if (/\.mp3(?:$|[?#])/i.test(String(url || ''))) window.renholderSpeech.mp3Requests.push(url);
         }
       };
     });
@@ -116,7 +121,7 @@ async function play(browser, fixture) {
   const page=await context.newPage();
   const errors=[],trace=[];
   page.on('pageerror',error=>errors.push(error.message));
-  let dayTransitionMode=null,sawRequest=false,sawPlan=false,sawPilotAudio=false;
+  let dayTransitionMode=null,sawRequest=false,sawPlan=false,sawPilotSpeech=false;
   try {
     await page.goto(origin+'/Civication.html?lifestoryRole=renholder',{waitUntil:'load',timeout:90000});
     await page.waitForFunction(()=>globalThis.CivicationLifestoryState?.load?.()?.rolle==='renholder'
@@ -133,14 +138,17 @@ async function play(browser, fixture) {
       }
       const info=await page.evaluate(()=>globalThis.CivicationLifestoryUI.getCurrentSceneInfo());
       const id=info?.sceneId;assert.ok(id,label+': actual next scene');
-      if (label === 'toaletter-mobile' && !sawPilotAudio && id === 'rommet_01_melding') {
+      if (label === 'toaletter-mobile' && !sawPilotSpeech && id === 'rommet_01_melding') {
         const toggle = page.locator('#civiLifestoryPanel [data-lifestory-audio-toggle]');
         await toggle.click({timeout:20000});
-        await page.waitForFunction(() => window.renholderPilotAudio?.currentTime > 0, null, {timeout:20000});
+        await page.waitForFunction(() => window.renholderSpeech?.active && window.renholderSpeech.spoken.length > 0, null, {timeout:20000});
+        const beforeStop = await page.evaluate(() => window.renholderSpeech.cancelled);
         await toggle.click({timeout:20000});
-        assert.equal(await page.evaluate(() => window.renholderPilotAudio.paused), true,
-          'Renholder MP3 pauses when the player stops narration');
-        sawPilotAudio = true;
+        const speech = await page.evaluate(() => window.renholderSpeech);
+        assert.equal(speech.active, false, 'Stopping narration cancels active Web Speech');
+        assert.ok(speech.cancelled > beforeStop, 'Stop calls speechSynthesis.cancel');
+        assert.deepEqual(speech.mp3Requests, [], 'Renholder uses no MP3 clips');
+        sawPilotSpeech = true;
       }
       const wanted=choices[id] || (fixture.lastChoices ? await page.locator('[data-lifestory-scene="'+id+'"][data-lifestory-choice]:not([disabled])').last().getAttribute('data-lifestory-choice') : null);
       const button=page.locator('[data-lifestory-scene="'+id+'"][data-lifestory-choice'
@@ -231,7 +239,7 @@ async function play(browser, fixture) {
     await withCurrentElement(()=>result.scrollIntoViewIfNeeded());
     await withCurrentElement(()=>result.screenshot({path:path.join(output,label+'-symposium-result.png')}));
     assert.deepEqual(errors,[],label+': no uncaught browser exceptions');
-    if (label === 'toaletter-mobile') assert.ok(sawPilotAudio, 'Renholder scene MP3 played');
+    if (label === 'toaletter-mobile') assert.ok(sawPilotSpeech, 'Renholder scene used Web Speech and stopped cleanly');
     return {label,viewport,dayTransitionMode,days:dayLimit,calendarMode:organic?'ui-inbox':'story-fixture',ending:fixture.ending,flags:{...baseFlags,...flags},status,trace,archiveLength:saved.arkiv.length,detachedRetries};
   } catch(error) {
     await page.screenshot({path:path.join(output,label+'-failure.png'),fullPage:true}).catch(()=>{});
