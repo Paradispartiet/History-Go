@@ -328,7 +328,14 @@
     let reason = "ready_to_advance";
     let canAdvance = true;
 
-    if (!nextPhase) {
+    // The calendar and selector load ahead of the day queue. A saved queue
+    // that is not readable yet is not an empty or completed day.
+    const restoringDayEnd = phase === "day_end" && !getBuilderInspect()
+      && Array.isArray(window.CivicationState?.getState?.()?.mail_day_runtime_v1?.items);
+    if (restoringDayEnd) {
+      canAdvance = false;
+      reason = "restoring_day_end";
+    } else if (!nextPhase) {
       canAdvance = false;
       reason = "at_last_phase";
     } else if (openRows.length > 0) {
@@ -345,6 +352,11 @@
       reason = "delivered_items_in_phase";
     }
 
+    const storyCheckpoint = canAdvance ? window.CivicationLifestoryUI?.calendarStoryCheckpoint?.(phase) : null;
+    if (storyCheckpoint) {
+      canAdvance = false;
+      reason = "lifestory_phase_checkpoint";
+    }
     const bundle = getCurrentPhaseBundle();
     const nextActionableItem = deliveredRows[0] ? summarizeRow(deliveredRows[0]) : (nextQueuedRow ? summarizeRow(nextQueuedRow) : null);
 
@@ -368,6 +380,7 @@
       nextActionableItem,
       nextPhase,
       canAdvance,
+      storyCheckpoint,
       reason
     };
   }
@@ -461,7 +474,11 @@
     // Dagsrullnings (day_end → ny dag) gjenbruker IKKE gårsdagens (ferdigbesvarte) bunke:
     // runtime er datokeyet (todayKey), så en ny in-game-dag i samme kalenderdøgn må tvinge en
     // ny buildQueue. Uten forceNew finner enqueueNext ingen ubesvarte items → tom/fast ny dag.
-    try { await window.CivicationDailyMailBuilder?.enqueueNext?.(window.HG_CiviEngine || null, { ignorePending: false, forceNew: fromPhase === "day_end" }); } catch {}
+    try { await window.CivicationDailyMailBuilder?.enqueueNext?.(window.HG_CiviEngine || null, {
+      ignorePending: false, forceNew: fromPhase === "day_end",
+      samePhaseOnly: window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
+        || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
+    }); } catch {}
     try { window.dispatchEvent(new Event("updateProfile")); } catch {}
 
     return { advanced: true, fromPhase, toPhase };

@@ -216,3 +216,190 @@ assert.strictEqual(adapter.writeMeritsByCategory, undefined, "writeMeritsByCateg
 assert.strictEqual(adapter.writeQuizProgress, undefined, "writeQuizProgress does not exist");
 
 console.log("CivicationTravelState checks passed.");
+
+// Confirmed map trip: real canonical clock + phase bridge, not a mocked clock.
+global.document = { readyState: "complete" };
+vm.runInThisContext(read("js/Civication/core/civicationCalendar.js"));
+vm.runInThisContext(read("js/Civication/systems/day/dayCalendarBridge.js"));
+const cal = global.CivicationCalendar;
+cal.setClock({dayIndex:7, currentMinutes:480, phase:"morning", shiftStartMinutes:480});
+const station = {id:"jernbanetorget",name:"Jernbanetorget",lat:59.91094,lon:10.75034};
+const museum = {id:"munch_museet",name:"MUNCH",lat:59.906106,lon:10.755350};
+const library = {id:"deichman_bjorvika",name:"Deichman Bjørvika",lat:59.908689,lon:10.752129};
+const park = {id:"vigelandsparken",name:"Vigelandsparken",lat:59.9269,lon:10.7003};
+const ski = {id:"holmenkollen_nasjonalanlegg",name:"Holmenkollen",lat:59.965034,lon:10.671599};
+localStorage.writes.length = 0;
+const quote = travel.previewMapTravel(station);
+assert.equal(quote.ok, true);
+assert.equal(quote.arrivalMinute,530);
+assert.equal(quote.distanceMeters,3748);
+assert.equal(travel.previewMapTravel(library).durationMinutes,55);
+assert.equal(travel.previewMapTravel(ski).durationMinutes,90);
+assert.equal(travel.previewMapTravel({id:"missing",lat:null,lon:station.lon}).reason,"destination_coordinates");
+assert.equal(travel.previewMapTravel({id:"bad",lat:0,lon:0}).reason,"destination_coordinates");
+assert.deepEqual(localStorage.writes,[], "reading a quote costs no time and makes no writes");
+const actual = travel.takeMapTravel(station,quote);
+assert.equal(actual.ok,true);
+assert.equal(actual.location.placeId,station.id);
+assert.equal(actual.location.calendarMinute,530);
+assert.equal(travel.getState().travelLog.length,1);
+assert.equal(cal.getClock().currentMinutes,530);
+assert.equal(cal.getPhase(),"morning");
+assert.equal(travel.takeMapTravel(station,quote).reason,"already_here");
+assert.equal(cal.getClock().currentMinutes,530);
+assert.equal(travel.getState().travelLog.length,1);
+assert.equal(cal.getClock().dayIndex,7);
+for(const [k,value] of [["visited_places",originalVisited],["merits_by_category",originalMerits],["quiz_progress",originalQuiz]]) {
+  assert.deepEqual(JSON.parse(localStorage.getItem(k)),value);
+}
+assert.deepEqual(travel.getCurrentLocation().mapCoordinates,{lat:station.lat,lon:station.lon});
+assert.equal(travel.previewMapTravel(library).durationMinutes,5);
+assert.equal(travel.previewMapTravel(library).distanceMeters,337);
+assert.equal(travel.previewMapTravel(park).durationMinutes,56);
+assert.equal(travel.previewMapTravel(park).reason,"phase");
+const current = travel.getState();
+const {mapCoordinates, ...legacyLocation} = current.currentLocation;
+travel.setState({...current,currentLocation:legacyLocation});
+assert.equal(travel.previewMapTravel(library).reason,"origin_coordinates");
+global.CivicationHistoryGoPlaceLayer = {getCatalogPlace: id => id === station.id ? station : null};
+assert.equal(travel.previewMapTravel(library).durationMinutes,5,"old saves use the exact public catalog place");
+travel.setState(current);
+assert.equal(travel.takeMapTravel({...library,lat:library.lat+0.00001},travel.previewMapTravel(library)).reason,"stale",
+  "a changed route needs a fresh confirmation even if rounded arrival is still the same");
+cal.setClock({phase:"lunch",currentMinutes:720});
+const old = travel.previewMapTravel(museum);
+cal.advanceByMinutes(5);
+assert.equal(travel.takeMapTravel(museum,old).reason,"stale");
+assert.equal(cal.getClock().currentMinutes,725);
+const savedWrite = adapter.writeTravelState;
+adapter.writeTravelState = () => false;
+assert.equal(travel.takeMapTravel(museum,travel.previewMapTravel(museum)).reason,"storage");
+adapter.writeTravelState = savedWrite;
+assert.equal(cal.getClock().currentMinutes,725,"failed arrival rolls back its clock charge");
+assert.equal(travel.getCurrentLocation().placeId,station.id);
+cal.setClock({currentMinutes:895});
+assert.equal(travel.previewMapTravel(library).arrivalMinute,900);
+assert.equal(travel.previewMapTravel(library).reason,"phase","arrival on a phase anchor must go through ordinary day progression");
+assert.equal(travel.takeMapTravel(library,travel.previewMapTravel(library)).reason,"phase");
+assert.equal(cal.getClock().currentMinutes,895);
+cal.setClock({dayIndex:8,currentMinutes:480,phase:"morning"});
+assert.equal(travel.previewMapTravel(library).durationMinutes,55,"a new day starts at the simulated home, not at yesterday’s destination");
+cal.setClock({dayIndex:7,phase:"lunch",currentMinutes:895});
+cal.setPhase("day_end");
+assert.equal(travel.previewMapTravel(museum).reason,"phase");
+assert.equal(cal.getClock().dayIndex,7);
+
+// Reopening an inbox mail in the same phase MUST NOT undo a journey.
+cal.setClock({ dayIndex: 7, phase: "lunch", currentMinutes: 735 });
+localStorage.writes.length = 0;
+assert.equal(cal.setPhase("lunch").currentMinutes, 735);
+assert.deepEqual(localStorage.writes, [], "re-entering the same phase is read-only");
+cal.setClock({ currentMinutes: 906 });
+assert.equal(cal.setPhase("afternoon").currentMinutes, 906, "a late transition never rewinds the clock");
+assert.equal(cal.setPhase("dinner").currentMinutes, 1020, "an early transition goes forward to its scheduled phase");
+assert.equal(cal.getClock().dayIndex, 7);
+
+// The real progression controller must re-evaluate the queue at each
+// boundary. Only the contents of the test player's inbox are fixtures.
+(async function testCrossPhaseWalks() {
+  vm.runInThisContext(read("js/Civication/systems/day/dayProgressionController.js"));
+  const crossed = [];
+  let items = [];
+  let deliverAtBoundary = false;
+  global.CivicationDailyMailBuilder = {
+    inspect: () => ({ runtime: { items } }),
+    async enqueueNext() {
+      crossed.push(cal.getPhase());
+      if (deliverAtBoundary && cal.getPhase() === "afternoon") {
+        items = [{ status: "delivered", phase: "afternoon",
+          event: { id: "required-afternoon", choices: [{ id: "A" }] } }];
+      }
+    }
+  };
+  const required = phase => [{ status: "delivered", phase,
+    event: { id: "required-before-travel", choices: [{ id: "A" }] } }];
+  const go = place => travel.travelAcrossDayPhase(place, travel.previewMapTravel(place));
+  const reset = (phase, currentMinutes) => {
+    travel.setState(current);
+    cal.setClock({ dayIndex: 7, phase, currentMinutes });
+    items = [];
+    crossed.length = 0;
+  };
+  reset("lunch",895);
+  items = required("lunch");
+  assert.equal(travel.previewMapTravel(library).reason,"phase_tasks");
+  const denied = await go(library);
+  assert.equal(denied.reason,"phase_tasks");
+  assert.equal(travel.getActiveMapTrip(),null);
+  assert.equal(cal.getClock().currentMinutes,895);
+  assert.deepEqual(crossed,[]);
+
+  items = [];
+  assert.equal(travel.previewMapTravel(library).arrivalMinute,900);
+  assert.equal(travel.takeMapTravel(library,travel.previewMapTravel(library)).reason,"use_day_progression");
+  assert.equal((await go(library)).ok,true,"exact boundary can now be used");
+  assert.equal(cal.getPhase(),"afternoon");
+  assert.equal(cal.getClock().currentMinutes,900);
+  assert.equal(travel.getCurrentLocation().durationMinutes,5);
+  assert.equal(travel.getState().travelLog.length,2);
+  assert.deepEqual(crossed,["afternoon"]);
+
+  const finstua = { id:"frognerseteren", name:"Finstua", lat:59.97754451986929, lon:10.677378363757521 };
+  reset("dinner",1025);
+  assert.equal(travel.previewMapTravel(finstua).arrivalMinute,1166,"17:05 -> 19:26");
+  const walk = go(finstua);
+  assert.equal((await go(finstua)).reason,"in_flight");
+  assert.equal((await walk).ok,true);
+  assert.equal(cal.getPhase(),"evening");
+  assert.equal(cal.getClock().currentMinutes,1166);
+  assert.equal(travel.getCurrentLocation().durationMinutes,141);
+  assert.equal(travel.getState().travelLog.length,2);
+  assert.deepEqual(crossed,["evening"]);
+
+  reset("lunch",895);
+  deliverAtBoundary = true;
+  const stopped = await go(finstua);
+  assert.deepEqual(stopped,{ok:false,reason:"phase_tasks",paused:true});
+  assert.equal(cal.getPhase(),"afternoon");
+  assert.equal(cal.getClock().currentMinutes,900);
+  assert.equal(travel.getCurrentLocation().placeId,station.id);
+  assert.equal(travel.getState().travelLog.length,1);
+  assert.equal(items[0].status,"delivered","the mandatory choice is not consumed");
+  assert.equal(travel.previewMapTravel(park).reason,"other_trip");
+  // Simulate a fresh module from persisted storage while the same day is open.
+  vm.runInThisContext(read("js/Civication/core/CivicationTravelState.js"));
+  const reloaded = window.CivicationTravelState;
+  assert.equal(reloaded.previewMapTravel(finstua).durationMinutes,136);
+  assert.equal(reloaded.previewMapTravel(finstua).reason,"phase_tasks");
+  const savedTrip = reloaded.getActiveMapTrip();
+  assert.equal(reloaded.cancelMapTrip(),true);
+  assert.equal(cal.getClock().currentMinutes,900,"used time is not refunded");
+  assert.equal(reloaded.getActiveMapTrip(),null);
+  reloaded.updateState({ activeTrip: savedTrip });
+  items = [];
+  cal.setClock({currentMinutes:910}); // the player's intervening choice used time
+  const resumed = await reloaded.travelAcrossDayPhase(finstua,reloaded.previewMapTravel(finstua));
+  assert.equal(resumed.ok,true);
+  assert.equal(cal.getPhase(),"dinner");
+  assert.equal(cal.getClock().currentMinutes,1046,"5 + 136 minutes of walking, plus 10 for the choice");
+  assert.equal(reloaded.getCurrentLocation().durationMinutes,141);
+  assert.equal(reloaded.getState().travelLog.length,2);
+  assert.equal(reloaded.getActiveMapTrip(),null);
+  assert.deepEqual(crossed,["afternoon","dinner"]);
+  assert.deepEqual(JSON.parse(localStorage.getItem("visited_places")),originalVisited);
+  reset("dinner",1025);
+  adapter.writeTravelState = value => value.activeTrip?.remaining === 26 ? false : savedWrite(value);
+  assert.equal((await reloaded.travelAcrossDayPhase(finstua,reloaded.previewMapTravel(finstua))).reason,"storage");
+  adapter.writeTravelState = savedWrite;
+  assert.equal(cal.getClock().currentMinutes,1140);
+  assert.equal(reloaded.getActiveMapTrip().remaining,141,"persisted leg survived a failed checkpoint");
+  global.dispatchEvent(new CustomEvent("civi:dayCalendarReady"));
+  assert.equal(reloaded.getActiveMapTrip().remaining,26,"recovery accounts for the completed leg");
+  assert.equal((await reloaded.travelAcrossDayPhase(finstua,reloaded.previewMapTravel(finstua))).ok,true);
+  assert.equal(cal.getClock().currentMinutes,1166);
+  assert.equal(reloaded.getState().travelLog.length,2);
+  reset("evening",1375);
+  assert.equal((await go(library)).reason,"phase","a trip cannot start a new day or skip the daily summary");
+  assert.equal(cal.getClock().dayIndex,7);
+  console.log("Cross-phase map walking preserves required choices and charges each segment once.");
+})().catch(error => { console.error(error); process.exitCode=1; });

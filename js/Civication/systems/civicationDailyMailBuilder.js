@@ -37,6 +37,9 @@
   // people, story, conflict, event) er egne scener med unik tråd per kildemail.
   const CASE_THREAD_TYPES = new Set(["micro", "followup", "knowledge", "consequence"]);
   const DAY_PHASE_ORDER = ["morning", "forenoon", "workday", "lunch", "afternoon", "dinner", "evening", "day_end"];
+  const DAY_END_SUMMARY_SLOTS = new Set([
+    "day_summary", "score_summary", "role_progress_summary", "sleep_or_recovery", "carryover"
+  ]);
 
   // To rytmer (se js/Civication/README.md): de private døgnfasene eier livsrytmen
   // og skal ALDRI inneholde jobbmailer. Arbeidsfasene (forenoon+workday) eier
@@ -61,8 +64,35 @@
   // av private faser selv om et gammelt save eller en ekstern generator skulle
   // ha lagt dem der. En mail regnes som jobbinnhold hvis den bærer jobbklassen,
   // er en planlagt rollemail, eller åpenbart tilhører en rolle/arbeidsgiver.
+  const HOME_PLAN_MAIL = "personal_ekspeditor_week1_reading_faces_at_home";
+  const HOME_PLAN_SLOT = "private_planned";
+
+  function projectHomePlanMail(event, label = "Kveld") {
+    return {
+      ...event,
+      mail_class: PRIVATE_MAIL_CLASS,
+      channel: "private",
+      messageChannel: "private",
+      workday_related: false,
+      phase_tag: "evening",
+      role_scope: "",
+      role_id: "",
+      career_id: "",
+      employer_id: "",
+      mail_tags: uniqueStrings([...(event.mail_tags || []).filter(tag => tag !== event.phase_tag), "evening"]),
+      daily_mail_meta: { ...event.daily_mail_meta, phase: "evening", phase_label: label, slot: HOME_PLAN_SLOT }
+    };
+  }
+
+  function isHomePlanMail(event) {
+    return event?.id === HOME_PLAN_MAIL && event?.source_type === "planned"
+      && event?.daily_mail_meta?.advances_role_plan === true
+      && event?.daily_mail_meta?.slot === HOME_PLAN_SLOT
+      && event?.mail_class === PRIVATE_MAIL_CLASS;
+  }
+
   function isWorkContentEvent(event) {
-    if (!event || typeof event !== "object") return false;
+    if (!event || typeof event !== "object" || isHomePlanMail(event)) return false;
     const mailClass = String(event.mail_class || "").trim();
     if (mailClass === WORK_MAIL_CLASS) return true;
     const sourceType = String(event.source_type || "").trim();
@@ -831,7 +861,7 @@
 
   function toDailyPlannedMail(active, sourceMail, phase, slot) {
     const phaseId = norm(phase?.id || "morning");
-    return {
+    const event = {
       ...sourceMail,
       source_type: "planned",
       mail_class: "daily_workday",
@@ -857,6 +887,7 @@
         phaseId
       ])
     };
+    return window.CivicationSharedPriceCase?.preparePlannedEvent?.(event) || event;
   }
 
   // PR C: hvilke phase-/day_end-slot som skal fylles av dayEvents-generatorene
@@ -1380,6 +1411,81 @@
     });
   }
 
+  const SHARED_LUNCH_SOURCE = "private_lunch_hvile_002";
+  const SHARED_LUNCH_SCENE = "lunsj_01_pausen";
+  const SHARED_LUNCH_VERSION = "ekspeditor_day1_lunch_v1";
+  const SHARED_LUNCH_CHOICES = new Set(["ordentlig_pause", "raskt_staaende", "hopp_over"]);
+
+  function isSharedLunchSource(event) {
+    return event?.source_type === "daily_private_phase" && event.source_mail_id === SHARED_LUNCH_SOURCE
+      && norm(event.id).startsWith(SHARED_LUNCH_SOURCE + "__private_")
+      && event.daily_mail_meta?.source_mail_id === SHARED_LUNCH_SOURCE
+      && event.daily_mail_meta?.phase === "lunch" && !event.spatial_appointment;
+  }
+
+  function isSharedLunch(event) {
+    return event?.shared_lunch === SHARED_LUNCH_VERSION && isSharedLunchSource(event);
+  }
+
+  function prepareSharedLunch(event, roleScope, plannedPrimary) {
+    const saved = window.CivicationLifestoryState?.load?.();
+    if (roleScope !== "ekspeditor" || plannedPrimary?.id !== "job_ekspeditor_week1_price_error_in_queue"
+        || (saved?.rolle === "ekspeditor" && (saved.dag !== 1 || saved.spilteScener?.includes(SHARED_LUNCH_SCENE)))
+        || !isSharedLunchSource(event)) return event;
+    // The original pause choice and effects live in Life Story. This event is
+    // only the inbox entry to the same pause, not a second set of answers.
+    return {
+      ...event, shared_lunch: SHARED_LUNCH_VERSION, requiresAction: true,
+      subject: "Lunsjpausen", summary: "Velg hvordan du tar pausen i Min dag.",
+      situation: [], choices: []
+    };
+  }
+
+  function sharedLunchRow(runtime = getRuntime(), id = "") {
+    const day = calendarDay();
+    if (day == null || runtime?.calendar_day !== day || runtime.role_scope !== "ekspeditor"
+        || resolveRoleScope(getActive()) !== runtime.role_scope) return null;
+    return runtime.items?.find(row => row.phase === "lunch" && isSharedLunch(row.event)
+      && !row.suppressed_duplicate && (!id || row.event.id === id)) || null;
+  }
+
+  function isSharedLunchAction(id) {
+    return norm(id).startsWith(SHARED_LUNCH_SOURCE + "__private_") && !!sharedLunchRow(getRuntime(), id);
+  }
+
+  let settlingSharedLunch = false;
+  async function reconcileSharedLunch(trigger = null) {
+    if (settlingSharedLunch) return false;
+    const row = sharedLunchRow();
+    if (!row) return false;
+    const saved = window.CivicationLifestoryState?.load?.();
+    if (saved?.rolle !== "ekspeditor" || saved.dag !== 1 || saved.kalenderDag !== calendarDay()
+        || !saved.spilteScener?.includes(SHARED_LUNCH_SCENE)) return false;
+    const answer = saved.arkiv?.find(entry => entry.dag === saved.dag && entry.livsdag === saved.livsdag
+      && entry.rolle === saved.rolle && entry.sceneId === SHARED_LUNCH_SCENE && SHARED_LUNCH_CHOICES.has(entry.valgId));
+    if (!answer) return false;
+    const id = row.event.id;
+    settlingSharedLunch = true;
+    try {
+      if (row.status === "answered") {
+        // A restored queue can be newer than its inbox. Repair only the
+        // envelope tied to the exact archived choice; never replay effects.
+        const envelope = window.CivicationMailEngine?.getMail?.(id);
+        return row.choice_id === answer.valgId && !!envelope && !envelope.resolved
+          && window.CivicationMailEngine?.markResolved?.(id, id, answer.valgId) === true;
+      }
+      if (!["queued", "delivered"].includes(row.status)) return false;
+      await markHandled(id, answer.valgId);
+      if (trigger?.type === "civi:lifestoryChanged" && window.CivicationCalendar?.getPhase?.() === "lunch") {
+        // Exactly the standard phase runner used after answering in the inbox.
+        await window.CivicationNextActionUI?.advanceUntilNextRealAction?.();
+      }
+      return true;
+    } finally {
+      settlingSharedLunch = false;
+    }
+  }
+
   async function buildQueue(active, options = {}) {
     const state = getState();
     const date = norm(options.date || todayKey());
@@ -1411,8 +1517,17 @@
     // Dagens planmail eier sin tråd: er den en case-variant, skal ingen annen
     // variant av samme case kunne plukkes fra katalogen samme dag.
     const plannedThreadKey = plannedPrimary ? threadKeyForMail(plannedPrimary) : "";
+    const homePrimary = roleScope === "ekspeditor" && plannedPrimary?.id === HOME_PLAN_MAIL
+      && (plannedPrimary.channel === "private" || plannedPrimary.mail_class === "private_message")
+      && !usedSourceIds.has(HOME_PLAN_MAIL)
+      && (!Array.isArray(program?.day_structure?.phases) || program.day_structure.phases.some(phase => phase?.id === "evening"))
+      ? plannedPrimary : null;
+    if (homePrimary) usedSourceIds.add(HOME_PLAN_MAIL);
     const excludedThreadKeys = new Set(isCaseThreadKey(plannedThreadKey) ? [plannedThreadKey] : []);
-    const dayPool = collapsePoolToCanonicalThreads(pool, excludedThreadKeys, usedSourceIds);
+    const bridge = window.CivicationSharedPriceCase;
+    const supplementalPool = pool.filter(mail => (roleScope !== "ekspeditor" || mail?.id !== HOME_PLAN_MAIL)
+      && (!bridge?.useSupplementalMail || bridge.useSupplementalMail(mail, plannedPrimary, roleScope)));
+    const dayPool = collapsePoolToCanonicalThreads(supplementalPool, excludedThreadKeys, usedSourceIds);
     const progressionContext = getDailyProgressionContext(active, state, plannedPrimary, null, plan);
     const items = [];
     const phases = Array.isArray(program?.day_structure?.phases)
@@ -1486,6 +1601,18 @@
         });
       }
 
+      if (phaseId === "evening" && homePrimary && !plannedUsed) {
+        const slot = { slot: HOME_PLAN_SLOT };
+        const event = projectHomePlanMail(toDailyPlannedMail(active, homePrimary, phase, slot), phaseLabel(phase));
+        plannedUsed = true;
+        ordinal += 1;
+        items.push({ status: "queued", phase: phaseId, slot: HOME_PLAN_SLOT, event });
+        // Keep a real NPC appointment, not a second generic evening filler.
+        const npc = await narrativeForSlot(phase, { slot: "private_npc" }, true);
+        if (npc) items.push({ status: "queued", phase: phaseId, slot: "private_npc", event: npc });
+        continue;
+      }
+
       // Hent privat scene gjennom SceneCatalogs registrerte `private`-adapter.
       // Morgenen med aktiv jobb eies av «Gå til jobb»-overgangen alene.
       // day_end beholder sin egen dagslutt-/oppsummeringsgenerator (allerede
@@ -1509,7 +1636,7 @@
               phase: phaseId,
               slot: norm(privateEvent?.daily_mail_meta?.slot) || `private_${phaseId}`,
               optional: phaseId === "day_end",
-              event: privateEvent
+              event: prepareSharedLunch(privateEvent, roleScope, plannedPrimary)
             });
           }
         }
@@ -1526,7 +1653,7 @@
           const seed = `${date}:${roleScope}:${phase?.id}:${slot?.slot}:${i}:${ordinal}`;
 
           // Planlagt rollemail (jobbprogresjon) hører KUN til arbeidsfasene.
-          if (!privatePhase && !plannedUsed && (slotType === "job" || slotType === "primary_work_mail") && plannedPrimary) {
+          if (!privatePhase && !homePrimary && !plannedUsed && (slotType === "job" || slotType === "primary_work_mail") && plannedPrimary) {
             plannedUsed = true;
             usedSourceIds.add(norm(plannedPrimary.id));
             items.push({
@@ -1574,7 +1701,7 @@
       }
     }
 
-    return {
+    return compactDayEndSummaries({
       version: 1,
       date,
       calendar_day: calendarDay(),
@@ -1590,13 +1717,47 @@
       current_index: 0,
       runtime_instance_key: runtimeInstanceKey,
       items
-    };
+    });
+  }
+
+  function isGeneratedDayEndSummary(row) {
+    const event = row?.event;
+    if (row?.phase !== "day_end" || row?.phase_generator !== "day_end" ||
+        !DAY_END_SUMMARY_SLOTS.has(row.slot) || event?.source_type !== "daily_generated" ||
+        event.task_id || event.task_payload) return false;
+    // These placeholders all call the same makeDayEndEvent at delivery.
+    // A separately authored decision (even in one of these slots) is not a summary.
+    return event.mail_family === "daily_day_end" && event.mail_type === "day_end" ||
+      (event.daily_mail_meta?.source_generator === "day_events_day_end" &&
+        Array.isArray(event.choices) && event.choices.length === 0);
+  }
+
+  function compactDayEndSummaries(runtime) {
+    const items = runtime?.items;
+    if (!Array.isArray(items)) return runtime;
+    // Never remove an already delivered/read mail from the player's history.
+    // For an in-progress save, that copy is the summary; otherwise keep the first.
+    let hasSummary = items.some((row) => row?.status !== "queued" &&
+      row?.suppressed_duplicate !== true && isGeneratedDayEndSummary(row));
+    const cursor = Math.max(0, Number(runtime.current_index) || 0);
+    let removedBeforeCursor = 0;
+    const next = items.filter((row, index) => {
+      if (row?.status !== "queued" || !isGeneratedDayEndSummary(row)) return true;
+      if (!hasSummary) {
+        hasSummary = true;
+        return true;
+      }
+      if (index < cursor) removedBeforeCursor += 1;
+      return false;
+    });
+    if (next.length === items.length) return runtime;
+    return { ...runtime, items: next, current_index: cursor - removedBeforeCursor };
   }
 
   function getRuntime() {
     const state = getState();
     const rt = state?.[DAY_RUNTIME_KEY];
-    return rt && typeof rt === "object" ? rt : null;
+    return rt && typeof rt === "object" ? compactDayEndSummaries(rt) : null;
   }
 
   // Read-only: er det bygd en dag (mail_day_runtime_v1 med items) for aktiv rolle i dag?
@@ -1648,6 +1809,22 @@
     return { runtime: { ...runtime, items: nextItems, updated_at: new Date().toISOString() }, changed: true };
   }
 
+  function moveQueuedHomePlanMail(runtime) {
+    if (runtime.role_scope !== "ekspeditor" || window.CivicationCalendar?.getPhase?.() === "day_end") return runtime;
+    const row = runtime.items.find(item => item?.phase === "forenoon" && item?.status === "queued"
+      && item?.event?.id === HOME_PLAN_MAIL && item.event.source_type === "planned"
+      && item.event.daily_mail_meta?.advances_role_plan === true);
+    if (!row || getInbox(null).some(item => norm(item?.event?.id || item?.id) === HOME_PLAN_MAIL)) return runtime;
+    const current = runtime.items[runtime.current_index];
+    const items = runtime.items.filter(item => item !== row);
+    const next = items.findIndex(item => ["evening", "day_end"].includes(item.phase));
+    items.splice(next < 0 ? items.length : next, 0, {
+      ...row, phase: "evening", slot: HOME_PLAN_SLOT, event: projectHomePlanMail(row.event)
+    });
+    const cursor = items.indexOf(current);
+    return { ...runtime, items, current_index: cursor >= 0 ? cursor : runtime.current_index };
+  }
+
   async function ensureRuntime(active, options = {}) {
     const roleScope = resolveRoleScope(active);
     const date = norm(options.date || todayKey());
@@ -1662,8 +1839,9 @@
       options.forceNew !== true;
 
     if (reusable) {
-      const swept = sweepDuplicateThreadRows(existing);
-      if (swept.changed) {
+      const moved = moveQueuedHomePlanMail(existing);
+      const swept = sweepDuplicateThreadRows(moved);
+      if (swept.changed || moved !== existing) {
         setRuntime(swept.runtime);
         return swept.runtime;
       }
@@ -1977,7 +2155,15 @@
     if (requestedId && targetIndex < 0) {
       return { enqueued: false, reason: "queued_target_not_available", requested_id: requestedId, runtime: runtimeWithBlock };
     }
-    const idx = requestedId ? targetIndex : findNextIndex(runtimeWithBlock);
+    // Automatic refill also runs after answering mail. On clock-owned
+    // days only the phase controller may take the player to a future row.
+    const stayInPhase = options.samePhaseOnly === true
+      || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
+      || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true;
+    const idx = requestedId ? targetIndex : stayInPhase
+      ? runtimeWithBlock.items.findIndex(row => norm(row?.status) === "queued"
+        && norm(row?.phase || row?.event?.phase_tag) === phaseNow)
+      : findNextIndex(runtimeWithBlock);
     if (idx < 0) return { enqueued: false, reason: "day_complete", runtime };
 
     const item = runtimeWithBlock.items[idx];
@@ -2184,6 +2370,13 @@
     const eventId = norm(eventObj?.id || ctx?.eventId);
     const choiceId = norm(ctx?.choiceId);
     const daily = isDailyEvent(eventObj);
+    if (isSharedLunch(eventObj)) return { ok: false, reason: "story_checkpoint_pending" };
+    const kind = eventObj?.go_to_work === true ? "commute"
+      : window.CivicationSharedPriceCase?.isLinked?.(eventObj) ? "price" : null;
+    // Refuse stale buttons and direct inbox answers before any queue or clock write.
+    if (kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind)) {
+      return { ok: false, reason: "story_checkpoint_pending" };
+    }
     // Story flags are written by markAnswered before the inner answer. Keep
     // their original value so a rejected answer cannot unlock the next story.
     const narrativeBefore = daily && norm(eventObj?.source_type) === "narrative_stream"
@@ -2438,9 +2631,12 @@
     answerBundleItem: markAnswered,
     registerAnswerMiddleware,
     markHandled,
+    isSharedLunchAction,
+    reconcileSharedLunch,
     threadKeyForMail,
     isPrivatePhase,
     isWorkContentEvent,
+    isHomePlanMail,
     workPhaseRequiredComplete,
     makeGoToWorkTransition,
     isDailyEvent,
@@ -2457,6 +2653,11 @@
     boot();
   }
 
+  for (const event of ["civi:lifestoryChanged", "civi:dayReady", "civi:inboxChanged"]) {
+    window.addEventListener(event, trigger => {
+      reconcileSharedLunch(trigger).catch(error => console.warn("[Civication] Kunne ikke synkronisere lunsjpausen", error));
+    });
+  }
   window.addEventListener("civi:dataReady", boot);
   window.addEventListener("civi:booted", boot);
 })();

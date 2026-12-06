@@ -561,6 +561,9 @@
 
   function buildChoicesHtml(action) {
     const mailId = String(action.id || "");
+    if (action.isStoryCheckpoint) {
+      return '<div class="civi-next-action-choices"><button class="civi-btn primary" type="button" data-civi-next-action-story>Til Min dag</button></div>';
+    }
     if (isQueuedAction(action)) {
       return ""
         + "<p class=\"civi-next-action-sub muted\">Saken er klar, men må åpnes i innboksen før den kan besvares.</p>"
@@ -634,11 +637,23 @@
         + "</div>";
     }
 
-    return ""
+    const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    const appointment = spatial?.getAppointmentForAction?.(mailId);
+    return (appointment?.message
+      ? '<p class="civi-next-action-sub" role="status">' + escapeHtml(appointment.message) + '</p>'
+      : "")
       + "<div class=\"civi-next-action-choices\" role=\"group\" aria-label=\"Svaralternativer\">"
       + choices.map(function (choice) {
         const choiceId = String(choice?.id || "").trim();
         if (!choiceId) return "";
+        if (appointment && (
+          (choiceId === appointment.meetChoice && appointment.state !== "ready") ||
+          (choiceId === appointment.lateChoice && appointment.state !== "late")
+        )) return "";
+        if (window.CivicationSharedPriceCase?.choiceAvailableForMail?.(mailId, choiceId) === false) {
+          return '<button class="civi-btn" type="button" disabled>'
+            + escapeHtml(choice?.label || choiceId) + ' · Krever 2 i praktisk mestring</button>';
+        }
         return "<button class=\"civi-btn\" type=\"button\" data-civi-next-action-answer=\"1\" data-mail-id=\""
           + escapeHtml(mailId) + "\" data-choice-id=\"" + escapeHtml(choiceId) + "\">"
           + escapeHtml(choice?.label || choiceId) + "</button>";
@@ -972,6 +987,8 @@
     disableAnswerButtons();
 
     const action = getCurrentAction();
+    const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    const appointment = spatial?.getAppointmentForAction?.(mailId);
     answerDebugContext = {
       mailId,
       choiceId,
@@ -1042,13 +1059,19 @@
               });
           }
         if (answerResult?.ok === false) {
-          notifyFailure("Kunne ikke svare på mail", answerResult);
+          notifyFailure(answerResult.reason === "appointment_not_available"
+            ? "Avtalen har endret seg. Se valgene som fortsatt er åpne."
+            : answerResult.reason === "story_checkpoint_pending" ? "Fortsett i Min dag før du besvarer denne saken."
+              : "Kunne ikke svare på mail", answerResult);
           if (answerResult.reason === "not_found" && action?.source === "day_phase"
               && action?.status === "queued") {
             return deliverQueuedAction();
           }
           render();
           return answerResult;
+        }
+        if (appointment && answerResult?.ok === true && answerResult.feedback) {
+          try { window.showToast?.(String(answerResult.feedback)); } catch (_e) {}
         }
         dispatchNextActionUpdates();
         return advanceUntilNextRealAction().then(function (progressResult) {
@@ -1164,6 +1187,21 @@
         return;
       }
 
+      const story = target.closest("[data-civi-next-action-story]");
+      if (story && modal.contains(story)) {
+        event.preventDefault();
+        if (!getCurrentAction()?.isStoryCheckpoint) return;
+        if (modal.closest("#civiSectionPopup.is-open")) window.CivicationMiniSectionsUI?.closePopup?.();
+        else close();
+        /** @type {HTMLButtonElement|null} */ (document.querySelector('.civi-footer button[data-category="minDag"]'))?.click();
+        const heading = /** @type {HTMLElement|null} */ (document.querySelector("#civiLifestoryPanel h3"));
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+        return;
+      }
+
       const retryBtn = target.closest("[data-civi-next-action-retry]");
       if (retryBtn && modal.contains(retryBtn) && !retryBtn.disabled && !answerInFlight) {
         event.preventDefault();
@@ -1262,7 +1300,7 @@
   }
 
   function setupEvents() {
-    ["civi:dayPhaseChanged", "civi:inboxChanged", "updateProfile"].forEach(function (eventName) {
+    ["civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "updateProfile"].forEach(function (eventName) {
       window.addEventListener(eventName, refresh);
     });
   }
@@ -1279,6 +1317,7 @@
     buildRoleMailHistoryPersonAnswer,
     advanceUntilNextRealAction,
     prepareNextActionSurface,
+    answerCurrent: answer,
     isAnswerInFlight: function () { return answerInFlight; },
     getLastAnswerOutcome: function () { return lastAnswerOutcome ? { ...lastAnswerOutcome } : null; }
   };

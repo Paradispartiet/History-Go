@@ -65,6 +65,22 @@ function setup() {
 async function run() {
   setup();
 
+  // Reopening a saved night loads the calendar before the daily mail builder.
+  // A user must not be able to skip an unread summary in that window.
+  const readyBuilder = global.CivicationDailyMailBuilder;
+  const pendingSummary = { phase: 'day_end', status: 'delivered',
+    event: { id: 'saved-summary', phase_tag: 'day_end', choices: [] } };
+  global.CivicationState.getState = () => ({ mail_day_runtime_v1: { items: [pendingSummary] } });
+  delete global.CivicationDailyMailBuilder;
+  assert.strictEqual(global.CivicationDayProgression.inspect().reason, 'restoring_day_end');
+  assert.strictEqual((await global.CivicationDayProgression.advancePhaseIfReady()).advanced, false);
+  assert.strictEqual(global.CivicationCalendar.getClock().dayIndex, 7);
+  assert.deepStrictEqual(global.__weekly.order, [], 'boot must not trigger settlement');
+  global.CivicationDailyMailBuilder = { inspect: () => ({ runtime: { items: [pendingSummary] } }) };
+  assert.strictEqual(global.CivicationDayProgression.inspect().pendingItem?.id, 'saved-summary');
+  assert.strictEqual((await global.CivicationDayProgression.advancePhaseIfReady()).advanced, false);
+  global.CivicationDailyMailBuilder = readyBuilder;
+
   const before = global.CivicationDayProgression.inspect();
   assert.strictEqual(before.phase, 'day_end');
   assert.strictEqual(before.reason, 'at_last_phase');

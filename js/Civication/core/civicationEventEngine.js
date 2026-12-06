@@ -1791,17 +1791,16 @@ if (Array.isArray(ev.choices) && ev.choices.length) {
        }
      ) || null;
 
-      const spentMinutes = Math.max(
-       5,
-       Number(
-        completedTask?.durationMinutes ||
-        ev?.work_minutes ||
-        ev?.duration_minutes ||
-        45
-      )
-    );
-
-    window.CivicationCalendar?.advanceByMinutes?.(spentMinutes);
+    // A reply is not automatically a 45-minute task. Only a declared or
+    // completed activity advances the clock; only the day controller rolls
+    // into tomorrow after the player has finished and acknowledged today.
+    const spentMinutes = Number(completedTask?.durationMinutes ??
+      choice?.duration_minutes ?? ev?.work_minutes ?? ev?.duration_minutes ?? 0);
+    const calendar = window.CivicationCalendar;
+    const minute = Number(calendar?.getClock?.()?.currentMinutes);
+    const remaining = Number.isFinite(minute) ? Math.max(0, 1439 - minute) : Infinity;
+    const elapsed = Math.min(remaining, Math.floor(spentMinutes));
+    if (Number.isFinite(elapsed) && elapsed > 0) calendar?.advanceByMinutes?.(elapsed);
   } catch (e) {
     console.warn("Task/calendar completion failed", e);
   }

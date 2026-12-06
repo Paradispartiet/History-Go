@@ -14,10 +14,10 @@
     // Include only these canonical keys, never a blanket civi.* wildcard.
     "civi.socialRelationships.v1", "civi.socialResponses.v1",
     "civi.socialConversations.v1", "civi.playerPhaseSnapshots.v1"]);
-  // Legacy debug URL overrides are not player progress. Older backups may
-  // still contain this key, but it must never be restored or re-uploaded.
-  const RETIRED_KEYS = new Set(["civication_lifestory_role_v1"]);
-  const matchesKey = key => !RETIRED_KEYS.has(key) && (
+  // Debug overrides and temporary browser navigation are not saved progress.
+  // In particular, the History Go return ticket must not appear on another device.
+  const EXCLUDED_KEYS = new Set(["civication_lifestory_role_v1", "hg_civi_map_return_v1"]);
+  const matchesKey = key => !EXCLUDED_KEYS.has(key) && (
     (/^(hg_civi_|civi_|civication_)/.test(key) &&
       key !== OWNER_KEY && key !== STATUS_KEY) || EXTRA_KEYS.has(key)
   );

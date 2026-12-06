@@ -45,6 +45,7 @@ const context = vm.createContext({
   window: windowObject,
   document: { readyState: "complete", addEventListener() {} },
   console, Array, Object, String, Number, Promise, Date, Error, JSON,
+  appendDayChoiceLog() {}, applyPhaseChoiceEffects() {}, maybeCreateContactFromChoice() {},
   Event: class Event { constructor(type) { this.type = type; } }
 });
 vm.runInContext(source, context, { filename: sourcePath });
@@ -111,6 +112,20 @@ function makeEngine() {
   assert.equal(inbox.length, 0);
   assert.equal(onboardingEngine.enqueueImmediateFollowupEvent, onboardingFollowup);
   assert(dispatched.includes("updateProfile"));
+
+  pendingEvent = { id: "arbeidsledig_soknad_002", source_type: "life", phase_tag: "morning",
+    subject: "Et kort oppdrag", choices: [{ id: "B", label: "Be om detaljer" }] };
+  inbox = [{ status: "pending", event: pendingEvent }];
+  active = null;
+  phaseMutations = 0;
+  windowObject.CivicationLifestoryUI = { isJoblessRhythmPilot: () => true };
+  const privateAnswer = await entries[0].fn(
+    { engine: makeEngine(), eventId: pendingEvent.id, choiceId: "B" },
+    async () => ({ ok: true, feedback: "fixture", effect: 1 })
+  );
+  assert.equal(privateAnswer.ok, true);
+  assert.equal(inbox.length, 0);
+  assert.equal(phaseMutations, 0, "a real reply must not jump over formiddag");
 
   console.log("civication-choice-director-day-patches-middleware.test.js: PASS");
 })().catch((error) => {

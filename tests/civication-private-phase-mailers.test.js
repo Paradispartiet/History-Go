@@ -216,6 +216,7 @@ async function run() {
       choices: [{ id: 'A', label: 'Svar' }]
     }
   };
+  const originalGetInbox = global.CivicationMailEngine.getInbox;
   global.CivicationMailEngine.getInbox = () => [openJobMail];
 
   for (const phase of ['lunch', 'dinner', 'evening', 'day_end']) {
@@ -263,6 +264,151 @@ async function run() {
       assert.notStrictEqual(current.id, 'lekk_jobbmail_1', `etter arbeidsdagen skal «${phase}» ikke ha aktiv jobbmail`);
     }
   }
+
+  // The exact rest duplicate is a route to the authored choice, not a
+  // second choice, and does not consume a distinct appointment.
+  global.CivicationMailEngine.getInbox = originalGetInbox;
+  const clerk = { career_id: 'naeringsliv', title: 'Ekspeditør', role_key: 'ekspeditor', role_id: 'naer_ekspeditor' };
+  global.CivicationState.setActivePosition(clerk);
+  calendar.setClock({ dayIndex: 1, phase: 'lunch', currentMinutes: 720 });
+  let story = { rolle: 'ekspeditor', dag: 1, livsdag: 1, kalenderDag: 1, spilteScener: [], arkiv: [] };
+  global.CivicationLifestoryState = { load: () => story };
+  loadScript('js/Civication/lifestory/civicationSharedPriceCase.js');
+  const ordinary = await builder.buildQueue(clerk, { date: '2026-12-04' });
+  const firstShiftWork = ordinary.items.filter(row => WORK_PHASES.includes(row.phase));
+  assert(firstShiftWork.some(row => row.event.shared_price_case), 'the first planned price case stays in the work queue');
+  assert(firstShiftWork.some(row => row.event.source_type === 'daily_extra'), 'distinct supplemental work stays eligible');
+  const workSources = new Set(firstShiftWork.map(row => row.event.daily_mail_meta?.source_mail_id));
+  for (const duplicate of [
+    'ekspeditor_lager_001', 'ekspeditor_conflict_lager_001', 'job_ekspeditor_week1_item_not_available',
+    'ekspeditor_kundemote_001', 'job_ekspeditor_week1_customer_thinks_you_decide',
+    'ekspeditor_event_lager_001', 'ekspeditor_people_lager_001', 'job_ekspeditor_week1_first_week_behind_counter',
+    'ekspeditor_people_salg_001', 'ekspeditor_salg_003',
+    'personal_ekspeditor_week1_reading_faces_at_home', 'personal_ekspeditor_week1_customer_service_dinner'
+  ]) assert(!workSources.has(duplicate), duplicate + ' must not appear in the first work queue');
+  const lunch = ordinary.items.find(row => row.phase === 'lunch').event;
+  assert.strictEqual(lunch.source_mail_id, 'private_lunch_hvile_002');
+  assert.equal(lunch.shared_lunch, 'ekspeditor_day1_lunch_v1');
+  assert.equal(lunch.choices.length, 0);
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: ordinary });
+  assert.equal(global.CivicationNextActionSelector.getCurrent().isStoryCheckpoint, true);
+  assert.equal(await builder.reconcileSharedLunch(), false, 'nothing was answered just by reaching lunch');
+
+  const restored = { ...story, spilteScener: ['lunsj_01_pausen'], arkiv: [
+    { rolle: 'ekspeditor', dag: 1, livsdag: 1, sceneId: 'lunsj_01_pausen', valgId: 'hopp_over' }
+  ] };
+  story = { ...restored, kalenderDag: 2 };
+  assert.equal(await builder.reconcileSharedLunch(), false, 'an archive from another day cannot close the event');
+  story = restored;
+  global.CivicationMailEngine.sendMail({ id: lunch.id, status: 'pending', event: lunch });
+  assert.equal(await builder.reconcileSharedLunch(), true);
+  assert.equal(await builder.reconcileSharedLunch(), false, 'reconciliation is idempotent');
+  assert.equal(builder.inspect().runtime.items.find(row => row.event.id === lunch.id).choice_id, 'hopp_over');
+  assert.equal(global.CivicationMailEngine.getMail(lunch.id).answeredChoiceId, 'hopp_over');
+
+  story = { ...restored, spilteScener: [], arkiv: [] };
+  global.CivicationProfileSignalBridge = { getSignals: async () => ({ profileTags: ['social'], capital: { social: 90 }, privatePhaseWeights: { social: 2 } }) };
+  const social = await builder.buildQueue(clerk, { date: '2026-12-04' });
+  const invitation = social.items.find(row => row.phase === 'lunch').event;
+  assert.equal(invitation.source_mail_id, 'private_lunch_nettverk_profile_002');
+  assert.equal(invitation.spatial_appointment.place_id, 'deichman_bjorvika');
+  assert.equal(invitation.spatial_appointment.deadline_minute, 750);
+  assert.equal(invitation.shared_lunch, undefined);
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: social });
+  story = restored;
+  assert.equal(await builder.reconcileSharedLunch(), false);
+  assert.equal(builder.inspect().runtime.items.find(row => row.event.id === invitation.id).status, 'queued');
+
+  // In a staged transition into formiddag, don't deliver a later invitation
+  // and let its delivery jump the clock straight to lunsj.
+  calendar.setClock({ dayIndex: 1, phase: 'forenoon', currentMinutes: 540 });
+  const today = new Date().toISOString().slice(0, 10);
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: {
+    ...social, date: today, calendar_day: 1, items: social.items.filter(row => row.phase === 'lunch')
+  } });
+  const futurePhase = await builder.enqueueNext(null, { samePhaseOnly: true });
+  assert.equal(futurePhase.enqueued, false);
+  assert.equal(calendar.getPhase(), 'forenoon');
+  assert.equal(builder.inspect().runtime.items[0].status, 'queued');
+
+  // Authored private role-plan step has one evening row; it still advances
+  // the same plan, but neither the workday nor the morning owns that choice.
+  const homeId = 'personal_ekspeditor_week1_reading_faces_at_home';
+  const catalog = require('../data/Civication/mailFamilies/naeringsliv/people/ekspeditor_people.json');
+  const source = catalog.families.flatMap(f => f.mails || []).find(event => event.id === homeId);
+  const home = { ...source, source_type: 'planned', mail_plan_meta: { plan_id: 'ekspeditor', step_index: 1 } };
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole = async () => [home];
+  calendar.setClock({ dayIndex: 2, phase: 'forenoon', currentMinutes: 540 });
+  story = { ...story, dag: 2, livsdag: 2, kalenderDag: 2, arkiv: [
+    { rolle: 'ekspeditor', dag: 1, livsdag: 1, sceneId: 'varen_01_som_ikke_finnes', valgId: 'sjekk_selv' }
+  ] };
+  const second = await builder.buildQueue(clerk, { date: today });
+  const homeRows = second.items.filter(row => row.event.id === homeId || row.event.daily_mail_meta?.source_mail_id === homeId);
+  assert.equal(homeRows.length, 1);
+  const personal = homeRows[0];
+  assert.equal(personal.phase, 'evening');
+  assert.equal(channels.getMessageChannel(personal.event), 'private');
+  assert.equal(channels.isJobMail(personal.event), false);
+  assert.equal(builder.isWorkContentEvent(personal.event), false);
+  assert.equal(personal.event.source_type, 'planned');
+  assert.equal(personal.event.daily_mail_meta.advances_role_plan, true);
+  assert.deepEqual(personal.event.mail_plan_meta, home.mail_plan_meta);
+  assert.equal(personal.event.workday_related, false);
+  const completedWork = { ...second, items: second.items.map(row =>
+    WORK_PHASES.includes(row.phase) ? { ...row, status: 'answered' } : row) };
+  assert.equal(builder.workPhaseRequiredComplete(completedWork), true, 'home mail is not needed to complete the shift');
+  assert(second.items.some(row => WORK_PHASES.includes(row.phase) && channels.isJobMail(row.event)));
+  const reserved = [
+    'ekspeditor_lukking_001', 'ekspeditor_lukking_002', 'job_ekspeditor_week1_first_week_behind_counter',
+    'ekspeditor_kundemote_001', 'job_ekspeditor_week1_customer_thinks_you_decide',
+    'ekspeditor_lager_001', 'ekspeditor_conflict_lager_001', 'job_ekspeditor_week1_item_not_available',
+    'ekspeditor_salg_003'
+  ];
+  for (const id of reserved) {
+    assert.equal(global.CivicationSharedPriceCase.useSupplementalMail({ id }, home, 'ekspeditor'), false);
+    assert(!second.items.some(row => row.event.daily_mail_meta?.source_mail_id === id), JSON.stringify(second.items.filter(row => row.event.daily_mail_meta?.source_mail_id === id).map(row => [row.phase,row.event.id,row.event.source_type])));
+  }
+  const stock = { id: 'job_ekspeditor_week1_item_not_available' };
+  const archived = story.arkiv;
+  for (const id of ['ekspeditor_people_salg_001', 'ekspeditor_lager_002']) {
+    assert.equal(global.CivicationSharedPriceCase.useSupplementalMail({ id }, home, 'ekspeditor'), true);
+  }
+  story = { ...story, arkiv: [{ ...archived[0], livsdag: 0 }] };
+  assert.equal(global.CivicationSharedPriceCase.useSupplementalMail(stock, home, 'ekspeditor'), true,
+    'without an exact earlier answer this fuller variant remains eligible');
+  story = { ...story, arkiv: archived };
+  calendar.setClock({ dayIndex: 3, phase: 'morning', currentMinutes: 480 });
+  assert.equal(global.CivicationSharedPriceCase.useSupplementalMail(stock, home, 'ekspeditor'), true,
+    'do not apply the second shift filter to an unsynced day');
+  calendar.setClock({ dayIndex: 2, phase: 'forenoon', currentMinutes: 540 });
+  story = { ...story, dag: 3 };
+  for (const id of reserved) {
+    assert.equal(global.CivicationSharedPriceCase.useSupplementalMail({ id }, home, 'ekspeditor'), true,
+      'later shifts retain the original catalog candidates');
+  }
+  story = { ...story, dag: 2 };
+  assert(second.items.filter(row => row.phase === 'evening').every(row => row.slot === 'private_planned' || row.slot === 'private_npc'));
+  assert.deepEqual(personal.event.choices.map(c => c.id), ['A', 'B', 'C']);
+  assert.equal(second.items.some(row => row.phase === 'day_end'), true);
+
+  const oldRow = { ...personal, phase: 'forenoon', slot: 'primary_work_mail',
+    event: { ...personal.event, channel: 'job', mail_class: 'daily_workday', phase_tag: 'forenoon',
+      daily_mail_meta: { ...personal.event.daily_mail_meta, phase: 'forenoon', slot: 'primary_work_mail' } } };
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: { ...second, items: [oldRow] } });
+  const hold = await builder.enqueueNext(null, { samePhaseOnly: true, ignorePending: true });
+  assert.equal(hold.enqueued, false);
+  assert.equal(builder.inspect().runtime.items[0].phase, 'evening');
+  assert.equal(calendar.getPhase(), 'forenoon');
+  assert(!global.CivicationNextActionSelector.getCurrent()?.id?.includes(homeId));
+  calendar.setPhase('evening');
+  assert.equal(builder.getQueuedItemsForPhase('evening')[0].id, homeId);
+  assert.equal((await builder.enqueueNext(null, { samePhaseOnly: true, ignorePending: true })).event.id, homeId);
+  assert.equal(global.CivicationNextActionSelector.getCurrent().id, homeId);
+
+  const delivered = { ...oldRow, status: 'delivered' };
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: { ...second, items: [delivered] } });
+  await builder.enqueueNext(null, { samePhaseOnly: true, ignorePending: true });
+  assert.deepEqual(builder.inspect().runtime.items[0], delivered, 'never rewrite an already delivered message');
 
   console.log('civication-private-phase-mailers.test.js passed');
 }

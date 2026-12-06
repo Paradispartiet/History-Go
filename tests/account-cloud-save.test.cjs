@@ -439,3 +439,24 @@ test("History Go backup includes only explicitly allowed qualifications", async 
   assert.equal(snapshot.hg_quiz_debug_answers_v1, undefined);
   assert.equal(snapshot.hg_temporary_merits_v1, undefined);
 });
+
+test("temporary map return stays in the current browser while an actual trip is backed up", async () => {
+  const key = "hg_civi_map_return_v1";
+  const staleReturn = '{"place_id":"another_place","returning":true}';
+  const localReturn = '{"place_id":"jernbanetorget","returning":false}';
+  const travel = '{"currentLocation":{"placeId":"jernbanetorget","dayIndex":2}}';
+  const db = { record: { payload: { state: {
+    [key]: staleReturn,
+    hg_civi_travel_v1: travel
+  } } }, writes: [] };
+  const origin = await runtime({ db, initial: { [key]: localReturn } });
+  assert.equal(origin.localStorage.getItem(key), localReturn, "do not alter local navigation");
+  assert.equal(origin.localStorage.getItem("hg_civi_travel_v1"), travel);
+  await origin.save.flush();
+  assert.equal(db.writes.length, 1, "different return tickets do not cause a save conflict");
+  assert.equal(db.record.payload.state[key], undefined);
+  assert.equal(db.record.payload.state.hg_civi_travel_v1, travel);
+  const anotherDevice = await runtime({ db });
+  assert.equal(anotherDevice.localStorage.getItem(key), null);
+  assert.equal(anotherDevice.localStorage.getItem("hg_civi_travel_v1"), travel);
+});

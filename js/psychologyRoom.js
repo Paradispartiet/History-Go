@@ -28,6 +28,7 @@
 
   let dataCache = null;
   let activeSection = "home";
+  let dayReturnTarget = null;
 
   function readJson(key, fallback) {
     try {
@@ -131,6 +132,7 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
         <div class="psychology-room-content"></div>
+        <button class="psychology-room-day-return" type="button" hidden>Til Min dag</button>
         <nav class="psychology-room-footer" aria-label="Navigasjon i Psykologrommet">
           <button type="button" data-psych-nav="home" aria-label="Hjem">${navigationIcon("home")}<span>Hjem</span></button>
           <button type="button" data-psych-nav="phenomena" aria-label="Fenomener">${navigationIcon("phenomena")}<span>Fenomener</span></button>
@@ -142,6 +144,7 @@
     `;
     document.body.appendChild(overlay);
     overlay.querySelector(".psychology-room-close")?.addEventListener("click", close);
+    overlay.querySelector(".psychology-room-day-return")?.addEventListener("click", close);
     const navigation = {
       home: renderHome,
       phenomena: renderPhenomenaList,
@@ -156,7 +159,24 @@
       if (event.target === overlay) close();
     });
     document.addEventListener?.("keydown", (event) => {
-      if (event.key === "Escape" && overlay.classList.contains("is-open")) close();
+      if (!overlay.classList.contains("is-open")) return;
+      if (event.key === "Escape") {
+        close();
+      } else if (event.key === "Tab" && dayReturnTarget) {
+        const ordered = /** @type {HTMLElement[]} */ (Array.from(overlay.querySelectorAll(
+          'button, a[href], input, select, textarea, summary, [tabindex]'
+        ))).filter((node) => node.tabIndex >= 0 && !node.matches(":disabled") &&
+          !node.closest("[hidden], [inert]") && node.getClientRects().length);
+        const first = ordered[0];
+        const last = ordered[ordered.length - 1];
+        if (!first) return;
+        const current = document.activeElement;
+        if (!ordered.some((node) => node === current) || (!event.shiftKey && current === last) ||
+            (event.shiftKey && current === first)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
     });
     return overlay;
   }
@@ -187,6 +207,11 @@
     if (!overlay) return;
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
+    const target = dayReturnTarget;
+    dayReturnTarget = null;
+    const dayReturn = /** @type {HTMLButtonElement|null} */ (overlay.querySelector(".psychology-room-day-return"));
+    if (dayReturn) dayReturn.hidden = true;
+    if (target?.isConnected) target.focus({ preventScroll: true });
   }
 
   function shell(body) {
@@ -2318,13 +2343,23 @@
     });
   }
 
-  async function open() {
+  /** @param {{ dayReturnTarget?: HTMLElement }} [options] */
+  async function open(options = {}) {
     try {
       await loadData();
       renderHome();
+      // Only a DOM focus target is passed from Civication. Nothing from its
+      // appointment or the room's private journal needs a return payload.
+      dayReturnTarget = options?.dayReturnTarget?.isConnected ? options.dayReturnTarget : null;
+      const overlay = makeOverlay();
+      const dayReturn = /** @type {HTMLButtonElement|null} */ (overlay.querySelector(".psychology-room-day-return"));
+      if (dayReturn) dayReturn.hidden = !dayReturnTarget;
+      if (dayReturnTarget) (/** @type {HTMLButtonElement|null} */ (overlay.querySelector(".psychology-room-close")))?.focus({ preventScroll: true });
+      return true;
     } catch (err) {
       console.warn("[PsychologyRoom.open]", err);
-      window.showToast?.("Psykologrommet kunne ikke lastes");
+      if (!options?.dayReturnTarget) window.showToast?.("Psykologrommet kunne ikke lastes");
+      return false;
     }
   }
 

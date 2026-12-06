@@ -39,18 +39,17 @@ check("SVG-miniatyrer åpner meny ved klikk og tastatur", () => {
 
 check("History Go-navigasjon ligger bak menyvalget Besøk i History Go", () => {
   assert.match(layer, /function visitHistoryGoPlace\(placeId\)[\s\S]*?window\.location\.href/);
-  assert.match(layer, /data-place-action="visit">Besøk i History Go/);
+  assert.match(layer, /data-place-action="visit" aria-describedby="civiHgVisitHint">Besøk i History Go/);
   assert.match(layer, /data-place-action="visit"[\s\S]*?visitHistoryGoPlace\(_activeMenuPlace\.id\)/);
 });
 
-check("Dra dit sender lokalt travel-request-event uten progresjonslagring", () => {
+check("Gå dit bruker den viste reisetiden uten History Go-progresjon", () => {
   const travelHandler = layer.match(/function handleTravelToPlace\(place\) \{[\s\S]*?\n  \}/);
   assert.ok(travelHandler, "fant ikke handleTravelToPlace");
-  assert.match(travelHandler[0], /civi:historyGoPlaceTravelRequested/);
-  assert.match(travelHandler[0], /detail: \{ placeId: place\.id, place, source: "CivicationHistoryGoPlaceLayer" \}/);
-  assert.match(travelHandler[0], /"Mål satt: " \+ \(place\.name \|\| place\.id\)/);
-  assert.doesNotMatch(travelHandler[0], /localStorage|visited_places|merits_by_category|quiz_progress|CivicationTravelState/);
-  assert.doesNotMatch(layer, /Reisehandling er registrert lokalt|travel-motoren finnes/);
+  assert.match(travelHandler[0], /takeMapTravel\?\.\(place, quote\)/);
+  assert.match(travelHandler[0], /travelAcrossDayPhase\(place, quote, _activeAppointmentId\)/);
+  assert.match(layer, /Ankomst kl.*Ikke et fysisk besøk i History Go/);
+  assert.doesNotMatch(travelHandler[0], /localStorage|visited_places|merits_by_category|quiz_progress/);
 });
 
 check("Canvas-kartet delegerer place-objektet til felles meny", () => {

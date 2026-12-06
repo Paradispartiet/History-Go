@@ -214,6 +214,14 @@ vm.runInContext(narrativeSource, context, { filename: narrativePath });
   });
   assert.equal(factoryDay.length, 1, "legitimate work streams still play in their own job");
   assert.equal(factoryDay[0].narrative_stream_id, "fagarbeider_work_stream");
+  const noActivatedStreams = await catalog.getSourceScenes("narrative", {
+    mode: "slot", phaseId: "forenoon", active: factoryActive, state,
+    candidate_stream_ids: [],
+    used_storylet_keys: [], date: "2026-08-15", ordinal: 5
+  });
+  assert.equal(noActivatedStreams.length, 0,
+    "an explicit empty activation must not fall back to every eligible work stream");
+
   const leisureDuringPaidWork = await catalog.getSourceScenes("narrative", {
     mode: "slot", phaseId: "forenoon", active, state,
     narrativeState: { active_streams: ["fixture_leisure_stream"], stream_progress: {}, flags: [] },
