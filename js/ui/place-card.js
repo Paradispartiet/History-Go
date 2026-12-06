@@ -1422,7 +1422,6 @@ if (!card.dataset.pcIconsBound) {
     if (kind === "tasks") html = renderPlaceCardTasksProfile(currentPlace || place);
     if (kind === "observations") html = `<div class="pc-empty">Ingen observasjoner ennå</div>`;
     if (kind === "works") html = renderPlaceCardWorks(currentPlace || place);
-    if (kind === "nature") html = renderPlaceCardNatureProfile(currentPlace || place);
     if (kind === "play") html = `<div class="pc-empty">Ingen lekeforslag ennå</div>`;
     if (kind === "training") html = `<div class="pc-empty">Ingen treningsinnhold ennå</div>`;
     if (kind === "før_nå") html = renderPlaceCardForNa(currentPlace || place);
@@ -1955,7 +1954,23 @@ if (peopleIcon) {
 }
 
 
-// --- NATURE LIST (nature_profile + flora) ---
+// --- NATURE LIST ---
+const faunaHere = window.HGPlaceOpen?.get?.(placeId)?.fauna || [];
+const faunaImage = item => item.imageCard || item.cardImage || item.image || item.img || "";
+const faunaHtml = faunaHere.length ? `
+  <div class="pc-nature-section">
+    <div class="pc-nature-section-title">Fauna</div>
+    <div class="pc-flora-row pc-nature-row">
+      ${faunaHere.map(item => {
+        const title = item.title || item.name || item.taxonomy?.norsk_navn || item.id;
+        const image = faunaImage(item);
+        return `<button type="button" class="pc-flora pc-nature-entry" data-fauna="${escapePlaceCardHTML(item.id)}">
+          ${image ? `<img src="${escapePlaceCardHTML(image)}" class="pc-person-img" alt="">` : ""}
+          <span class="pc-nature-name">${escapePlaceCardHTML(title)}</span>
+        </button>`;
+      }).join("")}
+    </div>
+  </div>` : "";
 if (natureEl) {
   const profileHtml = renderPlaceCardNatureProfile(place);
   const floraHtml = floraHere.length
@@ -1974,7 +1989,7 @@ if (natureEl) {
     `
     : "";
 
-  natureEl.innerHTML = `${profileHtml}${floraHtml}`;
+  natureEl.innerHTML = `${profileHtml}${floraHtml}${faunaHtml}`;
 
   // flora click (åpne infokort)
   natureEl.querySelectorAll("[data-flora]").forEach((/** @type {HTMLElement} */ btn) => {
@@ -1992,9 +2007,14 @@ if (wonderkammerEl) {
 
 // nature icon preview (første flora med bilde)
 if (natureIcon) {
+  const faunaPreview = faunaHere.find(faunaImage);
+  natureIcon.hidden = faunaHere.length === 0;
+  if (faunaHere.length) natureIcon.removeAttribute("aria-hidden");
   const f0 = floraHere.find(a => (a.imageCard || a.image || a.img));
   const img = f0 ? (f0.imageCard || f0.image || f0.img || "") : "";
-  if (img) {
+  if (faunaPreview) {
+    setRoundPreview(natureIcon, faunaImage(faunaPreview), "Natur", "🌿", floraHere.length + faunaHere.length);
+  } else if (img) {
     natureIcon.innerHTML = `<img src="${img}" class="pc-person-img" alt="">`;
   } else {
     const natureProfile = normalizePlaceCardNatureProfile(place);
