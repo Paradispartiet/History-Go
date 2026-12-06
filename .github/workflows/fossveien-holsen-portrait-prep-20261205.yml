@@ -51,6 +51,14 @@ jobs:
           PY
       - name: Download and verify documentary portrait
         run: python scripts/prepare-anne-holsen-portrait-20261205.py --output-dir artifacts/holsen-portrait
+      - name: Verify duplicate audit before asset commit
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('artifacts/holsen-portrait/identity-audit.json').read_text())
+          assert a['status']=='no_identity_match' and not a['matches'] and not a['parse_errors']
+          PY
       - name: Save verified portrait on preparation branch only
         run: |
           set -euo pipefail
