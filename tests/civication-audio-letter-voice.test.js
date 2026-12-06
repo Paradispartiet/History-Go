@@ -27,6 +27,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     querySelectorAll: selector => dayActions && selector.includes(".civi-lifestory-scene") ? [] : buttons, querySelector: () => null };
   let recognition;
   let repeated = 0;
+  let repeatArgs = [];
   let aborted = 0;
   let started = 0;
   class Recognition {
@@ -39,7 +40,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     window: { SpeechRecognition: Recognition, setTimeout: () => 1, clearTimeout() {} },
     document: { visibilityState: "visible", body: { classList: { contains: () => false } } },
     state, getPanel: () => panel, stopStoryAudio() {}, updateAudioControls() {},
-    audioEnabled: true, audioKey: "active", readStoryAudio() { repeated++; }
+    audioEnabled: true, audioKey: "active", readStoryAudio(...args) { repeated++; repeatArgs = args.slice(1); }
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start, end) +
     "; return {parseVoiceCommand, audioChoiceLetter, startVoiceInput, openHandsFreeAfterSpeech, voiceSceneKey, setHandsFree: value => { handsFreeEnabled = value; }}; })()", context);
@@ -49,7 +50,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     result.isFinal = true;
     rec.onresult({results: [result], resultIndex: 0});
   }
-  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
+  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, repeatArgs: () => repeatArgs, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
 }
 
 test("single letters and exact Norwegian letter names work", () => {
@@ -88,6 +89,10 @@ test("repeat command is not a game choice", () => {
   const s = setup();
   s.answer(s.listen(), "gjenta");
   assert.equal(s.repeated(), 1);
+  assert.deepEqual(s.repeatArgs(), [true, false]);
+  s.answer(s.listen(), "gjenta alternativene");
+  assert.equal(s.repeated(), 2);
+  assert.deepEqual(s.repeatArgs(), [true, true]);
   assert.deepEqual(s.clicks, []);
 });
 test("letter attribute and visible label share the same position", () => {
@@ -201,6 +206,45 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
   assert.equal(pick([...voices].reverse(), "kollega-1").voiceURI, chosen.voiceURI);
   assert.equal(pick([voices[1]], "kollega-1").voiceURI, "A");
   assert.equal(pick([voices[0]], "kollega-1"), null);
+});
+test("Bokmal narrator prefers local default voice and falls back to other Norwegian voices", () => {
+  const begin = source.indexOf("  function chooseStoryVoice(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
+  const pick = vm.runInNewContext("(function() {" + source.slice(begin, end) + "; return chooseStoryVoice; })()");
+  const voices = [
+    {lang:"nn-NO",voiceURI:"A",localService:true,default:true},
+    {lang:"no-NO",voiceURI:"B",localService:true,default:true},
+    {lang:"nb-NO",voiceURI:"C",localService:false,default:true},
+    {lang:"nb-NO",voiceURI:"D",localService:true,default:false},
+    {lang:"nb-NO",voiceURI:"E",localService:true,default:true}
+  ];
+  assert.equal(pick(voices, "").voiceURI, "E");
+  assert.equal(pick(voices.slice(0, 3), "").voiceURI, "C");
+  assert.equal(pick(voices.slice(0, 2), "").voiceURI, "B");
+  assert.equal(pick(voices.slice(0, 1), "").voiceURI, "A");
+  assert.equal(pick([...voices].reverse(), "").voiceURI, "E");
+  assert.equal(pick([], ""), null);
+});
+test("manual narrator choice cycles available Norwegian voices and keeps the cast distinct", () => {
+  const begin = source.indexOf("  function chooseStoryVoice(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
+  const voices = [
+    {lang:"nb-NO",voiceURI:"A",name:"Norsk A",localService:true},
+    {lang:"nb-NO",voiceURI:"B",name:"Norsk B",localService:true},
+    {lang:"en-US",voiceURI:"C",name:"English",localService:true}
+  ];
+  const context = {audioNarratorVoiceURI:"",window:{speechSynthesis:{getVoices:()=>voices}}};
+  const api = vm.runInNewContext("(function() {" + source.slice(begin,end) + "; return {chooseStoryVoice,cycleNarratorVoice,narratorVoiceLabel}; })()", context);
+  assert.equal(api.narratorVoiceLabel(), "Fortellerstemme: Automatisk");
+  api.cycleNarratorVoice();
+  assert.equal(context.audioNarratorVoiceURI,"A");
+  api.cycleNarratorVoice();
+  assert.equal(api.narratorVoiceLabel(),"Fortellerstemme: Norsk B");
+  assert.equal(api.chooseStoryVoice(voices,"","B").voiceURI,"B");
+  assert.equal(api.chooseStoryVoice(voices,"kollega","B").voiceURI,"A");
+  assert.equal(api.chooseStoryVoice(voices,"","missing").voiceURI,"A");
+  api.cycleNarratorVoice();
+  assert.equal(context.audioNarratorVoiceURI,"");
 });
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
@@ -338,7 +382,7 @@ test("dedicated player keeps primary controls and microphone status distinct", (
     audioSupported: () => true, voiceConstructor: () => true, atmosphereConstructor: () => true,
     audioEnabled: true, voiceSession: {}, handsFreeEnabled: true, voiceMessage: "Lytter",
     AUDIO_RATES: [0.95], audioRateIndex: 0, audioCastEnabled: true, atmosphereEnabled: false,
-    atmosphereLevel: 1, escapeHtml: value => value
+    atmosphereLevel: 1, escapeHtml: value => value, narratorVoiceLabel: () => "Fortellerstemme: Automatisk"
   });
   const html = render();
   assert.match(html, /<section class="civi-audio-player"/);
@@ -378,13 +422,14 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.ok(start > 0 && end > start);
   const stored = [];
   const context = { AUDIO_RATES: [0.75,0.95,1.15,1.35], ATMOSPHERE_LEVELS:[0.018,0.032,0.05],
-    audioRateIndex:1,audioCastEnabled:true,atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,
-    window: {localStorage:{getItem:()=>JSON.stringify({version:1,rate:3,cast:false,level:2,audioEnabled:true,handsFreeEnabled:true}),setItem:(key,value)=>stored.push([key,JSON.parse(value)])}}
+    audioRateIndex:1,audioCastEnabled:true,atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,audioNarratorVoiceURI:"",
+    window: {localStorage:{getItem:()=>JSON.stringify({version:1,rate:3,cast:false,level:2,narrator:"voice-b",audioEnabled:true,handsFreeEnabled:true}),setItem:(key,value)=>stored.push([key,JSON.parse(value)])}}
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start,end) + "; return {parseAudioPreferences,saveAudioPreferences}; })()", context);
   assert.equal(context.audioRateIndex,3);
   assert.equal(context.audioCastEnabled,false);
   assert.equal(context.atmosphereLevel,2);
+  assert.equal(context.audioNarratorVoiceURI,"voice-b");
   assert.equal(context.audioEnabled,false);
   assert.equal(context.handsFreeEnabled,false);
   assert.equal(api.parseAudioPreferences("not json"),null);
@@ -393,8 +438,9 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.equal(defaults.rate,1);
   assert.equal(defaults.cast,true);
   assert.equal(defaults.level,1);
+  assert.equal(defaults.narrator,"");
   api.saveAudioPreferences();
-  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2}]]);
+  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2,narrator:"voice-b"}]]);
 });
 
 test("narration spaces character speech and choices and cancels a pending pause", () => {
@@ -407,11 +453,8 @@ test("narration spaces character speech and choices and cancels a pending pause"
   let handsFreeStarts = 0;
   const gainTargets = [];
   const scene = {
-    querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "Kan du komme inn?"}),
-    getAttribute: name => ({
-      "data-lifestory-speaker": "kollega",
-      "data-lifestory-audio-scene": "rommet_01_melding"
-    })[name] || "true"
+    querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "«Kan du komme inn?»"}),
+    getAttribute: name => ({"data-lifestory-speaker": "kollega", "data-lifestory-audio-scene": "rommet_01_melding"})[name] || "true"
   };
   const panel = {querySelector: selector => selector === ".civi-lifestory-scene" ? scene : null};
   const buttons = ["A. Ja", "B. Nei"].map(textContent => ({
@@ -433,6 +476,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
     handsFreeEnabled: true, audioCastEnabled: true, audioRateIndex: 0, AUDIO_RATES: [0.95],
     audioSupported: () => true, voiceSurfaceActive: () => true, voiceConstructor: () => true,
     voiceChoices: () => buttons, voiceSceneKey: () => "scene-1", voiceNavigationButton: () => null,
+    audioNarratorVoiceURI: "",
     chooseStoryVoice: (_, speaker) => ({lang: "nb-NO", name: speaker || "forteller"}),
     startAtmosphere() {}, stopAtmosphere() {}, updateAudioControls() {},
     openHandsFreeAfterSpeech() { handsFreeStarts++; }
@@ -454,7 +498,6 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   advance(520);
   assert.equal(spoken.at(-1).voice.name, "kollega");
-  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
   assert.notEqual(spoken.at(-1).rate, 0.95);
   assert.notEqual(spoken.at(-1).pitch, 1);
   advance(600);
@@ -488,13 +531,46 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
-
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ B. Nei");
   const consequence = {textContent: "Kari fordeler rommene på nytt."};
   panel.querySelector = selector => selector === ".civi-lifestory-konsekvens > p" ? consequence : null;
   api.readStoryAudio(panel, true);
   assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
 });
 
+test("pronunciation preference is limited to standalone words in speech", () => {
+  const begin = source.indexOf("  function storySpeechText(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  assert.ok(begin > 0 && end > begin);
+  const speech = vm.runInNewContext(source.slice(begin, end) + "; storySpeechText");
+  assert.equal(speech("Lukt, lukt. En lukt!"), "Lokt, lokt. En lokt!");
+  assert.equal(speech("lukten, luktfri, frukt, ålukt, lukt2, LUKT"), "lukten, luktfri, frukt, ålukt, lukt2, LUKT");
+  assert.equal(speech("A. Velg lukt"), "A. Velg lokt");
+  assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text\)\)/);
+});
+test("dramatised scenes separate authored single quotes from narration without inventing dialogue", () => {
+  const begin = source.indexOf("  function storySpeechSegments(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storySpeechSegments");
+  const text = "Kari ringer: «Kan du ta tredje etasje?» Du ser på lista.";
+  const segments = split(text, "driftsleder", "telefon", "");
+  assert.deepEqual(Array.from(segments, s => [s.text, s.speaker]), [
+    ["Kari ringer:", ""], ["Kan du ta tredje etasje?", "driftsleder"], ["Du ser på lista.", ""]
+  ]);
+  for (const text of ["Kari ber om hjelp.", "Kari sier «Hei», og Ole svarer «Ja».", "Kari sier «Hei.", "Du ser ordet » på arket."]) {
+    assert.equal(split(text, "driftsleder", "samtale", "").length, 1);
+    assert.equal(split(text, "driftsleder", "samtale", "")[0].speaker, "");
+    assert.equal(split(text, "driftsleder", "samtale", "")[0].text, text);
+  }
+  assert.equal(split(text, "", "telefon", "")[0].speaker, "");
+  assert.equal(split(text, "driftsleder", "", "")[0].speaker, "");
+  assert.doesNotMatch(source, /new window\.Audio\(|renholderPilotClip|playStoryClip|storyClip/);
+});
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
