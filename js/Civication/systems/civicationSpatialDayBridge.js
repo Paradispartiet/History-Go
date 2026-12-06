@@ -739,7 +739,13 @@
       priceMinor:0,currency:"NOK",sourceUrl:"https://www.cinemateket.no/filmer/fra-nrk-arkivet-julekalender-spesial",sourceChecked:"2026-12-05",ticketRequired:true}),
     Object.freeze({"id":"cinemateket_mongoland_20261210","title":"Mongoland","venue":"Cinemateket – Tancred","date":"2026-12-10","startMinute":1245,"duration":84,"priceMinor":10000,"priceCategory":"Ordinær billett","sourceUrl":"https://www.cinemateket.no/filmer/mongoland","placeId":"cinemateket_oslo","category":"screening","currency":"NOK","sourceChecked":"2026-12-06","priceSourceUrl":"https://www.cinemateket.no/om-cinemateket/priser-og-praktisk-informasjon","priceKind":"published_category","ticketRequired":true}),
     Object.freeze({"id":"cinemateket_mongoland_20261218","title":"Mongoland","venue":"Cinemateket – Tancred","date":"2026-12-18","startMinute":1080,"duration":84,"priceMinor":10000,"priceCategory":"Ordinær billett","sourceUrl":"https://www.cinemateket.no/filmer/mongoland","placeId":"cinemateket_oslo","category":"screening","currency":"NOK","sourceChecked":"2026-12-06","priceSourceUrl":"https://www.cinemateket.no/om-cinemateket/priser-og-praktisk-informasjon","priceKind":"published_category","ticketRequired":true}),
-    Object.freeze({"id":"cinemateket_julestjernen_20261219","title":"Reisen til julestjernen","venue":"Cinemateket – Lillebil","date":"2026-12-19","startMinute":900,"duration":92,"priceMinor":6000,"priceCategory":"Barnas cinematek","sourceUrl":"https://www.cinemateket.no/filmer/reisen-til-julestjernen","placeId":"cinemateket_oslo","category":"screening","currency":"NOK","sourceChecked":"2026-12-06","priceSourceUrl":"https://www.cinemateket.no/om-cinemateket/priser-og-praktisk-informasjon","priceKind":"published_category","ticketRequired":true})
+    Object.freeze({"id":"cinemateket_julestjernen_20261219","title":"Reisen til julestjernen","venue":"Cinemateket – Lillebil","date":"2026-12-19","startMinute":900,"duration":92,"priceMinor":6000,"priceCategory":"Barnas cinematek","sourceUrl":"https://www.cinemateket.no/filmer/reisen-til-julestjernen","placeId":"cinemateket_oslo","category":"screening","currency":"NOK","sourceChecked":"2026-12-06","priceSourceUrl":"https://www.cinemateket.no/om-cinemateket/priser-og-praktisk-informasjon","priceKind":"published_category","ticketRequired":true}),
+    Object.freeze({"id":"opera_arya_20261219","title":"Arja Saijonmaa: En sång om frihet","placeId":"operahuset","venue":"Operaen – Scene 2","category":"concert","date":"2026-12-19","startMinute":1140,"duration":140,"priceMinor":58000,"maxPriceMinor":58000,"priceCategory":"Publisert billettpris","sourceUrl":"https://www.operaen.no/forestillinger/arja-saijonmaa---en-sang-om-frihet-konsert","priceSourceUrl":"https://www.operaen.no/forestillinger/arja-saijonmaa---en-sang-om-frihet-konsert","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":false}),
+    Object.freeze({"id":"opera_arya_20261220","title":"Arja Saijonmaa: En sång om frihet","placeId":"operahuset","venue":"Operaen – Scene 2","category":"concert","date":"2026-12-20","startMinute":960,"duration":140,"priceMinor":58000,"maxPriceMinor":58000,"priceCategory":"Publisert billettpris","sourceUrl":"https://www.operaen.no/forestillinger/arja-saijonmaa---en-sang-om-frihet-konsert","priceSourceUrl":"https://www.operaen.no/forestillinger/arja-saijonmaa---en-sang-om-frihet-konsert","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":false}),
+    Object.freeze({"id":"opera_finley_20261219","title":"Gerald Finley i Operaen","placeId":"operahuset","venue":"Operaen – Hovedscenen","category":"concert","date":"2026-12-19","startMinute":1080,"duration":120,"priceMinor":19500,"maxPriceMinor":59500,"priceCategory":"Laveste publiserte priskategori","sourceUrl":"https://www.operaen.no/forestillinger/gerald-finley-i-operaen-konsert/","priceSourceUrl":"https://www.operaen.no/forestillinger/gerald-finley-i-operaen-konsert/","priceKind":"published_minimum","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":false}),
+    Object.freeze({"id":"opera_orfeus_20261212","title":"Orfeus i underverdenen","placeId":"operahuset","venue":"Operaen – Hovedscenen","category":"operetta","date":"2026-12-12","startMinute":1080,"duration":170,"priceMinor":19500,"maxPriceMinor":89500,"priceCategory":"Laveste publiserte priskategori","sourceUrl":"https://www.operaen.no/forestillinger/orfeus-i-underverdenen-opera/","priceSourceUrl":"https://www.operaen.no/forestillinger/orfeus-i-underverdenen-opera/","priceKind":"published_minimum","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":false}),
+    Object.freeze({"id":"oslonye_snofall_20261209","title":"Snøfall","placeId":"oslo_nye_teater_hovedscenen","venue":"Oslo Nye – Hovedscenen","category":"theatre","date":"2026-12-09","startMinute":1080,"duration":125,"priceMinor":81000,"maxPriceMinor":81000,"priceCategory":"Ordinær billett inkl. avgift","sourceUrl":"https://oslonye.no/forestillinger/snofall/","priceSourceUrl":"https://oslonye.no/forestillinger/snofall/","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true}),
+    Object.freeze({"id":"oslonye_snofall_20261212","title":"Snøfall","placeId":"oslo_nye_teater_hovedscenen","venue":"Oslo Nye – Hovedscenen","category":"theatre","date":"2026-12-12","startMinute":840,"duration":125,"priceMinor":81000,"maxPriceMinor":81000,"priceCategory":"Ordinær billett inkl. avgift","sourceUrl":"https://oslonye.no/forestillinger/snofall/","priceSourceUrl":"https://oslonye.no/forestillinger/snofall/","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true})
   ]);
   // Keep a settled ticket separate from the attendance receipt. Calendar
   // recovery, abandonment and repeated clicks must not debit a second ticket.
@@ -830,6 +836,12 @@
     }
     return false;
   }
+  // An event may span one adjacent private phase, never work or day-end.
+  const CULTURE_PHASES=Object.freeze(["lunch","afternoon","dinner","evening"]);
+  function nextCulturePhase(phase){
+    const i=CULTURE_PHASES.indexOf(phase);
+    return i>=0?CULTURE_PHASES[i+1]||null:null;
+  }
   function cultureEventQuote(eventId) {
     const event=CULTURE_PROGRAM.find(e=>e.id===eventId);
     const cal=W.CivicationCalendar,clock=cal?.getClock?.(),now=clock?.currentMinutes;
@@ -840,7 +852,7 @@
     const place=W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.find(p=>p.id===event.placeId);
     const travel=W.CivicationTravelState;
     const minutes=travel?.estimateMapTravelMinutes?.(event.placeId);
-    const atPlace=minutes===0&&travel?.getCurrentLocation?.()?.placeId===event.placeId;
+    const atPlace=minutes===0&&travel?.getCurrentLocation?.()?.placeId===event.placeId&&!travel?.getActiveMapTrip?.();
     const social=acceptedSocialWalks().find(p=>p.kind==="cinema_mongoland"&&p.eventId===event.id&&!p.completed&&p.startMinute===event.startMinute&&p.endMinute===end&&p.placeId===event.placeId&&p.phase===clock.phase);
     const result={...event,socialMailId:social?.id||null,socialFriendName:social?.friendName||null,...cultureTicketStatus(event,clock.dayIndex,W.CivicationState?.getWallet?.()),endMinute:end,key,receiptId,dayIndex:clock.dayIndex,phase:clock.phase,
       currentMinute:now,travelMinutes:Number.isInteger(minutes)?minutes:null,
@@ -852,9 +864,9 @@
       if(active.id!==event.id)return withState("blocked");
       const extra={inProgress:true,boundary:active.boundary,fromPhase:active.fromPhase,toPhase:active.toPhase};
       const state=s=>withState(s,extra);
-      if(active.startMinute!==event.startMinute||active.endMinute!==end||active.fromPhase!=="dinner"||active.toPhase!=="evening"
-        ||active.boundary!==cal.getPhaseEndMinute?.("dinner")||active.boundary<=event.startMinute
-        ||end<=active.boundary||end>=cal.getPhaseEndMinute?.("evening")||!atPlace||!place||now!==active.boundary
+      if(active.startMinute!==event.startMinute||active.endMinute!==end||nextCulturePhase(active.fromPhase)!==active.toPhase
+        ||active.boundary!==cal.getPhaseEndMinute?.(active.fromPhase)||active.boundary<=event.startMinute
+        ||end<=active.boundary||end>=cal.getPhaseEndMinute?.(active.toPhase)||!atPlace||!place||now!==active.boundary
         ||![active.fromPhase,active.toPhase].includes(clock.phase))return state("interrupted");
       if(W.CivicationDayProgression?.isAdvanceInFlight?.()===true)return state("transitioning");
       if(!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)||cultureConflicts(now,end,atPlace,travel))return state("paused");
@@ -867,14 +879,14 @@
     if(now+minutes>event.startMinute)return withState("too_late");
     const phaseEnd=cal.getCurrentPhaseEndMinute?.();
     if(!Number.isFinite(phaseEnd)||event.startMinute>=phaseEnd)return withState("phase_boundary");
-    // Exactly one same-day dinner-to-evening boundary; no work/night skip.
-    const eveningEnd=cal.getPhaseEndMinute?.("evening");
-    const crosses=end>phaseEnd&&clock.phase==="dinner"&&Number.isFinite(eveningEnd)&&end<eveningEnd;
+    const nextPhase=nextCulturePhase(clock.phase);
+    const nextEnd=nextPhase?cal.getPhaseEndMinute?.(nextPhase):null;
+    const crosses=end>phaseEnd&&!!nextPhase&&Number.isFinite(nextEnd)&&end<nextEnd;
     if(end>=phaseEnd&&!crosses)return withState("phase_boundary");
     if(!leisurePhaseAvailable(true)||!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items))return withState("blocked");
-    if(crosses&&!cultureGateOpen("dinner","evening"))return withState("blocked");
+    if(crosses&&!cultureGateOpen(clock.phase,nextPhase))return withState("blocked");
     if(cultureConflicts(now,end,atPlace,travel,social?.id))return withState("schedule_conflict");
-    const extra=crosses?{boundary:phaseEnd,fromPhase:"dinner",toPhase:"evening"}:{};
+    const extra=crosses?{boundary:phaseEnd,fromPhase:clock.phase,toPhase:nextPhase}:{};
     if(!atPlace)return withState("travel",extra);
     return withState(now<event.startMinute?"wait":"ready",extra);
   }
@@ -940,21 +952,22 @@
       unavailable:"Reisetid eller sted ikke tilgjengelig",phase_boundary:"Arrangementet går over en fasegrense eller ligger i en senere fase",
       blocked:"Andre gjøremål eller manglende dagsplan",schedule_conflict:"Avtalen kolliderer med et annet møte",
       travel:"Reis til stedet før start",wait:"Framme – vent til start",ready:"Klar til gjennomføring",
-      phase_transition:"Pågående arrangement – gå videre til kveldsfasen",transitioning:"Dagsfasen oppdateres",
+      phase_transition:"Pågående arrangement – gå videre til neste dagsfase",transitioning:"Dagsfasen oppdateres",
       resume:"Fortsett arrangementet",paused:"Arrangementet er satt på vent av dagsoppgaver eller en avtale",
       interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
     const ticketText={paid:"Spillbillett kjøpt",available:"Billett må kjøpes før start",insufficient_funds:"Ikke nok penger",nok_inactive:"Aktiver kroneøkonomien for å kjøpe billett",invalid_history:"Billettregnskapet kan ikke bekreftes",invalid_balance:"Saldoen kan ikke bekreftes"};
     const button=(q,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'" data-civi-culture-action="'+action+'">'+escapeHtml(label)+'</button>';
     return '<h4>Kulturprogram på dagens spilldato</h4><p class="muted">Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><ul>'
-      +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+q.duration+" min · "+(q.priceMinor/100)+" kr")+'</small>'
+      +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+(q.approximateDuration?"ca. ":"")+q.duration+" min · "+(q.priceMinor/100)+" kr")+'</small>'
         +'<small>'+escapeHtml(states[q.state]||"Ikke tilgjengelig")+'</small>'
         +(q.socialFriendName?'<small>'+escapeHtml("Avtalt med "+q.socialFriendName+" · hver betaler sin egen billett")+'</small>':"")
         +(q.priceMinor>0?'<small>'+escapeHtml(q.priceCategory+" · "+(ticketText[q.ticketStatus]||"Billettstatus ukjent"))+'</small><small>Spillpris fra publisert priskategori. Ingen virkelig billett kjøpes. <a href="'+escapeHtml(q.priceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Priskilde</a></small>':q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
+        +(q.priceKind==="published_minimum"?'<small>'+escapeHtml("Publisert prisintervall: "+q.priceMinor/100+"–"+q.maxPriceMinor/100+" kr. Spillet bruker nedre prispunkt, ikke bekreftet ledig sete.")+'</small>':"")
         +(q.priceMinor>0&&q.ticketStatus==="available"&&["wait","ready"].includes(q.state)?button(q,"buy","Kjøp spillbillett · "+q.priceMinor/100+" kr"):"")
         +(Number.isInteger(q.latestDeparture)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
         +'<small><a href="'+escapeHtml(q.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small>'
         +(["travel","phase_boundary"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-map="'+escapeHtml(q.id)+'">Se sted</button>':"")
-        +(q.state==="wait"?button(q,"wait","Vent til programstart"):q.state==="ready"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete",q.boundary?"Start arrangementet":"Gjennomfør i spillet"):q.state==="phase_transition"?button(q,"advance","Gå videre til kvelden"):q.state==="resume"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete","Fullfør arrangementet"):"")
+        +(q.state==="wait"?button(q,"wait","Vent til programstart"):q.state==="ready"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete",q.boundary?"Start arrangementet":"Gjennomfør i spillet"):q.state==="phase_transition"?button(q,"advance","Gå videre til neste fase"):q.state==="resume"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete","Fullfør arrangementet"):"")
         +(q.inProgress&&q.state!=="transitioning"?button(q,"cancel","Avbryt arrangementet"):"")
         +(q.ticketStatus==="paid"&&q.state!=="completed"?'<small>Betalt spillbillett tilbakeføres ikke automatisk ved avbrudd eller uteblivelse.</small>':"")
         +'</li>').join("")+'</ul>';
@@ -1526,7 +1539,7 @@
       const action=cultureBtn.getAttribute("data-civi-culture-action");
       cultureBtn.disabled=true;
       Promise.resolve(valid?(action==="advance"?advanceCultureEventPhase(q):action==="buy"?purchaseCultureTicket(q):performCultureEvent(q,action)):{ok:false}).then(result=>{
-        try{W.showToast?.(result.ok?(result.purchased?"Spillbilletten er kjøpt.":result.completed?"Kulturarrangementet er gjennomført.":result.cancelled?"Arrangementet er avbrutt.":result.transition?"Kveldsfasen er åpnet.":result.inProgress?"Første del er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
+        try{W.showToast?.(result.ok?(result.purchased?"Spillbilletten er kjøpt.":result.completed?"Kulturarrangementet er gjennomført.":result.cancelled?"Arrangementet er avbrutt.":result.transition?"Neste dagsfase er åpnet.":result.inProgress?"Første del er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
       }).catch(()=>{}).finally(()=>{cultureBtn.disabled=false;scheduleRender();});
       return;
     }
