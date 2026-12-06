@@ -29,7 +29,7 @@ jobs:
       - name: Transfer exact candidate paths only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "$BASE"
+          git merge-base --is-ancestor "$BASE" HEAD
           git fetch origin prep/fossveien-browser-qa-20261206
           git diff --exit-code 770742f11e993d7f574e063c0aed4ca435e5ae35 "$BASE" -- data/leksikon/places/oslo/natur/leksikon_oslo_natur_batch4.json data/natur/fauna/fisk_etne.json data/natur/nature_oslo_expansion_place_map.json data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json data/stories/stories_fossveien_elvestrekning.json js/nature_place_map_bridge.js js/ui/nature-card.js js/ui/nature-explorer.js
           git restore --source="$PREP" --staged --worktree -- bilder/natur/fauna/laks_reference_20261206.webp bilder/natur/fauna/orret_reference_20261206.webp data/leksikon/places/oslo/natur/leksikon_oslo_natur_batch4.json data/natur/fauna/fisk_etne.json data/natur/nature_oslo_expansion_place_map.json data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json data/stories/stories_fossveien_elvestrekning.json js/nature_place_map_bridge.js js/ui/nature-card.js js/ui/nature-explorer.js reports/place-production/fossveien-collections-audit-20261205.json reports/place-production/fossveien-fauna-evidence-20261206.json reports/place-production/fossveien-fish-image-provenance-20261206.json reports/place-production/fossveien-fish-image-sources-20261206.json reports/place-production/fossveien-story-leksikon-review-20261206.json tests/fossveien-fauna-candidate.test.mjs
