@@ -954,6 +954,84 @@
     scheduleRender();
     return {ok:true,selected};
   }
+  // The daily agenda is a read-only projection of the shortlist and the
+  // canonical accepted invitations. Never turn a reminder into a task gate.
+  function cultureDayAgenda(){
+    const clock=W.CivicationCalendar?.getClock?.();
+    if(!Number.isInteger(clock?.currentMinutes))return [];
+    const selected=new Set(culturePlan(0).events.map(e=>e.id));
+    const accepted=acceptedSocialWalks().filter(p=>fixedCultureEvent(p.kind));
+    const travel=W.CivicationTravelState;
+    const trip=travel?.getActiveMapTrip?.();
+    return cultureEventsToday().filter(q=>selected.has(q.id)||accepted.some(p=>p.eventId===q.id)).map(q=>{
+      const appt=accepted.find(p=>p.eventId===q.id);
+      const completed=q.state==="completed";
+      const atVenue=!trip&&q.travelMinutes===0&&travel?.getCurrentLocation?.()?.placeId===q.placeId;
+      const travelling=trip?.quote?.placeId===q.placeId;
+      const minutes=trip&&!travelling?null:q.travelMinutes;
+      const latest=Number.isInteger(minutes)&&minutes>=0?q.startMinute-minutes:null;
+      const buffer=Number.isSafeInteger(q.arrivalBufferMinutes)&&q.arrivalBufferMinutes>=0?q.arrivalBufferMinutes:0;
+      const recommended=latest===null?null:latest-buffer;
+      const slack=latest===null?null:latest-clock.currentMinutes;
+      const recommendedSlack=recommended===null?null:recommended-clock.currentMinutes;
+      const status=completed?"completed":q.state==="interrupted"?"interrupted":q.inProgress?"in_progress":
+        clock.currentMinutes>q.startMinute?"missed":atVenue?"arrived":trip&&!travelling?"other_trip":
+        latest===null?"unknown":slack<0?"late":travelling?"travelling":
+        recommendedSlack<=0?"depart_now":recommendedSlack<=15?"depart_soon":"later";
+      return {...q,selected:selected.has(q.id),confirmed:!!appt,friendName:appt?.friendName||null,
+        agendaStatus:status,minutesToDeparture:slack,recommendedDeparture:recommended,
+        minutesToRecommendedDeparture:recommendedSlack,remainingMinor:completed||q.ticketStatus==="paid"?0:q.priceMinor};
+    }).sort((a,b)=>a.startMinute-b.startMinute||a.id.localeCompare(b.id));
+  }
+  function cultureDayAgendaHtml(rows=cultureDayAgenda()){
+    const fmt=n=>String(Math.floor(Math.max(0,n)/60)).padStart(2,"0")+"."+String(Math.max(0,n)%60).padStart(2,"0");
+    const labels={completed:"Gjennomført",interrupted:"Avbrutt",in_progress:"Pågående arrangement",missed:"Starttid passert",
+      arrived:"Framme",other_trip:"En annen reise pågår",unknown:"Gangtid kan ikke beregnes",late:"For sent til fots etter dagens anslag",
+      travelling:"På vei",depart_now:"Dra nå",depart_soon:"Snart tid for avreise",later:"Senere i dag"};
+    if(!rows.length)return "";
+    return '<h4>Dagens planlagte arrangementer</h4><p class="muted">Huskeliste og bekreftede venneavtaler. Ingen obligatoriske valg hoppes over.</p><ul>'+rows.map(q=>{
+      const open=["later","depart_soon","depart_now","arrived","travelling"].includes(q.agendaStatus);
+      const time=["later","depart_soon","depart_now","travelling"].includes(q.agendaStatus)&&Number.isInteger(q.recommendedDeparture)
+        ?'<small>'+escapeHtml("Anbefalt avreise kl. "+fmt(q.recommendedDeparture)+" · senest kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"";
+      return '<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute))+'</small>'
+        +'<small>'+escapeHtml(q.confirmed?"Bekreftet venneavtale"+(q.friendName?" med "+q.friendName:""):"Eget planlagt ønske")+'</small>'
+        +'<small>'+escapeHtml(labels[q.agendaStatus]||"Ikke tilgjengelig")+'</small>'+time
+        +(open?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-agenda-map="'+escapeHtml(q.id)+'">Se sted og mulige møter</button>':"")+'</li>';
+    }).join("")+'</ul>';
+  }
+  // Toast only while the game is open; the inline agenda remains visible
+  // on every render. A new runtime may announce an imminent departure again.
+  const cultureDepartureNotices=new Set();
+  function notifyCultureDepartures(rows=cultureDayAgenda()){
+    if(typeof W.showToast!=="function")return 0;
+    let count=0;
+    for(const q of rows){
+      if(!["depart_soon","depart_now","late"].includes(q.agendaStatus))continue;
+      const key=q.dayIndex+":"+q.id+":"+q.agendaStatus;
+      if(cultureDepartureNotices.has(key))continue;
+      const message=q.agendaStatus==="late"?"Du rekker ikke "+q.title+" til fots etter dagens anslag."
+        :q.agendaStatus==="depart_now"?"Dra nå til "+q.title+" (gangtidsanslag)."
+        :"Snart tid for avreise til "+q.title+".";
+      try{W.showToast(message);cultureDepartureNotices.add(key);count++;}catch{}
+    }
+    return count;
+  }
+  function decorateCultureDayAgenda(){
+    const panel=document.getElementById("civiDayPlaces")||document.getElementById("civiLifestoryPanel");
+    if(!panel)return false;
+    const old=panel.querySelector("#civiCultureDayAgenda");
+    const rows=cultureDayAgenda(),html=cultureDayAgendaHtml(rows);
+    if(!html){old?.remove();return false;}
+    if(!old||old.innerHTML!==html){
+      const section=old||document.createElement("section");
+      section.id="civiCultureDayAgenda";
+      section.setAttribute("aria-label","Dagens planlagte arrangementer");
+      section.innerHTML=html;
+      if(!old)panel.appendChild(section);
+    }
+    notifyCultureDepartures(rows);
+    return true;
+  }
   function sameCultureQuote(q,quoted){
     return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase","ticketId","ticketStatus","priceMinor","balanceMinor","socialMailId"].every(k=>q[k]===quoted[k]);
   }
@@ -1595,6 +1673,7 @@
     patchNextActionUI();
     decorateMinDay();
     reconcileDiningPayments();
+    decorateCultureDayAgenda();
     reconcileLeisureRelationships();
     decorateSocialWalks();
     decorateLeisure();
@@ -1657,6 +1736,14 @@
       try{W.showToast?.(result.ok?(result.selected?"Lagt i min arrangementsplan.":"Fjernet fra min arrangementsplan.")
         :result.reason==="overlap"?"Tidsrommet overlapper et arrangement du allerede har valgt.":"Arrangementsplanen kunne ikke endres.");}catch{}
       scheduleRender();
+      return;
+    }
+    const agendaMap=target.closest("[data-civi-culture-agenda-map]");
+    if(agendaMap){
+      event.preventDefault();
+      const q=cultureDayAgenda().find(e=>e.id===agendaMap.getAttribute("data-civi-culture-agenda-map"));
+      if(q&&["later","depart_soon","depart_now","arrived","travelling"].includes(q.agendaStatus))
+        openPlannedPlace({place_id:q.placeId,label:q.venue,purpose:"activity"});
       return;
     }
     const cultureMap=target.closest("[data-civi-culture-map]");
@@ -1774,6 +1861,9 @@
     cultureEventsToday,
     cultureProgramme,
     culturePlan,
+    cultureDayAgenda,
+    cultureDayAgendaHtml,
+    notifyCultureDepartures,
     setCulturePlan,
     cultureEventsHtml,
     cultureEventQuote,
