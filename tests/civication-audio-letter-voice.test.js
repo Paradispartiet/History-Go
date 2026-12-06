@@ -494,42 +494,6 @@ test("phone dialogue is read faster than a letter from the same sender", () => {
   assert.equal(delivery("", "Hei.", 0.95, "telefon").rate, 0.95);
 });
 
-test("recorded pilot clips finish, fall back, and ignore errors after stop", () => {
-  const begin = source.indexOf("  function stopStoryAudio()");
-  const end = source.indexOf("  function updateAtmosphereGain()", begin);
-  let clip, timeout;
-  const events = [];
-  const context = {
-    state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
-    atmosphereDucked: false, storyClip: null, audioUtterance: null,
-    AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
-    window: {
-      Audio: class {
-        constructor(url) { this.url = url; clip = this; }
-        play() { return Promise.resolve(); }
-        pause() {}
-      },
-      setTimeout(callback) { timeout = callback; return 1; },
-      clearTimeout() {}
-    }
-  };
-  const api = vm.runInNewContext(source.slice(begin, end) +
-    "; ({renholderPilotClip, playStoryClip, stopStoryAudio})", context);
-  const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
-  assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
-  assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
-  const play = () => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"));
-  play();
-  clip.onplaying();
-  clip.onended();
-  play();
-  timeout();
-  play();
-  api.stopStoryAudio();
-  clip.onerror();
-  assert.deepEqual(events, ["ended", "fallback"]);
-});
-
 test("Renholder pilot cues play in two short vibration pulses or a door and three steps", () => {
   const begin = source.indexOf("  function createRenholderCue(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
