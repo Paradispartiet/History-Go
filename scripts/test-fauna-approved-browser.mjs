@@ -2652,6 +2652,87 @@ try {
    await context.close();
   }
 
+  // Neshornbille #71: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/71_neshornbille_v2.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Neshornbille");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Neshornbille,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Neshornbille");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Neshornbille: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Hann av neshornbille (Oryctes nasicornis)."));
+    assert((await bee.getAttribute("src")).endsWith("71_neshornbille_v2.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"neshornbille-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Hann av neshornbille (Oryctes nasicornis).").isVisible());
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Neshornbille detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"neshornbille-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Dagpåfugløye #72: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/72_dagpafugloye_v3.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Dagpåfugløye");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Dagpåfugløye,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Dagpåfugløye");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Dagpåfugløye: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.getAttribute("alt"),"Dagpåfugløye");
+    assert((await bee.getAttribute("src")).endsWith("72_dagpafugloye_v3.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"dagpafugloye-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Dagpåfugløye detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"dagpafugloye-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
   // Unapproved fauna must retain a separate legacy SVG fallback.
   const context=await browser.newContext({viewport:{width,height:900}});
   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
@@ -2663,6 +2744,6 @@ try {
   await unapproved.waitFor();
   assert((await unapproved.locator("img").getAttribute("src")).startsWith("data:image/svg+xml"),"Unapproved Vespula group retains original SVG");
   await context.close();
-  console.log("Finn Fauna 70 approved originals "+width+"px: WebP, black contain, fallback, dialog and legacy SVG OK");
+  console.log("Finn Fauna 72 approved originals "+width+"px: WebP, black contain, fallback, dialog and legacy SVG OK");
  }
 } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

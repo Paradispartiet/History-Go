@@ -1,0 +1,48 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-06",
+  "speciesNumber": 71,
+  "baselineApproved": 70,
+  "approvedCountAfterRelease": 71,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Only published after final QA, CI, merge, post-merge integrity and deployment.",
+  "items": [
+    {
+      "name": "Neshornbille",
+      "catalogId": "emne_fauna_bille_neshornbille",
+      "scientificName": "Oryctes nasicornis",
+      "family": "Scarabaeidae",
+      "existingQuizId": "quiz_fauna_biller_neshornbille",
+      "src": "bilder/natur/fauna/godkjent/71_neshornbille_v2.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sizeBytes": 983690,
+      "sha256": "8a95a432daefd57c4fde3bf9f4f1d01e9acceba4c67e358dc784c9d330c19601",
+      "gitBlobSha": "7a7456ed47b4728010719bdb15280d734268c7bb",
+      "sourcePngSha256": "ad220048b95cfb4a2e244ca02d2d18d5327bbe750342ebf544586d491ca6d908",
+      "encoding": "Lossless WebP; unchanged decoded pixels from candidate V2.",
+      "sourceReferences": [
+        "https://coleonet.de/coleo/texte/oryctes.htm",
+        "https://lister.artsdatabanken.no/fremmedartslista/2023/2464"
+      ],
+      "observations": "Male example: six separate digging legs, one unbranched head horn, posterior pronotal ridge with anterior hollow. All appendages visible; black background.",
+      "limitations": "AI illustration, not a field photograph or certified identification key. Fine diagnostic structures and individual variation not certified. Existing quiz reference preserved; playable quiz not certified in illustration scope."
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "75 static contracts passed; full browser suite passed for 72 originals at 390 and 1440 px. After recomposing butterfly as landscape V3, unchanged final-species assertions rerun for both new species and legacy fallback at both widths; eight final card/detail screenshots manually inspected. All 435 previous runtime records and 70 registry entries unchanged. Five nature maps and 1538 place payloads validated. GitHub final-head CI and publication pending."
+  }
+}
