@@ -1,6 +1,7 @@
 name: Oslo Fagverk — multi-Place production batch
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - '.github/workflows/oslo-fagverk-rapid-batch.yml'
       - 'tests/oslo-three-places-fagverk-batch-20261021.test.mjs'
@@ -50,7 +51,11 @@ jobs:
         run: npm run place-open:check
       - name: Existing Place Fagverk contracts
         run: node --test tests/fagverk-place-pages.test.mjs tests/fagverk-place-substance-audit.test.mjs
+      - name: Verify five-place quiz and Knowledge parity during drafts
+        if: github.event_name == 'pull_request' && github.event.pull_request.draft == true
+        run: node --test tests/oslo-next-six-quiz-parity.test.mjs
   five-oslo-real-app:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Five Oslo Places — mobile and desktop real app
     runs-on: ubuntu-latest
     timeout-minutes: 35
