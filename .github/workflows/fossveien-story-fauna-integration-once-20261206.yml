@@ -77,7 +77,7 @@ jobs:
           }
           console.log('Fossveien runtime and shared fauna scope verified.',changed);
           JS
-      - name: Real browser QA of PlaceCard, canonical Fauna, QuizCard and Fagverk
+      - name: Real browser QA of PlaceCard, both Fauna species, QuizCard and Fagverk
         run: |
           npm run build:web
           npx playwright install --with-deps chromium webkit

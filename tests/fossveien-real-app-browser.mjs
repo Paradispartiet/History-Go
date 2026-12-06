@@ -163,7 +163,7 @@ try {
       await natureButton().waitFor({state:'visible',timeout:45000});
       await natureButton().click({timeout:15000});
       for(const asset of fishRefs){
-        const member=page.locator('[data-fauna="'+asset.id+'"]:visible').first();
+        const member=page.locator('[data-place-fauna="'+asset.id+'"]:visible').first();
         if(!(await member.isVisible()))await natureButton().click({timeout:15000});
         await member.waitFor({state:'visible',timeout:45000});
         await member.click({timeout:15000});
