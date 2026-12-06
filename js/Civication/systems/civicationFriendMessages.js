@@ -245,10 +245,10 @@
     const calendar = window.CivicationCalendar;
     const clock = calendar?.getClock?.();
     const date = calendar?.getGameDate?.(p.dayIndex);
-    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
-    if (clock?.dayIndex !== p.dayIndex || clock.phase !== p.phase
+    const meeting = window.CivicationSpatialDayBridge?.socialAppointmentWindow?.(p.kind, p.phase, clock);
+    if (clock?.dayIndex !== p.dayIndex || !meeting
       || !Number.isInteger(clock.currentMinutes) || p.startMinute <= clock.currentMinutes
-      || !Number.isFinite(phaseEnd) || p.endMinute >= phaseEnd
+      || p.startMinute < meeting.start || p.endMinute >= meeting.end
       || !/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return null;
     const label = n => String(Math.floor(n / 60)).padStart(2, "0") + "." + String(n % 60).padStart(2, "0");
     return {
@@ -293,12 +293,13 @@
     const definition=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p?.kind);
     if (!definition || p.status !== "proposed" || p.endMinute-p.startMinute!==definition.duration)
       return {ok:false, reason:"not_pending"};
+    const bridge = window.CivicationSpatialDayBridge;
     if (before?.dayIndex > p.dayIndex || (before?.dayIndex === p.dayIndex
-      && (before.currentMinutes >= p.startMinute || before.phase !== p.phase)))
+      && (before.currentMinutes >= p.startMinute || !bridge.socialAppointmentPhaseAllowed(p.kind, p.phase, before))))
       return mail.recordWalkInvitationResponse(mailId, {kind:"expired"});
     if (before?.dayIndex !== p.dayIndex) return {ok:false, reason:"not_current_day"};
     const engine = window.CivicationFriendsEngine;
-    const model = await engine?.getCityModel?.();
+    const model = await engine?.getCityModel?.(p.kind === "restaurant_visit" ? { diningPhase: p.phase } : undefined);
     const clock = calendar?.getClock?.();
     if (!model || model.dayIndex !== p.dayIndex || model.phase !== p.phase
       || clock?.dayIndex !== before.dayIndex || clock.phase !== before.phase
@@ -324,11 +325,11 @@
     if (!windows.length) return {ok:false,reason:"no_simulated_response"};
     const offset = preference.response==="counter" && [15,30].includes(preference.counterOffsetMinutes)
       ? preference.counterOffsetMinutes : 0;
-    const phaseEnd = calendar.getCurrentPhaseEndMinute?.();
-    if (!Number.isFinite(phaseEnd)) return {ok:false,reason:"clock_unavailable"};
+    const meeting = bridge.socialAppointmentWindow(p.kind, p.phase, clock);
+    if (!meeting) return {ok:false,reason:"clock_unavailable"};
     for (const w of windows) {
-      const start = Math.ceil(Math.max(p.startMinute+offset,w.fromMinute,clock.currentMinutes+1)/15)*15;
-      if (start+definition.duration>w.toMinute || start+definition.duration>=phaseEnd) continue;
+      const start = Math.ceil(Math.max(p.startMinute+offset,w.fromMinute,clock.currentMinutes+1,meeting.start)/15)*15;
+      if (start+definition.duration>w.toMinute || start+definition.duration>=meeting.end) continue;
       return mail.recordWalkInvitationResponse(mailId,start===p.startMinute
         ? {kind:"accepted",baseRelationshipLevel:row.friend.relationshipLevel}
         : {kind:"counterproposed",startMinute:start,baseRelationshipLevel:row.friend.relationshipLevel});

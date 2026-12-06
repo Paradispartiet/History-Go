@@ -1127,17 +1127,36 @@
   function isSharedReceipt(r) {
     return ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study"].includes(r?.kind);
   }
+  // Only restaurant reservations support planning into a later phase today.
+  // Execution still requires the actual phase, venue and time.
+  function socialAppointmentPhaseAllowed(kind, phase, clock) {
+    if (!clock?.phase || !phase || phaseRank(phase) >= PHASES.length) return false;
+    return phase === clock.phase || (kind === "restaurant_visit" &&
+      ["lunch", "afternoon", "evening"].includes(phase) &&
+      phaseRank(clock.phase) < phaseRank(phase));
+  }
+
+  function socialAppointmentWindow(kind, phase, clock = W.CivicationCalendar?.getClock?.()) {
+    if (!socialAppointmentPhaseAllowed(kind, phase, clock)) return null;
+    const calendar = W.CivicationCalendar;
+    const future = phase !== clock.phase;
+    const start = future ? calendar?.getPhaseEndMinute?.(PHASES[phaseRank(phase) - 1]) : 0;
+    const end = future ? calendar?.getPhaseEndMinute?.(phase) : calendar?.getCurrentPhaseEndMinute?.();
+    return Number.isInteger(start) && Number.isInteger(end) && start < end
+      ? { start, end: Math.min(end, 1440), future } : null;
+  }
+
   function canScheduleSocialWalk(proposal) {
     const clock = W.CivicationCalendar?.getClock?.();
-    const end = W.CivicationCalendar?.getCurrentPhaseEndMinute?.();
-    if (!proposal || proposal.dayIndex !== clock?.dayIndex || proposal.phase !== clock.phase
+    const meeting = socialAppointmentWindow(proposal?.kind, proposal?.phase, clock);
+    if (!proposal || !meeting || proposal.dayIndex !== clock?.dayIndex
       || !Number.isInteger(clock.currentMinutes) || !Number.isInteger(proposal.startMinute)
       || proposal.startMinute <= clock.currentMinutes || !socialActivityDefinition(proposal.kind) || proposal.endMinute !== proposal.startMinute + socialActivityDefinition(proposal.kind).duration
-      || !Number.isFinite(end) || proposal.endMinute >= Math.min(end,1440)
+      || proposal.startMinute < meeting.start || proposal.endMinute >= meeting.end
       || !socialActivityPlaceAllowed(proposal.kind,proposal.placeId)
       || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return false;
     const candidate = proposal.kind==="restaurant_visit"
-      ? (leisurePhaseAvailable() ? {travelMinutes:W.CivicationTravelState?.estimateMapTravelMinutes?.(proposal.placeId)}:null)
+      ? (meeting.future || leisurePhaseAvailable() ? {travelMinutes:W.CivicationTravelState?.estimateMapTravelMinutes?.(proposal.placeId)}:null)
       : nearbyLeisurePlaces().find(p => p.id === proposal.placeId);
     if (!candidate || !Number.isInteger(candidate.travelMinutes) || candidate.travelMinutes<0
       || clock.currentMinutes + candidate.travelMinutes > proposal.startMinute) return false;
@@ -1296,7 +1315,7 @@
       const start=p.status==="counterproposed"?p.counterStartMinute:p.startMinute;
       return p.kind==="restaurant_visit"&&["proposed","counterproposed","accepted"].includes(p.status)
         &&Array.isArray(paid)&&!paid.some(r=>r.mailId===p.id)&&!p.completed
-        &&p.dayIndex===clock?.dayIndex&&p.phase===clock.phase&&Number.isInteger(start)
+        &&p.dayIndex===clock?.dayIndex&&socialAppointmentPhaseAllowed(p.kind,p.phase,clock)&&Number.isInteger(start)
         &&clock.currentMinutes<=start?button(p.id,"cancel_dining","Avlys ubetalt besøk"):"";
     };
     const diningLabel=p=>p.kind==="restaurant_visit"&&Number.isSafeInteger(p.amountMinor)
@@ -1311,16 +1330,23 @@
           +'</small><small>'+escapeHtml(p.responseText||(p.status==="proposed"?"Venter på svar":"Ingen avtale"))+'</small>'+diningLabel(p)+controls+cancelButton(p)+'</li>';
       }).join("")
       + walks.map(p=>{
-        const here = W.CivicationTravelState?.getCurrentLocation?.();
+        const travel = W.CivicationTravelState;
+        const here = travel?.getCurrentLocation?.();
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
         const controls = p.completed || p.timeState==="elapsed" ? "" : !atPlace ? button(p.id,"map","Se møtested")
           : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
+        const travelMinutes = !atPlace && !travel?.getActiveMapTrip?.() && p.kind==="restaurant_visit" &&
+          p.timeState==="upcoming" ? travel?.estimateMapTravelMinutes?.(p.placeId) : null;
+        const departure = Number.isInteger(travelMinutes) && travelMinutes > 0
+          ? '<small>'+escapeHtml(p.startMinute-travelMinutes < clock.currentMinutes
+            ? "For sent til fots med dagens ganganslag."
+            : "Dra senest kl. "+timeLabel(p.startMinute-travelMinutes)+" til fots (anslag).")+'</small>' : "";
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(p.friendName||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
           +escapeHtml(p.completed?"Gjennomført":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
-          +'</small>'+diningLabel(p)+controls+cancelButton(p)+'</li>';
+          +'</small>'+diningLabel(p)+departure+controls+cancelButton(p)+'</li>';
       }).join("")+'</ul>';
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
@@ -1564,6 +1590,8 @@
     getDayPlan,
     nearbyLeisurePlaces,
     acceptedSocialWalks,
+    socialAppointmentPhaseAllowed,
+    socialAppointmentWindow,
     canScheduleSocialWalk,
     canCompleteSocialDining,
     reconcileDiningPayments,

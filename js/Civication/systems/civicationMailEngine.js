@@ -510,15 +510,17 @@
       const clock = window.CivicationCalendar?.getClock?.();
       if (!Number.isSafeInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes))
         return { ok:false, reason:"clock_unavailable" };
+      const bridge = window.CivicationSpatialDayBridge;
+      const phaseAllowed = bridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock.phase === p.phase);
       const expired = clock.dayIndex > p.dayIndex
-        || (clock.dayIndex === p.dayIndex && (clock.currentMinutes >= p.startMinute || clock.phase !== p.phase));
+        || (clock.dayIndex === p.dayIndex && (clock.currentMinutes >= p.startMinute || !phaseAllowed));
       if (kind === "expired" ? !expired : expired || clock.dayIndex !== p.dayIndex)
         return { ok:false, reason:"stale" };
       if (kind === "accepted" || kind === "counterproposed") {
-        const end = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+        const meeting = bridge?.socialAppointmentWindow?.(p.kind,p.phase,clock);
         const start = kind === "accepted" ? p.startMinute : response.startMinute;
         if (!Number.isInteger(start) || start <= clock.currentMinutes
-          || !Number.isFinite(end) || start + duration >= Math.min(end,1440))
+          || !meeting || start < meeting.start || start + duration >= meeting.end)
           return { ok:false, reason:"invalid_time" };
         if (kind === "accepted" && window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(p) !== true)
           return {ok:false, reason:"schedule_conflict"};
@@ -556,7 +558,8 @@
         || p.counterEndMinute !== p.counterStartMinute + (window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p.kind)?.duration ?? (p.kind==="library_shared_read"?45:p.kind==="library_shared_study"?60:30))) return {ok:false,reason:"not_pending"};
       const clock = window.CivicationCalendar?.getClock?.();
       const candidate = {...p,startMinute:p.counterStartMinute,endMinute:p.counterEndMinute};
-      if (accept && (clock?.dayIndex !== p.dayIndex || clock.phase !== p.phase
+      const phaseAllowed = window.CivicationSpatialDayBridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock?.phase === p.phase);
+      if (accept && (clock?.dayIndex !== p.dayIndex || !phaseAllowed
         || clock.currentMinutes >= candidate.startMinute
         || window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(candidate) !== true))
         return {ok:false,reason:"schedule_conflict"};
@@ -583,7 +586,8 @@
         ||!["proposed","counterproposed","accepted"].includes(p.status))
         return {ok:false,reason:"not_pending"};
       const clock=window.CivicationCalendar?.getClock?.();
-      if(clock?.dayIndex!==p.dayIndex||clock.phase!==p.phase
+      const phaseAllowed=window.CivicationSpatialDayBridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock?.phase===p.phase);
+      if(clock?.dayIndex!==p.dayIndex||!phaseAllowed
         ||!Number.isInteger(clock.currentMinutes)
         ||clock.currentMinutes>(p.status==="counterproposed"?p.counterStartMinute:p.startMinute))
         return {ok:false,reason:"stale"};

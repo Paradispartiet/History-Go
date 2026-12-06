@@ -2079,9 +2079,12 @@
     }
   }
 
-  async function getCityModel() {
+  async function getCityModel(options = {}) {
     const { locations, friends, snapshots } = await loadData();
-    const dayPhase = getCurrentPhase();
+    const clock = window.CivicationCalendar?.getClock?.();
+    const requested = options?.diningPhase;
+    const dayPhase = requested && window.CivicationSpatialDayBridge?.socialAppointmentPhaseAllowed?.("restaurant_visit", requested, clock)
+      ? requested : getCurrentPhase();
     const snapshotPhase = getActivePhase(dayPhase);
     const dayIndex = getDayIndex();
 

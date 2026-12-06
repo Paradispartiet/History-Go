@@ -178,6 +178,7 @@ function advancePhase() {
     cal.getDailySummary = getDailySummary;
     cal.resetForNewDay = resetForNewDay;
     cal.getPhaseModel = getPhaseModel;
+    cal.getMapTravelDayEndMinute = () => Math.min(1440, getPhaseMinutes("day_end", getSafeClock()));
     cal.getPhaseEndMinute = function (phase) {
       const clock = getSafeClock();
       const index = DAY_PHASES.indexOf(phase);

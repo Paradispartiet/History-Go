@@ -16,6 +16,7 @@ const context={window,localStorage,URL,Event:E,CustomEvent:E,console,setTimeout:
 const load=p=>vm.runInNewContext(read(p),{...context,document:p.endsWith("dayCalendarBridge.js")?{readyState:"complete"}:undefined});
 const scripts=["js/Civication/core/CivicationStorageAdapter.js","js/Civication/core/civicationState.js","js/Civication/core/civicationCalendar.js","js/Civication/systems/day/dayCalendarBridge.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/CivicationSocialPlaceResolver.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/civicationMailEngine.js","js/Civication/systems/civicationMealPlan.js","js/Civication/systems/civicationSpatialDayBridge.js","js/Civication/core/civicationNokBudget.js"];
 for(const p of scripts)load(p);
+load("js/Civication/systems/day/dayProgressionController.js");
 const cal=window.CivicationCalendar,travel=window.CivicationTravelState,state=window.CivicationState,
   engine=window.CivicationFriendsEngine,messages=window.CivicationFriendMessages,meal=window.CivicationMealPlan;
 const mail=()=>window.CivicationMailEngine,bridge=()=>window.CivicationSpatialDayBridge;
@@ -42,7 +43,7 @@ assert.equal(engine.activeLocations(locations,"evening").some(l=>l.id===social.l
 window.CivicationHistoryGoPlaceLayer={getPlaces:()=>[place,finPlace],getCatalogPlace:id=>[place,finPlace].find(p=>p.id===id)};
 window.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
 window.CivicationNextActionSelector={getCurrent:()=>null};
-engine.getCityModel=async()=>({dayIndex:cal.getClock().dayIndex,phase:cal.getPhase(),snapshotPhase:"evening",
+engine.getCityModel=async options=>({dayIndex:cal.getClock().dayIndex,phase:options?.diningPhase||cal.getPhase(),snapshotPhase:"evening",
   friends:rowsForDay(cal.getClock().dayIndex),locations,activeLocationIds:engine.activeLocations(locations,"evening").map(l=>l.id)});
 const now=Date.now();
 const menu={restaurant:{id:"fixture-db-engebret",slug:"engebret-cafe-oslo",name:"Engebret Café",city:"Oslo",address:"Bankplassen 1, 0151 Oslo",latitude:59.9089512,longitude:10.742127100000062},
@@ -187,16 +188,39 @@ async function main(){
   assert.equal(currentMeal.prepareDiningSelection(finMenu).ok,true);
   assert.equal(currentMeal.getDiningSelection(place.id),null);
   assert.equal(currentMeal.getDiningSelection(finPlace.id).quote.amountMinor,7900);
-  arriveEarlier(finPlace,"evening",1155);
+  // Confirm the fictional 19:30 agreement while still at Jernbanetorget at 17:05.
+  cal.setClock({phase:"morning",currentMinutes:480});
+  const station={id:"jernbanetorget",name:"Jernbanetorget",lat:59.91094,lon:10.75034};
+  assert.equal(travel.takeMapTravel(station,travel.previewMapTravel(station)).ok,true);
+  cal.setClock({phase:"dinner",currentMinutes:1025});
+  const diningRow=currentMeal.getDiningSelection(finPlace.id).row;
+  const finProposal={...proposal,placeId:finPlace.id,placeName:finPlace.name,dayIndex:4,diningRow,
+    restaurantId:finMenu.restaurant.id,dishName:finMenu.dish.name,amountMinor:7900};
   const finAction=engine.handleFriendAction("invite",mariam.id,{friend:mariam,snapshot:finRow(4).presence,phase:"evening",locations});
   assert.equal(finAction.ok,true);
-  const finInvite=window.CivicationFriendMessages.registerWalkInvitation(finAction,{...proposal,
-    placeId:finPlace.id,placeName:finPlace.name,dayIndex:4,diningRow:currentMeal.getDiningSelection(finPlace.id).row,
-    restaurantId:finMenu.restaurant.id,dishName:finMenu.dish.name,amountMinor:7900});
-  assert.equal(finInvite.ok,true);
+  assert.equal(bridge().canScheduleSocialWalk({...finProposal,dayIndex:5}),false);
+  assert.equal(bridge().canScheduleSocialWalk({...finProposal,startMinute:1140,endMinute:1170}),false,"not enough time to walk");
+  assert.equal(bridge().canScheduleSocialWalk({...finProposal,amountMinor:1}),false,"no price substitution");
+  assert.equal(bridge().socialAppointmentPhaseAllowed("park_walk","evening",cal.getClock()),false);
+  const finInvite=window.CivicationFriendMessages.registerWalkInvitation(finAction,finProposal);
+  assert.equal(finInvite.ok,true,JSON.stringify(finInvite));
+  assert.equal(window.CivicationFriendMessages.registerWalkInvitation(finAction,finProposal).reason,"already_proposed_today");
   const finId=finInvite.event.id;
   assert.equal((await window.CivicationFriendMessages.simulateWalkInvitationResponse(finId)).proposal.status,"accepted");
-  assert.equal(window.CivicationState.getWallet().balance,142);
+  assert.equal(bridge().acceptedSocialWalks().find(p=>p.id===finId)?.timeState,"upcoming");
+  assert.equal(bridge().socialWalkAction(finId,"wait").ok,false,"cannot skip walking or the scheduled phase");
+  assert.equal(state.getWallet().balance,142);
+  assert.equal(cal.getClock().currentMinutes,1025);
+  assert.equal(cal.getClock().phase,"dinner");
+  assert.equal(travel.getCurrentLocation().placeId,station.id);
+  const walk=travel.previewMapTravel(finPlace);
+  assert.equal(walk.durationMinutes,141);
+  assert.equal(walk.arrivalMinute,1166);
+  assert.equal((await travel.travelAcrossDayPhase(finPlace,walk)).ok,true);
+  assert.equal(cal.getClock().phase,"evening");
+  assert.equal(cal.getClock().currentMinutes,1166);
+  assert.equal(state.getWallet().balance,142,"arrival does not debit a meal");
+  assert.equal(bridge().acceptedSocialWalks().find(p=>p.id===finId)?.timeState,"upcoming");
   assert.equal(bridge().socialWalkAction(finId,"wait").ok,true);
   assert.equal(cal.getClock().currentMinutes,1170);
   assert.equal(bridge().socialWalkAction(finId,"complete").ok,true);
