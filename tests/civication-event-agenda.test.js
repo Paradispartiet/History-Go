@@ -108,7 +108,7 @@ async function main(){
   assert.equal(bridge.cultureEventsHtml().includes("Ingen registrerte arrangementer på dagens spilldato"),true);
   assert.equal(bridge.cultureProgramme().some(e=>e.id===show20),true);
   assert.equal(bridge.cultureProgramme().some(e=>e.id===match),false);
-  day(15,"morning",480);
+  day(15,"morning",420);
   arrive(science);
   cal.setClock({phase:"lunch",currentMinutes:780});
   assert.equal(bridge.cultureEventsToday().length,4);
@@ -124,7 +124,7 @@ async function main(){
   assert.equal(clock().currentMinutes,820);
   assert.equal(q(show19).state,"completed");
   assert.equal(bridge.purchaseCultureTicket(q(show19)).ok,false);
-  day(16,"morning",480);
+  day(16,"morning",420);
   arrive(science);
   cal.setClock({phase:"lunch",currentMinutes:780});
   assert.equal(q(show20).state,"ready");
