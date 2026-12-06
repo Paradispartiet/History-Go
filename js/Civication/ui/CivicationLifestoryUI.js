@@ -820,6 +820,9 @@
   // of the player. Session-only by design; a reload never starts speaking.
   let audioEnabled = false;
   let audioKey = "";
+  // Session-only checkpoint. No automatic playback and no account data.
+  /** @type {{key: string, segment: string}|null} */
+  let audioCheckpoint = null;
   let narratedDayPhaseKey = "";
   let audioGeneration = 0;
   let audioPauseTimer = 0;
@@ -1404,8 +1407,8 @@
     return {rate: rate * pace, pitch};
   }
 
-  /** @param {HTMLElement} panel @param {boolean} [force] */
-  function readStoryAudio(panel, force = false) {
+  /** @param {HTMLElement} panel @param {boolean} [force] @param {boolean} [resume] */
+  function readStoryAudio(panel, force = false, resume = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
     audioOwner = panel;
     if (!voiceSurfaceActive(panel)) {
@@ -1437,6 +1440,7 @@
     const key = JSON.stringify([state?.rolle, state?.dag, state?.fase,
       voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices]);
     if (!force && key === audioKey) return;
+    const saved = resume && audioCheckpoint?.key === key ? audioCheckpoint : null;
     audioKey = key;
     stopStoryAudio();
     startAtmosphere(panel);
@@ -1469,7 +1473,18 @@
           : voiceConstructor() ? "Trykk på mikrofonen og si bare bokstaven, eller trykk på svaret." : "Velg et tilgjengelig svar på skjermen.")
         : "Fortsett med handlingene som vises på skjermen.", speaker: "", pauseBefore: 420}
     ].filter(segment => segment.text);
-    let index = 0;
+    // Phase markers are optional on automatic reads, so use an identity that
+    // does not shift the authored segments when a marker is present.
+    const markerIndex = markerSegment ? segments.indexOf(markerSegment) : -1;
+    /** @param {number} position */
+    const segmentId = position => markerIndex === position ? "phase" : String(position - (markerIndex >= 0 && markerIndex < position ? 1 : 0));
+    const savedIndex = saved ? segments.findIndex((_, position) => segmentId(position) === saved.segment) : -1;
+    let index = Math.max(0, savedIndex);
+    const choiceIndex = segments.indexOf(choiceIntro);
+    if (choiceIndex >= 0 && index > choiceIndex) {
+      atmosphereDucked = true;
+      updateAtmosphereGain();
+    }
     function next() {
       if (generation !== audioGeneration || !audioEnabled) return;
       if (!voiceSurfaceActive(panel)) {
@@ -1482,12 +1497,14 @@
         return;
       }
       if (index >= segments.length) {
+        audioCheckpoint = null;
         stopAtmosphere();
         audioUtterance = null;
         updateAudioControls(panel, "Opplesningen er ferdig.");
         openHandsFreeAfterSpeech(panel, spokenSceneKey);
         return;
       }
+      audioCheckpoint = {key, segment: segmentId(index)};
       const segment = segments[index++];
       if (segment === choiceIntro) {
         atmosphereDucked = true;
@@ -1502,6 +1519,7 @@
           next();
           return;
         }
+        audioCheckpoint = {key, segment: segmentId(index)};
         const pause = following.speaker !== segment.speaker ? Math.max(520, following.pauseBefore ?? 0) : following.pauseBefore ?? 240;
         audioPauseTimer = window.setTimeout(() => {
           audioPauseTimer = 0;
@@ -1601,7 +1619,7 @@
     } else if (command.hasAttribute("data-lifestory-audio-toggle")) {
       handsFreeEnabled = false; stopVoiceInput(); audioEnabled = !audioEnabled;
       audioKey = "";
-      if (audioEnabled) readStoryAudio(panel, true);
+      if (audioEnabled) readStoryAudio(panel, true, true);
       else { stopStoryAudio(); updateAudioControls(panel); }
     } else { stopVoiceInput(); readStoryAudio(panel, true); }
     return true;
@@ -2400,7 +2418,7 @@
         stopVoiceInput();
         audioEnabled = !audioEnabled && audioSupported();
         audioKey = "";
-        if (audioEnabled) readStoryAudio(/** @type {HTMLElement} */ (panel), true);
+        if (audioEnabled) readStoryAudio(/** @type {HTMLElement} */ (panel), true, true);
         else { stopStoryAudio(); updateAudioControls(/** @type {HTMLElement} */ (panel)); }
         return;
       }
