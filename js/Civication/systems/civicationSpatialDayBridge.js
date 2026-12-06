@@ -748,7 +748,10 @@
     Object.freeze({"id":"oslonye_snofall_20261212","title":"Snøfall","placeId":"oslo_nye_teater_hovedscenen","venue":"Oslo Nye – Hovedscenen","category":"theatre","date":"2026-12-12","startMinute":840,"duration":125,"priceMinor":81000,"maxPriceMinor":81000,"priceCategory":"Ordinær billett inkl. avgift","sourceUrl":"https://oslonye.no/forestillinger/snofall/","priceSourceUrl":"https://oslonye.no/forestillinger/snofall/","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true}),
     Object.freeze({"id":"munch_museumsmandag_20261207","title":"Museumsmandag – sesongens utstillinger","placeId":"munch_museet","venue":"MUNCH","category":"museum_tour","date":"2026-12-07","startMinute":780,"duration":30,"priceMinor":22000,"priceCategory":"Voksen inngangsbillett – omvisning inkludert","sourceUrl":"https://www.munch.no/hva_skjer/museumsmandag-gratis-omvisning-munch/","priceSourceUrl":"https://www.munch.no/besok-oss/","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true}),
     Object.freeze({"id":"munch_museumsmandag_20261214","title":"Museumsmandag – sesongens utstillinger","placeId":"munch_museet","venue":"MUNCH","category":"museum_tour","date":"2026-12-14","startMinute":780,"duration":30,"priceMinor":22000,"priceCategory":"Voksen inngangsbillett – omvisning inkludert","sourceUrl":"https://www.munch.no/hva_skjer/museumsmandag-gratis-omvisning-munch/","priceSourceUrl":"https://www.munch.no/besok-oss/","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true}),
-    Object.freeze({"id":"jordal_vif_lillehammer_20261217","title":"Vålerenga – Lillehammer","placeId":"jordal_amfi","venue":"Jordal Amfi","category":"ice_hockey","date":"2026-12-17","startMinute":1110,"duration":150,"priceMinor":22000,"priceCategory":"Publisert fra-pris","sourceUrl":"https://vif-hockey.ticketco.events/no/nb/e/vaalerengaishockey__lillehammer/e2207843-719f-4698-918d-b6bc581c4ffa","priceSourceUrl":"https://www.visitoslo.com/no/event/v-lerenga-lillehammer-2","priceKind":"published_minimum","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true})
+    Object.freeze({"id":"jordal_vif_lillehammer_20261217","title":"Vålerenga – Lillehammer","placeId":"jordal_amfi","venue":"Jordal Amfi","category":"ice_hockey","date":"2026-12-17","startMinute":1110,"duration":150,"priceMinor":22000,"priceCategory":"Publisert fra-pris","sourceUrl":"https://vif-hockey.ticketco.events/no/nb/e/vaalerengaishockey__lillehammer/e2207843-719f-4698-918d-b6bc581c4ffa","priceSourceUrl":"https://www.visitoslo.com/no/event/v-lerenga-lillehammer-2","priceKind":"published_minimum","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true}),
+    Object.freeze({"id":"intility_vif_rosenborg_20261205","title":"Vålerenga – Rosenborg","placeId":"intility_arena","venue":"Intility Arena","category":"football","date":"2026-12-05","startMinute":1080,"duration":120,"priceMinor":24900,"priceCategory":"Intilitytribunen – voksen, felt 101/102 og 107/108","sourceUrl":"https://vif-fotball.ticketco.events/no/nb/m/e/vaalerenga__rosenborg26","priceSourceUrl":"https://vif-fotball.ticketco.events/no/nb/m/e/vaalerenga__rosenborg26","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":true,"arrivalBufferMinutes":45,"arrivalSourceUrl":"https://www.vif-fotball.no/nyheter/over-12.000-solgte"}),
+    Object.freeze({"id":"teknisk_vitenshow_20261219","title":"Vitenshow","placeId":"teknisk_museum","venue":"Norsk Teknisk Museum – Auditoriet","category":"science_show","date":"2026-12-19","startMinute":780,"duration":40,"priceMinor":20500,"priceCategory":"Voksen inngangsbillett – aktivitet inkludert","sourceUrl":"https://www.tekniskmuseum.no/program/juleprogram-19-20-desember","priceSourceUrl":"https://www.tekniskmuseum.no/billetter?lang=en","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":false,"registrationRequired":true}),
+    Object.freeze({"id":"teknisk_vitenshow_20261220","title":"Vitenshow","placeId":"teknisk_museum","venue":"Norsk Teknisk Museum – Auditoriet","category":"science_show","date":"2026-12-20","startMinute":780,"duration":40,"priceMinor":20500,"priceCategory":"Voksen inngangsbillett – aktivitet inkludert","sourceUrl":"https://www.tekniskmuseum.no/program/juleprogram-19-20-desember","priceSourceUrl":"https://www.tekniskmuseum.no/billetter?lang=en","priceKind":"published_category","sourceChecked":"2026-12-06","currency":"NOK","ticketRequired":true,"approximateDuration":false,"registrationRequired":true})
   ]);
   // Keep a settled ticket separate from the attendance receipt. Calendar
   // recovery, abandonment and repeated clicks must not debit a second ticket.
@@ -894,7 +897,27 @@
     return withState(now<event.startMinute?"wait":"ready",extra);
   }
   function cultureEventsToday(){
-    return CULTURE_PROGRAM.map(e=>cultureEventQuote(e.id)).filter(Boolean);
+    return CULTURE_PROGRAM.map(e=>cultureEventQuote(e.id)).filter(Boolean)
+      .sort((a,b)=>a.startMinute-b.startMinute||a.id.localeCompare(b.id));
+  }
+  // Browsing future game dates does not create a quote, reservation, ticket
+  // or simulated friend response. Location, balance and inbox must be
+  // evaluated on the event day, not projected from today's position.
+  function cultureProgramme(daysAhead=14){
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.();
+    if(!Number.isSafeInteger(clock?.dayIndex)||clock.dayIndex<1||!Number.isInteger(daysAhead)||daysAhead<0||daysAhead>31)return [];
+    const dates=new Map();
+    for(let offset=0;offset<=daysAhead;offset++){
+      const date=cal.getGameDate?.(clock.dayIndex+offset);
+      if(validCultureDate(date)&&!dates.has(date))dates.set(date,offset);
+    }
+    if(!dates.has(cal.getGameDate?.(clock.dayIndex)))return [];
+    return CULTURE_PROGRAM.filter(e=>dates.has(e.date)).map(e=>{
+      const daysUntil=dates.get(e.date);
+      return daysUntil===0?{...cultureEventQuote(e.id),daysUntil}:{
+        ...e,daysUntil,endMinute:e.startMinute+e.duration,state:"future",travelMinutes:null,latestDeparture:null
+      };
+    }).sort((a,b)=>a.date.localeCompare(b.date)||a.startMinute-b.startMinute||a.id.localeCompare(b.id));
   }
   function sameCultureQuote(q,quoted){
     return q&&quoted&&["id","dayIndex","phase","currentMinute","startMinute","endMinute","state","boundary","fromPhase","toPhase","ticketId","ticketStatus","priceMinor","balanceMinor","socialMailId"].every(k=>q[k]===quoted[k]);
@@ -947,10 +970,11 @@
     scheduleRender();
     return {ok:true,completed:complete,inProgress:startCross,minutes:nextMinute-q.currentMinute};
   }
-  function cultureEventsHtml(){
+  function cultureEventsHtml(upcomingOpen=false){
     const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
-    const events=cultureEventsToday();
-    if(!events.length)return "";
+    const programme=cultureProgramme();
+    const events=programme.filter(e=>e.daysUntil===0),upcoming=programme.filter(e=>e.daysUntil>0);
+    if(!programme.length)return "";
     const states={completed:"Gjennomført",missed:"Arrangementet har startet",too_late:"Du rekker ikke fram til start",
       unavailable:"Reisetid eller sted ikke tilgjengelig",phase_boundary:"Arrangementet går over en fasegrense eller ligger i en senere fase",
       blocked:"Andre gjøremål eller manglende dagsplan",schedule_conflict:"Avtalen kolliderer med et annet møte",
@@ -960,22 +984,26 @@
       interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
     const ticketText={paid:"Spillbillett kjøpt",available:"Billett må kjøpes før start",insufficient_funds:"Ikke nok penger",nok_inactive:"Aktiver kroneøkonomien for å kjøpe billett",invalid_history:"Billettregnskapet kan ikke bekreftes",invalid_balance:"Saldoen kan ikke bekreftes"};
     const button=(q,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'" data-civi-culture-action="'+action+'">'+escapeHtml(label)+'</button>';
-    return '<h4>Kulturprogram på dagens spilldato</h4><p class="muted">Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><ul>'
-      +events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+(q.approximateDuration?"ca. ":"")+q.duration+" min · "+(q.priceMinor/100)+" kr")+'</small>'
+    return '<h4>Arrangementer</h4><p class="muted">Kultur og idrett på spilldatoen. Datert programgrunnlag, ikke levende billettsalg. Ingen plass reserveres.</p><h5>I dag</h5>'
+      +(events.length?'<ul>'+events.map(q=>'<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute)+" · "+(q.approximateDuration?"ca. ":"")+q.duration+" min · "+(q.priceMinor/100)+" kr")+'</small>'
         +'<small>'+escapeHtml(states[q.state]||"Ikke tilgjengelig")+'</small>'
         +(q.socialFriendName?'<small>'+escapeHtml("Avtalt med "+q.socialFriendName+" · hver betaler sin egen billett")+'</small>':"")
         +(q.priceMinor>0?'<small>'+escapeHtml(q.priceCategory+" · "+(ticketText[q.ticketStatus]||"Billettstatus ukjent"))+'</small><small>Spillpris fra publisert priskategori. Ingen virkelig billett kjøpes. <a href="'+escapeHtml(q.priceSourceUrl)+'" target="_blank" rel="noopener noreferrer">Priskilde</a></small>':q.ticketRequired?'<small>Kilden krever plassbillett. Ingen faktisk billett utstedes.</small>':"")
         +(q.category==="museum_tour"?'<small>Omvisningen er gratis, men krever gyldig inngangsbillett. Spillbilletten dekker inngang. Ingen ekte drop-in-plass reserveres.</small>':"")
-        +(q.category==="ice_hockey"?'<small>Spillet bruker arrangørens planlagte arrangementsvindu, inkludert pauser. Faktisk kampslutt kan variere.</small>':"")
+        +(["ice_hockey","football"].includes(q.category)?'<small>Spillet bruker arrangørens planlagte arrangementsvindu, inkludert pauser. Faktisk kampslutt kan variere.</small>':"")
+        +(q.registrationRequired?'<small>Kilden krever påmelding i resepsjonen. Ingen ekte påmelding foretas.</small>':"")
         +(q.priceKind==="published_minimum"?'<small>'+escapeHtml((Number.isSafeInteger(q.maxPriceMinor)?"Publisert prisintervall: "+q.priceMinor/100+"–"+q.maxPriceMinor/100:"Publisert fra-pris: "+q.priceMinor/100)+" kr. Spillet bruker nedre prispunkt, ikke bekreftet ledig sete eller rabattberettigelse.")+'</small>':"")
         +(q.priceMinor>0&&q.ticketStatus==="available"&&["wait","ready"].includes(q.state)?button(q,"buy","Kjøp spillbillett · "+q.priceMinor/100+" kr"):"")
         +(Number.isInteger(q.latestDeparture)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
+        +(Number.isInteger(q.arrivalBufferMinutes)&&Number.isInteger(q.travelMinutes)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)
+          ?'<small>'+escapeHtml("Anbefalt framme kl. "+fmt(q.startMinute-q.arrivalBufferMinutes)+(q.travelMinutes>0?" · anbefalt avreise kl. "+fmt(Math.max(0,q.startMinute-q.arrivalBufferMinutes-q.travelMinutes)):""))+' · <a href="'+escapeHtml(q.arrivalSourceUrl)+'" target="_blank" rel="noopener noreferrer">Arrangørens oppmøteråd</a></small>':"")
         +'<small><a href="'+escapeHtml(q.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small>'
         +(["travel","phase_boundary"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-map="'+escapeHtml(q.id)+'">Se sted</button>':"")
         +(q.state==="wait"?button(q,"wait","Vent til programstart"):q.state==="ready"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete",q.boundary?"Start arrangementet":"Gjennomfør i spillet"):q.state==="phase_transition"?button(q,"advance","Gå videre til neste fase"):q.state==="resume"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete","Fullfør arrangementet"):"")
         +(q.inProgress&&q.state!=="transitioning"?button(q,"cancel","Avbryt arrangementet"):"")
         +(q.ticketStatus==="paid"&&q.state!=="completed"?'<small>Betalt spillbillett tilbakeføres ikke automatisk ved avbrudd eller uteblivelse.</small>':"")
-        +'</li>').join("")+'</ul>';
+        +'</li>').join("")+'</ul>':'<p>Ingen registrerte arrangementer på dagens spilldato.</p>')
+      +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Ingen forhåndskjøp eller avtaler her.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small><small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
   }
   function outdoorActivityQuote(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
@@ -1106,7 +1134,7 @@
     if (!panel) return false;
     const old = panel.querySelector("#" + LEISURE_ID);
     const suggestions = nearbyLeisurePlaces();
-    const culture=cultureEventsHtml();
+    const culture=cultureEventsHtml(old?.querySelector("[data-civi-upcoming-programme]")?.open===true);
     if (!suggestions.length&&!culture) { old?.remove(); return false; }
     const html =culture+(suggestions.length? '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
       + suggestions.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
@@ -1118,7 +1146,7 @@
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
     section.id = LEISURE_ID;
-    section.setAttribute("aria-label", "Steder å utforske");
+    section.setAttribute("aria-label", "Arrangementer og steder å utforske");
     section.innerHTML = html;
     if (!old) panel.appendChild(section);
     return true;
@@ -1685,6 +1713,8 @@
     socialWalkAction,
     outdoorActivityQuote,
     cultureEventsToday,
+    cultureProgramme,
+    cultureEventsHtml,
     cultureEventQuote,
     purchaseCultureTicket,
     advanceCultureEventPhase,
