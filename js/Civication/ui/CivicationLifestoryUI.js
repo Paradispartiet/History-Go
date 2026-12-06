@@ -1076,24 +1076,47 @@
   const AUDIO_RATES = [0.75, 0.95, 1.15, 1.35];
   let audioRateIndex = 1;
   let audioCastEnabled = true;
+  let audioNarratorVoiceURI = "";
 
-  /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker */
-  function chooseStoryVoice(voices, speaker) {
+  /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker @param {string} [preferredURI] */
+  function chooseStoryVoice(voices, speaker, preferredURI = "") {
+    const norwegian = rankedStoryVoices(voices);
+    const narrator = norwegian.find(voice => voice.voiceURI === preferredURI) || norwegian[0];
+    if (!narrator) return null;
+    if (!speaker || norwegian.length === 1) return narrator;
+    const cast = norwegian.filter(voice => voice.voiceURI !== narrator.voiceURI);
+    if (!cast.length) return narrator;
+    let hash = 0;
+    for (const character of speaker) hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
+    return cast[hash % cast.length];
+  }
+
+  /** @param {SpeechSynthesisVoice[]} voices */
+  function rankedStoryVoices(voices) {
     // The authored Norwegian story text is Bokmål. Prefer a matching
     // voice, then offline availability and the device's default voice.
     /** @param {SpeechSynthesisVoice} voice */
     const languageRank = voice => /^nb(-|_|$)/i.test(voice.lang) ? 0
       : /^no(-|_|$)/i.test(voice.lang) ? 1 : 2;
-    const norwegian = voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
+    return voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
       .sort((a, b) => languageRank(a) - languageRank(b)
         || Number(Boolean(b.localService)) - Number(Boolean(a.localService))
         || Number(Boolean(b.default)) - Number(Boolean(a.default))
         || a.voiceURI.localeCompare(b.voiceURI));
-    if (!norwegian.length) return null;
-    if (!speaker || norwegian.length === 1) return norwegian[0];
-    let hash = 0;
-    for (const character of speaker) hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
-    return norwegian[1 + hash % (norwegian.length - 1)];
+  }
+
+  function availableStoryVoices() {
+    return rankedStoryVoices(window.speechSynthesis?.getVoices?.() || []);
+  }
+
+  function narratorVoiceLabel() {
+    const chosen = availableStoryVoices().find(voice => voice.voiceURI === audioNarratorVoiceURI);
+    return "Fortellerstemme: " + (chosen ? chosen.name : "Automatisk");
+  }
+
+  function cycleNarratorVoice() {
+    const options = ["", ...new Set(availableStoryVoices().map(voice => voice.voiceURI).filter(Boolean))];
+    audioNarratorVoiceURI = options[(options.indexOf(audioNarratorVoiceURI) + 1) % options.length];
   }
 
   /** @param {HTMLElement} panel @param {HTMLElement} target */
@@ -1102,7 +1125,8 @@
     const cast = target.closest("[data-lifestory-audio-cast]");
     const atmosphere = target.closest("[data-lifestory-atmosphere]");
     const level = target.closest("[data-lifestory-atmosphere-level]");
-    if (!rate && !cast && !atmosphere && !level) return false;
+    const narrator = target.closest("[data-lifestory-narrator-voice]");
+    if (!rate && !cast && !atmosphere && !level && !narrator) return false;
     if (atmosphere) {
       atmosphereEnabled = !atmosphereEnabled;
       if (atmosphereEnabled) {
@@ -1119,7 +1143,8 @@
     }
     if (rate) audioRateIndex = (audioRateIndex + 1) % AUDIO_RATES.length;
     if (cast) audioCastEnabled = !audioCastEnabled;
-    if (rate || cast || level) saveAudioPreferences();
+    if (narrator) cycleNarratorVoice();
+    if (rate || cast || level || narrator) saveAudioPreferences();
     updateAudioControls(panel);
     // Never open a microphone or start playback just by changing settings.
     // A running narration uses the new preference at its next segment.
@@ -1149,6 +1174,7 @@
       return {
         rate: Number.isInteger(value.rate) && value.rate >= 0 && value.rate < AUDIO_RATES.length ? value.rate : 1,
         cast: typeof value.cast === "boolean" ? value.cast : true,
+        narrator: typeof value.narrator === "string" && value.narrator.length <= 512 ? value.narrator : "",
         level: Number.isInteger(value.level) && value.level >= 0 && value.level < ATMOSPHERE_LEVELS.length ? value.level : 1
       };
     } catch { return null; }
@@ -1160,6 +1186,7 @@
       if (!prefs) return;
       audioRateIndex = prefs.rate;
       audioCastEnabled = prefs.cast;
+      audioNarratorVoiceURI = prefs.narrator;
       atmosphereLevel = prefs.level;
     } catch { /* storage disabled: default settings remain usable */ }
   }
@@ -1167,7 +1194,7 @@
   function saveAudioPreferences() {
     try {
       window.localStorage?.setItem(AUDIO_PREFS_KEY, JSON.stringify({
-        version: 1, rate: audioRateIndex, cast: audioCastEnabled, level: atmosphereLevel
+        version: 1, rate: audioRateIndex, cast: audioCastEnabled, level: atmosphereLevel, narrator: audioNarratorVoiceURI
       }));
     } catch { /* settings remain effective for this session */ }
   }
@@ -1324,6 +1351,7 @@
         + String(AUDIO_RATES[audioRateIndex]).replace(".", ",") + '×</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-cast aria-pressed="'
         + String(audioCastEnabled) + '">' + (audioCastEnabled ? "Ulike stemmer: på" : "Ulike stemmer: av") + '</button>'
+        + '<button type="button" class="civi-lifestory-choice" data-lifestory-narrator-voice>' + escapeHtml(narratorVoiceLabel()) + '</button>'
       + (atmosphereConstructor() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-atmosphere aria-pressed="'
         + String(atmosphereEnabled) + '">' + (atmosphereEnabled ? "Miljølyd: på" : "Miljølyd: av") + '</button>'
         + '<button type="button" class="civi-lifestory-choice" data-lifestory-atmosphere-level>Miljøvolum: '
@@ -1363,6 +1391,8 @@
     updateAtmosphereControls(panel);
     const rate = panel.querySelector("[data-lifestory-audio-rate]");
     const cast = panel.querySelector("[data-lifestory-audio-cast]");
+    const narrator = panel.querySelector("[data-lifestory-narrator-voice]");
+    if (narrator) narrator.textContent = narratorVoiceLabel();
     if (rate) rate.textContent = "Lesehastighet: " + String(AUDIO_RATES[audioRateIndex]).replace(".", ",") + "×";
     if (cast) {
       cast.setAttribute("aria-pressed", String(audioCastEnabled));
@@ -1608,7 +1638,7 @@
       function speakSegment() {
         const utterance = new window.SpeechSynthesisUtterance(storySpeechText(segment.text));
         const speaker = audioCastEnabled ? segment.speaker : "";
-        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
+        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker, audioNarratorVoiceURI);
         if (voice) utterance.voice = voice;
         utterance.lang = voice?.lang || "nb-NO";
         const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);

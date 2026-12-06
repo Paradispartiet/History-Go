@@ -220,6 +220,27 @@ test("Bokmal narrator prefers local default voice and falls back to other Norweg
   assert.equal(pick([...voices].reverse(), "").voiceURI, "E");
   assert.equal(pick([], ""), null);
 });
+test("manual narrator choice cycles available Norwegian voices and keeps the cast distinct", () => {
+  const begin = source.indexOf("  function chooseStoryVoice(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
+  const voices = [
+    {lang:"nb-NO",voiceURI:"A",name:"Norsk A",localService:true},
+    {lang:"nb-NO",voiceURI:"B",name:"Norsk B",localService:true},
+    {lang:"en-US",voiceURI:"C",name:"English",localService:true}
+  ];
+  const context = {audioNarratorVoiceURI:"",window:{speechSynthesis:{getVoices:()=>voices}}};
+  const api = vm.runInNewContext("(function() {" + source.slice(begin,end) + "; return {chooseStoryVoice,cycleNarratorVoice,narratorVoiceLabel}; })()", context);
+  assert.equal(api.narratorVoiceLabel(), "Fortellerstemme: Automatisk");
+  api.cycleNarratorVoice();
+  assert.equal(context.audioNarratorVoiceURI,"A");
+  api.cycleNarratorVoice();
+  assert.equal(api.narratorVoiceLabel(),"Fortellerstemme: Norsk B");
+  assert.equal(api.chooseStoryVoice(voices,"","B").voiceURI,"B");
+  assert.equal(api.chooseStoryVoice(voices,"kollega","B").voiceURI,"A");
+  assert.equal(api.chooseStoryVoice(voices,"","missing").voiceURI,"A");
+  api.cycleNarratorVoice();
+  assert.equal(context.audioNarratorVoiceURI,"");
+});
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
   assert.match(source, /storyDelivery\(speaker, segment\.text, AUDIO_RATES\[audioRateIndex\], segment\.format\)/);
@@ -356,7 +377,7 @@ test("dedicated player keeps primary controls and microphone status distinct", (
     audioSupported: () => true, voiceConstructor: () => true, atmosphereConstructor: () => true,
     audioEnabled: true, voiceSession: {}, handsFreeEnabled: true, voiceMessage: "Lytter",
     AUDIO_RATES: [0.95], audioRateIndex: 0, audioCastEnabled: true, atmosphereEnabled: false,
-    atmosphereLevel: 1, escapeHtml: value => value
+    atmosphereLevel: 1, escapeHtml: value => value, narratorVoiceLabel: () => "Fortellerstemme: Automatisk"
   });
   const html = render();
   assert.match(html, /<section class="civi-audio-player"/);
@@ -396,13 +417,14 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.ok(start > 0 && end > start);
   const stored = [];
   const context = { AUDIO_RATES: [0.75,0.95,1.15,1.35], ATMOSPHERE_LEVELS:[0.018,0.032,0.05],
-    audioRateIndex:1,audioCastEnabled:true,atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,
-    window: {localStorage:{getItem:()=>JSON.stringify({version:1,rate:3,cast:false,level:2,audioEnabled:true,handsFreeEnabled:true}),setItem:(key,value)=>stored.push([key,JSON.parse(value)])}}
+    audioRateIndex:1,audioCastEnabled:true,atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,audioNarratorVoiceURI:"",
+    window: {localStorage:{getItem:()=>JSON.stringify({version:1,rate:3,cast:false,level:2,narrator:"voice-b",audioEnabled:true,handsFreeEnabled:true}),setItem:(key,value)=>stored.push([key,JSON.parse(value)])}}
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start,end) + "; return {parseAudioPreferences,saveAudioPreferences}; })()", context);
   assert.equal(context.audioRateIndex,3);
   assert.equal(context.audioCastEnabled,false);
   assert.equal(context.atmosphereLevel,2);
+  assert.equal(context.audioNarratorVoiceURI,"voice-b");
   assert.equal(context.audioEnabled,false);
   assert.equal(context.handsFreeEnabled,false);
   assert.equal(api.parseAudioPreferences("not json"),null);
@@ -411,8 +433,9 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.equal(defaults.rate,1);
   assert.equal(defaults.cast,true);
   assert.equal(defaults.level,1);
+  assert.equal(defaults.narrator,"");
   api.saveAudioPreferences();
-  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2}]]);
+  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2,narrator:"voice-b"}]]);
 });
 
 test("narration spaces character speech and choices and cancels a pending pause", () => {
@@ -448,6 +471,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
     handsFreeEnabled: true, audioCastEnabled: true, audioRateIndex: 0, AUDIO_RATES: [0.95],
     audioSupported: () => true, voiceSurfaceActive: () => true, voiceConstructor: () => true,
     voiceChoices: () => buttons, voiceSceneKey: () => "scene-1", voiceNavigationButton: () => null,
+    audioNarratorVoiceURI: "",
     chooseStoryVoice: (_, speaker) => ({lang: "nb-NO", name: speaker || "forteller"}),
     startAtmosphere() {}, stopAtmosphere() {}, updateAudioControls() {},
     openHandsFreeAfterSpeech() { handsFreeStarts++; }
