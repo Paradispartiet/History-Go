@@ -44,4 +44,4 @@ const restored=structuredClone(active.find(x=>x.id===dag));delete restored.sourc
 assert.deepEqual(restored,legacy.find(x=>x.id===dag),"Original species fields and quiz reference preserved");
 assert.equal(reg.get("emne_fauna_jordveps"),null);
 assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-74"));
-console.log("Fauna 71–72: exact binaries, 436 unique active entries, restored source/runtime, sex label and legacy isolation verified");
+console.log("Fauna 71–72: exact originals, preserved source/runtime, sex label and reviewed legacy isolation verified");
