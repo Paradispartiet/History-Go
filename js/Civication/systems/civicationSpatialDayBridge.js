@@ -1088,6 +1088,7 @@
     const programme=cultureProgramme();
     const events=programme.filter(e=>e.daysUntil===0),upcoming=programme.filter(e=>e.daysUntil>0);
     const plan=culturePlan(),selectedIds=new Set(plan.events.map(e=>e.id));
+    const futureInvites=W.CivicationMailEngine?.getFutureCultureInvitations?.()||[];
     if(!programme.length)return "";
     const states={completed:"Gjennomført",missed:"Arrangementet har startet",too_late:"Du rekker ikke fram til start",
       unavailable:"Reisetid eller sted ikke tilgjengelig",phase_boundary:"Arrangementet går over en fasegrense eller ligger i en senere fase",
@@ -1104,6 +1105,16 @@
       if(!selected&&(["completed","missed","too_late","interrupted"].includes(q.state)||q.inProgress))return "";
       return '<button type="button" class="civi-spatial-map-btn" data-civi-culture-plan-id="'+escapeHtml(q.id)
         +'" data-civi-culture-plan-action="'+(selected?"remove":"add")+'">'+(selected?"Fjern fra min plan":"Legg i min plan")+'</button>';
+    };
+    const futureControls=e=>{
+      const kind=Object.keys(SOCIAL_ACTIVITY_KINDS).find(k=>fixedCultureEvent(k)?.id===e.id);
+      if(!kind)return "";
+      const invites=futureInvites.filter(p=>p.eventId===e.id);
+      const btn=(p,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'+escapeHtml(p.id)+'" data-civi-walk-action="'+action+'">'+label+'</button>';
+      return '<button type="button" class="civi-spatial-map-btn" data-civi-culture-future-map="'+escapeHtml(e.id)+'">Se sted og inviter venn</button>'
+        +invites.map(p=>'<small>'+escapeHtml(p.friendName+" · "+({proposed:"Venter på svar",accepted:"Bekreftet avtale",declined:"Takket nei",cancelled:"Avlyst",expired:"Utløpt"}[p.status]||"Forslag"))+'</small>'
+          +(p.status==="proposed"?btn(p,"reply","Sjekk simulert svar"):"")
+          +(canCancelCultureInvitation(p)?btn(p,"cancel_culture","Avlys avtale"):"")).join("");
     };
     const planSummary=plan.ok?'<p><strong>Min arrangementsplan</strong> · '+plan.events.length
       +' valgte · '+(plan.remainingMinor/100)+' kr i gjenstående anslåtte billettutgifter</p>'
@@ -1129,7 +1140,7 @@
         +(q.inProgress&&q.state!=="transitioning"?button(q,"cancel","Avbryt arrangementet"):"")
         +(q.ticketStatus==="paid"&&q.state!=="completed"?'<small>Betalt spillbillett tilbakeføres ikke automatisk ved avbrudd eller uteblivelse.</small>':"")
         +'</li>').join("")+'</ul>':'<p>Ingen registrerte arrangementer på dagens spilldato.</p>')
-      +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Ingen forhåndskjøp eller bekreftede avtaler her.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small>'+(selectedIds.has(e.id)?'<small>I min arrangementsplan</small>':"")+planButton(e)+'<small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
+      +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Du kan invitere venner til utvalgte arrangementer. Ingen forhåndskjøp.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small>'+(selectedIds.has(e.id)?'<small>I min arrangementsplan</small>':"")+planButton(e)+futureControls(e)+'<small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
   }
   function outdoorActivityQuote(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
@@ -1308,6 +1319,30 @@
     const id=socialActivityDefinition(kind)?.eventId;
     return id?CULTURE_PROGRAM.find(e=>e.id===id)||null:null;
   }
+  function futureCultureTarget(kind,dayIndex,clock=W.CivicationCalendar?.getClock?.()){
+    const e=fixedCultureEvent(kind),def=socialActivityDefinition(kind);
+    if(!e||!Number.isSafeInteger(clock?.dayIndex)||!Number.isSafeInteger(dayIndex)
+      ||dayIndex<=clock.dayIndex||dayIndex>clock.dayIndex+14
+      ||W.CivicationCalendar?.getGameDate?.(dayIndex)!==e.date)return null;
+    return {dayIndex,phase:def.phase,event:e};
+  }
+  function canPlanFutureCulture(p,clock=W.CivicationCalendar?.getClock?.()){
+    const target=futureCultureTarget(p?.kind,p?.dayIndex,clock);
+    if(!target||!cultureProposalMatches(p,target)||!socialActivityPlaceAllowed(p.kind,p.placeId))return false;
+    const appointments=W.CivicationMailEngine?.getAcceptedWalkAppointments?.(p.dayIndex);
+    if(!Array.isArray(appointments))return false;
+    return !appointments.some(a=>a.startMinute<p.endMinute&&p.startMinute<a.endMinute);
+  }
+  function canCancelCultureInvitation(p){
+    const clock=W.CivicationCalendar?.getClock?.(),e=fixedCultureEvent(p?.kind);
+    if(!e||!["proposed","accepted"].includes(p.status)||!cultureProposalMatches(p,{dayIndex:p.dayIndex},true)
+      ||!Number.isSafeInteger(clock?.dayIndex)||!Number.isInteger(clock.currentMinutes)
+      ||clock.dayIndex>p.dayIndex||(clock.dayIndex===p.dayIndex&&clock.currentMinutes>=p.startMinute))return false;
+    const wallet=W.CivicationState?.getWallet?.(),tickets=cultureTicketRows(wallet);
+    return !!wallet&&!!tickets&&!tickets.some(t=>t.eventId===e.id&&t.eventDateISO===e.date)
+      &&!clock.leisureHistory?.some(r=>r.mailId===p.id)
+      &&clock.cultureEventProgress?.socialMailId!==p.id;
+  }
   function cultureProposalMatches(p,clock,requireDate=false){
     const e=fixedCultureEvent(p?.kind),def=socialActivityDefinition(p?.kind);
     return !!e&&p.eventId===e.id&&p.placeId===e.placeId&&p.phase===def.phase
@@ -1366,6 +1401,7 @@
   function canScheduleSocialWalk(proposal) {
     const clock = W.CivicationCalendar?.getClock?.();
     if(fixedCultureEvent(proposal?.kind)){
+      if(proposal.dayIndex>clock?.dayIndex)return canPlanFutureCulture(proposal,clock);
       if(!cultureProposalMatches(proposal,clock)||!socialAppointmentWindow(proposal.kind,proposal.phase,clock)
         ||clock.currentMinutes>=proposal.startMinute||clock.cultureEventProgress?.dayIndex===clock.dayIndex
         ||W.CivicationTravelState?.getActiveMapTrip?.()
@@ -1549,6 +1585,7 @@
     const paid=W.CivicationMealPlan?.getSettledDiningReceipts?.();
     const cancelButton=p=>{
       const start=p.status==="counterproposed"?p.counterStartMinute:p.startMinute;
+      if(fixedCultureEvent(p.kind))return canCancelCultureInvitation(p)?button(p.id,"cancel_culture","Avlys ubetalt avtale"):"";
       return p.kind==="restaurant_visit"&&["proposed","counterproposed","accepted"].includes(p.status)
         &&Array.isArray(paid)&&!paid.some(r=>r.mailId===p.id)&&!p.completed
         &&p.dayIndex===clock?.dayIndex&&socialAppointmentPhaseAllowed(p.kind,p.phase,clock)&&Number.isInteger(start)
@@ -1720,6 +1757,7 @@
       const result = act==="reply" ? W.CivicationFriendMessages?.simulateWalkInvitationResponse?.(id)
         : ["accept","decline"].includes(act) ? W.CivicationMailEngine?.respondToWalkCounterproposal?.(id,act==="accept")
         : act==="cancel_dining" ? W.CivicationMailEngine?.cancelDiningInvitation?.(id)
+        : act==="cancel_culture" ? W.CivicationMailEngine?.cancelCultureInvitation?.(id)
         : socialWalkAction(id,act);
       Promise.resolve(result).then(r=>{
         try { W.showToast?.(r?.ok?(r.responseText||(r.completed?"Aktiviteten er gjennomført.":"Du ventet til avtalt tid."))
@@ -1744,6 +1782,13 @@
       const q=cultureDayAgenda().find(e=>e.id===agendaMap.getAttribute("data-civi-culture-agenda-map"));
       if(q&&["later","depart_soon","depart_now","arrived","travelling"].includes(q.agendaStatus))
         openPlannedPlace({place_id:q.placeId,label:q.venue,purpose:"activity"});
+      return;
+    }
+    const futureMap=target.closest("[data-civi-culture-future-map]");
+    if(futureMap){
+      event.preventDefault();
+      const e=cultureProgramme().find(q=>q.daysUntil>0&&q.id===futureMap.getAttribute("data-civi-culture-future-map"));
+      if(e)openPlannedPlace({place_id:e.placeId,label:e.venue,purpose:"activity"});
       return;
     }
     const cultureMap=target.closest("[data-civi-culture-map]");
@@ -1854,6 +1899,9 @@
     reconcileDiningPayments,
     socialActivityDefinition,
     fixedCultureEvent,
+    futureCultureTarget,
+    canPlanFutureCulture,
+    canCancelCultureInvitation,
     validateSharedCultureReceipt,
     socialActivityPlaceAllowed,
     socialWalkAction,
