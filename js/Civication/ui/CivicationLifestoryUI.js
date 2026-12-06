@@ -345,7 +345,7 @@
   // that, use that particular choice's saved receipt, not merely the day
   // number: a fallback mail without an authored answer must stay available.
   function reservesJoblessStoryMail(mailId) {
-    if (!Object.hasOwn(JOBLESS_STORY_BY_MAIL, mailId) || !hasIntegratedJoblessStory()) return false;
+    if (!Object.prototype.hasOwnProperty.call(JOBLESS_STORY_BY_MAIL, mailId) || !hasIntegratedJoblessStory()) return false;
     const saved = state || window.CivicationLifestoryState?.load?.();
     if (getShellDay() === 1 && (!saved || (saved.rolle === DEFAULT_ROLE_ID && saved.dag === 1 && saved.livsdag === 1))) {
       return true;

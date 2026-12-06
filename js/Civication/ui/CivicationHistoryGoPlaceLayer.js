@@ -641,7 +641,10 @@
     });
     function returnToDay() {
       closePlaceMenu();
-      document.querySelector('.civi-footer button[data-category="minDag"]')?.click();
+      const dayButton = /** @type {HTMLButtonElement | null} */ (
+        document.querySelector('.civi-footer button[data-category="minDag"]')
+      );
+      dayButton?.click();
       document.getElementById("civiDayHeading")?.focus({ preventScroll: true });
     }
     _placeMenu.dayAction.addEventListener("click", returnToDay);
@@ -736,8 +739,9 @@
     } else {
       // pageshow.persisted is the signal for a preserved page. A reloaded
       // document instead gets a back_forward navigation timing entry.
+      const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
       const historyTraversal = (event?.type === "pageshow" && event.persisted === true) ||
-        window.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward";
+        (navigation != null && "type" in navigation && navigation.type === "back_forward");
       if (!historyTraversal || saved.returning === true ||
           typeof entryToken !== "string" || !entryToken || entryToken !== saved.entry_token) return false;
     }
