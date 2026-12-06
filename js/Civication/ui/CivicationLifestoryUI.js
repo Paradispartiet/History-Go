@@ -857,7 +857,8 @@
   /** @param {string} raw */
   function parseVoiceCommand(raw) {
     const phrase = raw.toLocaleLowerCase("nb-NO").trim().replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
-    if (/^(gjenta|gjenta alternativene|les på nytt)$/.test(phrase)) return { kind: "repeat" };
+    if (/^(gjenta alternativene|gjenta valgene)$/.test(phrase)) return { kind: "repeatChoices" };
+    if (/^(gjenta|les på nytt)$/.test(phrase)) return { kind: "repeat" };
     if (/^(stopp|avbryt|pause)$/.test(phrase)) return { kind: "stop" };
     if (/^(fortsett|fortsett dagen)$/.test(phrase)) return { kind: "advance" };
     if (/^(neste dag|start neste dag)$/.test(phrase)) return { kind: "nextDay" };
@@ -1033,9 +1034,9 @@
       if (!command || commands.some(other => JSON.stringify(other) !== JSON.stringify(command))) {
         stopVoiceInput("Uklart svar. Si bare bokstaven, for eksempel B, eller trykk svarboksen."); return;
       }
-      if (command.kind === "repeat") {
+      if (command.kind === "repeat" || command.kind === "repeatChoices") {
         stopVoiceInput();
-        if (audioEnabled) readStoryAudio(panel, true);
+        if (audioEnabled) readStoryAudio(panel, true, command.kind === "repeat", command.kind === "repeatChoices");
         return;
       }
       if (command.kind === "stop") {
@@ -1076,24 +1077,47 @@
   const AUDIO_RATES = [0.75, 0.95, 1.15, 1.35];
   let audioRateIndex = 1;
   let audioCastEnabled = true;
+  let audioNarratorVoiceURI = "";
 
-  /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker */
-  function chooseStoryVoice(voices, speaker) {
+  /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker @param {string} [preferredURI] */
+  function chooseStoryVoice(voices, speaker, preferredURI = "") {
+    const norwegian = rankedStoryVoices(voices);
+    const narrator = norwegian.find(voice => voice.voiceURI === preferredURI) || norwegian[0];
+    if (!narrator) return null;
+    if (!speaker || norwegian.length === 1) return narrator;
+    const cast = norwegian.filter(voice => voice.voiceURI !== narrator.voiceURI);
+    if (!cast.length) return narrator;
+    let hash = 0;
+    for (const character of speaker) hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
+    return cast[hash % cast.length];
+  }
+
+  /** @param {SpeechSynthesisVoice[]} voices */
+  function rankedStoryVoices(voices) {
     // The authored Norwegian story text is Bokmål. Prefer a matching
     // voice, then offline availability and the device's default voice.
     /** @param {SpeechSynthesisVoice} voice */
     const languageRank = voice => /^nb(-|_|$)/i.test(voice.lang) ? 0
       : /^no(-|_|$)/i.test(voice.lang) ? 1 : 2;
-    const norwegian = voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
+    return voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
       .sort((a, b) => languageRank(a) - languageRank(b)
         || Number(Boolean(b.localService)) - Number(Boolean(a.localService))
         || Number(Boolean(b.default)) - Number(Boolean(a.default))
         || a.voiceURI.localeCompare(b.voiceURI));
-    if (!norwegian.length) return null;
-    if (!speaker || norwegian.length === 1) return norwegian[0];
-    let hash = 0;
-    for (const character of speaker) hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
-    return norwegian[1 + hash % (norwegian.length - 1)];
+  }
+
+  function availableStoryVoices() {
+    return rankedStoryVoices(window.speechSynthesis?.getVoices?.() || []);
+  }
+
+  function narratorVoiceLabel() {
+    const chosen = availableStoryVoices().find(voice => voice.voiceURI === audioNarratorVoiceURI);
+    return "Fortellerstemme: " + (chosen ? chosen.name : "Automatisk");
+  }
+
+  function cycleNarratorVoice() {
+    const options = ["", ...new Set(availableStoryVoices().map(voice => voice.voiceURI).filter(Boolean))];
+    audioNarratorVoiceURI = options[(options.indexOf(audioNarratorVoiceURI) + 1) % options.length];
   }
 
   /** @param {HTMLElement} panel @param {HTMLElement} target */
@@ -1102,7 +1126,8 @@
     const cast = target.closest("[data-lifestory-audio-cast]");
     const atmosphere = target.closest("[data-lifestory-atmosphere]");
     const level = target.closest("[data-lifestory-atmosphere-level]");
-    if (!rate && !cast && !atmosphere && !level) return false;
+    const narrator = target.closest("[data-lifestory-narrator-voice]");
+    if (!rate && !cast && !atmosphere && !level && !narrator) return false;
     if (atmosphere) {
       atmosphereEnabled = !atmosphereEnabled;
       if (atmosphereEnabled) {
@@ -1119,7 +1144,8 @@
     }
     if (rate) audioRateIndex = (audioRateIndex + 1) % AUDIO_RATES.length;
     if (cast) audioCastEnabled = !audioCastEnabled;
-    if (rate || cast || level) saveAudioPreferences();
+    if (narrator) cycleNarratorVoice();
+    if (rate || cast || level || narrator) saveAudioPreferences();
     updateAudioControls(panel);
     // Never open a microphone or start playback just by changing settings.
     // A running narration uses the new preference at its next segment.
@@ -1149,6 +1175,7 @@
       return {
         rate: Number.isInteger(value.rate) && value.rate >= 0 && value.rate < AUDIO_RATES.length ? value.rate : 1,
         cast: typeof value.cast === "boolean" ? value.cast : true,
+        narrator: typeof value.narrator === "string" && value.narrator.length <= 512 ? value.narrator : "",
         level: Number.isInteger(value.level) && value.level >= 0 && value.level < ATMOSPHERE_LEVELS.length ? value.level : 1
       };
     } catch { return null; }
@@ -1160,6 +1187,7 @@
       if (!prefs) return;
       audioRateIndex = prefs.rate;
       audioCastEnabled = prefs.cast;
+      audioNarratorVoiceURI = prefs.narrator;
       atmosphereLevel = prefs.level;
     } catch { /* storage disabled: default settings remain usable */ }
   }
@@ -1167,7 +1195,7 @@
   function saveAudioPreferences() {
     try {
       window.localStorage?.setItem(AUDIO_PREFS_KEY, JSON.stringify({
-        version: 1, rate: audioRateIndex, cast: audioCastEnabled, level: atmosphereLevel
+        version: 1, rate: audioRateIndex, cast: audioCastEnabled, level: atmosphereLevel, narrator: audioNarratorVoiceURI
       }));
     } catch { /* settings remain effective for this session */ }
   }
@@ -1314,6 +1342,7 @@
       + String(audioEnabled) + '">' + (audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag") + '</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-repeat'
       + (audioEnabled ? "" : " hidden") + '>Les på nytt</button>'
+      + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-repeat-choices hidden>Gjenta alternativene</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-rewind hidden>Spol 5 sek tilbake</button>' : "")
       + (voiceConstructor() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-voice aria-pressed="'
       + String(!!voiceSession) + '">' + (voiceSession ? "■ Avbryt mikrofon" : "🎙 Svar med stemmen") + '</button>' : "")
@@ -1324,6 +1353,7 @@
         + String(AUDIO_RATES[audioRateIndex]).replace(".", ",") + '×</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-cast aria-pressed="'
         + String(audioCastEnabled) + '">' + (audioCastEnabled ? "Ulike stemmer: på" : "Ulike stemmer: av") + '</button>'
+        + '<button type="button" class="civi-lifestory-choice" data-lifestory-narrator-voice>' + escapeHtml(narratorVoiceLabel()) + '</button>'
       + (atmosphereConstructor() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-atmosphere aria-pressed="'
         + String(atmosphereEnabled) + '">' + (atmosphereEnabled ? "Miljølyd: på" : "Miljølyd: av") + '</button>'
         + '<button type="button" class="civi-lifestory-choice" data-lifestory-atmosphere-level>Miljøvolum: '
@@ -1358,11 +1388,15 @@
       toggle.textContent = audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag";
     }
     if (repeat) /** @type {HTMLElement} */ (repeat).hidden = !audioEnabled;
+    const repeatChoices = panel.querySelector("[data-lifestory-audio-repeat-choices]");
+    if (repeatChoices) /** @type {HTMLElement} */ (repeatChoices).hidden = !audioEnabled || !voiceChoices(panel).length;
     if (status) status.textContent = message;
     updateClipControls(panel);
     updateAtmosphereControls(panel);
     const rate = panel.querySelector("[data-lifestory-audio-rate]");
     const cast = panel.querySelector("[data-lifestory-audio-cast]");
+    const narrator = panel.querySelector("[data-lifestory-narrator-voice]");
+    if (narrator) narrator.textContent = narratorVoiceLabel();
     if (rate) rate.textContent = "Lesehastighet: " + String(AUDIO_RATES[audioRateIndex]).replace(".", ",") + "×";
     if (cast) {
       cast.setAttribute("aria-pressed", String(audioCastEnabled));
@@ -1493,8 +1527,24 @@
     return {rate: rate * pace, pitch};
   }
 
+  // Only a single explicitly quoted line with authored sender metadata
+  // can use the sender's voice. Indirect or multi-speaker prose remains
+  // narration, rather than guessing who said each line.
+  /** @param {string} text @param {string} sender @param {string} format @param {string} clip */
+  function storySpeechSegments(text, sender, format, clip = "") {
+    const plain = {text, speaker: "", pauseBefore: 360, format: "", clip};
+    if (clip || !sender || !format || !text) return [plain];
+    const match = /^([^«»]*)«([^«»]+)»([^«»]*)$/u.exec(text);
+    if (!match || !match[2].trim()) return [plain];
+    return [
+      {text: match[1].trim(), speaker: "", pauseBefore: 360, format: "", clip: ""},
+      {text: match[2].trim(), speaker: sender, pauseBefore: 240, format, clip: ""},
+      {text: match[3].trim(), speaker: "", pauseBefore: 240, format: "", clip: ""}
+    ].filter(segment => segment.text);
+  }
+
   /** @param {HTMLElement} panel @param {boolean} [force] */
-  function readStoryAudio(panel, force = false, restartClips = false) {
+  function readStoryAudio(panel, force = false, restartClips = false, choicesOnly = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
     audioOwner = panel;
     if (!voiceSurfaceActive(panel)) {
@@ -1523,6 +1573,10 @@
     const choices = buttons.map(button => "Alternativ "
       + (button.querySelector("span")?.textContent?.trim() || button.textContent?.trim() || "")
       + (button.hasAttribute("disabled") ? ". Ikke tilgjengelig. " + (button.querySelector(".civi-lifestory-skill-hint")?.textContent || button.getAttribute("title") || "") : ""));
+    if (choicesOnly && !choices.length) {
+      updateAudioControls(panel, "Ingen alternativer å gjenta.");
+      return;
+    }
     const key = JSON.stringify([state?.rolle, state?.dag, state?.fase,
       voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices]);
     if (!force && key === audioKey) return;
@@ -1551,7 +1605,8 @@
       {text: consequence ? "Konsekvens. " + consequence : "", speaker: "", clip: consequenceClip},
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
-      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format, clip: sceneClip},
+      ...(mail ? [{text: story, speaker: "innboks", pauseBefore: 360, format, clip: ""}]
+        : storySpeechSegments(story, sender, format, sceneClip)),
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
       choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),
@@ -1561,7 +1616,8 @@
           : voiceConstructor() ? "Trykk på mikrofonen og si bare bokstaven, eller trykk på svaret." : "Velg et tilgjengelig svar på skjermen.")
         : "Fortsett med handlingene som vises på skjermen.", speaker: "", pauseBefore: 420}
     ].filter(segment => segment.text);
-    let index = 0;
+    // Reuse the canonical answer list without replaying scene or consequence.
+    let index = choicesOnly ? segments.indexOf(choiceIntro) : 0;
     function next() {
       if (generation !== audioGeneration || !audioEnabled) return;
       if (!voiceSurfaceActive(panel)) {
@@ -1608,7 +1664,7 @@
       function speakSegment() {
         const utterance = new window.SpeechSynthesisUtterance(storySpeechText(segment.text));
         const speaker = audioCastEnabled ? segment.speaker : "";
-        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
+        const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker, audioNarratorVoiceURI);
         if (voice) utterance.voice = voice;
         utterance.lang = voice?.lang || "nb-NO";
         const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
@@ -1685,7 +1741,7 @@
   /** @param {HTMLElement} panel @param {HTMLElement} target */
   function handleInboxAudioClick(panel, target) {
     if (handleAudioPreferences(panel, target)) return true;
-    const command = target.closest("[data-lifestory-voice], [data-lifestory-audio-toggle], [data-lifestory-audio-repeat], [data-lifestory-handsfree]");
+    const command = target.closest("[data-lifestory-voice], [data-lifestory-audio-toggle], [data-lifestory-audio-repeat], [data-lifestory-audio-repeat-choices], [data-lifestory-handsfree]");
     if (!command) {
       if (target.closest("[data-civi-next-action-answer], [data-civi-next-action-open-queued], [data-civi-next-action-acknowledge], [data-civi-next-action-advance]") && audioOwner === panel) {
         stopVoiceInput(); stopStoryAudio();
@@ -1702,7 +1758,11 @@
       audioKey = "";
       if (audioEnabled) readStoryAudio(panel, true);
       else { stopStoryAudio(); updateAudioControls(panel); }
-    } else { stopVoiceInput(); readStoryAudio(panel, true); }
+    } else {
+      stopVoiceInput();
+      const onlyChoices = command.hasAttribute("data-lifestory-audio-repeat-choices");
+      readStoryAudio(panel, true, !onlyChoices, onlyChoices);
+    }
     return true;
   }
 
@@ -2507,6 +2567,12 @@
         if (audioOwner === panel && storyClip && Number.isFinite(storyClip.duration)) {
           storyClip.currentTime = Math.max(0, storyClip.currentTime - 5);
         }
+        return;
+      }
+      if (target.closest("[data-lifestory-audio-repeat-choices]")) {
+        if (audioOwner !== panel || !audioEnabled) return;
+        stopVoiceInput();
+        readStoryAudio(/** @type {HTMLElement} */ (panel), true, false, true);
         return;
       }
       if (target.closest("[data-lifestory-audio-repeat]")) {
