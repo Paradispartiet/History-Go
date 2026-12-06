@@ -1,0 +1,98 @@
+{
+  "schema": "history-go-fauna-integration-blocker-review-v1",
+  "date": "2026-12-05",
+  "baselineHead": "9c82853b143ae2a524a7059848028948b80a2506",
+  "retiredPlace": {
+    "id": "trikk_17_18",
+    "retirementCommit": "02fca76088d409e521fd1b9084887b63485001ee",
+    "exclusionFile": "data/places/place_exclusions.json",
+    "removedFrom": "data/natur/nature_bird_place_map.json",
+    "archivedNatureEntry": {
+      "fauna": [
+        "emne_fauna_graamaake",
+        "emne_fauna_kraake",
+        "emne_fauna_fiskemaake",
+        "emne_fauna_graaspurv",
+        "emne_fauna_kjottmeis",
+        "emne_fauna_skjaere",
+        "emne_fauna_svarttrost",
+        "emne_fauna_blaameis",
+        "emne_fauna_sildemaake",
+        "emne_fauna_hettemaake",
+        "emne_fauna_linerle"
+      ]
+    },
+    "activePlacesBefore": 67,
+    "activePlacesAfter": 66,
+    "otherEntriesPreserved": true
+  },
+  "generatedPayloads": [
+    {
+      "path": "data/runtime/place-open/lisbon_alfama.json",
+      "semanticContentUnchanged": true
+    },
+    {
+      "path": "data/runtime/place-open/lisbon_castelo_de_sao_jorge.json",
+      "semanticContentUnchanged": true
+    },
+    {
+      "path": "data/runtime/place-open/lisbon_elevador_de_santa_justa.json",
+      "semanticContentUnchanged": true
+    },
+    {
+      "path": "data/runtime/place-open/lisbon_mosteiro_dos_jeronimos.json",
+      "semanticContentUnchanged": true
+    },
+    {
+      "path": "data/runtime/place-open/lisbon_praca_do_comercio.json",
+      "semanticContentUnchanged": true
+    },
+    {
+      "path": "data/runtime/place-open/lisbon_se_de_lisboa.json",
+      "semanticContentUnchanged": true
+    }
+  ],
+  "generationCommand": "node scripts/build-place-open-payloads.mjs",
+  "scope": "Respect existing place retirement; synchronize six unchanged Lisbon payloads to canonical generator serialization. No test weakening or new places.",
+  "ciEvidence": {
+    "natureJob": 145620993145,
+    "placeOpenJob": 145620992296,
+    "typeScriptJob": 145638257024
+  },
+  "qualityReview": {
+    "correctness": 5,
+    "coverage": 4,
+    "editorial": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "note": "All changed Lisbon payloads are semantically identical to previous versions; map removal preserves all other entries and archives the retired links."
+  },
+  "includedStatusCorrection": {
+    "commit": "1e8a0ff8c296b983698aeba0a6180622c21e9e21",
+    "report": "reports/fauna/neshornbille-status-20261205.json",
+    "catalogId": "emne_fauna_bille_neshornbille",
+    "status": "fremmed",
+    "category": "LO"
+  },
+  "validation": {
+    "placeOpenPayloads": 1538,
+    "placeOpenCheck": "passed",
+    "placeOpenRegressionTests": {
+      "passed": 7,
+      "total": 7
+    },
+    "retirementTests": {
+      "passed": 1,
+      "total": 1
+    },
+    "natureMaps": "passed",
+    "loadedFaunaIds": 435,
+    "loadedFloraIds": 216,
+    "missingPlaces": [],
+    "missingFauna": [],
+    "missingFlora": [],
+    "toolsBuild": "passed"
+  }
+}
