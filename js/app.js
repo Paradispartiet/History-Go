@@ -123,11 +123,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadStories", () => loadScriptOnce("js/stories/stories_loader.js"));
     await safeRun("loadBrands", () => loadScriptOnce("js/brands/brands_loader.js"));
     await safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js"));
-    await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js"));
+    await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js?v=20261206-fauna1"));
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
-    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261206-fauna1"));
+    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1"));
     await safeRun("loadNatureCard", () => loadScriptOnce("js/ui/nature-card.js?v=20261206-fauna1"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261027-about-image-inset1"));

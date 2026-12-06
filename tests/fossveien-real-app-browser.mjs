@@ -159,7 +159,7 @@ try {
       await page.screenshot({path:`${outDir}/${mode.name}-front.png`});
       // Open the real Nature collection and each linked species card.
       const fishRefs=read('reports/place-production/fossveien-fish-image-provenance-20261206.json');
-      const natureButton=()=>page.locator('[data-pc-round-gallery-item="pcNatureIcon"]:visible').or(page.locator('#pcNatureIcon:visible')).first();
+      const natureButton = () => page.locator("#pcFaunaIcon:visible");
       await natureButton().waitFor({state:'visible',timeout:45000});
       await natureButton().click({timeout:15000});
       for(const asset of fishRefs){
