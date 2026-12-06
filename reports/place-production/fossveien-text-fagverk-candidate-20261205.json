@@ -1,0 +1,895 @@
+{
+  "placeId": "fossveien_elvestrekning",
+  "status": "materialized_on_isolated_prep_branch_pending_canonical_validator_and_release",
+  "identity": {
+    "status": "resolved_from_existing_canonical_geometry",
+    "scope": {
+      "method": "clipped_river_geometry_matching_documented_street_extent",
+      "streetIdentity": {
+        "name": "Fossveien",
+        "sourceProvider": "manual_research",
+        "sourceUrl": "https://oslobyleksikon.no/side/Fossveien",
+        "documentedExtent": "fra Nordre gate til Seilduksgata",
+        "osmWayId": 3235603,
+        "northEndpointNodeId": 12534281,
+        "seilduksgataWayId": 3235625
+      },
+      "riverWayId": 80915045,
+      "southBoundary": {
+        "name": "Grünerbrua / Nordre gate",
+        "crossingWayId": 4826556,
+        "lat": 59.921142237224046,
+        "lon": 10.7539976558539
+      },
+      "internalCrossings": [
+        {
+          "crossingWayId": 457755404,
+          "lat": 59.92247257693518,
+          "lon": 10.752662749501532
+        },
+        {
+          "crossingWayId": 4826557,
+          "lat": 59.924084784555404,
+          "lon": 10.753001550289818
+        }
+      ],
+      "northBoundary": {
+        "name": "Bro ved Kunsthøgskolen / Seilduksgata-scope",
+        "crossingWayId": 3236542,
+        "lat": 59.92537617029916,
+        "lon": 10.75322552870322,
+        "endpointToBridgePathLengthM": 80.4,
+        "endpointToBridgeWaySequence": [
+          {
+            "wayId": 941452472,
+            "wayName": null,
+            "highway": "service"
+          },
+          {
+            "wayId": 941452473,
+            "wayName": null,
+            "highway": "service"
+          },
+          {
+            "wayId": 72141365,
+            "wayName": null,
+            "highway": "footway"
+          },
+          {
+            "wayId": 72141363,
+            "wayName": null,
+            "highway": "steps"
+          },
+          {
+            "wayId": 457755401,
+            "wayName": null,
+            "highway": "cycleway"
+          }
+        ]
+      },
+      "clippedLengthM": 584.8
+    },
+    "excludes": [
+      "Fossveien som egen gate",
+      "Nedre Foss som separat place",
+      "Kunsthøgskolen som separat institusjon"
+    ]
+  },
+  "sources": [
+    {
+      "id": "F",
+      "url": "https://oslobyleksikon.no/side/Fossveien",
+      "title": "Oslo byleksikon – Fossveien",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "G",
+      "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+      "title": "Oslo byleksikon – Grünerbrua",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "C",
+      "url": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "title": "Oslo byleksikon – Christiania Seildugsfabrik",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "P",
+      "url": "https://oslobyleksikon.no/side/Nedre_Foss_park",
+      "title": "Oslo byleksikon – Nedre Foss park",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "A",
+      "url": "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+      "title": "Oslo byleksikon – Anne Holsens bro",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "N",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+      "title": "Oslo kommune – Nedre Foss park",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "E",
+      "url": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "title": "Oslo kommune – Elver og bekker",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "L",
+      "url": "https://www.akerselvasvenner.no/2023/04/16/fiske-i-akerselva/",
+      "title": "Akerselvas Venner – Fiske i Akerselva (2023)",
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "K9",
+      "url": "https://oslobyleksikon.no/side/Steenstrups_gate",
+      "title": "Oslo byleksikon – Steenstrups gate",
+      "reviewedAt": "2026-12-05"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_fossveien_elvestrekning_01",
+      "claim": "Fossveien går mellom Nordre gate og Seilduksgata og er oppkalt etter Nedre Foss gård.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Fossveien",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_02",
+      "claim": "Grünerbrua krysser Akerselva ved Nedre Foss mellom Møllerveien og Nordre gate.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_03",
+      "claim": "Den gamle brua var privat adkomst til Kongens mølle.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_04",
+      "claim": "Byen overtok brua i 1865 og bygde den om i forbindelse med gatenettet på søndre Grünerløkka.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+      "sourceLocation": "Andre avsnitt",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_05",
+      "claim": "Christiania Seildugsfabrik ved Øvre Foss kom i drift i 1858 for å levere seilduk til skipsflåten.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_06",
+      "claim": "Fabrikkanlegget fra 1858 ble bygd i rød tegl.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Historikk",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_07",
+      "claim": "Bedriften bearbeidet etter hvert også hamp, lin og jute.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Historikk",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_08",
+      "claim": "Kunsthøgskolen har holdt til på fabrikkområdet siden 2003.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_09",
+      "claim": "Anne Holsens gangbro ble bygd i 2010 mellom Vulkan og Grünerløkka.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_10",
+      "claim": "Brua ble oppkalt etter en av stifterne av Kvindestemmeretsforeningen, Anne Holsen.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_11",
+      "claim": "Nedre Foss park åpnet i 2017.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Nedre_Foss_park",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_12",
+      "claim": "Turveien går langs fossefallet på en utkraget trebrygge.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Nedre_Foss_park",
+      "sourceLocation": "Andre avsnitt",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_13",
+      "claim": "Forurensede jordmasser ble fjernet under parkutbyggingen og kjørt til godkjent deponi.",
+      "sourceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+      "sourceLocation": "Bedre for miljøet",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_14",
+      "claim": "Regnbed ble anlagt for å redusere overvann.",
+      "sourceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+      "sourceLocation": "Bedre for miljøet",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_15",
+      "claim": "Laksetrappa på østsiden av Nedre Foss er anlagt for at laks kan passere fallet.",
+      "sourceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+      "sourceLocation": "Laksetrapp",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_16",
+      "claim": "Fisketrappa ved Nedre Foss øker utbredelsen av laks og sjøørret.",
+      "sourceUrl": "https://www.akerselvasvenner.no/2023/04/16/fiske-i-akerselva/",
+      "sourceLocation": "Avsnitt om fisketrapp",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_17",
+      "claim": "Akerselvas anadrome sone når opp til Øvre Foss.",
+      "sourceUrl": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "sourceLocation": "Oversikt over anadrom sone",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_18",
+      "claim": "Kantvegetasjonens røtter kan motvirke erosjon ved å holde på jordmassene.",
+      "sourceUrl": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "sourceLocation": "Kantvegetasjon",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "general_ecological_mechanism_not_local_measurement"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_19",
+      "claim": "Trær og greiner ved vannet kan gi skygge og skjul for fisk.",
+      "sourceUrl": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "sourceLocation": "Kantvegetasjon",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "general_ecological_mechanism_not_local_measurement"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_20",
+      "claim": "Nedfallent løv er mat for bunndyr som igjen kan bli fiskeføde.",
+      "sourceUrl": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "sourceLocation": "Kantvegetasjon",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "general_ecological_mechanism_not_local_measurement"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_21",
+      "claim": "Kantvegetasjon kan holde tilbake jordpartikler og næringssalter.",
+      "sourceUrl": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "sourceLocation": "Kantvegetasjon",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "general_ecological_mechanism_not_local_measurement"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_22",
+      "claim": "Flere insektarter har livsstadier i vann og på land.",
+      "sourceUrl": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "sourceLocation": "Kantvegetasjon",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "general_ecological_mechanism_not_local_measurement"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_23",
+      "claim": "Fabrikkens arbeidsstokk nådde omtrent 900 før første verdenskrig.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Historikk, avsnitt om produksjon og arbeidsstokk",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_24",
+      "claim": "Bedriften lot bygge fem fireetasjes arbeiderboliger i Markveien og Steenstrups gate i slutten av 1870-årene.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Historikk, avsnitt om Seilduksgårdene",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_25",
+      "claim": "Den nye parken ga sammenhengende turvei langs Nedre Foss der tidligere turvei manglet på deler av strekningen.",
+      "sourceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+      "sourceLocation": "Lek og historie i Nedre Foss park",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_26",
+      "claim": "Broforbindelsen ved Grünerbrua er kjent fra 1200-tallet.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+      "sourceLocation": "Innledning, historiske broforbindelser",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_27",
+      "claim": "Dagens Grünerbru erstattet den eldre trebrua i 1953.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+      "sourceLocation": "Historikk, andre avsnitt",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_28",
+      "claim": "Seildugsfabrikkens tomt hadde tidligere vært brukt av Akers mekaniske Verksted, med virksomhet fra 1842.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Historikk, første avsnitt",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_29",
+      "claim": "Den bevarte smiebygningen ved Fossveien 24 er knyttet til Akers mekaniske Verksteds tidlige historie.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Fossveien",
+      "sourceLocation": "Bygninger, nr. 24",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_30",
+      "claim": "Seilduksgårdene ligger i Steenstrups gate 1 og 3 og Markveien 29, 31 og 33.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Steenstrups_gate",
+      "sourceLocation": "Bygninger, nr. 1 og 3",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_31",
+      "claim": "Gangbrua mellom Vulkan og Grünerløkka ble bygd i 2010 og fikk navn etter Anne Bolette Holsen i 2013.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_32",
+      "claim": "Anne Bolette Holsen bodde i Søndre gate, underviste ved Sofienberg skole og ledet Kvindestemmeretsforeningen fra 1897.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+      "sourceLocation": "Innledning",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_33",
+      "claim": "På Mølleplassen viser lekelandskapets møllehjul til tidligere mølledrift; friser av Lars Fiske pryder trappetrinnene.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Nedre_Foss_park",
+      "sourceLocation": "Avsnitt om Mølleplassen",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    },
+    {
+      "id": "claim_fossveien_elvestrekning_34",
+      "claim": "Christiania Seildugsfabrik fusjonerte i 1960 med Joh. Petersen A/S Linvarefabrik til AS Fortex. Bedriften ble nedlagt i 1976.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "sourceLocation": "Historikk, siste avsnitt",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-05",
+      "status": "verified",
+      "scope": "local_documented_fact"
+    }
+  ],
+  "proposedText": {
+    "desc": "Akerselva langs Fossveien renner mellom gamle industribygg og offentlige gangveier, fra Grünerbrua ved Nedre Foss til området ved Øvre Foss. Den tidligere seilduksfabrikken huser Kunsthøgskolen i Oslo, mens Nedre Foss park har regnbed og en fisketrapp som gir laks mulighet til å passere fossefallet.",
+    "popupDesc": "Grünerbrua var opprinnelig en privat forbindelse til Kongens mølle. Denne kryssingen av Akerselva er dokumentert fra middelalderen. Da byen overtok brua i 1865, ble den ombygd som del av gatenettet på Grünerløkka. Dagens bru erstattet den gamle trebrua i 1953, så den synlige konstruksjonen er langt yngre enn selve kryssingsstedet. Gaten langs denne delen av elva har navn etter gården Nedre Foss.\n\nFør tekstilindustrien kom til nordenden av strekningen, hadde Akers mekaniske Verksted virksomhet på tomta. En liten bevart smie nedenfor Kunsthøgskolen knytter det nåværende bymiljøet til denne tidlige verkstedhistorien. Ved Øvre Foss begynte Christiania Seildugsfabrik å produsere seilduk i 1858. De røde teglbygningene rommet etter hvert produksjon av tekstiler av hamp, lin og jute. Før krigsutbruddet i 1914 hadde fabrikken omkring 900 ansatte, og allerede i slutten av 1870-årene hadde bedriften fått bygd fem leiegårder for arbeiderne. Disse boligene ble kjent som Seilduksgårdene: to i Steenstrups gate og tre i Markveien. I 1960 ble tekstilbedriften del av Fortex; virksomheten ble avviklet i 1976. I dag holder Kunsthøgskolen til på fabrikkområdet.\n\nDa Nedre Foss park åpnet i 2017, ble det mulig å følge en sammenhengende turvei langs fossepartiet. Under parkutbyggingen ble forurenset jord fjernet, og det ble anlagt regnbed som skulle begrense overvann. Møllehjul i lekelandskapet minner om den gamle produksjonen, mens kunstneren Lars Fiske har laget friser til trappa fra Mølleplassen. Anne Holsens gangbru binder parken sammen med Vulkan. Gangbrua ble bygd i 2010 og fikk sitt nåværende navn tre år senere. Brua har navn etter en av grunnleggerne av Kvindestemmeretsforeningen. Holsens tilknytning til bydelen kom også gjennom lærerarbeidet ved Sofienberg skole og boligen i Søndre gate.\n\nFisketrappa på østsiden av Nedre Foss gjør det mulig for laks å passere fossen. Strekningen som er tilgjengelig for fisk på vandring fra sjøen, når opp til Øvre Foss. Langs vassdrag kan vegetasjon begrense erosjon, gi skygge og holde tilbake jord og næringsstoffer. Løv som havner i vannet, gir næring til smådyr som igjen kan bli fiskeføde."
+  },
+  "sentenceCoverage": {
+    "desc": [
+      {
+        "sentence": 1,
+        "text": "Akerselva langs Fossveien renner mellom gamle industribygg og offentlige gangveier, fra Grünerbrua ved Nedre Foss til området ved Øvre Foss.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_02",
+          "claim_fossveien_elvestrekning_05",
+          "claim_fossveien_elvestrekning_06",
+          "claim_fossveien_elvestrekning_09",
+          "claim_fossveien_elvestrekning_12"
+        ]
+      },
+      {
+        "sentence": 2,
+        "text": "Den tidligere seilduksfabrikken huser Kunsthøgskolen i Oslo, mens Nedre Foss park har regnbed og en fisketrapp som gir laks mulighet til å passere fossefallet.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_08",
+          "claim_fossveien_elvestrekning_11",
+          "claim_fossveien_elvestrekning_14",
+          "claim_fossveien_elvestrekning_15"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "text": "Grünerbrua var opprinnelig en privat forbindelse til Kongens mølle.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_03"
+        ]
+      },
+      {
+        "sentence": 2,
+        "text": "Denne kryssingen av Akerselva er dokumentert fra middelalderen.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_26"
+        ]
+      },
+      {
+        "sentence": 3,
+        "text": "Da byen overtok brua i 1865, ble den ombygd som del av gatenettet på Grünerløkka.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_04"
+        ]
+      },
+      {
+        "sentence": 4,
+        "text": "Dagens bru erstattet den gamle trebrua i 1953, så den synlige konstruksjonen er langt yngre enn selve kryssingsstedet.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_27"
+        ]
+      },
+      {
+        "sentence": 5,
+        "text": "Gaten langs denne delen av elva har navn etter gården Nedre Foss.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_01"
+        ]
+      },
+      {
+        "sentence": 6,
+        "text": "Før tekstilindustrien kom til nordenden av strekningen, hadde Akers mekaniske Verksted virksomhet på tomta.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_28"
+        ]
+      },
+      {
+        "sentence": 7,
+        "text": "En liten bevart smie nedenfor Kunsthøgskolen knytter det nåværende bymiljøet til denne tidlige verkstedhistorien.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_29"
+        ]
+      },
+      {
+        "sentence": 8,
+        "text": "Ved Øvre Foss begynte Christiania Seildugsfabrik å produsere seilduk i 1858.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_05"
+        ]
+      },
+      {
+        "sentence": 9,
+        "text": "De røde teglbygningene rommet etter hvert produksjon av tekstiler av hamp, lin og jute.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_06",
+          "claim_fossveien_elvestrekning_07"
+        ]
+      },
+      {
+        "sentence": 10,
+        "text": "Før krigsutbruddet i 1914 hadde fabrikken omkring 900 ansatte, og allerede i slutten av 1870-årene hadde bedriften fått bygd fem leiegårder for arbeiderne.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_23",
+          "claim_fossveien_elvestrekning_24"
+        ]
+      },
+      {
+        "sentence": 11,
+        "text": "Disse boligene ble kjent som Seilduksgårdene: to i Steenstrups gate og tre i Markveien.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_30",
+          "claim_fossveien_elvestrekning_24"
+        ]
+      },
+      {
+        "sentence": 12,
+        "text": "I 1960 ble tekstilbedriften del av Fortex; virksomheten ble avviklet i 1976.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_34"
+        ]
+      },
+      {
+        "sentence": 13,
+        "text": "I dag holder Kunsthøgskolen til på fabrikkområdet.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_08"
+        ]
+      },
+      {
+        "sentence": 14,
+        "text": "Da Nedre Foss park åpnet i 2017, ble det mulig å følge en sammenhengende turvei langs fossepartiet.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_11",
+          "claim_fossveien_elvestrekning_12",
+          "claim_fossveien_elvestrekning_25"
+        ]
+      },
+      {
+        "sentence": 15,
+        "text": "Under parkutbyggingen ble forurenset jord fjernet, og det ble anlagt regnbed som skulle begrense overvann.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_13",
+          "claim_fossveien_elvestrekning_14"
+        ]
+      },
+      {
+        "sentence": 16,
+        "text": "Møllehjul i lekelandskapet minner om den gamle produksjonen, mens kunstneren Lars Fiske har laget friser til trappa fra Mølleplassen.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_33"
+        ]
+      },
+      {
+        "sentence": 17,
+        "text": "Anne Holsens gangbru binder parken sammen med Vulkan.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_09"
+        ]
+      },
+      {
+        "sentence": 18,
+        "text": "Gangbrua ble bygd i 2010 og fikk sitt nåværende navn tre år senere.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_31"
+        ]
+      },
+      {
+        "sentence": 19,
+        "text": "Brua har navn etter en av grunnleggerne av Kvindestemmeretsforeningen.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_10"
+        ]
+      },
+      {
+        "sentence": 20,
+        "text": "Holsens tilknytning til bydelen kom også gjennom lærerarbeidet ved Sofienberg skole og boligen i Søndre gate.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_32"
+        ]
+      },
+      {
+        "sentence": 21,
+        "text": "Fisketrappa på østsiden av Nedre Foss gjør det mulig for laks å passere fossen.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_15"
+        ]
+      },
+      {
+        "sentence": 22,
+        "text": "Strekningen som er tilgjengelig for fisk på vandring fra sjøen, når opp til Øvre Foss.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_17"
+        ]
+      },
+      {
+        "sentence": 23,
+        "text": "Langs vassdrag kan vegetasjon begrense erosjon, gi skygge og holde tilbake jord og næringsstoffer.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_18",
+          "claim_fossveien_elvestrekning_19",
+          "claim_fossveien_elvestrekning_21"
+        ]
+      },
+      {
+        "sentence": 24,
+        "text": "Løv som havner i vannet, gir næring til smådyr som igjen kan bli fiskeføde.",
+        "claimIds": [
+          "claim_fossveien_elvestrekning_20"
+        ]
+      }
+    ]
+  },
+  "fagverkParagraphClaims": [
+    [
+      "claim_fossveien_elvestrekning_15",
+      "claim_fossveien_elvestrekning_16",
+      "claim_fossveien_elvestrekning_17"
+    ],
+    [
+      "claim_fossveien_elvestrekning_18",
+      "claim_fossveien_elvestrekning_19",
+      "claim_fossveien_elvestrekning_20",
+      "claim_fossveien_elvestrekning_21"
+    ],
+    [
+      "claim_fossveien_elvestrekning_13",
+      "claim_fossveien_elvestrekning_14",
+      "claim_fossveien_elvestrekning_15"
+    ],
+    [
+      "claim_fossveien_elvestrekning_03",
+      "claim_fossveien_elvestrekning_05",
+      "claim_fossveien_elvestrekning_08",
+      "claim_fossveien_elvestrekning_09",
+      "claim_fossveien_elvestrekning_11"
+    ]
+  ],
+  "collectionCandidates": [
+    {
+      "collection": "people",
+      "candidate": "Anne Bolette Holsen",
+      "status": "requires_canonical_identity_and_image_review",
+      "source": "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+      "limit": "Bruas navneopphav, ikke dokumentert bosted ved elva."
+    },
+    {
+      "collection": "brands",
+      "candidate": "Christiania Seildugsfabrik",
+      "status": "requires_existing_brand_and_logo_review",
+      "source": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik"
+    },
+    {
+      "collection": "historical_events",
+      "candidate": "Parkåpning 2017",
+      "status": "requires_duplicate_review",
+      "source": "https://oslobyleksikon.no/side/Nedre_Foss_park"
+    },
+    {
+      "collection": "objects",
+      "status": "no_eligible_object_verified",
+      "reason": "Bruer og fisketrapp er strukturer, ikke løse gjenstander."
+    }
+  ],
+  "remaining": [
+    "Final factual/editorial signoff and canonical packet activation",
+    "Native Node validator and full repository audit",
+    "Generated data regeneration, Fagverk release and Knowledge QA",
+    "Images, collections and real app browser test"
+  ],
+  "note": "Place source text is materialized on this isolated candidate branch; no changes to PR #7342 or production. Canonical production packet not registered until formal validator/review succeeds.",
+  "textHashes": {
+    "algorithm": "sha256",
+    "desc": "59a0adaa0944bc331ed000a04e8e1e31d92e1045e4d0d239ee78d21132d310f1",
+    "popupDesc": "f036d7e27585f0678655998e3d03a69f9876dafb82072ebd62af7db9f489da49"
+  },
+  "previousText": {
+    "desc": "Akerselva-strekningen som følger Fossveiens historiske og urbane korridor fra Grünerbrua ved Nordre gate til området ved Seilduksgata og Kunsthøgskolen.",
+    "popupDesc": "Elvestrekningen ved Fossveien er et overgangsrom mellom boligkvartaler, elvekant og historiske industripunkter. Her er Akerselva både landskapselement og daglig rute gjennom byen.\n\nI History Go brukes stedet til å spørre om hvordan ferdsel, lokal geografi og historiske lag møtes i et tilsynelatende vanlig byparti.",
+    "year": 1890,
+    "lat": 59.9232309947939,
+    "lon": 10.753360734775319
+  },
+  "review": {
+    "factual": "Rechecked eight sources against their original web pages on 2026-12-05; expanded working-life claims and restricted ecological claims to documented general processes. Added bridge succession, early workshop, worker housing locations, Holsen and park details after rechecking primary source pages. Corrected Fortex chronology.",
+    "editorial": "Rewrote to foreground bridge/mill, worker housing, park redevelopment and river ecology; no in-game production prose. Expanded narrative without changing canonical geometry, quiz or Fagverk; no local ecological effect claimed."
+  },
+  "quizReadiness": {
+    "questions": [
+      {
+        "question": "Hvilken mølle førte den gamle Grünerbrua til?",
+        "answer": "Kongens mølle",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_03"
+        ]
+      },
+      {
+        "question": "Når ble brua overtatt av byen?",
+        "answer": "1865",
+        "type": "når",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_04"
+        ]
+      },
+      {
+        "question": "Hva er Fossveien oppkalt etter?",
+        "answer": "Nedre Foss gård",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_01"
+        ]
+      },
+      {
+        "question": "Hva var seilduksfabrikkens opprinnelige produkt?",
+        "answer": "Seilduk",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_05"
+        ]
+      },
+      {
+        "question": "Hvor mange ansatte hadde fabrikken omtrent før første verdenskrig?",
+        "answer": "900",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_23"
+        ]
+      },
+      {
+        "question": "Hva fikk bedriften bygd for arbeiderne i slutten av 1870-årene?",
+        "answer": "Fem leiegårder",
+        "type": "hva_ble_bygget_produsert_eller_endret",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_24"
+        ]
+      },
+      {
+        "question": "Hvilken institusjon holder til på det tidligere fabrikkområdet?",
+        "answer": "Kunsthøgskolen i Oslo",
+        "type": "hvilket_verk_eller_objekt",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_08"
+        ]
+      },
+      {
+        "question": "Hvem er gangbrua mellom Vulkan og Grünerløkka oppkalt etter?",
+        "answer": "Anne Bolette Holsen",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_09",
+          "claim_fossveien_elvestrekning_10"
+        ]
+      },
+      {
+        "question": "Hva ble anlagt i parken for å begrense overvann?",
+        "answer": "Regnbed",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_14"
+        ]
+      },
+      {
+        "question": "Hvor ligger fisketrappa ved Nedre Foss?",
+        "answer": "På østsiden av fossen",
+        "type": "hvor",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_fossveien_elvestrekning_15"
+        ]
+      }
+    ]
+  },
+  "candidateChecks": {
+    "sentenceCount": 26,
+    "claimCount": 34,
+    "quizReadinessCount": 10,
+    "questionTypes": [
+      "hva",
+      "når",
+      "hva_ble_bygget_produsert_eller_endret",
+      "hvilket_verk_eller_objekt",
+      "hvem",
+      "hvor"
+    ],
+    "articleWordCount": 325,
+    "placeGeometryUnchanged": true,
+    "sourceClaimReferencesValid": true,
+    "canonicalValidator": "Scoped validatePacket preflight, zero issues, using isolated JS adapters for SHA-256 and absolute HTTPS URL parsing. Native Node and full repository audit pending.",
+    "releaseStatus": "not_published",
+    "paragraphCount": 4,
+    "descWordCount": 44,
+    "readyStructuralProbe": "Zero issues with simulated passed reviews; not actual review approval."
+  },
+  "fagverkCandidateChecks": {
+    "articleWords": 167,
+    "paragraphs": 4,
+    "lenses": 4,
+    "guidingQuestions": 5,
+    "concepts": 6,
+    "traces": 3,
+    "sources": 8,
+    "chapters": 3,
+    "emner": 5,
+    "status": "in_production",
+    "registryPointer": {
+      "sourceFile": "places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json",
+      "field": "fagverk",
+      "schema": "history_go_place_fagverk_v2",
+      "level": "standard",
+      "status": "in_production"
+    },
+    "localStructuralReview": "passed",
+    "canonicalRegistryAndReleaseAudit": "not_run",
+    "note": "Structure and documented chapter/emne ownership checked against repository; no production readiness claim."
+  }
+}
