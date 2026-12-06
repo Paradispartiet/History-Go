@@ -883,7 +883,11 @@
   // over kan gjenbruke den uten å risikere rekursjon.
   function resolveFriendMapPresenceRaw(friend, phase, snapshots, dayIndex) {
     const ph = normalizeSnapshotPhase(phase);
-    const entry = snapshotEntryFor(snapshots, friend && friend.id, ph);
+    // Optional authored date-specific phase choice, falling back to the usual routine.
+    const date=window.CivicationCalendar?.getGameDate?.(dayIndex);
+    const record=Array.isArray(snapshots)?snapshots.find(r=>norm(r?.friendId)===norm(friend?.id)):null;
+    const dated=typeof date==="string"?record?.datedSnapshots?.[date]?.[ph]:null;
+    const entry = dated&&typeof dated==="object"?dated:snapshotEntryFor(snapshots, friend && friend.id, ph);
     if (entry) {
       return presenceFromSnapshot(friend, ph, entry);
     }
