@@ -89,7 +89,7 @@ async function main(){
  assert.equal(inv.ok,true);
  const id=inv.event.id;
  assert.equal(inv.event.activityProposal.gameDate,"2026-12-09");
- assert.equal(inv.event.body.includes("2026-12-09"),true);
+ assert.equal(inv.event.summary.includes("2026-12-09"),true);
  assert.equal(messages.registerWalkInvitation(action,p).ok,false);
  assert.equal(mail.getFutureCultureInvitations().length,1);
  assert.equal(bridge.cultureDayAgenda().length,0);
