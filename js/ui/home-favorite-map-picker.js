@@ -4,7 +4,7 @@
   if (window.HGHomeFavoriteMapPicker) return;
 
   const symbols = [
-    ["badges", "🏅", "Badges"],
+    ["badges", "●", "Vanlige kartmarkører"],
     ["star", "⭐", "Stjerne"],
     ["heart", "❤️", "Hjerte"],
     ["pin", "📍", "Kartnål"],
