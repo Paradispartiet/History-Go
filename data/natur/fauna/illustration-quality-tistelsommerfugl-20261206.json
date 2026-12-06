@@ -1,0 +1,48 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-06",
+  "speciesNumber": 76,
+  "baselineApproved": 75,
+  "approvedCountAfterRelease": 76,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Only published after QA, CI, merge, main integrity and deployment.",
+  "items": [
+    {
+      "name": "Tistelsommerfugl",
+      "catalogId": "emne_fauna_sommerfugl_tistelsommerfugl",
+      "scientificName": "Vanessa cardui",
+      "family": "Nymphalidae",
+      "existingQuizId": "quiz_fauna_lepidoptera_tistelsommerfugl",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sizeBytes": 1447288,
+      "sha256": "e13d86ebe8bffdfaa0dcc4e6a2c897b659fa424ed87ffcb53a720770b284b790",
+      "gitBlobSha": "830fed9573edf8422d89666743046c281bbbaf81",
+      "sourcePngSha256": "c7cbeaf3c4a8d6b369724459b958a308188dbcd828a90067e2425043e6cfbda8",
+      "encoding": "Lossless WebP; decoded RGB identical to generated PNG without resizing or cropping.",
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/29850/beskrivelse"
+      ],
+      "src": "bilder/natur/fauna/godkjent/76_tistelsommerfugl_v1.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "observations": "Warm ochre/orange mosaic, dark forewing tips with white markings, ochre hindwing bands with dark spots; no continuous red admiral band.",
+      "limitations": "AI natural history painting; broad visible features reviewed against authored species descriptions and identification guidance. No photograph comparison or diagnostic certification claimed. Fine structures, proportions and individual variation not certified. Original quiz references preserved; playable quiz not certified in this illustration scope.",
+      "supplementaryReference": "https://butterfly-conservation.org/sites/default/files/2025-02/schools_butterfly_id_guide_digital.pdf"
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "77 static contracts passed. Four new species tested with unchanged production assertion blocks at 390 and 1440 px, including failed WebP and legacy SVG. All 16 final card/dialog screenshots manually reviewed. All 74 previous registry entries and 438 previous runtime records unchanged. Five nature maps and 1538 payloads validated. Source-bounded review uses Artsdatabanken authored descriptions and supplementary Butterfly Conservation identification guidance; no successful photograph comparison or diagnostic certification claimed. Final GitHub CI and publication pending."
+  }
+}

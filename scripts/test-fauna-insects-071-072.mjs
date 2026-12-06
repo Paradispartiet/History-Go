@@ -7,7 +7,7 @@ const json=p=>JSON.parse(read(p));
 const ctx={window:{}};
 vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);
 const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;
-assert.equal(reg.count,72);
+assert.equal(reg.count,78);
 const manifest=json("data/natur/fauna/manifest.json");
 assert(manifest.files.includes("sommerfugler_oslo.json"));
 assert(!manifest.files.includes("insekter_sommerfugler_og_larver.json"),"Legacy batch must not be activated without review");
@@ -18,10 +18,10 @@ const runtimeManifest=json("data/runtime/nature-all.json");
 const runtime=runtimeManifest.groups.fauna.flatMap(json);
 const flatten=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flatten(x.items):[x]);
 const active=flatten(manifest.files.flatMap(p=>json("data/natur/fauna/"+p)));
-assert.equal(active.length,437); // Existing manifest contains one duplicate record.
-assert.equal(new Set(active.map(x=>x.id)).size,436);
+assert.equal(active.length,443); // Existing manifest contains one duplicate record.
+assert.equal(new Set(active.map(x=>x.id)).size,442);
 const dag="emne_fauna_sommerfugl_dagpafugloye";
-for(const x of legacy.filter(x=>x.id!==dag)) assert(!active.some(y=>y.id===x.id),"Unreviewed legacy entry activated: "+x.id);
+for(const x of legacy.filter(x=>![dag,"emne_fauna_sommerfugl_neslesommerfugl","emne_fauna_sommerfugl_sitronsommerfugl","emne_fauna_sommerfugl_admiral","emne_fauna_sommerfugl_tistelsommerfugl","emne_fauna_sommerfugl_aurorasommerfugl","emne_fauna_sommerfugl_stor_kalsommerfugl"].includes(x.id))) assert(!active.some(y=>y.id===x.id),"Unreviewed legacy entry activated: "+x.id);
 for(const [slug,id,latin,quiz,sha] of [
  ["neshornbille","emne_fauna_bille_neshornbille","Oryctes nasicornis","quiz_fauna_biller_neshornbille","7a7456ed47b4728010719bdb15280d734268c7bb"],
  ["dagpafugloye",dag,"Aglais io","quiz_fauna_lepidoptera_dagpafugloye","be0290842f164748b7f176e4855141deb180fc8d"]
@@ -43,5 +43,5 @@ assert.equal(active.find(x=>x.id==="emne_fauna_bille_neshornbille").status.type,
 const restored=structuredClone(active.find(x=>x.id===dag));delete restored.source_urls;
 assert.deepEqual(restored,legacy.find(x=>x.id===dag),"Original species fields and quiz reference preserved");
 assert.equal(reg.get("emne_fauna_jordveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-72"));
-console.log("Fauna 71–72: exact binaries, 436 unique active entries, restored source/runtime, sex label and legacy isolation verified");
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-78"));
+console.log("Fauna 71–72: exact originals, preserved source/runtime, sex label and reviewed legacy isolation verified");
