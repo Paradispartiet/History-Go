@@ -164,7 +164,7 @@ check("Inviter lager personlig invitasjon med locationId (privat, ikke jobb)", (
   assert.strictEqual(m.actionId, "invite");
   assert.strictEqual(m.friendId, "friend_demo_01");
   assert.strictEqual(m.phase, "leisure");
-  assert.strictEqual(m.locationId, "park", "locationId skal følge med for invite");
+  assert.strictEqual(m.locationId, "place:vigelandsparken", "det konkrete møtestedet skal følge med for invite");
   assert.strictEqual(m.threadId, "friend_friend_demo_01");
   assert.strictEqual(m.status, "draft");
   assert.ok(/Invitasjon til Mariam/.test(m.title), "tittel skal være en invitasjon");

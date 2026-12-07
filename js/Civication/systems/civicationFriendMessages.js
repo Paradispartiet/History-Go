@@ -284,6 +284,101 @@
     return { ok: reg.registered, event: reg.event, reason: reg.registered ? null : "registration_failed" };
   }
 
+  // Authored, date-bound initiatives. No invitation is a confirmed appointment.
+  // The deterministic friend/day mail ID is shared with outgoing proposals,
+  // so reopening the app or deleting a message cannot create another invitation.
+  let initiativeInFlight=false;
+  async function refreshFriendInitiatives(){
+    if(initiativeInFlight)return {ok:false,reason:"in_flight",created:0};
+    const bridge=window.CivicationSpatialDayBridge,engine=window.CivicationFriendsEngine,mail=window.CivicationMailEngine;
+    const cal=window.CivicationCalendar,clock=cal?.getClock?.();
+    // Planning a later date only needs the inbox, not today's work queue.
+    if(!Number.isSafeInteger(clock?.dayIndex)||!bridge?.futureCultureTarget||!engine?.loadFriends
+      ||!mail?.getMail||!Array.isArray(mail.getInbox?.()))
+      return {ok:false,reason:"not_ready",created:0};
+    initiativeInFlight=true;
+    try{
+      const friends=await engine.loadFriends();
+      if(!Array.isArray(friends)||!friends.length)return {ok:false,reason:"friends_unavailable",created:0};
+      const candidates=[];
+      for(const friend of friends){
+        for(const [kind,pref] of Object.entries(friend.socialActivityPreferences||{})){
+          const lead=pref?.initiativeLeadDays;
+          if(!Number.isInteger(lead)||lead<1||lead>14||pref.response!=="accept")continue;
+          const dayIndex=clock.dayIndex+lead,target=bridge.futureCultureTarget(kind,dayIndex,clock);
+          if(!target)continue;
+          const id=resolvePrivateThreadForFriend(friend.id)+"_walk_proposal_day_"+dayIndex;
+          candidates.push({friend,kind,pref,dayIndex,target,id});
+        }
+      }
+      candidates.sort((a,b)=>a.dayIndex-b.dayIndex||a.friend.id.localeCompare(b.friend.id)||a.kind.localeCompare(b.kind));
+      // One initiative per day, including already declined/deleted ones.
+      if(candidates.some(c=>mail.getMail(c.id)?.event?.activityProposal?.initiatedAtDayIndex===clock.dayIndex))
+        return {ok:true,created:0};
+      for(const c of candidates){
+        if(mail.getMail(c.id))continue;
+        const {friend,kind,pref,dayIndex,target}=c,ev=target.event;
+        if(!bridge.socialActivityPlaceAllowed(kind,ev.placeId))return {ok:false,reason:"catalogue_not_ready",created:0};
+        const model=await engine.getCityModel({activityKind:kind,activityPhase:target.phase,activityDayIndex:dayIndex});
+        if(cal.getClock().dayIndex!==clock.dayIndex)return {ok:false,reason:"stale",created:0};
+        const row=model?.friends?.find(r=>r.friend?.id===friend.id);
+        const loc=model?.locations?.find(l=>l.sourcePlaceId===ev.placeId&&l.id===row?.presence?.locationId
+          &&l.socialPlaceType===bridge.socialActivityDefinition(kind)?.socialPlaceType);
+        const dated=model?.snapshots?.find(s=>s.friendId===friend.id)?.datedSnapshots?.[ev.date]?.[model.snapshotPhase];
+        if(!model||model.dayIndex!==dayIndex||model.phase!==target.phase||!Array.isArray(model.snapshots)||!Array.isArray(model.locations))return {ok:false,reason:"model_not_ready",created:0};
+        if(!loc&&dated?.locationId==="place:"+ev.placeId)return {ok:false,reason:"location_not_ready",created:0};
+        if(!loc||dated?.locationId!==loc.id
+          ||row.presence?.source!=="snapshot"||row.presence.visibleOnMap!==true||!engine.isOpenToContact(row.presence)
+          ||row.presence.state!==pref.requiredState||!model.activeLocationIds?.includes(loc.id)
+          ||!pref.availabilityWindows?.some(w=>w.phase===target.phase&&w.fromMinute<=ev.startMinute&&w.toMinute>=ev.startMinute+ev.duration))
+          continue;
+        if(window.CivicationRelationshipEngine?.shouldShowFriendAsSocialEncounter?.(friend.id,model.snapshotPhase,loc.id,getSocialRelationship(friend.id))===false)continue;
+        if(mail.getMail(c.id))continue;
+        const p={kind,eventId:ev.id,placeId:ev.placeId,placeName:loc.label||ev.venue,dayIndex,phase:target.phase,
+          startMinute:ev.startMinute,endMinute:ev.startMinute+ev.duration,amountMinor:ev.priceMinor};
+        const action=engine.handleFriendAction("invite",friend.id,{friend:row.friend,snapshot:row.presence,phase:model.snapshotPhase,locations:model.locations});
+        const message=createWalkInvitationFromAction(action,p);
+        if(!message)continue;
+        message.source="civication_friend_initiative";
+        message.title=firstName(friend.name)+" inviterer deg: "+ev.title;
+        message.body="Hei! Har du lyst til å bli med på "+ev.title+" på "+ev.venue+" den "+ev.date+
+          " kl. "+String(Math.floor(ev.startMinute/60)).padStart(2,"0")+"."+String(ev.startMinute%60).padStart(2,"0")+
+          "? Egen spillbillett koster "+ev.priceMinor/100+" kr. Hilsen "+firstName(friend.name)+".";
+        const result=registerPrivateMessage({
+          ...message,
+          activityProposal:{...message.activityProposal,direction:"incoming",initiatedAtDayIndex:clock.dayIndex,
+            relationshipSeed:friend.relationshipLevel}
+        });
+        if(result.registered)return {ok:true,created:1,id:result.event.id};
+        return {ok:false,reason:"registration_failed",created:0};
+      }
+      return {ok:true,created:0};
+    }catch{return {ok:false,reason:"unavailable",created:0};}
+    finally{initiativeInFlight=false;}
+  }
+  function expireFriendInitiatives(){
+    const clock=window.CivicationCalendar?.getClock?.(),mail=window.CivicationMailEngine,bridge=window.CivicationSpatialDayBridge;
+    if(!Number.isSafeInteger(clock?.dayIndex)||!Number.isInteger(clock.currentMinutes)||!mail?.recordWalkInvitationResponse)return 0;
+    const inbox=mail.getInbox?.();
+    if(!Array.isArray(inbox))return 0;
+    let expired=0;
+    for(const row of inbox){
+      const ev=row.event,p=ev?.activityProposal;
+      if(p?.direction!=="incoming"||p.status!=="proposed"||!bridge?.fixedCultureEvent?.(p.kind))continue;
+      if(p.dayIndex<clock.dayIndex||(p.dayIndex===clock.dayIndex&&(clock.currentMinutes>=p.startMinute
+        ||!bridge.socialAppointmentPhaseAllowed(p.kind,p.phase,clock)))){
+        if(mail.recordWalkInvitationResponse(ev.id,{kind:"expired"}).ok)expired++;
+      }
+    }
+    return expired;
+  }
+  function respondToFriendInitiative(mailId,accept){
+    if(typeof accept!=="boolean")return {ok:false,reason:"invalid_response"};
+    const mail=window.CivicationMailEngine,p=mail?.getMail?.(mailId)?.event?.activityProposal;
+    if(p?.direction!=="incoming"||p.status!=="proposed")return {ok:false,reason:"not_pending"};
+    return mail.recordWalkInvitationResponse(mailId,{kind:accept?"accepted":"declined",actor:"player"});
+  }
+
   // Fictional character policy, not an inference about a real person's
   // calendar. Never fabricate a reply from an unavailable phase snapshot.
   async function simulateWalkInvitationResponse(mailId) {
@@ -293,6 +388,7 @@
     const calendar = window.CivicationCalendar;
     const before = calendar?.getClock?.();
     const definition=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p?.kind);
+    if(p?.direction==="incoming")return {ok:false,reason:"player_response_required"};
     if (!definition || p.status !== "proposed" || p.endMinute-p.startMinute!==definition.duration)
       return {ok:false, reason:"not_pending"};
     const bridge = window.CivicationSpatialDayBridge;
@@ -417,7 +513,8 @@
     const m = message && typeof message === "object" ? message : {};
     const threadId = norm(m.threadId) || resolvePrivateThreadForFriend(m.friendId);
     const actionId = norm(m.actionId) || "message";
-    const id = threadId + "_" + actionId + "_" + nextSeq();
+    const generatedId = threadId + "_" + actionId + "_" + nextSeq();
+    const id = m.activityProposal ? threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex : generatedId;
     const event = {
       id: id,
       mail_key: id,
@@ -428,6 +525,7 @@
       mail_class: "private_message",
       // Behold kilden (vennehandling vs. sosial henvendelse), default vennehandling.
       source: norm(m.source) || SOURCE,
+      ...(m.activityProposal?.direction==="incoming"?{from:norm(m.friendName)}:{}),
       // Brukervendt innhold.
       subject: norm(m.title) || "Personlig melding",
       summary: norm(m.body),
@@ -438,22 +536,14 @@
       actionId: actionId,
       threadId: threadId,
       locationId: norm(m.locationId) || null,
-      status: norm(m.status) || "draft"
+      status: norm(m.status) || "draft",
+      ...(Array.isArray(m.responseOptions) && m.responseOptions.length ? { responseOptions:m.responseOptions.slice() } : {}),
+      ...(norm(m.sourcePlaceId) ? {sourcePlaceId:norm(m.sourcePlaceId)} : {}),
+      ...(norm(m.brandId) ? {brandId:norm(m.brandId)} : {}),
+      ...(norm(m.socialPlaceType) ? {socialPlaceType:norm(m.socialPlaceType)} : {}),
+      ...(norm(m.placeLabel) ? {placeLabel:norm(m.placeLabel)} : {}),
+      ...(m.activityProposal ? {activityProposal:{...m.activityProposal}} : {})
     };
-    // Svarvalg følger med for sosiale henvendelser (Mål 5).
-    if (Array.isArray(m.responseOptions) && m.responseOptions.length) {
-      event.responseOptions = m.responseOptions.slice();
-    }
-    // Ekte stedskobling følger med (CivicationSocialPlaceResolver).
-    if (norm(m.sourcePlaceId)) event.sourcePlaceId = norm(m.sourcePlaceId);
-    if (norm(m.brandId)) event.brandId = norm(m.brandId);
-    if (norm(m.socialPlaceType)) event.socialPlaceType = norm(m.socialPlaceType);
-    if (norm(m.placeLabel)) event.placeLabel = norm(m.placeLabel);
-    if (m.activityProposal) {
-      event.activityProposal = { ...m.activityProposal };
-      // Stable id survives reload for the same friend and game day.
-      event.id = event.mail_key = threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex;
-    }
     return event;
   }
 
@@ -1147,6 +1237,9 @@
     createInviteMessageFromFriendAction: createInviteMessageFromFriendAction,
     createWalkInvitationFromAction,
     registerWalkInvitation,
+    refreshFriendInitiatives,
+    expireFriendInitiatives,
+    respondToFriendInitiative,
     simulateWalkInvitationResponse,
     createApproachMessageFromEncounter: createApproachMessageFromEncounter,
     buildEncounterResponseModel: buildEncounterResponseModel,

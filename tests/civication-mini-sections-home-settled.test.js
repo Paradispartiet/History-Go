@@ -596,7 +596,7 @@ run();
 
 // The culture agenda must be useful on Min dag before the rich map has
 // caused its first catalog load. Both layers use the real app DOM.
-async function checkColdCultureAgenda(nextDay = false) {
+async function checkColdCultureAgenda(mode = "today") {
   const read = rel => fs.readFileSync(path.join(repoRoot, rel), "utf8");
   const dom = new JSDOM(read("Civication.html"), {
     runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.test/Civication.html"
@@ -614,7 +614,7 @@ async function checkColdCultureAgenda(nextDay = false) {
       "systems/day/dayCalendarBridge.js", "core/CivicationTravelState.js",
       "ui/CivicationHistoryGoPlaceLayer.js", "systems/civicationSpatialDayBridge.js"
     ].forEach(name => w.eval(read("js/Civication/" + name)));
-    w.CivicationCalendar.setClock({ startDateISO: "2026-12-05", dayIndex: nextDay ? 4 : 5, phase: "lunch", currentMinutes: 720 });
+    w.CivicationCalendar.setClock({ startDateISO: "2026-12-05", dayIndex: mode === "today" ? 5 : 4, phase: "lunch", currentMinutes: 720 });
     const agenda = () => w.document.getElementById("civiCultureDayAgenda");
     const $ = query => w.document.querySelector(query);
     const tickUntil = async check => {
@@ -623,7 +623,25 @@ async function checkColdCultureAgenda(nextDay = false) {
     };
     const raw = JSON.parse(read("data/places/scenekunst/oslo/places_scenekunst/oslo_nye_teater_hovedscenen.json"));
     const places = Array.isArray(raw) ? raw : raw.places || [raw];
-    if (nextDay) {
+    if (mode === "initiative") {
+      let retries = 0;
+      w.CivicationFriendMessages = { async refreshFriendInitiatives() {
+        retries++;
+        return w.CivicationHistoryGoPlaceLayer.getPlaces() === null
+          ? { ok: false, reason: "catalogue_not_ready", created: 0 }
+          : { ok: true, created: 0 };
+      } };
+      w.CivicationSpatialDayBridge.scheduleRender();
+      await tickUntil(() => retries >= 1 && calls === 1);
+      finishCatalog(places);
+      await tickUntil(() => retries >= 2);
+      assert.equal(calls, 1, "friend initiatives use the one shared catalog load");
+      assert.equal(w.document.body.classList.contains("civi-mapmode"), false);
+      assert.equal(w.CivicationCalendar.getClock().currentMinutes, 720);
+      console.log("PASS: a friend's initiative retries after loading places without requiring the map.");
+      return;
+    }
+    if (mode === "future") {
       const forward = '[data-civi-culture-future-map="oslonye_snofall_20261209"]';
       await tickUntil(() => !!$(forward));
       assert.equal(calls, 0, "just viewing the upcoming programme does not pre-load the map");
@@ -652,5 +670,5 @@ async function checkColdCultureAgenda(nextDay = false) {
     dom.window.close();
   }
 }
-Promise.all([checkColdCultureAgenda(), checkColdCultureAgenda(true)])
+Promise.all([checkColdCultureAgenda(), checkColdCultureAgenda("future"), checkColdCultureAgenda("initiative")])
   .catch(error => { console.error(error); process.exitCode = 1; });

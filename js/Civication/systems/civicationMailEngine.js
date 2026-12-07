@@ -505,6 +505,10 @@
       const duration=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p.kind)?.duration ?? (p.kind==="library_shared_read"?45:p.kind==="library_shared_study"?60:p.kind==="cinema_mongoland"?84:30);
       if(p.endMinute-p.startMinute!==duration)return {ok:false,reason:"invalid_time"};
       const kind = response?.kind;
+      const incoming=p.direction==="incoming";
+      if(incoming&&(ev.source!=="civication_friend_initiative"||!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(p.kind)
+        ||(kind!=="expired"&&response.actor!=="player")))return {ok:false,reason:"player_response_required"};
+      if(!incoming&&response?.actor==="player")return {ok:false,reason:"not_incoming"};
       if(window.CivicationSpatialDayBridge?.fixedCultureEvent?.(p.kind)&&kind==="counterproposed")return {ok:false,reason:"fixed_programme"};
       if (!["accepted", "declined", "counterproposed", "expired"].includes(kind))
         return { ok:false, reason:"invalid_response" };
@@ -516,7 +520,8 @@
       const expired = clock.dayIndex > p.dayIndex
         || (clock.dayIndex === p.dayIndex && (clock.currentMinutes >= p.startMinute || !phaseAllowed));
       const future=!!bridge?.canPlanFutureCulture?.(p,clock);
-      if (kind === "expired" ? !expired : expired || (clock.dayIndex !== p.dayIndex&&!future))
+      const futureDecline=incoming&&kind==="declined"&&!!bridge?.futureCultureTarget?.(p.kind,p.dayIndex,clock);
+      if (kind === "expired" ? !expired : expired || (clock.dayIndex !== p.dayIndex&&!future&&!futureDecline))
         return { ok:false, reason:"stale" };
       if (kind === "accepted" || kind === "counterproposed") {
         const meeting = bridge?.socialAppointmentWindow?.(p.kind,p.phase,clock);
@@ -532,12 +537,12 @@
             && q.startMinute < p.endMinute && p.startMinute < q.endMinute;
         })) return { ok:false, reason:"overlap" };
       }
-      const seed = response.baseRelationshipLevel;
-      const proposal = { ...p, status:kind, respondedAtMinute:clock.currentMinutes,
+      const seed = incoming?p.relationshipSeed:response.baseRelationshipLevel;
+      const proposal = { ...p, status:kind, respondedAtDayIndex:clock.dayIndex, respondedAtMinute:clock.currentMinutes,
         ...(Number.isInteger(seed) && seed >= 0 && seed <= 5 ? {relationshipSeed:seed} : {}),
         ...(kind === "counterproposed" ? { counterStartMinute:response.startMinute, counterEndMinute:response.startMinute+duration } : {}) };
       const responseText = kind === "accepted" ? "Aktiviteten er avtalt."
-        : kind === "declined" ? (response.reasonCode==="no_time_window"
+        : kind === "declined" ? (incoming?"Du takket nei til invitasjonen.":response.reasonCode==="no_time_window"
           ? "Vennen har ikke nok ledig tid i denne fasen." : "Vennen takket nei.")
         : kind === "expired" ? "Tidspunktet passerte uten svar."
         : "Vennen foreslo et annet tidspunkt. Ingen ny avtale er bekreftet.";
