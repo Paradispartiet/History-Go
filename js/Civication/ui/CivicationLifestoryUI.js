@@ -1308,7 +1308,8 @@
       + (audioSupported() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-toggle aria-pressed="'
       + String(audioEnabled) + '">' + (audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag") + '</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-repeat'
-      + (audioEnabled ? "" : " hidden") + '>Les på nytt</button>' : "")
+      + (audioEnabled ? "" : " hidden") + '>Les på nytt</button>'
+      + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-previous hidden>Forrige del</button>' : "")
       + (voiceConstructor() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-voice aria-pressed="'
       + String(!!voiceSession) + '">' + (voiceSession ? "■ Avbryt mikrofon" : "🎙 Svar med stemmen") + '</button>' : "")
       + '</div><div class="civi-audio-status"><small data-lifestory-audio-status role="status"></small>'
@@ -1346,12 +1347,15 @@
     updatePlayerState(panel);
     const toggle = panel.querySelector("[data-lifestory-audio-toggle]");
     const repeat = panel.querySelector("[data-lifestory-audio-repeat]");
+    const previous = panel.querySelector("[data-lifestory-audio-previous]");
     const status = panel.querySelector("[data-lifestory-audio-status]");
     if (toggle) {
       toggle.setAttribute("aria-pressed", String(audioEnabled));
       toggle.textContent = audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag";
     }
     if (repeat) /** @type {HTMLElement} */ (repeat).hidden = !audioEnabled;
+    if (previous) /** @type {HTMLElement} */ (previous).hidden =
+      !audioEnabled || audioOwner !== panel || !!voiceSession || !audioCheckpoint || audioCheckpoint.key !== audioKey;
     if (status) status.textContent = message;
     updateAtmosphereControls(panel);
     const rate = panel.querySelector("[data-lifestory-audio-rate]");
@@ -1407,8 +1411,8 @@
     return {rate: rate * pace, pitch};
   }
 
-  /** @param {HTMLElement} panel @param {boolean} [force] @param {boolean} [resume] */
-  function readStoryAudio(panel, force = false, resume = false) {
+  /** @param {HTMLElement} panel @param {boolean} [force] @param {boolean} [resume] @param {boolean} [previous] */
+  function readStoryAudio(panel, force = false, resume = false, previous = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
     audioOwner = panel;
     if (!voiceSurfaceActive(panel)) {
@@ -1479,7 +1483,7 @@
     /** @param {number} position */
     const segmentId = position => markerIndex === position ? "phase" : String(position - (markerIndex >= 0 && markerIndex < position ? 1 : 0));
     const savedIndex = saved ? segments.findIndex((_, position) => segmentId(position) === saved.segment) : -1;
-    let index = Math.max(0, savedIndex);
+    let index = Math.max(0, savedIndex - (previous ? 1 : 0));
     const choiceIndex = segments.indexOf(choiceIntro);
     if (choiceIndex >= 0 && index > choiceIndex) {
       atmosphereDucked = true;
@@ -1549,6 +1553,7 @@
       try { window.speechSynthesis.speak(utterance); }
       catch { handsFreeEnabled = false; updateVoiceControls(panel); audioEnabled = false; audioKey = ""; stopStoryAudio(); updateAudioControls(panel, "Kunne ikke starte opplesning."); }
     }
+    if (index < segments.length) audioCheckpoint = {key, segment: segmentId(index)};
     updateAudioControls(panel, "Leser opp …");
     next();
   }
@@ -1604,12 +1609,18 @@
   /** @param {HTMLElement} panel @param {HTMLElement} target */
   function handleInboxAudioClick(panel, target) {
     if (handleAudioPreferences(panel, target)) return true;
-    const command = target.closest("[data-lifestory-voice], [data-lifestory-audio-toggle], [data-lifestory-audio-repeat], [data-lifestory-handsfree]");
+    const command = target.closest("[data-lifestory-voice], [data-lifestory-audio-toggle], [data-lifestory-audio-repeat], [data-lifestory-audio-previous], [data-lifestory-handsfree]");
     if (!command) {
       if (target.closest("[data-civi-next-action-answer], [data-civi-next-action-open-queued], [data-civi-next-action-acknowledge], [data-civi-next-action-advance]") && audioOwner === panel) {
         stopVoiceInput(); stopStoryAudio();
       }
       return false;
+    }
+    if (command.hasAttribute("data-lifestory-audio-previous")) {
+      if (audioEnabled && audioOwner === panel && !voiceSession && audioCheckpoint?.key === audioKey) {
+        readStoryAudio(panel, true, true, true);
+      }
+      return true;
     }
     if (audioOwner !== panel) { stopVoiceInput(); stopStoryAudio(); audioKey = ""; audioOwner = panel; }
     if (command.hasAttribute("data-lifestory-voice")) startVoiceInput(panel);
@@ -2420,6 +2431,12 @@
         audioKey = "";
         if (audioEnabled) readStoryAudio(/** @type {HTMLElement} */ (panel), true, true);
         else { stopStoryAudio(); updateAudioControls(/** @type {HTMLElement} */ (panel)); }
+        return;
+      }
+      if (target.closest("[data-lifestory-audio-previous]")) {
+        if (audioEnabled && audioOwner === panel && !voiceSession && audioCheckpoint?.key === audioKey) {
+          readStoryAudio(/** @type {HTMLElement} */ (panel), true, true, true);
+        }
         return;
       }
       if (target.closest("[data-lifestory-audio-repeat]")) {

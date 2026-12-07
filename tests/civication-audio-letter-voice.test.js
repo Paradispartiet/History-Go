@@ -502,6 +502,24 @@ test("narration spaces character speech and choices and cancels a pending pause"
   api.readStoryAudio(panel, true);
   assert.equal(spoken.at(-1).text, "På kontoret");
 
+  // Previous starts the preceding segment and ignores the cancelled speech.
+  advance(520);
+  advance(600);
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  const cancelledChoice = spoken.at(-1);
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  cancelledChoice.onend();
+  assert.equal(timers.size, 0);
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  assert.equal(handsFreeStarts, 1);
+
   context.audioCastEnabled = false;
   api.readStoryAudio(panel, true);
   advance(520);
