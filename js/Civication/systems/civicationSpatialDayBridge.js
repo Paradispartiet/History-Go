@@ -1109,7 +1109,7 @@
     const futureControls=e=>{
       const kind=Object.keys(SOCIAL_ACTIVITY_KINDS).find(k=>fixedCultureEvent(k)?.id===e.id);
       if(!kind)return "";
-      const invites=futureInvites.filter(p=>p.eventId===e.id);
+      const invites=futureInvites.filter(p=>p.eventId===e.id&&!(p.direction==="incoming"&&p.status==="proposed"));
       const btn=(p,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'+escapeHtml(p.id)+'" data-civi-walk-action="'+action+'">'+label+'</button>';
       return '<button type="button" class="civi-spatial-map-btn" data-civi-culture-future-map="'+escapeHtml(e.id)+'">Se sted og inviter venn</button>'
         +invites.map(p=>'<small>'+escapeHtml(p.friendName+" · "+({proposed:"Venter på svar",accepted:"Bekreftet avtale",declined:"Takket nei",cancelled:"Avlyst",expired:"Utløpt"}[p.status]||"Forslag"))+'</small>'
@@ -1570,12 +1570,63 @@
     return {ok:true,minutes:end-clock.currentMinutes,completed:completing};
   }
 
+  function friendInitiatives(){
+    const clock=W.CivicationCalendar?.getClock?.(),mail=W.CivicationMailEngine;
+    if(!Number.isSafeInteger(clock?.dayIndex)||!Number.isInteger(clock.currentMinutes))return [];
+    const today=mail?.getWalkInvitations?.(clock.dayIndex)||[];
+    const future=mail?.getFutureCultureInvitations?.()||[];
+    return [...today,...future].filter(p=>p.direction==="incoming"&&p.status==="proposed"
+      &&fixedCultureEvent(p.kind)&&cultureProposalMatches(p,{dayIndex:p.dayIndex},true))
+      .map(p=>({...p,expired:p.dayIndex===clock.dayIndex&&(clock.currentMinutes>=p.startMinute
+        ||!socialAppointmentPhaseAllowed(p.kind,p.phase,clock))}))
+      .sort((a,b)=>a.dayIndex-b.dayIndex||a.startMinute-b.startMinute||a.id.localeCompare(b.id));
+  }
+  function friendInitiativesHtml(rows=friendInitiatives()){
+    if(!rows.length)return "";
+    const time=n=>String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
+    const button=(p,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'
+      +escapeHtml(p.id)+'" data-civi-walk-action="'+action+'">'+label+'</button>';
+    return '<h4>Invitasjoner fra venner</h4><p class="muted">Fiktive venners egne forslag. Ingen avtale eller betaling før du velger.</p><ul>'
+      +rows.map(p=>'<li><strong>'+escapeHtml(p.friendName+" inviterer deg til "+fixedCultureEvent(p.kind).title)+'</strong><small>'
+        +escapeHtml(p.gameDate+" · "+time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName)+'</small><small>'
+        +escapeHtml(p.amountMinor/100+" kr for egen spillbillett")+'</small>'
+        +(p.expired?'<small>Starttidspunktet er passert.</small>':button(p,"friend_accept","Takk ja")+button(p,"friend_decline","Takk nei"))+'</li>').join("")+'</ul>';
+  }
+  function decorateFriendInitiatives(){
+    const panel=document.getElementById("civiDayPlaces")||document.getElementById("civiLifestoryPanel");
+    if(!panel)return false;
+    const old=panel.querySelector("#civiFriendInitiatives"),html=friendInitiativesHtml();
+    if(!html){old?.remove();return false;}
+    if(!old||old.innerHTML!==html){
+      const section=old||document.createElement("section");
+      section.id="civiFriendInitiatives";
+      section.setAttribute("aria-label","Invitasjoner fra venner");
+      section.innerHTML=html;
+      if(!old)panel.appendChild(section);
+    }
+    return true;
+  }
+  // Generation is asynchronous and independent of the day's required tasks.
+  // Retry when the catalogue is not loaded; persist deduplication in mail.
+  let initiativeRefreshDay=null,initiativeRefreshPending=false;
+  function refreshFriendInitiativesForDay(){
+    const day=W.CivicationCalendar?.getClock?.()?.dayIndex;
+    const fn=W.CivicationFriendMessages?.refreshFriendInitiatives;
+    if(!Number.isSafeInteger(day)||initiativeRefreshDay===day||initiativeRefreshPending
+      ||typeof fn!=="function"||!document.getElementById("civiDayPlaces")&&!document.getElementById("civiLifestoryPanel"))return;
+    initiativeRefreshPending=true;
+    Promise.resolve(fn()).then(result=>{
+      if(result?.ok&&W.CivicationCalendar?.getClock?.()?.dayIndex===day)initiativeRefreshDay=day;
+      if(result?.created){try{W.showToast?.("Du har fått en invitasjon fra en venn.");}catch{}}
+      if(result?.created)scheduleRender();
+    }).catch(()=>{}).finally(()=>{initiativeRefreshPending=false;});
+  }
   function decorateSocialWalks() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
     const old = panel.querySelector("#civiSpatialSocialWalks");
     const clock = W.CivicationCalendar?.getClock?.();
-    const invites = W.CivicationMailEngine?.getWalkInvitations?.(clock?.dayIndex) || [];
+    const invites = (W.CivicationMailEngine?.getWalkInvitations?.(clock?.dayIndex) || []).filter(p=>p.direction!=="incoming"||p.status!=="proposed");
     const walks = acceptedSocialWalks();
     if (!invites.length && !walks.length) { old?.remove(); return false; }
     const timeLabel = minute => String(Math.floor(minute / 60)).padStart(2, "0")
@@ -1711,6 +1762,8 @@
     decorateMinDay();
     reconcileDiningPayments();
     decorateCultureDayAgenda();
+    decorateFriendInitiatives();
+    refreshFriendInitiativesForDay();
     reconcileLeisureRelationships();
     decorateSocialWalks();
     decorateLeisure();
@@ -1755,6 +1808,7 @@
       }
       walkBtn.disabled = true;
       const result = act==="reply" ? W.CivicationFriendMessages?.simulateWalkInvitationResponse?.(id)
+        : ["friend_accept","friend_decline"].includes(act) ? W.CivicationFriendMessages?.respondToFriendInitiative?.(id,act==="friend_accept")
         : ["accept","decline"].includes(act) ? W.CivicationMailEngine?.respondToWalkCounterproposal?.(id,act==="accept")
         : act==="cancel_dining" ? W.CivicationMailEngine?.cancelDiningInvitation?.(id)
         : act==="cancel_culture" ? W.CivicationMailEngine?.cancelCultureInvitation?.(id)
@@ -1911,6 +1965,8 @@
     culturePlan,
     cultureDayAgenda,
     cultureDayAgendaHtml,
+    friendInitiatives,
+    friendInitiativesHtml,
     notifyCultureDepartures,
     setCulturePlan,
     cultureEventsHtml,
