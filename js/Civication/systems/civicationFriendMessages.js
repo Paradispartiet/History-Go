@@ -147,7 +147,7 @@
 
   function firstName(name) {
     const n = norm(name) || "vennen";
-    return n.split(/\s+/)[0] || n;
+    return n.endsWith(" (simulert versjon)") ? n : (n.split(/\s+/)[0] || n);
   }
 
   function phaseInWords(phase) {
@@ -510,7 +510,9 @@
     const m = message && typeof message === "object" ? message : {};
     const threadId = norm(m.threadId) || resolvePrivateThreadForFriend(m.friendId);
     const actionId = norm(m.actionId) || "message";
-    const id = threadId + "_" + actionId + "_" + nextSeq();
+    const id = actionId === "approach" && norm(m.friendId).startsWith("hg-sim:") && Number.isInteger(m.simulationDayIndex)
+      ? threadId + "_approach_day_" + m.simulationDayIndex
+      : threadId + "_" + actionId + "_" + nextSeq();
     const event = {
       id: id,
       mail_key: id,
@@ -624,11 +626,26 @@
       return { ok: false, reason: "missing_friend", actionId: actionId, channel: PRIVATE_CHANNEL };
     }
 
+    const simulationDayIndex = actionResult?.model?.simulationDayIndex;
+    if (ctx.friendId.startsWith("hg-sim:")) {
+      const expected = window.CivicationFriendsEngine?.handleFriendAction?.("approach", ctx.friendId, {phase: ctx.phase});
+      if (actionId !== "approach" || !expected?.ok || expected.model?.simulationDayIndex !== simulationDayIndex ||
+          expected.model?.friendName !== ctx.friendName || expected.model?.locationId !== ctx.locationId) {
+        return { ok: false, reason: "simulation_contact_unavailable", channel: PRIVATE_CHANNEL };
+      }
+      const id = resolvePrivateThreadForFriend(ctx.friendId) + "_approach_day_" + simulationDayIndex;
+      const inbox = window.CivicationMailEngine?.getInbox?.();
+      if (!Array.isArray(inbox)) return {ok:false, reason:"simulation_inbox_unavailable", channel:PRIVATE_CHANNEL};
+      if (getSocialResponseRecord(id) || inbox.some(row => norm((row?.event || row)?.id) === id)) {
+        return {ok:false, reason:"simulation_contact_already_registered", channel:PRIVATE_CHANNEL};
+      }
+    }
     let message;
     if (actionId === "approach") message = createApproachMessageFromEncounter(actionResult);
     else if (actionId === "invite") message = createInviteMessageFromFriendAction(actionResult);
     else message = createPrivateMessageFromFriendAction(actionResult);
 
+    if (ctx.friendId.startsWith("hg-sim:")) message.simulationDayIndex = simulationDayIndex;
     const reg = registerPrivateMessage(message);
 
     // Send melding åpner/forbereder tråden; Inviter/Henvend deg legges i innkommende.
@@ -1133,7 +1150,7 @@
     // Dobbel-respons-vakt: samme melding kan ikke besvares to ganger uten at
     // kallstedet eksplisitt setter context.force = true.
     const prior = getSocialResponseRecord(mid);
-    if (prior && !ctx.force) {
+    if (prior && (!ctx.force || mctx.friendId.startsWith("hg-sim:"))) {
       return {
         ok: false,
         reason: "already_responded",

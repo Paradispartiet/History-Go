@@ -42,12 +42,13 @@ async function run() {
   const presence = e.resolveFriendMapPresence(pilot, "leisure", [], 1, context);
   assert.strictEqual(presence.visibleOnMap, true);
   assert.strictEqual(presence.locationId, locations[0].id);
-  assert.strictEqual(presence.socialAvailability, "busy");
+  assert.strictEqual(presence.socialAvailability, "open_to_contact");
   assert.strictEqual(e.resolveFriendMapPresence(pilot, "work", [], 1, context).visibleOnMap, false);
   assert.strictEqual(e.resolveFriendMapPresence(pilot, "leisure", [], 1, {locations: []}).visibleOnMap, false);
   assert.strictEqual(e.computePresence(pilot, "morning", 1).visibleOnMap, false);
-  assert.strictEqual(e.getSocialEncountersForLocation("leisure", locations[0].id, { friends: a, snapshots: [], locations }).some(x=>x.friendId===pilot.id), false);
-  for (const action of ["message","invite","approach","visit"]) assert.strictEqual(e.handleFriendAction(action, pilot.id, {phase:"leisure",locations}).reason,"simulation_profile_only");
+  assert.strictEqual(e.getSocialEncountersForLocation("leisure", locations[0].id, { friends: a, snapshots: [], locations }).some(x=>x.friendId===pilot.id), true);
+  assert.strictEqual(e.handleFriendAction("approach", pilot.id, {phase:"leisure",locations}).reason,"simulation_contact_unavailable");
+  for (const action of ["message","invite","visit"]) assert.strictEqual(e.handleFriendAction(action, pilot.id, {phase:"leisure",locations}).reason,"simulation_profile_only");
   assert.strictEqual(e.handleFriendAction("profile", pilot.id, {phase:"leisure",locations}).model.name,pilot.name);
   assert.strictEqual((await boot({other:true})).a.length, friends.friends.length);
   assert.strictEqual((await boot({gustav_vigeland:true},false)).a.length, friends.friends.length);

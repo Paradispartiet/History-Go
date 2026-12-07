@@ -160,7 +160,7 @@
 
   function firstName(name) {
     const n = norm(name) || "vennen";
-    return n.split(/\s+/)[0] || n;
+    return n.endsWith(" (simulert versjon)") ? n : (n.split(/\s+/)[0] || n);
   }
 
   function normalizeStatus(status) {
@@ -641,7 +641,7 @@
       return { ok: false, reason: "invalid_choice", choiceId: norm(choiceId), conversationId: conv.conversationId, channel: PRIVATE_CHANNEL };
     }
 
-    if (normalizeStatus(conv.status) === "closed" && !ctx.force) {
+    if (normalizeStatus(conv.status) === "closed" && (!ctx.force || norm(conv.friendId).startsWith("hg-sim:"))) {
       return { ok: false, reason: "conversation_closed", conversationId: conv.conversationId, status: "closed", statusLabel: getConversationStatusLabel("closed"), channel: PRIVATE_CHANNEL };
     }
 
@@ -652,7 +652,7 @@
     const targetTurn = ctx.atTurnIndex != null ? Number(ctx.atTurnIndex) : currentTurn;
     const alreadyHandled = Array.isArray(conv.choiceLog) &&
       conv.choiceLog.some((e) => Number(e && e.turnIndex) === targetTurn);
-    if (!ctx.force && (targetTurn !== currentTurn || alreadyHandled)) {
+    if ((!ctx.force || norm(conv.friendId).startsWith("hg-sim:")) && (targetTurn !== currentTurn || alreadyHandled)) {
       return { ok: false, reason: "turn_already_handled", conversationId: conv.conversationId, turnIndex: targetTurn, channel: PRIVATE_CHANNEL };
     }
 
