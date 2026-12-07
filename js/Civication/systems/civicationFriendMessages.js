@@ -329,6 +329,40 @@
     return reg.registered?{ok:true,created:1,id:reg.event.id}:{ok:false,reason:"registration_failed",created:0};
   }
 
+  // Optional invitation from a simulated identity, not from a player account.
+  // A stable one-off ID also covers decline, deletion and reopening the app.
+  function historyWalkMailId(friendId) {
+    return resolvePrivateThreadForFriend(friendId)+"_routine_walk_v1";
+  }
+  async function maybeInviteToHistoryWalk(clock,bridge,engine,mail){
+    const binding=engine.historyWalkBinding;
+    if (clock.dayIndex<3 || !binding || !engine.historyWalkPresence) return null;
+    const friendId="hg-sim:"+binding.personId, id=historyWalkMailId(friendId);
+    if (mail.getMail(id)) return null;
+    const dayIndex=clock.dayIndex+1;
+    const slot=await engine.historyWalkPresence(dayIndex);
+    if (slot?.actor?.actor_id!==friendId || !engine.isOpenToContact(slot)) return null;
+    const cal=window.CivicationCalendar, city=window.CivicationCityMap;
+    if (!city?.get?.(slot.placeId)) await city?.load?.();
+    if (cal?.getClock?.()?.dayIndex!==clock.dayIndex) return {ok:false,reason:"stale",created:0};
+    if (mail.getMail(id)) return null;
+    const p={kind:"park_walk",historyRoutineId:binding.routineId, direction:"incoming",
+      friendId, initiatedAtDayIndex:clock.dayIndex, dayIndex, gameDate:slot.gameDate, phase:"afternoon",
+      placeId:slot.placeId, placeName:binding.placeName, startMinute:slot.startMinute,
+      endMinute:slot.endMinute, durationMinutes:30,costNok:0,status:"proposed",relationshipSeed:0};
+    if (!bridge.canAcceptStarterWalk?.(p)) return {ok:false,reason:"routine_place_or_time_unavailable",created:0};
+    const time=String(Math.floor(p.startMinute/60)).padStart(2,"0")+"."+String(p.startMinute%60).padStart(2,"0");
+    const name=slot.person.name;
+    const reg=registerPrivateMessage({
+      ...createInviteMessageFromFriendAction({friendId,friendName:name,phase:"leisure",locationLabel:p.placeName}),
+      source:"civication_friend_initiative",sourcePlaceId:p.placeId,title:name+" foreslår en gåtur",
+      body:"Simulert History Go-person. I Civication går "+name+" en tur i "+p.placeName+
+        " i morgen kl. "+time+". Vil du bli med? Dette er en spillhendelse, ikke biografi eller en ekte avtale.",
+      status:"pending_response",activityProposal:p
+    });
+    return reg.registered?{ok:true,created:1,id:reg.event.id}:{ok:false,reason:"registration_failed",created:0};
+  }
+
   // Authored, date-bound initiatives. No invitation is a confirmed appointment.
   // The deterministic friend/day mail ID is shared with outgoing proposals,
   // so reopening the app or deleting a message cannot create another invitation.
@@ -399,7 +433,7 @@
         if(result.registered)return {ok:true,created:1,id:result.event.id};
         return {ok:false,reason:"registration_failed",created:0};
       }
-      return {ok:true,created:0};
+      return await maybeInviteToHistoryWalk(clock,bridge,engine,mail)||{ok:true,created:0};
     }catch{return {ok:false,reason:"unavailable",created:0};}
     finally{initiativeInFlight=false;}
   }
@@ -411,7 +445,7 @@
     let expired=0;
     for(const row of inbox){
       const ev=row.event,p=ev?.activityProposal;
-      const starter=bridge?.isStarterWalk?.(p)===true;
+      const starter=bridge?.isPlannedParkWalk?.(p)===true;
       if(p?.direction!=="incoming"||p.status!=="proposed"||(!starter&&!bridge?.fixedCultureEvent?.(p.kind)))continue;
       if(p.dayIndex<clock.dayIndex||(p.dayIndex===clock.dayIndex&&(clock.currentMinutes>=p.startMinute
         ||(starter?["dinner","evening","day_end"].includes(clock.phase):!bridge.socialAppointmentPhaseAllowed(p.kind,p.phase,clock))))){
@@ -562,7 +596,7 @@
     const threadId = norm(m.threadId) || resolvePrivateThreadForFriend(m.friendId);
     const actionId = norm(m.actionId) || "message";
     const generatedId = threadId + "_" + actionId + "_" + nextSeq();
-    const id = m.activityProposal ? threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex : generatedId;
+    const id = m.activityProposal?.historyRoutineId ? historyWalkMailId(m.friendId) : m.activityProposal ? threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex : generatedId;
     const event = {
       id: id,
       mail_key: id,

@@ -184,10 +184,100 @@ async function main(){
  assert.equal(bridge.getLeisureHistory().length,1);
  console.log("PASS: authored incoming invitations, player-only answers, no duplicates, no advance payment and completed social receipt");
 }
-const { spawnSync } = require("node:child_process");
-const starter = process.argv.includes("--starter");
-if(!starter){
- const isolated=spawnSync(process.execPath,[__filename,"--starter"],{stdio:"inherit"});
- assert.equal(isolated.status,0,"starter uses a clean calendar and inbox");
+async function historyWalk(outcome){
+ const start="2026-01-01",personId="edvard_munch",actorId="hg-sim:"+personId;
+ const collection=JSON.stringify({[personId]:true});
+ const original=json("data/Civication/historyPeople_index.json");
+ const previous=JSON.stringify(original);
+ const dataPath="data/Civication/social/routines.json",routines=json(dataPath);
+ const routine=routines.routines.routine_unemployed_creative_irregular;
+ let routineReads=0;
+ const fetch=async p=>({ok:true,json:async()=>{
+   if(p===dataPath){routineReads++;return routines;}
+   assert.equal(p,"data/Civication/historyPeople_index.json");return original;
+ }});
+ const extraContext={...context,fetch};
+ for(const p of ["civicationActorRoleContract","civicationHistoryPeopleBridge","civicationHistoryFigures","civicationFriendsEngine"])
+   { if(p==="civicationFriendsEngine")delete window.CivicationFriendsEngine;
+     vm.runInNewContext(read("js/Civication/systems/"+p+".js"),extraContext); }
+ const live=window.CivicationFriendsEngine;
+ live.loadFriends=async()=>friends;
+ window.CivicationCityMap={get:id=>id===park.id?{...park,mapFunction:"urban_nature_place",buildingTypeId:"building_urban_hill_park"}:null};
+ window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[park,...places];
+ cal.setClock({startDateISO:start,dayIndex:3,phase:"morning",currentMinutes:480});
+ assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ assert.equal(routineReads,0,"skip all new loading without eligible collection");
+ localStorage.setItem("people_collected",collection);
+ assert.equal(await live.historyWalkPresence(3),null,"Saturday has no walk");
+ const authored=routine.segments.find(s=>s.activity==="looping_walk").time.split(":").map(Number);
+ const routineStart=authored[0]*60+authored[1],slot=await live.historyWalkPresence(4);
+ assert.equal(slot.startMinute,routineStart);
+ assert.equal(slot.actor.actor_id,actorId);
+ assert.equal(slot.person.id,personId);
+ const r=await messages.refreshFriendInitiatives();
+ assert.equal(r.created,1,JSON.stringify(r));
+ const id=r.id,row=mail.getMail(id),p=row.event.activityProposal;
+ assert.equal(row.event.friendId,actorId);
+ assert.equal(row.event.channel,"private");
+ assert.match(row.event.summary,/ikke biografi/);
+ assert.match(bridge.friendInitiativesHtml(),/simulert History Go-person/);
+ assert.equal(p.startMinute,routineStart);
+ assert.equal(p.gameDate,"2026-01-04");
+ assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ assert.equal(mail.getAcceptedWalkAppointments(4).length,0);
+ assert.equal(bridge.isHistoryRoutineWalk({...p,friendId:jonas.id}),false);
+ assert.equal(bridge.isHistoryRoutineWalk({...p,gameDate:"2026-01-05"}),false);
+ assert.equal(mail.recordWalkInvitationResponse(id,{kind:"accepted"}).ok,false);
+ assert.equal(JSON.stringify(original),previous);
+ assert.equal(localStorage.getItem("people_collected"),collection);
+ if(outcome==="decline"){
+   assert.equal(messages.respondToFriendInitiative(id,false).ok,true);
+   assert.equal(mail.getAcceptedWalkAppointments(4).length,0);
+   mail.deleteMail(id);
+   cal.setClock({dayIndex:4});
+   assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ }else if(outcome==="expire"){
+   cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:routineStart});
+   assert.equal(messages.expireFriendInitiatives(),1);
+   assert.equal(messages.respondToFriendInitiative(id,true).ok,false);
+ }else{
+   assert.equal(messages.respondToFriendInitiative(id,true).ok,true);
+   assert.equal(clock().currentMinutes,480);
+   const beforeWallet=wallet()?.balance;
+   // Restore the mail module from saved storage. A later routine edit cannot
+   // retime the accepted appointment or misplace the figure in its time slot.
+   delete window.CivicationMailEngine;
+   vm.runInNewContext(read("js/Civication/systems/civicationMailEngine.js"),extraContext);
+   const restored=window.CivicationMailEngine;
+   assert.equal(restored.getAcceptedWalkAppointments(4)[0].startMinute,routineStart);
+   routine.segments.find(s=>s.activity==="looping_walk").time="17:30";
+   cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:900,dailyFlags:{}});
+   const location=resolver.buildSocialPlaceFromPlace(park);
+   const figureModel={dayIndex:4,snapshotPhase:"leisure",locations:[...locations,location]};
+   const quote=travel.previewMapTravel(park);
+   assert.ok(travel.estimateMapTravelMinutes(park.id)>0);
+   assert.equal(travel.takeMapTravel(park,quote).ok,true);
+   assert.equal(bridge.socialWalkAction(id,"wait").ok,true);
+   assert.equal(clock().currentMinutes,routineStart);
+   const figs=await window.CivicationHistoryFigures.getFiguresForRender(figureModel);
+   assert.equal(figs.filter(x=>x.actor.actor_id===actorId).length,1);
+   assert.equal(figs.find(x=>x.actor.actor_id===actorId).presence.locationId,location.id);
+   assert.equal(bridge.socialWalkAction(id,"complete").ok,true);
+   assert.equal(clock().currentMinutes,routineStart+30);
+   assert.equal(bridge.getLeisureHistory().filter(r=>r.mailId===id).length,1);
+   assert.equal(messages.getSocialRelationship(actorId).familiarity,1);
+   assert.equal(messages.getSocialRelationship(jonas.id),null);
+   assert.equal(bridge.socialWalkAction(id,"complete").ok,false);
+   assert.equal(wallet()?.balance,beforeWallet);
+ }
+ console.log("PASS: historical routine → private invitation → "+outcome);
 }
-(starter?starterWalk():main()).catch(e=>{console.error(e);process.exitCode=1;});
+const { spawnSync } = require("node:child_process");
+const mode=process.argv[2];
+if(!mode){
+ for(const choice of ["--starter","accept","decline","expire"]){
+   const isolated=spawnSync(process.execPath,[__filename,choice],{stdio:"inherit"});
+   assert.equal(isolated.status,0,choice+" uses a clean calendar and inbox");
+ }
+}
+(mode==="--starter"?starterWalk():mode?historyWalk(mode):main()).catch(e=>{console.error(e);process.exitCode=1;});

@@ -529,7 +529,7 @@
       "<h3>" + esc(figure.name || "Skikkelse") + "</h3>" +
       (figure.desc ? '<p class="civi-city-detail-list">' + esc(figure.desc) + "</p>" : "") +
       factRows +
-      '<p class="civi-city-detail-list muted">Figuren er iscenesatt i spillet. Nærværet er ikke en biografisk opplysning, og figuren kan foreløpig ikke svare på meldinger.</p>'
+      '<p class="civi-city-detail-list muted">Figuren er iscenesatt i spillet. Nærværet er ikke en biografisk opplysning. Du kan ikke sende figuren frie meldinger.</p>'
     );
   }
 

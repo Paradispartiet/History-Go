@@ -507,8 +507,8 @@
       const kind = response?.kind;
       const incoming=p.direction==="incoming";
       const bridge = window.CivicationSpatialDayBridge;
-      const starter=bridge?.isStarterWalk?.(p)===true&&p.friendId===ev.friendId;
-      if(p.starterWalk===true&&!starter)return {ok:false,reason:"invalid_starter_walk"};
+      const starter=bridge?.isPlannedParkWalk?.(p)===true&&p.friendId===ev.friendId;
+      if((p.starterWalk===true||p.historyRoutineId)&&!starter)return {ok:false,reason:"invalid_starter_walk"};
       if(incoming&&(ev.source!=="civication_friend_initiative"||(!starter&&!bridge?.fixedCultureEvent?.(p.kind))
         ||(kind!=="expired"&&response.actor!=="player")))return {ok:false,reason:"player_response_required"};
       if(!incoming&&response?.actor==="player")return {ok:false,reason:"not_incoming"};
@@ -631,7 +631,7 @@
       return (migrateOldInboxIfNeeded().items||[]).filter(row=>{
         const p=row.event?.activityProposal;
         return !row.deleted&&!row.archived&&p?.friendId===row.event?.friendId
-          &&window.CivicationSpatialDayBridge?.isStarterWalk?.(p)===true;
+          &&window.CivicationSpatialDayBridge?.isPlannedParkWalk?.(p)===true;
       }).map(row=>({id:row.id,friendName:row.event.friendName,...row.event.activityProposal}));
     },
     getFutureCultureInvitations(){
@@ -654,7 +654,7 @@
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
         ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.status === "accepted"
-        && ((row.event.activityProposal.kind!=="restaurant_visit"&&!row.event.activityProposal.starterWalk&&!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(row.event.activityProposal.kind))||(!row.deleted&&!row.archived))
+        && ((row.event.activityProposal.kind!=="restaurant_visit"&&!row.event.activityProposal.starterWalk&&!row.event.activityProposal.historyRoutineId&&!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(row.event.activityProposal.kind))||(!row.deleted&&!row.archived))
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendId:row.event.friendId, friendName:row.event.friendName, ...row.event.activityProposal }));
     },

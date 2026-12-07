@@ -20,9 +20,8 @@ forbudt; førstnevnte har nå en avgrenset plass i aktørmodellen.
   å bli projisert til kartet. Spillerkonto, rolle, bosted, meldingsrett og
   relasjonsstatus følger ikke med en kildehenvisning.
 - `data/Civication/social/` har karakterer, rutiner, bolig, roller,
-  klesstiler, transport, hendelser og stedsfaser. Ingen av disse filene
-  lastes av dagens FriendsEngine som fasit for venneinvitasjoner. Den
-  bruker fremdeles `map/friends.json` og `map/friendPhaseSnapshots.json`.
+  klesstiler, transport, hendelser og stedsfaser. FriendsEngine leser én offentlig tidsblokk fra rutinekatalogen for
+  forsøket nedenfor. De eksisterende demovennene bruker fremdeles `map/friends.json` og `map/friendPhaseSnapshots.json`.
   Jonas Berg og Jonas Eide skal ikke slås sammen ut fra fornavnet.
 - [Invite-API-et](../backend/app/api/routes/social_meet_spotmeeting.py) har
   oppretting, innboks, synkronisering og tilstandsoverganger.
@@ -32,23 +31,29 @@ forbudt; førstnevnte har nå en avgrenset plass i aktørmodellen.
   Det legges ikke inn nye kontaktforespørsler automatisk, og solo fungerer
   fortsatt uten en møteserver.
 
-## Neste to integrasjoner
+## Første gjenbruk av en ukeplan
 
-1. **Rutiner:** Koble én navngitt rutine fra den eksisterende katalogen til én
-   eksplisitt aktørbinding. Bruk spilldato, minutt og faktisk sted i
-   FriendsEngine; behold fase-snapshot som fallback og historisk øyeblikksbilde.
-   Slå opp invitasjonsmulighet gjennom eksisterende FriendMessages. Ingen
-   navnematching, ny kalender eller automatisk avtale. For en History
-   Go-aktør merkes arbeidet og hverdagen som spillfiksjon, ikke biografi.
-2. **Spillavtaler mellom kontoer:** Bruk den eksisterende autentiserte
-   møteflyten. En avtale som skal vises på spillklokka må være eksplisitt
-   merket som *i spillet*, med sted, spilldag og tidspunkt som begge har
-   akseptert. Speil serverens ID og status ved visning; ikke kopier en
-   vanlig History Go-avtale som om den var en spillavtale. Test to ekte
-   pålogginger, avslag, blokkering, kansellering og gjenåpning før publisering.
+FriendsEngine kobler én samlet, kanonisk History Go-person (`edvard_munch`)
+til den offentlige gåturen i den eksisterende kreative rutinen. Ukeplanens
+ukedager og segmentet `looping_walk` bestemmer tilgjengelighet. Den opprinnelige
+karakteren, øvrig hverdag, bolig, humør og dialog kopieres ikke. Stedsbindingen
+peker på det eksisterende kartstedet St. Hanshaugen park.
 
-Ingen nye parallelle personregistre, meldingslag eller tidsmotorer. Det er
-ikke innført dialog, rutiner, arbeid eller relasjoner for de historiske
-figurene i denne puljen. Mot den simulerte serveren er det testet at
-Min dag viser riktig History Go-innboks, kan godta, og beholder spillklokke
-og situasjon på retur; det er ikke en verifisert test med to reelle kontoer.
+Fra spilldag tre kan figuren foreslå å slå følge neste gang det er en tur
+påfølgende dag. Invitasjonen dukker opp i de eksisterende Personlige meldinger
+og Min dag. Spilleren velger selv om det blir en avtale. Kartet bruker den
+samme rutinesløyfen; under møteblokken vises ikke figuren samtidig et annet sted.
+En lagret avtale beholder tid og sted ved omlasting. Turen følger ordinær
+reisetid og lager én kvittering og én relasjonseffekt ved gjennomføring.
+Dette er en prøve med én figur og én offentlig aktivitet, ikke historiske
+opplysninger om Munch, fri dialog, en full døgnplan eller kontakt med AHA.
+
+## Neste integrasjon: spillavtaler mellom kontoer
+
+Bruk den eksisterende autentiserte møteflyten. En avtale som skal vises på
+spillklokka må være eksplisitt merket som *i spillet*, med sted, spilldag
+og tidspunkt som begge har akseptert. Speil serverens ID og status ved visning;
+ikke kopier en vanlig History Go-avtale som om den var en spillavtale.
+Test to ekte pålogginger, avslag, blokkering, kansellering og gjenåpning
+før publisering. Mot simulert server er det testet at den eksisterende
+History Go-innboksen kan åpnes og brukes uten å flytte spillklokka.

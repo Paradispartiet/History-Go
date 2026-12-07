@@ -16,6 +16,16 @@
   const LOCATIONS_PATH = "data/Civication/map/phaseLocations.json";
   const FRIENDS_PATH = "data/Civication/map/friends.json";
   const SNAPSHOTS_PATH = "data/Civication/map/friendPhaseSnapshots.json";
+  // One explicit guest binding. Only the public walk is reused:
+  // no transfer of Vetle's identity, home, work, mood or authored dialogue.
+  const HISTORY_WALK = Object.freeze({
+    personId: "edvard_munch", routineId: "routine_unemployed_creative_irregular",
+    activity: "looping_walk", routineLocationId: "civi_park_st_hanshaugen",
+    placeId: "st_hanshaugen_park", placeName: "St. Hanshaugen park"
+  });
+  const WEEKDAYS = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+  let routinesRequest = null;
+
   const PLAYER_SNAPSHOTS_KEY = "civi.playerPhaseSnapshots.v1";
 
   const DAY_PHASES = ["morning", "forenoon", "workday", "lunch", "afternoon", "dinner", "evening", "day_end"];
@@ -1451,6 +1461,37 @@
     return res.json();
   }
 
+  function routineMinute(value) {
+    if (typeof value !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return NaN;
+    const [hours,minutes] = value.split(":").map(Number);
+    return hours*60+minutes;
+  }
+
+  async function historyWalkPresence(dayIndex) {
+    const people=window.CivicationHistoryPeopleBridge, binding=HISTORY_WALK;
+    const date=window.CivicationCalendar?.getGameDate?.(dayIndex);
+    if (!date || !people?.getCollectedIds?.().includes(binding.personId)) return null;
+    await people.load();
+    const actor=people.projectCollectedActor(binding.personId);
+    const person=people.getPersonById(binding.personId);
+    if (!actor || !person?.name) return null;
+    routinesRequest ||= fetchJson("data/Civication/social/routines.json").catch(()=>{
+      routinesRequest=null;
+      return null;
+    });
+    const data=await routinesRequest;
+    const routine=data?.schema==="civication.routines.v1"?data.routines?.[binding.routineId]:null;
+    const weekday=WEEKDAYS[new Date(date+"T00:00:00Z").getUTCDay()];
+    if (!weekday || !routine?.weekPattern?.includes(weekday) || !Array.isArray(routine.segments)) return null;
+    const index=routine.segments.findIndex(s=>s.activity===binding.activity && s.locationId===binding.routineLocationId);
+    const segment=routine.segments[index], startMinute=routineMinute(segment?.time);
+    const nextMinute=routineMinute(routine.segments[index+1]?.time);
+    if (segment?.state!=="walking" || !segment.availableInteractions?.includes("walk_with")
+      || !Number.isInteger(startMinute) || startMinute+30>nextMinute || !Number.isInteger(nextMinute)) return null;
+    return { actor, person, placeId:binding.placeId, gameDate:date, startMinute, endMinute:startMinute+30,
+      state:"walking_in_city", socialAvailability:"open_to_contact" };
+  }
+
   async function loadLocations() {
     if (Array.isArray(_locationsCache)) return _locationsCache;
     try {
@@ -2138,6 +2179,8 @@
     SOCIAL_RESPONSE_OPTIONS: SOCIAL_RESPONSE_OPTIONS.slice(),
     SOCIAL_ENCOUNTER_ACTION,
     // rene hjelpere (testbare uten fetch/DOM)
+    historyWalkBinding: HISTORY_WALK,
+    historyWalkPresence,
     normalizePhase,
     normalizeSnapshotPhase,
     snapshotPhaseLabel,

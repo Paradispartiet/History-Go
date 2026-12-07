@@ -3,9 +3,8 @@
 // dukker opp som figurer på Civication-bykartet i fritids-/kveldsfasene.
 //
 // Prinsipp (hybridmodellen):
-// - Skikkelsene er IKKE venner og går ikke inn i venne-/samtalesløyfen. De er
-//   kulturelle nærvær: historiske personer spilleren har samlet, synlige på
-//   kultur-/parkstedene som inspirasjon — aldri som hverdags-NPC-er med jobb.
+// - De fleste skikkelsene er kulturelle nærvær, ikke hverdags-NPC-er.
+//   Ett eksplisitt rutineforsøk lar en simulert aktør opptre i en offentlig park.
 // - Alt er deterministisk fase-simulering (samme samling + dag + fase gir
 //   samme skikkelser), samme kontrakt som CivicationFriendsEngine.
 // - Leser kun samlingen via CivicationHistoryPeopleBridge; skriver aldri.
@@ -152,12 +151,32 @@
     if (!bridge?.load) return [];
     try {
       await bridge.load();
-      const rows = pickFiguresForPhase(
-        allCollected(bridge),
-        model?.snapshotPhase,
-        model?.dayIndex,
-        model?.locations
-      );
+      const people=allCollected(bridge), dayIndex=model?.dayIndex;
+      const phase=model?.snapshotPhase, locations=model?.locations;
+      const engine=window.CivicationFriendsEngine, binding=engine?.historyWalkBinding;
+      const clock=window.CivicationCalendar?.getClock?.();
+      const guest=people.find(p=>p.id===binding?.personId);
+      let walk=null;
+      if (guest && phase==="leisure" && clock?.phase==="afternoon" && clock.dayIndex===dayIndex) {
+        // A confirmed plan is a snapshot; a later data edit cannot send the
+        // figure to a different place during that appointment.
+        const plan=window.CivicationMailEngine?.getAcceptedWalkAppointments?.(dayIndex)
+          ?.find(p=>window.CivicationSpatialDayBridge?.isHistoryRoutineWalk?.(p));
+        if(plan) walk=plan;
+        else if(engine?.historyWalkPresence) walk=await engine.historyWalkPresence(dayIndex).catch(()=>null);
+      }
+      const walking=walk && clock.currentMinutes>=walk.startMinute && clock.currentMinutes<walk.endMinute;
+      const rows=pickFiguresForPhase(walking?people.filter(p=>p!==guest):people,phase,dayIndex,locations);
+      if (walking && guest) {
+        const park=locationsByPlaceId(locations).get(walk.placeId);
+        if (park) {
+          const row=figureRow(guest,park,phase,false);
+          row.presence.state="walking_in_city";
+          row.presence.activity="Går sin faste tur i parken";
+          rows.unshift(row);
+          rows.length=Math.min(rows.length,MAX_FIGURES);
+        }
+      }
       return rows.flatMap(row => {
         const actor = bridge.projectCollectedActor?.(row.figure.id);
         return actor ? [{ ...row, actor }] : [];
