@@ -12,6 +12,9 @@ on:
       - 'scripts/civication/chatterbox_offline_pilot.py'
       - '.github/workflows/civication-audio-focused.yml'
   workflow_dispatch:
+concurrency:
+  group: civication-audio-focused-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
