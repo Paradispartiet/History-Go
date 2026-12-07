@@ -27,6 +27,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     querySelectorAll: selector => dayActions && selector.includes(".civi-lifestory-scene") ? [] : buttons, querySelector: () => null };
   let recognition;
   let repeated = 0;
+  let repeatArgs = [];
   let aborted = 0;
   let started = 0;
   class Recognition {
@@ -39,7 +40,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     window: { SpeechRecognition: Recognition, setTimeout: () => 1, clearTimeout() {} },
     document: { visibilityState: "visible", body: { classList: { contains: () => false } } },
     state, getPanel: () => panel, stopStoryAudio() {}, updateAudioControls() {},
-    audioEnabled: true, audioKey: "active", readStoryAudio() { repeated++; }
+    audioEnabled: true, audioKey: "active", readStoryAudio(...args) { repeated++; repeatArgs = args.slice(1); }
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start, end) +
     "; return {parseVoiceCommand, audioChoiceLetter, startVoiceInput, openHandsFreeAfterSpeech, voiceSceneKey, setHandsFree: value => { handsFreeEnabled = value; }}; })()", context);
@@ -49,7 +50,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     result.isFinal = true;
     rec.onresult({results: [result], resultIndex: 0});
   }
-  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
+  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, repeatArgs: () => repeatArgs, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
 }
 
 test("single letters and exact Norwegian letter names work", () => {
@@ -88,6 +89,10 @@ test("repeat command is not a game choice", () => {
   const s = setup();
   s.answer(s.listen(), "gjenta");
   assert.equal(s.repeated(), 1);
+  assert.deepEqual(s.repeatArgs(), [true, false]);
+  s.answer(s.listen(), "gjenta alternativene");
+  assert.equal(s.repeated(), 2);
+  assert.deepEqual(s.repeatArgs(), [true, true]);
   assert.deepEqual(s.clicks, []);
 });
 test("letter attribute and visible label share the same position", () => {
@@ -202,6 +207,45 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
   assert.equal(pick([voices[1]], "kollega-1").voiceURI, "A");
   assert.equal(pick([voices[0]], "kollega-1"), null);
 });
+test("Bokmal narrator prefers local default voice and falls back to other Norwegian voices", () => {
+  const begin = source.indexOf("  function chooseStoryVoice(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
+  const pick = vm.runInNewContext("(function() {" + source.slice(begin, end) + "; return chooseStoryVoice; })()");
+  const voices = [
+    {lang:"nn-NO",voiceURI:"A",localService:true,default:true},
+    {lang:"no-NO",voiceURI:"B",localService:true,default:true},
+    {lang:"nb-NO",voiceURI:"C",localService:false,default:true},
+    {lang:"nb-NO",voiceURI:"D",localService:true,default:false},
+    {lang:"nb-NO",voiceURI:"E",localService:true,default:true}
+  ];
+  assert.equal(pick(voices, "").voiceURI, "E");
+  assert.equal(pick(voices.slice(0, 3), "").voiceURI, "C");
+  assert.equal(pick(voices.slice(0, 2), "").voiceURI, "B");
+  assert.equal(pick(voices.slice(0, 1), "").voiceURI, "A");
+  assert.equal(pick([...voices].reverse(), "").voiceURI, "E");
+  assert.equal(pick([], ""), null);
+});
+test("manual narrator choice cycles available Norwegian voices and keeps the cast distinct", () => {
+  const begin = source.indexOf("  function chooseStoryVoice(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {HTMLElement} target */", begin);
+  const voices = [
+    {lang:"nb-NO",voiceURI:"A",name:"Norsk A",localService:true},
+    {lang:"nb-NO",voiceURI:"B",name:"Norsk B",localService:true},
+    {lang:"en-US",voiceURI:"C",name:"English",localService:true}
+  ];
+  const context = {audioNarratorVoiceURI:"",window:{speechSynthesis:{getVoices:()=>voices}}};
+  const api = vm.runInNewContext("(function() {" + source.slice(begin,end) + "; return {chooseStoryVoice,cycleNarratorVoice,narratorVoiceLabel}; })()", context);
+  assert.equal(api.narratorVoiceLabel(), "Fortellerstemme: Automatisk");
+  api.cycleNarratorVoice();
+  assert.equal(context.audioNarratorVoiceURI,"A");
+  api.cycleNarratorVoice();
+  assert.equal(api.narratorVoiceLabel(),"Fortellerstemme: Norsk B");
+  assert.equal(api.chooseStoryVoice(voices,"","B").voiceURI,"B");
+  assert.equal(api.chooseStoryVoice(voices,"kollega","B").voiceURI,"A");
+  assert.equal(api.chooseStoryVoice(voices,"","missing").voiceURI,"A");
+  api.cycleNarratorVoice();
+  assert.equal(context.audioNarratorVoiceURI,"");
+});
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
   assert.match(source, /storyDelivery\(speaker, segment\.text, AUDIO_RATES\[audioRateIndex\], segment\.format\)/);
@@ -223,6 +267,12 @@ test("ambience uses known scene or calendar context, not invented weather", () =
   assert.equal(profile("morgen", "", "rommet_01_melding").fan, 58);
   assert.equal(profile("formiddag", "", "rommet_02_standard").fan, 42);
   assert.equal(profile("formiddag", "", "ukjent").name, "Dag");
+  for (const [location, name] of [["renholdssone","Renholdssone"],["butikk","Butikk"],["bibliotek","Bibliotek"],["ovingsrom","Øvingsrom"],["pub","Pub"],["bakrom","Bakrom"]]) {
+    assert.equal(profile("dag", location).name, name);
+  }
+  assert.equal(profile("morgen", "", "", "barnehageassistent", "overgang_01").name, "Garderobe");
+  assert.equal(profile("morgen", "", "", "unknown", "overgang_01").name, "Morgen");
+  assert.equal(profile("morgen", "hjem", "", "barnehageassistent", "overgang_01").name, "Hjemme");
 });
 test("environment sound is opt-in and stops before listening", () => {
   assert.match(source, /let atmosphereEnabled = false/);
@@ -278,7 +328,7 @@ test("explicit inbox handoff survives delayed mail loading but not cancellation 
 
 test("spoken calendar markers follow the actual day, authored phase and role", () => {
   const start = source.indexOf("  function audioDayPhase(");
-  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force] */", start);
+  const end = source.indexOf("  function readStoryAudio(", start);
   assert.ok(start > 0 && end > start);
   const marker = vm.runInNewContext("(function() {" + source.slice(start, end) + "; return audioDayPhase; })()");
   const morning = marker(7, "Morgen", "worker", false);
@@ -338,7 +388,7 @@ test("dedicated player keeps primary controls and microphone status distinct", (
     audioSupported: () => true, voiceConstructor: () => true, atmosphereConstructor: () => true,
     audioEnabled: true, voiceSession: {}, handsFreeEnabled: true, voiceMessage: "Lytter",
     AUDIO_RATES: [0.95], audioRateIndex: 0, audioCastEnabled: true, atmosphereEnabled: false,
-    atmosphereLevel: 1, escapeHtml: value => value
+    atmosphereLevel: 1, escapeHtml: value => value, narratorVoiceLabel: () => "Fortellerstemme: Automatisk"
   });
   const html = render();
   assert.match(html, /<section class="civi-audio-player"/);
@@ -378,13 +428,14 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.ok(start > 0 && end > start);
   const stored = [];
   const context = { AUDIO_RATES: [0.75,0.95,1.15,1.35], ATMOSPHERE_LEVELS:[0.018,0.032,0.05],
-    audioRateIndex:1,audioCastEnabled:true,atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,
-    window: {localStorage:{getItem:()=>JSON.stringify({version:1,rate:3,cast:false,level:2,audioEnabled:true,handsFreeEnabled:true}),setItem:(key,value)=>stored.push([key,JSON.parse(value)])}}
+    audioRateIndex:1,audioCastEnabled:true,atmosphereLevel:1, audioEnabled:false,handsFreeEnabled:false,audioNarratorVoiceURI:"",
+    window: {localStorage:{getItem:()=>JSON.stringify({version:1,rate:3,cast:false,level:2,narrator:"voice-b",audioEnabled:true,handsFreeEnabled:true}),setItem:(key,value)=>stored.push([key,JSON.parse(value)])}}
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start,end) + "; return {parseAudioPreferences,saveAudioPreferences}; })()", context);
   assert.equal(context.audioRateIndex,3);
   assert.equal(context.audioCastEnabled,false);
   assert.equal(context.atmosphereLevel,2);
+  assert.equal(context.audioNarratorVoiceURI,"voice-b");
   assert.equal(context.audioEnabled,false);
   assert.equal(context.handsFreeEnabled,false);
   assert.equal(api.parseAudioPreferences("not json"),null);
@@ -393,8 +444,9 @@ test("audio preferences restore only bounded presentation settings", () => {
   assert.equal(defaults.rate,1);
   assert.equal(defaults.cast,true);
   assert.equal(defaults.level,1);
+  assert.equal(defaults.narrator,"");
   api.saveAudioPreferences();
-  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2}]]);
+  assert.deepEqual(stored,[["civication.audio.preferences.v1",{version:1,rate:3,cast:false,level:2,narrator:"voice-b"}]]);
 });
 
 test("narration spaces character speech and choices and cancels a pending pause", () => {
@@ -407,11 +459,8 @@ test("narration spaces character speech and choices and cancels a pending pause"
   let handsFreeStarts = 0;
   const gainTargets = [];
   const scene = {
-    querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "Kan du komme inn?"}),
-    getAttribute: name => ({
-      "data-lifestory-speaker": "kollega",
-      "data-lifestory-audio-scene": "rommet_01_melding"
-    })[name] || "true"
+    querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "«Kan du komme inn?»"}),
+    getAttribute: name => ({"data-lifestory-speaker": "kollega", "data-lifestory-audio-scene": "rommet_01_melding"})[name] || "true"
   };
   const panel = {querySelector: selector => selector === ".civi-lifestory-scene" ? scene : null};
   const buttons = ["A. Ja", "B. Nei"].map(textContent => ({
@@ -425,14 +474,16 @@ test("narration spaces character speech and choices and cancels a pending pause"
       setTimeout(callback, delay) { timers.set(++timerId, {callback, delay}); return timerId; },
       clearTimeout: id => timers.delete(id)
     },
-    state: {rolle: "renholder"}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
-    audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
+    state: {rolle: "renholder"}, content: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
+    dayAdvancePending: false, continuing: false, inboxAudioPanel: null,
+    audioUtterance: null, audioKey: "", audioResume: null, audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
     atmosphereGain: {gain: {cancelScheduledValues() {}, setTargetAtTime: value => gainTargets.push(value)}},
     handsFreeEnabled: true, audioCastEnabled: true, audioRateIndex: 0, AUDIO_RATES: [0.95],
     audioSupported: () => true, voiceSurfaceActive: () => true, voiceConstructor: () => true,
     voiceChoices: () => buttons, voiceSceneKey: () => "scene-1", voiceNavigationButton: () => null,
+    audioNarratorVoiceURI: "",
     chooseStoryVoice: (_, speaker) => ({lang: "nb-NO", name: speaker || "forteller"}),
     startAtmosphere() {}, stopAtmosphere() {}, updateAudioControls() {},
     openHandsFreeAfterSpeech() { handsFreeStarts++; }
@@ -452,9 +503,8 @@ test("narration spaces character speech and choices and cancels a pending pause"
 
   api.readStoryAudio(panel);
   assert.equal(spoken.at(-1).voice.name, "forteller");
-  advance(520);
+  advance(320);
   assert.equal(spoken.at(-1).voice.name, "kollega");
-  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
   assert.notEqual(spoken.at(-1).rate, 0.95);
   assert.notEqual(spoken.at(-1).pitch, 1);
   advance(600);
@@ -484,17 +534,134 @@ test("narration spaces character speech and choices and cancels a pending pause"
 
   context.audioCastEnabled = false;
   api.readStoryAudio(panel, true);
-  advance(520);
+  advance(240);
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
-
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ B. Nei");
   const consequence = {textContent: "Kari fordeler rommene på nytt."};
   panel.querySelector = selector => selector === ".civi-lifestory-konsekvens > p" ? consequence : null;
   api.readStoryAudio(panel, true);
   assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
+  // A stopped utterance is repeated; a completed one is not.
+  panel.querySelector = selector => selector === ".civi-lifestory-scene" ? scene : null;
+  api.readStoryAudio(panel, true);
+  advance(240);
+  const interrupted = spoken.at(-1);
+  api.stopStoryAudio();
+  interrupted.onend();
+  api.readStoryAudio(panel, true, false, true);
+  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
+  spoken.at(-1).onend();
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true, false, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  advance(240);
+  api.stopStoryAudio();
+  context.state.dag = 2;
+  api.readStoryAudio(panel, true, false, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  api.stopStoryAudio();
+  const beforeTransition = spoken.length;
+  context.dayAdvancePending = true;
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.length, beforeTransition);
+  context.dayAdvancePending = false;
+  context.continuing = true;
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.length, beforeTransition);
+  context.continuing = false;
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.length, beforeTransition + 1);
+  assert.equal(spoken.at(-1).text, "På kontoret");
 });
 
+test("day and chapter handoff retires old audio but preserves explicit listening opt-in", () => {
+  const begin = source.indexOf("  function pauseNarrationForStoryTransition(");
+  const end = source.indexOf("  function stopStoryAudio()", begin);
+  assert.ok(begin > 0 && end > begin);
+  const panel = {};
+  let micStops = 0, speechStops = 0;
+  const context = {audioOwner:panel, audioEnabled:true, handsFreeEnabled:true, audioKey:"old",
+    audioResume:{key:"old",index:2}, getPanel:()=>panel,
+    stopVoiceInput:()=>{micStops++;}, stopStoryAudio:()=>{speechStops++;}};
+  const pause = vm.runInNewContext(source.slice(begin,end) + "; pauseNarrationForStoryTransition", context);
+  pause();
+  assert.equal(micStops,1);
+  assert.equal(speechStops,1);
+  assert.equal(context.audioKey,"");
+  assert.equal(context.audioResume,null);
+  assert.equal(context.audioEnabled,true);
+  assert.equal(context.handsFreeEnabled,true);
+  context.audioOwner = {};
+  pause();
+  assert.equal(speechStops,1);
+  assert.match(source, /dayAdvancePending = true;\s*pauseNarrationForStoryTransition\(\)/);
+  assert.match(source, /continuing = true;\s*pauseNarrationForStoryTransition\(\)/);
+});
+test("pronunciation preference is limited to standalone words in speech", () => {
+  const begin = source.indexOf("  function storySpeechText(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  assert.ok(begin > 0 && end > begin);
+  const speech = vm.runInNewContext(source.slice(begin, end) + "; storySpeechText");
+  assert.equal(speech("Lukt, lukt. En lukt!"), "Lokt, lokt. En lokt!");
+  assert.equal(speech("Lukten, lukten, luktfri, frukt, ålukt, lukt2, LUKT"), "Lokten, lokten, luktfri, frukt, ålukt, lukt2, LUKT");
+  assert.equal(speech("A. Velg lukt"), "A. Velg lokt");
+  assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text\)\)/);
+});
+test("dramatised scenes separate authored single quotes from narration without inventing dialogue", () => {
+  const begin = source.indexOf("  function storySpeechSegments(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storySpeechSegments");
+  const text = "Kari ringer: «Kan du ta tredje etasje?» Du ser på lista.";
+  const segments = split(text, "driftsleder", "telefon", [{id:"driftsleder",navn:"Kari"}]);
+  assert.deepEqual(Array.from(segments, s => [s.text, s.speaker]), [
+    ["Kari ringer:", ""], ["Kan du ta tredje etasje?", "driftsleder"], ["Du ser på lista.", ""]
+  ]);
+  for (const text of ["Kari ber om hjelp.", "Kari sier «Hei», og Ole svarer «Ja».", "Kari sier «Hei.", "Du ser ordet » på arket."]) {
+    assert.equal(split(text, "driftsleder", "samtale").length, 1);
+    assert.equal(split(text, "driftsleder", "samtale")[0].speaker, "");
+    assert.equal(split(text, "driftsleder", "samtale")[0].text, text);
+  }
+  assert.equal(split(text, "", "telefon", "")[0].speaker, "");
+  assert.equal(split(text, "driftsleder", "", "")[0].speaker, "");
+  assert.doesNotMatch(source, /new window\.Audio\(|renholderPilotClip|playStoryClip|storyClip/);
+});
+test("multiple explicit named speakers use their own authored role identifiers", () => {
+  const begin = source.indexOf("  function storySpeechSegments(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storySpeechSegments");
+  const cast = [{id:"erfaren_assistent",navn:"Kari, erfaren assistent"}, {id:"forelder_samir",navn:"Samir, forelder"}];
+  const text = "Samir står i garderoben med jakken halvveis på. Noah holder hardt rundt hånden hans. Kari peker inn mot frokosten: «Vi må få resten videre.» Samir ser på deg: «Kan du være den som tar imot ham i dag?»";
+  const parts = split(text, "forelder_samir", "samtale", cast);
+  assert.deepEqual(Array.from(parts, part => part.speaker), ["", "erfaren_assistent", "", "forelder_samir"]);
+  assert.equal(parts[1].text, "Vi må få resten videre.");
+  assert.equal(parts[3].text, "Kan du være den som tar imot ham i dag?");
+  assert.equal(split(text, "forelder_samir", "samtale", cast.slice(1))[0].text, text);
+  assert.equal(split(text, "forelder_samir", "samtale", [...cast, {id:"another",navn:"Kari, vikar"}])[0].speaker, "");
+  assert.equal(split("Kari sier: «Hei.» Du leser ordet «ja».", "forelder_samir", "samtale", cast).length, 1);
+  assert.equal(split("Kari sier: «Hei.»", "forelder_samir", "samtale", cast)[1].speaker, "erfaren_assistent");
+  assert.equal(split("Ole sier: «Hei.»", "forelder_samir", "samtale", cast)[0].speaker, "");
+});
+test("dialogue transitions are short while decision pauses and selected rates remain intact", () => {
+  const begin = source.indexOf("  function storyPause(");
+  const end = source.indexOf("  // Resolve explicit names", begin);
+  const pause = vm.runInNewContext(source.slice(begin, end) + "; storyPause");
+  assert.equal(pause({speaker:""}, {speaker:"kari",pauseBefore:240}, true), 320);
+  assert.equal(pause({speaker:"kari"}, {speaker:"",pauseBefore:240}, true), 320);
+  assert.equal(pause({speaker:"kari"}, {speaker:"",pauseBefore:240}, false), 240);
+  assert.equal(pause({speaker:"kari"}, {speaker:"",pauseBefore:600}, true), 600);
+  assert.equal(pause({speaker:""}, {speaker:"",pauseBefore:380}, true), 380);
+  assert.equal(pause({speaker:""}, {speaker:""}, false), 240);
+});
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
@@ -516,6 +683,7 @@ test("Renholder pilot cues play in two short vibration pulses or a door and thre
     return samples.reduce((count, value, i) => count + (value && !samples[i - 1] ? 1 : 0), 0);
   };
   assert.equal(runs("rommet_01_melding"), 2);
+  assert.equal(runs("tidsvindu_01_telefon"), 2);
   assert.equal(runs("rommet_02_standard"), 4);
   assert.equal(cue(ctx, "unknown"), null);
 });
