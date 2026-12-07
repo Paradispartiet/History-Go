@@ -84,7 +84,7 @@ export function renderCanonicalStoriesHtml(stories: StoryLike[]): string {
     const summary = text(story?.summary);
     const hasBoth = Boolean(fullStory && summary && summary !== fullStory);
     const bodyText = fullStory || summary;
-    const year = text(story?.year);
+    const year = text(story?.dating?.label) || text(story?.year);
 
     const related = [
       ...(Array.isArray(story?.related_people) ? story.related_people.map((id: unknown) => relatedChip("person", id)) : []),

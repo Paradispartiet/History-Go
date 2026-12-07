@@ -78,7 +78,8 @@
 
     return stories.map(story => {
       const source = storySourceLabel(ensureArray(story.sources)[0]);
-      const year = story.year ? `<div class="hg-story-year">${escapeHtml(story.year)}</div>` : "";
+      const dateLabel = String(story.dating?.label ?? story.year ?? "").trim();
+      const year = dateLabel ? `<div class="hg-story-year">${escapeHtml(dateLabel)}</div>` : "";
       return `
         <article class="hg-story-card">
           <div class="hg-story-header">
@@ -130,8 +131,14 @@
       const scoreB = b?.score?.total ?? -1;
       if (scoreB !== scoreA) return scoreB - scoreA;
 
-      const yearA = typeof a.year === "number" ? a.year : 999999;
-      const yearB = typeof b.year === "number" ? b.year : 999999;
+      const chronologicalAnchor = story => {
+        if (Number.isFinite(story.year)) return story.year;
+        if (story.dating?.kind === "approximate" && Number.isFinite(story.dating.year)) return story.dating.year;
+        if (story.dating?.kind === "range" && Number.isFinite(story.dating.start_year)) return story.dating.start_year;
+        return Infinity;
+      };
+      const yearA = chronologicalAnchor(a);
+      const yearB = chronologicalAnchor(b);
       if (yearA !== yearB) return yearA - yearB;
 
       return String(a.title || "").localeCompare(String(b.title || ""), "no");

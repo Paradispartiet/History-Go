@@ -119,7 +119,13 @@ For `episode_v1` kreves i tillegg:
 
 - `type` må finnes i `data/stories/story_types.json`;
 - `summary` må være konkret;
-- `year` må være et heltall og fungere som storyens primære kronologiske anker;
+- `year` er et heltall for presist daterte episoder. Alternativt settes `year: null` og et dokumentert `dating`-objekt, med `label` identisk med `episode.date`:
+  - `{"kind":"approximate","label":"Kring 1160","year":1160}`
+  - `{"kind":"range","label":"410–560 e.Kr.","start_year":410,"end_year":560}`
+  - `{"kind":"period","label":"Bronsealderen"}`
+  - `{"kind":"age","label":"For kring 11 300 år sidan","years_ago":11300}`
+  - Ikke bruk en konstruert dato, et vilkårlig midtpunkt i et intervall eller et moderne registreringsår som erstatning for den faktiske hendelsen. En datert arkeologisk undersøkelse kan være episodeanker dersom undersøkelsen selv er fortellingens hovedhendelse.
+  - Perioder og geologisk alder vises med original etikett, uten å late som at de er kalenderår. Omtrentlige år og intervaller sorteres på henholdsvis oppgitt år og startår. Dateringer som ikke kan dokumenteres blir stående som legacy inntil videre.
 - minst to kildeobjekter med `title` og HTTPS-`url`;
 - et `episode`-objekt med:
   - `actors`;
