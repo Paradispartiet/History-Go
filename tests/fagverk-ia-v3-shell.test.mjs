@@ -131,3 +131,17 @@ test('IA v3 reduserer subject-root sidebar uten å endre dypkoblingssidene', () 
   assert.match(css, /body\.fagverk-ia-v3-root \.fagverk-sidebar #fagverkChapterNav/);
   assert.match(ia, /document\.body\.classList\.add\('fagverk-ia-v3-root'\)/);
 });
+
+
+test('Dark Contrast V2 er avgrenset til fagets subject-root og beholder de fem inngangene',()=>{
+  const pilot=css.split('/* Dark Contrast V2')[1];
+  assert.ok(pilot);
+  assert.match(pilot,/body\.hg-fagverk-page\.fagverk-ia-v3-root\{background:#080808/);
+  for(const [id,color] of [["Oversikt","#f1c84b"],["Emner","#72b8ff"],["Laerestoff","#a989ff"],["Utforsk","#63bd74"],["Progresjon","#43c4ae"]]){
+    assert.ok(pilot.includes(`a[href="#fagverkIa${id}"]`));
+    assert.ok(pilot.includes(`#fagverkIa${id}{--section-accent:${color};}`));
+  }
+  assert.match(pilot,/a\[aria-current="page"\]\{background:var\(--section-accent\);color:#151515/);
+  assert.match(pilot,/min-height:44px/);
+  assert.doesNotMatch(pilot,/fagverk-ia-v3-detail|display\s*:\s*block\s*!important/);
+});
