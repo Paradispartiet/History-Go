@@ -160,6 +160,14 @@ try {
       const story = page.locator('#placeCard [data-story-id="st_fossveien_elvestrekning_elva_mellom_byggene"]:visible').first();
       await story.waitFor({state:'visible',timeout:15000});
       assert.match(await story.innerText(), /Fra seilduk til arbeiderboliger/u);
+      const illustration = story.locator('.pc-story-illustration');
+      await illustration.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const image = document.querySelector('#placeCard .pc-story-illustration img');
+        return image?.complete && image.naturalWidth === 1536;
+      }, null, {timeout:15000});
+      assert.match(await illustration.locator('figcaption').innerText(), /KI-generert illustrasjon/u);
+
       await page.evaluate(placeId => window.HGLeksikon.openPlace(placeId), id);
       const leksikon = page.locator('.leksikon-entry-popup:visible');
       await leksikon.locator('[data-leksikon-detail="place"]').click({timeout:15000});
