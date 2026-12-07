@@ -231,7 +231,7 @@ test("environment sound is opt-in and stops before listening", () => {
   const end = source.indexOf("  const AUDIO_RATES", begin);
   const voiceCode = source.slice(begin, end);
   assert.ok(voiceCode.indexOf("stopStoryAudio();") < voiceCode.indexOf("recognition.start();"));
-  assert.match(source, /if \(index >= segments.length\) \{\s*stopAtmosphere\(\)/);
+  assert.match(source, /if \(index >= segments.length\) \{\s*audioCheckpoint = null;\s*stopAtmosphere\(\)/);
 });
 
 
@@ -278,7 +278,7 @@ test("explicit inbox handoff survives delayed mail loading but not cancellation 
 
 test("spoken calendar markers follow the actual day, authored phase and role", () => {
   const start = source.indexOf("  function audioDayPhase(");
-  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force] */", start);
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force]", start);
   assert.ok(start > 0 && end > start);
   const marker = vm.runInNewContext("(function() {" + source.slice(start, end) + "; return audioDayPhase; })()");
   const morning = marker(7, "Morgen", "worker", false);
