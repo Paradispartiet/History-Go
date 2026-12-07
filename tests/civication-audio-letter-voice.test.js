@@ -475,6 +475,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       clearTimeout: id => timers.delete(id)
     },
     state: {rolle: "renholder"}, content: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
+    dayAdvancePending: false, continuing: false, inboxAudioPanel: null,
     audioUtterance: null, audioKey: "", audioResume: null, audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
@@ -568,8 +569,44 @@ test("narration spaces character speech and choices and cancels a pending pause"
   context.state.dag = 2;
   api.readStoryAudio(panel, true, false, true);
   assert.equal(spoken.at(-1).text, "På kontoret");
+  api.stopStoryAudio();
+  const beforeTransition = spoken.length;
+  context.dayAdvancePending = true;
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.length, beforeTransition);
+  context.dayAdvancePending = false;
+  context.continuing = true;
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.length, beforeTransition);
+  context.continuing = false;
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.length, beforeTransition + 1);
+  assert.equal(spoken.at(-1).text, "På kontoret");
 });
 
+test("day and chapter handoff retires old audio but preserves explicit listening opt-in", () => {
+  const begin = source.indexOf("  function pauseNarrationForStoryTransition(");
+  const end = source.indexOf("  function stopStoryAudio()", begin);
+  assert.ok(begin > 0 && end > begin);
+  const panel = {};
+  let micStops = 0, speechStops = 0;
+  const context = {audioOwner:panel, audioEnabled:true, handsFreeEnabled:true, audioKey:"old",
+    audioResume:{key:"old",index:2}, getPanel:()=>panel,
+    stopVoiceInput:()=>{micStops++;}, stopStoryAudio:()=>{speechStops++;}};
+  const pause = vm.runInNewContext(source.slice(begin,end) + "; pauseNarrationForStoryTransition", context);
+  pause();
+  assert.equal(micStops,1);
+  assert.equal(speechStops,1);
+  assert.equal(context.audioKey,"");
+  assert.equal(context.audioResume,null);
+  assert.equal(context.audioEnabled,true);
+  assert.equal(context.handsFreeEnabled,true);
+  context.audioOwner = {};
+  pause();
+  assert.equal(speechStops,1);
+  assert.match(source, /dayAdvancePending = true;\s*pauseNarrationForStoryTransition\(\)/);
+  assert.match(source, /continuing = true;\s*pauseNarrationForStoryTransition\(\)/);
+});
 test("pronunciation preference is limited to standalone words in speech", () => {
   const begin = source.indexOf("  function storySpeechText(");
   const end = source.indexOf("  /** @param {string} speaker", begin);

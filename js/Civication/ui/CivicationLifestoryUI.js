@@ -641,6 +641,7 @@
   async function onNextDay(keyboardActivated = false) {
     if (shellStoryUnavailable() || dayAdvancePending || !state || !state.dagFerdig) return;
     dayAdvancePending = true;
+    pauseNarrationForStoryTransition();
     const previousState = state;
     const previousCalendarDay = getShellDay();
     const previousStoryDay = Number(state.livsdag || state.dag);
@@ -742,6 +743,7 @@
     const next = content.role.symposium?.fortsettelser?.find((n) => n.id === id);
     if (!Endings || !Runner.canStartContinuation(state, content, next)) return;
     continuing = true;
+    pauseNarrationForStoryTransition();
     continuationError = "";
     render();
     try {
@@ -1414,6 +1416,17 @@
     }
   }
 
+  // A canonical user-selected day/chapter transition owns progression.
+  // Keep the explicit listening opt-in, but retire the old utterance and
+  // microphone until the committed destination has been rendered.
+  function pauseNarrationForStoryTransition() {
+    if (!audioOwner || audioOwner !== getPanel()) return;
+    stopVoiceInput();
+    stopStoryAudio();
+    audioKey = "";
+    audioResume = null;
+  }
+
   function stopStoryAudio() {
     stopAtmosphere();
     audioGeneration += 1;
@@ -1513,6 +1526,7 @@
   /** @param {HTMLElement} panel @param {boolean} [force] @param {boolean} [choicesOnly] @param {boolean} [resume] */
   function readStoryAudio(panel, force = false, choicesOnly = false, resume = false) {
     if (!audioEnabled || !audioSupported() || voiceSession || (audioOwner && audioOwner !== panel)) return;
+    if ((dayAdvancePending || continuing) && panel !== inboxAudioPanel) return;
     audioOwner = panel;
     if (!voiceSurfaceActive(panel)) {
       handsFreeEnabled = false;
