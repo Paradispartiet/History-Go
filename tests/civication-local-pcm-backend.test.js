@@ -28,6 +28,19 @@ test("local model output is played as native-rate PCM without MP3 or a second te
   assert.equal(f.buffers[0].rate,24000);assert.equal(f.sources[0].started,1);
   assert.deepEqual(f.events,[]);f.sources[0].onended();assert.deepEqual(f.events,["end"]);
 });
+test("shared model samples are copied into an ordinary buffer before playback",async()=>{
+  const f=fixture();f.transport.speak(req,f.listener);await tick();
+  const samples=new Float32Array(new SharedArrayBuffer(16));
+  samples.set([0,.25,-.25,0]);
+  f.jobs[0].resolve({samples,sampleRate:24000});await tick();
+  const copied=f.buffers[0].samples;
+  assert.notEqual(copied,samples);
+  assert.equal(copied.buffer instanceof ArrayBuffer,true);
+  assert.deepEqual(Array.from(copied),[0,.25,-.25,0]);
+  samples[1]=NaN;
+  assert.equal(copied[1],.25);
+  f.sources[0].onended();assert.deepEqual(f.events,["end"]);
+});
 test("cancel during synthesis aborts and ignores late audio",async()=>{
   const f=fixture();f.transport.speak(req,f.listener);await tick();
   f.transport.cancel();assert.equal(f.jobs[0].signal.aborted,true);
