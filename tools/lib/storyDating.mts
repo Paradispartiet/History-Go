@@ -1,7 +1,7 @@
 // Shared validation for documented Story dating. Legacy integer years remain valid.
 export function validateStoryDating(year: unknown, dating: any, episodeDate: unknown): string | null {
   const integer = value => typeof value === "number" && Number.isSafeInteger(value);
-  const nonblank = value => typeof value === "string" && value.trim().length > 0;
+  const nonblank = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
   if (dating === undefined) return integer(year) ? null : "krever heltallsår eller dokumentert dating";
   if (!dating || typeof dating !== "object" || Array.isArray(dating)) return "dating må være et objekt";
   if (year !== null) return "year må være null ved utvidet dating";

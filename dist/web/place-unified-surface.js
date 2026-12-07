@@ -223,7 +223,8 @@
       const summary = text4(story == null ? void 0 : story.summary);
       const hasBoth = Boolean(fullStory && summary && summary !== fullStory);
       const bodyText = fullStory || summary;
-      const year = text4(story?.dating?.label) || text4(story == null ? void 0 : story.year);
+      const dating = story == null ? void 0 : story.dating;
+      const year = text4(dating && dating.label) || text4(story == null ? void 0 : story.year);
       const related = [
         ...Array.isArray(story == null ? void 0 : story.related_people) ? story.related_people.map((id) => relatedChip("person", id)) : [],
         ...Array.isArray(story == null ? void 0 : story.related_places) ? story.related_places.map((id) => relatedChip("place", id)) : []
