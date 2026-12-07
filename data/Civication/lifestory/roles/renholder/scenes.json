@@ -283,8 +283,29 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Vått gulv i fellesarealet — og du er på vei videre",
-      "tekst": "En kaffetralle har veltet i fellesarealet. Du ser kaffe på gulvet i ganglinja og finner ikke et varselskilt ved sølstedet. Folk er på vei forbi. Du må håndtere tilkomsten før arbeidet fortsetter. Årsaken til at tralla veltet, er ikke undersøkt.",
+      "tekst": "Kaffetralla ligger på sida. Kaffen renner ut i ganglinja, og to personer er på vei mot den. Det er ikke noe skilt ved sølet, men sperreutstyret ligger på tralla di.",
       "valg": [
+        {
+          "id": "sikre_og_rengjor",
+          "tekst": "Sperr av, meld fra og rengjør sølstedet.",
+          "konsekvensTekst": "Du leder folk utenom, setter sperringen på plass og melder sølet og det manglende skiltet. Så rengjør du hele feltet med metoden du er lært opp i. Sperringen står til du har kontrollert gulvet.",
+          "effekter": {
+            "flagg": {
+              "meldte_avvik": true,
+              "ren_soel_sikret": true,
+              "ren_soel_rengjort": true,
+              "ren_soel_kontroll_venter": true
+            },
+            "threads": {
+              "soelet_i_fellesarealet": {
+                "status": "escalated"
+              }
+            }
+          },
+          "laaserOpp": [
+            "soel_03_kontroll"
+          ]
+        },
         {
           "id": "meld_avvik",
           "tekst": "Avgrens sølstedet og meld plasseringen, sølet og manglende skilt",
@@ -354,8 +375,29 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Belastningen må avklares før neste oppgave",
-      "tekst": "Du kjenner ubehag i ryggen og har avfallshåndtering igjen på lista. Du har en avtalt pause igjen. Herfra vet du ikke årsaken til ubehaget eller hva som vil gå over. Oppgavene, utstyret og ruten må avklares med Kari; et kort råd fra Ole erstatter ikke tilrettelegging og nødvendig opplæring.",
+      "tekst": "Ved sekkene i tredje kjenner du ubehaget i ryggen igjen. De skal ned til avfallsrommet. Du har den avtalte pausen til gode, og Kari må vite hva du rekker og hvilket utstyr du kan bruke.",
       "valg": [
+        {
+          "id": "pause_og_avklar_vogn",
+          "tekst": "Ta pausen. Ring Kari om sekkene og den kjente renholdsvogna.",
+          "konsekvensTekst": "Etter pausen får du tak i Kari. «Ta bare de sekkene vi avtalte, og bare hvis vogna og ruta er i orden. Resten lar vi stå.» Du har meldt belastningen og fått en plan; ingen av sekkene er flyttet.",
+          "effekter": {
+            "flagg": {
+              "tok_pausen": true,
+              "ren_bel_kapasitet_meldt": true,
+              "ren_bel_plan_bekreftet": true
+            },
+            "threads": {
+              "ryggen_sier_fra": {
+                "status": "escalated"
+              }
+            }
+          },
+          "laaserOpp": [
+            "rygg_03_transport",
+            "rygg_04_mottak"
+          ]
+        },
         {
           "id": "ta_pausen",
           "tekst": "Ta den avtalte pausen og be Kari avklare resten av arbeidet",
@@ -1854,8 +1896,28 @@
       "tilgjengelighet": "laast",
       "prioritet": 14,
       "tittel": "Kan sperringen tas bort?",
-      "tekst": "Du har registrert rengjøring, men ikke kontrollresultatet. Undersøk hele sølstedet etter lokal rutine før ferdselen slippes tilbake. Et raskt blikk fra døra er ikke denne kontrollen.",
+      "tekst": "Du har tørket opp kaffen, men sperringen står. Fra døra ser gulvet tørt ut. Gå over hele feltet slik dere pleier før du avgjør om folk kan gå der igjen.",
       "valg": [
+        {
+          "id": "kontroller_og_gi_status",
+          "tekst": "Kontroller gulvet. Åpne hvis det er klart, og ring Kari.",
+          "konsekvensTekst": "Du kontrollerer hele feltet. Det er verken kafferester eller fukt igjen. Du fører resultatet og tar bort sperringen. Kari svarer når du ringer. «Da vet jeg at gangen er åpen. Skiltet og kaffetralla tar vi videre.»",
+          "effekter": {
+            "flagg": {
+              "ren_soel_kontrollert": true,
+              "ren_soel_kontroll_venter": false,
+              "ren_soel_aapnet": true,
+              "ren_soel_status_sendt": true,
+              "ren_soel_kari_mottatt": true,
+              "ren_d1_soel_mottak_i_kontroll": true
+            },
+            "threads": {
+              "soelet_i_fellesarealet": {
+                "status": "escalated"
+              }
+            }
+          }
+        },
         {
           "id": "kontroller_og_aapne",
           "tekst": "Kontroller sølstedet og åpne når det er klart etter lokal rutine",
@@ -1871,7 +1933,10 @@
                 "status": "escalated"
               }
             }
-          }
+          },
+          "laaserOpp": [
+            "soel_04_overlevering"
+          ]
         },
         {
           "id": "fortsatt_vaatt",
@@ -1887,7 +1952,10 @@
                 "status": "escalated"
               }
             }
-          }
+          },
+          "laaserOpp": [
+            "soel_04_overlevering"
+          ]
         }
       ],
       "conditions": {
@@ -1940,7 +2008,14 @@
             }
           }
         }
-      ]
+      ],
+      "conditions": {
+        "flagg": {
+          "ren_d1_soel_mottak_i_kontroll": {
+            "finnes": false
+          }
+        }
+      }
     },
     {
       "id": "soel_05_tiltaksansvar",
@@ -2321,6 +2396,24 @@
       "tekst": "Du tok bord, avfall, håndtak og brytere på den avtalte lista. Lukten ved serveringsbenken ble meldt som fortsatt til stede; årsaken er uavklart. Velg om du sender akkurat denne statusen eller lar oversikten vente.",
       "valg": [
         {
+          "id": "send_og_ring_kari",
+          "tekst": "Send romlista og ring Kari om det som fortsatt er åpent.",
+          "konsekvensTekst": "Du sender statusen og leser opp det viktigste: «Jeg tok bord, avfall, håndtak og brytere. Det luktet fortsatt ved serveringsbenken.» Kari åpner meldingen mens dere snakker. «Jeg har den. Jeg følger opp klagen.»",
+          "effekter": {
+            "flagg": {
+              "ren_log2_sendt": true,
+              "dokumenterte_runden": true,
+              "ren_log2_kjent": true,
+              "ren_log2_mottatt": true
+            },
+            "threads": {
+              "usynlig_arbeid": {
+                "stepDelta": 2
+              }
+            }
+          }
+        },
+        {
           "id": "send_status",
           "tekst": "Send den konkrete statusen med utfører og restpunkter",
           "konsekvensTekst": "Du sender Kari denne oversikten: Du tok bord, avfall, håndtak og brytere på den avtalte lista. Lukten ved serveringsbenken ble meldt som fortsatt til stede; årsaken er uavklart. Du ber henne bruke den når hun følger opp klagen. Oversikten er sendt; mottak er ikke bekreftet ennå.",
@@ -2374,6 +2467,24 @@
       "tittel": "Hva viser lista for møterom 2?",
       "tekst": "Du tok bordet og avfallet. Håndtak og brytere står som gjenstående. Lukten ved serveringsbenken ble meldt med uavklart årsak. Velg om du sender akkurat denne statusen eller lar oversikten vente.",
       "valg": [
+        {
+          "id": "send_og_ring_kari",
+          "tekst": "Send romlista og ring Kari om det som fortsatt er åpent.",
+          "konsekvensTekst": "Du sender statusen og leser opp det viktigste: «Bordet og avfallet er tatt. Håndtak og brytere gjenstår. Det lukter fortsatt ved benken.» Kari åpner meldingen mens dere snakker. «Jeg har den. Jeg følger opp klagen.»",
+          "effekter": {
+            "flagg": {
+              "ren_log2_sendt": true,
+              "dokumenterte_runden": true,
+              "ren_log2_kjent": true,
+              "ren_log2_mottatt": true
+            },
+            "threads": {
+              "usynlig_arbeid": {
+                "stepDelta": 2
+              }
+            }
+          }
+        },
         {
           "id": "send_status",
           "tekst": "Send den konkrete statusen med utfører og restpunkter",
@@ -2429,6 +2540,24 @@
       "tekst": "Du tok bordet og avfallet. Amina tok håndtak og brytere. Utførelsen føres med hver sin utfører. Lukten ved serveringsbenken er fortsatt en observasjon med uavklart årsak. Velg om du sender akkurat denne statusen eller lar oversikten vente.",
       "valg": [
         {
+          "id": "send_og_ring_kari",
+          "tekst": "Send romlista og ring Kari om det som fortsatt er åpent.",
+          "konsekvensTekst": "Du sender statusen og leser opp det viktigste: «Jeg tok bordet og avfallet. Amina tok håndtak og brytere. Lukten ved benken er fortsatt der.» Kari åpner meldingen mens dere snakker. «Jeg har den. Jeg følger opp klagen.»",
+          "effekter": {
+            "flagg": {
+              "ren_log2_sendt": true,
+              "dokumenterte_runden": true,
+              "ren_log2_kjent": true,
+              "ren_log2_mottatt": true
+            },
+            "threads": {
+              "usynlig_arbeid": {
+                "stepDelta": 2
+              }
+            }
+          }
+        },
+        {
           "id": "send_status",
           "tekst": "Send den konkrete statusen med utfører og restpunkter",
           "konsekvensTekst": "Du sender Kari denne oversikten: Du tok bordet og avfallet. Amina tok håndtak og brytere. Utførelsen føres med hver sin utfører. Lukten ved serveringsbenken er fortsatt en observasjon med uavklart årsak. Du ber henne bruke den når hun følger opp klagen. Oversikten er sendt; mottak er ikke bekreftet ennå.",
@@ -2482,6 +2611,23 @@
       "tittel": "Hva viser lista for møterom 2?",
       "tekst": "Romlista gir ikke en detaljert oversikt over hvem som tok bord, avfall, håndtak og brytere i møterom 2. Du må avklare punktene før du kan bruke dem i svaret til Sindre. Lukten har fortsatt uavklart årsak.",
       "valg": [
+        {
+          "id": "send_og_ring_kari",
+          "tekst": "Send romlista og ring Kari om det som fortsatt er åpent.",
+          "konsekvensTekst": "Du sender statusen og leser opp det viktigste: «Lista sier ikke hvem som tok de enkelte punktene. Vi vet heller ikke hvor lukten kommer fra.» Kari åpner meldingen mens dere snakker. «Jeg har den. Jeg følger opp klagen.»",
+          "effekter": {
+            "flagg": {
+              "ren_log2_sendt": true,
+              "dokumenterte_runden": true,
+              "ren_log2_mottatt": true
+            },
+            "threads": {
+              "usynlig_arbeid": {
+                "stepDelta": 2
+              }
+            }
+          }
+        },
         {
           "id": "send_status",
           "tekst": "Send den konkrete statusen med utfører og restpunkter",
