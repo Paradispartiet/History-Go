@@ -1396,6 +1396,15 @@
     return { key: JSON.stringify([role, day, label]), text: "Dag " + day + ". " + label + "." };
   }
 
+  // Speech-only pronunciation profile. The authored text, choices and
+  // scene identity remain untouched; never change substrings inside names.
+  /** @param {string} text @param {string} language */
+  function storySpeechText(text, language) {
+    if (!/^(nb|no)(-|_|$)/i.test(language)) return text;
+    return text.replace(/(^|[^\p{L}\p{N}_])(lukt(?:en|a|er|et|e)?)(?![\p{L}\p{N}_])/giu,
+      (_, prefix, word) => prefix + word.replace(/[uU]/, vowel => vowel === "U" ? "O" : "o"));
+  }
+
   /** @param {string} speaker @param {string} text @param {number} rate @param {string} [format] */
   function storyDelivery(speaker, text, rate, format = "") {
     if (!speaker) return {rate, pitch: 1};
@@ -1517,11 +1526,12 @@
           next();
         }, pause);
       };
-      const utterance = new window.SpeechSynthesisUtterance(segment.text);
       const speaker = audioCastEnabled ? segment.speaker : "";
       const voice = chooseStoryVoice(window.speechSynthesis.getVoices?.() || [], speaker);
+      const language = voice?.lang || "nb-NO";
+      const utterance = new window.SpeechSynthesisUtterance(storySpeechText(segment.text, language));
       if (voice) utterance.voice = voice;
-      utterance.lang = voice?.lang || "nb-NO";
+      utterance.lang = language;
       const delivery = storyDelivery(speaker, segment.text, AUDIO_RATES[audioRateIndex], segment.format);
       utterance.rate = delivery.rate;
       utterance.pitch = delivery.pitch;

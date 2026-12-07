@@ -510,6 +510,21 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
 });
 
+test("Bokmal pronunciation adjusts whole lukt words only in speech", () => {
+  const begin = source.indexOf("  function storySpeechText(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  const speech = vm.runInNewContext(source.slice(begin, end) + "; storySpeechText");
+  const original = "Det lukter kaffe. Lukten er svak.";
+  assert.equal(speech(original, "nb-NO"), "Det lokter kaffe. Lokten er svak.");
+  assert.equal(original, "Det lukter kaffe. Lukten er svak.");
+  assert.equal(speech("LUKT, luktet, lukte, lukta.", "nb_NO"), "LOKT, loktet, lokte, lokta.");
+  assert.equal(speech("slukter, luktsans, luktfri, blå_lukt, ølukt.", "nb-NO"), "slukter, luktsans, luktfri, blå_lukt, ølukt.");
+  assert.equal(speech("lukt", "nn-NO"), "lukt");
+  assert.equal(speech("lukt", "en-US"), "lukt");
+  assert.equal(speech("lukt", "no-NO"), "lokt");
+  assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text, language\)\)/);
+});
+
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
