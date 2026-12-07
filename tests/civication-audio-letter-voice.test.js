@@ -27,6 +27,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     querySelectorAll: selector => dayActions && selector.includes(".civi-lifestory-scene") ? [] : buttons, querySelector: () => null };
   let recognition;
   let repeated = 0;
+  let repeatArgs = [];
   let aborted = 0;
   let started = 0;
   class Recognition {
@@ -39,7 +40,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     window: { SpeechRecognition: Recognition, setTimeout: () => 1, clearTimeout() {} },
     document: { visibilityState: "visible", body: { classList: { contains: () => false } } },
     state, getPanel: () => panel, stopStoryAudio() {}, updateAudioControls() {},
-    audioEnabled: true, audioKey: "active", readStoryAudio() { repeated++; }
+    audioEnabled: true, audioKey: "active", readStoryAudio(...args) { repeated++; repeatArgs = args.slice(1); }
   };
   const api = vm.runInNewContext("(function() {" + source.slice(start, end) +
     "; return {parseVoiceCommand, audioChoiceLetter, startVoiceInput, openHandsFreeAfterSpeech, voiceSceneKey, setHandsFree: value => { handsFreeEnabled = value; }}; })()", context);
@@ -49,7 +50,7 @@ function setup({ dayActions = false, navigation = [] } = {}) {
     result.isFinal = true;
     rec.onresult({results: [result], resultIndex: 0});
   }
-  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
+  return { api, listen, answer, clicks, state, panel, repeated: () => repeated, repeatArgs: () => repeatArgs, aborted: () => aborted, started: () => started, audioEnabled: () => context.audioEnabled };
 }
 
 test("single letters and exact Norwegian letter names work", () => {
@@ -89,6 +90,11 @@ test("repeat command is not a game choice", () => {
   s.answer(s.listen(), "gjenta");
   assert.equal(s.repeated(), 1);
   assert.deepEqual(s.clicks, []);
+  assert.deepEqual(s.repeatArgs(), [true, false, false, false]);
+  const only = setup();
+  only.answer(only.listen(), "gjenta alternativene");
+  assert.deepEqual(only.repeatArgs(), [true, false, false, true]);
+  assert.deepEqual(only.clicks, []);
 });
 test("letter attribute and visible label share the same position", () => {
   assert.match(source, /const letter = audioChoiceLetter\(index\)/);
@@ -365,6 +371,7 @@ test("dedicated player keeps primary controls and microphone status distinct", (
   assert.ok(html.indexOf("civi-audio-primary") < html.indexOf("civi-audio-settings"));
   assert.ok(html.includes("data-lifestory-voice-status"));
   assert.ok(html.includes("data-lifestory-narrator-voice"));
+  assert.ok(html.includes("data-lifestory-audio-repeat-choices"));
   assert.match(html, /opptil 12 sekunder/);
 });
 
@@ -452,7 +459,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       setTimeout(callback, delay) { timers.set(++timerId, {callback, delay}); return timerId; },
       clearTimeout: id => timers.delete(id)
     },
-    state: {rolle: "renholder"}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
+    state: {rolle: "renholder"}, content: {role:{personer:[]}}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
     audioUtterance: null, audioKey: "", audioCheckpoint: null, audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
@@ -479,7 +486,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
 
   api.readStoryAudio(panel);
   assert.equal(spoken.at(-1).voice.name, "forteller");
-  advance(520);
+  advance(360);
   assert.equal(spoken.at(-1).voice.name, "kollega");
   assert.equal(spoken.at(-1).text, "Kan du komme inn?");
   assert.notEqual(spoken.at(-1).rate, 0.95);
@@ -514,7 +521,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   // Explicit play resumes an interrupted segment, not the title. Replay
   // remains an explicit restart and a cancelled callback cannot advance it.
   api.readStoryAudio(panel, true);
-  advance(520);
+  advance(360);
   const interrupted = spoken.at(-1);
   assert.equal(interrupted.text, "Kan du komme inn?");
   api.stopStoryAudio();
@@ -542,7 +549,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).text, "På kontoret");
 
   // Previous starts the preceding segment and ignores the cancelled speech.
-  advance(520);
+  advance(360);
   advance(600);
   advance(380);
   assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
@@ -561,10 +568,19 @@ test("narration spaces character speech and choices and cancels a pending pause"
 
   context.audioCastEnabled = false;
   api.readStoryAudio(panel, true);
-  advance(520);
+  advance(360);
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
+
+  // Repeating choices starts at the canonical choice list, not the title.
+  api.readStoryAudio(panel, true, false, false, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
 
   // A damaged checkpoint or unavailable storage cannot block playback.
   api.stopStoryAudio();
@@ -584,6 +600,20 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
 });
 
+test("dialogue uses explicit authored speakers and falls back on ambiguity", () => {
+  const begin = source.indexOf("  function storySpeechSegments(");
+  const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
+  const split = vm.runInNewContext(source.slice(begin,end) + "; storySpeechSegments");
+  const people = [{id:"kari",navn:"Kari"},{id:"ali",navn:"Ali"}];
+  const scene = "Kari sier: «Hei.» Ali svarer: «Jeg kommer.»";
+  const segments = split(scene,"kari","dialog",people);
+  assert.equal(segments.map(s => s.speaker).join("|"), "|kari||ali");
+  assert.equal(segments.map(s => s.text).join(" "), "Kari sier: Hei. Ali svarer: Jeg kommer.");
+  assert.equal(split("Kari sier: «Hei.» Ola svarer: «Ja.»","kari","dialog",people)[0].speaker,"");
+  assert.equal(split("Hei.","kari","telefon",people)[0].speaker,"kari");
+  assert.equal(split("«Hei.» «Ja.»","kari","dialog",people).length,1);
+  assert.equal(split(scene,"","",people).length,1);
+});
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
