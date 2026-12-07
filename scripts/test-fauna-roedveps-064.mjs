@@ -298,6 +298,6 @@ const prior=[
 assert.equal(prior.length,63);
 for(const old of prior){assert.equal(reg.get(old.id)?.src,old.src);assert.equal(reg.get(old.id)?.gitBlobSha,old.sha);assert.equal(blob(binary(old.src)),old.sha,old.id+" original changed");}
 assert.equal(reg.get("emne_fauna_jordveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-78"));
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261207-82"));
 assert(read("scripts/test-fauna-approved-browser.mjs").includes('64_roedveps_v1.webp'));
 console.log("Rødveps #64: exact original, canonical/runtime species and quiz reference, all 63 previous binaries verified");
