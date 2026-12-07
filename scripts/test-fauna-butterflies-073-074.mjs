@@ -5,7 +5,7 @@ import vm from "node:vm";
 const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const json=p=>JSON.parse(read(p));
 const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);
-const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,78);
+const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,82);
 const source=json("data/natur/fauna/sommerfugler_oslo.json");assert.equal(source.length,11);
 const runtime=json("data/runtime/nature-all.json").groups.fauna.flatMap(json);
 const flat=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flat(x.items):[x]);
@@ -30,5 +30,5 @@ for(const [n,slug,latin,sha] of [
 }
 assert.equal(reg.get("emne_fauna_sommerfugl_sitronsommerfugl").exampleLabel,"Hann av sitronsommerfugl (Gonepteryx rhamni).");
 assert.equal(reg.get("emne_fauna_jordveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-78"));
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261207-82"));
 console.log("Butterflies 73–74: exact originals, current runtime IDs, source/quiz preservation and male label verified");
