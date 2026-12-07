@@ -3,8 +3,8 @@
 //
 // Prinsipp (hybridmodellen):
 // - Fiktive access_map-arketyper beholder navn, beskrivelse og sosial identitet.
-// - Samlede History Go-personer kan bare følge med som eksplisitt faglig
-//   kunnskapsreferanse (ikke venn, NPC, portrett eller talende karakter).
+// - Eksisterende sosial visning bruker fagreferanser. Kandidatoppslaget
+//   gir separat fiksjonsmerket identitet uten å aktivere en sosial aktør.
 // - Hverdags-NPC-ene i mailflyten (data/Civication/npcs/**) forblir fiktive.
 // - RoleModelRuntime bruker samme oppslag til å legge samlede personer som
 //   faglige forbilder (`history_people`) på role_model_meta.
@@ -167,6 +167,29 @@
     });
   }
 
+  // Candidate only: never an activated friend, historical fact or remote player.
+  function resolveSimulationCandidate(personId) {
+    if (typeof personId !== "string" || !personId || personId !== personId.trim()) return null;
+    if (!getCollectedIds().includes(personId)) return null;
+    const person = getPersonById(personId);
+    if (!person || typeof person.name !== "string" || !person.name.trim()) return null;
+    return Object.freeze({
+      actor_id: "hg-sim:" + encodeURIComponent(personId),
+      actor_type: "history_go_simulation_candidate",
+      source_person_id: personId,
+      display_name: person.name,
+      display_label: person.name + " (simulert versjon)",
+      control_mode: "simulation",
+      fictionalized: true,
+      status: "candidate"
+    });
+  }
+
+  async function listSimulationCandidates() {
+    await load();
+    return getCollectedIds().sort().map(resolveSimulationCandidate).filter(Boolean);
+  }
+
   function inspect() {
     return {
       index_loaded: !!categoriesCache,
@@ -183,6 +206,8 @@
     getCollectedByIds,
     pickForArchetype,
     decorateAvailablePeople,
+    resolveSimulationCandidate,
+    listSimulationCandidates,
     inspect
   };
 })();
