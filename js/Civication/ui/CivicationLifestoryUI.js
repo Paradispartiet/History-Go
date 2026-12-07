@@ -1078,14 +1078,23 @@
 
   /** @param {SpeechSynthesisVoice[]} voices @param {string} speaker */
   function chooseStoryVoice(voices, speaker) {
-    const norwegian = voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang))
-      .sort((a, b) => Number(b.localService) - Number(a.localService)
-        || a.voiceURI.localeCompare(b.voiceURI));
-    if (!norwegian.length) return null;
-    if (!speaker || norwegian.length === 1) return norwegian[0];
+    const norwegian = voices.filter(voice => /^(nb|nn|no)(-|_|$)/i.test(voice.lang));
+    // Bokmål is the authored language. Generic Norwegian is a fallback;
+    // Nynorsk is used only when neither Bokmål nor generic Norwegian exists.
+    const bokmal = norwegian.filter(voice => /^nb(-|_|$)/i.test(voice.lang));
+    const generic = norwegian.filter(voice => /^no(-|_|$)/i.test(voice.lang));
+    const matching = bokmal.length ? bokmal : generic.length ? generic : norwegian;
+    // Prefer a device-local voice when available, including for characters.
+    const local = matching.filter(voice => voice.localService);
+    const eligible = local.length ? local : matching;
+    const unique = Array.from(new Map(eligible.map(voice => [voice.voiceURI, voice])).values());
+    unique.sort((a, b) => Number(!!b.default) - Number(!!a.default)
+      || a.voiceURI.localeCompare(b.voiceURI));
+    if (!unique.length) return null;
+    if (!speaker || unique.length === 1) return unique[0];
     let hash = 0;
     for (const character of speaker) hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
-    return norwegian[1 + hash % (norwegian.length - 1)];
+    return unique[1 + hash % (unique.length - 1)];
   }
 
   /** @param {HTMLElement} panel @param {HTMLElement} target */
