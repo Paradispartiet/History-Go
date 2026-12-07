@@ -2,9 +2,11 @@
 // Quiz memory is the evidence store. These entries are the durable, queryable read model.
 
 import claimCore from "./knowledgeClaimCore";
+import { createCanonicalKnowledgeRegistry, mergeDeliveryContexts } from "./knowledgeCanonicalRegistry";
 import { createQuizKnowledgeMemory } from "./knowledgeQuizMemory";
 
 const root = globalThis as typeof globalThis & Record<string, any>;
+const canonicalRegistry = createCanonicalKnowledgeRegistry(root);
 
 const ENTRY_KEY = "hg_knowledge_entries_v2";
 const LEGACY_KEY = "knowledge_universe";
@@ -222,6 +224,13 @@ function inferTargetKind(targetId: unknown): { place_id: string | null; person_i
 }
 
 function mergeEntry(previous: KnowledgeEntry, incoming: KnowledgeEntry, now: string, incrementSeen = true): KnowledgeEntry {
+  const preserved: JsonObject = {};
+  if (previous.knowledge_unit_id === incoming.knowledge_unit_id &&
+      (previous.canonical_resolution?.status === "resolved" || previous.canonical_resolution?.previously_resolved) &&
+      incoming.canonical_resolution?.status !== "resolved") {
+    for (const field of ["subject_id", "fagkart_category_id", "text", "emne_ids", "concept_ids", "term_ids", "story_ids", "canonical_sources"]) preserved[field] = previous[field];
+    preserved.canonical_resolution = { ...incoming.canonical_resolution, knowledge_unit_id: previous.knowledge_unit_id, previously_resolved: true };
+  }
   return {
     ...previous,
     ...incoming,
@@ -238,12 +247,17 @@ function mergeEntry(previous: KnowledgeEntry, incoming: KnowledgeEntry, now: str
     concepts: unique([...(previous.concepts || []), ...(incoming.concepts || [])]),
     terms: unique([...(previous.terms || []), ...(incoming.terms || [])]),
     tags: unique([...(previous.tags || []), ...(incoming.tags || [])]),
-    memory_evidence: { ...(previous.memory_evidence || {}), ...(incoming.memory_evidence || {}) }
+    delivery_contexts: mergeDeliveryContexts(previous.delivery_contexts, incoming.delivery_contexts),
+    memory_evidence_by_question: { ...(previous.memory_evidence_by_question || {}), ...(incoming.memory_evidence_by_question || {}) },
+    memory_evidence: { ...(previous.memory_evidence || {}), ...(incoming.memory_evidence || {}) },
+    ...preserved
   };
 }
 
 function upsertEntry(entry: KnowledgeEntry, options: { incrementSeen?: boolean } = {}): KnowledgeEntry | null {
   if (!entry?.id || !entry?.text) return null;
+  entry = canonicalRegistry.resolve(entry) as KnowledgeEntry;
+  if (entry.canonical_resolution?.status === "resolved" || entry.canonical_resolution?.previously_resolved) entry.id = entry.knowledge_unit_id;
   const rows = getEntries();
   const identity = entryIdentity(entry);
   const index = rows.findIndex((row) => s(row?.id) === s(entry.id) || (!!identity && entryIdentity(row) === identity));
@@ -251,7 +265,7 @@ function upsertEntry(entry: KnowledgeEntry, options: { incrementSeen?: boolean }
   const incrementSeen = options.incrementSeen !== false;
 
   if (index >= 0) {
-    rows[index] = mergeEntry(rows[index], entry, now, incrementSeen);
+    rows[index] = canonicalRegistry.resolve(mergeEntry(rows[index], entry, now, incrementSeen)) as KnowledgeEntry;
     saveEntries(rows);
     return rows[index];
   }
@@ -305,7 +319,10 @@ function captureQuizKnowledgeClaims(quizValue: unknown, contextValue: unknown = 
   const terms = normalizeTerms(quizItem);
   const tags = normalizeTags(quizItem);
   const explicitKnowledgeIds = unique([quizItem.primary_knowledge_unit_id, quizItem.knowledge_unit_id, quizItem.knowledge_unit_ids]);
-  const knowledgeUnitIds = claims.map((claim, index) => explicitKnowledgeIds[index] || generatedCanonicalId("ku", subjectId, claim));
+  const registered = explicitKnowledgeIds.map((id) => canonicalRegistry.resolve({ knowledge_unit_id: id }));
+  const captureClaims = registered.length && registered.every((row) => row.canonical_resolution?.status === "resolved")
+    ? registered.map((row) => s(row.text)) : claims;
+  const knowledgeUnitIds = captureClaims.map((claim, index) => explicitKnowledgeIds[index] || generatedCanonicalId("ku", subjectId, claim));
   const explicitConceptIds = explicitIdList(quizItem, "concept_ids", "conceptIds");
   const conceptIds = canonicalIdsForLabels("co", subjectId, concepts, explicitConceptIds);
   const explicitTermIds = explicitIdList(quizItem, "term_ids", "termIds");
@@ -317,9 +334,11 @@ function captureQuizKnowledgeClaims(quizValue: unknown, contextValue: unknown = 
   const topic = claimCore.cleanTopic(quizItem.topic || context.topic, kind);
   const source = sourceForQuiz(quizItem, context, sourceQuizId, targetId);
 
-  return claims.map((claim, index) => upsertEntry({
+  const captured = captureClaims.map((claim, index) => upsertEntry({
     id: knowledgeUnitIds[index],
     knowledge_unit_id: knowledgeUnitIds[index],
+    canonical_id_origin: explicitKnowledgeIds[index] ? "explicit" : "legacy_generated",
+    source_question_id: sourceQuizId,
     subject_id: subjectId,
     fagkart_category_id: subjectId,
     emne_ids: emneIds,
@@ -341,6 +360,8 @@ function captureQuizKnowledgeClaims(quizValue: unknown, contextValue: unknown = 
     },
     link_status: emneIds.length ? "linked" : "pending_emne_link"
   })).filter(Boolean) as KnowledgeEntry[];
+  if (explicitKnowledgeIds.length && canonicalRegistry.canLoad()) void refreshCanonicalKnowledge();
+  return captured;
 }
 
 function captureQuizKnowledge(quizItem: unknown, context: unknown = {}): KnowledgeEntry | null {
@@ -358,7 +379,8 @@ function findLegacyTargetId(itemId: unknown, learningLog: unknown[]): string {
 }
 
 function cleanStoredEntry(entryValue: unknown): KnowledgeEntry[] {
-  const entry = toObject(entryValue) as KnowledgeEntry;
+  const entry = canonicalRegistry.resolve(toObject(entryValue)) as KnowledgeEntry;
+  if (entry.canonical_resolution?.status === "resolved" || entry.canonical_resolution?.previously_resolved) return [{ ...entry, id: entry.knowledge_unit_id }];
   const question = claimCore.isQuestion(entry.topic) ? s(entry.topic) : "";
   const claims = claimCore.extractTextClaims(entry.text, { question, answer: entry.answer });
   const tags = normalizeTags(entry);
@@ -397,6 +419,7 @@ function cleanStoredEntry(entryValue: unknown): KnowledgeEntry[] {
 }
 
 function entryIdentity(entry: KnowledgeEntry): string {
+  if (entry.canonical_resolution?.status === "resolved" || entry.canonical_resolution?.previously_resolved) return `canonical::${entry.knowledge_unit_id}`;
   return [
     normalizeSubjectId(entry.subject_id || entry.fagkart_category_id),
     s(entry.source?.target_id || entry.source?.place_id || entry.source?.person_id),
@@ -417,10 +440,15 @@ function sanitizeStoredEntries(): { changed: boolean; total: number } {
       output.push(entry);
       return;
     }
+    if (entry.canonical_resolution?.status === "resolved" || entry.canonical_resolution?.previously_resolved) {
+      Object.assign(previous, canonicalRegistry.resolve(mergeEntry(previous, entry, new Date().toISOString(), false)));
+      return;
+    }
     previous.emne_ids = unique([...(previous.emne_ids || []), ...(entry.emne_ids || [])]);
     previous.concepts = unique([...(previous.concepts || []), ...(entry.concepts || [])]);
     previous.terms = unique([...(previous.terms || []), ...(entry.terms || [])]);
     previous.tags = unique([...(previous.tags || []), ...(entry.tags || [])]);
+    previous.delivery_contexts = mergeDeliveryContexts(previous.delivery_contexts, entry.delivery_contexts);
     previous.times_seen = Number(previous.times_seen || 1) + Number(entry.times_seen || 1);
   });
 
@@ -451,6 +479,7 @@ function migrateLegacyValue(legacyValue: unknown, sourceType = "legacy_quiz_know
           upsertEntry({
             id: knowledgeUnitId,
             knowledge_unit_id: knowledgeUnitId,
+            canonical_id_origin: "legacy_generated",
             subject_id: subjectId,
             fagkart_category_id: subjectId,
             emne_ids: [],
@@ -538,7 +567,7 @@ function reconcileEntriesFromLearningLog(): { changed: number; total: number } {
   let changed = 0;
 
   const next = entries.map((entry) => {
-    if (toArray(entry.emne_ids).length) return entry;
+    if (entry.canonical_resolution?.status === "resolved" || entry.canonical_resolution?.previously_resolved || toArray(entry.emne_ids).length) return entry;
     const subjectId = normalizeSubjectId(entry.subject_id || entry.fagkart_category_id);
     const targetId = s(entry.source?.target_id);
     const entryConcepts = normalizeConcepts(entry);
@@ -587,7 +616,18 @@ function installCaptureBridge(): boolean {
   return true;
 }
 
-const quizMemory = createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectId });
+const quizMemory = createQuizKnowledgeMemory({
+  root, upsertEntry, normalizeSubjectId,
+  canonicalizeRecord: canonicalRegistry.resolve,
+  loadCanonicalKnowledge: () => canonicalRegistry.load()
+});
+
+async function refreshCanonicalKnowledge(): Promise<JsonObject> {
+  const result = await canonicalRegistry.load();
+  sanitizeStoredEntries();
+  quizMemory.syncMemoryEntries();
+  return result;
+}
 
 async function loadEmner(subjectId: string): Promise<JsonObject[]> {
   if (root.DataHub?.loadEmner) {
@@ -618,6 +658,8 @@ async function listSubjectIds(entries: KnowledgeEntry[]): Promise<string[]> {
 }
 
 function inferEntryEmneIds(entry: KnowledgeEntry, emner: JsonObject[], learningLog: JsonObject[]): { ids: string[]; method: string } {
+  if (entry.canonical_resolution && entry.canonical_resolution.status !== "resolved") return { ids: [], method: "canonical_unresolved" };
+  if (entry.canonical_resolution?.status === "resolved") return { ids: normalizeEmneIds(entry), method: "canonical_registry" };
   const explicit = normalizeEmneIds(entry);
   if (explicit.length) return { ids: explicit, method: entry.link_status || "explicit" };
 
@@ -649,6 +691,10 @@ function inferEntryEmneIds(entry: KnowledgeEntry, emner: JsonObject[], learningL
 }
 
 async function buildProfile(options: JsonObject = {}): Promise<JsonObject> {
+  const memory = quizMemory.readMemory();
+  const hasCanonicalIds = getEntries().some((entry) => entry.canonical_id_origin !== "legacy_generated" && s(entry.knowledge_unit_id).startsWith("ku_")) ||
+    Object.values(memory.bundles || {}).some((bundle: JsonObject) => toArray(bundle.knowledge_units).some((unit) => s(unit.knowledge_unit_id || unit.unit_id).startsWith("ku_")));
+  if (hasCanonicalIds && canonicalRegistry.canLoad()) await canonicalRegistry.load();
   sanitizeStoredEntries();
   migrateLegacyKnowledge();
   reconcileEntriesFromLearningLog();
@@ -738,13 +784,15 @@ function getContractHealth(entries: KnowledgeEntry[] = getEntries()): JsonObject
   const missingEmne = entries.filter((entry) => !normalizeEmneIds(entry).length);
   const missingConcepts = entries.filter((entry) => !normalizeConcepts(entry).length);
   const missingText = entries.filter((entry) => !s(entry.text));
+  const unresolvedCanonical = entries.filter((entry) => entry.canonical_resolution && entry.canonical_resolution.status !== "resolved");
   return {
     total: entries.length,
     missing_subject: missingSubject.length,
     missing_emne: missingEmne.length,
     missing_concepts: missingConcepts.length,
     missing_text: missingText.length,
-    ok: missingSubject.length === 0 && missingEmne.length === 0 && missingText.length === 0
+    unresolved_canonical: unresolvedCanonical.length,
+    ok: missingSubject.length === 0 && missingEmne.length === 0 && missingText.length === 0 && unresolvedCanonical.length === 0
   };
 }
 
@@ -781,6 +829,7 @@ const api = {
   buildProfile,
   getContractHealth,
   quizMemory,
+  refreshCanonicalKnowledge,
   renderQuizMemoryOverview: quizMemory.renderOverview
 };
 
