@@ -37,7 +37,10 @@ test('Claus Tullin is one canonical, source-curated person distinct from his fat
  assert.equal(p.claimsFile,'data/people/claims/by/oslo/tullin/claus_tullin.claims.json');
  assert.equal(p.image,'bilder/illustrasjoner/people/claus_tullin_historygo_editorial.svg');assert.ok(!p.roundHoldbacks?.includes('tullin'));assert.match(p.imageMeta.disclosure,/ikke historisk portrett/i);
  assert.equal(claims.person_id,'claus_tullin');assert.equal(claims.identity.identity_status,'verified');
- assert.equal(claims.claims.length,7);
+ assert.deepEqual(claims.claims.map(x=>x.id).sort(),[
+  'eponym','identity','kinship','purchase','split','symbolic_image_asset','widow','wife'
+ ]);
+ assert.deepEqual(claims.field_claim_map.image,['symbolic_image_asset']);
  assert.ok(claims.claims.every(x=>x.status==='verified'&&x.source_url));
  assert.ok(claims.identity.not.some(x=>x.includes('Christian Braunmann Tullin')));
  assert.ok(manifest.files.includes('people/by/oslo/tullin/claus_tullin.json'));
