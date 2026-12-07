@@ -4,6 +4,7 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - '.github/workflows/civication-neural-pilot.yml'
+      - 'scripts/civication/chatterbox_cpu_profile.py'
   workflow_dispatch:
 concurrency:
   group: civication-neural-pilot-${{ github.event.pull_request.number || github.ref }}
@@ -40,7 +41,7 @@ jobs:
           import hashlib, os
           from pathlib import Path
           path = Path(snapshot_download(
-              repo_id="ResembleAI/chatterbox", revision="5bb1f6e",
+              repo_id="ResembleAI/chatterbox", revision="5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
               allow_patterns=["ve.pt", "t3_mtl23ls_v3.safetensors", "s3gen.pt",
                               "grapheme_mtl_merged_expanded_v1.json", "conds.pt", "Cangjie5_TC.json"],
               token=False))
@@ -50,19 +51,13 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
               f.write("CIVI_MODEL_DIR=" + str(path) + "\n")
           PY
-      - name: Generate one original Norwegian sample locally
+      - name: Compare two and four CPU threads and profile generation stages
         env:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
         run: |
-          python scripts/civication/chatterbox_offline_pilot.py --model-dir "$CIVI_MODEL_DIR" --out "$RUNNER_TEMP/civi-voice-output" --run --device cpu --sample dialog
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "civi-voice-output/report.json").read_text())
-          assert len(report["samples"]) == 1
-          print(json.dumps(report, ensure_ascii=False, indent=2))
-          PY
+          python -m py_compile scripts/civication/chatterbox_cpu_profile.py
+          python scripts/civication/chatterbox_cpu_profile.py
       - name: Remove transient voice and model files
         if: always()
         run: |
