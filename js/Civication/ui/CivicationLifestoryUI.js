@@ -820,7 +820,7 @@
   // of the player. Session-only by design; a reload never starts speaking.
   let audioEnabled = false;
   let audioKey = "";
-  // Session-only checkpoint. No automatic playback and no account data.
+  // Tab-local checkpoint. No automatic playback and no account data.
   /** @type {{key: string, segment: string}|null} */
   let audioCheckpoint = null;
   let narratedDayPhaseKey = "";
@@ -1377,6 +1377,41 @@
     audioUtterance = null;
   }
 
+  // A single tab-local checkpoint survives reload without retaining narrative
+  // text, enabling audio, opening the microphone or writing account data.
+  /** @param {string} key */
+  function storyCheckpointFingerprint(key) {
+    let first = 2166136261;
+    let second = 5381;
+    for (let i = 0; i < key.length; i++) {
+      const code = key.charCodeAt(i);
+      first = Math.imul(first ^ code, 16777619);
+      second = Math.imul(second, 33) ^ code;
+    }
+    return key.length + ":" + (first >>> 0).toString(16) + ":" + (second >>> 0).toString(16);
+  }
+
+  /** @param {string} fingerprint */
+  function loadStoryCheckpoint(fingerprint) {
+    try {
+      const entry = JSON.parse(window.sessionStorage.getItem("civication.audio.checkpoint.v1") || "null");
+      if (entry?.version === 1 && entry.fingerprint === fingerprint &&
+          typeof entry.segment === "string" && /^(phase|0|[1-9][0-9]{0,5})$/.test(entry.segment)) {
+        return entry.segment;
+      }
+    } catch { /* Storage can be unavailable in private browsing. */ }
+    return null;
+  }
+
+  /** @param {string} fingerprint @param {string|null} segment */
+  function persistStoryCheckpoint(fingerprint, segment) {
+    try {
+      const storage = window.sessionStorage;
+      if (segment === null) storage.removeItem("civication.audio.checkpoint.v1");
+      else storage.setItem("civication.audio.checkpoint.v1", JSON.stringify({version: 1, fingerprint, segment}));
+    } catch { /* In-memory playback remains available. */ }
+  }
+
   function updateAtmosphereGain() {
     if (!atmosphereContext || !atmosphereGain) return;
     const gain = atmosphereGain.gain;
@@ -1444,7 +1479,10 @@
     const key = JSON.stringify([state?.rolle, state?.dag, state?.fase,
       voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices]);
     if (!force && key === audioKey) return;
-    const saved = resume && audioCheckpoint?.key === key ? audioCheckpoint : null;
+    const fingerprint = storyCheckpointFingerprint(key);
+    const savedSegment = resume
+      ? (audioCheckpoint?.key === key ? audioCheckpoint.segment : loadStoryCheckpoint(fingerprint))
+      : null;
     audioKey = key;
     stopStoryAudio();
     startAtmosphere(panel);
@@ -1482,12 +1520,18 @@
     const markerIndex = markerSegment ? segments.indexOf(markerSegment) : -1;
     /** @param {number} position */
     const segmentId = position => markerIndex === position ? "phase" : String(position - (markerIndex >= 0 && markerIndex < position ? 1 : 0));
-    const savedIndex = saved ? segments.findIndex((_, position) => segmentId(position) === saved.segment) : -1;
+    const savedIndex = savedSegment !== null ? segments.findIndex((_, position) => segmentId(position) === savedSegment) : -1;
     let index = Math.max(0, savedIndex - (previous ? 1 : 0));
     const choiceIndex = segments.indexOf(choiceIntro);
     if (choiceIndex >= 0 && index > choiceIndex) {
       atmosphereDucked = true;
       updateAtmosphereGain();
+    }
+    /** @param {number} position */
+    function remember(position) {
+      const segment = segmentId(position);
+      audioCheckpoint = {key, segment};
+      persistStoryCheckpoint(fingerprint, segment);
     }
     function next() {
       if (generation !== audioGeneration || !audioEnabled) return;
@@ -1502,13 +1546,14 @@
       }
       if (index >= segments.length) {
         audioCheckpoint = null;
+        persistStoryCheckpoint(fingerprint, null);
         stopAtmosphere();
         audioUtterance = null;
         updateAudioControls(panel, "Opplesningen er ferdig.");
         openHandsFreeAfterSpeech(panel, spokenSceneKey);
         return;
       }
-      audioCheckpoint = {key, segment: segmentId(index)};
+      remember(index);
       const segment = segments[index++];
       if (segment === choiceIntro) {
         atmosphereDucked = true;
@@ -1523,7 +1568,7 @@
           next();
           return;
         }
-        audioCheckpoint = {key, segment: segmentId(index)};
+        remember(index);
         const pause = following.speaker !== segment.speaker ? Math.max(520, following.pauseBefore ?? 0) : following.pauseBefore ?? 240;
         audioPauseTimer = window.setTimeout(() => {
           audioPauseTimer = 0;
@@ -1553,7 +1598,7 @@
       try { window.speechSynthesis.speak(utterance); }
       catch { handsFreeEnabled = false; updateVoiceControls(panel); audioEnabled = false; audioKey = ""; stopStoryAudio(); updateAudioControls(panel, "Kunne ikke starte opplesning."); }
     }
-    if (index < segments.length) audioCheckpoint = {key, segment: segmentId(index)};
+    if (index < segments.length) remember(index);
     updateAudioControls(panel, "Leser opp …");
     next();
   }
