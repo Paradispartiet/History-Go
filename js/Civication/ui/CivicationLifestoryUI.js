@@ -2262,6 +2262,26 @@
     same?.focus({ preventScroll: true });
   }
 
+  function renderThursdayAgendaHtml() {
+    const calendar = /** @type {any} */ (window).CivicationCalendar;
+    const rows = calendar?.getThursdayAgenda?.(state) || [];
+    if (!rows.length) return "";
+    const status = /** @type {Record<string, string>} */ ({
+      avtalt: "avtalt", avlyst: "avlyst", gjennomfort: "gjennomført",
+      opptjent: "lønn opptjent", utbetalt: "lønn utbetalt",
+      ikke_gjennomfort: "ikke gjennomført", ikke_bekreftet_utfort: "ikke bekreftet utført"
+    });
+    return '<section data-lifestory-thursday-agenda aria-label="Avtaler og vakt"><h3>Avtaler og vakt</h3>'
+      + rows.map((/** @type {any} */ row) => {
+        const title = row.id === "torsdag_ekstravakt" ? "Ekstravakt" : "Møte med Jonas";
+        const date = new Intl.DateTimeFormat("nb-NO", { dateStyle: "long", timeZone: "UTC" })
+          .format(new Date(row.dateISO + "T00:00:00.000Z"));
+        const ends = row.endMinutes == null ? "" : "–" + calendar.minutesToLabel(row.endMinutes);
+        return '<p>' + escapeHtml(title + ": " + date + ", kl. " + calendar.minutesToLabel(row.startMinutes)
+          + ends + " (" + (status[row.status] || "ukjent") + ")") + '</p>';
+      }).join("") + '</section>';
+  }
+
   function render() {
     const panel = getPanel();
     if (!panel || !content || !state) return;
@@ -2299,7 +2319,7 @@
         + ' har ennå ingen egen jobbfortelling her. Dine private historier og relasjoner fortsetter; '
         + 'arbeidsoppgaver og meldinger finner du i innboksen.</p></section>'
       : "";
-    panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml()
+    panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml() + renderThursdayAgendaHtml()
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
         : (view.dagFerdig ? summaryHtml : (view.scene ? renderSceneHtml(view.scene) : renderEmptyPhaseHtml())))

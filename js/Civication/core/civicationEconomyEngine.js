@@ -159,6 +159,32 @@ window.checkTierUpgrades = checkTierUpgrades;
 
 (function () {
 
+/** @param {number} day */
+function getThursdayProofForClosedDay(day) {
+  const app = /** @type {any} */ (window);
+  if (app.CIVICATION_TEST_MODE || app.OPEN_MODE || app.CivicationState?.isTestMode?.()) return null;
+  const calendar = app.CivicationCalendar;
+  if (calendar?.getClock?.()?.dayIndex !== day + 1) return null;
+  const proof = calendar?.getThursdayWorkProof?.();
+  return proof?.dayIndex === day && proof.minutes === 120 ? proof : null;
+}
+
+/** @param {any} proof */
+function getThursdayPC(proof) {
+  const careerId = proof.employment.careerId;
+  const career = Array.isArray(window.HG_CAREERS)
+    ? window.HG_CAREERS.find((/** @type {CiviEconomyCareer} */ row) => row.career_id === careerId) : null;
+  const badge = window.BADGES?.find((/** @type {CiviEconomyBadge} */ row) => row.id === careerId);
+  if (!career || !badge) return 0;
+  try {
+    const tier = deriveTierFromPoints(badge, Number(readMeritsByCategorySafe()?.[careerId]?.points || 0))?.tierIndex || 0;
+    const weekly = calculateWeeklySalary(career, tier);
+    // Pilot PC policy: prorate a 40-hour game workweek, rounded to PC,
+    // with one PC minimum for a documented two-hour shift at a paid job.
+    return Number.isFinite(weekly) && weekly > 0 ? Math.max(1, Math.round(weekly * proof.minutes / 2400)) : 0;
+  } catch { return 0; }
+}
+
 // Freeze employment and the applicable wage at the end of each *played* day.
 // This prevents a job selected on payout day from being credited for the entire
 // preceding week. The canonical wallet persists these checkpoints for reloads.
@@ -212,6 +238,10 @@ function recordCompletedGameDay(rawDay) {
     state.setState?.({ unemployed_since_day_index: null, unemployed_since_week: null });
   }
   // One record per completed day; same-day retries never accrue twice.
+  const proof = wallet.thursday_shift_v1 == null ? getThursdayProofForClosedDay(day) : null;
+  const extraPC = proof ? getThursdayPC(proof) : 0;
+  if (proof && extraPC > 0) wallet.thursday_shift_v1 = { id: proof.id, dayIndex: day,
+    mode: "PC", extraPC, paidDayIndex: null };
   wallet.completed_game_days_v1 = previous.concat({ dayIndex: day, careerId, weeklyNet });
   state.updateWallet(wallet);
 }
@@ -263,12 +293,18 @@ function tickPCIncomeWeekly() {
   // retain the legacy whole-week calculation until their first full week.
   // Sum integer weekly-net shares before dividing, so floating-point
   // rounding cannot turn seven 170-PC days into 169 PC at settlement.
+  const shift = wallet.thursday_shift_v1;
+  const shiftDue = shift?.mode === "PC" && shift.paidDayIndex === null
+    && Number.isSafeInteger(shift.extraPC) && shift.extraPC > 0
+    && records.some(r => r.dayIndex === shift.dayIndex);
   const recordedNet = records.length
     ? Math.floor(records.reduce((sum, r) => sum + (Number.isFinite(Number(r.weeklyNet)) ? Number(r.weeklyNet) : 0), 0) / 7)
+      + (shiftDue ? shift.extraPC : 0)
     : null;
   const thisWeek = typeof weekKey === "function" ? weekKey(now) : null;
   const stampSettledWeek = () => {
     wallet.last_tick_day_index = settlementDay;
+    if (shiftDue) wallet.thursday_shift_v1 = { ...shift, paidDayIndex: settlementDay };
     if (Array.isArray(wallet.completed_game_days_v1)) {
       wallet.completed_game_days_v1 = wallet.completed_game_days_v1.filter((r) => Number(r?.dayIndex) >= settlementDay);
     }
@@ -840,6 +876,35 @@ function getEconomySnapshot() {
 // NOK payroll remains inside the canonical economy owner. Activation and job
 // contracts are supplied by explicit migration/job acceptance, never by a
 // badge or this calculation. No completed day means no earned salary.
+/** @param {any} proof @param {any} config */
+function getThursdayNok(proof, config) {
+  const contract = proof.employment.contract;
+  const calculator = /** @type {any} */ (window).CivicationNokBudget;
+  const job = contract && calculator?.resolveSalaryJob?.(config, {
+    jobId: contract.jobId, careerId: proof.employment.careerId
+  });
+  if (!job || job.source !== contract.sourceId || !Number.isFinite(contract.employmentPercent)
+      || contract.employmentPercent <= 0 || contract.employmentPercent > 100) return null;
+  try {
+    const sample = calculator.preview(config, { employed: true, jobId: job.id,
+      employmentPercent: contract.employmentPercent });
+    // Existing frozen retail contracts only contain a monthly source rate.
+    // The pilot converts that one known full-time rate at 37.5 h/week.
+    // No fallback rate is inferred for any other job.
+    const explicitRate = Number(job.hourlyRateNok);
+    const rate = Number.isFinite(explicitRate) && explicitRate > 0 ? explicitRate
+      : job.id === "retail_assistant_tariff_1" ? job.grossMonthlyNok * 12 / (52 * 37.5) : 0;
+    const grossCents = Math.round(rate * 100 * proof.minutes / 60);
+    // Withholding estimate based on this contract's existing payroll model,
+    // not a Norwegian overtime premium or external tax advice.
+    const taxCents = Math.round(grossCents * sample.monthlyTax / sample.monthlyGross);
+    if (!Number.isSafeInteger(grossCents) || grossCents <= 0 || !Number.isSafeInteger(taxCents)
+        || taxCents < 0 || taxCents > grossCents) return null;
+    return { id: proof.id, dayIndex: proof.dayIndex, mode: "NOK", grossCents, taxCents,
+      sourceId: job.source, jobId: job.id, paidDayIndex: null };
+  } catch { return null; }
+}
+
 /** @param {number} day @param {CiviEconomyWallet} wallet */
 function recordNokPayrollDay(day, wallet) {
   const nok = wallet.nok_v1;
@@ -878,9 +943,14 @@ function recordNokPayrollDay(day, wallet) {
       nok.config, nok.housing.electricityProfileId); } catch { return; }
     if (!electricity || electricity.id !== nok.housing.electricityProfileId) return;
   }
-  window.CivicationState.updateWallet({ ...wallet, nok_v1: { ...nok,
+  const proof = wallet.thursday_shift_v1 == null ? getThursdayProofForClosedDay(day) : null;
+  const extra = proof ? getThursdayNok(proof, nok.config) : null;
+  window.CivicationState.updateWallet({ ...wallet,
+    ...(extra ? { thursday_shift_v1: extra } : {}), nok_v1: { ...nok,
     lastRecordedDayIndex: day, earnedDays: [...(nok.earnedDays || []), {
-      dayIndex: day, monthId: period.id, grossCents: share(gross), taxCents: share(tax), sourceId,
+      dayIndex: day, monthId: period.id, grossCents: share(gross) + (extra?.grossCents || 0),
+      taxCents: share(tax) + (extra?.taxCents || 0), sourceId,
+      ...(extra ? { extraShiftId: extra.id } : {}),
       ...(contract ? { jobId: contract.jobId, employmentPercent: contract.employmentPercent } : {}),
       ...(electricity ? { electricityCents: share(electricity.monthlyCents),
         electricitySourceId: electricity.source, electricityMilliKwh: share(electricity.monthlyConsumptionMilliKwh) } : {})
@@ -940,7 +1010,12 @@ function settleNokPayroll(wallet) {
     return { ok: false, reason: "INVALID_PAYROLL_AMOUNT" };
   }
   const balance = (Math.round(before * 100) + net) / 100;
-  window.CivicationState.updateWallet({ ...wallet, balance, nok_v1: { ...nok,
+  const shift = wallet.thursday_shift_v1;
+  const paidShift = shift?.mode === "NOK" && shift.paidDayIndex === null
+    && due.some(row => row.dayIndex === shift.dayIndex && row.extraShiftId === shift.id);
+  window.CivicationState.updateWallet({ ...wallet, balance,
+    ...(paidShift ? { thursday_shift_v1: { ...shift, paidDayIndex: window.CivicationCalendar.getClock().dayIndex } } : {}),
+    nok_v1: { ...nok,
     earnedDays: days.filter(d => d.monthId >= period.id), payrollLedger: [...ledger, ...entries],
     ...(electricityInvoices.length ? { invoices: [...invoices, ...electricityInvoices] } : {}) } });
   return { ok: true, netNok: net / 100, balance };
