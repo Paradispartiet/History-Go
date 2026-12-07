@@ -1309,8 +1309,7 @@
       + String(audioEnabled) + '">' + (audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag") + '</button>'
       + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-repeat'
       + (audioEnabled ? "" : " hidden") + '>Les på nytt</button>'
-      + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-previous'
-      + (audioEnabled ? "" : " hidden") + '>Forrige del</button>' : "")
+      + '<button type="button" class="civi-lifestory-choice" data-lifestory-audio-previous hidden>Forrige del</button>' : "")
       + (voiceConstructor() ? '<button type="button" class="civi-lifestory-choice" data-lifestory-voice aria-pressed="'
       + String(!!voiceSession) + '">' + (voiceSession ? "■ Avbryt mikrofon" : "🎙 Svar med stemmen") + '</button>' : "")
       + '</div><div class="civi-audio-status"><small data-lifestory-audio-status role="status"></small>'
@@ -1355,7 +1354,8 @@
       toggle.textContent = audioEnabled ? "⏸ Stopp lydbok" : "🎧 Lytt til Min dag";
     }
     if (repeat) /** @type {HTMLElement} */ (repeat).hidden = !audioEnabled;
-    if (previous) /** @type {HTMLElement} */ (previous).hidden = !audioEnabled || audioOwner !== panel;
+    if (previous) /** @type {HTMLElement} */ (previous).hidden =
+      !audioEnabled || audioOwner !== panel || !!voiceSession || !audioCheckpoint || audioCheckpoint.key !== audioKey;
     if (status) status.textContent = message;
     updateAtmosphereControls(panel);
     const rate = panel.querySelector("[data-lifestory-audio-rate]");
@@ -1553,6 +1553,7 @@
       try { window.speechSynthesis.speak(utterance); }
       catch { handsFreeEnabled = false; updateVoiceControls(panel); audioEnabled = false; audioKey = ""; stopStoryAudio(); updateAudioControls(panel, "Kunne ikke starte opplesning."); }
     }
+    if (index < segments.length) audioCheckpoint = {key, segment: segmentId(index)};
     updateAudioControls(panel, "Leser opp …");
     next();
   }
