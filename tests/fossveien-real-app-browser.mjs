@@ -31,8 +31,8 @@ assert.equal(runtime.id, id);
 assert.ok(placeManifest.files.includes(sourcePath.replace(/^data\//, '')));
 assert.ok(quizManifest.sets.some(row => row.targetId === id));
 assert.ok(cardManifest.collections.includes('fossveien_elvestrekning_quizcard_v1.json'));
-assert.equal(sourcePlace.fagverk.status, 'in_production');
-assert.equal(runtime.fagverk.status, 'in_production');
+assert.equal(sourcePlace.fagverk.status, 'curated');
+assert.equal(runtime.fagverk.status, 'curated');
 assert.ok(sourcePlace.image && sourcePlace.frontImage);
 assert.notEqual(sourcePlace.image, sourcePlace.frontImage);
 assert.equal(runtime.image, sourcePlace.image);
@@ -245,20 +245,10 @@ try {
       await page.waitForFunction(() => document.querySelector('#fagverkPlaceContent')?.hidden === false,
         null,{timeout:45000});
       assert.match(await page.locator('#fagverkPlaceTitle').innerText(), /Fossveien/u);
-      // Unfinished Fagverk must expose documented subject navigation, not unapproved lessons.
-      if (sourcePlace.fagverk.status === 'curated') {
-        assert.ok((await page.locator('#fagverkPlaceLenses a').count()) >= 2,
-          'Curated Fagverk must expose operational learning lenses');
-      } else {
-        assert.equal((await page.locator('#fagverkPlaceCoverageStatus').textContent()).trim(),
-          'Fagverk under produksjon');
-        assert.equal(await page.locator('#fagverkPlaceUnfinished').isVisible(), true,
-          'Draft Fagverk must be transparently marked unfinished');
-        assert.equal(await page.locator('#fagverkPlaceLensesSection').isVisible(), false,
-          'Draft Fagverk must not display unapproved learning lenses');
-        assert.ok((await page.locator('#fagverkPlaceEmner a').count()) >= 2,
-          'Draft Fagverk must still expose documented emne navigation');
-      }
+      assert.equal((await page.locator('#fagverkPlaceCoverageStatus').textContent()).trim(), 'Kuratert stedsfagverk');
+      await page.locator('#fagverkPlaceArticle').getByText(/47 enkeltgroper/u).waitFor({state:'visible'});
+      assert.equal(await page.locator('#fagverkPlaceLenses a').count(), 4);
+      assert.equal(await page.locator('#fagverkPlaceSources a[href="https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6"]').count(), 1);
       await page.screenshot({path:`${outDir}/${mode.name}-fagverk.png`});
       // Some WebKit runners report third-party CARTO glyph CORS failures as page
       // errors. Keep app-error checks strict, but do not fail on that isolated
