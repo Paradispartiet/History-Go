@@ -27,7 +27,7 @@
 | `sagene_festivitetshus` | Sagene festivitetshus | `places/historie/oslo/places_historie_oslo_kultureiendommer_batch_05/sagene_festivitetshus.json` | nei | nei | mangler |
 | `kuba_parken` | Kuba-parken | `places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json` | nei | nei | mangler |
 | `nedre_foss` | Nedre Foss | `places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json` | nei | nei | mangler |
-| `fossveien_elvestrekning` | Fossveien – elvestrekning | `places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json` | nei | nei | mangler |
+| `fossveien_elvestrekning` | Fossveien – elvestrekning | `places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json` | nei | nei | utkast (`in_production`) |
 | `vulkan_murvegger` | Vulkan murvegger | `places/subkultur/oslo/places_subkultur/vulkan_murvegger.json` | nei | nei | mangler |
 | `kuba_akselpassasjer` | Kuba-passasjene | `places/subkultur/oslo/places_subkultur/kuba_akselpassasjer.json` | nei | nei | mangler |
 | `deichman_grunerlokka` | Deichman Grünerløkka | `places/litteratur/oslo/places_litteratur/deichman_grunerlokka.json` | ja | nei | mangler |
@@ -46,6 +46,12 @@
 5. Bilde- og kildearbeid er igangsatt; et presist Commons-foto av Brekke kraftstasjon med CC BY-SA 4.0 er verifisert som kandidat, men **ingen ny bildefil er lagt inn i appen**.
 
 Disse tiltakene dokumenterer faktisk utført arbeid, ikke ferdigstatus. Ordinær V1 krever bilder, validerte fullquizer, QuizCards, Knowledge, ferdige Fagverk-sider og runtime-/browser-QA.
+
+### Fossveien – status per 7. desember 2026
+
+- **Integrert på arbeidsgrenen.** PlaceCard har hovedbilde og frontbilde, en illustrert fortelling om Christiania Seildugsfabrik, én Leksikon-artikkel, to Fauna-kort og People-kortet for Anne Bolette Holsen. Illustrasjonen er merket som KI-generert. [Integreringscommit](https://github.com/Paradispartiet/History-Go/commit/35a9f299cf63e4c93120df78941345fb1532a4eb)
+- **Quiz.** Fullquizen har tre sett à sju spørsmål, med ti spørsmål i QuizCard. Den lokale nettlesertesten verifiserte fullquizens inngang, QuizCard, illustrasjonen og de andre integrerte visningene i mobil Chromium, WebKit i iPad-format og desktop Chromium. Place-open-kontrollen validerte 1 538 nyttelaster.
+- **Gjenstående.** Fagverk er registrert som `in_production`. Brands avventer et autentisk merke med dokumentert bruksrett. Se [Fossveiens samlingsaudit](fossveien-collections-audit-20261205.json). Ingen GitHub Actions-kjøringer var registrert på illustrasjonscommitten ved kontrollen. [PR #7342](https://github.com/Paradispartiet/History-Go/pull/7342) står som utkast for hele Akerselva-bolken.
 
 ## Neste faktiske produksjonsporter (uten snarveier)
 
