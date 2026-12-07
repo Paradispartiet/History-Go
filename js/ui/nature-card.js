@@ -126,7 +126,7 @@
       ? obj.image : "";
     const imgSrc = reference || ((typeof window.resolveNatureImage === "function") ? window.resolveNatureImage(obj, kind) : "");
     const credit = modal.querySelector(".nature-card-image-credit");
-    credit.hidden = !reference;
+    credit.toggleAttribute("hidden", !reference);
     credit.textContent = reference ? [obj.imageMeta.disclosure, obj.imageMeta.credit].filter(Boolean).join(" · ") : "";
     if (imgSrc) {
       img.src = imgSrc;
