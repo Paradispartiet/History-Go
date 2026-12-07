@@ -593,6 +593,33 @@ test("Bokmal pronunciation adjusts whole lukt words only in speech", () => {
   assert.match(source, /new window\.SpeechSynthesisUtterance\(storySpeechText\(segment\.text, language\)\)/);
 });
 
+test("reviewed Renholder dialogue separates narrator and Kari without changing authored words", () => {
+  const begin = source.indexOf("  function storyDialogueSegments(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storyDialogueSegments");
+  const original = "Kari skriver: «Møterom 2 er ledig nå.» Du ser på romlista.";
+  const parts = split("renholder", "rommet_01_melding", original, "driftsleder", "melding");
+  assert.equal(JSON.stringify(parts.map(x => [x.text, x.speaker])), JSON.stringify([
+    ["Kari skriver:", ""], ["Møterom 2 er ledig nå.", "driftsleder"], ["Du ser på romlista.", ""]
+  ]));
+  assert.equal(parts[1].format, "melding");
+  assert.equal(split("renholder", "rommet_02_standard", "Kari stikker innom etter møtet. «Hei!»", "driftsleder", "samtale").length, 2);
+  assert.equal(split("renholder", "tidsvindu_01_telefon", "Kari ringer: «Hei!» Du lytter.", "driftsleder", "telefon").length, 3);
+  for (const args of [
+    ["other", "rommet_01_melding", original, "driftsleder", "melding"],
+    ["renholder", "wave_a_c17_status", original, "driftsleder", "melding"],
+    ["renholder", "rommet_01_melding", original, "kollega", "melding"],
+    ["renholder", "rommet_01_melding", original, "driftsleder", "telefon"],
+    ["renholder", "rommet_01_melding", "Amina skriver: «Hei!»", "driftsleder", "melding"],
+    ["renholder", "rommet_01_melding", "Kari skriver: «Hei!» Amina sier «Ja».", "driftsleder", "melding"]
+  ]) {
+    const fallback = split(...args);
+    assert.equal(fallback.length, 1);
+    assert.equal(fallback[0].text, args[2]);
+  }
+  assert.match(source, /storyParts.length > 1 \? \["renholder-dialog-v1"\]/);
+});
+
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
