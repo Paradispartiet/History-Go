@@ -230,3 +230,19 @@ Jonas' private kveldsmelding dukker ikke opp midt i forestillingen.
 Det samme uavklarte valget vises etterpå, både i Min dag og i innboksen.
 Dette gjelder private vennemeldinger i den nye fasen, ikke jobb eller
 tidsbundne oppgaver. Scenetekster og konsekvenser er uendret.
+
+### Første venneavtale fra vanlig spillstart
+
+Desemberprogrammet skal fortsatt følge de publiserte datoene. For en vanlig
+januarstart foreslår Jonas i stedet en gratis gåtur i St. Hanshaugen park
+på spilldag 3 kl. 16.00–16.30. Meldingen kommer tidlig på spilldag 1, uten
+jobb, kartbesøk eller justert startsaldo. Forslaget bruker parkens eksisterende
+kartoppføring og Jonas' vanlige fritidsrunde; det er ikke et offentlig
+arrangement eller en ekte melding.
+
+Et ja legger den daterte avtalen under Felles aktiviteter. På turdagen
+brukes den aktuelle spillposisjonen for å vise siste avreise. Min dag varsler
+hvis et fasehopp vil gjøre at spilleren ikke kan rekke turen; valget er
+fortsatt frivillig. Den ordinære gåturen registrerer 30 minutter og én
+relasjonsendring først ved gjennomføring. Svar, omlasting, uteblivelse og
+venting gir verken betaling eller en fullført tur.

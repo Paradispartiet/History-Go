@@ -284,6 +284,51 @@
     return { ok: reg.registered, event: reg.event, reason: reg.registered ? null : "registration_failed" };
   }
 
+  async function maybeInviteToStarterWalk(clock,friends,bridge,engine,mail){
+    const cal=window.CivicationCalendar;
+    const offerPhases=["morning","forenoon","workday"];
+    if(clock.dayIndex!==1)return null;
+    const phase=cal?.getPhase?.();
+    if(!phase)return {ok:false,reason:"clock_not_ready",created:0};
+    if(!offerPhases.includes(phase))return null;
+    const offer=bridge.starterWalkOffer?.(),friend=friends.find(f=>f.id===offer?.friendId);
+    if(!offer||!friend)return null;
+    const id=resolvePrivateThreadForFriend(friend.id)+"_walk_proposal_day_"+offer.dayIndex;
+    if(mail.getMail(id))return {ok:true,created:0};
+    // One known park needs only the existing curated CityMap entry and the
+    // friend's phase snapshot, not the whole History Go place catalogue.
+    const city=window.CivicationCityMap,resolver=window.CivicationSocialPlaceResolver;
+    if(!city?.get||!resolver?.buildSocialPlaceFromPlace)return {ok:false,reason:"starter_place_not_ready",created:0};
+    if(!city.get(offer.placeId))await city.load?.();
+    const park=city.get(offer.placeId);
+    if(!park||!bridge.socialActivityPlaceAllowed(offer.kind,offer.placeId))
+      return {ok:false,reason:"starter_place_not_ready",created:0};
+    const place=resolver.buildSocialPlaceFromPlace({id:offer.placeId,name:park.name||offer.placeName,
+      category:"by",place_type:"park",lat:park.lat,lon:park.lon});
+    if(place?.socialPlaceType!=="park_public_space")return {ok:false,reason:"starter_place_not_ready",created:0};
+    const snapshots=await engine.loadSnapshots?.();
+    const current=cal.getClock?.();
+    if(current?.dayIndex!==clock.dayIndex||!offerPhases.includes(cal.getPhase?.()))return {ok:false,reason:"stale",created:0};
+    if(!Array.isArray(snapshots))return {ok:false,reason:"model_not_ready",created:0};
+    const snapshotPhase="leisure",locations=[place];
+    const rows=engine.friendSnapshotRows([friend],snapshotPhase,snapshots,offer.dayIndex,{locations,socialPlaces:locations});
+    const row=rows.find(r=>r.friend?.id===friend.id);
+    const pref=friend.socialActivityPreferences?.park_walk;
+    if(row?.presence?.locationId!==place.id||!engine.activeLocations(locations,offer.phase).some(l=>l.id===place.id)
+      ||!engine.isOpenToContact(row?.presence)||row.presence?.state!==pref?.requiredState
+      ||!pref?.availabilityWindows?.some(w=>w.phase===offer.phase&&w.fromMinute<=offer.startMinute&&w.toMinute>=offer.endMinute))
+      return {ok:false,reason:"starter_presence_unavailable",created:0};
+    const action=engine.handleFriendAction("invite",friend.id,{friend:row.friend,snapshot:row.presence,phase:snapshotPhase,locations});
+    if(action?.ok!==true)return {ok:false,reason:"starter_presence_unavailable",created:0};
+    const message=createInviteMessageFromFriendAction(action);
+    if(!message||mail.getMail(id))return {ok:true,created:0};
+    const reg=registerPrivateMessage({...message,source:"civication_friend_initiative",
+      sourcePlaceId:offer.placeId,title:"Jonas foreslår en gåtur",
+      body:"Hei! Jeg går en tur på St. Hanshaugen om to dager kl. fire. Vil du bli med? Vi kan møtes i parken.",
+      status:"pending_response",activityProposal:{...offer,direction:"incoming",status:"proposed",relationshipSeed:friend.relationshipLevel}});
+    return reg.registered?{ok:true,created:1,id:reg.event.id}:{ok:false,reason:"registration_failed",created:0};
+  }
+
   // Authored, date-bound initiatives. No invitation is a confirmed appointment.
   // The deterministic friend/day mail ID is shared with outgoing proposals,
   // so reopening the app or deleting a message cannot create another invitation.
@@ -300,6 +345,8 @@
     try{
       const friends=await engine.loadFriends();
       if(!Array.isArray(friends)||!friends.length)return {ok:false,reason:"friends_unavailable",created:0};
+      const starter=await maybeInviteToStarterWalk(clock,friends,bridge,engine,mail);
+      if(starter)return starter;
       const candidates=[];
       for(const friend of friends){
         for(const [kind,pref] of Object.entries(friend.socialActivityPreferences||{})){
@@ -364,9 +411,10 @@
     let expired=0;
     for(const row of inbox){
       const ev=row.event,p=ev?.activityProposal;
-      if(p?.direction!=="incoming"||p.status!=="proposed"||!bridge?.fixedCultureEvent?.(p.kind))continue;
+      const starter=bridge?.isStarterWalk?.(p)===true;
+      if(p?.direction!=="incoming"||p.status!=="proposed"||(!starter&&!bridge?.fixedCultureEvent?.(p.kind)))continue;
       if(p.dayIndex<clock.dayIndex||(p.dayIndex===clock.dayIndex&&(clock.currentMinutes>=p.startMinute
-        ||!bridge.socialAppointmentPhaseAllowed(p.kind,p.phase,clock)))){
+        ||(starter?["dinner","evening","day_end"].includes(clock.phase):!bridge.socialAppointmentPhaseAllowed(p.kind,p.phase,clock))))){
         if(mail.recordWalkInvitationResponse(ev.id,{kind:"expired"}).ok)expired++;
       }
     }

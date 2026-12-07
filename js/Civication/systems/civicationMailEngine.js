@@ -506,21 +506,25 @@
       if(p.endMinute-p.startMinute!==duration)return {ok:false,reason:"invalid_time"};
       const kind = response?.kind;
       const incoming=p.direction==="incoming";
-      if(incoming&&(ev.source!=="civication_friend_initiative"||!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(p.kind)
+      const bridge = window.CivicationSpatialDayBridge;
+      const starter=bridge?.isStarterWalk?.(p)===true&&p.friendId===ev.friendId;
+      if(p.starterWalk===true&&!starter)return {ok:false,reason:"invalid_starter_walk"};
+      if(incoming&&(ev.source!=="civication_friend_initiative"||(!starter&&!bridge?.fixedCultureEvent?.(p.kind))
         ||(kind!=="expired"&&response.actor!=="player")))return {ok:false,reason:"player_response_required"};
       if(!incoming&&response?.actor==="player")return {ok:false,reason:"not_incoming"};
-      if(window.CivicationSpatialDayBridge?.fixedCultureEvent?.(p.kind)&&kind==="counterproposed")return {ok:false,reason:"fixed_programme"};
+      if((starter||bridge?.fixedCultureEvent?.(p.kind))&&kind==="counterproposed")return {ok:false,reason:"fixed_programme"};
       if (!["accepted", "declined", "counterproposed", "expired"].includes(kind))
         return { ok:false, reason:"invalid_response" };
       const clock = window.CivicationCalendar?.getClock?.();
       if (!Number.isSafeInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes))
         return { ok:false, reason:"clock_unavailable" };
-      const bridge = window.CivicationSpatialDayBridge;
-      const phaseAllowed = bridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock.phase === p.phase);
+      const phaseAllowed = starter ? ["morning","forenoon","workday","lunch","afternoon"].includes(clock.phase)
+        : bridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock.phase === p.phase);
       const expired = clock.dayIndex > p.dayIndex
         || (clock.dayIndex === p.dayIndex && (clock.currentMinutes >= p.startMinute || !phaseAllowed));
-      const future=!!bridge?.canPlanFutureCulture?.(p,clock);
-      const futureDecline=incoming&&kind==="declined"&&!!bridge?.futureCultureTarget?.(p.kind,p.dayIndex,clock);
+      const starterAccepted=starter&&bridge?.canAcceptStarterWalk?.(p,clock)===true;
+      const future=starter?starterAccepted:!!bridge?.canPlanFutureCulture?.(p,clock);
+      const futureDecline=incoming&&kind==="declined"&&(starter||!!bridge?.futureCultureTarget?.(p.kind,p.dayIndex,clock));
       if (kind === "expired" ? !expired : expired || (clock.dayIndex !== p.dayIndex&&!future&&!futureDecline))
         return { ok:false, reason:"stale" };
       if (kind === "accepted" || kind === "counterproposed") {
@@ -529,7 +533,7 @@
         if (!Number.isInteger(start) || (!future&&(start <= clock.currentMinutes
           || !meeting || start < meeting.start || start + duration >= meeting.end)))
           return { ok:false, reason:"invalid_time" };
-        if (kind === "accepted" && window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(p) !== true)
+        if (kind === "accepted" && !(starter?starterAccepted:bridge?.canScheduleSocialWalk?.(p)===true))
           return {ok:false, reason:"schedule_conflict"};
         if (kind === "accepted" && store.items.some(other => {
           const q = other.event?.activityProposal;
@@ -623,6 +627,13 @@
       try{saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)});}catch{return {ok:false,reason:"storage"};}
       return {ok:true,proposal,responseText};
     },
+    getStarterWalkInvitations(){
+      return (migrateOldInboxIfNeeded().items||[]).filter(row=>{
+        const p=row.event?.activityProposal;
+        return !row.deleted&&!row.archived&&p?.friendId===row.event?.friendId
+          &&window.CivicationSpatialDayBridge?.isStarterWalk?.(p)===true;
+      }).map(row=>({id:row.id,friendName:row.event.friendName,...row.event.activityProposal}));
+    },
     getFutureCultureInvitations(){
       const day=window.CivicationCalendar?.getClock?.()?.dayIndex;
       if(!Number.isSafeInteger(day))return [];
@@ -643,7 +654,7 @@
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
         ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.status === "accepted"
-        && ((row.event.activityProposal.kind!=="restaurant_visit"&&!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(row.event.activityProposal.kind))||(!row.deleted&&!row.archived))
+        && ((row.event.activityProposal.kind!=="restaurant_visit"&&!row.event.activityProposal.starterWalk&&!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(row.event.activityProposal.kind))||(!row.deleted&&!row.archived))
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendId:row.event.friendId, friendName:row.event.friendName, ...row.event.activityProposal }));
     },
