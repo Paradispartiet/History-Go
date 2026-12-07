@@ -620,6 +620,46 @@ test("reviewed Renholder dialogue separates narrator and Kari without changing a
   assert.match(source, /storyParts.length > 1 \? \["renholder-dialog-v1"\]/);
 });
 
+test("reviewed Renholder quotations retain their actual speaker despite scene sender metadata", () => {
+  const begin = source.indexOf("  function storyDialogueSegments(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storyDialogueSegments");
+  const scenes = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/Civication/lifestory/roles/renholder/scenes.json"), "utf8")).scenes;
+  const expected = {
+    rommet_01_melding: "driftsleder", rommet_02_standard: "driftsleder",
+    tidsvindu_01_telefon: "driftsleder", usynlig_01_melding: "kontorbruker",
+    d2_avvik_fulgt_opp: "verneombud", wave_a_c17_status: "erfaren_kollega",
+    wave_a_c17_avviket_aapent: "driftsleder", wave_b_c17_aapen: "driftsleder",
+    wave_b_c17_rekkefolge: "erfaren_kollega", wave_b_c17_vist: "driftsleder",
+    wave_b_c17_venter: "driftsleder", wave_c_c17_hyllen_staar: "driftsleder",
+    wave_c_c17_to_forskjellige_rom: "kontorbruker",
+    wave_d_c17_hyllen_staar_fordel_ansvar: "erfaren_kollega",
+    wave_d_c17_to_forskjellige_rom_vis_to_statuser: "erfaren_kollega",
+    wave_d_c17_to_forskjellige_rom_be_leder_svare: "kontorbruker",
+    ren_u2_d8_ukeplan: "driftsleder", ren_u2_d9_tilkomst: "driftsleder"
+  };
+  let count = 0;
+  for (const scene of scenes) {
+    const parts = split("renholder", scene.id, scene.tekst, scene.avsender || "", scene.visningstype || "");
+    if (!Object.hasOwn(expected, scene.id)) {
+      assert.equal(parts.length, 1, scene.id);
+      assert.equal(parts[0].text, scene.tekst, scene.id);
+      continue;
+    }
+    count++;
+    const quote = scene.tekst.match(/«([^«»]+)»/u)[1].trim();
+    const spoken = parts.filter(part => part.speaker);
+    assert.equal(spoken.length, 1, scene.id);
+    assert.equal(spoken[0].speaker, expected[scene.id], scene.id);
+    assert.equal(spoken[0].text, quote, scene.id);
+    assert.equal(parts.map(part => part.text).join("").replace(/\s/gu, ""), scene.tekst.replace(/[«»\s]/gu, ""), scene.id);
+    if (!["rommet_01_melding", "rommet_02_standard", "tidsvindu_01_telefon"].includes(scene.id)) {
+      assert.equal(split("renholder", scene.id, scene.tekst + " Endret.", scene.avsender, scene.visningstype).length, 1, scene.id);
+    }
+  }
+  assert.equal(count, 18);
+});
+
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
