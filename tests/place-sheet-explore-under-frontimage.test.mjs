@@ -51,3 +51,11 @@ test("Place Sheet bottom section bar scrolls horizontally without moving collect
   assert.match(onsiteCss, /\.pc-sheet-explore-grid > #pcEventsBox \.pc-onsite-actions\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.doesNotMatch(onsiteCss, /\.pc-text > #pcEventsBox\{/);
 });
+
+
+test("Tablet portrait leaves room for historical text without altering phone layout", () => {
+  assert.match(css, /@media \(min-width: 721px\) and \(max-width: 1366px\)\{\s*body\.hg-app #placeCard\.is-unified-place\.is-place-sheet-phase1 \.pc-sheet-hero-media \.pc-frontcard\{\s*width:min\(32%, 240px\);\s*max-width:240px;/);
+  assert.match(css, /\.pc-sheet-hero-media \.pc-frontcard\{[\s\S]*?aspect-ratio:3 \/ 4;/);
+  assert.match(css, /\.pc-card-face-front > img\{\s*object-fit: contain;/);
+  assert.match(css, /@media \(max-width: 520px\)\{[\s\S]*?\.pc-sheet-hero-media \.pc-frontcard\{\s*width:41%;/);
+});
