@@ -87,7 +87,6 @@ class SpotmeetingContext(ApiModel):
             return value
         return value.strip()
 
-
     @model_validator(mode="after")
     def validate_civication_slot(self) -> SpotmeetingContext:
         if self.context_type is not SpotmeetingContextType.CIVICATION:

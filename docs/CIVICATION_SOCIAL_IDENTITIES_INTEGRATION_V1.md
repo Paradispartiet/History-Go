@@ -109,3 +109,18 @@ begge ved neste innhenting. Ingen av spillklokkene endres.
 Dette erstatter ikke en prøverunde med to egne kontoer i staging. Der
 må Supabase-innlogging, det publiserte klientbygget og konfigurasjonen
 verifiseres før aktivering.
+
+### Resultat med lokal Supabase Auth, 7. desember 2026
+
+Den samme avtaleprøven bestod med to kontoer opprettet i en isolert
+Supabase Auth-instans (GoTrue 2.199.0). Begge logget ut etter opprettelse
+og logget inn igjen med e-post og passord via Supabase SDK. De fikk
+sine egne sesjoner fra Auth, ikke fra testens tokenutsteder. Prøven bestod
+både med HS256 verifisert via Auths brukerendepunkt og med ES256 verifisert
+via Auths publiserte nøkkel. Den brukte en tom lokal PostgreSQL-database
+med migreringene, FastAPI og to separate klientkontekster for Min dag.
+
+Dette dekker ikke innlogging på det vertsbaserte testmiljøet, e-postlevering,
+produksjonskonfigurasjon eller fysisk iPhone. Før aktivering: verifiser at
+testklient, API og Auth peker på et separat miljø, og prøv samme avtale med
+to dedikerte testkontoer. Ikke bruk spillernes produksjonskontoer til testen.
