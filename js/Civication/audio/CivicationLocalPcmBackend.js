@@ -57,11 +57,14 @@
            result.samples.length<1 || result.samples.length>result.sampleRate*90){
           throw new RangeError("Invalid PCM segment");
         }
-        for(const value of result.samples){
+        // Snapshot model output into an ordinary ArrayBuffer. Web Audio's
+        // copyToChannel cannot accept a SharedArrayBuffer-backed view.
+        const samples=new Float32Array(result.samples);
+        for(const value of samples){
           if(!Number.isFinite(value) || value < -1 || value > 1)throw new RangeError("Invalid PCM sample");
         }
-        const buffer=context.createBuffer(1,result.samples.length,result.sampleRate);
-        buffer.copyToChannel(result.samples,0);
+        const buffer=context.createBuffer(1,samples.length,result.sampleRate);
+        buffer.copyToChannel(samples,0);
         const source=context.createBufferSource();
         job.source=source;
         source.buffer=buffer;
