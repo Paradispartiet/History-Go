@@ -69,6 +69,8 @@ async function fetchMock(url) {
                   id: "fixture_thread",
                   source: "Fixture",
                   subject: "Oppfølging",
+                  channel: "private",
+                  mail_class: "private_message",
                   choices: [{ id: "T", label: "Fortsett" }]
                 }
               ]
@@ -161,7 +163,9 @@ director.registerAnswerMiddleware("career_outcome_runtime", async (_ctx, next) =
 
 director.registerAnswerMiddleware("day_patches", async (_ctx, next) => {
   order.push("day_pre");
-  assert.equal(state.mail_runtime_v1?.step_index, 1, "MailRuntime state skal være skrevet før priority 90 inner middleware");
+  if (pendingEvent?.id !== "private_home_plan") {
+    assert.equal(state.mail_runtime_v1?.step_index, 1, "MailRuntime state skal være skrevet før priority 90 inner middleware");
+  }
   const result = await next();
   order.push("day_post");
   return result;
@@ -265,6 +269,25 @@ function resetFor(event) {
     "day_post",
     "outcome_post"
   ]);
+
+  const home = { ...plannedEvent("private_home_plan"), channel: "private", mail_class: "daily_private", phase_tag: "evening" };
+  windowObject.CivicationDailyMailBuilder = { isHomePlanMail: event => event === home };
+  resetFor(home);
+  inbox.push({ status: "pending", event: { id: "unrelated" } });
+  const failedHome = await engine.answer(home.id, "A");
+  assert.equal(failedHome.ok, false);
+  assert.equal(state.mail_runtime_v1.step_index, 0, "failed private answer consumes no plan step");
+  failAnswer = false;
+  const successfulHome = await engine.answer(home.id, "A");
+  assert.equal(successfulHome.ok, true);
+  assert.equal(state.mail_runtime_v1.step_index, 1);
+  assert.equal(inbox[0].event.phase_tag, "evening");
+  assert.equal(inbox[0].event.mail_class, "daily_private");
+  assert(inbox.some(row => row.event.id === "unrelated"), "do not clear other pending correspondence");
+  await engine.answer(home.id, "A");
+  assert.equal(state.mail_runtime_v1.step_index, 1, "replayed receipt cannot advance the private plan again");
+  assert.equal(state.mail_runtime_v1.history.filter(row => row.id === home.id).length, 1);
+  assert.equal(inbox.filter(row => row.event.id === "fixture_thread").length, 1);
 
   console.log("civication-choice-director-mail-runtime-middleware.test.js: PASS");
 })().catch((error) => {

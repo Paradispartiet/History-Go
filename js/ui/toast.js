@@ -46,6 +46,7 @@ function onboardingBlocksToasts() {
     const mission = JSON.parse(localStorage.getItem("hg_civication_mode_v1") || "null");
     if (mission && mission.active === true) return false;
   } catch {}
+  if (/** @type {any} */ (window).HGCivicationMode?.isMapArrivalRoute?.()) return false;
   // A first-visit modal is scheduled shortly after appReady. Do not consume
   // queued messages invisibly behind it before it has had time to open.
   try {
@@ -200,6 +201,7 @@ earlyToastQueue.forEach((args) => {
 (function () {
   "use strict";
   const W = /** @type {any} */ (window), KEY = "hg_civication_mode_v1", ROOT = "hgCivicationModeToast";
+  const MAP_RETURN_KEY = "hg_civi_map_return_v1", MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
   const s = (v) => v == null ? "" : String(v).trim();
   const j = (k, f = {}) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? f; } catch { return f; } };
   const a = (v) => Array.isArray(v) ? v.map(s).filter(Boolean) : (s(v) ? [s(v)] : []);
@@ -213,6 +215,58 @@ earlyToastQueue.forEach((args) => {
     return { ...v, active:true, started_ts:ts||Date.now(), started_at:s(v.started_at)||new Date().toISOString(), title:x("title")||"Civication-oppdrag", description:x("description"), target_type:x("target_type"), target_id:x("target_id"), place_id:x("place_id"), person_id:x("person_id"), quiz_id:x("quiz_id"), category_id:x("category_id"), emne_id:x("emne_id"), debate_id:x("debate_id"), conflict_id:x("conflict_id"), unlock_id:x("unlock_id"), required_kind:x("required_kind"), completion_mode:x("completion_mode"), return_href:s(v.return_href)||"Civication.html", expanded:v.expanded===true, payload:p };
   }
   const get = () => norm(j(KEY, null));
+  function getMapReturn() {
+    const v = j(MAP_RETURN_KEY, null);
+    const age = Date.now() - Number(v?.started_ts);
+    return v?.place_id && Number.isFinite(age) && age >= 0 && age < MAP_RETURN_MAX_AGE ? v : null;
+  }
+  function isMapArrivalRoute(v = getMapReturn()) {
+    if (!v || v.returning === true || !(W.location?.pathname || "").endsWith("/index.html")) return false;
+    const route = (W.location?.hash || "").match(/^#\/place\/([^/?#]+)$/);
+    try { return !!route && decodeURIComponent(route[1]) === v.place_id; }
+    catch { return false; }
+  }
+  function pausedClock(v) {
+    const minute = v.clock_minute;
+    if (!Number.isInteger(minute) || minute < 0 || minute >= 1440) return "";
+    return String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
+  }
+  function clearMapReturn() { try { localStorage.removeItem(MAP_RETURN_KEY); } catch {} }
+  function renderMapReturn(v) {
+    css();
+    let n = document.getElementById(ROOT);
+    if (!n) {
+      n = document.createElement("aside");
+      n.id = ROOT;
+      document.body.appendChild(n);
+    }
+    n.classList.remove("open", "pc");
+    n.setAttribute("aria-label", "Tilbake fra History Go");
+    const clock = pausedClock(v);
+    // A fresh inbound map trip can carry its own short message. Do not
+    // replay pending job/private toasts or count it as a physical visit.
+    if (clock && !isWaitingForIndexAppReady() && v.clock_notice_shown !== true && isMapArrivalRoute(v)) {
+      try {
+        localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...v, clock_notice_shown: true }));
+        showToast(`Spillklokka i Civication står på ${clock}. Denne avstikkeren bruker ikke spilltid.`);
+      } catch {}
+    }
+    const returnFocused = n.contains?.(document.activeElement);
+    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>Fra Civication-kartet${clock ? ` · kl. ${clock}` : ""}</small><strong>${esc(v.place_name || v.place_id)}</strong></span></div><button type="button" class="return" data-return>Tilbake til Civication</button></div>`;
+    if (returnFocused) {
+      const returnButton = /** @type {HTMLButtonElement | null} */ (n.querySelector("button[data-return]"));
+      returnButton?.focus({ preventScroll: true });
+    }
+    n.style.bottom = "calc(env(safe-area-inset-bottom,0px) + 86px)";
+    setNotificationOffset(n);
+    return n;
+  }
+  function setNotificationOffset(n) {
+    const top = n.getBoundingClientRect?.().top;
+    if (Number.isFinite(top)) {
+      document.body?.style?.setProperty?.("--hg-mission-notification-bottom", `${Math.ceil(innerHeight - top + 12)}px`);
+    }
+  }
   const save = (x) => { x = norm(x); if (!x) return false; try { localStorage.setItem(KEY, JSON.stringify(x)); return true; } catch { return false; } };
   function end() { try { localStorage.removeItem(KEY); } catch {} remove(); return true; }
   const sub = (k,n) => { const x=j(k,{}); return x&&typeof x[n]==="object"?x[n]:{}; };
@@ -254,13 +308,28 @@ earlyToastQueue.forEach((args) => {
   const card=()=>document.getElementById("placeCard")||document.querySelector(".place-card"), cardOpen=()=>{const c=card();return!!(c&&c.getAttribute("aria-hidden")!=="true")};
   const goPlace=(id)=>W.HGAppRouter?.toPlace?.(id)??(location.hash=`#/place/${encodeURIComponent(id)}`,true), goQuiz=(id)=>W.HGAppRouter?.toQuiz?.(id)??(location.hash=`#/quiz/${encodeURIComponent(id)}`,true);
   function primary(v){const x=norm(v);if(!x)return false;if(x.place_id)return goPlace(x.place_id);if(x.quiz_id)return goQuiz(x.quiz_id);if(x.debate_id||x.conflict_id)return W.HGAppRouter?.toDebate?.(x.debate_id||x.conflict_id)??false;return W.HGAppRouter?.toMap?.()??false;}
-  function back(){const x=get(),raw=s(x?.return_href)||"Civication.html",href=/^Civication\.html(?:[?#].*)?$/i.test(raw)?raw:"Civication.html";location.href=href;return true;}
-  function render(){if(typeof document==="undefined"||!document.body)return null;const x=get();if(!x){remove();return null;}css();const st=state(),d=done(x,st),p=progress(x,st),S=suggestions(x),first=S[0],label=s(x.role_label||x.life_role_label||x.role_id||x.life_role_id)||"oppdrag";let n=document.getElementById(ROOT);if(!n){n=document.createElement("aside");n.id=ROOT;n.setAttribute("aria-label","Civication-modus");document.body.appendChild(n);}n.classList.toggle("open",x.expanded&&!cardOpen());n.classList.toggle("pc",cardOpen());const rows=S.length?S.map(r=>`<button class="place" data-place="${esc(r.place.id)}"><span>${esc(r.place.name||r.place.title||r.place.id)}</span><span class="muted">${esc(fd(r.distance))}</span></button>`).join(""):`<div class="row"><span>Ingen sikre stedsforslag ennå</span><span class="muted">Bruk kartet</span></div>`,next=x.completion_mode==="explore_category"?(x.category_id?`Du har ${Number(st.merits?.[x.category_id]?.points||0)} poeng i ${x.category_id}. Se videre krav i Civication.`:"Utforsk History Go, og se livsposisjoner i Civication.") :x.completion_mode==="badge_points"?(()=>{const points=Number(st.merits?.[x.category_id]?.points||0),needed=Number(x.required_points||x.payload.required_points);return d.completed?`Du har ${points} av ${needed} poeng. Tilbake i Civication kan du velge livsposisjonen.`:`${points} av ${needed} poeng i ${x.category_id}. Ta relevante quizer i History Go.`;})():d.completed?"Oppgaven er registrert. Du kan gå tilbake til Civication.":first?`Neste relevante sted: ${s(first.place.name||first.place.title||first.place.id)}`:"Fortsett oppgaven i History Go.";n.innerHTML=`<div class="top"><button class="toggle" data-toggle><span class="mark">C</span><span class="copy"><small>Civication · ${esc(label)} · ${p.current}/${p.total}</small><strong>${d.completed?"✓ ":""}${esc(x.title)}</strong></span></button><button class="return" data-return>Tilbake til Civication</button></div><div class="body">${x.description?`<p>${esc(x.description)}</p>`:""}<div class="row"><strong>${esc(next)}</strong>${first?`<span class="muted">${esc(fd(first.distance))}</span>`:""}</div><div class="places">${rows}</div><div class="actions">${x.quiz_id?`<button class="action" data-quiz="${esc(x.quiz_id)}">Ta quiz</button>`:""}${x.place_id?`<button class="action" data-primary>Vis målsted</button>`:""}<button class="action" data-map>Vis kart</button></div></div>`;const c=card();// A full-screen PlaceCard must not push the mission strip beyond the viewport.
-  n.style.bottom=cardOpen()&&c?`${Math.min(Math.round(innerHeight*0.55),Math.max(12,Math.round(innerHeight-c.getBoundingClientRect().top+8)))}px`:"calc(env(safe-area-inset-bottom,0px) + 86px)";
-  const top = n.getBoundingClientRect?.().top;
-  if (Number.isFinite(top)) {
-    document.body?.style?.setProperty?.("--hg-mission-notification-bottom", `${Math.ceil(innerHeight - top + 12)}px`);
+  function back() {
+    const mission = get();
+    const mapReturn = getMapReturn();
+    if (!mission && mapReturn) {
+      try {
+        localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...mapReturn, returning: true }));
+        location.href = `Civication.html?civiReturnPlace=${encodeURIComponent(mapReturn.place_id)}`;
+        return true;
+      } catch {
+        // The ordinary return still works when browser storage is blocked.
+      }
+    }
+    clearMapReturn();
+    const raw = s(mission?.return_href) || "Civication.html";
+    location.href = /^Civication\.html(?:[?#].*)?$/i.test(raw) ? raw : "Civication.html";
+    return true;
   }
+  function render(){if(typeof document==="undefined"||!document.body)return null;
+  if (document.body.classList.contains("civi-app")) return null;
+  const x=get();if(!x){const mapReturn=getMapReturn();if(mapReturn)return renderMapReturn(mapReturn);remove();return null;}css();const st=state(),d=done(x,st),p=progress(x,st),S=suggestions(x),first=S[0],label=s(x.role_label||x.life_role_label||x.role_id||x.life_role_id)||"oppdrag";let n=document.getElementById(ROOT);if(!n){n=document.createElement("aside");n.id=ROOT;n.setAttribute("aria-label","Civication-modus");document.body.appendChild(n);}n.classList.toggle("open",x.expanded&&!cardOpen());n.classList.toggle("pc",cardOpen());const rows=S.length?S.map(r=>`<button class="place" data-place="${esc(r.place.id)}"><span>${esc(r.place.name||r.place.title||r.place.id)}</span><span class="muted">${esc(fd(r.distance))}</span></button>`).join(""):`<div class="row"><span>Ingen sikre stedsforslag ennå</span><span class="muted">Bruk kartet</span></div>`,next=x.completion_mode==="explore_category"?(x.category_id?`Du har ${Number(st.merits?.[x.category_id]?.points||0)} poeng i ${x.category_id}. Se videre krav i Civication.`:"Utforsk History Go, og se livsposisjoner i Civication.") :x.completion_mode==="badge_points"?(()=>{const points=Number(st.merits?.[x.category_id]?.points||0),needed=Number(x.required_points||x.payload.required_points);return d.completed?`Du har ${points} av ${needed} poeng. Tilbake i Civication kan du velge livsposisjonen.`:`${points} av ${needed} poeng i ${x.category_id}. Ta relevante quizer i History Go.`;})():d.completed?"Oppgaven er registrert. Du kan gå tilbake til Civication.":first?`Neste relevante sted: ${s(first.place.name||first.place.title||first.place.id)}`:"Fortsett oppgaven i History Go.";n.innerHTML=`<div class="top"><button class="toggle" data-toggle><span class="mark">C</span><span class="copy"><small>Civication · ${esc(label)} · ${p.current}/${p.total}</small><strong>${d.completed?"✓ ":""}${esc(x.title)}</strong></span></button><button class="return" data-return>Tilbake til Civication</button></div><div class="body">${x.description?`<p>${esc(x.description)}</p>`:""}<div class="row"><strong>${esc(next)}</strong>${first?`<span class="muted">${esc(fd(first.distance))}</span>`:""}</div><div class="places">${rows}</div><div class="actions">${x.quiz_id?`<button class="action" data-quiz="${esc(x.quiz_id)}">Ta quiz</button>`:""}${x.place_id?`<button class="action" data-primary>Vis målsted</button>`:""}<button class="action" data-map>Vis kart</button></div></div>`;const c=card();// A full-screen PlaceCard must not push the mission strip beyond the viewport.
+  n.style.bottom=cardOpen()&&c?`${Math.min(Math.round(innerHeight*0.55),Math.max(12,Math.round(innerHeight-c.getBoundingClientRect().top+8)))}px`:"calc(env(safe-area-inset-bottom,0px) + 86px)";
+  setNotificationOffset(n);
   return n;}
   function click(e){const t=e?.target;if(!t?.closest||!t.closest(`#${ROOT}`))return;if(t.closest("[data-return]")){e.preventDefault();back();return;}if(t.closest("[data-toggle]")){e.preventDefault();const x=get();x.expanded=!x.expanded;save(x);render();return;}const p=t.closest("[data-place]");if(p){e.preventDefault();goPlace(p.getAttribute("data-place"));return;}const q=t.closest("[data-quiz]");if(q){e.preventDefault();goQuiz(q.getAttribute("data-quiz"));return;}if(t.closest("[data-primary]")){e.preventDefault();primary(get());return;}if(t.closest("[data-map]")){e.preventDefault();W.HGAppRouter?.toMap?.();}}
   function remove(){
@@ -268,6 +337,6 @@ earlyToastQueue.forEach((args) => {
     document.body?.style?.removeProperty?.("--hg-mission-notification-bottom");
   }
   let queued=false;function schedule(){if(queued)return;queued=true;setTimeout(()=>{queued=false;try{render();}catch{}},0);}let booted=false;function boot(){if(booted||typeof document==="undefined")return false;booted=true;document.addEventListener("click",click);["hashchange","hg:appReady","hg:routerReady","hg:geo","hg:placeDiscovered","hg:target-unlock","hg:unlocks","hg:debate-participated","updateProfile","resize","storage","pageshow"].forEach(n=>window.addEventListener(n,schedule));render();setTimeout(schedule,1000);return true;}
-  W.HGCivicationMode={SESSION_KEY:KEY,normalizeSession:norm,getSession:get,saveSession:save,endSession:end,readHistoryGoState:state,evaluateCompletion:done,getProgress:progress,scorePlace:score,suggestPlaces:suggestions,formatDistance:fd,navigatePrimary:primary,returnToCivication:back,render,boot,remove};
+  W.HGCivicationMode={SESSION_KEY:KEY,normalizeSession:norm,getSession:get,saveSession:save,endSession:end,readHistoryGoState:state,evaluateCompletion:done,getProgress:progress,scorePlace:score,suggestPlaces:suggestions,formatDistance:fd,navigatePrimary:primary,returnToCivication:back,isMapArrivalRoute,render,boot,remove};
   if(typeof document!=="undefined")document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot,{once:true}):boot();
 })();

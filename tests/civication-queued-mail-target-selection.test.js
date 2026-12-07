@@ -20,6 +20,7 @@ const originalRuntime = {
 };
 let state = { mail_day_runtime_v1: originalRuntime };
 const sent = [];
+let phaseNow = "forenoon";
 const browser = {
   CivicationState: {
     getState: () => state,
@@ -28,9 +29,9 @@ const browser = {
   },
   CivicationCareerRoleResolver: { resolveCareerRoleScope: () => "museum" },
   CivicationCalendar: {
-    getPhase: () => "forenoon",
+    getPhase: () => phaseNow,
     getClock: () => ({ dayIndex: 8 }),
-    setPhase: (phase) => assert.equal(phase, "forenoon")
+    setPhase: (phase) => assert.equal(phase, phaseNow)
   },
   CivicationMailEngine: {
     getInbox: () => [],
@@ -69,5 +70,16 @@ assert.ok(builder?.enqueueNext, "the production queue handler is exposed");
     assert.equal(result.reason, "queued_target_not_available");
   }
   assert.deepEqual(sent, ["clicked-by-player"]);
+  // A normal post-answer refill is not a clock transition on integrated
+  // days. The next queued row remains available once the calendar advances.
+  browser.CivicationLifestoryUI = { hasRetailCalendarRhythm: () => true };
+  const refill = await builder.enqueueNext(null, { ignorePending: true });
+  assert.equal(refill.enqueued, false);
+  assert.equal(state.mail_day_runtime_v1.items[2].status, "queued");
+  assert.deepEqual(sent, ["clicked-by-player"]);
+  phaseNow = "workday";
+  const afterAdvance = await builder.enqueueNext(null, { ignorePending: true });
+  assert.equal(afterAdvance.event.id, "later-phase");
+  assert.deepEqual(sent, ["clicked-by-player", "later-phase"]);
   console.log("civication-queued-mail-target-selection: PASS");
 })().catch(error => { console.error(error); process.exitCode = 1; });

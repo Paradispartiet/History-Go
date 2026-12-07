@@ -210,9 +210,9 @@ async function run() {
     runtime.items.some(row => WORK_PHASES.includes(row.phase) && ['conflict', 'event'].includes(row.event?.mail_type)),
     'arbeidsdagen skal introdusere en arealplan-konflikt/hendelse'
   );
-  assert(
-    runtime.items.some(row => row.slot === 'carryover' && row.phase === 'day_end'),
-    'Day 1 should include a day_end carryover slot'
+  assert.deepStrictEqual(
+    runtime.items.filter(row => row.phase === 'day_end' && row.phase_generator === 'day_end').map(row => row.slot),
+    ['day_summary'], 'Day 1 uses one generated summary, including carryover'
   );
 
   const dayOneAudit = runtime.items.map((row, index) => ({

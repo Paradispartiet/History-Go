@@ -622,7 +622,7 @@ function makeDayEndEvent() {
     }),
     day_end_context: summary,
     choices: [],
-    feedback: "Dagen lukkes. En ny dag starter."
+    feedback: "Oppsummeringen er lest. Start neste dag når du er klar."
   };
 }
 

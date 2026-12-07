@@ -265,6 +265,13 @@
       mails.push(...flattenPack(pack, packMeta));
     }
 
+    // Do not reintroduce an answered Min dag scene on the next morning.
+    // This affects candidates only; existing deliveries and history are intact.
+    if (!active) {
+      for (let i = mails.length - 1; i >= 0; i--) {
+        if (window.CivicationLifestoryUI?.reservesJoblessStoryMail?.(norm(mails[i].id)) === true) mails.splice(i, 1);
+      }
+    }
     const consumed = new Set(getConsumedIds(state));
     let candidates = mails.filter(mail => !consumed.has(norm(mail.id)) || mail.repeatable === true);
 

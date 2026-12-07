@@ -167,16 +167,22 @@
       "requiresAnyProfileTags": ["social", "people"],
       "weightFrom": ["privatePhaseWeights.social", "capital.social"],
       "subject": "En kjapp lunsj med en kjenning",
-      "summary": "En du har møtt gjennom byen spør om dere skal spise lunsj sammen.",
+      "summary": "En du kjenner spør om dere skal spise lunsj sammen ved Deichman Bjørvika.",
+      "spatial_appointment": {
+        "place_id": "deichman_bjorvika",
+        "place_name": "Deichman Bjørvika",
+        "deadline_minute": 750,
+        "meet_choice": "A",
+        "late_choice": "C"
+      },
       "situation": [
-        "En kontakt fra et sted du tidligere har besøkt spør om du vil ta lunsjen sammen.",
-        "Nettverket ditt er bygget av akkurat slike små treff.",
-        "Det koster litt av pausen din, men gir ofte noe tilbake."
+        "En du kjenner venter ved Deichman Bjørvika til kl. 12.30. Dere kan spise sammen hvis du rekker det."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Møt kjenningen til lunsj",
+          "label": "Møt kjenningen til lunsj · 20 spillmin",
+          "duration_minutes": 20,
           "reply": "Ja, vi tar lunsjen sammen.",
           "effect": 1,
           "tags": ["nettverk", "sosialt liv", "venner"],
@@ -189,6 +195,14 @@
           "effect": 0,
           "tags": ["hvile"],
           "feedback": "Du verner om pausen din. Kontakten forstår."
+        },
+        {
+          "id": "C",
+          "label": "Send beskjed om at du ikke rakk det",
+          "reply": "Beklager, jeg rakk ikke fram. Skal vi ta det en annen dag?",
+          "effect": 0,
+          "tags": ["venner"],
+          "feedback": "Kontakten har gått videre, men vet nå hvorfor du ikke kom."
         }
       ]
     },

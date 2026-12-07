@@ -632,8 +632,11 @@
 
     if (nextInbox.some(item => norm(item?.event?.id || item?.id) === key)) return false;
 
+    const privateReply = options.privateHomeReply === true
+      && (thread.channel === "private" || thread.mail_class === "private_message");
     const event = {
       ...thread,
+      ...(privateReply ? { channel: "private", messageChannel: "private", mail_class: "daily_private", workday_related: false } : {}),
       id: key,
       source: norm(thread.source || "Civication"),
       source_type: "thread",
@@ -660,20 +663,30 @@
     const eventId = ctx?.eventId;
     const choiceId = ctx?.choiceId;
     const active = getActive();
-    const choice = Array.isArray(eventObj?.choices)
+    const choice = norm(eventObj?.id) === norm(eventId) && Array.isArray(eventObj?.choices)
       ? eventObj.choices.find(row => norm(row?.id) === norm(choiceId)) || null
       : null;
     const triggerId = norm(choice?.triggers_on_choice);
     const sourcePhaseTag = norm(eventObj?.phase_tag || window.CivicationCalendar?.getPhase?.()) || "morning";
+    const homePlan = window.CivicationDailyMailBuilder?.isHomePlanMail?.(eventObj) === true;
+    const hasHomeReceipt = () => getState()?.[RUNTIME_KEY]?.consumed_ids?.includes(norm(eventId)) === true;
 
     // Preserve historical timing exactly: planned/thread runtime state is written
     // before the inner answer chain and is not rolled back if the inner answer fails.
-    if (eventObj && norm(eventObj.id) === norm(eventId) && choice) {
+    if (!homePlan && eventObj && norm(eventObj.id) === norm(eventId) && choice) {
       const patch = buildRuntimeStatePatchForAnswer(active, eventObj, choiceId);
       if (patch) setState(patch);
     }
 
     const result = await next();
+
+    // This moved private scene owns one plan step, but only after its real
+    // answer succeeds. A restored receipt/duplicate cannot advance it again.
+    if (homePlan) {
+      if (!choice || result?.ok !== true || hasHomeReceipt()) return result;
+      const patch = buildRuntimeStatePatchForAnswer(active, eventObj, choiceId);
+      if (patch) setState(patch);
+    }
 
     if (result?.ok !== false && eventObj && choice) {
       const brandConsequence = window.CivicationBrandJobState?.applyChoiceConsequences?.(eventObj, choice) || null;
@@ -685,7 +698,8 @@
         triggeredBy: eventId,
         choiceId,
         sourcePhaseTag,
-        replacePending: true
+        privateHomeReply: homePlan,
+        replacePending: !homePlan
       });
     }
 

@@ -42,15 +42,20 @@
 }
 
 function setPhase(phase) {
-  const current = getSafeClock();
+  const current = cal.getClock?.() || {};
   const next = DAY_PHASES.includes(String(phase))
     ? String(phase)
     : "morning";
-
+  // Delivering another mail in the current phase is not time travel. Phase
+  // boundaries can move the clock forward, never erase minutes already spent.
+  if (current.phase === next) return current;
+  const anchor = Math.max(0, Math.min(1439, getPhaseMinutes(next, current)));
+  const hasPhase = DAY_PHASES.includes(current.phase);
+  const minute = Number(current.currentMinutes);
   return cal.setClock({
     phase: next,
     phaseStatus: "open",
-    currentMinutes: getPhaseMinutes(next, current),
+    currentMinutes: hasPhase && Number.isFinite(minute) ? Math.max(anchor, minute) : anchor,
     lastAdvancedAt: Date.now()
   });
 }
@@ -172,6 +177,13 @@ function advancePhase() {
     cal.getDailySummary = getDailySummary;
     cal.resetForNewDay = resetForNewDay;
     cal.getPhaseModel = getPhaseModel;
+    cal.getMapTravelDayEndMinute = () => Math.min(1440, getPhaseMinutes("day_end", getSafeClock()));
+    cal.getCurrentPhaseEndMinute = function () {
+      const clock = getSafeClock();
+      const index = DAY_PHASES.indexOf(clock.phase);
+      const next = DAY_PHASES[index + 1];
+      return index >= 0 && next ? Math.min(1440, getPhaseMinutes(next, clock)) : null;
+    };
 
     cal.startShiftForJob = function (active) {
       const res = originalStartShiftForJob

@@ -220,6 +220,7 @@
       // leave onboarding available for the next ordinary History Go visit.
       const mission = JSON.parse(localStorage.getItem("hg_civication_mode_v1") || "null");
       if (mission && mission.active === true) return;
+      if (/** @type {any} */ (window).HGCivicationMode?.isMapArrivalRoute?.()) return;
     } catch { return; }
 
     whenFullyInteractive(() => {

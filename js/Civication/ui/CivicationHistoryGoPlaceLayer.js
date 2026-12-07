@@ -5,6 +5,9 @@
   "use strict";
 
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const MAP_RETURN_KEY = "hg_civi_map_return_v1";
+  const MAP_RETURN_ENTRY_KEY = "civicationMapReturnEntry";
+  const MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
   const LAYER_ID = "civi-map-hg-places";
 
   const OSLO_BOUNDS = { minLat: 59.80, maxLat: 60.02, minLon: 10.55, maxLon: 10.90 };
@@ -22,11 +25,13 @@
   let _lastRenderedBucket = null;
   let _placeMenu = null;
   let _activeMenuPlace = null;
+  let _activeAppointmentId = "";
   let _menuReturnFocus = null;
   let _peopleRequestToken = 0;
 
   const node = (tag) => document.createElementNS(SVG_NS, tag);
   const num = (v) => {
+    if (v == null || (typeof v === "string" && !v.trim()) || typeof v === "boolean") return null;
     const n = Number(v);
     return Number.isFinite(n) ? n : null;
   };
@@ -294,14 +299,39 @@
 
   function visitHistoryGoPlace(placeId) {
     if (placeId == null) return;
+    // A map visit is a return trip, not a formal mission or a physical check-in.
+    const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
+    const minute = window.CivicationCalendar?.getClock?.()?.currentMinutes;
+    const entryToken = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+    try {
+      localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({
+        entry_token: entryToken,
+        place_id: String(placeId), place_name: String(place?.name || placeId),
+        category: place?.category,
+        ...(_activeMenuPlace?.id === placeId && _activeAppointmentId ? { appointment_id: _activeAppointmentId } : {}),
+        ...(Number.isInteger(minute) && minute >= 0 && minute < 1440 ? { clock_minute: minute } : {}),
+        started_ts: Date.now()
+      }));
+      // Mark only the existing Civication history entry. No extra Back step
+      // and no place, appointment, clock or location state in the URL.
+      window.history.replaceState({ ...window.history.state, [MAP_RETURN_ENTRY_KEY]: entryToken }, "");
+    } catch {}
     window.location.href = `index.html#/place/${encodeURIComponent(placeId)}`;
+  }
+
+  function getCatalogPlace(placeId) {
+    const id = String(placeId);
+    const loaded = (_places || []).find(place => String(place.id) === id);
+    if (loaded) return loaded;
+    const fallback = Array.isArray(window.PLACES) && window.PLACES.find(place => String(place?.id) === id);
+    return fallback ? normalize(fallback) : null;
   }
 
   function placeFromInput(placeOrId) {
     if (placeOrId == null) return null;
     if (typeof placeOrId === "string" || typeof placeOrId === "number") {
       const id = String(placeOrId);
-      return (_places || []).find((place) => String(place.id) === id) || { id, name: id, category: "Sted", raw: {} };
+      return getCatalogPlace(id) || { id, name: id, category: "Sted", raw: {} };
     }
 
     const raw = placeOrId.raw && typeof placeOrId.raw === "object" ? placeOrId.raw : placeOrId;
@@ -447,13 +477,101 @@
     }
   }
 
+  function travelMessage(reason) {
+    return ({
+      phase: "Reisen får ikke plass før dagslutt.",
+      phase_tasks: "Et valg i Min dag må tas før du kan gå videre.",
+      other_trip: "Du har allerede en reise på vent. Åpne den fra Min dag.",
+      in_flight: "Du er på vei.",
+      already_here: "Du er allerede her i Civication.",
+      stale: "Avreisestedet, reiseruten eller spilltiden har endret seg. Sjekk ny ankomsttid.",
+      origin_coordinates: "Kan ikke beregne gangtid fra stedet der du er. Kartposisjonen mangler.",
+      destination_coordinates: "Kan ikke beregne gangtid hit. Kartposisjonen mangler.",
+      storage: "Reisen kunne ikke lagres."
+    })[reason] || "Reise er ikke tilgjengelig akkurat nå.";
+  }
+
+  function clockLabel(minute) {
+    return window.CivicationCalendar?.minutesToLabel?.(minute) || "—";
+  }
+
+  function refreshTravelChoice(place) {
+    const menu = _placeMenu;
+    const quote = window.CivicationTravelState?.previewMapTravel?.(place);
+    menu.travelQuote = quote;
+    menu.travel.disabled = !quote?.ok;
+    const hasEstimate = Number.isInteger(quote?.durationMinutes);
+    const verb = quote?.resume ? "Fortsett reisen" : "Gå dit";
+    menu.travel.textContent = hasEstimate ? `${verb} · ca. ${quote.durationMinutes} min` : verb;
+    const appointment = getMapAppointment(place);
+    const activeAppointment = appointment && appointment.state !== "unavailable";
+    const arrivesLate = activeAppointment && hasEstimate && quote.arrivalMinute > appointment.deadline;
+    const lastDeparture = activeAppointment && hasEstimate
+      ? appointment.deadline - quote.durationMinutes
+      : null;
+    const meters = quote?.distanceMeters;
+    const distance = !hasEstimate ? "" : meters < 10 ? "under 10 m" : meters < 1000
+      ? `ca. ${Math.round(meters / 10) * 10} m`
+      : `ca. ${(meters / 1000).toLocaleString("nb-NO", { maximumFractionDigits: 1 })} km`;
+    const from = quote?.fromId ? `Fra ${quote.fromName}` : "Fra spillets startpunkt på Sagene";
+    menu.travelHint.textContent = hasEstimate
+      ? (quote.resume ? `Ca. ${quote.durationMinutes} min igjen. ` : `${from} · ${distance} til fots (kartanslag). `)
+        + (quote.ok ? `Ankomst kl. ${clockLabel(quote.arrivalMinute)} i Civication. Ikke et fysisk besøk i History Go.`
+          : travelMessage(quote.reason))
+        + (quote.ok && quote.crossesPhase ? " Reisen kan ta en pause hvis neste del av dagen krever et valg." : "")
+        + (activeAppointment ? ` ${appointment.deadlineText} for møtet.` : "")
+        + (arrivesLate ? " Til fots rekker du ikke møtet."
+          : quote.ok && Number.isInteger(lastDeparture) && lastDeparture >= quote.departureMinute
+            ? ` Dra senest kl. ${clockLabel(lastDeparture)}.` : "")
+      : travelMessage(quote?.reason);
+    refreshAppointment(appointment);
+  }
+
+  function getMapAppointment(place) {
+    const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    return spatial?.getMapAppointmentAt?.(place.id, _activeAppointmentId);
+  }
+
+  function canReviewWithoutTravel(appointment, quote) {
+    return appointment?.isCurrent && appointment.state === "travel" &&
+      Number.isInteger(quote?.arrivalMinute) && quote.arrivalMinute > appointment.deadline;
+  }
+
+  function refreshAppointment(appointment) {
+    const menu = _placeMenu;
+    if (!menu) return;
+    const review = canReviewWithoutTravel(appointment, menu.travelQuote);
+    menu.appointmentAction.hidden = !appointment?.available && !review;
+    menu.appointmentAction.textContent = review ? "Se svar uten å dra"
+      : appointment?.state === "late" ? "Åpne avtalen og gi beskjed" : "Åpne avtalen";
+    menu.appointmentHint.hidden = !appointment || (Number.isInteger(menu.travelQuote?.arrivalMinute) && appointment.state === "travel");
+    menu.appointmentHint.textContent = !appointment ? "" :
+      appointment.deadlineText + "." + (appointment.message ? " " + appointment.message : "");
+  }
+
   function handleTravelToPlace(place) {
-    window.dispatchEvent(new CustomEvent("civi:historyGoPlaceTravelRequested", {
-      detail: { placeId: place.id, place, source: "CivicationHistoryGoPlaceLayer" }
-    }));
-    if (_placeMenu) {
-      _placeMenu.feedback.textContent = "Mål satt: " + (place.name || place.id);
-      _placeMenu.feedback.hidden = false;
+    const menu = _placeMenu;
+    if (!menu) return;
+    const travel = window.CivicationTravelState;
+    const quote = menu.travelQuote;
+    const showResult = result => {
+      if (_activeMenuPlace?.id !== place.id || menu.root.hidden) return;
+      menu.feedback.textContent = result?.ok
+        ? `Framme ved ${result.location.placeName} kl. ${clockLabel(result.arrivalMinute)}.`
+        : (result?.paused ? "Reisen er satt på pause. " : "") + travelMessage(result?.reason);
+      menu.feedback.hidden = false;
+      refreshTravelChoice(_activeMenuPlace);
+      if (result?.ok || result?.paused) {
+        (result?.paused || menu.appointmentAction.hidden ? menu.dayAction : menu.appointmentAction).focus();
+      }
+    };
+    if (quote?.crossesPhase || quote?.resume) {
+      menu.travel.disabled = true;
+      menu.feedback.textContent = "Du er på vei.";
+      menu.feedback.hidden = false;
+      travel.travelAcrossDayPhase(place, quote, _activeAppointmentId).then(showResult);
+    } else {
+      showResult(travel?.takeMapTravel?.(place, quote));
     }
   }
 
@@ -462,6 +580,7 @@
     _peopleRequestToken += 1;
     _placeMenu.root.hidden = true;
     _activeMenuPlace = null;
+    _activeAppointmentId = "";
     if (_menuReturnFocus && typeof _menuReturnFocus.focus === "function") _menuReturnFocus.focus();
     _menuReturnFocus = null;
   }
@@ -476,16 +595,21 @@
       '<div class="civi-hg-place-menu-backdrop" data-place-menu-close></div>' +
       '<section class="civi-hg-place-menu-card" role="dialog" aria-modal="true" aria-labelledby="civiHgPlaceMenuTitle">' +
         '<p class="civi-hg-place-menu-kicker"></p>' +
-        '<h2 class="civi-hg-place-menu-title" id="civiHgPlaceMenuTitle"></h2>' +
+        '<h2 class="civi-hg-place-menu-title" id="civiHgPlaceMenuTitle" tabindex="-1"></h2>' +
         '<div class="civi-hg-place-menu-role" data-place-section="role" hidden></div>' +
         '<div class="civi-hg-place-menu-actions">' +
-          '<button type="button" data-place-action="visit">Besøk i History Go</button>' +
-          '<button type="button" data-place-action="travel">Dra dit</button>' +
+          '<button type="button" data-place-action="travel" aria-describedby="civiHgTravelHint">Gå dit</button>' +
+          '<button type="button" data-place-action="visit" aria-describedby="civiHgVisitHint">Besøk i History Go</button>' +
           '<button type="button" data-place-action="people">Se hvem som er der</button>' +
           '<button type="button" data-place-action="activities">Se aktiviteter</button>' +
           '<button type="button" data-place-menu-close>Lukk</button>' +
         '</div>' +
+        '<p id="civiHgTravelHint" data-place-travel-hint></p>' +
+        '<p id="civiHgVisitHint" class="muted">Se stedskortet i History Go uten å bruke spilltid.</p>' +
         '<div class="civi-hg-place-menu-feedback" role="status" hidden></div>' +
+        '<p data-place-appointment-hint hidden></p>' +
+        '<button type="button" class="civi-btn primary" data-place-action="appointment" hidden></button>' +
+        '<button type="button" class="civi-btn" data-place-action="day">Til Min dag</button>' +
         '<div class="civi-hg-place-menu-section" data-place-section="people" hidden></div>' +
         '<div class="civi-hg-place-menu-section" data-place-section="activities" hidden></div>' +
       '</section>';
@@ -499,7 +623,13 @@
       role: root.querySelector('[data-place-section="role"]'),
       people: root.querySelector('[data-place-section="people"]'),
       activities: root.querySelector('[data-place-section="activities"]'),
-      firstAction: root.querySelector('[data-place-action="visit"]')
+      firstAction: root.querySelector('[data-place-action="visit"]'),
+      travel: root.querySelector('[data-place-action="travel"]'),
+      travelHint: root.querySelector("[data-place-travel-hint]"),
+      appointmentAction: root.querySelector('[data-place-action="appointment"]'),
+      appointmentHint: root.querySelector("[data-place-appointment-hint]"),
+      dayAction: root.querySelector('[data-place-action="day"]'),
+      travelQuote: null
     };
 
     root.querySelectorAll("[data-place-menu-close]").forEach((button) => button.addEventListener("click", closePlaceMenu));
@@ -508,6 +638,25 @@
     });
     root.querySelector('[data-place-action="travel"]').addEventListener("click", () => {
       if (_activeMenuPlace) handleTravelToPlace(_activeMenuPlace);
+    });
+    function returnToDay() {
+      closePlaceMenu();
+      const dayButton = /** @type {HTMLButtonElement | null} */ (
+        document.querySelector('.civi-footer button[data-category="minDag"]')
+      );
+      dayButton?.click();
+      document.getElementById("civiDayHeading")?.focus({ preventScroll: true });
+    }
+    _placeMenu.dayAction.addEventListener("click", returnToDay);
+    _placeMenu.appointmentAction.addEventListener("click", () => {
+      const appointment = _activeMenuPlace && getMapAppointment(_activeMenuPlace);
+      const quote = _activeMenuPlace && window.CivicationTravelState?.previewMapTravel?.(_activeMenuPlace);
+      if (!appointment?.available && !canReviewWithoutTravel(appointment, quote)) {
+        refreshAppointment(appointment);
+        return;
+      }
+      returnToDay();
+      window.CivicationNextActionUI?.open?.();
     });
     root.querySelector('[data-place-action="activities"]').addEventListener("click", () => {
       if (!_activeMenuPlace) return;
@@ -538,6 +687,7 @@
     applyRoleSection(place);
     menu.feedback.hidden = true;
     menu.feedback.textContent = "";
+    refreshTravelChoice(place);
     menu.people.hidden = true;
     menu.people.innerHTML = "";
     menu.activities.hidden = true;
@@ -546,13 +696,16 @@
     menu.firstAction.focus();
   }
 
-  function openPlaceMenu(placeOrId) {
+  function openPlaceMenu(placeOrId, appointmentId = "") {
     const place = placeFromInput(placeOrId);
     if (!place) return;
     _menuReturnFocus = document.activeElement;
     _activeMenuPlace = place;
+    _activeAppointmentId = typeof appointmentId === "string" ? appointmentId : "";
     _peopleRequestToken += 1;
     renderPlaceMenu(place);
+    const reason = _placeMenu.travelQuote?.reason;
+    if (place.lat == null || place.lon == null || reason === "origin_coordinates") ensureLoaded();
     // Read-modellen kan være ulastet ved første åpning; last den (memoisert) og
     // fyll inn rolleseksjonen når den er klar – kun hvis menyen fortsatt viser
     // samme sted.
@@ -562,6 +715,64 @@
         applyRoleSection(place);
       }
     });
+  }
+
+  function restoreMapReturn(event) {
+    const host = document.getElementById("civiMapWorld");
+    if (!host || !document.body?.classList.contains("civi-app")) return false;
+    const historyState = window.history.state;
+    const entryToken = historyState?.[MAP_RETURN_ENTRY_KEY];
+    let url, saved;
+    try {
+      url = new URL(window.location.href);
+      if (!entryToken && !url.searchParams.has("civiReturnPlace")) return false;
+      saved = JSON.parse(localStorage.getItem(MAP_RETURN_KEY) || "null");
+    } catch { return false; }
+    const target = saved?.place_id;
+    const age = Date.now() - Number(saved?.started_ts);
+    if (typeof target !== "string" || !target || !Number.isFinite(age) ||
+        age < 0 || age >= MAP_RETURN_MAX_AGE) return false;
+
+    const explicit = url.searchParams.has("civiReturnPlace");
+    if (explicit) {
+      if (saved.returning !== true || url.searchParams.get("civiReturnPlace") !== target) return false;
+    } else {
+      // pageshow.persisted is the signal for a preserved page. A reloaded
+      // document instead gets a back_forward navigation timing entry.
+      const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
+      const historyTraversal = (event?.type === "pageshow" && event.persisted === true) ||
+        (navigation != null && "type" in navigation && navigation.type === "back_forward");
+      if (!historyTraversal || saved.returning === true ||
+          typeof entryToken !== "string" || !entryToken || entryToken !== saved.entry_token) return false;
+    }
+
+    const alreadyOpen = !explicit && _activeMenuPlace?.id === target &&
+      _activeAppointmentId === (saved.appointment_id || "") && _placeMenu && !_placeMenu.root.hidden;
+    document.body.classList.add("civi-mapmode");
+    window.CivicationSystemMap?.scheduleRender?.();
+    if (alreadyOpen) {
+      // BFCache kept the dialog and its focus; refresh only live day details.
+      refreshTravelChoice(_activeMenuPlace);
+    } else {
+      const place = getCatalogPlace(target)
+        || { id: target, name: String(saved.place_name || target), category: String(saved.category || "Sted") };
+      document.getElementById("btnCiviMap")?.focus?.({ preventScroll: true });
+      openPlaceMenu(place, saved.appointment_id);
+      _placeMenu?.title.focus({ preventScroll: true });
+    }
+
+    try { localStorage.removeItem(MAP_RETURN_KEY); } catch {}
+    const nextHistoryState = entryToken ? { ...historyState } : historyState;
+    if (entryToken) delete nextHistoryState[MAP_RETURN_ENTRY_KEY];
+    try {
+      if (explicit) {
+        url.searchParams.delete("civiReturnPlace");
+        window.history.replaceState(nextHistoryState, "", url.href);
+      } else {
+        window.history.replaceState(nextHistoryState, "");
+      }
+    } catch {}
+    return true;
   }
 
   function buildMiniature(place, cx, cy, scale) {
@@ -652,6 +863,10 @@
       out.push(place);
     });
     _places = out;
+    if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) {
+      _activeMenuPlace = getCatalogPlace(_activeMenuPlace.id) || _activeMenuPlace;
+      refreshTravelChoice(_activeMenuPlace);
+    }
     scheduleRender();
   }
 
@@ -684,14 +899,65 @@
     scheduleRender();
   }
 
+  function renderDayArrival() {
+    const status = document.getElementById("civiDayArrival");
+    if (!status) return;
+    const travel = window.CivicationTravelState;
+    const trip = travel?.getActiveMapTrip?.();
+    if (trip) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "civi-btn";
+      button.textContent = "Åpne reisen på kartet";
+      button.addEventListener("click", () => {
+        document.getElementById("btnCiviDayMap")?.click();
+        openPlaceMenu(getCatalogPlace(trip.place.id) || trip.place, trip.appointmentId);
+      });
+      const refocus = status.contains(document.activeElement);
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "civi-btn";
+      cancel.textContent = "Avbryt reisen";
+      cancel.title = "Spilltid du har brukt, blir ikke lagt tilbake.";
+      cancel.addEventListener("click", () => {
+        if (travel.cancelMapTrip?.()) document.getElementById("btnCiviDayMap")?.focus();
+      });
+      status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
+      status.hidden = false;
+      if (refocus) button.focus({ preventScroll: true });
+      return;
+    }
+    const location = travel?.getCurrentLocation?.();
+    const clock = window.CivicationCalendar?.getClock?.();
+    status.hidden = !location || location.status !== "arrived" ||
+      !Number.isInteger(location.calendarMinute) || location.dayIndex !== clock?.dayIndex;
+    status.textContent = status.hidden ? "" :
+      `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
+  }
+
   document.addEventListener("DOMContentLoaded", scheduleRender);
+  window.addEventListener("civi:dayCalendarReady", () => {
+    if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
+    renderDayArrival();
+  });
+  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:travelStateUpdated", "storage"].forEach(name =>
+    window.addEventListener(name, () => {
+      if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
+    }));
+  ["civi:booted", "civi:travelStateUpdated", "civi:dayPhaseChanged", "pageshow", "storage"]
+    .forEach(name => window.addEventListener(name, renderDayArrival));
   ["civi:dataReady", "civi:booted", "civi:mapRendered", "resize", "storage"]
     .forEach((eventName) => window.addEventListener(eventName, scheduleRender));
   window.addEventListener("civi:mapZoomChanged", scheduleZoomRender);
+  window.addEventListener("civi:booted", restoreMapReturn);
+  // History traversal/BFCache may expose a document without a shell boot event.
+  window.addEventListener("pageshow", restoreMapReturn);
+  if (document.readyState !== "loading") restoreMapReturn();
 
   window.CivicationHistoryGoPlaceLayer = {
     render: scheduleRender,
     getPlaces: () => _places,
+    getCatalogPlace,
     openPlaceMenu,
     closePlaceMenu,
     visitHistoryGoPlace,
