@@ -164,7 +164,13 @@ async function play(browser, fixture) {
         const spoken = await page.evaluate(() => window.renholderSpeech.spoken.slice());
         const speechStory = story.replace(/(^|[^\p{L}\p{N}_])(lukt(?:en|a|er|et|e)?)(?![\p{L}\p{N}_])/giu,
           (_, prefix, word) => prefix + word.replace(/[uU]/, vowel => vowel === 'U' ? 'O' : 'o'));
-        assert.ok(spoken.includes(speechStory), label+': actual scene text is narrated with the candidate pronunciation profile');
+        const dialogue = /^([^«»]*)«([^«»]+)»([^«»]*)$/u.exec(speechStory);
+        assert.ok(dialogue, label+': reviewed scene has one authored quote');
+        const expectedParts = dialogue.slice(1).map(part => part.trim()).filter(Boolean);
+        const firstPart = spoken.indexOf(expectedParts[0]);
+        assert.ok(firstPart >= 0, label+': narrative opening was spoken');
+        assert.deepEqual(spoken.slice(firstPart, firstPart + expectedParts.length), expectedParts,
+          label+': narrator and character segments preserve authored order');
         assert.equal((await page.locator('#civiLifestoryPanel .civi-lifestory-scene p').first().textContent()).trim(), story,
           label+': authored visible text remains unchanged');
         assert.ok(spoken.some(text => /^Alternativ A\b/.test(text)), label+': first choice is narrated');
