@@ -16,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      HF_HOME: ${{ runner.temp }}/civi-hf
       HF_HUB_DISABLE_TELEMETRY: '1'
       HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
       OMP_NUM_THREADS: '2'
@@ -28,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Set temporary model directory
+        run: echo "HF_HOME=$RUNNER_TEMP/civi-hf" >> "$GITHUB_ENV"
       - name: Install CPU runtime from fixed upstream revision
         run: |
           python -m pip install --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
@@ -65,4 +66,4 @@ jobs:
       - name: Remove transient voice and model files
         if: always()
         run: |
-          rm -rf "$RUNNER_TEMP/civi-voice-output" "$HF_HOME"
+          rm -rf "$RUNNER_TEMP/civi-voice-output" "$RUNNER_TEMP/civi-hf"
