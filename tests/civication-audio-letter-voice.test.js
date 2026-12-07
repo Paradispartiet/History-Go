@@ -231,7 +231,7 @@ test("environment sound is opt-in and stops before listening", () => {
   const end = source.indexOf("  const AUDIO_RATES", begin);
   const voiceCode = source.slice(begin, end);
   assert.ok(voiceCode.indexOf("stopStoryAudio();") < voiceCode.indexOf("recognition.start();"));
-  assert.match(source, /if \(index >= segments.length\) \{\s*stopAtmosphere\(\)/);
+  assert.match(source, /if \(index >= segments.length\) \{\s*audioCheckpoint = null;\s*stopAtmosphere\(\)/);
 });
 
 
@@ -278,7 +278,7 @@ test("explicit inbox handoff survives delayed mail loading but not cancellation 
 
 test("spoken calendar markers follow the actual day, authored phase and role", () => {
   const start = source.indexOf("  function audioDayPhase(");
-  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force] */", start);
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force]", start);
   assert.ok(start > 0 && end > start);
   const marker = vm.runInNewContext("(function() {" + source.slice(start, end) + "; return audioDayPhase; })()");
   const morning = marker(7, "Morgen", "worker", false);
@@ -426,7 +426,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
       clearTimeout: id => timers.delete(id)
     },
     state: {rolle: "renholder"}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
-    audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
+    audioUtterance: null, audioKey: "", audioCheckpoint: null, audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
     atmosphereGain: {gain: {cancelScheduledValues() {}, setTargetAtTime: value => gainTargets.push(value)}},
@@ -471,6 +471,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   advance(420);
   spoken.at(-1).onend();
   assert.equal(handsFreeStarts, 1);
+  assert.equal(context.audioCheckpoint, null);
 
   api.readStoryAudio(panel, true);
   spoken.at(-1).onend();
@@ -482,6 +483,25 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.length, count);
   assert.equal(handsFreeStarts, 1);
 
+  // Explicit play resumes an interrupted segment, not the title. Replay
+  // remains an explicit restart and a cancelled callback cannot advance it.
+  api.readStoryAudio(panel, true);
+  advance(520);
+  const interrupted = spoken.at(-1);
+  assert.equal(interrupted.text, "Kan du komme inn?");
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, interrupted.text);
+  interrupted.onend();
+  assert.equal(timers.size, 0);
+  spoken.at(-1).onend();
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+
   context.audioCastEnabled = false;
   api.readStoryAudio(panel, true);
   advance(520);
@@ -491,7 +511,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
 
   const consequence = {textContent: "Kari fordeler rommene på nytt."};
   panel.querySelector = selector => selector === ".civi-lifestory-konsekvens > p" ? consequence : null;
-  api.readStoryAudio(panel, true);
+  api.readStoryAudio(panel, true, true);
   assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
 });
 
