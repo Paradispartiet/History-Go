@@ -162,7 +162,11 @@ async function play(browser, fixture) {
           await page.waitForFunction(count => window.renholderSpeech.active && window.renholderSpeech.spoken.length > count, spoken.length, {timeout:10000});
         }
         const spoken = await page.evaluate(() => window.renholderSpeech.spoken.slice());
-        assert.ok(spoken.includes(story), label+': actual scene text is narrated');
+        const speechStory = story.replace(/(^|[^\p{L}\p{N}_])(lukt(?:en|a|er|et|e)?)(?![\p{L}\p{N}_])/giu,
+          (_, prefix, word) => prefix + word.replace(/[uU]/, vowel => vowel === 'U' ? 'O' : 'o'));
+        assert.ok(spoken.includes(speechStory), label+': actual scene text is narrated with the approved pronunciation profile');
+        assert.equal((await page.locator('#civiLifestoryPanel .civi-lifestory-scene p').first().textContent()).trim(), story,
+          label+': authored visible text remains unchanged');
         assert.ok(spoken.some(text => /^Alternativ A\b/.test(text)), label+': first choice is narrated');
         const beforeStop = await page.evaluate(() => window.renholderSpeech.cancelled);
         await toggle.click({timeout:20000});
