@@ -660,6 +660,40 @@ test("reviewed Renholder quotations retain their actual speaker despite scene se
   assert.equal(count, 18);
 });
 
+test("reviewed Renholder choice consequences use actual characters and preserve all authored words", () => {
+  const begin = source.indexOf("  function storyConsequenceSegments(");
+  const end = source.indexOf("  /** @param {string} speaker", begin);
+  const split = vm.runInNewContext(source.slice(begin, end) + "; storyConsequenceSegments");
+  const scenes = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/Civication/lifestory/roles/renholder/scenes.json"), "utf8")).scenes;
+  const expected = {
+    spor_amina: "erfaren_kollega",
+    forklar_forskjellen: "driftsleder",
+    foreslaa_sjekkliste: "driftsleder"
+  };
+  let count = 0;
+  for (const scene of scenes) for (const choice of scene.valg || []) {
+    const text = choice.konsekvensTekst || "";
+    const parts = split("renholder", text);
+    if (!Object.hasOwn(expected, choice.id)) {
+      assert.equal(parts.length, 1, choice.id);
+      assert.equal(parts[0].text, text ? "Konsekvens. " + text : "", choice.id);
+      continue;
+    }
+    count++;
+    const quote = text.match(/«([^«»]+)»/u)[1].trim();
+    const spoken = parts.filter(part => part.speaker);
+    assert.equal(spoken.length, 1, choice.id);
+    assert.equal(spoken[0].speaker, expected[choice.id], choice.id);
+    assert.equal(spoken[0].text, quote, choice.id);
+    assert.equal(parts.map(part => part.text).join("").replace(/\s/gu, ""), ("Konsekvens. " + text).replace(/[«»\s]/gu, ""), choice.id);
+    assert.equal(split("other", text).length, 1);
+    assert.equal(split("renholder", text + " Endret.").length, 1);
+  }
+  assert.equal(count, 3);
+  assert.match(source, /consequenceParts.length > 1 \? \["renholder-consequence-v1"\]/);
+  assert.match(source, /\.\.\.consequenceParts,/);
+});
+
 test("phone dialogue is read faster than a letter from the same sender", () => {
   const begin = source.indexOf("  function storyDelivery(");
   const end = source.indexOf("  /** @param {HTMLElement} panel", begin);
