@@ -90,3 +90,103 @@ test("Without authentication, Møtes shows the login requirement instead of game
     assert.doesNotMatch(sheet.textContent,/Ada/);
   } finally { app.dom.window.close(); }
 });
+
+test("Spillavtaler use opt-in profiles, server state and their own date", async () => {
+  const html = read("Civication.html");
+  const dom = new JSDOM(html,{url:"http://localhost/Civication.html",runScripts:"outside-only",pretendToBeVisual:true});
+  const w=dom.window, d=w.document, el=id=>d.getElementById(id);
+  const wait=()=>new Promise(resolve=>w.setTimeout(resolve,15));
+  const profile="8bbd33d3-d93f-423a-a4f3-550ee304ac2f";
+  const clock={dayIndex:3,currentMinutes:570};
+  const game=w.document.getElementById("civiGameMeet");
+  const event="hg:spotmeetingChanged";
+  let row=null, sent=0, matches=0, acceptKey=null, version=null, auth=true;
+  const physical={inviteId:"6a0032c2-e751-41e9-b168-db97d0581da4",state:"accepted",
+    context:{contextType:"place",contextId:"st_hanshaugen_park",title:"Virkelig treff"},actorCanAct:{canCancel:true}};
+  w.HG_SOCIAL_MEET_BACKEND="fastapi";
+  w.CivicationTravelState={estimateMapTravelMinutes:()=>22};
+  w.CivicationCalendar={
+    getClock:()=>clock,
+    getGameDate:day=>new Date(Date.UTC(2026,11,5+day)).toISOString().slice(0,10),
+    setClock(){throw Error("Invite did not change time");}
+  };
+  w.HG_SocialMeetFastApiClient={
+    health:()=>({ok:true,enabled:true}),
+    async listInbox(q){
+      if(!auth)return {ok:false,reason:"not_authenticated"};
+      return {ok:true,data:{invites:[physical,row,row].filter(x=>x&&(!q.state||q.state===x.state))}};
+    },
+    async discoverCandidates(p){
+      assert.equal(p.mode,"match");
+      assert.equal(p.context.contextType,"place");
+      matches++;
+      return {ok:true,data:{candidates:[{profile:{profileId:profile,displayName:"Ada"}}]}};
+    },
+    async createInvite(p){
+      sent++;
+      assert.equal(p.recipientProfileId,profile);
+      assert.equal(p.context.contextType,"civication");
+      assert.equal(p.context.contextId,"st_hanshaugen_park:2026-12-09:0980");
+      assert.doesNotMatch(JSON.stringify(p),/latitude|longitude|liveLocation|userPosition/);
+      row={inviteId:id,state:"pending",counterpartDisplayName:"Ada",context:p.context,
+        version:4,actorCanAct:{canAccept:false,canCancel:true}};
+      return {ok:true,data:row};
+    },
+    async transitionInvite(key,action,v){
+      acceptKey=key;version=v;
+      row={...row,state:action==="accept"?"accepted":"cancelled",version:v+1,
+        actorCanAct:{canCancel:action==="accept"}};
+      return {ok:true,data:row};
+    }
+  };
+  try {
+    for(const file of scripts) vm.runInContext(read(file),dom.getInternalVMContext(),{filename:file});
+    game.open=true;
+    el("btnCiviGameMeetFind").click();
+    await wait();
+    assert.equal(matches,1);
+    assert.equal(sent,0);
+    assert.equal(el("civiGameMeetForm").hidden,false);
+    el("civiGameMeetPlayer").value=profile;
+    el("civiGameMeetForm").requestSubmit();
+    await wait();
+    assert.equal(sent,1);
+    assert.match(el("civiGameMeetStatus").textContent,/først når/);
+    assert.equal(el("civiGameMeetAgenda").children.length,0);
+    el("btnCiviGameMeetInbox").click();
+    await wait();
+    let sheet=el("hgSocialMeetSheet");
+    assert.doesNotMatch(sheet.textContent,/Virkelig treff/);
+    assert.equal(sheet.querySelector('[data-hg-social-meet-action="accept"]'),null,"sender cannot accept");
+    // Same server-backed row as seen by the recipient's session.
+    row.actorCanAct={canAccept:true,canDecline:true};
+    await w.HG_SocialMeetUI.open({filter:"civication"});
+    sheet.querySelector('[data-hg-social-meet-action="accept"]').click();
+    await wait();
+    assert.equal(acceptKey,id);
+    assert.equal(version,4);
+    assert.doesNotMatch(sheet.textContent,/Privat chat|Marker gjennomført/);
+    assert.equal(el("civiGameMeetAgenda").children.length,1,"one server ID, one agenda row");
+    assert.match(el("civiGameMeetAgenda").textContent,/Spilldag 4 · 16.20/);
+    clock.dayIndex=4;
+    w.dispatchEvent(new w.Event("updateProfile"));
+    assert.match(el("civiGameMeetAgenda").textContent,/Dra senest 15.58/);
+    clock.dayIndex=3;
+    w.dispatchEvent(new w.Event("updateProfile"));
+    el("btnCiviPlayerMeet").click();
+    await wait();
+    assert.match(sheet.textContent,/Virkelig treff/);
+    assert.doesNotMatch(sheet.textContent,/Civication · Kun i spillet/);
+    el("btnCiviGameMeetInbox").click();
+    await wait();
+    sheet.querySelector('[data-hg-social-meet-action="cancel"]').click();
+    await wait();
+    assert.equal(el("civiGameMeetAgenda").children.length,0);
+    row.state="accepted";
+    auth=false;
+    w.dispatchEvent(new w.CustomEvent(event));
+    await wait();
+    assert.equal(el("civiGameMeetAgenda").children.length,0);
+    assert.deepEqual(clock,{dayIndex:3,currentMinutes:570});
+  } finally { dom.window.close(); }
+});

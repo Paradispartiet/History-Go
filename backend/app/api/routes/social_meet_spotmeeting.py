@@ -188,7 +188,10 @@ def _validate_create_payload(payload: dict[str, Any]) -> CreateSpotmeetingInvite
     except ValidationError as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail={"code": "invalid_invite_payload", "errors": exc.errors(include_input=False)},
+            detail={
+                "code": "invalid_invite_payload",
+                "errors": exc.errors(include_input=False, include_context=False),
+            },
         ) from exc
 
 

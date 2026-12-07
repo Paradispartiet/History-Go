@@ -6,9 +6,9 @@
   <script src="js/auth/require-login.js?v=20261027-1"></script>
   <script defer src="js/config.js?v=20261125-fysen-map1"></script>
   <script defer src="js/social/HGSocialMeetSupabaseClient.js?v=20260913-social-ready1"></script>
-  <script defer src="js/social/HGSocialMeetAdapter.js?v=20260913-place-status1"></script>
-  <script defer src="js/social/HGSocialMeetUI.js?v=20260912-live-surfaces2"></script>
-  <script defer src="js/Civication/ui/CivicationPlayerMeetEntry.js"></script>
+  <script defer src="js/social/HGSocialMeetAdapter.js?v=20261207-civication-invites1"></script>
+  <script defer src="js/social/HGSocialMeetUI.js?v=20261207-civication-invites1"></script>
+  <script defer src="js/Civication/ui/CivicationPlayerMeetEntry.js?v=20261207-civication-invites1"></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -127,8 +127,24 @@
         </nav>
         <div class="civi-day-detours" aria-label="Andre spillere">
           <button id="btnCiviPlayerMeet" type="button" class="civi-btn" aria-haspopup="dialog" aria-describedby="civiPlayerMeetHint">Andre spillere · Mine møter</button>
-          <small id="civiPlayerMeetHint" class="muted">Dine History Go-møter med andre spillere. Ikke avtaler på spillklokka.</small>
+          <small id="civiPlayerMeetHint" class="muted">History Go-treff. Avtaler på spillklokka finner du nedenfor.</small>
           <p id="civiPlayerMeetStatus" role="status"></p>
+          <details id="civiGameMeet">
+            <summary>Avtaler i Civication</summary>
+            <p class="muted">Avtales på spillklokka. Dere møtes ikke fysisk, og spillene går fortsatt hver for seg.</p>
+            <button id="btnCiviGameMeetInbox" type="button" class="civi-btn">Se og svar på spillavtaler</button>
+            <button id="btnCiviGameMeetFind" type="button" class="civi-btn">Finn en History Go-profil å invitere</button>
+            <p id="civiGameMeetStatus" role="status"></p>
+            <ol id="civiGameMeetAgenda" aria-label="Godtatte spillavtaler" hidden></ol>
+            <form id="civiGameMeetForm" hidden>
+              <p>Gåtur i St. Hanshaugen park · 30 minutter · gratis</p>
+              <label for="civiGameMeetPlayer">Spiller</label><select id="civiGameMeetPlayer" required></select>
+              <label for="civiGameMeetDate">Spilldag</label><select id="civiGameMeetDate" required></select>
+              <label for="civiGameMeetTime">På spillklokka</label>
+              <input id="civiGameMeetTime" type="time" value="16:20" min="15:00" max="16:29" required>
+              <button type="submit" class="civi-btn">Send invitasjon i spillet</button>
+            </form>
+          </details>
         </div>
         <div class="civi-day-miniature-header" aria-label="Visuell døgnstemning">
           <div class="civi-day-miniature-label">Byen nå

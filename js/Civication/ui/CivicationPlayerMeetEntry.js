@@ -5,6 +5,7 @@
   const button = root.document?.getElementById("btnCiviPlayerMeet");
   const status = root.document?.getElementById("civiPlayerMeetStatus");
   if (!button || !status) return;
+  let focusReturn = button;
   let ownsFocus = false;
 
   button.addEventListener("click", async () => {
@@ -22,7 +23,8 @@
       button.disabled = true;
       status.textContent = "";
       ownsFocus = true;
-      await panel.open({ filter: "all", sourceSurface: "civicationMinDag" });
+      focusReturn = button;
+      await panel.open({ filter: "history", sourceSurface: "civicationMinDag" });
     } catch {
       ownsFocus = false;
       status.textContent = "Møteoversikten kunne ikke åpnes akkurat nå.";
@@ -37,6 +39,163 @@
     const target = /** @type {Element | null} */ (event.target);
     if (!ownsFocus || !target?.closest?.("#hgSocialMeetSheet [data-hg-social-meet-close]")) return;
     ownsFocus = false;
-    root.setTimeout(() => button.focus(), 0);
+    root.setTimeout(() => focusReturn.focus(), 0);
   }, true);
+
+  const el = id => root.document.getElementById(id);
+  const game = /** @type {HTMLDetailsElement | null} */ (el("civiGameMeet"));
+  const find = /** @type {HTMLButtonElement | null} */ (el("btnCiviGameMeetFind"));
+  const inbox = el("btnCiviGameMeetInbox");
+  const form = /** @type {HTMLFormElement | null} */ (el("civiGameMeetForm"));
+  const gameStatus = el("civiGameMeetStatus"), agenda = el("civiGameMeetAgenda");
+  const players = /** @type {HTMLSelectElement | null} */ (el("civiGameMeetPlayer"));
+  const dates = /** @type {HTMLSelectElement | null} */ (el("civiGameMeetDate"));
+  const time = /** @type {HTMLInputElement | null} */ (el("civiGameMeetTime"));
+  if (!game || !find || !inbox || !form || !gameStatus || !agenda || !players || !dates || !time) return;
+
+  const PARK = "st_hanshaugen_park", PLACE = "St. Hanshaugen park";
+  const SURFACE = "civicationMinDag", TITLE = "Civication · "+PLACE;
+  const REASON = "Avtale på spillklokka, ikke et fysisk møte.";
+  const SLOT = /^st_hanshaugen_park:(\d{4}-\d{2}-\d{2}):([0-9]{4})$/;
+  const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+  const meetingBackend = () => root.HG_SocialMeetBackend?.backendMode?.()==="fastapi" ? root.HG_SocialMeetBackend : null;
+  const label = n => String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
+  const startOfDay = () => Number(root.CivicationCalendar?.getClock?.()?.dayIndex);
+  const gameDate = day => root.CivicationCalendar?.getGameDate?.(day);
+  const dateOptions = () => {
+    const day=startOfDay();
+    return Number.isSafeInteger(day) && day>=1
+      ? Array.from({length:7},(_,i)=>({date:gameDate(day+i+1),day:day+i+1})).filter(option=>option.date)
+      : [];
+  };
+
+  // Read only. No merging of calendars, simulated mail, live location, rewards
+  // or automatic travel. The server invitation remains the only agreement.
+  let visibleMeetings=new Map();
+  function drawAgenda(){
+    agenda.hidden=true;
+    agenda.replaceChildren();
+    if(!game.open || !meetingBackend()) return;
+    const day=startOfDay();
+    if(!Number.isSafeInteger(day) || !gameDate(day)) return;
+    const minuteNow=root.CivicationCalendar?.getClock?.()?.currentMinutes;
+    if(!Number.isInteger(minuteNow)) return;
+    const datesByDay=new Map([{date:gameDate(day),day},...dateOptions()].map(x=>[x.date,x.day]));
+    for(const item of [...visibleMeetings.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.minute-b.minute)){
+      if(!datesByDay.has(item.date) || item.date===gameDate(day)&&item.minute<minuteNow) continue;
+      const li=root.document.createElement("li");
+      li.textContent="Spilldag "+datesByDay.get(item.date)+" · "+label(item.minute)+" · "+PLACE+" · "+item.name;
+      if(item.date===gameDate(day)){
+        const walking=root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK);
+        if(Number.isInteger(walking)&&walking>0){
+          li.textContent+=minuteNow+walking>item.minute?" · For sent å gå nå (anslag)"
+            :" · Dra senest "+label(item.minute-walking)+" til fots (anslag)";
+        }
+      }
+      agenda.append(li);
+    }
+    agenda.hidden=!agenda.children.length;
+  }
+  let refreshId=0;
+  async function refreshAgenda(){
+    const request=++refreshId;
+    visibleMeetings=new Map();
+    drawAgenda();
+    const backend=meetingBackend();
+    if (!game.open || !backend?.listInvites) return;
+    try {
+      let cursor=0;
+      const confirmed=new Map();
+      for(let page=0;page<5;page++){
+        const result=await backend.listInvites({state:"accepted",limit:100,cursor});
+        if(request!==refreshId || !game.open || backend!==meetingBackend()) return;
+        if(!result?.ok || !Array.isArray(result.invites)) return;
+        for(const invite of result.invites){
+          if(invite.status!=="accepted" || invite.context?.contextType!=="civication" || !UUID.test(invite.inviteId)) continue;
+          const slot=SLOT.exec(invite.context.contextId), minute=Number(slot?.[2]);
+          if(!slot || minute<900 || minute>989) continue;
+          confirmed.set(invite.inviteId,{date:slot[1],minute,name:invite.targetDisplayName||"Annen spiller"});
+        }
+        if(!result.hasMore) break;
+        if(result.cursor<=cursor) return;
+        cursor=result.cursor;
+      }
+      visibleMeetings=confirmed;
+      drawAgenda();
+    } catch { /* Availability of the meeting server never blocks the game. */ }
+  }
+  game.addEventListener("toggle",()=>void refreshAgenda());
+  root.addEventListener("hg:spotmeetingChanged",()=>void refreshAgenda());
+  root.addEventListener("updateProfile",drawAgenda);
+  root.document.addEventListener("visibilitychange",()=>{if(!root.document.hidden)void refreshAgenda();});
+  inbox.addEventListener("click",async()=>{
+    if(!meetingBackend() || !root.HG_SocialMeetUI?.open){
+      gameStatus.textContent="Spillavtaler er ikke tilgjengelige uten møteserver.";
+      return;
+    }
+    ownsFocus=true;focusReturn=inbox;
+    try { await root.HG_SocialMeetUI.open({filter:"civication",sourceSurface:SURFACE}); }
+    catch { ownsFocus=false;gameStatus.textContent="Kunne ikke åpne spillavtalene."; }
+    void refreshAgenda();
+  });
+
+  let candidates=new Set();
+  find.addEventListener("click",async()=>{
+    const backend=meetingBackend(), days=dateOptions();
+    form.hidden=true;candidates=new Set();
+    players.replaceChildren();dates.replaceChildren();
+    if(!backend?.discoverCandidates || !days.length){
+      gameStatus.textContent="Logg inn og åpne Min dag for å finne spillere.";
+      return;
+    }
+    find.disabled=true;
+    gameStatus.textContent="Ser etter spillere som har valgt å være synlige …";
+    try {
+      const result=await backend.discoverCandidates({contextType:"place",contextId:PARK,title:PLACE,sourceSurface:SURFACE},
+        {mode:"match",limit:8});
+      if(!result?.ok || backend!==meetingBackend()){
+        gameStatus.textContent="Kunne ikke finne spillere. Sjekk innlogging og at møteprofilen er publisert.";
+        return;
+      }
+      players.add(new Option("Velg en profil",""));
+      for(const person of result.suggestions || []){
+        if(person.backend!=="fastapi" || !UUID.test(person.profileId) || candidates.has(person.profileId)) continue;
+        candidates.add(person.profileId);
+        players.add(new Option(person.displayName,person.profileId));
+      }
+      if(!candidates.size){gameStatus.textContent="Ingen tilgjengelige profiler for denne turen akkurat nå.";return;}
+      for(const choice of days) dates.add(new Option("Spilldag "+choice.day+" · "+choice.date,choice.date));
+      form.hidden=false;
+      gameStatus.textContent="Ingen invitasjon sendes før du velger spiller og trykker Send.";
+      players.focus();
+    } catch { gameStatus.textContent="Kunne ikke finne spillere akkurat nå."; }
+    finally { find.disabled=false; }
+  });
+  let sending=false;
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(sending) return;
+    const backend=meetingBackend(), date=dates.value;
+    const clock=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(time.value);
+    const minute=clock?Number(clock[1])*60+Number(clock[2]):NaN;
+    if(!backend?.createInvite || !candidates.has(players.value) || !dateOptions().some(x=>x.date===date)
+      || !Number.isInteger(minute) || minute<900 || minute>989){
+      gameStatus.textContent="Velg en spiller, en kommende spilldag og et tidspunkt mellom 15.00 og 16.29.";
+      return;
+    }
+    const send=/** @type {HTMLButtonElement | null} */ (form.querySelector("button[type=submit]"));
+    sending=true;find.disabled=true;if(send)send.disabled=true;
+    try {
+      const result=await backend.createInvite({contextType:"civication",contextId:PARK+":"+date+":"+String(minute).padStart(4,"0"),
+        title:TITLE,reason:REASON,sourceSurface:SURFACE},players.value,"route_one_day");
+      if(!result?.ok || result.invite?.context?.contextType!=="civication" || result.invite.status!=="pending"){
+        gameStatus.textContent="Invitasjonen ble ikke bekreftet av serveren. Sjekk møteinnboksen før du prøver igjen.";
+        return;
+      }
+      form.hidden=true;
+      gameStatus.textContent="Invitasjonen er sendt. Den blir en avtale først når den andre spilleren takker ja.";
+      inbox.focus();
+    } catch { gameStatus.textContent="Invitasjonen ble ikke bekreftet. Sjekk møteinnboksen før du prøver igjen."; }
+    finally { sending=false;find.disabled=false;if(send)send.disabled=false; }
+  });
 })(window);

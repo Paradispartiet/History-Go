@@ -57,3 +57,28 @@ ikke kopier en vanlig History Go-avtale som om den var en spillavtale.
 Test to ekte pålogginger, avslag, blokkering, kansellering og gjenåpning
 før publisering. Mot simulert server er det testet at den eksisterende
 History Go-innboksen kan åpnes og brukes uten å flytte spillklokka.
+
+### Første avgrensede prøve
+
+Min dag har en egen inngang for **Avtaler i Civication**. Den gjenbruker
+Social Meets publiserte profiler, medlemsbegrensede innboks, invitasjons-ID,
+svar, avslag og avlysning. History Go-profilen som foreslås er ikke
+nødvendigvis en aktiv Civication-spiller; deltakelse er et uttrykkelig ja
+til den konkrete spillavtalen. Finn profiler bruker kun interessebasert
+`match`, ikke History Gos fysiske stedsstatus.
+
+Én avgrenset aktivitet kan foreslås: 30 minutter i St. Hanshaugen park på en
+kommende spilldato. Serveren validerer egen `civication`-kontekst og kanonisk
+sted, spilldato, tidsvindu og standardtekst. Samme server-ID projiseres
+én gang i Min dag når avtalen er godtatt og datoen er relevant for spillerens
+lagring. Kalenderne går uavhengig. Ingen simulert klokke, posisjon,
+vennskap, melding eller opptjening endres. Akseptert betyr avtalt, ikke
+gjennomført: ingen fysisk innsjekk eller påstand om to spillere på samme sted.
+
+Rull ut `012_civication_spotmeeting_context.sql` før kode som kan skrive den
+nye konteksten, deretter backend og oppdaterte klienter. Ikke rull tilbake
+backend til en versjon uten konteksten etter at det er skrevet slike rader.
+Ingen databaseendring kjøres som del av PR-en. Skal testes med to godkjente
+testkontoer i staging, med samme spilldato og med ulike lagringer. Kontroller
+særlig blokkering og avpublisering etter aksept og at neste innhenting
+fjerner avtalen. Samtidig flerspillerbevegelse er ikke del av denne prøven.
