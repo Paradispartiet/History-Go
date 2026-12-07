@@ -1,0 +1,43 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-07",
+  "speciesNumber": 82,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Published only after QA, final CI, merge and deployment.",
+  "items": [
+    {
+      "name": "Svalestjert",
+      "catalogId": "emne_fauna_sommerfugl_svalestjert",
+      "scientificName": "Papilio machaon",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sizeBytes": 1277214,
+      "sha256": "9428f2e11f5f8fab71575a724d457ea54b172158d4089bf545e00e2f617506ea",
+      "gitBlobSha": "e7c54aac15adeae15174350a6326ebc5dd3acb1a",
+      "sourcePngSha256": "741e95287b1ef1192f71f2eebbd8bfec5665d4df2d264f083105b732c400e429",
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/29759/beskrivelse"
+      ],
+      "src": "bilder/natur/fauna/godkjent/82_svalestjert_v1.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "existingQuizId": "quiz_fauna_lepidoptera_svalestjert",
+      "observations": "Pale yellow/black dorsal pattern, blue hindwing border patches, two red anal eyespots and two intact hindwing tails.",
+      "limitations": "AI illustration; broad visible traits reviewed. Final CI, merge and deployment pending. Not a diagnostic photograph."
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "76 static fauna scripts passed. Four new species tested at 390 and 1440 px: cards, dialogs, exact image paths, contain, alias search, flight-time section, failed-image fallback and unapproved legacy SVG. Sixteen screenshots visually reviewed. Targeted production browser blocks run using Playwright with temporary @sparticuz/chromium binary; repository browser dependencies unchanged. Final-head CI, merge and deployment pending."
+  }
+}

@@ -2976,6 +2976,31 @@ try {
    await context.close();
   }
 
+
+  // Butterflies 79–82: every new original, alias, season and failed-image state.
+  for(const [title,slug,file,label] of [
+   ["Liten kålsommerfugl","liten_kalsommerfugl","79_liten_kalsommerfugl_v1.webp","Hunn av liten kålsommerfugl (Pieris rapae)."],
+   ["Hvit c","hvit_c","80_hvit_c_v2.webp","Undersiden av hvit c (Polygonia c-album)."],
+   ["Rapssommerfugl","rapssommerfugl","81_rapssommerfugl_v1.webp","Undersiden av rapssommerfugl (Pieris napi)."],
+   ["Svalestjert","svalestjert","82_svalestjert_v1.webp","Svalestjert (Papilio machaon)."]
+  ]) for(const broken of [false,true]) {
+   const context=await browser.newContext({viewport:{width,height:900}});
+   for(const pattern of ["**/js/aha.js","**/js/auth/require-login.js*"]) await context.route(pattern,r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(broken) await context.route("**/bilder/natur/fauna/godkjent/"+file,r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor();
+   await page.locator("#natureSearch").fill(title==="Hvit c"?"Neslebladvinge":title);
+   const card=page.locator("#natureGrid").getByRole("button",{name:new RegExp("^"+title+",")}).first();await card.waitFor();
+   if(broken) { await card.getByText("Illustrasjon utilgjengelig").waitFor();assert.equal(await card.locator("img").count(),0); }
+   else { const img=card.locator("img");await img.evaluate(el=>el.complete&&el.naturalWidth?Promise.resolve():new Promise((r,j)=>{el.onload=r;el.onerror=j;}));assert((await img.getAttribute("src")).endsWith(file));assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),"contain");await card.screenshot({path:path.join(artifacts,slug+"-card-"+width+".png")}); }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText(label,{exact:true}).isVisible());
+   assert(await page.locator("#natureDialog").getByRole("heading",{name:"Når kan du se arten?"}).isVisible());
+   if(broken)await page.locator("#natureDialog").getByText("Illustrasjon utilgjengelig").waitFor();
+   else {const img=page.locator("#natureDialog .ne-dialog-image");await img.evaluate(el=>el.complete&&el.naturalWidth?Promise.resolve():new Promise((r,j)=>{el.onload=r;el.onerror=j;}));assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),"contain");const b=await page.locator("#natureDialog").boundingBox();assert(b.width<=width);await page.locator("#natureDialog").screenshot({path:path.join(artifacts,slug+"-detail-"+width+".png")});}
+   await context.close();
+  }
+
   // Unapproved fauna must retain a separate legacy SVG fallback.
   const context=await browser.newContext({viewport:{width,height:900}});
   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));

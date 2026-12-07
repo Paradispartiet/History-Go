@@ -4,11 +4,11 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8"),json=p=>JSON.parse(read(p));
 const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);
-const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,78);
-const source=json("data/natur/fauna/sommerfugler_oslo.json");assert.equal(source.length,7);
+const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,82);
+const source=json("data/natur/fauna/sommerfugler_oslo.json");assert.equal(source.length,11);
 const flat=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flat(x.items):[x]);
 const runtime=flat(json("data/runtime/nature-all.json").groups.fauna.flatMap(json));
-assert.equal(runtime.length,442);assert.equal(new Set(runtime.map(x=>x.id)).size,442);
+assert.equal(runtime.length,446);assert.equal(new Set(runtime.map(x=>x.id)).size,446);
 const legacy=json("data/natur/fauna/insekter_sommerfugler_og_larver.json")[0].items;
 const specs=[[75, "admiral", "Vanessa atalanta", "db29545bef8eb3d3a9cd904fb5b718605dcea883"], [76, "tistelsommerfugl", "Vanessa cardui", "830fed9573edf8422d89666743046c281bbbaf81"], [77, "aurorasommerfugl", "Anthocharis cardamines", "6cb2beb32ff0f074c987b9df3869775066e4a89d"], [78, "stor_kalsommerfugl", "Pieris brassicae", "4d8ffea18198857f0c674d4342ae4953db27fce8"]];
 for(const [n,slug,latin,sha] of specs){
@@ -29,5 +29,5 @@ assert.equal(reg.get("emne_fauna_sommerfugl_stor_kalsommerfugl").exampleLabel,"H
 assert.equal(source.find(x=>x.id==="emne_fauna_sommerfugl_stor_kalsommerfugl").title,"Stor kålsommerfugl");
 assert.deepEqual(source.find(x=>x.id==="emne_fauna_sommerfugl_aurorasommerfugl").fenologi.flytid,["mai","juni"]);
 assert.equal(reg.get("emne_fauna_jordveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-78"));
-console.log("Butterflies 75–78: exact originals, 442 runtime IDs, source/quiz preservation, curated title and sex labels verified");
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261207-82"));
+console.log("Butterflies 75–78: exact originals, 446 runtime IDs, source/quiz preservation, curated title and sex labels verified");
