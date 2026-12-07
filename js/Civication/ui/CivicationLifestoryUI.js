@@ -1485,6 +1485,26 @@
     ].filter(segment => segment.text);
   }
 
+  // Exact authored consequence text is unique within the reviewed role.
+  // Preserve all words and use the narrator for unreviewed consequences.
+  /** @param {string} role @param {string} text */
+  function storyConsequenceSegments(role, text) {
+    const fallback = [{text: text ? "Konsekvens. " + text : "", speaker: "", format: ""}];
+    if (role !== "renholder") return fallback;
+    const reviewed = [
+      {text: "Amina peker på serveringsbenken. «Jeg kan ta håndtakene, så får du sjekket vasken.» Du tar bordet og avfallet, Amina tar håndtak og brytere. Dere fører opp det dere gjorde og melder at det fortsatt lukter ved vasken.", speaker: "erfaren_kollega"},
+      {text: "Kari leser romlista. «Da kan jeg si hva som ble gjort før møtet, og be drift undersøke lukten.» Hun lar årsaken stå åpen.", speaker: "driftsleder"},
+      {text: "«Lag et utkast, så tar jeg det med på driftsmøtet,» sier Kari. Amina smiler skjevt: det er hennes metode du nettopp har satt navn på.", speaker: "driftsleder"}
+    ].find(entry => entry.text === text);
+    const match = /^([^«»]*)«([^«»]+)»([^«»]*)$/u.exec(text);
+    if (!reviewed || !match) return fallback;
+    return [
+      {text: ("Konsekvens. " + match[1].trim()).trim(), speaker: "", format: ""},
+      {text: match[2].trim(), speaker: reviewed.speaker, pauseBefore: 240, format: "samtale"},
+      {text: match[3].trim(), speaker: "", pauseBefore: 240, format: ""}
+    ].filter(segment => segment.text);
+  }
+
   /** @param {string} speaker @param {string} text @param {number} rate @param {string} [format] */
   function storyDelivery(speaker, text, rate, format = "") {
     if (!speaker) return {rate, pitch: 1};
@@ -1536,10 +1556,12 @@
     const format = scene?.getAttribute("data-lifestory-spoken-message") || "";
     const storyParts = mail ? [{text: story, speaker: "innboks", pauseBefore: 360, format: ""}]
       : storyDialogueSegments(String(state?.rolle || ""), scene?.getAttribute("data-lifestory-audio-scene") || "", story, sender, format);
+    const consequenceParts = storyConsequenceSegments(String(state?.rolle || ""), consequence);
     // Invalidate old segment indices only for scenes whose narration changed.
     const key = JSON.stringify([state?.rolle, state?.dag, state?.fase,
       voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices,
-      ...(storyParts.length > 1 ? ["renholder-dialog-v1"] : [])]);
+      ...(storyParts.length > 1 ? ["renholder-dialog-v1"] : []),
+      ...(consequenceParts.length > 1 ? ["renholder-consequence-v1"] : [])]);
     if (!force && key === audioKey) return;
     const fingerprint = storyCheckpointFingerprint(key);
     const savedSegment = resume
@@ -1560,7 +1582,7 @@
       .filter(([kind]) => voiceNavigationButton(panel, kind)).map(([, label]) => label);
     const choiceIntro = {text: choices.length ? "Alternativer." : "", speaker: "", pauseBefore: 600};
     const segments = [
-      {text: consequence ? "Konsekvens. " + consequence : "", speaker: ""},
+      ...consequenceParts,
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
       ...storyParts,
