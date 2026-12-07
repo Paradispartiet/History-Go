@@ -145,18 +145,23 @@
 
   // Async inngang for CityLayer.render(): tar bymodellen fra FriendsEngine
   // ({ snapshotPhase, dayIndex, locations }) og returnerer figur-rader.
-  // Trygt tom liste når broen mangler eller ingenting er samlet.
+  // Legger til aktør-ID fra den samme katalogen. figur.id er fortsatt
+  // kilde-ID: den skal ikke brukes som sosial adresse eller skrives om.
   async function getFiguresForRender(model) {
     const bridge = window.CivicationHistoryPeopleBridge;
     if (!bridge?.load) return [];
     try {
       await bridge.load();
-      return pickFiguresForPhase(
+      const rows = pickFiguresForPhase(
         allCollected(bridge),
         model?.snapshotPhase,
         model?.dayIndex,
         model?.locations
       );
+      return rows.flatMap(row => {
+        const actor = bridge.projectCollectedActor?.(row.figure.id);
+        return actor ? [{ ...row, actor }] : [];
+      });
     } catch {
       return [];
     }

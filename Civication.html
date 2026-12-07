@@ -4,6 +4,11 @@
   <style>html:not(.hg-auth-verified) body{visibility:hidden!important}</style>
   <script src="js/aha.js" onload="this.dataset.hgLoaded='1'"></script>
   <script src="js/auth/require-login.js?v=20261027-1"></script>
+  <script defer src="js/config.js?v=20261125-fysen-map1"></script>
+  <script defer src="js/social/HGSocialMeetSupabaseClient.js?v=20260913-social-ready1"></script>
+  <script defer src="js/social/HGSocialMeetAdapter.js?v=20260913-place-status1"></script>
+  <script defer src="js/social/HGSocialMeetUI.js?v=20260912-live-surfaces2"></script>
+  <script defer src="js/Civication/ui/CivicationPlayerMeetEntry.js"></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -120,6 +125,11 @@
           <small id="civiDayDetourHint" class="muted">Å åpne rommet bruker ikke spilltid.</small>
           <p id="civiDayPsychologyStatus" role="status"></p>
         </nav>
+        <div class="civi-day-detours" aria-label="Andre spillere">
+          <button id="btnCiviPlayerMeet" type="button" class="civi-btn" aria-haspopup="dialog" aria-describedby="civiPlayerMeetHint">Andre spillere · Mine møter</button>
+          <small id="civiPlayerMeetHint" class="muted">Dine History Go-møter med andre spillere. Ikke avtaler på spillklokka.</small>
+          <p id="civiPlayerMeetStatus" role="status"></p>
+        </div>
         <div class="civi-day-miniature-header" aria-label="Visuell døgnstemning">
           <div class="civi-day-miniature-label">Byen nå
             <span class="civi-day-miniature-period">Morgen</span>

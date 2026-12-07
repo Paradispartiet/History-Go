@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const {
-  buildRoleCatalog, resolveRole, createActor, changeActorRole
+  buildRoleCatalog, resolveRole, createActor, changeActorRole, projectHistoryGoSimulation
 } = require("../js/Civication/systems/civicationActorRoleContract.js");
 
 const index = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/Civication/roleWorlds/index.json"), "utf8"));
@@ -79,4 +79,19 @@ test("Shared roles carry no booking, employment, salary, relationship or remote 
   assert.ok(Object.isFrozen(actor.role_ref));
   assert.ok(Object.isFrozen(actor.role_history));
   assert.ok(Object.isFrozen(actor));
+});
+
+
+test("History Go projections have a separate identity namespace without a role or authority", () => {
+  const actor = projectHistoryGoSimulation("edvard_munch");
+  assert.equal(actor.actor_id, "hg-sim:edvard_munch");
+  assert.deepEqual(actor.person_ref, { source:"history_go_people", person_id:"edvard_munch" });
+  assert.equal(actor.control_mode, "simulation");
+  assert.equal(actor.world_scope, "solo");
+  assert.equal(actor.role_ref, null);
+  assert.ok(Object.isFrozen(actor.person_ref));
+  assert.ok(Object.isFrozen(actor));
+  for (const id of ["player:account", "npc:munch", "", " m ", {}, "<img>"]) assert.equal(projectHistoryGoSimulation(id), null);
+  assert.throws(() => createActor(catalog, { actor_type:"player", actor_id:actor.actor_id }), /namespace/);
+  assert.throws(() => changeActorRole(catalog, actor, {category:"naeringsliv",role_scope:"ekspeditor"},"job"), /actor contract/);
 });

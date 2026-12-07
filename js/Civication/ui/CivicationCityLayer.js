@@ -471,7 +471,7 @@
     btn.type = "button";
     btn.className = "civi-city-friend is-" + esc(presence.state || "at_home");
     btn.setAttribute("data-friend-id", String(friend.id || ""));
-    btn.setAttribute("aria-label", String(friend.name || "Person"));
+    btn.setAttribute("aria-label", String(friend.name || "Person") + " (fiktiv spillfigur)");
     btn.innerHTML =
       '<span class="civi-city-friend-figure" aria-hidden="true" style="--friend-color:' + esc(color) + '">' + esc(initial) + "</span>";
     btn.addEventListener("click", function (e) {
@@ -490,7 +490,7 @@
     btn.type = "button";
     btn.className = "civi-city-friend civi-city-figure is-" + esc(row.presence?.state || "in_event");
     btn.setAttribute("data-figure-id", String(figure.id || ""));
-    btn.setAttribute("aria-label", String(figure.name || "Skikkelse") + " (byens skikkelse)");
+    btn.setAttribute("aria-label", String(figure.name || "Skikkelse") + " (simulert History Go-person)");
     btn.innerHTML =
       '<span class="civi-city-friend-figure civi-city-figure-avatar" aria-hidden="true">' + esc(initial) + "</span>";
     btn.addEventListener("click", function (e) {
@@ -525,11 +525,11 @@
       (yearText ? row2("År", yearText) : "");
 
     return (
-      '<div class="civi-city-detail-kicker">✨ Byens skikkelse · Fra History Go-samlingen din</div>' +
+      '<div class="civi-city-detail-kicker">✨ Byens skikkelse · Simulert History Go-person</div>' +
       "<h3>" + esc(figure.name || "Skikkelse") + "</h3>" +
       (figure.desc ? '<p class="civi-city-detail-list">' + esc(figure.desc) + "</p>" : "") +
       factRows +
-      '<p class="civi-city-detail-list muted">Skikkelsene er kulturelt nærvær fra kunnskapssamlingen din — de bor ikke i byen og svarer ikke på meldinger.</p>'
+      '<p class="civi-city-detail-list muted">Figuren er iscenesatt i spillet. Nærværet er ikke en biografisk opplysning, og figuren kan foreløpig ikke svare på meldinger.</p>'
     );
   }
 
@@ -1054,7 +1054,7 @@
 
     return (
       // 1) Header
-      '<div class="civi-city-detail-kicker">👤 Venn</div>' +
+      '<div class="civi-city-detail-kicker">👤 Fiktiv spillfigur</div>' +
       "<h3>" + esc(friend.name || "") + (friend.role ? " — " + esc(friend.role) : "") + "</h3>" +
       '<div class="civi-city-detail-status' + (hasHistory && presence.visibleOnMap ? " is-active" : "") + '">' +
         esc(headerStatus) + "</div>" +

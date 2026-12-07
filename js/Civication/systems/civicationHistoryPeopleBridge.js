@@ -3,8 +3,9 @@
 //
 // Prinsipp (hybridmodellen):
 // - Fiktive access_map-arketyper beholder navn, beskrivelse og sosial identitet.
-// - Samlede History Go-personer kan bare følge med som eksplisitt faglig
-//   kunnskapsreferanse (ikke venn, NPC, portrett eller talende karakter).
+// - Faglige referanser kan følge eksisterende fiktive aktører uten å endre dem.
+// - En samlet person kan også gi en egen simulert kartidentitet. Den kan
+//   ikke svare som personen eller knyttes til en spillerkonto.
 // - Hverdags-NPC-ene i mailflyten (data/Civication/npcs/**) forblir fiktive.
 // - RoleModelRuntime bruker samme oppslag til å legge samlede personer som
 //   faglige forbilder (`history_people`) på role_model_meta.
@@ -98,6 +99,15 @@
       .sort((a, b) => String(a.id).localeCompare(String(b.id)));
   }
 
+  // No duck-typed person objects from the UI. Both the canonical index and
+  // the current collection must agree. Removing a person from the collection
+  // cannot mutate the original source row or any existing save.
+  function projectCollectedActor(personId) {
+    if (typeof personId !== "string" || !getCollectedIds().includes(personId)
+        || !peopleById?.has(personId)) return null;
+    return window.CivicationActorRoleContract?.projectHistoryGoSimulation?.(personId) || null;
+  }
+
   function stableHash(str) {
     let h = 0;
     const s = String(str || "");
@@ -181,6 +191,7 @@
     getCollectedByCategory,
     getPersonById,
     getCollectedByIds,
+    projectCollectedActor,
     pickForArchetype,
     decorateAvailablePeople,
     inspect
