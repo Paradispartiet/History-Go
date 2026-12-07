@@ -348,6 +348,15 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 .pc-unified-knowle
   padding-top: 8px;
 }
 
+/* Tablets: give the historical text more space without changing the
+   frontImage/QuizCard ratio, crop, or the narrow-phone layout. */
+@media (min-width: 721px) and (max-width: 1366px){
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 .pc-sheet-hero-media .pc-frontcard{
+    width:min(32%, 240px);
+    max-width:240px;
+  }
+}
+
 @media (max-width: 720px){
   body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 .pc-sheet-shell{
     padding:18px 16px 6px;
