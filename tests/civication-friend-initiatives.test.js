@@ -186,7 +186,7 @@ async function main(){
 }
 async function historyWalk(outcome){
  const start="2026-01-01",personId="edvard_munch",actorId="hg-sim:"+personId;
- const collection=JSON.stringify({[personId]:true});
+ const collection=JSON.stringify({[personId]:true,gustav_vigeland:true});
  const original=json("data/Civication/historyPeople_index.json");
  const previous=JSON.stringify(original);
  const dataPath="data/Civication/social/routines.json",routines=json(dataPath);
@@ -194,6 +194,7 @@ async function historyWalk(outcome){
  let routineReads=0;
  const fetch=async p=>({ok:true,json:async()=>{
    if(p===dataPath){routineReads++;return routines;}
+   if(p==="data/Civication/map/friends.json")return json(p);
    assert.equal(p,"data/Civication/historyPeople_index.json");return original;
  }});
  const extraContext={...context,fetch};
@@ -201,7 +202,6 @@ async function historyWalk(outcome){
    { if(p==="civicationFriendsEngine")delete window.CivicationFriendsEngine;
      vm.runInNewContext(read("js/Civication/systems/"+p+".js"),extraContext); }
  const live=window.CivicationFriendsEngine;
- live.loadFriends=async()=>friends;
  window.CivicationCityMap={get:id=>id===park.id?{...park,mapFunction:"urban_nature_place",buildingTypeId:"building_urban_hill_park"}:null};
  window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[park,...places];
  cal.setClock({startDateISO:start,dayIndex:3,phase:"morning",currentMinutes:480});
@@ -214,6 +214,11 @@ async function historyWalk(outcome){
  assert.equal(slot.startMinute,routineStart);
  assert.equal(slot.actor.actor_id,actorId);
  assert.equal(slot.person.id,personId);
+ const mapVigeland=(await live.loadFriends()).filter(friend=>friend.id==="hg-sim:gustav_vigeland");
+ assert.equal(mapVigeland.length,1);
+ assert.equal(mapVigeland[0].id,window.CivicationHistoryPeopleBridge.projectCollectedActor("gustav_vigeland").actor_id);
+ assert.notEqual(mapVigeland[0].id,actorId);
+ assert.equal((await live.loadFriends()).some(friend=>friend.id===actorId),false,"Munch is not a speculative second map friend");
  const r=await messages.refreshFriendInitiatives();
  assert.equal(r.created,1,JSON.stringify(r));
  const id=r.id,row=mail.getMail(id),p=row.event.activityProposal;

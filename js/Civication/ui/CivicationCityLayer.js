@@ -983,6 +983,7 @@
     const friend = (row && row.friend) || {};
     const presence = (row && row.presence) || {};
     const avatar = friend.avatar || {};
+    const sim = friend.actor_type === "history_go_simulation_pilot";
     const locations = (model && model.locations) || [];
 
     const homeLoc = eng ? eng.locationById(locations, avatar.homeId) : null;
@@ -1038,7 +1039,7 @@
     const relLiveHtml = liveRel ? buildLiveRelationshipHtml(liveRel, snapshotPhase) : "";
 
     // Disclosure: skiller fase-minne fra live-sporing.
-    const disclosure = hasHistory
+    const disclosure = sim ? "Dette er en fiktiv spillaktivitet, ikke en historisk hendelse." : hasHistory
       ? friendDisclosure(firstName, snapshotPhase)
       : esc(firstName) + " har ingen lagret " +
         esc((phaseLbl || "fase").toLowerCase()) + " i Civication ennå.";
@@ -1054,7 +1055,7 @@
 
     return (
       // 1) Header
-      '<div class="civi-city-detail-kicker">👤 Fiktiv spillfigur</div>' +
+      '<div class="civi-city-detail-kicker">' + (sim ? "Simulert History Go-person" : "👤 Fiktiv spillfigur") + '</div>' +
       "<h3>" + esc(friend.name || "") + (friend.role ? " — " + esc(friend.role) : "") + "</h3>" +
       '<div class="civi-city-detail-status' + (hasHistory && presence.visibleOnMap ? " is-active" : "") + '">' +
         esc(headerStatus) + "</div>" +
@@ -1062,8 +1063,8 @@
       '<div class="civi-city-detail-section"><h4>Livstegn</h4>' +
         '<div class="civi-city-detail-grid">' + lifeRows + "</div></div>" +
       // 3) Figur
-      '<div class="civi-city-detail-section"><h4>Figur</h4>' +
-        '<div class="civi-city-detail-grid">' + figureRows + "</div></div>" +
+      (sim ? "" : '<div class="civi-city-detail-section"><h4>Figur</h4>' +
+        '<div class="civi-city-detail-grid">' + figureRows + "</div></div>") +
       // 4) Relasjon
       '<div class="civi-city-detail-section civi-friend-relation"><h4>Relasjon</h4>' +
         '<div class="civi-city-detail-status">' + esc(relText) + "</div>" +
@@ -1075,12 +1076,13 @@
       // 5) Handlinger – stabile data-attributter/event hooks. Sosial kontakt går
       //    via Send melding / Henvend deg / Inviter / Se profil (ikke direkte
       //    "Besøk"). "Henvend deg" (approach) lager en personlig henvendelse.
+      (sim ? '<p class="civi-city-detail-hint">Gå til parken i spillet og åpne «Se hvem som er der» for å henvende deg.</p>' :
       '<div class="civi-city-detail-actions">' +
         actionBtn("message", "Send melding") +
         actionBtn("approach", "Henvend deg") +
         actionBtn("invite", "Inviter") +
         actionBtn("profile", "Se profil", ' data-civi-goto-section="civiPeopleSection"') +
-      "</div>" +
+      "</div>") +
       '<p class="civi-city-detail-feedback" data-friend-feedback hidden></p>'
     );
   }

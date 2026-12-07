@@ -147,7 +147,7 @@
 
   function firstName(name) {
     const n = norm(name) || "vennen";
-    return n.split(/\s+/)[0] || n;
+    return n.endsWith(" (simulert versjon)") ? n : (n.split(/\s+/)[0] || n);
   }
 
   function phaseInWords(phase) {
@@ -327,6 +327,18 @@
       body:"Hei! Jeg går en tur på St. Hanshaugen om to dager kl. fire. Vil du bli med? Vi kan møtes i parken.",
       status:"pending_response",activityProposal:{...offer,direction:"incoming",status:"proposed",relationshipSeed:friend.relationshipLevel}});
     return reg.registered?{ok:true,created:1,id:reg.event.id}:{ok:false,reason:"registration_failed",created:0};
+  }
+
+  function simulationApproachMailId(friendId, dayIndex) {
+    return resolvePrivateThreadForFriend(friendId) + "_approach_day_" + dayIndex;
+  }
+
+  function hasSimulationApproach(friendId, dayIndex) {
+    if (!norm(friendId).startsWith("hg-sim:") || !Number.isInteger(dayIndex)) return false;
+    const id = simulationApproachMailId(friendId, dayIndex);
+    const mail = window.CivicationMailEngine;
+    return !!(getSocialResponseRecord(id) || mail?.getMail?.(id) ||
+      mail?.getInbox?.()?.some(row => norm((row?.event || row)?.id) === id));
   }
 
   // Optional invitation from a simulated identity, not from a player account.
@@ -595,8 +607,11 @@
     const m = message && typeof message === "object" ? message : {};
     const threadId = norm(m.threadId) || resolvePrivateThreadForFriend(m.friendId);
     const actionId = norm(m.actionId) || "message";
-    const generatedId = threadId + "_" + actionId + "_" + nextSeq();
-    const id = m.activityProposal?.historyRoutineId ? historyWalkMailId(m.friendId) : m.activityProposal ? threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex : generatedId;
+    const id = m.activityProposal?.historyRoutineId ? historyWalkMailId(m.friendId)
+      : m.activityProposal ? threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex
+      : actionId === "approach" && Number.isInteger(m.simulationDayIndex) && norm(m.friendId).startsWith("hg-sim:")
+        ? simulationApproachMailId(m.friendId, m.simulationDayIndex)
+        : threadId + "_" + actionId + "_" + nextSeq();
     const event = {
       id: id,
       mail_key: id,
@@ -702,11 +717,25 @@
       return { ok: false, reason: "missing_friend", actionId: actionId, channel: PRIVATE_CHANNEL };
     }
 
+    const simulationDayIndex = actionResult?.model?.simulationDayIndex;
+    if (ctx.friendId.startsWith("hg-sim:")) {
+      const expected = window.CivicationFriendsEngine?.handleFriendAction?.("approach", ctx.friendId, {phase: ctx.phase});
+      if (actionId !== "approach" || !expected?.ok || expected.model?.simulationDayIndex !== simulationDayIndex ||
+          expected.model?.friendName !== ctx.friendName || expected.model?.locationId !== ctx.locationId) {
+        return { ok: false, reason: "simulation_contact_unavailable", channel: PRIVATE_CHANNEL };
+      }
+      const inbox = window.CivicationMailEngine?.getInbox?.();
+      if (!Array.isArray(inbox)) return {ok:false, reason:"simulation_inbox_unavailable", channel:PRIVATE_CHANNEL};
+      if (hasSimulationApproach(ctx.friendId, simulationDayIndex)) {
+        return {ok:false, reason:"simulation_contact_already_registered", channel:PRIVATE_CHANNEL};
+      }
+    }
     let message;
     if (actionId === "approach") message = createApproachMessageFromEncounter(actionResult);
     else if (actionId === "invite") message = createInviteMessageFromFriendAction(actionResult);
     else message = createPrivateMessageFromFriendAction(actionResult);
 
+    if (ctx.friendId.startsWith("hg-sim:")) message.simulationDayIndex = simulationDayIndex;
     const reg = registerPrivateMessage(message);
 
     // Send melding åpner/forbereder tråden; Inviter/Henvend deg legges i innkommende.
@@ -1211,7 +1240,7 @@
     // Dobbel-respons-vakt: samme melding kan ikke besvares to ganger uten at
     // kallstedet eksplisitt setter context.force = true.
     const prior = getSocialResponseRecord(mid);
-    if (prior && !ctx.force) {
+    if (prior && (!ctx.force || mctx.friendId.startsWith("hg-sim:"))) {
       return {
         ok: false,
         reason: "already_responded",
@@ -1315,6 +1344,8 @@
     SOCIAL_RESPONSE_STATUS_LABEL: { ...SOCIAL_RESPONSE_STATUS_LABEL },
     PRIVATE_CHANNEL: PRIVATE_CHANNEL,
     resolvePrivateThreadForFriend: resolvePrivateThreadForFriend,
+    hasSimulationApproach,
+    simulationApproachMailId,
     createPrivateMessageFromFriendAction: createPrivateMessageFromFriendAction,
     createInviteMessageFromFriendAction: createInviteMessageFromFriendAction,
     createWalkInvitationFromAction,

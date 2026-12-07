@@ -3,9 +3,9 @@
 //
 // Prinsipp (hybridmodellen):
 // - Fiktive access_map-arketyper beholder navn, beskrivelse og sosial identitet.
-// - Faglige referanser kan følge eksisterende fiktive aktører uten å endre dem.
-// - En samlet person kan også gi en egen simulert kartidentitet. Den kan
-//   ikke svare som personen eller knyttes til en spillerkonto.
+// - Faglige referanser kan følge fiktive aktører uten å endre dem.
+// - Begge simuleringer bruker den samme kanoniske hg-sim:-identiteten.
+//   En simulering er ingen historisk uttalelse eller ekte spillerkonto.
 // - Hverdags-NPC-ene i mailflyten (data/Civication/npcs/**) forblir fiktive.
 // - RoleModelRuntime bruker samme oppslag til å legge samlede personer som
 //   faglige forbilder (`history_people`) på role_model_meta.
@@ -177,6 +177,29 @@
     });
   }
 
+  // Candidate only: never an activated friend, historical fact or remote player.
+  function resolveSimulationCandidate(personId) {
+    if (typeof personId !== "string" || !personId || personId !== personId.trim()) return null;
+    const actor = projectCollectedActor(personId);
+    const person = getPersonById(personId);
+    if (!actor || !person || typeof person.name !== "string" || !person.name.trim()) return null;
+    return Object.freeze({
+      actor_id: actor.actor_id,
+      actor_type: actor.actor_type,
+      source_person_id: personId,
+      display_name: person.name,
+      display_label: person.name + " (simulert versjon)",
+      control_mode: actor.control_mode,
+      fictionalized: true,
+      status: "candidate"
+    });
+  }
+
+  async function listSimulationCandidates() {
+    await load();
+    return getCollectedIds().sort().map(resolveSimulationCandidate).filter(Boolean);
+  }
+
   function inspect() {
     return {
       index_loaded: !!categoriesCache,
@@ -194,6 +217,8 @@
     projectCollectedActor,
     pickForArchetype,
     decorateAvailablePeople,
+    resolveSimulationCandidate,
+    listSimulationCandidates,
     inspect
   };
 })();

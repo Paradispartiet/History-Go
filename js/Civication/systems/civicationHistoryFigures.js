@@ -151,7 +151,12 @@
     if (!bridge?.load) return [];
     try {
       await bridge.load();
-      const people=allCollected(bridge), dayIndex=model?.dayIndex;
+      const byFriends = new Set((model?.friends || [])
+        .filter(row => row.friend?.actor_type === "history_go_simulation_pilot")
+        .map(row => row.friend.source_person_id));
+      // The curated place pilot owns this identity's map presence. Never
+      // render it again as a generic figure, even outside its public phase.
+      const people=allCollected(bridge).filter(person => !byFriends.has(person.id)), dayIndex=model?.dayIndex;
       const phase=model?.snapshotPhase, locations=model?.locations;
       const engine=window.CivicationFriendsEngine, binding=engine?.historyWalkBinding;
       const clock=window.CivicationCalendar?.getClock?.();

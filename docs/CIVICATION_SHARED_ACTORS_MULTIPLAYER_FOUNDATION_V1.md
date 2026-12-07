@@ -150,3 +150,12 @@ Ingen fase må tvinge en solo-spiller inn i en felles verden. Fiktive aktører k
 - `tests/civication-history-people-bridge.test.js`: fiktive navnerader bevares med/uten People; kildevalg, kategorier og RoleModel-læringsreferanser beholdes.
 - Alle øvrige eksisterende Civication-tester må fortsatt bestå.
 - **Denne fasen er ikke «multiplayer implementert».** Neste jobb etter godkjent CI er en avgrenset solo-integrasjon som kobler eksisterende rolle-/karakterdata til denne felles identitetskontrakten uten ny scene-motor.
+
+
+## Produktrevisjon 7. desember 2026 – History Go som sosialt personunivers
+
+Produktmålet utvides: virkelige Civication-spillere og tydelig fiksjonaliserte History Go-personer skal kunne inngå i samme sosiale livsverden. Dette er en utvidelse av den opprinnelige soloavgrensningen, ikke en endring av History Gos faktisitetskontrakt. Gamle NPC-er, scene-ID-er, saves og relasjoner beholdes.
+
+Første kodeleveranse: eksisterende HistoryPeopleBridge eksponerer `resolveSimulationCandidate(personId)` (etter load) og `listSimulationCandidates()`. Kandidatene er avgrenset til innsamlede canonical People, får stabil `hg-sim:`-identitet, eksplisitt fiksjonsmerking og separat kildereferanse. De er ikke aktive venner, har ingen roller, rutiner, private fakta, bilder, stedstilknytninger eller servermyndighet. Ingen skriving til samling, People eller Civication-save. Eksisterende fagreferanser og rollekontrakt beholdes uendret i denne puljen. Kandidatlisten er en avledning, ikke et nytt register.
+
+Neste port: kuratert aktivering og stabil relasjonshistorikk i eksisterende FriendsEngine; rutiner fra eksisterende sosialmodell må valideres før de bindes. En historisk stedstilknytning er aldri en simulert aktuell posisjon. Faktiske spilleres handlinger krever serverautorisert identitet og eget samtykke; NPC-simulatoren får aldri skrive på deres vegne. Test: `tests/civication-history-people-simulation-candidates.test.js`. Ingen runtime- eller produksjonsgodkjenning i denne avgrensede leveransen.

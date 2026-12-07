@@ -478,6 +478,8 @@
     return inbox.some(row => {
       const ev = row?.event || row;
       const status = String(row?.status || ev?.status || "").toLowerCase();
+      if (String(encounter.friendId).startsWith("hg-sim:")
+          && ev?.id !== window.CivicationFriendMessages?.simulationApproachMailId?.(encounter.friendId, window.CivicationCalendar?.getClock?.()?.dayIndex)) return false;
       return ev?.source === "civication_social_encounter" && ev?.actionId === "approach"
         && String(ev.friendId) === String(encounter.friendId)
         && String(ev.locationId) === String(encounter.locationId)
@@ -489,7 +491,7 @@
 
   function walkProposalAtPlace(place, contact, kind="park_walk") {
     const definition=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(kind);
-    if (!definition || !contact?.here || contact.encounter.socialPlaceType !== definition.socialPlaceType) return null;
+    if (!definition || !contact?.here || String(contact.encounter.friendId).startsWith("hg-sim:") || contact.encounter.socialPlaceType !== definition.socialPlaceType) return null;
     const clock = window.CivicationCalendar?.getClock?.();
     const phaseEnd = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
     const bridge=window.CivicationSpatialDayBridge;
@@ -656,9 +658,10 @@
             && ev.activityProposal.dayIndex === clock?.dayIndex;
         });
         const pending = pendingPlaceApproach(e);
+        const alreadyMet = window.CivicationFriendMessages?.hasSimulationApproach?.(e.friendId, clock?.dayIndex);
         return "<li><strong>" + escapeHtml(e.friendName) + "</strong> – "
           + escapeHtml(e.lastSeenText || "Siste fasevalg")
-          + (pending ? "<p>Henvendelse venter på svar.</p>" : here
+          + (pending ? "<p>Henvendelse venter på svar.</p>" : alreadyMet ? "<p>Du har allerede henvendt deg i dag.</p>" : here
             && typeof window.CivicationFriendMessages?.handleCivicationFriendMessageAction === "function"
             ? '<button type="button" data-place-approach-friend="' + escapeHtml(e.friendId)
               + '" data-place-approach-location="' + escapeHtml(e.locationId) + '">Henvend deg</button>'
@@ -715,7 +718,8 @@
       if (walkStart !== null && (!proposal || proposal.startMinute !== walkStart)) return false;
       if(window.CivicationSpatialDayBridge?.fixedCultureEvent?.(kind)&&(!proposal||proposal.amountMinor!==quotedAmount))return false;
       if(kind==="restaurant_visit"&&(!proposal||proposal.amountMinor!==quotedAmount||proposal.dishName!==quotedDish))return false;
-      if (!proposal && pendingPlaceApproach(contact.encounter)) return false;
+      if (!proposal && (pendingPlaceApproach(contact.encounter) ||
+          window.CivicationFriendMessages?.hasSimulationApproach?.(friendId, model.dayIndex))) return false;
       const action = engine.handleFriendAction(proposal ? "invite" : "approach", friendId, {
         friend: contact.friend, snapshot: contact.snapshot, phase: model.snapshotPhase,
         locations: model.locations

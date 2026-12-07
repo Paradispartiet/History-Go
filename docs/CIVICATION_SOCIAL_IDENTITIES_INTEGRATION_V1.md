@@ -124,3 +124,46 @@ Dette dekker ikke innlogging på det vertsbaserte testmiljøet, e-postlevering,
 produksjonskonfigurasjon eller fysisk iPhone. Før aktivering: verifiser at
 testklient, API og Auth peker på et separat miljø, og prøv samme avtale med
 to dedikerte testkontoer. Ikke bruk spillernes produksjonskontoer til testen.
+
+## Felles arbeidsgren, 7. desember 2026
+
+Fortsett spillarbeidet i utkast #7740. Grunnlaget fra #7709 bevares;
+de tre personcommittene frem til `2858e9a` er tatt med her. Ikke bygg en
+parallell identitetsmodell eller kjør en ny manuell kontrollrunde på #7709.
+
+- Samme `projectHistoryGoSimulation` gir ID for Munch og Vigeland. Den nye
+  kandidatvisningen er metadata fra samme oppslag, ikke en egen ID-regel.
+  Gamle venner, relasjoner, samlingen og fagreferansene beholdes.
+- Vigeland bruker et kuratert fasebesøk i Vigelandsparken. Personkortet
+  peker til stedets «Se hvem som er der». Bekreftet ankomst og riktig fase
+  kreves før henvendelsen kan legges i Personlige meldinger. Det kan skje
+  én gang per spilldag. Svar går til eksisterende samtale og relasjonsmotor.
+  Vigeland vises ikke også som en generell kartfigur. Ingen bolig,
+  generelle direktemeldinger eller aktivitetstilbud opprettes for ham.
+- Munch beholder den rutinedrevne gåturen, egen invitasjons-ID og eksisterende
+  aksept, avslag, frist og fullføring. Spilleravtalene er fortsatt et separat,
+  kontoautorisert løp; denne samordningen endrer ikke klientens spilleravtaler,
+  server, database eller innloggingsflyt.
+
+Kontroll på samordnet kandidat: i mobil Chromium åpnet jeg det kanoniske
+Vigelandsparken-kortet med et lokalt, simulert fase- og ankomstscenario.
+En nettopp innsamlet Vigeland dukket opp uten omlasting, henvendelsen ble
+lagt i Personlige meldinger, den ordinære svarmotoren opprettet samtalen,
+og stedskortet skjulte et nytt forsøk samme dag. Den samme sesjonen fant
+Munchs separate rutine. Node-testene dekker i tillegg fjerning/nyinnsamling,
+dobbeltmarkør, gjenåpning, relasjonslagring, gjentatte svar og Munchs avslag,
+aksept og utløp. De nye testfilene plukkes opp av den eksisterende runneren.
+
+Avgrenset K3-kontroll: bredt utvalg (history/friend/social/travel/player-meet)
+40 av 45 lokalt; før samordningen 37 av 42. Samme fem filer feilet begge
+steder: friend-action-router, friend-phase-snapshots, social-conversations,
+social-encounter-responses og social-encounters. Dette er ikke godkjenning
+av hele regresjonssuiten eller av produksjon. Lokalt nettleserbevis er ikke
+det samme som full innlogget spillerreise.
+
+Integrasjonsvurdering: korrekthet 5 (felles ID og todelt pilot), dekning 4
+(ingen innlogget helspilling), design 4 (tydelige handlinger i stedskortet),
+integritet 4 (nye tester grønne, fem kjente feil i kontrollutvalget),
+ansvarlighet 5 (simulert og kontobasert atskilt), vedlikehold 5 (gjenbruk
+av eksisterende eiere). 27/30 for samordningskandidaten; ingen
+merge- eller produksjonsgodkjenning.
