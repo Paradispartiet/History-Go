@@ -82,3 +82,30 @@ Ingen databaseendring kjøres som del av PR-en. Skal testes med to godkjente
 testkontoer i staging, med samme spilldato og med ulike lagringer. Kontroller
 særlig blokkering og avpublisering etter aksept og at neste innhenting
 fjerner avtalen. Samtidig flerspillerbevegelse er ikke del av denne prøven.
+
+### Kjørbar lokal prøve med to kontoer
+
+Kjør i `backend/` etter at utviklingsavhengighetene og repoets vanlige
+npm-avhengigheter er installert:
+
+```sh
+CIVICATION_TEST_POSTGRES_BIN=/sti/til/postgresql/bin \
+CIVICATION_TEST_WITH_NODE=1 pytest tests/test_civication_spillavtale_postgres.py
+```
+
+Prøven oppretter en tom lokal PostgreSQL-instans, kjører migreringene og
+bruker backendens begrensede databaserolle. Kontoene får kortlivede, lokalt
+signerte JWT-er som valideres av den vanlige backendkoden. Ingen
+produksjonsadresse, Supabase-nøkkel eller ekte konto brukes.
+
+API-prøven verifiserer avsender, mottaker og en utenforstående, samt
+avlysning, blokkering, samme ID ved nytt forsøk og fravær av fysisk
+stedsstatus. En egen prøve kjører Min dag og den samme møteinnboksen i to
+adskilte DOM-sesjoner mot den lokale HTTP-serveren. Den kontrollerer at
+bare mottakeren kan svare, at begge ser avtalen etter aksept, at
+ganganslaget vises på avtaledagen og at en avlysning fjerner avtalen hos
+begge ved neste innhenting. Ingen av spillklokkene endres.
+
+Dette erstatter ikke en prøverunde med to egne kontoer i staging. Der
+må Supabase-innlogging, det publiserte klientbygget og konfigurasjonen
+verifiseres før aktivering.
