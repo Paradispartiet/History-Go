@@ -10,7 +10,7 @@ class E{constructor(type,options={}){this.type=type;this.detail=options.detail;}
 const window={localStorage,URL,Event:E,CustomEvent:E,console,addEventListener(){},dispatchEvent(){return true;}};
 window.window=window;
 const context={window,localStorage,URL,Event:E,CustomEvent:E,console,setTimeout:()=>0};
-const scripts=["js/Civication/core/CivicationStorageAdapter.js","js/Civication/core/civicationState.js","js/Civication/core/civicationCalendar.js","js/Civication/systems/day/dayCalendarBridge.js","js/Civication/systems/day/dayProgressionController.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/CivicationSocialPlaceResolver.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/civicationMailEngine.js","js/Civication/systems/civicationSpatialDayBridge.js","js/Civication/core/civicationNokBudget.js"];
+const scripts=["js/Civication/core/CivicationStorageAdapter.js","js/Civication/core/civicationState.js","js/Civication/core/civicationCalendar.js","js/Civication/systems/day/dayCalendarBridge.js","js/Civication/systems/day/dayProgressionController.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/CivicationSocialPlaceResolver.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/civicationMailEngine.js","js/Civication/systems/civicationSpatialDayBridge.js"];
 for(const p of scripts)vm.runInNewContext(read(p),{...context,document:p.endsWith("dayCalendarBridge.js")?{readyState:"complete"}:undefined});
 const cal=window.CivicationCalendar,travel=window.CivicationTravelState,state=window.CivicationState;
 const engine=window.CivicationFriendsEngine,messages=window.CivicationFriendMessages,mail=window.CivicationMailEngine,bridge=window.CivicationSpatialDayBridge;
@@ -20,7 +20,7 @@ const resolver=window.CivicationSocialPlaceResolver,socialPlaces=places.map(p=>r
 assert.equal(socialPlaces.length,5);
 assert.equal(socialPlaces[4].socialPlaceType,"sport_spectator");
 const friends=json("data/Civication/map/friends.json").friends,snapshots=json("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
-const locations=resolver.mergeSocialPlacesIntoLocations(json("data/Civication/map/phaseLocations.json").phaseLocations,socialPlaces);
+const locations=resolver.mergeSocialPlacesIntoLocations([],socialPlaces);
 const jonas=friends.find(f=>f.id==="friend_demo_02");
 const rows=(phase=cal.getPhase(),dayIndex=cal.getClock().dayIndex)=>engine.friendSnapshotRows(friends,phase,snapshots,dayIndex,{locations,socialPlaces});
 window.CivicationHistoryGoPlaceLayer={getPlaces:()=>places,getCatalogPlace:id=>places.find(p=>p.id===id)};
@@ -43,6 +43,10 @@ async function main(){
  day(1,"evening",1260);
  assert.equal((await messages.refreshFriendInitiatives()).created,0);
  day(2,"morning",480);
+ const loaded=window.CivicationHistoryGoPlaceLayer.getPlaces;
+ window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[];
+ assert.equal((await messages.refreshFriendInitiatives()).reason,"catalogue_not_ready");
+ window.CivicationHistoryGoPlaceLayer.getPlaces=loaded;
  const r=await messages.refreshFriendInitiatives();
  assert.equal(r.ok,true);assert.equal(r.created,1);
  const sid=r.id,p=mail.getMail(sid).event.activityProposal;
@@ -105,7 +109,11 @@ async function main(){
  assert.equal(museum.created,1);
  assert.equal(mail.getMail(museum.id).event.activityProposal.kind,"museum_munch");
  assert.equal(mail.getMail(museum.id).event.activityProposal.dayIndex,9);
- assert.equal(messages.respondToFriendInitiative(museum.id,false).ok,true);
+ day(9,"lunch",810);
+ assert.equal(messages.expireFriendInitiatives(),1);
+ assert.equal(mail.getMail(museum.id).event.activityProposal.status,"expired");
+ assert.equal(messages.expireFriendInitiatives(),0);
+ assert.equal(messages.respondToFriendInitiative(museum.id,true).ok,false);
  day(10,"morning",480);
  const hockey=await messages.refreshFriendInitiatives();
  assert.equal(hockey.created,1);

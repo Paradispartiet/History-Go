@@ -1762,6 +1762,7 @@
     decorateMinDay();
     reconcileDiningPayments();
     decorateCultureDayAgenda();
+    W.CivicationFriendMessages?.expireFriendInitiatives?.();
     decorateFriendInitiatives();
     refreshFriendInitiativesForDay();
     reconcileLeisureRelationships();

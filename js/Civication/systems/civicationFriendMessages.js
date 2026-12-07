@@ -317,13 +317,16 @@
       for(const c of candidates){
         if(mail.getMail(c.id))continue;
         const {friend,kind,pref,dayIndex,target}=c,ev=target.event;
+        if(!bridge.socialActivityPlaceAllowed(kind,ev.placeId))return {ok:false,reason:"catalogue_not_ready",created:0};
         const model=await engine.getCityModel({activityKind:kind,activityPhase:target.phase,activityDayIndex:dayIndex});
         if(cal.getClock().dayIndex!==clock.dayIndex)return {ok:false,reason:"stale",created:0};
         const row=model?.friends?.find(r=>r.friend?.id===friend.id);
         const loc=model?.locations?.find(l=>l.sourcePlaceId===ev.placeId&&l.id===row?.presence?.locationId
           &&l.socialPlaceType===bridge.socialActivityDefinition(kind)?.socialPlaceType);
         const dated=model?.snapshots?.find(s=>s.friendId===friend.id)?.datedSnapshots?.[ev.date]?.[model.snapshotPhase];
-        if(!model||model.dayIndex!==dayIndex||model.phase!==target.phase||!loc||dated?.locationId!==loc.id
+        if(!model||model.dayIndex!==dayIndex||model.phase!==target.phase||!Array.isArray(model.snapshots)||!Array.isArray(model.locations))return {ok:false,reason:"model_not_ready",created:0};
+        if(!loc&&dated?.locationId==="place:"+ev.placeId)return {ok:false,reason:"location_not_ready",created:0};
+        if(!loc||dated?.locationId!==loc.id
           ||row.presence?.source!=="snapshot"||row.presence.visibleOnMap!==true||!engine.isOpenToContact(row.presence)
           ||row.presence.state!==pref.requiredState||!model.activeLocationIds?.includes(loc.id)
           ||!pref.availabilityWindows?.some(w=>w.phase===target.phase&&w.fromMinute<=ev.startMinute&&w.toMinute>=ev.startMinute+ev.duration))
@@ -349,6 +352,22 @@
       return {ok:true,created:0};
     }catch{return {ok:false,reason:"unavailable",created:0};}
     finally{initiativeInFlight=false;}
+  }
+  function expireFriendInitiatives(){
+    const clock=window.CivicationCalendar?.getClock?.(),mail=window.CivicationMailEngine,bridge=window.CivicationSpatialDayBridge;
+    if(!Number.isSafeInteger(clock?.dayIndex)||!Number.isInteger(clock.currentMinutes)||!mail?.recordWalkInvitationResponse)return 0;
+    const inbox=mail.getInbox?.();
+    if(!Array.isArray(inbox))return 0;
+    let expired=0;
+    for(const row of inbox){
+      const ev=row.event,p=ev?.activityProposal;
+      if(p?.direction!=="incoming"||p.status!=="proposed"||!bridge?.fixedCultureEvent?.(p.kind))continue;
+      if(p.dayIndex<clock.dayIndex||(p.dayIndex===clock.dayIndex&&(clock.currentMinutes>=p.startMinute
+        ||!bridge.socialAppointmentPhaseAllowed(p.kind,p.phase,clock)))){
+        if(mail.recordWalkInvitationResponse(ev.id,{kind:"expired"}).ok)expired++;
+      }
+    }
+    return expired;
   }
   function respondToFriendInitiative(mailId,accept){
     if(typeof accept!=="boolean")return {ok:false,reason:"invalid_response"};
@@ -1223,6 +1242,7 @@
     createWalkInvitationFromAction,
     registerWalkInvitation,
     refreshFriendInitiatives,
+    expireFriendInitiatives,
     respondToFriendInitiative,
     simulateWalkInvitationResponse,
     createApproachMessageFromEncounter: createApproachMessageFromEncounter,
