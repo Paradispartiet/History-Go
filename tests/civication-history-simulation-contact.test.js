@@ -1,0 +1,58 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const root = path.resolve(__dirname, "..");
+const src = p => fs.readFileSync(path.join(root,p),"utf8");
+const friendData = JSON.parse(src("data/Civication/map/friends.json"));
+const id = "hg-sim:gustav_vigeland";
+const place = {id:"place:vigelandsparken",locationId:"place:vigelandsparken",sourcePlaceId:"vigelandsparken",label:"Vigelandsparken",socialPlaceType:"park"};
+const collected = JSON.stringify({gustav_vigeland:true});
+const store = new Map([["people_collected",collected]]);
+const inbox = [];
+let day = 1, phase = "afternoon", arrived = true;
+async function boot(){
+  const localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)};
+  const window={localStorage,CivicationCalendar:{getPhase:()=>phase,getClock:()=>({dayIndex:day,phase,currentMinutes:950})},CivicationTravelState:{getCurrentLocation:()=>({status:arrived?"arrived":"travelling",dayIndex:day,placeId:"vigelandsparken",calendarMinute:930})},CivicationMailEngine:{getInbox:()=>inbox,sendMail:({event})=>{if(inbox.some(e=>e.id===event.id))return {ok:false};inbox.push(event);return {ok:true};}}};
+  const fetch=async p=>({ok:true,json:async()=>p.endsWith("friends.json")?friendData:p.endsWith("phaseLocations.json")?{phaseLocations:[place]}:p.endsWith("friendPhaseSnapshots.json")?{friendPhaseSnapshots:[]}: {categories:{kunst:[{id:"gustav_vigeland",name:"Gustav Vigeland"}]}}});
+  const ctx={window,localStorage,fetch,console};
+  for(const p of ["js/Civication/systems/civicationHistoryPeopleBridge.js","js/Civication/systems/civicationFriendsEngine.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/systems/CivicationSocialConversationEngine.js"])vm.runInNewContext(src(p),ctx);
+  const e=window.CivicationFriendsEngine,m=window.CivicationFriendMessages,c=window.CivicationSocialConversationEngine;
+  await e.getCityModel();
+  return {e,m,c};
+}
+async function run(){
+  let {e,m,c}=await boot();
+  const approach=()=>e.handleFriendAction("approach",id,{phase:"leisure"});
+  arrived=false; assert.strictEqual(approach().ok,false);
+  arrived=true; const act=approach(); assert.strictEqual(act.ok,true);
+  assert.strictEqual(act.model.simulationDayIndex,1);
+  assert.ok(act.model.friendName.includes("simulert versjon"));
+  const sent=m.handleCivicationFriendMessageAction(act);
+  assert.strictEqual(sent.registered,true);
+  assert.ok(sent.mailEvent.subject.includes("simulert versjon"));
+  assert.strictEqual(sent.mailEvent.id,"friend_"+id+"_approach_day_1");
+  assert.strictEqual(m.handleCivicationFriendMessageAction(act).ok,false);
+  assert.strictEqual(m.getSocialRelationship(id),null);
+  const reply=m.handleSocialEncounterResponse(sent.mailEvent.id,"reply",{message:sent.mailEvent});
+  assert.strictEqual(reply.ok,true);
+  assert.ok(reply.conversationId);
+  assert.ok(reply.conversation.messages[0].body.includes("simulert versjon"));
+  assert.strictEqual(reply.relationship.friendId,id);
+  assert.strictEqual(m.handleSocialEncounterResponse(sent.mailEvent.id,"reply",{message:sent.mailEvent,force:true}).ok,false);
+  const conv=c.getConversationById(reply.conversationId);
+  const choice=conv.choices[0].choiceId;
+  const answered=c.handleSocialConversationChoice(conv.conversationId,choice,{atTurnIndex:0});
+  assert.strictEqual(answered.ok,true);
+  assert.ok(answered.conversation.messages[2].body.includes("simulert versjon"));
+  assert.strictEqual(c.handleSocialConversationChoice(conv.conversationId,choice,{atTurnIndex:0,force:true}).ok,false);
+  const level=m.getSocialRelationship(id).relationshipLevel;
+  ({e,m,c}=await boot());
+  assert.strictEqual(m.getSocialRelationship(id).relationshipLevel,level);
+  assert.strictEqual(m.handleCivicationFriendMessageAction(approach()).ok,false);
+  assert.strictEqual(store.get("people_collected"),collected);
+  day=2; phase="morning"; assert.strictEqual(approach().ok,false);
+  phase="afternoon"; assert.strictEqual(m.handleCivicationFriendMessageAction(approach()).registered,true);
+  console.log("History simulation contact: OK");
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});

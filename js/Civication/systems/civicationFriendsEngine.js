@@ -128,6 +128,8 @@
 
   let _locationsCache = null;
   let _friendsCache = null;
+  let _friendsLoadPromise = null;
+  let _simulationContactLocations = [];
   let _snapshotsCache = null;
 
   // ---------------------------------------------------------------------------
@@ -271,6 +273,9 @@
   // deterministisk fallback basert på vennens hjem og en hash.
   function computePresence(friend, phase, dayIndex) {
     const ph = normalizePhase(phase);
+    if (friend?.actor_type === "history_go_simulation_pilot") {
+      return { state: "unavailable", locationId: null, activity: "", visibleOnMap: false, statusText: "Ingen registrert faseaktivitet" };
+    }
     const byPhase = friend && friend.presenceByPhase && typeof friend.presenceByPhase === "object"
       ? friend.presenceByPhase
       : {};
@@ -873,6 +878,10 @@
   // context beholdes rå (generisk) atferd – bakoverkompatibelt.
   function resolveFriendMapPresence(friend, phase, snapshots, dayIndex, context) {
     const result = resolveFriendMapPresenceRaw(friend, phase, snapshots, dayIndex);
+    if (friend?.actor_type === "history_go_simulation_pilot" && result.locationId &&
+        (!Array.isArray(context?.locations) || !locationById(context.locations, result.locationId))) {
+      return { ...result, locationId: null, visibleOnMap: false, socialAvailability: "hidden" };
+    }
     if (context && (Array.isArray(context.socialPlaces) || Array.isArray(context.locations))) {
       return buildResolvedFriendPresence(friend, result, context);
     }
@@ -883,7 +892,16 @@
   // over kan gjenbruke den uten å risikere rekursjon.
   function resolveFriendMapPresenceRaw(friend, phase, snapshots, dayIndex) {
     const ph = normalizeSnapshotPhase(phase);
-    const entry = snapshotEntryFor(snapshots, friend && friend.id, ph);
+    if (friend?.actor_type === "history_go_simulation_pilot") {
+      // Authored simulation, not a historical visit or a real person's location.
+      const planned = friend.simulationPresence;
+      if (planned?.phase === ph) return presenceFromSnapshot(friend, ph, planned);
+    }
+    // Optional authored date-specific phase choice, falling back to the usual routine.
+    const date=window.CivicationCalendar?.getGameDate?.(dayIndex);
+    const record=Array.isArray(snapshots)?snapshots.find(r=>norm(r?.friendId)===norm(friend?.id)):null;
+    const dated=typeof date==="string"?record?.datedSnapshots?.[date]?.[ph]:null;
+    const entry = dated&&typeof dated==="object"?dated:snapshotEntryFor(snapshots, friend && friend.id, ph);
     if (entry) {
       return presenceFromSnapshot(friend, ph, entry);
     }
@@ -1034,7 +1052,7 @@
 
   function friendFirstName(friend) {
     const name = norm(friend && friend.name) || "vennen";
-    return name.split(/\s+/)[0] || name;
+    return norm(friend?.id).startsWith("hg-sim:") ? name : (name.split(/\s+/)[0] || name);
   }
 
   // Brukervendt resultattekst pr. handling. Bevisst formulert som forberedt/
@@ -1227,7 +1245,7 @@
     const o = opts && typeof opts === "object" ? opts : {};
     const friends = Array.isArray(o.friends) ? o.friends : (_friendsCache || []);
     const snapshots = Array.isArray(o.snapshots) ? o.snapshots : (_snapshotsCache || []);
-    const locations = Array.isArray(o.locations) ? o.locations : (_locationsCache || []);
+    const locations = Array.isArray(o.locations) ? o.locations : (norm(friendId).startsWith("hg-sim:") ? _simulationContactLocations : (_locationsCache || []));
     const dayIndex = o.dayIndex != null ? Number(o.dayIndex) : 1;
     const ph = normalizeSnapshotPhase(activePhase);
     const fid = norm(friendId);
@@ -1278,6 +1296,26 @@
     }
 
     const { friend, snapshot, phase, locations } = ctx;
+    // Only the curated simulation actor, at its actual simulated meeting
+    // place and current game phase, may start a contact. No private visit,
+    // unsolicited message or invitation is enabled by this pilot.
+    let simulationDayIndex = null;
+    if (norm(friend.id).startsWith("hg-sim:") && act !== "profile") {
+      if (act !== "approach") return { ok: false, action: act, friendId: norm(friend.id), reason: "simulation_profile_only" };
+      const canonical = (_friendsCache || []).find(row => row.id === friend.id && row.actor_type === "history_go_simulation_pilot");
+      const clock = window.CivicationCalendar?.getClock?.();
+      const arrival = window.CivicationTravelState?.getCurrentLocation?.();
+      const expected = canonical && resolveFriendMapPresence(canonical, phase, [], clock?.dayIndex, {locations});
+      if (!expected?.visibleOnMap || !isOpenToContact(expected) || phase !== getActivePhase(clock?.phase) ||
+          !Number.isInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes) ||
+          arrival?.status !== "arrived" || arrival.dayIndex !== clock.dayIndex ||
+          expected.locationId !== "place:" + arrival.placeId ||
+          !Number.isInteger(arrival.calendarMinute) || arrival.calendarMinute > clock.currentMinutes ||
+          snapshot?.locationId !== expected.locationId || snapshot?.source !== "snapshot") {
+        return { ok: false, action: act, friendId: norm(friend.id), reason: "simulation_contact_unavailable" };
+      }
+      simulationDayIndex = clock.dayIndex;
+    }
     let model = null;
     if (act === "message") model = buildFriendMessageAction(friend, snapshot, phase, locations);
     else if (act === "approach") model = buildFriendApproachAction(friend, snapshot, phase, locations);
@@ -1285,6 +1323,7 @@
     else if (act === "invite") model = buildFriendInviteAction(friend, snapshot, phase, locations);
     else if (act === "profile") model = buildFriendProfileAction(friend, snapshot, phase, locations);
 
+    if (simulationDayIndex !== null && model) model.simulationDayIndex = simulationDayIndex;
     return {
       ok: true,
       action: act,
@@ -1459,16 +1498,59 @@
     return _locationsCache;
   }
 
+  // Compose the existing friend list with an explicitly authored pilot.
+  // No separate identity or relationship store; a collected card alone is
+  // not a friendship. Pilot has no simulated messages, home or job.
+  async function projectHistorySimulationPilots(json, existing) {
+    const bridge = window.CivicationHistoryPeopleBridge;
+    if (!bridge?.listSimulationCandidates || !Array.isArray(json?.historySimulationPilots)) return [];
+    const candidates = new Map((await bridge.listSimulationCandidates()).map(p => [p.source_person_id, p]));
+    const used = new Set(existing.map(p => norm(p?.id)));
+    const out = [];
+    for (const plan of json.historySimulationPilots) {
+      const candidate = candidates.get(plan?.source_person_id);
+      if (!candidate || candidate.fictionalized !== true || used.has(candidate.actor_id)) continue;
+      // This pilot is deliberately restricted to a read-only public park phase.
+      if (plan.phase !== "leisure" || plan.locationId !== "place:vigelandsparken") continue;
+      used.add(candidate.actor_id);
+      out.push({
+        id: candidate.actor_id,
+        name: candidate.display_label,
+        actor_type: "history_go_simulation_pilot",
+        source_person_id: candidate.source_person_id,
+        role: "Simulert karakter",
+        relationshipLevel: 0,
+        avatar: {},
+        presenceByPhase: {},
+        simulationPresence: {
+          phase: "leisure", state: "walking_in_city", locationId: plan.locationId,
+          activity: "Simulert parkbesøk", visibleOnMap: true,
+          socialAvailability: "open_to_contact", updatedAtLabel: "Fiktiv spillaktivitet"
+        }
+      });
+    }
+    return out;
+  }
+
   async function loadFriends() {
     if (Array.isArray(_friendsCache)) return _friendsCache;
-    try {
-      const json = await fetchJson(FRIENDS_PATH);
-      _friendsCache = Array.isArray(json && json.friends) ? json.friends : [];
-    } catch (e) {
-      console.warn("[CivicationFriendsEngine] kunne ikke laste friends:", (e && e.message) || e);
-      _friendsCache = [];
-    }
-    return _friendsCache;
+    if (_friendsLoadPromise) return _friendsLoadPromise;
+    _friendsLoadPromise = (async () => {
+      try {
+        const json = await fetchJson(FRIENDS_PATH);
+        const existing = Array.isArray(json && json.friends) ? json.friends : [];
+        let pilots = [];
+        try { pilots = await projectHistorySimulationPilots(json, existing); }
+        catch (e) { console.warn("[CivicationFriendsEngine] History Go-pilot utilgjengelig:", e?.message || e); }
+        _friendsCache = existing.concat(pilots);
+      } catch (e) {
+        console.warn("[CivicationFriendsEngine] kunne ikke laste friends:", (e && e.message) || e);
+        _friendsCache = [];
+      }
+      return _friendsCache;
+    })();
+    try { return await _friendsLoadPromise; }
+    finally { _friendsLoadPromise = null; }
   }
 
   async function loadSnapshots() {
@@ -1627,6 +1709,7 @@
     book_library: "Bok / bibliotek",
     park_public_space: "Park / byrom",
     sport_football: "Sport / fotball",
+    sport_spectator: "Idrettsarrangement",
     hospitality_food: "Servering",
     retail_social: "Butikk / møteplass",
     city_walk: "Byvandring"
@@ -2079,11 +2162,16 @@
     }
   }
 
-  async function getCityModel() {
+  async function getCityModel(options = {}) {
     const { locations, friends, snapshots } = await loadData();
-    const dayPhase = getCurrentPhase();
+    const clock = window.CivicationCalendar?.getClock?.();
+    const requested = options?.activityPhase || options?.diningPhase;
+    const kind=options?.activityKind || "restaurant_visit";
+    const future=window.CivicationSpatialDayBridge?.futureCultureTarget?.(kind,options?.activityDayIndex,clock);
+    const dayPhase = future?future.phase:requested && window.CivicationSpatialDayBridge?.socialAppointmentPhaseAllowed?.(kind, requested, clock)
+      ? requested : getCurrentPhase();
     const snapshotPhase = getActivePhase(dayPhase);
-    const dayIndex = getDayIndex();
+    const dayIndex = future?future.dayIndex:getDayIndex();
 
     // Del B: slå sammen ekte sosiale steder (resolver) med fasepunktene, og
     // bygg en render-liste der generiske sosiale fallback-noder skjules når
@@ -2091,6 +2179,7 @@
     // hjem og ekte sosiale steder vises alltid.
     const socialPlaces = await loadRealSocialPlacesForCity();
     const mergedLocations = mergeSocialPlacesIntoLocations(locations, socialPlaces);
+    _simulationContactLocations = mergedLocations;
     const renderLocations = mergedLocations.filter((l) =>
       shouldRenderLocationOnCityMap(l, { locations: mergedLocations }));
 

@@ -75,14 +75,36 @@ async function start() {
     setQueue: items => { queueItems = items; }
   };
 }
-async function playDay(app) {
-  let choices = 0;
-  while (app.panel.querySelector("[data-lifestory-choice]")) {
-    app.panel.querySelector("[data-lifestory-choice]").click();
-    assert.ok(++choices < 50, "one story day terminates");
+const phaseButton = "[data-jobless-advance], [data-retail-advance]";
+async function followPhaseButton(app, button) {
+  const before = app.calendar.getClock();
+  const target = button.dataset.joblessAdvance || button.dataset.retailAdvance;
+  assert.ok(target && !button.disabled, "Min dag offers a usable next phase");
+  button.click();
+  await waitFor(() => app.calendar.getPhase() === target &&
+    !app.window.CivicationDayProgression.isAdvanceInFlight(), "visible phase action " + target);
+  await delay(); // let the button handler finish its final render
+  assert.equal(app.calendar.getClock().dayIndex, before.dayIndex, "a phase action cannot roll the day");
+  assert.ok(app.calendar.getClock().currentMinutes >= before.currentMinutes, "the phase action cannot rewind time");
+}
+async function playDay(app, onFirstTransition) {
+  let actions = 0, phases = 0;
+  while (!app.current().dagFerdig) {
+    assert.ok(++actions < 50, "one story day terminates");
+    const buttons = Array.from(app.panel.querySelectorAll("[data-lifestory-choice]"));
+    const choice = buttons.find(button => !button.textContent.includes("→")) || buttons[0];
+    if (choice) {
+      choice.click();
+    } else {
+      await waitFor(() => !app.panel.querySelector('[data-jobless-advance][disabled], [data-retail-advance][disabled]'), "phase button enabled");
+      const advance = app.panel.querySelector(phaseButton);
+      assert.ok(advance, "after the last choice in a phase, Min dag must show how to continue");
+      if (!phases && onFirstTransition) await onFirstTransition(advance);
+      await followPhaseButton(app, app.panel.querySelector(phaseButton));
+      phases++;
+    }
   }
-  assert.equal(app.current().dagFerdig, true);
-  return choices;
+  return phases;
 }
 async function main() {
   const app = await start();
@@ -152,8 +174,41 @@ async function main() {
   assert.equal(counters.weeklySave, 0);
   assert.equal(counters.enqueue, 0);
 
-  calendar.setPhase("morning");
-  await playDay(app);
+  // This restores the isolated pre-rollover fixture. setPhase intentionally
+  // does not rewind an actual player's clock from the day-end probe.
+  calendar.setClock({ phase: "morning", currentMinutes: 480 });
+  window.dispatchEvent(new window.Event("civi:dayPhaseChanged"));
+  const observedPhases = [];
+  const capturePhase = () => observedPhases.push(calendar.getPhase());
+  window.addEventListener("civi:dayPhaseChanged", capturePhase);
+  const phases = await playDay(app, async first => {
+    assert.match(first.textContent, /Fortsett til formiddagen/);
+    const morning = calendar.getClock().currentMinutes;
+    let opened = 0;
+    window.CivicationNextActionUI = { open: () => { opened++; } };
+    app.setQueue([{ id: "required-morning", phase: "morning", status: "queued", required: true }]);
+    window.dispatchEvent(new window.Event("civi:inboxChanged"));
+    assert.equal(panel.querySelector(phaseButton), null, "no bypass while a morning task is open");
+    const inbox = panel.querySelector("[data-lifestory-next-action]");
+    assert.match(inbox?.textContent || "", /Se hva som gjenstår/);
+    inbox.click();
+    assert.equal(opened, 1, "player can reach the real answering surface");
+    assert.equal(calendar.getClock().currentMinutes, morning, "opening inbox spends no time");
+    app.setQueue([]);
+    delete window.CivicationNextActionUI;
+    window.dispatchEvent(new window.Event("civi:inboxChanged"));
+    assert.ok(panel.querySelector(phaseButton), "the transition returns when the queue is clear");
+  });
+  assert.ok(phases > 0, "the jobless day test traversed actual phase buttons");
+  assert.equal(calendar.getPhase(), "evening", "finishing the story does not roll the day");
+  const endDay = panel.querySelector("[data-jobless-advance='day_end']");
+  assert.match(endDay?.textContent || "", /Avslutt dagen/);
+  await followPhaseButton(app, endDay);
+  assert.equal(calendar.getPhase(), "day_end");
+  window.removeEventListener("civi:dayPhaseChanged", capturePhase);
+  assert.deepEqual(observedPhases, Array.from(calendar.DAY_PHASES).slice(1),
+    "every phase (including empty phases) is processed exactly once before the day summary");
+  const beforeRolloverEnqueues = counters.enqueue;
   const archived = app.current().arkiv.length;
   assert.ok(archived > 0, "day one choices are stored");
 
@@ -257,15 +312,14 @@ async function main() {
   delete window.CivicationNextActionUI;
   window.CivicationLifestoryUI.render();
 
-  // An unemployed player can skip empty phases, but may not skip an
-  // unanswered required morning mail.
-  app.setQueue([{ id: "required-morning", phase: "morning", status: "queued", required: true }]);
+  // Dagslutt has its own gate even after the last story choice.
+  app.setQueue([{ id: "required-day-end", phase: "day_end", status: "queued", required: true }]);
   let openedPendingInbox = 0;
   window.CivicationNextActionUI = {
     open: () => { openedPendingInbox++; return true; }
   };
   window.CivicationLifestoryUI.render();
-  assert.match(panel.textContent, /Du har noe å følge opp i fasen Morgen/,
+  assert.match(panel.textContent, /Du har noe å følge opp i fasen Dagslutt/,
     "Min dag shows a phase-specific prompt before a rejected day transition");
   const earlyInbox = panel.querySelectorAll("[data-lifestory-next-action]");
   assert.equal(earlyInbox.length, 1, "one inbox shortcut even without a selected mail card");
@@ -280,7 +334,7 @@ async function main() {
   await delay();
   assert.equal(app.current().dag, 1);
   assert.equal(calendar.getClock().dayIndex, 1);
-  assert.match(panel.textContent, /Fullfør dagens jobb/);
+  assert.match(panel.textContent, /Dagslutt har utestående handlinger/);
   const blockedWarning = panel.querySelector("[data-lifestory-day-blocker]");
   assert.ok(blockedWarning, "the refused rollover has an accessible explanation");
   assert.equal(blockedWarning.getAttribute("role"), "alert");
@@ -356,26 +410,28 @@ async function main() {
   await delay();
   assert.equal(calendar.getClock().dayIndex, 1, "queued day-end mail blocks rollover");
   assert.equal(counters.weeklyFinalize, 0);
-  assert.equal(counters.enqueue, 0);
+  assert.equal(counters.enqueue, beforeRolloverEnqueues);
   app.setQueue([]);
 
-  // From morning with no job and no open mail, the player's real button
-  // passes empty phases and rolls the canonical calendar exactly once.
+  // Explicitly start the next day from the summary. We do not rewind the clock
+  // or manufacture a future phase in a fixture to reach this button.
   calendar.setDailySummary({ choiceLog: [{ id: "daily-choice" }] });
-  calendar.setPhase("morning");
   panel.querySelector("[data-lifestory-next-day]").click();
-  await waitFor(() => app.current().dag === 2, "single rollover");
+  await waitFor(() => app.current().dag === 2 &&
+    !window.CivicationDayProgression.isAdvanceInFlight(), "single rollover including inbox refresh");
+  await delay();
   assert.equal(calendar.getClock().dayIndex, 2);
   assert.equal(app.current().kalenderDag, 2);
   assert.equal(app.current().livsdag, 2);
   assert.equal(app.current().arkiv.length, archived, "archived choices survived");
   assert.deepEqual({ ...counters }, {
-    weeklySave: 1, weeklyFinalize: 1, enqueue: calendar.DAY_PHASES.length, workdayCompleted: 0
+    weeklySave: 1, weeklyFinalize: 1, enqueue: beforeRolloverEnqueues + 1, workdayCompleted: 0
   }, "weekly review and inbox queue were emitted once; no fake workday");
   assert.equal(app.current().dagFerdig, false, "next Life Story day is playable");
 
   // An active employment position must still require a real workday.
-  app.setJob({ career_id: "renholder", role_key: "renholder", brand_id: "test_brand" });
+  const job = { career_id: "renholder", role_key: "renholder", brand_id: "test_brand" };
+  app.setJob(job);
   const workday = window.CivicationWorkdayRuntime;
   const flow = window.CivicationDayFlow;
   assert.equal(workday.getWorkdayDayIndex(), 0);
@@ -390,21 +446,27 @@ async function main() {
   assert.equal(calendar.getClock().dayIndex, 2, "finishing a shift is not a day rollover");
   assert.equal(app.current().dag, 2, "job workday does not start the next Life Story chapter");
 
-  // In a new evening, shell's NextAction rollover also advances the story.
+  // The job above is a workday-runtime fixture, not a role-switch fixture.
+  // Restore the jobless player's authored story before playing its day two.
+  app.setJob(null);
+  window.dispatchEvent(new window.Event("civi:dayPhaseChanged"));
   await playDay(app);
-  calendar.setPhase("day_end");
+  await followPhaseButton(app, panel.querySelector("[data-jobless-advance='day_end']"));
+  const beforeSecondRollover = counters.enqueue;
+  // The shell's own rollover and the Min dag button share the same calendar.
   const result = await window.CivicationDayProgression.advancePhaseIfReady();
   assert.equal(result.advanced, true);
   assert.equal(calendar.getClock().dayIndex, 3);
   assert.equal(app.current().dag, 3, "shell-only rollover synchronizes story");
   assert.equal(app.current().livsdag, 3);
   assert.equal(counters.weeklyFinalize, 2);
-  assert.equal(counters.enqueue, calendar.DAY_PHASES.length + 1);
+  assert.equal(counters.enqueue, beforeSecondRollover + 1);
   assert.equal(counters.workdayCompleted, 1);
   assert.equal(app.current().kalenderDag, 3);
 
   // Day three happens on the SAME wall-clock date as day two. A new in-game
   // workday is available and must count once, without a fictitious clock roll.
+  app.setJob(job);
   assert.equal(workday.isWorkdayCompletedToday(), false, "new game day unlocks work");
   assert.equal(flow.getNextAction(flow.getFlowState()), "go_to_work");
   flow.goToWork();

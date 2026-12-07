@@ -438,43 +438,295 @@
     return "<ul>" + items.map((item) => "<li>" + escapeHtml(itemLabel(item)) + "</li>").join("") + "</ul>";
   }
 
-  async function buildPeopleForPlaceHtml(place) {
+  // Social presence means the last shared phase snapshot, never live
+  // location. Use the canonical encounter filter, not presence fallbacks.
+  function socialContactsAtPlace(place, model, clock, arrival) {
+    if (!place?.id || !Number.isInteger(clock?.dayIndex)
+      || model?.dayIndex !== clock.dayIndex || model?.phase !== clock.phase
+      || !model.snapshotPhase || !Number.isInteger(clock.currentMinutes)) return [];
     const engine = window.CivicationFriendsEngine;
-    if (!engine || typeof engine.getCityModel !== "function") {
-      return '<p class="civi-hg-place-menu-empty">Ingen personer registrert her ennå.</p>';
-    }
-
-    try {
-      const model = await engine.getCityModel();
-      const placeId = String(place.id || "");
-      const matchingLocations = (model && model.locations || []).filter((location) =>
-        String(location && location.sourcePlaceId || "") === placeId ||
-        String(location && location.id || "") === placeId ||
-        String(location && location.locationId || "") === placeId);
-      const locationIds = new Set();
-      matchingLocations.forEach((location) => {
-        if (location.id != null) locationIds.add(String(location.id));
-        if (location.locationId != null) locationIds.add(String(location.locationId));
+    if (typeof engine?.getSocialEncountersForLocation !== "function") return [];
+    const here = arrival?.status === "arrived" && arrival.dayIndex === clock.dayIndex
+      && String(arrival.placeId) === String(place.id)
+      && Number.isInteger(arrival.calendarMinute) && arrival.calendarMinute <= clock.currentMinutes;
+    const rows = Array.isArray(model.friends) ? model.friends : [];
+    const locations = (model.locations || []).filter(loc =>
+      String(loc?.sourcePlaceId || "") === String(place.id)
+      && (model.activeLocationIds || []).includes(String(loc.id)));
+    const contacts = [];
+    const seen = new Set();
+    for (const loc of locations) {
+      const encounters = engine.getSocialEncountersForLocation(model.snapshotPhase, loc.id, {
+        friends: rows.map(row => row.friend), snapshots: model.snapshots,
+        locations: model.locations, socialPlaces: model.socialPlaces, dayIndex: model.dayIndex
       });
-      if ((model && model.locations || []).some((location) => String(location && location.id || "") === placeId)) {
-        locationIds.add(placeId);
+      for (const encounter of encounters) {
+        if (!encounter.friendId || seen.has(encounter.friendId)) continue;
+        const row = rows.find(r => String(r.friend?.id) === String(encounter.friendId)
+          && r.presence?.source === "snapshot" && String(r.presence.locationId) === String(loc.id));
+        if (!row || row.presence.visibleOnMap !== true || !engine.isOpenToContact(row.presence)) continue;
+        seen.add(encounter.friendId);
+        contacts.push({ encounter, friend: row.friend, snapshot: row.presence, here });
       }
-
-      const people = (model && model.friends || []).filter((row) => {
-        const presence = row && row.presence;
-        return presence && locationIds.has(String(presence.locationId || ""));
-      });
-      if (!people.length) return '<p class="civi-hg-place-menu-empty">Ingen personer registrert her ennå.</p>';
-      return "<ul>" + people.map((row) => {
-        const friend = row.friend || {};
-        const presence = row.presence || {};
-        const detail = presence.statusText || presence.activity || "Registrert her";
-        return "<li><strong>" + escapeHtml(friend.name || friend.id || "Person") + "</strong> – " + escapeHtml(detail) + "</li>";
-      }).join("") + "</ul>";
-    } catch (error) {
-      console.warn("[CivicationHistoryGoPlaceLayer] kunne ikke hente personer for stedet:", error && error.message || error);
-      return '<p class="civi-hg-place-menu-empty">Ingen personer registrert her ennå.</p>';
     }
+    return contacts;
+  }
+
+  function pendingPlaceApproach(encounter) {
+    const inbox = window.CivicationMailEngine?.getInbox?.();
+    if (!Array.isArray(inbox)) return false;
+    return inbox.some(row => {
+      const ev = row?.event || row;
+      const status = String(row?.status || ev?.status || "").toLowerCase();
+      return ev?.source === "civication_social_encounter" && ev?.actionId === "approach"
+        && String(ev.friendId) === String(encounter.friendId)
+        && String(ev.locationId) === String(encounter.locationId)
+        && String(ev.phase) === String(encounter.phase)
+        && !["answered", "read", "closed", "archived", "ignored", "declined", "resolved"].includes(status)
+        && !window.CivicationFriendMessages?.getSocialResponseRecord?.(ev.id);
+    });
+  }
+
+  function walkProposalAtPlace(place, contact, kind="park_walk") {
+    const definition=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(kind);
+    if (!definition || !contact?.here || contact.encounter.socialPlaceType !== definition.socialPlaceType) return null;
+    const clock = window.CivicationCalendar?.getClock?.();
+    const phaseEnd = window.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+    const bridge=window.CivicationSpatialDayBridge;
+    if (!contact.friend?.socialActivityPreferences?.[kind]
+      || !bridge?.socialActivityPlaceAllowed?.(kind,String(place.id)) || !Number.isFinite(phaseEnd)
+      || !Number.isInteger(clock?.currentMinutes)) return null;
+    if(definition.eventId){
+      const q=bridge.cultureEventQuote?.(definition.eventId);
+      if(!q)return null;
+      const p={kind,placeId:String(place.id),placeName:String(place.name),dayIndex:clock.dayIndex,phase:clock.phase,
+        eventId:q.id,startMinute:q.startMinute,endMinute:q.endMinute,amountMinor:q.priceMinor};
+      return bridge.canScheduleSocialWalk?.(p)===true?p:null;
+    }
+    const startMinute = Math.ceil((clock.currentMinutes + 10) / 15) * 15;
+    const endMinute = startMinute + definition.duration;
+    if (endMinute >= Math.min(1440, phaseEnd)) return null;
+    const proposal={kind,placeId:String(place.id),placeName:String(place.name),
+      dayIndex:clock.dayIndex,phase:clock.phase,startMinute,endMinute};
+    if(kind==="restaurant_visit"){
+      const selection=window.CivicationMealPlan?.getDiningSelection?.(String(place.id));
+      if(!selection?.quote?.affordable)return null;
+      Object.assign(proposal,{diningRow:selection.row,restaurantId:selection.quote.restaurantId,
+        dishName:selection.quote.dishName,amountMinor:selection.quote.amountMinor});
+    }
+    return bridge.canScheduleSocialWalk?.(proposal)===true?proposal:null;
+  }
+
+  function alreadyProposedFor(friendId, dayIndex) {
+    return (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
+      const event = row?.event || row;
+      return event?.friendId === friendId && event.activityProposal?.dayIndex === dayIndex &&
+        !!window.CivicationSpatialDayBridge?.socialActivityDefinition?.(event.activityProposal?.kind);
+    });
+  }
+
+  async function diningPlanContacts(place, clock) {
+    const bridge = window.CivicationSpatialDayBridge;
+    const engine = window.CivicationFriendsEngine;
+    if (!clock || window.CivicationTravelState?.getActiveMapTrip?.() ||
+      !bridge?.socialActivityPlaceAllowed?.("restaurant_visit", String(place.id))) return [];
+    const results = [];
+    const seen = new Set();
+    for (const phase of ["lunch", "afternoon", "evening"]) {
+      if (!bridge.socialAppointmentWindow("restaurant_visit", phase, clock)) continue;
+      const model = await engine?.getCityModel?.({ diningPhase: phase });
+      const latest = window.CivicationCalendar?.getClock?.();
+      if (latest?.dayIndex !== clock.dayIndex || latest.phase !== clock.phase ||
+        latest.currentMinutes !== clock.currentMinutes) return [];
+      if (model?.phase !== phase) continue;
+      const rows = socialContactsAtPlace(place, model, { ...clock, phase }, null);
+      for (const contact of rows) {
+        if (seen.has(contact.encounter.friendId) || alreadyProposedFor(contact.encounter.friendId,clock.dayIndex)) continue;
+        const proposal = diningPlanProposal(place, contact, phase, clock);
+        if (!proposal) continue;
+        seen.add(contact.encounter.friendId);
+        results.push({ contact, model, proposal });
+      }
+    }
+    return results;
+  }
+
+  function diningPlanProposal(place, contact, phase, clock) {
+    const bridge = window.CivicationSpatialDayBridge;
+    const def = bridge.socialActivityDefinition("restaurant_visit");
+    const windowForMeal = bridge.socialAppointmentWindow("restaurant_visit", phase, clock);
+    const preference = contact.friend?.socialActivityPreferences?.restaurant_visit;
+    if (!def || !windowForMeal || !preference ||
+      contact.snapshot?.state !== preference.requiredState) return null;
+    const selection = window.CivicationMealPlan?.getDiningSelection?.(String(place.id));
+    const travel = window.CivicationTravelState?.estimateMapTravelMinutes?.(String(place.id));
+    if (!selection?.quote?.affordable || !Number.isInteger(travel) || travel < 0) return null;
+    const windows = (Array.isArray(preference.availabilityWindows) ? preference.availabilityWindows : [])
+      .filter(w=>w?.phase===phase && Number.isInteger(w.fromMinute) && Number.isInteger(w.toMinute))
+      .sort((a,b)=>a.fromMinute-b.fromMinute);
+    for (const w of windows) {
+      const startMinute = Math.ceil(Math.max(windowForMeal.start, clock.currentMinutes+1,
+        clock.currentMinutes+travel,w.fromMinute)/15)*15;
+      const endMinute = startMinute + def.duration;
+      if (endMinute > w.toMinute || endMinute >= windowForMeal.end) continue;
+      const {restaurantId,dishName,amountMinor} = selection.quote;
+      const proposal = {kind:"restaurant_visit",placeId:String(place.id),placeName:String(place.name),
+        dayIndex:clock.dayIndex,phase,startMinute,endMinute,diningRow:selection.row,
+        restaurantId,dishName,amountMinor};
+      if (bridge.canScheduleSocialWalk(proposal)) return proposal;
+    }
+    return null;
+  }
+
+  function diningPlanHtml(rows) {
+    if (!rows.length) return "";
+    return "<h4>Planlegg serveringsbesøk</h4><p>Send et forslag før du drar. Avtalen blir først bekreftet når vennen svarer ja.</p><ul>"
+      + rows.map(({ contact, proposal }) => {
+        const e = contact.encounter;
+        return '<li><button type="button" data-place-approach-friend="'+escapeHtml(e.friendId)
+          +'" data-place-approach-location="'+escapeHtml(e.locationId)
+          +'" data-place-plan-phase="'+escapeHtml(proposal.phase)
+          +'" data-place-walk-kind="restaurant_visit" data-place-walk-start="'+proposal.startMinute
+          +'" data-place-amount="'+proposal.amountMinor+'" data-place-dish="'+escapeHtml(proposal.dishName)
+          +'">Inviter '+escapeHtml(e.friendName)+' kl. '+escapeHtml(clockLabel(proposal.startMinute))
+          +' · '+escapeHtml(proposal.dishName)+' ('+(proposal.amountMinor/100)+' kr for deg)</button></li>';
+      }).join("")+"</ul>";
+  }
+
+  // Fixed culture times use the same revalidation as restaurant planning,
+  // but never round the programme start to a quarter hour.
+  async function culturePlanContacts(place,clock){
+    const bridge=window.CivicationSpatialDayBridge,engine=window.CivicationFriendsEngine;
+    if(!clock||window.CivicationTravelState?.getActiveMapTrip?.())return [];
+    const result=[];
+    for(const kind of ["cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"]){
+      const event=bridge?.fixedCultureEvent?.(kind),def=bridge?.socialActivityDefinition?.(kind);
+      if(event?.placeId!==place.id)continue;
+      const program=bridge.cultureProgramme?.()?.find(e=>e.id===event.id);
+      if(!program)continue;
+      const future=program.daysUntil>0,dayIndex=clock.dayIndex+program.daysUntil;
+      if(!future&&(kind==="cinema_mongoland"||!bridge.socialAppointmentWindow(kind,def.phase,clock)))continue;
+      const p={kind,eventId:event.id,placeId:place.id,placeName:place.name,dayIndex,phase:def.phase,
+        startMinute:event.startMinute,endMinute:event.startMinute+event.duration,amountMinor:event.priceMinor};
+      if(!bridge.canScheduleSocialWalk(p))continue;
+      const model=await engine?.getCityModel?.({activityKind:kind,activityPhase:def.phase,...(future?{activityDayIndex:dayIndex}:{})});
+      const latest=window.CivicationCalendar?.getClock?.();
+      if(latest?.dayIndex!==clock.dayIndex||latest.phase!==clock.phase||latest.currentMinutes!==clock.currentMinutes)return [];
+      for(const contact of socialContactsAtPlace(place,model,{...clock,dayIndex,phase:def.phase},null)){
+        const pref=contact.friend?.socialActivityPreferences?.[kind];
+        const dated=model.snapshots?.find(s=>s.friendId===contact.encounter.friendId)?.datedSnapshots?.[event.date]?.[model.snapshotPhase];
+        if((future&&dated?.locationId!==contact.encounter.locationId)||!pref||pref.requiredState!==contact.snapshot?.state||alreadyProposedFor(contact.encounter.friendId,dayIndex))continue;
+        if(!pref.availabilityWindows?.some(w=>w.phase===def.phase&&w.fromMinute<=p.startMinute&&w.toMinute>=p.endMinute))continue;
+        result.push({contact,model,proposal:p});
+      }
+    }
+    return result;
+  }
+  function culturePlanHtml(rows){
+    if(!rows.length)return "";
+    return "<h4>Planlegg kulturaktivitet</h4><p>Send et forslag før avreise. Hver betaler sin egen spillbillett.</p><ul>"+rows.map(({contact,proposal:p})=>{
+      const e=contact.encounter,def=window.CivicationSpatialDayBridge.socialActivityDefinition(p.kind);
+      return '<li><button type="button" data-place-approach-friend="'+escapeHtml(e.friendId)
+        +'" data-place-approach-location="'+escapeHtml(e.locationId)+'" data-place-plan-phase="'+escapeHtml(p.phase)
+        +'" data-place-walk-kind="'+escapeHtml(p.kind)+'" data-place-walk-start="'+p.startMinute
+        +'" data-place-amount="'+p.amountMinor+'">Inviter '+escapeHtml(e.friendName)+' til '+escapeHtml(def.label)
+        +' '+escapeHtml(window.CivicationCalendar.getGameDate(p.dayIndex))+' kl. '+escapeHtml(clockLabel(p.startMinute))+' ('+p.amountMinor/100+' kr for deg)</button></li>';
+    }).join("")+"</ul>";
+  }
+  async function buildPeopleForPlaceHtml(place) {
+    try {
+      const model = await window.CivicationFriendsEngine?.getCityModel?.();
+      const clock = window.CivicationCalendar?.getClock?.();
+      const arrival = window.CivicationTravelState?.getCurrentLocation?.();
+      const contacts = socialContactsAtPlace(place, model, clock, arrival);
+      const note = '<p class="civi-hg-place-menu-empty">Siste delte fasevalg i simuleringen, ikke sanntidsposisjon.</p>';
+      const here = arrival?.status === "arrived" && arrival.dayIndex === clock?.dayIndex && arrival.placeId === place.id;
+      const plans = (await diningPlanContacts(place,clock)).filter(({proposal})=>!here || proposal.phase !== clock.phase);
+      const curated = window.CivicationMealPlan?.hasCuratedDiningPlace?.(String(place.id));
+      const culturePlans=(await culturePlanContacts(place,clock)).filter(({proposal})=>!here||proposal.dayIndex!==clock.dayIndex||proposal.phase!==clock.phase);
+      const planning = culturePlanHtml(culturePlans)+(diningPlanHtml(plans) || (curated && !here
+        ? "<p>For å planlegge et besøk må du ha valgt en servering i Kommers, ha råd og kunne rekke avtalen. Det må også være en venn med et delt tidsvindu.</p>" : ""));
+      if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her akkurat nå.</p>' + planning;
+      return note + "<ul>" + contacts.map(contact => {
+        const { encounter: e, here } = contact;
+        const proposals = ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);
+        const alreadyProposed = (window.CivicationMailEngine?.getInbox?.() || []).some(row => {
+          const ev = row?.event || row;
+          return ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(ev?.activityProposal?.kind) && ev.friendId === e.friendId
+            && ev.activityProposal.dayIndex === clock?.dayIndex;
+        });
+        const pending = pendingPlaceApproach(e);
+        return "<li><strong>" + escapeHtml(e.friendName) + "</strong> – "
+          + escapeHtml(e.lastSeenText || "Siste fasevalg")
+          + (pending ? "<p>Henvendelse venter på svar.</p>" : here
+            && typeof window.CivicationFriendMessages?.handleCivicationFriendMessageAction === "function"
+            ? '<button type="button" data-place-approach-friend="' + escapeHtml(e.friendId)
+              + '" data-place-approach-location="' + escapeHtml(e.locationId) + '">Henvend deg</button>'
+            : "<p>Reis til stedet i spillet for å henvende deg.</p>")
+          + (!alreadyProposed && typeof window.CivicationFriendMessages?.registerWalkInvitation === "function"
+            ? proposals.map(proposal=>'<button type="button" data-place-approach-friend="'+escapeHtml(e.friendId)
+              +'" data-place-approach-location="'+escapeHtml(e.locationId)
+              +'" data-place-walk-kind="'+escapeHtml(proposal.kind)+'" data-place-walk-start="'+proposal.startMinute
+              +'" data-place-amount="'+escapeHtml(String(proposal.amountMinor??0))+'" data-place-dish="'+escapeHtml(proposal.dishName||"")
+              +'">Foreslå '+escapeHtml(window.CivicationSpatialDayBridge.socialActivityDefinition(proposal.kind).label.toLowerCase())
+              +' kl. '+escapeHtml(clockLabel(proposal.startMinute))+' ('+(proposal.endMinute-proposal.startMinute)+' min · '+escapeHtml(window.CivicationSpatialDayBridge?.fixedCultureEvent?.(proposal.kind)?(proposal.amountMinor/100)+" kr for egen billett":proposal.kind==="restaurant_visit"?proposal.dishName+" · "+(proposal.amountMinor/100)+" kr for deg":"0 kr")+')</button>').join("")
+              +(proposals.length?'<small>Forslag, ikke bekreftet avtale.</small>':"")
+            : alreadyProposed ? "<p>Du har allerede foreslått en aktivitet i dag.</p>" : "")
+          + (here&&e.socialPlaceType==="hospitality_food"&&!alreadyProposed&&!proposals.length
+            ?'<small>Velg en fersk, eksakt priset servering i Kommers før du foreslår besøket. Sjekk også saldo og ledig tid.</small>':"")
+          + "</li>";
+      }).join("") + "</ul>" + planning;
+    } catch (error) {
+      console.warn("[CivicationHistoryGoPlaceLayer] kunne ikke hente sosial kontekst:", error);
+      return '<p class="civi-hg-place-menu-empty">Sosial kontekst er ikke tilgjengelig nå.</p>';
+    }
+  }
+
+  let approachInFlight = false;
+  async function approachAtPlace(place, friendId, locationId, walkStart = null, kind="park_walk", quotedAmount=0,quotedDish="",planPhase="") {
+    if (approachInFlight || !place || !_placeMenu || _placeMenu.root.hidden) return false;
+    approachInFlight = true;
+    try {
+      const engine = window.CivicationFriendsEngine;
+      if (planPhase) {
+        const isCulture=!!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(kind);
+        if ((kind !== "restaurant_visit"&&!isCulture) || walkStart === null) return false;
+        const findPlans=isCulture?culturePlanContacts:diningPlanContacts;
+        const found = (await findPlans(place,window.CivicationCalendar?.getClock?.())).find(row =>
+          row.contact.encounter.friendId === friendId && row.contact.encounter.locationId === locationId &&
+          row.proposal.phase === planPhase&&row.proposal.kind===kind);
+        if (!found || _activeMenuPlace?.id !== place.id || _placeMenu.root.hidden ||
+          found.proposal.startMinute !== walkStart || found.proposal.amountMinor !== quotedAmount ||
+          (!isCulture&&found.proposal.dishName !== quotedDish)) return false;
+        const { contact, model, proposal } = found;
+        const action = engine.handleFriendAction("invite",friendId,
+          {friend:contact.friend,snapshot:contact.snapshot,phase:model.snapshotPhase,locations:model.locations});
+        return action?.ok === true && action.model?.locationId === locationId &&
+          window.CivicationFriendMessages?.registerWalkInvitation?.(action,proposal)?.ok === true;
+      }
+      const model = await engine?.getCityModel?.();
+      if (_activeMenuPlace?.id !== place.id || _placeMenu.root.hidden) return false;
+      const contacts = socialContactsAtPlace(place, model, window.CivicationCalendar?.getClock?.(),
+        window.CivicationTravelState?.getCurrentLocation?.());
+      const contact = contacts.find(c => c.here && c.encounter.friendId === friendId
+        && c.encounter.locationId === locationId);
+      if (!contact) return false;
+      const proposal = walkStart === null ? null : walkProposalAtPlace(place, contact,kind);
+      if (walkStart !== null && (!proposal || proposal.startMinute !== walkStart)) return false;
+      if(window.CivicationSpatialDayBridge?.fixedCultureEvent?.(kind)&&(!proposal||proposal.amountMinor!==quotedAmount))return false;
+      if(kind==="restaurant_visit"&&(!proposal||proposal.amountMinor!==quotedAmount||proposal.dishName!==quotedDish))return false;
+      if (!proposal && pendingPlaceApproach(contact.encounter)) return false;
+      const action = engine.handleFriendAction(proposal ? "invite" : "approach", friendId, {
+        friend: contact.friend, snapshot: contact.snapshot, phase: model.snapshotPhase,
+        locations: model.locations
+      });
+      if (!action?.ok || action.model?.locationId !== locationId) return false;
+      if (proposal) return window.CivicationFriendMessages?.registerWalkInvitation?.(action, proposal)?.ok === true;
+      const result = window.CivicationFriendMessages?.handleCivicationFriendMessageAction?.(action);
+      if (!result?.registered) return false;
+      return true;
+    } catch { return false; }
+    finally { approachInFlight = false; }
   }
 
   function travelMessage(reason) {
@@ -674,6 +926,27 @@
         _placeMenu.people.innerHTML = "<h3>Hvem er her?</h3>" + html;
       }
     });
+    root.addEventListener("click", async event => {
+      const button = event.target?.closest?.("[data-place-approach-friend]");
+      if (!button || button.disabled || !_activeMenuPlace || approachInFlight) return;
+      const place = _activeMenuPlace;
+      const token = ++_peopleRequestToken;
+      button.disabled = true;
+      const walkStart = button.hasAttribute("data-place-walk-start") ? Number(button.getAttribute("data-place-walk-start")) : null;
+      const ok = await approachAtPlace(place, button.getAttribute("data-place-approach-friend"),
+        button.getAttribute("data-place-approach-location"), walkStart,button.getAttribute("data-place-walk-kind")||"park_walk",
+        Number(button.getAttribute("data-place-amount")||0),button.getAttribute("data-place-dish")||"",
+        button.getAttribute("data-place-plan-phase")||"");
+      if (token !== _peopleRequestToken || _activeMenuPlace?.id !== place.id || root.hidden) return;
+      _placeMenu.feedback.textContent = ok
+        ? (walkStart === null ? "Henvendelsen er lagt i Personlige meldinger. Vent på svar."
+          : "Aktiviteten er foreslått i Personlige meldinger. Ingen avtale er bekreftet.")
+        : "Meldingen kunne ikke opprettes. Tid eller kontaktvilkår kan ha endret seg.";
+      _placeMenu.feedback.hidden = false;
+      const html = await buildPeopleForPlaceHtml(place);
+      if (token === _peopleRequestToken && _activeMenuPlace?.id === place.id && !root.hidden)
+        _placeMenu.people.innerHTML = "<h3>Hvem er her?</h3>" + html;
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && _placeMenu && !_placeMenu.root.hidden) closePlaceMenu();
     });
@@ -684,6 +957,9 @@
     const menu = ensurePlaceMenu();
     menu.title.textContent = place.name || place.id;
     menu.kicker.textContent = placeTypeLabel(place);
+    const peopleAction = menu.root.querySelector('[data-place-action="people"]');
+    if (peopleAction) peopleAction.textContent = window.CivicationMealPlan?.hasCuratedDiningPlace?.(String(place.id))
+      ? "Planlegg besøk eller se hvem som er der" : "Se hvem som er der";
     applyRoleSection(place);
     menu.feedback.hidden = true;
     menu.feedback.textContent = "";
@@ -959,6 +1235,7 @@
     getPlaces: () => _places,
     getCatalogPlace,
     openPlaceMenu,
+    socialContactsAtPlace,
     closePlaceMenu,
     visitHistoryGoPlace,
     projectOsloLatLonToCiviXY,

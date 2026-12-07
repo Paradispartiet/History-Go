@@ -66,7 +66,7 @@
     const minor = candidate?.priceMinor;
     if (!Number.isSafeInteger(minor) || minor < 0) return "Pris ikke oppgitt";
     const prefix = candidate.priceKind === "from" ? "Fra " :
-      candidate.priceKind === "multiple" ? "Menypris fra " : "Menypris ";
+      candidate.priceKind === "multiple" ? "Menypris fra " : candidate.priceKind === "exact" ? "Menypris " : "Menypris (pristype ukjent) ";
     return prefix + kr(minor) + " per porsjon (Fysen)";
   }
   function renderRestaurantBudget(host, model, key) {
@@ -126,6 +126,7 @@
         create("p", "Restaurantkjøp gjennomført denne spilluken: " +
           kr(summary.purchasedMinor) + " (allerede trukket fra kontoen).", details);
       }
+      if(summary.diningPurchasedMinor>0)create("p","Gjennomførte sosiale serveringsbesøk denne spilluken: "+kr(summary.diningPurchasedMinor)+" (allerede trukket fra kontoen).",details);
       if (summary.hasUncertainPrices) {
         create("p", "Restbeløpet er en øvre grense basert på kjente og laveste priser. " +
           "Ukjente priser kan øke kostnaden.", details).className = "muted";
@@ -365,6 +366,73 @@
     });
   }
 
+  function renderCafeBudgetPreview(parent,model) {
+    const box=create("details",null,parent);
+    create("summary","Prisoverslag for kafébesøk",box);
+    create("p","Se prisen på din egen servering ved en bestemt avdeling. Ingen avtale, kjøp eller åpningstid bekreftes.",box).className="muted";
+    const form=create("form",null,box);
+    const label=create("label","Søk etter en servering i Oslo",form);
+    const input=create("input",null,label);input.type="search";input.value="kaffe";input.maxLength=80;
+    const submit=create("button","Søk etter menypris",form);submit.type="submit";submit.className="btn";
+    const status=create("p","Kun rettens navn og Oslo sendes til Fysen.",box);status.setAttribute("role","status");
+    const results=create("ul",null,box);
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      submit.disabled=true;results.replaceChildren();
+      status.textContent="Søker etter dokumenterte menypriser …";
+      try {
+        const response=await window.CivicationFysenLiveRestaurants?.lookup?.(input.value,{consent:true});
+        if(response?.status!=="DOCUMENTED_PUBLIC_MENUS"){
+          status.textContent="Ingen ferske, dokumenterte menytreff tilgjengelig.";return;
+        }
+        status.textContent="Velg konkret avdeling og servering. Saldo kontrolleres lokalt.";
+        for(const row of response.results){
+          const item=create("li",null,results);
+          create("strong",row.restaurant.name+" – "+row.dish.name,item);
+          create("p",row.restaurant.address,item);
+          const source=create("a","Menykilde",item);source.href=row.menu.sourceUrl;source.target="_blank";source.rel="noopener noreferrer";
+          const preview=create("button","Beregn kostnad for meg",item);preview.type="button";preview.className="btn";
+          const result=create("p","",item);result.setAttribute("role","status");
+          const mapLink=model.resolveFysenPlace?.(row.restaurant);
+          if(mapLink){
+            create("p","Kartsted: "+mapLink.placeName+" · "+mapLink.buildingAddress,item).className="muted";
+            const select=create("button","Husk servering for dagens besøk",item);select.type="button";select.className="btn";
+            select.addEventListener("click",()=>{
+              const prepared=model.prepareDiningSelection?.(row,Date.now());
+              result.textContent=prepared?.ok
+                ? "Serveringen er valgt for dagens spilldag: "+prepared.quote.dishName+" · "+kr(prepared.quote.amountMinor)+". Ingen betaling eller avtale ennå. Se stedskortet for mulige fiktive møter."
+                : "Valget kunne ikke lagres. Krever fersk, eksakt pris fra restaurantens egen menykilde.";
+            });
+            const map=create("button","Se serveringssted på spillkartet",item);map.type="button";map.className="btn";
+            map.addEventListener("click",()=>{
+              const link=model.resolveFysenPlace(row.restaurant);
+              const layer=window.CivicationHistoryGoPlaceLayer;
+              const known=layer?.getPlaces?.()?.find(p=>p.id===link?.placeId);
+              if(!known||typeof layer.openPlaceMenu!=="function"||typeof window.CivicationSpatialDayBridge?.openMap!=="function"){
+                result.textContent="Det registrerte kartstedet er ikke lastet ennå.";return;
+              }
+              window.CivicationSpatialDayBridge.openMap({place_id:known.id,label:known.name,purpose:"activity",source:"fysen_curated_link"});
+              layer.openPlaceMenu(known);
+            });
+          }else create("p","Ingen entydig kobling til et spillsted ennå.",item).className="muted";
+          preview.addEventListener("click",()=>{
+            const quote=model.previewCafeVisit(row,row.restaurant.id,Date.now());
+            if(!quote.ok){
+              result.textContent=quote.reason==="NOK_NOT_ACTIVE"?"Aktiver kroneøkonomi for å beregne saldo.":quote.reason==="EXACT_PRICE_REQUIRED"?"Krever en eksakt menypris, ikke fra-pris eller ukjent pristype.":"Menypris eller avdelingsopplysninger kunne ikke bekreftes. Søk på nytt.";return;
+            }
+            result.textContent="Én servering: "+kr(quote.amountMinor)+". Saldo: "+kr(quote.balanceMinor)
+              +". Etter eventuelt kjøp: "+kr(quote.afterPurchaseMinor)+". "
+              +(quote.affordable?"Prisen dekkes av saldoen.":"Prisen overstiger saldoen.")
+              +(quote.remainingRestaurantBudgetMinor===null?"":" Beregnet restaurantbudsjett etter plan og servering: "+kr(quote.remainingRestaurantBudgetMinor)+".")
+              +(quote.hasUncertainPlans?" Andre planlagte priser er delvis ukjente.":"")
+              +" Kun prisoverslag; ingen penger trukket.";
+          });
+        }
+      }catch{status.textContent="Menyoppslaget kunne ikke gjennomføres.";}
+      finally{submit.disabled=false;}
+    });
+  }
+
   function render() {
     const host = document.getElementById("civiWeeklyMealPlanPanel");
     const model = window.CivicationMealPlan;
@@ -555,6 +623,7 @@
       }
     });
     renderNearbyRestaurants(routeInfo);
+    renderCafeBudgetPreview(host,model);
     create("p", "Valgene og handlelisten lagres privat i denne nettleseren.", host).className = "muted";
   }
   window.CivicationMealPlanUI = Object.freeze({ render });

@@ -266,7 +266,9 @@
         statement.appendChild(node("p", "Utbetalt lønn: " + money(cashFlow.incomeCents / 100) + " kr"));
         statement.appendChild(node("p", "Betalte regninger: " + money(cashFlow.invoiceCents / 100) + " kr"));
         statement.appendChild(node("p", "Varekjøp: " + money(cashFlow.groceryCents / 100) + " kr"));
-        statement.appendChild(node("p", "Billettkjøp: " + money(cashFlow.transportCents / 100) + " kr"));
+        statement.appendChild(node("p", "Transportbilletter: " + money(cashFlow.transportCents / 100) + " kr"));
+        statement.appendChild(node("p", "Restaurantbesøk: " + money(cashFlow.restaurantCents / 100) + " kr"));
+        statement.appendChild(node("p", "Kulturbilletter: " + money(cashFlow.cultureCents / 100) + " kr"));
         statement.appendChild(node("p", "Utbetalt totalt: " + money(cashFlow.expenseCents / 100) + " kr"));
         statement.appendChild(node("p", "Inn minus ut: " + money(cashFlow.netCents / 100) + " kr"));
         statement.appendChild(node("p", "Lønn føres på utbetalingsdatoen. Varekjøp føres ved kjøp; bruk av varen endrer bare beholdningen. Budsjettanslag inngår ikke som betalinger."));

@@ -336,6 +336,27 @@
     return next;
   }
 
+  // Shared duration policy for forecasts only. This is not a travel
+  // authorization: the actual phase and quote checks still apply on departure.
+  function estimateMapTravelMinutes(placeId) {
+    const clock = root.CivicationCalendar?.getClock?.();
+    const id = String(placeId || "").trim();
+    if (!id || !Number.isInteger(clock?.dayIndex) || clock.dayIndex < 1
+        || !Number.isInteger(clock?.currentMinutes)) return null;
+    const from = getCurrentLocation();
+    const here = from?.status === "arrived" && from.dayIndex === clock.dayIndex
+      && from.placeId === id && Number.isInteger(from.calendarMinute)
+      && from.calendarMinute <= clock.currentMinutes;
+    if (here) return 0;
+    const catalog = root.CivicationHistoryGoPlaceLayer;
+    const target = catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
+      || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
+    const quote = previewMapTravel(target);
+    // For forecasts retain the duration when today's phase is too short.
+    // Callers independently check the relevant deadline/phase boundary.
+    return Number.isInteger(quote?.durationMinutes)?quote.durationMinutes:null;
+  }
+
   function mapCoordinates(place) {
     const { lat, lon } = place || {};
     // This layer models Oslo. Reject missing coordinates and points from an
@@ -584,6 +605,7 @@
     updateState,
     handleTravelRequest,
     previewMapTravel,
+    estimateMapTravelMinutes,
     takeMapTravel,
     travelAcrossDayPhase,
     getActiveMapTrip,
