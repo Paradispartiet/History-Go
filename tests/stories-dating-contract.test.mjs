@@ -181,6 +181,57 @@ const cases = [
     },
     "date": "Kring 1160",
     "ok": false
-  }
+  },
+{
+  "year": null,
+  "dating": {
+    "kind": "unknown",
+    "label": "Ukjend datering",
+    "reason": "Registeret oppgjev ikkje alder."
+  },
+  "date": "Ukjend datering",
+  "ok": true
+},
+{
+  "year": null,
+  "dating": {
+    "kind": "unknown",
+    "label": "Ukjend datering",
+    "reason": " "
+  },
+  "date": "Ukjend datering",
+  "ok": false
+},
+{
+  "year": 1900,
+  "dating": {
+    "kind": "unknown",
+    "label": "Ukjend datering",
+    "reason": "Alder ukjend."
+  },
+  "date": "Ukjend datering",
+  "ok": false
+},
+{
+  "year": null,
+  "dating": {
+    "kind": "unknown",
+    "label": "Ukjend datering",
+    "reason": "Alder ukjend.",
+    "year": 1900
+  },
+  "date": "Ukjend datering",
+  "ok": false
+},
+{
+  "year": null,
+  "dating": {
+    "kind": "unknown",
+    "label": "Ukjend datering",
+    "reason": "Alder ukjend."
+  },
+  "date": "1900",
+  "ok": false
+}
 ];
 for (const [i, c] of cases.entries()) test("Story dating contract "+i, () => assert.equal(validateStoryDating(c.year,c.dating,c.date) === null,c.ok));

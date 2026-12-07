@@ -10,7 +10,8 @@ export function validateStoryDating(year: unknown, dating: any, episodeDate: unk
     approximate: ["kind", "label", "year"],
     range: ["kind", "label", "start_year", "end_year"],
     period: ["kind", "label"],
-    age: ["kind", "label", "years_ago"]
+    age: ["kind", "label", "years_ago"],
+    unknown: ["kind", "label", "reason"]
   };
   if (!Object.hasOwn(allowed, dating.kind)) return "ukjent dating.kind";
   if (Object.keys(dating).some(key => !allowed[dating.kind].includes(key))) return "uventet felt i dating";
@@ -18,6 +19,7 @@ export function validateStoryDating(year: unknown, dating: any, episodeDate: unk
     case "approximate": return integer(dating.year) ? null : "omtrentlig år må være heltall";
     case "range": return integer(dating.start_year) && integer(dating.end_year) && dating.start_year <= dating.end_year ? null : "dateringsintervall må ha ordnede heltallsgrenser";
     case "period": return null;
+    case "unknown": return nonblank(dating.reason) ? null : "ukjent datering krever begrunnelse";
     case "age": return integer(dating.years_ago) && dating.years_ago > 0 ? null : "geologisk alder må være et positivt heltall";
   }
   return "ukjent dating.kind";

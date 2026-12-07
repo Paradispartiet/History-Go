@@ -124,8 +124,9 @@ For `episode_v1` kreves i tillegg:
   - `{"kind":"range","label":"410–560 e.Kr.","start_year":410,"end_year":560}`
   - `{"kind":"period","label":"Bronsealderen"}`
   - `{"kind":"age","label":"For kring 11 300 år sidan","years_ago":11300}`
+  - `{"kind":"unknown","label":"Ukjend datering","reason":"Kulturminneregisteret oppgjev ikkje ei sikker datering."}`. Brukes bare ved en konkret dokumentert hendelse eller et kulturminne med uavklart alder, ikke for å gjøre generelle stedsbeskrivelser til episoder. Begrunnelsen er obligatorisk; registreringsår er ikke objektets alder.
   - Ikke bruk en konstruert dato, et vilkårlig midtpunkt i et intervall eller et moderne registreringsår som erstatning for den faktiske hendelsen. En datert arkeologisk undersøkelse kan være episodeanker dersom undersøkelsen selv er fortellingens hovedhendelse.
-  - Perioder og geologisk alder vises med original etikett, uten å late som at de er kalenderår. Omtrentlige år og intervaller sorteres på henholdsvis oppgitt år og startår. Dateringer som ikke kan dokumenteres blir stående som legacy inntil videre.
+  - Perioder og geologisk alder vises med original etikett, uten å late som at de er kalenderår. Omtrentlige år og intervaller sorteres på henholdsvis oppgitt år og startår. Ukjente dateringer vises med etiketten og har ikke numerisk sorteringsanker. Fortellinger uten en dokumentert hendelse blir stående som legacy inntil videre.
 - minst to kildeobjekter med `title` og HTTPS-`url`;
 - et `episode`-objekt med:
   - `actors`;
