@@ -158,7 +158,7 @@ jobs:
           node --test tests/politikk-comparative-evidence-lab-wave11.test.mjs
           node --test tests/politikk-comparative-evidence-lab-wave12.test.mjs
           node --test tests/politikk-comparative-evidence-lab-wave13.test.mjs
-          node --experimental-strip-types scripts/knowledge-canonical-data.mts --check
+          npm run knowledge:canonical:check
           node --test tests/politikk-theory-integrity.test.mjs
           node --test tests/politikk-curriculum-architecture.test.mjs tests/politikk-fag-integration.test.mjs tests/fagverk-politikk-runtime-equivalence.test.mjs
           node scripts/audit-fagverk-general-engine.mjs
