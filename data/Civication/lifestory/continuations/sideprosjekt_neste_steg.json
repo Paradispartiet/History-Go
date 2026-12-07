@@ -53,7 +53,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Etter lysten til å bygge",
-      "tekst": "Du tar fram prosjektarket. Det du gjorde tidligere, står i historieboka. Nå lurer du på om du vil sjekke hva du faktisk bruker, før du bygger mer.",
+      "tekst": "Du tar fram prosjektarket. Før du bygger videre, kan du undersøke om det hjelper deg å finne igjen ideene dine.",
       "valg": [
         {
           "id": "undersok",
@@ -100,7 +100,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Etter lysten til å bygge",
-      "tekst": "Du beholdt en time til sideprosjektet i forrige kapittel. Nå vurderer du hva den tiden skal brukes på, før du legger til flere funksjoner.",
+      "tekst": "Du satte av en time til sideprosjektet i forrige kapittel. Du kan bruke den på å undersøke hvordan prosjektarket fungerer, i stedet for å legge til nye funksjoner.",
       "valg": [
         {
           "id": "undersok",
@@ -145,7 +145,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Etter lysten til å bygge",
-      "tekst": "Du lot prosjektet hvile i forrige kapittel. Ingen ny frist har dukket opp. Vil du selv ta fram arket til en liten gjennomgang, eller la det ligge videre?",
+      "tekst": "Du la prosjektet bort i forrige kapittel. Nå kan du ta fram arket igjen eller la det ligge.",
       "valg": [
         {
           "id": "undersok",
@@ -190,12 +190,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et ark som ikke åpner seg selv",
-      "tekst": "Du setter deg hjemme og prøver å følge den ene bruken du hadde i tankene. Arket hjelper deg å huske en idé, men du må fortsatt lete blant notatene for å finne den.",
+      "tekst": "Du prøver å finne igjen en idé ved hjelp av prosjektarket. Arket minner deg om ideen, men du må fortsatt lete blant notatene for å finne detaljene.",
       "valg": [
         {
           "id": "noter",
           "tekst": "Skriv én enkel overskrift, og stopp der",
-          "konsekvensTekst": "Du gir arket en overskrift og legger det bort. Du har gjort én liten endring, uten å love support.",
+          "konsekvensTekst": "Du gir arket en overskrift, slik at det blir lettere å finne igjen.",
           "effekter": {
             "flagg": {
               "sideprosjekt_neste_notert": true
@@ -235,7 +235,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Ingen prosjektavtale i dag",
-      "tekst": "Du valgte å la denne muligheten ligge. Du har ingen ny avtale med Lea eller noen leveranse som venter.",
+      "tekst": "Du valgte å la prosjektet ligge. Du kan bruke dagen på andre ting eller beholde et lite notat til senere.",
       "valg": [
         {
           "id": "fri",
@@ -280,7 +280,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En liten endring får en pris i tid",
-      "tekst": "Du ser på tiden den lille gjennomgangen tok. Vil du gi prosjektet et fast, lite tidsrom, eller bare ta det fram når du trenger det?",
+      "tekst": "Du ser på prosjektarket. Vil du sette av en fast halvtime til å arbeide med det, eller ta det fram ved behov?",
       "valg": [
         {
           "id": "behold",
@@ -325,7 +325,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En mulighet som får ligge",
-      "tekst": "Denne runden tok du ikke opp nytt prosjektarbeid. Notatene finnes fortsatt, uten en ny frist.",
+      "tekst": "Du har ikke tatt opp prosjektarbeidet igjen. Notatene ligger fortsatt tilgjengelig.",
       "valg": [
         {
           "id": "behold_notat",
@@ -370,12 +370,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Dette står i historieboka",
-      "tekst": "Du legger bort prosjektarket for kvelden. Både denne runden og de tidligere kapitlene ligger i historieboka.",
+      "tekst": "Det er kveld. Du legger prosjektarket bort.",
       "valg": [
         {
           "id": "lukk",
           "tekst": "Lukk arket for kvelden",
-          "konsekvensTekst": "Du avslutter kapittelet. Kalenderen får ingen nye avtaler av dette valget.",
+          "konsekvensTekst": "Du avslutter arbeidet for kvelden.",
           "effekter": {
             "flagg": {
               "sideprosjekt_neste_kapittel_avsluttet": true
@@ -637,7 +637,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "To kort og en brettet kant",
-      "tekst": "Lea ringer med den lille pappmodellen foran seg. Hun har brettet hjørnet der kortet pleide å sette seg fast. «Jeg har ti minutter før jeg må rydde», sier hun. Hun vil prøve ett tynt og ett tykt kort mens du ser på video. Det er hennes modell, ikke prototypen du arbeider med selv. Du hadde bedt om en oppdatering, men det betyr ikke at du skylder henne en arbeidskveld.",
+      "tekst": "Lea ringer med kortmodellen foran seg. Hun har brettet hjørnet der kortene satte seg fast. «Jeg har ti minutter før jeg må rydde. Skal vi prøve et tynt og et tykt kort?» Hun holder modellen foran kameraet.",
       "conditions": {
         "flagg": {
           "wa_c03_avslutning": "folg_med"
@@ -679,7 +679,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Leas arbeidsbord etter avlysningen",
-      "tekst": "Du ser for deg pappmodellen som Lea hadde gjort klar da du avlyste telefonprøven. Du har allerede sagt unnskyld. Likevel tar du deg i å åpne samtalen med henne igjen, som om en ny melding kunne gi tilbake tiden hun brukte på å rigge til. Hun har ikke bedt deg prøve noe på nytt. Du har mer overskudd i dag, men du vet ikke hva hun trenger.",
+      "tekst": "Du har beklaget at du avbrøt telefonprøven. Lea har ikke bedt deg om en ny test. Vil du spørre hvordan det går med modellen eller la beklagelsen stå?",
       "conditions": {
         "flagg": {
           "wa_c03_avslutning": "beklaget"
@@ -718,7 +718,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Du savner saksa på arbeidsbordet",
-      "tekst": "Du sa at du gjerne ville høre hvordan Leas pappmodell utviklet seg, men du har ikke sett den på en stund. Mens du rydder skuffen, finner du en saks som minner om alle gangene dere lette etter hennes. Du har lyst til å sende en melding. Samtidig husker du hvor fort et lite spørsmål kan bli til et ja til flere timers arbeid.",
+      "tekst": "Du har spurt om Leas kortmodell tidligere. Du kan sende henne en hilsen og spørre hvordan arbeidet går, uten å avtale en ny prøve.",
       "conditions": {
         "flagg": {
           "wa_c03_avslutning": "hilsen"
@@ -757,7 +757,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Bildet av kortet som satt fast",
-      "tekst": "Du finner et gammelt bilde av det tykke kortet som satt fast i Leas pappspor. Du husker at dere begge tok tak og lo da det ikke ville løsne. Nå er din del av samarbeidet avsluttet. Du er glad for å ha hjulpet, men du kjenner også et lite stikk av å stå utenfor det hun bygger videre. Et minne kan få være fint uten å bli en ny arbeidsoppgave.",
+      "tekst": "Du finner bildet av Leas kortmodell. Under telefonprøven satte ett av kortene seg fast i svingen. Du avsluttet ditt bidrag etterpå. Nå kan du sende henne en hilsen eller fortsette med egne planer.",
       "conditions": {
         "flagg": {
           "wa_c03_avslutning": "bidrag_avsluttet"
@@ -796,7 +796,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Rigget klart for ingenting",
-      "tekst": "Du ser tidspunktet for telefonprøven du avlyste. Lea hadde allerede rigget modellen da beskjeden kom. Hun svarte bare «greit», og du vet ikke om hun var sint eller bare travel. Du har ingen prøveresultater å gi henne. Det vanskeligste nå er å erkjenne at tiden hennes var ekte selv om forsøket ikke ble noe av.",
+      "tekst": "Du ser tidspunktet for telefonprøven du avbrøt. Lea hadde satt av tid og gjort modellen klar. Dere fikk ikke gjennomført testen.",
       "conditions": {
         "flagg": {
           "wa_c03_avslutning": "avlyst"
@@ -816,7 +816,7 @@
         {
           "id": "egen_tid",
           "tekst": "Få orden på egne avtaler før du lover hjelp til andre igjen",
-          "konsekvensTekst": "Du rydder opp i en dobbeltbooking i kalenderen. Det gir ikke Lea tiden tilbake, men du har gjort noe med årsaken til at du rotet det til.",
+          "konsekvensTekst": "Du ser over kalenderen for å unngå en ny avtale du ikke kan holde. Det gir ikke Lea timen tilbake.",
           "effekter": {
             "flagg": {
               "wa_b_c03_spor": "egen_tid"
@@ -835,7 +835,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Bildet av bordet du savner",
-      "tekst": "Lea sender et bilde av papprester, en kopp te og den saksa dere alltid lette etter. Du hadde bedt om pause fra prøvene og mente det. Likevel savner du den enkle praten som oppsto når dere arbeidet side om side. Du er redd et svar skal høres ut som at du er tilbake i prosjektet. Kanskje kan du savne en person uten å ta på deg oppgaven.",
+      "tekst": "Lea sender et bilde av papprester, en kopp te og en saks. Du takket nei til å delta i testen. Du kan svare på bildet uten å ta på deg prosjektarbeid.",
       "conditions": {
         "flagg": {
           "wa_c03_avslutning": "pause"

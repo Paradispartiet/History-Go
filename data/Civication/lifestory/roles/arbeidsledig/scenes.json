@@ -11,7 +11,7 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Meldekort må sendes innen fristen",
-      "tekst": "Du legger en skive brød på tallerkenen da telefonen lyser. NAV minner deg om meldekortet, som må sendes før klokka tolv i morgen. I samme melding står det at de mangler dokumentasjon fra den forrige jobben din. Du har også en avtalt veiledersamtale i morgen formiddag. To ting må ordnes, og du er allerede sent ute med frokosten.",
+      "tekst": "Du har akkurat satt brødskiva på tallerkenen da telefonen lyser. NAV minner deg om at meldekortet må sendes før klokka tolv i morgen. De mangler også dokumentasjon fra den forrige jobben din. Du har en avtalt samtale med veilederen i morgen formiddag.",
       "valg": [
         {
           "id": "send_naa",
@@ -33,7 +33,7 @@
               }
             }
           },
-          "konsekvensTekst": "Meldekortet er sendt. Dokumentasjonen på forrige arbeidsforhold er fortsatt en egen oppgave; du har ikke sendt den ved å fylle ut kortet.",
+          "konsekvensTekst": "Du fyller ut og sender meldekortet. Arbeidsdokumentene ligger fortsatt i mappa.",
           "livsstil": [
             "process"
           ],
@@ -63,7 +63,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du legger telefonen med skjermen ned. Kortet må fortsatt sendes før klokka tolv i morgen, og arbeidsdokumentene må leveres separat.",
+          "konsekvensTekst": "Du legger telefonen med skjermen ned. Fristen er fortsatt klokka tolv i morgen.",
           "livsstil": [
             "avoidance"
           ]
@@ -110,7 +110,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "«Kan du forklare hullet i CV-en?»",
-      "tekst": "Svar på søknaden du sendte forrige uke: de vil ha en kort redegjørelse for månedene uten jobb før de går videre. Du ser på markøren som blinker i det tomme svarfeltet.",
+      "tekst": "En e-post fra arbeidsgiveren ligger øverst i innboksen. Før de går videre med søknaden, vil de vite hva du har gjort i månedene uten jobb. Du åpner svarfeltet.",
       "valg": [
         {
           "id": "aerlig",
@@ -138,7 +138,7 @@
               }
             }
           },
-          "konsekvensTekst": "Det tok tre setninger og kostet mer enn det så ut som. Men det er tre setninger du kan stå for i et intervju.",
+          "konsekvensTekst": "Du sender tre setninger om perioden uten jobb, søknadene du har sendt og det du har brukt tida på.",
           "livsstil": [
             "legitimacy"
           ]
@@ -163,7 +163,7 @@
               }
             }
           },
-          "konsekvensTekst": "Det leser bedre. Helt til noen i et intervju spør hvilke prosjekter — og du må pynte videre på pynten.",
+          "konsekvensTekst": "Du sender en forklaring om en frilansperiode med egne prosjekter. Du har ennå ikke gitt konkrete eksempler på prosjektene.",
           "livsstil": [
             "shortcut"
           ]
@@ -196,7 +196,7 @@
               }
             }
           },
-          "konsekvensTekst": "«Selvfølgelig,» svarer bekjenten på sekunder. «Og si fra hvis du vil at jeg skal høre rundt.» Nettverket er større enn det føles på de stille dagene.",
+          "konsekvensTekst": "Bekjenten svarer: «Ja, du kan sette meg opp som referanse. Jeg kan også høre litt rundt.» E-posten til arbeidsgiveren gjenstår.",
           "livsstil": [
             "opportunism"
           ]
@@ -214,11 +214,11 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Dagen flyter uten ramme",
-      "tekst": "Klokka er 14:30. Søknadssvaret og meldekortet har tatt oppmerksomhet; resten av ettermiddagen er din. Hva vil du bruke den til?",
+      "tekst": "Det er ettermiddag. På bordet ligger notatboka og telefonen. Du har lyst til å komme deg litt ut, men du kan også bruke tida på noe hjemme. Hva vil du gjøre?",
       "valg": [
         {
           "id": "bygg_ramme",
-          "tekst": "Sett opp en enkel plan for resten av dagen og i morgen",
+          "tekst": "Legg en enkel plan for resten av dagen og i morgen",
           "tone": "strukturert",
           "skills_practice": {
             "skill_id": "agency",
@@ -242,14 +242,14 @@
               }
             }
           },
-          "konsekvensTekst": "Tre punkter på en lapp. Det er ikke en jobb, men det er en ramme — og i morgen starter ikke på null.",
+          "konsekvensTekst": "Du skriver ned tre gjøremål og velger hva du vil begynne med.",
           "livsstil": [
             "process"
           ]
         },
         {
           "id": "bruk_tiden_paa_kunnskap",
-          "tekst": "Bruk resten av dagen på å lære noe — kunnskap er det som åpner dører",
+          "tekst": "Utforsk History Go og finn noe du vil lære mer om",
           "tone": "byggende",
           "effekter": {
             "meters": {
@@ -267,14 +267,14 @@
               }
             }
           },
-          "konsekvensTekst": "Et par timer med hodet i noe du faktisk vil kunne. Merker og kunnskap er det arbeidsgivere i denne byen ser etter — det er sånn jobbtilbudene kommer.",
+          "konsekvensTekst": "Du bestemmer deg for å utforske History Go. Der kan du velge hva du vil undersøke.",
           "handling": {
             "type": "gaa_til_quiz"
           }
         },
         {
           "id": "eget_prosjekt",
-          "tekst": "Bruke ettermiddagen på et eget prosjekt — skrive, male, lage noe",
+          "tekst": "Bruk litt tid på å skrive, tegne eller lage noe",
           "tone": "skapende",
           "skills_practice": {
             "skill_id": "creativity",
@@ -298,14 +298,14 @@
               }
             }
           },
-          "konsekvensTekst": "Tre timer forsvant inn i prosjektet uten at du merket det. Ingen betaler deg for det — ennå — men du har laget noe i dag.",
+          "konsekvensTekst": "Du tar fram det du trenger og arbeider med noe eget. Du har ingen avtale om betaling.",
           "livsstil": [
             "craft"
           ]
         },
         {
           "id": "ta_en_oel_paa_puben",
-          "tekst": "Gå ned på puben og ta en øl — du trenger å se folk",
+          "tekst": "Gå på puben og kjøp en øl (90 kroner i fortellingen)",
           "tone": "sosial",
           "effekter": {
             "meters": {
@@ -326,14 +326,14 @@
               }
             }
           },
-          "konsekvensTekst": "Bekjenten sitter der som vanlig og kjenner noen som «kanskje trenger folk». Ølen koster nitti kroner. Du blir sittende litt lenger enn du hadde tenkt.",
+          "konsekvensTekst": "Du treffer bekjenten på puben. Han kjenner noen som «kanskje trenger folk». Ølen koster nitti kroner.",
           "livsstil": [
             "nightlife"
           ]
         },
         {
           "id": "la_skli",
-          "tekst": "La dagen skli — du orker ikke mer i dag",
+          "tekst": "Ta det rolig uten å legge en ny plan",
           "tone": "resignert",
           "effekter": {
             "meters": {
@@ -350,7 +350,7 @@
               }
             }
           },
-          "konsekvensTekst": "Skjermen lyser til det blir mørkt ute. Ingen merket det. Det er det verste med det.",
+          "konsekvensTekst": "Du blir sittende en stund med telefonen. Notatboka ligger fortsatt åpen på bordet.",
           "livsstil": [
             "avoidance"
           ]
@@ -376,7 +376,7 @@
         }
       },
       "tittel": "Fristen er i dag kl 12",
-      "tekst": "Du våkner med den lille støkken: meldekortet. Fristen er i dag kl 12, og «i kveld» i går ble aldri noe av.",
+      "tekst": "Du våkner og ser på telefonen. Meldekortet du utsatte i går, er fremdeles ikke sendt. Fristen er klokka tolv i dag.",
       "valg": [
         {
           "id": "send_foer_frokost",
@@ -402,7 +402,7 @@
               }
             }
           },
-          "konsekvensTekst": "Kortet går inn før fristen. Du har stoppet kortfristen fra å bli et problem; dokumentene må fortsatt avklares separat.",
+          "konsekvensTekst": "Du sender kortet før fristen. Dokumentene fra forrige jobb må fortsatt håndteres separat.",
           "livsstil": [
             "process"
           ]
@@ -451,7 +451,7 @@
         }
       },
       "tittel": "Meldekortet er registrert",
-      "tekst": "Telefonen vibrerer mens du tar på deg skoene. Meldekortet du sendte i går, står som registrert. Du kjenner skuldrene senke seg et øyeblikk. Så ser du arbeidsavtalen som fortsatt ligger på bordet. Den må leveres for seg; et registrert meldekort betyr ikke at resten av saken er ferdig.",
+      "tekst": "Telefonen vibrerer mens du tar på deg skoene. Meldekortet fra i går står som registrert. Dokumentkravet fra den forrige jobben er en egen sak.",
       "valg": [
         {
           "id": "svar_takk",
@@ -498,7 +498,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du legger dokumentene i en mappe for senere. Meldekortet er registrert, men du har fortsatt noe å gjøre."
+          "konsekvensTekst": "Du legger fra deg telefonen og fortsetter med dagens gjøremål."
         }
       ],
       "stedId": "hjem"
@@ -513,11 +513,11 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "«Hva kan du — egentlig?»",
-      "tekst": "Veilederen ringer til det avtalte tidspunktet. «Vi holder dokumentasjonskravet atskilt fra veien videre. Hva kan du, og hva ønsker du å bruke tida til?» Samtalen avgjør verken en ytelse eller et jobbtilbud.",
+      "tekst": "Veilederen ringer til avtalt tid. «Vi må følge opp dokumentene fra den gamle jobben. Men jeg vil også høre litt om hva du kan, og hvilke jobber du ser etter.»",
       "valg": [
         {
           "id": "sats_paa_kunnskap",
-          "tekst": "Bygg på det du kan — og lær mer av byen rundt deg",
+          "tekst": "Fortell hva du vil lære, og utforsk det i History Go",
           "tone": "byggende",
           "effekter": {
             "relasjoner": {
@@ -537,7 +537,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du skriver ett læringspunkt på lappen mens dere snakker. Etter samtalen kan du følge det opp i byen; foreløpig er det et sted å begynne.",
+          "konsekvensTekst": "Du forteller veilederen hva du vil lære mer om. Etter samtalen vil du undersøke emnet i History Go.",
           "handling": {
             "type": "gaa_til_quiz"
           }
@@ -588,7 +588,7 @@
         }
       },
       "tittel": "Enda en kveld som ligner på dagen",
-      "tekst": "Kvelden skiller seg ikke fra dagen lenger — alt flyter i ett. Du vet at det er rammen som mangler, ikke viljen.",
+      "tekst": "Det er kveld. Du ser på det du hadde tenkt å bruke dagen til. Flere timer har gått uten at du kom i gang. Morgendagen står foreløpig åpen.",
       "valg": [
         {
           "id": "legg_en_plan",
@@ -608,7 +608,7 @@
               }
             }
           },
-          "konsekvensTekst": "Tre punkter, ett klokkeslett. Morgendagen har fått en kant å starte fra.",
+          "konsekvensTekst": "Du skriver tre gjøremål på en lapp og velger når du skal begynne.",
           "livsstil": [
             "process"
           ]
@@ -630,7 +630,7 @@
               }
             }
           },
-          "konsekvensTekst": "«I morgen» er det ordet som har båret flest tomme dager. Du vet det. Du sier det likevel.",
+          "konsekvensTekst": "Du legger fra deg lappen uten å bestemme hva du skal gjøre i morgen.",
           "livsstil": [
             "avoidance"
           ]
@@ -648,11 +648,11 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Svar på søknaden",
-      "tekst": "Du åpner svaret fra arbeidsgiveren mens kaffen blir kald: «Takk for utdypingen. Vi har valgt å gå videre med en annen kandidat.» Du leser e-posten to ganger. Det er et avslag på denne stillingen, ikke en dom over alle muligheter du har. Likevel kjennes det tungt akkurat nå.",
+      "tekst": "Mens kaffen står på bordet, åpner du svaret fra arbeidsgiveren: «Takk for utdypingen. Vi har valgt å gå videre med en annen kandidat.» E-posten sier ikke hvorfor de valgte den andre.",
       "valg": [
         {
           "id": "les_hva_de_saa_etter",
-          "tekst": "Se over kravene i annonsen og velg én ferdighet du kan dokumentere bedre",
+          "tekst": "Undersøk jobbkravene i karrierepanelet",
           "tone": "byggende",
           "livsstil": [
             "legitimacy",
@@ -678,7 +678,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du finner ett konkret krav du ikke kunne vise tydelig nok. Det får en ring rundt seg i notatboka; du trenger ikke løse hele arbeidslivet i dag.",
+          "konsekvensTekst": "Du bestemmer deg for å se nærmere på kravene til aktuelle stillinger.",
           "handling": {
             "type": "aapne_karriere"
           }
@@ -704,7 +704,7 @@
               }
             }
           },
-          "konsekvensTekst": "Før lunsj har du sendt tre nye søknader. Du er sliten etterpå, men det finnes tre faktiske henvendelser der det før bare var en tom innboks."
+          "konsekvensTekst": "Du finner tre aktuelle utlysninger og sender søknadene før lunsj."
         },
         {
           "id": "lukk_lokket",
@@ -727,7 +727,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du lukker lokket og går en tur. Søknadene venter til i morgen; akkurat nå trenger du å bli ferdig med å være skuffet."
+          "konsekvensTekst": "Du lukker PC-en og går en tur. Du lar nye søknader vente til i morgen."
         }
       ],
       "conditions": {
@@ -750,11 +750,11 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Det du kan — svart på hvitt",
-      "tekst": "Du lager en liste over det du kan vise fram og det du vil lære. Den skal hjelpe deg å velge videre, enten du følger søknadssporet eller bruker mer tid på et miljø utenfor det. En plan er ikke det samme som dokumentert kompetanse.",
+      "tekst": "Du tar fram et ark og deler det i to: erfaringer du kan vise til, og ferdigheter du vil utvikle. Lista kan brukes når du velger hva du skal bruke tida på.",
       "valg": [
         {
           "id": "velg_ett_hull",
-          "tekst": "Velge ett hull i lista og begynne å tette det med kunnskap",
+          "tekst": "Velg én ferdighet og utforsk fagstoff i History Go",
           "tone": "målrettet",
           "livsstil": [
             "craft",
@@ -774,7 +774,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du setter en ring rundt ett punkt og finner en oppgave å begynne med. Resten av lista får ligge. Dette vil ta mer enn én ettermiddag.",
+          "konsekvensTekst": "Du velger én ferdighet du vil utvikle. I History Go kan du lete etter relevant fagstoff.",
           "handling": {
             "type": "gaa_til_quiz"
           }
@@ -826,7 +826,7 @@
               }
             }
           },
-          "konsekvensTekst": "Du skriver ned en faktisk situasjon, handlingen din og resultatet. Nå kan du forklare erfaringen uten å overdrive den. Det er ikke en ny kvalifikasjon og heller ikke et jobbtilbud."
+          "konsekvensTekst": "Du beskriver en konkret situasjon fra tidligere arbeid, hva du gjorde og hvilket resultat det ga. Notatet kan brukes i et intervju."
         }
       ],
       "stedId": "hjem"
@@ -842,7 +842,7 @@
       "tilgjengelighet": "start",
       "prioritet": 7,
       "tittel": "Det som ikke følger med meldekortet",
-      "tekst": "Du åpner mappa fra forrige jobb. Arbeidsavtalen ligger der, men du er usikker på om vedlegget om sluttdatoen er godt nok. Meldekortet har ikke med seg disse filene.",
+      "tekst": "Du åpner mappa fra forrige jobb. Arbeidsavtalen ligger der sammen med et vedlegg om sluttdatoen. Du er usikker på om vedlegget er tilstrekkelig.",
       "valg": [
         {
           "id": "last_opp",
@@ -890,7 +890,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Dokumentene er mottatt",
-      "tekst": "NAV kvitterer for dokumentene som faktisk er sendt. Meldekortet behandles separat. Du trenger ikke gå gjennom dokumentinnsendingen en gang til.",
+      "tekst": "NAV har kvittert for dokumentene som ble sendt. Du kan arkivere kvitteringen. Meldekortet har sin egen frist.",
       "valg": [
         {
           "id": "arkiver",
@@ -906,7 +906,7 @@
               }
             }
           },
-          "konsekvensTekst": "Dokumentkravet er ryddet for denne uka. NAV tar mindre plass; meldekortfristen forsvinner ikke dersom kortet fortsatt er utsatt."
+          "konsekvensTekst": "Du lagrer mottakskvitteringen. Dokumentene er levert; meldekortet må fortsatt følges opp dersom det ikke er sendt."
         }
       ],
       "conditions": {
@@ -926,7 +926,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Bekreftelsen kom",
-      "tekst": "Tidligere arbeidsgiver sender bekreftelsen du ba om i går. Den ligger øverst i innboksen. Arbeidsavtalen ligger fortsatt i mappa; begge må videre til NAV.",
+      "tekst": "Det ligger en bekreftelse fra den tidligere arbeidsgiveren i innboksen. Arbeidsavtalen ligger i mappa. NAV trenger fortsatt dokumentene.",
       "valg": [
         {
           "id": "send_videre",
@@ -949,7 +949,7 @@
               }
             }
           },
-          "konsekvensTekst": "Dokumentene er sendt videre. Du får en mottakskvittering; du har ikke fått en avgjørelse om penger."
+          "konsekvensTekst": "Du sender bekreftelsen og arbeidsavtalen til NAV. Mottakskvitteringen dukker opp på skjermen."
         },
         {
           "id": "la_ligge",
@@ -987,7 +987,7 @@
       "tilgjengelighet": "start",
       "prioritet": 11,
       "tittel": "Fristen du utsatte",
-      "tekst": "Fristen gikk ut ved lunsjtider i går. Meldekortet ligger fortsatt usendt, og du kjenner det i magen hver gang du ser NAV-ikonet. Du kan ikke få gårsdagen tilbake, men du kan slutte å la den usendte meldingen ligge mellom deg og resten av dagen.",
+      "tekst": "Fristen for meldekortet gikk ut klokka tolv i går. Kortet ligger fortsatt usendt på telefonen.",
       "valg": [
         {
           "id": "send_senere",
@@ -1024,7 +1024,7 @@
       "tilgjengelighet": "start",
       "prioritet": 9,
       "tittel": "Bekjenten svarer om referansen",
-      "tekst": "Bekjenten din svarer med en gang: «Du kan sette meg opp som referanse.» Det var lettere enn du hadde trodd. Nå stirrer du på e-posten fra arbeidsgiveren som fortsatt venter på forklaringen om hullet i CV-en. Referansen kan støtte deg, men hun kan ikke skrive den e-posten for deg.",
+      "tekst": "«Du kan sette meg opp som referanse», skriver bekjenten. Arbeidsgiveren venter fortsatt på forklaringen om perioden uten jobb. Du åpner e-posten.",
       "valg": [
         {
           "id": "send_redegjorelse",
@@ -1074,7 +1074,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Svaret ligger fortsatt hos deg",
-      "tekst": "Referansen ligger klar i kontaktene dine. Likevel har du ikke sendt e-posten arbeidsgiveren ba om. Utkastet er åpent på skjermen, og markøren blinker etter ordene «Jeg har vært uten jobb fordi …». Du kan fortsatt svare, eller si fra at du trekker deg.",
+      "tekst": "Arbeidsgiveren har fremdeles ikke fått forklaringen om perioden uten jobb. Du ser på spørsmålet i e-posten. Du kan sende et svar eller trekke søknaden.",
       "valg": [
         {
           "id": "send_na",
@@ -1123,11 +1123,11 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "Hvem vil du møte videre?",
-      "tekst": "Du sitter med telefonen og ser gjennom noen navn Jonas og en bekjent har sendt deg. Medmusikeren spiller musikk, miljøkontakten samler folk til klubbkvelder, prosjektbyggeren vil høre om en liten idé. Andre kjenner skaperrom, byhistorie og naturprosjekter. Du trenger noe å fylle dagene med, men du trenger ikke velge resten av livet nå. Hvem skal du kontakte først?",
+      "tekst": "Du ser gjennom kontaktforslagene fra Jonas og bekjenten. Mira spiller musikk, Arvid arrangerer klubbkvelder, og Lea arbeider med små prosjekter. Du kan også kontakte Elin, Sara, Ivar, Nora eller Daniel, eller fortsette med søknadene. Hvem vil du snakke med først?",
       "valg": [
         {
           "id": "musikk",
-          "tekst": "Be Jonas sette deg i kontakt med medmusikeren",
+          "tekst": "Be Jonas sette deg i kontakt med Mira",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "musikken_og_mira",
@@ -1143,7 +1143,7 @@
               "venn": 2
             }
           },
-          "konsekvensTekst": "Jonas formidler nummeret ditt. medmusikeren svarer at dere kan ringes i morgen, før dere bestemmer om dere vil spille sammen.",
+          "konsekvensTekst": "Jonas gir Mira nummeret ditt. Hun foreslår en telefonsamtale i morgen.",
           "livsstil": [
             "culture",
             "craft"
@@ -1151,7 +1151,7 @@
         },
         {
           "id": "miljo",
-          "tekst": "Be bekjenten introdusere deg for miljøkontakten",
+          "tekst": "Be bekjenten introdusere deg for Arvid",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "miljoet_og_amir",
@@ -1167,7 +1167,7 @@
               "bekjent": 2
             }
           },
-          "konsekvensTekst": "Bekjenten introduserer deg for miljøkontakten. Han foreslår en prat på puben i morgen. Du har sagt ja til en samtale, ikke et oppdrag.",
+          "konsekvensTekst": "Bekjenten introduserer deg for Arvid. Han foreslår å møtes på puben i morgen.",
           "livsstil": [
             "street"
           ]
@@ -1194,7 +1194,7 @@
         },
         {
           "id": "prosjekt",
-          "tekst": "Snakk med prosjektbyggeren om et eget prosjekt",
+          "tekst": "Snakk med Lea om et eget prosjekt",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "prosjektet_og_lea"
@@ -1206,7 +1206,7 @@
               }
             }
           },
-          "konsekvensTekst": "prosjektbyggeren sier hun gjerne vil høre om ideen din. I morgen kan dere snakke om hva et kort møte skulle handle om.",
+          "konsekvensTekst": "Lea svarer at hun gjerne vil høre om ideen din. Dere kan snakke om et mulig møte i morgen.",
           "livsstil": [
             "craft",
             "process"
@@ -1254,7 +1254,7 @@
         },
         {
           "id": "byhistorie",
-          "tekst": "Bli kjent med Ivar gjennom by og historie",
+          "tekst": "Spør Ivar om byhistorie og en mulig byvandring",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "byvandringen_og_ivar"
@@ -1324,7 +1324,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Mira spør hva du faktisk spiller",
-      "tekst": "Mira ringer presis. I bakgrunnen hører du et keyboard før hun skrur ned lyden. «Låta heter Siste buss», sier hun. «Jonas trodde du kunne like den.» Dere snakker om den vanskelige overgangen før refrenget. Mira foreslår å prøve sammen i øvingsrommet i morgen klokka 14. Du har lyst, men vil høre ordentlig hva hun ser for seg.",
+      "tekst": "Mira ringer. Du hører et keyboard i bakgrunnen før hun skrur ned lyden. «Låta heter Siste buss. Jonas trodde du kunne like den.» Dere snakker om overgangen før refrenget. «Skal vi prøve den sammen i øvingsrommet i morgen klokka to?» spør hun.",
       "valg": [
         {
           "id": "avtal_prove",
@@ -1370,7 +1370,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det første møtet med Arvid",
-      "tekst": "Arvid sitter innerst på puben med en bunke plakater ved stolen. «Vi trenger folk som stiller opp for hverandre», sier han og forteller om undergrunnskvelden om to dager. Du liker entusiasmen. Men da du spør hva han faktisk trenger hjelp til, skyver han plakatene litt til side og begynner på en ny historie. Du vet fortsatt ikke hva du eventuelt sier ja til.",
+      "tekst": "Arvid sitter innerst på puben med en bunke plakater ved stolen. «Vi trenger folk til undergrunnskvelden om to dager», sier han. Du spør hvilke oppgaver han trenger hjelp med. Han skyver plakatene til side og begynner å fortelle om et tidligere arrangement. Du har fortsatt ikke fått et konkret svar.",
       "valg": [
         {
           "id": "avklar",
@@ -1420,7 +1420,7 @@
       "tilgjengelighet": "start",
       "prioritet": 10,
       "tittel": "Den ene oppgaven som står igjen",
-      "tekst": "Dokumentene har ligget siden bekreftelsen kom for to dager siden. Begge filene ligger fortsatt i mappa på telefonen. Du ser på dem mens du venter på bussen og vet at du må bestemme hva du faktisk skal sende.",
+      "tekst": "Bekreftelsen fra den gamle jobben kom for to dager siden. Du har fremdeles ikke sendt dokumentene til NAV. På bussen åpner du mappa på telefonen.",
       "valg": [
         {
           "id": "send",
@@ -1437,7 +1437,7 @@
               }
             }
           },
-          "konsekvensTekst": "Dokumentene er nå sendt, og mottaket er registrert. NAV-sporet kan ligge i bakgrunnen resten av uka."
+          "konsekvensTekst": "Du sender begge dokumentene og lagrer mottakskvitteringen."
         },
         {
           "id": "be_om_hjelp",
@@ -1480,7 +1480,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Én låt, som avtalt",
-      "tekst": "Klokka er 14. Mira har satt fram et ekstra stativ i øvingsrommet. Dere prøver Siste buss, stanser på samme overgang og prøver igjen. Etterpå sier Mira at en booker trenger et kort sett om to dager. «Skal jeg gi ham nummeret ditt?»",
+      "tekst": "Klokka er 14. Mira har satt fram et ekstra stativ i øvingsrommet. Dere prøver Siste buss, stanser ved overgangen og prøver igjen. Etterpå nevner Mira at en booker trenger et kort sett om to dager. «Skal jeg gi ham nummeret ditt?»",
       "valg": [
         {
           "id": "send_nummer",
@@ -1531,7 +1531,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Opptaket og det du trenger å øve på",
-      "tekst": "Opptaket Mira sendte i går, stopper akkurat der refrenget skulle løftet seg. Du hører overgangen tre ganger og får lyst til å gripe instrumentet selv. Så skriver hun: «Vil du prøve sammen om to dager klokka to, eller trenger du mer tid?» Hun har latt valget være ditt.",
+      "tekst": "Du spiller av opptaket Mira sendte i går. Ved refrenget spoler du tilbake og hører overgangen igjen. Hun skriver: «Vil du prøve sammen om to dager klokka to, eller trenger du mer tid?»",
       "valg": [
         {
           "id": "prove_dag6",
@@ -1577,7 +1577,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lista Arvid skulle sende",
-      "tekst": "Arvid sender bildet av en håndskrevet liste: heng opp plakater, rydd bakrommet, møt klokka 17 i morgen. Nederst har han skrevet «resten tar vi der». Du spør hva det betyr. «Det er de to oppgavene», svarer han. «Betaling får vi snakke om for seg.» Du kjenner at du helst vil ha én ting avklart før du stiller opp.",
+      "tekst": "Arvid sender et bilde av en håndskrevet liste: heng opp plakater, rydd bakrommet, møt klokka 17 i morgen. Nederst står det «resten tar vi der». Du spør hva det betyr. «Det er de to oppgavene», svarer han. «Betaling får vi snakke om for seg.»",
       "valg": [
         {
           "id": "avgrens",
@@ -1622,7 +1622,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Arbeidsbordet og det konkrete hullet",
-      "tekst": "Du tar med lista fra i går til bibliotekets arbeidsbord. Ved siden av deg sorterer noen notater til en eksamen. Du leser dine egne punkter igjen: hva kan du vise fram, og hva vil du lære først?",
+      "tekst": "På biblioteket tar du fram lista fra i går. Ved siden av deg sorterer noen eksamensnotater. Du leser punktene om ferdigheter og tidligere arbeid, og velger hvor du vil begynne.",
       "valg": [
         {
           "id": "ett_punkt",
@@ -1635,7 +1635,7 @@
               "handlingsrom": 2
             }
           },
-          "konsekvensTekst": "Du velger ett læringspunkt og skriver hva du vil undersøke. Oppgaven er startet; et merke må fortsatt opptjenes i History Go.",
+          "konsekvensTekst": "Du velger ett punkt og skriver ned hva du skal undersøke. Eventuelle merker må opptjenes separat i History Go.",
           "livsstil": [
             "craft"
           ]
@@ -1674,11 +1674,11 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et tilbud for i morgen",
-      "tekst": "En booker ringer etter at Mira ga ham nummeret ditt. «I morgen klokka sju. Tjue minutter på scenen», sier han. Du kjenner det kile i magen. Så spør du om honorar og om det følger med flere prøver. Han blar i papirene sine. Du vil gjerne spille, men ikke svare ja uten å vite hva du går til.",
+      "tekst": "Bookeren ringer etter å ha fått nummeret ditt av Mira. «I morgen klokka sju. Tjue minutter på scenen.» Du spør om honoraret og om det kreves flere prøver. Han leter fram opplysningene.",
       "valg": [
         {
           "id": "skriftlig",
-          "tekst": "Bekreft at du stiller, og be om honorar og omfang skriftlig",
+          "tekst": "Be om honorar og omfang skriftlig før du bekrefter at du stiller",
           "skills_practice": {
             "skill_id": "wisdom_judgement",
             "activity_type": "confirm_performance_terms",
@@ -1693,7 +1693,7 @@
               "booker": 2
             }
           },
-          "konsekvensTekst": "Bookeren sender tidspunkt, spilletid og honorar i en melding. Det kreves ingen ekstra prøve. Først da bekrefter du morgendagens opptreden.",
+          "konsekvensTekst": "Bookeren sender tidspunkt, spilletid og honorar på melding. Han bekrefter at det ikke kreves ekstra prøve. Du godtar vilkårene og bekrefter opptredenen.",
           "livsstil": [
             "process"
           ]
@@ -1729,7 +1729,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Mira lar deg eie tida",
-      "tekst": "Mira sender en ny versjon av Siste buss. «Hør hvis du får lyst», skriver hun. Du hører de første tonene, men stopper opptaket. Du vil gjerne beholde kontakten, samtidig som du trenger en kveld der musikken ikke er noe du skylder andre.",
+      "tekst": "Mira sender en ny versjon av Siste buss. «Hør hvis du får lyst», skriver hun. Du kan svare og holde kontakten eller be om litt tid uten nye forespørsler.",
       "valg": [
         {
           "id": "hold_kontakt",
@@ -1777,7 +1777,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Klokka 17 i bakrommet",
-      "tekst": "Klokka er 17 når du kommer til bakrommet. Plakatene ligger på et bord; stolene må flyttes. Så rekker Arvid deg en navneliste. «Kan du ta døra også?» Du minner Arvid om de to oppgavene dere avtalte i går. Utenfor står allerede de første gjestene.",
+      "tekst": "Klokka er 17 når du kommer til bakrommet. Plakatene ligger på bordet, og stolene må flyttes. Arvid rekker deg en navneliste. «Kan du ta døra også?» Dere avtalte bare plakater og rydding. De første gjestene står utenfor.",
       "valg": [
         {
           "id": "hold_rammen",
@@ -1830,7 +1830,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du sa at du ikke kom",
-      "tekst": "Arvid skriver før undergrunnskvelden: «Skjønner at du ikke kommer. Kan vi ta en prat?» Du trakk deg i går, og Arvid har visst det siden da. Du kan fortsatt møte Arvid uten å ta oppdraget.",
+      "tekst": "Før undergrunnskvelden skriver Arvid: «Skjønner at du ikke kommer. Kan vi ta en prat?» Du sa fra i går at du ikke ville ta oppdraget.",
       "valg": [
         {
           "id": "prat",
@@ -1876,7 +1876,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det du faktisk har gjort siden i går",
-      "tekst": "På bordet ligger lista du arbeidet med i går. Den har fått noen understrekninger og et spørsmål i margen. Før du bruker den i en søknad, vil du samle det du allerede kan vise fram i et kort notat.",
+      "tekst": "På bordet ligger lista du arbeidet med i går. Noen punkter er understreket. Du kan samle erfaringene du har dokumentert i et notat til senere søknader.",
       "valg": [
         {
           "id": "vis_arbeidet",
@@ -1922,7 +1922,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det korte settet dere bekreftet",
-      "tekst": "Klokka er 19. Bookeren peker mot plassen der du skal spille; rammen er den dere bekreftet i går. Det korte settet får plass i tjue minutter. Etterpå sier han: «Kunne vi brukt deg igjen?» Du legger instrumentet ned før du svarer.",
+      "tekst": "Klokka er 19. Bookeren viser deg plassen der du skal spille. Dere har avtalt tjue minutter på scenen. Når du legger fra deg instrumentet etter settet, spør han: «Kunne vi brukt deg igjen?»",
       "valg": [
         {
           "id": "folges_opp",
@@ -1938,7 +1938,7 @@
               "booker": 2
             }
           },
-          "konsekvensTekst": "Du gjennomfører settet og ber om at hver ny booking avklares for seg. Bookeren kjenner nå både det du spiller og grensa for kalenderen din."
+          "konsekvensTekst": "Du ber bookeren sende en egen forespørsel med dato og omfang dersom han vil booke deg på nytt."
         },
         {
           "id": "en_gang",
@@ -1952,7 +1952,7 @@
               "handlingsrom": 1
             }
           },
-          "konsekvensTekst": "Settet er gjennomført. Du sier at du ikke vil holde kalenderen åpen på ubestemt tid."
+          "konsekvensTekst": "Du sier at dette blir den eneste spillejobben foreløpig."
         }
       ],
       "conditions": {
@@ -1972,7 +1972,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Ingen konsert i kalenderen",
-      "tekst": "Du takket nei til bookingen i går. Mira spør om du vil spille sammen igjen uten en booker. Det er kontakten fra prøven tidligere i uka dere følger opp.",
+      "tekst": "Du takket nei til spillejobben i går. Mira skriver: «Vil du spille sammen igjen en annen gang, uten booker?» Dere har prøven tidligere i uka å bygge på.",
       "valg": [
         {
           "id": "fortsett",
@@ -2018,7 +2018,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Prøven dere faktisk avtalte",
-      "tekst": "Klokka er 14 i øvingsrommet. Mira spiller starten på Siste buss, den du lyttet til hjemme før dere avtalte å møtes. Denne gangen kan dere stanse i overgangen sammen. Det er ingen konsert etterpå.",
+      "tekst": "Klokka er 14 i øvingsrommet. Mira spiller starten på Siste buss. Ved overgangen til refrenget stanser dere. «Skal vi ta de fire taktene en gang til?» spør hun. Dere har ingen konsertavtale etter prøven.",
       "valg": [
         {
           "id": "prove",
@@ -2040,7 +2040,7 @@
               "mira": 3
             }
           },
-          "konsekvensTekst": "Prøven er gjennomført på i dag. Mira vil holde kontakten, men dere avtaler ingen betalt spillejobb."
+          "konsekvensTekst": "Dere spiller gjennom låta og blir enige om å holde kontakten. Ingen betalt spillejobb er avtalt."
         },
         {
           "id": "kort_prove",
@@ -2073,7 +2073,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du avtalte å øve hjemme",
-      "tekst": "Mira forventer deg ikke i øvingsrommet. Du valgte å øve hjemme da dere snakket for to dager siden. Opptaket ligger klart, men det er også plass til å la det ligge en dag.",
+      "tekst": "Du valgte å øve hjemme i stedet for å avtale en prøve med Mira. Opptaket ligger på telefonen. Du kan sette av litt tid til låta eller la den ligge i dag.",
       "valg": [
         {
           "id": "ov",
@@ -2086,7 +2086,7 @@
               "psyke": 1
             }
           },
-          "konsekvensTekst": "Du har brukt tida på opptaket. Det er ikke en gjennomført prøve med Mira."
+          "konsekvensTekst": "Du øver med opptaket hjemme. Dere har ikke hatt noen felles prøve."
         },
         {
           "id": "ro",
@@ -2119,7 +2119,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En tjeneste er ikke et abonnement",
-      "tekst": "Arvid skriver om gårsdagens arrangement, så kommer en ny melding: «Neste uke også?» Arvid sier ikke hva som trengs denne gangen. Du ser på svaret ditt fra før oppdraget. Vil du spørre om rammen igjen eller legge kontakten til side?",
+      "tekst": "Arvid sender en melding om gårsdagens arrangement, fulgt av et nytt spørsmål: «Neste uke også?» Han oppgir verken tidspunkt eller oppgave.",
       "valg": [
         {
           "id": "sporr_omfang",
@@ -2132,7 +2132,7 @@
               "amir": 1
             }
           },
-          "konsekvensTekst": "Arvid får ikke et generelt ja. Kontakten kan fortsette med konkrete avtaler."
+          "konsekvensTekst": "Du ber Arvid fortelle hva han trenger hjelp til og når. Du har ikke sagt ja til en ny avtale."
         },
         {
           "id": "trekk_ut",
@@ -2151,7 +2151,7 @@
               "handlingsrom": 2
             }
           },
-          "konsekvensTekst": "Du sier fra og legger miljøsporet i bakgrunnen. Et tidligere møte gjør deg ikke forpliktet til nye tjenester."
+          "konsekvensTekst": "Du skriver at du ikke vil ta flere oppgaver i miljøet nå."
         }
       ],
       "conditions": {
@@ -2171,7 +2171,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Praten uten et oppdrag",
-      "tekst": "Dere møtes på puben til praten avtalt i går. Arvid spør hvorfor du sa nei til oppdraget. Du lar Arvid snakke ferdig før du svarer. Arvid hadde håpet på hjelp; du hadde trukket deg før kvelden begynte.",
+      "tekst": "Dere møtes på puben som avtalt. «Hvorfor ville du ikke komme i går?» spør Arvid. Han hadde håpet på hjelp, men visste før arrangementet at du ikke kom.",
       "valg": [
         {
           "id": "forklar",
@@ -2185,7 +2185,7 @@
               "amir": 1
             }
           },
-          "konsekvensTekst": "Dere kan fortsatt snakke sammen. Du har ikke tatt på deg et oppdrag."
+          "konsekvensTekst": "Du forklarer hva du trenger å vite før du sier ja til et oppdrag. Dere holder kontakten uten å avtale en ny arbeidskveld."
         },
         {
           "id": "avslutt",
@@ -2222,7 +2222,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Avstanden du ba om",
-      "tekst": "Du ba Arvid om avstand i går. Det er ingen avtale med Arvid i dag. Telefonen ligger stille på bordet, og du merker at du kan begynne på egne planer uten først å forklare deg for noen.",
+      "tekst": "Du ba Arvid om avstand i går. Du har ingen avtale med ham i dag. Kalenderen er åpen.",
       "valg": [
         {
           "id": "egen_dag",
@@ -2264,11 +2264,11 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Notatet blir til en handling",
-      "tekst": "Du leser notatet fra i går en gang til. En setning kan brukes i en søknad; spørsmålet i margen peker mot en læringsoppgave. Du kan velge én av dem nå og la den andre vente.",
+      "tekst": "Du kan bruke dagen til å arbeide med en ferdighet eller formulere en ny søknad. Lista over tidligere erfaringer og læringspunkter gir deg noe å begynne med.",
       "valg": [
         {
           "id": "laer",
-          "tekst": "Følg opp læringspunktet i History Go",
+          "tekst": "Utforsk fagstoff om ferdigheten i History Go",
           "effekter": {
             "flagg": {
               "kunnskap_folgt_opp": true
@@ -2277,7 +2277,7 @@
               "handlingsrom": 1
             }
           },
-          "konsekvensTekst": "Du følger opp punktet i History Go. Notatet peker ut hva du skal arbeide med; det er arbeidet og quizzene som viser hva du lærer.",
+          "konsekvensTekst": "Du bestemmer deg for å følge opp læringspunktet i History Go.",
           "handling": {
             "type": "gaa_til_quiz"
           }
@@ -2293,7 +2293,7 @@
               "synlighet": 2
             }
           },
-          "konsekvensTekst": "Én ny søknad er sendt på i dag. Det foreligger ingen tilbakemelding fra arbeidsgiveren denne uka."
+          "konsekvensTekst": "Du sender én ny søknad med erfaringene du kan dokumentere. Arbeidsgiveren har ennå ikke svart."
         }
       ],
       "conditions": {
@@ -2313,7 +2313,7 @@
       "tilgjengelighet": "start",
       "prioritet": 12,
       "tittel": "En lapp ved kaffekoppen",
-      "tekst": "Du finner lappen fra de første dagene ved kaffekoppen. Ved siden av den ligger telefonen med samtalene du har begynt på. Før dagen fylles, vil du se hva du har satt av tid til.",
+      "tekst": "Ved kaffekoppen ligger telefonen. Du kan se gjennom dagens gjøremål og eventuelle avtaler før du bestemmer når du skal begynne.",
       "valg": [
         {
           "id": "les_plan",
@@ -2326,7 +2326,7 @@
               "handlingsrom": 1
             }
           },
-          "konsekvensTekst": "Du legger fram det du trenger og ser gjennom tidene du allerede har sagt ja til."
+          "konsekvensTekst": "Du går gjennom det som er avtalt, og legger fram det du trenger i dag."
         },
         {
           "id": "rolig",
@@ -2339,7 +2339,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du gir deg selv en rolig start. Etterpå ser du på lappen igjen."
+          "konsekvensTekst": "Du drikker kaffen før du bestemmer hva du vil gjøre."
         }
       ]
     },
@@ -2354,7 +2354,7 @@
       "tilgjengelighet": "start",
       "prioritet": 1,
       "tittel": "Det som ble igjen på bordet",
-      "tekst": "Det er kveld. Du samler lappen, telefonen og tingene som ble liggende da du gikk i gang med dagen. Noe er gjort; annet venter på et svar. Du vil vite hva du møter i morgen.",
+      "tekst": "Det er kveld. Du ser gjennom dagens gjøremål og meldinger. Hva trenger du å huske til i morgen?",
       "valg": [
         {
           "id": "noter",
@@ -2395,7 +2395,7 @@
       "tilgjengelighet": "start",
       "prioritet": 12,
       "tittel": "Telefonen før dagen begynner",
-      "tekst": "Telefonen lyser mens du gjør klar frokosten. De siste dagene har brakt andre samtaler enn spørsmålet om du har fått jobb. Du trenger ikke svare på alt med én gang.",
+      "tekst": "Telefonen lyser mens du gjør klar frokosten. Du kan åpne meldingene nå eller spise ferdig først.",
       "valg": [
         {
           "id": "les_plan",
@@ -2436,7 +2436,7 @@
       "tilgjengelighet": "start",
       "prioritet": 1,
       "tittel": "Et svar du kan stå for",
-      "tekst": "Sent på kvelden blar du gjennom dagens meldinger. Det var mulig å si ja, nei eller be om mer tid. Nå vil du la svarene stå, uten å love noe ekstra fordi det ble stille.",
+      "tekst": "Før du legger deg, ser du gjennom dagens meldinger. Er det noe du trenger å huske til i morgen?",
       "valg": [
         {
           "id": "noter",
@@ -2449,7 +2449,7 @@
               "psyke": 1
             }
           },
-          "konsekvensTekst": "Du legger neste avtale øverst. De gamle meldingene får bli liggende der de er."
+          "konsekvensTekst": "Du noterer neste avtale dersom du har en, og det du eventuelt må følge opp."
         },
         {
           "id": "hvil",
@@ -2462,7 +2462,7 @@
               "energi": 2
             }
           },
-          "konsekvensTekst": "Du lukker innboksen. Stillheten trenger ikke fylles med en ny avtale."
+          "konsekvensTekst": "Du lukker innboksen for kvelden."
         }
       ]
     },
@@ -2477,7 +2477,7 @@
       "tilgjengelighet": "start",
       "prioritet": 12,
       "tittel": "Tida du allerede har satt av",
-      "tekst": "Morgenlyset faller inn mellom gardinene. På bordet ligger kalenderen med noen avtaler, noen spørsmålstegn og en kopp du glemte å sette bort. Du kan begynne med å finne ut hvor du faktisk skal, eller gi deg selv en roligere start.",
+      "tekst": "Morgenlyset faller inn mellom gardinene. En kopp står igjen på bordet. Du kan sjekke kalenderen før du begynner på dagens gjøremål.",
       "valg": [
         {
           "id": "les_plan",
@@ -2518,7 +2518,7 @@
       "tilgjengelighet": "start",
       "prioritet": 1,
       "tittel": "Hjem igjen",
-      "tekst": "Kvelden ender hjemme. På bordet ligger fortsatt lista fra de første dagene, men du ser andre navn på telefonen nå. Du vil samle uka mens du husker hvordan samtalene var.",
+      "tekst": "Det er kveld. Du kan skrive ned noe fra dagens hendelser eller legge bort telefonen og hvile.",
       "valg": [
         {
           "id": "noter",
@@ -2531,7 +2531,7 @@
               "psyke": 1
             }
           },
-          "konsekvensTekst": "Du skriver noen linjer om dagen og lar navnene stå ved siden av det dere snakket om."
+          "konsekvensTekst": "Du skriver noen linjer om det du vil huske fra dagen."
         },
         {
           "id": "hvil",
@@ -2559,7 +2559,7 @@
       "tilgjengelighet": "start",
       "prioritet": 12,
       "tittel": "Den siste morgenen i den første uka",
-      "tekst": "Den første uka med en ny rytme nærmer seg slutten. Lappen på kjøleskapet har både overstrykninger og nye spørsmål i margen. Noe har gått som du håpet; noe har kostet mer enn du så for deg. Hva trenger du før du bestemmer deg for den neste uka?",
+      "tekst": "Den første uka nærmer seg slutten. Du kan se tilbake på det du har gjort og det som fortsatt venter, før du bestemmer hva du vil bruke neste uke til.",
       "valg": [
         {
           "id": "les_plan",
@@ -2600,7 +2600,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Musikken har fått en egen tråd",
-      "tekst": "Du åpner samtalen med Mira. Der ligger opptaket, Miras spørsmål og svarene dine fra uka. Uansett hvor langt dere kom, har musikken fått en plass som ikke begynner med «har du hørt noe om jobb?». Vil du følge den som Frilansmusiker eller la kontakten være nok foreløpig?",
+      "tekst": "Du åpner samtalen med Mira og ser gjennom meldingene fra uka. Du kan undersøke muligheten for å spille som frilansmusiker, eller fortsette med musikken uten å velge en ny livsposisjon.",
       "valg": [
         {
           "id": "rolleflaten",
@@ -2630,7 +2630,7 @@
               "psyke": 1
             }
           },
-          "konsekvensTekst": "Du trenger ikke en formell rolleetikett for å beholde Mira og historien deres."
+          "konsekvensTekst": "Du velger å holde musikken som en interesse, uten å endre livsposisjon nå."
         },
         {
           "id": "alle_roller",
@@ -2663,7 +2663,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Miljøet, grensene og ryktet",
-      "tekst": "Du leser meldingene med Arvid fra begynnelsen. Det startet med et bord på puben; siden måtte du velge hva du ville stille opp til. Miljøet har sine egne forventninger til gjeld, rykte og hvem som holder ord. Vil du undersøke Gangster-sporet eller holde din egen avstand?",
+      "tekst": "Du leser gjennom kontakten med Arvid. Spørsmålene om oppgaver, avtaler og forventninger kan få betydning for om du vil bli bedre kjent med miljøet. Vil du undersøke livsposisjonen Gangster eller la kontakten ligge?",
       "valg": [
         {
           "id": "rolleflaten",
@@ -2693,7 +2693,7 @@
               "psyke": 1
             }
           },
-          "konsekvensTekst": "Historien om Arvid blir stående, også hvis du legger kontakten bak deg."
+          "konsekvensTekst": "Du velger å beholde erfaringene uten å gå videre med denne livsposisjonen."
         },
         {
           "id": "alle_roller",
@@ -2726,7 +2726,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Søknader og læring i riktig rekkefølge",
-      "tekst": "Du legger lista og notatet ved siden av hverandre. Nå er det lettere å se hva du kan vise fram og hva du vil arbeide mer med. Du kan se etter tilgjengelige jobbtilbud eller gå videre med læringspunktet. Det du eventuelt sendte i går, har du ennå ikke fått svar på.",
+      "tekst": "Du kan se over tidligere erfaringer og det du ønsker å lære. Vil du undersøke tilgjengelige jobbtilbud, fortsette med læringen eller se på andre livsposisjoner?",
       "valg": [
         {
           "id": "tilbud",
@@ -2746,7 +2746,7 @@
         },
         {
           "id": "laering",
-          "tekst": "Fortsett med læringspunktet i History Go",
+          "tekst": "Fortsett å utforske fagstoff i History Go",
           "effekter": {
             "flagg": {
               "fortsetter_laeringspunkt": true
@@ -2755,7 +2755,7 @@
               "psyke": 1
             }
           },
-          "konsekvensTekst": "Du går videre til de faktiske læringsoppgavene. Historien har ikke gitt deg et merke på forskudd.",
+          "konsekvensTekst": "Du vil undersøke fagstoffet videre i History Go.",
           "handling": {
             "type": "gaa_til_quiz"
           }
@@ -2791,7 +2791,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Den første uka, samlet",
-      "tekst": "Du legger ukas papirer i én mappe. Kvitteringer, søknader og navnene du vil huske får ligge sammen. Det er fortsatt en uke uten formell jobb, men det er ikke det eneste som har skjedd. Hva vil du ta med deg ut av den?",
+      "tekst": "Den første uka er over. Du kan samle dokumentene, søknadene og kontaktene du faktisk har arbeidet med, før du velger hva du vil gjøre videre.",
       "valg": [
         {
           "id": "behold",
@@ -2807,7 +2807,7 @@
               }
             }
           },
-          "konsekvensTekst": "Uka er avsluttet. Du beholder oversikten over pliktene du ryddet, svarene du venter på og menneskene du vil møte igjen."
+          "konsekvensTekst": "Du tar vare på ukas hendelser og de gjøremålene du fortsatt vil følge opp."
         },
         {
           "id": "ro",
@@ -2826,7 +2826,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du avslutter uka uten nye løfter. Historien om det som faktisk skjedde blir stående."
+          "konsekvensTekst": "Du avslutter uka uten å inngå nye avtaler."
         }
       ]
     },
@@ -2840,7 +2840,7 @@
       "tilgjengelighet": "start",
       "prioritet": 12,
       "tittel": "Fortsett fra historien du allerede har",
-      "tekst": "De tre første dagene er bevart. Du har ennå ikke valgt en av de nye kontakttrådene. Du kan fortsette med lærings- og søknadssporet uten å skrive nye møter inn i dagene som har gått.",
+      "tekst": "Det er dag fire, og du har ikke valgt en ny kontaktretning. Du kan bruke resten av uka på læring og søknader.",
       "conditions": {
         "flagg": {
           "arbeidsledig_hovedtraad": {
@@ -2852,7 +2852,7 @@
         {
           "id": "fortsett",
           "tekst": "Bruk lista som utgangspunkt for resten av uka",
-          "konsekvensTekst": "Du lukker meldingsoversikten. Det du gjorde tidligere, står fast, men nå har du et nytt valg foran deg.",
+          "konsekvensTekst": "Du går videre med lærings- og søknadssporet.",
           "effekter": {
             "flagg": {
               "arbeidsledig_hovedtraad": "kunnskapen_og_soknadene"
@@ -2878,7 +2878,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Hva vil du lage først?",
-      "tekst": "På bordet ligger en idé du har skissert på et ark. Den er ikke prøvd ennå. Jonas har satt deg i kontakt med Lea. Lea sender et bilde av en enkel pappmodell: «Jeg pleier å teste ideer ved prosjektbordet på biblioteket. Ta med en skisse hvis du vil. Det trenger ikke være noe du vil selge.» Lea har tid i morgen eller om tre dager klokka 14.",
+      "tekst": "Jonas har satt deg i kontakt med Lea. Hun sender et bilde av en enkel pappmodell. «Jeg pleier å prøve ut ideer ved prosjektbordet på biblioteket. Ta med en skisse hvis du vil.» Hun kan møte deg i morgen eller om tre dager klokka 14.",
       "valg": [
         {
           "id": "dag4",
@@ -2926,7 +2926,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Skissen og de tre ekstra funksjonene",
-      "tekst": "Lea sitter allerede ved prosjektbordet når du kommer klokka to. Du legger skissen din mellom dere og begynner å forklare, men plutselig har du nevnt tre nye funksjoner. Hun tar en blyant og setter en prikk midt på arket. «Hvilken av disse skal vi faktisk bruke timen på?» Ved nabobordet knitrer saksene i papp.",
+      "tekst": "Lea sitter ved prosjektbordet når du kommer klokka to. Du legger ideen fram for henne. Hun tar en blyant og spør: «Hvilken del skal vi bruke timen på?» Ved nabobordet klipper noen i papp.",
       "valg": [
         {
           "id": "proev",
@@ -2979,7 +2979,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Skissen og de tre ekstra funksjonene",
-      "tekst": "Lea har holdt av prosjektbordet til klokka to. Du legger skissen fram. Hun ser at du har gjort den tydeligere siden du begynte, men peker på tre ideer som konkurrerer om plass. «Vi har bare en time», sier hun. «Vil du prøve én ting, eller finne ut hvem som trenger den?» I rommet ved siden av klipper noen i papp.",
+      "tekst": "Lea har holdt av prosjektbordet til klokka to. Du forklarer ideen din, og hun legger blyanten på arket. «Vi har en time. Skal vi prøve én del av ideen, eller finne ut hvem som trenger den?»",
       "valg": [
         {
           "id": "proev",
@@ -3032,7 +3032,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Avtalen er om to dager",
-      "tekst": "Lea har bekreftet møtet deres om to dager. Skissen ligger på kjøkkenbordet, og du tar den opp hver gang du går forbi. Det er lett å bruke all fritida på å gjøre den penere, selv om dere egentlig bare skal prøve en liten idé sammen.",
+      "tekst": "Lea har bekreftet møtet om to dager. Du kan forberede en skisse eller bruke dagen på andre ting.",
       "valg": [
         {
           "id": "kalender",
@@ -3072,7 +3072,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du valgte å stå over møtet med Lea",
-      "tekst": "Du takket nei til prosjektbordet denne uka. Lea venter ikke på deg. Skissen kan bli liggende, eller du kan jobbe litt på egen hånd.",
+      "tekst": "Du takket nei til møtet med Lea denne uka. Du kan arbeide med ideen hjemme eller legge den bort.",
       "valg": [
         {
           "id": "hjemme",
@@ -3119,7 +3119,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Før møtet med Lea",
-      "tekst": "Lea skriver: «Ta med én skisse i morgen. Ikke lag en hel presentasjon for min skyld.» Du ser på arket som ligger på bordet. Det er fullt av muligheter, men kanskje trenger dere bare ett tydelig spørsmål.",
+      "tekst": "Lea skriver: «Ta med én skisse i morgen. Ikke lag en hel presentasjon for min skyld.» Du kan forberede en enkel skisse eller formulere spørsmålet du vil undersøke.",
       "valg": [
         {
           "id": "forbered",
@@ -3163,7 +3163,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Egen tid på egne premisser",
-      "tekst": "I går valgte du en kveld alene med skissen i stedet for en ny avtale med Lea. Den ligger fortsatt framme, og en setning i margen har fått deg til å tenke. Du kan gi den litt tid nå, eller la ideen hvile til du faktisk savner å arbeide med den.",
+      "tekst": "Du har ingen møteavtale med Lea denne uka. Du kan ta fram skissen i dag eller bruke tida på noe annet.",
       "valg": [
         {
           "id": "hjemme",
@@ -3210,7 +3210,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lea spør hva du vil prøve neste gang",
-      "tekst": "Lea følger opp samtalen ved prosjektbordet: «Vil du prøve noe selv først, eller sende meg ett spørsmål?» Lea ber ikke om flere funksjoner. Du kan holde prosjektet lite mens du finner ut hva det skal bli.",
+      "tekst": "Lea skriver etter møtet på biblioteket: «Vil du prøve noe selv først, eller sende meg ett spørsmål?»",
       "valg": [
         {
           "id": "arbeid",
@@ -3234,7 +3234,7 @@
               "prosjekt_oppfolging": "sporr"
             }
           },
-          "konsekvensTekst": "Du sender ett spørsmål. Lea kan svare når Lea har tid; du har ikke avtalt nytt oppmøte."
+          "konsekvensTekst": "Du sender Lea ett spørsmål. Dere har ikke avtalt et nytt møte."
         }
       ],
       "conditions": {
@@ -3255,7 +3255,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kontakten med Lea videre",
-      "tekst": "Lea sender et bilde av sin egen modell, som også har en løs del. «Ikke helt der ennå», skriver Lea. Etter møtet deres kjenner du noen du kan vise uferdig arbeid til.",
+      "tekst": "Lea sender et bilde av sin egen modell. En del har løsnet. «Ikke helt der ennå», skriver hun. Du kan svare og holde kontakten, eller arbeide videre på egen hånd.",
       "valg": [
         {
           "id": "kontakt",
@@ -3296,7 +3296,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et prosjekt kan få plass uten å bli en jobb",
-      "tekst": "Du ser gjennom skissen og meldingene med Lea. Vil du bygge et sideprosjekt, undersøke frilansoppdrag eller utforske en forretningsidé? Det er ulike retninger, og et ønske om inntekt er ikke en bestilling.",
+      "tekst": "Prosjektideen kan få forskjellige retninger. Du kan undersøke muligheten for et sideprosjekt, frilansarbeid eller en forretningsidé. Ingen bestilling eller inntekt er avtalt gjennom dette valget.",
       "valg": [
         {
           "id": "naeringsliv_sideprosjektbygger",
@@ -3345,7 +3345,7 @@
               "prosjekt_egen_trad": true
             }
           },
-          "konsekvensTekst": "Du beholder interessen og historien. Et møte, et utsatt møte eller et nei gjør deg ikke automatisk til en bestemt rolle."
+          "konsekvensTekst": "Du beholder prosjektet som interesse uten å velge en ny livsposisjon."
         },
         {
           "id": "alle_roller",
@@ -3373,7 +3373,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du kan ta med noe som ikke er ferdig",
-      "tekst": "Du har begynt på et utkast, men har ennå ikke vist det til noen. Jonas videresender invitasjonen fra Elin til et åpent skaperrom. Der sitter folk med tekster, tegninger og små øvelser. «Du kan vise noe, eller bare se hvordan vi arbeider», skriver hun. Hun kan møte deg i morgen eller om tre dager klokka 14.",
+      "tekst": "Jonas videresender en invitasjon fra Elin til et åpent skaperrom. Der arbeider folk med tekster, tegninger og øvelser. «Ta med noe hvis du vil, eller kom og se hvordan vi arbeider.» Hun kan møte deg i morgen eller om tre dager klokka 14.",
       "valg": [
         {
           "id": "dag4",
@@ -3421,7 +3421,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Hvem bestemmer over utkastet?",
-      "tekst": "Klokka er 14 når dere møtes. Elin setter fram to stoler ved arbeidsbordet. Du tar ut arket du har med. Hun spør om du vil ha forslag, eller om du heller vil arbeide mens hun sitter ved siden av. Fra rommet innenfor høres noen som prøver en improvisert scene. Du trenger ikke vise arket til dem.",
+      "tekst": "Klokka er 14. Elin setter fram to stoler ved arbeidsbordet. Hun spør om du vil ha tilbakemelding på et utkast eller heller arbeide ved siden av henne. Fra rommet innenfor høres en improvisasjonsøvelse.",
       "valg": [
         {
           "id": "proev",
@@ -3441,7 +3441,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Elin kommenterer den delen du ba om. Du skriver ned ett forslag og beholder retten til å la resten stå.",
+          "konsekvensTekst": "Elin kommenterer den delen du viser henne. Du noterer ett forslag og bestemmer selv hva du vil endre.",
           "livsstil": [
             "craft",
             "culture"
@@ -3480,7 +3480,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Hvem bestemmer over utkastet?",
-      "tekst": "Klokka er 14 når dere møtes. Elin setter fram to stoler ved arbeidsbordet. Du tar ut arket du har med. Hun spør om du vil ha forslag, eller om du heller vil arbeide mens hun sitter ved siden av. Fra rommet innenfor høres noen som prøver en improvisert scene. Du trenger ikke vise arket til dem.",
+      "tekst": "Elin møter deg ved arbeidsbordet klokka 14. Hun trekker fram en stol. «Vil du vise meg noe du jobber med, eller bare sitte her og arbeide?» I naborommet øver noen på en improvisert scene.",
       "valg": [
         {
           "id": "proev",
@@ -3494,7 +3494,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Elin kommenterer den delen du ba om. Du skriver ned ett forslag og beholder retten til å la resten stå.",
+          "konsekvensTekst": "Elin leser den delen du velger å vise, og kommer med et forslag. Du bestemmer om du vil bruke det.",
           "livsstil": [
             "craft",
             "culture"
@@ -3533,7 +3533,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Avtalen er om to dager",
-      "tekst": "Elin forventer deg først om to dager. Utkastet ligger hjemme. Du trenger ikke få det ferdig i dag; arbeidsrommet skal gi plass til det som fortsatt er uferdig.",
+      "tekst": "Elin forventer deg først om to dager. Hvis du vil ta med et utkast, kan du arbeide med det hjemme. Du kan også bruke dagen på andre ting.",
       "valg": [
         {
           "id": "kalender",
@@ -3573,7 +3573,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du valgte å stå over møtet med Elin",
-      "tekst": "Du valgte å stå over skaperrommet denne uka. Elin har ingen avtale med deg. Arket ligger hjemme, og du kan fortsette uten at noen skal vurdere det.",
+      "tekst": "Du valgte å stå over skaperrommet denne uka. Du kan skrive eller tegne hjemme, uten å avtale at noen andre skal se arbeidet.",
       "valg": [
         {
           "id": "hjemme",
@@ -3620,7 +3620,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Før møtet med Elin",
-      "tekst": "Elin har holdt av samtalen i morgen. Du trenger ikke ferdigstille arket før dere møtes. Hun har spurt hva du vil ha hjelp til, og du kan velge hvor mye du vil dele.",
+      "tekst": "Elin har holdt av tid til deg i morgen. Du kan velge om du vil vise fram noe, eller bare bruke arbeidsbordet.",
       "valg": [
         {
           "id": "forbered",
@@ -3664,7 +3664,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Egen tid på egne premisser",
-      "tekst": "I går valgte du egen tid etter avslaget på skaperrommet. Elin har ikke lest utkastet ditt. I dag kan du arbeide videre privat eller la arket ligge uten å gjøre pausen til et nytt løfte om å vise det fram.",
+      "tekst": "Du har ingen avtale med Elin denne uka. Du kan bruke litt tid på et eget utkast eller ta fri fra arbeidet i dag.",
       "valg": [
         {
           "id": "hjemme",
@@ -3711,7 +3711,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Arbeidet trenger ikke publikum ennå",
-      "tekst": "Elin skriver etter møtet i skaperrommet: «Vil du komme innom igjen når du har arbeidet litt videre?» Hun sender også navnet på skrivegruppa og tidspunktet for en åpen improøkt. Du trenger ikke melde deg på begge.",
+      "tekst": "Elin skriver etter møtet: «Vil du komme innom igjen når du har arbeidet litt videre?» Hun sender navnet på skrivegruppa og tidspunktet for en åpen improøkt.",
       "valg": [
         {
           "id": "arbeid",
@@ -3756,7 +3756,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kontakten med Elin videre",
-      "tekst": "Elin spør om hun kan vise et eget utkast neste gang dere snakker. Etter møtet vet du at tilbakemelding kan gå begge veier. Det er mulig å være med i et skapende miljø uten å gi bort kontrollen over arbeidet.",
+      "tekst": "Elin spør om hun kan vise deg et eget utkast neste gang dere snakker. Du kan si ja til å lese det senere eller la nye oppgaver vente.",
       "valg": [
         {
           "id": "kontakt",
@@ -3797,7 +3797,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Skriving, atelier eller improvisasjon?",
-      "tekst": "Du blar mellom utkastet og meldingene fra Elin. Skriving, atelierfellesskap og improvisasjon har ulike rytmer. Velg hva du vil undersøke videre; du trenger ikke få noe publisert eller bli ansatt for å fortsette å skape.",
+      "tekst": "Du kan fortsette med skriving, atelierarbeid eller improvisasjon. Elins skaperrom er én mulig kontakt, men du trenger ikke velge en ny livsposisjon for å fortsette med interessen.",
       "valg": [
         {
           "id": "litteratur_skrivebordspoet",
@@ -3846,7 +3846,7 @@
               "skape_egen_trad": true
             }
           },
-          "konsekvensTekst": "Du beholder interessen og historien. Et møte, et utsatt møte eller et nei gjør deg ikke automatisk til en bestemt rolle."
+          "konsekvensTekst": "Du beholder interessen uten å velge en ny livsposisjon nå."
         },
         {
           "id": "alle_roller",
@@ -3874,7 +3874,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En ledig time er ikke et fast skift",
-      "tekst": "Bekjenten kjenner Sara, som holder en åpen prat i klubbens møterom. Hun vil ha nye folk innom og forteller også om et lokalt initiativ. «Du kan komme uten å melde deg til en vakt», skriver hun. Hun foreslår i morgen eller om tre dager klokka 14.",
+      "tekst": "Bekjenten kjenner Sara, som inviterer til en åpen prat i klubbens møterom. Hun forteller også om et lokalt initiativ. «Du kan komme uten å melde deg til en vakt.» Hun foreslår i morgen eller om tre dager klokka 14.",
       "valg": [
         {
           "id": "dag4",
@@ -3922,7 +3922,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lista med de samme navnene",
-      "tekst": "Klokka er 14 når dere møtes. Sara viser deg lista over frivillige oppgaver. De samme navnene går igjen. En deltaker spør om du kan ta flere vakter siden du ikke har jobb nå. Sara skyver lista til side: «Vi må spørre hva folk faktisk har kapasitet til.» Du kan velge ett bidrag eller bare delta i praten.",
+      "tekst": "Klokka er 14 når dere møtes. Sara viser lista over frivillige oppgaver. De samme navnene går igjen. En deltaker spør om du kan ta flere vakter siden du ikke har jobb. Sara skyver lista til side: «Vi må spørre hva folk faktisk har tid til.» Du kan bidra med én oppgave eller bli med i samtalen.",
       "valg": [
         {
           "id": "proev",
@@ -3975,7 +3975,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Lista med de samme navnene",
-      "tekst": "Klokka er 14 når dere møtes. Sara viser deg lista over frivillige oppgaver. De samme navnene går igjen. En deltaker spør om du kan ta flere vakter siden du ikke har jobb nå. Sara skyver lista til side: «Vi må spørre hva folk faktisk har kapasitet til.» Du kan velge ett bidrag eller bare delta i praten.",
+      "tekst": "Klokka er 14. Sara viser deg vaktlista i klubbrommet. En av deltakerne peker på de tomme feltene. «Du har vel tid til et par av disse, siden du ikke jobber?» Sara legger ned pennen. «Vi får spørre hva folk har anledning til, før vi fyller ut lista.»",
       "valg": [
         {
           "id": "proev",
@@ -3989,7 +3989,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Du hjelper med å sortere utstyret fram til avtalt sluttid. Sara skriver ikke navnet ditt på nye vakter.",
+          "konsekvensTekst": "Du hjelper til med å sortere utstyret til avtalt tid. Sara stryker oppgaven fra lista uten å sette deg opp på en ny vakt.",
           "livsstil": [
             "process",
             "visibility"
@@ -4028,7 +4028,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Avtalen er om to dager",
-      "tekst": "Sara har satt opp praten om to dager. Du er ikke på noen dugnadsvakt i dag. Du kan holde av avtalen uten å fylle alle de ledige timene med klubbarbeid.",
+      "tekst": "Praten med Sara er om to dager. Du har satt av tid til møtet, men ikke til noen dugnad i dag.",
       "valg": [
         {
           "id": "kalender",
@@ -4068,7 +4068,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du valgte å stå over møtet med Sara",
-      "tekst": "Du takket nei til praten denne uka. Sara vet at du ikke kommer. Du står ikke på dugnadslista og trenger ikke finne noen som kan ta plassen din.",
+      "tekst": "Du takket nei til Saras invitasjon denne uka. Du kan lese om det lokale initiativet hjemme hvis saken interesserer deg.",
       "valg": [
         {
           "id": "hjemme",
@@ -4078,7 +4078,7 @@
               "fellesskap_egen_tid_dag4": "arbeid"
             }
           },
-          "konsekvensTekst": "Du undersøker saken hjemme. Du har ikke meldt deg til klubbarbeid eller sluttet deg til en organisasjon.",
+          "konsekvensTekst": "Du leser om hva initiativet arbeider for. Du har ikke meldt deg inn eller tatt på deg en oppgave.",
           "livsstil": [
             "process",
             "visibility"
@@ -4095,7 +4095,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Sara har fått et tydelig nei til denne uka. Det skaper ingen ny plikt."
+          "konsekvensTekst": "Du lar klubbplanene ligge."
         }
       ],
       "conditions": {
@@ -4115,7 +4115,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Før møtet med Sara",
-      "tekst": "Sara minner om praten i morgen. Hun har ikke satt deg på dugnadslista. Du kan tenke gjennom om du er mest interessert i klubblivet eller saken det lokale initiativet arbeider med.",
+      "tekst": "Sara skriver: «Vi sees i morgen. Bare kom til praten.» Du kan forberede et spørsmål om initiativet eller tenke gjennom hvor mye tid du eventuelt vil bidra med.",
       "valg": [
         {
           "id": "forbered",
@@ -4159,7 +4159,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Egen tid på egne premisser",
-      "tekst": "I går brukte du tida uten å møte Sara. Avslaget gjelder fortsatt denne uka, og ingen har skrevet deg på en vakt. Du kan undersøke initiativet hjemme eller gi deg selv en dag uten klubbplaner.",
+      "tekst": "Du har ingen avtale med Sara denne uka. Informasjonen om det lokale initiativet ligger fortsatt tilgjengelig.",
       "valg": [
         {
           "id": "hjemme",
@@ -4169,7 +4169,7 @@
               "fellesskap_egen_tid_dag5": "arbeid"
             }
           },
-          "konsekvensTekst": "Du undersøker saken hjemme. Du har ikke meldt deg til klubbarbeid eller sluttet deg til en organisasjon.",
+          "konsekvensTekst": "Du leser om initiativet uten å melde deg inn.",
           "livsstil": [
             "process",
             "visibility"
@@ -4186,7 +4186,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Sara har fått et tydelig nei til denne uka. Det skaper ingen ny plikt."
+          "konsekvensTekst": "Du bruker dagen på andre ting."
         }
       ],
       "conditions": {
@@ -4206,7 +4206,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Hvem får være med på å bestemme?",
-      "tekst": "Sara sender notatet fra praten i klubbrommet. Der står både praktiske oppgaver og et forslag fra det lokale initiativet. «Si fra hvis vi har gjengitt deg feil», skriver hun. Du kan følge klubben, undersøke saken eller holde kontakten uformelt.",
+      "tekst": "Sara sender notatet fra klubbrommet. Praktiske oppgaver står i én kolonne, forslag til det lokale initiativet i en annen. «Si fra hvis vi har gjengitt noe du sa feil», skriver hun.",
       "valg": [
         {
           "id": "arbeid",
@@ -4216,7 +4216,7 @@
               "fellesskap_oppfolging": "arbeid"
             }
           },
-          "konsekvensTekst": "Du ber om framgangsmåten for forslag. Du har ikke fått et verv eller mandat til å tale for gruppa.",
+          "konsekvensTekst": "Du spør hvordan nye deltakere kan få et forslag behandlet.",
           "livsstil": [
             "process",
             "visibility"
@@ -4230,7 +4230,7 @@
               "fellesskap_oppfolging": "sporr"
             }
           },
-          "konsekvensTekst": "Sara vet at framtidige oppgaver må avtales enkeltvis. Du har ikke sagt ja til en fast dugnadsrolle."
+          "konsekvensTekst": "Du ber Sara kontakte deg om en konkret oppgave hvis det trengs, i stedet for å sette deg opp fast."
         }
       ],
       "conditions": {
@@ -4251,7 +4251,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kontakten med Sara videre",
-      "tekst": "Sara sender neste åpne møtetid som informasjon. Etter praten deres vet hun hva du er interessert i, men invitasjonen er ikke en ny vakt. Du kan bli kjent med miljøet i ditt eget tempo.",
+      "tekst": "Sara sender tidspunktet for neste åpne møte. «Du kan bare komme innom hvis det passer.» Du kan be om flere slike invitasjoner eller la klubben vente.",
       "valg": [
         {
           "id": "kontakt",
@@ -4292,7 +4292,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et fellesskap med plass til din kapasitet",
-      "tekst": "Meldingene fra Sara viser flere veier videre: klubbliv, et lokalt initiativ eller organisasjonsarbeid. Interesse for én sak gir verken automatisk medlemskap eller et politisk verv. Hva vil du undersøke nærmere?",
+      "tekst": "Du kan bli bedre kjent med klubben, følge det lokale initiativet eller engasjere deg i organisasjonsarbeid. Hva vil du undersøke videre?",
       "valg": [
         {
           "id": "sport_klubbmenneske",
@@ -4302,7 +4302,7 @@
               "arbeidsledig_rolleforslag": "sport_klubbmenneske"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Klubbmenneske. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du åpner Klubbmenneske i livsprofilen for å se hvilke muligheter som finnes.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -4315,7 +4315,7 @@
               "arbeidsledig_rolleforslag": "politikk_grasrotbygger"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Grasrotbygger. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Grasrotbygger i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -4328,7 +4328,7 @@
               "arbeidsledig_rolleforslag": "politikk_organisasjonsmenneske"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Organisasjonsmenneske. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Organisasjonsmenneske i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -4341,7 +4341,7 @@
               "fellesskap_egen_trad": true
             }
           },
-          "konsekvensTekst": "Du beholder interessen og historien. Et møte, et utsatt møte eller et nei gjør deg ikke automatisk til en bestemt rolle."
+          "konsekvensTekst": "Du beholder interessen uten å velge en ny livsposisjon."
         },
         {
           "id": "alle_roller",
@@ -4369,7 +4369,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Bildet av et gatehjørne",
-      "tekst": "Jonas viser deg et gammelt bilde Ivar har med på byvandringer. Bygningen er borte, men gatehjørnet finnes. «Vi kan sammenligne bildet med stedet», skriver Ivar. Dere kan møtes i morgen eller om tre dager klokka 14; turen er gratis og tar en time. Ivar sender deg en kopi av bildet så du kan se på det hjemme.",
+      "tekst": "Jonas viser deg et gammelt fotografi fra Ivar. Huset på bildet er revet, men gatehjørnet finnes fortsatt. «Vi kan sammenligne bildet med stedet», skriver Ivar. Han foreslår en gratis tur på en time, i morgen eller om tre dager klokka 14, og sender deg en kopi.",
       "valg": [
         {
           "id": "dag4",
@@ -4417,7 +4417,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et årstall du ikke kan bekrefte",
-      "tekst": "Klokka er 14 når dere møtes. Ivar møter deg ved gatehjørnet med en kopi av bildet. En nabo stanser og husker en butikk som lå der, men er usikker på når den stengte. Bak dere ligger en passasje med en lukket port. Ivar foreslår å holde turen på de åpne gatene.",
+      "tekst": "Ivar står ved gatehjørnet klokka 14 med fotografiet i hånda. En nabo stanser. «Der lå det en butikk, men jeg husker ikke når den stengte.» Ivar ser på bildet. Bak dere er en passasje stengt med port. Han foreslår å fortsette langs de åpne gatene.",
       "valg": [
         {
           "id": "proev",
@@ -4431,7 +4431,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Du noterer hva naboen husker og markerer årstallet som usikkert. Bildet bekrefter ikke datoen alene.",
+          "konsekvensTekst": "Du skriver ned naboens minne og lar årstallet stå uavklart. Dere sammenligner gatehjørnet med fotografiet.",
           "livsstil": [
             "heritage",
             "outdoor"
@@ -4446,7 +4446,7 @@
               "byhistorie_motevalg": "avgrens"
             }
           },
-          "konsekvensTekst": "Dere følger den åpne gata. Du får sett flere spor uten å gå gjennom den private porten.",
+          "konsekvensTekst": "Dere følger den åpne gata og sammenligner bygningene dere ser med det gamle bildet.",
           "livsstil": [
             "heritage",
             "outdoor"
@@ -4470,7 +4470,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et årstall du ikke kan bekrefte",
-      "tekst": "Klokka er 14 når dere møtes. Ivar møter deg ved gatehjørnet med en kopi av bildet. En nabo stanser og husker en butikk som lå der, men er usikker på når den stengte. Bak dere ligger en passasje med en lukket port. Ivar foreslår å holde turen på de åpne gatene.",
+      "tekst": "Ved gatehjørnet tar Ivar fram kopien av fotografiet. Klokka er 14. En nabo kommer bort og peker mot stedet der en butikk lå. «Den stengte for lenge siden. Husker ikke helt året.» Passasjen bak dere har en lukket port. Ivar foreslår å fortsette langs fortauet.",
       "valg": [
         {
           "id": "proev",
@@ -4484,7 +4484,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Du noterer hva naboen husker og markerer årstallet som usikkert. Bildet bekrefter ikke datoen alene.",
+          "konsekvensTekst": "Du noterer hva naboen husker, uten å sette en sikker dato på butikkens stenging. Dere undersøker fotografiet sammen.",
           "livsstil": [
             "heritage",
             "outdoor"
@@ -4499,7 +4499,7 @@
               "byhistorie_motevalg": "avgrens"
             }
           },
-          "konsekvensTekst": "Dere følger den åpne gata. Du får sett flere spor uten å gå gjennom den private porten.",
+          "konsekvensTekst": "Dere blir på de åpne gatene og ser etter detaljer som også finnes på bildet.",
           "livsstil": [
             "heritage",
             "outdoor"
@@ -4523,7 +4523,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Avtalen er om to dager",
-      "tekst": "Turen med Ivar er om to dager. Kopien av bildet ligger hjemme, men du har ennå ikke gått ruta med ham. Dagen i dag har ingen møteavtale ved gatehjørnet.",
+      "tekst": "Turen med Ivar er om to dager. Du har kopien av fotografiet og tidspunktet for møtet.",
       "valg": [
         {
           "id": "kalender",
@@ -4563,7 +4563,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du valgte å stå over møtet med Ivar",
-      "tekst": "Du valgte å stå over turen denne uka. Ivar forventer deg ikke ved gatehjørnet. Bildet kan fortsatt være interessant selv om dere ikke gikk sammen.",
+      "tekst": "Du takket nei til turen denne uka. Kopien av det gamle fotografiet kan du fortsatt undersøke hjemme.",
       "valg": [
         {
           "id": "hjemme",
@@ -4573,7 +4573,7 @@
               "byhistorie_egen_tid_dag4": "arbeid"
             }
           },
-          "konsekvensTekst": "Du undersøker kopien hjemme. Det er ikke en gjennomført byvandring.",
+          "konsekvensTekst": "Du ser på fotografiet og skriver ned ett spørsmål om stedet.",
           "livsstil": [
             "heritage",
             "outdoor"
@@ -4590,7 +4590,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du har ingen møteavtale med Ivar. Han venter ikke på et svar ved gatehjørnet."
+          "konsekvensTekst": "Du legger bildet til side."
         }
       ],
       "conditions": {
@@ -4610,7 +4610,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Før møtet med Ivar",
-      "tekst": "Du skal møte Ivar i morgen. Du kan se på kopien av bildet på forhånd, men du har ennå ikke vært ved gatehjørnet sammen med ham.",
+      "tekst": "Du skal møte Ivar i morgen. På fotografiet ser du huset som er borte, og gata rundt. Du kan forberede et spørsmål eller finne veien til møtestedet.",
       "valg": [
         {
           "id": "forbered",
@@ -4654,7 +4654,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Egen tid på egne premisser",
-      "tekst": "I går holdt du dagen fri fra turen med Ivar. Kopien av bildet finnes fortsatt, men ingen felles byvandring er gjennomført. Du kan se på bildet hjemme i dag eller vente med spørsmålet om gatehjørnet.",
+      "tekst": "Det gamle bildet Ivar sendte, ligger fortsatt tilgjengelig. Du har ingen avtale om byvandring denne uka.",
       "valg": [
         {
           "id": "hjemme",
@@ -4664,7 +4664,7 @@
               "byhistorie_egen_tid_dag5": "arbeid"
             }
           },
-          "konsekvensTekst": "Du undersøker kopien hjemme. Det er ikke en gjennomført byvandring.",
+          "konsekvensTekst": "Du undersøker bildet hjemme og noterer et spørsmål til senere.",
           "livsstil": [
             "heritage",
             "outdoor"
@@ -4681,7 +4681,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du har ingen møteavtale med Ivar. Han venter ikke på et svar ved gatehjørnet."
+          "konsekvensTekst": "Du lar bildet ligge."
         }
       ],
       "conditions": {
@@ -4701,7 +4701,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Ivar sender bildets bakside",
-      "tekst": "Etter turen sender Ivar et bilde av påskriften på baksiden. Den kan hjelpe, men håndskriften er vanskelig å lese. «Jeg vil sjekke før jeg bruker årstallet», skriver han. Du kan undersøke kilden eller fortsette å bli kjent med gatene.",
+      "tekst": "Ivar sender et nærbilde av påskriften bak på fotografiet. Et årstall kan kanskje leses, men håndskriften er utydelig. «Jeg vil finne en annen kilde før vi bruker det», skriver han.",
       "valg": [
         {
           "id": "arbeid",
@@ -4711,7 +4711,7 @@
               "byhistorie_oppfolging": "arbeid"
             }
           },
-          "konsekvensTekst": "Du setter av tid til kildearbeid. Årstallet blir ikke sikkert bare fordi du har skrevet det ned.",
+          "konsekvensTekst": "Du sammenligner påskriften med en annen kilde. Du lar dateringen stå åpen så lenge grunnlaget er usikkert.",
           "livsstil": [
             "heritage",
             "outdoor"
@@ -4746,7 +4746,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kontakten med Ivar videre",
-      "tekst": "Ivar foreslår at dere kan ta et annet kvartal senere. Etter turen deres vet du at samme gate kan gi både en langsom vandring og et konkret historisk spørsmål. Du trenger ikke gjøre hver tur til et forskningsprosjekt.",
+      "tekst": "Ivar foreslår et annet kvartal til en senere tur. Han har ikke satt noen dato. Vil du holde kontakten eller utforske byen alene en stund?",
       "valg": [
         {
           "id": "kontakt",
@@ -4787,7 +4787,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Vandre, dvele eller undersøke historien?",
-      "tekst": "Du finner fram kopien av bildet Ivar sendte. Vil du bli kjent med byen gjennom turer, rusle uten plan eller undersøke historiske spor? Byvandrer, Flanør og Lokalhistoriker gir ulike retninger videre.",
+      "tekst": "Bildet fra Ivar kan være utgangspunkt for flere interesser. Vil du bli kjent med nye gater, rusle uten fast rute eller undersøke lokalhistorien nærmere?",
       "valg": [
         {
           "id": "by_byvandrer",
@@ -4797,7 +4797,7 @@
               "arbeidsledig_rolleforslag": "by_byvandrer"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Byvandrer. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Byvandrer i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -4810,7 +4810,7 @@
               "arbeidsledig_rolleforslag": "by_flanor"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Flanør. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Flanør i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -4823,7 +4823,7 @@
               "arbeidsledig_rolleforslag": "historie_lokalhistoriker"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Lokalhistoriker. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Lokalhistoriker i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -4836,7 +4836,7 @@
               "byhistorie_egen_trad": true
             }
           },
-          "konsekvensTekst": "Du beholder interessen og historien. Et møte, et utsatt møte eller et nei gjør deg ikke automatisk til en bestemt rolle."
+          "konsekvensTekst": "Du fortsetter med interessen uten å velge en ny livsposisjon."
         },
         {
           "id": "alle_roller",
@@ -4864,7 +4864,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En kort observasjonsøkt",
-      "tekst": "Bekjenten sender deg kontaktinfo til Nora, som registrerer natur i en park og lager enkle modeller på et verksted. «Du kan bli med på én økt uten å kunne artsnavnene», skriver hun. Hun foreslår i morgen eller om tre dager klokka 14 ved parken. Dere skal observere, ikke sanke mat.",
+      "tekst": "Bekjenten gir deg nummeret til Nora. Hun registrerer natur i parken og bygger enkle modeller på et verksted. «Bli gjerne med på en observasjonsøkt. Du trenger ikke kunne artsnavnene.» Hun kan møte deg i parken i morgen eller om tre dager klokka 14. Dere skal observere, ikke sanke.",
       "valg": [
         {
           "id": "dag4",
@@ -4912,7 +4912,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du hørte noe, men så det ikke",
-      "tekst": "Klokka er 14 når dere møtes. Nora står ved møtestedet med et enkelt skjema. Dere hører en fugl inne i krattet, men ser den ikke. Hun ber deg skille det du hørte fra arten du tror det var. Etter tjue minutter har dere få sikre funn. Skjemaet har plass til både usikkerhet og null.",
+      "tekst": "Klokka er 14. Nora har med et registreringsskjema. Fra krattet kommer et fuglekall, men fuglen er ikke synlig. «Hva hørte vi egentlig?» spør hun. Etter tjue minutter har dere få sikre observasjoner. Hun viser deg hvor usikre funn og uteblitte observasjoner kan føres.",
       "valg": [
         {
           "id": "proev",
@@ -4926,7 +4926,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Du registrerer det du faktisk observerte, med usikkerheten synlig. Ingen sikker art er lagt til av denne scenen.",
+          "konsekvensTekst": "Du noterer lyden og tidspunktet, men lar artsfeltet stå usikkert.",
           "livsstil": [
             "outdoor",
             "process"
@@ -4941,7 +4941,7 @@
               "utforsking_motevalg": "avgrens"
             }
           },
-          "konsekvensTekst": "Du noterer hvor lenge dere undersøkte og hva dere ikke fant. Økta er gjennomført selv om resultatet er beskjedent.",
+          "konsekvensTekst": "Du noterer hvor lenge dere observerte og hvilke planlagte observasjoner som uteble.",
           "livsstil": [
             "outdoor",
             "process"
@@ -4965,7 +4965,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du hørte noe, men så det ikke",
-      "tekst": "Klokka er 14 når dere møtes. Nora står ved møtestedet med et enkelt skjema. Dere hører en fugl inne i krattet, men ser den ikke. Hun ber deg skille det du hørte fra arten du tror det var. Etter tjue minutter har dere få sikre funn. Skjemaet har plass til både usikkerhet og null.",
+      "tekst": "Nora møter deg i parken klokka 14. Hun holder skjemaet klart da en fugl synger inne i krattet. Dere får ikke øye på den. «Ikke gjett arten», sier hun. Tjue minutter senere ser dere gjennom det lille dere har kunnet registrere sikkert.",
       "valg": [
         {
           "id": "proev",
@@ -4979,7 +4979,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Du registrerer det du faktisk observerte, med usikkerheten synlig. Ingen sikker art er lagt til av denne scenen.",
+          "konsekvensTekst": "Du fører tidspunktet og fuglekallet, og markerer at arten ikke er bestemt.",
           "livsstil": [
             "outdoor",
             "process"
@@ -4994,7 +4994,7 @@
               "utforsking_motevalg": "avgrens"
             }
           },
-          "konsekvensTekst": "Du noterer hvor lenge dere undersøkte og hva dere ikke fant. Økta er gjennomført selv om resultatet er beskjedent.",
+          "konsekvensTekst": "Du registrerer observasjonstida og de sikre nullregistreringene.",
           "livsstil": [
             "outdoor",
             "process"
@@ -5018,7 +5018,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Avtalen er om to dager",
-      "tekst": "Nora vet at du kommer om to dager. Dere har ikke registrert noe sammen. Du kan holde av den timen uten å gjøre resten av uka til feltarbeid.",
+      "tekst": "Du har avtalt en observasjonsøkt med Nora om to dager. Du kan holde av tidspunktet uten å endre resten av dagens planer.",
       "valg": [
         {
           "id": "kalender",
@@ -5058,7 +5058,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du valgte å stå over møtet med Nora",
-      "tekst": "Du takket nei til økta denne uka. Nora forventer deg ikke i parken. Du kan undersøke noe hjemme uten å gjøre det til et feltfunn.",
+      "tekst": "Du takket nei til observasjonsøkta i parken. Hvis du vil, kan du lese om hvordan observasjoner registreres.",
       "valg": [
         {
           "id": "hjemme",
@@ -5068,7 +5068,7 @@
               "utforsking_egen_tid_dag4": "arbeid"
             }
           },
-          "konsekvensTekst": "Du leser om metoden. Du har ikke registrert en art, sanket noe eller vært på verkstedet.",
+          "konsekvensTekst": "Du leser om observasjonsmetoden hjemme.",
           "livsstil": [
             "outdoor",
             "process"
@@ -5085,7 +5085,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du har ingen observasjonsavtale denne uka. Det tomme skjemaet blir ikke fylt av at dagen går."
+          "konsekvensTekst": "Du lar feltarbeidet vente."
         }
       ],
       "conditions": {
@@ -5105,7 +5105,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Før møtet med Nora",
-      "tekst": "Du skal møte Nora til observasjonsøkta i morgen. Hun sender et tomt skjema så du kan se hva dere skal registrere. Dere har ikke samlet observasjoner sammen ennå.",
+      "tekst": "Nora sender et blankt registreringsskjema før møtet i morgen. Der er det felt for tidspunkt, observasjon og usikkerhet.",
       "valg": [
         {
           "id": "forbered",
@@ -5149,7 +5149,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Egen tid på egne premisser",
-      "tekst": "I går hadde du egen tid etter at du takket nei til Noras økt. Det ligger ingen felles observasjon i historien. I dag kan du lese om metoden eller la undersøkelsen vente; det blir fortsatt ingen feltregistrering av det.",
+      "tekst": "Du har ingen observasjonsavtale med Nora denne uka. Du kan lese mer om metoden eller la undersøkelsen vente.",
       "valg": [
         {
           "id": "hjemme",
@@ -5159,7 +5159,7 @@
               "utforsking_egen_tid_dag5": "arbeid"
             }
           },
-          "konsekvensTekst": "Du leser om metoden. Du har ikke registrert en art, sanket noe eller vært på verkstedet.",
+          "konsekvensTekst": "Du leser om metoden uten å registrere noen feltobservasjon.",
           "livsstil": [
             "outdoor",
             "process"
@@ -5176,7 +5176,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du har ingen observasjonsavtale denne uka. Det tomme skjemaet blir ikke fylt av at dagen går."
+          "konsekvensTekst": "Du legger undersøkelsen til side."
         }
       ],
       "conditions": {
@@ -5196,7 +5196,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Nora vil sammenligne like økter",
-      "tekst": "Nora sender skjemaet fra observasjonsøkta. «Skal vi sammenligne senere, må vi bruke samme framgangsmåte», skriver hun. Hun nevner også verkstedet, der hun vil bygge en enkel modell av måleoppsettet. Du kan følge feltarbeidet eller spørre om byggingen.",
+      "tekst": "Nora sender skjemaet fra turen. «Neste gang må vi bruke samme framgangsmåte hvis vi skal sammenligne resultatene.» Hun nevner at hun også vil lage en enkel modell av måleoppsettet på verkstedet.",
       "valg": [
         {
           "id": "arbeid",
@@ -5241,7 +5241,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kontakten med Nora videre",
-      "tekst": "Nora spør om du vil beholde skjemaet til senere. Etter økta vet du hvor viktig det er å skille et mulig funn fra et sikkert. Hun har flere interesser enn fugler; dere kan undersøke hva som passer deg.",
+      "tekst": "Nora spør om du vil beholde skjemaet til en senere tur. Hun nevner at verkstedet også har plass til små byggeprosjekter. Dere har ikke avtalt en ny økt.",
       "valg": [
         {
           "id": "kontakt",
@@ -5282,7 +5282,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Hva vil du undersøke videre?",
-      "tekst": "Du vurderer fuglekikking, sanking, folkeforskning og praktisk bygging. Meldingene med Nora gir en kontakt du kan ta opp igjen. Sanking krever egne avklaringer om arter og sted før noe plukkes eller spises.",
+      "tekst": "Vil du gå videre med fugleobservasjon, sanking, folkeforskning eller praktisk bygging? Noras kontakt kan være nyttig. Før eventuell sanking må du kunne identifisere arten sikkert og vite hvor du har lov til å plukke.",
       "valg": [
         {
           "id": "natur_fuglekikker",
@@ -5292,7 +5292,7 @@
               "arbeidsledig_rolleforslag": "natur_fuglekikker"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Fuglekikker. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Fuglekikker i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -5305,7 +5305,7 @@
               "arbeidsledig_rolleforslag": "natur_sanker"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Sanker. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Sanker i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -5318,7 +5318,7 @@
               "arbeidsledig_rolleforslag": "vitenskap_folkeforsker"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Folkeforsker. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Folkeforsker i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -5331,7 +5331,7 @@
               "arbeidsledig_rolleforslag": "vitenskap_maker"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Maker. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Maker i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -5344,7 +5344,7 @@
               "utforsking_egen_trad": true
             }
           },
-          "konsekvensTekst": "Du beholder interessen og historien. Et møte, et utsatt møte eller et nei gjør deg ikke automatisk til en bestemt rolle."
+          "konsekvensTekst": "Du beholder interessen uten å velge en ny livsposisjon."
         },
         {
           "id": "alle_roller",
@@ -5372,7 +5372,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du trenger ikke kjenne referansene",
-      "tekst": "Jonas introduserer deg for Daniel, som er med i en filmklubb og en bokgruppe. «Vi tar en gratis prat om neste program først. Du trenger ikke ha sett filmene», skriver han. Han kan møte deg i samtalerommet i morgen eller om tre dager klokka 14. Han sender to korte programforslag sammen med invitasjonen.",
+      "tekst": "Jonas introduserer deg for Daniel fra filmklubben og bokgruppa. «Vi skal snakke om neste program. Det er gratis, og du trenger ikke ha sett noe på forhånd.» Han sender to forslag og tilbyr å møtes i morgen eller om tre dager klokka 14.",
       "valg": [
         {
           "id": "dag4",
@@ -5420,7 +5420,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Samtalen som noen nesten faller ut av",
-      "tekst": "Klokka er 14 når dere møtes. Daniel har lagt to programforslag på bordet. En erfaren deltaker nevner regissører og bøker du ikke kjenner. En annen blir stille. Daniel spør om dere vil forklare noen holdepunkter eller velge ut fra det dere er nysgjerrige på. Det er en programprat, ingen filmvisning eller betalt konsert.",
+      "tekst": "Klokka er 14. Daniel legger to programforslag på bordet. En deltaker ramser opp regissører og boktitler. En annen slutter å delta i samtalen. Daniel spør: «Skal vi forklare litt om forslagene, så flere kan være med og velge?»",
       "valg": [
         {
           "id": "proev",
@@ -5434,7 +5434,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Deltakeren forklarer sammenhengen, og flere slipper til. Dere har hatt en programprat, ikke sett en film.",
+          "konsekvensTekst": "Du ber deltakeren forklare sammenhengen. Etter forklaringen kommer flere med forslag til programmet.",
           "livsstil": [
             "culture"
           ]
@@ -5448,7 +5448,7 @@
               "kultur_motevalg": "avgrens"
             }
           },
-          "konsekvensTekst": "Du foreslår et tema, og Daniel skriver det ned. Deltakelse krevde ikke at du kunne referansene på forhånd.",
+          "konsekvensTekst": "Du nevner et tema du gjerne vil se eller lese mer om. Daniel noterer det.",
           "livsstil": [
             "culture"
           ]
@@ -5471,7 +5471,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Samtalen som noen nesten faller ut av",
-      "tekst": "Klokka er 14 når dere møtes. Daniel har lagt to programforslag på bordet. En erfaren deltaker nevner regissører og bøker du ikke kjenner. En annen blir stille. Daniel spør om dere vil forklare noen holdepunkter eller velge ut fra det dere er nysgjerrige på. Det er en programprat, ingen filmvisning eller betalt konsert.",
+      "tekst": "Daniel har lagt fram to programforslag til møtet klokka 14. En erfaren deltaker viser til bøker og filmer du ikke kjenner. Det blir stille på den andre siden av bordet. «Hva er dere nysgjerrige på?» spør Daniel.",
       "valg": [
         {
           "id": "proev",
@@ -5485,7 +5485,7 @@
               "energi": -2
             }
           },
-          "konsekvensTekst": "Deltakeren forklarer sammenhengen, og flere slipper til. Dere har hatt en programprat, ikke sett en film.",
+          "konsekvensTekst": "Du ber om en kort innføring i forslagene. Samtalen åpner seg, og flere kommer til orde.",
           "livsstil": [
             "culture"
           ]
@@ -5499,7 +5499,7 @@
               "kultur_motevalg": "avgrens"
             }
           },
-          "konsekvensTekst": "Du foreslår et tema, og Daniel skriver det ned. Deltakelse krevde ikke at du kunne referansene på forhånd.",
+          "konsekvensTekst": "Du foreslår et tema ut fra det du selv er nysgjerrig på. Daniel skriver det ned.",
           "livsstil": [
             "culture"
           ]
@@ -5522,7 +5522,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Avtalen er om to dager",
-      "tekst": "Daniel forventer deg til programpraten om to dager. I dag har du ingen filmvisning eller gruppesamtale å møte til. Forslagene hans kan få ligge litt.",
+      "tekst": "Programpraten med Daniel er om to dager. Du har ingen avtale med kulturgruppa i dag.",
       "valg": [
         {
           "id": "kalender",
@@ -5562,7 +5562,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Du valgte å stå over møtet med Daniel",
-      "tekst": "Du takket nei til programpraten denne uka. Daniel forventer deg ikke i samtalerommet. Du kan lese eller se noe hjemme uten å være med i gruppa.",
+      "tekst": "Du takket nei til programpraten denne uka. Du kan velge en bok hjemme eller bruke kvelden på noe annet.",
       "valg": [
         {
           "id": "hjemme",
@@ -5572,7 +5572,7 @@
               "kultur_egen_tid_dag4": "arbeid"
             }
           },
-          "konsekvensTekst": "Du leser hjemme. Det er ingen gjennomført bokklubbkveld eller filmvisning.",
+          "konsekvensTekst": "Du leser hjemme en stund.",
           "livsstil": [
             "culture"
           ]
@@ -5588,7 +5588,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du lar forslagene ligge. Ingen billett er kjøpt og ingen vakt må dekkes."
+          "konsekvensTekst": "Du lar programforslagene ligge."
         }
       ],
       "conditions": {
@@ -5608,7 +5608,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Før møtet med Daniel",
-      "tekst": "Daniel har satt av programpraten i morgen. Han sender to korte omtaler du kan se på hvis du vil. Du trenger ikke lese dem for å få delta.",
+      "tekst": "Daniel sender to korte omtaler før møtet i morgen. «Bare les hvis du har lyst. Du er velkommen uansett.»",
       "valg": [
         {
           "id": "forbered",
@@ -5651,7 +5651,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Egen tid på egne premisser",
-      "tekst": "I går hadde du en egen dag etter avslaget på Daniels programprat. Han forventer fortsatt ikke at du kommer denne uka. Du kan lese hjemme eller la dagen være uten program. Ingen billett eller vakt er bestilt.",
+      "tekst": "Du har ingen avtale med Daniel denne uka. Du kan lese hjemme eller ta en kveld uten planer.",
       "valg": [
         {
           "id": "hjemme",
@@ -5661,7 +5661,7 @@
               "kultur_egen_tid_dag5": "arbeid"
             }
           },
-          "konsekvensTekst": "Du leser hjemme. Det er ingen gjennomført bokklubbkveld eller filmvisning.",
+          "konsekvensTekst": "Du leser litt på egen hånd.",
           "livsstil": [
             "culture"
           ]
@@ -5677,7 +5677,7 @@
               "energi": 1
             }
           },
-          "konsekvensTekst": "Du lar forslagene ligge. Ingen billett er kjøpt og ingen vakt må dekkes."
+          "konsekvensTekst": "Du tar en kveld uten program."
         }
       ],
       "conditions": {
@@ -5697,7 +5697,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Daniel spør hva slags kveld du vil ha",
-      "tekst": "Daniel sender forslagene fra programpraten. Bokgruppa vil møtes igjen, og filmklubben arbeider med en ny visning. Han nevner en konsert, men sender prisen sammen med datoen. Det er forskjell på en gratis prat og en kveld som må inn i budsjettet.",
+      "tekst": "Daniel sender forslagene fra programpraten. Bokgruppa planlegger en ny samtale, og filmklubben arbeider med en visning. Han sender også datoen og prisen på en konsert. Du kan undersøke hva som er gratis, eller se om konserten passer budsjettet.",
       "valg": [
         {
           "id": "arbeid",
@@ -5720,7 +5720,7 @@
               "kultur_oppfolging": "sporr"
             }
           },
-          "konsekvensTekst": "Du vurderer kostnaden uten å kjøpe billett. Det er ingen utgift eller konsertavtale ennå."
+          "konsekvensTekst": "Du sjekker konsertprisen mot budsjettet ditt. Du kjøper ingen billett."
         }
       ],
       "conditions": {
@@ -5741,7 +5741,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Kontakten med Daniel videre",
-      "tekst": "Daniel spør om du vil få neste program når det er klart. Etter praten vet du at kulturgruppa har både åpne samtaler og oppgaver som må fordeles. En invitasjon betyr ikke at du automatisk skal stå ved medlemsbordet.",
+      "tekst": "Daniel spør: «Vil du ha neste program når vi er ferdige med det?» Du kan be om programmet uten å forplikte deg til billetter eller oppgaver.",
       "valg": [
         {
           "id": "kontakt",
@@ -5782,7 +5782,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Film, bøker eller konserter?",
-      "tekst": "Du ser gjennom forslagene Daniel sendte. Filmklubb, bokklubb og konsertliv kan være viktige deler av uka uten å være arbeid. Velg hva du vil undersøke videre, og vurder tid og pris når en konkret invitasjon kommer.",
+      "tekst": "Filmklubb, bokklubb og konserter er ulike måter å delta i kulturlivet på. Du kan undersøke det som interesserer deg, og vurdere prisen når et konkret arrangement blir aktuelt.",
       "valg": [
         {
           "id": "film_tv_filmklubbmenneske",
@@ -5792,7 +5792,7 @@
               "arbeidsledig_rolleforslag": "film_tv_filmklubbmenneske"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Filmklubbmenneske. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Filmklubbmenneske i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -5805,7 +5805,7 @@
               "arbeidsledig_rolleforslag": "litteratur_bokklubbmenneske"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Bokklubbmenneske. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Bokklubbmenneske i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -5818,7 +5818,7 @@
               "arbeidsledig_rolleforslag": "musikk_konsertgjenger"
             }
           },
-          "konsekvensTekst": "Du vil undersøke Konsertgjenger. Livsprofilen viser om rollen er tilgjengelig og lar deg velge selv. Ukas møter blir stående slik de faktisk skjedde.",
+          "konsekvensTekst": "Du undersøker Konsertgjenger i livsprofilen.",
           "handling": {
             "type": "aapne_livsposisjoner"
           }
@@ -5831,7 +5831,7 @@
               "kultur_egen_trad": true
             }
           },
-          "konsekvensTekst": "Du beholder interessen og historien. Et møte, et utsatt møte eller et nei gjør deg ikke automatisk til en bestemt rolle."
+          "konsekvensTekst": "Du beholder interessen uten å velge en ny livsposisjon."
         },
         {
           "id": "alle_roller",
@@ -5857,12 +5857,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "En kaffe du må regne på",
-      "tekst": "Jonas sender bilde av kafeen ved torget. «Har du lyst til å treffes om to dager klokka seks?» Du begynner å skrive ja, men strømregningen på 280 kroner ligger åpen ved siden av mobilen. Den må betales om tre dager. Du blir sint over at en kaffe med en venn plutselig er noe du må regne på. Jonas vet ingenting om regningen.",
+      "tekst": "Jonas sender et bilde av kafeen ved torget. «Skal vi treffes om to dager klokka seks?» Ved siden av telefonen ligger strømregningen på 280 kroner. Forfall er om tre dager. Du må velge om du vil foreslå noe som ikke koster penger, eller takke nei.",
       "valg": [
         {
           "id": "foresla_gatur",
           "tekst": "Si at du må spare, og foreslå en tur uten å bruke penger",
-          "konsekvensTekst": "Du skriver at en tur passer bedre enn kafé akkurat nå. Det føles nakent å si noe om penger, men du har foreslått en kveld sammen. Jonas har ikke svart ennå.",
+          "konsekvensTekst": "Du skriver at du må spare akkurat nå, og foreslår en gåtur i stedet. Jonas har ennå ikke svart.",
           "effekter": {
             "flagg": {
               "wa_c01_svar": "tur"
@@ -5872,7 +5872,7 @@
         {
           "id": "takk_nei",
           "tekst": "Takk nei uten å fortelle hvorfor",
-          "konsekvensTekst": "Du skriver at du ikke kan den kvelden. Regningen forblir din sak, men du kjenner også at du ga avkall på noe du hadde lyst til.",
+          "konsekvensTekst": "Du skriver at du ikke kan den kvelden, uten å nevne regningen.",
           "effekter": {
             "flagg": {
               "wa_c01_svar": "nei"
@@ -5892,12 +5892,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "«Vi trenger jo ikke kjøpe kaffe»",
-      "tekst": "Du står foran kjøledisken da Jonas svarer. «En tur er minst like bra. Skal vi møtes utenfor kafeen klokka seks i morgen?» Du leser meldingen to ganger. Han gjorde ikke pengene til et problem. Likevel er det lett å grue seg til spørsmålet om hvordan det egentlig går med deg når dere møtes.",
+      "tekst": "Mens du står foran kjøledisken, kommer svaret fra Jonas. «En tur er minst like bra. Skal vi møtes utenfor kafeen klokka seks i morgen?» Du kan bekrefte eller si fra hvis du heller vil være alene.",
       "valg": [
         {
           "id": "bekreft",
           "tekst": "Bekreft turen i morgen klokka seks",
-          "konsekvensTekst": "Du svarer ja, og Jonas skriver «da sees vi». Avtalen er virkelig nå. Regningen og alt du gruer deg til å fortelle, er ikke borte.",
+          "konsekvensTekst": "Du svarer ja. «Da sees vi», skriver Jonas. Dere har avtalt turen.",
           "effekter": {
             "flagg": {
               "wa_c01_tur_avtalt": true
@@ -5907,7 +5907,7 @@
         {
           "id": "avsta",
           "tekst": "Si fra i god tid om at du likevel trenger kvelden alene",
-          "konsekvensTekst": "Du skriver at du trenger ro i morgen. Jonas svarer at han forstår. Det blir ingen tur, og du har valgt hvile framfor selskap.",
+          "konsekvensTekst": "Du sier fra at du heller trenger kvelden alene. Jonas svarer at det går fint.",
           "effekter": {
             "flagg": {
               "wa_c01_tur_avtalt": false
@@ -5932,12 +5932,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Du har allerede sagt nei",
-      "tekst": "«Greit. Jeg spør en annen gang», skriver Jonas. Det er alt. Ingen spørsmål om penger, ingen dårlig samvittighet fra ham. Du sitter likevel med telefonen i hånden og leter etter en forklaring som kan få deg til å virke mindre avvisende. Kanskje kan et nei få være nok.",
+      "tekst": "«Greit. Jeg spør en annen gang», skriver Jonas. Han spør ikke hvorfor du takket nei. Du begynner på en forklaring, men kan også la svaret stå som det er.",
       "valg": [
         {
           "id": "behold_privatsak",
           "tekst": "Takk for forståelsen og behold grunnen for deg selv",
-          "konsekvensTekst": "Du sender et kort takk. Jonas vet fortsatt ikke om strømregningen. Du merker at du kan ha et vennskap uten å åpne hele privatøkonomien.",
+          "konsekvensTekst": "Du sender et kort takk. Du forteller ikke Jonas om strømregningen.",
           "effekter": {
             "flagg": {
               "wa_c01_privatsak": true
@@ -5972,12 +5972,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Ved kafeen står Jonas og venter",
-      "tekst": "På den andre siden av gata får du øye på Jonas. Han står utenfor kafeen med hendene dypt i jakkelommene og ser etter deg. Dere hadde tenkt å gå langs elva, men etter en dårlig natt kjennes hvert skritt tungt. Du har lyst til å være sammen med ham. Samtidig vet du at du ikke orker å late som alt er fint hele kvelden. Han har allerede reist hit for å møte deg.",
+      "tekst": "Jonas står utenfor kafeen med hendene i jakkelommene. Han ser etter deg fra den andre siden av gata. Dere har avtalt å gå langs elva, men du har sovet dårlig og er sliten. Han har allerede kommet fram.",
       "valg": [
         {
           "id": "gaa",
           "tekst": "Gå bort og bli med Jonas langs elva",
-          "konsekvensTekst": "Dere går langs elva. Jonas forteller om en merkelig kollega, og du ler for første gang den dagen. Det er godt å være sammen uten å bruke penger.",
+          "konsekvensTekst": "Dere går langs elva. Jonas forteller om en merkelig kollega, og du ler. Turen koster ingenting.",
           "effekter": {
             "flagg": {
               "wa_c01_tur_gjennomfort": true
@@ -5987,7 +5987,7 @@
         {
           "id": "avlys",
           "tekst": "Ring før du går bort og si at du ikke orker turen",
-          "konsekvensTekst": "Du ringer mens han står utenfor kafeen. Jonas høres skuffet ut, og med god grunn: Han har reist dit for å møte deg. Du får hvile, men vet at tidspunktet kostet ham noe.",
+          "konsekvensTekst": "Du ringer før du går bort. «Jeg orker ikke turen i dag.» Jonas svarer at han allerede har kommet fram, og høres skuffet ut. Du går hjem.",
           "effekter": {
             "flagg": {
               "wa_c01_tur_avlyst": true
@@ -6012,12 +6012,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Én side mangler, og klokka går",
-      "tekst": "Du åpner NAV-portalen mens frokosten blir kald. «Vi mangler siden med avtalt ukentlig arbeidstid. Frist i morgen klokka tolv.» Du finner arbeidsavtalen i mappa, men kvitteringen sier ikke hvilke sider som var med sist. Det irriterer deg å måtte bevise noe du trodde var sendt. Du kan likevel ikke bruke irritasjonen som dokumentasjon.",
+      "tekst": "Du åpner NAV-portalen ved frokostbordet. «Vi mangler siden med avtalt ukentlig arbeidstid. Frist i morgen klokka tolv.» Arbeidsavtalen ligger i mappa, men den gamle kvitteringen viser ikke hvilke sider du sendte.",
       "valg": [
         {
           "id": "ny_innsending",
           "tekst": "Send den riktige siden nå, og ta vare på mottakskvitteringen",
-          "konsekvensTekst": "Du kontrollerer at siden viser arbeidstida og sender den via dokumentkanalen. Kvitteringen dukker opp. Det kjennes godt, men ingen har behandlet innholdet eller avgjort saken.",
+          "konsekvensTekst": "Du finner siden med ukentlig arbeidstid, sender den og lagrer mottakskvitteringen. Saken er fortsatt ikke avgjort.",
           "effekter": {
             "flagg": {
               "wa_c05_valg": "sendt",
@@ -6028,7 +6028,7 @@
         {
           "id": "ring_forst",
           "tekst": "Ring først for å finne ut hvilken side de mener",
-          "konsekvensTekst": "Du ringer og hører ventemusikken til telefontida er over. Siden er ikke sendt, og du sitter igjen med samme frist. Forsøket på kontakt var virkelig; samtalen ble det ikke.",
+          "konsekvensTekst": "Du ringer og blir sittende i telefonkø til telefontida er over. Ingen svarer. Du har ennå ikke sendt siden.",
           "effekter": {
             "flagg": {
               "wa_c05_valg": "ringt"
@@ -6048,12 +6048,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Klokka nærmer seg tolv",
-      "tekst": "Du våkner og tenker på telefonen som aldri ble besvart i går. Klokka tolv er fristen for arbeidstidsvedlegget. På kjøkkenbordet ligger siden med ukentlig arbeidstid, og i den gamle dokumentmappa finner du ingen sikker bekreftelse på at akkurat denne siden er mottatt. Nå må du velge mellom handling og enda et spørsmål.",
+      "tekst": "Ingen svarte på telefonen i går. Fristen for arbeidstidsvedlegget er klokka tolv i dag. Du finner siden med ukentlig arbeidstid i arbeidsavtalen, men ingen bekreftelse på at akkurat denne siden er kommet fram tidligere.",
       "valg": [
         {
           "id": "send",
           "tekst": "Send arbeidstidssiden før fristen og lagre kvitteringen",
-          "konsekvensTekst": "Du får siden inn før klokka tolv og lagrer kvitteringen. Skuldrene synker litt, men du vet fortsatt ikke hva NAV vil mene om dokumentet.",
+          "konsekvensTekst": "Du sender siden før klokka tolv og lagrer kvitteringen. Innholdet er ennå ikke vurdert.",
           "effekter": {
             "flagg": {
               "wa_c05_kvittering": true,
@@ -6064,7 +6064,7 @@
         {
           "id": "be_presisering",
           "tekst": "Send et presist spørsmål om hvilket dokument de ønsker",
-          "konsekvensTekst": "Du spør skriftlig før fristen. Spørsmålet er sendt, men vedlegget er det ikke. Ingen har gitt deg mer tid, og usikkerheten følger deg ut av kjøkkenet.",
+          "konsekvensTekst": "Du sender et spørsmål om hvilket dokument de mener. Vedlegget er ikke sendt, og fristen er ikke forlenget.",
           "effekter": {
             "flagg": {
               "wa_c05_oppfolging": "spurt"
@@ -6088,12 +6088,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Det står mottatt, ikke innvilget",
-      "tekst": "En ny melding ligger i portalen: «Siden med ukentlig arbeidstid vises nå i dokumentoversikten. Den følger saken videre.» Du leser ordet «vises» tre ganger. Det er fristende å ringe en venn og si at saken er ordnet. Kvitteringen fra innsendingen ligger i samme mappe. Men det som er bekreftet, er bare mottaket.",
+      "tekst": "Det ligger en ny melding i portalen: «Siden med ukentlig arbeidstid vises nå i dokumentoversikten. Den følger saken videre.» Mottakskvitteringen ligger i mappa. Det har ennå ikke kommet noe vedtak.",
       "valg": [
         {
           "id": "arkiver",
           "tekst": "Legg meldingen sammen med kvitteringen og lukk portalen",
-          "konsekvensTekst": "Du samler dokumentene og lukker nettleseren. Du vet hva som kom fram, selv om avgjørelsen fortsatt mangler.",
+          "konsekvensTekst": "Du lagrer meldingen sammen med kvitteringen og lukker portalen.",
           "effekter": {
             "flagg": {
               "wa_c05_avslutning": "mottak_dokumentert"
@@ -6128,12 +6128,12 @@
       "stedId": "hjem",
       "prioritet": 6,
       "tittel": "Svaret kom etter fristen",
-      "tekst": "Veilederen svarer endelig: Det gjelder siden med ukentlig arbeidstid. Du stirrer på den korte setningen og kjenner et stikk av sinne. Akkurat det du ville vite, har du fått svar på først nå som fristen fra i går har passert. Arbeidsavtalen ligger på bordet, og du må velge hva du gjør med den.",
+      "tekst": "Veilederen svarer at det gjelder siden med ukentlig arbeidstid. Fristen gikk ut i går. Du tar fram arbeidsavtalen.",
       "valg": [
         {
           "id": "ettersend",
           "tekst": "Ettersend siden med henvisning til meldingen du fikk",
-          "konsekvensTekst": "Du sender dokumentet og får en kvittering, men innsendingen er sen. Du vet ikke hvordan det påvirker saken, og kvitteringen er ingen avgjørelse.",
+          "konsekvensTekst": "Du sender siden med henvisning til meldingen og får en mottakskvittering. Innsendingen er etter fristen; følgene er ikke avklart.",
           "effekter": {
             "flagg": {
               "wa_c05_sen_kvittering": true,
@@ -6144,7 +6144,7 @@
         {
           "id": "be_hjelp",
           "tekst": "Be om hjelp til å finne og kontrollere riktig side før du sender",
-          "konsekvensTekst": "Du spør om konkret dokumenthjelp i stedet for å gjette. Siden er fortsatt ikke levert; problemet er ikke løst bare fordi du har bedt om hjelp.",
+          "konsekvensTekst": "Du ber om hjelp til å kontrollere hvilken side som skal sendes. Dokumentet er fremdeles ikke levert.",
           "effekter": {
             "flagg": {
               "wa_c05_avslutning": "aapent"
@@ -6170,7 +6170,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "«Skal jeg spørre, eller la deg slippe?»",
-      "tekst": "Etter turen sender Jonas en melding: «Vil du at jeg skal spørre hvordan det går med jobb, eller vil du helst tenke på andre ting når vi møtes?» Du husker hvor godt det var å le langs elva. Da du foreslo turen, fortalte du at du måtte spare penger. Det betyr ikke at du ba ham følge med på alle søknadene dine.",
+      "tekst": "Jonas skriver etter turen: «Vil du at jeg skal spørre om hvordan det går med jobb, eller vil du heller snakke om andre ting når vi møtes?» Du fortalte ham tidligere at du måtte spare penger.",
       "conditions": {
         "flagg": {
           "wa_c01_tur_gjennomfort": true
@@ -6190,7 +6190,7 @@
         {
           "id": "fortell_litt",
           "tekst": "Fortell at jobbspørsmålene får deg til å føle deg vurdert",
-          "konsekvensTekst": "Du forklarer hvorfor velmente spørsmål kan treffe feil. Jonas svarer at han prøvde å vise interesse. Dere forstår hverandre litt bedre, selv om det fortsatt er sårt.",
+          "konsekvensTekst": "Du forteller at spørsmål om søknadene kan få deg til å føle deg vurdert. Jonas svarer at han forsøkte å vise interesse.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "fortalt"
@@ -6210,7 +6210,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Jonas ventet ute i kulda",
-      "tekst": "«Kunne du sagt fra tidligere?» skriver Jonas dagen etter at du avlyste turen. Han var allerede på vei da du ringte. Du var virkelig utslitt, men han kastet også bort tid på å vente. Du stirrer på svaret og merker at begge ting kan være sanne uten at dere er uvenner.",
+      "tekst": "«Kunne du sagt fra tidligere?» skriver Jonas dagen etter turen ble avlyst. Han hadde allerede kommet til kafeen da du ringte. Du hadde sovet dårlig og orket ikke gå turen.",
       "conditions": {
         "flagg": {
           "wa_c01_tur_avlyst": true
@@ -6230,7 +6230,7 @@
         {
           "id": "be_om_pause",
           "tekst": "Beklag og si at du trenger en pause fra planer",
-          "konsekvensTekst": "Du sier at han hadde grunn til å bli skuffet, men at du trenger noen dager uten avtaler. Jonas svarer kort at han forstår. Du har sagt sannheten uten å love mer enn du orker.",
+          "konsekvensTekst": "Du beklager at han måtte reise dit forgjeves og ber om noen dager uten nye avtaler. Jonas svarer at han forstår.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "pause"
@@ -6250,7 +6250,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Hunden med den altfor store pinnen",
-      "tekst": "En hund kommer gjennom parken med en pinne som er lengre enn kroppen. Den nekter å slippe taket. Jonas ville ha ledd høyt. Du foreslo en tur med ham, men trakk deg før dere avtalte noe. Nå savner du å fortelle ham akkurat slike små ting, mer enn du savner en kalenderavtale.",
+      "tekst": "En hund kommer gjennom parken med en pinne som er lengre enn kroppen. Den får ikke pinnen mellom to trær, men nekter å slippe den. Du tenker at Jonas ville ha ledd. Dere har ingen turavtale.",
       "conditions": {
         "flagg": {
           "wa_c01_tur_avtalt": false
@@ -6260,7 +6260,7 @@
         {
           "id": "aapne",
           "tekst": "Send Jonas en melding om hunden",
-          "konsekvensTekst": "Du skriver om den håpløse pinnen og smiler av din egen beskjed. Han har ikke svart, men du har delt noe uten å love et møte.",
+          "konsekvensTekst": "Du sender Jonas en melding om hunden. Han har ikke svart ennå.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "hilsen"
@@ -6270,7 +6270,7 @@
         {
           "id": "la_hvile",
           "tekst": "Sett deg på benken og la kvelden være din",
-          "konsekvensTekst": "Du ser hunden forsvinne rundt hjørnet. Du velger ro, selv om det stikker litt å ikke dele øyeblikket.",
+          "konsekvensTekst": "Du setter deg på benken og ser hunden forsvinne rundt hjørnet.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "hvile"
@@ -6289,7 +6289,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Bildet du nesten sendte",
-      "tekst": "Du takket nei til Jonas uten å forklare strømregningen. Han lot det ligge. Senere finner du et bilde av en skjev parkbenk, akkurat den typen han alltid ler av. Du begynner å skrive en morsom tekst under bildet, men stopper. Det er rart at det å ville snakke med en venn kan føles som om du må forsvare hvorfor du sa nei.",
+      "tekst": "Du takket nei til Jonas uten å fortelle om strømregningen. Nå finner du et bilde av en skjev parkbenk, akkurat den typen han pleier å le av. Du kan sende ham bildet uten å foreslå et nytt møte.",
       "conditions": {
         "flagg": {
           "wa_c01_svar": "nei"
@@ -6299,7 +6299,7 @@
         {
           "id": "send_bilde",
           "tekst": "Send ham bildet og en kort hilsen",
-          "konsekvensTekst": "Du sender bildet uten noen forklaring om penger. Jonas har ennå ikke svart, men du har valgt kontakt på dine egne premisser.",
+          "konsekvensTekst": "Du sender bildet med en kort hilsen. Jonas har ennå ikke svart.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "bilde"
@@ -6309,7 +6309,7 @@
         {
           "id": "behold_ro",
           "tekst": "Legg telefonen bort og la avslaget stå",
-          "konsekvensTekst": "Du lar bildet bli på din egen skjerm. I kveld vil du slippe både forklaringer og forventninger om et nytt møte.",
+          "konsekvensTekst": "Du lar bildet ligge på telefonen og fortsetter med kvelden.",
           "effekter": {
             "flagg": {
               "wa_b_c01_kontakt": "ro"
@@ -6328,7 +6328,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Portalen sier det samme som i går",
-      "tekst": "Kvitteringen for arbeidstidssiden ligger på datamaskinen. Når du åpner portalen, står det fortsatt «under behandling». Du skulle egentlig på biblioteket og finne en stilling å søke på. Nå sitter du og ser på den samme linjen som i går, som om den skal endre seg mens du stirrer.",
+      "tekst": "Kvitteringen for arbeidstidssiden er lagret. I portalen står det fortsatt «under behandling». Du hadde tenkt å dra til biblioteket for å se etter en stilling. Jakka henger ved døra.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "mottak_dokumentert"
@@ -6338,7 +6338,7 @@
         {
           "id": "lag_oversikt",
           "tekst": "Skriv ned mottaksdatoen, og gå til biblioteket",
-          "konsekvensTekst": "Du noterer det du vet, lukker portalen og tar på deg jakka. Saksbehandlingen fortsetter uten svar, men dagen din får også fortsette.",
+          "konsekvensTekst": "Du noterer mottaksdatoen, lukker portalen og drar til biblioteket.",
           "effekter": {
             "flagg": {
               "wa_b_c05_status": "ordnet"
@@ -6348,7 +6348,7 @@
         {
           "id": "spor_lesbarhet",
           "tekst": "Spør om filen er lesbar og registrert i riktig sak",
-          "konsekvensTekst": "Du sender ett konkret spørsmål med kvitteringsnummeret. Det er en forespørsel om kontroll, ikke bekreftelse på at kontrollen er gjort.",
+          "konsekvensTekst": "Du sender kvitteringsnummeret og spør om filen er lesbar og registrert i riktig sak.",
           "effekter": {
             "flagg": {
               "wa_b_c05_status": "spurt_lesbarhet"
@@ -6367,7 +6367,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Et svar som ikke betaler strømregningen",
-      "tekst": "NAV svarer at vedlegget er registrert, men at de ikke kan gi noen dato for avgjørelsen. Du leser meldingen to ganger. Det er bedre enn stillhet, men strømregningen har ikke flyttet seg av den grunn. Jakka ligger klar ved døra. Du kan fortsette med dagen eller bruke mer av den på å spørre.",
+      "tekst": "NAV svarer at vedlegget er registrert, men kan ikke gi noen dato for avgjørelsen. Strømregningen ligger fortsatt på bordet. Jakka er klar ved døra.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "venter_status"
@@ -6407,7 +6407,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Kvitteringen kom for sent",
-      "tekst": "Klokkeslettet på kvitteringen er senere enn fristen i NAV-meldingen. Du er lettet over at arbeidstidssiden kom fram, og irritert over at telefonforsøket ikke hjalp. Du vet at forsinkelsen kan bety noe, men portalen sier ingenting om konsekvensene. Det frister å skrive et langt forsvar; kanskje holder det med det som kan dokumenteres.",
+      "tekst": "Kvitteringen viser at arbeidstidssiden kom inn etter fristen. Portalen sier ikke hvilke følger forsinkelsen får. Du har tidspunktene for telefonforsøket og innsendingen.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "sent_mottak"
@@ -6446,7 +6446,7 @@
       "tilgjengelighet": "start",
       "prioritet": 6,
       "tittel": "Riktig side, fortsatt ditt valg",
-      "tekst": "NAV-veilederen svarer at det er siden med avtalt arbeidstid og stillingsprosent som mangler, ikke siden med sluttdatoen. Du finner den etter litt leting i arbeidsavtalen. Du kjenner på irritasjonen over alle sidene du allerede har sett gjennom, men nå vet du i det minste hvilken fil du må sende.",
+      "tekst": "NAV-veilederen svarer at siden med avtalt arbeidstid og stillingsprosent mangler. Du blar i arbeidsavtalen og finner den.",
       "conditions": {
         "flagg": {
           "wa_c05_avslutning": "aapent"
@@ -6487,7 +6487,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "Et tilbud om te, og alt det ikke sier",
-      "tekst": "Jonas skriver: «Du kan komme innom for en kopp te en dag. Vi trenger ikke snakke om jobb.» Du leser det mens du rydder middagstallerkenen. Etter mange spørsmål som føltes som en kontroll, er det vanskelig å ta imot omtanke uten å grue seg. Han foreslår ingen dato. Nå må du selv si hva slags kontakt du ønsker.",
+      "tekst": "Jonas skriver: «Du kan komme innom for en kopp te en dag. Vi trenger ikke snakke om jobb.» Du leser meldingen mens du rydder av middagstallerkenen. Han har ikke foreslått en dato.",
       "conditions": {
         "flagg": {
           "wa_b_c01_kontakt": "selskap"
@@ -6527,7 +6527,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "«Jeg visste ikke at det kjentes sånn»",
-      "tekst": "Jonas skriver at han stilte spørsmål om jobb fordi han bryr seg. «Jeg visste ikke at du hørte det som en vurdering.» Du blir glad for at han prøver, men vil heller ikke måtte lære ham en hel regelbok om vennskap. Kanskje holder det å fortelle hva du faktisk trenger når dere er sammen.",
+      "tekst": "Jonas skriver: «Jeg spurte om jobb fordi jeg bryr meg. Jeg visste ikke at du hørte det som en vurdering.» Du kan svare på hva du heller vil snakke om, eller la samtalen vente.",
       "conditions": {
         "flagg": {
           "wa_b_c01_kontakt": "fortalt"
@@ -6537,7 +6537,7 @@
         {
           "id": "sett_ord",
           "tekst": "Si at du heller vil bli spurt om dagen enn om antall søknader",
-          "konsekvensTekst": "Jonas sier han skal prøve å spørre annerledes. Dere har forstått hverandre bedre uten at jobb- eller pengeproblemene er løst.",
+          "konsekvensTekst": "Du skriver at du heller vil bli spurt om hvordan dagen har vært. Jonas svarer at han skal prøve å spørre annerledes.",
           "effekter": {
             "flagg": {
               "wa_c_c01_etterspill": "grense_forklart"
@@ -6547,7 +6547,7 @@
         {
           "id": "ta_tiden",
           "tekst": "Takk for at han lytter, men be om noen rolige dager",
-          "konsekvensTekst": "Du sier at det betyr noe å bli hørt, men at du trenger en pause. Jonas respekterer den uten å gjøre pausen til et brudd.",
+          "konsekvensTekst": "Du takker ham for svaret og ber om noen rolige dager. Jonas sier at det er greit.",
           "effekter": {
             "flagg": {
               "wa_c_c01_etterspill": "pause_respektert"
@@ -6567,7 +6567,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "«Da er det vel ordnet?»",
-      "tekst": "En venn ser NAV-kvitteringen ligge på kjøkkenbordet. «Da er det vel ordnet?» spør hun. Du vil så gjerne si ja. På portalen står det fortsatt «under behandling». Du merker at vennen prøver å gi deg håp, mens du forsøker å planlegge regningene uten penger som ennå ikke har kommet.",
+      "tekst": "En venn ser NAV-kvitteringen på kjøkkenbordet. «Da er det vel ordnet?» spør hun. På skjermen står det fortsatt «under behandling». Du har ennå ingen dato for avgjørelsen eller utbetalingen.",
       "conditions": {
         "flagg": {
           "wa_b_c05_status": "ordnet"
@@ -6577,7 +6577,7 @@
         {
           "id": "skill_mottak",
           "tekst": "Si at dokumentet er mottatt, men at du fortsatt venter på avgjørelsen",
-          "konsekvensTekst": "Du forteller hva du vet og lar være å love at saken ordner seg. Vennen forstår litt bedre hvorfor du er sliten.",
+          "konsekvensTekst": "Du viser henne kvitteringen og sier at vedlegget er kommet fram, men at du fortsatt venter på vedtaket.",
           "effekter": {
             "flagg": {
               "wa_c_c05_saksstatus": "mottak_ikke_vedtak"
@@ -6587,7 +6587,7 @@
         {
           "id": "sjekk_riktig_tid",
           "tekst": "Lag en påminnelse til deg selv om å se etter faktisk ny status",
-          "konsekvensTekst": "Du legger inn et tidspunkt for egen kontroll. Ingen ny melding eller beslutning blir skapt av påminnelsen.",
+          "konsekvensTekst": "Du legger inn et tidspunkt i kalenderen for å sjekke portalen senere.",
           "effekter": {
             "flagg": {
               "wa_c_c05_saksstatus": "egen_paminnelse"
@@ -6607,7 +6607,7 @@
       "tilgjengelighet": "start",
       "prioritet": 5,
       "tittel": "Filnavnet som ikke forteller nok",
-      "tekst": "NAV svarer at vedlegget er registrert, men at saksbehandler ikke har kontrollert innholdet. Du åpner arbeidstidsavtalen igjen. Skriften er liten, og du blir usikker på om siden er lesbar på deres skjerm. Filnavnet står i portalen; det sier likevel ingenting om noen faktisk kan bruke dokumentet.",
+      "tekst": "NAV svarer at vedlegget er registrert, men at saksbehandleren ikke har kontrollert innholdet. Du åpner arbeidsavtalen igjen. Skriften er liten, og du vet ikke om siden er lesbar hos NAV.",
       "conditions": {
         "flagg": {
           "wa_b_c05_status": "spurt_lesbarhet"
@@ -6647,12 +6647,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Ingen dato er det samme som ingen avtale",
-      "tekst": "Jonas sender et bilde av to kopper på kafébordet. «Husker du hvor mye vi klagde på den kaffen?» skriver han. Deretter: «Jeg vil gjerne ses igjen, men vet ikke når jeg får en ledig kveld.» Bildet får deg til å smile. Det er hyggelig at han vil møtes, og vanskelig å vite hvor lenge du skal holde av plass til noe dere ennå ikke har avtalt.",
+      "tekst": "Jonas sender et bilde av to kaffekopper. «Husker du hvor mye vi klagde på den kaffen?» Så skriver han at han gjerne vil ses igjen, men ikke vet når han får en ledig kveld.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Svar med en spøk om kaffen og la neste avtale vente",
-          "konsekvensTekst": "Du sender en spøk tilbake. Det er godt å kunne le sammen uten å lage nye planer. Kalenderen forblir din.",
+          "konsekvensTekst": "Du sender en spøk om kaffen tilbake. Dere avtaler ingen dato.",
           "effekter": {
             "flagg": {
               "wa_d_c01_status": "hilsen_uten_avtale"
@@ -6687,7 +6687,7 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "En telefon er heller ikke et besøk",
-      "tekst": "Jonas skriver: «Kunne vært fint å ringes en kveld. Jeg skal bare få ungene i seng først.» Du kjenner igjen formuleringen: Han mener det godt, men en kveld uten klokkeslett kan fort forsvinne. Du vil gjerne høre stemmen hans og samtidig slippe å sitte og vente ved telefonen.",
+      "tekst": "Jonas skriver: «Kunne vært fint å ringes en kveld. Jeg skal bare få ungene i seng først.» Han har ikke oppgitt noe klokkeslett.",
       "valg": [
         {
           "id": "forankre",
@@ -6727,7 +6727,7 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Han prøver å stille et annet spørsmål",
-      "tekst": "Du leser meldingen fra Jonas mens du henger fra deg jakka. Han skriver at han skal spørre mer om hvordan du har det og mindre om hvor mange søknader du har sendt. Det er et lite løfte, og du kjenner lettelse. Samtidig husker du hvor anspent du ble under de gamle spørsmålene. Du vil ikke gjøre ham til en fiende, men trenger at det han sier også merkes neste gang dere snakker.",
+      "tekst": "Jonas skriver at han skal spørre mer om hvordan du har det, og mindre om antall søknader. Du leser meldingen mens du henger fra deg jakka. Dere har ennå ikke hatt en ny samtale.",
       "valg": [
         {
           "id": "forankre",
@@ -6767,12 +6767,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Kvelden du fikk tilbake",
-      "tekst": "Du har bedt Jonas om ro, og det har vært stille fra ham siden. Telefonen ligger på stuebordet mens du forsøker å følge med på en film. Du tar den opp likevel, av gammel vane. Det er litt godt at han har respektert ønsket ditt, og litt vondt å savne noen du selv ba om avstand fra. Du kan la begge følelsene finnes.",
+      "tekst": "Du har bedt Jonas om noen rolige dager. Han har ikke sendt flere meldinger. Du sitter og ser på en film da du tar opp telefonen av gammel vane.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Legg vekk mobilen og se filmen ferdig",
-          "konsekvensTekst": "Du lar pausen vare en kveld til. Du verken inviterer eller avviser Jonas på nytt.",
+          "konsekvensTekst": "Du legger fra deg telefonen og ser filmen ferdig.",
           "effekter": {
             "flagg": {
               "wa_d_c01_status": "pause_holdes"
@@ -6782,7 +6782,7 @@
         {
           "id": "avgrense",
           "tekst": "Send en enkel takk for at han ga deg rom",
-          "konsekvensTekst": "Du skriver noen få ord og lar det bli med dem. Meldingen åpner ikke en ny samtale om jobbsøkingen.",
+          "konsekvensTekst": "Du sender en kort takk for at han respekterte pausen.",
           "effekter": {
             "flagg": {
               "wa_d_c01_status": "takk_uten_krav"
@@ -6807,12 +6807,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Bollene på bordet og det ene ordet",
-      "tekst": "Vennen som kom innom med boller, peker på NAV-brevet mens hun tar av seg jakka. «Da ordner det seg snart?» spør hun. Du ser hvor gjerne hun vil gi deg gode nyheter. Det er slitsomt å korrigere noen som mener det godt, men enda tyngre å la dem tro at pengene er på vei.",
+      "tekst": "Vennen ser på kvitteringen igjen. «Vet du i hvert fall når de kommer til å bestemme seg?» spør hun. Det har ikke kommet noen dato fra NAV.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Forklar forskjellen på mottatt og avgjort over kaffen",
-          "konsekvensTekst": "Du lar henne forstå hvorfor du fortsatt er spent. Svaret fra NAV har ikke forandret seg.",
+          "konsekvensTekst": "Du forklarer over kaffen at dokumentet er mottatt, men at saken fortsatt er under behandling.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "under_behandling_presisert"
@@ -6822,7 +6822,7 @@
         {
           "id": "avgrense",
           "tekst": "Vis datoen på kvitteringen og fortell hva du venter på",
-          "konsekvensTekst": "Du deler den delen av historien du vet noe om. En registrering blir ikke et løfte om utbetaling.",
+          "konsekvensTekst": "Du viser datoen på kvitteringen og forklarer at du fortsatt venter på avgjørelsen.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "kvittering_delt"
@@ -6847,12 +6847,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Varslet midt i klesvasken",
-      "tekst": "Du står med en våt genser i hånda når kalenderen minner deg om å sjekke NAV. Du laget varselet for å få ro, men kroppen reagerer som om et nytt krav har kommet. På skjermen står det bare navnet på en påminnelse. Du kan avgjøre hvor mye av denne ettermiddagen saken skal få.",
+      "tekst": "Du står med en våt genser i hånda da kalenderen minner deg om å sjekke NAV. Det er påminnelsen du selv la inn, ikke en ny melding fra veilederen.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Heng opp klærne før du tar en avgrenset sjekk",
-          "konsekvensTekst": "Du lar ditt eget varsel vente noen minutter. Det er ikke en ny beskjed fra NAV.",
+          "konsekvensTekst": "Du henger opp genseren før du tar fram telefonen. Saksstatusen er ennå ikke kontrollert.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "privat_paminnelse"
@@ -6887,7 +6887,7 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Du forstørrer siden enda en gang",
-      "tekst": "Det lille tallet for ukentlig arbeidstid blir uklart når du zoomer inn. Du har spurt om akkurat denne siden, men svaret fra NAV sier fremdeles bare «registrert». Du blir fristet til å sende samme spørsmål på nytt med store bokstaver. Det du trenger, er en vurdering av lesbarheten, ikke enda en kvittering.",
+      "tekst": "Tallet for ukentlig arbeidstid blir uklart når du zoomer inn på dokumentet. Du har allerede spurt om siden, men har bare fått bekreftelse på at vedlegget er registrert.",
       "valg": [
         {
           "id": "forankre",
@@ -6927,12 +6927,12 @@
       "tilgjengelighet": "start",
       "prioritet": 4,
       "tittel": "Det var vanskelig å si det enkelt",
-      "tekst": "Du skal forklare dokumentproblemet til en veileder. Ved kjøkkenbordet øver du på én setning, men havner i en lang forklaring om filer, datoer og portalmeldinger. Egentlig er saken enkel: NAV har registrert siden, og du vet ikke om den er lesbar. Du vil bli forstått uten å høres ut som om du skjuler noe.",
+      "tekst": "Ved kjøkkenbordet prøver du å formulere en kort forklaring til veilederen. Vedlegget er registrert, men du vet ikke om teksten på siden kan leses.",
       "valg": [
         {
           "id": "forankre",
           "tekst": "Vis den faktiske meldingen når du forklarer saken",
-          "konsekvensTekst": "Du holder deg til det du kan dokumentere. Veilederen får ikke et oppdiktet kontrollresultat.",
+          "konsekvensTekst": "Du tar fram meldingen fra NAV og forklarer hvilken kontroll du fortsatt venter på.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "melding_vist"
@@ -6942,7 +6942,7 @@
         {
           "id": "avgrense",
           "tekst": "Skriv en kort forklaring på det som ennå mangler svar",
-          "konsekvensTekst": "Du har ordene klare, men får ikke en bekreftelse bare fordi du formulerer deg tydelig.",
+          "konsekvensTekst": "Du skriver ned hva som er bekreftet og hva du fortsatt trenger svar på.",
           "effekter": {
             "flagg": {
               "wa_d_c05_status": "mangel_oppsummert"
