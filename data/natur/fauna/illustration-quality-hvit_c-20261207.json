@@ -32,13 +32,13 @@
   ],
   "qualityReview": {
     "correctness": 4,
-    "coverage": 3,
+    "coverage": 5,
     "visual": 4,
-    "technical": 3,
+    "technical": 4,
     "responsibility": 5,
     "traceability": 5,
-    "total": 24,
-    "gatePassed": false,
-    "evidence": "Binary checks and source review recorded; app visual validation pending."
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "76 static fauna scripts passed. Four new species tested at 390 and 1440 px: cards, dialogs, exact image paths, contain, alias search, flight-time section, failed-image fallback and unapproved legacy SVG. Sixteen screenshots visually reviewed. Targeted production browser blocks run using Playwright with temporary @sparticuz/chromium binary; repository browser dependencies unchanged. Final-head CI, merge and deployment pending."
   }
 }
