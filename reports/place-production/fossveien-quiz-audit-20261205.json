@@ -1,0 +1,928 @@
+{
+  "place_id": "fossveien_elvestrekning",
+  "category_id": "natur",
+  "status": "migration_candidate_on_isolated_preparation_branch_not_published",
+  "audit": {
+    "source_file": "data/quiz/natur/fossveien_elvestrekning_sets.json",
+    "existing_sets": 6,
+    "existing_questions": 42,
+    "linked": 28,
+    "editorial_review_required": 14,
+    "correct_index_zero": 42,
+    "findings": [
+      "Repetitive abstract questions and internal-only sources; all correct answers at index zero.",
+      "Preserve old identifiers and original knowledge in a non-playable archive where replaced. Do not overwrite historical Knowledge or start a competing Historie quiz.",
+      "Verify canonical QuizCard, production profile and authoritative Knowledge resolver before migration."
+    ]
+  },
+  "proposed_profile": "3x7 Natur, first two sets ordinary questions, final set nature concepts and local context",
+  "sources": [
+    {
+      "id": "K1",
+      "url": "https://oslobyleksikon.no/side/Fossveien",
+      "scope": "Gateomfang, navn og industrimiljø",
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "K2",
+      "url": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik",
+      "scope": "Seilduk, teglbygninger og Kunsthøgskolen",
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "K3",
+      "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+      "scope": "Broforbindelse og tidligere mølleadkomst",
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "K4",
+      "url": "https://oslobyleksikon.no/side/Nedre_Foss_park",
+      "scope": "Parkens plassering, åpning, gangveier og fisketrapp",
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "K5",
+      "url": "https://www.oslo.kommune.no/miljo-og-klima/slik-jobber-vi-med-miljo-og-klima/vannmiljo-og-overvann/elver-og-bekker/",
+      "scope": "Kantvegetasjon, erosjon, skygge, næringskjede og anadrom sone",
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "K6",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+      "scope": "Laksetrapp, regnbed, forurenset grunn og møllehistorie",
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "K7",
+      "url": "https://oslobyleksikon.no/side/Anne_Holsens_bro",
+      "scope": "Gangbro og navnets opphav",
+      "reviewed": "2026-12-05"
+    },
+    {
+      "id": "K8",
+      "url": "https://www.akerselvasvenner.no/2023/04/16/fiske-i-akerselva/",
+      "scope": "Fisketrapp og lakseførende elvestrekning",
+      "reviewed": "2026-12-05"
+    }
+  ],
+  "legacy_ledger": [
+    {
+      "id": "fossveien_elvestrekning_s1_q1",
+      "quiz_id": "natur_fossveien_elvestrekning_set_1_q1",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_strekningen_ka_ff6f2ee62b",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_strekningen_ka_ff6f2ee62b"
+      ],
+      "knowledge": "Fossveien-strekningen kan leses som et Akerselva-rom der vann, ganglinjer og historiske lag virker sammen.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s1_q2",
+      "quiz_id": "natur_fossveien_elvestrekning_set_1_q2",
+      "primary_knowledge_unit_id": "ku_natur_et_elvestrekk_leses_gjen_f5b2934f45",
+      "knowledge_unit_ids": [
+        "ku_natur_et_elvestrekk_leses_gjen_f5b2934f45"
+      ],
+      "knowledge": "Et elvestrekk leses gjennom retning: hvor du går, hvor du ser, og hvordan vannet ligger i forhold til byen.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s1_q3",
+      "quiz_id": "natur_fossveien_elvestrekning_set_1_q3",
+      "primary_knowledge_unit_id": "ku_natur_akerselva_ruta_bestar_av_ea4a78d7f0",
+      "knowledge_unit_ids": [
+        "ku_natur_akerselva_ruta_bestar_av_ea4a78d7f0",
+        "ku_natur_fossveien_hjelper_spille_6a4e1e3539"
+      ],
+      "knowledge": "Akerselva-ruta består av både stopp og strekk. Fossveien hjelper spilleren å forstå bevegelsen mellom stedene.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s1_q4",
+      "quiz_id": "natur_fossveien_elvestrekning_set_1_q4",
+      "primary_knowledge_unit_id": "ku_natur_strekningen_fungerer_som_1de91e4b8e",
+      "knowledge_unit_ids": [
+        "ku_natur_strekningen_fungerer_som_1de91e4b8e"
+      ],
+      "knowledge": "Strekningen fungerer som et lesbart byrom langs Akerselva, ikke bare som transportlinje.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s1_q5",
+      "quiz_id": "natur_fossveien_elvestrekning_set_1_q5",
+      "primary_knowledge_unit_id": "ku_natur_gr_ntdrag_handler_om_sam_80a7d92be4",
+      "knowledge_unit_ids": [
+        "ku_natur_gr_ntdrag_handler_om_sam_80a7d92be4",
+        "ku_natur_ogsa_smale_strekk_kan_v__1a6ff0eb4a"
+      ],
+      "knowledge": "Grøntdrag handler om sammenheng. Også smale strekk kan være viktige deler av en større struktur.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s1_q6",
+      "quiz_id": "natur_fossveien_elvestrekning_set_1_q6",
+      "primary_knowledge_unit_id": "ku_natur_begge_strekningene_l_rer_c0d51fa578",
+      "knowledge_unit_ids": [
+        "ku_natur_begge_strekningene_l_rer_c0d51fa578"
+      ],
+      "knowledge": "Begge strekningene lærer spilleren å lese bevegelsen langs elva, ikke bare enkeltpunktene.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s1_q7",
+      "quiz_id": "natur_fossveien_elvestrekning_set_1_q7",
+      "primary_knowledge_unit_id": "ku_natur_sp_rsmalet_er_trygt_ford_1264bb4506",
+      "knowledge_unit_ids": [
+        "ku_natur_sp_rsmalet_er_trygt_ford_1264bb4506"
+      ],
+      "knowledge": "Spørsmålet er trygt fordi det bygger på stedets varige struktur, ikke dagsaktuelle programdata.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s2_q1",
+      "quiz_id": "natur_fossveien_elvestrekning_set_2_q1",
+      "primary_knowledge_unit_id": "ku_natur_stedsliv_pa_et_elvestrek_55bca15e2a",
+      "knowledge_unit_ids": [
+        "ku_natur_stedsliv_pa_et_elvestrek_55bca15e2a"
+      ],
+      "knowledge": "Stedsliv på et elvestrekk handler om hvordan folk beveger seg, stopper og orienterer seg langs vannet.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s2_q2",
+      "quiz_id": "natur_fossveien_elvestrekning_set_2_q2",
+      "primary_knowledge_unit_id": "ku_natur_kantsoner_langs_elva_er__c950e1ca3c",
+      "knowledge_unit_ids": [
+        "ku_natur_kantsoner_langs_elva_er__c950e1ca3c"
+      ],
+      "knowledge": "Kantsoner langs elva er viktige fordi de samler vannkontakt, bystruktur og hverdagsbruk.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s2_q3",
+      "quiz_id": "natur_fossveien_elvestrekning_set_2_q3",
+      "primary_knowledge_unit_id": "ku_natur_nar_presise_kilder_mangl_bad7b074b8",
+      "knowledge_unit_ids": [
+        "ku_natur_nar_presise_kilder_mangl_bad7b074b8"
+      ],
+      "knowledge": "Når presise kilder mangler, er det tryggere å trene lesing av synlige lag enn å påstå detaljer.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s2_q4",
+      "quiz_id": "natur_fossveien_elvestrekning_set_2_q4",
+      "primary_knowledge_unit_id": "ku_natur_offentlig_rom_kan_v_re_e_efcc7f7f74",
+      "knowledge_unit_ids": [
+        "ku_natur_offentlig_rom_kan_v_re_e_efcc7f7f74"
+      ],
+      "knowledge": "Offentlig rom kan være et strekk du beveger deg gjennom, ikke bare en plass du stopper på.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s2_q5",
+      "quiz_id": "natur_fossveien_elvestrekning_set_2_q5",
+      "primary_knowledge_unit_id": "ku_natur_akerselva_omrader_kan_en_f3b92e7e25",
+      "knowledge_unit_ids": [
+        "ku_natur_akerselva_omrader_kan_en_f3b92e7e25"
+      ],
+      "knowledge": "Akerselva-områder kan endre funksjon, men fortsatt beholde spor av eldre bruk.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s2_q6",
+      "quiz_id": "natur_fossveien_elvestrekning_set_2_q6",
+      "primary_knowledge_unit_id": "ku_natur_lyd_kan_v_re_like_viktig_9487a7b408",
+      "knowledge_unit_ids": [
+        "ku_natur_lyd_kan_v_re_like_viktig_9487a7b408"
+      ],
+      "knowledge": "Lyd kan være like viktig som syn i en stedsquiz langs vann.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s2_q7",
+      "quiz_id": "natur_fossveien_elvestrekning_set_2_q7",
+      "primary_knowledge_unit_id": "ku_natur_strekningen_er_sterk_for_9aa0cdefc3",
+      "knowledge_unit_ids": [
+        "ku_natur_strekningen_er_sterk_for_9aa0cdefc3"
+      ],
+      "knowledge": "Strekningen er sterk fordi den er et mellomrom med mange lag, ikke bare en transportlinje.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s3_q1",
+      "quiz_id": "natur_fossveien_elvestrekning_set_3_q1",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_strekningen_er_b437b8f09f",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_strekningen_er_b437b8f09f"
+      ],
+      "knowledge": "Fossveien-strekningen er en del av Akerselva-korridoren fordi den knytter steder sammen langs vannet.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s3_q2",
+      "quiz_id": "natur_fossveien_elvestrekning_set_3_q2",
+      "primary_knowledge_unit_id": "ku_natur_bynatur_kan_v_re_smal_og_11ca161d65",
+      "knowledge_unit_ids": [
+        "ku_natur_bynatur_kan_v_re_smal_og_11ca161d65"
+      ],
+      "knowledge": "Bynatur kan være smal og tett, som elvekanter og vegetasjon langs byens ganglinjer.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s3_q3",
+      "quiz_id": "natur_fossveien_elvestrekning_set_3_q3",
+      "primary_knowledge_unit_id": "ku_natur_kantsoner_er_viktige_for_de2cb7ee7d",
+      "knowledge_unit_ids": [
+        "ku_natur_kantsoner_er_viktige_for_de2cb7ee7d"
+      ],
+      "knowledge": "Kantsoner er viktige fordi de samler mange funksjoner i et smalt rom.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s3_q4",
+      "quiz_id": "natur_fossveien_elvestrekning_set_3_q4",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_strekningen_fu_dad46270e5",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_strekningen_fu_dad46270e5"
+      ],
+      "knowledge": "Fossveien-strekningen fungerer som ferdselsrom fordi den leder folk langs Akerselva.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s3_q5",
+      "quiz_id": "natur_fossveien_elvestrekning_set_3_q5",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_kan_leses_som__8b26112cdb",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_kan_leses_som__8b26112cdb"
+      ],
+      "knowledge": "Fossveien kan leses som blågrønn struktur fordi vann og byrom virker sammen.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s3_q6",
+      "quiz_id": "natur_fossveien_elvestrekning_set_3_q6",
+      "primary_knowledge_unit_id": "ku_natur_akerselva_strekninger_ka_5cb751b7bc",
+      "knowledge_unit_ids": [
+        "ku_natur_akerselva_strekninger_ka_5cb751b7bc"
+      ],
+      "knowledge": "Akerselva-strekninger kan ha industriarv selv når dagens bruk er endret.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s3_q7",
+      "quiz_id": "natur_fossveien_elvestrekning_set_3_q7",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_strekningen_tr_e6e2553257",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_strekningen_tr_e6e2553257"
+      ],
+      "knowledge": "Fossveien-strekningen trener stedlesning fordi den må forstås gjennom bevegelse og observasjon.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s4_q1",
+      "quiz_id": "natur_fossveien_elvestrekning_set_4_q1",
+      "primary_knowledge_unit_id": "ku_natur_avansert_stedlesning_kob_8a72993303",
+      "knowledge_unit_ids": [
+        "ku_natur_avansert_stedlesning_kob_8a72993303"
+      ],
+      "knowledge": "Avansert stedlesning kobler natur, byrom og bevegelse i samme observasjon.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s4_q2",
+      "quiz_id": "natur_fossveien_elvestrekning_set_4_q2",
+      "primary_knowledge_unit_id": "ku_natur_varige_stedstrekk_er_try_e2f3f7f270",
+      "knowledge_unit_ids": [
+        "ku_natur_varige_stedstrekk_er_try_e2f3f7f270"
+      ],
+      "knowledge": "Varige stedstrekk er tryggere enn detaljer som krever egen kilde eller raskt kan endres.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s4_q3",
+      "quiz_id": "natur_fossveien_elvestrekning_set_4_q3",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_strekningen_er_aadec094a7",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_strekningen_er_aadec094a7"
+      ],
+      "knowledge": "Fossveien-strekningen er god fordi overgangen mellom elv og by er konkret og synlig.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s4_q4",
+      "quiz_id": "natur_fossveien_elvestrekning_set_4_q4",
+      "primary_knowledge_unit_id": "ku_natur_ruten_kan_veksle_mellom__a1ce7780fd",
+      "knowledge_unit_ids": [
+        "ku_natur_ruten_kan_veksle_mellom__a1ce7780fd"
+      ],
+      "knowledge": "Ruten kan veksle mellom ulike typer elverom, slik at spilleren merker variasjonen langs Akerselva.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s4_q5",
+      "quiz_id": "natur_fossveien_elvestrekning_set_4_q5",
+      "primary_knowledge_unit_id": "ku_natur_bynatur_i_tett_by_er_ikk_60d841a222",
+      "knowledge_unit_ids": [
+        "ku_natur_bynatur_i_tett_by_er_ikk_60d841a222"
+      ],
+      "knowledge": "Bynatur i tett by er ikke nødvendigvis stor og åpen; den kan være smal, funksjonell og sanselig.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s4_q6",
+      "quiz_id": "natur_fossveien_elvestrekning_set_4_q6",
+      "primary_knowledge_unit_id": "ku_natur_stedskarakter_kan_ligge__8b3ef9203e",
+      "knowledge_unit_ids": [
+        "ku_natur_stedskarakter_kan_ligge__8b3ef9203e"
+      ],
+      "knowledge": "Stedskarakter kan ligge i lyd, romlighet og bevegelse, ikke bare i store monumenter.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s4_q7",
+      "quiz_id": "natur_fossveien_elvestrekning_set_4_q7",
+      "primary_knowledge_unit_id": "ku_natur_stedsbasert_l_ring_er_st_fdc3a6d3d3",
+      "knowledge_unit_ids": [
+        "ku_natur_stedsbasert_l_ring_er_st_fdc3a6d3d3"
+      ],
+      "knowledge": "Stedsbasert læring er sterk når spilleren forstår rommet mens de går gjennom det.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s5_q1",
+      "quiz_id": "natur_fossveien_elvestrekning_set_5_q1",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_viser_at_sma_s_cada202081",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_viser_at_sma_s_cada202081"
+      ],
+      "knowledge": "Fossveien viser at små strekk kan bære store sammenhenger mellom vann, arbeid, by og natur.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s5_q2",
+      "quiz_id": "natur_fossveien_elvestrekning_set_5_q2",
+      "primary_knowledge_unit_id": "ku_natur_en_rute_blir_forstaelig__d04b7d05c3",
+      "knowledge_unit_ids": [
+        "ku_natur_en_rute_blir_forstaelig__d04b7d05c3"
+      ],
+      "knowledge": "En rute blir forståelig når forbindelsene mellom stoppene også får innhold.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s5_q3",
+      "quiz_id": "natur_fossveien_elvestrekning_set_5_q3",
+      "primary_knowledge_unit_id": "ku_natur_akerselva_er_bade_sansel_76ba78899a",
+      "knowledge_unit_ids": [
+        "ku_natur_akerselva_er_bade_sansel_76ba78899a"
+      ],
+      "knowledge": "Akerselva er både sanselig natur og historisk struktur i byen.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s5_q4",
+      "quiz_id": "natur_fossveien_elvestrekning_set_5_q4",
+      "primary_knowledge_unit_id": "ku_natur_smale_elverom_ma_ofte_ro_4eb08742d4",
+      "knowledge_unit_ids": [
+        "ku_natur_smale_elverom_ma_ofte_ro_4eb08742d4"
+      ],
+      "knowledge": "Smale elverom må ofte romme mange behov på liten plass.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s5_q5",
+      "quiz_id": "natur_fossveien_elvestrekning_set_5_q5",
+      "primary_knowledge_unit_id": "ku_natur_trygg_data_peker_pa_obse_dca4d390a2",
+      "knowledge_unit_ids": [
+        "ku_natur_trygg_data_peker_pa_obse_dca4d390a2"
+      ],
+      "knowledge": "Trygg data peker på observerbare romlige trekk: elv, gate, kantsoner, murer og ferdsel.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s5_q6",
+      "quiz_id": "natur_fossveien_elvestrekning_set_5_q6",
+      "primary_knowledge_unit_id": "ku_natur_ruten_blir_rikere_nar_sp_15930f9750",
+      "knowledge_unit_ids": [
+        "ku_natur_ruten_blir_rikere_nar_sp_15930f9750"
+      ],
+      "knowledge": "Ruten blir rikere når spilleren skiller mellom kryssingspunkt og bevegelsesstrekk.",
+      "status": "editorial_review_required"
+    },
+    {
+      "id": "fossveien_elvestrekning_s5_q7",
+      "quiz_id": "natur_fossveien_elvestrekning_set_5_q7",
+      "primary_knowledge_unit_id": "ku_natur_stedsbasert_l_ring_funge_349354a930",
+      "knowledge_unit_ids": [
+        "ku_natur_stedsbasert_l_ring_funge_349354a930"
+      ],
+      "knowledge": "Stedsbasert læring fungerer når selve ruten gir forståelse, ikke bare sluttpunktene.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s6_q1",
+      "quiz_id": "natur_fossveien_elvestrekning_set_6_q1",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_er_del_av_aker_072087a358",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_er_del_av_aker_072087a358"
+      ],
+      "knowledge": "Fossveien er del av Akerselva som korridor gjennom byen.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s6_q2",
+      "quiz_id": "natur_fossveien_elvestrekning_set_6_q2",
+      "primary_knowledge_unit_id": "ku_natur_bynatur_kan_v_re_tett_sm_ba9a0dfe26",
+      "knowledge_unit_ids": [
+        "ku_natur_bynatur_kan_v_re_tett_sm_ba9a0dfe26"
+      ],
+      "knowledge": "Bynatur kan være tett, smal og bypreget langs elvekanter.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s6_q3",
+      "quiz_id": "natur_fossveien_elvestrekning_set_6_q3",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_viser_hvordan__c85990785f",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_viser_hvordan__c85990785f"
+      ],
+      "knowledge": "Fossveien viser hvordan kantsoner kan være små, men viktige.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s6_q4",
+      "quiz_id": "natur_fossveien_elvestrekning_set_6_q4",
+      "primary_knowledge_unit_id": "ku_natur_et_elvestrekk_kan_v_re_o_e9fd442625",
+      "knowledge_unit_ids": [
+        "ku_natur_et_elvestrekk_kan_v_re_o_e9fd442625"
+      ],
+      "knowledge": "Et elvestrekk kan være offentlig rom nettopp fordi det leder folk gjennom byen.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s6_q5",
+      "quiz_id": "natur_fossveien_elvestrekning_set_6_q5",
+      "primary_knowledge_unit_id": "ku_natur_fossveien_strekningen_er_ba837f0516",
+      "knowledge_unit_ids": [
+        "ku_natur_fossveien_strekningen_er_ba837f0516"
+      ],
+      "knowledge": "Fossveien-strekningen er blågrønn når vann og byrom virker sammen.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s6_q6",
+      "quiz_id": "natur_fossveien_elvestrekning_set_6_q6",
+      "primary_knowledge_unit_id": "ku_natur_akerselva_strekninger_ka_5cb751b7bc",
+      "knowledge_unit_ids": [
+        "ku_natur_akerselva_strekninger_ka_5cb751b7bc"
+      ],
+      "knowledge": "Akerselva-strekninger kan ha industriarv selv når dagens bruk er endret.",
+      "status": "linked"
+    },
+    {
+      "id": "fossveien_elvestrekning_s6_q7",
+      "quiz_id": "natur_fossveien_elvestrekning_set_6_q7",
+      "primary_knowledge_unit_id": "ku_natur_strekningen_blir_tydelig_02af11079c",
+      "knowledge_unit_ids": [
+        "ku_natur_strekningen_blir_tydelig_02af11079c"
+      ],
+      "knowledge": "Strekningen blir tydelig når den forstås som både forbindelse og naturrom i tett by.",
+      "status": "linked"
+    }
+  ],
+  "candidates": [
+    {
+      "ordinal": 1,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_01",
+      "question": "Hva er Fossveien oppkalt etter?",
+      "options": [
+        "Foss skole",
+        "Nedre Foss gård",
+        "Fossum gård"
+      ],
+      "answer": "Nedre Foss gård",
+      "answerIndex": 1,
+      "explanation": "Gaten har navn etter gården ved Nedre Foss.",
+      "source_ids": [
+        "K1"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q1"
+    },
+    {
+      "ordinal": 2,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_02",
+      "question": "Hvilke fisk kan vandre lenger opp i elva takket være fisketrappa ved Nedre Foss?",
+      "options": [
+        "Laks og sjøørret",
+        "Gjedde og abbor",
+        "Torsk og sei"
+      ],
+      "answer": "Laks og sjøørret",
+      "answerIndex": 0,
+      "explanation": "Trappa øker tilgjengelig elvestrekning for laks og sjøørret.",
+      "source_ids": [
+        "K8"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q2"
+    },
+    {
+      "ordinal": 3,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_03",
+      "question": "Hvor ligger laksetrappa ved Nedre Foss?",
+      "options": [
+        "På vestsiden av fossen",
+        "Ved utløpet av Maridalsvannet",
+        "På østsiden av fossen"
+      ],
+      "answer": "På østsiden av fossen",
+      "answerIndex": 2,
+      "explanation": "Fisketrappa ligger på østsiden, slik at fisk kan passere fossen.",
+      "source_ids": [
+        "K6"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q3"
+    },
+    {
+      "ordinal": 4,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_04",
+      "question": "Hvor langt opp i Akerselva oppgis den anadrome sonen å nå?",
+      "options": [
+        "Nydalsdammen",
+        "Maridalsvannet",
+        "Øvre Foss"
+      ],
+      "answer": "Øvre Foss",
+      "answerIndex": 2,
+      "explanation": "Oslo kommune oppgir Øvre Foss som grensen for den anadrome sonen i Akerselva.",
+      "source_ids": [
+        "K5",
+        "K8"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q4"
+    },
+    {
+      "ordinal": 5,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_05",
+      "question": "Hva gjør regnbedene ved Nedre Foss?",
+      "options": [
+        "Reduserer overvann",
+        "Øker vannuttaket fra elva",
+        "Leder regnvann inn i mølla"
+      ],
+      "answer": "Reduserer overvann",
+      "answerIndex": 0,
+      "explanation": "Regnbed er del av områdets håndtering av kraftig nedbør.",
+      "source_ids": [
+        "K6"
+      ],
+      "emne_id": "em_natur_bekkeapning_overvann",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q5"
+    },
+    {
+      "ordinal": 6,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_06",
+      "question": "Hva forbinder den utkragede bryggestien ved Nedre Foss?",
+      "options": [
+        "En bilrampe inn i fabrikken",
+        "Turveien videre langs fossepartiet",
+        "En jernbanetrasé over elva"
+      ],
+      "answer": "Turveien videre langs fossepartiet",
+      "answerIndex": 1,
+      "explanation": "Bryggestien lar gående følge elvekanten nær fossen.",
+      "source_ids": [
+        "K4",
+        "K6"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q6"
+    },
+    {
+      "ordinal": 7,
+      "set": 1,
+      "claim_id": "claim_fossveien_elvestrekning_v1_07",
+      "question": "Hvilken type ferdsel er Anne Holsens bru laget for?",
+      "options": [
+        "Gangferdsel",
+        "Jernbanetrafikk",
+        "Trikketrafikk"
+      ],
+      "answer": "Gangferdsel",
+      "answerIndex": 0,
+      "explanation": "Brua gir en gangforbindelse mellom Vulkan og Grünerløkka.",
+      "source_ids": [
+        "K7"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s1_q7"
+    },
+    {
+      "ordinal": 8,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_08",
+      "question": "Hva ligger ved elva mellom gangbrua til Mathallen og Grünerbrua?",
+      "options": [
+        "Et industrielt kaiområde",
+        "En overbygd kanal",
+        "En gresslette"
+      ],
+      "answer": "En gresslette",
+      "answerIndex": 2,
+      "explanation": "Gressletta i Nedre Foss park har vegetasjon og trapp ned mot vannet.",
+      "source_ids": [
+        "K6"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q1"
+    },
+    {
+      "ordinal": 9,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_09",
+      "question": "Hvorfor er vegetasjon langs elvekanten viktig mot erosjon?",
+      "options": [
+        "Greinene gjør elvebunnen dypere",
+        "Røttene holder jordmassene på plass",
+        "Bladene øker strømstyrken"
+      ],
+      "answer": "Røttene holder jordmassene på plass",
+      "answerIndex": 1,
+      "explanation": "Røtter kan holde på jordmassene langs vassdrag og begrense erosjon.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q2"
+    },
+    {
+      "ordinal": 10,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_10",
+      "question": "Hva kan kantsonen langs elva gi insekter som har livsstadier i vann og på land?",
+      "options": [
+        "Sammenhengende leveområder",
+        "Bare et vinterhi under vann",
+        "Et habitat uten kontakt med vann"
+      ],
+      "answer": "Sammenhengende leveområder",
+      "answerIndex": 0,
+      "explanation": "Mange vannlevende insekter er avhengige av miljøet både i elva og langs bredden.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_okosystem_nettverk",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q3"
+    },
+    {
+      "ordinal": 11,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_11",
+      "question": "Hva kan nedfall av løv bidra med i en elvs næringskjede?",
+      "options": [
+        "Økt saltinnhold",
+        "Mat til små bunndyr",
+        "Mat direkte til all voksen fisk"
+      ],
+      "answer": "Mat til små bunndyr",
+      "answerIndex": 1,
+      "explanation": "Små bunndyr kan spise løv og selv bli spist av fisk.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_okosystem_nettverk",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q4"
+    },
+    {
+      "ordinal": 12,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_12",
+      "question": "Hva leverte fossen til den gamle kornmølla ved Nedre Foss?",
+      "options": [
+        "Kjøling til et fryselager",
+        "Salt til kornbehandling",
+        "Energi til driften"
+      ],
+      "answer": "Energi til driften",
+      "answerIndex": 2,
+      "explanation": "Fossefallet ga energi til mølledriften.",
+      "source_ids": [
+        "K6"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q5"
+    },
+    {
+      "ordinal": 13,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_13",
+      "question": "Hva ble gjort med forurensede jordmasser under parkutbyggingen?",
+      "options": [
+        "De ble transportert til godkjent deponi",
+        "De ble lagt ut i elveløpet",
+        "De ble brukt i lekeplassen uten behandling"
+      ],
+      "answer": "De ble transportert til godkjent deponi",
+      "answerIndex": 0,
+      "explanation": "Kommunen beskriver fjerning av forurensede masser som en del av arbeidet.",
+      "source_ids": [
+        "K6"
+      ],
+      "emne_id": "em_natur_vannkvalitet_forurensning",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q6"
+    },
+    {
+      "ordinal": 14,
+      "set": 2,
+      "claim_id": "claim_fossveien_elvestrekning_v1_14",
+      "question": "Hva produserte fabrikken ved Øvre Foss opprinnelig?",
+      "options": [
+        "Avispapir",
+        "Støpejernsrør",
+        "Seilduk"
+      ],
+      "answer": "Seilduk",
+      "answerIndex": 2,
+      "explanation": "Fabrikken ble etablert for å forsyne seilskipsflåten.",
+      "source_ids": [
+        "K2"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s2_q7"
+    },
+    {
+      "ordinal": 15,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_15",
+      "question": "Hva kjennetegner et anadromt fiskeliv?",
+      "options": [
+        "Hele livet i en innsjø",
+        "Vandring mellom ferskvann og hav med gyting i ferskvann",
+        "Gyting i havet uten ferskvannsopphold"
+      ],
+      "answer": "Vandring mellom ferskvann og hav med gyting i ferskvann",
+      "answerIndex": 1,
+      "explanation": "Kommunen beskriver sjøørretens vandring ut i havet og tilbake til gyteområdet.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_dyreatferd_formering_tilpasning",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q1"
+    },
+    {
+      "ordinal": 16,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_16",
+      "question": "Hva kan vegetasjon langs Akerselva fange opp før avrenningen når vannet?",
+      "options": [
+        "Jordpartikler og næringssalter",
+        "Bare vannløselig oksygen",
+        "Bare mineraler i fast berggrunn"
+      ],
+      "answer": "Jordpartikler og næringssalter",
+      "answerIndex": 0,
+      "explanation": "Kantsonen kan holde tilbake jord og næringsstoffer som ellers transporteres til vassdraget.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_vannkvalitet_forurensning",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q2"
+    },
+    {
+      "ordinal": 17,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_17",
+      "question": "Hvorfor kan greiner over vannet være nyttige for fisk?",
+      "options": [
+        "De øker vanntemperaturen",
+        "De gir skygge og skjul",
+        "De fjerner behovet for oksygen"
+      ],
+      "answer": "De gir skygge og skjul",
+      "answerIndex": 1,
+      "explanation": "Vegetasjon kan gi fisken skjul samtidig som skyggen begrenser oppvarmingen.",
+      "source_ids": [
+        "K5"
+      ],
+      "emne_id": "em_natur_okosystem_nettverk",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q3"
+    },
+    {
+      "ordinal": 18,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_18",
+      "question": "Hva var den eldre Grünerbrua opprinnelig adkomst til?",
+      "options": [
+        "Christiania Seildugsfabrik",
+        "Vulkan jernstøperi",
+        "Kongens Mølle"
+      ],
+      "answer": "Kongens Mølle",
+      "answerIndex": 2,
+      "explanation": "Den gamle private brua førte til mølla.",
+      "source_ids": [
+        "K3"
+      ],
+      "emne_id": "em_natur_elver_bekker_vassdrag",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q4"
+    },
+    {
+      "ordinal": 19,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_19",
+      "question": "Hvilke to gater knytter Grünerbrua sammen?",
+      "options": [
+        "Sannergata og Waldemar Thranes gate",
+        "Møllerveien og Nordre gate",
+        "Markveien og Seilduksgata"
+      ],
+      "answer": "Møllerveien og Nordre gate",
+      "answerIndex": 1,
+      "explanation": "Brua krysser elva ved Nedre Foss.",
+      "source_ids": [
+        "K3"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q5"
+    },
+    {
+      "ordinal": 20,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_20",
+      "question": "Hva ligger i det tidligere seilduksfabrikkens område i dag?",
+      "options": [
+        "Arkitektur- og designhøgskolen",
+        "Norsk Teknisk Museum",
+        "Kunsthøgskolen i Oslo"
+      ],
+      "answer": "Kunsthøgskolen i Oslo",
+      "answerIndex": 2,
+      "explanation": "Kunsthøgskolen har holdt til på området siden 2003.",
+      "source_ids": [
+        "K2"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q6"
+    },
+    {
+      "ordinal": 21,
+      "set": 3,
+      "claim_id": "claim_fossveien_elvestrekning_v1_21",
+      "question": "Hvilket element i lekelandskapet minner om mølledriften?",
+      "options": [
+        "Møllehjulet",
+        "Et skipsanker",
+        "En jernbanevogn"
+      ],
+      "answer": "Møllehjulet",
+      "answerIndex": 0,
+      "explanation": "Lekeinstallasjonene henter motiv fra møllehistorien.",
+      "source_ids": [
+        "K6"
+      ],
+      "emne_id": "em_natur_gronnstruktur_korridorer",
+      "quiz_id": "natur_fossveien_elvestrekning_v1_s3_q7"
+    }
+  ],
+  "quizcard_candidate_ids": [
+    "fossveien_elvestrekning_v1_s1_q1",
+    "fossveien_elvestrekning_v1_s1_q2",
+    "fossveien_elvestrekning_v1_s1_q3",
+    "fossveien_elvestrekning_v1_s1_q4",
+    "fossveien_elvestrekning_v1_s1_q5",
+    "fossveien_elvestrekning_v1_s1_q6",
+    "fossveien_elvestrekning_v1_s1_q7",
+    "fossveien_elvestrekning_v1_s2_q1",
+    "fossveien_elvestrekning_v1_s2_q2",
+    "fossveien_elvestrekning_v1_s2_q3"
+  ],
+  "notes": [
+    "The migration has been materialized only on the preparation branch. Do not merge before generated Knowledge, source review and app QA are green.",
+    "No changes to the place coordinates, source data or existing production PR.",
+    "Two candidate explanations revised to a single source-supported claim before generation. Original quiz IDs, answer options and archived data unchanged."
+  ],
+  "source_review": "Eight sources rechecked; duplicate questions replaced; local ecology separated from general mechanisms.",
+  "archive_file": "data/knowledge/preserved_quiz_sources/fossveien_elvestrekning_legacy_20261205.json",
+  "migration": {
+    "archived": 42,
+    "new_questions": 21,
+    "distinct_legacy_knowledge_ids": 43,
+    "retained_set_ids": [
+      "natur_fossveien_elvestrekning_set_1",
+      "natur_fossveien_elvestrekning_set_2",
+      "natur_fossveien_elvestrekning_set_3"
+    ],
+    "quizcard_count": 10,
+    "knowledge_registry_regeneration": "queued_for_scoped_preflight",
+    "runtime_status": "not_published"
+  }
+}

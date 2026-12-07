@@ -22,7 +22,7 @@
       "status": "verified",
       "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -33,7 +33,7 @@
       "status": "verified",
       "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -44,7 +44,7 @@
       "status": "verified",
       "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "other_cross_checked",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -55,7 +55,7 @@
       "status": "verified",
       "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "other_cross_checked",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -66,7 +66,7 @@
       "status": "verified",
       "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
@@ -77,9 +77,42 @@
       "status": "verified",
       "source_url": "https://commons.wikimedia.org/wiki/File:Kristian_Biong.jpg",
       "source_location": "Navngitt historisk kilde/biografi",
-      "source_type": "published_history_or_authoritative_catalog",
+      "source_type": "archive",
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "training",
+      "claim": "Biong gikk på Den kgl. Tegneskole i 1890–92 og arbeidet i England fra 1895.",
+      "status": "verified",
+      "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+      "source_location": "Biografi og Utdannelse",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "stylistic_range",
+      "claim": "Biongs arbeider omfatter engelsk nyklassisisme, engelsk romantikk og funksjonalisme.",
+      "status": "verified",
+      "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+      "source_location": "Innledende biografi",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "complex_1901",
+      "claim": "Trosterudasylet åpnet i 1901 med nyoppførte sykehusbygninger og en egen overlegevilla; Biong var arkitekt.",
+      "status": "verified",
+      "source_url": "https://lokalhistoriewiki.no/wiki/Henrik_Arnold_Thaulow_Dedichen_(1863%E2%80%931935)",
+      "source_location": "Avsnitt om åpningen 20. september 1901",
+      "source_type": "other_cross_checked",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-04",
       "evidence_level": "direct"
     }
   ],
@@ -98,6 +131,9 @@
     ],
     "image": [
       "portrait"
+    ],
+    "kindLabel": [
+      "identity"
     ]
   },
   "sentence_claim_map": {
@@ -110,14 +146,63 @@
           "clinic"
         ]
       }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "training"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "practice"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "villa",
+          "clinic",
+          "complex_1901"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "complex_1901"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claim_ids": [
+          "stylistic_range",
+          "other"
+        ]
+      },
+      {
+        "sentence": 6,
+        "claim_ids": [
+          "villa",
+          "practice"
+        ]
+      },
+      {
+        "sentence": 7,
+        "claim_ids": [
+          "portrait"
+        ]
+      }
     ]
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "6/6",
+    "claims_verified": "9/9",
     "fact_review": "passed",
     "editorial_review": "passed",
-    "source_verified_at": "2026-10-28",
+    "source_verified_at": "2026-12-04",
     "validator_version": "1.0.0",
     "current_status": "ready_people_v1"
   }

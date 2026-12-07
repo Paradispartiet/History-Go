@@ -224,6 +224,10 @@
       const hasBoth = Boolean(fullStory && summary && summary !== fullStory);
       const bodyText = fullStory || summary;
       const year = text4(story == null ? void 0 : story.year);
+      const illustration = story == null ? void 0 : story.illustration;
+      const illustrationPath = text4(illustration == null ? void 0 : illustration.src);
+      const illustrationCaption = text4(illustration == null ? void 0 : illustration.caption);
+      const hasIllustration = /^bilder\/stories\/[a-z0-9-]+\.webp$/.test(illustrationPath) && illustrationCaption;
       const related = [
         ...Array.isArray(story == null ? void 0 : story.related_people) ? story.related_people.map((id) => relatedChip("person", id)) : [],
         ...Array.isArray(story == null ? void 0 : story.related_places) ? story.related_places.map((id) => relatedChip("place", id)) : []
@@ -243,6 +247,10 @@
           <h4 class="pc-story-title">${escapeHtml4(story == null ? void 0 : story.title)}</h4>
         </header>
         ${hasBoth ? `<p class="pc-story-lede">${escapeHtml4(summary)}</p>` : ""}
+        ${hasIllustration ? `<figure class="pc-story-illustration">
+          <img src="${escapeHtml4(illustrationPath)}" alt="${escapeHtml4(illustration.alt)}" loading="lazy" decoding="async">
+          <figcaption>${escapeHtml4(illustrationCaption)}</figcaption>
+        </figure>` : ""}
         <div class="pc-story-body">${escapeHtml4(bodyText)}</div>
         ${related.length ? `<div class="pc-story-related">${related.join("")}</div>` : ""}
         ${tags.length ? `<div class="pc-story-tags">${tags.map((tag) => `<span class="pc-story-tag">#${escapeHtml4(tag)}</span>`).join("")}</div>` : ""}

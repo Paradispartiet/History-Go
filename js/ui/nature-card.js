@@ -42,6 +42,7 @@
             <h2 class="nature-card-title"></h2>
             <p class="nature-card-latin"></p>
             <p class="nature-card-family muted"></p>
+            <p class="nature-card-image-credit muted" hidden></p>
             <p class="nature-card-unlocked-hint"></p>
           </header>
           <div class="nature-card-sections"></div>
@@ -121,7 +122,12 @@
 
     const img = /** @type {HTMLImageElement} */ (modal.querySelector(".nature-card-image"));
     const iconEl = modal.querySelector(".nature-card-icon");
-    const imgSrc = (typeof window.resolveNatureImage === "function") ? window.resolveNatureImage(obj, kind) : "";
+    const reference = kind === "fauna" && obj.imageMeta?.disclosure && obj.image
+      ? obj.image : "";
+    const imgSrc = reference || ((typeof window.resolveNatureImage === "function") ? window.resolveNatureImage(obj, kind) : "");
+    const credit = modal.querySelector(".nature-card-image-credit");
+    credit.toggleAttribute("hidden", !reference);
+    credit.textContent = reference ? [obj.imageMeta.disclosure, obj.imageMeta.credit].filter(Boolean).join(" · ") : "";
     if (imgSrc) {
       img.src = imgSrc;
       img.style.display = "";

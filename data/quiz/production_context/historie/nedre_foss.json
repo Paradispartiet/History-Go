@@ -1,0 +1,1298 @@
+{
+  "schema_version": "1.0",
+  "generator_version": "1.0",
+  "categoryId": "historie",
+  "targetId": "nedre_foss",
+  "profile": "normal_4x7",
+  "manifest": {
+    "path": "data/fag/fag_manifest.json",
+    "matches": 1,
+    "selection_bytes": 1765,
+    "selection_sha256": "2a982b8ce9200333197850a96d3a168697184d19c84f1591b1edc5c0c9b297a5",
+    "category_id": "historie",
+    "target_id": "nedre_foss"
+  },
+  "resolved_files": {
+    "pensum": {
+      "path": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "bytes": 93945,
+      "sha256": "37abfe99b9f3f1db23bb0cb307b2076407076a405c15868b0524ef5b9e31c72d",
+      "format": "json"
+    },
+    "emner": {
+      "path": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "bytes": 2142053,
+      "sha256": "bcb20665e0a013c4f57e17719b610224874552b942b9bcd7421a7239463931ec",
+      "format": "json"
+    },
+    "fagkart": {
+      "path": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "bytes": 1127330,
+      "sha256": "6db315c9b911fc04b99dd7609e493e744f919448668cf35fe3c72d3dabff59b1",
+      "format": "json"
+    },
+    "methods": {
+      "path": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "bytes": 252328,
+      "sha256": "9462f9fc4a07c9c08593abaa75e4ee1bddd6af9e45a87304b52df66bcdb654be",
+      "format": "json"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "bytes": 6935,
+      "sha256": "162f166d3c5be89d77b7529ba9186a552b791e9dbd04a590a01fdaad28944098",
+      "format": "json"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "format": "text"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350",
+      "format": "json"
+    }
+  },
+  "required_inputs_loaded": [
+    "pensum",
+    "emner",
+    "fagkart",
+    "methods",
+    "supersetQuizMal",
+    "quizStandard",
+    "quizQuestionSchema"
+  ],
+  "source_files": {
+    "brief": {
+      "path": "data/quiz/production_briefs/historie/nedre_foss.json",
+      "bytes": 54025,
+      "sha256": "dd58b750dd2ca5c94b0adc938f4369bd0629929215b60f46afc338f3e1d8f1e9"
+    },
+    "target": {
+      "path": "data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json",
+      "bytes": 37581,
+      "sha256": "fdebf9a22c0cdb4b9024d0ac6eda5a2f0a2a86a7009c487966ee5561324a071c"
+    },
+    "target_index": {
+      "path": "data/places/places_index.json",
+      "matches": 1,
+      "selection_bytes": 1000,
+      "selection_sha256": "1e3b7fdd997278cdbb2246fc6e37d3f045aaca4052abbe26f4e592eacd8c84ec"
+    },
+    "relations": [
+      {
+        "path": "data/relations.json",
+        "matches": 1,
+        "selection_bytes": 343,
+        "selection_sha256": "8b41bff9e6557461b7e7702e8e67e645ef5be4a4f7084b8c76a11390359d867c"
+      }
+    ],
+    "stories": [
+      {
+        "path": "data/stories/stories_nedre_foss.json",
+        "matches": 1,
+        "selection_bytes": 3011,
+        "selection_sha256": "57442aa6941b021e3eac5dacd1f94b809529437a7c53199549f0e0e5beee0439"
+      }
+    ]
+  },
+  "planned_quiz_file": "data/quiz/historie/nedre_foss_sets.json",
+  "source_registry": {
+    "S": {
+      "url": "https://snl.no/Foss_-_Oslo",
+      "review_status": "reviewed",
+      "review_note": "Middelalderkvern, kronens eierskap, mølleprivilegium, Grüner, senere mølle og silo.",
+      "source_type": "historical_reference",
+      "reviewed_at": "2026-12-04"
+    },
+    "G": {
+      "url": "https://oslobyleksikon.no/side/Foss_g%C3%A5rd",
+      "review_status": "reviewed",
+      "review_note": "Tiendekorn, eierskap, salg til Meyer, bygninger og brann.",
+      "source_type": "historical_reference",
+      "reviewed_at": "2026-12-04"
+    },
+    "P": {
+      "url": "https://oslobyleksikon.no/side/Nedre_Foss_park",
+      "review_status": "reviewed",
+      "review_note": "Park, ganglinjer, møllehjul, friser og fisketrapp.",
+      "source_type": "historical_reference",
+      "reviewed_at": "2026-12-04"
+    },
+    "F": {
+      "url": "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6",
+      "review_status": "reviewed",
+      "review_note": "DFØ Kudos document summary rechecked: 2014 opening, upstream access, juvenile fish density and spawning redds. Full PDF not reviewed; no causal conclusions added.",
+      "source_type": "public_research_summary",
+      "reviewed_at": "2026-12-04"
+    }
+  },
+  "source_review_status": "reviewed",
+  "existing_quiz_audit": {
+    "searched_paths": [
+      "data/quiz/historie/nedre_foss_sets.json",
+      "data/quiz/manifest.json",
+      "data/quizcards/historie/manifest.json",
+      "reports/place-production/nedre-foss-quiz-revision-draft-20261203.json"
+    ],
+    "active_before": {
+      "set_count": 6,
+      "question_count": 42,
+      "linked_knowledge": 37,
+      "editorial_review_required": 5
+    },
+    "decisions": [
+      "Erstatt generiske og gjentatte spørsmål med dokumenterte stedspåstander.",
+      "Bevar alle tidligere spørsmål og Knowledge-ID-er uendret i Knowledge-only-kilde.",
+      "Ingen gjenbruk av identiteter for nye faktapåstander."
+    ],
+    "knowledge_migration": "42 archived unchanged; 48 legacy KU IDs; 28 new question identities",
+    "legacy_id_knowledge_ledger": [
+      {
+        "ordinal": 1,
+        "legacy_id": "nedre_foss_s1_q1",
+        "legacy_quiz_id": "historie_nedre_foss_set_1_q1",
+        "legacy_primary_knowledge_unit_id": "ku_historie_nedre_foss_er_et_sted_de_2c252f523d",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_nedre_foss_er_et_sted_de_2c252f523d",
+          "ku_historie_vannet_kan_leses_som_ene_57083203f7"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 2,
+        "legacy_id": "nedre_foss_s1_q2",
+        "legacy_quiz_id": "historie_nedre_foss_set_1_q2",
+        "legacy_primary_knowledge_unit_id": "ku_historie_fossens_kraft_er_sanseli_d76068eef7",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_fossens_kraft_er_sanseli_d76068eef7"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 3,
+        "legacy_id": "nedre_foss_s1_q3",
+        "legacy_quiz_id": "historie_nedre_foss_set_1_q3",
+        "legacy_primary_knowledge_unit_id": "ku_historie_et_godt_history_go_sted__ab1fa5e91d",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_et_godt_history_go_sted__ab1fa5e91d",
+          "ku_historie_nedre_foss_har_naturgrun_1017f372c6"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 4,
+        "legacy_id": "nedre_foss_s1_q4",
+        "legacy_quiz_id": "historie_nedre_foss_set_1_q4",
+        "legacy_primary_knowledge_unit_id": "ku_historie_akerselva_kunne_drive_m__af541217d2",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_akerselva_kunne_drive_m__af541217d2",
+          "ku_historie_da_blir_elva_del_av_byen_2f95d8dea7"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 5,
+        "legacy_id": "nedre_foss_s1_q5",
+        "legacy_quiz_id": "historie_nedre_foss_set_1_q5",
+        "legacy_primary_knowledge_unit_id": "ku_historie_vannets_skifte_i_fart_og_19e1d06ec9",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_vannets_skifte_i_fart_og_19e1d06ec9"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 6,
+        "legacy_id": "nedre_foss_s1_q6",
+        "legacy_quiz_id": "historie_nedre_foss_set_1_q6",
+        "legacy_primary_knowledge_unit_id": "ku_historie_nedre_foss_blir_sterkere_d052e00e9d",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_nedre_foss_blir_sterkere_d052e00e9d"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 7,
+        "legacy_id": "nedre_foss_s1_q7",
+        "legacy_quiz_id": "historie_nedre_foss_set_1_q7",
+        "legacy_primary_knowledge_unit_id": "ku_historie_hovedideen_er_at_fossen__76f491395c",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_hovedideen_er_at_fossen__76f491395c"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 8,
+        "legacy_id": "nedre_foss_s2_q1",
+        "legacy_quiz_id": "historie_nedre_foss_set_2_q1",
+        "legacy_primary_knowledge_unit_id": "ku_historie_nedre_foss_er_bade_gjenn_f8dcfa2ca3",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_nedre_foss_er_bade_gjenn_f8dcfa2ca3"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 9,
+        "legacy_id": "nedre_foss_s2_q2",
+        "legacy_quiz_id": "historie_nedre_foss_set_2_q2",
+        "legacy_primary_knowledge_unit_id": "ku_historie_industrilag_ligger_ofte__9fa0852798",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_industrilag_ligger_ofte__9fa0852798"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 10,
+        "legacy_id": "nedre_foss_s2_q3",
+        "legacy_quiz_id": "historie_nedre_foss_set_2_q3",
+        "legacy_primary_knowledge_unit_id": "ku_historie_akerselva_omrader_har_ma_b457158244",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_akerselva_omrader_har_ma_b457158244"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 11,
+        "legacy_id": "nedre_foss_s2_q4",
+        "legacy_quiz_id": "historie_nedre_foss_set_2_q4",
+        "legacy_primary_knowledge_unit_id": "ku_historie_nedre_foss_og_vulkan_kan_d381ff0322",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_nedre_foss_og_vulkan_kan_d381ff0322"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 12,
+        "legacy_id": "nedre_foss_s2_q5",
+        "legacy_quiz_id": "historie_nedre_foss_set_2_q5",
+        "legacy_primary_knowledge_unit_id": "ku_historie_stedsliv_handler_om_bruk_625142798b",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_stedsliv_handler_om_bruk_625142798b",
+          "ku_historie_elvekanten_er_bade_rute__7b2d917132"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 13,
+        "legacy_id": "nedre_foss_s2_q6",
+        "legacy_quiz_id": "historie_nedre_foss_set_2_q6",
+        "legacy_primary_knowledge_unit_id": "ku_historie_uten_sikre_personkilder__a5cf1877ef",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_uten_sikre_personkilder__a5cf1877ef"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 14,
+        "legacy_id": "nedre_foss_s2_q7",
+        "legacy_quiz_id": "historie_nedre_foss_set_2_q7",
+        "legacy_primary_knowledge_unit_id": "ku_historie_rytmen_kommer_fra_bade_v_e6237c0def",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_rytmen_kommer_fra_bade_v_e6237c0def"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 15,
+        "legacy_id": "nedre_foss_s3_q1",
+        "legacy_quiz_id": "historie_nedre_foss_set_3_q1",
+        "legacy_primary_knowledge_unit_id": "ku_historie_vannkraft_handler_om_a_u_fc80897cef",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_vannkraft_handler_om_a_u_fc80897cef"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 16,
+        "legacy_id": "nedre_foss_s3_q2",
+        "legacy_quiz_id": "historie_nedre_foss_set_3_q2",
+        "legacy_primary_knowledge_unit_id": "ku_historie_fallh_yde_gj_r_at_vann_f_9df73221f7",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_fallh_yde_gj_r_at_vann_f_9df73221f7",
+          "ku_historie_derfor_er_fosser_viktige_7f968261ae"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 17,
+        "legacy_id": "nedre_foss_s3_q3",
+        "legacy_quiz_id": "historie_nedre_foss_set_3_q3",
+        "legacy_primary_knowledge_unit_id": "ku_historie_akerselva_fungerer_i_dag_259217b4ff",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_akerselva_fungerer_i_dag_259217b4ff"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 18,
+        "legacy_id": "nedre_foss_s3_q4",
+        "legacy_quiz_id": "historie_nedre_foss_set_3_q4",
+        "legacy_primary_knowledge_unit_id": "ku_historie_industrihistorien_langs__2ca7a36c4e",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_industrihistorien_langs__2ca7a36c4e"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 19,
+        "legacy_id": "nedre_foss_s3_q5",
+        "legacy_quiz_id": "historie_nedre_foss_set_3_q5",
+        "legacy_primary_knowledge_unit_id": "ku_historie_byomforming_kan_gj_re_ti_e9c1ef7003",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_byomforming_kan_gj_re_ti_e9c1ef7003"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 20,
+        "legacy_id": "nedre_foss_s3_q6",
+        "legacy_quiz_id": "historie_nedre_foss_set_3_q6",
+        "legacy_primary_knowledge_unit_id": "ku_historie_akerselva_korridoren_bin_6a956d2d39",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_akerselva_korridoren_bin_6a956d2d39"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 21,
+        "legacy_id": "nedre_foss_s3_q7",
+        "legacy_quiz_id": "historie_nedre_foss_set_3_q7",
+        "legacy_primary_knowledge_unit_id": "ku_historie_naturgrunnlag_handler_om_2a3900206e",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_naturgrunnlag_handler_om_2a3900206e"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 22,
+        "legacy_id": "nedre_foss_s4_q1",
+        "legacy_quiz_id": "historie_nedre_foss_set_4_q1",
+        "legacy_primary_knowledge_unit_id": "ku_historie_avansert_stedlesning_ser_5f1bea574d",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_avansert_stedlesning_ser_5f1bea574d"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 23,
+        "legacy_id": "nedre_foss_s4_q2",
+        "legacy_quiz_id": "historie_nedre_foss_set_4_q2",
+        "legacy_primary_knowledge_unit_id": "ku_historie_tidssensitiv_og_kildekre_96a7d8a9f3",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_tidssensitiv_og_kildekre_96a7d8a9f3"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 24,
+        "legacy_id": "nedre_foss_s4_q3",
+        "legacy_quiz_id": "historie_nedre_foss_set_4_q3",
+        "legacy_primary_knowledge_unit_id": "ku_historie_transformasjon_kan_leses_bb8d2d26fb",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_transformasjon_kan_leses_bb8d2d26fb"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 25,
+        "legacy_id": "nedre_foss_s4_q4",
+        "legacy_quiz_id": "historie_nedre_foss_set_4_q4",
+        "legacy_primary_knowledge_unit_id": "ku_historie_broer_og_ganglinjer_gj_r_2e45d6eead",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_broer_og_ganglinjer_gj_r_2e45d6eead"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 26,
+        "legacy_id": "nedre_foss_s4_q5",
+        "legacy_quiz_id": "historie_nedre_foss_set_4_q5",
+        "legacy_primary_knowledge_unit_id": "ku_historie_bynatur_er_natur_som_vir_63355b1735",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_bynatur_er_natur_som_vir_63355b1735"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 27,
+        "legacy_id": "nedre_foss_s4_q6",
+        "legacy_quiz_id": "historie_nedre_foss_set_4_q6",
+        "legacy_primary_knowledge_unit_id": "ku_historie_et_godt_rute_punkt_gir_r_835b348f4f",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_et_godt_rute_punkt_gir_r_835b348f4f"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 28,
+        "legacy_id": "nedre_foss_s4_q7",
+        "legacy_quiz_id": "historie_nedre_foss_set_4_q7",
+        "legacy_primary_knowledge_unit_id": "ku_historie_history_go_sp_rsmal_b_r__f004d90b2a",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_history_go_sp_rsmal_b_r__f004d90b2a"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 29,
+        "legacy_id": "nedre_foss_s5_q1",
+        "legacy_quiz_id": "historie_nedre_foss_set_5_q1",
+        "legacy_primary_knowledge_unit_id": "ku_historie_industrialisering_krever_2fb2c64f8a",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_industrialisering_krever_2fb2c64f8a",
+          "ku_historie_akerselvas_fall_kunne_in_6fc127bf9c"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 30,
+        "legacy_id": "nedre_foss_s5_q2",
+        "legacy_quiz_id": "historie_nedre_foss_set_5_q2",
+        "legacy_primary_knowledge_unit_id": "ku_historie_en_ressurs_blir_samfunns_6cdc81eaf7",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_en_ressurs_blir_samfunns_6cdc81eaf7"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 31,
+        "legacy_id": "nedre_foss_s5_q3",
+        "legacy_quiz_id": "historie_nedre_foss_set_5_q3",
+        "legacy_primary_knowledge_unit_id": "ku_historie_historiske_lag_kan_v_re__4ecea8255a",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_historiske_lag_kan_v_re__4ecea8255a"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 32,
+        "legacy_id": "nedre_foss_s5_q4",
+        "legacy_quiz_id": "historie_nedre_foss_set_5_q4",
+        "legacy_primary_knowledge_unit_id": "ku_historie_byomforming_kan_gi_nytt__be6d508f61",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_byomforming_kan_gi_nytt__be6d508f61"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 33,
+        "legacy_id": "nedre_foss_s5_q5",
+        "legacy_quiz_id": "historie_nedre_foss_set_5_q5",
+        "legacy_primary_knowledge_unit_id": "ku_historie_elveruter_er_gode_l_ring_652f5834d4",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_elveruter_er_gode_l_ring_652f5834d4"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 34,
+        "legacy_id": "nedre_foss_s5_q6",
+        "legacy_quiz_id": "historie_nedre_foss_set_5_q6",
+        "legacy_primary_knowledge_unit_id": "ku_historie_en_sterk_stedsquiz_bruke_38819f869f",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_en_sterk_stedsquiz_bruke_38819f869f"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 35,
+        "legacy_id": "nedre_foss_s5_q7",
+        "legacy_quiz_id": "historie_nedre_foss_set_5_q7",
+        "legacy_primary_knowledge_unit_id": "ku_historie_akerselva_kan_forstas_so_cbeb5c6553",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_akerselva_kan_forstas_so_cbeb5c6553"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 36,
+        "legacy_id": "nedre_foss_s6_q1",
+        "legacy_quiz_id": "historie_nedre_foss_set_6_q1",
+        "legacy_primary_knowledge_unit_id": "ku_historie_en_elvekorridor_er_et_sa_9d3bbf8855",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_en_elvekorridor_er_et_sa_9d3bbf8855"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 37,
+        "legacy_id": "nedre_foss_s6_q2",
+        "legacy_quiz_id": "historie_nedre_foss_set_6_q2",
+        "legacy_primary_knowledge_unit_id": "ku_historie_byomforming_betyr_at_et__b26d17ca33",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_byomforming_betyr_at_et__b26d17ca33"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 38,
+        "legacy_id": "nedre_foss_s6_q3",
+        "legacy_quiz_id": "historie_nedre_foss_set_6_q3",
+        "legacy_primary_knowledge_unit_id": "ku_historie_fallh_yde_er_sentralt_fo_29407a5956",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_fallh_yde_er_sentralt_fo_29407a5956"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 39,
+        "legacy_id": "nedre_foss_s6_q4",
+        "legacy_quiz_id": "historie_nedre_foss_set_6_q4",
+        "legacy_primary_knowledge_unit_id": "ku_historie_bynatur_er_natur_som_fin_e3130ba6b6",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_bynatur_er_natur_som_fin_e3130ba6b6"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 40,
+        "legacy_id": "nedre_foss_s6_q5",
+        "legacy_quiz_id": "historie_nedre_foss_set_6_q5",
+        "legacy_primary_knowledge_unit_id": "ku_historie_industriarv_gj_r_arbeids_bbaa0a88a8",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_industriarv_gj_r_arbeids_bbaa0a88a8"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 41,
+        "legacy_id": "nedre_foss_s6_q6",
+        "legacy_quiz_id": "historie_nedre_foss_set_6_q6",
+        "legacy_primary_knowledge_unit_id": "ku_historie_produksjonslandskap_vise_f2bc35c1e0",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_produksjonslandskap_vise_f2bc35c1e0"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      },
+      {
+        "ordinal": 42,
+        "legacy_id": "nedre_foss_s6_q7",
+        "legacy_quiz_id": "historie_nedre_foss_set_6_q7",
+        "legacy_primary_knowledge_unit_id": "ku_historie_nedre_foss_forklares_god_f457a87b5f",
+        "legacy_knowledge_unit_ids": [
+          "ku_historie_nedre_foss_forklares_god_f457a87b5f"
+        ],
+        "disposition": "archive_as_knowledge_only"
+      }
+    ]
+  },
+  "profile_decision": {
+    "profile": "normal",
+    "set_count": 4,
+    "questions_per_set": 7,
+    "justification": "Fire kildebårne læringsspor: middelalderkvern og privilegium, eiendom og byvekst, industrielt ombruk, park og kildekritisk elveøkologi. Ingen ekstra sett uten uavhengige påstander."
+  },
+  "held_back_candidates": [
+    "Presis geologi uten fagkilde",
+    "Nåværende virksomhet",
+    "Dagens artsfunn",
+    "Kausale slutninger fra fiskestudien uten full rapportanalyse"
+  ],
+  "considered_curriculum": {
+    "counts": {
+      "pensum_modules": 23,
+      "emner": 230,
+      "topic_hooks": 230,
+      "methods": 105
+    },
+    "candidate_emner": [
+      {
+        "id": "em_his_avindustrialisering_ombruk_industriarv",
+        "title": "Avindustrialisering, ombruk og industriarv",
+        "score": 100
+      },
+      {
+        "id": "em_his_brudd_kontinuitet",
+        "title": "Brudd og kontinuitet",
+        "score": 100
+      },
+      {
+        "id": "em_his_historiske_lag_i_byrom",
+        "title": "Historiske lag i byrom",
+        "score": 100
+      },
+      {
+        "id": "em_his_industri_produksjon_energi",
+        "title": "Industriell produksjon, energi og infrastruktur",
+        "score": 100
+      },
+      {
+        "id": "em_his_kildekritikk_arkiv_spor",
+        "title": "Kildekritikk, arkiv og spor",
+        "score": 100
+      },
+      {
+        "id": "em_his_kirke_kloster_middelalder",
+        "title": "Kirke, kloster og middelaldermakt",
+        "score": 100
+      },
+      {
+        "id": "em_his_kulturminner_bevaring",
+        "title": "Kulturminner, utvelgelse og bevaring",
+        "score": 100
+      },
+      {
+        "id": "em_his_miljo_klima_energi_og_energiregimer",
+        "title": "Energi og energiregimer",
+        "score": 100
+      },
+      {
+        "id": "em_his_miljo_klima_naturforvaltning_og_miljobevegelse",
+        "title": "Naturforvaltning og miljøbevegelse",
+        "score": 100
+      },
+      {
+        "id": "em_his_minnesteder_historiebruk",
+        "title": "Minnesteder, ritual og offentlig historiebruk",
+        "score": 100
+      },
+      {
+        "id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+        "title": "Eiendom, kapital og akkumulering",
+        "score": 100
+      },
+      {
+        "id": "em_his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+        "title": "Reformasjon og konfesjonalisering",
+        "score": 100
+      },
+      {
+        "id": "em_his_spor_materialitet",
+        "title": "Spor og materialitet",
+        "score": 100
+      }
+    ],
+    "candidate_topic_hooks": [
+      {
+        "id": "his_arbeidsmiljo_risiko_helse",
+        "title": "Arbeidsmiljø, risiko og helse",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_avindustrialisering_ombruk_industriarv",
+        "title": "Avindustrialisering, ombruk og industriarv",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_brudd_kontinuitet",
+        "title": "Brudd, kontinuitet og omforming",
+        "category_id": "his_tid_periodisering",
+        "score": 10
+      },
+      {
+        "id": "his_industriby_arbeiderliv",
+        "title": "Industriby, produksjon og arbeiderliv",
+        "category_id": "his_industri_arbeid_sosialhistorie",
+        "score": 10
+      },
+      {
+        "id": "his_kildekritikk",
+        "title": "Kildekritikk, opphav og formål",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_kulturminneutvelgelse_verdi",
+        "title": "Kulturminneutvelgelse og verdi",
+        "category_id": "his_minne_kulturarv_historiebruk",
+        "score": 10
+      },
+      {
+        "id": "his_middelalder_by_kirke",
+        "title": "Middelalderbyen og kirkemakten",
+        "category_id": "his_middelalder_kirke_kongemakt",
+        "score": 10
+      },
+      {
+        "id": "his_miljo_klima_energi_og_energiregimer",
+        "title": "Energi og energiregimer: forklarings- og kildebane",
+        "category_id": "his_miljo_klima_landskap",
+        "score": 10
+      },
+      {
+        "id": "his_miljo_klima_naturforvaltning_og_miljobevegelse",
+        "title": "Naturforvaltning og miljøbevegelse: forklarings- og kildebane",
+        "category_id": "his_miljo_klima_landskap",
+        "score": 10
+      },
+      {
+        "id": "his_minnested_ritual_offentlig_sorg",
+        "title": "Minnested, ritual og offentlig sorg",
+        "category_id": "his_minne_kulturarv_historiebruk",
+        "score": 10
+      },
+      {
+        "id": "his_okonomi_handel_eiendom_kapital_og_akkumulering",
+        "title": "Eiendom, kapital og akkumulering: forklarings- og kildebane",
+        "category_id": "his_okonomi_handel_materielle_systemer",
+        "score": 10
+      },
+      {
+        "id": "his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+        "title": "Reformasjon og konfesjonalisering: forklarings- og kildebane",
+        "category_id": "his_religion_reformasjon_livssyn",
+        "score": 10
+      },
+      {
+        "id": "his_spor_materialitet",
+        "title": "Materielle spor og sted som kilde",
+        "category_id": "his_kilder_arkiv_spor",
+        "score": 10
+      },
+      {
+        "id": "his_tidslag_samtidighet",
+        "title": "Tidslag og samtidighet i sted",
+        "category_id": "his_tid_periodisering",
+        "score": 10
+      }
+    ],
+    "note": "Alle autoritative filer er lest i sin helhet. Kandidatlistene viser treff; bare selected_curriculum er valgt for synlig bruk."
+  },
+  "selected_curriculum": {
+    "module_ids": [
+      "his_middelalder_kirke_kongemakt",
+      "his_industri_arbeid_sosialhistorie",
+      "his_byhistorie_stedsendring",
+      "his_minne_kulturarv_historiebruk",
+      "his_kilder_arkiv_spor",
+      "his_okonomi_handel_materielle_systemer",
+      "his_religion_reformasjon_livssyn",
+      "his_miljo_klima_landskap",
+      "his_tid_periodisering"
+    ],
+    "emne_ids": [
+      "em_his_kirke_kloster_middelalder",
+      "em_his_miljo_klima_energi_og_energiregimer",
+      "em_his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+      "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "em_his_historiske_lag_i_byrom",
+      "em_his_brudd_kontinuitet",
+      "em_his_industri_produksjon_energi",
+      "em_his_avindustrialisering_ombruk_industriarv",
+      "em_his_spor_materialitet",
+      "em_his_kulturminner_bevaring",
+      "em_his_minnesteder_historiebruk",
+      "em_his_miljo_klima_naturforvaltning_og_miljobevegelse",
+      "em_his_kildekritikk_arkiv_spor"
+    ],
+    "topic_hook_ids": [
+      "his_kildekritikk"
+    ],
+    "method_ids": [
+      "met_sporlesning",
+      "met_kildekritikk"
+    ],
+    "thinker_ids": [
+      "knut_kjeldstadli"
+    ],
+    "works": [
+      "Fortida er ikke hva den en gang var"
+    ]
+  },
+  "claim_bank": [
+    {
+      "claim_id": "claim_nedre_foss_candidate_01",
+      "order": 1,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kverndrift ved Nedre Foss er dokumentert fra middelalderen.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_02",
+      "order": 2,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kverna tilhørte Hovedøya kloster.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_03",
+      "order": 3,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Fossen ga kraft til mølla.",
+      "source_ids": [
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_miljo_klima_energi_og_energiregimer",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_04",
+      "order": 4,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kirken malte tiendekorn ved anlegget.",
+      "source_ids": [
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kirke_kloster_middelalder",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_05",
+      "order": 5,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Kronen overtok etter reformasjonen.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_06",
+      "order": 6,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Bruket ble kalt Kongens mølle.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_religion_reformasjon_reformasjon_og_konfesjonalisering",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_07",
+      "order": 7,
+      "planned_phase": "opening",
+      "family": "fact",
+      "statement": "Mølleprivilegiet gjaldt kornmaling i nærheten av Christiania.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_08",
+      "order": 8,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "To grener av Grüner-familien eide bruket i to perioder.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_09",
+      "order": 9,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Foss-gårdene lå på østsiden av Akerselva.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_10",
+      "order": 10,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Thorvald Meyer kjøpte marken av Grüner.",
+      "source_ids": [
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_11",
+      "order": 11,
+      "planned_phase": "middle",
+      "family": "context",
+      "statement": "Gårdsgrunnen ble utparsellert da Grünerløkka ble bygd ut.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_12",
+      "order": 12,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Jens Chr. Smith oppførte den bevarte hovedbygningen.",
+      "source_ids": [
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_13",
+      "order": 13,
+      "planned_phase": "middle",
+      "family": "context",
+      "statement": "Kverndriften er dokumentert flere hundre år før den bevarte hovedbygningen ble oppført.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_brudd_kontinuitet",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_14",
+      "order": 14,
+      "planned_phase": "middle",
+      "family": "fact",
+      "statement": "Øvre Foss ble skilt ut fra Foss i 1668.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_okonomi_handel_eiendom_kapital_og_akkumulering",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_15",
+      "order": 15,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Bjølsen Valsemølle drev senere mølla.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_industri_produksjon_energi",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_16",
+      "order": 16,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Siloen ble brukt til kornlagring.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_industri_produksjon_energi",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_17",
+      "order": 17,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Møllebygningen ble revet i 1986.",
+      "source_ids": [
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_avindustrialisering_ombruk_industriarv",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_18",
+      "order": 18,
+      "planned_phase": "bridge",
+      "family": "fact",
+      "statement": "Siloen ble ombygd til studentboliger.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_avindustrialisering_ombruk_industriarv",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_19",
+      "order": 19,
+      "planned_phase": "bridge",
+      "family": "concept_theory",
+      "statement": "Den gamle hovedbygningen er bevart mens driftsbygningene er revet.",
+      "source_ids": [
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_spor_materialitet",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_20",
+      "order": 20,
+      "planned_phase": "bridge",
+      "family": "context",
+      "statement": "Brann skadet hovedbygningen i 2015.",
+      "source_ids": [
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kulturminner_bevaring",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_21",
+      "order": 21,
+      "planned_phase": "bridge",
+      "family": "concept_theory",
+      "statement": "Siloens overgang fra kornlagring til boliger er et eksempel på ombruk.",
+      "source_ids": [
+        "S",
+        "G"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_avindustrialisering_ombruk_industriarv",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_22",
+      "order": 22,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Møllehjulene i parkens lekelandskap formidler møllehistorien.",
+      "source_ids": [
+        "P"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_23",
+      "order": 23,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Mølleplassen samler gangveiene i parken.",
+      "source_ids": [
+        "P"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_24",
+      "order": 24,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "En bru forbinder parken med Vulkan.",
+      "source_ids": [
+        "P"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_historiske_lag_i_byrom",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_25",
+      "order": 25,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Tribunetrappens friser viser motiver fra Akerselvas historie.",
+      "source_ids": [
+        "P"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_26",
+      "order": 26,
+      "planned_phase": "final",
+      "family": "fact",
+      "statement": "Lars Fiske laget frisene.",
+      "source_ids": [
+        "P"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_minnesteder_historiebruk",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_27",
+      "order": 27,
+      "planned_phase": "final",
+      "family": "context",
+      "statement": "Fisketrappen ble åpnet for å gi oppvandrende fisk tilgang opp til Seilduksfossen.",
+      "source_ids": [
+        "F"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_miljo_klima_naturforvaltning_og_miljobevegelse",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    },
+    {
+      "claim_id": "claim_nedre_foss_candidate_28",
+      "order": 28,
+      "planned_phase": "final",
+      "family": "concept_theory",
+      "statement": "Studien målte tetthet av ungfisk og gytegroper før og etter åpningen.",
+      "source_ids": [
+        "F"
+      ],
+      "source_origin": "external",
+      "emne_id": "em_his_kildekritikk_arkiv_spor",
+      "review_status": "reviewed",
+      "use_decision": "usable_with_stated_limitations"
+    }
+  ],
+  "story_units": [
+    {
+      "type": "relation",
+      "id": "rel_friedrich_gruner_nedre_foss_1672",
+      "source_file": "data/relations.json",
+      "summary": "Friedrich Grüner kjøpte Nedre Foss Mølle/Kongens mølle av kronen i 1672 og etablerte Grüner-familiens dokumenterte tilknytning til stedet."
+    },
+    {
+      "type": "story",
+      "id": "st_nedre_foss_fra_klosterkvern_til_bypark",
+      "source_file": "data/stories/stories_nedre_foss.json",
+      "summary": "Ved Nedre Foss ble Akerselvas vannkraft brukt til kornmaling allerede i middelalderen. Gjennom århundrer skiftet eiere og teknologi, mens fossen forble selve energikilden."
+    }
+  ],
+  "set_plan": [
+    {
+      "set_id": "historie_nedre_foss_set_1",
+      "order": 1,
+      "phase": "opening",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_nedre_foss_candidate_01",
+        "claim_nedre_foss_candidate_02",
+        "claim_nedre_foss_candidate_03",
+        "claim_nedre_foss_candidate_04",
+        "claim_nedre_foss_candidate_05",
+        "claim_nedre_foss_candidate_06",
+        "claim_nedre_foss_candidate_07"
+      ]
+    },
+    {
+      "set_id": "historie_nedre_foss_set_2",
+      "order": 2,
+      "phase": "middle",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_nedre_foss_candidate_08",
+        "claim_nedre_foss_candidate_09",
+        "claim_nedre_foss_candidate_10",
+        "claim_nedre_foss_candidate_11",
+        "claim_nedre_foss_candidate_12",
+        "claim_nedre_foss_candidate_13",
+        "claim_nedre_foss_candidate_14"
+      ]
+    },
+    {
+      "set_id": "historie_nedre_foss_set_3",
+      "order": 3,
+      "phase": "bridge",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_nedre_foss_candidate_15",
+        "claim_nedre_foss_candidate_16",
+        "claim_nedre_foss_candidate_17",
+        "claim_nedre_foss_candidate_18",
+        "claim_nedre_foss_candidate_19",
+        "claim_nedre_foss_candidate_20",
+        "claim_nedre_foss_candidate_21"
+      ]
+    },
+    {
+      "set_id": "historie_nedre_foss_set_4",
+      "order": 4,
+      "phase": "final",
+      "planned_questions": 7,
+      "questions_per_set": 7,
+      "claim_ids": [
+        "claim_nedre_foss_candidate_22",
+        "claim_nedre_foss_candidate_23",
+        "claim_nedre_foss_candidate_24",
+        "claim_nedre_foss_candidate_25",
+        "claim_nedre_foss_candidate_26",
+        "claim_nedre_foss_candidate_27",
+        "claim_nedre_foss_candidate_28"
+      ]
+    }
+  ],
+  "question_balance": {
+    "total": 28,
+    "counts": {
+      "fact": 15,
+      "context": 8,
+      "concept_theory": 5
+    },
+    "ratios": {
+      "fact": 0.536,
+      "context": 0.286,
+      "concept_theory": 0.179
+    }
+  }
+}

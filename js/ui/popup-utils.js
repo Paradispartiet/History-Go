@@ -136,6 +136,17 @@ window.showPlaceCardRoundPopup = function ({
     };
   });
 
+  currentPopup.querySelectorAll("[data-place-fauna]").forEach(btn => {
+    btn.onclick = () => {
+      const fauna = window.HGPlaceOpen?.get?.(place)?.fauna || window.FAUNA || [];
+      const species = fauna.find(item => item.id === btn.dataset.placeFauna);
+      if (species && typeof window.openNatureCard === "function") {
+        closePopup();
+        window.openNatureCard({ ...species, _kind: "fauna" });
+      }
+    };
+  });
+
   currentPopup.querySelectorAll("[data-badge]").forEach(btn => {
     btn.onclick = () => {
       const badgeId = String(btn.dataset.badge || "").trim();

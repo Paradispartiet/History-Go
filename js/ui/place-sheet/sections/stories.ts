@@ -85,6 +85,11 @@ export function renderCanonicalStoriesHtml(stories: StoryLike[]): string {
     const hasBoth = Boolean(fullStory && summary && summary !== fullStory);
     const bodyText = fullStory || summary;
     const year = text(story?.year);
+    const illustration = story?.illustration;
+    const illustrationPath = text(illustration?.src);
+    const illustrationCaption = text(illustration?.caption);
+    const hasIllustration = /^bilder\/stories\/[a-z0-9-]+\.webp$/.test(illustrationPath) && illustrationCaption;
+
 
     const related = [
       ...(Array.isArray(story?.related_people) ? story.related_people.map((id: unknown) => relatedChip("person", id)) : []),
@@ -109,6 +114,10 @@ export function renderCanonicalStoriesHtml(stories: StoryLike[]): string {
           <h4 class="pc-story-title">${escapeHtml(story?.title)}</h4>
         </header>
         ${hasBoth ? `<p class="pc-story-lede">${escapeHtml(summary)}</p>` : ""}
+        ${hasIllustration ? `<figure class="pc-story-illustration">
+          <img src="${escapeHtml(illustrationPath)}" alt="${escapeHtml(illustration.alt)}" loading="lazy" decoding="async">
+          <figcaption>${escapeHtml(illustrationCaption)}</figcaption>
+        </figure>` : ""}
         <div class="pc-story-body">${escapeHtml(bodyText)}</div>
         ${related.length ? `<div class="pc-story-related">${related.join("")}</div>` : ""}
         ${tags.length ? `<div class="pc-story-tags">${tags.map(tag => `<span class="pc-story-tag">#${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
