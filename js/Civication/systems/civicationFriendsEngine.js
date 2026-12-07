@@ -128,6 +128,7 @@
 
   let _locationsCache = null;
   let _friendsCache = null;
+  let _friendsLoadPromise = null;
   let _snapshotsCache = null;
 
   // ---------------------------------------------------------------------------
@@ -271,6 +272,9 @@
   // deterministisk fallback basert på vennens hjem og en hash.
   function computePresence(friend, phase, dayIndex) {
     const ph = normalizePhase(phase);
+    if (friend?.actor_type === "history_go_simulation_pilot") {
+      return { state: "unavailable", locationId: null, activity: "", visibleOnMap: false, statusText: "Ingen registrert faseaktivitet" };
+    }
     const byPhase = friend && friend.presenceByPhase && typeof friend.presenceByPhase === "object"
       ? friend.presenceByPhase
       : {};
@@ -873,6 +877,10 @@
   // context beholdes rå (generisk) atferd – bakoverkompatibelt.
   function resolveFriendMapPresence(friend, phase, snapshots, dayIndex, context) {
     const result = resolveFriendMapPresenceRaw(friend, phase, snapshots, dayIndex);
+    if (friend?.actor_type === "history_go_simulation_pilot" && result.locationId &&
+        (!Array.isArray(context?.locations) || !locationById(context.locations, result.locationId))) {
+      return { ...result, locationId: null, visibleOnMap: false, socialAvailability: "hidden" };
+    }
     if (context && (Array.isArray(context.socialPlaces) || Array.isArray(context.locations))) {
       return buildResolvedFriendPresence(friend, result, context);
     }
@@ -883,6 +891,11 @@
   // over kan gjenbruke den uten å risikere rekursjon.
   function resolveFriendMapPresenceRaw(friend, phase, snapshots, dayIndex) {
     const ph = normalizeSnapshotPhase(phase);
+    if (friend?.actor_type === "history_go_simulation_pilot") {
+      // Authored simulation, not a historical visit or a real person's location.
+      const planned = friend.simulationPresence;
+      if (planned?.phase === ph) return presenceFromSnapshot(friend, ph, planned);
+    }
     // Optional authored date-specific phase choice, falling back to the usual routine.
     const date=window.CivicationCalendar?.getGameDate?.(dayIndex);
     const record=Array.isArray(snapshots)?snapshots.find(r=>norm(r?.friendId)===norm(friend?.id)):null;
@@ -1282,6 +1295,10 @@
     }
 
     const { friend, snapshot, phase, locations } = ctx;
+    // Pilot only exposes a profile; no fabricated messages or invitations yet.
+    if (norm(friend.id).startsWith("hg-sim:") && act !== "profile") {
+      return { ok: false, action: act, friendId: norm(friend.id), reason: "simulation_profile_only" };
+    }
     let model = null;
     if (act === "message") model = buildFriendMessageAction(friend, snapshot, phase, locations);
     else if (act === "approach") model = buildFriendApproachAction(friend, snapshot, phase, locations);
@@ -1463,16 +1480,59 @@
     return _locationsCache;
   }
 
+  // Compose the existing friend list with an explicitly authored pilot.
+  // No separate identity or relationship store; a collected card alone is
+  // not a friendship. Pilot has no simulated messages, home or job.
+  async function projectHistorySimulationPilots(json, existing) {
+    const bridge = window.CivicationHistoryPeopleBridge;
+    if (!bridge?.listSimulationCandidates || !Array.isArray(json?.historySimulationPilots)) return [];
+    const candidates = new Map((await bridge.listSimulationCandidates()).map(p => [p.source_person_id, p]));
+    const used = new Set(existing.map(p => norm(p?.id)));
+    const out = [];
+    for (const plan of json.historySimulationPilots) {
+      const candidate = candidates.get(plan?.source_person_id);
+      if (!candidate || candidate.fictionalized !== true || used.has(candidate.actor_id)) continue;
+      // This pilot is deliberately restricted to a read-only public park phase.
+      if (plan.phase !== "leisure" || plan.locationId !== "place:vigelandsparken") continue;
+      used.add(candidate.actor_id);
+      out.push({
+        id: candidate.actor_id,
+        name: candidate.display_label,
+        actor_type: "history_go_simulation_pilot",
+        source_person_id: candidate.source_person_id,
+        role: "Simulert karakter",
+        relationshipLevel: 0,
+        avatar: {},
+        presenceByPhase: {},
+        simulationPresence: {
+          phase: "leisure", state: "walking_in_city", locationId: plan.locationId,
+          activity: "Simulert parkbesøk", visibleOnMap: true,
+          socialAvailability: "busy", updatedAtLabel: "Fiktiv spillaktivitet"
+        }
+      });
+    }
+    return out;
+  }
+
   async function loadFriends() {
     if (Array.isArray(_friendsCache)) return _friendsCache;
-    try {
-      const json = await fetchJson(FRIENDS_PATH);
-      _friendsCache = Array.isArray(json && json.friends) ? json.friends : [];
-    } catch (e) {
-      console.warn("[CivicationFriendsEngine] kunne ikke laste friends:", (e && e.message) || e);
-      _friendsCache = [];
-    }
-    return _friendsCache;
+    if (_friendsLoadPromise) return _friendsLoadPromise;
+    _friendsLoadPromise = (async () => {
+      try {
+        const json = await fetchJson(FRIENDS_PATH);
+        const existing = Array.isArray(json && json.friends) ? json.friends : [];
+        let pilots = [];
+        try { pilots = await projectHistorySimulationPilots(json, existing); }
+        catch (e) { console.warn("[CivicationFriendsEngine] History Go-pilot utilgjengelig:", e?.message || e); }
+        _friendsCache = existing.concat(pilots);
+      } catch (e) {
+        console.warn("[CivicationFriendsEngine] kunne ikke laste friends:", (e && e.message) || e);
+        _friendsCache = [];
+      }
+      return _friendsCache;
+    })();
+    try { return await _friendsLoadPromise; }
+    finally { _friendsLoadPromise = null; }
   }
 
   async function loadSnapshots() {
