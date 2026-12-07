@@ -166,6 +166,20 @@ try {
       await leksikon.getByText('Røtter og erosjon', {exact:true}).waitFor({state:'visible',timeout:15000});
       await leksikon.locator('[data-close-popup]').click({timeout:15000});
       console.log('PASS', mode.name, 'rendered Fossveien story and Leksikon fact');
+      const people = page.locator('#pcPeopleIcon:visible');
+      await people.click({timeout:15000});
+      await page.locator('.pc-round-popup-people [data-person="anne_bolette_holsen"]').click({timeout:15000});
+      const person = page.locator('.hg-popup.person-popup-v2:visible');
+      await person.getByRole('heading', {name:'Anne Bolette Holsen',exact:true}).waitFor({timeout:15000});
+      await page.waitForFunction(() => {
+        const portrait = document.querySelector('.person-popup-v2 [data-person-hero-image]');
+        return portrait && !portrait.hidden && portrait.naturalWidth > 0
+          && new URL(portrait.currentSrc).pathname.endsWith('/anne_bolette_holsen.webp');
+      }, null, {timeout:15000});
+      assert.match(await person.innerText(), /fikk sitt|fikk den navn etter Holsen/u);
+      assert.equal(await person.getByRole('link', {name:'Portrett: ukjent fotograf / Nasjonalbiblioteket'}).count(), 1);
+      await person.locator('[data-close-popup]').click({timeout:15000});
+      console.log('PASS', mode.name, 'Fossveien People card and archival portrait');
       // Open the Fauna collection and each linked species card.
       const fishRefs=read('reports/place-production/fossveien-fish-image-provenance-20261206.json');
       const natureButton = () => page.locator("#pcFaunaIcon:visible");
