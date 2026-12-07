@@ -176,7 +176,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   const context = {
     console,
     document,
-    localStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem: key => key === "hg_map_marker_mode" ? "badges" : null, setItem() {} },
     maplibregl: { Map: FakeMap, Marker: FakeMarker, NavigationControl: class {} },
     setTimeout,
     clearTimeout
@@ -188,6 +188,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   vm.runInContext(legacy, context, { filename: "js/map.js" });
 
   context.HGMap.initMap();
+  assert.equal(context.HGMap.getMarkerMode(), "dots", "lagret badge-modus skal ikke overstyre kartet");
   context.HGMap.setCatColor(() => "#445566");
   context.HGMap.setPlaces([{
     id: "runtime-area",
@@ -218,11 +219,14 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
 });
 
 
-test("Badge-markører vises på alle zoom, og gamle prikker er reversible", () => {
+test("Stedsprikker er standard og badgevisning er valgfri", () => {
+  const controls = read("js/map-controls-runtime.ts");
+  assert.match(controls, /data-map-badge-view/);
+  assert.match(controls, /setMarkerMode\?\.\(map.getMarkerMode/);
   const css = read("css/map.css");
   for (const [name, code] of [["TypeScript", source], ["legacy", legacy], ["web", dist]]) {
-    assert.match(code, /MARKER_MODE_STORAGE_KEY/, name + ": mangler vedvarende modus");
-    assert.match(code, /hg_map_marker_mode/, name + ": mangler lagringsnøkkel");
+    assert.match(code, /let markerMode = "dots"/, name + ": prikkene skal være standard");
+    assert.doesNotMatch(code, /hg_map_marker_mode/, name + ": gammel lagret badge-modus skal ignoreres");
     assert.match(code, /function setMarkerMode\(nextMode\)/, name + ": kan ikke rulle tilbake");
     assert.match(code, /function mapBadgeDiameter\(zoom\)/, name + ": mangler skalerbare badges");
     assert.match(code, /badgeAvailable/, name + ": må skjule de gamle prikkene kun ved Badge");
