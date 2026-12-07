@@ -44,12 +44,8 @@ Scene-ID: `rommet_02_standard`. Spilles når Min dag åpner scenen i formiddagsf
 - **B · Forteller:** Kari fører opp slurv som forklaring i svaret sitt. Lukten er fortsatt ikke undersøkt av drift.
 - **C · Kari:** Lag et utkast, så tar jeg det med på driftsmøtet. **Forteller:** Amina smiler skjevt: det er hennes metode du nettopp har satt navn på.
 
-## Innspilling og avspilling
+## Avspilling
 
-Spill inn forteller, Kari og Amina som separate spor. Behold miljølyd separat slik at den kan dempes under svaralternativene og stoppes før mikrofonen åpnes. Bruk scene-ID for sceneopplesning og både scene-ID og valg-ID for konsekvensklipp. Bokstaven leses fra spillerens aktuelle svarrekkefølge, slik at opplesning, trykk og stemmesvar velger samme alternativ. Ved manglende lydklipp brukes eksisterende talesyntese. Etter siste konsekvens fortsetter den vanlige dagsflyten.
-
-Spilleren ser etter MP3-filer under `audio/civication/renholder/<scene-ID>/`. Navngi hovedklippet `scene.mp3` og hvert konsekvensklipp `<valg-ID>.mp3`. Hovedklippet starter etter den oppleste scenetittelen. Konsekvensklippet skal inneholde hele utfallet for valget. Svaralternativer leses fortsatt av spilleren i den aktuelle rekkefølgen.
-
-Innstillingen **Én stemme** bruker talesyntese også der det finnes en flerstemmig innspilling. Manglende klipp eller klipp som ikke starter, erstattes med den eksisterende opplesningen. De åtte MP3-filene i pilotgrenen er syntetiske prøveklipp. Fortelleren bruker Piper-modellen [talesyntese](https://huggingface.co/rhasspy/piper-voices/blob/main/no/no_NO/talesyntese/medium/MODEL_CARD). Kari og Amina bruker stemme-ID 1 og 5 fra [NVCC](https://huggingface.co/rhasspy/piper-voices/blob/main/no/no_NO/nvcc/medium/MODEL_CARD). Eventuelle skuespilleropptak kan erstatte prøveklippene med samme filnavn.
+Civications oppleser leser scenetekst, svaralternativer og konsekvenser fra «Min dag». Bokstavene følger den viste svarrekkefølgen. Stemmevalg, lesehastighet og miljølyd styres fra lydbokspilleren.
 
 Pilotens to scener har hvert sitt syntetiske romlydbilde i spilleren. Møterommet har lysere ventilasjon før møtet og roligere romlyd etterpå. Lyden bruker den vanlige innstillingen **Miljølyd**. Telefonvibrasjonen før møtet og døren og skrittene etterpå er korte, syntetiske lydeffekter som spilles én gang ved scenestart. De følger samme volum og stoppregler som romlyden.

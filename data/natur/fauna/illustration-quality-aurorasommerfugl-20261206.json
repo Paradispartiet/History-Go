@@ -1,0 +1,48 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-06",
+  "speciesNumber": 77,
+  "baselineApproved": 76,
+  "approvedCountAfterRelease": 77,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Only published after QA, CI, merge, main integrity and deployment.",
+  "items": [
+    {
+      "name": "Aurorasommerfugl",
+      "catalogId": "emne_fauna_sommerfugl_aurorasommerfugl",
+      "scientificName": "Anthocharis cardamines",
+      "family": "Pieridae",
+      "existingQuizId": "quiz_fauna_lepidoptera_aurorasommerfugl",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sizeBytes": 1336574,
+      "sha256": "e10c59e5102e2f21e9afeeb397749d1f0c3705ca1fcc65e171c44c1dc2f102c8",
+      "gitBlobSha": "6cb2beb32ff0f074c987b9df3869775066e4a89d",
+      "sourcePngSha256": "19c2c7a3ad44c2656cbbe60a185350ed4960afc88fba83457e365b696bda3243",
+      "encoding": "Lossless WebP; decoded RGB identical to generated PNG without resizing or cropping.",
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/29767/beskrivelse"
+      ],
+      "src": "bilder/natur/fauna/godkjent/77_aurorasommerfugl_v1.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "observations": "Male with orange outer forewing halves, one dark forewing discal mark per side, subtle grey basal/apical dusting and pale upper hindwings.",
+      "limitations": "AI natural history painting; broad visible features reviewed against authored species descriptions and identification guidance. No photograph comparison or diagnostic certification claimed. Fine structures, proportions and individual variation not certified. Original quiz references preserved; playable quiz not certified in this illustration scope.",
+      "supplementaryReference": "https://butterfly-conservation.org/sites/default/files/2025-02/schools_butterfly_id_guide_digital.pdf"
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "77 static contracts passed. Four new species tested with unchanged production assertion blocks at 390 and 1440 px, including failed WebP and legacy SVG. All 16 final card/dialog screenshots manually reviewed. All 74 previous registry entries and 438 previous runtime records unchanged. Five nature maps and 1538 payloads validated. Source-bounded review uses Artsdatabanken authored descriptions and supplementary Butterfly Conservation identification guidance; no successful photograph comparison or diagnostic certification claimed. Final GitHub CI and publication pending."
+  }
+}

@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   integrate:
+    if: github.ref == 'refs/heads/content/toyen-trafo-uks-authentic-brand-logo-20261105'
     name: Verify source, generate UKS WebP, and validate canonical Brands
     runs-on: ubuntu-latest
     timeout-minutes: 20

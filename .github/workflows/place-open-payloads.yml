@@ -2,6 +2,7 @@ name: Place-open payloads
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'data/people/**'
       - 'data/places/**'
@@ -125,6 +126,9 @@ jobs:
           node --test tests/place-unified-surface.test.mjs tests/place-popup-v2-unified-target.test.mjs tests/place-popup-root-scoped-decorators.test.mjs tests/place-sheet-phase1.test.mjs tests/place-sheet-about-renderer.test.mjs tests/place-sheet-history-renderer.test.mjs tests/place-sheet-stories-renderer.test.mjs tests/place-sheet-before-after-renderer.test.mjs tests/place-sheet-news-renderer.test.mjs tests/place-sheet-reading-renderer.test.mjs tests/place-sheet-language-renderer.test.mjs tests/place-sheet-learning-renderer.test.mjs tests/place-sheet-sources-renderer.test.mjs tests/place-sheet-render-queue.test.mjs tests/place-sheet-direct-routing.test.mjs tests/place-sheet-special-profiles.test.mjs tests/place-sheet-phase7-legacy-cleanup.test.mjs
 
   oslo_four_browser:
+    # Generated payload and runtime contract checks above still run on drafts.
+    # Full browser evidence is required on the final ready head.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Four Oslo Places app 390/1440
     runs-on: ubuntu-latest
     timeout-minutes: 25
