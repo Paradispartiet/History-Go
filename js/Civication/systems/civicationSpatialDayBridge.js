@@ -868,6 +868,23 @@
     const i=CULTURE_PHASES.indexOf(phase);
     return i>=0?CULTURE_PHASES[i+1]||null:null;
   }
+  // An authored start/end survives reload, independently of the catalog.
+  // Only an admitted player still at the venue can occupy a story slot.
+  function activeCultureWindow(){
+    const cal=W.CivicationCalendar,clock=cal?.getClock?.(),active=clock?.cultureEventProgress;
+    if(!active||active.dayIndex!==clock.dayIndex||clock.currentMinutes!==active.boundary
+      ||![active.fromPhase,active.toPhase].includes(clock.phase))return null;
+    const event=CULTURE_PROGRAM.find(e=>e.id===active.id&&e.date===cal.getGameDate?.(clock.dayIndex));
+    const travel=W.CivicationTravelState,loc=travel?.getCurrentLocation?.();
+    if(!event||loc?.placeId!==event.placeId||loc?.dayIndex!==clock.dayIndex||travel?.getActiveMapTrip?.()
+      ||active.startMinute!==event.startMinute||active.endMinute!==event.startMinute+event.duration
+      ||active.boundary<=active.startMinute||active.boundary>=active.endMinute
+      ||active.boundary!==cal.getPhaseEndMinute?.(active.fromPhase)
+      ||nextCulturePhase(active.fromPhase)!==active.toPhase
+      ||active.endMinute>=cal.getPhaseEndMinute?.(active.toPhase))return null;
+    if(event.priceMinor>0&&cultureTicketStatus(event,clock.dayIndex,W.CivicationState?.getWallet?.()).ticketStatus!=="paid")return null;
+    return {title:event.title, toPhase:active.toPhase};
+  }
   function cultureEventQuote(eventId) {
     const event=CULTURE_PROGRAM.find(e=>e.id===eventId);
     const cal=W.CivicationCalendar,clock=cal?.getClock?.(),now=clock?.currentMinutes;
@@ -875,7 +892,8 @@
       ||cal.getGameDate?.(clock.dayIndex)!==event.date)return null;
     const end=event.startMinute+event.duration;
     const key="civi_culture:"+event.id,receiptId=clock.dayIndex+":"+key;
-    const place=W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.find(p=>p.id===event.placeId);
+    const catalog=W.CivicationHistoryGoPlaceLayer?.getPlaces?.();
+    const place=catalog?.find(p=>p.id===event.placeId);
     const travel=W.CivicationTravelState;
     const minutes=travel?.estimateMapTravelMinutes?.(event.placeId);
     const atPlace=minutes===0&&travel?.getCurrentLocation?.()?.placeId===event.placeId&&!travel?.getActiveMapTrip?.();
@@ -890,6 +908,10 @@
       if(active.id!==event.id)return withState("blocked");
       const extra={inProgress:true,boundary:active.boundary,fromPhase:active.fromPhase,toPhase:active.toPhase};
       const state=s=>withState(s,extra);
+      // On reload, arrival and ticket are already saved; the map catalogue
+      // is loaded asynchronously. Missing coordinates during boot aren't an
+      // interruption and must not turn the active ticket into a dead end.
+      if(catalog===null)return state("restoring");
       if((active.socialMailId||null)!==(social?.id||null)||active.startMinute!==event.startMinute||active.endMinute!==end||nextCulturePhase(active.fromPhase)!==active.toPhase
         ||active.boundary!==cal.getPhaseEndMinute?.(active.fromPhase)||active.boundary<=event.startMinute
         ||end<=active.boundary||end>=cal.getPhaseEndMinute?.(active.toPhase)||!atPlace||!place||now!==active.boundary
@@ -1003,6 +1025,31 @@
         minutesToRecommendedDeparture:recommendedSlack,remainingMinor:completed||q.ticketStatus==="paid"?0:q.priceMinor};
     }).sort((a,b)=>a.startMinute-b.startMinute||a.id.localeCompare(b.id));
   }
+  // A story button can cross several phases. Stop in the last reachable
+  // departure phase instead of silently stepping past a plan. This is advice
+  // for that button, not a mandatory task or another source of calendar time.
+  function culturePhaseAdvanceAdvice(target,rows=cultureDayAgenda()){
+    const cal=W.CivicationCalendar,phase=cal?.getPhase?.();
+    const from=PHASES.indexOf(phase),to=PHASES.indexOf(target);
+    if(from<0||to<=from)return null;
+    const targetMinute=cal?.getPhaseEndMinute?.(PHASES[to-1]);
+    if(!Number.isInteger(targetMinute))return null;
+    const threatened=rows.filter(q=>
+      ["later","depart_soon","depart_now","arrived"].includes(q.agendaStatus)
+      &&Number.isInteger(q.latestDeparture)&&q.latestDeparture<targetMinute
+      &&q.latestDeparture>=q.currentMinute)
+      .sort((a,b)=>a.latestDeparture-b.latestDeparture);
+    const first=threatened[0];
+    if(!first)return null;
+    let stop=from;
+    for(let i=from+1;i<to;i++){
+      const start=cal.getPhaseEndMinute(PHASES[i-1]);
+      if(!Number.isInteger(start)||start>first.latestDeparture)break;
+      stop=i;
+    }
+    return {phase:stop===from?target:PHASES[stop],warning:stop===from,title:first.title};
+  }
+
   function cultureDayAgendaHtml(rows=cultureDayAgenda()){
     const fmt=n=>String(Math.floor(Math.max(0,n)/60)).padStart(2,"0")+"."+String(Math.max(0,n)%60).padStart(2,"0");
     const labels={completed:"Gjennomført",interrupted:"Avbrutt",in_progress:"Pågående arrangement",missed:"Starttid passert",
@@ -1014,10 +1061,10 @@
     return '<h4>Dagens planlagte arrangementer</h4><p class="muted">Huskeliste og bekreftede venneavtaler. Ingen obligatoriske valg hoppes over.</p><ul>'+rows.map(q=>{
       const open=["later","depart_soon","depart_now","arrived","travelling"].includes(q.agendaStatus);
       const time=["later","depart_soon","depart_now","travelling"].includes(q.agendaStatus)&&Number.isInteger(q.recommendedDeparture)
-        ?'<small>'+escapeHtml("Anbefalt avreise kl. "+fmt(q.recommendedDeparture)+" · senest kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"";
+        ?'<small>'+escapeHtml("Anbefalt avreise kl. "+fmt(q.recommendedDeparture)+(q.recommendedDeparture===q.latestDeparture?"":" · senest kl. "+fmt(q.latestDeparture))+" (gangtidsanslag)")+'</small>':"";
       return '<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute))+'</small>'
         +'<small>'+escapeHtml(q.confirmed?"Bekreftet venneavtale"+(q.friendName?" med "+q.friendName:""):"Eget planlagt ønske")+'</small>'
-        +'<small>'+escapeHtml(labels[q.agendaStatus]||"Ikke tilgjengelig")+'</small>'+time
+        +'<small>'+escapeHtml(q.state==="restoring"?"Henter stedet for å fortsette …":labels[q.agendaStatus]||"Ikke tilgjengelig")+'</small>'+time
         +(open?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-agenda-map="'+escapeHtml(q.id)+'">Se sted og mulige møter</button>':"")+'</li>';
     }).join("")+'</ul>';
   }
@@ -1045,15 +1092,22 @@
     const rows=cultureDayAgenda();
     const catalog=W.CivicationHistoryGoPlaceLayer;
     // Min dag also needs coordinates when the map has never been opened.
-    if(rows.some(row=>row.agendaStatus==="unknown")&&catalog?.getPlaces?.()===null)catalog.ensureLoaded?.();
+    const clock=W.CivicationCalendar?.getClock?.();
+    const active=clock?.cultureEventProgress;
+    if((rows.some(row=>row.agendaStatus==="unknown") || (active&&active.dayIndex===clock.dayIndex))
+      &&catalog?.getPlaces?.()===null)catalog.ensureLoaded?.();
     const html=cultureDayAgendaHtml(rows);
-    if(!html){old?.remove();return false;}
+    if(!html){
+      if(old){old.remove();W.dispatchEvent?.(new Event("civi:cultureAgendaChanged"));}
+      return false;
+    }
     if(!old||old.innerHTML!==html){
       const section=old||document.createElement("section");
       section.id="civiCultureDayAgenda";
       section.setAttribute("aria-label","Dagens planlagte arrangementer");
       section.innerHTML=html;
       if(!old)panel.appendChild(section);
+      W.dispatchEvent?.(new Event("civi:cultureAgendaChanged"));
     }
     notifyCultureDepartures(rows);
     return true;
@@ -1073,9 +1127,10 @@
     const q=cultureEventQuote(quoted?.id);
     if(!sameCultureQuote(q,quoted))return {ok:false,reason:"stale"};
     const cal=W.CivicationCalendar,before=cal.getClock();
-    if(action==="cancel"&&q.inProgress&&q.state!=="transitioning"){
+    if(action==="cancel"&&q.inProgress&&!["transitioning","restoring"].includes(q.state)){
       try{cal.setClock({cultureEventProgress:null});}catch{return {ok:false,reason:"storage"};}
       if(cal.getClock().cultureEventProgress!==null)return {ok:false,reason:"storage"};
+      W.dispatchEvent?.(new Event("civi:cultureOccupationChanged"));
       scheduleRender();return {ok:true,cancelled:true,completed:false,minutes:0};
     }
     if(!((action==="wait"&&q.state==="wait")||(action==="complete"&&["ready","resume"].includes(q.state))))
@@ -1106,6 +1161,7 @@
       ||(complete&&(!saved.dailyFlags?.[q.key]||!saved.leisureHistory?.some(r=>r.id===q.receiptId)
         ||(q.inProgress&&saved.cultureEventProgress!==null))))return {ok:false,reason:"storage"};
     if(complete&&q.socialMailId)W.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(q.receiptId);
+    if(startCross||(complete&&q.inProgress))W.dispatchEvent?.(new Event("civi:cultureOccupationChanged"));
     scheduleRender();
     return {ok:true,completed:complete,inProgress:startCross,minutes:nextMinute-q.currentMinute};
   }
@@ -1122,7 +1178,7 @@
       travel:"Reis til stedet før start",wait:"Framme – vent til start",ready:"Klar til gjennomføring",
       phase_transition:"Pågående arrangement – gå videre til neste dagsfase",transitioning:"Dagsfasen oppdateres",
       resume:"Fortsett arrangementet",paused:"Arrangementet er satt på vent av dagsoppgaver eller en avtale",
-      interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
+      restoring:"Henter stedet for å fortsette …",interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
     const ticketText={paid:"Spillbillett kjøpt",available:"Billett må kjøpes før start",insufficient_funds:"Ikke nok penger",nok_inactive:"Aktiver kroneøkonomien for å kjøpe billett",invalid_history:"Billettregnskapet kan ikke bekreftes",invalid_balance:"Saldoen kan ikke bekreftes"};
     const button=(q,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'" data-civi-culture-action="'+action+'">'+escapeHtml(label)+'</button>';
     const planButton=q=>{
@@ -1163,7 +1219,7 @@
         +'<small><a href="'+escapeHtml(q.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small>'
         +(["travel","phase_boundary"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-map="'+escapeHtml(q.id)+'">Se sted</button>':"")
         +(q.state==="wait"?button(q,"wait","Vent til programstart"):q.state==="ready"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete",q.boundary?"Start arrangementet":"Gjennomfør i spillet"):q.state==="phase_transition"?button(q,"advance","Gå videre til neste fase"):q.state==="resume"&&["free","paid"].includes(q.ticketStatus)?button(q,"complete","Fullfør arrangementet"):"")
-        +(q.inProgress&&q.state!=="transitioning"?button(q,"cancel","Avbryt arrangementet"):"")
+        +(q.inProgress&&!["transitioning","restoring"].includes(q.state)?button(q,"cancel","Avbryt arrangementet"):"")
         +(q.ticketStatus==="paid"&&q.state!=="completed"?'<small>Betalt spillbillett tilbakeføres ikke automatisk ved avbrudd eller uteblivelse.</small>':"")
         +'</li>').join("")+'</ul>':'<p>Ingen registrerte arrangementer på dagens spilldato.</p>')
       +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Du kan invitere venner til utvalgte arrangementer. Ingen forhåndskjøp.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small>'+(selectedIds.has(e.id)?'<small>I min arrangementsplan</small>':"")+planButton(e)+futureControls(e)+'<small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
@@ -2004,6 +2060,8 @@
     culturePlan,
     cultureDayAgenda,
     cultureDayAgendaHtml,
+    culturePhaseAdvanceAdvice,
+    activeCultureWindow,
     friendInitiatives,
     friendInitiativesHtml,
     notifyCultureDepartures,

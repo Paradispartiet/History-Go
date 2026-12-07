@@ -199,3 +199,34 @@ Avgrenset kvalitetsvurdering: korrekthet 5 (bekreftelse før avreise og kontroll
 Den gamle nettleserforprøven stoppet etter tre morgenvalg fordi den bare trykket historiealternativer. Spillet viste faktisk «Fortsett til formiddagen». Testen bruker nå de synlige faseknappene, også «Avslutt dagen», og kontrollerer at hver overgang skjer én gang, uten å skru klokka tilbake eller starte en ny dag i skjul. Den sjekker at en åpen morgenoppgave bytter faseknappen ut med «Se hva som gjenstår», at innboksen ikke bruker tid, og at uferdig post også sperrer dagslutt. Arbeidsdagens oppgjør testes fortsatt uten å hoppe over historiedagen.
 
 Hele den raske Min dag-forprøven i browser-workflowen bestod lokalt: valg- og fokusprøvene, dagsynk, åtte lagrede fortsettelser med 55 bevarte valg, og popup-fokus. I lokal Chromium 390 × 844 ble en ny jobbløs spilldag spilt via det ordinære grensesnittet og en faktisk åpen spillmelding. Etter innboksen kom formiddagen kl. 09:00, lunsj kl. 12:00, ettermiddag kl. 15:00, kveld kl. 19:00 og dagslutt kl. 23:00. Neste morgen åpent kl. 08:00. Ingen spillkode eller tekster endret; ikke innlogget produksjon, og den fulle CI-kjøringen er en egen kontroll.
+
+### En bekreftet avtale skal kunne forme dagen
+
+I den lokale desemberprøven (arbeidsledig, spillstart 6. desember og 1 000
+spillkroner) takker spilleren ja til Saras teaterinvitasjon på dag 2. På dag 4
+var «Fortsett til kvelden» en snarvei fra 15.00 til 19.00. Da forsvant
+muligheten til å rekke forestillingen kl. 18.00 uten at spilleren bevisst
+valgte den bort.
+
+Den ordinære faseknappen lander nå før siste mulige avreise når en mellomfase
+gir rom for det. I prøven er det middagstid kl. 17.00, med et gangtidsanslag
+på 45 minutter fra det simulerte hjemstedet. Min dag viser avreisetiden uten
+kartbesøk og varsler at det snart er på tide å dra. Spilleren kan fremdeles
+velge å fortsette til kvelden; knappen sier fra når valget gjør at avtalen
+ikke kan nås. Ingen ny kalender, ingen automatisk avreise eller kjøp.
+
+Ved omlasting under et arrangement forblir lagret billett, sted og
+gjennomføring intakt. Min dag henter stedskatalogen dersom den ikke er klar,
+og viser at stedet lastes i stedet for å kalle besøket avbrutt. Gyldig
+sted, fase og dagsoppgaver må fortsatt kontrolleres før forestillingen
+kan fortsette.
+
+Avgrensing: Dato og startsaldo settes kun i prøveoppsettet. En vanlig ny
+spillstart er fremdeles 1. januar 2026, og desemberprogrammet vises ikke der
+i de første spilldagene. Gangtiden er et avstandsbasert spillanslag, ikke
+en verifisert rute fra en virkelig bolig.
+
+Jonas' private kveldsmelding dukker ikke opp midt i forestillingen.
+Det samme uavklarte valget vises etterpå, både i Min dag og i innboksen.
+Dette gjelder private vennemeldinger i den nye fasen, ikke jobb eller
+tidsbundne oppgaver. Scenetekster og konsekvenser er uendret.
