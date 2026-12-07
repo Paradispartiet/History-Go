@@ -231,7 +231,7 @@ test("environment sound is opt-in and stops before listening", () => {
   const end = source.indexOf("  const AUDIO_RATES", begin);
   const voiceCode = source.slice(begin, end);
   assert.ok(voiceCode.indexOf("stopStoryAudio();") < voiceCode.indexOf("recognition.start();"));
-  assert.match(source, /if \(index >= segments.length\) \{\s*audioCheckpoint = null;\s*stopAtmosphere\(\)/);
+  assert.match(source, /if \(index >= segments.length\) \{\s*audioCheckpoint = null;\s*persistStoryCheckpoint\(fingerprint, null\);\s*stopAtmosphere\(\)/);
 });
 
 
@@ -406,6 +406,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   let timerId = 0;
   let handsFreeStarts = 0;
   const gainTargets = [];
+  const checkpoints = new Map();
   const scene = {
     querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "Kan du komme inn?"}),
     getAttribute: name => ({
@@ -419,6 +420,11 @@ test("narration spaces character speech and choices and cancels a pending pause"
   }));
   const context = {
     window: {
+      sessionStorage: {
+        getItem: key => checkpoints.get(key) ?? null,
+        setItem: (key, value) => checkpoints.set(key, value),
+        removeItem: key => checkpoints.delete(key)
+      },
       Audio: class { constructor() { throw new Error("Renholder skal bruke oppleseren"); } },
       SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
       speechSynthesis: {speak: utterance => spoken.push(utterance), cancel() {}},
@@ -472,6 +478,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   spoken.at(-1).onend();
   assert.equal(handsFreeStarts, 1);
   assert.equal(context.audioCheckpoint, null);
+  assert.equal(checkpoints.size, 0);
 
   api.readStoryAudio(panel, true);
   spoken.at(-1).onend();
@@ -490,6 +497,17 @@ test("narration spaces character speech and choices and cancels a pending pause"
   const interrupted = spoken.at(-1);
   assert.equal(interrupted.text, "Kan du komme inn?");
   api.stopStoryAudio();
+  const stored = checkpoints.get("civication.audio.checkpoint.v1");
+  assert.equal(JSON.parse(stored).segment, "1");
+  assert.ok(!stored.includes("Kan du komme inn?"));
+  assert.ok(!stored.includes("På kontoret"));
+  context.audioCheckpoint = null;
+  context.audioKey = "";
+  context.audioEnabled = false;
+  const beforeReloadPlay = spoken.length;
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.length, beforeReloadPlay);
+  context.audioEnabled = true;
   api.readStoryAudio(panel, true, true);
   assert.equal(spoken.at(-1).text, interrupted.text);
   interrupted.onend();
@@ -502,12 +520,42 @@ test("narration spaces character speech and choices and cancels a pending pause"
   api.readStoryAudio(panel, true);
   assert.equal(spoken.at(-1).text, "På kontoret");
 
+  // Previous starts the preceding segment and ignores the cancelled speech.
+  advance(520);
+  advance(600);
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  const cancelledChoice = spoken.at(-1);
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  cancelledChoice.onend();
+  assert.equal(timers.size, 0);
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  assert.equal(handsFreeStarts, 1);
+
   context.audioCastEnabled = false;
   api.readStoryAudio(panel, true);
   advance(520);
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
+
+  // A damaged checkpoint or unavailable storage cannot block playback.
+  api.stopStoryAudio();
+  context.audioCheckpoint = null;
+  checkpoints.set("civication.audio.checkpoint.v1", "{bad json");
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  api.stopStoryAudio();
+  context.audioCheckpoint = null;
+  context.window.sessionStorage = {getItem() { throw Error("blocked"); }, setItem() { throw Error("blocked"); }};
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
 
   const consequence = {textContent: "Kari fordeler rommene på nytt."};
   panel.querySelector = selector => selector === ".civi-lifestory-konsekvens > p" ? consequence : null;
