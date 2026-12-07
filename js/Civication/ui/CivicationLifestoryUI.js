@@ -1447,6 +1447,26 @@
       (_, prefix, word) => prefix + word.replace(/[uU]/, vowel => vowel === "U" ? "O" : "o"));
   }
 
+  // Reviewed Renholder pilot: sender metadata alone is not proof that
+  // every quoted line is spoken by that sender. Do not guess other scenes.
+  /** @param {string} role @param {string} sceneId @param {string} text @param {string} sender @param {string} format */
+  function storyDialogueSegments(role, sceneId, text, sender, format) {
+    const fallback = [{text, speaker: format ? sender : "", pauseBefore: 360, format}];
+    if (role !== "renholder" || sender !== "driftsleder") return fallback;
+    const reviewed = [
+      {id: "rommet_01_melding", format: "melding", lead: "Kari skriver:"},
+      {id: "rommet_02_standard", format: "samtale", lead: "Kari stikker innom etter møtet."},
+      {id: "tidsvindu_01_telefon", format: "telefon", lead: "Kari ringer:"}
+    ].find(entry => entry.id === sceneId && entry.format === format);
+    const match = /^([^«»]*)«([^«»]+)»([^«»]*)$/u.exec(text);
+    if (!reviewed || !match || match[1].trim() !== reviewed.lead) return fallback;
+    return [
+      {text: match[1].trim(), speaker: "", pauseBefore: 360, format: ""},
+      {text: match[2].trim(), speaker: sender, pauseBefore: 240, format},
+      {text: match[3].trim(), speaker: "", pauseBefore: 240, format: ""}
+    ].filter(segment => segment.text);
+  }
+
   /** @param {string} speaker @param {string} text @param {number} rate @param {string} [format] */
   function storyDelivery(speaker, text, rate, format = "") {
     if (!speaker) return {rate, pitch: 1};
@@ -1494,8 +1514,14 @@
     const choices = buttons.map(button => "Alternativ "
       + (button.querySelector("span")?.textContent?.trim() || button.textContent?.trim() || "")
       + (button.hasAttribute("disabled") ? ". Ikke tilgjengelig. " + (button.querySelector(".civi-lifestory-skill-hint")?.textContent || button.getAttribute("title") || "") : ""));
+    const sender = scene?.getAttribute("data-lifestory-speaker") || "";
+    const format = scene?.getAttribute("data-lifestory-spoken-message") || "";
+    const storyParts = mail ? [{text: story, speaker: "innboks", pauseBefore: 360, format: ""}]
+      : storyDialogueSegments(String(state?.rolle || ""), scene?.getAttribute("data-lifestory-audio-scene") || "", story, sender, format);
+    // Invalidate old segment indices only for scenes whose narration changed.
     const key = JSON.stringify([state?.rolle, state?.dag, state?.fase,
-      voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices]);
+      voiceSceneKey(panel), mail?.getAttribute("data-mail-id"), consequence, title, story, recap, choices,
+      ...(storyParts.length > 1 ? ["renholder-dialog-v1"] : [])]);
     if (!force && key === audioKey) return;
     const fingerprint = storyCheckpointFingerprint(key);
     const savedSegment = resume
@@ -1506,10 +1532,6 @@
     startAtmosphere(panel);
     const generation = audioGeneration;
     const spokenSceneKey = voiceSceneKey(panel);
-    const sender = scene?.getAttribute("data-lifestory-speaker") || "";
-    // Only authored messages with a sender get a character voice. The
-    // narrator reads scene descriptions and choices; no invented dialogue.
-    const format = scene?.getAttribute("data-lifestory-spoken-message") || "";
     const marker = !mail && (scene || summary) && state?.fase
       ? audioDayPhase(Number(getShellDay() ?? state.livsdag ?? state.dag),
         viewPhaseName(state.fase), String(state.rolle || ""), !!summary)
@@ -1523,7 +1545,7 @@
       {text: consequence ? "Konsekvens. " + consequence : "", speaker: ""},
       ...(markerSegment ? [markerSegment] : []),
       {text: title, speaker: "", pauseBefore: 420},
-      {text: story, speaker: mail ? "innboks" : format ? sender : "", pauseBefore: 360, format},
+      ...storyParts,
       ...recap.map(text => ({text, speaker: "", pauseBefore: 300})),
       choiceIntro,
       ...choices.map(text => ({text, speaker: "", pauseBefore: 380})),
