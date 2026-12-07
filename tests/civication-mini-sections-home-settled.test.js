@@ -596,7 +596,7 @@ run();
 
 // The culture agenda must be useful on Min dag before the rich map has
 // caused its first catalog load. Both layers use the real app DOM.
-(async function checkColdCultureAgenda() {
+async function checkColdCultureAgenda(nextDay = false) {
   const read = rel => fs.readFileSync(path.join(repoRoot, rel), "utf8");
   const dom = new JSDOM(read("Civication.html"), {
     runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.test/Civication.html"
@@ -614,17 +614,33 @@ run();
       "systems/day/dayCalendarBridge.js", "core/CivicationTravelState.js",
       "ui/CivicationHistoryGoPlaceLayer.js", "systems/civicationSpatialDayBridge.js"
     ].forEach(name => w.eval(read("js/Civication/" + name)));
-    w.CivicationCalendar.setClock({ startDateISO: "2026-12-05", dayIndex: 5, phase: "lunch", currentMinutes: 720 });
-    assert.equal(w.CivicationSpatialDayBridge.setCulturePlan("oslonye_snofall_20261209", true).ok, true);
+    w.CivicationCalendar.setClock({ startDateISO: "2026-12-05", dayIndex: nextDay ? 4 : 5, phase: "lunch", currentMinutes: 720 });
     const agenda = () => w.document.getElementById("civiCultureDayAgenda");
+    const $ = query => w.document.querySelector(query);
     const tickUntil = async check => {
       for (let i = 0; i < 30 && !check(); i++) await new Promise(resolve => require("node:timers").setTimeout(resolve, 20));
-      assert.ok(check(), "agenda should update without opening the map");
+      assert.ok(check(), "the day panel should load the real place on demand");
     };
+    const raw = JSON.parse(read("data/places/scenekunst/oslo/places_scenekunst/oslo_nye_teater_hovedscenen.json"));
+    const places = Array.isArray(raw) ? raw : raw.places || [raw];
+    if (nextDay) {
+      const forward = '[data-civi-culture-future-map="oslonye_snofall_20261209"]';
+      await tickUntil(() => !!$(forward));
+      assert.equal(calls, 0, "just viewing the upcoming programme does not pre-load the map");
+      $(forward).click();
+      assert.equal(calls, 1);
+      assert.equal($("#civiHgPlaceMenuTitle"), null, "no invented place card while the source is loading");
+      finishCatalog(places);
+      await tickUntil(() => /Oslo Nye/.test($("#civiHgPlaceMenuTitle")?.textContent || ""));
+      assert.ok(!$(".civi-hg-place-menu").hidden);
+      assert.equal(w.CivicationCalendar.getClock().currentMinutes, 720);
+      console.log("PASS: future invitation opens the real venue from Min dag on a cold map.");
+      return;
+    }
+    assert.equal(w.CivicationSpatialDayBridge.setCulturePlan("oslonye_snofall_20261209", true).ok, true);
     await tickUntil(() => !!agenda() && calls === 1);
     assert.match(agenda().textContent, /Beregner gangtid/);
-    const raw = JSON.parse(read("data/places/scenekunst/oslo/places_scenekunst/oslo_nye_teater_hovedscenen.json"));
-    finishCatalog(Array.isArray(raw) ? raw : raw.places || [raw]);
+    finishCatalog(places);
     await tickUntil(() => /Anbefalt avreise kl\./.test(agenda()?.textContent || ""));
     assert.match(agenda().textContent, /senest kl\. \d{2}\.\d{2}/);
     assert.ok(agenda().querySelector("[data-civi-culture-agenda-map]"));
@@ -635,4 +651,6 @@ run();
   } finally {
     dom.window.close();
   }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+}
+Promise.all([checkColdCultureAgenda(), checkColdCultureAgenda(true)])
+  .catch(error => { console.error(error); process.exitCode = 1; });

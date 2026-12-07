@@ -4,6 +4,55 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { nextDayViaUi } from './verify-civication-arbeidsledig-browser.js';
 
+export const readPhaseClock = (page: any) => page.evaluate(() => {
+  const calendar = (globalThis as any).CivicationCalendar;
+  return { ...calendar.getClock(), phase: calendar.getPhase() };
+});
+
+export async function closeTransientDialogs(page: any) {
+  const inboxClose = page.locator('#civiNextActionModal.is-open button[data-civi-next-action-close]:visible').first();
+  if (await inboxClose.count()) await inboxClose.click({ timeout: 12000 });
+  const popupClose = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]:visible').first();
+  if (await popupClose.count()) await popupClose.click({ timeout: 12000 });
+}
+
+export async function advanceStoryPhaseViaUi(page: any, day: number) {
+  const panel = page.locator('#civiLifestoryPanel');
+  const clockBefore = await readPhaseClock(page);
+  const advance = panel.locator('[data-jobless-advance]:visible, [data-retail-advance]:visible');
+  const followUp = panel.locator('[data-lifestory-next-action]:visible');
+  await advance.or(followUp).first().waitFor({ state: 'visible', timeout: 10000 });
+  if (await advance.count()) {
+    await advance.click({ timeout: 12000 });
+    await page.waitForFunction((phase: string) => {
+      const app = globalThis as any;
+      return app.CivicationCalendar.getPhase() !== phase &&
+        !app.CivicationDayProgression.isAdvanceInFlight() &&
+        !app.document.querySelector('[data-jobless-advance][disabled], [data-retail-advance][disabled]');
+    }, clockBefore.phase, { timeout: 15000 });
+  } else {
+    await followUp.click({ timeout: 12000 });
+    const inbox = page.locator('#civiNextActionModal.is-open');
+    await inbox.waitFor({ state: 'visible', timeout: 12000 });
+    const next = await page.evaluate(() => (globalThis as any).CivicationNextActionSelector.getCurrent());
+    assert.ok(next?.id && !next.canStartNewDay, 'open phase has a real blocking inbox action');
+    const action = inbox.locator('[data-civi-next-action-open-queued]:visible, [data-civi-next-action-answer]:visible').first();
+    await action.click({ timeout: 12000 });
+    await page.waitForFunction((previous: { id: string; status: string }) => {
+      const app = globalThis as any;
+      const current = app.CivicationNextActionSelector.getCurrent();
+      return !app.CivicationNextActionUI.isAnswerInFlight() &&
+        (current?.id !== previous.id || current?.status !== previous.status ||
+          app.CivicationDayProgression.inspect().canAdvance);
+    }, { id: next.id, status: next.status }, { timeout: 15000 });
+    await closeTransientDialogs(page);
+  }
+  const clockAfter = await readPhaseClock(page);
+  assert.equal(clockAfter.dayIndex, day, 'a phase action cannot roll the day');
+  assert.ok(clockAfter.currentMinutes >= clockBefore.currentMinutes, 'phase action cannot rewind the clock');
+  return { clockBefore, clockAfter };
+}
+
 export default async function verifyThreeWeekLife(browser: any, origin: string, outputDir: string) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
@@ -11,18 +60,9 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
   const dayCounts: number[] = [];
   const trace: { day: number; scene: string; choice: string }[] = [];
   const phaseTrace: { day: number; from: string; to: string }[] = [];
-  const readClock = () => page.evaluate(() => {
-    const calendar = (globalThis as any).CivicationCalendar;
-    return { ...calendar.getClock(), phase: calendar.getPhase() };
-  });
+  const readClock = () => readPhaseClock(page);
   page.on('pageerror', (error: Error) => pageErrors.push(error.message));
   const readState = () => page.evaluate(() => (globalThis as any).CivicationLifestoryState.load());
-  const closeTransientDialogs = async () => {
-    const inboxClose = page.locator('#civiNextActionModal.is-open button[data-civi-next-action-close]:visible').first();
-    if (await inboxClose.count()) await inboxClose.click({ timeout: 12000 });
-    const popupClose = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]:visible').first();
-    if (await popupClose.count()) await popupClose.click({ timeout: 12000 });
-  };
   const readEconomy = () => page.evaluate(() => {
     const app = globalThis as any;
     const wallet = app.CivicationState.getWallet();
@@ -83,7 +123,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
         const closingPhase = panel.locator('[data-jobless-wait="day_end"], [data-retail-wait="day_end"]');
         // Finishing a storyline does not finish the shared calendar day.
         if (before.dagFerdig && !(await closingPhase.count())) break;
-        await closeTransientDialogs();
+        await closeTransientDialogs(page);
         const sceneId: string | null = before.dagFerdig ? null : await page.evaluate(
           () => (globalThis as any).CivicationLifestoryUI.getCurrentSceneInfo()?.sceneId || null
         );
@@ -91,38 +131,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
           // A finished phase can have no visible story scene. Follow the
           // player-facing phase control; never set the game clock in the test.
           assert.ok(++phaseActions <= 30, 'day ' + day + ': phase actions must make progress');
-          const clockBefore = await readClock();
-          const advance = panel.locator('[data-jobless-advance]:visible, [data-retail-advance]:visible');
-          const followUp = panel.locator('[data-lifestory-next-action]:visible');
-          await advance.or(followUp).first().waitFor({ state: 'visible', timeout: 10000 });
-          if (await advance.count()) {
-            await advance.click({ timeout: 12000 });
-            await page.waitForFunction((phase: string) => {
-              const app = globalThis as any;
-              return app.CivicationCalendar.getPhase() !== phase &&
-                !app.CivicationDayProgression.isAdvanceInFlight() &&
-                !app.document.querySelector('[data-jobless-advance][disabled], [data-retail-advance][disabled]');
-            }, clockBefore.phase, { timeout: 15000 });
-          } else {
-            await followUp.click({ timeout: 12000 });
-            const inbox = page.locator('#civiNextActionModal.is-open');
-            await inbox.waitFor({ state: 'visible', timeout: 12000 });
-            const next = await page.evaluate(() => (globalThis as any).CivicationNextActionSelector.getCurrent());
-            assert.ok(next?.id && !next.canStartNewDay, 'open phase has a real blocking inbox action');
-            const action = inbox.locator('[data-civi-next-action-open-queued]:visible, [data-civi-next-action-answer]:visible').first();
-            await action.click({ timeout: 12000 });
-            await page.waitForFunction((previous: { id: string; status: string }) => {
-              const app = globalThis as any;
-              const current = app.CivicationNextActionSelector.getCurrent();
-              return !app.CivicationNextActionUI.isAnswerInFlight() &&
-                (current?.id !== previous.id || current?.status !== previous.status ||
-                  app.CivicationDayProgression.inspect().canAdvance);
-            }, { id: next.id, status: next.status }, { timeout: 15000 });
-            await closeTransientDialogs();
-          }
-          const clockAfter = await readClock();
-          assert.equal(clockAfter.dayIndex, day, 'a phase action cannot roll the day');
-          assert.ok(clockAfter.currentMinutes >= clockBefore.currentMinutes, 'phase action cannot rewind the clock');
+          const { clockBefore, clockAfter } = await advanceStoryPhaseViaUi(page, day);
           if (clockBefore.phase !== clockAfter.phase) phaseTrace.push({ day, from: clockBefore.phase, to: clockAfter.phase });
           assert.equal((await readState()).arkiv.length, before.arkiv.length, 'a phase action does not play a story choice');
           continue;
@@ -153,7 +162,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
         scenesPlayedToday++;
         trace.push({ day, scene: sceneId, choice: choiceId });
 
-        await closeTransientDialogs();
+        await closeTransientDialogs(page);
         if (!(await page.locator('#civiLifestoryPanel').isVisible())) {
           await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
         }

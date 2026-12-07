@@ -82,13 +82,18 @@ vm.runInContext(friendsSource, context, { filename: friendsPath });
 const engine = windowObject.CivicationFriendsEngine;
 assert(engine, "FriendsEngine skal være lastet");
 
-const locations = readJson("data/Civication/map/phaseLocations.json").phaseLocations;
+const parkId = "place:vigelandsparken";
+const park = readJson("data/places/places_index.json").find(place => place.id === "vigelandsparken");
+assert(park, "det konkrete møtestedet finnes i stedsregisteret");
+const locations = [...readJson("data/Civication/map/phaseLocations.json").phaseLocations, {
+  id: parkId, label: park.name, phase: "leisure", lat: park.lat, lon: park.lon
+}];
 const friends = readJson("data/Civication/map/friends.json").friends;
 const snapshots = readJson("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
 const opts = { friends, snapshots, locations, dayIndex: 1 };
 
 // Lås producer-ekvivalens før fasaden installeres.
-const rawEncounter = engine.getSocialEncountersForLocation("leisure", "park", opts)[0];
+const rawEncounter = engine.getSocialEncountersForLocation("leisure", parkId, opts)[0];
 assert(rawEncounter, "fixture skal gi et sosialt møte i park");
 assert.equal(rawEncounter.friendId, "friend_demo_01");
 assert.equal(rawEncounter.action, "approach");
@@ -117,7 +122,7 @@ assert.deepEqual(adapters, [{
   version: 1
 }]);
 
-const viaFacade = engine.getSocialEncountersForLocation("leisure", "park", opts);
+const viaFacade = engine.getSocialEncountersForLocation("leisure", parkId, opts);
 assert.equal(viaFacade.length, 1);
 const scene = viaFacade[0];
 assert.equal(scene.friendId, rawEncounter.friendId, "cutover skal bevare valgt person");
@@ -131,13 +136,13 @@ assert.equal(scene.scene_source_adapter, "social");
 assert.equal(scene.scene_source_format, "civication_social_encounter_v1");
 assert.equal(scene.scene_catalog_owner, "CivicationSceneCatalog");
 assert.equal(scene.scene_catalog_version, 1);
-assert.equal(engine.canApproachFriendAtLocation("friend_demo_01", "leisure", "park", opts), true);
-assert.equal(engine.canApproachFriendAtLocation("friend_demo_02", "leisure", "park", opts), false);
+assert.equal(engine.canApproachFriendAtLocation("friend_demo_01", "leisure", parkId, opts), true);
+assert.equal(engine.canApproachFriendAtLocation("friend_demo_02", "leisure", parkId, opts), false);
 
 (async () => {
   const fromCatalog = await catalog.getSourceScenes("social", {
     phase: "leisure",
-    locationId: "park",
+    locationId: parkId,
     options: opts,
     consumer: "regression"
   });
