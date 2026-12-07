@@ -1,0 +1,1034 @@
+{
+  "schema": "history_go_staged_registry_rescreen_editorial_review_v1",
+  "date": "2026-12-07",
+  "status": "draft_not_runtime",
+  "source_ref": "9e8f44a3ddabd6b5ac1e3495b6398fefd0805b23",
+  "registry_snapshot": [
+    {
+      "path": "data/knowledge/knowledge_units.generated.json",
+      "sha": "9aef32a3d225ba6868678cc7deeccf2e6f22f943",
+      "count": 11760,
+      "branch_sha": "9aef32a3d225ba6868678cc7deeccf2e6f22f943"
+    },
+    {
+      "path": "data/knowledge/subjects/by/knowledge_units.generated.json",
+      "sha": "839679401637e8c7a253e2cd0bdc95a74a1768bd",
+      "count": 28,
+      "branch_sha": "839679401637e8c7a253e2cd0bdc95a74a1768bd"
+    },
+    {
+      "path": "data/knowledge/subjects/historie/knowledge_units.generated.json",
+      "sha": "3ef45dcb1e1d5d6c377be14e7f5b0de70c31248d",
+      "count": 30,
+      "branch_sha": "3ef45dcb1e1d5d6c377be14e7f5b0de70c31248d"
+    },
+    {
+      "path": "data/knowledge/subjects/litteratur/knowledge_units.generated.json",
+      "sha": "39c1c7f1b0afcdbf7e83e0c173d0188cb3df0cb6",
+      "count": 654,
+      "branch_sha": "39c1c7f1b0afcdbf7e83e0c173d0188cb3df0cb6"
+    },
+    {
+      "path": "data/knowledge/subjects/scenekunst/knowledge_units.generated.json",
+      "sha": "2e295c28c9d45f3cfb4279f5cb0416c98cc806a3",
+      "count": 28,
+      "branch_sha": "2e295c28c9d45f3cfb4279f5cb0416c98cc806a3"
+    },
+    {
+      "path": "data/knowledge/subjects/subkultur/knowledge_units.generated.json",
+      "sha": "f3b980fef584672a6314bf77c5260f119b85fcbe",
+      "count": 180,
+      "branch_sha": "f3b980fef584672a6314bf77c5260f119b85fcbe"
+    }
+  ],
+  "summary": {
+    "flagged_candidates_reviewed": 14,
+    "returned_claim_comparisons": 70,
+    "proposed_existing_unit_reuse": 1,
+    "no_equivalent_expressed_in_returned_matches": 13,
+    "internal_exact_groups": 4,
+    "new_knowledge_ids": 0
+  },
+  "review": [
+    {
+      "candidate_id": "nonneseter_kloster_set1_new_02",
+      "claim": "Store Aker var blant Nonneseter klosters gårdseiendommer.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "The Gamle Aker church claim concerns church ownership and proximity to Store Aker; it does not establish ownership of the farm itself. Remaining matches concern church acquisition, different locations or generic terms.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_historie_gamle_aker_la_ved_garden_c9322d58c2",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Gamle Aker lå ved gården Store Aker og kom under Nonneseter kloster.",
+          "score": 0.4356,
+          "coverage": 0.4263,
+          "shared": [
+            "store",
+            "aker",
+            "nonneseter"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_nonneseter_kloster_overt_ab3b7bbecf",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Nonneseter kloster overtok kirken i 1186.",
+          "score": 0.2117,
+          "coverage": 0.1982,
+          "shared": [
+            "nonneseter"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_by_aker_brygge_er_ikke_en_t_8c6a3a867c",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Aker Brygge er ikke én ting.",
+          "score": 0.1724,
+          "coverage": 0.1213,
+          "shared": [
+            "aker"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_store_aker_la_ved_dagens_4c056b88df",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Store Aker lå ved dagens kirke, så navnet peker mot gårdslandskapet før den tette byen vokste fram.",
+          "score": 0.1704,
+          "coverage": 0.2282,
+          "shared": [
+            "store",
+            "aker"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_by_store_hengek_yer_e6992cbb28",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Store hengekøyer.",
+          "score": 0.1597,
+          "coverage": 0.1069,
+          "shared": [
+            "store"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set1_new_03",
+      "claim": "Nonneseter kloster ble lagt under Akershus slott etter reformasjonen.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "The local transfer to Akershus is distinct from church acquisitions, Tveten, female monastic life and the generic Norwegian Reformation claim.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_historie_nonneseter_kloster_overt_ab3b7bbecf",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Nonneseter kloster overtok kirken i 1186.",
+          "score": 0.3832,
+          "coverage": 0.3483,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_gamle_aker_la_ved_garden_c9322d58c2",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Gamle Aker lå ved gården Store Aker og kom under Nonneseter kloster.",
+          "score": 0.367,
+          "coverage": 0.3483,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_tveten_ble_lagt_under_ho_80a7c62ddf",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Tveten ble lagt under Hovedøya kloster i 1408; det er ikke et sikkert grunnleggingsår.",
+          "score": 0.2709,
+          "coverage": 0.3011,
+          "shared": [
+            "kloster",
+            "lagt"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_nonneseter_kloster_viser_99c7767af0",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Nonneseter kloster viser at middelalderens Oslo også hadde religiøse institusjoner for kvinner, ikke bare kongsgård, handel og bispesete.",
+          "score": 0.2575,
+          "coverage": 0.3483,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_reformasjonen_endret_klo_6490d86940",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Reformasjonen endret klostrenes rolle i Norge.",
+          "score": 0.2448,
+          "coverage": 0.2177,
+          "shared": [
+            "reformasjonen"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_01",
+      "claim": "Oslo byleksikon tilskriver grunnleggelsen av Nonneseter på 1100-tallet biskopen i Oslo.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "The bishop's founding of Nonneseter is distinct from cathedral construction, Ringnes, Olavsklosteret, Tollbubrygga and a fragment about a different period.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_historie_oslo_byleksikon_plassere_a9f65e9559",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon plasserer katedralens oppføring tidlig på 1100-tallet.",
+          "score": 0.364,
+          "coverage": 0.3429,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "1100",
+            "tallet"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_ringnes_bryggeri_07",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon oppgir at produksjonen startet i 1877, året etter grunnleggelsen.",
+          "score": 0.3007,
+          "coverage": 0.2686,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "grunnleggelsen"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_oslo_byleksikon_omtaler__f1cd2b0db9",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon omtaler Olavsklostret som et dominikanerkloster fra 1200-tallet.",
+          "score": 0.2242,
+          "coverage": 0.2033,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "tallet"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_beskrive_5e8bbf9187",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon beskriver Tollbubrygga som havnens hovedbrygge i midten av 1800-tallet.",
+          "score": 0.2075,
+          "coverage": 0.2033,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "tallet"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_kunst_oslo_kommune_bruker_1970_02b21e517b",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo kommune bruker 1970-tallet.",
+          "score": 0.1946,
+          "coverage": 0.1411,
+          "shared": [
+            "oslo",
+            "tallet"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_02",
+      "claim": "Nonneseter kloster var viet til Jomfru Maria.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "Marian dedication is not established by church acquisition, farm proximity, female religious institutions or other monasteries.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_historie_nonneseter_kloster_overt_ab3b7bbecf",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Nonneseter kloster overtok kirken i 1186.",
+          "score": 0.3985,
+          "coverage": 0.3744,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_gamle_aker_la_ved_garden_c9322d58c2",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Gamle Aker lå ved gården Store Aker og kom under Nonneseter kloster.",
+          "score": 0.381,
+          "coverage": 0.3744,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_nonneseter_kloster_viser_99c7767af0",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Nonneseter kloster viser at middelalderens Oslo også hadde religiøse institusjoner for kvinner, ikke bare kongsgård, handel og bispesete.",
+          "score": 0.2644,
+          "coverage": 0.3744,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_elgeseter_kloster_var_et_cdfe17ada2",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Elgeseter kloster var et augustinerkloster i middelalderens Trondheim.",
+          "score": 0.1762,
+          "coverage": 0.1747,
+          "shared": [
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_hoved_ya_kloster_ble_opp_cc80d0b8fa",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Hovedøya kloster ble oppløst og ruinene fikk senere ny betydning.",
+          "score": 0.1644,
+          "coverage": 0.1747,
+          "shared": [
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_04",
+      "claim": "Oslo kommune overtok Oslo ladegård fra staten.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "Villa Furulund and other municipal transfer contexts do not establish acquisition of Ladegården; generic short fragments do not express this proposition.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_kunst_oslo_kommune_overtok_vil_a1f0e46e52",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo kommune overtok Villa Furulund i 1967.",
+          "score": 0.4268,
+          "coverage": 0.4633,
+          "shared": [
+            "oslo",
+            "kommune",
+            "overtok"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_his_ekebergparken_museum_08",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo kommune",
+          "score": 0.4243,
+          "coverage": 0.2693,
+          "shared": [
+            "oslo",
+            "kommune"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_kristiania_kommune_overt_7f129f752d",
+          "registry": "data/knowledge/subjects/historie/knowledge_units.generated.json",
+          "claim": "Kristiania kommune overtok i 1889.",
+          "score": 0.41,
+          "coverage": 0.3703,
+          "shared": [
+            "kommune",
+            "overtok"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_politikk_slottet_08",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Staten",
+          "score": 0.3863,
+          "coverage": 0.2394,
+          "shared": [
+            "staten"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_kommune_skriver_at__b60afceb8e",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo kommune skriver at O.",
+          "score": 0.3794,
+          "coverage": 0.2693,
+          "shared": [
+            "oslo",
+            "kommune"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_03",
+      "claim": "Borgermester Nils Lauritssøn kjøpte Bånkall gård fra kronen i 1662.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "Nils Lauritssøn and Bånkall in 1662 are distinct from Mogens Lauritssøn and Linderud, Søndre Ås and Nils Holter.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_historie_mogens_lauritss_n_kj_pte_8e4140fbe7",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Mogens Lauritssøn kjøpte Linderud gård i 1679.",
+          "score": 0.3688,
+          "coverage": 0.3076,
+          "shared": [
+            "lauritssøn",
+            "kjøpte",
+            "gård"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_mogens_lauritss_n_kj_pte_300ca3d5eb",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Mogens Lauritssøn kjøpte gården etter Boyessøns død og fornyet gårdsanlegget.",
+          "score": 0.2158,
+          "coverage": 0.2083,
+          "shared": [
+            "lauritssøn",
+            "kjøpte"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_mogens_lauritss_n_kj_pte_902ff246ea",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Mogens Lauritssøn kjøpte gården i 1679; den senere lystgården må ikke forveksles med dette kjøpet.",
+          "score": 0.2131,
+          "coverage": 0.2083,
+          "shared": [
+            "lauritssøn",
+            "kjøpte"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_by_s_ndre_as_gard_9d2e2b5856",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Søndre Ås gård.",
+          "score": 0.1632,
+          "coverage": 0.0993,
+          "shared": [
+            "gård"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_nils_holter_tegnet_tilby_2f6c0396c5",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Nils Holter tegnet tilbygget fra 1966.",
+          "score": 0.1464,
+          "coverage": 0.1132,
+          "shared": [
+            "nils"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_07",
+      "claim": "Akershagen tilhørte Nonneseters jordegods og inngikk senere i Christianias bymark.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "General bymark claims do not establish Akershagen's property history. The apparently similar unnamed farm unit is explicitly titled Sten gård, with Stensparken quiz references, a different property.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_historie_christianias_bymark_var__b3e0f4a9cb",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias bymark var et forsyningslandskap.",
+          "score": 0.3552,
+          "coverage": 0.2497,
+          "shared": [
+            "christianias",
+            "bymark"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_by_christianias_bymark_ble__b37548f5e9",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias bymark ble fastsatt i 1629.",
+          "score": 0.3197,
+          "coverage": 0.2497,
+          "shared": [
+            "christianias",
+            "bymark"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_christianias_bymark_band_2250d00ca5",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias bymark bandt byen til jordbruk og naturressurser.",
+          "score": 0.291,
+          "coverage": 0.2497,
+          "shared": [
+            "christianias",
+            "bymark"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_his_gamle_radhus_02",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias rådhus",
+          "score": 0.1898,
+          "coverage": 0.1165,
+          "shared": [
+            "christianias"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_by_garden_var_middelaldersk_950db3d928",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Gården var middelaldersk klostergods under Nonneseter og ble senere knyttet til Jens Bjelke før området ble bymark for Christiania.",
+          "score": 0.1737,
+          "coverage": 0.1947,
+          "shared": [
+            "senere",
+            "bymark"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_03",
+      "claim": "Hovedbygningen ved Oslo ladegård fra 1725 er oppført i tegl.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "Other brick buildings and generic church/facade fragments do not establish material of Ladegården's main building.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_by_kirken_er_oppf_rt_i_tegl_502de5d6c2",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Kirken er oppført i tegl.",
+          "score": 0.4072,
+          "coverage": 0.2891,
+          "shared": [
+            "oppført",
+            "tegl"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_religion_fasadene_er_oppf_rt_i_r__3b04c9ac28",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Fasadene er oppført i rød tegl.",
+          "score": 0.349,
+          "coverage": 0.2891,
+          "shared": [
+            "oppført",
+            "tegl"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_religion_trefoldighetskirken_er_o_5db5564fd7",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Trefoldighetskirken er oppført i rød tegl.",
+          "score": 0.3445,
+          "coverage": 0.2891,
+          "shared": [
+            "oppført",
+            "tegl"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_paulus_kirke_04",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Paulus kirke er oppført i rød tegl.",
+          "score": 0.3214,
+          "coverage": 0.2891,
+          "shared": [
+            "oppført",
+            "tegl"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_stasjonens_fasader_er_op_422497a972",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Stasjonens fasader er oppført i slemmet tegl.",
+          "score": 0.3063,
+          "coverage": 0.2891,
+          "shared": [
+            "oppført",
+            "tegl"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_04",
+      "claim": "Oslo kommunes gårdshistorikk oppgir at 17 personer bodde på Bånkall ved folketellingen i 1801.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "Alunverket census and unrelated municipal statistics are distinct from Bånkall's reported 17 residents.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_naeringsliv_alunverket_18",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Folketellingen viser 138 personer i samfunnet rundt Alunverket i 1801.",
+          "score": 0.4055,
+          "coverage": 0.3866,
+          "shared": [
+            "personer",
+            "folketellingen",
+            "1801"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_natur_oslo_kommunes_historikk__294b71caea",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo kommunes historikk oppgir 90 ansatte i 1930-årene.",
+          "score": 0.2738,
+          "coverage": 0.2152,
+          "shared": [
+            "oslo",
+            "kommunes",
+            "oppgir"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_kunst_munchs_samling_bestar_ik_f8766e56c8",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo kommunes historiske oversikt oppgir over 28 000 kunstverk i arven til byen.",
+          "score": 0.24,
+          "coverage": 0.2152,
+          "shared": [
+            "oslo",
+            "kommunes",
+            "oppgir"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_oslo_kommunes_kunstomtal_18a9b57f63",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo kommunes kunstomtale oppgir Ram Galleri som eier av selve verket.",
+          "score": 0.2284,
+          "coverage": 0.2152,
+          "shared": [
+            "oslo",
+            "kommunes",
+            "oppgir"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_oppgir_a_e7776e053c",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon oppgir at de to bedriftene til sammen beskjeftiget cirka 80 personer i 1957.",
+          "score": 0.2181,
+          "coverage": 0.1987,
+          "shared": [
+            "oslo",
+            "oppgir",
+            "personer"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "bankall_gard_set5_new_04",
+      "claim": "Hovedbanen mellom Christiania og Eidsvoll åpnet i 1854.",
+      "decision": "reuse_existing_proposed",
+      "reason": "The existing Lodalen unit explicitly states the same route and year, with a more precise date. The Østbanestasjonen unit establishes the route but not the year; the postal transport unit also includes the route/year as supporting information with distinct postal significance. Prefer reuse of the existing explicit opening-date unit, subject to cross-subject delivery contract and source validation. No new ID.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_beskrive_5542499a39",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon beskriver at Norges første jernbanestrekning mellom Christiania og Eidsvoll åpnet 1. september 1854.",
+          "score": 0.5626,
+          "coverage": 0.7697,
+          "shared": [
+            "mellom",
+            "christiania",
+            "eidsvoll",
+            "åpnet",
+            "1854"
+          ],
+          "decision": "existing_claim_entails_candidate"
+        },
+        {
+          "knowledge_unit_id": "ku_by_hovedbanen_var_norges_f__3b74535bcf",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Hovedbanen var Norges første hovedjernbane og fikk endestasjon i Christiania ved forbindelsen til Eidsvoll.",
+          "score": 0.4543,
+          "coverage": 0.6009,
+          "shared": [
+            "hovedbanen",
+            "christiania",
+            "eidsvoll"
+          ],
+          "decision": "related_route_without_opening_year"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_posten_bring_og_postmuse_560a607a9f",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Posten Bring og Postmuseet beskriver den første jernbanen fra Christiania til Eidsvoll i 1854 som viktig for posttransporten.",
+          "score": 0.3693,
+          "coverage": 0.5536,
+          "shared": [
+            "christiania",
+            "eidsvoll",
+            "1854"
+          ],
+          "decision": "overlapping_fact_with_distinct_postal_context"
+        },
+        {
+          "knowledge_unit_id": "ku_by_christiania_theater_apne_b75c3c00d9",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christiania Theater åpnet ved Bankplassen i 1837.",
+          "score": 0.2815,
+          "coverage": 0.2585,
+          "shared": [
+            "christiania",
+            "åpnet"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_borsen_oslo_02",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christiania Børs åpnet 15. april 1819.",
+          "score": 0.2716,
+          "coverage": 0.2585,
+          "shared": [
+            "christiania",
+            "åpnet"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ],
+      "proposed_reuse_id": "ku_naeringsliv_oslo_byleksikon_beskrive_5542499a39",
+      "reuse_status": "pending_cross_subject_delivery_and_source_validation"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_02",
+      "claim": "Jord fra Vøyen gård ble lagt til Christianias bymark i 1629.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "General establishment of Christiania's bymark in 1629 does not establish the transfer of land from Vøyen. Nedre Vøien is explicitly distinct from Vøyen gård.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_by_christianias_bymark_ble__b37548f5e9",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias bymark ble fastsatt i 1629.",
+          "score": 0.5656,
+          "coverage": 0.4648,
+          "shared": [
+            "christianias",
+            "bymark",
+            "1629"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_christianias_bymark_var__b3e0f4a9cb",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias bymark var et forsyningslandskap.",
+          "score": 0.3905,
+          "coverage": 0.286,
+          "shared": [
+            "christianias",
+            "bymark"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_christianias_bymark_band_2250d00ca5",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias bymark bandt byen til jordbruk og naturressurser.",
+          "score": 0.3143,
+          "coverage": 0.286,
+          "shared": [
+            "christianias",
+            "bymark"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_stedet_er_den_bevarte_l__7f6776b7d5",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Stedet er den bevarte løkken Nedre Vøien, ikke Vøyen gård eller Vøyenfallene.",
+          "score": 0.2801,
+          "coverage": 0.286,
+          "shared": [
+            "vøyen",
+            "gård"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_his_gamle_radhus_02",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Christianias rådhus",
+          "score": 0.2116,
+          "coverage": 0.1334,
+          "shared": [
+            "christianias"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_06",
+      "claim": "Vinderen hadde gårdparter knyttet til både Nonneseter og Hovedøya kloster.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "The Vinderen holdings under two monasteries are distinct from church acquisition, Store Aker, Hovedøya's history and Tveten.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_historie_nonneseter_kloster_overt_ab3b7bbecf",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Nonneseter kloster overtok kirken i 1186.",
+          "score": 0.3663,
+          "coverage": 0.3212,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_gamle_aker_la_ved_garden_c9322d58c2",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Gamle Aker lå ved gården Store Aker og kom under Nonneseter kloster.",
+          "score": 0.3515,
+          "coverage": 0.3212,
+          "shared": [
+            "nonneseter",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_hoved_ya_kloster_ble_opp_cc80d0b8fa",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Hovedøya kloster ble oppløst og ruinene fikk senere ny betydning.",
+          "score": 0.3269,
+          "coverage": 0.3212,
+          "shared": [
+            "hovedøya",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_tveten_ble_lagt_under_ho_80a7c62ddf",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Tveten ble lagt under Hovedøya kloster i 1408; det er ikke et sikkert grunnleggingsår.",
+          "score": 0.3019,
+          "coverage": 0.3212,
+          "shared": [
+            "hovedøya",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_historie_hoved_ya_kloster_ble_gru_aa7494ce3c",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Hovedøya kloster ble grunnlagt i 1147 og er et av de tydeligste klostersporene fra middelalderens Oslofjord-landskap.",
+          "score": 0.2655,
+          "coverage": 0.3212,
+          "shared": [
+            "hovedøya",
+            "kloster"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_02",
+      "claim": "Oslo byleksikon beskriver Galgeberg 3 som et femetasjes boligkompleks.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "Matches share source attribution but not building or number of floors; truncated unrelated claims do not establish the requested fact.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_beskrive_cb48bdd0ef",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon beskriver at Johan O.",
+          "score": 0.3528,
+          "coverage": 0.25,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "beskriver"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_beskrive_5b04cf4b88",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon beskriver Joh.",
+          "score": 0.3433,
+          "coverage": 0.25,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "beskriver"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_beskrive_90187836af",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon beskriver Aug.",
+          "score": 0.3354,
+          "coverage": 0.25,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "beskriver"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_borsen_oslo_07",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon beskriver den klassisistiske empirearkitekturen.",
+          "score": 0.2897,
+          "coverage": 0.25,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "beskriver"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_snl_og_oslo_byleksikon_b_2fc288d79f",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "SNL og Oslo byleksikon beskriver fusjonen med Joh.",
+          "score": 0.2776,
+          "coverage": 0.25,
+          "shared": [
+            "oslo",
+            "byleksikon",
+            "beskriver"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_06",
+      "claim": "Oslo Byes Vel satte opp det blå minneskiltet om retterstedet på Galgeberg.",
+      "decision": "no_equivalent_in_five_returned_claims",
+      "reason": "General blue plaque sponsorship and plaques at other places do not establish the specific Galgeberg plaque.",
+      "comparisons": [
+        {
+          "knowledge_unit_id": "ku_by_hausmannsbrua_24_selskabet_for_oslo_byes_vel",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Selskabet for Oslo Byes Vel står bak de blå historieskiltene.",
+          "score": 0.3944,
+          "coverage": 0.3603,
+          "shared": [
+            "oslo",
+            "byes",
+            "vel",
+            "blå"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_by_ankerbrua_24_selskabet_for_oslo_byes_vel",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo Byes Vel dokumenterer skiltmarkeringen.",
+          "score": 0.3574,
+          "coverage": 0.266,
+          "shared": [
+            "oslo",
+            "byes",
+            "vel"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_litteratur_oslo_byes_vel_har_satt_o_b89d4d695e",
+          "registry": "data/knowledge/subjects/litteratur/knowledge_units.generated.json",
+          "claim": "Oslo Byes Vel har satt opp et blått skilt som markerer varietéteateret, Fahlstrøms Theater og kinoen.",
+          "score": 0.306,
+          "coverage": 0.3528,
+          "shared": [
+            "oslo",
+            "byes",
+            "vel",
+            "opp"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_by_selskabet_for_oslo_byes__ca1439be5d",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Selskabet for Oslo Byes Vel anla parkmessig beplantning i 1860.",
+          "score": 0.2787,
+          "coverage": 0.266,
+          "shared": [
+            "oslo",
+            "byes",
+            "vel"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        },
+        {
+          "knowledge_unit_id": "ku_naeringsliv_oslo_byleksikon_skriver__e32655588d",
+          "registry": "data/knowledge/knowledge_units.generated.json",
+          "claim": "Oslo byleksikon skriver at Tollboden er markert med et av Oslo Byes Vels blå skilt.",
+          "score": 0.2748,
+          "coverage": 0.2525,
+          "shared": [
+            "oslo",
+            "byes",
+            "blå"
+          ],
+          "decision": "no_equivalent_expressed_in_canonical_claim"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Only the top five matches for each of 14 newly flagged candidates are assessed. Earlier 71-candidate review is not superseded; unflagged candidates are not semantically cleared.",
+    "Short or incomplete existing canonical claims cannot establish equivalence without further context. This review does not certify registry-wide semantic uniqueness.",
+    "Reuse proposal is not final mapping; verify cross-category delivery, emne linkage, source compatibility and canonical preservation.",
+    "No runtime edits, registry edits, or manual CI dispatch."
+  ]
+}
