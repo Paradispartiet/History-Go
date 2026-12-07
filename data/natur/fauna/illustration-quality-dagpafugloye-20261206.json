@@ -1,0 +1,47 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-06",
+  "speciesNumber": 72,
+  "baselineApproved": 71,
+  "approvedCountAfterRelease": 72,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Only published after final QA, CI, merge, post-merge integrity and deployment.",
+  "items": [
+    {
+      "name": "Dagpåfugløye",
+      "catalogId": "emne_fauna_sommerfugl_dagpafugloye",
+      "scientificName": "Aglais io",
+      "family": "Nymphalidae",
+      "existingQuizId": "quiz_fauna_lepidoptera_dagpafugloye",
+      "src": "bilder/natur/fauna/godkjent/72_dagpafugloye_v3.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sizeBytes": 1266706,
+      "sha256": "575721a19cbd85b0f1d580ee7dd8b5739b741e6f8072ac93aefe41144730385a",
+      "gitBlobSha": "be0290842f164748b7f176e4855141deb180fc8d",
+      "sourcePngSha256": "2519e7d3437179c3be5ee5fcfc37ee0d2aa27def150ae4f5f3320bf60b1a13d4",
+      "encoding": "Lossless WebP; decoded RGB identical to the generated landscape V3 PNG without resizing or cropping.",
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/29852/beskrivelse"
+      ],
+      "observations": "Four large eyespots, red-brown upperwings, scalloped grey-brown borders, two clubbed antennae, generous lateral margins. Whole butterfly isolated on black. Landscape V3 fills the existing card/image area more clearly than portrait V2, without cropping appendages.",
+      "limitations": "AI illustration, not a field photograph or certified identification key. Fine diagnostic structures and individual variation not certified. Existing quiz reference preserved; playable quiz not certified in illustration scope."
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "75 static contracts passed; full browser suite passed for 72 originals at 390 and 1440 px. After recomposing butterfly as landscape V3, unchanged final-species assertions rerun for both new species and legacy fallback at both widths; eight final card/detail screenshots manually inspected. All 435 previous runtime records and 70 registry entries unchanged. Five nature maps and 1538 place payloads validated. GitHub final-head CI and publication pending."
+  }
+}

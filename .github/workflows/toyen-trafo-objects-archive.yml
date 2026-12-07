@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   integrate:
+    if: github.ref == 'refs/heads/content/toyen-trafo-objects-apparatpult-kjerne-20261105'
     name: Build source-grounded Objects and verify runtime
     runs-on: ubuntu-latest
     timeout-minutes: 20

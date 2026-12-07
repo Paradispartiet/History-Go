@@ -10,7 +10,7 @@ assert.equal(crypto.createHash("sha256").update(b).digest("hex"),"bc92edc831408b
 assert.equal(b.toString("ascii",12,16),"VP8L");const bits=b.readUInt32LE(21);assert.deepEqual([(bits&0x3fff)+1,((bits>>>14)&0x3fff)+1],[1024,1536]);
 const source=JSON.parse(read("data/natur/fauna/insekter_humler_og_veps.json")),manifest=JSON.parse(read("data/runtime/nature-all.json")),runtime=manifest.groups.fauna.flatMap(p=>JSON.parse(read(p)));
 const canonical=source.find(x=>x.id===id);assert.deepEqual(canonical,runtime.find(x=>x.id===id));assert.equal(canonical.latin,"Sphecidae-typen");assert.deepEqual(canonical.quiz_ids,["quiz_fauna_graveveps"]);
-const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,66);assert.equal(reg.get(id)?.src,a.src);assert.equal(reg.get(id)?.scientificName,canonical.latin);
+const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert(reg.count>=66);assert.equal(reg.get(id)?.src,a.src);assert.equal(reg.get(id)?.scientificName,canonical.latin);
 assert.equal(reg.get(id)?.depictedScientificName,"Ammophila sabulosa");assert.equal(reg.get(id)?.exampleLabel,a.exampleLabel);assert(a.exampleLabel.includes("én av flere gravevepsarter"));
 const prior=[
  {id:"emne_fauna_murveps",src:"bilder/natur/fauna/godkjent/65_murveps_v1.webp",sha:"8d74116d5f831831c233d4e50e035f5f876f0eaa"},
@@ -300,7 +300,7 @@ const prior=[
 
 assert.equal(prior.length,65);
 for(const old of prior){assert.equal(reg.get(old.id)?.src,old.src);assert.equal(reg.get(old.id)?.gitBlobSha,old.sha);assert.equal(blob(binary(old.src)),old.sha,old.id+" original changed");}
-assert.equal(reg.get("emne_fauna_sandveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261128-66"));
+assert.equal(reg.get("emne_fauna_jordveps"),null);
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261206-78"));
 assert(read("scripts/test-fauna-approved-browser.mjs").includes('66_graveveps_v1.webp'));
 console.log("Graveveps #66: exact original, canonical/runtime species and quiz reference, all 65 previous binaries verified");

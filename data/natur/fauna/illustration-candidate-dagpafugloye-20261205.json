@@ -1,0 +1,85 @@
+{
+  "schema": "history-go-fauna-candidate-review-v1",
+  "date": "2026-12-05",
+  "speciesNumber": 72,
+  "status": "candidate_not_activated",
+  "approvedForPublication": false,
+  "name": "Dagpåfugløye",
+  "catalogId": "emne_fauna_sommerfugl_dagpafugloye",
+  "scientificName": "Aglais io",
+  "existingQuizId": "quiz_fauna_lepidoptera_dagpafugloye",
+  "sourceReferences": [
+    "https://artsdatabanken.no/arter/takson/29852/beskrivelse"
+  ],
+  "visualObservations": [
+    "Red-brown upper wings, four large eyespots, scalloped grey-brown margins, two clubbed antennae; no plants.",
+    "Whole wing outline is visible but lateral margins are too narrow for preferred presentation."
+  ],
+  "nextSteps": [
+    "Increase lateral black margins before activation.",
+    "Check pattern proportions against authoritative reference.",
+    "Flatten emne_pack.items when validating source/runtime preservation; do not use a top-level-only lookup."
+  ],
+  "src": "bilder/natur/fauna/kandidater/72_dagpafugloye_v1.webp",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sizeBytes": 912054,
+  "sha256": "3bfa30c2014c61a103fcdf898c0496355214f4ae4d79860044f8dffcc1b0f5fa",
+  "gitBlobSha": "12736f19bb8243f3f9cc3063c573bfd258ee9f0d",
+  "sourcePngSha256": "3b1df7fa7d723fc3c0f64d4f53bc96e4dcbd6fb6c3406225615ef880f61d8d60",
+  "encoding": "Lossless WebP; decoded RGB identical to generated PNG, without resizing or cropping.",
+  "limitations": [
+    "AI illustration; not a field photograph or reliable identification key.",
+    "Candidate only: no registry, source, runtime, quiz, or published-count change.",
+    "Browser integration has not been performed."
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 2,
+    "visual": 3,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 23,
+    "gatePassed": false
+  },
+  "parentIllustrationBatch": {
+    "pr": 7728,
+    "head": "0a645f176ca4a14c4eead24b369296dee80026da",
+    "note": "Separate dependent branch; existing PR left unchanged."
+  },
+  "revisedCandidate": {
+    "number": 72,
+    "slug": "dagpafugloye",
+    "path": "bilder/natur/fauna/kandidater/72_dagpafugloye_v2.webp",
+    "sizeBytes": 493252,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "sha256": "39dbae4f9b348f80167da39131144b556df4ff979268fe39a31b68421573971d",
+    "gitBlobSha": "ffebc836abaedc1991d942a1198e4f4eb77f350f",
+    "sourcePngSha256": "a17d6e16e282f0020e52df4bd04ff808206b16fb6676edd4fe5e4cb26a6b889c",
+    "reviewed": true,
+    "observations": "Whole butterfly now centered with substantial lateral black clearance. Four eyespots and two clubbed antennae retained. Needs reference pattern and app/browser review before approval."
+  },
+  "referenceImageReview": {
+    "url": "https://artsdatabanken.no/sites/default/files/styles/tablet/public/migrated/156462/144_Nymphalis_io_01.png.webp?h=be0d465b&itok=2cQzu8JP",
+    "reviewed": false,
+    "reason": "Image endpoint inaccessible to web tool. Official authored species description read; no successful photo comparison claimed."
+  },
+  "integrationBlocker": {
+    "file": "data/natur/fauna/insekter_sommerfugler_og_larver.json",
+    "observation": "Existing source fails strict JSON parsing at final line 392; removing trailing comma alone still fails. emne_pack/items appears not fully closed. No record with this ID found in current data/runtime/nature-all by text search.",
+    "status": "requires_source_and_runtime_investigation_before_activation",
+    "sourceModified": false
+  },
+  "resolution": {
+    "date": "2026-12-06",
+    "status": "replaced_after_local_browser_and_visual_review",
+    "reviewFile": "data/natur/fauna/illustration-quality-dagpafugloye-20261206.json",
+    "publication": "pending_final_head_CI_merge_and_deployment"
+  }
+}

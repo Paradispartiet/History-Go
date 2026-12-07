@@ -244,6 +244,17 @@ Lengden skal aldri oppnås gjennom gjentakelse, generell analyse, oppramsing ute
 - Mangler kildene et interessant hendelsesforløp, skriv en konsis, presis historie om det som faktisk er kjent. Ikke kompensér med oppdiktede scener eller generiske fortellinger.
 - **Etter hver faktisk tekstendring:** oppdater claims og setning–claim-koblinger, tekstdigest/hash, separat fakta- og redaksjonell review, quiz-readiness og avledet runtime/oversettelser. Følg PR-isolasjonen i §16. Regler og stedstekster endres normalt i separate PR-er.
 
+### Skrivekunstakademiet: praktisk komposisjon og språkrevisjon
+
+Faglig støtte: [Skrivekunstakademiet – historieskriving](https://github.com/Paradispartiet/Skrivekunstakademiet/tree/452aa46bed5af3988f27bd4a50e4446aaaf9dd80/fag/historieskriving). Akademiets håndbok, researchprotokoll og kategoriveiledere er pedagogiske hjelpemidler. Denne canonical-kontrakten eier fortsatt alle bindende produksjonskrav; eksterne veiledere kan ikke erstatte claim- eller review-portene.
+
+- Velg kronologisk, tematisk, hendelsesbasert eller mikrohistorisk komposisjon etter dokumentert stoff. En kategorimal er ikke en fast avsnittsstruktur.
+- Første setning skal være forståelig uten kjennskap til researchen. Identifiser stedet og gi en konkret historisk opplysning, fremfor å presentere en abstrakt betydningsvurdering.
+- Fjern formuleringer som «her finner man spor etter», «kan forstås som» og «i en bredere kontekst» når de erstatter konkrete fakta. Fysiske levninger og vesentlig faglig usikkerhet skal fortsatt omtales når de er relevante og dokumenterte.
+- Beskriv hva mennesker gjorde, hva bygningen ble brukt til og hva som endret seg. Ikke bruk historien som politisk argumentasjon; dokumenterte konflikter og maktforhold skal ikke skjules.
+- Rediger fakta, komposisjon og språk i adskilte passeringer. Alle nye faktiske bestanddeler krever claim og faktareview; revidert tekst krever oppdatert setningskobling og hash.
+- Avslutt når stoffet er fortalt. Ikke legg til en generell moralsk eller pedagogisk konklusjon.
+
 ## 10. Stoffgrunnlaget overstyrer ordtall
 
 Når kildene gir lite, skal teksten være kort og presis. Når kildene gir mye, skal den få nødvendig plass.
