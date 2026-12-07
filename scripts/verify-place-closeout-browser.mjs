@@ -235,8 +235,40 @@ try {
       },expected);
       if(gallery) {
         assert.ok(gallery.section,'Editorial collection must have a real section');
-        await page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="'+gallery.section+'"]').press('Enter');
-        await page.locator('#placeCard [data-hg-place-sheet-section="'+gallery.section+'"]').first().waitFor({state:'visible',timeout:15000});
+        const jump = page.locator('#placeCard > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="'+gallery.section+'"]');
+        const section = page.locator('#placeCard [data-hg-place-sheet-section="'+gallery.section+'"]').first();
+        // Objects galleries are siblings of the canonical history section.
+        // A Place with no history_layers may legitimately omit that section
+        // and its nav button while still rendering an interactive Objects gallery.
+        // Do not demand a fabricated timeline; do demand the real gallery.
+        let historyGalleryOnly = false;
+        if (gallery.section === 'history' && expected.id === 'objects') {
+          const route = await page.waitForFunction(selector => {
+            const card = document.getElementById('placeCard');
+            const anchor = card?.querySelector('[data-hg-place-sheet-section="history"]');
+            const nav = card?.querySelector(':scope > [data-hg-place-sheet-nav="1"] [data-hg-place-sheet-jump="history"]');
+            const button = card?.querySelector(selector.replace(/^#placeCard /, ''));
+            const host = button?.closest('[data-pc-round-gallery-section="history"]');
+            if (!(anchor instanceof HTMLElement) || !(nav instanceof HTMLButtonElement)
+                || !(button instanceof HTMLButtonElement) || !(host instanceof HTMLElement)) return false;
+            if (!anchor.hidden && !nav.hidden) return 'section';
+            if (anchor.hidden && anchor.dataset.hgPlaceSheetRenderState === 'omitted'
+                && nav.hidden && anchor.nextElementSibling === host
+                && button.getBoundingClientRect().width > 0
+                && button.getBoundingClientRect().height > 0) return 'gallery-only';
+            return false;
+          }, gallery.selector, {timeout:15000});
+          historyGalleryOnly = await route.jsonValue() === 'gallery-only';
+          await route.dispose();
+        }
+        if (historyGalleryOnly) {
+          assert.equal(await section.getAttribute('data-hg-place-sheet-render-state'), 'omitted');
+          assert.equal(await jump.isVisible(), false, 'omitted timeline must not expose a navigation button');
+          console.log('Objects gallery is independently visible; canonical history timeline is omitted.');
+        } else {
+          await jump.press('Enter');
+          await section.waitFor({state:'visible',timeout:15000});
+        }
         const action=page.locator(gallery.selector);
         await action.scrollIntoViewIfNeeded({timeout:15000});
         await page.waitForFunction(selector=>{

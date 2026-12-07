@@ -1,0 +1,99 @@
+{
+  "schema": "history-go-fauna-integration-audit-v1",
+  "date": "2026-12-06",
+  "baseline": "9474e97fa7985dd3dcf4e29a04581568028456b1",
+  "previousBatch": {
+    "pr": 7728,
+    "merge": "923c8e69fb5e4506b581d48f719f2bd07b4d35d0",
+    "ci": "11/11 success",
+    "mainIntegrity": {
+      "run": 47623666999,
+      "result": "success after one retry of cancelled-before-start job"
+    },
+    "pages": {
+      "run": 47623665563,
+      "result": "success"
+    }
+  },
+  "legacyRecovery": {
+    "file": "data/natur/fauna/insekter_sommerfugler_og_larver.json",
+    "faults": [
+      "Stray nested array opener before enghvitvinge",
+      "Trailing comma after final record",
+      "Missing emne_pack and outer array closures"
+    ],
+    "recordsPreserved": 27,
+    "fieldEquality": true,
+    "activeManifestIncludesLegacyFile": false,
+    "activatedIds": [
+      "emne_fauna_sommerfugl_dagpafugloye"
+    ],
+    "unreviewedRecordsNotActivated": 26
+  },
+  "runtimePreservation": {
+    "previousTopLevelRecords": 361,
+    "previousFlattenedRecords": 435,
+    "allPreviousRecordsIdentical": true,
+    "newActiveIds": [
+      "emne_fauna_sommerfugl_dagpafugloye"
+    ],
+    "uniqueFaunaIdsAfter": 436,
+    "priorOriginalsPreserved": 70
+  },
+  "validation": {
+    "staticContracts": "75/75",
+    "natureMaps": "5/5; 436 fauna IDs; no missing references",
+    "placeOpen": "1538/1538",
+    "browser": "Full 72-original suite passed at both widths. Final landscape V3 subsequently tested using identical new-species assertion blocks at both widths, including error fallback."
+  },
+  "limitations": [
+    "Existing quiz IDs preserved as data references. No playable quiz or Knowledge integration claimed in illustration scope.",
+    "Legacy records other than dagpåfugløye are preserved but neither editorially certified nor activated.",
+    "AI illustrations are not diagnostic identification keys."
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "75 static contracts passed; full browser suite passed for 72 originals at 390 and 1440 px. After recomposing butterfly as landscape V3, unchanged final-species assertions rerun for both new species and legacy fallback at both widths; eight final card/detail screenshots manually inspected. All 435 previous runtime records and 70 registry entries unchanged. Five nature maps and 1538 place payloads validated. GitHub final-head CI and publication pending."
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/fauna-approval/neshornbille-card-390.png",
+      "sha256": "c301a4699270e36307d8c03f5b73d5540314bd24082ef8dc2da7558177c49644"
+    },
+    {
+      "path": "artifacts/fauna-approval/neshornbille-detail-390.png",
+      "sha256": "36d2eb02d89a62a8602483332bb30774899ff6ec515e9228de29dded8027b6ac"
+    },
+    {
+      "path": "artifacts/fauna-approval/neshornbille-card-1440.png",
+      "sha256": "7f903e3a7a622c4429b23b330913e7813862bf487578d8f6eebfbd672b67af3c"
+    },
+    {
+      "path": "artifacts/fauna-approval/neshornbille-detail-1440.png",
+      "sha256": "e405a5fa934737365d490b786df96be9a63046d4e2855237b20980b067303ac1"
+    },
+    {
+      "path": "artifacts/fauna-approval/dagpafugloye-card-390.png",
+      "sha256": "6e32d49b56e31cc733fbb0d6d52a2b0791fffb05b86adf6107adaa1148763f26"
+    },
+    {
+      "path": "artifacts/fauna-approval/dagpafugloye-detail-390.png",
+      "sha256": "f9a1833cf86350989e96e1a92aea0d225502af78eab2c5a80f62cec4d339a4b8"
+    },
+    {
+      "path": "artifacts/fauna-approval/dagpafugloye-card-1440.png",
+      "sha256": "c795d64d8d574f187c4b039fdc57aea40e7bdbf2475f4516e8bc476ad178ab5a"
+    },
+    {
+      "path": "artifacts/fauna-approval/dagpafugloye-detail-1440.png",
+      "sha256": "b16ec2cd0f4286b7164d84ce606e8c955f117ecee8a03fe3fc2a4480c49e025c"
+    }
+  ]
+}

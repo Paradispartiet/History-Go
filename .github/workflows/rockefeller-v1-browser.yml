@@ -1,6 +1,7 @@
 name: Rockefeller v1 browser QA
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - '.github/workflows/rockefeller-v1-browser.yml'
       - 'scripts/verify-rockefeller-fagverk-browser.mjs'
@@ -17,6 +18,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

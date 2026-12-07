@@ -1,0 +1,200 @@
+name: Oslo PlaceCards — real browser acceptance
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+    paths:
+      - 'data/places/by/oslo/places/aker_brygge.json'
+      - 'data/runtime/place-open/aker_brygge.json'
+      - 'data/people/by/oslo/aker_brygge/niels_torp.json'
+      - 'bilder/kort/people/niels_torp.jpg'
+      - 'tests/aker-brygge-niels-torp-portrait.test.mjs'
+      - 'data/brands/brands_by_place.json'
+      - 'data/brands/brands_master.json'
+      - 'data/brands/aker_brygge_asset_attributions.json'
+      - 'bilder/kort/brands/*.webp'
+      - 'js/ui/popup-utils.js'
+      - 'css/person-popup-v2.css'
+      - 'js/ui/person-popup-v2.js'
+      - 'js/ui/interactions.js'
+      - 'tests/person-popup-root-placement.test.mjs'
+      - 'css/popups.css'
+      - 'tests/aker-brygge-brand-publication.test.mjs'
+      - 'tests/aker-brygge-brand-place-boundaries.test.mjs'
+      - 'bilder/kort/structures/aker_brygge_*.webp'
+      - 'tests/aker-brygge-structures-real-browser.test.mjs'
+      - 'tests/aker-brygge-structures-placecard-real-browser.test.mjs'
+      - 'js/ui/place-rounds-visual-collections.js'
+      - 'css/place-rounds-fill-layout.css'
+      - 'css/place-sheet.css'
+      - '.github/workflows/aker-brygge-structures-placecard-browser.yml'
+      - 'data/places/by/oslo/places/tjuvholmen.json'
+      - 'data/runtime/place-open/tjuvholmen.json'
+      - 'data/runtime/place-open/astrup_fearnley.json'
+      - 'data/people/kunst/oslo/people_kunst_oslo.json'
+      - 'data/people/subkultur/oslo/people_subkultur_oslo.json'
+      - 'data/people/filantroper/oslo/people_filantroper_oslo.json'
+      - 'reports/place-production/tjuvholmen-people-portrait-rights-20261112.json'
+      - 'reports/place-production/tjuvholmen-objects-artworks-audit-20261112.json'
+      - 'tests/tjuvholmen-objects-artworks-source-audit.test.mjs'
+      - 'tests/tjuvholmen-people-portrait-rights.test.mjs'
+      - 'tests/tjuvholmen-generated-people-illustrations-candidates.test.mjs'
+      - 'reports/place-production/tjuvholmen-generated-people-illustration-candidates-20261112.json'
+      - 'reports/place-production/tjuvholmen-people-illustration-visual-qa-20261113.json'
+      - 'tests/tjuvholmen-people-illustration-visual-qa.test.mjs'
+      - 'tests/tjuvholmen-people-illustration-ui-disclosure.test.mjs'
+      - 'js/ui/place-card.js'
+      - 'css/placeCard.css'
+      - 'scripts/stage-tjuvholmen-people-illustrations.py'
+      - 'tests/tjuvholmen-people-illustration-importer.test.mjs'
+      - 'docs/TJUVHOLMEN_ILLUSTRATION_STAGING.md'
+      - 'bilder/kort/structures/**'
+      - 'bilder/kort/people/candidates/tjuvholmen/**'
+      - 'reports/place-production/tjuvholmen-generated-people-illustration-import.json'
+      - 'tests/tjuvholmen-structures-placecard-real-browser.test.mjs'
+      - '.github/workflows/tjuvholmen-structures-placecard-browser.yml'
+      - 'tests/akerselva-placecard-real-browser.test.mjs'
+      - 'tests/akerselva-fagverk-people-contract.test.mjs'
+      - 'data/people/naeringsliv/oslo/people_naeringsliv_oslo.json'
+      - 'data/people/natur/oslo/people_natur_oslo.json'
+      - 'data/people/naeringsliv/oslo/ovre_foss/halvor_schou.json'
+      - 'data/people/claims/naeringsliv/oslo/ovre_foss/halvor_schou.claims.json'
+      - 'data/people/claims/natur/oslo/knud_graah_voyenfallene.claims.json'
+      - 'data/runtime/place-open/akerselva.json'
+      - 'data/runtime/people-all/part-003.json'
+      - 'data/runtime/people-all/part-007.json'
+      - 'data/i18n/content/places/en.json'
+      - 'data/i18n/content/places/es.json'
+      - 'data/i18n/content/places/pt.json'
+      - 'data/places/by/oslo/places/akerselva.json'
+      - 'data/quizcards/naeringsliv/akerselva_quizcard_v1.json'
+      - '.github/workflows/akerselva-placecard-browser.yml'
+      - '.github/workflows/placecard-oslo-browser.yml'
+      - 'scripts/placecard-oslo-browser-routing.mjs'
+      - 'tests/placecard-oslo-browser-routing.test.mjs'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Browser suite (Akerselva preserves original dispatch default)
+        type: choice
+        required: true
+        default: akerselva
+        options: [akerselva, aker, tjuv, all]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oslo-placecard-browser-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    name: Oslo PlaceCards native browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify scoped routing
+        run: node --test tests/placecard-oslo-browser-routing.test.mjs
+      - name: Select original site suites
+        id: route
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          DISPATCH_TARGET: ${{ inputs.target }}
+        run: node scripts/placecard-oslo-browser-routing.mjs
+      - name: Install pinned dependencies once
+        id: dependencies
+        run: npm ci --no-audit --no-fund
+      - name: aker static acceptance
+        id: static_aker
+        if: ${{ !cancelled() && steps.route.outputs.aker == 'true' && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run place-open:check
+          node --test tests/aker-brygge-niels-torp-portrait.test.mjs tests/person-popup-root-placement.test.mjs
+          node --test tests/aker-brygge-brand-publication.test.mjs tests/aker-brygge-brand-place-boundaries.test.mjs tests/aker-brygge-brand-logo-candidates.test.mjs tests/aker-brygge-inline-svg-candidates.test.mjs tests/aker-brygge-svw-pdf-wordmark.test.mjs tests/aker-brygge-tiger-press-wordmark.test.mjs tests/aker-brygge-v1-contract.test.mjs
+      - name: tjuv static acceptance
+        id: static_tjuv
+        if: ${{ !cancelled() && steps.route.outputs.tjuv == 'true' && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run place-open:check
+          node --test tests/tjuvholmen-people-portrait-rights.test.mjs
+          node tests/tjuvholmen-generated-people-illustrations-candidates.test.mjs
+          node tests/tjuvholmen-people-illustration-visual-qa.test.mjs
+          node tests/tjuvholmen-people-illustration-ui-disclosure.test.mjs
+          node tests/tjuvholmen-people-illustration-importer.test.mjs
+          node tests/tjuvholmen-objects-artworks-source-audit.test.mjs
+      - name: akerselva static acceptance
+        id: static_akerselva
+        if: ${{ !cancelled() && steps.route.outputs.akerselva == 'true' && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/akerselva-vferdig-existing-quiz-contract.test.mjs tests/akerselva-quizcard-v1-contract.test.mjs tests/akerselva-fagverk-people-contract.test.mjs tests/akerselva-i18n-media-contract.test.mjs
+      - name: Install shared Playwright Chromium
+        id: chromium
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (steps.static_aker.outcome == 'success' || steps.static_tjuv.outcome == 'success') }}
+        run: npx playwright install --with-deps chromium
+      - name: aker final browser acceptance
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.aker == 'true' && steps.static_aker.outcome == 'success' && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset CHROME_BIN
+          node tests/aker-brygge-structures-real-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.aker == 'true' }}
+        with:
+          name: aker-brygge-structures-real-browser
+          path: artifacts/aker-brygge-structures-browser/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: tjuv final browser acceptance
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.tjuv == 'true' && steps.static_tjuv.outcome == 'success' && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset CHROME_BIN
+          node tests/tjuvholmen-structures-placecard-real-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.tjuv == 'true' }}
+        with:
+          name: tjuvholmen-structures-real-browser
+          path: artifacts/tjuvholmen-structures-browser/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: akerselva final browser acceptance
+        if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.akerselva == 'true' && steps.static_akerselva.outcome == 'success' }}
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          test -n "$CHROME_BIN"
+          export CHROME_BIN
+          "$CHROME_BIN" --version
+          node tests/akerselva-placecard-real-browser.test.mjs
+      - name: Upload screenshot and failure evidence
+        if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && steps.route.outputs.akerselva == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: akerselva-placecard-browser
+          path: artifacts/akerselva-placecard-browser
+          if-no-files-found: ignore
+          retention-days: 14

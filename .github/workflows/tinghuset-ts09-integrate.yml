@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: github.ref == 'refs/heads/content/oslo-ts-09-tinghuset-vferdig-20261111'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
