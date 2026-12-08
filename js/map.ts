@@ -25,6 +25,7 @@
   // WebGL detail circles. Use one native detail-dot renderer on those devices.
   const placeDetailMarkers = new Map();
   let placeDetailMarkerEventsBound = false;
+  let nativeLabelLayoutPending = false;
   let lastPlaceMarkerFeatures = [];
   const MAX_TOUCH_DETAIL_MARKERS = 240;
   const placeBadgeImages = new Map();
@@ -773,7 +774,7 @@
       entry.element.style.height = `${renderedSide.toFixed(2)}px`;
       entry.element.style.borderWidth = showBadge ? (side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px`) : showFavorite ? "0px" : "2px";
     }
-    updateNativeDetailLabelVisibility();
+    scheduleNativeDetailLabelLayout();
   }
 
   function syncPlaceAreaDomMarkers(features) {
@@ -955,14 +956,30 @@
     return Math.max(18, Math.min(42, 18 + (zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 8));
   }
 
-  function updateNativeDetailLabelVisibility() {
-    if (!MAP) return;
-    const entries = [...placeAreaMarkers.values(), ...placeDetailMarkers.values()];
-    for (const entry of entries) {
+  function hideNativeDetailLabels() {
+    for (const entry of [...placeAreaMarkers.values(), ...placeDetailMarkers.values()]) {
       if (!entry.label) continue;
       entry.label.style.display = "none";
       entry.label.style.visibility = "hidden";
     }
+  }
+
+  function scheduleNativeDetailLabelLayout() {
+    if (nativeLabelLayoutPending) return;
+    if (typeof window.requestAnimationFrame !== "function") {
+      updateNativeDetailLabelVisibility();
+      return;
+    }
+    nativeLabelLayoutPending = true;
+    window.requestAnimationFrame(() => {
+      nativeLabelLayoutPending = false;
+      updateNativeDetailLabelVisibility();
+    });
+  }
+
+  function updateNativeDetailLabelVisibility() {
+    if (!MAP) return;
+    hideNativeDetailLabels();
     const zoom = Number(MAP.getZoom ? MAP.getZoom() : START.zoom);
     if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM || MAP.isMoving && MAP.isMoving()) return;
     const container = MAP.getContainer ? MAP.getContainer() : document.getElementById("map");
@@ -971,26 +988,34 @@
     if (viewport.width <= 0 || viewport.height <= 0) return;
     const occupied = [];
     const obstacles = container.querySelectorAll(".maplibregl-marker, .hg-place-detail-marker, .hg-place-area-marker, [data-hg-map-collision-obstacle]");
-    for (const obstacle of obstacles) {
+    const controls = document.querySelectorAll(".map-controls");
+    for (const obstacle of [...obstacles, ...controls]) {
+      if (obstacle.style.opacity === "0" || obstacle.hidden) continue;
       const rect = obstacle.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0 && rect.right > viewport.left && rect.left < viewport.right && rect.bottom > viewport.top && rect.top < viewport.bottom) occupied.push(rect);
     }
+    const entries = [...placeAreaMarkers.values(), ...placeDetailMarkers.values()];
     const maxLabels = zoom < 16 ? 48 : 90;
     let shown = 0;
     for (const entry of entries) {
       const label = entry.label;
       if (!label || !label.textContent || shown >= maxLabels || entry.element.style.opacity === "0") continue;
       label.style.display = "block";
-      const rect = label.getBoundingClientRect();
-      const inside = rect.width > 0 && rect.height > 0 && rect.left >= viewport.left + 4 && rect.right <= viewport.right - 4 && rect.top >= viewport.top + 4 && rect.bottom <= viewport.bottom - 4;
-      const collides = occupied.some((other) => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
-      if (!inside || collides) {
-        label.style.display = "none";
-        continue;
+      let accepted = false;
+      for (const side of ["below", "above"]) {
+        label.style.top = side === "below" ? "calc(100% + 7px)" : "auto";
+        label.style.bottom = side === "above" ? "calc(100% + 7px)" : "auto";
+        const rect = label.getBoundingClientRect();
+        const inside = rect.width > 0 && rect.height > 0 && rect.left >= viewport.left + 4 && rect.right <= viewport.right - 4 && rect.top >= viewport.top + 4 && rect.bottom <= viewport.bottom - 4;
+        const collides = occupied.some((other) => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
+        if (!inside || collides) continue;
+        occupied.push(rect);
+        label.style.visibility = "visible";
+        shown++;
+        accepted = true;
+        break;
       }
-      occupied.push(rect);
-      label.style.visibility = "visible";
-      shown++;
+      if (!accepted) label.style.display = "none";
     }
   }
 
@@ -1013,7 +1038,7 @@
       entry.element.style.height = `${size.toFixed(2)}px`;
       entry.element.style.borderWidth = showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
     }
-    updateNativeDetailLabelVisibility();
+    scheduleNativeDetailLabelLayout();
   }
 
   function syncPlaceDetailDomMarkers(features) {
@@ -1022,9 +1047,10 @@
     if (!placeDetailMarkerEventsBound) {
       const onViewportChanged = () => syncPlaceDetailDomMarkers(lastPlaceMarkerFeatures);
       MAP.on("zoom", updateNativeDetailDotSizes);
-      MAP.on("movestart", updateNativeDetailLabelVisibility);
-      MAP.on("resize", updateNativeDetailLabelVisibility);
+      MAP.on("movestart", hideNativeDetailLabels);
+      MAP.on("resize", scheduleNativeDetailLabelLayout);
       MAP.on("moveend", onViewportChanged);
+      MAP.on("moveend", scheduleNativeDetailLabelLayout);
       MAP.on("zoomend", onViewportChanged);
       placeDetailMarkerEventsBound = true;
     }
