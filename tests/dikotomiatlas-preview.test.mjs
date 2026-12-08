@@ -5,11 +5,11 @@ import {searchAtlas,quizResult,relatedAtlasItems} from "../js/leksikon/dikotomia
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const data=JSON.parse(read("data/leksikon/sprak/dikotomiatlas/preview.json"));
 test("all original conflict IDs, references and meta drafts survive",()=>{
- assert.equal(data.articles.length,218);
- assert.equal(new Set(data.articles.map(a=>a.id)).size,218);
+ assert.equal(data.articles.length,224);
+ assert.equal(new Set(data.articles.map(a=>a.id)).size,224);
  assert.equal(data.articles.filter(a=>a.kind==="conflict").length,57);
  assert.equal(data.articles.filter(a=>a.kind==="meta").length,8);
- assert.equal(data.articles.filter(a=>a.kind==="general").length,153);
+ assert.equal(data.articles.filter(a=>a.kind==="general").length,159);
  assert.ok(data.articles.filter(a=>a.kind==="general").every(a=>a.external_sources.length&&a.example_origin==="constructed"));
  assert.equal(data.articles.reduce((n,a)=>n+(a.source_refs?.length??0),0),58);
  assert.ok(data.articles.every(a=>a.status==="editorial_draft"));
@@ -31,7 +31,7 @@ test("both poles, normalization and filters",()=>{
  assert.equal(searchAtlas(data,{query:"zzqqzzqq"}).total,0);
 });
 test("view selection and pagination",()=>{
- assert.equal(searchAtlas(data).total,218);
+ assert.equal(searchAtlas(data).total,224);
  assert.equal(searchAtlas(data,{view:"candidates"}).total,3302);
  assert.equal(searchAtlas(data,{view:"multi"}).total,4);
  assert.equal(searchAtlas(data,{view:"candidates",page:9999}).page,110);
@@ -39,13 +39,13 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,105);
- assert.equal(new Set(q.map(x=>x.id)).size,105);
+ assert.equal(q.length,111);
+ assert.equal(new Set(q.map(x=>x.id)).size,111);
  assert.ok(q.every(x=>typeof x.id==='string'&&x.id.length));
  assert.deepEqual(q.slice(0,6).map(x=>x.id),['legacy-q1','legacy-q2','legacy-q3','legacy-q4','legacy-q5','legacy-q6']);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[35,35,35]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:105,correct:105,total:105});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:105});
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[37,37,37]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:111,correct:111,total:111});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:111});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -188,4 +188,16 @@ test("epistemological distinctions and links",()=>{
  assert.ok(searchAtlas(data,{subject:"filosofi",query:"underbestemmelse",limit:60}).items.some(a=>a.id===item.id));
  assert.ok(relatedAtlasItems(data,item).some(a=>a.id==="general:observasjon_teori"));
  assert.ok(relatedAtlasItems(data,all.find(a=>a.id==="general:observasjon_teori")).some(a=>a.id===item.id));
+});
+
+test("epistemological supplement preserves parallel pilot",()=>{
+ const all=[...data.articles,...data.patterns];
+ const fresh=data.articles.filter(a=>a.editorial_source.endsWith("dikotomier-epistemologi-pilot-01.json"));
+ assert.equal(fresh.length,6);
+ assert.ok(fresh.every(a=>a.related_article_ids.every(id=>all.some(x=>x.id===id))));
+ assert.equal(data.quiz.questions.filter(q=>q.id.startsWith("epistemology-supplement-q")).length,6);
+ assert.equal(data.articles.filter(a=>a.id==="general:skepsis_dogmatisme").length,1);
+ const item=fresh.find(a=>a.id==="general:fravaer_belegg_belegg_fravaer");
+ assert.ok(searchAtlas(data,{query:"belegg for fravær",limit:60}).items.some(a=>a.id===item.id));
+ assert.ok(relatedAtlasItems(data,item).some(a=>a.id==="general:bekreftelse_manglende_bekreftelse"));
 });
