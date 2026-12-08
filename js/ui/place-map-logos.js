@@ -30,7 +30,11 @@
       }).catch(() => {});
     return pending;
   }
-  window.HGPlaceMapLogos = Object.freeze({ get, load });
+  function getMapSource(placeId, zoom, badges, favorites) {
+    return badges && !favorites && Number(zoom) >= 15.8 ? (get(placeId)?.src || "") : "";
+  }
+  window.HGPlaceMapLogos = Object.freeze({ get, load, getMapSource });
+  void load().then(() => window.HGMap?.refreshMarkers?.());
   if (!card) return;
 
   let image = null;
