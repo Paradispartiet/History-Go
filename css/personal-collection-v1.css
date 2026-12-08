@@ -271,6 +271,119 @@ body.profile-page .profile-stat-card span{color:var(--pc-text)!important}
 .profile-page .btn:not(.profile-login-button),
 .profile-page button.btn{--accent-color:var(--pc-accent)}
 
+
+/* Dark Contrast V6 — object galleries within Min samling, not account/profile controls.
+   Preserve original art, existing object actions, earned status and search visibility. */
+body.profile-page #collectionCardsSection,
+body.profile-page #peopleLibrary,
+body.profile-page #badgeLibrary{
+  background:#080808!important;
+  border-color:#404040!important;
+  box-shadow:none!important;
+}
+body.profile-page #collectionCardsSection .section-head,
+body.profile-page #peopleLibrary .section-head,
+body.profile-page #badgeLibrary .section-head{
+  border-bottom:1px solid #404040;
+  padding-bottom:12px;
+  margin-bottom:14px;
+}
+body.profile-page #collectionCardsSection #collectionCardsBody{
+  grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr));
+  gap:14px!important;
+  max-height:none;
+  overflow:visible!important;
+}
+body.profile-page #collectionCardsSection .collection-card{
+  background:#101010;
+  border:1px solid #404040;
+  padding:8px;
+  border-radius:12px;
+}
+body.profile-page #collectionCardsSection .collection-card img{
+  aspect-ratio:4/3;
+  object-fit:contain;
+  background:#181818;
+  border:1px solid #505050;
+  border-radius:6px;
+}
+body.profile-page #collectionCardsSection .collection-card:hover img{transform:none;}
+body.profile-page #collectionCardsSection .collection-card-name{
+  overflow-wrap:anywhere;
+  color:#f5f7f8;
+  line-height:1.35;
+}
+body.profile-page #collectionCardsSection .collection-card-year{color:#b8b8b8;}
+body.profile-page #badgeLibrary #merits,
+body.profile-page #peopleLibrary #peopleGrid{
+  grid-template-columns:repeat(auto-fill,minmax(min(126px,100%),1fr))!important;
+  justify-content:start;
+  justify-items:stretch;
+  gap:12px!important;
+}
+body.profile-page #badgeLibrary .badge-mini,
+body.profile-page #peopleLibrary .avatar-card{
+  background:#101010!important;
+  border-color:#404040!important;
+  padding:12px 8px;
+  box-shadow:none;
+}
+body.profile-page #badgeLibrary .badge-wrapper{
+  width:min(100%,96px);
+  height:auto;
+  aspect-ratio:1;
+  display:block;
+  margin:0 auto 10px;
+}
+body.profile-page #badgeLibrary .badge-mini-icon{
+  width:100%;
+  height:100%;
+  aspect-ratio:1;
+  object-fit:contain;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+body.profile-page #badgeLibrary .badge-mini-level{color:#edcf78;overflow-wrap:anywhere;}
+body.profile-page #peopleLibrary .avatar-img{
+  width:min(100%,88px);
+  height:auto;
+  aspect-ratio:1;
+}
+body.profile-page #peopleLibrary .avatar-name{overflow-wrap:anywhere;color:#f5f7f8;}
+body.profile-page #badgeLibrary .badge-mini[hidden],
+body.profile-page #peopleLibrary .avatar-card[hidden]{display:none!important;}
+body.profile-page .collection-recent-section{
+  background:#080808;
+  border-color:#404040;
+  box-shadow:none;
+}
+body.profile-page .collection-recent-card:not(.is-empty){background:#101010;border-color:#404040;}
+body.profile-page .collection-recent-card[data-recent-type="badge"]>img{
+  object-fit:contain;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+body.profile-page .collection-recent-card strong{white-space:normal;overflow-wrap:anywhere;}
+body.profile-page .collection-recent-card :is(a,button){min-height:44px;display:inline-flex;align-items:center;}
+body.profile-page #badgeLibrary .collection-library-search input,
+body.profile-page #peopleLibrary .collection-library-search input{min-height:44px;border-color:#666;}
+body.profile-page .collection-recent-card :is(a,button):focus-visible,
+body.profile-page #badgeLibrary input:focus-visible,
+body.profile-page #peopleLibrary input:focus-visible{outline:2px solid #edcf78;outline-offset:-2px;}
+@media(max-width:600px){
+  body.profile-page #collectionCardsSection #collectionCardsBody{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px!important;
+  }
+  body.profile-page #badgeLibrary #merits,
+  body.profile-page #peopleLibrary #peopleGrid{
+    grid-template-columns:repeat(auto-fill,minmax(min(110px,100%),1fr))!important;
+    gap:8px!important;
+  }
+}
+
 /* ---------- knowledge: same personal collection language ---------- */
 body.knowledge-v2-page{
   --kv2-bg:var(--pc-bg)!important;
@@ -344,4 +457,47 @@ body.knowledge-v2-page{
   .collection-library-search{width:100%;justify-content:space-between}
   .collection-library-search input{width:min(230px,62vw)}
   .knowledge-v2-shell{width:min(100% - 20px,1060px)!important}
+}
+
+/* Dark Contrast V7 — profile identity and navigation, not collection galleries.
+   All explanatory text remains on neutral dark surfaces. */
+body.profile-page .profile-tabs{
+  background:#080808!important;
+  border-bottom-color:#404040!important;
+}
+body.profile-page .profile-tab{color:#b8b8b8!important;min-height:44px;}
+body.profile-page .profile-tab.is-active{
+  background:#f2f0ec!important;
+  color:#151515!important;
+  box-shadow:none!important;
+}
+body.profile-page .profile-more-trigger{min-height:44px;color:#b8b8b8;}
+body.profile-page .profile-more-trigger.is-active{
+  background:#f2f0ec;color:#151515;box-shadow:none;
+}
+body.profile-page .collection-home-hero{
+  background:#080808;
+  border-color:#404040;
+  box-shadow:none;
+}
+body.profile-page .collection-home-copy .collection-kicker{color:#edcf78;}
+body.profile-page .collection-home-copy h1{line-height:1.05;overflow-wrap:anywhere;}
+body.profile-page .collection-home-copy>p{color:#b8b8b8;}
+body.profile-page .collection-home-actions .collection-action{min-height:44px;}
+body.profile-page .collection-home-actions .collection-action.primary{
+  background:#f2f0ec;border-color:#f2f0ec;color:#151515;box-shadow:none;
+}
+body.profile-page .collection-home-metrics{background:#101010;}
+body.profile-page .collection-metric{border-color:#404040;--metric-accent:#edcf78;}
+body.profile-page .collection-metric[data-metric-kind="place"]{--metric-accent:#72b8ff;}
+body.profile-page .collection-metric[data-metric-kind="knowledge"]{--metric-accent:#bca8ff;}
+body.profile-page .collection-metric[data-metric-kind="people"]{--metric-accent:#e9ae8c;}
+body.profile-page .collection-metric strong{color:var(--metric-accent);}
+body.profile-page .collection-metric::before{background:var(--metric-accent);box-shadow:none;}
+body.profile-page .collection-metric span{color:#b8b8b8;}
+body.profile-page .collection-overview-card{background:#101010!important;border-color:#404040!important;}
+body.profile-page .collection-overview-card small{color:#b8b8b8;}
+body.profile-page .collection-overview-card strong{color:#edcf78;}
+body.profile-page :is(.profile-tab,.profile-more-trigger,.profile-more-menu button,.collection-home-actions .collection-action,.collection-overview-card):focus-visible{
+  outline:2px solid #edcf78;outline-offset:-2px;
 }
