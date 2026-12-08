@@ -31,7 +31,20 @@
   function splitClaims(value) {
     const raw = text(value).replace(/\r\n?/g, "\n").replace(/\n[•·*-]?\s*/g, ". ").trim();
     if (!raw) return [];
-    return unique(raw.split(/(?<=[.!?])\s+|;\s+(?=[A-ZÆØÅ0-9])/u).map((claim) => text(claim).replace(/^[•·*-]+\s*/, "").replace(/^(kunnskap|forklaring|fakta?|fact)\s*:\s*/i, "").replace(/\s+/g, " ")).filter((claim) => claim.length >= 8));
+    const claims = [];
+    let start = 0;
+    const boundaries = /(?<=[.!?])\s+|;\s+(?=[A-ZÆØÅ0-9])/gu;
+    let boundary;
+    while ((boundary = boundaries.exec(raw)) !== null) {
+      const index = boundary.index;
+      const ordinalDay = /(?:^|\D)(?:0?[1-9]|[12]\d|3[01])\.$/.test(raw.slice(0, index));
+      const month = /^(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\b/iu.test(raw.slice(index + boundary[0].length));
+      if (ordinalDay && month && /^\s/.test(boundary[0])) continue;
+      claims.push(raw.slice(start, index));
+      start = index + boundary[0].length;
+    }
+    claims.push(raw.slice(start));
+    return unique(claims.map((claim) => text(claim).replace(/^[•·*-]+\s*/, "").replace(/^(kunnskap|forklaring|fakta?|fact)\s*:\s*/i, "").replace(/\s+/g, " ")).filter((claim) => claim.length >= 8));
   }
   function isQuestion(value) {
     return /[?]\s*$/.test(text(value));
@@ -147,6 +160,131 @@
   };
   var knowledgeClaimCore_default = claimCore;
 
+  // js/knowledgeCanonicalRegistry.ts
+  var MANIFEST = "data/knowledge/knowledge_manifest.json";
+  var links = ["emne_ids", "concept_ids", "term_ids", "story_ids"];
+  var string = (value) => String(value != null ? value : "").trim();
+  var list = (value) => Array.isArray(value) ? value.map(string).filter(Boolean) : [];
+  function mergeDeliveryContexts(...groups) {
+    const rows = /* @__PURE__ */ new Map();
+    for (const group of groups) {
+      for (const row of Array.isArray(group) ? group : []) {
+        if (!row || typeof row !== "object") continue;
+        rows.set(JSON.stringify(row), row);
+      }
+    }
+    return Array.from(rows.values());
+  }
+  function deliveryContext(record2) {
+    var _a, _b, _c;
+    return {
+      subject_id: string(record2.subject_id || record2.fagkart_category_id),
+      target_id: string(record2.target_id || ((_a = record2.source) == null ? void 0 : _a.target_id)),
+      set_id: string(record2.set_id || ((_b = record2.source) == null ? void 0 : _b.quiz_id)),
+      question_id: string(record2.source_question_id || ((_c = record2.source) == null ? void 0 : _c.question_id)),
+      text: string(record2.text),
+      emne_ids: list(record2.emne_ids),
+      concept_ids: list(record2.concept_ids),
+      term_ids: list(record2.term_ids),
+      story_ids: list(record2.story_ids)
+    };
+  }
+  function createCanonicalKnowledgeRegistry(root2) {
+    let units = /* @__PURE__ */ new Map();
+    let conflicts = /* @__PURE__ */ new Set();
+    let status = "pending";
+    let pending = null;
+    function canLoad() {
+      var _a, _b;
+      return typeof root2.fetch === "function" && !!(((_a = root2.document) == null ? void 0 : _a.baseURI) || ((_b = root2.location) == null ? void 0 : _b.href));
+    }
+    async function load() {
+      if (pending) return pending;
+      if (status === "ready") return { status, units: units.size, conflicts: conflicts.size };
+      if (!canLoad()) return { status };
+      pending = (async () => {
+        var _a, _b;
+        try {
+          const manifestUrl = new URL(MANIFEST, ((_a = root2.document) == null ? void 0 : _a.baseURI) || root2.location.href);
+          const fetchJson = async (url) => {
+            const response = await root2.fetch(url.toString(), { cache: "default" });
+            if (!response.ok) throw new Error(`Canonical Knowledge HTTP ${response.status}`);
+            return response.json();
+          };
+          const manifest = await fetchJson(manifestUrl);
+          const runtime = manifest.runtime || {};
+          const paths = new Set([
+            (_b = runtime.canonicalRegistries) == null ? void 0 : _b.knowledge_units,
+            ...Object.values(runtime.subjectCanonicalRegistries || {}).map((row) => row.knowledge_units)
+          ].filter((path) => typeof path === "string" && !!path));
+          if (!paths.size) throw new Error("Canonical Knowledge manifest has no unit registries");
+          const registries = await Promise.all(Array.from(paths, (path) => fetchJson(new URL(path, manifestUrl))));
+          const next = /* @__PURE__ */ new Map();
+          const invalid = /* @__PURE__ */ new Set();
+          for (const registry of registries) {
+            if (!Array.isArray(registry.units)) throw new Error("Canonical Knowledge registry has no units array");
+            for (const unit of registry.units) {
+              const id = typeof (unit == null ? void 0 : unit.knowledge_unit_id) === "string" ? unit.knowledge_unit_id : "";
+              if (!id) throw new Error("Canonical Knowledge unit has no ID");
+              const row = {
+                knowledge_unit_id: id,
+                subject_id: typeof unit.subject_id === "string" ? unit.subject_id : "",
+                canonical_claim: typeof unit.canonical_claim === "string" ? unit.canonical_claim : "",
+                sources: Array.isArray(unit.sources) ? unit.sources : []
+              };
+              for (const field of links) row[field] = Array.isArray(unit[field]) ? unit[field].slice() : [];
+              if (!row.subject_id.trim() || row.subject_id !== row.subject_id.trim() || !row.canonical_claim.trim() || links.some((field) => unit[field] != null && (!Array.isArray(unit[field]) || unit[field].some((id2) => typeof id2 !== "string" || !id2.trim() || id2 !== id2.trim())))) {
+                invalid.add(id);
+                continue;
+              }
+              const previous = next.get(id);
+              if (previous && JSON.stringify(previous) !== JSON.stringify(row)) invalid.add(id);
+              else next.set(id, row);
+            }
+          }
+          units = next;
+          conflicts = invalid;
+          status = "ready";
+          return { status, units: units.size, conflicts: conflicts.size };
+        } catch {
+          status = "unavailable";
+          return { status };
+        } finally {
+          pending = null;
+        }
+      })();
+      return pending;
+    }
+    function resolve(record2) {
+      const id = record2.knowledge_unit_id || record2.unit_id;
+      if (typeof id !== "string") return record2;
+      if (!id.startsWith("ku_")) return record2;
+      const unit = units.get(id);
+      if (!unit && record2.canonical_id_origin === "legacy_generated") return record2;
+      const resolution = status !== "ready" ? status : conflicts.has(id) ? "conflict" : unit ? "resolved" : "not_found";
+      const previous = record2.canonical_resolution;
+      const previouslyResolved = (previous == null ? void 0 : previous.knowledge_unit_id) === id && (previous.status === "resolved" || previous.previously_resolved === true);
+      const contexts = Array.isArray(record2.delivery_contexts) && record2.delivery_contexts.length ? record2.delivery_contexts : [deliveryContext(record2)];
+      const next = {
+        ...record2,
+        delivery_contexts: contexts,
+        canonical_resolution: { status: resolution, knowledge_unit_id: id, ...previouslyResolved ? { previously_resolved: true } : {} }
+      };
+      if (resolution !== "resolved") {
+        next.link_status = string(record2.link_status).startsWith("legacy_") ? record2.link_status : "canonical_unresolved";
+        return next;
+      }
+      next.subject_id = unit.subject_id;
+      next.fagkart_category_id = unit.subject_id;
+      next.text = unit.canonical_claim;
+      next.canonical_sources = unit.sources;
+      for (const field of links) next[field] = unit[field].slice();
+      next.link_status = "canonical_registry";
+      return next;
+    }
+    return { load, resolve, canLoad };
+  }
+
   // js/knowledgeQuizMemory.ts
   var STORAGE_KEY = "hg_knowledge_memory_v1";
   var REVIEW_REQUEST_KEY = "hg_quiz_review_request_v1";
@@ -226,12 +364,12 @@
     return Array.from(rows.values());
   }
   function explicitUnitIds(question, fallback) {
-    return unique2([
+    const explicit = unique2([
       question.primary_knowledge_unit_id,
       question.knowledge_unit_id,
-      question.knowledge_unit_ids,
-      question.quiz_id || question.quizId || question.id || fallback
+      question.knowledge_unit_ids
     ]);
+    return explicit.length ? explicit : [text2(question.quiz_id || question.quizId || question.id || fallback)];
   }
   function buildCorrectQuestionKeys(result) {
     const keys = /* @__PURE__ */ new Set();
@@ -325,8 +463,22 @@
       reading: { state: "collected" }
     };
   }
-  function splitUnit(unitValue) {
+  function splitUnit(unitValue, canonicalizeRecord) {
     const unit = object(unitValue);
+    const canonicalIds = unique2([unit.knowledge_unit_ids, unit.knowledge_unit_id, unit.unit_id]).filter((id) => id.startsWith("ku_"));
+    const registered = canonicalIds.map((id) => canonicalizeRecord({ ...unit, unit_id: id, knowledge_unit_id: id, knowledge_unit_ids: [id] }));
+    if (registered.length && registered.every((row) => {
+      var _a, _b;
+      return ((_a = row.canonical_resolution) == null ? void 0 : _a.status) === "resolved" || ((_b = row.canonical_resolution) == null ? void 0 : _b.previously_resolved);
+    })) {
+      return registered.map((row) => {
+        const next = { ...row, kind: knowledgeClaimCore_default.inferKind(unit), topic: knowledgeClaimCore_default.cleanTopic(unit.topic, unit.kind) };
+        delete next.question;
+        delete next.answer;
+        delete next.trivia;
+        return next;
+      });
+    }
     const claims = knowledgeClaimCore_default.extractTextClaims(unit.text, { question: unit.question, answer: unit.answer });
     if (!claims.length) return [];
     const kind = knowledgeClaimCore_default.inferKind(unit);
@@ -345,7 +497,7 @@
       next.topic = knowledgeClaimCore_default.cleanTopic(unit.topic, kind);
       next.text = claim;
       next.quality = { version: QUALITY_VERSION, source: "canonical_typescript_quiz_memory", split_from_question: claims.length > 1 };
-      return next;
+      return canonicalizeRecord(next);
     });
   }
   function mergeAssessment(aValue, bValue) {
@@ -357,7 +509,7 @@
   function dedupeUnits(units) {
     const rows = /* @__PURE__ */ new Map();
     for (const unit of units) {
-      const key = knowledgeClaimCore_default.normalized(unit.text);
+      const key = stableId(unit.source_question_id, unit.knowledge_unit_id, knowledgeClaimCore_default.normalized(unit.text));
       if (!key) continue;
       const previous = rows.get(key);
       if (!previous) {
@@ -390,7 +542,7 @@
       schema: SCHEMA,
       updated_at: null,
       bundles: {},
-      indexes: { by_subject: {}, by_target: {}, by_emne: {}, by_concept: {}, mastered: [], needs_review: [] }
+      indexes: { by_subject: {}, by_delivery_subject: {}, by_target: {}, by_emne: {}, by_concept: {}, mastered: [], needs_review: [] }
     };
   }
   function rebuildBundleIndexes(bundle) {
@@ -408,11 +560,11 @@
     };
     return bundle;
   }
-  function sanitizeBundle(bundleValue) {
+  function sanitizeBundle(bundleValue, canonicalizeRecord = (value) => value) {
     const bundle = object(bundleValue);
     if (!Object.keys(bundle).length) return bundle;
     const original = array2(bundle.knowledge_units);
-    const knowledgeUnits = dedupeUnits(original.flatMap(splitUnit));
+    const knowledgeUnits = dedupeUnits(original.flatMap((unit) => splitUnit(unit, canonicalizeRecord)));
     const blocked = new Set(knowledgeUnits.map((unit) => knowledgeClaimCore_default.normalized(unit.text)));
     return rebuildBundleIndexes({
       ...bundle,
@@ -429,7 +581,7 @@
       }
     });
   }
-  function buildQuizKnowledgeBundle(inputValue = {}) {
+  function buildQuizKnowledgeBundle(inputValue = {}, canonicalizeRecord = (value) => value) {
     var _a, _b, _c, _d, _e;
     const input = object(inputValue);
     const setBlock = object(input.setBlock);
@@ -467,9 +619,11 @@
       artifacts: top.artifacts,
       building_stories: top.buildingStories,
       conflicts: top.conflicts
-    });
+    }, canonicalizeRecord);
   }
-  function createQuizKnowledgeMemory({ root: root2, upsertEntry: upsertEntry2, normalizeSubjectId: normalizeSubjectId2 }) {
+  function createQuizKnowledgeMemory({ root: root2, upsertEntry: upsertEntry2, normalizeSubjectId: normalizeSubjectId2, canonicalizeRecord = (value) => value, loadCanonicalKnowledge }) {
+    const sanitizeMemoryBundle = (value) => sanitizeBundle(value, canonicalizeRecord);
+    const buildMemoryBundle = (value = {}) => buildQuizKnowledgeBundle(value, canonicalizeRecord);
     const fetchCache = /* @__PURE__ */ new Map();
     let pendingBundle = null;
     let summaryObserver = null;
@@ -484,13 +638,14 @@
       const indexes = emptyMemory().indexes;
       for (const bundle of Object.values(object(memory.bundles))) {
         const bundleId = text2(bundle.bundle_id);
-        addIndex(indexes.by_subject, bundle.subject_id, bundleId);
+        addIndex(indexes.by_delivery_subject, bundle.subject_id, bundleId);
         addIndex(indexes.by_target, bundle.target_id, bundleId);
         array2((_a = bundle.indexes) == null ? void 0 : _a.emne_ids).forEach((id) => addIndex(indexes.by_emne, id, bundleId));
         array2((_b = bundle.indexes) == null ? void 0 : _b.concepts).forEach((id) => addIndex(indexes.by_concept, id, bundleId));
         array2(bundle.knowledge_units).forEach((unit) => {
           var _a2, _b2;
-          const row = { bundle_id: bundleId, unit_id: unit.unit_id, target_id: bundle.target_id, subject_id: bundle.subject_id };
+          addIndex(indexes.by_subject, unit.subject_id || bundle.subject_id, bundleId);
+          const row = { bundle_id: bundleId, unit_id: unit.unit_id, question_id: unit.source_question_id, target_id: bundle.target_id, subject_id: unit.subject_id || bundle.subject_id, delivery_subject_id: bundle.subject_id };
           if (((_a2 = unit.assessment) == null ? void 0 : _a2.state) === "mastered") indexes.mastered.push(row);
           if (((_b2 = unit.assessment) == null ? void 0 : _b2.state) === "needs_review") indexes.needs_review.push(row);
         });
@@ -506,7 +661,7 @@
         const next = { ...parsed, bundles: { ...parsed.bundles } };
         let changed = false;
         for (const [bundleId, bundle] of Object.entries(next.bundles)) {
-          const clean = sanitizeBundle(bundle);
+          const clean = sanitizeMemoryBundle(bundle);
           next.bundles[bundleId] = clean;
           if (JSON.stringify(clean) !== JSON.stringify(bundle)) changed = true;
         }
@@ -521,7 +676,7 @@
       return { type: "quiz_memory", target_id: text2(bundle.target_id), quiz_id: text2(bundle.set_id), source_file: text2(bundle.source_file), ...extra };
     }
     function unitEntry(bundle, unit) {
-      var _a, _b, _c, _d;
+      var _a, _b, _c, _d, _e, _f;
       const unitId = text2(unit.unit_id || unit.id);
       const emneIds = unique2([unit.emne_ids]);
       return {
@@ -529,8 +684,12 @@
         version: 2,
         id: `quiz_memory::${text2(bundle.bundle_id)}::${unitId}`,
         knowledge_unit_id: unitId,
-        subject_id: normalizeSubjectId2(bundle.subject_id),
-        fagkart_category_id: normalizeSubjectId2(bundle.subject_id),
+        subject_id: normalizeSubjectId2(unit.subject_id || bundle.subject_id),
+        fagkart_category_id: normalizeSubjectId2(unit.subject_id || bundle.subject_id),
+        delivery_contexts: unit.delivery_contexts,
+        canonical_resolution: unit.canonical_resolution,
+        canonical_sources: unit.canonical_sources,
+        source_question_id: text2(unit.source_question_id),
         emne_ids: emneIds,
         concept_ids: unique2([unit.concept_ids]),
         term_ids: unique2([unit.term_ids]),
@@ -554,6 +713,14 @@
           reading_state: text2(((_a = unit.reading) == null ? void 0 : _a.state) || ((_b = bundle.reading) == null ? void 0 : _b.state) || "collected"),
           assessment_state: text2((_c = unit.assessment) == null ? void 0 : _c.state),
           correct: ((_d = unit.assessment) == null ? void 0 : _d.correct) === true
+        },
+        memory_evidence_by_question: {
+          [stableId(bundle.bundle_id, unit.source_question_id || unitId)]: {
+            bundle_id: text2(bundle.bundle_id),
+            question_id: text2(unit.source_question_id),
+            assessment_state: text2((_e = unit.assessment) == null ? void 0 : _e.state),
+            correct: ((_f = unit.assessment) == null ? void 0 : _f.correct) === true
+          }
         }
       };
     }
@@ -613,7 +780,7 @@
     }
     function saveBundle(bundleValue) {
       var _a, _b, _c;
-      const bundle = sanitizeBundle(bundleValue);
+      const bundle = sanitizeMemoryBundle(bundleValue);
       if (!bundle.bundle_id) return null;
       const memory = readMemory();
       const previous = object((_a = memory.bundles) == null ? void 0 : _a[bundle.bundle_id]);
@@ -673,10 +840,7 @@
       }).map((unit) => unit.source_question_id || unit.unit_id));
     }
     function reviewCount(bundleValue) {
-      return array2(object(bundleValue).knowledge_units).filter((unit) => {
-        var _a;
-        return ((_a = unit.assessment) == null ? void 0 : _a.state) === "needs_review";
-      }).length;
+      return reviewQuestionIds(bundleValue).length;
     }
     function applyReviewBundle(bundleIdValue, reviewedValue) {
       var _a, _b, _c;
@@ -684,7 +848,7 @@
       const memory = readMemory();
       const existing = object((_a = memory.bundles) == null ? void 0 : _a[bundleId]);
       if (!bundleId || !Object.keys(existing).length) return null;
-      const reviewed = sanitizeBundle(reviewedValue);
+      const reviewed = sanitizeMemoryBundle(reviewedValue);
       const reviewedByQuestion = /* @__PURE__ */ new Map();
       array2(reviewed.knowledge_units).forEach((unit) => {
         const questionId = text2(unit.source_question_id || unit.unit_id);
@@ -768,17 +932,16 @@
     function memorySummary(memory = readMemory()) {
       const bundles = Object.values(object(memory.bundles));
       const units = bundles.flatMap((bundle) => array2(bundle.knowledge_units));
+      const countUnits = (rows) => new Set(rows.map((unit) => text2(unit.knowledge_unit_id || unit.unit_id))).size;
       return {
         bundle_count: bundles.length,
-        knowledge_unit_count: units.length,
-        mastered_count: units.filter((unit) => {
+        knowledge_unit_count: countUnits(units),
+        encounter_count: units.length,
+        mastered_count: countUnits(units.filter((unit) => {
           var _a;
           return ((_a = unit.assessment) == null ? void 0 : _a.state) === "mastered";
-        }).length,
-        review_count: units.filter((unit) => {
-          var _a;
-          return ((_a = unit.assessment) == null ? void 0 : _a.state) === "needs_review";
-        }).length,
+        })),
+        review_count: bundles.reduce((sum, bundle) => sum + reviewCount(bundle), 0),
         read_bundle_count: bundles.filter((bundle) => {
           var _a;
           return ((_a = bundle.reading) == null ? void 0 : _a.state) === "read";
@@ -861,8 +1024,8 @@
       };
     }
     function renderChips(values) {
-      const list = unique2(values).slice(0, 18);
-      return list.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${list.map((item) => `<span style="border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 8px;font-size:.78rem">${escapeHtml(item)}</span>`).join("")}</div>` : "";
+      const list2 = unique2(values).slice(0, 18);
+      return list2.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${list2.map((item) => `<span style="border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 8px;font-size:.78rem">${escapeHtml(item)}</span>`).join("")}</div>` : "";
     }
     function knowledgePopupHtml(bundle) {
       const units = array2(bundle.knowledge_units);
@@ -966,8 +1129,9 @@
       try {
         const detail = object(detailValue);
         const context = await resolveSetContext(detail);
+        if (context.questions.some((q) => unique2([q.primary_knowledge_unit_id, q.knowledge_unit_id, q.knowledge_unit_ids]).some((id) => id.startsWith("ku_")))) await (loadCanonicalKnowledge == null ? void 0 : loadCanonicalKnowledge());
         const result = latestResult(detail);
-        const bundle = buildQuizKnowledgeBundle({
+        const bundle = buildMemoryBundle({
           targetId: context.targetId,
           categoryId: text2(detail.categoryId || detail.domain || ((_a = context.setData) == null ? void 0 : _a.categoryId)),
           setId: context.setId,
@@ -993,7 +1157,8 @@
         const context = await resolveSetContext(detail);
         const questionIds = new Set(array2(detail.questionIds).map(text2).filter(Boolean));
         const questions = array2(context.questions).filter((question) => questionIds.has(text2(question.quiz_id || question.quizId || question.id)));
-        const reviewed = buildQuizKnowledgeBundle({
+        if (questions.some((q) => unique2([q.primary_knowledge_unit_id, q.knowledge_unit_id, q.knowledge_unit_ids]).some((id) => id.startsWith("ku_")))) await (loadCanonicalKnowledge == null ? void 0 : loadCanonicalKnowledge());
+        const reviewed = buildMemoryBundle({
           targetId: context.targetId,
           categoryId: text2(detail.categoryId || detail.domain || ((_a = context.setData) == null ? void 0 : _a.categoryId)),
           setId: context.setId,
@@ -1034,7 +1199,7 @@
       const memory = object(profile.quiz_memory);
       const summary = object(memory.summary);
       const selectedSubject = text2(new URLSearchParams(((_b = root2.location) == null ? void 0 : _b.search) || "").get("subject"));
-      const bundles = array2(memory.bundles).filter((bundle) => !selectedSubject || text2(bundle.subject_id) === selectedSubject).slice(0, 8);
+      const bundles = array2(memory.bundles).filter((bundle) => !selectedSubject || text2(bundle.subject_id) === selectedSubject || array2(bundle.knowledge_units).some((unit) => text2(unit.subject_id) === selectedSubject)).slice(0, 8);
       if (!Number(summary.bundle_count || 0)) {
         panel.innerHTML = `<div class="kv2-panel-head"><div><span class="kv2-eyebrow">Quiz-minnekammer</span><h2>Kunnskap fra fullf\xF8rte quizzer</h2></div></div><p class="kv2-empty">Ingen kunnskapsbundle er samlet enn\xE5.</p>`;
         return;
@@ -1069,8 +1234,8 @@
       STORAGE_KEY,
       SCHEMA,
       QUALITY_VERSION,
-      buildQuizKnowledgeBundle,
-      sanitizeBundle,
+      buildQuizKnowledgeBundle: buildMemoryBundle,
+      sanitizeBundle: sanitizeMemoryBundle,
       readMemory,
       saveBundle,
       rebuildIndexes,
@@ -1096,6 +1261,7 @@
 
   // js/knowledgeV2.ts
   var root = globalThis;
+  var canonicalRegistry = createCanonicalKnowledgeRegistry(root);
   var ENTRY_KEY = "hg_knowledge_entries_v2";
   var LEGACY_KEY = "knowledge_universe";
   var LEGACY_MIGRATION_KEY = "hg_knowledge_legacy_migrated_v1";
@@ -1245,6 +1411,12 @@
     return { place_id: null, person_id: null };
   }
   function mergeEntry(previous, incoming, now, incrementSeen = true) {
+    var _a, _b, _c;
+    const preserved = {};
+    if (previous.knowledge_unit_id === incoming.knowledge_unit_id && (((_a = previous.canonical_resolution) == null ? void 0 : _a.status) === "resolved" || ((_b = previous.canonical_resolution) == null ? void 0 : _b.previously_resolved)) && ((_c = incoming.canonical_resolution) == null ? void 0 : _c.status) !== "resolved") {
+      for (const field of ["subject_id", "fagkart_category_id", "text", "emne_ids", "concept_ids", "term_ids", "story_ids", "canonical_sources"]) preserved[field] = previous[field];
+      preserved.canonical_resolution = { ...incoming.canonical_resolution, knowledge_unit_id: previous.knowledge_unit_id, previously_resolved: true };
+    }
     return {
       ...previous,
       ...incoming,
@@ -1259,18 +1431,24 @@
       concepts: unique3([...previous.concepts || [], ...incoming.concepts || []]),
       terms: unique3([...previous.terms || [], ...incoming.terms || []]),
       tags: unique3([...previous.tags || [], ...incoming.tags || []]),
-      memory_evidence: { ...previous.memory_evidence || {}, ...incoming.memory_evidence || {} }
+      delivery_contexts: mergeDeliveryContexts(previous.delivery_contexts, incoming.delivery_contexts),
+      memory_evidence_by_question: { ...previous.memory_evidence_by_question || {}, ...incoming.memory_evidence_by_question || {} },
+      memory_evidence: { ...previous.memory_evidence || {}, ...incoming.memory_evidence || {} },
+      ...preserved
     };
   }
   function upsertEntry(entry, options = {}) {
+    var _a, _b;
     if (!(entry == null ? void 0 : entry.id) || !(entry == null ? void 0 : entry.text)) return null;
+    entry = canonicalRegistry.resolve(entry);
+    if (((_a = entry.canonical_resolution) == null ? void 0 : _a.status) === "resolved" || ((_b = entry.canonical_resolution) == null ? void 0 : _b.previously_resolved)) entry.id = entry.knowledge_unit_id;
     const rows = getEntries();
     const identity = entryIdentity(entry);
     const index = rows.findIndex((row) => s(row == null ? void 0 : row.id) === s(entry.id) || !!identity && entryIdentity(row) === identity);
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const incrementSeen = options.incrementSeen !== false;
     if (index >= 0) {
-      rows[index] = mergeEntry(rows[index], entry, now, incrementSeen);
+      rows[index] = canonicalRegistry.resolve(mergeEntry(rows[index], entry, now, incrementSeen));
       saveEntries(rows);
       return rows[index];
     }
@@ -1316,7 +1494,12 @@
     const terms = normalizeTerms(quizItem);
     const tags = normalizeTags(quizItem);
     const explicitKnowledgeIds = unique3([quizItem.primary_knowledge_unit_id, quizItem.knowledge_unit_id, quizItem.knowledge_unit_ids]);
-    const knowledgeUnitIds = claims.map((claim, index) => explicitKnowledgeIds[index] || generatedCanonicalId("ku", subjectId, claim));
+    const registered = explicitKnowledgeIds.map((id) => canonicalRegistry.resolve({ knowledge_unit_id: id }));
+    const captureClaims = registered.length && registered.every((row) => {
+      var _a;
+      return ((_a = row.canonical_resolution) == null ? void 0 : _a.status) === "resolved";
+    }) ? registered.map((row) => s(row.text)) : claims;
+    const knowledgeUnitIds = captureClaims.map((claim, index) => explicitKnowledgeIds[index] || generatedCanonicalId("ku", subjectId, claim));
     const explicitConceptIds = explicitIdList(quizItem, "concept_ids", "conceptIds");
     const conceptIds = canonicalIdsForLabels("co", subjectId, concepts, explicitConceptIds);
     const explicitTermIds = explicitIdList(quizItem, "term_ids", "termIds");
@@ -1327,9 +1510,11 @@
     const kind = knowledgeClaimCore_default.inferKind(quizItem);
     const topic = knowledgeClaimCore_default.cleanTopic(quizItem.topic || context.topic, kind);
     const source = sourceForQuiz(quizItem, context, sourceQuizId, targetId);
-    return claims.map((claim, index) => upsertEntry({
+    const captured = captureClaims.map((claim, index) => upsertEntry({
       id: knowledgeUnitIds[index],
       knowledge_unit_id: knowledgeUnitIds[index],
+      canonical_id_origin: explicitKnowledgeIds[index] ? "explicit" : "legacy_generated",
+      source_question_id: sourceQuizId,
       subject_id: subjectId,
       fagkart_category_id: subjectId,
       emne_ids: emneIds,
@@ -1351,6 +1536,8 @@
       },
       link_status: emneIds.length ? "linked" : "pending_emne_link"
     })).filter(Boolean);
+    if (explicitKnowledgeIds.length && canonicalRegistry.canLoad()) void refreshCanonicalKnowledge();
+    return captured;
   }
   function captureQuizKnowledge(quizItem, context = {}) {
     return captureQuizKnowledgeClaims(quizItem, context)[0] || null;
@@ -1365,7 +1552,9 @@
     return "";
   }
   function cleanStoredEntry(entryValue) {
-    const entry = toObject(entryValue);
+    var _a, _b;
+    const entry = canonicalRegistry.resolve(toObject(entryValue));
+    if (((_a = entry.canonical_resolution) == null ? void 0 : _a.status) === "resolved" || ((_b = entry.canonical_resolution) == null ? void 0 : _b.previously_resolved)) return [{ ...entry, id: entry.knowledge_unit_id }];
     const question = knowledgeClaimCore_default.isQuestion(entry.topic) ? s(entry.topic) : "";
     const claims = knowledgeClaimCore_default.extractTextClaims(entry.text, { question, answer: entry.answer });
     const tags = normalizeTags(entry);
@@ -1403,10 +1592,11 @@
     });
   }
   function entryIdentity(entry) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e;
+    if (((_a = entry.canonical_resolution) == null ? void 0 : _a.status) === "resolved" || ((_b = entry.canonical_resolution) == null ? void 0 : _b.previously_resolved)) return `canonical::${entry.knowledge_unit_id}`;
     return [
       normalizeSubjectId(entry.subject_id || entry.fagkart_category_id),
-      s(((_a = entry.source) == null ? void 0 : _a.target_id) || ((_b = entry.source) == null ? void 0 : _b.place_id) || ((_c = entry.source) == null ? void 0 : _c.person_id)),
+      s(((_c = entry.source) == null ? void 0 : _c.target_id) || ((_d = entry.source) == null ? void 0 : _d.place_id) || ((_e = entry.source) == null ? void 0 : _e.person_id)),
       knowledgeClaimCore_default.normalized(entry.text)
     ].join("::");
   }
@@ -1415,6 +1605,7 @@
     const output = [];
     const seen = /* @__PURE__ */ new Map();
     before.flatMap(cleanStoredEntry).forEach((entry) => {
+      var _a, _b;
       const key = entryIdentity(entry);
       const previous = seen.get(key);
       if (!previous) {
@@ -1422,10 +1613,15 @@
         output.push(entry);
         return;
       }
+      if (((_a = entry.canonical_resolution) == null ? void 0 : _a.status) === "resolved" || ((_b = entry.canonical_resolution) == null ? void 0 : _b.previously_resolved)) {
+        Object.assign(previous, canonicalRegistry.resolve(mergeEntry(previous, entry, (/* @__PURE__ */ new Date()).toISOString(), false)));
+        return;
+      }
       previous.emne_ids = unique3([...previous.emne_ids || [], ...entry.emne_ids || []]);
       previous.concepts = unique3([...previous.concepts || [], ...entry.concepts || []]);
       previous.terms = unique3([...previous.terms || [], ...entry.terms || []]);
       previous.tags = unique3([...previous.tags || [], ...entry.tags || []]);
+      previous.delivery_contexts = mergeDeliveryContexts(previous.delivery_contexts, entry.delivery_contexts);
       previous.times_seen = Number(previous.times_seen || 1) + Number(entry.times_seen || 1);
     });
     const changed = JSON.stringify(before) !== JSON.stringify(output);
@@ -1456,6 +1652,7 @@
             upsertEntry({
               id: knowledgeUnitId,
               knowledge_unit_id: knowledgeUnitId,
+              canonical_id_origin: "legacy_generated",
               subject_id: subjectId,
               fagkart_category_id: subjectId,
               emne_ids: [],
@@ -1541,10 +1738,10 @@
     const learningLog = toArray(readJson(LEARNING_LOG_KEY, []));
     let changed = 0;
     const next = entries.map((entry) => {
-      var _a;
-      if (toArray(entry.emne_ids).length) return entry;
+      var _a, _b, _c;
+      if (((_a = entry.canonical_resolution) == null ? void 0 : _a.status) === "resolved" || ((_b = entry.canonical_resolution) == null ? void 0 : _b.previously_resolved) || toArray(entry.emne_ids).length) return entry;
       const subjectId = normalizeSubjectId(entry.subject_id || entry.fagkart_category_id);
-      const targetId = s((_a = entry.source) == null ? void 0 : _a.target_id);
+      const targetId = s((_c = entry.source) == null ? void 0 : _c.target_id);
       const entryConcepts = normalizeConcepts(entry);
       const candidates = learningLog.map((eventValue) => {
         const event = toObject(eventValue);
@@ -1579,7 +1776,19 @@
     root.__HG_KNOWLEDGE_V2_CAPTURE_INSTALLED__ = true;
     return true;
   }
-  var quizMemory = createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectId });
+  var quizMemory = createQuizKnowledgeMemory({
+    root,
+    upsertEntry,
+    normalizeSubjectId,
+    canonicalizeRecord: canonicalRegistry.resolve,
+    loadCanonicalKnowledge: () => canonicalRegistry.load()
+  });
+  async function refreshCanonicalKnowledge() {
+    const result = await canonicalRegistry.load();
+    sanitizeStoredEntries();
+    quizMemory.syncMemoryEntries();
+    return result;
+  }
   async function loadEmner(subjectId) {
     var _a, _b;
     if ((_a = root.DataHub) == null ? void 0 : _a.loadEmner) {
@@ -1612,7 +1821,9 @@
     return Array.from(ids).filter(Boolean);
   }
   function inferEntryEmneIds(entry, emner, learningLog) {
-    var _a;
+    var _a, _b;
+    if (entry.canonical_resolution && entry.canonical_resolution.status !== "resolved") return { ids: [], method: "canonical_unresolved" };
+    if (((_a = entry.canonical_resolution) == null ? void 0 : _a.status) === "resolved") return { ids: normalizeEmneIds(entry), method: "canonical_registry" };
     const explicit = normalizeEmneIds(entry);
     if (explicit.length) return { ids: explicit, method: entry.link_status || "explicit" };
     const entryConcepts = new Set(normalizeConcepts(entry).map((concept) => concept.toLowerCase()));
@@ -1627,7 +1838,7 @@
         return { ids: scored.filter((row) => row.score === top).map((row) => row.id), method: "concept_overlap" };
       }
     }
-    const targetId = s((_a = entry.source) == null ? void 0 : _a.target_id);
+    const targetId = s((_b = entry.source) == null ? void 0 : _b.target_id);
     const subjectId = normalizeSubjectId(entry.subject_id || entry.fagkart_category_id);
     const fromLog = unique3(learningLog.filter((event) => {
       const eventSubject = normalizeSubjectId(event.subjectId || event.subject_id || event.categoryId || event.category || event.domain);
@@ -1637,6 +1848,9 @@
   }
   async function buildProfile(options = {}) {
     var _a;
+    const memory = quizMemory.readMemory();
+    const hasCanonicalIds = getEntries().some((entry) => entry.canonical_id_origin !== "legacy_generated" && s(entry.knowledge_unit_id).startsWith("ku_")) || Object.values(memory.bundles || {}).some((bundle) => toArray(bundle.knowledge_units).some((unit) => s(unit.knowledge_unit_id || unit.unit_id).startsWith("ku_")));
+    if (hasCanonicalIds && canonicalRegistry.canLoad()) await canonicalRegistry.load();
     sanitizeStoredEntries();
     migrateLegacyKnowledge();
     reconcileEntriesFromLearningLog();
@@ -1721,13 +1935,15 @@
     const missingEmne = entries.filter((entry) => !normalizeEmneIds(entry).length);
     const missingConcepts = entries.filter((entry) => !normalizeConcepts(entry).length);
     const missingText = entries.filter((entry) => !s(entry.text));
+    const unresolvedCanonical = entries.filter((entry) => entry.canonical_resolution && entry.canonical_resolution.status !== "resolved");
     return {
       total: entries.length,
       missing_subject: missingSubject.length,
       missing_emne: missingEmne.length,
       missing_concepts: missingConcepts.length,
       missing_text: missingText.length,
-      ok: missingSubject.length === 0 && missingEmne.length === 0 && missingText.length === 0
+      unresolved_canonical: unresolvedCanonical.length,
+      ok: missingSubject.length === 0 && missingEmne.length === 0 && missingText.length === 0 && unresolvedCanonical.length === 0
     };
   }
   function boot() {
@@ -1762,6 +1978,7 @@
     buildProfile,
     getContractHealth,
     quizMemory,
+    refreshCanonicalKnowledge,
     renderQuizMemoryOverview: quizMemory.renderOverview
   };
   root.HGKnowledgeV2 = api;

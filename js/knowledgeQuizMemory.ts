@@ -7,6 +7,8 @@ type Dependencies = {
   root: Root;
   upsertEntry: (entry: JsonObject, options?: UpsertOptions) => JsonObject | null;
   normalizeSubjectId: (value: unknown) => string;
+  canonicalizeRecord?: (value: JsonObject) => JsonObject;
+  loadCanonicalKnowledge?: () => Promise<unknown>;
 };
 
 const STORAGE_KEY = "hg_knowledge_memory_v1";
@@ -105,12 +107,12 @@ function mergeNamedRows(...groups: JsonObject[][]): JsonObject[] {
 }
 
 function explicitUnitIds(question: JsonObject, fallback: string): string[] {
-  return unique([
+  const explicit = unique([
     question.primary_knowledge_unit_id,
     question.knowledge_unit_id,
-    question.knowledge_unit_ids,
-    question.quiz_id || question.quizId || question.id || fallback
+    question.knowledge_unit_ids
   ]);
+  return explicit.length ? explicit : [text(question.quiz_id || question.quizId || question.id || fallback)];
 }
 
 function buildCorrectQuestionKeys(result: JsonObject): Set<string> {
@@ -212,8 +214,19 @@ function buildKnowledgeUnit(questionValue: unknown, index: number, correctKeys: 
   };
 }
 
-function splitUnit(unitValue: unknown): JsonObject[] {
+function splitUnit(unitValue: unknown, canonicalizeRecord: (value: JsonObject) => JsonObject): JsonObject[] {
   const unit = object(unitValue);
+  const canonicalIds = unique([unit.knowledge_unit_ids, unit.knowledge_unit_id, unit.unit_id]).filter((id) => id.startsWith("ku_"));
+  const registered = canonicalIds.map((id) => canonicalizeRecord({ ...unit, unit_id: id, knowledge_unit_id: id, knowledge_unit_ids: [id] }));
+  if (registered.length && registered.every((row) => row.canonical_resolution?.status === "resolved" || row.canonical_resolution?.previously_resolved)) {
+    return registered.map((row) => {
+      const next: JsonObject = { ...row, kind: claimCore.inferKind(unit), topic: claimCore.cleanTopic(unit.topic, unit.kind) };
+      delete next.question;
+      delete next.answer;
+      delete next.trivia;
+      return next;
+    });
+  }
   const claims = claimCore.extractTextClaims(unit.text, { question: unit.question, answer: unit.answer });
   if (!claims.length) return [];
   const kind = claimCore.inferKind(unit);
@@ -232,7 +245,7 @@ function splitUnit(unitValue: unknown): JsonObject[] {
     next.topic = claimCore.cleanTopic(unit.topic, kind);
     next.text = claim;
     next.quality = { version: QUALITY_VERSION, source: "canonical_typescript_quiz_memory", split_from_question: claims.length > 1 };
-    return next;
+    return canonicalizeRecord(next);
   });
 }
 
@@ -246,7 +259,7 @@ function mergeAssessment(aValue: unknown, bValue: unknown): JsonObject {
 function dedupeUnits(units: JsonObject[]): JsonObject[] {
   const rows = new Map<string, JsonObject>();
   for (const unit of units) {
-    const key = claimCore.normalized(unit.text);
+    const key = stableId(unit.source_question_id, unit.knowledge_unit_id, claimCore.normalized(unit.text));
     if (!key) continue;
     const previous = rows.get(key);
     if (!previous) {
@@ -281,7 +294,7 @@ function emptyMemory(): JsonObject {
     schema: SCHEMA,
     updated_at: null,
     bundles: {},
-    indexes: { by_subject: {}, by_target: {}, by_emne: {}, by_concept: {}, mastered: [], needs_review: [] }
+    indexes: { by_subject: {}, by_delivery_subject: {}, by_target: {}, by_emne: {}, by_concept: {}, mastered: [], needs_review: [] }
   };
 }
 
@@ -301,11 +314,11 @@ function rebuildBundleIndexes(bundle: JsonObject): JsonObject {
   return bundle;
 }
 
-function sanitizeBundle(bundleValue: unknown): JsonObject {
+function sanitizeBundle(bundleValue: unknown, canonicalizeRecord: (value: JsonObject) => JsonObject = (value) => value): JsonObject {
   const bundle = object(bundleValue);
   if (!Object.keys(bundle).length) return bundle;
   const original = array(bundle.knowledge_units);
-  const knowledgeUnits = dedupeUnits(original.flatMap(splitUnit));
+  const knowledgeUnits = dedupeUnits(original.flatMap((unit) => splitUnit(unit, canonicalizeRecord)));
   const blocked = new Set(knowledgeUnits.map((unit) => claimCore.normalized(unit.text)));
   return rebuildBundleIndexes({
     ...bundle,
@@ -323,7 +336,7 @@ function sanitizeBundle(bundleValue: unknown): JsonObject {
   });
 }
 
-function buildQuizKnowledgeBundle(inputValue: unknown = {}): JsonObject {
+function buildQuizKnowledgeBundle(inputValue: unknown = {}, canonicalizeRecord: (value: JsonObject) => JsonObject = (value) => value): JsonObject {
   const input = object(inputValue);
   const setBlock = object(input.setBlock);
   const setData = object(input.setData);
@@ -360,10 +373,12 @@ function buildQuizKnowledgeBundle(inputValue: unknown = {}): JsonObject {
     artifacts: top.artifacts,
     building_stories: top.buildingStories,
     conflicts: top.conflicts
-  });
+  }, canonicalizeRecord);
 }
 
-export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectId }: Dependencies) {
+export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectId, canonicalizeRecord = (value) => value, loadCanonicalKnowledge }: Dependencies) {
+  const sanitizeMemoryBundle = (value: unknown) => sanitizeBundle(value, canonicalizeRecord);
+  const buildMemoryBundle = (value: unknown = {}) => buildQuizKnowledgeBundle(value, canonicalizeRecord);
   const fetchCache = new Map<string, Promise<JsonObject>>();
   let pendingBundle: JsonObject | null = null;
   let summaryObserver: MutationObserver | null = null;
@@ -379,12 +394,13 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
     const indexes = emptyMemory().indexes;
     for (const bundle of Object.values(object(memory.bundles)) as JsonObject[]) {
       const bundleId = text(bundle.bundle_id);
-      addIndex(indexes.by_subject, bundle.subject_id, bundleId);
+      addIndex(indexes.by_delivery_subject, bundle.subject_id, bundleId);
       addIndex(indexes.by_target, bundle.target_id, bundleId);
       array(bundle.indexes?.emne_ids).forEach((id) => addIndex(indexes.by_emne, id, bundleId));
       array(bundle.indexes?.concepts).forEach((id) => addIndex(indexes.by_concept, id, bundleId));
       array(bundle.knowledge_units).forEach((unit) => {
-        const row = { bundle_id: bundleId, unit_id: unit.unit_id, target_id: bundle.target_id, subject_id: bundle.subject_id };
+        addIndex(indexes.by_subject, unit.subject_id || bundle.subject_id, bundleId);
+        const row = { bundle_id: bundleId, unit_id: unit.unit_id, question_id: unit.source_question_id, target_id: bundle.target_id, subject_id: unit.subject_id || bundle.subject_id, delivery_subject_id: bundle.subject_id };
         if (unit.assessment?.state === "mastered") indexes.mastered.push(row);
         if (unit.assessment?.state === "needs_review") indexes.needs_review.push(row);
       });
@@ -401,7 +417,7 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
       const next = { ...parsed, bundles: { ...parsed.bundles } };
       let changed = false;
       for (const [bundleId, bundle] of Object.entries(next.bundles)) {
-        const clean = sanitizeBundle(bundle);
+        const clean = sanitizeMemoryBundle(bundle);
         next.bundles[bundleId] = clean;
         if (JSON.stringify(clean) !== JSON.stringify(bundle)) changed = true;
       }
@@ -425,8 +441,12 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
       version: 2,
       id: `quiz_memory::${text(bundle.bundle_id)}::${unitId}`,
       knowledge_unit_id: unitId,
-      subject_id: normalizeSubjectId(bundle.subject_id),
-      fagkart_category_id: normalizeSubjectId(bundle.subject_id),
+      subject_id: normalizeSubjectId(unit.subject_id || bundle.subject_id),
+      fagkart_category_id: normalizeSubjectId(unit.subject_id || bundle.subject_id),
+      delivery_contexts: unit.delivery_contexts,
+      canonical_resolution: unit.canonical_resolution,
+      canonical_sources: unit.canonical_sources,
+      source_question_id: text(unit.source_question_id),
       emne_ids: emneIds,
       concept_ids: unique([unit.concept_ids]),
       term_ids: unique([unit.term_ids]),
@@ -450,6 +470,14 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
         reading_state: text(unit.reading?.state || bundle.reading?.state || "collected"),
         assessment_state: text(unit.assessment?.state),
         correct: unit.assessment?.correct === true
+      },
+      memory_evidence_by_question: {
+        [stableId(bundle.bundle_id, unit.source_question_id || unitId)]: {
+          bundle_id: text(bundle.bundle_id),
+          question_id: text(unit.source_question_id),
+          assessment_state: text(unit.assessment?.state),
+          correct: unit.assessment?.correct === true
+        }
       }
     };
   }
@@ -507,7 +535,7 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
   }
 
   function saveBundle(bundleValue: unknown): JsonObject | null {
-    const bundle = sanitizeBundle(bundleValue);
+    const bundle = sanitizeMemoryBundle(bundleValue);
     if (!bundle.bundle_id) return null;
     const memory = readMemory();
     const previous = object(memory.bundles?.[bundle.bundle_id]);
@@ -557,8 +585,7 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
   }
 
   function reviewCount(bundleValue: unknown): number {
-    return array<JsonObject>(object(bundleValue).knowledge_units)
-      .filter((unit) => unit.assessment?.state === "needs_review").length;
+    return reviewQuestionIds(bundleValue).length;
   }
 
   function applyReviewBundle(bundleIdValue: unknown, reviewedValue: unknown): JsonObject | null {
@@ -567,7 +594,7 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
     const existing = object(memory.bundles?.[bundleId]);
     if (!bundleId || !Object.keys(existing).length) return null;
 
-    const reviewed = sanitizeBundle(reviewedValue);
+    const reviewed = sanitizeMemoryBundle(reviewedValue);
     const reviewedByQuestion = new Map<string, JsonObject>();
     array<JsonObject>(reviewed.knowledge_units).forEach((unit) => {
       const questionId = text(unit.source_question_id || unit.unit_id);
@@ -646,11 +673,13 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
   function memorySummary(memory: JsonObject = readMemory()): JsonObject {
     const bundles = Object.values(object(memory.bundles)) as JsonObject[];
     const units = bundles.flatMap((bundle) => array(bundle.knowledge_units));
+    const countUnits = (rows: JsonObject[]) => new Set(rows.map((unit) => text(unit.knowledge_unit_id || unit.unit_id))).size;
     return {
       bundle_count: bundles.length,
-      knowledge_unit_count: units.length,
-      mastered_count: units.filter((unit) => unit.assessment?.state === "mastered").length,
-      review_count: units.filter((unit) => unit.assessment?.state === "needs_review").length,
+      knowledge_unit_count: countUnits(units),
+      encounter_count: units.length,
+      mastered_count: countUnits(units.filter((unit) => unit.assessment?.state === "mastered")),
+      review_count: bundles.reduce((sum, bundle) => sum + reviewCount(bundle), 0),
       read_bundle_count: bundles.filter((bundle) => bundle.reading?.state === "read").length,
       presented_bundle_count: bundles.filter((bundle) => bundle.reading?.state === "presented").length,
       fun_fact_count: bundles.reduce((sum, bundle) => sum + array(bundle.fun_facts).length, 0),
@@ -823,8 +852,9 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
     try {
       const detail = object(detailValue);
       const context = await resolveSetContext(detail);
+      if (context.questions.some((q: JsonObject) => unique([q.primary_knowledge_unit_id, q.knowledge_unit_id, q.knowledge_unit_ids]).some((id) => id.startsWith("ku_")))) await loadCanonicalKnowledge?.();
       const result = latestResult(detail);
-      const bundle = buildQuizKnowledgeBundle({
+      const bundle = buildMemoryBundle({
         targetId: context.targetId,
         categoryId: text(detail.categoryId || detail.domain || context.setData?.categoryId),
         setId: context.setId,
@@ -851,7 +881,8 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
       const context = await resolveSetContext(detail);
       const questionIds = new Set(array(detail.questionIds).map(text).filter(Boolean));
       const questions = array<JsonObject>(context.questions).filter((question) => questionIds.has(text(question.quiz_id || question.quizId || question.id)));
-      const reviewed = buildQuizKnowledgeBundle({
+      if (questions.some((q: JsonObject) => unique([q.primary_knowledge_unit_id, q.knowledge_unit_id, q.knowledge_unit_ids]).some((id) => id.startsWith("ku_")))) await loadCanonicalKnowledge?.();
+      const reviewed = buildMemoryBundle({
         targetId: context.targetId,
         categoryId: text(detail.categoryId || detail.domain || context.setData?.categoryId),
         setId: context.setId,
@@ -892,7 +923,7 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
     const memory = object(profile.quiz_memory);
     const summary = object(memory.summary);
     const selectedSubject = text(new URLSearchParams(root.location?.search || "").get("subject"));
-    const bundles = array<JsonObject>(memory.bundles).filter((bundle) => !selectedSubject || text(bundle.subject_id) === selectedSubject).slice(0, 8);
+    const bundles = array<JsonObject>(memory.bundles).filter((bundle) => !selectedSubject || text(bundle.subject_id) === selectedSubject || array(bundle.knowledge_units).some((unit) => text(unit.subject_id) === selectedSubject)).slice(0, 8);
     if (!Number(summary.bundle_count || 0)) {
       panel.innerHTML = `<div class="kv2-panel-head"><div><span class="kv2-eyebrow">Quiz-minnekammer</span><h2>Kunnskap fra fullførte quizzer</h2></div></div><p class="kv2-empty">Ingen kunnskapsbundle er samlet ennå.</p>`;
       return;
@@ -919,8 +950,8 @@ export function createQuizKnowledgeMemory({ root, upsertEntry, normalizeSubjectI
     STORAGE_KEY,
     SCHEMA,
     QUALITY_VERSION,
-    buildQuizKnowledgeBundle,
-    sanitizeBundle,
+    buildQuizKnowledgeBundle: buildMemoryBundle,
+    sanitizeBundle: sanitizeMemoryBundle,
     readMemory,
     saveBundle,
     rebuildIndexes,
