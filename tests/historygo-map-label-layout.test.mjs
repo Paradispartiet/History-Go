@@ -120,3 +120,25 @@ for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
     }
   });
 }
+
+test("Place index preserves only dedicated map illustration paths", () => {
+  const source = readFileSync("tools/build_places_index.mts", "utf8");
+  const fields = source.match(/const LIGHT_FIELDS = (\[[\s\S]*?\]) as const;/);
+  if (!fields) throw Error("Missing index fields");
+  const start = source.indexOf("function pickLight(");
+  const end = source.indexOf("async function readJson(",start);
+  const functionCode = source.slice(start,end)
+    .replace("place: PlaceRow", "place")
+    .replace("): LightPlace", ")")
+    .replace("const out: LightPlace", "const out");
+  const pick = runInNewContext("const LIGHT_FIELDS = "+fields[1]+";\n"+functionCode+"\npickLight");
+  const image = "bilder/places/test.webp";
+  const art = "bilder/kart/oslo/test.webp";
+  const original = {id:"test",name:"Test",lat:59.9,lon:10.7,image,frontImage:image,mapIllustration:" "+art+" "};
+  const row = pick(original,"places/test.json");
+  if(row.mapIllustration !== art || row.image !== image || row.frontImage !== image || row.lat !== original.lat || row.lon !== original.lon) throw Error("Index lost illustration or original data");
+  for(const value of [image,"https://example.com/test.webp","bilder/kart/../test.png",null,42]) {
+    if("mapIllustration" in pick({...original,mapIllustration:value})) throw Error("Invalid artwork was indexed");
+  }
+  if("mapIllustration" in pick({id:"test"})) throw Error("Absent artwork must stay absent");
+});
