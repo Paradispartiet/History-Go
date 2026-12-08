@@ -7,6 +7,7 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const MAP_RETURN_KEY = "hg_civi_map_return_v1";
   const MAP_RETURN_ENTRY_KEY = "civicationMapReturnEntry";
+  const MAP_RETURN_TAB_KEY = "hg_civi_map_return_tab_v1";
   const MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
   const LAYER_ID = "civi-map-hg-places";
 
@@ -316,6 +317,7 @@
       // and no place, appointment, clock or location state in the URL.
       window.history.replaceState({ ...window.history.state, [MAP_RETURN_ENTRY_KEY]: entryToken }, "");
     } catch {}
+    try { window.sessionStorage.setItem(MAP_RETURN_TAB_KEY, entryToken); } catch {}
     window.location.href = `index.html#/place/${encodeURIComponent(placeId)}`;
   }
 
@@ -1058,6 +1060,11 @@
     }
 
     try { localStorage.removeItem(MAP_RETURN_KEY); } catch {}
+    try {
+      if (window.sessionStorage.getItem(MAP_RETURN_TAB_KEY) === saved.entry_token) {
+        window.sessionStorage.removeItem(MAP_RETURN_TAB_KEY);
+      }
+    } catch {}
     const nextHistoryState = entryToken ? { ...historyState } : historyState;
     if (entryToken) delete nextHistoryState[MAP_RETURN_ENTRY_KEY];
     try {

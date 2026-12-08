@@ -249,3 +249,21 @@ forventede profilene manglet i grenens persondata. De ble ikke
 skjult eller endret. Avgrenset kvalitetsvurdering for koblingen:
 korrekthet 5, dekning 4, design 4, teknisk 5, ansvarlighet 5 og
 vedlikehold 4 (27/30, ikke en publiseringsgodkjenning).
+
+### Bevar spilldagen når kortet opptjenes på en avstikker (8. desember)
+
+Munch-belønningen skilte tidligere ikke på en vanlig History Go-økt og
+en avstikker. «Åpne Civication» beholdt lagringen, men mistet det aktive
+stedskortet. Når spilleren har en gyldig returbillett fra samme fane,
+står det nå «Tilbake til Civication». Lenken bruker den eksisterende
+returen til stedskortet. Et annet fanesett, en brukt/utløpt billett eller
+et aktivt formelt oppdrag skal ikke overtas av denne lenken. Den vanlige
+inngangen til Civication og den ordinære «Fortsett»-knappen beholdes.
+
+Lokal Chromium 390 × 844: Jeg godtok Jonas-avtalen på dag 1, gikk til
+Karl Johans gate og tok personquizen på avstikkeren. Før rettelsen
+manglet stedskortet ved retur. Etter rettelsen åpnet samme kort igjen
+kl. 08:46, samme spillposisjon, samme historiehandling og samme avtale.
+Det nylig opptjente Munch-kortet var fortsatt samlet. Fem målrettede
+Civication-testfiler og to testfiler for toast/belønning bestod lokalt.
+Det verifiserer ikke fysisk iPhone eller innlogget produksjon.

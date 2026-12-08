@@ -8,7 +8,7 @@ const src = fs.readFileSync(path.join(__dirname, "..", "js/ui/toast.js"), "utf8"
 const welcome = fs.readFileSync(path.join(__dirname, "..", "js/ui/onboarding-welcome.js"), "utf8");
 const styles = fs.readFileSync(path.join(__dirname, "..", "css/onboarding.css"), "utf8");
 
-function harness({ ready = true, greeted = true, isCivication = false, storage = new Map() } = {}) {
+function harness({ ready = true, greeted = true, isCivication = false, storage = new Map(), tabStorage = new Map() } = {}) {
   const timers = new Map(), listeners = new Map(), elements = new Map();
   let clock = 0, nextId = 1;
   const style = () => ({ display: "", removeProperty(key) { delete this[key]; } });
@@ -44,6 +44,11 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
       getItem(k) { return storage.has(k) ? storage.get(k) : null; },
       setItem(k,v) { storage.set(k,String(v)); },
       removeItem(k) { storage.delete(k); }
+    },
+    sessionStorage: {
+      getItem(k) { return tabStorage.get(k) ?? null; },
+      setItem(k,v) { tabStorage.set(k,String(v)); },
+      removeItem(k) { tabStorage.delete(k); }
     },
     __HG_APP_READY__: ready,
     addEventListener(name, fn) { (listeners.get(name) || (listeners.set(name, []), listeners.get(name))).push(fn); },
@@ -168,6 +173,33 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   // An explicit end remains the only operation that discards the session.
   t.context.HGCivicationMode.endSession();
   assert.equal(t.storage.has("hg_civication_mode_v1"), false);
+}
+
+// A normal reward tab must not consume a different tab's outbound ticket.
+{
+  const tab = new Map();
+  const civi = harness({isCivication:true,tabStorage:tab});
+  const file = path.join(__dirname, "..", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, {filename:file});
+  civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("karl_johan");
+  const key = "hg_civi_map_return_v1";
+  const original = civi.storage.get(key);
+  const other = harness({storage:civi.storage});
+  assert.equal(other.context.HGCivicationMode.hasOwnedMapReturn(),false);
+  assert.equal(other.context.HGCivicationMode.returnFromOwnedMap(),false);
+  assert.equal(civi.storage.get(key),original);
+  const history = harness({storage:civi.storage,tabStorage:tab});
+  assert.equal(history.context.HGCivicationMode.hasOwnedMapReturn(),true);
+  civi.storage.set(key,JSON.stringify({...JSON.parse(original), started_ts:Date.now()-31*60*1000}));
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),false);
+  civi.storage.set(key,original);
+  history.context.HGCivicationMode.saveSession({active:true,place_id:"akershus_festning"});
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),false);
+  assert.equal(history.context.HGCivicationMode.getSession().place_id,"akershus_festning");
+  civi.storage.delete("hg_civication_mode_v1");
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),true);
+  assert.equal(history.context.location.href,"Civication.html?civiReturnPlace=karl_johan");
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),false,"single-use ticket");
 }
 
 // Civication must load the real ordinary queue before its first producers.

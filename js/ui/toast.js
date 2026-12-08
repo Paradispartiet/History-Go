@@ -202,6 +202,7 @@ earlyToastQueue.forEach((args) => {
   "use strict";
   const W = /** @type {any} */ (window), KEY = "hg_civication_mode_v1", ROOT = "hgCivicationModeToast";
   const MAP_RETURN_KEY = "hg_civi_map_return_v1", MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
+  const MAP_RETURN_TAB_KEY = "hg_civi_map_return_tab_v1";
   const s = (v) => v == null ? "" : String(v).trim();
   const j = (k, f = {}) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? f; } catch { return f; } };
   const a = (v) => Array.isArray(v) ? v.map(s).filter(Boolean) : (s(v) ? [s(v)] : []);
@@ -308,18 +309,28 @@ earlyToastQueue.forEach((args) => {
   const card=()=>document.getElementById("placeCard")||document.querySelector(".place-card"), cardOpen=()=>{const c=card();return!!(c&&c.getAttribute("aria-hidden")!=="true")};
   const goPlace=(id)=>W.HGAppRouter?.toPlace?.(id)??(location.hash=`#/place/${encodeURIComponent(id)}`,true), goQuiz=(id)=>W.HGAppRouter?.toQuiz?.(id)??(location.hash=`#/quiz/${encodeURIComponent(id)}`,true);
   function primary(v){const x=norm(v);if(!x)return false;if(x.place_id)return goPlace(x.place_id);if(x.quiz_id)return goQuiz(x.quiz_id);if(x.debate_id||x.conflict_id)return W.HGAppRouter?.toDebate?.(x.debate_id||x.conflict_id)??false;return W.HGAppRouter?.toMap?.()??false;}
+  // A reward also appears in ordinary History Go play. Only the tab that
+  // started the detour should offer to consume its map-return ticket.
+  function getOwnedMapReturn() {
+    const v = getMapReturn();
+    if (get() || !v || v.returning === true || !v.entry_token) return null;
+    try {
+      return W.sessionStorage.getItem(MAP_RETURN_TAB_KEY) === v.entry_token ? v : null;
+    } catch { return null; }
+  }
+  function commitMapReturn(mapReturn) {
+    if (!mapReturn) return false;
+    try {
+      localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...mapReturn, returning: true }));
+      location.href = `Civication.html?civiReturnPlace=${encodeURIComponent(mapReturn.place_id)}`;
+      return true;
+    } catch { return false; }
+  }
+  function hasOwnedMapReturn() { return getOwnedMapReturn() !== null; }
+  function returnFromOwnedMap() { return commitMapReturn(getOwnedMapReturn()); }
   function back() {
     const mission = get();
-    const mapReturn = getMapReturn();
-    if (!mission && mapReturn) {
-      try {
-        localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...mapReturn, returning: true }));
-        location.href = `Civication.html?civiReturnPlace=${encodeURIComponent(mapReturn.place_id)}`;
-        return true;
-      } catch {
-        // The ordinary return still works when browser storage is blocked.
-      }
-    }
+    if (!mission && commitMapReturn(getMapReturn())) return true;
     clearMapReturn();
     const raw = s(mission?.return_href) || "Civication.html";
     location.href = /^Civication\.html(?:[?#].*)?$/i.test(raw) ? raw : "Civication.html";
@@ -337,6 +348,6 @@ earlyToastQueue.forEach((args) => {
     document.body?.style?.removeProperty?.("--hg-mission-notification-bottom");
   }
   let queued=false;function schedule(){if(queued)return;queued=true;setTimeout(()=>{queued=false;try{render();}catch{}},0);}let booted=false;function boot(){if(booted||typeof document==="undefined")return false;booted=true;document.addEventListener("click",click);["hashchange","hg:appReady","hg:routerReady","hg:geo","hg:placeDiscovered","hg:target-unlock","hg:unlocks","hg:debate-participated","updateProfile","resize","storage","pageshow"].forEach(n=>window.addEventListener(n,schedule));render();setTimeout(schedule,1000);return true;}
-  W.HGCivicationMode={SESSION_KEY:KEY,normalizeSession:norm,getSession:get,saveSession:save,endSession:end,readHistoryGoState:state,evaluateCompletion:done,getProgress:progress,scorePlace:score,suggestPlaces:suggestions,formatDistance:fd,navigatePrimary:primary,returnToCivication:back,isMapArrivalRoute,render,boot,remove};
+  W.HGCivicationMode={SESSION_KEY:KEY,normalizeSession:norm,getSession:get,saveSession:save,endSession:end,readHistoryGoState:state,evaluateCompletion:done,getProgress:progress,scorePlace:score,suggestPlaces:suggestions,formatDistance:fd,navigatePrimary:primary,returnToCivication:back,hasOwnedMapReturn,returnFromOwnedMap,isMapArrivalRoute,render,boot,remove};
   if(typeof document!=="undefined")document.readyState==="loading"?document.addEventListener("DOMContentLoaded",boot,{once:true}):boot();
 })();
