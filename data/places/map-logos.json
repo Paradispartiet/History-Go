@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "approved": [],
+  "approved": [
+    {
+      "placeId": "torshovparken",
+      "src": "bilder/kart/steder/torshovparken-v1.webp"
+    }
+  ],
   "candidates": [
     {
       "placeId": "beierbrua",
@@ -790,11 +795,15 @@
       "bytes": 72502,
       "placeFile": "data/places/by/oslo/places/torshovparken.json",
       "canonicalName": "Torshovparken",
-      "review": "reference_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "094c999ec6ff57ea78d95fe46c175a39fba2d573",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/torshovparken/ ; https://oslobyleksikon.no/side/Torshovparken ; https://www.oslobilder.no/BAR/A-20145/Uat/0006/003 ; https://mapcarta.com/36034688 ; https://stadnamn.kartverket.no/fakta/630601",
+        "date": "2026-12-08",
+        "note": "Exact derivative inspected. Flat circular pavilion on elevated plateau, stairway, tree-lined main axis and open sloping lawns match documented landmark. Accepted as symbolic landmark, not surveyed park plan: column count, paths, boundary silhouette and other details simplified; pond and bust omitted. Canonical OSM way and coordinates independently corroborated. Retain original for future geographic refinement."
       }
     },
     {
@@ -910,11 +919,15 @@
       "bytes": 71162,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/ankerbrua.json",
       "canonicalName": "Ankerbrua",
-      "review": "reference_review",
+      "review": "geometry_revision_required",
       "approved": false,
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "6578e1a3ec4b7ae4ac6f897cafcee1fe21a72035",
+        "reference": "https://oslobyleksikon.no/side/Ankerbrua ; https://commons.wikimedia.org/wiki/File:Ankerbrua_Oslo.jpg ; https://mapcarta.com/29514314",
+        "date": "2026-12-08",
+        "note": "Correct OSM identity and coordinates. Exact image shows central arch and four sculptures but omits two smaller side arches for pedestrian passages; preserve V1, correct bridge silhouette and check statue subjects before activation."
       }
     },
     {
