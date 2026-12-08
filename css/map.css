@@ -567,3 +567,21 @@ body.hg-app #map .hg-place-area-marker .hg-place-detail-label {
 .hg-fysen-map-popup a { display: inline-flex; align-items: center; min-height: 44px; color: #17673b; font-weight: 650; text-decoration: underline; }
 .map-controls .hg-fysen-map-option { border-color: rgba(108, 194, 135, .45); }
 body .map-controls .hg-fysen-map-option .hg-fysen-map-option-label { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip: auto !important; white-space: normal !important; font-size: 10px; }
+
+/* Dedicated transparent map artwork; ordinary place photos are never substituted. */
+body.hg-app #map .hg-place-map-illustration {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+body.hg-app #map .hg-place-detail-marker.has-map-illustration {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.hg-app #map .hg-place-detail-marker.has-map-illustration .hg-place-map-illustration {
+  display: block;
+}
