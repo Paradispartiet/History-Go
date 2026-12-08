@@ -14,9 +14,16 @@
 }
 #placeCard .pc-map-logo[hidden] { display: none !important; }
 
-/* Area artwork keeps its native aspect ratio without a square color fill. */
-body.hg-app #map .hg-place-area-marker.has-category-badge:has(img[data-place-map-logo="1"]) {
+/* Approved place art has a separate presentation from the category badge. */
+body.hg-app #map :is(.hg-place-area-marker,.hg-place-detail-marker).has-place-illustration {
   background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
+  overflow: visible;
+}
+body.hg-app #map :is(.hg-place-area-marker,.hg-place-detail-marker).has-place-illustration img[data-place-map-logo="1"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
