@@ -39,10 +39,10 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,12);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[4,4,4]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:12,correct:12,total:12});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:12});
+ assert.equal(q.length,18);
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[6,6,6]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:18,correct:18,total:18});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:18});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -51,4 +51,26 @@ test("menu links to standalone preview, page links back",()=>{
  assert.match(page,/src="js\/leksikon\/dikotomiatlas.mjs"/);
  assert.match(page,/href="css\/dikotomiatlas.css"/);
  assert.match(page,/Redaksjonell forhåndsvisning/);
+});
+
+test("language patterns stay separate from opposition articles",()=>{
+ assert.equal(data.patterns.length,12);
+ assert.equal(new Set(data.patterns.map(p=>p.id)).size,12);
+ assert.ok(data.patterns.every(p=>p.kind==="pattern"&&p.title&&p.external_sources.length));
+ assert.equal(searchAtlas(data,{view:"patterns"}).total,12);
+ assert.ok(searchAtlas(data,{view:"patterns",query:"både"}).items.some(p=>p.id==="pattern:baade_og"));
+});
+test("original recovery is separate from new reconstruction",()=>{
+ const r=data.research;
+ assert.equal(r.original.exact_pairs_recovered,0);
+ assert.equal(r.categories.length,16);
+ assert.ok(r.categories.every(c=>c.proposals.length===8));
+ const all=r.categories.flatMap(c=>c.proposals);
+ assert.equal(all.length,128);
+ assert.equal(new Set(all.map(p=>p.id)).size,128);
+ assert.ok(all.every(p=>p.status==="new_editorial_proposal_not_original"));
+ assert.equal(all.filter(p=>p.candidate_id).length,71);
+ assert.equal(all.filter(p=>p.article_id).length,9);
+ assert.equal(searchAtlas(data,{view:"research"}).total,128);
+ assert.equal(searchAtlas(data,{view:"research",subject:"teater"}).total,8);
 });
