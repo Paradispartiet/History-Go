@@ -102,7 +102,10 @@ test("kartetiketter bevarer original skrivemåte og bruker lesbar Open Sans med 
   assert.match(label, /text-transform:\s*none/);
   assert.match(label, /font-weight:\s*500/);
   assert.match(label, /pointer-events:\s*none/);
-  assert.match(label, /text-overflow:\s*ellipsis/);
+  assert.match(label, /white-space:\s*normal/);
+  assert.match(label, /overflow-wrap:\s*anywhere/);
+  assert.match(label, /max-width:\s*146px/);
+  assert.doesNotMatch(label, /text-overflow:\s*ellipsis/);
 });
 
 test("detaljprikker beholdes sammen med stedsnavn og er mindre enn gammel profil", () => {

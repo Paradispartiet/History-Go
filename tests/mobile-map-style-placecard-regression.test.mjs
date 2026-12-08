@@ -43,8 +43,27 @@ class FakeElement {
     if (selector === ".hg-map-style-btn") return this.children;
     return [];
   }
-  insertBefore(child) { this.children.push(child); }
-  appendChild(child) { this.children.push(child); return child; }
+  getBoundingClientRect() {
+    const rect = (left, top, width, height) => ({left, top, width, height, right:left+width, bottom:top+height});
+    if (this.name === "map") return rect(0, 0, 800, 600);
+    if (this.style.display === "none") return rect(0, 0, 0, 0);
+    if (this.className === "hg-place-detail-label") {
+      const parent = this.parentElement.getBoundingClientRect();
+      const w = Math.min(146, Math.max(24, String(this.textContent || "").length * 6));
+      const h = 16;
+      if (this.style.left === "calc(100% + 7px)") return rect(parent.right+7,parent.top+(parent.height-h)/2,w,h);
+      if (this.style.right === "calc(100% + 7px)") return rect(parent.left-w-7,parent.top+(parent.height-h)/2,w,h);
+      return rect(parent.left+(parent.width-w)/2,this.style.bottom==="auto"?parent.bottom+7:parent.top-h-7,w,h);
+    }
+    if (this.className === "hg-place-detail-marker" || this.className === "hg-place-area-marker") {
+      const w = Number.parseFloat(this.style.width) || 8;
+      const h = Number.parseFloat(this.style.height) || 8;
+      return rect(400-w/2,300-h/2,w,h);
+    }
+    return rect(0,0,0,0);
+  }
+  insertBefore(child) { child.parentElement = this; this.children.push(child); }
+  appendChild(child) { child.parentElement = this; this.children.push(child); return child; }
   get firstChild() { return this.children[0] || null; }
   set innerHTML(value) {
     this._html = value;
@@ -129,6 +148,11 @@ function setup({ savedStyle = null, delayedPlaces = false, pendingTiles = false,
   const main = new FakeMap();
   main.pendingTiles = pendingTiles;
   main.boundsEmpty = emptyBounds;
+  main.getContainer = () => mapElement;
+  const baseQuery = mapElement.querySelectorAll.bind(mapElement);
+  mapElement.querySelectorAll = selector => selector.includes(".maplibregl-marker")
+    ? main.nativeMarkers.filter(marker => !marker.removed).map(marker => marker.element)
+    : baseQuery(selector);
   const loc = new Map();
   if (savedStyle) loc.set("hg_map_style_mode", savedStyle);
   const win = {
@@ -166,6 +190,7 @@ function setup({ savedStyle = null, delayedPlaces = false, pendingTiles = false,
         if (selector === ".hg-map-style-toggle") return controls.querySelector(selector);
         return null;
       },
+      querySelectorAll: selector => selector === ".map-controls" ? [controls] : [],
       createElement: name => new FakeElement(name),
       body: { classList: { add() {}, remove() {} } }
     },
@@ -498,6 +523,7 @@ test("touch dots carry actual visible place names rather than aria-label only", 
     assert.ok(label, "name is a real child element");
     assert.equal(label.textContent, "Park");
     assert.equal(label.style.display, "block", "names are visible at initial zoom 15");
+    assert.equal(label.style.visibility, "visible", "measured name must not remain hidden");
     assert.equal(main.getLayer("hg-places-label")?.layout?.visibility, "none",
       "do not overlay an unreliable duplicate WebGL label");
     main.zoom = 10;
