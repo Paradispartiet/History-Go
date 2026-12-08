@@ -538,12 +538,13 @@ body.hg-app #map .hg-place-detail-marker .hg-place-detail-label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #000;
-  text-transform: uppercase;
+  color: #20251f;
+  font-family: "Avenir Next", system-ui, -apple-system, sans-serif;
+  text-transform: none;
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 16px;
-  letter-spacing: -.08px;
+  letter-spacing: 0;
   text-align: center;
   /* Plain black map text: no backdrop, halo, padding or label box. */
   text-shadow: none;
@@ -555,6 +556,26 @@ body.hg-app #map .hg-place-detail-marker .hg-place-detail-label {
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Discovery V6: brief local feedback, without moving or animating markers.
+   Hover is limited to fine pointers so iPad touch cannot leave a sticky halo.
+   Existing category artwork, labels and hit geometry are unchanged. */
+body.hg-app #map .hg-place-detail-marker:active:not(.has-category-badge) {
+  outline: 2px solid rgba(255,255,255,.92);
+  outline-offset: 2px;
+}
+body.hg-app #map .hg-place-detail-marker.has-category-badge:active .hg-place-detail-badge {
+  filter: brightness(1.10) drop-shadow(0 2px 3px rgba(0,0,0,.32));
+}
+@media (hover: hover) and (pointer: fine) {
+  body.hg-app #map .hg-place-detail-marker:hover:not(.has-category-badge) {
+    outline: 2px solid rgba(255,255,255,.92);
+    outline-offset: 2px;
+  }
+  body.hg-app #map .hg-place-detail-marker.has-category-badge:hover .hg-place-detail-badge {
+    filter: brightness(1.10) drop-shadow(0 2px 3px rgba(0,0,0,.32));
+  }
 }
 
 /* Fysen is a map-only badge, not a canonical historical Place category. */

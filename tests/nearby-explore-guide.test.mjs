@@ -30,6 +30,7 @@ test("Utforsk search and guide work on current cards without replacing them", ()
     addEventListener(type, handler) { this.listeners[type] = handler; }
     setAttribute(name, value) { this.attributes[name] = value; }
     getAttribute(name) { return this.attributes[name] || null; }
+    removeAttribute(name) { delete this.attributes[name]; }
     querySelector() { return null; }
     closest() { return this; }
   }
@@ -43,6 +44,12 @@ test("Utforsk search and guide work on current cards without replacing them", ()
   const summary = new Element();
   const toggle = new Element();
   const guide = new Element();
+  const daily = new Element();
+  const dailyImage = new Element();
+  const dailyOpen = new Element();
+  daily.hidden = true;
+  dailyImage.hidden = true;
+  let openedRoute = null;
   const list = new Element();
   const peopleList = new Element();
   guide.hidden = true;
@@ -55,7 +62,8 @@ test("Utforsk search and guide work on current cards without replacing them", ()
   const ids = {
     nearbyListContainer: root, nearbyQuickSearch: input, nearbySearchCount: count,
     nearbyActiveFilter: summary, nearbyGuideToggle: toggle,
-    nearbyGuidePanel: guide, nearbyList: list, leftPeopleList: peopleList
+    nearbyGuidePanel: guide, nearbyList: list, leftPeopleList: peopleList,
+    nearbyDailyPlace: daily, nearbyDailyImage: dailyImage, nearbyDailyOpen: dailyOpen
   };
   const document = { readyState: "complete", getElementById: (id) => ids[id] || null };
 
@@ -68,7 +76,11 @@ test("Utforsk search and guide work on current cards without replacing them", ()
     setFavoritesOnly: (value) => { favorite = value; },
     setActiveBadgeFilter: (value) => { badge = value; }
   };
+  const windowListeners = {};
   const window = {
+    addEventListener(type, handler) { windowListeners[type] = handler; },
+    PLACES: [],
+    HGAppRouter: { navigate: value => { openedRoute = value; } },
     HGNearbyFilters: filters,
     HGLeftPanelMode: {
       getActiveMode: () => mode, setMode: (value) => { mode = value; },
@@ -104,6 +116,20 @@ test("Utforsk search and guide work on current cards without replacing them", ()
   toggle.listeners.click();
   assert.equal(guide.hidden, false);
   assert.equal(toggle.attributes["aria-expanded"], "true");
+  assert.equal(daily.hidden, true, "no suggestion before data is ready");
+  window.PLACES = [{id:"a",name:"Uten bilde"},{id:"b",name:"Med bilde",image:"test.jpg"}];
+  windowListeners["hg:places-ready"]();
+  assert.equal(daily.hidden, false);
+  assert.equal(dailyOpen.textContent, "Med bilde");
+  assert.equal(dailyImage.getAttribute("src"), "test.jpg");
+  assert.equal(dailyImage.hidden, false);
+  dailyImage.listeners.error();
+  assert.equal(dailyImage.hidden, true);
+  dailyOpen.listeners.click();
+  assert.equal(openedRoute, "#/place/b");
+  assert.equal(guide.hidden, true);
+  toggle.listeners.click();
+  assert.equal(dailyOpen.textContent, "Med bilde", "same suggestion on reopening");
 
   const action = new Element();
   action.getAttribute = (name) => name === "data-hg-guide-action" ? "history" : null;

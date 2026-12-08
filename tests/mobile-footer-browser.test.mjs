@@ -137,8 +137,8 @@ try {
     assert.equal(actual.footerBackground, "rgb(0, 0, 0)", `black footer at ${width}`);
     assert.equal(actual.headerBackground, "rgb(0, 0, 0)", `black header at ${width}`);
     assert.equal(actual.footerImage, "none", `no gradient fill at ${width}`);
-    assert.equal(actual.footerLine, "rgb(246, 200, 0)", `header-yellow footer perimeter at ${width}`);
-    assert.equal(actual.headerLine, actual.footerLine, `both bars use the same yellow line at ${width}`);
+    assert.equal(actual.footerLine, "rgba(255, 255, 255, 0.1)", `neutral footer divider at ${width}`);
+    assert.equal(actual.headerLine, actual.footerLine, `both bars use the same neutral divider at ${width}`);
     assert.ok(actual.headerBorderWidths.every(value => value === "0px"),
       `no frames around header icons or profile at ${width}`);
     assert.ok(actual.headerButtonBackgrounds.every(value => value === "rgba(0, 0, 0, 0)"),
