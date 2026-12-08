@@ -56,3 +56,11 @@ test("presentation has a dedicated stylesheet and remains hidden before image lo
   assert.match(css,/object-fit: contain/);
   assert.match(css,/\.pc-map-logo\[hidden\]/);
 });
+
+test("map mode uses the same approved source at close zoom only", async () => {
+  const {api} = resolver({version:1,approved:[{placeId:"a",src:"bilder/places/map-logos/a.webp"}]});
+  await api.load();
+  assert.equal(api.getMapSource("a",16,true,false),api.get("a").src);
+  for (const [zoom,badges,favorites] of [[15.79,true,false],[16,false,false],[16,true,true]]) assert.equal(api.getMapSource("a",zoom,badges,favorites),"");
+  assert.equal(api.getMapSource("missing",16,true,false),"");
+});
