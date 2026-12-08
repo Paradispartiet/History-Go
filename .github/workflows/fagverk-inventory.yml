@@ -29,6 +29,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           show-progress: false
+          # Inventory reads all canonical subject data, reports and legacy JS debt paths.
+          sparse-checkout: |
+            data/fag
+            data/fagverk
+            data/categories
+            scripts
+            tests
+            reports/fagverk
+            js
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
