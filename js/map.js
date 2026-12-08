@@ -880,23 +880,71 @@
         if (!accepted) label.style.display = "none";
       }
     }
+    function getMapIllustrationSource(value) {
+      if (typeof value !== "string") return "";
+      const path = value.trim();
+      return /^(?:bilder\/kart|assets\/map-illustrations)\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|png)$/i.test(path) ? path : "";
+    }
+    function mapIllustrationDiameter(zoom) {
+      return Math.min(80, 56 + (zoom - 16.5) * 8);
+    }
+    function selectMapIllustrationEntries(entries, areaEntries, zoom) {
+      const selected = /* @__PURE__ */ new Set();
+      if (!MAP || typeof MAP.project !== "function" || favoriteViewOnly || !isBadgeMarkerMode() || !useNativeTouchDetailMarkers() || zoom < 16.5) return selected;
+      const candidates = entries.filter((entry) => entry.illustrationImage && entry.illustrationImage.complete && entry.illustrationImage.naturalWidth > 0 && entry.element.style.opacity !== "0");
+      if (!candidates.length) return selected;
+      const points = [];
+      for (const entry of entries) {
+        if (!Number.isFinite(entry.lon) || !Number.isFinite(entry.lat) || entry.element.style.opacity === "0") continue;
+        const point = MAP.project([entry.lon, entry.lat]);
+        if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+        const badge = entry.badgeImage;
+        const diameter = badge && badge.complete && badge.naturalWidth > 0 ? nativeDetailBadgeDiameter(zoom) : nativeDetailDotDiameter(zoom);
+        points.push({ entry, point, diameter });
+      }
+      const occupied = [];
+      const box = (point, half) => ({ left: point.x - half, right: point.x + half, top: point.y - half, bottom: point.y + half });
+      const overlaps = (a, b) => a.left < b.right + 5 && a.right > b.left - 5 && a.top < b.bottom + 5 && a.bottom > b.top - 5;
+      for (const item of areaEntries) {
+        if (!item.marker || typeof item.marker.getLngLat !== "function" || item.element.style.opacity === "0") continue;
+        const lngLat = item.marker.getLngLat();
+        if (!lngLat) continue;
+        const point = MAP.project([lngLat.lng, lngLat.lat]);
+        if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+        const half = Math.max(Number.parseFloat(item.element.style.width) || 0, Number.parseFloat(item.element.style.height) || 0) / 2;
+        occupied.push(box(point, half));
+      }
+      const eligible = new Set(candidates);
+      for (const item of points) {
+        if (!eligible.has(item.entry)) continue;
+        const candidate = box(item.point, mapIllustrationDiameter(zoom) / 2);
+        if (points.some((other) => other.entry !== item.entry && overlaps(candidate, box(other.point, other.diameter / 2)))) continue;
+        if (occupied.some((other) => overlaps(candidate, other))) continue;
+        selected.add(item.entry);
+        occupied.push(candidate);
+      }
+      return selected;
+    }
     function updateNativeDetailDotSizes() {
       var _a2, _b, _c, _d;
       if (!MAP || !placeDetailMarkers.size) return;
       const zoom = Number((_c = (_b = (_a2 = MAP.getZoom) == null ? void 0 : _a2.call(MAP)) != null ? _b : START.zoom) != null ? _c : 13);
       const diameter = nativeDetailDotDiameter(zoom);
       const width = Math.max(0.9, Math.min(1.4, diameter * 0.2));
+      const illustrations = selectMapIllustrationEntries([...placeDetailMarkers.values()], [...placeAreaMarkers.values()], zoom);
       for (const entry of placeDetailMarkers.values()) {
         const showBadge = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) && ((_d = entry.badgeImage) == null ? void 0 : _d.complete) && entry.badgeImage.naturalWidth > 0;
         const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
-        const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
+        const showIllustration = illustrations.has(entry);
+        const size = showIllustration ? mapIllustrationDiameter(zoom) : showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
+        entry.element.classList.toggle("has-map-illustration", showIllustration);
         entry.element.classList.toggle("has-favorite-icon", showFavorite);
         if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, size * 0.66).toFixed(1)}px`;
         entry.hasCategoryBadge = !!showBadge;
-        entry.element.classList.toggle("has-category-badge", !!showBadge);
+        entry.element.classList.toggle("has-category-badge", !!showBadge && !showIllustration);
         entry.element.style.width = `${size.toFixed(2)}px`;
         entry.element.style.height = `${size.toFixed(2)}px`;
-        entry.element.style.borderWidth = showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
+        entry.element.style.borderWidth = showIllustration || showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
       }
       updateNativeDetailLabelVisibility();
     }
@@ -1032,6 +1080,24 @@
             entry.element.insertBefore(image, entry.label);
             entry.badgeImage = image;
             loadMapBadgeImage(image, badgeSrc);
+          }
+        }
+        const illustrationSrc = getMapIllustrationSource(feature.properties.mapIllustration);
+        if (illustrationSrc !== (entry.illustrationSrc || "")) {
+          if (entry.illustrationImage) entry.illustrationImage.remove();
+          entry.illustrationSrc = illustrationSrc;
+          entry.illustrationImage = null;
+          if (illustrationSrc) {
+            const illustration = document.createElement("img");
+            illustration.className = "hg-place-map-illustration";
+            illustration.alt = "";
+            illustration.draggable = false;
+            illustration.setAttribute("data-hg-map-collision-obstacle", "");
+            illustration.addEventListener("load", updateNativeDetailDotSizes);
+            illustration.addEventListener("error", updateNativeDetailDotSizes);
+            entry.element.insertBefore(illustration, entry.label);
+            entry.illustrationImage = illustration;
+            illustration.src = illustrationSrc;
           }
         }
         entry.element.style.backgroundColor = feature.properties.fill;
@@ -1214,6 +1280,7 @@
           properties: {
             id: p.id,
             name: p.name || "",
+            mapIllustration: getMapIllustrationSource(p.mapIllustration),
             badgeAvailable: isBadgeMarkerMode() && placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
             category: p.category || "",
             badgeKey: badgeKeyForPlace(p),
