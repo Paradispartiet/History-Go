@@ -105,3 +105,18 @@ for (const path of ["js/map.ts","js/map.js","dist/web/map.js"]) {
     if(illustrationCases(select)!==7) throw Error("Missing artwork tests");
   });
 }
+
+for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
+  test(path + " keeps navigation labels and fades duplicate background POIs", () => {
+    const source = readFileSync(path, "utf8");
+    const start = source.indexOf("function standardBackgroundLabelOpacity(");
+    const end = source.indexOf("function tuneStandardBaseMapStyle(",start);
+    const fn = runInNewContext(source.slice(start,end)+"\nstandardBackgroundLabelOpacity");
+    for (const name of ["road_label", "street-name", "rail_station", "water_label", "place_label", "city-name", "park-label", "transportation_name poi"]) {
+      if (fn(name,.7) !== .7) throw Error("Navigation label unexpectedly hidden: "+name);
+    }
+    for (const name of ["poi_label", "shop-name", "amenity label", "building_name", "restaurant-label"]) {
+      if (JSON.stringify(fn(name,.7)) !== JSON.stringify(["interpolate",["linear"],["zoom"],14,.7,15,0])) throw Error("POI not faded: "+name);
+    }
+  });
+}
