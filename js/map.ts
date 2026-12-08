@@ -767,7 +767,7 @@
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       entry.element.classList?.toggle?.("has-favorite-icon", showFavorite);
       const showLogo = mapLogoVisible(entry, zoom);
-      entry.element.classList.toggle("has-place-illustration", showLogo);
+      if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
       const side = showBadge ? mapBadgeDiameter(zoom) : interpolatePlaceAreaMarkerSide(zoom, entry.visited);
       const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? mapLogoSize(zoom) : side;
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, renderedSide * .66).toFixed(1)}px`;
@@ -861,11 +861,11 @@
           entry.element.appendChild(image);
           entry.badgeImage = image;
           if (logoSrc) {
-          image.dataset.placeMapLogo = "1";
-          image.src = logoSrc;
-        } else {
-          loadMapBadgeImage(image, badgeSrc);
-        }
+            image.dataset.placeMapLogo = "1";
+            image.src = logoSrc;
+          } else {
+            loadMapBadgeImage(image, badgeSrc);
+          }
         }
       }
     }
@@ -1025,7 +1025,7 @@
     for (const entry of placeDetailMarkers.values()) {
       const showLogo = mapLogoVisible(entry, zoom);
       syncMapLogoFeatureState(entry, showLogo && !useNativeTouchDetailMarkers());
-      entry.element.classList.toggle("has-place-illustration", showLogo);
+      if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
       const showBadge = !showLogo && !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
         entry.badgeImage?.complete && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
@@ -1182,11 +1182,11 @@
           entry.element.insertBefore(image, entry.label);
           entry.badgeImage = image;
           if (logoSrc) {
-          image.dataset.placeMapLogo = "1";
-          image.src = logoSrc;
-        } else {
-          loadMapBadgeImage(image, badgeSrc);
-        }
+            image.dataset.placeMapLogo = "1";
+            image.src = logoSrc;
+          } else {
+            loadMapBadgeImage(image, badgeSrc);
+          }
         }
       }
       entry.element.style.backgroundColor = feature.properties.fill;
