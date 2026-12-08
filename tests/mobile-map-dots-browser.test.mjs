@@ -116,6 +116,10 @@ try {
         placeScope: "area", mapLod: "area", lat: 59.916, lon: 10.75, r: 500
       }]);
     });
+    // Dark Contrast V8: test the real style toggle created by the map runtime.
+    const activeStyle = page.locator(".hg-map-style-btn.is-active");
+    assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(242, 240, 236)");
+    assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).color), "rgb(21, 21, 21)");
     const usesNativeDots = width <= 1199 || touch;
     const first = await page.evaluate(() => {
       const el = document.querySelector(".hg-place-detail-marker");

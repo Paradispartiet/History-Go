@@ -345,3 +345,46 @@ body.knowledge-v2-page{
   .collection-library-search input{width:min(230px,62vw)}
   .knowledge-v2-shell{width:min(100% - 20px,1060px)!important}
 }
+
+/* Dark Contrast V7 — profile identity and navigation, not collection galleries.
+   All explanatory text remains on neutral dark surfaces. */
+body.profile-page .profile-tabs{
+  background:#080808!important;
+  border-bottom-color:#404040!important;
+}
+body.profile-page .profile-tab{color:#b8b8b8!important;min-height:44px;}
+body.profile-page .profile-tab.is-active{
+  background:#f2f0ec!important;
+  color:#151515!important;
+  box-shadow:none!important;
+}
+body.profile-page .profile-more-trigger{min-height:44px;color:#b8b8b8;}
+body.profile-page .profile-more-trigger.is-active{
+  background:#f2f0ec;color:#151515;box-shadow:none;
+}
+body.profile-page .collection-home-hero{
+  background:#080808;
+  border-color:#404040;
+  box-shadow:none;
+}
+body.profile-page .collection-home-copy .collection-kicker{color:#edcf78;}
+body.profile-page .collection-home-copy h1{line-height:1.05;overflow-wrap:anywhere;}
+body.profile-page .collection-home-copy>p{color:#b8b8b8;}
+body.profile-page .collection-home-actions .collection-action{min-height:44px;}
+body.profile-page .collection-home-actions .collection-action.primary{
+  background:#f2f0ec;border-color:#f2f0ec;color:#151515;box-shadow:none;
+}
+body.profile-page .collection-home-metrics{background:#101010;}
+body.profile-page .collection-metric{border-color:#404040;--metric-accent:#edcf78;}
+body.profile-page .collection-metric[data-metric-kind="place"]{--metric-accent:#72b8ff;}
+body.profile-page .collection-metric[data-metric-kind="knowledge"]{--metric-accent:#bca8ff;}
+body.profile-page .collection-metric[data-metric-kind="people"]{--metric-accent:#e9ae8c;}
+body.profile-page .collection-metric strong{color:var(--metric-accent);}
+body.profile-page .collection-metric::before{background:var(--metric-accent);box-shadow:none;}
+body.profile-page .collection-metric span{color:#b8b8b8;}
+body.profile-page .collection-overview-card{background:#101010!important;border-color:#404040!important;}
+body.profile-page .collection-overview-card small{color:#b8b8b8;}
+body.profile-page .collection-overview-card strong{color:#edcf78;}
+body.profile-page :is(.profile-tab,.profile-more-trigger,.profile-more-menu button,.collection-home-actions .collection-action,.collection-overview-card):focus-visible{
+  outline:2px solid #edcf78;outline-offset:-2px;
+}
