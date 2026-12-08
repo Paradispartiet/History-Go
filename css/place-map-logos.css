@@ -13,3 +13,10 @@
   pointer-events: none;
 }
 #placeCard .pc-map-logo[hidden] { display: none !important; }
+
+/* Area artwork keeps its native aspect ratio without a square color fill. */
+body.hg-app #map .hg-place-area-marker.has-category-badge:has(img[data-place-map-logo="1"]) {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
