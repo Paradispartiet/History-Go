@@ -889,7 +889,7 @@
       return Math.min(80, 56 + (zoom - 16.5) * 8);
     }
     function selectMapIllustrationEntries(entries, areaEntries, zoom) {
-      const selected = new Set();
+      const selected = /* @__PURE__ */ new Set();
       if (!MAP || typeof MAP.project !== "function" || favoriteViewOnly || !isBadgeMarkerMode() || !useNativeTouchDetailMarkers() || zoom < 16.5) return selected;
       const candidates = entries.filter((entry) => entry.illustrationImage && entry.illustrationImage.complete && entry.illustrationImage.naturalWidth > 0 && entry.element.style.opacity !== "0");
       if (!candidates.length) return selected;
