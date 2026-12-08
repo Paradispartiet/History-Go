@@ -1029,16 +1029,56 @@
     }
   }
 
+  function selectMapIllustrationEntries(entries, areaEntries, zoom) {
+    const selected = new Set();
+    if (!MAP || typeof MAP.project !== "function" || favoriteViewOnly || !isBadgeMarkerMode() || zoom < 16.5) return selected;
+    const size = Math.min(80, 56 + (zoom - 16.5) * 8);
+    const points = [];
+    for (const entry of entries) {
+      if (!Number.isFinite(entry.lon) || !Number.isFinite(entry.lat)) continue;
+      const point = MAP.project([entry.lon, entry.lat]);
+      if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) points.push({entry, point});
+    }
+    const occupied = [];
+    const padding = 5;
+    const box = (point, half) => ({left:point.x-half,right:point.x+half,top:point.y-half,bottom:point.y+half});
+    const overlaps = (a,b) => a.left < b.right+padding && a.right > b.left-padding && a.top < b.bottom+padding && a.bottom > b.top-padding;
+    for (const item of areaEntries) {
+      const lngLat = item.marker && typeof item.marker.getLngLat === "function" ? item.marker.getLngLat() : null;
+      if (!lngLat) continue;
+      const point = MAP.project([lngLat.lng, lngLat.lat]);
+      if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+      const half = Math.max(Number.parseFloat(item.element.style.width)||0,Number.parseFloat(item.element.style.height)||0)/2;
+      occupied.push(box(point,half));
+    }
+    for (const {entry, point} of points) {
+      const image = entry.illustrationImage;
+      if (!image || !image.complete || image.naturalWidth <= 0) continue;
+      const candidate = box(point,size/2);
+      const blocksOtherMarker = points.some(other => {
+        if (other.entry === entry) return false;
+        const badge = other.entry.badgeImage;
+        const diameter = badge && badge.complete && badge.naturalWidth > 0 ? nativeDetailBadgeDiameter(zoom) : nativeDetailDotDiameter(zoom);
+        return overlaps(candidate,box(other.point,diameter/2));
+      });
+      if (blocksOtherMarker || occupied.some(other => overlaps(candidate,other))) continue;
+      selected.add(entry);
+      occupied.push(candidate);
+    }
+    return selected;
+  }
+
   function updateNativeDetailDotSizes() {
     if (!MAP || !placeDetailMarkers.size) return;
     const zoom = Number(MAP.getZoom?.() ?? START.zoom ?? 13);
     const diameter = nativeDetailDotDiameter(zoom);
     const width = Math.max(0.9, Math.min(1.4, diameter * 0.2));
+    const illustrations = selectMapIllustrationEntries([...placeDetailMarkers.values()], [...placeAreaMarkers.values()], zoom);
     for (const entry of placeDetailMarkers.values()) {
       const showBadge = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
         entry.badgeImage?.complete && entry.badgeImage.naturalWidth > 0;
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
-      const showIllustration = !favoriteViewOnly && isBadgeMarkerMode() && zoom >= 16.5 && !!entry.illustrationImage && entry.illustrationImage.complete && entry.illustrationImage.naturalWidth > 0;
+      const showIllustration = illustrations.has(entry);
       const size = showIllustration ? Math.min(80, 56 + (zoom - 16.5) * 8) : showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2))
         : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
       entry.element.classList.toggle("has-map-illustration", showIllustration);
