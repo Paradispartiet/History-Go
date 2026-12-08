@@ -267,3 +267,23 @@ kl. 08:46, samme spillposisjon, samme historiehandling og samme avtale.
 Det nylig opptjente Munch-kortet var fortsatt samlet. Fem målrettede
 Civication-testfiler og to testfiler for toast/belønning bestod lokalt.
 Det verifiserer ikke fysisk iPhone eller innlogget produksjon.
+
+### Fra en godtatt spillavtale til kartet
+
+Når det er avtaledagen, åpner «Vis møtested på kartet» det eksisterende
+stedskortet for St. Hanshaugen park. Min dag bruker samme ganganslag som
+kartet, fra spillerens simulerte posisjon. Å se på kartet eller å gå tilbake
+til Min dag bruker ikke spilletid. Bare et eksplisitt trykk på «Gå dit»
+starter reisen. Når spilleren har kommet fram, viser Min dag at spilleren
+er på møtestedet.
+
+Kartet åpnes uten å opprette en lokal avtale. Ankomst bekrefter verken
+den andres tilstedeværelse, gjennomføring, belønning eller et fysisk
+History Go-besøk. Avtalen eies fortsatt av Møtes; en avlysning fjerner
+den fra Min dag ved neste oppdatering uten å flytte spillfiguren.
+
+Mobil Chromium lokalt (390 × 844, møte-API med testrespons): Avtale
+kl. 16.20 viste siste avreise kl. 15.58. Stedskortet åpnet uten å endre
+posisjon eller klokka. Faktisk avreise registrerte én gange på 22
+spillminutter fra Sagene. Retur, omlasting og fjerning av avtalen lot
+ankomsten stå. Dette tester kartkoblingen, ikke synkron flerspiller.

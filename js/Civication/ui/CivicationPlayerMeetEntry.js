@@ -73,6 +73,9 @@
   // or automatic travel. The server invitation remains the only agreement.
   let visibleMeetings=new Map();
   function drawAgenda(){
+    const active = root.document.activeElement;
+    const focusedMeet = active instanceof root.HTMLButtonElement ? active.dataset.civiGameMeetMap : null;
+    let nextFocus = null, loadPark = false;
     agenda.hidden=true;
     agenda.replaceChildren();
     if(!game.open || !meetingBackend()) return;
@@ -80,22 +83,54 @@
     if(!Number.isSafeInteger(day) || !gameDate(day)) return;
     const minuteNow=root.CivicationCalendar?.getClock?.()?.currentMinutes;
     if(!Number.isInteger(minuteNow)) return;
-    const datesByDay=new Map([{date:gameDate(day),day},...dateOptions()].map(x=>[x.date,x.day]));
-    for(const item of [...visibleMeetings.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.minute-b.minute)){
-      if(!datesByDay.has(item.date) || item.date===gameDate(day)&&item.minute<minuteNow) continue;
+    const today=gameDate(day);
+    const datesByDay=new Map([{date:today,day},...dateOptions()].map(x=>[x.date,x.day]));
+    for(const [id,item] of [...visibleMeetings].sort(([,a],[,b])=>a.date.localeCompare(b.date)||a.minute-b.minute)){
+      if(!datesByDay.has(item.date) || item.date===today&&item.minute<minuteNow) continue;
       const li=root.document.createElement("li");
       li.textContent="Spilldag "+datesByDay.get(item.date)+" · "+label(item.minute)+" · "+PLACE+" · "+item.name;
-      if(item.date===gameDate(day)){
+      if(item.date===today){
         const walking=root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK);
         if(Number.isInteger(walking)&&walking>0){
           li.textContent+=minuteNow+walking>item.minute?" · For sent å gå nå (anslag)"
             :" · Dra senest "+label(item.minute-walking)+" til fots (anslag)";
+        } else if (walking===0) {
+          li.textContent+=" · Du er på møtestedet";
+        } else {
+          loadPark=true;
         }
+        li.append(" ");
+        const map = root.document.createElement("button");
+        map.type="button";
+        map.className="civi-btn";
+        map.textContent="Vis møtested på kartet";
+        map.setAttribute("aria-controls","civiMapWorld");
+        map.dataset.civiGameMeetMap=id;
+        li.append(map);
+        if(focusedMeet===id) nextFocus=map;
       }
       agenda.append(li);
     }
     agenda.hidden=!agenda.children.length;
+    if(focusedMeet&&!root.document.body.classList.contains("civi-mapmode")){
+      (nextFocus||inbox).focus({preventScroll:true});
+    }
+    const layer = root.CivicationHistoryGoPlaceLayer;
+    if(loadPark && layer?.getPlaces?.()===null) layer.ensureLoaded?.();
   }
+  agenda.addEventListener("click",event=>{
+    const target=/** @type {Element|null} */ (event.target);
+    const map=target?.closest?.("button[data-civi-game-meet-map]");
+    if (!(map instanceof root.HTMLButtonElement)) return;
+    const item=visibleMeetings.get(map.dataset.civiGameMeetMap||"");
+    const clock=root.CivicationCalendar?.getClock?.();
+    if(!item || !meetingBackend() || item.date!==gameDate(clock?.dayIndex)
+        || !Number.isInteger(clock?.currentMinutes) || item.minute<clock.currentMinutes) return;
+    // Open the canonical park card only. A server agreement is not a local
+    // appointment ID and must not enable waiting, attendance or rewards.
+    const opened=root.CivicationSpatialDayBridge?.openPlannedPlace?.({place_id:PARK,label:PLACE,purpose:"meeting"});
+    if(!opened) gameStatus.textContent="Kartet er ikke klart. Prøv igjen om litt.";
+  });
   let refreshId=0;
   async function refreshAgenda(){
     const request=++refreshId;
@@ -126,7 +161,9 @@
   }
   game.addEventListener("toggle",()=>void refreshAgenda());
   root.addEventListener("hg:spotmeetingChanged",()=>void refreshAgenda());
-  root.addEventListener("updateProfile",drawAgenda);
+  for(const name of ["updateProfile","civi:dayPhaseChanged","civi:placeCatalogLoaded"]) {
+    root.addEventListener(name,drawAgenda);
+  }
   root.document.addEventListener("visibilitychange",()=>{if(!root.document.hidden)void refreshAgenda();});
   inbox.addEventListener("click",async()=>{
     if(!meetingBackend() || !root.HG_SocialMeetUI?.open){

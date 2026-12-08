@@ -98,13 +98,20 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
   const wait=()=>new Promise(resolve=>w.setTimeout(resolve,15));
   const profile="8bbd33d3-d93f-423a-a4f3-550ee304ac2f";
   const clock={dayIndex:3,currentMinutes:570};
+  let walking=null, requestedParkCatalog=0;
+  const opened=[];
   const game=w.document.getElementById("civiGameMeet");
   const event="hg:spotmeetingChanged";
   let row=null, sent=0, matches=0, acceptKey=null, version=null, auth=true;
   const physical={inviteId:"6a0032c2-e751-41e9-b168-db97d0581da4",state:"accepted",
     context:{contextType:"place",contextId:"st_hanshaugen_park",title:"Virkelig treff"},actorCanAct:{canCancel:true}};
   w.HG_SOCIAL_MEET_BACKEND="fastapi";
-  w.CivicationTravelState={estimateMapTravelMinutes:()=>22};
+  w.CivicationTravelState={estimateMapTravelMinutes(place){
+    assert.equal(place,"st_hanshaugen_park");
+    return walking;
+  }};
+  w.CivicationHistoryGoPlaceLayer={getPlaces:()=>walking===null?null:[],ensureLoaded(){requestedParkCatalog++;}};
+  w.CivicationSpatialDayBridge={openPlannedPlace(...args){opened.push(args);return true;}};
   w.CivicationCalendar={
     getClock:()=>clock,
     getGameDate:day=>new Date(Date.UTC(2026,11,5+day)).toISOString().slice(0,10),
@@ -168,9 +175,37 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     assert.doesNotMatch(sheet.textContent,/Privat chat|Marker gjennomført/);
     assert.equal(el("civiGameMeetAgenda").children.length,1,"one server ID, one agenda row");
     assert.match(el("civiGameMeetAgenda").textContent,/Spilldag 4 · 16.20/);
+    const mapButton=()=>el("civiGameMeetAgenda").querySelector("[data-civi-game-meet-map]");
+    assert.equal(mapButton(),null,"tomorrow's agreement cannot open today's route");
     clock.dayIndex=4;
-    w.dispatchEvent(new w.Event("updateProfile"));
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.doesNotMatch(el("civiGameMeetAgenda").textContent,/Dra senest/);
+    assert.equal(requestedParkCatalog,1,"departure estimate can load before opening the map");
+    mapButton().focus();
+    walking=22;
+    w.dispatchEvent(new w.Event("civi:placeCatalogLoaded"));
     assert.match(el("civiGameMeetAgenda").textContent,/Dra senest 15.58/);
+    assert.equal(d.activeElement,mapButton(),"loading the catalog preserves focus");
+    clock.currentMinutes=958;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.match(el("civiGameMeetAgenda").textContent,/Dra senest 15.58/);
+    clock.currentMinutes=959;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.match(el("civiGameMeetAgenda").textContent,/For sent å gå nå/);
+    mapButton().click();
+    assert.equal(opened.length,1);
+    assert.equal(opened[0].length,1,"map navigation cannot receive an invitation ID as a local activity");
+    assert.deepEqual({...opened[0][0]},{place_id:"st_hanshaugen_park",label:"St. Hanshaugen park",purpose:"meeting"});
+    assert.deepEqual(clock,{dayIndex:4,currentMinutes:959});
+    walking=0;
+    w.dispatchEvent(new w.Event("updateProfile"));
+    assert.match(el("civiGameMeetAgenda").textContent,/Du er på møtestedet/);
+    clock.currentMinutes=981;
+    mapButton().click();
+    assert.equal(opened.length,1,"stale button cannot reopen an expired meeting");
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.equal(mapButton(),null);
+    clock.currentMinutes=570;
     clock.dayIndex=3;
     w.dispatchEvent(new w.Event("updateProfile"));
     el("btnCiviPlayerMeet").click();

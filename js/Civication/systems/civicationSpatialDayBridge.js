@@ -2190,6 +2190,7 @@
     reconcileLeisureRelationships,
     contextAnchor,
     openMap,
+    openPlannedPlace,
     openAction,
     persistTaskMapContext,
     backfillOpenTaskContexts,
