@@ -146,8 +146,8 @@ try {
       assert.equal(first.vector, false, "native renderer does not await vector style");
       assert.equal(first.name, "Torggata", "a visible place name must accompany native dots");
       assert.equal(first.nameDisplay, "none", "touch name must stay hidden below zoom 15 before style.load");
-      assert.equal(first.nameColor, "rgb(0, 0, 0)", "phone and iPad names must render in actual black, not white");
-      assert.equal(first.nameTextTransform, "uppercase", "phone and iPad must render place names in uppercase without changing their stored spelling");
+      assert.equal(first.nameColor, "rgb(32, 37, 31)", "phone and iPad names use the dark Discovery typography color");
+      assert.equal(first.nameTextTransform, "none", "phone and iPad preserve readable mixed-case place names");
       assert.equal(first.nameShadow, "none", "place name must not have the white halo that made text look white");
       assert.equal(first.nameBackground, "rgba(0, 0, 0, 0)", "touch labels must not have a visible background");
       assert.equal(first.namePadding, "0px", "touch labels must not have a padded box");
@@ -245,7 +245,7 @@ try {
       }));
       assert.deepEqual(after, {
         sameDot: true, count: 1, calls: 1, visibility: "none",
-        label: "Torggata", labelVisible: "block", labelColor: "rgb(0, 0, 0)"
+        label: "Torggata", labelVisible: "block", labelColor: "rgb(32, 37, 31)"
       },
         "style changes must not blink or duplicate dots at width=" + width);
     }
