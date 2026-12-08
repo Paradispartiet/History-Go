@@ -62,6 +62,24 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # All six tests read JSON and production reports, not image binaries.
+          sparse-checkout: |
+            tests
+            data/brands
+            data/places/natur/oslo
+            data/places/production
+            data/runtime/place-open
+            data/quiz/natur
+            data/quiz/historie
+            data/quizcards/natur
+            data/quizcards/historie
+            reports/place-production
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
