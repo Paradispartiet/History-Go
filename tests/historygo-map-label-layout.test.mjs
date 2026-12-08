@@ -47,3 +47,25 @@ for (const path of ["js/map.js","dist/web/map.js","js/map.ts"]) {
     if(result.length!==8) throw Error("Missing cases");
   });
 }
+
+for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
+  test(path + " accepts only dedicated local map illustration assets", () => {
+    const source = readFileSync(path, "utf8");
+    const start = source.indexOf("function getMapIllustrationSource(");
+    const end = source.indexOf("function nativeDetailDotDiameter(", start);
+    if (start < 0 || end < 0) throw Error("Missing illustration validation");
+    const validate = runInNewContext(source.slice(start, end) + "\ngetMapIllustrationSource");
+    const cases = [
+      ["bilder/kart/oslo/centralbanken.webp", "bilder/kart/oslo/centralbanken.webp"],
+      ["assets/map-illustrations/test.png", "assets/map-illustrations/test.png"],
+      ["bilder/places/test.webp", ""],
+      ["https://example.com/test.webp", ""],
+      ["bilder/kart/../test.png", ""],
+      ["bilder/kart/test.jpg", ""],
+      [null, ""]
+    ];
+    for (const [input, expected] of cases) {
+      if (validate(input) !== expected) throw Error("Unexpected result: " + input);
+    }
+  });
+}
