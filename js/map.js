@@ -957,6 +957,7 @@
         if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, size * 0.66).toFixed(1)}px`;
         entry.hasCategoryBadge = !!showBadge;
         entry.element.classList.toggle("has-category-badge", !!showBadge);
+        entry.element.classList.toggle("is-label-only", !useNativeTouchDetailMarkers() && !showLogo && !showBadge && !showFavorite);
         entry.element.style.width = `${size.toFixed(2)}px`;
         entry.element.style.height = `${size.toFixed(2)}px`;
         entry.element.style.borderWidth = showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;

@@ -485,6 +485,12 @@ body.hg-app.map-only .map-controls {
   position: absolute;
   overflow: visible;
 }
+#map .hg-place-detail-marker.is-label-only {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
 /* Badge experiment: the existing square/dot renderers stay intact as fallback.
    The same category artwork can replace both at every zoom when loaded. */
 body.hg-app #map .hg-place-area-marker {
