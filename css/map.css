@@ -534,10 +534,10 @@ body.hg-app #map .hg-place-detail-marker .hg-place-detail-label {
   top: calc(100% + 4px);
   transform: translateX(-50%);
   z-index: 1;
+  width: max-content;
   max-width: 146px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   color: #000;
   text-transform: none;
   font-family: "Open Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
