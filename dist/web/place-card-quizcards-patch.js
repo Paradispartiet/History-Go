@@ -236,7 +236,7 @@
     }
     return [...new Set(ids.filter(Boolean))];
   }
-  function renderQuizCard(cardData) {
+  function renderQuizCard(cardData, translate) {
     const questions = Array.isArray(cardData.questions) ? cardData.questions : [];
     const letters = ["A", "B", "C", "D", "E", "F"];
     const questionItems = questions.map((question) => {
@@ -258,21 +258,21 @@
     const answerHtml = answers.map(
       (entry) => `${escapeHTML(entry == null ? void 0 : entry.number)}. ${escapeHTML(entry == null ? void 0 : entry.answer)}`
     ).join(" \xB7 ");
-    const title = escapeHTML(cardData.title || "Quizkort");
+    const title = escapeHTML(cardData.title || translate("ui.place.quizCard", "Quizkort"));
     const categoryId = normalizeKey(cardData.categoryId);
-    const kicker = categoryId === "by" ? "Byquiz" : categoryId === "historie" ? "Historiequiz" : categoryId === "litteratur" ? "Litteraturquiz" : categoryId === "scenekunst" ? "Scenekunstquiz" : "Quizkort";
+    const kicker = categoryId === "by" ? translate("ui.place.cityQuiz", "Byquiz") : categoryId === "historie" ? translate("ui.place.historyQuiz", "Historiequiz") : categoryId === "litteratur" ? translate("ui.place.litteratureQuiz", "Litteraturquiz") : categoryId === "scenekunst" ? translate("ui.place.performingArtsQuiz", "Scenekunstquiz") : translate("ui.place.quizCard", "Quizkort");
     const subtitle = escapeHTML(
       cardData.subtitle || `${questions.length} sp\xF8rsm\xE5l \xB7 fasit nederst`
     );
     return `
       <div class="pc-rendered-quiz-card">
         <div class="pc-rendered-quiz-head">
-          <div class="pc-rendered-quiz-kicker">${kicker}</div>
+          <div class="pc-rendered-quiz-kicker">${escapeHTML(kicker)}</div>
           <h3>${title}</h3>
           <p>${subtitle}</p>
         </div>
         <ol class="pc-rendered-quiz-list">${questionItems}</ol>
-        <div class="pc-rendered-quiz-answer-key"><strong>Fasit:</strong> ${answerHtml}</div>
+        <div class="pc-rendered-quiz-answer-key"><strong>${escapeHTML(translate("ui.place.answerKey", "Fasit:"))}</strong> ${answerHtml}</div>
       </div>
     `;
   }
@@ -340,9 +340,13 @@
         "pcQuizCardImage"
       );
       if (!flipElement || !contentElement || !cardData) return false;
-      const signature = JSON.stringify(cardData);
+      const i18n = runtime.HG_I18N;
+      const language = i18n && typeof i18n.getLang === "function" ? i18n.getLang() : "nb";
+      const translate = (key, fallback) => i18n && typeof i18n.t === "function" ? i18n.t(key, fallback) : fallback;
+      const view = i18n && typeof i18n.localizeQuizCard === "function" ? i18n.localizeQuizCard(cardData) : cardData;
+      const signature = JSON.stringify([language, cardData]);
       if (contentElement.dataset.quizCardSignature !== signature || !contentElement.querySelector(".pc-rendered-quiz-card")) {
-        contentElement.innerHTML = runtime.renderPlaceCardQuizData ? runtime.renderPlaceCardQuizData(cardData) : renderQuizCard(cardData);
+        contentElement.innerHTML = runtime.renderPlaceCardQuizData ? runtime.renderPlaceCardQuizData(cardData) : renderQuizCard(view, translate);
         contentElement.dataset.quizCardSignature = signature;
       }
       contentElement.hidden = false;
@@ -354,7 +358,7 @@
         }
       }
       flipElement.classList.add("has-quiz-card");
-      flipElement.setAttribute("aria-label", "Vis quizkort");
+      flipElement.setAttribute("aria-label", translate("ui.attr.showQuizCard", "Vis quizkort"));
       return true;
     };
     const prewarm = () => {

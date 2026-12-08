@@ -1,0 +1,591 @@
+{
+  "status": "editorial_source_brief_not_activation_ready",
+  "targetId": "tigeren",
+  "categoryId": "by",
+  "reviewed_at": "2026-12-04",
+  "base_sha": "0f1e046ac8b591eb998d4bcad98ad50e3bf2017c",
+  "required_inputs_loaded": {
+    "pensum": {
+      "path": "data/fag/by/pensum_by.json",
+      "bytes": 16713,
+      "sha256": "8de40f1af13426445083f0f3339cb4892f4833921c3614747c29656d165a0b2b"
+    },
+    "emner": {
+      "path": "data/fag/by/emner_by.json",
+      "bytes": 594396,
+      "sha256": "7019313fc4b9efa3aa5393a0dd3180b12abba00b0672cb65b44efd0e5c27e8c6"
+    },
+    "fagkart": {
+      "path": "data/fag/by/fagkart_by.json",
+      "bytes": 374396,
+      "sha256": "88d4d9a5e23f60e88da6542d55d84cae5ae4516fb2130163e6de013f88c50127"
+    },
+    "methods": {
+      "path": "data/fag/by/methods_by.json",
+      "bytes": 44201,
+      "sha256": "14f3c0fd567a4a43c4d151867bb3d01bdb73da8c95ce6f3e3128fee0964dfd76"
+    },
+    "supersetQuizMal": {
+      "path": "data/fag/by/supersetQUIZMAL_by.json",
+      "bytes": 6860,
+      "sha256": "a42443c293a254519c489a705662c46ae8593f348b329c34c3f4f3eda129945a"
+    },
+    "quizStandard": {
+      "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "bytes": 18213,
+      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd"
+    },
+    "quizQuestionSchema": {
+      "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
+      "bytes": 4197,
+      "sha256": "082640c491511aa4848b924a107831036a1ebaf33be2009cc0ba5d81b635a350"
+    }
+  },
+  "sources": [
+    {
+      "id": "visit",
+      "url": "https://www.visitoslo.com/no/attraksjon/tigeren-p-jernbanetorget",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    {
+      "id": "byleksikon",
+      "url": "https://oslobyleksikon.no/side/Tigerstaden",
+      "review_status": "reviewed",
+      "review_note": "Read entire Tigerstaden entry; probable origin is explicitly uncertain."
+    },
+    {
+      "id": "giver",
+      "url": "https://eiendomsspar.no/donasjoner/tigeren/",
+      "review_status": "reviewed",
+      "review_note": "Verification wall resolved on this visit. Read art research, unveiling, dimensions and use sections."
+    },
+    {
+      "id": "kunstner",
+      "url": "https://elenaengelsen.com/biography",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    {
+      "id": "tur",
+      "url": "https://www.visitoslo.com/no/aktivitet/free-tour-oslo",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    {
+      "id": "lynch",
+      "url": "https://artandecology.earth/wp-content/uploads/2021/08/the-image-of-the-city.pdf",
+      "review_status": "reviewed",
+      "review_note": "Original work excerpt, chapter III, printed pp. 46–48. Applications to Tigeren are teaching examples."
+    },
+    {
+      "id": "mit",
+      "url": "https://mitpress.mit.edu/9780262620017/the-image-of-the-city/",
+      "review_status": "reviewed",
+      "review_note": "Read relevant page text; no inference of visitor prevalence or knowledge."
+    },
+    {
+      "id": "gehl",
+      "url": "https://cus.ubt-uni.net/wp-content/uploads/2024/11/Jan-Gehl-Life-Between-Buildings_-Using-Public-Space-2011-Island-Press.pdf",
+      "review_status": "reviewed",
+      "review_note": "Original work, 2011 edition, printed pp. 9–13. Applications are hypothetical."
+    },
+    {
+      "id": "pldp",
+      "url": "https://github.com/gehl-institute/pldp",
+      "review_status": "reviewed",
+      "review_note": "README read: movement/staying, surveys and common data format; no completed fieldwork asserted."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_tigeren_review_01",
+      "statement": "Tigeren står på Jernbanetorget foran Oslo S.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_02",
+      "statement": "Elena Engelsen laget skulpturen.",
+      "source_ids": [
+        "visit",
+        "kunstner"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_03",
+      "statement": "Skulpturen ble satt opp i 2000.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_04",
+      "statement": "Materialet er bronse.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_05",
+      "statement": "Gaven markerte Oslos tusenårsjubileum.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_06",
+      "statement": "Motivet viser til kallenavnet Tigerstaden.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_07",
+      "statement": "Eiendomsspar ga skulpturen.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_08",
+      "statement": "Bjørnstjerne Bjørnson knyttes til navneopprinnelsen.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_09",
+      "statement": "Den sannsynlige litterære forbindelsen er Sidste Sang.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_10",
+      "statement": "Tigeren representerer den farlige byen i diktforklaringen.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_11",
+      "statement": "Hesten representerer landsbygda i diktforklaringen.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_12",
+      "statement": "VisitOSLO oppgir 4,5 meter; dette er en attribuert lengde.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_13",
+      "statement": "Betegnelsen ble senere også positiv.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_14",
+      "statement": "Free Tour Oslo bruker skulpturen som startsted.",
+      "source_ids": [
+        "tur"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_15",
+      "statement": "Engelsen studerte tigre i en dyrehage i Amsterdam.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_16",
+      "statement": "Ordfører Per Ditlev-Simonsen foretok avdukingen.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_17",
+      "statement": "Engelsen fikk opplæring i steinskulptur i Nederland.",
+      "source_ids": [
+        "kunstner"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_18",
+      "statement": "Kunstnerens biografi knytter arbeidet hennes til animalisme.",
+      "source_ids": [
+        "kunstner"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_19",
+      "statement": "Elena Engelsen filmet tigre som del av forarbeidet til Tigeren i Oslo.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_20",
+      "statement": "Christian Ringnes leste et kåseri om Tigerstaden under avdukingen av Tigeren.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_21",
+      "statement": "Giverens beretning om avdukingen av Tigeren nevner fremføring av sanger fra Cats.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_22",
+      "statement": "Kommunens valg av tiger forklares med byens kallenavn.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_23",
+      "statement": "Et eldre, negativt bybilde ble senere brukt som jubileumssymbol.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_24",
+      "statement": "Å klappe og klatre er beskrevne bruksmåter, uten rangering.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_25",
+      "statement": "Plasseringen foran sentralstasjonen knytter verket til ankomst.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_26",
+      "statement": "Dyrestudiene gir form- og bevegelsesgrunnlag, ikke dokumentasjon av støpeteknikk.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_27",
+      "statement": "Giver oppgir vel fem meter; VisitOSLO oppgir 4,5. Ulik målemetode er ikke dokumentert.",
+      "source_ids": [
+        "giver",
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_28",
+      "statement": "En annonsert turstart dokumenterer en bestemt bruk, ikke alle besøkendes vaner.",
+      "source_ids": [
+        "tur"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_29",
+      "statement": "Berøring er beskrevet bruk; kilden må ikke gjøres til årsstatistikk.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_30",
+      "statement": "Protokollen skiller data om folk i bevegelse og folk som oppholder seg på stedet.",
+      "source_ids": [
+        "pldp"
+      ],
+      "family": "concept",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_31",
+      "statement": "En oppgitt turstart gjør skulpturen til praktisk referanse for denne turen.",
+      "source_ids": [
+        "tur"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_32",
+      "statement": "At noen fotograferer skulpturen dokumenterer ikke kjennskap til diktet.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_33",
+      "statement": "Kunstner, giver og gavemottaker har ulike dokumenterte roller.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "context",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_34",
+      "statement": "Sammenlignbare registreringer krever et felles dataformat og avgrensede observasjoner.",
+      "source_ids": [
+        "pldp"
+      ],
+      "family": "concept",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_35",
+      "statement": "Sannsynlig navneopprinnelse må ikke omskrives til bevist første ordbruk.",
+      "source_ids": [
+        "byleksikon"
+      ],
+      "family": "fact",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_36",
+      "statement": "Landemerker er ytre referanseobjekter; Tigeren kan brukes slik ved en avtale.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "concept",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_37",
+      "statement": "Knutepunkt er et sted man går inn i på reisen, ikke bare et objekt man peker på.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "concept",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_38",
+      "statement": "En gangforbindelse som brukes på vei til Tigeren er en path i Lynchs klassifikasjon.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "concept",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_39",
+      "statement": "Lynchs skille mellom individuelle bybilder kan brukes til å undersøke hvordan førstegangsbesøkende beskriver orientering ved Tigeren; dette er et tenkt intervjuscenario, ikke et gjennomført feltarbeid.",
+      "source_ids": [
+        "lynch"
+      ],
+      "family": "analysis",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_40",
+      "statement": "Å gå til et tog man må rekke er et undervisningseksempel på nødvendig aktivitet.",
+      "source_ids": [
+        "gehl"
+      ],
+      "family": "concept",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_41",
+      "statement": "Å stanse for et selvvalgt foto er et undervisningseksempel på valgfri aktivitet.",
+      "source_ids": [
+        "gehl"
+      ],
+      "family": "concept",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_42",
+      "statement": "Å hilse på en venn er sosial aktivitet i Gehls inndeling.",
+      "source_ids": [
+        "gehl"
+      ],
+      "family": "concept",
+      "evidence_type": "teaching_application"
+    },
+    {
+      "claim_id": "claim_tigeren_review_43",
+      "statement": "Skulpturen er et kunstverk i et utendørs byrom.",
+      "source_ids": [
+        "visit"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_44",
+      "statement": "Kilden beskriver direkte berøring av kunstverket.",
+      "source_ids": [
+        "giver"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    },
+    {
+      "claim_id": "claim_tigeren_review_45",
+      "statement": "Animalisme arbeider med dyr som kunstneriske motiv.",
+      "source_ids": [
+        "kunstner"
+      ],
+      "family": "fact",
+      "evidence_type": "source_statement"
+    }
+  ],
+  "selection": {
+    "considered_modules": [
+      "kur_by_01_byrom_akser_knutepunkt",
+      "kur_by_03_infrastruktur_og_bevegelse",
+      "kur_by_04_historiske_lag_og_transformasjon",
+      "kur_by_05_arbeid_handel_og_naering",
+      "kur_by_06_makt_symboler_og_representasjon"
+    ],
+    "selected_modules": [
+      "kur_by_01_byrom_akser_knutepunkt",
+      "kur_by_06_makt_symboler_og_representasjon"
+    ],
+    "selected_emne_ids": [
+      "em_by_symbolsk_makt_og_representasjon",
+      "em_by_torg_plasser_som_scene",
+      "em_by_offentlige_rom_motesteder"
+    ],
+    "selected_method_ids": [
+      "met_feltobservasjon",
+      "met_dataanalyse",
+      "met_intervju_brukerperspektiv"
+    ],
+    "selected_topic_hook_ids": [
+      "urb_offentlig_rom_ide"
+    ],
+    "selected_thinker_ids": [
+      "kevin_lynch",
+      "jan_gehl"
+    ],
+    "selected_works": [
+      "The Image of the City",
+      "Life Between Buildings"
+    ],
+    "not_selected": "Housing, climate, trade structure and political conflict are not supported by this object-specific research. Symbolic capital, aesthetic politics and branding claims held for proper theory sources; their explanatory goals are retained as documented representation and role questions. Bugatti, ekstern kunstsamling og Amstelpark holdes utenfor fordi forarbeid og avduking gir tettere stedsforankring."
+  },
+  "plan": {
+    "profile": "rich_6x7_plus_existing_art_layer",
+    "set_count_main": 6,
+    "questions_per_main_set": 7,
+    "art_layer_questions": 3,
+    "titles": [
+      "Statuen og jubileet",
+      "Diktet og byen",
+      "Arbeidet og avdukingen",
+      "Symbol, bruk og kilder",
+      "Dokumentasjon og undersøkelse",
+      "Orientering og byliv",
+      "Kunstlaget"
+    ],
+    "justification": "Seks selvstendige læringsoppgaver: identitet/gave; dikt og historisk bybilde; kunstnerisk forarbeid og avduking; symbolbruk og dokumenterte sammenhenger; kildegrenser og registrering; orientering og aktivitetsteori. Tre perifere biografifakta er erstattet med stedets forarbeid og avduking. Ingen nye sett tilføyes; kunstlaget beholdes separat.",
+    "status": "editorially_reviewed_for_staged_production",
+    "canonical_main_brief": "data/quiz/production_briefs/by/tigeren.json",
+    "canonical_context": "data/quiz/production_context/by/tigeren.json"
+  },
+  "existing_audit": {
+    "canonical_questions": 45,
+    "id_pairs_to_preserve": 45,
+    "manifest": "One target entry points to data/quiz/by/tigeren_sets.json",
+    "archives": "No Tigeren matches in four global archives, historie archive, manifest additions or quiz_by18 additions. Other aliases not exhaustively excluded.",
+    "knowledge": "Resolved: all 57 linked IDs found in the global registry (11,760 units); scoped By registry was not complete for this target. Proposed bindings and exact old-unit snapshot are in reports/quiz-production/tigeren-knowledge-migration-20261204.json.",
+    "open_items": [
+      "active Knowledge registry import and whole-catalog ordinary CI",
+      "active QuizCard replacement and runtime art-layer binding",
+      "translations",
+      "historical-description claim/hash parity repair"
+    ],
+    "runtime_note": "Place-open payload also contains a fictional Viggo tiger person relation and legacy text. No activation or removal of that relation performed; category/alias ownership needs separate audit."
+  },
+  "source_conflicts": [
+    {
+      "field": "place.desc and popupDesc",
+      "issue": "Godt mot versus probable Sidste Sang origin; repair through claim/hash workflow separately."
+    },
+    {
+      "field": "length",
+      "issue": "VisitOSLO 4.5 m, donor over 5 m; no explanation of measuring endpoints documented."
+    },
+    {
+      "field": "previous audit answer-position note",
+      "issue": "Runtime shuffles, but canonical 3.4 section 7.1 additionally requires distributed stored answers for revisions. New candidates must satisfy both."
+    }
+  ]
+}
