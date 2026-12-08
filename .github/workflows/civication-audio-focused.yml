@@ -6,6 +6,7 @@ on:
       - 'js/Civication/ui/CivicationLifestoryUI.js'
       - 'tests/civication-audio-letter-voice.test.js'
       - 'tests/civication-speech-transport.test.js'
+      - 'tests/civication-speech-lookahead.test.js'
       - 'tests/civication-local-pcm-backend.test.js'
       - 'tests/civication-norsk-lyttelab.test.js'
       - 'qa/civication-norsk-lyttelab.html'
@@ -28,6 +29,6 @@ jobs:
           node-version: 22
       - name: Run actual audio regression files
         run: |
-          node --test tests/civication-audio-letter-voice.test.js tests/civication-speech-transport.test.js tests/civication-local-pcm-backend.test.js tests/civication-norsk-lyttelab.test.js
+          node --test tests/civication-audio-letter-voice.test.js tests/civication-speech-transport.test.js tests/civication-speech-lookahead.test.js tests/civication-local-pcm-backend.test.js tests/civication-norsk-lyttelab.test.js
       - name: Validate offline model pilot syntax
         run: python3 -m py_compile scripts/civication/chatterbox_offline_pilot.py
