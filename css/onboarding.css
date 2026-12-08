@@ -7,32 +7,40 @@ body.hg-app:not(.hg-loaded) {
   background: #000;
 }
 
-body.hg-app:not(.hg-loaded) > * {
+body.hg-app:not(.hg-loaded) > :not(#hgStartupOverlay) {
   opacity: 0;
   pointer-events: none;
   user-select: none;
 }
 
-/* Override the dimensions of the normal map watermark in theme.css. */
+/* Keep the map watermark independent of the startup overlay. */
 body.hg-app:not(.hg-loaded)::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  width: auto;
-  height: auto;
-  z-index: 5000;
-  background: #000 url("../bilder/logo_historygo.PNG") center calc(50% - 22px) / 112px 112px no-repeat;
-  opacity: 1;
-  pointer-events: auto;
-  animation: hgLoaderPulse 1.8s ease-in-out infinite;
+  opacity: 0;
 }
 
-body.hg-app:not(.hg-loaded)::after {
-  content: "Laster History Go";
+#hgStartupOverlay {
   position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: #000;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#hgStartupOverlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../bilder/logo_historygo.PNG") center calc(50% - 22px) / 112px 112px no-repeat;
+  animation: hgLoaderPulse 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#hgStartupOverlay::after {
+  content: "Laster History Go";
+  position: absolute;
   left: 50%;
   top: calc(50% + 48px);
-  z-index: 5001;
   transform: translateX(-50%);
   min-width: 220px;
   max-width: calc(100% - 32px);
@@ -41,17 +49,25 @@ body.hg-app:not(.hg-loaded)::after {
   font-weight: 800;
   letter-spacing: 0.01em;
   text-align: center;
-  opacity: 1;
   pointer-events: none;
 }
 
-body.hg-app.hg-load-failed::before {
-  background: #000;
+/* Existing readiness signal: reveal the app behind a short opacity fade.
+   No timer, no change to auth or boot, and no click-blocking after ready. */
+body.hg-app.hg-loaded > #hgStartupOverlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease-out, visibility 0s linear 240ms;
+}
+
+body.hg-app.hg-load-failed > #hgStartupOverlay::before {
+  background: none;
   animation: none;
   filter: none;
 }
 
-body.hg-app.hg-load-failed::after {
+body.hg-app.hg-load-failed > #hgStartupOverlay::after {
   content: "Appen kunne ikke lastes. Sjekk konsollen.";
   top: 50%;
   transform: translate(-50%, -50%);
@@ -66,8 +82,12 @@ body.hg-app.hg-load-failed::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.hg-app:not(.hg-loaded)::before {
+  #hgStartupOverlay::before {
     animation: none;
+  }
+
+  body.hg-app.hg-loaded > #hgStartupOverlay {
+    transition: none;
   }
 }
 
