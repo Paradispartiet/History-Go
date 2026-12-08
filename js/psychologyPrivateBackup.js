@@ -367,7 +367,17 @@
   }
   async function exportFullEncrypted(storage, password) {
     if (!storage || typeof storage.getItem !== "function") throw failure("storage_failed");
-    const stores = Object.fromEntries(FULL_KEYS.map(k => [k, readObject(storage, k, null)]));
+    // Distinguish a missing key from corrupt stored JSON null.
+    const stores = Object.fromEntries(FULL_KEYS.map(k => {
+      const raw = storage.getItem(k);
+      if (raw === null) return [k, null];
+      if (raw.length > MAX_PLAINTEXT) throw failure("too_large");
+      let value;
+      try { value = JSON.parse(raw); }
+      catch { throw failure("invalid_stored_data"); }
+      if (value === null) throw failure("invalid_stored_data");
+      return [k, value];
+    }));
     const payload = {format: FULL_FORMAT, stores};
     validateFull(payload);
     const plaintext = new global.TextEncoder().encode(JSON.stringify(payload));
