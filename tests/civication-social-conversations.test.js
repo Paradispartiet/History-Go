@@ -35,6 +35,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const assert = require("assert");
+const { loadSocialLocations } = require("./fixtures/civication-social-locations.cjs");
 
 const repoRoot = path.resolve(__dirname, "..");
 
@@ -94,14 +95,14 @@ assert.ok(eng, "CivicationFriendsEngine skal være lastet");
 assert.ok(bridge, "CivicationFriendMessages skal være lastet");
 assert.ok(convo, "CivicationSocialConversationEngine skal være lastet");
 
-const locations = readJSON("data/Civication/map/phaseLocations.json").phaseLocations;
+const locations = loadSocialLocations(eng, readJSON("data/Civication/map/phaseLocations.json").phaseLocations);
 const friends = readJSON("data/Civication/map/friends.json").friends;
 const snapshots = readJSON("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
 const opts = { friends, snapshots, locations, dayIndex: 1 };
 
 // Bygger en frisk henvendelses-melding (mail-event) for Mariam på park i leisure.
 function freshApproachEvent(id) {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   const msg = bridge.createApproachMessageFromEncounter(enc);
   const ev = bridge.toMailEvent(msg);
   if (id) { ev.id = id; ev.mail_key = id; }
@@ -164,7 +165,7 @@ check("reply oppretter samtaletråd knyttet til friend/phase/locationId", () => 
   assert.ok(conv, "reply skal opprette samtale");
   assert.strictEqual(conv.friendId, "friend_demo_01");
   assert.strictEqual(conv.phase, "leisure");
-  assert.strictEqual(conv.locationId, "park");
+  assert.strictEqual(conv.locationId, "place:vigelandsparken");
   assert.strictEqual(conv.originActionId, "approach");
   assert.strictEqual(conv.source, "civication_social_conversation");
   assert.strictEqual(conv.status, "open");
@@ -192,7 +193,7 @@ check("samtale får channel private / mail_class private_message, ingen jobbfelt
 
 check("conversationId og threadId er stabile og testbare", () => {
   const conv = convo.createSocialConversationFromResponse(freshReplyResult("approach_id"), {});
-  assert.strictEqual(conv.conversationId, "conv_friend_demo_01_leisure_park_001");
+  assert.strictEqual(conv.conversationId, "conv_friend_demo_01_leisure_place:vigelandsparken_001");
   assert.strictEqual(conv.threadId, "friend_friend_demo_01");
   assert.strictEqual(convo.resolveConversationThreadId("friend_demo_01"), "friend_friend_demo_01");
 });
@@ -204,7 +205,7 @@ check("samtaletråden registreres som privat melding i innkommende", () => {
   assert.strictEqual(reg.channel, "private");
   assert.strictEqual(reg.mail_class, "private_message");
   assert.strictEqual(reg.source, "civication_social_conversation");
-  assert.strictEqual(reg.conversationId, "conv_friend_demo_01_leisure_park_001");
+  assert.strictEqual(reg.conversationId, "conv_friend_demo_01_leisure_place:vigelandsparken_001");
   assert.strictEqual(channels.isJobMail(reg), false);
   assert.strictEqual(channels.isPrivateMessage(reg), true);
   assertNoJobFields(reg);
@@ -257,7 +258,7 @@ check("suggest_same_place_again -> deltas (+1/+1/0), paused og sosialt hint", ()
   assert.strictEqual(res.choiceResult.familiarityDelta, 0);
   assert.ok(res.choiceResult.socialHint, "skal lage et sosialt hint");
   assert.strictEqual(res.choiceResult.socialHint.phase, "leisure");
-  assert.strictEqual(res.choiceResult.socialHint.locationId, "park");
+  assert.strictEqual(res.choiceResult.socialHint.locationId, "place:vigelandsparken");
   assert.strictEqual(res.conversation.pendingHint.kind, "meet_same_place_again");
 });
 
@@ -339,7 +340,7 @@ check("samtalevalg oppdaterer relationshipLevel/trust/familiarity", () => {
   assert.strictEqual(rel.lastConversationChoice, "friendly_reply");
   assert.strictEqual(rel.lastConversationStatus, "continued");
   assert.strictEqual(rel.lastInteractionPhase, "leisure");
-  assert.strictEqual(rel.lastInteractionLocationId, "park");
+  assert.strictEqual(rel.lastInteractionLocationId, "place:vigelandsparken");
 });
 
 check("socialHistory appendes med samtale-entry", () => {
@@ -351,7 +352,7 @@ check("socialHistory appendes med samtale-entry", () => {
   assert.strictEqual(last.choiceId, "ask_question");
   assert.strictEqual(last.conversationId, conv.conversationId);
   assert.strictEqual(last.phase, "leisure");
-  assert.strictEqual(last.locationId, "park");
+  assert.strictEqual(last.locationId, "place:vigelandsparken");
 });
 
 check("relasjonsverdier clampes gjennom relasjonsmotoren (maks)", () => {
@@ -374,7 +375,7 @@ check("view-model gir riktige norske labels og stabile choiceId-er", () => {
   assert.strictEqual(view.conversationId, conv.conversationId);
   assert.strictEqual(view.threadId, "friend_friend_demo_01");
   assert.strictEqual(view.title, "Samtale med Mariam");
-  assert.strictEqual(view.subtitle, "Fritidsfase · Park");
+  assert.strictEqual(view.subtitle, "Fritidsfase · Vigelandsparken");
   assert.strictEqual(view.status, "open");
   assert.strictEqual(view.statusLabel, "åpen");
   assert.strictEqual(view.channel, "private");

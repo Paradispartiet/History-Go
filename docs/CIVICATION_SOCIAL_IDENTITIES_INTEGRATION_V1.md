@@ -167,3 +167,27 @@ integritet 4 (nye tester grønne, fem kjente feil i kontrollutvalget),
 ansvarlighet 5 (simulert og kontobasert atskilt), vedlikehold 5 (gjenbruk
 av eksisterende eiere). 27/30 for samordningskandidaten; ingen
 merge- eller produksjonsgodkjenning.
+
+### Regresjonsoppfølging 8. desember 2026
+
+De fem eldre testfilene over forventet ferske møte-snapshots ved
+generiske «Park» og «fotball», eller at Jonas manglet snapshot. Det
+gjeldende datasettet har Vigelandsparken, Deichman Bjørvika og et eget
+snapshot for Jonas. Testene laster kanoniske stedsobjekter gjennom
+`CivicationSocialPlaceResolver`, ikke en liste av ubekreftede scene-ID-er.
+Også daterte snapshots sjekkes. Fallback testes ved eksplisitt å fjerne
+Jonas’ snapshot fra testinngangen. Møte, privatsvar, stabile tråder og
+relasjonsendring kontrolleres fortsatt. Ingen spilldata er endret.
+
+- 45/45 målrettede Civication-testfiler (history/friend/social/travel/player-meet).
+- 3/3 tester for PlaceCard-merketøyet. En ytre cacheversjon var foreldet i
+  testen; figurklasse, aktiv stedsmerke, bildefiler og særskilt loader
+  kontrolleres fortsatt.
+- Backend: fem eksplisitte skalartyper for eksisterende `EXISTS`- og
+  `COUNT`-spørringer. Mypy 1.20.2 / SQLAlchemy 2.1.10, Ruff og
+  backendens ordinære Pytest-kjøring bestod lokalt (Python 3.12).
+  Ingen spørringer, serverregler eller migreringer endret.
+
+Dette gjør ikke utkastet publiseringsklart. Den brede nettleserprøven
+ble hoppet over på GitHub-utkastet, og samordnet innlogget spillflyt i
+publisert miljø er fortsatt ikke verifisert.
