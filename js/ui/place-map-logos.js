@@ -24,14 +24,14 @@
           if (typeof entry?.placeId !== "string" || !entry.placeId.trim()
               || counts.get(entry.placeId) !== 1
               || typeof entry.src !== "string"
-              || !/^bilder\/places\/map-logos\/[a-z0-9_-]+\.webp$/.test(entry.src)) continue;
+              || !/^bilder\/kart\/steder\/[a-z0-9_-]+\.webp$/.test(entry.src)) continue;
           entries.set(entry.placeId, Object.freeze({ src: entry.src }));
         }
       }).catch(() => {});
     return pending;
   }
   function getMapSource(placeId, zoom, badges, favorites) {
-    return badges && !favorites && Number(zoom) >= 15.8 ? (get(placeId)?.src || "") : "";
+    return !badges && !favorites && Number(zoom) >= 15.8 ? (get(placeId)?.src || "") : "";
   }
   window.HGPlaceMapLogos = Object.freeze({ get, load, getMapSource });
   void load().then(() => window.HGMap?.refreshMarkers?.());
