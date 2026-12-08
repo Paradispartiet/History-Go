@@ -65,6 +65,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Broad pilot: preserve all data for the additional Teknologi contracts.
+          sparse-checkout: |
+            data
+            scripts
+            js
+            tests
+            reports
+            README
+            docs
+            tools
+            backend
+            frontend
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
