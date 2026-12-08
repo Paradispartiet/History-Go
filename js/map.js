@@ -840,7 +840,7 @@
         }
       }
       const zoom = Number(MAP.getZoom ? MAP.getZoom() : START.zoom);
-      if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM || (!useNativeTouchDetailMarkers() && !favoriteSymbolMode())) return;
+      if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM || !useNativeTouchDetailMarkers() && !favoriteSymbolMode()) return;
       if (typeof MAP.isMoving === "function" && MAP.isMoving()) return;
       const container = typeof MAP.getContainer === "function" ? MAP.getContainer() : document.getElementById("map");
       if (!container || typeof container.getBoundingClientRect !== "function") return;
@@ -869,7 +869,7 @@
           label.style.transform = vertical ? "translateX(-50%)" : "translateY(-50%)";
           const rect = label.getBoundingClientRect();
           const inside = rect.width > 0 && rect.height > 0 && rect.left >= viewport.left + 4 && rect.right <= viewport.right - 4 && rect.top >= viewport.top + 4 && rect.bottom <= viewport.bottom - 4;
-          const collides = occupied.some(other => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
+          const collides = occupied.some((other) => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
           if (!inside || collides) continue;
           occupied.push(rect);
           label.style.visibility = "visible";
@@ -880,7 +880,6 @@
         if (!accepted) label.style.display = "none";
       }
     }
-
     function updateNativeDetailDotSizes() {
       var _a2, _b, _c, _d;
       if (!MAP || !placeDetailMarkers.size) return;
