@@ -40,6 +40,9 @@ test("view selection and pagination",()=>{
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
  assert.equal(q.length,39);
+ assert.equal(new Set(q.map(x=>x.id)).size,39);
+ assert.ok(q.every(x=>typeof x.id==='string'&&x.id.length));
+ assert.deepEqual(q.slice(0,6).map(x=>x.id),['legacy-q1','legacy-q2','legacy-q3','legacy-q4','legacy-q5','legacy-q6']);
  assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[13,13,13]);
  assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:39,correct:39,total:39});
  assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:39});
