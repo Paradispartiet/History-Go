@@ -257,12 +257,22 @@ async function historyWalk(outcome){
  assert.equal(mail.recordWalkInvitationResponse(id,{kind:"accepted"}).ok,false);
  assert.equal(JSON.stringify(original),previous);
  assert.equal(localStorage.getItem("people_collected"),collection);
+ const location=resolver.buildSocialPlaceFromPlace(park);
+ const colocatedCafe={id:"brand_place:st_hanshaugen_park:java_kaffebar",sourcePlaceId:park.id,
+   type:"cafe",socialPlaceType:"coffee",label:"Java Kaffebar"};
+ const figureModel={dayIndex:4,snapshotPhase:"leisure",locations:[...locations,colocatedCafe,location]};
+ const readMunch=async()=> (await window.CivicationHistoryFigures.getFiguresForRender(figureModel)).filter(x=>x.actor.actor_id===actorId);
  if(outcome==="decline"){
    assert.equal(messages.respondToFriendInitiative(id,false).ok,true);
    assert.equal(mail.getAcceptedWalkAppointments(4).length,0);
    mail.deleteMail(id);
-   cal.setClock({dayIndex:4});
+   cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:routineStart});
    assert.equal((await messages.refreshFriendInitiatives()).created,0);
+   assert.equal((await readMunch())[0]?.presence.locationId,location.id,"Munch walks without a player agreement");
+   const withCafeOnly=await window.CivicationHistoryFigures.getFiguresForRender({...figureModel,locations:[colocatedCafe]});
+   assert.equal(withCafeOnly.some(row=>row.actor.actor_id===actorId),false,"A venue with the same source ID is not the park");
+   cal.setClock({currentMinutes:routineStart+30});
+   assert.equal((await readMunch()).length,0,"No generic Munch marker after the walk");
  }else if(outcome==="expire"){
    cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:routineStart});
    assert.equal(messages.expireFriendInitiatives(),1);
@@ -279,8 +289,7 @@ async function historyWalk(outcome){
    assert.equal(restored.getAcceptedWalkAppointments(4)[0].startMinute,routineStart);
    routine.segments.find(s=>s.activity==="looping_walk").time="17:30";
    cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:900,dailyFlags:{}});
-   const location=resolver.buildSocialPlaceFromPlace(park);
-   const figureModel={dayIndex:4,snapshotPhase:"leisure",locations:[...locations,location]};
+   assert.equal((await readMunch()).length,0,"No generic Munch marker before the walk");
    const quote=travel.previewMapTravel(park);
    assert.ok(travel.estimateMapTravelMinutes(park.id)>0);
    assert.equal(travel.takeMapTravel(park,quote).ok,true);
@@ -291,6 +300,7 @@ async function historyWalk(outcome){
    assert.equal(figs.find(x=>x.actor.actor_id===actorId).presence.locationId,location.id);
    assert.equal(bridge.socialWalkAction(id,"complete").ok,true);
    assert.equal(clock().currentMinutes,routineStart+30);
+   assert.equal((await readMunch()).length,0);
    assert.equal(bridge.getLeisureHistory().filter(r=>r.mailId===id).length,1);
    assert.equal(messages.getSocialRelationship(actorId).familiarity,1);
    assert.equal(messages.getSocialRelationship(jonas.id),null);

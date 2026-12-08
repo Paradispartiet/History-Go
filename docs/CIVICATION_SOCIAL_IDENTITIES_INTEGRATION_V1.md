@@ -191,3 +191,32 @@ relasjonsendring kontrolleres fortsatt. Ingen spilldata er endret.
 Dette gjør ikke utkastet publiseringsklart. Den brede nettleserprøven
 ble hoppet over på GitHub-utkastet, og samordnet innlogget spillflyt i
 publisert miljø er fortsatt ikke verifisert.
+
+### Munch i parken, ikke på kafépunktet (8. desember 2026)
+
+Mobilprøven fant et reelt avvik: Java Kaffebar og St. Hanshaugen park
+deler en stedsreferanse. Kartfiguren valgte første treff, slik at
+Munchs gåtur ble plassert på kafépunktet. Den planlagte turen krever nå
+parkens egen node og viser aldri en erstatningsfigur på kaféen.
+Munch vises ikke som en tilfeldig byfigur utenfor det offentlige
+tidsvinduet. «Se hvem som er der» på parkkortet viser den samme
+simulerte figuren som kartlaget. Dette oppretter ingen ny dialog eller
+avtale. En godtatt avtale håndteres fortsatt fra Min dag.
+
+Lokal Chromium, 390 × 844: én allerede samlet Munch ble lagt inn
+i testlagringen. Kortets opptjening, ekte innlogging og fysisk
+History Go-besøk inngikk ikke i prøven. Spilldagene ble spilt via
+de vanlige knappene, uten injisert klokke eller avtale. På dag 3 kom
+privat invitasjon merket som simulert. Ja endret ikke klokka. På
+dag 4 ga avreise kl. 15:00 ankomst kl. 15:22. Omlasting beholdt
+stedet og avtalen. Kl. 16:20 viste parkkortet Munch, og kartmodellen
+hadde bare én forekomst på parkpunktet. Turen sluttet kl. 16:50.
+Dag 5 startet kl. 08:00 med én bevart kvittering, én relasjonsendring
+og uendret saldo og samling.
+
+Åtte målrettede testfiler bestod. Regresjonstesten dekker kafé før
+park i modellen, manglende parkpunkt, én figur i tidsvinduet, ingen
+tilfeldig gjenopptreden før eller etter og at Munch går selv om
+spilleren takker nei. Avgrenset kvalitetsvurdering: korrekthet 5,
+dekning 4, design 4, teknisk 5, ansvarlighet 5 og vedlikehold 4.
+27/30 for denne piloten, ikke en publiseringsgodkjenning.

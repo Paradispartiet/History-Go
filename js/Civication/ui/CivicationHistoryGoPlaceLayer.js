@@ -635,20 +635,36 @@
         +' '+escapeHtml(window.CivicationCalendar.getGameDate(p.dayIndex))+' kl. '+escapeHtml(clockLabel(p.startMinute))+' ('+p.amountMinor/100+' kr for deg)</button></li>';
     }).join("")+"</ul>";
   }
+  async function routineFigureAtPlaceHtml(place, model, clock) {
+    const binding = window.CivicationFriendsEngine?.historyWalkBinding;
+    if (!binding || place.id !== binding.placeId || !model || model.dayIndex !== clock?.dayIndex) return "";
+    const figures = await window.CivicationHistoryFigures?.getFiguresForRender?.(model);
+    const now = window.CivicationCalendar?.getClock?.();
+    if (now?.dayIndex !== clock.dayIndex || now?.phase !== clock.phase || now?.currentMinutes !== clock.currentMinutes) return "";
+    const row = figures?.find(item => item.actor?.person_ref?.person_id === binding.personId
+      && item.presence?.state === "walking_in_city" && item.presence?.locationId === "place:" + place.id);
+    if (!row) return "";
+    return '<p data-civi-routine-presence><strong>' + escapeHtml(row.figure.name)
+      + '</strong> er på sin faste tur her i Civication. <small>Simulert History Go-person.</small></p>';
+  }
+
   async function buildPeopleForPlaceHtml(place) {
     try {
       const model = await window.CivicationFriendsEngine?.getCityModel?.();
       const clock = window.CivicationCalendar?.getClock?.();
       const arrival = window.CivicationTravelState?.getCurrentLocation?.();
       const contacts = socialContactsAtPlace(place, model, clock, arrival);
-      const note = '<p class="civi-hg-place-menu-empty">Siste delte fasevalg i simuleringen, ikke sanntidsposisjon.</p>';
+      const routine = await routineFigureAtPlaceHtml(place, model, clock);
+      const note = '<p class="civi-hg-place-menu-empty">Siste delte fasevalg i simuleringen, ikke sanntidsposisjon.</p>' + routine;
       const here = arrival?.status === "arrived" && arrival.dayIndex === clock?.dayIndex && arrival.placeId === place.id;
       const plans = (await diningPlanContacts(place,clock)).filter(({proposal})=>!here || proposal.phase !== clock.phase);
       const curated = window.CivicationMealPlan?.hasCuratedDiningPlace?.(String(place.id));
       const culturePlans=(await culturePlanContacts(place,clock)).filter(({proposal})=>!here||proposal.dayIndex!==clock.dayIndex||proposal.phase!==clock.phase);
       const planning = culturePlanHtml(culturePlans)+(diningPlanHtml(plans) || (curated && !here
         ? "<p>For å planlegge et besøk må du ha valgt en servering i Kommers, ha råd og kunne rekke avtalen. Det må også være en venn med et delt tidsvindu.</p>" : ""));
-      if (!contacts.length) return note + '<p>Ingen kontaktvillige personer med registrert fasevalg her akkurat nå.</p>' + planning;
+      if (!contacts.length) return note
+        + (routine ? '<p>Ingen åpne kontakter å henvende seg til her. En avtale du har takket ja til, finner du i Min dag.</p>'
+          : '<p>Ingen kontaktvillige personer med registrert fasevalg her akkurat nå.</p>') + planning;
       return note + "<ul>" + contacts.map(contact => {
         const { encounter: e, here } = contact;
         const proposals = ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].map(kind=>walkProposalAtPlace(place,contact,kind)).filter(Boolean);

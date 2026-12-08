@@ -171,9 +171,14 @@
         else if(engine?.historyWalkPresence) walk=await engine.historyWalkPresence(dayIndex).catch(()=>null);
       }
       const walking=walk && clock.currentMinutes>=walk.startMinute && clock.currentMinutes<walk.endMinute;
-      const rows=pickFiguresForPhase(walking?people.filter(p=>p!==guest):people,phase,dayIndex,locations);
+      // A figure with an authored routine belongs to that routine. Outside
+      // its public slot it must not reappear at a randomly chosen city node.
+      const rows=pickFiguresForPhase(guest?people.filter(p=>p!==guest):people,phase,dayIndex,locations);
       if (walking && guest) {
-        const park=locationsByPlaceId(locations).get(walk.placeId);
+        // A café and the public park can share a History Go sourcePlaceId.
+        // Never pick the first business node as the venue for a park routine.
+        const park=(locations || []).find(loc=>loc.id==="place:"+walk.placeId
+          && loc.sourcePlaceId===walk.placeId && loc.socialPlaceType==="park_public_space");
         if (park) {
           const row=figureRow(guest,park,phase,false);
           row.presence.state="walking_in_city";
