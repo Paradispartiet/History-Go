@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import crypto from "node:crypto";
 import vm from "node:vm";
 const code = fs.readFileSync("js/ui/place-map-logos.js","utf8");
 const registry = JSON.parse(fs.readFileSync("data/places/map-logos.json","utf8"));
@@ -97,4 +98,25 @@ test("desktop map hides a vector dot only while artwork is actually visible", ()
   assert.equal(visible({badgeImage:{...image,complete:false}},16),false);
   assert.equal(make(()=>true,()=>false,15.8)({badgeImage:image},16),false);
   assert.equal(make(()=>false,()=>true,15.8)({badgeImage:image},16),false);
+});
+
+test("approved artwork must have explicit visual approval and match the reviewed binary", () => {
+  const candidates = new Map((registry.candidates ?? []).map(entry => [entry.placeId, entry]));
+  for (const candidate of candidates.values()) {
+    const bytes = fs.readFileSync(candidate.src);
+    const blob = crypto.createHash("sha1").update(Buffer.from("blob " + bytes.length + "\0")).update(bytes).digest("hex");
+    assert.equal(blob, candidate.gitBlob, "reviewed artwork bytes changed: " + candidate.placeId);
+    const raw = JSON.parse(fs.readFileSync(candidate.placeFile, "utf8"));
+    const place = Array.isArray(raw) ? raw.find(x => x.id === candidate.placeId) : raw;
+    assert.equal(place?.id, candidate.placeId);
+    assert.equal(place?.name ?? place?.title, candidate.canonicalName);
+  }
+  for (const entry of registry.approved) {
+    const candidate = candidates.get(entry.placeId);
+    assert.ok(candidate, "missing review record: " + entry.placeId);
+    assert.equal(candidate.src, entry.src);
+    assert.equal(candidate.visualReview?.approved, true);
+    assert.equal(candidate.visualReview?.reviewedGitBlob, candidate.gitBlob);
+    assert.ok(candidate.visualReview?.reference, "missing visual reference: " + entry.placeId);
+  }
 });
