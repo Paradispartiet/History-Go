@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {searchAtlas,quizResult} from "../js/leksikon/dikotomiatlas.mjs";
+import {searchAtlas,quizResult,relatedAtlasItems} from "../js/leksikon/dikotomiatlas.mjs";
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const data=JSON.parse(read("data/leksikon/sprak/dikotomiatlas/preview.json"));
 test("all original conflict IDs, references and meta drafts survive",()=>{
- assert.equal(data.articles.length,89);
- assert.equal(new Set(data.articles.map(a=>a.id)).size,89);
+ assert.equal(data.articles.length,105);
+ assert.equal(new Set(data.articles.map(a=>a.id)).size,105);
  assert.equal(data.articles.filter(a=>a.kind==="conflict").length,57);
  assert.equal(data.articles.filter(a=>a.kind==="meta").length,8);
- assert.equal(data.articles.filter(a=>a.kind==="general").length,24);
+ assert.equal(data.articles.filter(a=>a.kind==="general").length,40);
  assert.ok(data.articles.filter(a=>a.kind==="general").every(a=>a.external_sources.length&&a.example_origin==="constructed"));
  assert.equal(data.articles.reduce((n,a)=>n+(a.source_refs?.length??0),0),58);
  assert.ok(data.articles.every(a=>a.status==="editorial_draft"));
@@ -31,7 +31,7 @@ test("both poles, normalization and filters",()=>{
  assert.equal(searchAtlas(data,{query:"zzqqzzqq"}).total,0);
 });
 test("view selection and pagination",()=>{
- assert.equal(searchAtlas(data).total,89);
+ assert.equal(searchAtlas(data).total,105);
  assert.equal(searchAtlas(data,{view:"candidates"}).total,3302);
  assert.equal(searchAtlas(data,{view:"multi"}).total,4);
  assert.equal(searchAtlas(data,{view:"candidates",page:9999}).page,110);
@@ -39,10 +39,10 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,18);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[6,6,6]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:18,correct:18,total:18});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:18});
+ assert.equal(q.length,27);
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[9,9,9]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:27,correct:27,total:27});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:27});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -73,4 +73,19 @@ test("original recovery is separate from new reconstruction",()=>{
  assert.equal(all.filter(p=>p.article_id).length,9);
  assert.equal(searchAtlas(data,{view:"research"}).total,128);
  assert.equal(searchAtlas(data,{view:"research",subject:"teater"}).total,8);
+});
+
+test("social analysis articles and bidirectional connections",()=>{
+ const all=[...data.articles,...data.patterns];
+ const fresh=data.articles.filter(a=>a.editorial_source.endsWith("dikotomier-psykologi-sosiologi-pilot-01.json"));
+ assert.equal(fresh.length,16);
+ assert.equal(fresh.reduce((n,a)=>n+a.related_article_ids.length,0),18);
+ assert.ok(fresh.every(a=>a.related_article_ids.every(id=>all.some(x=>x.id===id))));
+ const us=data.articles.find(a=>a.id==="general:oss_dem");
+ const group=data.articles.find(a=>a.id==="general:inngruppe_utgruppe");
+ assert.ok(relatedAtlasItems(data,us).some(a=>a.id===group.id));
+ assert.ok(relatedAtlasItems(data,group).some(a=>a.id===us.id));
+ assert.deepEqual(searchAtlas(data,{itemId:group.id}).items.map(a=>a.id),[group.id]);
+ assert.equal(searchAtlas(data,{itemId:"unknown"}).total,0);
+ assert.ok(searchAtlas(data,{subject:"sosiologi",query:"symbolsk"}).items.some(a=>a.id==="general:symbolsk_grense_sosial_grense"));
 });
