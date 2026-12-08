@@ -58,6 +58,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Shared Fagverk audits inspect every subject and the release manifest.
+          # Keep all data and supporting source/report directories, not just Kunst.
+          sparse-checkout: |
+            data
+            scripts
+            js
+            tests
+            reports
+            README
+            docs
+            tools
+            backend
+            frontend
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: 22
