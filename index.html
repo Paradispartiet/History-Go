@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/search.css">
   <link rel="stylesheet" href="css/nearby.css?v=20261009-nearby-map-frame1">
-  <link rel="stylesheet" href="css/nearby-explore-guide.css?v=20261127-mobile1">
+  <link rel="stylesheet" href="css/nearby-explore-guide.css?v=20261208-discovery-v5">
   <link rel="stylesheet" href="css/miniProfile.css">
   <link rel="stylesheet" href="css/profile.css">
   <link rel="stylesheet" href="css/merits.css">
@@ -59,14 +59,14 @@
   <link rel="stylesheet" href="css/quiz.css">
   <link rel="stylesheet" href="css/overlay.css">
   <link rel="stylesheet" href="css/effects.css">
-  <link rel="stylesheet" href="css/map.css?v=20261125-fysen-map1">
+  <link rel="stylesheet" href="css/map.css?v=20261208-discovery-feedback-v6">
   <link rel="stylesheet" href="css/home-favorite-map-picker.css?v=20261111-safe-map1">
   <link rel="stylesheet" href="css/placeCard.css?v=20261116-hero-quiz-epoch1">
   <link rel="stylesheet" href="css/place-card-sticky-header.css?v=20261116-continuous-scroll1">
   <link rel="stylesheet" href="css/place-card-reader.css?v=20261010-continuous2">
   <link rel="stylesheet" href="css/place-onsite-surface.css?v=20261027-about-image-inset1">
   <link rel="stylesheet" href="css/wonderkammer.css">
-  <link rel="stylesheet" href="css/footer.css?v=20261027-icon-only1">
+  <link rel="stylesheet" href="css/footer.css?v=20261208-discovery-nav2">
   <link rel="stylesheet" href="css/sheets.css">
   <link rel="stylesheet" href="css/historical-routes.css">
   <link rel="stylesheet" href="css/caravan.css">
@@ -169,7 +169,7 @@
             data-hg-i18n-aria-label="ui.static.explore"
             aria-controls="nearbyListContainer"
             aria-expanded="false">
-      <span class="nearby-explore-icon" aria-hidden="true">🧭</span>
+      <span class="nearby-explore-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z" stroke="#f6c800" fill="#f6c800" stroke-width="1.2"/></svg></span>
       <span class="nearby-explore-label" data-i18n="ui.static.explore">Utforsk</span>
     </button>
 
@@ -197,7 +197,7 @@
       </div>
     </a>
 
-    <button id="btnSeeMap" class="iconbtn" type="button" aria-label="Kartmodus" title="Kartmodus" data-hg-i18n-aria-label="ui.attr.mapMode" data-hg-i18n-title="ui.attr.mapMode">⌖</button>
+    <button id="btnSeeMap" class="iconbtn" type="button" aria-label="Kartmodus" title="Kartmodus" data-hg-i18n-aria-label="ui.attr.mapMode" data-hg-i18n-title="ui.attr.mapMode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="#f6c800" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 
     <span id="geoStatus" class="geo-status geo-unknown" title="Posisjonstatus" data-hg-i18n-title="ui.attr.positionStatus">📍</span>
 
@@ -207,7 +207,7 @@
               type="button"
               aria-label="Åpne meny"
               aria-controls="headerMenuPanel"
-              aria-expanded="false">☰</button>
+              aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 
       <div id="headerMenuPanel" class="header-menu-panel" role="menu" aria-label="Headerverktøy" hidden>
         <div class="header-menu-intro">
@@ -339,6 +339,14 @@
         <button type="button" data-page-step="1" aria-controls="nearbyList">Neste</button>
       </div>
       <div id="nearbyGuidePanel" class="nearby-guide-panel" role="region" aria-label="Utforsk-veiviseren" hidden>
+        <section id="nearbyDailyPlace" class="nearby-daily-place" hidden aria-label="Dagens stedsforslag">
+          <img id="nearbyDailyImage" alt="" loading="lazy" decoding="async" hidden>
+          <div class="nearby-daily-copy">
+            <span class="nearby-daily-eyebrow">Dagens oppdagelse</span>
+            <button id="nearbyDailyOpen" type="button"></button>
+            <span class="nearby-daily-caption">Åpne stedet og oppdag historien.</span>
+          </div>
+        </section>
         <p class="nearby-guide-heading">Hva har du lyst til å finne?</p>
         <div class="nearby-guide-actions">
           <button type="button" data-hg-guide-action="near">📍 Nærmeste steder</button>
@@ -496,8 +504,8 @@
 
   <script defer src="js/ui/place-card-sticky-header.js?v=20261116-continuous-scroll1"></script>
   <script defer src="js/ui/place-card-round-gallery.js?v=20261202-aerial-local1"></script>
-  <script defer src="js/ui/nearby-explore-guide.js?v=20261127-mobile1"></script>
+  <script defer src="js/ui/nearby-explore-guide.js?v=20261208-discovery-v5"></script>
   <script defer src="dist/web/fysen-map-layer.js?v=20261128-individual-points1"></script>
-  <script type="module" src="./js/app.js?v=20261114-badge-rim-class1-explore-mobile1-20261208-compact-overview-badges1"></script>
+  <script type="module" src="./js/app.js?v=20261114-badge-rim-class1-explore-mobile1-20261208-compact-overview-badges1-discovery-v7b"></script>
 </body>
 </html>

@@ -557,6 +557,26 @@ body.hg-app #map .hg-place-detail-marker .hg-place-detail-label {
   -webkit-user-select: none;
 }
 
+/* Discovery V6: brief local feedback, without moving or animating markers.
+   Hover is limited to fine pointers so iPad touch cannot leave a sticky halo.
+   Existing category artwork, labels and hit geometry are unchanged. */
+body.hg-app #map .hg-place-detail-marker:active:not(.has-category-badge) {
+  outline: 2px solid rgba(255,255,255,.92);
+  outline-offset: 2px;
+}
+body.hg-app #map .hg-place-detail-marker.has-category-badge:active .hg-place-detail-badge {
+  filter: brightness(1.10) drop-shadow(0 2px 3px rgba(0,0,0,.32));
+}
+@media (hover: hover) and (pointer: fine) {
+  body.hg-app #map .hg-place-detail-marker:hover:not(.has-category-badge) {
+    outline: 2px solid rgba(255,255,255,.92);
+    outline-offset: 2px;
+  }
+  body.hg-app #map .hg-place-detail-marker.has-category-badge:hover .hg-place-detail-badge {
+    filter: brightness(1.10) drop-shadow(0 2px 3px rgba(0,0,0,.32));
+  }
+}
+
 /* Fysen is a map-only badge, not a canonical historical Place category. */
 .hg-fysen-map-popup { display: grid; gap: 7px; padding: 5px 6px; color: #172b20; line-height: 1.4; }
 .hg-fysen-map-popup strong { font-size: 16px; padding-right: 10px; }
