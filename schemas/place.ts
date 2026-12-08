@@ -229,6 +229,8 @@ export interface Place {
   popupDesc?: string;
   image?: string;
   frontImage?: string;
+  /** Dedicated local transparent landmark artwork for the map, not the PlaceCard. */
+  mapIllustration?: string;
   cardImage?: string;
   popupImage?: string;
   /** Alternative public names used for search without changing canonical identity. */
