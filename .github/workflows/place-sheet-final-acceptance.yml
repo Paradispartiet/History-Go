@@ -79,6 +79,9 @@ jobs:
       - name: Verify responsive PlaceCard collection contract
         run: node tests/place-card-fullness-all-categories-browser-audit.test.mjs
 
+      - name: Verify all Story dating forms in Chromium
+        run: node tests/place-sheet-stories-dating-browser.test.mjs
+
       - name: Verify final Place Sheet browser performance
         run: node tests/place-sheet-final-performance-browser-audit.test.mjs
 
