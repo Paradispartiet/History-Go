@@ -280,3 +280,20 @@ roller), design 4 (viser klargjøring i stedet for død knapp), teknisk
 integritet 5 (før/etter i Chromium og regresjonstester), ansvarlighet 5
 (ingen ekte innsjekking eller betaling), vedlikehold 4 (deler vilkår
 mellom visning og handling). 27/30, ikke publiseringsgodkjenning.
+
+### Arbeidsreise: simulert museumsvert
+
+Museumsvert uten konkret arbeidssted kan velge MUNCH eller
+Nasjonalmuseet i Min dag. Det er et valg i spillet, ikke et jobbtilbud
+fra en institusjon. Valget bruker det eksisterende jobbobjektet og
+History Go-stedet; merket tilordner ikke arbeidsgiver. Gamle lagringer
+uten valgt arbeidssted og jobber utenfor piloten beholder dagens flyt.
+
+Kartet viser turanslag fra spillposisjonen. Å åpne kartet endrer ikke
+klokka. Ved bekreftet reise lagres både tiden og ankomsten i den
+eksisterende reisemotoren. Den pågående arbeidsreisen kan nå
+formiddagsgrensen uten at «Gå til jobb»-meldingen besvares underveis.
+Vakta starter først når spilleren er framme ved det valgte stedet
+på samme spilldag og bekrefter vaktstart. Ved tidlig ankomst oppgir
+knappen den faktiske tiden spilleren venter til. Ingen automatisk
+jobbstart, ekstra reise, fysisk innsjekking eller lønnsendring.

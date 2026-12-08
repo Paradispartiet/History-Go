@@ -2257,6 +2257,7 @@
     // threadKey ut av dagskøen, slik at samme case ikke dukker opp igjen i en
     // senere fase. Besvarte rader røres ikke (historikk bevares).
     const answeredEvent = runtime.items?.[foundIndex]?.event || {};
+    if (answeredEvent.go_to_work === true && window.CivicationDayFlow?.museumArrivalPending?.(getActive())) return null;
     const answeredThreadKey = norm(answeredEvent.thread_key) || threadKeyForMail(answeredEvent);
     if (answeredThreadKey) {
       for (let i = 0; i < items.length; i += 1) {
@@ -2376,6 +2377,9 @@
     // Refuse stale buttons and direct inbox answers before any queue or clock write.
     if (kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind)) {
       return { ok: false, reason: "story_checkpoint_pending" };
+    }
+    if (kind === "commute" && window.CivicationDayFlow?.museumArrivalPending?.(getActive())) {
+      return { ok: false, reason: "workplace_arrival_required" };
     }
     // Story flags are written by markAnswered before the inner answer. Keep
     // their original value so a rejected answer cannot unlock the next story.

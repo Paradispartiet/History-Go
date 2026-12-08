@@ -422,7 +422,13 @@
     const placeId = place?.id == null ? "" : String(place.id).trim();
     const dayIndex = Number(clock?.dayIndex);
     const departureMinute = Number(clock?.currentMinutes);
-    const phaseEndMinute = calendar?.getCurrentPhaseEndMinute?.();
+    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
+    // The approved commute itself is the morning obligation. Capture arrival
+    // on the same clock without answering its mail or starting the shift.
+    // Keep other map destinations on the normal phase boundary.
+    const commuteEnd = root.CivicationDayFlow?.isMorningMuseumCommute?.(placeId)
+      ? calendar?.getPhaseEndMinute?.("forenoon") : null;
+    const phaseEndMinute = Number.isFinite(commuteEnd) ? commuteEnd : phaseEnd;
     if (!placeId || !Number.isInteger(dayIndex) || dayIndex < 1 ||
       !Number.isInteger(departureMinute) || departureMinute < 0 ||
       !Number.isFinite(phaseEndMinute) || !calendar?.advanceByMinutes || !calendar?.setClock) {

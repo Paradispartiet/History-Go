@@ -93,6 +93,149 @@
     return state;
   }
 
+  const MUSEUM_WORKPLACES = [
+    { id: "munch_museet", name: "MUNCH" },
+    { id: "nasjonalmuseet", name: "Nasjonalmuseet" }
+  ];
+
+  function isMuseumPosition(active) {
+    const scope = window.CivicationWorkdayRuntime?.getRoleScope?.(active)
+      || active?.role_scope || active?.role_key || active?.role_id;
+    return active?.career_id === "kunst" && scope === "kunst_publikum_og_formidling";
+  }
+
+  function museumShiftStartedToday() {
+    const runtime = workday()?.getRuntime?.();
+    if (!runtime) return workday()?.isWorkdayActive?.() === true;
+    const day = calendar()?.getClock?.()?.dayIndex;
+    // A prior day's non-reset active flag must not suppress today's commute.
+    return runtime.active === true && Number.isInteger(day) && runtime.started_date === `calendar-day:${day}`;
+  }
+
+  function museumWorkplace(active = getActive()) {
+    if (!isMuseumPosition(active) || active?.employer_context?.source !== "museum_commute_pilot") return null;
+    return MUSEUM_WORKPLACES.find(place => place.id === active.employer_context.place_id) || null;
+  }
+
+  function selectMuseumWorkplace(id) {
+    const active = /** @type {any} */ (getActive());
+    const place = MUSEUM_WORKPLACES.find(p => p.id === id);
+    if (!place || !isMuseumPosition(active) || getCurrentPhase() !== "morning"
+        || isWorkdayCompletedToday() || museumShiftStartedToday()
+        || active.place_id || active.brand_place_id || active.workplace_place_id
+        || active.employer_context?.place_id || active.employer_context?.placeId
+        || active.employer_context?.sourcePlaceId) return false;
+    window.CivicationState.setActivePosition({
+      ...active,
+      employer_name: place.name,
+      place_id: place.id,
+      employer_context: { ...active.employer_context, place_id: place.id, source: "museum_commute_pilot" }
+    });
+    window.dispatchEvent(new Event("updateProfile"));
+    return true;
+  }
+
+  function museumArrivalPending(active = getActive()) {
+    const place = museumWorkplace(active);
+    if (!place) return false;
+    const clock = calendar()?.getClock?.();
+    const location = window.CivicationTravelState?.getCurrentLocation?.();
+    return !Number.isInteger(clock?.dayIndex) || !Number.isInteger(clock?.currentMinutes)
+      || location?.status !== "arrived" || location.dayIndex !== clock.dayIndex
+      || location.placeId !== place.id || !Number.isInteger(location.calendarMinute)
+      || location.calendarMinute > clock.currentMinutes;
+  }
+
+  function isMorningMuseumCommute(placeId) {
+    if (getCurrentPhase() !== "morning" || museumWorkplace()?.id !== placeId
+        || !museumArrivalPending()) return false;
+    const current = window.CivicationNextActionSelector?.getCurrent?.();
+    return current?.slot === "go_to_work" && !current.isStoryCheckpoint;
+  }
+
+  function openMuseumCommute() {
+    const place = museumWorkplace();
+    if (!place || !isMorningMuseumCommute(place.id)) return false;
+    const map = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    return map?.openPlannedPlace?.({ place_id: place.id, label: place.name, purpose: "commute" }) === true;
+  }
+
+  // These are simulated workplaces, not jobs at the real institutions. A
+  // generic older save stays generic until the player deliberately chooses.
+  function museumShiftMinute() {
+    return calendar()?.getPhaseEndMinute?.("morning") ?? null;
+  }
+
+  function minuteLabel(minute) {
+    return `${String(Math.floor(minute / 60)).padStart(2, "0")}.${String(minute % 60).padStart(2, "0")}`;
+  }
+
+  function museumShiftLabel() {
+    const anchor = museumShiftMinute();
+    const now = calendar()?.getClock?.()?.currentMinutes;
+    return Number.isInteger(anchor) && Number.isInteger(now) && now < anchor
+      ? `Vent til kl. ${minuteLabel(anchor)} og start vakta` : "Start vakta";
+  }
+
+  function renderMuseumCommute() {
+    const doc = window.document;
+    const heading = doc?.getElementById?.("civiDayHeading");
+    if (!heading) return;
+    const active = /** @type {any} */ (getActive());
+    const place = museumWorkplace(active);
+    const existing = doc.getElementById("civiMuseumCommute");
+    const canChoose = isMuseumPosition(active) && !active.place_id && !active.brand_place_id
+      && !active.workplace_place_id && !active.employer_context?.place_id
+      && !active.employer_context?.placeId && !active.employer_context?.sourcePlaceId;
+    if (getCurrentPhase() !== "morning" || isWorkdayCompletedToday() || museumShiftStartedToday()
+        || (!place && !canChoose)) {
+      existing?.remove();
+      return;
+    }
+    const current = window.CivicationNextActionSelector?.getCurrent?.();
+    const ready = current?.slot === "go_to_work" && !current.isStoryCheckpoint;
+    const arrived = place && !museumArrivalPending(active);
+    const minutes = place && window.CivicationTravelState?.estimateMapTravelMinutes?.(place.id);
+    const anchor = museumShiftMinute();
+    const now = calendar()?.getClock?.()?.currentMinutes;
+    const estimate = Number.isInteger(minutes) && minutes > 0 ? ` Ca. ${minutes} min til fots.` : "";
+    const departure = estimate && Number.isInteger(anchor) && Number.isInteger(now)
+      ? (now + minutes > anchor ? " Du rekker ikke vaktstart til fots nå."
+        : ` Dra senest kl. ${minuteLabel(anchor - minutes)} (ganganslag).`) : "";
+    const label = place ? (arrived ? `Du er framme ved ${place.name}. `
+      + (Number.isInteger(anchor) && now < anchor ? `Vakta starter kl. ${minuteLabel(anchor)}.` : "Du kan starte vakta.")
+      : `Arbeidssted: ${place.name}.${estimate}${departure}`
+        + (ready ? "" : " Gjør ferdig morgenens valg før du drar.")) : "Velg et simulert arbeidssted for museumsjobben.";
+    const signature = JSON.stringify([place?.id, label, ready, arrived]);
+    if (existing?.dataset.signature === signature) return;
+    const section = existing || doc.createElement("section");
+    section.id = "civiMuseumCommute";
+    section.className = "civi-day-detours";
+    section.setAttribute("aria-label", "Arbeidsreise");
+    section.dataset.signature = signature;
+    const description = doc.createElement("p");
+    description.textContent = label;
+    const previouslyFocused = section.contains(doc.activeElement);
+    section.replaceChildren(description);
+    function add(text, click, disabled = false) {
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.className = "civi-btn";
+      button.textContent = text;
+      button.disabled = disabled;
+      button.addEventListener("click", click);
+      section.append(button);
+    }
+    if (!place) for (const option of MUSEUM_WORKPLACES) add(option.name, () => selectMuseumWorkplace(option.id));
+    else if (!arrived) add("Vis arbeidssted på kartet", openMuseumCommute, !ready);
+    else add("Åpne vaktstart", () => window.CivicationNextActionUI?.open?.(), !ready);
+    if (!existing) heading.after(section);
+    const nextFocus = /** @type {HTMLButtonElement | null} */ (section.querySelector("button:not(:disabled)"));
+    if (previouslyFocused) nextFocus?.focus();
+    const layer = window.CivicationHistoryGoPlaceLayer;
+    if (place && !arrived && !Number.isInteger(minutes) && layer?.getPlaces?.() === null) layer.ensureLoaded?.();
+  }
+
   // Spilleren går til jobb fra morgenfasen: start arbeidsdag-runtime og flytt
   // livsrytmen inn i arbeidsfasen. Selve arbeidsdag-køen bygges av
   // CivicationDailyMailBuilder for arbeidsfasen.
@@ -100,6 +243,10 @@
     const active = options.active || getActive();
     if (!hasActiveJob(active)) return { ok: false, reason: "no_active_job" };
     if (isWorkdayCompletedToday()) return { ok: false, reason: "workday_already_completed" };
+    if (museumArrivalPending(active)) return { ok: false, reason: "workplace_arrival_required" };
+    if (museumWorkplace(active) && museumShiftStartedToday()) {
+      return { ok: false, reason: "workday_already_started" };
+    }
     workday()?.startWorkday?.(active, options);
     try { calendar()?.setPhase?.("forenoon"); } catch {}
     try { window.dispatchEvent(new Event("civi:workdayStarted")); } catch {}
@@ -126,7 +273,20 @@
     getCurrentPhase,
     getNextAction,
     getFlowState,
+    museumWorkplace,
+    museumShiftLabel,
+    museumArrivalPending,
+    isMorningMuseumCommute,
+    openMuseumCommute,
+    selectMuseumWorkplace,
     goToWork,
     finishWorkday
   };
+  if (window.document && window.addEventListener) {
+    for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
+      "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "updateProfile", "pageshow"]) {
+      window.addEventListener(event, renderMuseumCommute);
+    }
+    renderMuseumCommute();
+  }
 })();

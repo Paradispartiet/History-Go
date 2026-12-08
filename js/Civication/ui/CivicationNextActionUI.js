@@ -692,6 +692,14 @@
         + '</div>';
     }
 
+    if (action.slot === "go_to_work" && window.CivicationDayFlow?.museumArrivalPending?.()) {
+      return '<p>Du må komme fram til arbeidsstedet før vakta starter.</p>'
+        + '<button type="button" class="civi-btn" data-civi-museum-commute>Gå til arbeidsstedet</button>';
+    }
+    if (action.slot === "go_to_work" && window.CivicationDayFlow?.museumWorkplace?.()
+        && typeof window.HG_CiviEngine?.answer !== "function") {
+      return '<p role="status">Gjør vakta klar …</p>';
+    }
     const choices = resolveActionChoices(action);
     if (!choices.length) {
       if (isAnswerableAction(action)) {
@@ -730,7 +738,8 @@
         const forecast = activityForecastHtml(mailId, choiceId);
         return "<button class=\"civi-btn\" type=\"button\" data-civi-next-action-answer=\"1\" data-mail-id=\""
           + escapeHtml(mailId) + "\" data-choice-id=\"" + escapeHtml(choiceId) + "\">"
-          + escapeHtml(choice?.label || choiceId) + (forecast ? "<br>" + forecast : "") + "</button>";
+          + escapeHtml(action.slot === "go_to_work" && window.CivicationDayFlow?.museumWorkplace?.()
+            ? (window.CivicationDayFlow?.museumShiftLabel?.() || "Start vakta") : (choice?.label || choiceId)) + (forecast ? "<br>" + forecast : "") + "</button>";
       }).join("")
       + "</div>";
   }
@@ -1136,6 +1145,7 @@
         if (answerResult?.ok === false) {
           notifyFailure(answerResult.reason === "appointment_not_available"
             ? "Avtalen har endret seg. Se valgene som fortsatt er åpne."
+            : answerResult.reason === "workplace_arrival_required" ? "Kom fram til arbeidsstedet før du starter vakta."
             : answerResult.reason === "story_checkpoint_pending" ? "Fortsett i Min dag før du besvarer denne saken."
               : "Kunne ikke svare på mail", answerResult);
           if (answerResult.reason === "not_found" && action?.source === "day_phase"
@@ -1361,6 +1371,13 @@
         return;
       }
 
+      const commute = target.closest("[data-civi-museum-commute]");
+      if (commute && modal.contains(commute)) {
+        event.preventDefault();
+        if (window.CivicationDayFlow?.openMuseumCommute?.()) close();
+        return;
+      }
+
       const answerBtn = target.closest("[data-civi-next-action-answer]");
       if (answerBtn && modal.contains(answerBtn) && !answerBtn.disabled) {
         event.preventDefault();
@@ -1375,7 +1392,7 @@
   }
 
   function setupEvents() {
-    ["civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "updateProfile"].forEach(function (eventName) {
+    ["civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "updateProfile"].forEach(function (eventName) {
       window.addEventListener(eventName, refresh);
     });
   }
