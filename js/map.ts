@@ -775,6 +775,12 @@
     }
   }
 
+  function mapLogoSrc(id: string, zoom: number): string {
+    if (!isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return "";
+    const registry = (window as any).HGPlaceMapLogos;
+    return registry ? registry.getMapSource(id, zoom, true, false) : "";
+  }
+
   function syncPlaceAreaDomMarkers(features) {
     if (!MAP || typeof maplibregl?.Marker !== "function") return;
     const activeIds = new Set();
@@ -830,7 +836,8 @@
           entry.favoriteSymbol = symbol;
         }
       }
-      const badgeSrc = isBadgeMarkerMode() ? (placeBadgeImages.get((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) || "") : "";
+      const logoSrc = mapLogoSrc(id, Number(MAP.getZoom() || 10));
+      const badgeSrc = logoSrc || (isBadgeMarkerMode() ? (placeBadgeImages.get((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) || "") : "");
       if (badgeSrc !== entry.badgeSrc) {
         entry.badgeImage?.remove();
         entry.badgeSrc = badgeSrc;
@@ -844,7 +851,12 @@
           image.addEventListener("error", updatePlaceAreaDomMarkerSizes);
           entry.element.appendChild(image);
           entry.badgeImage = image;
+          if (logoSrc) {
+          image.dataset.placeMapLogo = "1";
+          image.src = logoSrc;
+        } else {
           loadMapBadgeImage(image, badgeSrc);
+        }
         }
       }
     }
@@ -857,6 +869,7 @@
 
     if (!placeAreaMarkerZoomBound) {
       MAP.on("zoom", updatePlaceAreaDomMarkerSizes);
+      MAP.on("zoomend", () => syncPlaceAreaDomMarkers(lastPlaceMarkerFeatures));
       placeAreaMarkerZoomBound = true;
     }
     updatePlaceAreaDomMarkerSizes();
@@ -1128,8 +1141,9 @@
           entry.favoriteSymbol = symbol;
         }
       }
-      const badgeSrc = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM)
-        ? (placeBadgeImages.get((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) || "") : "";
+      const logoSrc = mapLogoSrc(id, zoom);
+      const badgeSrc = logoSrc || (!favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM)
+        ? (placeBadgeImages.get((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) || "") : "");
       if (badgeSrc !== entry.badgeSrc) {
         entry.badgeImage?.remove();
         entry.badgeSrc = badgeSrc;
@@ -1143,7 +1157,12 @@
           image.addEventListener("error", updateNativeDetailDotSizes);
           entry.element.insertBefore(image, entry.label);
           entry.badgeImage = image;
+          if (logoSrc) {
+          image.dataset.placeMapLogo = "1";
+          image.src = logoSrc;
+        } else {
           loadMapBadgeImage(image, badgeSrc);
+        }
         }
       }
       entry.element.style.backgroundColor = feature.properties.fill;
