@@ -660,7 +660,7 @@ async function checkColdCultureAgenda(mode = "today") {
     assert.match(agenda().textContent, /Beregner gangtid/);
     finishCatalog(places);
     await tickUntil(() => /Anbefalt avreise kl\./.test(agenda()?.textContent || ""));
-    assert.match(agenda().textContent, /senest kl\. \d{2}\.\d{2}/);
+    assert.match(agenda().textContent, /Anbefalt avreise kl\. 17\.15 \(gangtidsanslag\)/);
     assert.ok(agenda().querySelector("[data-civi-culture-agenda-map]"));
     assert.equal(calls, 1);
     assert.equal(w.CivicationCalendar.getClock().currentMinutes, 720);

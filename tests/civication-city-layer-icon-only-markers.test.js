@@ -20,7 +20,7 @@ assert.match(
 );
 assert.match(
   source,
-  /btn\.setAttribute\("aria-label", String\(friend\.name \|\| "Person"\)\)/,
+  /btn\.setAttribute\("aria-label", String\(friend\.name \|\| "Person"\) \+ " \(fiktiv spillfigur\)"\)/,
   "friend marker button should use the person's name as its accessible label"
 );
 assert.match(
