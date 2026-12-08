@@ -7,6 +7,12 @@ const vm = require("node:vm");
 const src = fs.readFileSync(path.join(__dirname, "..", "js/ui/toast.js"), "utf8");
 const welcome = fs.readFileSync(path.join(__dirname, "..", "js/ui/onboarding-welcome.js"), "utf8");
 const styles = fs.readFileSync(path.join(__dirname, "..", "css/onboarding.css"), "utf8");
+const app = fs.readFileSync(path.join(__dirname, "..", "js/app.js"), "utf8");
+const gate = app.indexOf("await window.HGLoginGate.ready");
+const loadToast = app.indexOf('await safeRun("loadToast"');
+const firstCoreDependency = app.indexOf('await safeRun("loadPlaceIdAliases"');
+assert.ok(gate >= 0 && gate < loadToast && loadToast < firstCoreDependency,
+  "return strip loads after auth but before a later startup failure can strand a player");
 
 function harness({ ready = true, greeted = true, isCivication = false, storage = new Map(), tabStorage = new Map() } = {}) {
   const timers = new Map(), listeners = new Map(), elements = new Map();

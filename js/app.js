@@ -6,6 +6,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const releaseQueuedToasts = gateToastsUntilAppReady();
 
   try {
+    // The Civication return strip must be present even if a later boot
+    // dependency fails. Ordinary toasts still wait for app-ready.
+    await safeRun("loadToast", () => loadScriptOnce("js/ui/toast.js"));
     // Kritiske globale index-runtimescripts. Rekkefølgen er bevisst og eksplisitt:
     // kjernemoduler → kartmotor → lister/venstrepanel, slik at bootCritical
     // og initLeftPanel har det de trenger før de kjøres. js/map.js MÅ være lastet
@@ -66,7 +69,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ikke inn, og innholdet skyves ut av skjermen på mobil.
     await safeRun("loadViewportManager", () => loadScriptOnce("js/core/viewportManager.js"));
     await safeRun("loadDom", () => loadScriptOnce("js/ui/dom.js"));
-    await safeRun("loadToast", () => loadScriptOnce("js/ui/toast.js"));
     await safeRun("loadOnboardingWelcome", () => loadScriptOnce("js/ui/onboarding-welcome.js?v=20261027-logo-home1"));
     await safeRun("loadNatureUnlockToast", () => loadScriptOnce("js/ui/nature-unlock-toast.js"));
     await safeRun("loadPersonPlaceUnlockToast", () => loadScriptOnce("js/ui/person-place-unlock-toast.js"));
