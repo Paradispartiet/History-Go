@@ -1,0 +1,15 @@
+/* The approved map illustration is independent of the title photo and QuizCard. */
+#placeCard .pc-map-logo {
+  display: block;
+  width: clamp(100px, 22vw, 160px);
+  height: auto;
+  max-height: 112px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 12px auto 8px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+#placeCard .pc-map-logo[hidden] { display: none !important; }
