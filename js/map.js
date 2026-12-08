@@ -1238,8 +1238,8 @@
       return {
         "text-field": ["get", "name"],
         visibility: "none",
-        "text-transform": "uppercase",
-        "text-font": ["Open Sans Semibold", "Arial Unicode MS Regular"],
+        "text-transform": "none",
+        "text-font": isArea ? ["Open Sans Semibold", "Arial Unicode MS Regular"] : ["Open Sans Regular", "Arial Unicode MS Regular"],
         "text-size": isArea ? ["interpolate", ["linear"], ["zoom"], 9, 12.5, 12, 14.5, 16, 16.5, 18, 17.5] : ["interpolate", ["linear"], ["zoom"], 11, 12, 14, 13, 18, 16],
         "text-offset": [0, isArea ? 1 : 1.2],
         "text-anchor": "top",
