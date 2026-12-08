@@ -615,6 +615,16 @@
     };
   }
 
+  function standardBackgroundLabelOpacity(layerName, opacity) {
+    // Keep street names, transport, water and settlement labels available for navigation.
+    const essential = /road|street|highway|transportation|rail|transit|water|marine|river|lake|settlement|city|town|village|place_label|place-label/.test(layerName);
+    const secondary = /(?:^|[\s_-])(?:poi|shop|amenity|restaurant|commercial|building)(?:[\s_-]|$)/.test(layerName);
+    if (essential || !secondary) return opacity;
+    // The background POI name remains at overview zoom, but no longer competes
+    // with the canonical History Go place name at detail zoom.
+    return ["interpolate", ["linear"], ["zoom"], 14, opacity, 15, 0];
+  }
+
   function tuneStandardBaseMapStyle() {
     if (!MAP || mapStyleMode !== STYLE_MODE_STANDARD || !MAP.getStyle) return;
     const style = MAP.getStyle();
@@ -662,7 +672,7 @@
         setPaintPropertyIfSupported(id, "text-halo-color", labelPaint.haloColor);
         setPaintPropertyIfSupported(id, "text-halo-width", labelPaint.haloWidth);
         setPaintPropertyIfSupported(id, "text-halo-blur", labelPaint.haloBlur);
-        setPaintPropertyIfSupported(id, "text-opacity", labelPaint.opacity);
+        setPaintPropertyIfSupported(id, "text-opacity", standardBackgroundLabelOpacity(layerName, labelPaint.opacity));
       }
     }
   }
