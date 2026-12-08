@@ -22,14 +22,16 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Merge pinned main into the isolated candidate
+      - name: Merge current main into the isolated candidate
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           test "$(git rev-parse HEAD)" = '4ab699c9b225c56373f5f495d1610db41e25b454'
-          git fetch origin 'a5ed5d672a9f502bba934f3e4ee3af3b4cb8b0f2'
-          git merge --no-ff --no-edit 'a5ed5d672a9f502bba934f3e4ee3af3b4cb8b0f2'
+          git fetch origin refs/heads/main
+          main_sha=$(git rev-parse FETCH_HEAD)
+          echo "Building against main $main_sha"
+          git merge --no-ff --no-edit "$main_sha"
       - name: Regenerate canonical runtime, browser and four affected quiz contexts
         run: |
           set -euo pipefail
@@ -62,4 +64,4 @@ jobs:
           node --test tests/stories-dating-contract.test.mjs tests/place-sheet-stories-renderer.test.mjs
           npm run test:place-open
           git diff --exit-code
-          git push origin "HEAD:refs/heads/repair/stories-7768-generated-result-20261208"
+          git push origin "HEAD:refs/heads/repair/stories-7768-generated-current-main-20261208"
