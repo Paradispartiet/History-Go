@@ -94,8 +94,8 @@
   }
 
   const MUSEUM_WORKPLACES = [
-    { id: "munch_museet", name: "MUNCH" },
-    { id: "nasjonalmuseet", name: "Nasjonalmuseet" }
+    { id: "munch_museet", name: "MUNCH", nearby: { id: "deichman_bjorvika", name: "Deichman Bjørvika" } },
+    { id: "nasjonalmuseet", name: "Nasjonalmuseet", nearby: { id: "radhusplassen", name: "Rådhusplassen" } }
   ];
 
   function isMuseumPosition(active) {
@@ -236,6 +236,73 @@
     if (place && !arrived && !Number.isInteger(minutes) && layer?.getPlaces?.() === null) layer.ensureLoaded?.();
   }
 
+  function museumAfterShiftWorkplace() {
+    const active = /** @type {any} */ (getActive());
+    const workplace = museumWorkplace(active);
+    if (!workplace || !isWorkdayCompletedToday() || museumArrivalPending(active)
+        || !["lunch", "afternoon", "dinner", "evening"].includes(getCurrentPhase())
+        || window.CivicationTravelState?.getActiveMapTrip?.()) return null;
+    return workplace;
+  }
+
+  function museumAfterShift(workplace = museumAfterShiftWorkplace()) {
+    if (!workplace) return null;
+    const destination = workplace.nearby;
+    const minutes = window.CivicationTravelState?.estimateMapTravelMinutes?.(destination.id);
+    if (!Number.isInteger(minutes) || minutes < 1) return null;
+    return { workplace: workplace.name, destination, minutes };
+  }
+
+  function openMuseumAfterShift() {
+    const plan = museumAfterShift();
+    if (!plan) return false;
+    const map = /** @type {any} */ (window.CivicationSpatialDayBridge);
+    return map?.openPlannedPlace?.({
+      place_id: plan.destination.id, label: plan.destination.name, purpose: "leisure"
+    }) === true;
+  }
+
+  function renderMuseumAfterShift() {
+    const doc = window.document;
+    const heading = doc?.getElementById?.("civiDayHeading");
+    if (!heading) return;
+    const existing = doc.getElementById("civiMuseumAfterShift");
+    const workplace = museumAfterShiftWorkplace();
+    const plan = museumAfterShift(workplace);
+    if (!plan) {
+      existing?.remove();
+      // A new tab/reload in Min dag may not have loaded the map catalog.
+      // Load it only if a finished local shift can show a genuine walk.
+      const layer = window.CivicationHistoryGoPlaceLayer;
+      if (workplace && layer?.getPlaces?.() === null) layer.ensureLoaded?.();
+      return;
+    }
+    const signature = JSON.stringify(plan);
+    if (existing?.dataset.signature === signature) return;
+    const section = existing || doc.createElement("section");
+    section.id = "civiMuseumAfterShift";
+    section.className = "civi-day-detours";
+    section.setAttribute("aria-label", "Etter vakta");
+    section.dataset.signature = signature;
+    const description = doc.createElement("p");
+    description.textContent = `Vakta er ferdig. Fra ${plan.workplace} er det ca. ${plan.minutes} min å gå til ${plan.destination.name}.`;
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.className = "civi-btn";
+    button.dataset.civiAfterShift = "1";
+    button.textContent = `Se turen til ${plan.destination.name}`;
+    button.addEventListener("click", openMuseumAfterShift);
+    const previouslyFocused = section.contains(doc.activeElement);
+    section.replaceChildren(description, button);
+    if (!existing) heading.after(section);
+    if (previouslyFocused) button.focus();
+  }
+
+  function renderMuseumDay() {
+    renderMuseumCommute();
+    renderMuseumAfterShift();
+  }
+
   // Spilleren går til jobb fra morgenfasen: start arbeidsdag-runtime og flytt
   // livsrytmen inn i arbeidsfasen. Selve arbeidsdag-køen bygges av
   // CivicationDailyMailBuilder for arbeidsfasen.
@@ -278,15 +345,18 @@
     museumArrivalPending,
     isMorningMuseumCommute,
     openMuseumCommute,
+    museumAfterShift,
+    openMuseumAfterShift,
     selectMuseumWorkplace,
     goToWork,
     finishWorkday
   };
   if (window.document && window.addEventListener) {
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
-      "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "updateProfile", "pageshow"]) {
-      window.addEventListener(event, renderMuseumCommute);
+      "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayCompleted",
+      "updateProfile", "pageshow"]) {
+      window.addEventListener(event, renderMuseumDay);
     }
-    renderMuseumCommute();
+    renderMuseumDay();
   }
 })();

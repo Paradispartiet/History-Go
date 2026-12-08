@@ -8,7 +8,7 @@ const place = id => JSON.parse(read(`data/places/kunst/oslo/places_kunst/${id}.j
 
 function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidling", title:"Vertskap", salary_tier:1 }) {
   let active = job, started = 0, action = { slot:"go_to_work" };
-  let date = "calendar-day:18";
+  let date = "calendar-day:18", completedDay = null;
   const clock = { dayIndex:19, currentMinutes:480, phase:"morning" };
   let state = {};
   const opened = [];
@@ -21,7 +21,8 @@ function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidl
     CivicationState:{getActivePosition:()=>active,setActivePosition:v=>{active=v;}},
     CivicationNextActionSelector:{getCurrent:()=>action},
     CivicationWorkdayRuntime:{startWorkday(){started++;date=`calendar-day:${clock.dayIndex}`;},
-      getRuntime:()=>({active:true,started_date:date})},
+      isWorkdayCompletedToday:()=>completedDay===clock.dayIndex,
+      getRuntime:()=>({active:completedDay!==clock.dayIndex,started_date:date})},
     CivicationDayProgression:{inspect:()=>({canAdvance:false}),advancePhaseIfReady(){throw Error("commute must not consume its own mail");}},
     CivicationSpatialDayBridge:{openPlannedPlace(ctx){opened.push(ctx);return true;}},
     localStorage:{getItem:key=>state[key]??null,setItem:(key,value)=>{state[key]=value;}}
@@ -31,6 +32,7 @@ function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidl
     vm.runInContext(read("js/Civication/"+file),context,{filename:file});
   }
   return { w:window, clock, opened, started:()=>started, act:()=>active, setAction:v=>{action=v;},
+    completeToday:()=>{ completedDay=clock.dayIndex; },
     flow:window.CivicationDayFlow, travel:window.CivicationTravelState };
 }
 
@@ -101,4 +103,52 @@ test("generic and existing real employer jobs remain unchanged",()=>{
   const employer=scenario({career_id:"kunst",role_key:"kunst_publikum_og_formidling",employer_context:{place_id:"other"}});
   assert.equal(employer.flow.selectMuseumWorkplace("munch_museet"),false);
   assert.equal(employer.flow.goToWork().ok,true);
+});
+
+test("after a finished shift offer a nearby walk from the actual museum without charging time",()=>{
+  for (const [museum, nearby] of [["munch_museet","deichman_bjorvika"],["nasjonalmuseet","radhusplassen"]]) {
+    const s=scenario(), dest=JSON.parse(read(`data/places/by/oslo/places/${nearby}.json`));
+    s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>id===nearby?dest:null};
+    s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>1320;
+    s.flow.selectMuseumWorkplace(museum);
+    const work=place(museum);
+    assert.equal(s.travel.takeMapTravel(work,s.travel.previewMapTravel(work)).ok,true);
+    s.flow.goToWork();
+    s.clock.phase="evening";s.clock.currentMinutes=1140;
+    assert.equal(s.flow.museumAfterShift(),null,"an unfinished shift cannot offer a walk");
+    s.completeToday();
+    const quote=s.travel.previewMapTravel(dest);
+    const plan=s.flow.museumAfterShift();
+    assert.equal(plan.destination.id,nearby);
+    assert.equal(plan.minutes,quote.durationMinutes);
+    assert.equal(quote.fromId,museum);
+    assert.equal(s.flow.openMuseumAfterShift(),true);
+    assert.deepEqual(JSON.parse(JSON.stringify(s.opened[0])),{place_id:nearby,label:dest.name,purpose:"leisure"});
+    assert.equal(s.clock.currentMinutes,1140,"opening a card does not advance time");
+    assert.equal(s.travel.getState().travelLog.length,1);
+    assert.equal(s.travel.takeMapTravel(dest,quote).ok,true);
+    assert.equal(s.clock.currentMinutes,1140+quote.durationMinutes);
+    assert.equal(s.flow.museumAfterShift(),null,"once you leave the museum the suggestion is no longer relevant");
+  }
+});
+
+test("an old arrival, unassigned job, pre-private phase or paused trip cannot suggest a walk",()=>{
+  const s=scenario(), dest=JSON.parse(read("data/places/by/oslo/places/deichman_bjorvika.json"));
+  s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:()=>dest};
+  s.completeToday();
+  s.clock.phase="evening";
+  assert.equal(s.flow.museumAfterShift(),null);
+  s.clock.phase="morning";s.clock.dayIndex+=1;s.clock.currentMinutes=480;
+  s.flow.selectMuseumWorkplace("munch_museet");
+  s.completeToday();
+  s.travel.setState({currentLocation:{placeId:"munch_museet",dayIndex:19,calendarMinute:540,status:"arrived"}});
+  s.clock.phase="evening";s.clock.currentMinutes=1140;
+  assert.equal(s.flow.openMuseumAfterShift(),false);
+  s.travel.setState({currentLocation:{placeId:"munch_museet",dayIndex:20,calendarMinute:540,status:"arrived",mapCoordinates:{lat:59.905,lon:10.756}}});
+  s.clock.phase="workday";
+  assert.equal(s.flow.museumAfterShift(),null);
+  s.clock.phase="evening";
+  s.travel.getActiveMapTrip=()=>({leg:{}});
+  assert.equal(s.flow.openMuseumAfterShift(),false);
+  assert.equal(s.opened.length,0);
 });

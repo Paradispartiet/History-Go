@@ -297,3 +297,16 @@ Vakta starter først når spilleren er framme ved det valgte stedet
 på samme spilldag og bekrefter vaktstart. Ved tidlig ankomst oppgir
 knappen den faktiske tiden spilleren venter til. Ingen automatisk
 jobbstart, ekstra reise, fysisk innsjekking eller lønnsendring.
+
+#### Etter vakta
+
+Når dagens museumsøkt er ferdig og spilleren ennå er ved arbeidsstedet,
+viser Min dag en valgfri tur til et offentlig byrom i nærheten.
+Fra MUNCH er forslaget Deichman Bjørvika; fra Nasjonalmuseet er det
+Rådhusplassen. Forslaget er en gåtur til stedet, ikke et løfte om at
+bygningen er åpen eller at en aktivitet er bestilt.
+
+Tiden vises som samme ganganslag som på stedskortet. Å åpne turen
+registrerer ingenting. Bare «Gå dit» bruker spilltid og registrerer
+ankomst. Forslaget tar ikke plassen til dagens avtaler og vises ikke
+etter at spilleren har forlatt museet eller påbegynt en annen reise.
