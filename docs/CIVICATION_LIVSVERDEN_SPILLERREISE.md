@@ -246,3 +246,37 @@ hvis et fasehopp vil gjøre at spilleren ikke kan rekke turen; valget er
 fortsatt frivillig. Den ordinære gåturen registrerer 30 minutter og én
 relasjonsendring først ved gjennomføring. Svar, omlasting, uteblivelse og
 venting gir verken betaling eller en fullført tur.
+
+### Hel lokal spillerreise med parkavtale og kald omlasting (8. desember)
+
+Fra ny lokal lagring i mobil Chromium (390 × 844): Jonas Eide inviterte på
+dag 1. Ja-svaret brukte ingen spilltid. På dag 3 ledet «Se møtested» fra
+Min dag til St. Hanshaugen. History Go viste toast med kl. 15:00; vanlig
+Tilbake gjenåpnet samme kort med uendret klokke, posisjon, valg og avtale.
+22 spillminutters gange fra startpunktet ga ankomst 15:22. Avstikkeren
+til Psykologrommet beholdt klokka og stedet, og «Til Min dag» ga fokus
+tilbake til åpneknappen.
+
+Før rettelsen kunne «Vent til kl. 16.00» vises uten å virke etter
+omlasting. En bekreftet tur trenger den eksisterende dagskøen og
+parkens kuraterte kartoppføring, men skal ikke avhenge av om parken
+er på den korte anbefalingslisten. Min dag laster kartoppføringen ved
+behov, viser ventestatus under lasting og bruker samme vilkår som
+handlingen. En åpen oppgave, en annen park eller et feil tidspunkt
+kan fortsatt avvise handlingen.
+
+Etter rettelsen fortsatte samme nyspilte rute fra 15:22 etter omlasting.
+Spilleren ventet til 16:00, gikk med Jonas til 16:30 og fikk én
+aktivitetskvittering og én relasjonsendring, uten trekk i spillpenger.
+Dag 4 åpnet kl. 08:00 med én bevart kvittering. 15 målrettede
+Civication-testfiler og den separate History Go-returtesten bestod lokalt.
+Testen brukte standardappen med lokal MapLibre-distribusjon og blank
+kartstil, ingen innlogget produksjonskonto eller fysisk iPhone. I en
+egen negativ prøve der kartbiblioteket var blokkert, kom returstripen
+men ikke den ordinære toasten, fordi History Go ikke ble klar.
+
+Avgrenset vurdering: korrekthet 5, dekning 4 (én hel rute, ikke alle
+roller), design 4 (viser klargjøring i stedet for død knapp), teknisk
+integritet 5 (før/etter i Chromium og regresjonstester), ansvarlighet 5
+(ingen ekte innsjekking eller betaling), vedlikehold 4 (deler vilkår
+mellom visning og handling). 27/30, ikke publiseringsgodkjenning.

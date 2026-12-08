@@ -75,6 +75,28 @@ async function starterWalk(){
  cal.setClock({phase:"afternoon",currentMinutes:900});
  const quote=travel.previewMapTravel(park);
  assert.equal(travel.takeMapTravel(park,quote).ok,true);
+ const arrived=clock().currentMinutes;
+ const walk=bridge.acceptedSocialWalks().find(p=>p.id===id);
+ window.CivicationDailyMailBuilder.inspect=()=>({runtime:null});
+ assert.equal(bridge.socialWalkReadiness(walk),"loading");
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,false);
+ assert.equal(clock().currentMinutes,arrived);
+ window.CivicationDailyMailBuilder.inspect=previous;
+ const city=window.CivicationCityMap;
+ window.CivicationCityMap={isLoaded:()=>false,get:()=>null};
+ assert.equal(bridge.socialWalkReadiness(walk),"loading");
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,false);
+ assert.equal(clock().currentMinutes,arrived);
+ window.CivicationCityMap=city;
+ // A restored, confirmed arrival must not require a new trip or a nearby
+ // suggestion. The canonical CityMap and the saved itinerary suffice.
+ window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[];
+ window.CivicationNextActionSelector.getCurrent=()=>({isTaskGate:true});
+ assert.equal(bridge.socialWalkReadiness(walk),"day_action");
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,false);
+ assert.equal(clock().currentMinutes,arrived);
+ window.CivicationNextActionSelector.getCurrent=()=>null;
+ assert.equal(bridge.socialWalkReadiness(walk),"ready");
  assert.equal(bridge.socialWalkAction(id,"wait").ok,true);
  assert.equal(clock().currentMinutes,960);
  assert.equal(bridge.socialWalkAction(id,"complete").ok,true);

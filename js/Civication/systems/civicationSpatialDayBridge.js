@@ -1641,24 +1641,38 @@
     return {ok:true,applied:missing.length};
   }
 
+  // Use the same gate for the controls and the commit. On a cold reload the
+  // appointment and last arrival can be restored before the day's queue.
+  function socialWalkReadiness(walk, clock = W.CivicationCalendar?.getClock?.()) {
+    if (!walk || walk.completed || walk.phase !== clock?.phase) return "not_available";
+    const planned = isPlannedParkWalk(walk);
+    if (!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
+        || (planned && W.CivicationCityMap?.isLoaded?.() === false && plannedWalkMapStatus !== "failed")) return "loading";
+    if (!leisurePhaseAvailable()) return "day_action";
+    if (!socialActivityPlaceAllowed(walk.kind,walk.placeId)) return "not_available";
+    const pos=W.CivicationTravelState?.getCurrentLocation?.();
+    // A confirmed plan is not one of the optional, capped nearby suggestions.
+    const here=walk.kind==="restaurant_visit" || planned
+      ? pos?.status==="arrived"&&pos.dayIndex===clock.dayIndex&&pos.placeId===walk.placeId
+        &&Number.isInteger(pos.calendarMinute)&&pos.calendarMinute<=clock.currentMinutes
+      : nearbyLeisurePlaces().find(p=>p.id===walk.placeId && p.travelMinutes===0);
+    const phaseEnd=W.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+    return here && Number.isFinite(phaseEnd) && walk.endMinute < phaseEnd ? "ready" : "not_available";
+  }
+
   function socialWalkAction(mailId, action) {
     const walk = acceptedSocialWalks().find(p => p.id === mailId);
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
-    if (!walk || walk.completed || walk.phase !== clock?.phase
-      || !Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
-      || !socialActivityPlaceAllowed(walk.kind,walk.placeId)) return {ok:false,reason:"not_available"};
+    if (!walk || walk.completed || walk.phase !== clock?.phase) return {ok:false,reason:"not_available"};
     if(fixedCultureEvent(walk.kind)){
+      if (!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
+          || !socialActivityPlaceAllowed(walk.kind,walk.placeId)) return {ok:false,reason:"not_available"};
       const q=cultureEventQuote(walk.eventId);
       return q?.socialMailId===mailId?performCultureEvent(q,action):{ok:false,reason:"not_available"};
     }
-    const pos=W.CivicationTravelState?.getCurrentLocation?.();
-    const here=walk.kind==="restaurant_visit"
-      ? leisurePhaseAvailable()&&pos?.status==="arrived"&&pos.dayIndex===clock.dayIndex&&pos.placeId===walk.placeId
-        &&Number.isInteger(pos.calendarMinute)&&pos.calendarMinute<=clock.currentMinutes
-      : nearbyLeisurePlaces().find(p=>p.id===walk.placeId && p.travelMinutes===0);
-    if (!here || !Number.isFinite(calendar.getCurrentPhaseEndMinute?.())
-      || walk.endMinute >= calendar.getCurrentPhaseEndMinute()) return {ok:false,reason:"not_available"};
+    const readiness = socialWalkReadiness(walk,clock);
+    if (readiness !== "ready") return {ok:false,reason:"not_available"};
     if(walk.kind==="park_training" && getLeisureHistory().some(r=>r.dayIndex===clock.dayIndex
       && (r.kind.startsWith("training_")||r.kind==="shared_training")))return {ok:false,reason:"training_already_completed"};
     const definition=socialActivityDefinition(walk.kind);
@@ -1778,6 +1792,17 @@
       else if(needsCatalog&&catalogAtStart===null&&currentPlaces?.length)scheduleRender();
     });
   }
+  let plannedWalkMapStatus = "";
+  function loadPlannedWalkMap() {
+    const city = W.CivicationCityMap;
+    if (!city?.load || city.isLoaded?.() !== false || plannedWalkMapStatus) return;
+    plannedWalkMapStatus = "loading";
+    Promise.resolve().then(() => city.load()).then(
+      () => { plannedWalkMapStatus = "loaded"; },
+      () => { plannedWalkMapStatus = "failed"; }
+    ).finally(scheduleRender);
+  }
+
   function decorateSocialWalks() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
@@ -1819,8 +1844,14 @@
         const travel = W.CivicationTravelState;
         const here = travel?.getCurrentLocation?.();
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
+        const readiness = isPlannedParkWalk(p) && atPlace && !p.completed && p.phase===clock?.phase
+          && ["upcoming","current"].includes(p.timeState) ? socialWalkReadiness(p,clock) : "ready";
         const controls = p.completed || p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Kulturprogram.</small>' : !atPlace ? button(p.id,"map","Se møtested")
-          : p.timeState==="upcoming" && p.phase!==clock.phase ? '<small>Avtalen er i en senere dagsfase.</small>' : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
+          : p.timeState==="upcoming" && p.phase!==clock.phase ? '<small>Avtalen er i en senere dagsfase.</small>'
+          : readiness==="loading" ? '<small role="status">Klargjør dagsplanen og møtestedet …</small>'
+          : readiness==="day_action" ? '<small>Fullfør det åpne valget i Min dag før du kan vente eller gå tur.</small>'
+          : readiness!=="ready" ? '<small>Gåturen kan ikke startes her akkurat nå.</small>'
+          : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
           : fixedCultureEvent(p.kind)&&!["paid","free"].includes(cultureEventQuote(p.eventId)?.ticketStatus)?'<small>Kjøp egen billett under Kulturprogram før gjennomføring.</small>'
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
@@ -1837,7 +1868,10 @@
       }).join("")+'</ul>';
     const starter=walks.find(p=>isPlannedParkWalk(p)&&!p.completed&&p.timeState!=="elapsed");
     const catalog=W.CivicationHistoryGoPlaceLayer;
-    if(starter&&catalog?.getPlaces?.()===null)catalog.ensureLoaded?.();
+    if(starter) {
+      if(catalog?.getPlaces?.()===null)catalog.ensureLoaded?.();
+      loadPlannedWalkMap();
+    }
     notifyCultureDepartures(starterWalkDeparture());
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
@@ -2131,6 +2165,7 @@
     validateSharedCultureReceipt,
     socialActivityPlaceAllowed,
     socialWalkAction,
+    socialWalkReadiness,
     outdoorActivityQuote,
     cultureEventsToday,
     cultureProgramme,
