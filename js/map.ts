@@ -766,8 +766,10 @@
       entry.element.classList?.toggle?.("has-category-badge", showBadge);
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       entry.element.classList?.toggle?.("has-favorite-icon", showFavorite);
+      const showLogo = mapLogoVisible(entry, zoom);
+      entry.element.classList.toggle("has-place-illustration", showLogo);
       const side = showBadge ? mapBadgeDiameter(zoom) : interpolatePlaceAreaMarkerSide(zoom, entry.visited);
-      const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : side;
+      const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? mapLogoSize(zoom) : side;
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, renderedSide * .66).toFixed(1)}px`;
       entry.element.style.width = `${renderedSide.toFixed(2)}px`;
       entry.element.style.height = `${renderedSide.toFixed(2)}px`;
@@ -775,10 +777,17 @@
     }
   }
 
+  function mapLogoVisible(entry, zoom) {
+    const image = entry.badgeImage;
+    return !isBadgeMarkerMode() && !favoriteSymbolMode() && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
+  }
+  function mapLogoSize(zoom) {
+    return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
+  }
   function mapLogoSrc(id: string, zoom: number): string {
-    if (!isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return "";
+    if (isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return "";
     const registry = (window as any).HGPlaceMapLogos;
-    return registry ? registry.getMapSource(id, zoom, true, false) : "";
+    return registry ? registry.getMapSource(id, zoom, false, false) : "";
   }
 
   function syncPlaceAreaDomMarkers(features) {
@@ -982,7 +991,7 @@
         if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) {
           const width = Math.min(146, Math.max(34, entry.name.length * 6.3));
           const left = point.x - width / 2;
-          const markerSize = entry.hasCategoryBadge ? nativeDetailBadgeDiameter(zoom) : nativeDetailDotDiameter(zoom);
+          const markerSize = mapLogoVisible(entry, zoom) ? mapLogoSize(zoom) : entry.hasCategoryBadge ? nativeDetailBadgeDiameter(zoom) : nativeDetailDotDiameter(zoom);
           const top = point.y + markerSize / 2 + 3;
           const rect = { left, right: left + width, top, bottom: top + 16 };
           if (occupied.some(other =>
@@ -1002,11 +1011,13 @@
     const diameter = nativeDetailDotDiameter(zoom);
     const width = Math.max(0.9, Math.min(1.4, diameter * 0.2));
     for (const entry of placeDetailMarkers.values()) {
-      const showBadge = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
+      const showLogo = mapLogoVisible(entry, zoom);
+      entry.element.classList.toggle("has-place-illustration", showLogo);
+      const showBadge = !showLogo && !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
         entry.badgeImage?.complete && entry.badgeImage.naturalWidth > 0;
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
       const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2))
-        : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
+        : showLogo ? mapLogoSize(zoom) : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
       entry.element.classList.toggle("has-favorite-icon", showFavorite);
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, size * .66).toFixed(1)}px`;
       entry.hasCategoryBadge = !!showBadge;
