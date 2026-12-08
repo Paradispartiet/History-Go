@@ -10,7 +10,7 @@
   background:rgba(255,255,255,.09);border-radius:999px;
 }
 #nearbyListContainer .nearby-quick-search:focus-within{
-  border-color:#f4c435;box-shadow:0 0 0 2px rgba(244,196,53,.14);
+  border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.12);
 }
 #nearbyQuickSearch{
   width:100%;min-width:0;border:0;outline:0;box-shadow:none;
@@ -20,10 +20,10 @@
 #nearbyGuideToggle{
   display:inline-flex;align-items:center;justify-content:center;
   gap:5px;border-radius:999px;padding:7px 12px;
-  border:1px solid rgba(244,196,53,.6);background:#252013;
-  color:#ffe085;font:inherit;font-size:13px;font-weight:750;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);background:#191919;
+  color:#fff;font:inherit;font-size:13px;font-weight:750;cursor:pointer;
 }
-#nearbyGuideToggle[aria-expanded="true"]{background:#4e3c10;}
+#nearbyGuideToggle[aria-expanded="true"]{background:#292929;color:#ffe085;}
 #nearbyListContainer .nearby-discovery-status{
   display:flex;align-items:center;gap:7px;flex:1 1 170px;
   min-width:0;font-size:11px;color:rgba(255,255,255,.73);
@@ -31,12 +31,21 @@
 #nearbyActiveFilter{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #nearbySearchCount{margin-left:auto;white-space:nowrap;}
 #nearbyGuidePanel{
-  border:1px solid rgba(244,196,53,.27);border-radius:14px;
-  background:rgba(35,31,22,.97);padding:10px 12px;color:#fff;
+  border:1px solid rgba(255,255,255,.10);border-radius:14px;
+  background:#080808;padding:10px 12px;color:#fff;
 }
-#nearbyGuidePanel[hidden]{display:none!important;}
+#nearbyGuidePanel[hidden],#nearbyDailyPlace[hidden],#nearbyDailyImage[hidden]{display:none!important;}
+#nearbyDailyPlace{display:flex;align-items:center;gap:12px;margin:0 0 12px;overflow:hidden;border-radius:10px;background:#101010;color:#fff;}
+#nearbyDailyImage{display:block;width:112px;height:90px;object-fit:cover;flex:0 0 auto;}
+.nearby-daily-copy{display:flex;flex-direction:column;gap:5px;min-width:0;padding:9px 12px 9px 0;}
+#nearbyDailyImage[hidden]+.nearby-daily-copy{padding-left:12px;}
+.nearby-daily-eyebrow{font-size:10px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:#bdbdbd;}
+#nearbyDailyOpen{padding:0;min-height:32px;border:0;background:none;color:#fff;text-align:left;font:inherit;font-size:17px;font-weight:750;overflow-wrap:anywhere;cursor:pointer;}
+#nearbyDailyOpen:focus-visible{outline:2px solid white;outline-offset:2px;}
+.nearby-daily-caption{font-size:11px;color:#c6c6c6;}
+@media(max-width:380px){#nearbyDailyImage{width:78px;height:84px;}#nearbyDailyOpen{font-size:15px;}}
 #nearbyGuidePanel .nearby-guide-heading{
-  font-weight:750;font-size:13px;margin:0 0 8px;color:#ffe085;
+  font-weight:750;font-size:13px;margin:0 0 8px;color:#fff;
 }
 #nearbyGuidePanel .nearby-guide-actions{display:flex;gap:7px;flex-wrap:wrap;}
 #nearbyGuidePanel [data-hg-guide-action]{
@@ -46,7 +55,7 @@
 }
 #nearbyGuidePanel [data-hg-guide-action]:hover,
 #nearbyGuidePanel [data-hg-guide-action]:focus-visible{
-  border-color:#ffe085;outline:2px solid transparent;
+  border-color:#fff;outline:2px solid transparent;
 }
 #nearbyListContainer .nearby-strip > [hidden],
 #nearbyListContainer #leftEventsList > [hidden],

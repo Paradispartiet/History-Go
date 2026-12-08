@@ -37,6 +37,45 @@
     const row = root?.querySelector(".nearby-row2");
     if (!root || !input || !count || !summary || !toggle || !guide || !row) return;
 
+    const daily = document.getElementById("nearbyDailyPlace");
+    const dailyImage = document.getElementById("nearbyDailyImage");
+    const dailyOpen = document.getElementById("nearbyDailyOpen");
+    let dailyId = "";
+    function renderDailyPlace() {
+      if (!daily || !dailyOpen || !dailyImage) return;
+      const places = (Array.isArray(window.PLACES) ? window.PLACES : [])
+        .filter(p => p && String(p.id || "").trim() && String(p.name || "").trim())
+        .slice().sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      const withImage = places.filter(p => p.image || p.cardImage || p.popupImage);
+      const pool = withImage.length ? withImage : places;
+      if (!pool.length) { daily.hidden = true; dailyId = ""; return; }
+      const now = new Date();
+      const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const place = pool[((day % pool.length) + pool.length) % pool.length];
+      dailyId = String(place.id);
+      dailyOpen.textContent = String(place.name);
+      const image = String(place.image || place.cardImage || place.popupImage || "");
+      if (image && dailyImage.getAttribute("src") !== image) {
+        dailyImage.hidden = false;
+        dailyImage.setAttribute("src", image);
+      } else if (!image) {
+        dailyImage.hidden = true;
+        dailyImage.removeAttribute("src");
+      }
+      daily.hidden = false;
+    }
+    dailyImage?.addEventListener("error", () => { dailyImage.hidden = true; });
+    dailyOpen?.addEventListener("click", () => {
+      if (!dailyId) return;
+      const next = "#/place/" + encodeURIComponent(dailyId);
+      closeGuide();
+      if (typeof window.HGAppRouter?.navigate === "function") window.HGAppRouter.navigate(next);
+      else if (window.location.hash !== next) window.location.hash = next;
+    });
+    window.addEventListener("hg:places-ready", () => {
+      if (!guide.hidden) renderDailyPlace();
+    });
+
     let scheduled = false;
     const mode = () => window.HGLeftPanelMode?.getActiveMode?.()
       || root.querySelector(".nearby-tab.is-active")?.getAttribute("data-leftmode")
@@ -154,6 +193,7 @@
       const next = !guide.hidden;
       guide.hidden = next;
       toggle.setAttribute("aria-expanded", String(!next));
+      if (!next) renderDailyPlace();
     });
 
     guide.addEventListener("click", (event) => {
