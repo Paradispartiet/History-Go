@@ -1,11 +1,6 @@
 {
   "version": 1,
-  "approved": [
-    {
-      "placeId": "aamot_bru",
-      "src": "bilder/kart/steder/aamot_bru-v1.webp"
-    }
-  ],
+  "approved": [],
   "candidates": [
     {
       "placeId": "beierbrua",
@@ -939,8 +934,8 @@
       "bytes": 54856,
       "placeFile": "data/places/historie/oslo/places_historie/aamot_bru.json",
       "canonicalName": "Åmot bru",
-      "review": "approved_stylized_landmark",
-      "approved": true,
+      "review": "approved_motif_coordinate_identity_blocked",
+      "approved": false,
       "visualReview": {
         "approved": true,
         "status": "approved_stylized_landmark",
@@ -948,6 +943,13 @@
         "reference": "https://www.akerselvasvenner.no/2016/01/01/amot-bru/ ; https://www.broer.no/bro/index.php?ID=28 ; https://www.visitoslo.com/no/produkt/?name=Aamot-bru&tlp=2982993",
         "date": "2026-12-08",
         "note": "Exact 512px derivative visually inspected and matches the user-praised illustration. Identifiable single-span chain suspension bridge, narrow timber deck, four pale columns, Akerselva. Accepted as stylized map landmark, not measured reconstruction: column ornamentation and chain color differ from photos."
+      },
+      "coordinateReview": {
+        "status": "blocked_wrong_named_bridge",
+        "incorrectSourceObjectId": "osm-way:791117473",
+        "correctSourceObjectCandidate": "osm-way:381752960",
+        "reference": "https://mapcarta.com/29514330",
+        "note": "Visual review remains approved. Do not activate until canonical geometry and derived indices are corrected."
       }
     }
   ]
