@@ -1,0 +1,62 @@
+name: Stories 7768 – scoped generated-file rebuild
+on:
+  push:
+    branches:
+      - 'repair/stories-7768-generated-20261208'
+permissions:
+  contents: write
+concurrency:
+  group: stories-7768-rebuild-once
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/repair/stories-7768-generated-20261208' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '4ab699c9b225c56373f5f495d1610db41e25b454'
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Merge pinned main into the isolated candidate
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          test "$(git rev-parse HEAD)" = '4ab699c9b225c56373f5f495d1610db41e25b454'
+          git fetch origin 'a5ed5d672a9f502bba934f3e4ee3af3b4cb8b0f2'
+          git merge --no-ff --no-edit 'a5ed5d672a9f502bba934f3e4ee3af3b4cb8b0f2'
+      - name: Regenerate canonical runtime, browser and four affected quiz contexts
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run place-open:build
+          npm run build:web
+          for target in grindheim_runestein grindheim_steinkross grindheimsveien_nord_gravfelt hoyland_gravhaug_etne; do
+            npm run quiz:context -- --category historie --target "$target" --output "data/quiz/production_context/historie/$target.json"
+          done
+          git status --short
+          git add -A -- data/runtime dist/web data/quiz/production_context/historie/grindheim_runestein.json data/quiz/production_context/historie/grindheim_steinkross.json data/quiz/production_context/historie/grindheimsveien_nord_gravfelt.json data/quiz/production_context/historie/hoyland_gravhaug_etne.json
+          if ! git diff --quiet; then
+            echo 'Unexpected tracked changes outside the approved generated-file scope.'
+            git diff --name-only
+            exit 1
+          fi
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git commit -m 'Regenerate Stories runtime, browser map and four quiz contexts'
+          fi
+          npm run place-open:check
+          npm run build:web:check
+          git push origin "HEAD:refs/heads/repair/stories-7768-generated-result-20261208"
+      - name: Validate Stories, quiz contexts and renderers
+        run: |
+          set -euo pipefail
+          npm run check:stories
+          npm run audit:quiz-production-context
+          node --test tests/stories-dating-contract.test.mjs tests/place-sheet-stories-renderer.test.mjs
+          npm run test:place-open
