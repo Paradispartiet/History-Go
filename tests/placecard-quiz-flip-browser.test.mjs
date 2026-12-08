@@ -152,6 +152,11 @@ try {
                 engine + " rendered QuizCard uses readable near-white text");
               assert.equal(theme.border, "none",
                 engine + " rendered QuizCard has no duplicate perimeter frame");
+              const optionTheme = await page.locator(".pc-rendered-quiz-option-label").first().evaluate(el => ({
+                background: getComputedStyle(el).backgroundColor,
+                color: getComputedStyle(el).color
+              }));
+              assert.deepEqual(optionTheme, {background:"rgb(242, 240, 236)", color:"rgb(21, 21, 21)"}, "rendered answer labels have a light functional accent");
               const outerFrame = await page.locator("#pcQuizCardBack").evaluate(el => ({
                 border: getComputedStyle(el).borderTopWidth,
                 style: getComputedStyle(el).borderTopStyle
