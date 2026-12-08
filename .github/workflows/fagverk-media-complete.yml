@@ -49,6 +49,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Retain all subject packages and the shared release manifest references.
+          # Media theory integrity additionally needs tools and production reports.
+          sparse-checkout: |
+            data/fag
+            data/fagverk
+            data/quiz
+            data/knowledge
+            data/categories
+            data/badges
+            data/places
+            scripts
+            js
+            tests
+            reports
+            README
+            docs
+            tools
+            backend
+            frontend
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: 22
