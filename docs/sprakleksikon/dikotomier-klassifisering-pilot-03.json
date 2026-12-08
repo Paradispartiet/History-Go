@@ -1,0 +1,582 @@
+{
+  "schema": "sprakleksikon_dichotomy_editorial_pilot_v1",
+  "status": "draft_not_runtime",
+  "note": "Redaksjonelle utkast, konstruerte eksempler, ikke ekstern kildeverifisering. Den opprinnelige konflikt-ID-en beholdes.",
+  "entries": [
+    {
+      "legacy_conflict_id": "lojalitet_vs_selvoppholdelse",
+      "poles": [
+        "Lojalitet",
+        "Selvoppholdelse"
+      ],
+      "relation_type": "normativ_spenning",
+      "meaning": "Forpliktelser overfor arbeidsgiver eller kolleger kan møte behovet for å verne egen helse, inntekt eller sikkerhet.",
+      "example": "Jeg kan ikke svikte dem, selv om jeg sliter meg ut.",
+      "example_origin": "constructed",
+      "nuance": "Å sette grenser kan bidra til varig samarbeid.",
+      "analysis_question": "Hvilken forpliktelse er rimelig under de aktuelle vilkårene?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Arbeider",
+          "index": 0,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "fagstolthet_vs_underdanighet",
+      "poles": [
+        "Fagstolthet",
+        "Underdanighet"
+      ],
+      "relation_type": "institusjonell_spenning",
+      "meaning": "Selvstendig faglig vurdering kan komme under press fra hierarkiske forventninger om lydighet.",
+      "example": "Jeg vet hvordan dette bør gjøres, men jeg må bare gjøre som jeg får beskjed om.",
+      "example_origin": "constructed",
+      "nuance": "En arbeidsordre kan være legitim uten at fagarbeideren må oppgi sitt skjønn.",
+      "analysis_question": "Finnes det rom for faglig innsigelse?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Fagarbeider",
+          "index": 1,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "ansvar_vs_kontroll",
+      "poles": [
+        "Ansvar",
+        "Kontroll"
+      ],
+      "relation_type": "institusjonell_spenning",
+      "meaning": "En person kan holdes ansvarlig for resultater uten tilsvarende myndighet over beslutninger og ressurser.",
+      "example": "Det er mitt ansvar, men jeg bestemmer ingenting.",
+      "example_origin": "constructed",
+      "nuance": "Ansvar og beslutningsmyndighet kan fordeles eksplisitt.",
+      "analysis_question": "Hvilke forhold kan den ansvarlige faktisk påvirke?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Mellomleder",
+          "index": 2,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "gulvlogikk_vs_ledersprak",
+      "poles": [
+        "Gulvlogikk",
+        "Lederspråk"
+      ],
+      "relation_type": "erkjennelsesskille",
+      "meaning": "Arbeidets konkrete krav kan beskrives annerledes av dem som utfører det enn av ledelsen.",
+      "example": "De snakker om effektivisering, vi snakker om å rekke oppgavene.",
+      "example_origin": "constructed",
+      "nuance": "Felles begreper og observasjoner kan synliggjøre begge nivåers kunnskap.",
+      "analysis_question": "Hvilke erfaringer blir borte i oversettelsen mellom nivåene?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Mellomleder",
+          "index": 2,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "stabilitet_vs_bemanningspress",
+      "poles": [
+        "Stabilitet",
+        "Bemanningspress"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Behovet for forutsigbar arbeidsdrift kan møte krav om redusert eller fleksibel bemanning.",
+      "example": "Vi skal holde samme drift med færre på jobb.",
+      "example_origin": "constructed",
+      "nuance": "Bedre arbeidsorganisering kan avhjelpe enkelte kapasitetsproblemer, men ikke erstatte all nødvendig bemanning.",
+      "analysis_question": "Hvilke oppgaver og belastninger følger bemanningsendringen?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Formann / arbeidsleder",
+          "index": 3,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "drift_vs_budsjett",
+      "poles": [
+        "Drift",
+        "Budsjett"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Løpende behov for arbeidskraft, vedlikehold og tjenester kan avvike fra økonomiske rammer.",
+      "example": "Det må repareres, men vi har ikke penger igjen på budsjettet.",
+      "example_origin": "constructed",
+      "nuance": "Planlegging av vedlikehold og omprioritering kan redusere avstanden mellom rammene og behovene.",
+      "analysis_question": "Er det budsjettet, behovet eller prioriteringen som må endres?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Driftsleder",
+          "index": 4,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "menneskelig_slitasje_vs_operativ_flyt",
+      "poles": [
+        "Menneskelig slitasje",
+        "Operativ flyt"
+      ],
+      "relation_type": "arbeidsmiljokonflikt",
+      "meaning": "Krav om uavbrutt produksjon eller tjenesteyting kan øke belastningen på dem som utfører arbeidet.",
+      "example": "Vi kan ikke stoppe, selv om folk er utslitte.",
+      "example_origin": "constructed",
+      "nuance": "Pauser, avlastning og reservekapasitet kan gjøre driften mer robust.",
+      "analysis_question": "Hvilken belastning oppstår, og hvem bærer den?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Driftsleder",
+          "index": 4,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "visjon_vs_kontantstrom",
+      "poles": [
+        "Visjon",
+        "Kontantstrøm"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Langsiktige ambisjoner kan møte behovet for tilgjengelige betalingsmidler på kort sikt.",
+      "example": "Ideen er god, men vi må betale regningene.",
+      "example_origin": "constructed",
+      "nuance": "Etappevis utvikling og finansiering kan gjøre visjonen mulig uten å overse likviditeten.",
+      "analysis_question": "Når forfaller utgiftene, og hvilke innbetalinger er realistiske?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Gründer",
+          "index": 5,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "selvfremstilling_vs_reell_drift",
+      "poles": [
+        "Selvfremstilling",
+        "Reell drift"
+      ],
+      "relation_type": "erkjennelsesskille",
+      "meaning": "Virksomhetens bilde av seg selv kan avvike fra dokumenterbare arbeidsprosesser og resultater.",
+      "example": "Utad ser det ut som alt går strålende.",
+      "example_origin": "constructed",
+      "nuance": "En presis fremstilling kan også synliggjøre svakheter og forbedringer.",
+      "analysis_question": "Hvilke observasjoner kan bekrefte eller korrigere fremstillingen?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Gründer",
+          "index": 5,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "lojalitet_vs_lønnsomhet",
+      "poles": [
+        "Lojalitet",
+        "Lønnsomhet"
+      ],
+      "relation_type": "interessekonflikt",
+      "meaning": "Forpliktelser til ansatte, samarbeidspartnere eller kunder kan komme i spenning med økonomiske resultatkrav.",
+      "example": "Det er ikke lønnsomt å beholde dem.",
+      "example_origin": "constructed",
+      "nuance": "Langvarige relasjoner kan bidra til lønnsomhet, men ikke nødvendigvis under alle vilkår.",
+      "analysis_question": "Hvilken tidshorisont og hvilke kostnader inngår i vurderingen?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Daglig leder",
+          "index": 6,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "eierskap_vs_ansvar",
+      "poles": [
+        "Eierskap",
+        "Ansvar"
+      ],
+      "relation_type": "normativ_spenning",
+      "meaning": "Rettigheter til å disponere en virksomhet kan settes opp mot forpliktelser knyttet til dens virksomhet og konsekvenser.",
+      "example": "Jeg eier bedriften, så jeg bestemmer.",
+      "example_origin": "constructed",
+      "nuance": "Eierskap kan medføre både rettigheter og ansvar.",
+      "analysis_question": "Hvilke forpliktelser følger av eierskapet og den konkrete handlingen?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Bedriftseier",
+          "index": 7,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "langsiktighet_vs_uttak",
+      "poles": [
+        "Langsiktighet",
+        "Uttak"
+      ],
+      "relation_type": "temporal_interessekonflikt",
+      "meaning": "Reinvestering og langsiktig kapasitet kan konkurrere med uttak av midler i dag.",
+      "example": "Vi tar ut overskuddet nå.",
+      "example_origin": "constructed",
+      "nuance": "Uttak og reinvestering kan kombineres dersom kapitalbehov og risiko vurderes.",
+      "analysis_question": "Hvilke framtidige behov påvirkes av uttaket?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Bedriftseier",
+          "index": 7,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "strategi_vs_narhet_til_arbeidet",
+      "poles": [
+        "Strategi",
+        "Nærhet til arbeidet"
+      ],
+      "relation_type": "erkjennelsesskille",
+      "meaning": "Overordnet planlegging kan miste kontakt med konkrete arbeidsprosesser og lokale erfaringer.",
+      "example": "Planen er god på papiret, men ikke på gulvet.",
+      "example_origin": "constructed",
+      "nuance": "Strategi kan utvikles gjennom kunnskap fra dem som utfører arbeidet.",
+      "analysis_question": "Hvilke arbeidsprosesser er strategien faktisk basert på?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Konsernsjef (CEO)",
+          "index": 8,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "profil_vs_reell_kontroll",
+      "poles": [
+        "Profil",
+        "Reell kontroll"
+      ],
+      "relation_type": "erkjennelsesskille",
+      "meaning": "Synlig lederskap eller omdømme er ikke det samme som faktisk myndighet eller innsikt i driften.",
+      "example": "Alle kjenner direktøren, men ingen vet hvem som tar beslutningene.",
+      "example_origin": "constructed",
+      "nuance": "En offentlig profil kan samsvare med reelt ansvar, men sammenhengen må dokumenteres.",
+      "analysis_question": "Hvem kan faktisk beslutte, følge opp og endre praksis?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Konsernsjef (CEO)",
+          "index": 8,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "vekst_vs_stabilitet",
+      "poles": [
+        "Vekst",
+        "Stabilitet"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Utvidelse av produksjon, omsetning eller organisasjon kan utfordre eksisterende kapasitet og forutsigbarhet.",
+      "example": "Vi må vokse, selv om driften allerede er presset.",
+      "example_origin": "constructed",
+      "nuance": "Trinnvis vekst og tilpasset kapasitet kan gi stabil utvikling.",
+      "analysis_question": "Hvilket mål vokser, og hva skal holdes stabilt?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Konserndirektør",
+          "index": 9,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "spraklig_ledelse_vs_operativ_sannhet",
+      "poles": [
+        "Språklig ledelse",
+        "Operativ sannhet"
+      ],
+      "relation_type": "erkjennelsesskille",
+      "meaning": "Ledelsens begreper, mål og fortellinger kan avvike fra observerbare forhold i arbeidsutførelsen.",
+      "example": "Vi kaller det omstilling, men oppgavene blir ikke gjort.",
+      "example_origin": "constructed",
+      "nuance": "Språk kan koordinere arbeid når det er presist og kan prøves mot faktiske forhold.",
+      "analysis_question": "Hvilken konkret observasjon kan undersøke utsagnet?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Konserndirektør",
+          "index": 9,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "skaping_vs_konsolidering",
+      "poles": [
+        "Skaping",
+        "Konsolidering"
+      ],
+      "relation_type": "temporal_spenning",
+      "meaning": "Utvikling av nye aktiviteter kan konkurrere om ressurser med stabilisering og videreføring av eksisterende arbeid.",
+      "example": "Vi lanserer nytt før vi har fått det gamle til å fungere.",
+      "example_origin": "constructed",
+      "nuance": "Konsolidering kan frigjøre kapasitet til ny utvikling.",
+      "analysis_question": "Hvilke deler må modnes før ny produksjon settes i gang?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Industribygger",
+          "index": 10,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "arbeidsplasser_vs_kapitalmakt",
+      "poles": [
+        "Arbeidsplasser",
+        "Kapitalmakt"
+      ],
+      "relation_type": "interessekonflikt",
+      "meaning": "Hensynet til sysselsetting kan stå i spenning til beslutningsmakt knyttet til eierskap og kapitaldisponering.",
+      "example": "Arbeidsplassene forsvinner fordi eierne vil flytte kapitalen.",
+      "example_origin": "constructed",
+      "nuance": "Eierbeslutninger kan også opprettholde og skape arbeidsplasser.",
+      "analysis_question": "Hvem har beslutningsmakt, og hvilke alternativer foreligger?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Industribygger",
+          "index": 10,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "abstrakt_verdi_vs_reelt_arbeid",
+      "poles": [
+        "Abstrakt verdi",
+        "Reelt arbeid"
+      ],
+      "relation_type": "analytisk_skille",
+      "meaning": "Finansielle eller regnskapsmessige verdimål kan skilles fra konkrete arbeidsprosesser og leveranser.",
+      "example": "Verdien stiger på papiret, men det produseres ikke mer.",
+      "example_origin": "constructed",
+      "nuance": "Finansielle verdier kan reflektere forventet produksjon, men er ikke identiske med utført arbeid.",
+      "analysis_question": "Hvilket verdimål brukes, og hva måler det?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Finansaktør",
+          "index": 11,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "risiko_vs_ansvar",
+      "poles": [
+        "Risiko",
+        "Ansvar"
+      ],
+      "relation_type": "normativ_spenning",
+      "meaning": "Den som beslutter å ta en risiko, er ikke alltid den som bærer konsekvensene eller har ansvar for dem.",
+      "example": "De tar sjansen, men andre må rydde opp.",
+      "example_origin": "constructed",
+      "nuance": "Avtaler, tilsyn og tydelig ansvarsfordeling kan knytte risiko til beslutningsmyndighet.",
+      "analysis_question": "Hvem velger risikoen, hvem eksponeres, og hvem har ansvar?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Finansaktør",
+          "index": 11,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "avkastning_vs_lojalitet_til_virksomhet",
+      "poles": [
+        "Avkastning",
+        "Lojalitet til virksomheten"
+      ],
+      "relation_type": "interessekonflikt",
+      "meaning": "Ønske om økonomisk avkastning kan møte forpliktelser til virksomhetens drift, ansatte og langsiktige formål.",
+      "example": "Vi selger oss ut fordi avkastningen er bedre et annet sted.",
+      "example_origin": "constructed",
+      "nuance": "Langsiktig eierskap kan støtte både virksomhet og avkastning.",
+      "analysis_question": "Hvilke forpliktelser og alternative investeringer er relevante?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Investor",
+          "index": 12,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "tempo_i_kapital_vs_tid_i_drift",
+      "poles": [
+        "Tempo i kapital",
+        "Tid i drift"
+      ],
+      "relation_type": "temporal_spenning",
+      "meaning": "Kapital kan omdisponeres raskere enn produksjonsprosesser, kompetanse og organisasjoner kan endres.",
+      "example": "Pengene må flyttes nå, men omstillingen tar flere år.",
+      "example_origin": "constructed",
+      "nuance": "Finansiering kan tilpasses produksjonens tidshorisont.",
+      "analysis_question": "Hvilke tidsforløp er avhengige av hverandre?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Investor",
+          "index": 12,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "samfunnsrolle_vs_eiermakt",
+      "poles": [
+        "Samfunnsrolle",
+        "Eiermakt"
+      ],
+      "relation_type": "institusjonell_spenning",
+      "meaning": "En virksomhets betydning for et lokalsamfunn eller offentligheten kan stå i spenning til eierens beslutningsrett.",
+      "example": "Det er vår bedrift, men hele bygda er avhengig av den.",
+      "example_origin": "constructed",
+      "nuance": "Avtaler, institusjoner og demokratisk regulering kan synliggjøre samfunnshensyn.",
+      "analysis_question": "Hvilke rettigheter og avhengighetsforhold finnes?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Industrimagnat",
+          "index": 13,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "historisk_arv_vs_ny_ekstraksjon",
+      "poles": [
+        "Historisk arv",
+        "Ny ekstraksjon"
+      ],
+      "relation_type": "temporal_interessekonflikt",
+      "meaning": "Opparbeidede ressurser, institusjoner eller tradisjoner kan utnyttes til nye inntekter på måter som endrer arvens funksjon.",
+      "example": "Vi tjener på det som andre bygde opp.",
+      "example_origin": "constructed",
+      "nuance": "Ny bruk kan finansiere vedlikehold av arven, men kan også svekke den.",
+      "analysis_question": "Hva videreføres, og hva tas ut av den opparbeidede verdien?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Industrimagnat",
+          "index": 13,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "legitimitet_vs_dominans",
+      "poles": [
+        "Legitimitet",
+        "Dominans"
+      ],
+      "relation_type": "relasjonell_spenning",
+      "meaning": "Oppslutning om en autoritet eller ordning må skilles fra evnen til å påtvinge andre beslutninger.",
+      "example": "De får viljen sin fordi de har makt, ikke fordi folk er enige.",
+      "example_origin": "constructed",
+      "nuance": "Makt kan være legitimert, men maktutøvelse er ikke i seg selv bevis på legitimitet.",
+      "analysis_question": "Hvilke begrunnelser, institusjoner og former for samtykke finnes?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Kapitalist",
+          "index": 14,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    }
+  ]
+}
