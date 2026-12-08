@@ -2054,7 +2054,12 @@
     const wr = window.CivicationWorkdayRuntime;
     if (!wr?.completeWorkday) return;
     try {
-      const date = norm(runtime?.date) || todayKey();
+      const day = calendarDay();
+      const queueDay = Number(runtime?.calendar_day);
+      // The queue's date labels mail by UTC date, which stays the same across
+      // multiple simulated shifts. Match WorkdayRuntime's game-day start key.
+      if (day !== null && Number.isInteger(queueDay) && queueDay > 0 && queueDay !== day) return;
+      const date = day === null ? norm(runtime?.date) || todayKey() : `calendar-day:${day}`;
       if (wr.isWorkdayCompletedToday?.(date) === true) return;
       if (!workPhaseRequiredComplete(runtime)) return;
       wr.completeWorkday({ date });

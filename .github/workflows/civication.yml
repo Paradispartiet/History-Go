@@ -99,6 +99,7 @@ jobs:
           set -euo pipefail
           git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/civication-changes.txt"
           node tests/civication-lifestory-shell-role-bridge.test.js
+          node --test tests/civication-museum-commute.test.js tests/civication-day-workday-split.test.js
           if grep -Eq '^(data/Civication/lifestory/roles/renholder/|js/Civication/systems/civicationActivePositionRecovery[.]js$|js/Civication/ui/CivicationLifestoryUI[.]js$|tests/civication-(lifestory-renholder|active-position-recovery-clear|lifestory-job-role-persistence))' "$RUNNER_TEMP/civication-changes.txt"; then
             node tests/civication-active-position-recovery-clear.test.js
             node tests/civication-lifestory-renholder.test.js

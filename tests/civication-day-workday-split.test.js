@@ -184,6 +184,34 @@ async function run() {
   assert.strictEqual(dayFlow.getCurrentPhase(), 'forenoon', 'goToWork skal flytte inn i arbeidsfasen');
   assert.strictEqual(workday.isWorkdayActive(), true, 'arbeidsdagen skal være aktiv etter goToWork');
 
+  // The automatic inbox completion must use the same simulated-day key as
+  // the start. Multiple shifts on the same UTC date count separately.
+  workday.reset();
+  const answerShift = async (day) => {
+    const q = await builder.buildQueue(active, { date: '2026-06-22' });
+    const required = q.items.filter(row => WORK_PHASES.includes(row.phase) && row.optional !== true);
+    assert(required.length > 0);
+    const pending = required.at(-1);
+    const items = q.items.map(row => required.includes(row) && row !== pending ? { ...row, status: 'answered' } : row);
+    global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: { ...q, items } });
+    workday.startWorkday(active);
+    assert.strictEqual(workday.getRuntime().started_date, `calendar-day:${day}`);
+    const choiceId = pending.event.choices?.[0]?.id || 'handled';
+    await builder.markAnswered(pending.event.id, choiceId);
+    assert.strictEqual(workday.isWorkdayCompletedToday(), true, 'the inbox finishes the current simulated shift');
+    assert.strictEqual(workday.isWorkdayActive(), false);
+    const count = workday.getWorkdayDayIndex();
+    await builder.markAnswered(pending.event.id, choiceId);
+    assert.strictEqual(workday.getWorkdayDayIndex(), count, 'replaying the same mail cannot count the shift twice');
+  };
+  const firstDay = calendar.getClock().dayIndex;
+  await answerShift(firstDay);
+  calendar.setPhase('day_end');
+  calendar.advancePhase();
+  await answerShift(firstDay + 1);
+  assert.strictEqual(workday.getWorkdayDayIndex(), 2);
+  assert.strictEqual(workday.getRuntime().completed_dates['2026-06-22'], undefined);
+
   console.log('civication-day-workday-split.test.js passed');
 }
 
