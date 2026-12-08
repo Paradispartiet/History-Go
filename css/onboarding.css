@@ -4,6 +4,7 @@
 
 body.hg-app:not(.hg-loaded) {
   overflow: hidden;
+  background: #000;
 }
 
 body.hg-app:not(.hg-loaded) > * {
@@ -12,61 +13,61 @@ body.hg-app:not(.hg-loaded) > * {
   user-select: none;
 }
 
+/* Override the dimensions of the normal map watermark in theme.css. */
 body.hg-app:not(.hg-loaded)::before {
   content: "";
   position: fixed;
   inset: 0;
+  width: auto;
+  height: auto;
   z-index: 5000;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(255,255,255,0.12), transparent 34%),
-    linear-gradient(180deg, #111827 0%, #0b1210 100%);
+  background: #000 url("../bilder/logo_historygo.PNG") center calc(50% - 22px) / 112px 112px no-repeat;
   opacity: 1;
   pointer-events: auto;
+  animation: hgLoaderPulse 1.8s ease-in-out infinite;
 }
 
 body.hg-app:not(.hg-loaded)::after {
   content: "Laster History Go";
   position: fixed;
   left: 50%;
-  top: 50%;
+  top: calc(50% + 48px);
   z-index: 5001;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   min-width: 220px;
-  padding-top: 76px;
+  max-width: calc(100% - 32px);
   color: #fff;
   font-size: 20px;
   font-weight: 800;
   letter-spacing: 0.01em;
   text-align: center;
-  text-shadow: 0 2px 14px rgba(0,0,0,0.45);
   opacity: 1;
   pointer-events: none;
 }
 
-body.hg-app:not(.hg-loaded):not(.hg-load-failed)::after {
-  background:
-    radial-gradient(circle, transparent 54%, rgba(255,255,255,0.9) 56%, rgba(255,255,255,0.9) 62%, transparent 64%) center 0 / 52px 52px no-repeat;
-  animation: hgLoaderPulse 1.05s ease-in-out infinite;
+body.hg-app.hg-load-failed::before {
+  background: #000;
+  animation: none;
+  filter: none;
 }
 
 body.hg-app.hg-load-failed::after {
   content: "Appen kunne ikke lastes. Sjekk konsollen.";
-  max-width: 320px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(320px, calc(100% - 32px));
   line-height: 1.35;
-  padding-top: 0;
   color: #fff;
-  animation: none;
 }
 
 @keyframes hgLoaderPulse {
-  0%, 100% {
-    opacity: 0.72;
-    transform: translate(-50%, -50%) scale(0.985);
-  }
+  0%, 100% { filter: brightness(0.5); }
+  50% { filter: brightness(1); }
+}
 
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+@media (prefers-reduced-motion: reduce) {
+  body.hg-app:not(.hg-loaded)::before {
+    animation: none;
   }
 }
 
