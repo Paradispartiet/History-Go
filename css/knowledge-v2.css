@@ -728,3 +728,50 @@ body.knowledge-v2-page a {
     font-size: 1.35rem;
   }
 }
+
+/* Dark Contrast V5 — personal Knowledge only. Existing subject badges remain the
+   subject identity; section accents distinguish concepts, linkage and courses. */
+body.knowledge-v2-page{
+  --pc-bg:#080808;
+  --pc-surface:#101010;
+  --pc-surface-raised:#181818;
+  --pc-muted:#b8b8b8;
+  --pc-dim:#a0a0a0;
+  --pc-line:#404040;
+  --pc-line-strong:#666;
+  --pc-accent:#f1c84b;
+  --pc-accent-strong:#f1c84b;
+  --kv2-linkage:#72b8ff;
+  --kv2-course:#43c4ae;
+  --kv2-concept:#bca8ff;
+}
+body.knowledge-v2-page .kv2-hero .kv2-eyebrow{color:var(--pc-accent);}
+body.knowledge-v2-page .kv2-hero h1{line-height:1.02;overflow-wrap:anywhere;}
+body.knowledge-v2-page .kv2-stat{border-top:2px solid var(--pc-accent)!important;}
+body.knowledge-v2-page .kv2-stat strong{color:var(--pc-accent);}
+body.knowledge-v2-page .kv2-stat:nth-child(3){border-top-color:var(--kv2-concept)!important;}
+body.knowledge-v2-page .kv2-stat:nth-child(3) strong{color:var(--kv2-concept);}
+body.knowledge-v2-page .kv2-stat:nth-child(4):not(.has-warning){border-top-color:var(--kv2-linkage)!important;}
+body.knowledge-v2-page .kv2-stat:nth-child(4):not(.has-warning) strong{color:var(--kv2-linkage);}
+body.knowledge-v2-page .kv2-panel{box-shadow:none;}
+body.knowledge-v2-page .kv2-panel-head .kv2-eyebrow{color:var(--pc-accent);}
+body.knowledge-v2-page .kv2-subject-hero{border-top:3px solid var(--pc-accent)!important;}
+body.knowledge-v2-page .kv2-subject-row-count{color:var(--kv2-linkage);}
+body.knowledge-v2-page .kv2-progress{height:5px;background:#383838;}
+body.knowledge-v2-page .kv2-subject-row .kv2-progress span{background:var(--kv2-linkage)!important;}
+body.knowledge-v2-page .kv2-progress-large{height:6px;margin:12px 0 10px;}
+body.knowledge-v2-page .kv2-progress-large span{background:var(--kv2-course)!important;}
+body.knowledge-v2-page .kv2-course-row strong,
+body.knowledge-v2-page .kv2-course-row .kv2-eyebrow{color:var(--kv2-course);}
+body.knowledge-v2-page .kv2-concept,
+body.knowledge-v2-page .kv2-entry-concepts span{border-color:#62557f;color:#e2d8ff;}
+body.knowledge-v2-page .kv2-concept small{color:var(--kv2-concept);}
+body.knowledge-v2-page .kv2-subject-pill{min-height:44px;}
+body.knowledge-v2-page .kv2-subject-pill.is-active{background:#f2f0ec!important;border-color:#f2f0ec!important;color:#151515!important;}
+body.knowledge-v2-page .kv2-subject-pill.is-active small{color:#444;}
+body.knowledge-v2-page .kv2-search{min-height:44px;border-color:#666;}
+body.knowledge-v2-page .kv2-emne summary{min-height:44px;}
+body.knowledge-v2-page .kv2-emne[open] .kv2-emne-toggle{color:var(--kv2-linkage);}
+body.knowledge-v2-page .kv2-side-stack{display:grid;gap:14px;}
+body.knowledge-v2-page .knowledge-v2-shell :is(a,button,summary):focus-visible,
+body.knowledge-v2-page .kv2-search:focus-within{outline:2px solid var(--pc-accent);outline-offset:-2px;}
