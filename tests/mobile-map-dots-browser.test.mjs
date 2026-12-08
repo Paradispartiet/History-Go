@@ -129,6 +129,8 @@ try {
         nameDisplay: el?.querySelector(".hg-place-detail-label")?.style.display,
         nameColor: el?.querySelector(".hg-place-detail-label") ? getComputedStyle(el.querySelector(".hg-place-detail-label")).color : null,
         nameTextTransform: el?.querySelector(".hg-place-detail-label") ? getComputedStyle(el.querySelector(".hg-place-detail-label")).textTransform : null,
+        nameFontFamily: el?.querySelector(".hg-place-detail-label") ? getComputedStyle(el.querySelector(".hg-place-detail-label")).fontFamily : null,
+        nameFontWeight: el?.querySelector(".hg-place-detail-label") ? getComputedStyle(el.querySelector(".hg-place-detail-label")).fontWeight : null,
         nameShadow: el?.querySelector(".hg-place-detail-label") ? getComputedStyle(el.querySelector(".hg-place-detail-label")).textShadow : null,
         nameBackground: el?.querySelector(".hg-place-detail-label") ? getComputedStyle(el.querySelector(".hg-place-detail-label")).backgroundColor : null,
         namePadding: el?.querySelector(".hg-place-detail-label") ? getComputedStyle(el.querySelector(".hg-place-detail-label")).padding : null,
@@ -147,7 +149,9 @@ try {
       assert.equal(first.name, "Torggata", "a visible place name must accompany native dots");
       assert.equal(first.nameDisplay, "none", "touch name must stay hidden below zoom 15 before style.load");
       assert.equal(first.nameColor, "rgb(0, 0, 0)", "phone and iPad names must render in actual black, not white");
-      assert.equal(first.nameTextTransform, "uppercase", "phone and iPad must render place names in uppercase without changing their stored spelling");
+      assert.equal(first.nameTextTransform, "none", "phone and iPad must preserve the original capitalization");
+      assert.match(first.nameFontFamily, /Open Sans/, "native labels prefer Open Sans with system fallbacks");
+      assert.equal(first.nameFontWeight, "500", "native labels use the new lighter weight");
       assert.equal(first.nameShadow, "none", "place name must not have the white halo that made text look white");
       assert.equal(first.nameBackground, "rgba(0, 0, 0, 0)", "touch labels must not have a visible background");
       assert.equal(first.namePadding, "0px", "touch labels must not have a padded box");
@@ -176,11 +180,15 @@ try {
       vectorLabelVisibility: window.__testMap.getLayer("hg-places-label")?.layout?.visibility,
       detailTextTransform: window.__testMap.getLayer("hg-places-label")?.layout?.["text-transform"],
       areaTextTransform: window.__testMap.getLayer("hg-place-areas-label")?.layout?.["text-transform"],
+      detailFont: window.__testMap.getLayer("hg-places-label")?.layout?.["text-font"],
+      areaFont: window.__testMap.getLayer("hg-place-areas-label")?.layout?.["text-font"],
       areaMinZoom: window.__testMap.getLayer("hg-place-areas-label")?.minzoom,
       detailMinZoom: window.__testMap.getLayer("hg-places-label")?.minzoom
     }));
-    assert.equal(firstStyle.detailTextTransform, "uppercase", "detail vector labels must be uppercase on desktop");
-    assert.equal(firstStyle.areaTextTransform, "uppercase", "area vector labels must be uppercase");
+    assert.equal(firstStyle.detailTextTransform, "none", "detail vector labels preserve original capitalization");
+    assert.deepEqual(firstStyle.detailFont, ["Open Sans Regular", "Arial Unicode MS Regular"], "individual places use the regular font");
+    assert.equal(firstStyle.areaTextTransform, "none", "area labels preserve original capitalization");
+    assert.deepEqual(firstStyle.areaFont, ["Open Sans Semibold", "Arial Unicode MS Regular"], "areas use a stronger weight");
     assert.equal(firstStyle.areaMinZoom, 15, "area names appear earlier at zoom 15");
     assert.equal(firstStyle.detailMinZoom, 15, "detail names appear earlier at zoom 15");
     assert.equal(firstStyle.visibility, usesNativeDots ? "none" : "visible");
