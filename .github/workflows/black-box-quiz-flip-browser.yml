@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Check Black Box QuizCard wiring and browser flip
         run: |
           node --test tests/black-box-productions-placecard.test.mjs
