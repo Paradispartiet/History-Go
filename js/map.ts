@@ -11,7 +11,7 @@
   let queuedStyleMode = null;
   let isApplyingStyle = false;
 
-  let START = { lat: 59.9139, lon: 10.7522, zoom: 13 };
+  let START = { lat: 59.921, lon: 10.7522, zoom: 13.4 };
 
   let PLACES = [];
   let visited = {};
@@ -105,7 +105,7 @@
   const STYLE_STORAGE_KEY = "hg_map_style_mode";
   const STYLE_MODE_STANDARD = "standard";
   const STYLE_MODE_SATELLITE = "satellite";
-  const DEFAULT_MAP_PITCH = 35;
+  const DEFAULT_MAP_PITCH = 18;
   const STYLE_URL_STANDARD = "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json";
 
   const SRC = "hg-places";
