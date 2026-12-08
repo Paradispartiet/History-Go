@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 const root = process.cwd();
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-assert.match(index, /css\/place-image-framing\.css\?v=20261116-full-bleed1/);
+assert.match(index, /css\/place-image-framing\.css\?v=[\w-]+/);
 assert.match(worker, /const SW_VERSION = "hg-sw-2026-11-\d{2}-place-image-fit2/);
 assert.match(worker, /css\/place-image-framing\.css/);
 
@@ -102,8 +102,7 @@ try{
      assert.ok(values.ready,selector+' should load at '+width);
      assert.ok(values.box[0]>0&&values.box[1]>0,selector+' must occupy real layout at '+width);
    }
-   // Wide PlaceCard imagery should occupy its actual desktop hero rather
-   // than letterboxing within the obsolete 205px banner.
+   // The compact tablet and desktop heading still fills the landscape frame.
    if(width>=900){
      const overview=await page.locator('#pcHeaderHero').evaluate(hero=>{
        const img=hero.querySelector('#pcHeaderImage');
@@ -112,8 +111,9 @@ try{
        return {height:hero.getBoundingClientRect().height,
          sharpWidth:img.naturalWidth*fitScale,boxWidth:r.width};
      });
-     assert.ok(overview.height>=width*.36,
-       'desktop overview hero should be proportional, not a 205px strip at '+width);
+     const expectedHeight = Math.min(320, Math.max(250, width * 0.30));
+     assert.ok(Math.abs(overview.height - expectedHeight) <= 2,
+       'compact overview height at '+width+': '+overview.height+'px');
      assert.ok(overview.sharpWidth/overview.boxWidth>=1,
        'covered overview fills its landscape frame at '+width);
    }

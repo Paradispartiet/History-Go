@@ -17,6 +17,7 @@ const files = [
   "/css/placeCard.css", "/css/place-popup-shortcuts.css",
   "/css/place-unified-surface.css", "/css/place-sheet.css", "/css/place-card-reader.css",
   "/css/place-sheet-phase6.css", "/css/place-card-sticky-header.css",
+  "/css/place-image-framing.css",
   "/js/ui/place-card-sticky-header.js"
 ];
 const fixture = `<!doctype html><html lang="nb"><head><meta charset="utf-8">
@@ -69,7 +70,7 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 let browser;
 try {
   browser = await chromium.launch({headless:true});
-  for (const [width,height] of [[320,700],[390,844],[768,1024],[1280,900]]) {
+  for (const [width,height] of [[320,700],[390,844],[768,1024],[900,1200],[1024,1366],[1280,900]]) {
     const page = await browser.newPage({viewport:{width,height}});
     await page.goto(`http://127.0.0.1:${server.address().port}/__audit__/original-hero.html`);
     await page.evaluate(()=>{
@@ -126,6 +127,11 @@ try {
         full:parseFloat(getComputedStyle(document.querySelector("#placeCard")).getPropertyValue("--pc-original-hero-height"))
       };
     });
+    if (width >= 721) {
+      const target = Math.min(320, Math.max(250, width * 0.30));
+      assert.ok(initial.heading <= target + 2,
+        "Compact landscape heading at " + width + "px: " + initial.heading + "px");
+    }
     assert.equal(initial.duplicates,0,"No substitute title/photo strip");
     assert.equal(initial.shellPadding,"0px","No inner PlaceCard frame at "+width+"px");
     assert.equal(initial.border,"0px","No extra outline around PlaceCard at "+width+"px");
