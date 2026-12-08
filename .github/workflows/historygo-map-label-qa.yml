@@ -1,0 +1,48 @@
+name: History Go map label QA
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'js/map.ts'
+      - 'js/map.js'
+      - 'dist/web/map.js'
+      - 'css/map.css'
+      - 'tests/historygo-map-label-*.test.mjs'
+      - '.github/workflows/historygo-map-label-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  map-labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Compile official map runtime
+        run: npm run build:web
+      - name: Logic and artwork path tests
+        run: node --test tests/historygo-map-label-layout.test.mjs
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Phone and tablet geometry tests
+        run: node --test tests/historygo-map-label-browser.test.mjs
+      - name: Export regenerated map runtime
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historygo-map-runtime
+          path: |
+            js/map.js
+            dist/web/map.js
+      - name: Check committed runtime matches official build
+        run: git diff --exit-code -- js/map.js dist/web/map.js
+      - name: Web TypeScript check
+        run: npm run typecheck:web
