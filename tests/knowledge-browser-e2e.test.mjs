@@ -114,5 +114,29 @@ assert.match(languageContent, /Språk · e2e place/);
 assert.match(languageContent, /e2e/);
 assert.equal(await page.getAttribute('#knowledgeSubjectNav a[href="knowledge.html?collection=language"]', "href"), "knowledge.html?collection=language");
 
+// Dark Contrast V5: exercise the real rendered Knowledge DOM with production styles.
+ // The fixture is not the authenticated production page; existing storage assertions stay above.
+async function applyKnowledgeTheme() {
+  await page.evaluate(() => document.body.classList.add("knowledge-v2-page"));
+  for (const file of ["knowledge-v2.css", "knowledge-badge-logos.css", "personal-collection-v1.css"]) {
+    await page.addStyleTag({ url: base + "/css/" + file });
+  }
+}
+await applyKnowledgeTheme();
+assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(8, 8, 8)");
+assert.equal(await page.locator(".kv2-subject-pill.is-active").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(242, 240, 236)");
+assert.equal(await page.locator(".kv2-panel").first().evaluate(el => getComputedStyle(el).backgroundColor), "rgb(16, 16, 16)");
+assert.ok(await page.locator(".kv2-subject-pill.is-active").evaluate(el => el.getBoundingClientRect().height >= 44));
+await page.goto(base + "/tests/fixtures/knowledge-e2e.html");
+await page.waitForFunction(() => document.querySelector("#knowledgeLoading")?.hidden === true);
+await applyKnowledgeTheme();
+const linkage = page.locator(".kv2-subject-row .kv2-progress span").first();
+assert.equal(await linkage.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(114, 184, 255)");
+assert.equal(await page.locator(".kv2-stat").nth(2).locator("strong").evaluate(el => getComputedStyle(el).color), "rgb(188, 168, 255)");
+for (const width of [390, 768, 1024, 1440]) {
+  await page.setViewportSize({ width, height: 900 });
+  assert.ok(await page.locator(".kv2-subject-pill.is-active").evaluate(el => el.getBoundingClientRect().height >= 44));
+}
+
 await browser.close(); server.close();
 console.log("knowledge browser e2e ok");
