@@ -1,0 +1,201 @@
+{
+  "schema": "sprakleksikon_conflict_source_inventory_v1",
+  "status": "editorial_candidate_not_runtime",
+  "purpose": "Bevar konflikt-ID-er og yrkesnivåer fra tidligere undersøkelser; ingen automatisk semantisk sammenslåing eller klassifisering som strenge dikotomier.",
+  "source_ref": "sprakleksikon/dikotomier-register",
+  "origin_commit": "2d938134c17ab5c6c11523586ac91de73bf3ae6a",
+  "coverage": {
+    "paths_tested": 14,
+    "found": 2,
+    "unresolved": [
+      "historie",
+      "kunst",
+      "litteratur",
+      "musikk",
+      "natur",
+      "politikk",
+      "sport",
+      "subkultur",
+      "vitenskap",
+      "film_tv",
+      "populaerkultur",
+      "meta"
+    ],
+    "axis_occurrences": 58,
+    "unique_exact_axis_ids": 57
+  },
+  "sources": [
+    {
+      "id": "by",
+      "path": "data/Civication/conflicts/by_conflicts.json",
+      "sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+      "source": {
+        "category": "by",
+        "version": "1.0.0",
+        "description": "Konfliktmatrise for By & arkitektur – knyttet til tier-nivå.",
+        "levels": [
+          {
+            "tier_label": "Studentassistent",
+            "primary": "teori_vs_praksis",
+            "secondary": "ideal_vs_gjennomforbarhet"
+          },
+          {
+            "tier_label": "Praktikant (arkitektur/plan)",
+            "primary": "ideal_vs_budsjett",
+            "secondary": "estetikk_vs_funksjon"
+          },
+          {
+            "tier_label": "Prosjektmedarbeider",
+            "primary": "detalj_vs_helhet",
+            "secondary": "kvalitet_vs_tidsfrist"
+          },
+          {
+            "tier_label": "Saksbehandler (plan/bygg)",
+            "primary": "regelverk_vs_fleksibilitet",
+            "secondary": "likhet_vs_saerbehandling"
+          },
+          {
+            "tier_label": "Førstekonsulent",
+            "primary": "effektivitet_vs_demokratisk_prosess",
+            "secondary": "standardisering_vs_lokal_tilpasning"
+          },
+          {
+            "tier_label": "Rådgiver (byutvikling)",
+            "primary": "byliv_vs_gjennomfart",
+            "secondary": "tett_by_vs_gronnstruktur"
+          },
+          {
+            "tier_label": "Seniorrådgiver (byutvikling)",
+            "primary": "bevaring_vs_utvikling",
+            "secondary": "historie_vs_fremtid"
+          },
+          {
+            "tier_label": "Arealplanlegger",
+            "primary": "funksjonsdeling_vs_blandet_by",
+            "secondary": "bilprioritering_vs_myke_trafikanter"
+          },
+          {
+            "tier_label": "Byplanlegger",
+            "primary": "boligbygging_vs_naeringsareal",
+            "secondary": "fortetting_vs_livskvalitet"
+          },
+          {
+            "tier_label": "Prosjektleder (byutvikling)",
+            "primary": "investorkrav_vs_offentlig_hensyn",
+            "secondary": "fremdrift_vs_inkludering"
+          },
+          {
+            "tier_label": "Arkitekt",
+            "primary": "form_vs_funksjon",
+            "secondary": "ikonbygg_vs_hverdagsbygg"
+          },
+          {
+            "tier_label": "Seniorarkitekt",
+            "primary": "estetikk_vs_kapital",
+            "secondary": "originalitet_vs_kontekst"
+          },
+          {
+            "tier_label": "Fagsjef (plan/bygg)",
+            "primary": "faglig_integritet_vs_politisk_press"
+          },
+          {
+            "tier_label": "Byarkitekt",
+            "primary": "estetisk_visjon_vs_realokonomi"
+          },
+          {
+            "tier_label": "Direktør (byutvikling)",
+            "primary": "demokrati_vs_effektiv_styring",
+            "secondary": "langsiktig_by_vs_kortsiktig_gevinst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "naeringsliv",
+      "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+      "sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+      "source": {
+        "category": "naeringsliv",
+        "version": "1.0.0",
+        "description": "Konfliktmatrise for Næringsliv & industri – knyttet til tier-nivå.",
+        "levels": [
+          {
+            "tier_label": "Arbeider",
+            "primary": "tempo_vs_kvalitet",
+            "secondary": "lojalitet_vs_selvoppholdelse"
+          },
+          {
+            "tier_label": "Fagarbeider",
+            "primary": "kvalitet_vs_tidsfrist",
+            "secondary": "fagstolthet_vs_underdanighet"
+          },
+          {
+            "tier_label": "Mellomleder",
+            "primary": "ansvar_vs_kontroll",
+            "secondary": "gulvlogikk_vs_ledersprak"
+          },
+          {
+            "tier_label": "Formann / arbeidsleder",
+            "primary": "stabilitet_vs_bemanningspress",
+            "secondary": "autoritet_vs_tillit"
+          },
+          {
+            "tier_label": "Driftsleder",
+            "primary": "drift_vs_budsjett",
+            "secondary": "menneskelig_slitasje_vs_operativ_flyt"
+          },
+          {
+            "tier_label": "Gründer",
+            "primary": "visjon_vs_kontantstrom",
+            "secondary": "selvfremstilling_vs_reell_drift"
+          },
+          {
+            "tier_label": "Daglig leder",
+            "primary": "lojalitet_vs_lønnsomhet",
+            "secondary": "sprak_vs_virkelighet"
+          },
+          {
+            "tier_label": "Bedriftseier",
+            "primary": "eierskap_vs_ansvar",
+            "secondary": "langsiktighet_vs_uttak"
+          },
+          {
+            "tier_label": "Konsernsjef (CEO)",
+            "primary": "strategi_vs_narhet_til_arbeidet",
+            "secondary": "profil_vs_reell_kontroll"
+          },
+          {
+            "tier_label": "Konserndirektør",
+            "primary": "vekst_vs_stabilitet",
+            "secondary": "spraklig_ledelse_vs_operativ_sannhet"
+          },
+          {
+            "tier_label": "Industribygger",
+            "primary": "skaping_vs_konsolidering",
+            "secondary": "arbeidsplasser_vs_kapitalmakt"
+          },
+          {
+            "tier_label": "Finansaktør",
+            "primary": "abstrakt_verdi_vs_reelt_arbeid",
+            "secondary": "risiko_vs_ansvar"
+          },
+          {
+            "tier_label": "Investor",
+            "primary": "avkastning_vs_lojalitet_til_virksomhet",
+            "secondary": "tempo_i_kapital_vs_tid_i_drift"
+          },
+          {
+            "tier_label": "Industrimagnat",
+            "primary": "samfunnsrolle_vs_eiermakt",
+            "secondary": "historisk_arv_vs_ny_ekstraksjon"
+          },
+          {
+            "tier_label": "Kapitalist",
+            "primary": "verdiskaping_vs_verdiekstraksjon",
+            "secondary": "legitimitet_vs_dominans"
+          }
+        ]
+      }
+    }
+  ]
+}
