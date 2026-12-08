@@ -25,6 +25,7 @@ type PlaceRow = JsonObject & {
   image?: unknown;
   cardImage?: unknown;
   frontImage?: unknown;
+  mapIllustration?: unknown;
   imageMeta?: unknown;
   hidden?: unknown;
   stub?: unknown;
@@ -80,6 +81,7 @@ const LIGHT_FIELDS: LightField[] = [
   'image',
   'cardImage',
   'frontImage',
+  'mapIllustration',
   'imageMeta',
   'hidden',
   'stub',
@@ -179,7 +181,13 @@ function applyCoordinateOverride(place: PlaceRow, overrides: Map<string, JsonObj
 function pickLight(place: PlaceRow, sourceFile = ''): LightPlace {
   const out: LightPlace = {};
   for (const key of LIGHT_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(place, key)) out[key] = place[key];
+    if (!Object.prototype.hasOwnProperty.call(place, key)) continue;
+    if (key === 'mapIllustration') {
+      const value = typeof place[key] === 'string' ? place[key].trim() : '';
+      if (/^(?:bilder\/kart|assets\/map-illustrations)\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|png)$/i.test(value)) out[key] = value;
+      continue;
+    }
+    out[key] = place[key];
   }
   if (sourceFile) out.sourceFile = sourceFile;
   const placeScope = typeof place.placeScope === 'string' ? place.placeScope.trim().toLowerCase() : '';
