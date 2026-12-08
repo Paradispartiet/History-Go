@@ -30,6 +30,7 @@ type PlaceRow = JsonObject & {
   image?: unknown;
   cardImage?: unknown;
   frontImage?: unknown;
+  mapIllustration?: unknown;
   imageMeta?: unknown;
   hidden?: unknown;
   stub?: unknown;
@@ -53,7 +54,7 @@ type PlaceExclusions = JsonObject & {
   disabledPlaceIds?: unknown[];
 };
 const LIGHT_FIELDS = [
-  'id','name','lat','lon','r','category','subcategory_id','placeTier','micro_place_profile','year','desc','aliases','image','cardImage','frontImage','imageMeta','hidden','stub','groundhopper','placeScope','mapLod','locatorType','sourceProvider','sourceObjectId','address','geocodeAccuracy','coordRole','coordType','coordStatus','coordSource','coordVerifiedAt','coordNote','sourceFile'
+  'id','name','lat','lon','r','category','subcategory_id','placeTier','micro_place_profile','year','desc','aliases','image','cardImage','frontImage','mapIllustration','imageMeta','hidden','stub','groundhopper','placeScope','mapLod','locatorType','sourceProvider','sourceObjectId','address','geocodeAccuracy','coordRole','coordType','coordStatus','coordSource','coordVerifiedAt','coordNote','sourceFile'
 ] as const;
 type LightField = (typeof LIGHT_FIELDS)[number];
 type LightPlace = Partial<Record<LightField, unknown>>;
@@ -105,7 +106,13 @@ function assertNoLegacyLng(place: PlaceRow, sourceFile: string): void {
 function pickLight(place: PlaceRow, sourceFile = ''): LightPlace {
   const out: LightPlace = {};
   for (const key of LIGHT_FIELDS) {
-    if (Object.prototype.hasOwnProperty.call(place, key)) out[key] = place[key];
+    if (!Object.prototype.hasOwnProperty.call(place, key)) continue;
+    if (key === 'mapIllustration') {
+      const value = typeof place[key] === 'string' ? place[key].trim() : '';
+      if (/^(?:bilder\/kart|assets\/map-illustrations)\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|png)$/i.test(value)) out[key] = value;
+      continue;
+    }
+    out[key] = place[key];
   }
   if (sourceFile) out.sourceFile = sourceFile;
   const placeScope = typeof place.placeScope === 'string' ? place.placeScope.trim().toLowerCase() : '';
