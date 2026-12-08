@@ -35,6 +35,7 @@ jobs:
           fi
           python3 scripts/import-map-logos.py "$a" "$b"
           python3 scripts/import-map-logos.py "$a" "$b" --apply
+          node --test tests/place-map-logos.test.mjs
           git add -- data/places/map-logos.json bilder/kart/steder/
           python3 - <<'PY'
           import re

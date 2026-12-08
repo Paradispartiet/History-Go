@@ -100,23 +100,53 @@ test("desktop map hides a vector dot only while artwork is actually visible", ()
   assert.equal(make(()=>false,()=>true,15.8)({badgeImage:image},16),false);
 });
 
+function reviewedVariant(register, entry) {
+  const matches = [...(register.candidates ?? []), ...(register.intakeVariants ?? [])]
+    .filter(candidate => candidate.placeId === entry.placeId && candidate.src === entry.src);
+  if (matches.length !== 1) return null;
+  const candidate = matches[0];
+  return candidate.placeId && candidate.placeFile && candidate.visualReview?.approved === true
+    && candidate.visualReview?.reviewedGitBlob === candidate.gitBlob
+    && typeof candidate.visualReview?.reference === "string"
+    && candidate.visualReview.reference.trim()
+    ? candidate : null;
+}
+
 test("approved artwork must have explicit visual approval and match the reviewed binary", () => {
-  const candidates = new Map((registry.candidates ?? []).map(entry => [entry.placeId, entry]));
-  for (const candidate of candidates.values()) {
+  const variants = [...(registry.candidates ?? []), ...(registry.intakeVariants ?? [])];
+  const paths = new Set();
+  for (const candidate of variants) {
+    assert.match(candidate.src,/^bilder\/kart\/steder\/[a-z0-9_-]+\.webp$/);
+    assert.ok(!paths.has(candidate.src), "duplicate variant path: " + candidate.src);
+    paths.add(candidate.src);
     const bytes = fs.readFileSync(candidate.src);
     const blob = crypto.createHash("sha1").update(Buffer.from("blob " + bytes.length + "\0")).update(bytes).digest("hex");
-    assert.equal(blob, candidate.gitBlob, "reviewed artwork bytes changed: " + candidate.placeId);
+    assert.equal(blob, candidate.gitBlob, "reviewed artwork bytes changed: " + candidate.src);
+    if (candidate.placeId == null) {
+      assert.notEqual(candidate.visualReview?.approved, true);
+      continue;
+    }
+    assert.match(candidate.placeFile, /^data\/places\/[a-zA-Z0-9_/-]+\.json$/);
     const raw = JSON.parse(fs.readFileSync(candidate.placeFile, "utf8"));
     const place = Array.isArray(raw) ? raw.find(x => x.id === candidate.placeId) : raw;
     assert.equal(place?.id, candidate.placeId);
     assert.equal(place?.name ?? place?.title, candidate.canonicalName);
   }
   for (const entry of registry.approved) {
-    const candidate = candidates.get(entry.placeId);
-    assert.ok(candidate, "missing review record: " + entry.placeId);
-    assert.equal(candidate.src, entry.src);
-    assert.equal(candidate.visualReview?.approved, true);
-    assert.equal(candidate.visualReview?.reviewedGitBlob, candidate.gitBlob);
-    assert.ok(candidate.visualReview?.reference, "missing visual reference: " + entry.placeId);
+    assert.ok(reviewedVariant(registry, entry), "missing exact approved review: " + entry.placeId + " " + entry.src);
   }
+});
+
+test("new artwork can be selected independently of the preserved legacy version", () => {
+  const legacy = {placeId:"a",src:"bilder/kart/steder/a.webp",gitBlob:"old",placeFile:"data/places/a.json",visualReview:{approved:false}};
+  const newer = {placeId:"a",src:"bilder/kart/steder/a-v2.webp",gitBlob:"new",placeFile:"data/places/a.json",visualReview:{approved:true,reviewedGitBlob:"new",reference:"verified-reference"}};
+  const entry = {placeId:"a",src:newer.src};
+  const register = {candidates:[legacy],intakeVariants:[newer]};
+  assert.equal(reviewedVariant(register,entry),newer);
+  assert.equal(reviewedVariant(register,{placeId:"a",src:legacy.src}),null);
+  assert.equal(reviewedVariant(register,{placeId:"b",src:newer.src}),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,gitBlob:"replaced"}]},entry),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,visualReview:{...newer.visualReview,reference:""}}]},entry),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[newer,newer]},entry),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,placeFile:null}]},entry),null);
 });
