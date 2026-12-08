@@ -25,6 +25,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Keep the complete QuizCard catalog: the real loader reads all manifests.
+          # Cone mode also preserves the root package files and index.html.
+          sparse-checkout: |
+            tests
+            css
+            js/ui
+            data/quizcards
+            data/places/scenekunst/oslo
+            bilder/kort/productions
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
