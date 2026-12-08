@@ -5,11 +5,11 @@ import {searchAtlas,quizResult,relatedAtlasItems} from "../js/leksikon/dikotomia
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const data=JSON.parse(read("data/leksikon/sprak/dikotomiatlas/preview.json"));
 test("all original conflict IDs, references and meta drafts survive",()=>{
- assert.equal(data.articles.length,194);
- assert.equal(new Set(data.articles.map(a=>a.id)).size,194);
+ assert.equal(data.articles.length,206);
+ assert.equal(new Set(data.articles.map(a=>a.id)).size,206);
  assert.equal(data.articles.filter(a=>a.kind==="conflict").length,57);
  assert.equal(data.articles.filter(a=>a.kind==="meta").length,8);
- assert.equal(data.articles.filter(a=>a.kind==="general").length,129);
+ assert.equal(data.articles.filter(a=>a.kind==="general").length,141);
  assert.ok(data.articles.filter(a=>a.kind==="general").every(a=>a.external_sources.length&&a.example_origin==="constructed"));
  assert.equal(data.articles.reduce((n,a)=>n+(a.source_refs?.length??0),0),58);
  assert.ok(data.articles.every(a=>a.status==="editorial_draft"));
@@ -31,7 +31,7 @@ test("both poles, normalization and filters",()=>{
  assert.equal(searchAtlas(data,{query:"zzqqzzqq"}).total,0);
 });
 test("view selection and pagination",()=>{
- assert.equal(searchAtlas(data).total,194);
+ assert.equal(searchAtlas(data).total,206);
  assert.equal(searchAtlas(data,{view:"candidates"}).total,3302);
  assert.equal(searchAtlas(data,{view:"multi"}).total,4);
  assert.equal(searchAtlas(data,{view:"candidates",page:9999}).page,110);
@@ -39,13 +39,13 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,87);
- assert.equal(new Set(q.map(x=>x.id)).size,87);
+ assert.equal(q.length,96);
+ assert.equal(new Set(q.map(x=>x.id)).size,96);
  assert.ok(q.every(x=>typeof x.id==='string'&&x.id.length));
  assert.deepEqual(q.slice(0,6).map(x=>x.id),['legacy-q1','legacy-q2','legacy-q3','legacy-q4','legacy-q5','legacy-q6']);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[29,29,29]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:87,correct:87,total:87});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:87});
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[32,32,32]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:96,correct:96,total:96});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:96});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -164,4 +164,16 @@ test("existential distinctions and links",()=>{
  assert.ok(searchAtlas(data,{subject:"filosofi",query:"faktisitet",limit:60}).items.some(a=>a.id===fact.id));
  assert.ok(relatedAtlasItems(data,fact).some(a=>a.id==="general:fri_vilje_determinisme"));
  assert.ok(relatedAtlasItems(data,all.find(a=>a.id==="general:fri_vilje_determinisme")).some(a=>a.id===fact.id));
+});
+
+test("ethical distinctions and links",()=>{
+ const all=[...data.articles,...data.patterns];
+ const fresh=data.articles.filter(a=>a.editorial_source.endsWith("dikotomier-moralfilosofi-pilot-01.json"));
+ assert.equal(fresh.length,12);
+ assert.ok(fresh.every(a=>a.status==="editorial_draft"&&a.example_origin==="constructed"&&a.external_sources.length&&a.related_article_ids.every(id=>all.some(x=>x.id===id))));
+ assert.equal(data.quiz.questions.filter(q=>q.id.startsWith("ethics-q")).length,9);
+ const item=fresh.find(a=>a.id==="general:kontroll_moralsk_flaks");
+ assert.ok(searchAtlas(data,{subject:"filosofi",query:"moralsk flaks",limit:60}).items.some(a=>a.id===item.id));
+ assert.ok(relatedAtlasItems(data,item).some(a=>a.id==="general:intensjon_konsekvens"));
+ assert.ok(relatedAtlasItems(data,all.find(a=>a.id==="general:intensjon_konsekvens")).some(a=>a.id===item.id));
 });
