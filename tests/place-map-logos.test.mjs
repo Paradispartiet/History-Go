@@ -78,3 +78,23 @@ test("staged candidates retain exact local files and are not activated by candid
     if (!approved.has(entry.placeId)) assert.equal(api.get(entry.placeId),null);
   }
 });
+
+test("desktop map hides a vector dot only while artwork is actually visible", () => {
+  const mapCode=fs.readFileSync("js/map.js","utf8");
+  function extract(name){const start=mapCode.indexOf("    function "+name+"(");const end=mapCode.indexOf("\n    }",start)+6;assert.ok(start>=0);return mapCode.slice(start,end);}
+  const actions=[];
+  const MAP={getSource:()=>true,setFeatureState:()=>actions.push("set"),removeFeatureState:()=>actions.push("remove")};
+  const {syncMapLogoFeatureState,removeMapLogoDetailMarker}=new Function("MAP","SRC",extract("syncMapLogoFeatureState")+"\n"+extract("removeMapLogoDetailMarker")+"\nreturn {syncMapLogoFeatureState,removeMapLogoDetailMarker}")(MAP,"places");
+  const entry={element:{dataset:{placeId:"a"}},marker:{remove:()=>actions.push("marker removed")}};
+  syncMapLogoFeatureState(entry,true);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,true);removeMapLogoDetailMarker(entry);
+  assert.deepEqual(actions,["set","remove","set","remove","marker removed"]);
+  const make=new Function("isBadgeMarkerMode","favoriteSymbolMode","PLACE_DETAIL_BADGE_MIN_ZOOM",extract("mapLogoVisible")+"\nreturn mapLogoVisible");
+  const visible=make(()=>false,()=>false,15.8);
+  const image={complete:true,naturalWidth:100,dataset:{placeMapLogo:"1"}};
+  assert.equal(visible({badgeImage:image},16),true);
+  assert.equal(visible({badgeImage:image},15.79),false);
+  assert.equal(visible({badgeImage:{...image,naturalWidth:0}},16),false);
+  assert.equal(visible({badgeImage:{...image,complete:false}},16),false);
+  assert.equal(make(()=>true,()=>false,15.8)({badgeImage:image},16),false);
+  assert.equal(make(()=>false,()=>true,15.8)({badgeImage:image},16),false);
+});
