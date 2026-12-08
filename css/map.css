@@ -527,23 +527,25 @@ body.hg-app #map .hg-place-detail-marker.has-category-badge .hg-place-detail-bad
   display: block;
 }
 
-body.hg-app #map .hg-place-detail-marker .hg-place-detail-label {
+body.hg-app #map .hg-place-detail-marker .hg-place-detail-label,
+body.hg-app #map .hg-place-area-marker .hg-place-detail-label {
   position: absolute;
   display: block;
   left: 50%;
   top: calc(100% + 4px);
   transform: translateX(-50%);
   z-index: 1;
-  max-width: 146px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #000;
-  text-transform: uppercase;
-  font-size: 11px;
-  font-weight: 650;
-  line-height: 16px;
-  letter-spacing: -.08px;
+  width: max-content;
+  max-width: 154px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #20251f;
+  font-family: "Avenir Next", system-ui, -apple-system, sans-serif;
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: .05px;
   text-align: center;
   /* Plain black map text: no backdrop, halo, padding or label box. */
   text-shadow: none;

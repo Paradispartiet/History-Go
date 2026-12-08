@@ -25,6 +25,7 @@
   // WebGL detail circles. Use one native detail-dot renderer on those devices.
   const placeDetailMarkers = new Map();
   let placeDetailMarkerEventsBound = false;
+  let nativeLabelLayoutPending = false;
   let lastPlaceMarkerFeatures = [];
   const MAX_TOUCH_DETAIL_MARKERS = 240;
   const placeBadgeImages = new Map();
@@ -775,6 +776,7 @@
       entry.element.style.height = `${renderedSide.toFixed(2)}px`;
       entry.element.style.borderWidth = showBadge ? (side < 6 ? "0px" : `${Math.min(2, side * 0.12).toFixed(2)}px`) : showFavorite ? "0px" : "2px";
     }
+    scheduleNativeDetailLabelLayout();
   }
 
   function mapLogoVisible(entry, zoom) {
@@ -823,6 +825,15 @@
         entry.marker.setLngLat(feature.geometry.coordinates);
       }
 
+      if (!entry.label && typeof entry.element.appendChild === "function") {
+        const label = document.createElement("span");
+        label.className = "hg-place-detail-label";
+        label.setAttribute("aria-hidden", "true");
+        label.style.display = "none";
+        entry.element.appendChild(label);
+        entry.label = label;
+      }
+      if (entry.label) entry.label.textContent = String(feature.properties.name || id);
       entry.visited = feature.properties.visited === 1;
       entry.element.style.backgroundColor = feature.properties.fill;
       const markerBorder = String(feature.properties.border || "").trim();
@@ -967,41 +978,71 @@
     return Math.max(18, Math.min(42, 18 + (zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 8));
   }
 
+  function hideNativeDetailLabels() {
+    for (const entry of [...placeAreaMarkers.values(), ...placeDetailMarkers.values()]) {
+      if (!entry.label) continue;
+      entry.label.style.display = "none";
+      entry.label.style.visibility = "hidden";
+    }
+  }
+
+  function scheduleNativeDetailLabelLayout() {
+    if (nativeLabelLayoutPending) return;
+    if (typeof window.requestAnimationFrame !== "function") {
+      updateNativeDetailLabelVisibility();
+      return;
+    }
+    nativeLabelLayoutPending = true;
+    window.requestAnimationFrame(() => {
+      nativeLabelLayoutPending = false;
+      updateNativeDetailLabelVisibility();
+    });
+  }
+
   function updateNativeDetailLabelVisibility() {
-    if (!MAP || !placeDetailMarkers.size) return;
-    const zoom = Number(MAP.getZoom?.() ?? START.zoom ?? 13);
-    const labelsAllowed = zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM;
-    const maxLabels = zoom < 16 ? 48 : 90;
+    if (!MAP) return;
+    hideNativeDetailLabels();
+    const zoom = Number(MAP.getZoom ? MAP.getZoom() : START.zoom);
+    if (zoom < PLACE_DETAIL_LABEL_MIN_ZOOM || MAP.isMoving && MAP.isMoving()) return;
+    const container = MAP.getContainer ? MAP.getContainer() : document.getElementById("map");
+    if (!container || typeof container.getBoundingClientRect !== "function" || typeof container.querySelectorAll !== "function") return;
+    const viewport = container.getBoundingClientRect();
+    if (viewport.width <= 0 || viewport.height <= 0) return;
     const occupied = [];
+    const obstacles = container.querySelectorAll(".maplibregl-marker, .hg-place-detail-marker, .hg-place-area-marker, [data-hg-map-collision-obstacle]");
+    const controls = typeof document.querySelectorAll === "function" ? document.querySelectorAll(".map-controls") : [];
+    for (const obstacle of [...obstacles, ...controls]) {
+      if (obstacle.hasAttribute && obstacle.hasAttribute("hidden")) continue;
+      if (typeof obstacle.getBoundingClientRect !== "function") continue;
+      const rect = obstacle.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.right > viewport.left && rect.left < viewport.right && rect.bottom > viewport.top && rect.top < viewport.bottom) occupied.push(rect);
+    }
+    const entries = [...placeAreaMarkers.values(), ...placeDetailMarkers.values()];
+    const maxLabels = zoom < 16 ? 48 : 90;
     let shown = 0;
-    const canvas = MAP.getCanvas?.();
-    // Zero-sized startup maps must not suppress every label.
-    const hasViewport = Number(canvas?.clientWidth || 0) > 100 &&
-      Number(canvas?.clientHeight || 0) > 100;
-
-    for (const entry of placeDetailMarkers.values()) {
+    for (const entry of entries) {
       const label = entry.label;
-      if (!label) continue;
-      label.style.display = "none";
-      if ((!useNativeTouchDetailMarkers() && !favoriteSymbolMode()) || !labelsAllowed || !entry.name || shown >= maxLabels) continue;
-
-      if (hasViewport && typeof MAP.project === "function") {
-        let point;
-        try { point = MAP.project([entry.lon, entry.lat]); } catch { point = null; }
-        if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) {
-          const width = Math.min(146, Math.max(34, entry.name.length * 6.3));
-          const left = point.x - width / 2;
-          const markerSize = mapLogoVisible(entry, zoom) ? mapLogoSize(zoom) : entry.hasCategoryBadge ? nativeDetailBadgeDiameter(zoom) : nativeDetailDotDiameter(zoom);
-          const top = point.y + markerSize / 2 + 3;
-          const rect = { left, right: left + width, top, bottom: top + 16 };
-          if (occupied.some(other =>
-            rect.left < other.right + 6 && rect.right > other.left - 6 &&
-            rect.top < other.bottom + 3 && rect.bottom > other.top - 3)) continue;
-          occupied.push(rect);
-        }
-      }
+      if (!label || !label.textContent || shown >= maxLabels || entry.element.style.opacity === "0") continue;
       label.style.display = "block";
-      shown++;
+      let accepted = false;
+      for (const side of ["below", "above", "right", "left"]) {
+        const vertical = side === "below" || side === "above";
+        label.style.left = vertical ? "50%" : side === "right" ? "calc(100% + 7px)" : "auto";
+        label.style.right = side === "left" ? "calc(100% + 7px)" : "auto";
+        label.style.top = side === "below" ? "calc(100% + 7px)" : side === "above" ? "auto" : "50%";
+        label.style.bottom = side === "above" ? "calc(100% + 7px)" : "auto";
+        label.style.transform = vertical ? "translateX(-50%)" : "translateY(-50%)";
+        const rect = label.getBoundingClientRect();
+        const inside = rect.width > 0 && rect.height > 0 && rect.left >= viewport.left + 4 && rect.right <= viewport.right - 4 && rect.top >= viewport.top + 4 && rect.bottom <= viewport.bottom - 4;
+        const collides = occupied.some((other) => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);
+        if (!inside || collides) continue;
+        occupied.push(rect);
+        label.style.visibility = "visible";
+        shown++;
+        accepted = true;
+        break;
+      }
+      if (!accepted) label.style.display = "none";
     }
   }
 
@@ -1039,7 +1080,7 @@
       entry.element.style.height = `${size.toFixed(2)}px`;
       entry.element.style.borderWidth = showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
     }
-    updateNativeDetailLabelVisibility();
+    scheduleNativeDetailLabelLayout();
   }
 
   function syncPlaceDetailDomMarkers(features) {
@@ -1048,14 +1089,17 @@
     if (!placeDetailMarkerEventsBound) {
       const onViewportChanged = () => syncPlaceDetailDomMarkers(lastPlaceMarkerFeatures);
       MAP.on("zoom", updateNativeDetailDotSizes);
+      MAP.on("movestart", hideNativeDetailLabels);
+      MAP.on("resize", scheduleNativeDetailLabelLayout);
       MAP.on("moveend", onViewportChanged);
+      MAP.on("moveend", scheduleNativeDetailLabelLayout);
       MAP.on("zoomend", onViewportChanged);
       placeDetailMarkerEventsBound = true;
     }
     const badgesReady = isBadgeMarkerMode() && placeBadgeImages.size > 0;
     const favoriteReady = favoriteSymbolMode();
     if ((!badgesReady && !favoriteReady && zoom < PLACE_DETAIL_MIN_ZOOM) ||
-        (!badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_BADGE_MIN_ZOOM)) {
+        (!badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM)) {
       for (const entry of placeDetailMarkers.values()) removeMapLogoDetailMarker(entry);
       placeDetailMarkers.clear();
       return;
@@ -1070,7 +1114,7 @@
     let visible = features.filter(feature => {
       if (feature?.properties?.mapLod !== PLACE_MAP_LOD_DETAIL) return false;
       if (!favoriteSymbolMode() && zoom < PLACE_DETAIL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
-      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_BADGE_MIN_ZOOM &&
+      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM &&
           !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
       const coords = feature.geometry?.coordinates;
       if (!Array.isArray(coords) || coords.length < 2) return false;
@@ -1088,7 +1132,7 @@
     if (!visible.length) {
       visible = features.filter(feature => feature?.properties?.mapLod === PLACE_MAP_LOD_DETAIL &&
           (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) &&
-          (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM ||
+          (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM ||
             (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))))
         .sort((a, b) => {
           const [ax, ay] = a.geometry.coordinates;
@@ -1314,6 +1358,7 @@
   function getPlaceLabelLayout(isArea = false) {
     return {
       "text-field": ["get", "name"],
+      visibility: "none",
       "text-transform": "uppercase",
       "text-font": ["Open Sans Semibold", "Arial Unicode MS Regular"],
       "text-size": isArea
@@ -1408,9 +1453,9 @@
     if (src && REQUIRED_PLACE_LAYERS.every(id => MAP.getLayer(id))) {
       src.setData(fc);
       updateNativeDetailDotSizes();
-      for (const layer of [L_DOTS, L_GLOW, L_LAB]) {
+      for (const layer of [L_DOTS, L_GLOW, L_LAB, L_AREA_LAB]) {
         if (MAP.getLayer(layer) && typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(layer, "visibility",
-          (favoriteSymbolMode() || useNativeTouchDetailMarkers()) ? "none" : "visible");
+          (layer === L_LAB || layer === L_AREA_LAB || favoriteSymbolMode() || useNativeTouchDetailMarkers()) ? "none" : "visible");
       }
       moveMarkersOnTop();
       return;
@@ -1444,14 +1489,14 @@
 
     MAP.addLayer({
       id: L_LAB,
-      // Touch text follows stable native dots; desktop keeps WebGL labels.
+      // Area and detail names share the measured DOM collision layout.
       minzoom: PLACE_DETAIL_LABEL_MIN_ZOOM,
       filter: PLACE_DETAIL_LOD_FILTER,
       type: "symbol",
       source: SRC,
       layout: {
         ...getPlaceLabelLayout(false),
-        visibility: (favoriteSymbolMode() || useNativeTouchDetailMarkers()) ? "none" : "visible"
+        visibility: "none"
       },
       paint: getPlaceLabelPaint(false)
     });
