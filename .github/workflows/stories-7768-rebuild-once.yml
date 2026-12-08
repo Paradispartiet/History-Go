@@ -39,8 +39,9 @@ jobs:
           for target in grindheim_runestein grindheim_steinkross grindheimsveien_nord_gravfelt hoyland_gravhaug_etne; do
             npm run quiz:context -- --category historie --target "$target" --output "data/quiz/production_context/historie/$target.json"
           done
+          cmp js/ui/place-card-quizcards-patch.js dist/web/place-card-quizcards-patch.js
           git status --short
-          git add -A -- data/runtime dist/web data/quiz/production_context/historie/grindheim_runestein.json data/quiz/production_context/historie/grindheim_steinkross.json data/quiz/production_context/historie/grindheimsveien_nord_gravfelt.json data/quiz/production_context/historie/hoyland_gravhaug_etne.json
+          git add -A -- data/runtime dist/web js/ui/place-card-quizcards-patch.js data/quiz/production_context/historie/grindheim_runestein.json data/quiz/production_context/historie/grindheim_steinkross.json data/quiz/production_context/historie/grindheimsveien_nord_gravfelt.json data/quiz/production_context/historie/hoyland_gravhaug_etne.json
           if ! git diff --quiet; then
             echo 'Unexpected tracked changes outside the approved generated-file scope.'
             git diff --name-only
@@ -52,7 +53,7 @@ jobs:
           fi
           npm run place-open:check
           npm run build:web:check
-          git push origin "HEAD:refs/heads/repair/stories-7768-generated-result-20261208"
+          git diff --exit-code
       - name: Validate Stories, quiz contexts and renderers
         run: |
           set -euo pipefail
@@ -60,3 +61,5 @@ jobs:
           npm run audit:quiz-production-context
           node --test tests/stories-dating-contract.test.mjs tests/place-sheet-stories-renderer.test.mjs
           npm run test:place-open
+          git diff --exit-code
+          git push origin "HEAD:refs/heads/repair/stories-7768-generated-result-20261208"
