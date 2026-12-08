@@ -180,3 +180,16 @@ test("Spill uses one canonical tab key and keeps the independent game registry v
   assert.doesNotMatch(profile, /data-(?:tab|panel)="civication"/);
   assert.match(collectionRuntime, /\["spill", "Spill"\]/);
 });
+
+
+test("Dark Contrast V6 preserves whole collection art and existing search hiding", () => {
+  const pilot = css.split("/* Dark Contrast V6")[1].split("/* ---------- knowledge:")[0];
+  assert.match(pilot, /body\.profile-page #collectionCardsSection \.collection-card img\s*\{[^}]*object-fit:contain/);
+  assert.match(pilot, /body\.profile-page #badgeLibrary \.badge-mini-icon\s*\{[^}]*object-fit:contain[^}]*border-radius:0/);
+  assert.match(pilot, /body\.profile-page #badgeLibrary \.badge-mini\[hidden\],\s*body\.profile-page #peopleLibrary \.avatar-card\[hidden\]\{display:none!important;/);
+  assert.match(pilot, /max-height:none/);
+  assert.match(pilot, /@media\(max-width:600px\)/);
+  assert.doesNotMatch(pilot, /body\.knowledge-v2-page|\.profile-tab\.is-active|social-privacy/);
+  assert.match(profileRuntime, /image: p\.cardImage/);
+  assert.match(profileRuntime, /image: p\.imageCard/);
+});
