@@ -59,10 +59,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Shared Fagverk audits inspect every subject and the release manifest.
-          # Keep all data and supporting source/report directories, not just Kunst.
+          # Same data profile validated by Media; retain all shared package references.
           sparse-checkout: |
-            data
+            data/fag
+            data/fagverk
+            data/quiz
+            data/knowledge
+            data/categories
+            data/badges
+            data/places
             scripts
             js
             tests
