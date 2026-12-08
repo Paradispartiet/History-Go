@@ -894,9 +894,13 @@
         if (!label || !label.textContent || shown >= maxLabels || entry.element.style.opacity === "0") continue;
         label.style.display = "block";
         let accepted = false;
-        for (const side of ["below", "above"]) {
-          label.style.top = side === "below" ? "calc(100% + 7px)" : "auto";
+        for (const side of ["below", "above", "right", "left"]) {
+          const vertical = side === "below" || side === "above";
+          label.style.left = vertical ? "50%" : side === "right" ? "calc(100% + 7px)" : "auto";
+          label.style.right = side === "left" ? "calc(100% + 7px)" : "auto";
+          label.style.top = side === "below" ? "calc(100% + 7px)" : side === "above" ? "auto" : "50%";
           label.style.bottom = side === "above" ? "calc(100% + 7px)" : "auto";
+          label.style.transform = vertical ? "translateX(-50%)" : "translateY(-50%)";
           const rect = label.getBoundingClientRect();
           const inside = rect.width > 0 && rect.height > 0 && rect.left >= viewport.left + 4 && rect.right <= viewport.right - 4 && rect.top >= viewport.top + 4 && rect.bottom <= viewport.bottom - 4;
           const collides = occupied.some((other) => rect.left < other.right + 5 && rect.right > other.left - 5 && rect.top < other.bottom + 4 && rect.bottom > other.top - 4);

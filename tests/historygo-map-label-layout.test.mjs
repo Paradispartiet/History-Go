@@ -12,6 +12,8 @@ function runCases(factory) {
   function entry(x,y,w=40,h=40,labelWidth=100,labelHeight=15) {
     const element = {style:{},getBoundingClientRect:()=>rect(x,y,w,h)};
     const label={style:{},textContent:"Stedsnavn",getBoundingClientRect(){
+      if (this.style.left === "calc(100% + 7px)") return rect(x+w+7,y+h/2-labelHeight/2,labelWidth,labelHeight);
+      if (this.style.right === "calc(100% + 7px)") return rect(x-labelWidth-7,y+h/2-labelHeight/2,labelWidth,labelHeight);
       return rect(x+w/2-labelWidth/2,this.style.bottom==="auto"?y+h+7:y-labelHeight-7,labelWidth,labelHeight);
     }};
     return {element,label};
@@ -26,10 +28,14 @@ function runCases(factory) {
   }
   check("Free space below marker",()=>{const a=entry(120,100);setup([a]);assert(a.label.style.visibility==="visible"&&a.label.style.bottom==="auto");});
   check("Adjacent badge forces label above",()=>{const a=entry(120,100);const b=entry(120,150);setup([a,b]);assert(a.label.style.visibility==="visible"&&a.label.style.top==="auto");});
-  check("Illustrations block both positions",()=>{const a=entry(120,100);const extra=[{style:{},getBoundingClientRect:()=>rect(85,145,120,50)},{style:{},getBoundingClientRect:()=>rect(85,65,120,30)}];setup([a],extra);assert(a.label.style.display==="none");});
+  const verticalObstacles=()=>[{style:{},getBoundingClientRect:()=>rect(85,145,120,50)},{style:{},getBoundingClientRect:()=>rect(85,65,120,30)}];
+  check("Illustrations block vertical positions, right remains available",()=>{const a=entry(120,100);setup([a],verticalObstacles());assert(a.label.style.visibility==="visible"&&a.label.style.left==="calc(100% + 7px)"&&a.label.style.transform==="translateY(-50%)");});
+  check("Right obstacle forces left",()=>{const a=entry(120,100);setup([a],[...verticalObstacles(),{style:{},getBoundingClientRect:()=>rect(167,105,120,30)}]);assert(a.label.style.visibility==="visible"&&a.label.style.right==="calc(100% + 7px)"&&a.label.style.left==="auto");});
+  check("All four positions blocked hides text",()=>{const a=entry(120,100);setup([a],[...verticalObstacles(),{style:{},getBoundingClientRect:()=>rect(167,105,120,30)},{style:{},getBoundingClientRect:()=>rect(0,105,113,30)}]);assert(a.label.style.display==="none");});
   check("Map controls block lower label",()=>{const a=entry(120,100);setup([a],[],[{style:{},getBoundingClientRect:()=>rect(80,145,160,35)}]);assert(a.label.style.top==="auto");});
   check("Multiline and area labels share collision space",()=>{const a=entry(100,100,20,20,130,30);const b=entry(170,100,20,20,130,30);setup([b],[],[],false,17,[a]);assert(a.label.style.visibility==="visible"&&b.label.style.visibility==="visible"&&b.label.style.top==="auto");});
-  check("Viewport edge suppresses clipped label",()=>{const a=entry(0,100);setup([a]);assert(a.label.style.display==="none");});
+  check("Viewport edge uses inward position",()=>{const a=entry(0,100);setup([a]);assert(a.label.style.visibility==="visible"&&a.label.style.left==="calc(100% + 7px)");});
+  check("Repeated layout resets horizontal styles",()=>{const a=entry(120,100);setup([a],verticalObstacles());assert(a.label.style.left==="calc(100% + 7px)");setup([a]);assert(a.label.style.left==="50%"&&a.label.style.right==="auto"&&a.label.style.top==="calc(100% + 7px)"&&a.label.style.transform==="translateX(-50%)");});
   check("Moving map hides text",()=>{const a=entry(120,100);setup([a],[],[],true);assert(a.label.style.display==="none");});
   check("Low zoom hides text",()=>{const a=entry(120,100);setup([a],[],[],false,14);assert(a.label.style.display==="none");});
   return results;
@@ -44,7 +50,7 @@ for (const path of ["js/map.js","dist/web/map.js","js/map.ts"]) {
     const result = runCases((MAP,placeAreaMarkers,placeDetailMarkers,document) => {
       return runInNewContext(code+"\nupdateNativeDetailLabelVisibility", {MAP,placeAreaMarkers,placeDetailMarkers,document,START:{zoom:13},PLACE_DETAIL_LABEL_MIN_ZOOM:15});
     });
-    if(result.length!==8) throw Error("Missing cases");
+    if(result.length!==11) throw Error("Missing cases");
   });
 }
 
