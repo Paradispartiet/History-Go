@@ -1,0 +1,64 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-05",
+  "speciesNumber": 67,
+  "baselineApproved": 66,
+  "approvedCountAfterRelease": 67,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Count published only after final-head QA, merge, main integrity and Pages. Preserve all 66 previous originals.",
+  "items": [
+    {
+      "name": "Sandveps (Ammophila-gruppen)",
+      "catalogId": "emne_fauna_sandveps",
+      "scientificName": "Ammophila-typen",
+      "depictedScientificName": "Ammophila sabulosa",
+      "depictedName": "Nattflylarvegraver",
+      "exampleLabel": "Bildet viser nattflylarvegraver (Ammophila sabulosa), én av flere arter i Ammophila-gruppen.",
+      "family": "Sphecidae",
+      "existingQuizId": "quiz_fauna_sandveps",
+      "src": "bilder/natur/fauna/godkjent/67_sandveps_v3.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sizeBytes": 612574,
+      "sha256": "1d996e88365088abda394859369d191c2ef8b9decae9e9ed0dcfd9e8bff6de33",
+      "gitBlobSha": "8bfc1ed4578a4250e5bababaa6dfee3b743b7431",
+      "sourcePngSha256": "95e027a60ca7ead7c3b83442bcc27c637cfbf7799c1b84720bdfc3e2165c6d50",
+      "encoding": "Lossless WebP; decoded RGB pixels identical to generated PNG; no resizing or cropping.",
+      "background": "black",
+      "visualChecks": {
+        "fullImageReviewed": true,
+        "blackBackgroundReviewed": true,
+        "entireAnimalVisible": true,
+        "threeLegPairsSeparated": true,
+        "twoAntennae": true,
+        "twoWingPairsVisible": true,
+        "longBlackPetiole": true,
+        "redAnteriorBlackPosteriorAbdomen": true,
+        "noFlowerOrPlant": true
+      },
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/77616",
+        "https://bwars.com/node/727",
+        "https://artsdatabanken.no/arter/takson/77619"
+      ],
+      "observations": "Dorsal view separates three pairs of legs and two pairs of wings. Black head/thorax and elongated petiole; red-orange anterior expanded abdomen and black posterior tip. Broad body-plan review only.",
+      "limitations": "AI illustration, not a photograph or species identification key. Venation, segmentation, proportions and small diagnostic structures are not validated as exact. One example species overlaps with the broader graveveps entry; do not count as a newly added species. Existing canonical taxonomy and quiz are unchanged."
+    }
+  ],
+  "qualityReview": {
+    "correctness": 5,
+    "coverage": 4,
+    "visual": 4,
+    "technical": 3,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 26,
+    "gatePassed": false,
+    "evidence": "Full-image review shows six separated legs, four wings, two antennae, long petiole and red/black abdomen. 71 static contracts and CI routing pass. Local browser unavailable; final-head CI and publication pending."
+  }
+}

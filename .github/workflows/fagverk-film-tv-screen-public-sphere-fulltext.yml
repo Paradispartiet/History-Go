@@ -13,6 +13,10 @@ on:
       - "tests/film-tv-screen-public-sphere-community-society-source-brief-v1.test.mjs"
       - "tests/film-tv-screen-public-sphere-community-society-fulltext-v1.test.mjs"
       - ".github/workflows/fagverk-film-tv-screen-public-sphere-fulltext.yml"
+      - "data/fag/TV_og_Film/film_tv_screen_public_sphere_community_society_sources_v1.json"
+      - "data/fag/TV_og_Film/film_tv_screen_public_sphere_community_society_cases_v1.json"
+      - "reports/fagverk/film-tv-screen-public-sphere-community-society-source-brief-v1-audit.json"
+      - ".github/workflows/fagverk-film-tv-screen-public-sphere-source-brief.yml"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +34,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Validate source brief syntax and deterministic audit
+        run: |
+          node --check scripts/brief-film-tv-screen-public-sphere-community-society-sources-v1.mjs
+          node scripts/brief-film-tv-screen-public-sphere-community-society-sources-v1.mjs
+      - name: Validate source brief and prerequisite contracts
+        run: |
+          node --test tests/film-tv-screen-public-sphere-community-society-source-brief-v1.test.mjs
+          node --test tests/film-tv-learning-order-plan-v1.test.mjs
+          node --test tests/film-tv-representation-position-counterimages-monotone-regression-v1.test.mjs
       - name: Validate complete unit 8 without pinning global progression
         run: |
           node --check scripts/materialize-film-tv-screen-public-sphere-community-society-fulltext-v1.mjs

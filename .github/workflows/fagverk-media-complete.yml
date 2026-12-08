@@ -11,6 +11,30 @@ on:
       - 'tests/media-theory-integrity.test.mjs'
       - 'reports/fagverk/media-*-audit.json'
       - '.github/workflows/fagverk-media-complete.yml'
+      - 'data/fagverk/media/kilder-kritikk-og-sannhet.json'
+      - 'data/fagverk/media/kilder-kritikk-og-sannhet/**'
+      - 'scripts/materialize-media-kilder-kritikk-sannhet-phase4.mjs'
+      - '.github/workflows/fagverk-media-kilder-kritikk-sannhet-phase4.yml'
+      - 'data/fagverk/media/medieokonomi-eierskap-og-arbeid.json'
+      - 'data/fagverk/media/medieokonomi-eierskap-og-arbeid/**'
+      - 'scripts/materialize-media-medieokonomi-eierskap-arbeid-phase4.mjs'
+      - '.github/workflows/fagverk-media-medieokonomi-eierskap-arbeid-phase4.yml'
+      - 'data/fagverk/media/offentlighet-ytringsfrihet-og-medieetikk.json'
+      - 'data/fagverk/media/offentlighet-ytringsfrihet-og-medieetikk/**'
+      - 'scripts/materialize-media-offentlighet-ytringsfrihet-etikk-phase4.mjs'
+      - '.github/workflows/fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.yml'
+      - 'data/fagverk/media/plattformer-algoritmer-og-distribusjon.json'
+      - 'data/fagverk/media/plattformer-algoritmer-og-distribusjon/**'
+      - 'scripts/materialize-media-plattformer-algoritmer-distribusjon-phase4.mjs'
+      - '.github/workflows/fagverk-media-plattformer-algoritmer-distribusjon-phase4.yml'
+      - 'data/fagverk/media/presse-redaksjoner-og-avishus.json'
+      - 'data/fagverk/media/presse-redaksjoner-og-avishus/**'
+      - 'scripts/materialize-media-presse-redaksjoner-avishus-phase4.mjs'
+      - '.github/workflows/fagverk-media-presse-redaksjoner-avishus-phase4.yml'
+      - 'data/fagverk/media/propaganda-pavirkning-og-informasjonskrig.json'
+      - 'data/fagverk/media/propaganda-pavirkning-og-informasjonskrig/**'
+      - 'scripts/materialize-media-propaganda-pavirkning-informasjonskrig-phase4.mjs'
+      - '.github/workflows/fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.yml'
   workflow_dispatch:
 
 permissions:
@@ -28,9 +52,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/audit-fagverk-media-complete.mjs
-      - run: node --check tools/audit-media-theory-integrity.mjs
-      - run: node tools/audit-media-theory-integrity.mjs
-      - run: node --test tests/media-theory-integrity.test.mjs
-      - run: node --test tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs
-      - run: node scripts/build-fagverk-release-manifest.mjs --check
+      - name: Validate all existing chapter and domain contracts once
+        run: |
+          node --check tools/audit-media-theory-integrity.mjs
+          node --check scripts/materialize-media-kilder-kritikk-sannhet-phase4.mjs
+          node --check scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs
+          node --check scripts/materialize-media-medieokonomi-eierskap-arbeid-phase4.mjs
+          node --check scripts/audit-fagverk-media-medieokonomi-eierskap-arbeid-phase4.mjs
+          node --check scripts/audit-fagverk-media-complete.mjs
+          node --check scripts/materialize-media-offentlighet-ytringsfrihet-etikk-phase4.mjs
+          node --check scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs
+          node --check scripts/materialize-media-plattformer-algoritmer-distribusjon-phase4.mjs
+          node --check scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs
+          node --check scripts/materialize-media-presse-redaksjoner-avishus-phase4.mjs
+          node --check scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs
+          node --check scripts/materialize-media-propaganda-pavirkning-informasjonskrig-phase4.mjs
+          node --check scripts/audit-fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.mjs
+          node scripts/audit-fagverk-media-phase3.mjs
+          node scripts/audit-fagverk-media-presse-redaksjoner-avishus-phase4.mjs
+          node scripts/audit-fagverk-media-offentlighet-ytringsfrihet-etikk-phase4.mjs
+          node scripts/audit-fagverk-media-kilder-kritikk-sannhet-phase4.mjs
+          node scripts/audit-fagverk-media-plattformer-algoritmer-distribusjon-phase4.mjs
+          node scripts/audit-fagverk-media-propaganda-pavirkning-informasjonskrig-phase4.mjs
+          node scripts/audit-fagverk-media-medieokonomi-eierskap-arbeid-phase4.mjs
+          node tools/audit-media-theory-integrity.mjs
+          node scripts/audit-fagverk-media-complete.mjs
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node scripts/audit-fagverk-general-engine.mjs
+          node scripts/audit-fagverk-subject-inventory.mjs
+          node --test tests/media-theory-integrity.test.mjs tests/fagverk-media-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs tests/fagverk-release-manifest.test.mjs

@@ -1,0 +1,47 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-06",
+  "speciesNumber": 73,
+  "baselineApproved": 72,
+  "approvedCountAfterRelease": 73,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Count as published only after final QA, CI, merge, integrity and deployment.",
+  "items": [
+    {
+      "name": "Neslesommerfugl",
+      "catalogId": "emne_fauna_sommerfugl_neslesommerfugl",
+      "scientificName": "Aglais urticae",
+      "family": "Nymphalidae",
+      "existingQuizId": "quiz_fauna_lepidoptera_neslesommerfugl",
+      "src": "bilder/natur/fauna/godkjent/73_neslesommerfugl_v2.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sizeBytes": 1034984,
+      "sha256": "bcaf780a5b4afc291ed51ec9a8408a2deabb30f94f50c64976eed4de45f1d3d4",
+      "gitBlobSha": "f2f68520b12f3c9241f0f2883723304fd57d4dd6",
+      "sourcePngSha256": "cd6cf0a701c563f3a6b214ce56247735cccc4c13edb2ea60d41bd6fc5787b479",
+      "encoding": "Lossless WebP; decoded RGB identical to generated PNG without resizing or cropping.",
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/29854/beskrivelse"
+      ],
+      "observations": "Warm orange, alternating black/yellow leading-edge fields, white terminal field, two small dark middle forewing spots, dark hindwing bases and blue marginal crescents. Whole outline and antennae have black clearance.",
+      "limitations": "AI natural history painting; broad visible characters reviewed against authored species description. No photo comparison or diagnostic certification claimed. Individual variation and fine structures not certified. Existing quiz reference preserved; playable quiz not certified in illustration scope."
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "76 static contracts passed. Both new species tested using their unchanged production browser assertion blocks at 390 and 1440 px, including WebP failures and legacy SVG fallback. Eight card/detail screenshots manually reviewed. All 72 prior registry entries and 436 previous runtime records unchanged. Five nature maps and 1538 generated place payloads validated. GitHub CI, merge and deployment pending. Fine diagnostic structures are not certified."
+  }
+}

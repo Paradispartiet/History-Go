@@ -1,0 +1,47 @@
+{
+  "schema": "history-go-fauna-single-species-review-v1",
+  "date": "2026-12-06",
+  "speciesNumber": 74,
+  "baselineApproved": 73,
+  "approvedCountAfterRelease": 74,
+  "kind": "approved_original_verified_git_blob",
+  "publicationRule": "Count as published only after final QA, CI, merge, integrity and deployment.",
+  "items": [
+    {
+      "name": "Sitronsommerfugl",
+      "catalogId": "emne_fauna_sommerfugl_sitronsommerfugl",
+      "scientificName": "Gonepteryx rhamni",
+      "family": "Pieridae",
+      "existingQuizId": "quiz_fauna_lepidoptera_sitronsommerfugl",
+      "src": "bilder/natur/fauna/godkjent/74_sitronsommerfugl_v1.webp",
+      "reviewStatus": "approved",
+      "approvedForPublication": true,
+      "originalBinaryVerified": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sizeBytes": 1221610,
+      "sha256": "7e9fdc3bf311a107c6b9cdde27e83c5aaf65bb8284d38cadf14ff95b761ecf09",
+      "gitBlobSha": "a96c9c0cfb1d175caf229494d02285d5c2644c26",
+      "sourcePngSha256": "33dbef93575948d4fca89dbb0f79b472792e322789b412e8a0363326313f3e40",
+      "encoding": "Lossless WebP; decoded RGB identical to generated PNG without resizing or cropping.",
+      "sourceReferences": [
+        "https://artsdatabanken.no/arter/takson/29783/beskrivelse"
+      ],
+      "observations": "Male example: lemon-yellow upperwings, one orange discal dot per wing (four total), pointed forewing tips and angular hindwing margins. No black tips or orange apical wash. Whole specimen isolated on black.",
+      "limitations": "AI natural history painting; broad visible characters reviewed against authored species description. No photo comparison or diagnostic certification claimed. Individual variation and fine structures not certified. Existing quiz reference preserved; playable quiz not certified in illustration scope."
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "76 static contracts passed. Both new species tested using their unchanged production browser assertion blocks at 390 and 1440 px, including WebP failures and legacy SVG fallback. Eight card/detail screenshots manually reviewed. All 72 prior registry entries and 436 previous runtime records unchanged. Five nature maps and 1538 generated place payloads validated. GitHub CI, merge and deployment pending. Fine diagnostic structures are not certified."
+  }
+}

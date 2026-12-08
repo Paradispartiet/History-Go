@@ -299,7 +299,7 @@ const prior=[
 
 assert.equal(prior.length,64);
 for(const old of prior){assert.equal(reg.get(old.id)?.src,old.src);assert.equal(reg.get(old.id)?.gitBlobSha,old.sha);assert.equal(blob(binary(old.src)),old.sha,old.id+" original changed");}
-assert.equal(reg.get("emne_fauna_sandveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261128-66"));
+assert.equal(reg.get("emne_fauna_jordveps"),null);
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261207-82"));
 assert(read("scripts/test-fauna-approved-browser.mjs").includes('65_murveps_v1.webp'));
 console.log("Murveps #65: exact original, canonical/runtime species and quiz reference, all 64 previous binaries verified");

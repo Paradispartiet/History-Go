@@ -2490,17 +2490,528 @@ try {
    await context.close();
   }
 
+  // Sandveps #67: explicitly labelled Ammophila sabulosa example; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/67_sandveps_v3.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Sandveps");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Sandveps,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Nattflylarvegraver");
+   await card.waitFor();
+   assert(await card.getByText("Bildet viser nattflylarvegraver (Ammophila sabulosa), én av flere arter i Ammophila-gruppen.").isVisible());
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Sandveps: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Ammophila sabulosa"));
+    assert((await bee.getAttribute("src")).endsWith("67_sandveps_v3.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"sandveps-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Bildet viser nattflylarvegraver (Ammophila sabulosa), én av flere arter i Ammophila-gruppen.").isVisible());
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Sandveps detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"sandveps-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Sjuprikket marihøne #68: explicitly labelled Ammophila sabulosa example; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/68_sjuprikket_marihone_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Sjuprikket marihøne");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Sjuprikket marihøne,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Sjuprikket marihøne");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Sjuprikket marihøne: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.getAttribute("alt"),"Sjuprikket marihøne");
+    assert((await bee.getAttribute("src")).endsWith("68_sjuprikket_marihone_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"sjuprikket-marihone-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Sjuprikket marihøne detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"sjuprikket-marihone-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Gullbasse #69: explicitly labelled Ammophila sabulosa example; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/69_hargullbasse_v2.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Hårgullbasse");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Gullbasse,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Hårgullbasse");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Gullbasse: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Hårgullbasse (Cetonia aurata)."));
+    assert((await bee.getAttribute("src")).endsWith("69_hargullbasse_v2.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"hargullbasse-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Gullbasse detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"hargullbasse-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Sankthansoldenborre #70: explicitly labelled Ammophila sabulosa example; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/70_sankthansoldenborre_v2.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Sankthansoldenborre");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Sankthansoldenborre,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Sankthansoldenborre");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Sankthansoldenborre: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.getAttribute("alt"),"Sankthansoldenborre");
+    assert((await bee.getAttribute("src")).endsWith("70_sankthansoldenborre_v2.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"sankthansoldenborre-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Sankthansoldenborre detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"sankthansoldenborre-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Neshornbille #71: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/71_neshornbille_v2.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Neshornbille");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Neshornbille,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Neshornbille");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Neshornbille: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Hann av neshornbille (Oryctes nasicornis)."));
+    assert((await bee.getAttribute("src")).endsWith("71_neshornbille_v2.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"neshornbille-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Hann av neshornbille (Oryctes nasicornis).").isVisible());
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Neshornbille detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"neshornbille-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Dagpåfugløye #72: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/72_dagpafugloye_v3.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Dagpåfugløye");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Dagpåfugløye,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Dagpåfugløye");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Dagpåfugløye: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.getAttribute("alt"),"Dagpåfugløye");
+    assert((await bee.getAttribute("src")).endsWith("72_dagpafugloye_v3.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"dagpafugloye-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Dagpåfugløye detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"dagpafugloye-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Neslesommerfugl #73: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/73_neslesommerfugl_v2.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Neslesommerfugl");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Neslesommerfugl,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Neslesommerfugl");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Neslesommerfugl: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.getAttribute("alt"),"Neslesommerfugl");
+    assert((await bee.getAttribute("src")).endsWith("73_neslesommerfugl_v2.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"neslesommerfugl-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Neslesommerfugl detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"neslesommerfugl-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Sitronsommerfugl #74: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/74_sitronsommerfugl_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Sitronsommerfugl");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Sitronsommerfugl,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Sitronsommerfugl");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Sitronsommerfugl: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Hann av sitronsommerfugl (Gonepteryx rhamni)."));
+    assert((await bee.getAttribute("src")).endsWith("74_sitronsommerfugl_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"sitronsommerfugl-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Hann av sitronsommerfugl (Gonepteryx rhamni).").isVisible());
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Sitronsommerfugl detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"sitronsommerfugl-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Admiral #75: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/75_admiral_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Admiral");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Admiral,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Admiral");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Admiral: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.getAttribute("alt"),"Admiral");
+    assert((await bee.getAttribute("src")).endsWith("75_admiral_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"admiral-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Admiral detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"admiral-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Tistelsommerfugl #76: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/76_tistelsommerfugl_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Tistelsommerfugl");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Tistelsommerfugl,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Tistelsommerfugl");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Tistelsommerfugl: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.getAttribute("alt"),"Tistelsommerfugl");
+    assert((await bee.getAttribute("src")).endsWith("76_tistelsommerfugl_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"tistelsommerfugl-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Tistelsommerfugl detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"tistelsommerfugl-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Aurorasommerfugl #77: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/77_aurorasommerfugl_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Aurorasommerfugl");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Aurorasommerfugl,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Aurorasommerfugl");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Aurorasommerfugl: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Hann av aurorasommerfugl (Anthocharis cardamines)."));
+    assert((await bee.getAttribute("src")).endsWith("77_aurorasommerfugl_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"aurorasommerfugl-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Hann av aurorasommerfugl (Anthocharis cardamines).").isVisible());
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Aurorasommerfugl detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"aurorasommerfugl-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+  // Stor kålsommerfugl #78: whole insect on black; black contain, modal and failed-WebP fallback.
+  for(const brokenDiggerWasp of [false,true]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(brokenDiggerWasp)await context.route("**/bilder/natur/fauna/godkjent/78_stor_kalsommerfugl_v1.webp",r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
+   await page.locator("#natureSearch").fill("Stor kålsommerfugl");
+   const card=page.locator("#natureGrid").getByRole("button",{name:/^Stor kålsommerfugl,/i}).first();
+   await card.waitFor();
+   await page.locator("#natureSearch").fill("Stor kålsommerfugl");
+   await card.waitFor();
+   if(brokenDiggerWasp){
+    await card.locator(".ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+    assert.equal(await card.locator("img").count(),0,"Stor kålsommerfugl: no photo substitution on WebP load failure");
+   }else{
+    const bee=card.locator("img");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert((await bee.getAttribute("alt")).includes("Hunn av stor kålsommerfugl (Pieris brassicae)."));
+    assert((await bee.getAttribute("src")).endsWith("78_stor_kalsommerfugl_v1.webp"));
+    assert.equal(await card.locator(".ne-photo").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(0, 0, 0)");
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    await card.screenshot({path:path.join(artifacts,"stor_kalsommerfugl-card-"+width+".png")});
+   }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText("Hunn av stor kålsommerfugl (Pieris brassicae).").isVisible());
+   if(brokenDiggerWasp){
+    await page.locator("#natureDialog .ne-image-fallback").getByText("Illustrasjon utilgjengelig").waitFor({timeout:15000});
+   }else{
+    const bee=page.locator("#natureDialog .ne-dialog-image");
+    await bee.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));
+    assert.equal(await bee.evaluate(el=>getComputedStyle(el).objectFit),"contain");
+    assert(await page.getByText("Individuelt kvalitetsgodkjent faunaillustrasjon").isVisible());
+    const bounds=await page.locator("#natureDialog").boundingBox();
+    assert(bounds&&bounds.width<=width,"Stor kålsommerfugl detail fits viewport");
+    await page.locator("#natureDialog").screenshot({path:path.join(artifacts,"stor_kalsommerfugl-detail-"+width+".png")});
+   }
+   await context.close();
+  }
+
+
+  // Butterflies 79–82: every new original, alias, season and failed-image state.
+  for(const [title,slug,file,label] of [
+   ["Liten kålsommerfugl","liten_kalsommerfugl","79_liten_kalsommerfugl_v1.webp","Hunn av liten kålsommerfugl (Pieris rapae)."],
+   ["Hvit c","hvit_c","80_hvit_c_v2.webp","Undersiden av hvit c (Polygonia c-album)."],
+   ["Rapssommerfugl","rapssommerfugl","81_rapssommerfugl_v1.webp","Undersiden av rapssommerfugl (Pieris napi)."],
+   ["Svalestjert","svalestjert","82_svalestjert_v1.webp","Svalestjert (Papilio machaon)."]
+  ]) for(const broken of [false,true]) {
+   const context=await browser.newContext({viewport:{width,height:900}});
+   for(const pattern of ["**/js/aha.js","**/js/auth/require-login.js*"]) await context.route(pattern,r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
+   if(broken) await context.route("**/bilder/natur/fauna/godkjent/"+file,r=>r.abort("failed"));
+   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
+   await page.locator("#natureGrid .ne-card").first().waitFor();
+   await page.locator("#natureSearch").fill(title==="Hvit c"?"Neslebladvinge":title);
+   const card=page.locator("#natureGrid").getByRole("button",{name:new RegExp("^"+title+",")}).first();await card.waitFor();
+   if(broken) { await card.getByText("Illustrasjon utilgjengelig").waitFor();assert.equal(await card.locator("img").count(),0); }
+   else { const img=card.locator("img");await img.evaluate(el=>el.complete&&el.naturalWidth?Promise.resolve():new Promise((r,j)=>{el.onload=r;el.onerror=j;}));assert((await img.getAttribute("src")).endsWith(file));assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),"contain");await card.screenshot({path:path.join(artifacts,slug+"-card-"+width+".png")}); }
+   await card.click();await page.locator("#natureDialog").waitFor({state:"visible"});
+   assert(await page.locator("#natureDialog").getByText(label,{exact:true}).isVisible());
+   assert(await page.locator("#natureDialog").getByRole("heading",{name:"Når kan du se arten?"}).isVisible());
+   if(broken)await page.locator("#natureDialog").getByText("Illustrasjon utilgjengelig").waitFor();
+   else {const img=page.locator("#natureDialog .ne-dialog-image");await img.evaluate(el=>el.complete&&el.naturalWidth?Promise.resolve():new Promise((r,j)=>{el.onload=r;el.onerror=j;}));assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),"contain");const b=await page.locator("#natureDialog").boundingBox();assert(b.width<=width);await page.locator("#natureDialog").screenshot({path:path.join(artifacts,slug+"-detail-"+width+".png")});}
+   await context.close();
+  }
+
   // Unapproved fauna must retain a separate legacy SVG fallback.
   const context=await browser.newContext({viewport:{width,height:900}});
   await context.route("**/js/aha.js",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
   await context.route("**/js/auth/require-login.js*",r=>r.fulfill({contentType:"application/javascript",body:'document.documentElement.classList.add("hg-auth-verified");'}));
   const page=await context.newPage();await page.goto("http://127.0.0.1:"+port+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
   await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
-  await page.locator("#natureSearch").fill("Sandveps");
-  const unapproved=page.locator("#natureGrid").getByRole("button",{name:/^Sandveps,/i}).first();
+  await page.locator("#natureSearch").fill("Vespula-veps");
+  const unapproved=page.locator("#natureGrid").getByRole("button",{name:/^Vespula-veps,/i}).first();
   await unapproved.waitFor();
-  assert((await unapproved.locator("img").getAttribute("src")).startsWith("data:image/svg+xml"),"Unapproved Sandveps retains original SVG");
+  assert((await unapproved.locator("img").getAttribute("src")).startsWith("data:image/svg+xml"),"Unapproved Vespula group retains original SVG");
   await context.close();
-  console.log("Finn Fauna 66 approved originals "+width+"px: WebP, black contain, fallback, dialog and legacy SVG OK");
+  console.log("Finn Fauna 78 approved originals "+width+"px: WebP, black contain, fallback, dialog and legacy SVG OK");
  }
 } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

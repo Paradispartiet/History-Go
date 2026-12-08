@@ -80,8 +80,8 @@ const prior={
 };
 assert.equal(Object.keys(prior).length,50);
 for(const [oldId,h] of Object.entries(prior))assert.equal(reg.get(oldId)?.gitBlobSha,h,oldId+" previous original must remain byte-identical");
-assert.equal(reg.get("emne_fauna_sandveps"),null,"Sandveps retains SVG fallback");
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261128-66"));
+assert.equal(reg.get("emne_fauna_jordveps"),null,"Vespula group retains SVG fallback");
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261207-82"));
 assert(read(".github/workflows/fauna-illustrations.yml").includes("scripts/test-fauna-aakerhumle-051.mjs"));
 assert(read("scripts/test-fauna-approved-browser.mjs").includes('fill("Åkerhumle")'));
 assert(read("scripts/test-fauna-approved-browser.mjs").includes('fill("Steinhumle")'));
