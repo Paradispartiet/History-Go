@@ -22,3 +22,6 @@ BLÅ har to canonical poster, `bla` (subkultur) og `blaa` (musikk), identiske ko
 
 ## Før merge
 K3 (delt register og runtime-integrasjon); kontroller alle ID-er, original-/derivatintegritet, faktisk fildekning, kartets zoom og modus, reell PlaceCard-visning, stedsbytte, skjuling ved manglende bilde/bildefeil, sticky hero og QuizCard. Samordne #7779 og #7763 uten å overskrive dem. Kjør `node --test tests/place-map-logos.test.mjs` og relevante eksisterende nettlesertester, build og obligatoriske gates. Kjørbar kontroll og seksdimensjonal sluttvurdering gjenstår. Fysisk iPad og live-verifisering separate.
+
+## Visuell kontroll 2026-12-08
+Alle 21 gamle WebP-bilder fra #7626 er visuelt inspisert (9 skråmotiver, 9 fasademotiver, 3 ovenfra). Dette er ikke flyfotobasert godkjenning. Ingen blir aktivert på grunnlag av denne kontrollen. Nyere originaler i bildebiblioteket må overføres uten å forveksles med de eldre variantene. Den nye kontrakttesten krever samsvar mellom faktisk binærfil (Git blob SHA), canonical stedsfil, eksplisitt visuell godkjenning av samme blob og referanse før en approved-oppføring. #7790 har parallell kollisjonskontroll for karttekst; samordne med den før merge, ikke overskriv kartmotoren. 
