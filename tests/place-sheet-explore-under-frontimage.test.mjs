@@ -51,3 +51,19 @@ test("Place Sheet bottom section bar scrolls horizontally without moving collect
   assert.match(onsiteCss, /\.pc-sheet-explore-grid > #pcEventsBox \.pc-onsite-actions\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.doesNotMatch(onsiteCss, /\.pc-text > #pcEventsBox\{/);
 });
+
+
+test("Dark Contrast V3 colors the existing direct PlaceCard reading surface and section navigation without changing geometry", () => {
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  const pilot = editorial.split("/* Dark Contrast V3")[1];
+  assert.ok(pilot);
+  assert.match(pilot, /#placeCard\.is-unified-place\.is-place-sheet-phase1\.is-place-sheet-direct\{/);
+  assert.match(pilot, /\.pc-body\{background:#080808;\}/);
+  for (const [id,color] of [["about","#ecd07a"],["history","#8797d8"],["stories","#f0cf55"],["before-after","#ffb26b"],["news","#55d7ef"],["reading","#f0cf55"],["language","#ef86a8"],["learning","#a989ff"],["sources","#72b8ff"]]) {
+    assert.ok(shellSource.includes(`["${id}",`), id);
+    assert.ok(pilot.includes(`button[data-hg-place-sheet-jump="${id}"]{--pc-jump-accent:${color};}`), id);
+  }
+  assert.match(pilot, /button:focus-visible\{/);
+  assert.doesNotMatch(pilot, /(?:display|position|width|height|padding|margin|object-fit|overflow|transform|clip-path)\s*:/);
+  assert.doesNotMatch(pilot, /pc-frontcard|pc-heading-hero|pc-card-face|pc-collection/);
+});
