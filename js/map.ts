@@ -945,6 +945,12 @@
     return width > 0 && width <= 1199;
   }
 
+  function getMapIllustrationSource(value) {
+    if (typeof value !== "string") return "";
+    const path = value.trim();
+    return /^(?:bilder\/kart|assets\/map-illustrations)\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:webp|png)$/i.test(path) ? path : "";
+  }
+
   function nativeDetailDotDiameter(zoom) {
     // Pixel diameter, interpolated continuously instead of stepwise size
     // jumps. Zooming OUT visibly reduces the dots on both phone and iPad.
@@ -990,7 +996,7 @@
     const obstacles = container.querySelectorAll(".maplibregl-marker, .hg-place-detail-marker, .hg-place-area-marker, [data-hg-map-collision-obstacle]");
     const controls = document.querySelectorAll(".map-controls");
     for (const obstacle of [...obstacles, ...controls]) {
-      if (obstacle.style.opacity === "0" || obstacle.hidden) continue;
+      if (obstacle.hasAttribute && obstacle.hasAttribute("hidden")) continue;
       const rect = obstacle.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0 && rect.right > viewport.left && rect.left < viewport.right && rect.bottom > viewport.top && rect.top < viewport.bottom) occupied.push(rect);
     }
@@ -1028,15 +1034,17 @@
       const showBadge = !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) &&
         entry.badgeImage?.complete && entry.badgeImage.naturalWidth > 0;
       const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
-      const size = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2))
+      const showIllustration = !favoriteViewOnly && isBadgeMarkerMode() && zoom >= 16.5 && !!entry.illustrationImage && entry.illustrationImage.complete && entry.illustrationImage.naturalWidth > 0;
+      const size = showIllustration ? Math.min(80, 56 + (zoom - 16.5) * 8) : showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2))
         : showBadge ? nativeDetailBadgeDiameter(zoom) : diameter;
+      entry.element.classList.toggle("has-map-illustration", showIllustration);
       entry.element.classList.toggle("has-favorite-icon", showFavorite);
       if (entry.favoriteSymbol) entry.favoriteSymbol.style.fontSize = `${Math.min(28, size * .66).toFixed(1)}px`;
       entry.hasCategoryBadge = !!showBadge;
-      entry.element.classList.toggle("has-category-badge", !!showBadge);
+      entry.element.classList.toggle("has-category-badge", !!showBadge && !showIllustration);
       entry.element.style.width = `${size.toFixed(2)}px`;
       entry.element.style.height = `${size.toFixed(2)}px`;
-      entry.element.style.borderWidth = showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
+      entry.element.style.borderWidth = showIllustration || showBadge || showFavorite ? "0px" : `${width.toFixed(2)}px`;
     }
     scheduleNativeDetailLabelLayout();
   }
@@ -1183,6 +1191,24 @@
           entry.element.insertBefore(image, entry.label);
           entry.badgeImage = image;
           loadMapBadgeImage(image, badgeSrc);
+        }
+      }
+      const illustrationSrc = getMapIllustrationSource(feature.properties.mapIllustration);
+      if (illustrationSrc !== (entry.illustrationSrc || "")) {
+        if (entry.illustrationImage) entry.illustrationImage.remove();
+        entry.illustrationSrc = illustrationSrc;
+        entry.illustrationImage = null;
+        if (illustrationSrc) {
+          const illustration = document.createElement("img");
+          illustration.className = "hg-place-map-illustration";
+          illustration.alt = "";
+          illustration.draggable = false;
+          illustration.setAttribute("data-hg-map-collision-obstacle", "");
+          illustration.addEventListener("load", updateNativeDetailDotSizes);
+          illustration.addEventListener("error", updateNativeDetailDotSizes);
+          entry.element.insertBefore(illustration, entry.label);
+          entry.illustrationImage = illustration;
+          illustration.src = illustrationSrc;
         }
       }
       entry.element.style.backgroundColor = feature.properties.fill;
@@ -1374,6 +1400,7 @@
         properties: {
           id: p.id,
           name: p.name || "",
+          mapIllustration: getMapIllustrationSource(p.mapIllustration),
           badgeAvailable: isBadgeMarkerMode() && placeBadgeImages.has(badgeKeyForPlace(p)) ? 1 : 0,
           category: p.category || "",
           badgeKey: badgeKeyForPlace(p),
