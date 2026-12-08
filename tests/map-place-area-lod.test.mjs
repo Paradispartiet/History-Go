@@ -246,14 +246,17 @@ test("Badge-størrelse synker kontinuerlig ved utzoom og er markant større ved 
     const zooms = [4, 6, 8, 10, 12, 13, 15, 16, 18, 20, 21, 22];
     const values = zooms.map(size);
     for (let i = 1; i < values.length; i++) {
-      assert.ok(values[i] > values[i - 1], name + ": Badge size must grow with zoom " + zooms[i]);
+      assert.ok(zooms[i] <= 8 ? values[i] >= values[i - 1] : values[i] > values[i - 1], name + ": Badge size must grow with zoom " + zooms[i]);
     }
     assert.ok(size(6) <= 1.5, name + ": zoomed out badges must be compact");
     assert.ok(size(10) < 4, name + ": city zoom must stay below four pixels");
     assert.ok(size(15) > 28, name + ": Badge must become legible in neighborhood zoom");
     assert.ok(size(16) > 45, name + ": Badge must grow strongly while zooming in");
     assert.ok(size(17) > size(16) + 17, name + ": Badge must keep growing during close zoom");
-    assert.ok(size(13) >= 11 && size(13) <= 12, name + ": street view must remain readable");
+    assert.ok(size(13) >= 5 && size(13) <= 6, name + ": city overview badges must be about half their former diameter");
+    assert.ok(size(14) >= 8 && size(14) <= 10, name + ": district overview badges must stay compact");
+    assert.ok(Math.abs(size(14.0001) - size(14)) < 0.01, name + ": zoom transition must be continuous");
+    assert.ok(Math.abs(size(15.0001) - size(15)) < 0.01, name + ": close zoom transition must be continuous");
     assert.ok(size(18) >= 80 && size(18) <= 85, name + ": close zoom should enlarge smoothly");
     assert.ok(size(22) >= 150 && size(22) <= 160, name + ": maximum zoom badge must be much larger than before");
     assert.equal(size(0), 1, name + ": min-size guard");

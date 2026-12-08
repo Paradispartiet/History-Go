@@ -776,9 +776,10 @@
     }
     function mapBadgeDiameter(zoom) {
       const distant = 2 * Math.pow(1.3, Math.min(zoom, 11) - 8);
-      if (zoom <= 11) return Math.max(1, distant);
+      if (zoom <= 11) return Math.max(1, distant * 0.5);
       const close = distant * Math.pow(1.6, Math.min(zoom, 16) - 11);
-      return Math.min(160, close + 18 * Math.max(0, zoom - 16));
+      const overviewScale = Math.min(1, 0.5 + 0.5 * Math.max(0, zoom - 14));
+      return Math.min(160, (close + 18 * Math.max(0, zoom - 16)) * overviewScale);
     }
     function badgeCategoryId(value) {
       var _a2;
