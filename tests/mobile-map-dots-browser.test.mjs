@@ -116,10 +116,6 @@ try {
         placeScope: "area", mapLod: "area", lat: 59.916, lon: 10.75, r: 500
       }]);
     });
-    // Dark Contrast V8: test the real style toggle created by the map runtime.
-    const activeStyle = page.locator(".hg-map-style-btn.is-active");
-    assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(242, 240, 236)");
-    assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).color), "rgb(21, 21, 21)");
     const usesNativeDots = width <= 1199 || touch;
     const first = await page.evaluate(() => {
       const el = document.querySelector(".hg-place-detail-marker");
@@ -162,6 +158,14 @@ try {
       window.__originalDot = document.querySelector(".hg-place-detail-marker");
       window.__testMap.finishStyle();
     });
+    // The real runtime creates the style toggle on the initial load event.
+    // Do not emit it earlier: the cold-start marker checks above must run first.
+    const activeStyle = page.locator(".hg-map-style-btn.is-active");
+    assert.equal(await activeStyle.count(), 1, "one active map style after load");
+    assert.equal(await activeStyle.getAttribute("data-mode"), "standard");
+    assert.equal(await activeStyle.getAttribute("aria-pressed"), "true");
+    assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(242, 240, 236)");
+    assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).color), "rgb(21, 21, 21)");
     const area = await page.evaluate(() => {
       const el = document.querySelector(".hg-place-area-marker");
       const style = el ? getComputedStyle(el) : null;
@@ -224,6 +228,11 @@ try {
         window.__testMap.finishStyle();
         window.HGMap.refreshMarkers();
       });
+      assert.equal(await activeStyle.count(), 1, "one active map style after switching");
+      assert.equal(await activeStyle.getAttribute("data-mode"), "satellite");
+      assert.equal(await activeStyle.getAttribute("aria-pressed"), "true");
+      assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).backgroundColor), "rgb(242, 240, 236)");
+      assert.equal(await activeStyle.evaluate(el => getComputedStyle(el).color), "rgb(21, 21, 21)");
       const after = await page.evaluate(() => ({
         sameDot: document.querySelector(".hg-place-detail-marker") === window.__originalDot,
         count: document.querySelectorAll(".hg-place-detail-marker").length,
