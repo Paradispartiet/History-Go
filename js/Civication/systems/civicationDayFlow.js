@@ -94,8 +94,8 @@
   }
 
   const MUSEUM_WORKPLACES = [
-    { id: "munch_museet", name: "MUNCH", nearby: { id: "deichman_bjorvika", name: "Deichman Bjørvika" } },
-    { id: "nasjonalmuseet", name: "Nasjonalmuseet", nearby: { id: "radhusplassen", name: "Rådhusplassen" } }
+    { id: "munch_museet", name: "MUNCH", nearby: { id: "deichman_bjorvika", name: "Deichman Bjørvika", activity: "library_read" } },
+    { id: "nasjonalmuseet", name: "Nasjonalmuseet", nearby: { id: "radhusplassen", name: "Rådhusplassen", activity: "outdoor" } }
   ];
 
   function isMuseumPosition(active) {
@@ -245,6 +245,20 @@
     return workplace;
   }
 
+  function museumAfterShiftActivity(placeId) {
+    const workplace = museumWorkplace();
+    const clock = calendar()?.getClock?.();
+    const travel = window.CivicationTravelState;
+    const location = travel?.getCurrentLocation?.();
+    if (!workplace || workplace.nearby.id !== placeId || !isWorkdayCompletedToday()
+        || !["lunch", "afternoon", "dinner", "evening"].includes(getCurrentPhase())
+        || travel?.getActiveMapTrip?.() || !Number.isInteger(clock?.dayIndex)
+        || !Number.isInteger(clock?.currentMinutes) || location?.status !== "arrived"
+        || location.dayIndex !== clock.dayIndex || location.placeId !== placeId
+        || !Number.isInteger(location.calendarMinute) || location.calendarMinute > clock.currentMinutes) return null;
+    return workplace.nearby.activity;
+  }
+
   function museumAfterShift(workplace = museumAfterShiftWorkplace()) {
     if (!workplace) return null;
     const destination = workplace.nearby;
@@ -346,6 +360,7 @@
     isMorningMuseumCommute,
     openMuseumCommute,
     museumAfterShift,
+    museumAfterShiftActivity,
     openMuseumAfterShift,
     selectMuseumWorkplace,
     goToWork,

@@ -799,6 +799,16 @@
             ? ` Dra senest kl. ${clockLabel(lastDeparture)}.` : "")
       : travelMessage(quote?.reason);
     refreshAppointment(appointment);
+    const section = menu.afterShift;
+    const activity = window.CivicationSpatialDayBridge?.afterShiftActivityHtml?.(String(place.id)) || "";
+    const html = activity ? "<h3>Etter vakta</h3>" + activity : "";
+    // Other day events may refresh an unchanged card while the button has focus.
+    if (section.innerHTML !== html) {
+      const wasFocused = section.contains(document.activeElement);
+      section.innerHTML = html;
+      if (wasFocused && !section.querySelector("button")) menu.dayAction.focus({ preventScroll: true });
+    }
+    section.hidden = !activity;
   }
 
   function getMapAppointment(place) {
@@ -885,6 +895,7 @@
         '<button type="button" class="civi-btn primary" data-place-action="appointment" hidden></button>' +
         '<button type="button" class="civi-btn" data-place-action="day">Til Min dag</button>' +
         '<div class="civi-hg-place-menu-section" data-place-section="people" hidden></div>' +
+        '<div class="civi-hg-place-menu-section" data-place-section="after-shift" aria-live="polite" hidden></div>' +
         '<div class="civi-hg-place-menu-section" data-place-section="activities" hidden></div>' +
       '</section>';
     document.body.appendChild(root);
@@ -896,6 +907,7 @@
       feedback: root.querySelector(".civi-hg-place-menu-feedback"),
       role: root.querySelector('[data-place-section="role"]'),
       people: root.querySelector('[data-place-section="people"]'),
+      afterShift: root.querySelector('[data-place-section="after-shift"]'),
       activities: root.querySelector('[data-place-section="activities"]'),
       firstAction: root.querySelector('[data-place-action="visit"]'),
       travel: root.querySelector('[data-place-action="travel"]'),
@@ -1240,7 +1252,8 @@
     if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
     renderDayArrival();
   });
-  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:travelStateUpdated", "storage"].forEach(name =>
+  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:travelStateUpdated",
+    "civi:leisureActivityChanged", "storage"].forEach(name =>
     window.addEventListener(name, () => {
       if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
     }));

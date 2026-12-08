@@ -1237,7 +1237,15 @@
     // A not-yet-loaded day queue is not evidence of free time.
     const runtime = W.CivicationDailyMailBuilder?.inspect?.()?.runtime;
     if (!Array.isArray(runtime?.items) || !calendar?.setClock) return null;
-    const place = nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
+    // At the end of the mapped museum shift, allow only its matching
+    // local activity during the dinner phase. Do not widen general leisure
+    // hours or let this branch override tasks, appointments or an active show.
+    const afterShift = W.CivicationDayFlow?.museumAfterShiftActivity?.(placeId) === kind
+      && clock?.cultureEventProgress?.dayIndex !== clock?.dayIndex && leisurePhaseAvailable(true);
+    const destination = afterShift && W.CivicationHistoryGoPlaceLayer?.getCatalogPlace?.(placeId);
+    const place = destination ? { id: placeId, name: destination.name,
+      phaseMinutesAfterTravel: Math.min(1440, calendar.getCurrentPhaseEndMinute()) - clock.currentMinutes }
+      : nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
     if (!place || place.phaseMinutesAfterTravel <= duration) return null;
     // Other optional activities cannot occupy a confirmed appointment.
     const nextWalk = acceptedSocialWalks().find(p => !p.completed && p.startMinute >= clock.currentMinutes);
@@ -1347,6 +1355,15 @@
       + (kind.startsWith("training_") ? '<small>Simulert utendørsøkt. Ingen bane, utstyr eller adgang reserveres. Velg én av dagens to treningsøkter.</small>' : "")
       + (kind.startsWith("library_") ? '<small>Eget materiale. Tilgang til bibliotekets lokaler er ikke bekreftet.</small>' : "")
       + (kind === "museum_munch_free" ? '<small>Simulert besøk etter gratiskveldsregelen kontrollert 04.12.2026. Ikke en ekte billett. <a href="https://www.munch.no/besok-oss/" target="_blank" rel="noopener noreferrer">Se museets besøksvilkår</a>.</small>' : "");
+  }
+
+  function afterShiftActivityHtml(placeId) {
+    const kind = W.CivicationDayFlow?.museumAfterShiftActivity?.(placeId);
+    if (!kind) return "";
+    const day = W.CivicationCalendar?.getClock?.()?.dayIndex;
+    const receipt = getLeisureHistory().find(r => r.dayIndex === day && r.placeId === placeId && r.kind === kind);
+    if (receipt) return "<small>" + escapeHtml(LEISURE_ACTIVITIES[kind].title + " gjennomført i dag.") + "</small>";
+    return outdoorActivityHtml({ id: placeId }, kind);
   }
 
   function decorateLeisure() {
@@ -2080,6 +2097,7 @@
       try { W.showToast?.(result.ok ? (LEISURE_ACTIVITIES[result.activity.kind].feedback
         + " " + result.activity.duration + " spillminutter, ingen kostnad.")
         : "Tiden eller stedet har endret seg. Se de tilgjengelige valgene på nytt."); } catch {}
+      W.dispatchEvent(new Event("civi:leisureActivityChanged"));
       scheduleRender();
       return;
     }
@@ -2167,6 +2185,7 @@
     socialWalkAction,
     socialWalkReadiness,
     outdoorActivityQuote,
+    afterShiftActivityHtml,
     cultureEventsToday,
     cultureProgramme,
     culturePlan,

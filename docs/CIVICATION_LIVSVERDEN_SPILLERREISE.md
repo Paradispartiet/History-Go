@@ -310,3 +310,12 @@ Tiden vises som samme ganganslag som på stedskortet. Å åpne turen
 registrerer ingenting. Bare «Gå dit» bruker spilltid og registrerer
 ankomst. Forslaget tar ikke plassen til dagens avtaler og vises ikke
 etter at spilleren har forlatt museet eller påbegynt en annen reise.
+
+På stedskortet blir ankomsten et valg, ikke slutten på turen:
+spilleren kan bruke 30 minutter på eget lesestoff ved Deichman eller
+ta et 15 minutters avbrekk ute på Rådhusplassen. Aktiviteten er gratis
+i spillet og åpnes etter registrert ankomst og ferdig vakt samme spilldag.
+En pågående forestilling, en oppgave eller en avtale kan sperre valget.
+Det bruker eksisterende aktivitetskvittering og spillklokke, ikke et nytt
+oppdrag eller separat lager. Middagsfasen og den ordinære innboksen
+fortsetter der spilleren var. Ingen fysisk adgang eller billett bekreftes.

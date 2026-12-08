@@ -27,12 +27,13 @@ function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidl
     CivicationSpatialDayBridge:{openPlannedPlace(ctx){opened.push(ctx);return true;}},
     localStorage:{getItem:key=>state[key]??null,setItem:(key,value)=>{state[key]=value;}}
   };
-  const context = vm.createContext({ window, Event, console });
+  const context = vm.createContext({ window, Event, console, setTimeout:()=>0 });
   for (const file of ["core/CivicationTravelState.js","systems/civicationDayFlow.js"]) {
     vm.runInContext(read("js/Civication/"+file),context,{filename:file});
   }
   return { w:window, clock, opened, started:()=>started, act:()=>active, setAction:v=>{action=v;},
     completeToday:()=>{ completedDay=clock.dayIndex; },
+    loadBridge(){ vm.runInContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),context); return window.CivicationSpatialDayBridge; },
     flow:window.CivicationDayFlow, travel:window.CivicationTravelState };
 }
 
@@ -151,4 +152,52 @@ test("an old arrival, unassigned job, pre-private phase or paused trip cannot su
   s.travel.getActiveMapTrip=()=>({leg:{}});
   assert.equal(s.flow.openMuseumAfterShift(),false);
   assert.equal(s.opened.length,0);
+});
+
+test("after-work card reuses the leisure ledger once and keeps the dinner phase",()=>{
+  for (const [museum, nearby, kind, duration] of [
+    ["munch_museet","deichman_bjorvika","library_read",30],
+    ["nasjonalmuseet","radhusplassen","outdoor",15]
+  ]) {
+    const s=scenario(), work=place(museum), dest=JSON.parse(read(`data/places/by/oslo/places/${nearby}.json`));
+    s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>id===nearby?dest:null,getPlaces:()=>[dest]};
+    s.w.CivicationCityMap={get:id=>id==="deichman_bjorvika"?{buildingTypeId:"building_library_urban",mapFunction:"learning_and_reflection_place"}:null};
+    s.w.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
+    const bridge=s.loadBridge();
+    s.flow.selectMuseumWorkplace(museum);
+    assert.equal(s.travel.takeMapTravel(work,s.travel.previewMapTravel(work)).ok,true);
+    s.flow.goToWork();
+    s.clock.phase="dinner";s.clock.currentMinutes=1020;s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>1140;
+    s.setAction({slot:"private_dinner"});
+    assert.equal(bridge.afterShiftActivityHtml(nearby),"");
+    s.completeToday();
+    assert.equal(bridge.afterShiftActivityHtml(nearby),"","must walk to the place first");
+    assert.equal(s.travel.takeMapTravel(dest,s.travel.previewMapTravel(dest)).ok,true);
+    const start=s.clock.currentMinutes;
+    assert.equal(s.flow.museumAfterShiftActivity(nearby),kind);
+    assert.equal(bridge.outdoorActivityQuote(nearby,kind==="outdoor"?"library_read":"library_project"),null);
+    assert.match(bridge.afterShiftActivityHtml(nearby),/data-civi-outdoor-place/);
+    assert.equal(s.clock.currentMinutes,start,"reading the card must not spend game time");
+    const q=bridge.outdoorActivityQuote(nearby,kind);
+    assert.equal(q.duration,duration);
+    s.setAction({isTaskGate:true});
+    assert.equal(bridge.completeOutdoorActivity(q).ok,false,"an intervening mandatory task takes precedence");
+    s.setAction({slot:"private_dinner"});
+    s.clock.cultureEventProgress={dayIndex:19};
+    assert.equal(bridge.completeOutdoorActivity(q).ok,false,"a show in progress takes precedence");
+    delete s.clock.cultureEventProgress;
+    assert.equal(bridge.completeOutdoorActivity(q).ok,true);
+    assert.equal(bridge.completeOutdoorActivity(q).ok,false);
+    assert.match(bridge.afterShiftActivityHtml(nearby),/gjennomført i dag/);
+    assert.equal(s.clock.currentMinutes,start+duration);
+    assert.equal(s.clock.phase,"dinner");
+    assert.equal(bridge.getLeisureHistory().length,1);
+    const receipt=bridge.getLeisureHistory()[0];
+    assert.equal(receipt.costNok,0);
+    assert.equal(receipt.kind,kind);
+    assert.equal(receipt.placeId,nearby);
+    s.clock.dayIndex++;
+    assert.equal(bridge.afterShiftActivityHtml(nearby),"");
+    assert.equal(bridge.getLeisureHistory().length,1);
+  }
 });
