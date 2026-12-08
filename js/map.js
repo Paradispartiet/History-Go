@@ -870,7 +870,6 @@
         entry.label.style.visibility = "hidden";
       }
     }
-
     function scheduleNativeDetailLabelLayout() {
       if (nativeLabelLayoutPending) return;
       if (typeof window.requestAnimationFrame !== "function") {
@@ -883,7 +882,6 @@
         updateNativeDetailLabelVisibility();
       });
     }
-
     function updateNativeDetailLabelVisibility() {
       if (!MAP) return;
       hideNativeDetailLabels();
@@ -930,7 +928,6 @@
         if (!accepted) label.style.display = "none";
       }
     }
-
     function syncMapLogoFeatureState(entry, visible) {
       if (!MAP || !MAP.getSource(SRC)) return;
       const id = entry.element.dataset.placeId;
