@@ -39,6 +39,17 @@ on:
       - 'tests/fagverk-release-manifest.test.mjs'
       - 'tests/vitenskap-teknologi-category-contract.test.mjs'
       - '.github/workflows/fagverk-vitenskap-pilot.yml'
+      - "reports/fagverk/vitenskap-holistic-university-breadth-completion-audit.json"
+      - "reports/fagverk/vitenskap-holistic-quality-review-audit.json"
+      - "reports/fagverk/vitenskap-theory-integrity-audit.json"
+      - "reports/fagverk/vitenskap-*-coverage-audit.json"
+      - "scripts/audit-fagverk-vitenskap-holistic-university-breadth-completion.mjs"
+      - "scripts/audit-fagverk-vitenskap-holistic-quality-review.mjs"
+      - "scripts/audit-fagverk-vitenskap-*-coverage.mjs"
+      - "tests/fagverk-vitenskap-holistic-university-breadth-completion.test.mjs"
+      - "tests/fagverk-vitenskap-holistic-quality-review.test.mjs"
+      - "tests/fagverk-vitenskap-*-coverage.test.mjs"
+      - ".github/workflows/fagverk-vitenskap-holistic-university-breadth-completion.yml"
   workflow_dispatch:
 
 permissions:
@@ -54,6 +65,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Broad pilot: preserve all data for the additional Teknologi contracts.
+          sparse-checkout: |
+            .github
+            data
+            scripts
+            js
+            tests
+            reports
+            README
+            docs
+            tools
+            backend
+            frontend
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -221,3 +251,30 @@ jobs:
           node tools/validate-teknologi-ontology-v2_2.mjs
           node tools/validate-teknologi-evidence-v2_3.mjs
           node scripts/validate-teknologi-editorial-v3.mjs
+
+      - name: Verify holistic completion report and contract
+        run: |
+          node --check scripts/audit-fagverk-vitenskap-holistic-university-breadth-completion.mjs
+          node scripts/audit-fagverk-vitenskap-holistic-university-breadth-completion.mjs
+          node --test tests/fagverk-vitenskap-holistic-university-breadth-completion.test.mjs
+
+      - name: Verify explicit holistic quality review when material prerequisites are closed
+        run: |
+          if [ -f data/fag/vitenskap/vitenskap_holistic_quality_review_v1.json ]; then
+            node --check scripts/audit-fagverk-vitenskap-holistic-quality-review.mjs
+            node scripts/audit-fagverk-vitenskap-holistic-quality-review.mjs
+          node --test tests/fagverk-vitenskap-holistic-quality-review.test.mjs
+          fi
+
+      - name: Preserve substantive editorial coverage gates
+        run: |
+          node --test tests/fagverk-vitenskap-methods-models-coverage.test.mjs
+          node --test tests/fagverk-vitenskap-institutions-knowledge-places-coverage.test.mjs
+          node --test tests/fagverk-vitenskap-society-power-ethics-coverage.test.mjs
+          node --test tests/fagverk-vitenskap-digital-science-data-infrastructure-coverage.test.mjs
+          node --test tests/fagverk-vitenskap-natural-science-medicine-environment-coverage.test.mjs
+          node --test tests/fagverk-vitenskap-paradigms-theories-truth-coverage.test.mjs
+
+      - name: Preserve existing Vitenskap progression gates
+        run: |
+          node scripts/audit-fagverk-vitenskap-medicine-biomedicine-public-health-fulltext.mjs

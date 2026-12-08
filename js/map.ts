@@ -11,7 +11,7 @@
   let queuedStyleMode = null;
   let isApplyingStyle = false;
 
-  let START = { lat: 59.9139, lon: 10.7522, zoom: 13 };
+  let START = { lat: 59.921, lon: 10.7522, zoom: 13.4 };
 
   let PLACES = [];
   let visited = {};
@@ -105,7 +105,7 @@
   const STYLE_STORAGE_KEY = "hg_map_style_mode";
   const STYLE_MODE_STANDARD = "standard";
   const STYLE_MODE_SATELLITE = "satellite";
-  const DEFAULT_MAP_PITCH = 35;
+  const DEFAULT_MAP_PITCH = 18;
   const STYLE_URL_STANDARD = "https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json";
 
   const SRC = "hg-places";
@@ -507,27 +507,27 @@
 
   function getStandardFillPaint(layerName) {
     if (/water|ocean|river|lake|canal|reservoir/.test(layerName)) {
-      return { color: "#8fcbe6", opacity: 0.94 };
+      return { color: "#527e9f", opacity: 0.94 };
     }
 
     if (/park|grass|green|garden|pitch/.test(layerName)) {
-      return { color: "#bde7ad", opacity: 0.72 };
+      return { color: "#a6bc91", opacity: 0.72 };
     }
 
     if (/wood|forest|natural|landcover|cemetery/.test(layerName)) {
-      return { color: "#a8d99b", opacity: 0.62 };
+      return { color: "#8eaa7b", opacity: 0.62 };
     }
 
     if (/landuse|farmland|meadow|scrub/.test(layerName)) {
-      return { color: "#d6ead0", opacity: 0.52 };
+      return { color: "#c8d6b4", opacity: 0.52 };
     }
 
     if (/building/.test(layerName)) {
-      return { color: "#e1d7c8", opacity: 0.48 };
+      return { color: "#d6c5ab", opacity: 0.48 };
     }
 
     if (/land|earth/.test(layerName)) {
-      return { color: "#f3efe5", opacity: 1 };
+      return { color: "#f2e8d5", opacity: 1 };
     }
 
     return null;
@@ -567,7 +567,7 @@
   function getStandardLabelPaint(layerName) {
     if (/road|transportation|highway|street/.test(layerName)) {
       return {
-        color: "#776f64",
+        color: "#63594c",
         haloColor: "rgba(250,247,239,0.88)",
         haloWidth: 0.9,
         haloBlur: 0.25,
@@ -577,7 +577,7 @@
 
     if (/water|marine/.test(layerName)) {
       return {
-        color: "#2d7598",
+        color: "#163b59",
         haloColor: "rgba(235,247,251,0.86)",
         haloWidth: 1.05,
         haloBlur: 0.25,
@@ -587,7 +587,7 @@
 
     if (/poi|park/.test(layerName)) {
       return {
-        color: "#4f7650",
+        color: "#365d3e",
         haloColor: "rgba(248,246,238,0.88)",
         haloWidth: 1.05,
         haloBlur: 0.25,
@@ -597,7 +597,7 @@
 
     if (/place|settlement|city|town|village/.test(layerName)) {
       return {
-        color: "#3f4b55",
+        color: "#263c4d",
         haloColor: "rgba(250,247,239,0.92)",
         haloWidth: 1.2,
         haloBlur: 0.22,
@@ -606,7 +606,7 @@
     }
 
     return {
-      color: "#5a625f",
+      color: "#46504b",
       haloColor: "rgba(250,247,239,0.88)",
       haloWidth: 1.0,
       haloBlur: 0.24,
@@ -627,7 +627,7 @@
       const layerType = layer.type;
 
       if (layerType === "background") {
-        setPaintPropertyIfSupported(id, "background-color", "#f3efe5");
+        setPaintPropertyIfSupported(id, "background-color", "#f2e8d5");
         continue;
       }
 
@@ -649,7 +649,7 @@
         }
 
         if (/water|river|stream/.test(layerName)) {
-          setPaintPropertyIfSupported(id, "line-color", "#6bb7d9");
+          setPaintPropertyIfSupported(id, "line-color", "#527e9f");
           setPaintPropertyIfSupported(id, "line-opacity", 0.72);
         }
         continue;
@@ -881,9 +881,10 @@
   function mapBadgeDiameter(zoom) {
     // Keep distant icons tiny; accelerate growth from street-level zoom.
     const distant = 2 * Math.pow(1.3, Math.min(zoom, 11) - 8);
-    if (zoom <= 11) return Math.max(1, distant);
+    if (zoom <= 11) return Math.max(1, distant * 0.5);
     const close = distant * Math.pow(1.6, Math.min(zoom, 16) - 11);
-    return Math.min(160, close + 18 * Math.max(0, zoom - 16));
+    const overviewScale = Math.min(1, 0.5 + 0.5 * Math.max(0, zoom - 14));
+    return Math.min(160, (close + 18 * Math.max(0, zoom - 16)) * overviewScale);
   }
 
   function badgeCategoryId(value) {

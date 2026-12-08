@@ -802,9 +802,11 @@ if (canTag) {
     const options = presentation.options;
     const answerIndex = presentation.answerIndex;
 
-    qs.q.textContent = q.question || q.text || "";
-    qs.choices.innerHTML = options.map((opt, idx) =>
-      '<button data-idx="' + idx + '">' + opt + '</button>'
+    // Display translated text only. recordAnswer below still receives canonical q/options.
+    const view = window.HG_I18N?.localizeQuizQuestion?.(q, presentation, targetId);
+    qs.q.textContent = view?.question ?? (q.question || q.text || "");
+    qs.choices.innerHTML = (view?.options ?? options).map((opt, idx) =>
+      '<button data-idx="' + idx + '">' + esc(opt) + '</button>'
     ).join("");
     qs.progress.textContent = progressPrefix
       ? progressPrefix + " • " + (i + 1) + "/" + questions.length
@@ -1068,7 +1070,8 @@ if (setList.length) {
   const remainingAfterThis = alreadyCompleted
     ? remainingBefore
     : Math.max(totalSets - (completedBefore + 1), 0);
-  const setName = s(block?.title || block?.name || block?.label || "");
+  const originalSetName = s(block?.title || block?.name || block?.label || "");
+  const setName = window.HG_I18N?.localizeQuizSetTitle?.(tid, block, originalSetName) ?? originalSetName;
   const setIndexLabel = tfUI("ui.quiz.setIndexOfTotal", "Sett {current}/{total}", { current: setIndex + 1, total: totalSets });
   const titleSuffix = setName
     ? `${setName} · ${setIndexLabel}`
@@ -1197,7 +1200,7 @@ if (setList.length) {
           domain: categoryId,
           categoryId,
           conceptIds: Array.isArray(meta?.conceptsCorrect) ? meta.conceptsCorrect : [],
-          tags: [setMeta.set_id, setName].filter(Boolean),
+          tags: [setMeta.set_id, originalSetName].filter(Boolean),
           correct,
           total,
           percent
@@ -1404,13 +1407,14 @@ if (perfect) {
         return false;
       }
 
-      const setName = s(block?.title || block?.name || block?.label || requestedSetId);
+      const canonicalSetName = s(block?.title || block?.name || block?.label || requestedSetId);
+      const setName = window.HG_I18N?.localizeQuizSetTitle?.(tid, block, canonicalSetName) ?? canonicalSetName;
       localStorage.setItem("hg_active_set", requestedSetId);
       openQuiz();
       runQuizFlow({
         title: person ? person.name : (place ? place.name : tt("ui.quiz.title", "Quiz")),
-        titleSuffix: `${setName} · Repetisjon`,
-        progressPrefix: "Repetisjon",
+        titleSuffix: `${setName} · ${tt("ui.quiz.review", "Repetisjon")}`,
+        progressPrefix: tt("ui.quiz.review", "Repetisjon"),
         targetId: tid,
         questions,
         autoClose: false,
@@ -1438,8 +1442,8 @@ if (perfect) {
           setTimeout(() => {
             openQuizSummary({
               title: person ? person.name : (place ? place.name : tt("ui.quiz.title", "Quiz")),
-              lead: "Repetisjon fullført",
-              meta: `Score: ${correct}/${total} · Ingen nye poeng`,
+              lead: tt("ui.quiz.reviewCompleted", "Repetisjon fullført"),
+              meta: `${tfUI("ui.quiz.score", "Score: {correct}/{total}", { correct, total })} · ${tt("ui.quiz.noNewPoints", "Ingen nye poeng")}`,
               primaryText: tt("ui.quiz.done", "Ferdig"),
               onPrimary: () => {},
               secondaryText: "",

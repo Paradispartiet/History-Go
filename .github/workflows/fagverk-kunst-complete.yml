@@ -9,6 +9,41 @@ on:
       - 'tests/fagverk-kunst-*.test.mjs'
       - 'reports/fagverk/kunst-*-audit.json'
       - '.github/workflows/fagverk-kunst-complete.yml'
+      - 'data/fagverk/kunst/estetisk-sprak-og-form.json'
+      - 'data/fagverk/kunst/estetisk-sprak-og-form/**'
+      - 'reports/fagverk/kunst-phase3-audit.json'
+      - 'reports/fagverk/kunst-*-phase4-audit.json'
+      - 'scripts/materialize-kunst-estetisk-sprak-form-phase4.mjs'
+      - '.github/workflows/fagverk-kunst-estetisk-sprak-form-phase4.yml'
+      - 'data/fagverk/kunst/felt-og-institusjon.json'
+      - 'data/fagverk/kunst/felt-og-institusjon/**'
+      - 'reports/fagverk/kunst-felt-institusjon-phase4-audit.json'
+      - 'reports/fagverk/subject-baseline.json'
+      - 'scripts/audit-fagverk-kunst-phase3.mjs'
+      - 'scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs'
+      - 'scripts/materialize-kunst-felt-institusjon-phase4.mjs'
+      - 'tests/fagverk-kunst-phase3.test.mjs'
+      - 'tests/fagverk-kunst-felt-institusjon-phase4.test.mjs'
+      - '.github/workflows/fagverk-kunst-felt-institusjon-phase4.yml'
+      - 'data/fagverk/kunst/makt-og-legitimitet.json'
+      - 'data/fagverk/kunst/makt-og-legitimitet/**'
+      - 'scripts/materialize-kunst-makt-legitimitet-phase4.mjs'
+      - '.github/workflows/fagverk-kunst-makt-legitimitet-phase4.yml'
+      - 'data/fagverk/kunst/produksjon-og-praksis.json'
+      - 'data/fagverk/kunst/produksjon-og-praksis/**'
+      - 'reports/fagverk/kunst-produksjon-praksis-phase4-audit.json'
+      - 'scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs'
+      - 'scripts/materialize-kunst-produksjon-praksis-phase4.mjs'
+      - 'tests/fagverk-kunst-produksjon-praksis-phase4.test.mjs'
+      - '.github/workflows/fagverk-kunst-produksjon-praksis-phase4.yml'
+      - 'data/fagverk/kunst/publikum-og-offentlighet.json'
+      - 'data/fagverk/kunst/publikum-og-offentlighet/**'
+      - 'scripts/materialize-kunst-publikum-offentlighet-phase4.mjs'
+      - '.github/workflows/fagverk-kunst-publikum-offentlighet-phase4.yml'
+      - 'data/fagverk/kunst/tid-og-transformasjon.json'
+      - 'data/fagverk/kunst/tid-og-transformasjon/**'
+      - 'scripts/materialize-kunst-tid-transformasjon-phase4.mjs'
+      - '.github/workflows/fagverk-kunst-tid-transformasjon-phase4.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,9 +58,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Same data profile validated by Media; retain all shared package references.
+          sparse-checkout: |
+            data/fag
+            data/fagverk
+            data/quiz
+            data/knowledge
+            data/categories
+            data/badges
+            data/places
+            scripts
+            js
+            tests
+            reports
+            README
+            docs
+            tools
+            backend
+            frontend
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/audit-fagverk-kunst-complete.mjs
-      - run: node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs
-      - run: node scripts/build-fagverk-release-manifest.mjs --check
+      - name: Validate all existing chapter and domain contracts once
+        run: |
+          node --check scripts/materialize-kunst-estetisk-sprak-form-phase4.mjs
+          node --check scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs
+          node --check scripts/materialize-kunst-felt-institusjon-phase4.mjs
+          node --check scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs
+          node --check scripts/materialize-kunst-makt-legitimitet-phase4.mjs
+          node --check scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs
+          node --check scripts/materialize-kunst-produksjon-praksis-phase4.mjs
+          node --check scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs
+          node --check scripts/materialize-kunst-publikum-offentlighet-phase4.mjs
+          node --check scripts/audit-fagverk-kunst-publikum-offentlighet-phase4.mjs
+          node --check scripts/materialize-kunst-tid-transformasjon-phase4.mjs
+          node --check scripts/audit-fagverk-kunst-tid-transformasjon-phase4.mjs
+          node --check scripts/audit-fagverk-kunst-complete.mjs
+          node scripts/audit-fagverk-kunst-phase3.mjs
+          node scripts/audit-fagverk-kunst-felt-institusjon-phase4.mjs
+          node scripts/audit-fagverk-kunst-produksjon-praksis-phase4.mjs
+          node scripts/audit-fagverk-kunst-estetisk-sprak-form-phase4.mjs
+          node scripts/audit-fagverk-kunst-makt-legitimitet-phase4.mjs
+          node scripts/audit-fagverk-kunst-publikum-offentlighet-phase4.mjs
+          node scripts/audit-fagverk-kunst-tid-transformasjon-phase4.mjs
+          node scripts/audit-fagverk-kunst-complete.mjs
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node scripts/audit-fagverk-general-engine.mjs
+          node scripts/audit-fagverk-subject-inventory.mjs
+          node --test tests/fagverk-kunst-*.test.mjs tests/fagverk-general-engine.test.mjs tests/fagverk-subject-inventory.test.mjs tests/fagverk-kunst-phase3.test.mjs tests/fagverk-kunst-felt-institusjon-phase4.test.mjs tests/fagverk-kunst-produksjon-praksis-phase4.test.mjs

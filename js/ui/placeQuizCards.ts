@@ -33,6 +33,11 @@ export type PlaceQuizCardsRuntimeWindow = Window & typeof globalThis & {
     ) => unknown;
   };
   renderPlaceCardQuizData?: (card: QuizCardData) => string;
+  HG_I18N?: {
+    getLang?: () => string;
+    localizeQuizCard?: (card: QuizCardData) => QuizCardData;
+    t?: (key: string, fallback?: string) => string;
+  };
   HGQuizLoadAccelerator?: {
     prewarm?: () => unknown;
   };
@@ -134,7 +139,7 @@ function collectTargetIds(place: PlaceLike): string[] {
   return [...new Set(ids.filter(Boolean))];
 }
 
-function renderQuizCard(cardData: QuizCardData): string {
+function renderQuizCard(cardData: QuizCardData, translate: (key: string, fallback: string) => string): string {
   const questions = Array.isArray(cardData.questions)
     ? (cardData.questions as QuizCardQuestion[])
     : [];
@@ -173,17 +178,17 @@ function renderQuizCard(cardData: QuizCardData): string {
     )
     .join(" · ");
 
-  const title = escapeHTML(cardData.title || "Quizkort");
+  const title = escapeHTML(cardData.title || translate("ui.place.quizCard", "Quizkort"));
   const categoryId = normalizeKey(cardData.categoryId);
   const kicker = categoryId === "by"
-    ? "Byquiz"
+    ? translate("ui.place.cityQuiz", "Byquiz")
     : categoryId === "historie"
-      ? "Historiequiz"
+      ? translate("ui.place.historyQuiz", "Historiequiz")
       : categoryId === "litteratur"
-        ? "Litteraturquiz"
+        ? translate("ui.place.litteratureQuiz", "Litteraturquiz")
         : categoryId === "scenekunst"
-          ? "Scenekunstquiz"
-          : "Quizkort";
+          ? translate("ui.place.performingArtsQuiz", "Scenekunstquiz")
+          : translate("ui.place.quizCard", "Quizkort");
   const subtitle = escapeHTML(
     cardData.subtitle || `${questions.length} spørsmål · fasit nederst`
   );
@@ -191,12 +196,12 @@ function renderQuizCard(cardData: QuizCardData): string {
   return `
       <div class="pc-rendered-quiz-card">
         <div class="pc-rendered-quiz-head">
-          <div class="pc-rendered-quiz-kicker">${kicker}</div>
+          <div class="pc-rendered-quiz-kicker">${escapeHTML(kicker)}</div>
           <h3>${title}</h3>
           <p>${subtitle}</p>
         </div>
         <ol class="pc-rendered-quiz-list">${questionItems}</ol>
-        <div class="pc-rendered-quiz-answer-key"><strong>Fasit:</strong> ${answerHtml}</div>
+        <div class="pc-rendered-quiz-answer-key"><strong>${escapeHTML(translate("ui.place.answerKey", "Fasit:"))}</strong> ${answerHtml}</div>
       </div>
     `;
 }
@@ -292,10 +297,14 @@ export function createPlaceQuizCardsController(options: {
     ) as HTMLImageElement | null;
     if (!flipElement || !contentElement || !cardData) return false;
 
-    const signature = JSON.stringify(cardData);
+    const i18n = runtime.HG_I18N;
+    const language = i18n && typeof i18n.getLang === "function" ? i18n.getLang() : "nb";
+    const translate = (key: string, fallback: string): string => i18n && typeof i18n.t === "function" ? i18n.t(key, fallback) : fallback;
+    const view = i18n && typeof i18n.localizeQuizCard === "function" ? i18n.localizeQuizCard(cardData) : cardData;
+    const signature = JSON.stringify([language, cardData]);
     if (contentElement.dataset.quizCardSignature !== signature || !contentElement.querySelector(".pc-rendered-quiz-card")) {
       contentElement.innerHTML = runtime.renderPlaceCardQuizData
-        ? runtime.renderPlaceCardQuizData(cardData) : renderQuizCard(cardData);
+        ? runtime.renderPlaceCardQuizData(cardData) : renderQuizCard(view, translate);
       contentElement.dataset.quizCardSignature = signature;
     }
     contentElement.hidden = false;
@@ -309,7 +318,7 @@ export function createPlaceQuizCardsController(options: {
     }
 
     flipElement.classList.add("has-quiz-card");
-    flipElement.setAttribute("aria-label", "Vis quizkort");
+    flipElement.setAttribute("aria-label", translate("ui.attr.showQuizCard", "Vis quizkort"));
     return true;
   };
 

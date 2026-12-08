@@ -81,7 +81,7 @@ function openArt(a){
  section("Kjennetegn",a.kjennetegn);
  section("Leveområder",a.habitat?.biotop||a.bykontekst?.typiske_steder);
  section("Observasjonstips",a.observasjonstips);
- section("Når kan du se arten?",a.fenologi?.blomstring || a.fenologi?.sesong);
+ section("Når kan du se arten?",(kind==="fauna" ? [a.fenologi?.flytid,a.fenologi?.aktiv,a.fenologi?.blomstring,a.fenologi?.sesong] : [a.fenologi?.blomstring,a.fenologi?.sesong]).find(v=>list(v).length));
  section("Økologisk rolle",a.økologi?.rolle);
  section("I Oslo",a.bykontekst?.typiske_steder);
  section("Familie",a.taxonomy?.familie);

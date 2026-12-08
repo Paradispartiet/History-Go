@@ -2,6 +2,7 @@ name: Oslo bolk 05 — six-place real-app QA
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - .github/workflows/oslo-bolk05-real-app-qa.yml
       - tests/oslo-bolk05-real-app-browser.mjs
@@ -50,6 +51,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/oslo-bolk05-v42-knowledge-regression.test.mjs
   browser:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: ${{ matrix.place }} — 390/1440 card and complete quiz
     runs-on: ubuntu-latest
     timeout-minutes: 25

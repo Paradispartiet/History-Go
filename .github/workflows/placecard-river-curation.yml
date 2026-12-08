@@ -1,0 +1,94 @@
+name: River Places — PlaceCard curation
+
+on:
+  pull_request:
+    paths:
+      - "data/places/natur/oslo/places_oslo_natur_alnaelva_rute/alna_bryn.json"
+      - "data/runtime/place-open/alna_bryn.json"
+      - "data/brands/brands_by_place.json"
+      - "data/brands/brands_master.json"
+      - "data/quiz/natur/alna_bryn_sets.json"
+      - "data/quizcards/natur/topp10_natur_alna_v1_batch01.json"
+      - "tests/alna-bryn-placecard-collections-v2.test.mjs"
+      - "reports/place-production/alna-bryn-placecard-curation-v1.md"
+      - ".github/workflows/alna-bryn-placecard-curation.yml"
+      - "data/places/natur/oslo/places_oslo_natur_alnaelva_rute/alnaparken.json"
+      - "data/runtime/place-open/alnaparken.json"
+      - "data/quiz/natur/alnaparken_sets.json"
+      - "tests/alnaparken-placecard-collections-v2.test.mjs"
+      - "reports/place-production/alnaparken-placecard-curation-v1.md"
+      - ".github/workflows/alnaparken-placecard-curation.yml"
+      - "data/places/natur/oslo/places_oslo_natur_alnaelva_rute/svartdalen.json"
+      - "data/runtime/place-open/svartdalen.json"
+      - "data/quiz/natur/svartdalen_sets.json"
+      - "tests/svartdalen-placecard-collections-v2.test.mjs"
+      - "reports/place-production/svartdalen-placecard-curation-v1.md"
+      - ".github/workflows/svartdalen-placecard-curation.yml"
+      - "data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json"
+      - "data/runtime/place-open/myralokka.json"
+      - "data/quiz/natur/myralokka_sets.json"
+      - "data/quizcards/natur/topp10_natur_akerselva_v1_batch02.json"
+      - "tests/myralokka-placecard-collections-v2.test.mjs"
+      - "reports/place-production/myralokka-placecard-curation-v1.md"
+      - ".github/workflows/myralokka-placecard-curation.yml"
+      - "data/places/natur/oslo/places_oslo_natur_akerselvarute/voienfossen.json"
+      - "data/runtime/place-open/voienfossen.json"
+      - "data/quiz/historie/voienfossen_sets.json"
+      - "data/quizcards/historie/voienfossen_quizcard_v1.json"
+      - "tests/voienfossen-placecard-collections-v2.test.mjs"
+      - "reports/place-production/voienfossen-placecard-curation-v1.md"
+      - ".github/workflows/voienfossen-placecard-curation.yml"
+      - "data/places/natur/oslo/places_oslo_natur_akerselvarute/vulkan_industriomrade.json"
+      - "data/runtime/place-open/vulkan_industriomrade.json"
+      - "data/quiz/historie/vulkan_industriomrade_sets.json"
+      - "data/quizcards/historie/vulkan_industriomrade_quizcard_v1.json"
+      - "tests/vulkan-industriomrade-placecard-collections-v2.test.mjs"
+      - "reports/place-production/vulkan-industriomrade-placecard-curation-v1.md"
+      - ".github/workflows/vulkan-industriomrade-placecard-curation.yml"
+      - ".github/workflows/placecard-river-curation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  river-collections:
+    name: Verify six river PlaceCards, source data, quiz and photo parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # All six tests read JSON and production reports, not image binaries.
+          sparse-checkout: |
+            tests
+            data/brands
+            data/places/natur/oslo
+            data/places/production
+            data/runtime/place-open
+            data/quiz/natur
+            data/quiz/historie
+            data/quizcards/natur
+            data/quizcards/historie
+            reports/place-production
+      - name: Report checkout scope
+        run: |
+          git ls-files -t | awk '$1 == "S" { skipped++ } $1 != "S" { included++ } END { printf "Tracked files included: %d; sparse excluded: %d\n", included, skipped; if (!included || !skipped) exit 1 }'
+          git count-objects -vH
+          du -sh .git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run all six independent PlaceCard regression files
+        run: |
+          node --test tests/alna-bryn-placecard-collections-v2.test.mjs || failed=1
+          node --test tests/alnaparken-placecard-collections-v2.test.mjs || failed=1
+          node --test tests/svartdalen-placecard-collections-v2.test.mjs || failed=1
+          node --test tests/myralokka-placecard-collections-v2.test.mjs || failed=1
+          node --test tests/voienfossen-placecard-collections-v2.test.mjs || failed=1
+          node --test tests/vulkan-industriomrade-placecard-collections-v2.test.mjs || failed=1
+          exit "${failed:-0}"

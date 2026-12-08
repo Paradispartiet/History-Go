@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   make-portrait:
+    if: github.ref == 'refs/heads/production/oslo-sentrum-tinghuset-fagverk-20261022'
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:

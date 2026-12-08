@@ -1,0 +1,118 @@
+{
+  "status": "editorial_and_context_reviewed_staged_integration_pending",
+  "date": "2026-12-04",
+  "scope": "45 replacement candidates; no active quiz, Knowledge, description, runtime or manifest mutation",
+  "supersedes": "Preliminary audit note about answer positions: canonical 3.4 §7.1 requires both runtime shuffle and distributed stored answers. Candidates have 15/15/15. Giver verification wall is now resolved.",
+  "checks": {
+    "canonical_content_audit_command": "node /tmp/tigeren-content-audit.mjs --root /tmp/tigeren-candidate-check --strict --json /tmp/tigeren-candidate-content-result.json",
+    "script_source": "scripts/audit-quiz-content-quality.mjs at 0f1e046ac8b591eb998d4bcad98ad50e3bf2017c; unmodified copy used outside sparse checkout",
+    "content_audit": {
+      "filesScanned": 1,
+      "questionsScanned": 45,
+      "parseErrors": 0,
+      "theoryQuestions": 9,
+      "templateViolations": 0,
+      "optionLengthSignals": 0,
+      "repeatedOpenings": 0,
+      "balanceViolations": 0
+    },
+    "id_pairs_preserved": 45,
+    "set_ids_preserved": 7,
+    "normal_opening_questions": 14,
+    "claim_bindings_checked": 45,
+    "theory_bindings_checked": 7,
+    "answer_positions": [
+      15,
+      15,
+      15
+    ],
+    "git_diff_check": "passed",
+    "knowledge_units_schema_validated": 43,
+    "runtime_question_outcome_captures": 90
+  },
+  "editorial_review": {
+    "coverage": "All 45 candidates, options and feedback reviewed again; three peripheral biography facts replaced by object-specific making/unveiling facts. Main 42 follows approved six-set relative plan; three original art questions retained separately.",
+    "remaining_concerns": [
+      "Staged packages are not active runtime/Knowledge registration.",
+      "Descriptions still have a separately documented Godt mot/Sidste Sang discrepancy.",
+      "Translations and whole-catalog ordinary CI remain pending."
+    ],
+    "not_proven_by_checks": "Semantic quality, legitimate Knowledge ownership, runtime art binding and historical description corrections are not established by the content audit."
+  },
+  "knowledge_audit": "All 57 original linked IDs resolved in global registry of 11,760 units; partial By registry was not authoritative for absence.",
+  "quality_assessment": {
+    "correctness_and_evidence": {
+      "score": 4,
+      "evidence": "9 opened sources, source locators and 45 claim IDs; explicit measurement discrepancy."
+    },
+    "coverage_and_completion": {
+      "score": 3,
+      "evidence": "45 reviewed candidates; canonical main source brief/context plus separate art layer and ten mirrored QuizCard questions; active integration remains."
+    },
+    "editorial_quality": {
+      "score": 4,
+      "evidence": "All rows individually rewritten; bounded teaching applications and plausible alternatives; remaining scope concerns declared."
+    },
+    "technical_integrity": {
+      "score": 4,
+      "evidence": "Strict content audit and bindings, 43 unit schemas, 90 exact ID/claim runtime captures; registry replay and UI gates pending."
+    },
+    "responsibility": {
+      "score": 5,
+      "evidence": "Old Knowledge links only in inventory, not certified for new meanings; no award or activation changes."
+    },
+    "traceability": {
+      "score": 5,
+      "evidence": "Deterministic context from all source resolver inputs; canonical claim/kilde bindings, migration inventory and exact card mirror."
+    },
+    "total": 25,
+    "conclusion": "25/30 for the whole still-unactivated quiz delivery; local staging/source/context work is validated, active integration and translations remain."
+  },
+  "pending_gates": [
+    "Active Knowledge registry import",
+    "Active QuizCard and runtime art-layer binding",
+    "Translations",
+    "Description claim/hash correction",
+    "Ordinary CI and production review"
+  ],
+  "artifact_sha256": {
+    "data/quiz/production_briefs/by/tigeren.json": "76dba85432186e014bc93679bc116ce7f805f3f678618a818164655ae0bbec14",
+    "data/quiz/production_context/by/tigeren.json": "5bf2ce24899f72100aa0313d6225a6339a730ea010371a5b50f7470b1ea2c0c5",
+    "reports/quiz-production/tigeren-main-42-staged.json": "b5b174682332caeb5a7007a40db1cb4d3d5610e47a846e4c32fd672b55aadf03",
+    "reports/quiz-production/tigeren-art-3-staged.json": "887f84c12174e7692dcfaa4de8c97e47be9059c74488b046372aed125843b3e5",
+    "reports/quiz-production/tigeren-45-question-candidate.json": "d43066741d110b2ee3a52a9e2e72a416551a29a8dbde5e85c337240b56148e71",
+    "reports/quiz-production/tigeren-quizcard-staged.json": "fe8e65afff38dcea9e0c7e5f327003ba79b7f81c897b06ec1db3c3341c866139",
+    "reports/quiz-production/tigeren-knowledge-migration-20261204.json": "7bdd5f4ab19cdcb3589f63390434468d2c08ca9f838d2c65f2420688e888ca4d",
+    "reports/quiz-production/tigeren-source-brief-20261204.json": "d358948fd978cdd97d4fba1210a8542605780edfe5458587c143517fa6f13247"
+  },
+  "knowledge_migration_counts": {
+    "questions_linked_in_candidate": 45,
+    "unique_proposed_units": 43,
+    "existing_claim_ids_reused": 10,
+    "questions_reusing_existing_claims": 11,
+    "new_claim_ids": 33,
+    "old_units_preserved": 57
+  },
+  "knowledge_validation": {
+    "knowledge_unit_schema": "43/43 proposed units pass Draft 2020-12 schema",
+    "old_unit_snapshot": "57/57 records exactly equal to original global registry",
+    "runtime_capture": "45 questions × correct and incorrect = 90 captures; exact primary ID and claim; incorrect never mastered; no read evidence before continuation",
+    "runtime_scope": "Pinned canonical TypeScript engine loaded through Node type stripping; no UI, registry integration or personal-user store mutated."
+  },
+  "known_activation_blocker": "Runtime/active registry/QuizCard integration, translations and description claim/hash repair remain. Canonical source brief, target registration, deterministic context, progression and theory checks now pass.",
+  "preservation_regression": "6/6 current tests pass, including the staged QuizCard mirror and safe single-card replacement. Earlier five preservation cases remain covered.",
+  "production_context_validation": {
+    "profile": "rich_6x7",
+    "canonical_context": "data/quiz/production_context/by/tigeren.json",
+    "checks": "reports/quiz-production/tigeren-production-context-check-20261204.json",
+    "normal_opening": 14,
+    "fact": 21,
+    "context": 12,
+    "concept_theory": 9,
+    "theory_bound": 7,
+    "method_bound": 3,
+    "supplemental_art_questions": 3,
+    "quizcard_mirrored_questions": 10,
+    "original_id_pairs_retained": 45
+  }
+}

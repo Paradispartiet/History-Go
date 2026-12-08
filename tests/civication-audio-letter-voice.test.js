@@ -231,7 +231,7 @@ test("environment sound is opt-in and stops before listening", () => {
   const end = source.indexOf("  const AUDIO_RATES", begin);
   const voiceCode = source.slice(begin, end);
   assert.ok(voiceCode.indexOf("stopStoryAudio();") < voiceCode.indexOf("recognition.start();"));
-  assert.match(source, /if \(index >= segments.length\) \{\s*stopAtmosphere\(\)/);
+  assert.match(source, /if \(index >= segments.length\) \{\s*audioCheckpoint = null;\s*persistStoryCheckpoint\(fingerprint, null\);\s*stopAtmosphere\(\)/);
 });
 
 
@@ -278,7 +278,7 @@ test("explicit inbox handoff survives delayed mail loading but not cancellation 
 
 test("spoken calendar markers follow the actual day, authored phase and role", () => {
   const start = source.indexOf("  function audioDayPhase(");
-  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force] */", start);
+  const end = source.indexOf("  /** @param {HTMLElement} panel @param {boolean} [force]", start);
   assert.ok(start > 0 && end > start);
   const marker = vm.runInNewContext("(function() {" + source.slice(start, end) + "; return audioDayPhase; })()");
   const morning = marker(7, "Morgen", "worker", false);
@@ -406,9 +406,13 @@ test("narration spaces character speech and choices and cancels a pending pause"
   let timerId = 0;
   let handsFreeStarts = 0;
   const gainTargets = [];
+  const checkpoints = new Map();
   const scene = {
     querySelector: selector => ({textContent: selector === "h3" ? "På kontoret" : "Kan du komme inn?"}),
-    getAttribute: name => name === "data-lifestory-speaker" ? "kollega" : "true"
+    getAttribute: name => ({
+      "data-lifestory-speaker": "kollega",
+      "data-lifestory-audio-scene": "rommet_01_melding"
+    })[name] || "true"
   };
   const panel = {querySelector: selector => selector === ".civi-lifestory-scene" ? scene : null};
   const buttons = ["A. Ja", "B. Nei"].map(textContent => ({
@@ -416,14 +420,19 @@ test("narration spaces character speech and choices and cancels a pending pause"
   }));
   const context = {
     window: {
+      sessionStorage: {
+        getItem: key => checkpoints.get(key) ?? null,
+        setItem: (key, value) => checkpoints.set(key, value),
+        removeItem: key => checkpoints.delete(key)
+      },
+      Audio: class { constructor() { throw new Error("Renholder skal bruke oppleseren"); } },
       SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
       speechSynthesis: {speak: utterance => spoken.push(utterance), cancel() {}},
       setTimeout(callback, delay) { timers.set(++timerId, {callback, delay}); return timerId; },
       clearTimeout: id => timers.delete(id)
     },
-    state: null, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
-    storyClip: null, sisteKonsekvens: null,
-    audioUtterance: null, audioKey: "", audioEnabled: true, voiceSession: null,
+    state: {rolle: "renholder"}, audioOwner: null, audioGeneration: 0, audioPauseTimer: 0,
+    audioUtterance: null, audioKey: "", audioCheckpoint: null, audioEnabled: true, voiceSession: null,
     atmosphereDucked: false, atmosphereLevel: 0, ATMOSPHERE_LEVELS: [0.04],
     atmosphereContext: {currentTime: 1},
     atmosphereGain: {gain: {cancelScheduledValues() {}, setTargetAtTime: value => gainTargets.push(value)}},
@@ -451,6 +460,7 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.at(-1).voice.name, "forteller");
   advance(520);
   assert.equal(spoken.at(-1).voice.name, "kollega");
+  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
   assert.notEqual(spoken.at(-1).rate, 0.95);
   assert.notEqual(spoken.at(-1).pitch, 1);
   advance(600);
@@ -467,6 +477,8 @@ test("narration spaces character speech and choices and cancels a pending pause"
   advance(420);
   spoken.at(-1).onend();
   assert.equal(handsFreeStarts, 1);
+  assert.equal(context.audioCheckpoint, null);
+  assert.equal(checkpoints.size, 0);
 
   api.readStoryAudio(panel, true);
   spoken.at(-1).onend();
@@ -478,12 +490,77 @@ test("narration spaces character speech and choices and cancels a pending pause"
   assert.equal(spoken.length, count);
   assert.equal(handsFreeStarts, 1);
 
+  // Explicit play resumes an interrupted segment, not the title. Replay
+  // remains an explicit restart and a cancelled callback cannot advance it.
+  api.readStoryAudio(panel, true);
+  advance(520);
+  const interrupted = spoken.at(-1);
+  assert.equal(interrupted.text, "Kan du komme inn?");
+  api.stopStoryAudio();
+  const stored = checkpoints.get("civication.audio.checkpoint.v1");
+  assert.equal(JSON.parse(stored).segment, "1");
+  assert.ok(!stored.includes("Kan du komme inn?"));
+  assert.ok(!stored.includes("På kontoret"));
+  context.audioCheckpoint = null;
+  context.audioKey = "";
+  context.audioEnabled = false;
+  const beforeReloadPlay = spoken.length;
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.length, beforeReloadPlay);
+  context.audioEnabled = true;
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, interrupted.text);
+  interrupted.onend();
+  assert.equal(timers.size, 0);
+  spoken.at(-1).onend();
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  api.stopStoryAudio();
+  api.readStoryAudio(panel, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+
+  // Previous starts the preceding segment and ignores the cancelled speech.
+  advance(520);
+  advance(600);
+  advance(380);
+  assert.equal(spoken.at(-1).text, "Alternativ A. Ja");
+  const cancelledChoice = spoken.at(-1);
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "Alternativer.");
+  cancelledChoice.onend();
+  assert.equal(timers.size, 0);
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "Kan du komme inn?");
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  api.readStoryAudio(panel, true, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  assert.equal(handsFreeStarts, 1);
+
   context.audioCastEnabled = false;
   api.readStoryAudio(panel, true);
   advance(520);
   assert.equal(spoken.at(-1).voice.name, "forteller");
   assert.equal(spoken.at(-1).rate, 0.95);
   assert.equal(spoken.at(-1).pitch, 1);
+
+  // A damaged checkpoint or unavailable storage cannot block playback.
+  api.stopStoryAudio();
+  context.audioCheckpoint = null;
+  checkpoints.set("civication.audio.checkpoint.v1", "{bad json");
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+  api.stopStoryAudio();
+  context.audioCheckpoint = null;
+  context.window.sessionStorage = {getItem() { throw Error("blocked"); }, setItem() { throw Error("blocked"); }};
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "På kontoret");
+
+  const consequence = {textContent: "Kari fordeler rommene på nytt."};
+  panel.querySelector = selector => selector === ".civi-lifestory-konsekvens > p" ? consequence : null;
+  api.readStoryAudio(panel, true, true);
+  assert.equal(spoken.at(-1).text, "Konsekvens. Kari fordeler rommene på nytt.");
 });
 
 test("phone dialogue is read faster than a letter from the same sender", () => {
@@ -492,42 +569,6 @@ test("phone dialogue is read faster than a letter from the same sender", () => {
   const delivery = vm.runInNewContext(source.slice(begin, end) + "; storyDelivery");
   assert.ok(delivery("kollega", "Hei.", 0.95, "telefon").rate > delivery("kollega", "Hei.", 0.95, "brev").rate);
   assert.equal(delivery("", "Hei.", 0.95, "telefon").rate, 0.95);
-});
-
-test("recorded pilot clips finish, fall back, and ignore errors after stop", () => {
-  const begin = source.indexOf("  function stopStoryAudio()");
-  const end = source.indexOf("  function updateAtmosphereGain()", begin);
-  let clip, timeout;
-  const events = [];
-  const context = {
-    state: {rolle: "renholder"}, audioGeneration: 0, audioPauseTimer: 0,
-    atmosphereDucked: false, storyClip: null, audioUtterance: null,
-    AUDIO_RATES: [1], audioRateIndex: 0, stopAtmosphere() {},
-    window: {
-      Audio: class {
-        constructor(url) { this.url = url; clip = this; }
-        play() { return Promise.resolve(); }
-        pause() {}
-      },
-      setTimeout(callback) { timeout = callback; return 1; },
-      clearTimeout() {}
-    }
-  };
-  const api = vm.runInNewContext(source.slice(begin, end) +
-    "; ({renholderPilotClip, playStoryClip, stopStoryAudio})", context);
-  const url = api.renholderPilotClip("rommet_01_melding", "spor_amina");
-  assert.match(url, /rommet_01_melding\/spor_amina\.mp3$/);
-  assert.equal(api.renholderPilotClip("rommet_01_melding", "unknown"), "");
-  const play = () => api.playStoryClip(url, () => events.push("ended"), () => events.push("fallback"));
-  play();
-  clip.onplaying();
-  clip.onended();
-  play();
-  timeout();
-  play();
-  api.stopStoryAudio();
-  clip.onerror();
-  assert.deepEqual(events, ["ended", "fallback"]);
 });
 
 test("Renholder pilot cues play in two short vibration pulses or a door and three steps", () => {

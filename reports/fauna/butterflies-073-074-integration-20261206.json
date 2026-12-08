@@ -1,0 +1,99 @@
+{
+  "schema": "history-go-fauna-integration-audit-v1",
+  "date": "2026-12-06",
+  "baseline": "7f96e0af7eb14ca75386cc9eba650dbd84f97456",
+  "illustrations": [
+    73,
+    74
+  ],
+  "sourceReview": {
+    "authors": [
+      "Leif Aarvik",
+      "Hallvard Elven"
+    ],
+    "publishers": [
+      "Naturhistorisk museum, Universitetet i Oslo",
+      "Norsk entomologisk forening"
+    ],
+    "references": [
+      "https://artsdatabanken.no/arter/takson/29854/beskrivelse",
+      "https://artsdatabanken.no/arter/takson/29783/beskrivelse"
+    ],
+    "method": "Authored descriptions read in full; broad visible characters reviewed against descriptions. No photo comparison or diagnostic certification claimed."
+  },
+  "recordChanges": {
+    "source": "data/natur/fauna/sommerfugler_oslo.json",
+    "restoredIds": [
+      "emne_fauna_sommerfugl_neslesommerfugl",
+      "emne_fauna_sommerfugl_sitronsommerfugl"
+    ],
+    "curatedFields": [
+      "kjennetegn",
+      "fenologi",
+      "source_urls"
+    ],
+    "allOtherLegacyFieldsPreserved": true,
+    "legacyFileUnchanged": true,
+    "remainingUnreviewedEntriesNotActivated": 24,
+    "quiz": "Original references retained; playable quiz not certified in this illustration scope."
+  },
+  "preservation": {
+    "previousIllustrations": 72,
+    "previousRegistryEntriesUnchanged": 72,
+    "previousRuntimeRecordsUnchanged": 436,
+    "uniqueFaunaIdsAfter": 438
+  },
+  "metadataCorrection": "Dagpåfugløye #72 encoding text corrected to landscape V3 PNG; no binary or hash changed.",
+  "validation": {
+    "staticContracts": "76/76",
+    "browser": "Both new species at 390/1440 px, including image failure and legacy SVG. Eight final screenshots reviewed.",
+    "natureMaps": "5/5; no missing references",
+    "placePayloads": "1538/1538",
+    "previousBrowserAssertions": "Unchanged byte-for-byte after removing new blocks and restoring count label"
+  },
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 5,
+    "visual": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "gatePassed": true,
+    "evidence": "76 static contracts passed. Both new species tested using their unchanged production browser assertion blocks at 390 and 1440 px, including WebP failures and legacy SVG fallback. Eight card/detail screenshots manually reviewed. All 72 prior registry entries and 436 previous runtime records unchanged. Five nature maps and 1538 generated place payloads validated. GitHub CI, merge and deployment pending. Fine diagnostic structures are not certified."
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/fauna-approval/neslesommerfugl-card-390.png",
+      "sha256": "12e6255e5a778125968d66004e4ab8e4bbd39101f48f2749b11d94cc4e56a5c4"
+    },
+    {
+      "path": "artifacts/fauna-approval/neslesommerfugl-detail-390.png",
+      "sha256": "ea85c6139c2981061af6ba55b62a52c5574ea5e1eed7015587166c78f9d6aed9"
+    },
+    {
+      "path": "artifacts/fauna-approval/neslesommerfugl-card-1440.png",
+      "sha256": "5295a0528aa3d2ad2a925fd5faf16b6d11b4f5e63aea2828f06abea692d3d523"
+    },
+    {
+      "path": "artifacts/fauna-approval/neslesommerfugl-detail-1440.png",
+      "sha256": "a100ed210f3fa41a64fdc93db611ba708136cd603199bcb5e340f8f66e85309f"
+    },
+    {
+      "path": "artifacts/fauna-approval/sitronsommerfugl-card-390.png",
+      "sha256": "b2ff8809f449fbd5fb8b4e6fb70a470c8ffc543ae6fad40200c8f958676df9d0"
+    },
+    {
+      "path": "artifacts/fauna-approval/sitronsommerfugl-detail-390.png",
+      "sha256": "22addaec84e89957050cee5e461a99507b82ba5a869939cddc8351594377e112"
+    },
+    {
+      "path": "artifacts/fauna-approval/sitronsommerfugl-card-1440.png",
+      "sha256": "03ae2b2112c5f00b12a4be30deb111bf4f89f668dad8df1e2bbdf5d0b79c3c89"
+    },
+    {
+      "path": "artifacts/fauna-approval/sitronsommerfugl-detail-1440.png",
+      "sha256": "3ff3bcb9ac1653174abd3457a9a84f3e68815fe3c79910501174f3731e24d71f"
+    }
+  ]
+}
