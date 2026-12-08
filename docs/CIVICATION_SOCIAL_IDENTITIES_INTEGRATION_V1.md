@@ -220,3 +220,32 @@ tilfeldig gjenopptreden før eller etter og at Munch går selv om
 spilleren takker nei. Avgrenset kvalitetsvurdering: korrekthet 5,
 dekning 4, design 4, teknisk 5, ansvarlighet 5 og vedlikehold 4.
 27/30 for denne piloten, ikke en publiseringsgodkjenning.
+
+### Fra opptjent personkort til Civication (8. desember 2026)
+
+I lokal mobil Chromium (390 × 844), med tom samling og ordinær
+digital quiz, åpnet jeg Karl Johans gate → Personer → Edvard Munch.
+Personquizens knapp var synlig, men gjorde ingenting. Personkortet
+bruker nå den ordinære quizruten direkte, med index-lenke fra flater
+uten en router. Det er ingen egen quizmotor eller utvidet tilgang.
+
+Det riktige svaret i det eksisterende settet ga ett Munch-kort.
+Ingen fysisk besøksstatus ble registrert, og verken samling,
+spillklokke eller avtale var injisert. Belønningskortet forklarer
+nå forskjellen på Munch og den simulerte figuren og har en frivillig
+«Åpne Civication»-lenke. Den starter ikke en avtale eller en
+innsjekking. «Fortsett» beholder den vanlige personprofilen.
+
+Jeg fulgte lenken i samme nettleser. Dag 3 kom invitasjonen; på
+dag 4 ble kl. 15:22 og ankomsten i parken bevart etter omlasting.
+Turen 16:20–16:50 ga én kvittering og én relasjonsendring.
+Begge var registrert da dag 5 startet kl. 08:00, med kortet
+fortsatt i History Go-samlingen. Ingen innlogget produksjonsprøve.
+
+Fire målrettede Civication-testfiler, tre knappekontroller og
+History Go-returtesten bestod lokalt. To uendrede tester av
+Rådhus/Kirsten Sand feilet også på utgangspunktet fordi de
+forventede profilene manglet i grenens persondata. De ble ikke
+skjult eller endret. Avgrenset kvalitetsvurdering for koblingen:
+korrekthet 5, dekning 4, design 4, teknisk 5, ansvarlighet 5 og
+vedlikehold 4 (27/30, ikke en publiseringsgodkjenning).

@@ -1917,6 +1917,12 @@ window.showRewardPerson = function(person) {
 
         <img id="rewardCardImg" src="${card}" class="reward-card-img">
 
+        ${person.id === "edvard_munch" ? `
+          <p class="hg-section" data-civication-person-next>
+            I Civication kan en simulert Munch invitere deg på tur.
+            <a href="Civication.html">Åpne Civication</a>
+          </p>` : ""}
+
         ${
           knowledgeBlocks || triviaList.length
             ? `
