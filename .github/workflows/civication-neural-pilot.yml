@@ -1,0 +1,64 @@
+name: Civication neural voice pilot
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/civication-neural-pilot.yml'
+      - 'scripts/civication/chatterbox_cpu_profile.py'
+  workflow_dispatch:
+concurrency:
+  group: civication-neural-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  inference:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'codex/civication-chatterbox-runner-pilot' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Set temporary model directory
+        run: echo "HF_HOME=$RUNNER_TEMP/civi-hf" >> "$GITHUB_ENV"
+      - name: Install CPU runtime from fixed upstream revision
+        run: |
+          python -m pip install --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir 'chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox.git@ab55923c27757c90cfcc407baa57dc25a7d25217'
+      - name: Fetch selected model files into temporary directory
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          import hashlib, os
+          from pathlib import Path
+          path = Path(snapshot_download(
+              repo_id="ResembleAI/chatterbox", revision="5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+              allow_patterns=["ve.pt", "t3_mtl23ls_v3.safetensors", "s3gen.pt",
+                              "grapheme_mtl_merged_expanded_v1.json", "conds.pt", "Cangjie5_TC.json"],
+              token=False))
+          with (path / "t3_mtl23ls_v3.safetensors").open("rb") as f:
+              assert hashlib.file_digest(f, "sha256").hexdigest() == "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953"
+          print("Verified V3 checkpoint. Snapshot:", path.name)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              f.write("CIVI_MODEL_DIR=" + str(path) + "\n")
+          PY
+      - name: Compare two and four CPU threads and profile generation stages
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          python -m py_compile scripts/civication/chatterbox_cpu_profile.py
+          python scripts/civication/chatterbox_cpu_profile.py
+      - name: Remove transient voice and model files
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/civi-voice-output" "$RUNNER_TEMP/civi-hf"
