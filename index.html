@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/search.css">
   <link rel="stylesheet" href="css/nearby.css?v=20261009-nearby-map-frame1">
-  <link rel="stylesheet" href="css/nearby-explore-guide.css?v=20261127-mobile1">
+  <link rel="stylesheet" href="css/nearby-explore-guide.css?v=20261208-discovery-v5">
   <link rel="stylesheet" href="css/miniProfile.css">
   <link rel="stylesheet" href="css/profile.css">
   <link rel="stylesheet" href="css/merits.css">
@@ -339,6 +339,14 @@
         <button type="button" data-page-step="1" aria-controls="nearbyList">Neste</button>
       </div>
       <div id="nearbyGuidePanel" class="nearby-guide-panel" role="region" aria-label="Utforsk-veiviseren" hidden>
+        <section id="nearbyDailyPlace" class="nearby-daily-place" hidden aria-label="Dagens stedsforslag">
+          <img id="nearbyDailyImage" alt="" loading="lazy" decoding="async" hidden>
+          <div class="nearby-daily-copy">
+            <span class="nearby-daily-eyebrow">Dagens oppdagelse</span>
+            <button id="nearbyDailyOpen" type="button"></button>
+            <span class="nearby-daily-caption">Åpne stedet og oppdag historien.</span>
+          </div>
+        </section>
         <p class="nearby-guide-heading">Hva har du lyst til å finne?</p>
         <div class="nearby-guide-actions">
           <button type="button" data-hg-guide-action="near">📍 Nærmeste steder</button>
@@ -496,7 +504,7 @@
 
   <script defer src="js/ui/place-card-sticky-header.js?v=20261116-continuous-scroll1"></script>
   <script defer src="js/ui/place-card-round-gallery.js?v=20261202-aerial-local1"></script>
-  <script defer src="js/ui/nearby-explore-guide.js?v=20261127-mobile1"></script>
+  <script defer src="js/ui/nearby-explore-guide.js?v=20261208-discovery-v5"></script>
   <script defer src="dist/web/fysen-map-layer.js?v=20261128-individual-points1"></script>
   <script type="module" src="./js/app.js?v=20261114-badge-rim-class1-explore-mobile1"></script>
 </body>
