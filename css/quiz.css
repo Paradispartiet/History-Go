@@ -505,3 +505,43 @@ button.quiz-done.blink{
     transition: none;
   }
 }
+
+
+/* Dark Contrast V4 — quiz interaction only, preserve answer state and layout. */
+#quizModal .modal-body,#quizSummaryModal .modal-body{
+  background:#080808;
+}
+#quizModal #quizQuestion{color:#f8fafc;}
+#quizModal #quizProgress{color:#f1c84b;}
+#quizModal .quiz-progress{background:#383838;box-shadow:none;}
+#quizModal .quiz-progress .bar{background:#f1c84b;box-shadow:none;}
+#quizModal .quiz-choices button{
+  background:#111;
+  border-color:#666;
+  color:#f8fafc;
+  box-shadow:none;
+}
+#quizModal .quiz-choices button:hover:not(:disabled){
+  background:#1b1b1b;border-color:#f1c84b;
+}
+#quizModal .quiz-choices button:focus-visible:not(:disabled){
+  outline:2px solid #f1c84b;outline-offset:-3px;
+}
+#quizModal .quiz-choices button.correct{
+  background:#123525;border-color:#70e0a6;color:#e8fff2;
+}
+#quizModal .quiz-choices button.wrong{
+  background:#421b22;border-color:#ff9eaa;color:#fff0f2;
+}
+#quizSummaryModal #quizSummaryMeta{
+  background:#080808;border-color:#505050;
+}
+#quizSummaryModal #quizSummaryPrimary{
+  background:#f2f0ec;border-color:#f2f0ec;color:#151515;
+  box-shadow:none;
+}
+#quizModal #quizClose,#quizSummaryModal #quizSummaryClose{min-height:44px;}
+#quizModal #quizClose:focus-visible,
+#quizSummaryModal :is(#quizSummaryPrimary,#quizSummarySecondary,#quizSummaryClose):focus-visible{
+  outline:2px solid #f1c84b;outline-offset:-3px;
+}
