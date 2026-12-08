@@ -75,3 +75,33 @@ for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
     }
   });
 }
+
+function illustrationCases(select) {
+  const point = (x,y,art=true,badge=true) => ({lon:x,lat:y,illustrationImage:art?{complete:true,naturalWidth:100}:null,badgeImage:badge?{complete:true,naturalWidth:50}:null});
+  const a=point(100,100), b=point(150,100), c=point(220,100);
+  const eq=(actual,expected)=>{if(actual.size!==expected.length || expected.some(e=>!actual.has(e))) throw Error("Unexpected illustration selection");};
+  eq(select([a],[],17),[a]);
+  eq(select([a,b],[],17),[]);
+  eq(select([a,c],[],17),[a,c]);
+  const d=point(162,100);
+  eq(select([a,d],[],17),[a]);
+  eq(select([a],[],16),[]);
+  const broken=point(100,100,false);
+  eq(select([broken],[],17),[]);
+  const area={marker:{getLngLat:()=>({lng:130,lat:100})},element:{style:{width:"40px",height:"40px"}}};
+  eq(select([a],[area],17),[]);
+  return 7;
+}
+for (const path of ["js/map.ts","js/map.js","dist/web/map.js"]) {
+  test(path + " landmark artwork avoids other markers",()=>{
+    const source=readFileSync(path,"utf8");
+    const start=source.indexOf("function selectMapIllustrationEntries(");
+    const end=source.indexOf("function updateNativeDetailDotSizes(",start);
+    if(start<0 || end<0) throw Error("Missing illustration selection");
+    const select=runInNewContext(source.slice(start,end)+"\nselectMapIllustrationEntries",{
+      MAP:{project:([x,y])=>({x,y})},favoriteViewOnly:false,isBadgeMarkerMode:()=>true,
+      nativeDetailBadgeDiameter:()=>40,nativeDetailDotDiameter:()=>6
+    });
+    if(illustrationCases(select)!==7) throw Error("Missing artwork tests");
+  });
+}
