@@ -665,12 +665,13 @@
       var _a2, _b, _c, _d, _e, _f;
       if (!MAP) return;
       const zoom = Number(((_a2 = MAP.getZoom) == null ? void 0 : _a2.call(MAP)) || 10);
+      const selectedLogos = selectMapLogoEntries([...placeAreaMarkers.values()], lastPlaceMarkerFeatures, zoom);
       for (const entry of placeAreaMarkers.values()) {
         const showBadge = isBadgeMarkerMode() && !!((_b = entry.badgeImage) == null ? void 0 : _b.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
         (_d = (_c = entry.element.classList) == null ? void 0 : _c.toggle) == null ? void 0 : _d.call(_c, "has-category-badge", showBadge);
         const showFavorite = favoriteSymbolMode() && !!entry.favoriteSymbol;
         (_f = (_e = entry.element.classList) == null ? void 0 : _e.toggle) == null ? void 0 : _f.call(_e, "has-favorite-icon", showFavorite);
-        const showLogo = mapLogoVisible(entry, zoom);
+        const showLogo = selectedLogos.has(entry);
         if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
         const side = showBadge ? mapBadgeDiameter(zoom) : interpolatePlaceAreaMarkerSide(zoom, entry.visited);
         const renderedSide = showFavorite ? Math.max(26, Math.min(42, 26 + (zoom - 11) * 2)) : showLogo ? mapLogoSize(zoom) : side;
@@ -687,6 +688,31 @@
     }
     function mapLogoSize(zoom) {
       return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
+    }
+    function selectMapLogoEntries(entries, features, zoom) {
+      const selected = new Set();
+      const candidates = entries.filter((entry) => mapLogoVisible(entry, zoom) && entry.element.style.opacity !== "0");
+      if (!candidates.length || !MAP || typeof MAP.project !== "function") return selected;
+      const points = new Map();
+      for (const feature of features) {
+        const id = String(feature.properties.id || "");
+        if (!id || feature.properties.coordinateTrust === "invalid") continue;
+        const point = MAP.project(feature.geometry.coordinates);
+        if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
+        const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
+        const fallback = area ? interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) : Math.max(12, nativeDetailDotDiameter(zoom));
+        const half = Math.max(fallback, mapLogoSrc(id, zoom) ? mapLogoSize(zoom) : 0) / 2;
+        points.set(id, { point, half });
+      }
+      const half = mapLogoSize(zoom) / 2;
+      for (const entry of candidates) {
+        const id = entry.element.dataset.placeId;
+        const candidate = points.get(id);
+        if (!candidate) continue;
+        const blocked = [...points].some(([otherId, other]) => otherId !== id && Math.abs(candidate.point.x - other.point.x) < half + other.half + 5 && Math.abs(candidate.point.y - other.point.y) < half + other.half + 5);
+        if (!blocked) selected.add(entry);
+      }
+      return selected;
     }
     function mapLogoSrc(id, zoom) {
       if (isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return "";
@@ -946,8 +972,9 @@
       const zoom = Number((_c = (_b = (_a2 = MAP.getZoom) == null ? void 0 : _a2.call(MAP)) != null ? _b : START.zoom) != null ? _c : 13);
       const diameter = nativeDetailDotDiameter(zoom);
       const width = Math.max(0.9, Math.min(1.4, diameter * 0.2));
+      const selectedLogos = selectMapLogoEntries([...placeDetailMarkers.values()], lastPlaceMarkerFeatures, zoom);
       for (const entry of placeDetailMarkers.values()) {
-        const showLogo = mapLogoVisible(entry, zoom);
+        const showLogo = selectedLogos.has(entry);
         syncMapLogoFeatureState(entry, showLogo && !useNativeTouchDetailMarkers());
         if (entry.element.classList && typeof entry.element.classList.toggle === "function") entry.element.classList.toggle("has-place-illustration", showLogo);
         const showBadge = !showLogo && !favoriteSymbolMode() && (isBadgeMarkerMode() || zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM) && ((_d = entry.badgeImage) == null ? void 0 : _d.complete) && entry.badgeImage.dataset.placeMapLogo !== "1" && entry.badgeImage.naturalWidth > 0;
