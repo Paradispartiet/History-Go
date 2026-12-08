@@ -33,6 +33,7 @@
   let currentDict = {};
   let fallbackDict = {};
   let currentPlaceDict = {};
+  let currentQuizDict = null;
   let i18nObserver = null;
   let i18nApplying = false;
   let i18nApplyQueued = false;
@@ -97,6 +98,70 @@
     }
   }
 
+
+  // Quiz translations are display-only and bound to the reviewed Norwegian source.
+  async function loadQuizTranslations(lang) {
+    if (lang === HG_FALLBACK_LANG) return null;
+    try {
+      const data = await loadContentJson("quizzes", lang);
+      return data?.version === 1 && data.language === lang && data.targets ? data : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function fingerprint(q){return JSON.stringify([q.id,q.quiz_id,q.question,q.options,q.answer,q.answerIndex,q.knowledge??null,q.explanation??null,q.claim_id,q.canonical_claim,q.primary_knowledge_unit_id,q.knowledge_unit_ids]);}
+
+  function findQuizEntry(q,pack){
+   const entry=pack?.entries?.[q.quiz_id];
+   if(!entry||entry.source!==fingerprint(q)||typeof entry.question!=="string"||!entry.question.trim()||typeof entry.knowledge!=="string"||!Array.isArray(q.options)||!Array.isArray(entry.options)||entry.options.length!==q.options.length||entry.options.some(x=>typeof x!=="string"||!x.trim())||new Set(entry.options).size!==entry.options.length||new Set(q.options).size!==q.options.length)return null;
+   return entry;
+  }
+
+  function quizQuestionView(q,pack,presentation){
+   const original={question:q.question??q.text??"",options:presentation.options,answerIndex:presentation.answerIndex,knowledge:q.knowledge??q.explanation??""};
+   const entry=findQuizEntry(q,pack);
+   if(!entry)return original;
+   const order=presentation.options.map(opt=>q.options.indexOf(opt));
+   if(order.length!==q.options.length||order.some(i=>i<0)||new Set(order).size!==order.length||order[presentation.answerIndex]!==q.answerIndex)return original;
+   return {question:entry.question,options:order.map(i=>entry.options[i]),answerIndex:presentation.answerIndex,knowledge:entry.knowledge};
+  }
+
+  function quizCardView(card,pack){
+   const title=pack?.cards?.[card?.card_id];
+   if(!card||!pack||card.targetId!==pack.targetId||!title||title.sourceTitle!==card.title||title.sourceSubtitle!==card.subtitle||!Array.isArray(card.questions)||!card.questions.length)return card;
+   const questions=[];
+   for(const q of card.questions){
+    if(q.sourceQuestionId!==q.id||q.sourceQuizId!==q.quiz_id||!findQuizEntry(q,pack))return card;
+    const view=quizQuestionView(q,pack,{options:q.options,answerIndex:q.answerIndex});
+    questions.push({...q,question:view.question,options:view.options,answer:view.options[view.answerIndex],knowledge:view.knowledge});
+   }
+   return {...card,title:title.title,subtitle:title.subtitle,questions,answerKey:questions.map(q=>({number:q.number,answer:q.answer}))};
+  }
+
+  function quizPack(targetId) {
+    if (currentQuizDict?.language !== currentLang) return null;
+    const id = String(targetId || "");
+    return Object.prototype.hasOwnProperty.call(currentQuizDict.targets, id)
+      ? currentQuizDict.targets[id] : null;
+  }
+
+  function localizeQuizQuestion(question, presentation, targetId) {
+    return quizQuestionView(question, quizPack(targetId || question.targetId), presentation);
+  }
+
+  function localizeQuizCard(card) {
+    return quizCardView(card, quizPack(card?.targetId));
+  }
+
+  function localizeQuizSetTitle(targetId, block, fallback) {
+    const pack = quizPack(targetId);
+    const entry = pack?.sets?.[block?.set_id];
+    if (!entry || entry.source !== fallback || !Array.isArray(block?.questions) ||
+        !block.questions.length || !block.questions.every(q => findQuizEntry(q, pack))) return fallback;
+    return entry.title;
+  }
+
   async function load(lang) {
     const normalized = normalizeLang(lang);
 
@@ -108,6 +173,7 @@
     }
 
     currentPlaceDict = await loadPlaceTranslations(normalized);
+    currentQuizDict = await loadQuizTranslations(normalized);
 
     if (normalized === HG_FALLBACK_LANG) {
       currentDict = fallbackDict;
@@ -580,6 +646,9 @@
     load,
     localizePlace,
     localizePlaces,
+    localizeQuizQuestion,
+    localizeQuizCard,
+    localizeQuizSetTitle,
     supportedLangs: HG_SUPPORTED_LANGS,
     languageLabels: HG_LANGUAGE_LABELS
   };

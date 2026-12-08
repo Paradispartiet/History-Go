@@ -12,7 +12,10 @@ on:
       - 'js/knowledge*.ts'
       - 'dist/web/knowledge*.js'
       - 'scripts/audit-knowledge-*.mjs'
+      - 'scripts/preserved-knowledge-units.mts'
+      - 'data/knowledge/preserved_units/**'
       - 'tests/knowledge-*.test.*'
+      - 'tests/tigeren-knowledge-preservation.test.mjs'
       - 'tests/quiz-knowledge-memory.test.*'
       - 'tests/oslo-tinghuset-knowledge-phase.test.mjs'
       - 'tests/fixtures/knowledge-*.html'
@@ -31,9 +34,14 @@ jobs:
   knowledge:
     name: Knowledge UI, model and links
     runs-on: ubuntu-latest
+    outputs:
+      tigeren_ready: ${{ steps.tigeren.outputs.ready }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ (github.event_name == 'pull_request' && github.event.pull_request.number == 7680 && github.event.pull_request.head.ref == 'editorial/tigeren-existing-quiz-audit-7673' && github.event.pull_request.head.repo.full_name == github.repository) && github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -79,6 +87,49 @@ jobs:
       - name: Build canonical Knowledge data tooling
         run: npm run build:scripts
 
+      - name: Materialize Tigeren draft in isolated checkout
+        id: tigeren
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 7680 && github.event.pull_request.head.ref == 'editorial/tigeren-existing-quiz-audit-7673' && github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/tigeren-materialize"
+          output="$RUNNER_TEMP/tigeren-materialization"
+          mkdir -p "$output"
+          state="$(node reports/quiz-production/tigeren-integration-guard.mjs --is-materialized)"
+          if [[ "$state" == yes ]]; then
+            node reports/quiz-production/verify-tigeren-runtime-localization.mjs
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git worktree add -b editorial/tigeren-existing-quiz-audit-7673 "$work" HEAD
+          trap 'git worktree remove --force "$work"' EXIT
+          # Reuse the existing installation; ignore the worktree symlink locally.
+          printf '\n/node_modules\n' >> "$(git rev-parse --git-path info/exclude)"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$work/node_modules"
+          cd "$work"
+          git rev-parse HEAD > "$output/base-commit.txt"
+          node reports/quiz-production/materialize-tigeren-runtime.mjs --write 2>&1 | tee "$output/materialize.log"
+          git diff --check
+          node reports/quiz-production/tigeren-integration-guard.mjs --verify-diff
+          git diff --binary HEAD > "$output/runtime.patch"
+          git diff --name-only HEAD > "$output/changed-files.txt"
+          test -s "$output/runtime.patch"
+          test -z "$(git ls-files --others --exclude-standard)"
+          printf 'Materialization and canonical check passed; ready for full Knowledge checks.\n' > "$output/result.txt"
+          cd "$GITHUB_WORKSPACE"
+          git apply --check "$output/runtime.patch"
+          git apply "$output/runtime.patch"
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+
+      - name: Upload Tigeren materialization
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.number == 7680 && github.event.pull_request.head.ref == 'editorial/tigeren-existing-quiz-audit-7673' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@v4
+        with:
+          name: tigeren-materialization
+          path: ${{ runner.temp }}/tigeren-materialization/
+          if-no-files-found: warn
+
       - name: Guard canonical Knowledge data
         run: npm run knowledge:canonical:check
 
@@ -90,6 +141,7 @@ jobs:
           npm run test:knowledge-core
           node --test tests/knowledge-canonical-storage-contract.test.js
           node --test tests/oslo-tinghuset-knowledge-phase.test.mjs
+          node --test tests/tigeren-knowledge-preservation.test.mjs
 
       - name: Install Chromium for Knowledge E2E
         run: npx playwright install --with-deps chromium
@@ -115,3 +167,42 @@ jobs:
             reports/knowledge-universe-readers.json
             reports/knowledge-checkjs-diagnostics.txt
           if-no-files-found: warn
+
+  publish-tigeren:
+    name: Publish validated Tigeren artifacts to draft branch
+    needs: knowledge
+    if: needs.knowledge.result == 'success' && needs.knowledge.outputs.tigeren_ready == 'true' && github.event_name == 'pull_request' && github.event.pull_request.number == 7680 && github.event.pull_request.head.ref == 'editorial/tigeren-existing-quiz-audit-7673' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: tigeren-materialization
+          path: ${{ runner.temp }}/tigeren-materialization
+      - name: Commit only validated generated data
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          branch=editorial/tigeren-existing-quiz-audit-7673
+          output="$RUNNER_TEMP/tigeren-materialization"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(cat "$output/base-commit.txt")" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$EXPECTED_HEAD"
+          test -s "$output/result.txt"
+          git apply --index --check "$output/runtime.patch"
+          git apply --index "$output/runtime.patch"
+          node reports/quiz-production/tigeren-integration-guard.mjs --verify-diff
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Materialize validated Tigeren quiz, Knowledge and epoch index'
+          git push origin HEAD:"refs/heads/$branch"

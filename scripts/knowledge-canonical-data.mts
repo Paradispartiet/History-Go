@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { mergePreservedKnowledgeUnits } from './preserved-knowledge-units.mjs';
 
 type JsonObject = Record<string, any>;
 type QuestionRow = {
@@ -35,6 +36,12 @@ const KNOWLEDGE_ROOT = path.join(ROOT, 'data/knowledge');
  */
 const PRESERVED_QUIZ_KNOWLEDGE_SOURCES = [
   'data/knowledge/preserved_quiz_sources/grini_fangeleir_legacy_1x3.json',
+];
+
+// These are exact registry snapshots, not playable or additional quiz rows.
+// Unlike retired-question sources, claims survive even if a quiz_id is reused.
+const PRESERVED_KNOWLEDGE_UNIT_SOURCES = [
+  'data/knowledge/preserved_units/tigeren_legacy_v1.json',
 ];
 
 /**
@@ -535,6 +542,13 @@ async function runCanonicalPipeline(): Promise<{ changedFiles: string[]; report:
       q.knowledge_link_status = 'linked';
     }
     if (before !== JSON.stringify(q)) questionsChanged += 1;
+  }
+
+  // Keep old personal Knowledge addressable when replacement questions retain
+  // their IDs but test other claims. Reject ID/meaning collisions before writes.
+  for (const relative of PRESERVED_KNOWLEDGE_UNIT_SOURCES) {
+    const snapshot = await readJson<JsonObject>(path.resolve(ROOT, relative));
+    mergePreservedKnowledgeUnits({ units, concepts, terms, stories }, snapshot);
   }
 
   for (const [relative, data] of fileData) await writeOrCheck(path.resolve(ROOT, relative), data, changedFiles);

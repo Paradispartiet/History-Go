@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-04",
+  "scope": "Repair Knowledge preservation for rewritten questions that reuse quiz IDs; no quiz activation",
+  "status": "implemented_locally_validated_ordinary_ci_pending",
+  "risk_class": "K3_generator_integration",
+  "counts": {
+    "legacy_units": 57,
+    "legacy_concepts": 25,
+    "new_claims": 33,
+    "combined_unique_claims": 90,
+    "regression_tests_passed": 6
+  },
+  "checks": {
+    "typescript": "TypeScript 5.9.3 / @types/node 22.19.19; ES2022 NodeNext build of canonical generator and imported helper passed; emitted code used in integration fixture. Full project gates remain ordinary CI work.",
+    "regression_command": "node --test tests/tigeren-knowledge-preservation.test.mjs",
+    "regression_scope": [
+      "57/25 original record fingerprints",
+      "all 57 legacy claims plus 33 new claims with reused question IDs",
+      "meaning collision rejected before registry mutation",
+      "malformed ownership/provenance/dependencies rejected atomically",
+      "compiled builder --write then --check has no drift; Grini and Minneparken ownership retained; altered claim rejected before quiz or registry writes",
+      "staged QuizCard mirrors ten source questions with unchanged card ID and only replaces that card"
+    ],
+    "schema": "57/57 original units validate under canonical Draft 2020-12 schema",
+    "documentation": "Canonical documentation governance passed: 115 registered documents. Sparse checkout inputs materialized from actual Git blobs; generated inventory discarded rather than committing a partial-checkout inventory.",
+    "workflow": "Existing job set, triggers and commands retained; one regression command and specific path triggers added; no new workflow or job.",
+    "diff_check": "passed"
+  },
+  "no_mutations": [
+    "active quiz file",
+    "quiz runtime manifest",
+    "QuizCard manifests",
+    "personal Knowledge stores",
+    "learning events and awards"
+  ],
+  "quality_assessment": {
+    "scope": "Preservation repair, not whole quiz approval",
+    "correctness_evidence": {
+      "score": 4,
+      "evidence": "Pinned legacy unit/concept records and source ownership validated."
+    },
+    "coverage": {
+      "score": 5,
+      "evidence": "Preservation applies even when all 45 question IDs remain active; dependencies included."
+    },
+    "editorial_quality": {
+      "score": 4,
+      "evidence": "Canonical architecture describes exact distinction between questions, claims and mastery."
+    },
+    "technical_integrity": {
+      "score": 4,
+      "evidence": "Compiled builder integration, deterministic replay and fail-closed cases; full catalog CI pending."
+    },
+    "responsibility": {
+      "score": 5,
+      "evidence": "No gameplay rows or evidence/mastery transfer; original records remain available."
+    },
+    "traceability": {
+      "score": 5,
+      "evidence": "Source commit, source registry, immutable record fingerprints and reproducible tests."
+    },
+    "total": 27,
+    "conclusion": "Local scoped repair validated; not a merge or activation approval. Whole quiz remains at its separately recorded incomplete status."
+  },
+  "artifact_sha256": {
+    "scripts/knowledge-canonical-data.mts": "7f3694e597cf5f8bcc131dd4d7d034f09411ecffb1a0cca23270d03b4a76d520",
+    "scripts/preserved-knowledge-units.mts": "b67ccc7178fcd3eae428eac4a999d9fbd014a78406f39c17a4d21f5a0d773ca8",
+    "data/knowledge/preserved_units/tigeren_legacy_v1.json": "c3cc22f56de1f6fb64a4d2157594a420f54de511f77e2d41b5972089fda0f0d4",
+    "tests/tigeren-knowledge-preservation.test.mjs": "a4b6104796f355b51ddeb9dc2b07b405f6b247374ffe430d246b0a3dcd85a68a",
+    ".github/workflows/knowledge-checks.yml": "b60622cab40ae869e82e48fee2d721432568b3288c87b13e7e4193907cfb883b",
+    "docs/KNOWLEDGE_ARCHITECTURE.md": "14a828a5317935aa9f5834337f6fa5d035d81cc4dbbccee87af48017b61a99d1"
+  }
+}
