@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+
+const path = "data/places/historie/oslo/places_historie/aamot_bru.json";
+const place = JSON.parse(fs.readFileSync(path, "utf8"));
+assert.equal(place.id, "aamot_bru");
+assert.equal(place.sourceObjectId, "osm-way:791117473", "Unexpected source record change; re-review before correction");
+assert.ok(place.popupDesc.includes("Schultzehaugen"), "Canonical identity changed");
+const wayId = 381752960;
+const api = "https://api.openstreetmap.org/api/0.6/way/" + wayId + "/full.json";
+const response = await fetch(api, {headers:{"User-Agent":"HistoryGo coordinate verification/1.0 (github.com/Paradispartiet/History-Go; issue 7809)"}, signal:AbortSignal.timeout(30000)});
+assert.ok(response.ok, "OSM exact object API: " + response.status);
+const raw = await response.json();
+const way = raw.elements.find(x => x.type === "way" && x.id === wayId);
+assert.ok(way && way.tags && way.tags.man_made === "bridge", "Exact object is not a bridge polygon");
+const names = [way.tags.name, way.tags.alt_name, way.tags.old_name].filter(Boolean).join(" ");
+assert.match(names.toLowerCase().replace(/å/g,"aa"), /(?:aamot|aamodt|amot|amodt)/, "Exact object name not verified");
+assert.ok(way.nodes.length >= 4 && way.nodes[0] === way.nodes.at(-1), "Expected closed bridge polygon; manual review required for other geometry");
+const nodes = new Map(raw.elements.filter(x=>x.type==="node").map(n=>[n.id,n]));
+const ring = way.nodes.map(id=>{
+  const n=nodes.get(id);
+  assert.ok(n && Number.isFinite(n.lon) && Number.isFinite(n.lat),"Missing OSM node " + id);
+  assert.ok(Math.abs(n.lat-59.926235)<0.001 && Math.abs(n.lon-10.752911)<0.0015,"Object geometry outside independently documented Schultzehaugen area");
+  return [n.lon,n.lat];
+});
+const local=ring.map(([x,y])=>[x-10.752911,y-59.926235]);
+let area=0,cx=0,cy=0;
+for(let i=0;i<local.length-1;i++){const [x1,y1]=local[i],[x2,y2]=local[i+1];const cross=x1*y2-x2*y1;area+=cross;cx+=(x1+x2)*cross;cy+=(y1+y2)*cross;}
+assert.ok(Math.abs(area)>1e-12,"Degenerate geometry");
+const lon=Number((10.752911+cx/(3*area)).toFixed(7));
+const lat=Number((59.926235+cy/(3*area)).toFixed(7));
+const distance=(a,b)=>Math.hypot((a[0]-b[0])*111320*Math.cos(lat*Math.PI/180),(a[1]-b[1])*111320);
+assert.ok(distance([lon,lat],[10.752911,59.926235])<60,"Geometry conflicts with independently documented location");
+const maxSpan=Math.max(...ring.flatMap(a=>ring.map(b=>distance(a,b))));
+assert.ok(maxSpan>30 && maxSpan<80,"Object span inconsistent with 54 m bridge: "+maxSpan);
+const inside=(x,y)=>{let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit;}return hit;};
+assert.ok(inside(lon,lat),"Centroid is not inside exact bridge polygon");
+const sourceUrl="https://www.openstreetmap.org/way/"+wayId;
+const day=new Date().toISOString().slice(0,10);
+const previous={lat:place.lat,lon:place.lon,geometry:place.geometry,sourceObjectId:place.sourceObjectId,coordNote:place.coordNote};
+Object.assign(place,{lat,lon,locatorType:"linear_area",sourceProvider:"osm",sourceObjectId:"osm-way:"+wayId,geocodeAccuracy:"geometric_center",coordRole:"area_anchor",coordStatus:"verified_geometry",coordSource:"OpenStreetMap exact bridge way "+wayId+"; identity cross-checked with Oslo byleksikon and Lokalhistoriewiki",coordSourceId:"osm-way:"+wayId,coordSourceUrl:sourceUrl,coordType:"bridge_center",coordVerifiedAt:day,coordNote:"Issue #7809: exact OSM closed bridge polygon at Schultzehaugen over Akerselva; centroid derived from all nodes and verified within polygon. Independent reference: Lokalhistoriewiki 59.926235, 10.752911; Oslo byleksikon documents 54 m chain suspension bridge. Replaces unrelated same-name Sørkedalen bridge way 791117473.",geometry:{type:"Polygon",coordinates:[ring]}});
+place.externalLinks=place.externalLinks.filter(x=>x.type!=="coordinate_source");
+place.externalLinks.push({type:"coordinate_source",label:"OpenStreetMap – Åmot bru ved Akerselva, way "+wayId,url:sourceUrl,lang:"nb",verifiedAt:day});
+fs.writeFileSync(path,JSON.stringify(place,null,2)+"\n");
+const reportDir=process.env.RUNNER_REPORT_DIR||"reports/coordinate-branch-runner";
+fs.mkdirSync(reportDir,{recursive:true});
+fs.writeFileSync(reportDir+"/aamot-7809-source.json",JSON.stringify({source:api,way,geometry:place.geometry,previous,corrected:{lat,lon,maxSpan},references:["https://lokalhistoriewiki.no/wiki/Aamodt_bro","https://oslobyleksikon.no/side/%C3%85mot_bru","https://mapcarta.com/29514330","https://mapcarta.com/W791117473"]},null,2)+"\n");
+console.log("Verified exact Åmot bru polygon and centroid",lat,lon,"span",maxSpan);
+for(const task of ["places:index:build","place-open:build","epoker:places:build","epoker:places:check"]){execFileSync("npm",["run",task],{stdio:"inherit"});}
