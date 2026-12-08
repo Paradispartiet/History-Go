@@ -55,6 +55,13 @@ window.initProfileTabs?.();
 run("js/ui/personal-collection-v1.js");
 window.HGPersonalCollectionV1.renderAll();
 
+// Dark Contrast V7: actual selected tab and primary action retain readable light accents.
+const activeTab = window.document.querySelector(".profile-tab.is-active");
+assert(activeTab, "a canonical active profile tab exists");
+assert.strictEqual(window.getComputedStyle(activeTab).backgroundColor, "rgb(242, 240, 236)");
+assert.strictEqual(window.getComputedStyle(activeTab).color, "rgb(21, 21, 21)");
+assert.strictEqual(window.getComputedStyle(window.document.querySelector(".collection-home-actions .collection-action.primary")).backgroundColor, "rgb(242, 240, 236)");
+
 click(".profile-more-trigger");
 click('[data-secondary-panel="spill"]');
 
