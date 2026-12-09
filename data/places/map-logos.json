@@ -20,6 +20,10 @@
     {
       "placeId": "nydalsdammen",
       "src": "bilder/kart/steder/nydalsdammen.webp"
+    },
+    {
+      "placeId": "nedre_foss",
+      "src": "bilder/kart/steder/nedre_foss-v1.webp"
     }
   ],
   "candidates": [
@@ -377,15 +381,16 @@
       "src": "bilder/kart/steder/vulkan_industriomrade.webp",
       "gitBlob": "2e61e831674b9022f21be182610b5e388b97e060",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "geometry_revision_required",
       "canonicalName": "Vulkan industriområde",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Byrom mellom bygninger; ikke oversiktsmotiv over hele området.",
         "approved": false,
-        "date": "2026-12-08"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "2e61e831674b9022f21be182610b5e388b97e060",
+        "date": "2026-12-09",
+        "reference": "https://www.lpo.no/prosjekter/vulkan-omradeplan ; https://www.lpo.no/prosjekter/mathallen ; https://www.lpo.no/prosjekter/bellonabygget ; https://snl.no/Vulkan_-_omr%C3%A5de_i_Oslo",
+        "note": "Historic brick and modern buildings are plausible but generic. Mathallen's documented facade and its spatial relationship to Bellonahuset need clearer depiction and comparison to the architect's plan before activation. Preserve original."
       }
     }
   ],
@@ -531,13 +536,17 @@
       "sha256": "a65e64ea7cea6fc882ea432cb7c934d9ed4077ca5d27139b3ce638744c395d9a",
       "gitBlob": "2beef40f4b9f6819571482d64e4857c72c10892d",
       "bytes": 70628,
-      "review": "review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",
       "canonicalName": "Kuba-parken",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "2beef40f4b9f6819571482d64e4857c72c10892d",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Kuba ; https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://www.kubafyrhuset.no/",
+        "note": "Both banks and the former gas-holder circle identify Kuba, but the circular foundation is depicted as a dry plaza rather than the documented shallow pool; bridge construction and actual path layout require correction. Preserve V2."
       }
     },
     {
@@ -579,13 +588,17 @@
       "sha256": "710afda1bc4945dfbd116699565b82c1f8bd987558bdb9b5231611b0195b9dff",
       "gitBlob": "a14c8ed56556f780d148d09b58042b20cae72029",
       "bytes": 69624,
-      "review": "review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json",
       "canonicalName": "Nedre Foss",
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "a14c8ed56556f780d148d09b58042b20cae72029",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Nedre_Foss_park ; https://commons.wikimedia.org/wiki/Category:Nedre_Foss_park ; https://ilaks.no/bk40dager-villaksen-ari/akerselva-fisketrappa-ved-nedre-foss-2/ ; https://mapcarta.com/N4171862592 ; https://lokalhistoriewiki.no/Nedre_foss_(foss_i_Oslo)",
+        "note": "Exact WebP inspected. The low broad waterfall, adjacent fish passage, wooden riverside walkway, silo and white historic farm building are documented landmarks. The arrangement is a compressed symbolic composition, not surveyed geography: silo and farm building proportions, fish-ladder chamber details and distances are simplified. The fall's canonical OSM node is corroborated; Lokalhistoriewiki gives a point approximately 21 m away in the same fall area."
       }
     },
     {
