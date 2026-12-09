@@ -5,11 +5,11 @@ import {searchAtlas,quizResult,relatedAtlasItems} from "../js/leksikon/dikotomia
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const data=JSON.parse(read("data/leksikon/sprak/dikotomiatlas/preview.json"));
 test("all original conflict IDs, references and meta drafts survive",()=>{
- assert.equal(data.articles.length,283);
- assert.equal(new Set(data.articles.map(a=>a.id)).size,283);
+ assert.equal(data.articles.length,295);
+ assert.equal(new Set(data.articles.map(a=>a.id)).size,295);
  assert.equal(data.articles.filter(a=>a.kind==="conflict").length,57);
  assert.equal(data.articles.filter(a=>a.kind==="meta").length,8);
- assert.equal(data.articles.filter(a=>a.kind==="general").length,218);
+ assert.equal(data.articles.filter(a=>a.kind==="general").length,230);
  assert.ok(data.articles.filter(a=>a.kind==="general").every(a=>a.external_sources.length&&a.example_origin==="constructed"));
  assert.equal(data.articles.reduce((n,a)=>n+(a.source_refs?.length??0),0),58);
  assert.ok(data.articles.every(a=>a.status==="editorial_draft"));
@@ -31,7 +31,7 @@ test("both poles, normalization and filters",()=>{
  assert.equal(searchAtlas(data,{query:"zzqqzzqq"}).total,0);
 });
 test("view selection and pagination",()=>{
- assert.equal(searchAtlas(data).total,283);
+ assert.equal(searchAtlas(data).total,295);
  assert.equal(searchAtlas(data,{view:"candidates"}).total,3302);
  assert.equal(searchAtlas(data,{view:"multi"}).total,4);
  assert.equal(searchAtlas(data,{view:"candidates",page:9999}).page,110);
@@ -39,13 +39,13 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,156);
- assert.equal(new Set(q.map(x=>x.id)).size,156);
+ assert.equal(q.length,165);
+ assert.equal(new Set(q.map(x=>x.id)).size,165);
  assert.ok(q.every(x=>typeof x.id==='string'&&x.id.length));
  assert.deepEqual(q.slice(0,6).map(x=>x.id),['legacy-q1','legacy-q2','legacy-q3','legacy-q4','legacy-q5','legacy-q6']);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[52,52,52]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:156,correct:156,total:156});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:156});
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[55,55,55]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:165,correct:165,total:165});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:165});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -276,6 +276,22 @@ test("cognition pilot links and quiz",()=>{
  assert.ok(relatedAtlasItems(data,item).some(a=>a.id===prior.id));
  assert.ok(relatedAtlasItems(data,prior).some(a=>a.id===item.id));
  const qs=data.quiz.questions.filter(q=>q.id.startsWith("cognition-q"));
+ assert.equal(qs.length,9);
+ assert.deepEqual([0,1,2].map(i=>qs.filter(q=>q.correct_index===i).length),[3,3,3]);
+});
+
+
+test("social psychology pilot links and quiz",()=>{
+ const fresh=data.articles.filter(a=>a.editorial_source?.endsWith("dikotomier-sosialpsykologi-pilot-01.json"));
+ assert.equal(fresh.length,12);
+ assert.equal(fresh.reduce((n,a)=>n+a.related_article_ids.length,0),24);
+ assert.ok(fresh.every(a=>a.status==="editorial_draft"&&a.example_origin==="constructed"&&a.external_sources.length&&a.related_article_ids.every(id=>data.articles.some(x=>x.id===id))));
+ const item=data.articles.find(a=>a.id==="general:ideologisk_affektiv_polarisering");
+ assert.ok(searchAtlas(data,{itemId:item.id,query:"affektiv polarisering"}).items.some(a=>a.id===item.id));
+ const prior=data.articles.find(a=>a.id==="general:sak_person");
+ assert.ok(relatedAtlasItems(data,item).some(a=>a.id===prior.id));
+ assert.ok(relatedAtlasItems(data,prior).some(a=>a.id===item.id));
+ const qs=data.quiz.questions.filter(q=>q.id.startsWith("socialpsych-q"));
  assert.equal(qs.length,9);
  assert.deepEqual([0,1,2].map(i=>qs.filter(q=>q.correct_index===i).length),[3,3,3]);
 });
