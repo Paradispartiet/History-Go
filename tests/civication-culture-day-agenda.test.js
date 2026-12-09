@@ -104,6 +104,25 @@ async function main(){
   assert.equal(wallet().balance,1000);
   assert.equal(bridge.getLeisureHistory().length,0);
   assert.equal(notices.length,3);
+  // A confirmed reading is not in the culture programme, but a phase jump
+  // still must not pass the walking deadline without telling the player.
+  const library=unwrap(JSON.parse(read("data/places/by/oslo/places/deichman_bjorvika.json")));
+  places.push(library);
+  day(6,"lunch",720);
+  arrive(library);
+  const start=clock().currentMinutes+20;
+  const reading={id:"reading",kind:"library_shared_read",placeId:library.id,placeName:library.name,
+    dayIndex:6,phase:"lunch",startMinute:start,endMinute:start+45,status:"accepted",friendName:"Sara"};
+  appointments=[reading];
+  const beforeAdvice=clock().currentMinutes;
+  const readingAdvice=bridge.culturePhaseAdvanceAdvice("evening",[]);
+  assert.equal(readingAdvice.title,"avtalen med Sara");
+  assert.equal(readingAdvice.phase,"evening");
+  assert.equal(readingAdvice.warning,true);
+  assert.equal(clock().currentMinutes,beforeAdvice,"checking the warning does not spend minutes");
+  appointments=[{...reading,status:"cancelled"}];
+  assert.equal(bridge.culturePhaseAdvanceAdvice("evening",[]),null);
+
   day(5,"afternoon",900);
   appointments=[{id:"accepted-sn9",kind:"culture_snofall",eventId:sn9,placeId:theatre.id,placeName:theatre.name,dayIndex:5,gameDate:"2026-12-09",phase:"dinner",startMinute:1080,endMinute:1205,amountMinor:81000,status:"accepted",friendId:"friend_demo_03",friendName:"Sara"}];
   assert.equal(agenda().length,1);

@@ -1068,7 +1068,7 @@
     if(from<0||to<=from)return null;
     const targetMinute=cal?.getPhaseEndMinute?.(PHASES[to-1]);
     if(!Number.isInteger(targetMinute))return null;
-    const threatened=[...rows,...starterWalkDeparture()].filter(q=>
+    const threatened=[...rows,...nonCultureSocialDepartures()].filter(q=>
       ["later","depart_soon","depart_now","arrived"].includes(q.agendaStatus)
       &&Number.isInteger(q.latestDeparture)&&q.latestDeparture<targetMinute
       &&q.latestDeparture>=q.currentMinute)
@@ -1895,15 +1895,21 @@
     return { walking, latestDeparture: appointment.startMinute - walking };
   }
 
-  function starterWalkDeparture(){
-    const clock=W.CivicationCalendar?.getClock?.();
-    const p=acceptedSocialWalks().find(a=>isPlannedParkWalk(a)&&!a.completed&&a.timeState!=="elapsed");
-    const quote=socialDepartureQuote(p,clock);
-    if(!quote)return [];
-    const {walking,latestDeparture}=quote,slack=latestDeparture-clock.currentMinutes;
-    return [{id:p.id,dayIndex:p.dayIndex,title:"gåturen med "+p.friendName,
-      latestDeparture,currentMinute:clock.currentMinutes,
-      agendaStatus:slack<0?"late":walking===0?"arrived":slack===0?"depart_now":slack<=20?"depart_soon":"later"}];
+  function nonCultureSocialDepartures(walks = acceptedSocialWalks()) {
+    const clock = W.CivicationCalendar?.getClock?.();
+    return walks.flatMap(p => {
+      const quote = fixedCultureEvent(p.kind) ? null : socialDepartureQuote(p, clock);
+      if (!quote) return [];
+      const { walking, latestDeparture } = quote, slack = latestDeparture - clock.currentMinutes;
+      const title = (p.kind === "park_walk" ? "gåturen" : "avtalen") + (p.friendName ? " med " + p.friendName : "");
+      return [{ id: p.id, dayIndex: p.dayIndex, title, latestDeparture, currentMinute: clock.currentMinutes,
+        agendaStatus: slack < 0 ? "late" : walking === 0 ? "arrived" : slack === 0 ? "depart_now" : slack <= 20 ? "depart_soon" : "later" }];
+    });
+  }
+
+  function starterWalkDeparture() {
+    const first = acceptedSocialWalks().find(a => isPlannedParkWalk(a) && !a.completed && a.timeState !== "elapsed");
+    return first ? nonCultureSocialDepartures([first]) : [];
   }
 
   function friendInitiatives(){
