@@ -1,0 +1,285 @@
+{
+  "schema": "history-go-fauna-integration-candidate-v1",
+  "date": "2026-12-09",
+  "status": "candidate_not_activated",
+  "controlLevel": "K1",
+  "relatedSourceCorrectionPR": 7773,
+  "sourceCorrectionHead": "928683c55163d2b570facdb18028245e10d85b97",
+  "activeRuntimeCount": 372,
+  "activeRuntimeUniqueIds": 372,
+  "activeRuntimeConflicts": [],
+  "scope": "Candidate data only; not in manifest. Proposed new species IDs are provisional until complete repository-wide identity review.",
+  "preserveGroupRecords": [
+    {
+      "id": "emne_fauna_sommerfugl_blaavinger",
+      "latin": "Lycaenidae (flere arter)",
+      "quiz_ids": [
+        "quiz_fauna_lepidoptera_blaavinger_group"
+      ],
+      "related_fauna_id": "fauna_blaavinger"
+    },
+    {
+      "id": "emne_fauna_sommerfugl_perlemorvinger",
+      "latin": "Nymphalidae (Argynnis/Boloria m.fl.)",
+      "quiz_ids": [
+        "quiz_fauna_lepidoptera_perlemorvinger_group"
+      ],
+      "related_fauna_id": "fauna_perlemorvinger"
+    },
+    {
+      "id": "emne_fauna_sommerfugl_gullvinge",
+      "latin": "Lycaena spp. (gullvinger)",
+      "quiz_ids": [
+        "quiz_fauna_lepidoptera_gullvinge"
+      ],
+      "related_fauna_id": "fauna_gullvinge"
+    },
+    {
+      "id": "emne_fauna_sommerfugl_blaavinge",
+      "latin": "Lycaenidae (blåvinger)",
+      "quiz_ids": [
+        "quiz_fauna_lepidoptera_blaavinge"
+      ],
+      "related_fauna_id": "fauna_blaavinge"
+    },
+    {
+      "id": "emne_fauna_sommerfugl_skogperlemorvinge",
+      "latin": "Boloria spp. / Speyeria-type (skogperlemorvinger)",
+      "quiz_ids": [
+        "quiz_fauna_lepidoptera_skogperlemorvinge"
+      ],
+      "related_fauna_id": "fauna_skogperlemorvinge"
+    }
+  ],
+  "items": [
+    {
+      "number": 83,
+      "identity": "preserve_legacy_id",
+      "record": {
+        "id": "emne_fauna_sommerfugl_enghvitvinge",
+        "title": "Skog- og enghvitvinge (artspar)",
+        "latin": "Leptidea sinapis / Leptidea juvernica",
+        "related_fauna_id": "fauna_enghvitvinge",
+        "taxonomy": {
+          "norsk_navn": "Skog- og enghvitvinge",
+          "latin_navn": "Leptidea sinapis / Leptidea juvernica",
+          "familie": "Pieridae"
+        },
+        "habitat": {
+          "biotop": [
+            "enger",
+            "beitemarker",
+            "åpen skog",
+            "skoglysninger",
+            "skogveikanter"
+          ]
+        },
+        "fenologi": {
+          "flytid": [
+            "mai",
+            "juni",
+            "juli",
+            "august"
+          ],
+          "strategi": "Begge artene flyr i mai–juni og kan ha en fåtallig andre generasjon i juli–august. Puppen overvintrer vanligvis."
+        },
+        "kjennetegn": [
+          "Hvite, dråpeformede vinger og en spinkel, relativt lang kropp.",
+          "Mørk flekk i framvingespissen, med variasjon mellom art, kjønn og generasjon.",
+          "Skoghvitvinge og enghvitvinge kan normalt ikke skilles sikkert på vingetegning alene."
+        ],
+        "status": {
+          "type": "hjemmehørende",
+          "notat": "Samlepost for skoghvitvinge (Leptidea sinapis) og enghvitvinge (Leptidea juvernica)."
+        },
+        "økologi": {
+          "samspill": [
+            "Larvene lever på erteplanter; gulflatbelg er oppgitt som vertsplante for enghvitvinge."
+          ]
+        },
+        "observasjonstips": [
+          "Registrer sommerfuglen på artsparnivå når sikker artsbestemmelse mangler.",
+          "Foto kan dokumentere vingene, men erstatter ikke undersøkelse av artskillende anatomiske trekk."
+        ],
+        "quiz_ids": [
+          "quiz_fauna_lepidoptera_enghvitvinge"
+        ],
+        "quiz_hooks": [
+          "gjenkjenning",
+          "habitat",
+          "forveksling",
+          "bykontekst"
+        ],
+        "aliases": [
+          "Enghvitvinge",
+          "Skoghvitvinge"
+        ],
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/29763/beskrivelse",
+          "https://artsdatabanken.no/arter/takson/84562/beskrivelse"
+        ]
+      },
+      "imageStatus": "candidate_not_activated",
+      "quizStatus": "legacy_reference_preserved_not_certified"
+    },
+    {
+      "number": 84,
+      "identity": "proposed_new_species_id",
+      "record": {
+        "id": "emne_fauna_sommerfugl_tiriltungeblaavinge",
+        "title": "Tiriltungeblåvinge",
+        "latin": "Polyommatus icarus",
+        "taxonomy": {
+          "norsk_navn": "Tiriltungeblåvinge",
+          "latin_navn": "Polyommatus icarus",
+          "familie": "Lycaenidae"
+        },
+        "habitat": {
+          "biotop": [
+            "blomsterrikt åpent terreng"
+          ]
+        },
+        "fenologi": {
+          "flytid": [
+            "juni",
+            "juli",
+            "august",
+            "september"
+          ],
+          "strategi": "I lavlandet vanligvis to generasjoner, den siste kan fly til midten av september. I fjellet og Nord-Norge normalt én generasjon i juli."
+        },
+        "kjennetegn": [
+          "Hannens overside er blå med smal mørk kant.",
+          "Hunnen har varierende blå innslag og ofte oransje randflekker.",
+          "Svarte rotflekker på framvingens underside er nyttige ved bestemmelse."
+        ],
+        "status": {
+          "type": "hjemmehørende"
+        },
+        "økologi": {
+          "samspill": [
+            "Larver på erteplanter, særlig tiriltunge og kløver."
+          ]
+        },
+        "observasjonstips": [
+          "Dokumenter undersiden for å skille arten fra lignende blåvinger."
+        ],
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/29810/beskrivelse"
+        ]
+      },
+      "imageStatus": "candidate_not_activated",
+      "quizStatus": "not_created_no_group_quiz_reuse"
+    },
+    {
+      "number": 85,
+      "identity": "proposed_new_species_id",
+      "record": {
+        "id": "emne_fauna_sommerfugl_ildgullvinge",
+        "title": "Ildgullvinge",
+        "latin": "Lycaena phlaeas",
+        "taxonomy": {
+          "norsk_navn": "Ildgullvinge",
+          "latin_navn": "Lycaena phlaeas",
+          "familie": "Lycaenidae"
+        },
+        "habitat": {
+          "biotop": [
+            "solrike sandflater",
+            "steinete mark",
+            "bergskrenter"
+          ]
+        },
+        "fenologi": {
+          "flytid": [
+            "mai",
+            "juni",
+            "juli",
+            "august"
+          ],
+          "strategi": "Vanligvis to generasjoner fra slutten av mai; i fjellstrøk og Nord-Norge normalt én i juli."
+        },
+        "kjennetegn": [
+          "Kobberoransje framvinger med mørke flekker og bred mørk ytterkant.",
+          "Mørke bakvinger med et oransje tannet bånd nær randen.",
+          "Kjønnene ligner hverandre."
+        ],
+        "status": {
+          "type": "hjemmehørende"
+        },
+        "økologi": {
+          "samspill": [
+            "Larver særlig på småsyre og engsyre; overvintrer som larve."
+          ]
+        },
+        "observasjonstips": [
+          "Se etter den brede, ensfargede mørke framvingeranden."
+        ],
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/29812/beskrivelse"
+        ]
+      },
+      "imageStatus": "candidate_not_activated",
+      "quizStatus": "not_created_no_group_quiz_reuse"
+    },
+    {
+      "number": 86,
+      "identity": "proposed_new_species_id",
+      "record": {
+        "id": "emne_fauna_sommerfugl_keiserkaape",
+        "title": "Keiserkåpe",
+        "latin": "Argynnis paphia",
+        "taxonomy": {
+          "norsk_navn": "Keiserkåpe",
+          "latin_navn": "Argynnis paphia",
+          "familie": "Nymphalidae"
+        },
+        "habitat": {
+          "biotop": [
+            "blomsterrike skogbryn",
+            "skoglysninger"
+          ]
+        },
+        "fenologi": {
+          "flytid": [
+            "juli",
+            "august"
+          ],
+          "strategi": "Flyger fra juli til omkring midten av august."
+        },
+        "kjennetegn": [
+          "Stor oransje perlemorvinge med mørke flekker.",
+          "Hannen har fire mørke duftskjellstriper på framvingen.",
+          "Bakvingens underside er grønnlig med sølvstriper."
+        ],
+        "status": {
+          "type": "hjemmehørende"
+        },
+        "økologi": {
+          "samspill": [
+            "Voksne besøker blant annet tistler og knoppurt; larvene lever på fioler."
+          ]
+        },
+        "observasjonstips": [
+          "Undersiden av bakvingen er særlig nyttig ved artsbestemmelse."
+        ],
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/29843/beskrivelse"
+        ]
+      },
+      "imageStatus": "correction_required",
+      "quizStatus": "not_created_no_group_quiz_reuse"
+    }
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 2,
+    "editorial": 4,
+    "technical": 3,
+    "responsibility": 5,
+    "traceability": 4,
+    "total": 22,
+    "gatePassed": false,
+    "evidence": "Static candidate schema/ID checks, source review of species 84–86, existing corrected source record copied exactly for 83. Browser, complete identity search, runtime integration and visual gates pending."
+  }
+}
