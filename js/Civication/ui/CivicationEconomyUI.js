@@ -26,8 +26,15 @@
             && config?.currency?.id === "PC" && config?.currency?.nokPerPC === 1) activationConfig = config;
       } catch { /* Existing economy remains available if the profile cannot load. */ }
       render();
+      if (activationConfig && typeof root.Event === "function")
+        root.dispatchEvent?.(new root.Event("civi:nokActivationReady"));
     })();
     return activationLoad;
+  }
+  function nokActivationBlocker() {
+    return activationConfig
+      ? root.CivicationEconomyEngine?.inspectNokMigration?.(activationConfig)?.reason || null
+      : null;
   }
   const money = (/** @type {unknown} */ value) => typeof value === "number" && Number.isFinite(value)
     ? value.toLocaleString("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Ukjent";
@@ -376,7 +383,7 @@
       (next && !next.disabled ? next : heading).focus({ preventScroll: true });
     }
   }
-  root.CivicationEconomyUI = { render, loadActivationConfig, dailyOverview, renderDailyLifeOverview };
+  root.CivicationEconomyUI = { render, loadActivationConfig, nokActivationBlocker, dailyOverview, renderDailyLifeOverview };
   document.addEventListener("DOMContentLoaded", function () {
     render();
     void loadActivationConfig();

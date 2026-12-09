@@ -1050,14 +1050,14 @@ function payNokInvoice(invoiceId) {
   return { ok: true, invoiceId, paidNok: amount, balance: nextBalance };
 }
 
-/** @param {CiviEconomyRecord} config @returns {CiviEconomyRecord} */
-function migrateNokEconomy(config) {
+// The invitation and the actual opt-in use the same initial checks. Only
+// migrateNokEconomy below prepares and writes the new wallet.
+/** @param {CiviEconomyRecord} config @param {CiviEconomyWallet | null | undefined} wallet @returns {CiviEconomyRecord} */
+function checkNokMigrationPrerequisites(config, wallet) {
   if (config?.status !== "active" || config?.migration?.activated !== true
       || config?.currency?.id !== "PC" || config?.currency?.nokPerPC !== 1) {
     return { ok: false, reason: "NOK_CONFIG_NOT_APPROVED" };
   }
-  const owner = window.CivicationState;
-  const wallet = owner?.getWallet?.();
   if (!wallet || typeof wallet.balance !== "number" || !Number.isFinite(wallet.balance)
       || !Number.isSafeInteger(Math.round(wallet.balance * 100))
       || Math.abs(wallet.balance * 100 - Math.round(wallet.balance * 100)) > 0.000001) {
@@ -1070,13 +1070,27 @@ function migrateNokEconomy(config) {
   }
   if (wallet.completed_game_days_v1 != null && (!Array.isArray(wallet.completed_game_days_v1)
       || wallet.completed_game_days_v1.length > 0)) return { ok: false, reason: "UNSETTLED_LEGACY_PAYROLL" };
-  const active = owner.getActivePosition?.();
+  const active = window.CivicationState?.getActivePosition?.();
   const contract = active?.nok_salary_contract;
   const job = window.CivicationNokBudget?.resolveSalaryJob?.(config, { jobId: contract?.jobId });
   if (active?.career_id && (!contract || !job
       || contract.sourceId !== job.source || typeof contract.employmentPercent !== "number"
       || !Number.isFinite(contract.employmentPercent) || contract.employmentPercent <= 0
       || contract.employmentPercent > 100)) return { ok: false, reason: "ACTIVE_JOB_NOT_MAPPED" };
+  return { ok: true };
+}
+
+/** @param {CiviEconomyRecord} config @returns {CiviEconomyRecord} */
+function inspectNokMigration(config) {
+  return checkNokMigrationPrerequisites(config, window.CivicationState?.getWallet?.());
+}
+
+/** @param {CiviEconomyRecord} config @returns {CiviEconomyRecord} */
+function migrateNokEconomy(config) {
+  const owner = window.CivicationState;
+  const wallet = owner?.getWallet?.();
+  const check = checkNokMigrationPrerequisites(config, wallet);
+  if (!check.ok || check.skipped) return check;
   const clock = window.CivicationCalendar?.getClock?.();
   const date = window.CivicationCalendar?.getGameDate?.();
   if (!Number.isSafeInteger(clock?.dayIndex) || clock.dayIndex < 1 || !date) {
@@ -1243,6 +1257,7 @@ window.CivicationEconomyEngine = {
   getNokTransportStatus,
   purchaseNokTransportPass,
   acceptNokHousing,
+  inspectNokMigration,
   migrateNokEconomy,
   payNokInvoice,
   // Explicit scenario preview. A selected budget job is not an actual job,

@@ -142,6 +142,13 @@ async function main(){
  assert.doesNotMatch(bridge.friendInitiativesHtml(),/ikke nok spillpenger|Du trenger kroneøkonomi/);
  state.updateWallet({...quoteWallet,balance:6,nok_v1:{...quoteWallet.nok_v1,active:false}});
  assert.match(bridge.friendInitiativesHtml(),/Du trenger kroneøkonomi. Se Min økonomi/);
+ window.CivicationEconomyUI={nokActivationBlocker:()=>"UNSETTLED_LEGACY_PAYROLL"};
+ assert.match(bridge.friendInitiativesHtml(),/Å takke ja reserverer ingen billett.*Tidligere lønn må gjøres opp/);
+ window.CivicationEconomyUI.nokActivationBlocker=()=>"ACTIVE_JOB_NOT_MAPPED";
+ assert.match(bridge.friendInitiativesHtml(),/Jobben din har ikke lønnsvilkår i kroner/);
+ assert.doesNotMatch(bridge.friendInitiativesHtml(),/Se Min økonomi/);
+ assert.match(bridge.friendInitiativesHtml(),/Takk ja/);
+ delete window.CivicationEconomyUI;
  assert.equal(wallet().balance,6,"reading the invitation cannot change funds");
  state.updateWallet({...quoteWallet,balance:6});
  assert.match(bridge.friendInitiativesHtml(),/Du har ikke nok spillpenger nå/);

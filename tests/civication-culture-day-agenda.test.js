@@ -133,6 +133,11 @@ async function main(){
   const quoteWallet=wallet();
   state.updateWallet({...quoteWallet,nok_v1:{...quoteWallet.nok_v1,active:false}});
   assert.match(bridge.cultureDayAgendaHtml(),/Spillbillett: 810 kr. Du trenger kroneøkonomi. Se Min økonomi/);
+  window.CivicationEconomyUI={nokActivationBlocker:()=>"ACTIVE_JOB_NOT_MAPPED"};
+  assert.match(bridge.cultureDayAgendaHtml(),/Spillbillett: 810 kr.*Jobben din har ikke lønnsvilkår i kroner/);
+  assert.doesNotMatch(bridge.cultureDayAgendaHtml(),/Se Min økonomi/);
+  assert.equal(entry().confirmed,true,"economic guidance does not cancel a plan");
+  delete window.CivicationEconomyUI;
   state.updateWallet({...quoteWallet,balance:10});
   assert.match(bridge.cultureDayAgendaHtml(),/Spillbillett: 810 kr. Du har ikke nok spillpenger nå/);
   state.updateWallet(quoteWallet);

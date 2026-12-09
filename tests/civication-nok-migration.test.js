@@ -21,16 +21,25 @@ const context = vm.createContext({ window, Date, localStorage: { getItem: () => 
 for (const name of ['civicationCalendar.js', 'civicationNokBudget.js', 'civicationEconomyEngine.js']) {
   vm.runInContext(fs.readFileSync('js/Civication/core/' + name, 'utf8'), context);
 }
+const inspect = window.CivicationEconomyEngine.inspectNokMigration;
 const migrate = window.CivicationEconomyEngine.migrateNokEconomy;
+assert.equal(inspect(unapproved).reason, 'NOK_CONFIG_NOT_APPROVED');
 assert.equal(migrate(unapproved).reason, 'NOK_CONFIG_NOT_APPROVED');
 assert.equal(writes, 0);
 wallet.completed_game_days_v1 = [{ dayIndex: 8, weeklyNet: 2 }];
+active = { career_id: 'unmapped' };
+const pending = JSON.stringify(wallet);
+assert.equal(inspect(approved).reason, 'UNSETTLED_LEGACY_PAYROLL', 'preview preserves the real check order');
+assert.equal(JSON.stringify(wallet), pending);
 assert.equal(migrate(approved).reason, 'UNSETTLED_LEGACY_PAYROLL');
 wallet.completed_game_days_v1 = [];
-active = { career_id: 'unmapped' };
+assert.equal(inspect(approved).reason, 'ACTIVE_JOB_NOT_MAPPED');
 assert.equal(migrate(approved).reason, 'ACTIVE_JOB_NOT_MAPPED');
 active = null;
 const before = JSON.parse(JSON.stringify(wallet));
+assert.equal(inspect(approved).ok, true);
+assert.deepEqual(wallet, before, "a successful preflight also leaves the wallet untouched");
+assert.equal(writes, 0);
 assert.equal(migrate(approved).ok, true);
 assert.equal(wallet.balance, 123.45);
 assert.equal(wallet.nok_v1.startedDayIndex, 8);
@@ -42,6 +51,7 @@ assert.deepEqual(wallet.nok_v1.payrollLedger, []);
 approved.job.grossMonthlyNok = 1;
 assert.equal(wallet.nok_v1.config.job.grossMonthlyNok, prototype.job.grossMonthlyNok, 'caller changes cannot rewrite the saved contract basis');
 const saved = JSON.stringify(wallet);
+assert.equal(inspect(approved).reason, 'ALREADY_MIGRATED');
 assert.equal(migrate(approved).skipped, true);
 assert.equal(JSON.stringify(wallet), saved);
 assert.equal(writes, 1, 'migration can only initialize once');

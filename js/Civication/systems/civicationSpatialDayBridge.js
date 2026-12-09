@@ -1084,13 +1084,23 @@
     return {phase:stop===from?target:PHASES[stop],warning:stop===from,title:first.title};
   }
 
+  function cultureNokTicketBlocker(){
+    const reason=W.CivicationEconomyUI?.nokActivationBlocker?.();
+    if(reason==="UNSETTLED_LEGACY_PAYROLL")return "Billetten krever kroneøkonomi. Tidligere lønn må gjøres opp før du kan bytte.";
+    if(reason==="ACTIVE_JOB_NOT_MAPPED")return "Du får ikke kjøpt billetten nå. Jobben din har ikke lønnsvilkår i kroner.";
+    return "";
+  }
+  function cultureNokTicketText(blocker=cultureNokTicketBlocker()){
+    return blocker||"Du trenger kroneøkonomi. Se Min økonomi.";
+  }
+
   // Paying for a simulated ticket is a separate action from making a plan.
   // Show the prerequisite where the player makes the decision, not only
   // after they have walked to the venue.
   function cultureTicketAgendaText(q){
     if(!q.priceMinor)return "";
     if(q.ticketStatus==="paid")return "Spillbilletten er kjøpt.";
-    if(q.ticketStatus==="nok_inactive")return "Spillbillett: "+q.priceMinor/100+" kr. Du trenger kroneøkonomi. Se Min økonomi.";
+    if(q.ticketStatus==="nok_inactive")return "Spillbillett: "+q.priceMinor/100+" kr. "+cultureNokTicketText();
     if(q.ticketStatus==="insufficient_funds")return "Spillbillett: "+q.priceMinor/100+" kr. Du har ikke nok spillpenger nå.";
     if(q.ticketStatus==="available")return "Spillbillett: "+q.priceMinor/100+" kr. Kjøp den under Arrangementer når du er framme.";
     return "Spillbilletten er ikke tilgjengelig. Sjekk billettstatus under Arrangementer.";
@@ -1229,7 +1239,7 @@
       phase_transition:"Pågående arrangement – gå videre til neste dagsfase",transitioning:"Dagsfasen oppdateres",
       resume:"Fortsett arrangementet",paused:"Arrangementet er satt på vent av dagsoppgaver eller en avtale",
       restoring:"Henter stedet for å fortsette …",interrupted:"Arrangementet er avbrutt – ingen fullføring registrert"};
-    const ticketText={paid:"Spillbillett kjøpt",available:"Billett må kjøpes før start",insufficient_funds:"Ikke nok penger",nok_inactive:"Aktiver kroneøkonomien for å kjøpe billett",invalid_history:"Billettregnskapet kan ikke bekreftes",invalid_balance:"Saldoen kan ikke bekreftes"};
+    const ticketText={paid:"Spillbillett kjøpt",available:"Billett må kjøpes før start",insufficient_funds:"Ikke nok penger",nok_inactive:cultureNokTicketText(),invalid_history:"Billettregnskapet kan ikke bekreftes",invalid_balance:"Saldoen kan ikke bekreftes"};
     const button=(q,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-culture-event="'+escapeHtml(q.id)+'" data-civi-culture-state="'+q.state+'" data-civi-culture-day="'+q.dayIndex+'" data-civi-culture-minute="'+q.currentMinute+'" data-civi-culture-phase="'+escapeHtml(q.phase)+'" data-civi-culture-action="'+action+'">'+escapeHtml(label)+'</button>';
     const planButton=q=>{
       if(!plan.ok)return "";
@@ -1948,10 +1958,12 @@
     const wallet=W.CivicationState?.getWallet?.();
     const ticketNote=p=>{
       if(p.expired||isPlannedParkWalk(p)||!p.amountMinor)return "";
-      const precondition=wallet?.nok_v1?.active!==true||wallet.nok_v1.version!==1
-        ? " Du trenger kroneøkonomi. Se Min økonomi."
+      const inactive=wallet?.nok_v1?.active!==true||wallet.nok_v1.version!==1;
+      const blocker=inactive?cultureNokTicketBlocker():"";
+      const billing=blocker?"Å takke ja reserverer ingen billett.":"Du kjøper billetten selv på arrangementsdagen.";
+      const precondition=inactive?" "+cultureNokTicketText(blocker)
         : (cultureBalanceMinor(wallet)??Infinity)<p.amountMinor ? " Du har ikke nok spillpenger nå." : "";
-      return '<small>'+escapeHtml("Du kjøper billetten selv på arrangementsdagen."+precondition)+'</small>';
+      return '<small>'+escapeHtml(billing+precondition)+'</small>';
     };
     return '<h4>Invitasjoner fra venner</h4><p class="muted">Forslag fra figurer i spillet. Ingen avtale før du takker ja.</p><ul>'
       +rows.map(p=>'<li><strong>'+escapeHtml(socialActorName(p)+" inviterer deg "+(isPlannedParkWalk(p)?"med på gåtur":"til "+fixedCultureEvent(p.kind).title))+'</strong><small>'
@@ -2054,13 +2066,16 @@
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
         const readiness = isPlannedParkWalk(p) && atPlace && !p.completed && p.phase===clock?.phase
           && ["upcoming","current"].includes(p.timeState) ? socialWalkReadiness(p,clock) : "ready";
+        const ticket = atPlace && p.timeState==="current" && fixedCultureEvent(p.kind) ? cultureEventQuote(p.eventId) : null;
         const controls = p.completed || p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Arrangementer.</small>' : !atPlace ? button(p.id,"map","Se møtested")
           : p.timeState==="upcoming" && p.phase!==clock.phase ? '<small>Avtalen er i en senere dagsfase.</small>'
           : readiness==="loading" ? '<small role="status">Klargjør dagsplanen og møtestedet …</small>'
           : readiness==="day_action" ? '<small>Fullfør det åpne valget i Min dag før du kan vente eller gå tur.</small>'
           : readiness!=="ready" ? '<small>Gåturen kan ikke startes her akkurat nå.</small>'
           : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
-          : fixedCultureEvent(p.kind)&&!["paid","free"].includes(cultureEventQuote(p.eventId)?.ticketStatus)?'<small>Kjøp egen billett under Arrangementer før gjennomføring.</small>'
+          : fixedCultureEvent(p.kind)&&!["paid","free"].includes(ticket?.ticketStatus)
+            ? '<small>'+escapeHtml(ticket?.ticketStatus==="nok_inactive"?cultureNokTicketText()
+              :"Kjøp egen billett under Arrangementer før gjennomføring.")+'</small>'
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
         const quote = atPlace ? null : socialDepartureQuote(p, clock);
@@ -2358,7 +2373,7 @@
   function boot() {
     if (typeof document === "undefined") return false;
     document.addEventListener("click", handleClick);
-    ["civi:dataReady", "civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:placeCatalogLoaded", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
+    ["civi:dataReady", "civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:placeCatalogLoaded", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "civi:nokActivationReady", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
     [0, 120, 500, 1400].forEach((ms) => setTimeout(scheduleRender, ms));
     return true;
   }
