@@ -198,5 +198,135 @@
       ],
       "fallback_types": []
     }
-  ]
+  ],
+  "after_plan_work": {
+    "requires_answered_mail_id": "publikum_formidling_job_neste_vakt_005",
+    "first_shift": {
+      "id": "publikum_formidling_vakt_forste_gruppe",
+      "mail_type": "job",
+      "mail_family": "publikum_formidling_vanlige_vakter",
+      "from": "Jon",
+      "place_id": "tilgjengelighet_og_gruppetilpasningsbord",
+      "subject": "Prøv det før vi gjør det fast",
+      "situation": [
+        "Jon står med ei ny gruppe ved skranken. Han har lest beskjeden din, men vet ikke om løsningen passer like godt for dem som kommer i dag.",
+        "I stedet for å gjøre gårsdagens løsning til fast regel kan dere prøve den én gang til. Det er nok å spørre hvor folk vil stå eller sitte, og om de både ser og hører. Ingen trenger å forklare hvorfor.",
+        "Du har ansvar for å ta imot neste gruppe. Jon kan gjennomføre prøven eller overta ved skranken mens du går inn i salen."
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "label": "La Jon prøve og be ham notere hva som fungerte",
+          "feedback": "Jon prøver opplegget og noterer at de bakerste ba om en pause før de gikk videre. Du beholder løsningen som et forslag, med plass til å justere tempoet.",
+          "effect": 1,
+          "effects": {
+            "stats": {
+              "quality": 2,
+              "trust": 1,
+              "energy": 0
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Bli med gruppa selv og la Jon ta imot den neste",
+          "feedback": "Du får sett hvordan gruppa stiller seg når du slutter å peke og begynner å snakke. Jon holder inngangen i gang, men dere må ta gjennomgangen sammen senere.",
+          "effect": 1,
+          "effects": {
+            "stats": {
+              "quality": 2,
+              "trust": 2,
+              "energy": -1
+            }
+          }
+        }
+      ],
+      "opening_by_choice": {
+        "A": "Jon bretter ut skissa av den nye plasseringen ved bildet. «Denne gir mening. Men vil den fungere for en større gruppe også?»",
+        "B": "«Jeg har sjekket det rolige rommet», sier Jon. «Vi kan starte der igjen. Spørsmålet er hvor mye tid vi rekker å få foran bildet etterpå.»"
+      }
+    },
+    "rotation": [
+      {
+        "id": "publikum_formidling_vakt_stille_start",
+        "mail_type": "job",
+        "mail_family": "publikum_formidling_vanlige_vakter",
+        "from": "Amal",
+        "place_id": "omvisning_og_formidlingsflate",
+        "subject": "En benk og et spørsmål",
+        "situation": [
+          "En besøkende blir sittende på benken lenge etter at de andre har gått. Hun spør om det er lov å bare bli der litt til.",
+          "Om ti minutter kommer neste omvisning. Det er god plass nå, men rommet fylles fort når en gruppe stopper. Amal spør om dere bør flytte omvisningens første stopp."
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "La henne sitte og flytt første stopp",
+            "feedback": "Hun blir sittende. Du møter gruppa i neste rom, der det er plass til alle, men må forklare sammenhengen med bildet dere gikk forbi.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "trust": 2,
+                "energy": -1,
+                "quality": 1
+              }
+            }
+          },
+          {
+            "id": "B",
+            "label": "Behold stoppet og avklar hvor gruppa kan stå",
+            "feedback": "Du forteller når gruppa kommer, og lar henne velge om hun vil bli. Hun sitter videre. Du må bruke litt tid på å samle gruppa på den andre siden av benken.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "trust": 1,
+                "energy": 0,
+                "quality": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "publikum_formidling_vakt_to_grupper",
+        "mail_type": "job",
+        "mail_family": "publikum_formidling_vanlige_vakter",
+        "from": "Jon",
+        "place_id": "publikumsinngang_og_vertskapspunkt",
+        "subject": "To grupper, én dør",
+        "situation": [
+          "En gruppe har kommet for tidlig, den andre har allerede lagt jakkene i garderoben. Begge venter på beskjed fra deg.",
+          "Jon har plass til den ene ved skranken. Den andre kan starte med å se på inngangsbildet, så lenge ingen blir stående i veien for dem som skal ut."
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Hold avtalte tider og gi den tidlige gruppa en kort oppstart",
+            "feedback": "Folk får noe å se på mens de venter. Du må passe klokka, men gruppa som hadde avtalt tid kommer inn som lovet.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "quality": 2,
+                "trust": 1,
+                "energy": -1
+              }
+            }
+          },
+          {
+            "id": "B",
+            "label": "Bytt rekkefølge hvis begge gruppelederne er enige",
+            "feedback": "Den tidlige gruppa kommer raskere inn. Den andre får litt lenger pause, men begge lederne vet nå når de skal videre.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "quality": 1,
+                "trust": 2,
+                "energy": -1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1495,6 +1495,45 @@
     }
   }
 
+  function toAfterPlanOutcomeMail(active, outcome, phase, slot) {
+    const event = toDailyPlannedMail(active, outcome, phase, slot);
+    const narration = outcome.career_outcome_meta?.status === "STAGNATED" ? {
+      subject: "En prat etter prøveperioden",
+      situation: [
+        "Sara ber deg komme innom før gruppene kommer. Hun vil at du fortsetter som vert, men har ikke en ny rolle å tilby nå.",
+        "«Du kjenner huset godt nok til å fange opp det som skjer i salen», sier hun. «Bruk litt tid med Jon i dag og se hva vi faktisk kan beholde fra det dere prøvde.»"
+      ]
+    } : {};
+    // A career decision is not a new role-plan assignment. The outcome
+    // middleware needs its original envelope to apply it exactly once.
+    return { ...event, ...narration, source_type: outcome.source_type, mail_class: outcome.mail_class,
+      daily_mail_meta: { ...event.daily_mail_meta, advances_role_plan: false } };
+  }
+
+  function selectAfterPlanWork(plan, state, day = calendarDay()) {
+    const config = plan?.after_plan_work;
+    const progress = state?.mail_runtime_v1;
+    const role = norm(plan?.role_scope);
+    const finishedMail = norm(config?.requires_answered_mail_id);
+    if (!config || !role || !finishedMail || !Number.isInteger(day) || day < 1
+      || !Array.isArray(plan?.sequence) || !plan.sequence.length
+      || progress?.role_scope !== role || progress?.role_plan_id !== plan.id
+      || !Number.isInteger(progress?.step_index) || progress.step_index < plan.sequence.length
+      || !Array.isArray(progress?.consumed_ids) || !progress.consumed_ids.includes(finishedMail)) return null;
+    const previous = state?.[DAY_RUNTIME_KEY];
+    const previousAnswer = previous?.role_scope === role && previous.calendar_day === day - 1
+      && Array.isArray(previous.items) ? previous.items.find(row =>
+        row?.event?.id === finishedMail && row.status === "answered") : null;
+    const rotation = Array.isArray(config.rotation) ? config.rotation : [];
+    const mail = previousAnswer ? config.first_shift : rotation[day % rotation.length];
+    if (!norm(mail?.id) || !norm(mail?.subject) || !Array.isArray(mail?.situation)
+      || mail.situation.length === 0 || normalizeChoices(mail.choices).length < 2) return null;
+    const opening = previousAnswer ? norm(mail.opening_by_choice?.[norm(previousAnswer.choice_id)]) : "";
+    const { opening_by_choice, ...source } = mail;
+    return { ...source, role_scope: role, id: `${source.id}_dag_${day}`,
+      situation: opening ? [opening, ...source.situation.slice(1)] : source.situation };
+  }
+
   async function buildQueue(active, options = {}) {
     const state = getState();
     const date = norm(options.date || todayKey());
@@ -1521,7 +1560,12 @@
       updated_at: new Date().toISOString()
     };
     setState({ [NARRATIVE_KEY]: nextNarrativeState });
-    const plannedPrimary = hasActiveJob ? await getPlannedPrimary(active, state) : null;
+    const afterPlanWork = roleScope === plan?.role_scope ? selectAfterPlanWork(plan, state) : null;
+    const candidate = hasActiveJob ? await getPlannedPrimary(active, state) : null;
+    const outcome = candidate?.source_type === "role_outcome" ? candidate : null;
+    const plannedPrimary = afterPlanWork ? outcome : candidate;
+    const outcomeStatus = norm(outcome?.career_outcome_meta?.status || state?.career_outcome_state?.status);
+    const routineSlot = outcome ? "operational_mail" : "primary_work_mail";
     const usedSourceIds = consumedSet(state);
     // Dagens planmail eier sin tråd: er den en case-variant, skal ingen annen
     // variant av samme case kunne plukkes fra katalogen samme dag.
@@ -1669,8 +1713,19 @@
               status: "queued",
               phase: phaseId,
               slot: norm(slot?.slot || slot?.type),
-              event: toDailyPlannedMail(active, plannedPrimary, phase, slot)
+              event: afterPlanWork && outcome
+                ? toAfterPlanOutcomeMail(active, outcome, phase, slot)
+                : toDailyPlannedMail(active, plannedPrimary, phase, slot)
             });
+            continue;
+          }
+
+          // After the role plan is finished, one real shift brief takes
+          // the main slot. Other authored work and narrative are still eligible.
+          if (afterPlanWork && outcomeStatus !== "FIRED" && phaseId === "forenoon"
+              && norm(slot?.slot) === routineSlot && i === 0) {
+            items.push({ status: "queued", phase: phaseId, slot: routineSlot,
+              event: toDailyExtraMail(active, afterPlanWork, phase, slot, ordinal, runtimeInstanceKey) });
             continue;
           }
 
@@ -1695,6 +1750,8 @@
             });
             continue;
           }
+
+          if (afterPlanWork && ["forenoon", "workday"].includes(phaseId)) continue;
 
           const generatorKind = phaseGeneratorKind(phase, slot);
           items.push({
@@ -2642,6 +2699,7 @@
     resetToday,
     startToday,
     buildQueue,
+    selectAfterPlanWork,
     enqueueNext,
     enqueuePhaseBundle,
     getCurrentPhaseBundle: () => getPhaseBundle(),

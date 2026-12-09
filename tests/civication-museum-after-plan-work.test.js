@@ -1,0 +1,110 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+const root = path.join(__dirname, '..');
+const role = 'kunst_publikum_og_formidling';
+const active = { career_id: 'kunst', role_key: role };
+const plan = require('../data/Civication/mailPlans/kunst/kunst_publikum_og_formidling_plan.json');
+const finalId = plan.after_plan_work.requires_answered_mail_id;
+const families = path.join(root,'data/Civication/mailFamilies/kunst');
+const catalogIds = fs.readdirSync(families).flatMap(type => {
+  const file = path.join(families,type,`${role}_${type}.json`);
+  return fs.existsSync(file) ? require(file).families.flatMap(f => f.mails.map(mail => mail.id)) : [];
+});
+let state = {};
+let gameDay = 23;
+global.window = global;
+global.document = { readyState: 'loading', addEventListener() {} };
+global.addEventListener = () => {};
+global.CivicationCalendar = { getClock: () => ({ dayIndex: gameDay }) };
+global.CivicationState = { getState: () => state, setState(patch) { state = { ...state, ...patch }; } };
+global.CivicationMailRuntime = { async makeCandidateMailsForActiveRole() { return []; } };
+global.fetch = async (url) => {
+  try {
+    const data = JSON.parse(fs.readFileSync(path.resolve(root,url),'utf8'));
+    return { ok:true, json:async () => data };
+  } catch { return { ok:false }; }
+};
+require('../js/Civication/systems/civicationDailyMailBuilder.js');
+const b = global.CivicationDailyMailBuilder;
+
+function completed(choice = 'B') {
+  return {
+    mail_runtime_v1: { role_scope:role, role_plan_id:plan.id, step_index:16, consumed_ids:catalogIds },
+    mail_day_runtime_v1: { role_scope:role, calendar_day:22, items:[
+      { status:'answered', choice_id:choice, event:{id:finalId} }
+    ] }
+  };
+}
+
+test('routine is only unlocked by the same completed work plan and actual final answer', () => {
+  const valid = completed();
+  const p = valid.mail_runtime_v1;
+  for (const bad of [{...p,step_index:15}, {...p,role_scope:'test_annen_rolle'},
+    {...p,role_plan_id:'different'}, {...p,consumed_ids:[]}]) {
+    assert.equal(b.selectAfterPlanWork(plan,{...valid,mail_runtime_v1:bad},23),null);
+  }
+  assert.equal(b.selectAfterPlanWork(plan,valid,null),null);
+});
+
+test('Jon follows up the real choice once; later days rotate, preserving daily identity', () => {
+  const a=b.selectAfterPlanWork(plan,completed('A'),23);
+  const c=b.selectAfterPlanWork(plan,completed('B'),23);
+  assert.equal(a.id,c.id);
+  assert.match(a.situation[0],/skissa av den nye plasseringen/);
+  assert.match(c.situation[0],/det rolige rommet/);
+  assert.equal(a.role_scope,role);
+  const later=[24,25,26].map(day=>b.selectAfterPlanWork(plan,completed('A'),day));
+  assert.notEqual(later[0].subject,later[1].subject);
+  assert.equal(later[0].subject,later[2].subject);
+  assert.notEqual(later[0].id,later[2].id);
+  assert.deepEqual(c,b.selectAfterPlanWork(plan,completed('B'),23));
+});
+
+test('daily builder keeps one authored shift brief and the real day rhythm without advancing the plan', async () => {
+  state=completed('B');
+  let plannedLookups=0;
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole=async () => {
+    plannedLookups++;
+    return [{ id:'unused_old_case', mail_type:'job', subject:'Old role plan' }];
+  };
+  const build=()=>b.buildQueue(active,{date:'2026-12-11'});
+  const q=await build();
+  const work=q.items.filter(x=>['forenoon','workday'].includes(x.phase));
+  assert.equal(work.length,1);
+  assert.equal(work[0].slot,'primary_work_mail');
+  assert.equal(work[0].event.daily_mail_meta.advances_role_plan,false);
+  assert.equal(work[0].event.source_type,'daily_extra');
+  assert.match(work[0].event.thread_key,/\.day\.23$/);
+  assert.match(work[0].event.situation[0],/sjekket det rolige rommet/);
+  assert.equal(q.items.some(x=>x.slot==='go_to_work'),true);
+  for(const phase of ['lunch','dinner','evening','day_end']) {
+    assert.equal(q.items.some(x=>x.phase===phase),true,phase);
+  }
+  assert.equal((await build()).items.find(x=>x.slot==='primary_work_mail').event.id,work[0].event.id);
+  assert.equal(state.mail_runtime_v1.step_index,16);
+  gameDay=24;
+  const q24=await build();
+  assert.notEqual(q24.items.find(x=>x.slot==='primary_work_mail').event.id,work[0].event.id);
+  assert.equal(plannedLookups,3,'check the outcome on each build without reopening an old residual case');
+});
+
+test('the actual assessment stays actionable ahead of the shift and is not a seventeenth plan step', async () => {
+  state=completed('B');
+  gameDay=23;
+  const outcome = { id:'finished-role-assessment', source_type:'role_outcome', mail_type:'job_outcome',
+    mail_class:'career_outcome', subject:'Vurdering', choices:[{id:'A',label:'Lest'}],
+    career_outcome_meta:{status:'STAGNATED',role_scope:role,role_plan_id:plan.id} };
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole=async () => [outcome];
+  const build = () => b.buildQueue(active,{date:'2026-12-11'});
+  const work = q => q.items.filter(x=>['forenoon','workday'].includes(x.phase));
+  const rows=work(await build());
+  assert.equal(rows.length,2);
+  assert.equal(rows[0].event.source_type,'role_outcome');
+  assert.equal(rows[0].event.mail_class,'career_outcome');
+  assert.equal(rows[0].event.daily_mail_meta.advances_role_plan,false);
+  assert.equal(rows[1].event.subject,'Prøv det før vi gjør det fast');
+  outcome.career_outcome_meta.status='FIRED';
+  assert.equal(work(await build()).length,1,'a termination does not promise another museum task');
+});
