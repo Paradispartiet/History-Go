@@ -5,11 +5,11 @@ import {searchAtlas,quizResult,relatedAtlasItems} from "../js/leksikon/dikotomia
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const data=JSON.parse(read("data/leksikon/sprak/dikotomiatlas/preview.json"));
 test("all original conflict IDs, references and meta drafts survive",()=>{
- assert.equal(data.articles.length,391);
- assert.equal(new Set(data.articles.map(a=>a.id)).size,391);
+ assert.equal(data.articles.length,408);
+ assert.equal(new Set(data.articles.map(a=>a.id)).size,408);
  assert.equal(data.articles.filter(a=>a.kind==="conflict").length,57);
  assert.equal(data.articles.filter(a=>a.kind==="meta").length,8);
- assert.equal(data.articles.filter(a=>a.kind==="general").length,326);
+ assert.equal(data.articles.filter(a=>a.kind==="general").length,343);
  assert.ok(data.articles.filter(a=>a.kind==="general").every(a=>a.external_sources.length&&a.example_origin==="constructed"));
  assert.equal(data.articles.reduce((n,a)=>n+(a.source_refs?.length??0),0),58);
  assert.ok(data.articles.every(a=>a.status==="editorial_draft"));
@@ -31,7 +31,7 @@ test("both poles, normalization and filters",()=>{
  assert.equal(searchAtlas(data,{query:"zzqqzzqq"}).total,0);
 });
 test("view selection and pagination",()=>{
- assert.equal(searchAtlas(data).total,391);
+ assert.equal(searchAtlas(data).total,408);
  assert.equal(searchAtlas(data,{view:"candidates"}).total,3302);
  assert.equal(searchAtlas(data,{view:"multi"}).total,4);
  assert.equal(searchAtlas(data,{view:"candidates",page:9999}).page,110);
@@ -39,13 +39,13 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,255);
- assert.equal(new Set(q.map(x=>x.id)).size,255);
+ assert.equal(q.length,273);
+ assert.equal(new Set(q.map(x=>x.id)).size,273);
  assert.ok(q.every(x=>typeof x.id==='string'&&x.id.length));
  assert.deepEqual(q.slice(0,6).map(x=>x.id),['legacy-q1','legacy-q2','legacy-q3','legacy-q4','legacy-q5','legacy-q6']);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[85,85,85]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:255,correct:255,total:255});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:255});
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[91,91,91]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:273,correct:273,total:273});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:273});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -421,4 +421,19 @@ test("media pilot preserves high frequency candidates and editorial distinctions
  const item=data.articles.find(a=>a.id==="general:framing_kilde");
  assert.ok(searchAtlas(data,{itemId:item.id,query:"framing",subject:"media"}).items.some(a=>a.id===item.id));
  assert.ok(relatedAtlasItems(data,item).some(a=>a.id==="general:tekst_kontekst"));
+});
+
+
+test("sport pilot covers high frequency candidate pairs without changing originals",()=>{
+ const pilot=JSON.parse(read("docs/sprakleksikon/dikotomier-idrett-pilot-01.json"));
+ const fresh=data.articles.filter(a=>a.editorial_source==="docs/sprakleksikon/dikotomier-idrett-pilot-01.json");
+ assert.equal(fresh.length,17);assert.deepEqual(fresh,pilot.articles);
+ assert.equal(fresh.reduce((n,a)=>n+a.related_article_ids.length,0),34);
+ assert.ok(fresh.every(a=>a.status==="editorial_draft"&&a.example_origin==="constructed"&&a.external_sources.length&&a.related_article_ids.every(id=>data.articles.some(x=>x.id===id))));
+ assert.equal(pilot.candidate_review.length,17);assert.equal(pilot.candidate_review.reduce((n,c)=>n+c.occurrences,0),2089);
+ for(const r of pilot.candidate_review){const c=data.candidates.find(c=>c.id===r.candidate_id);assert.equal(c.status,"unreviewed");assert.deepEqual(c.poles,r.poles);assert.deepEqual(c.wordings,r.wordings);assert.equal(c.occurrences,r.occurrences);assert.ok(fresh.find(a=>a.id===r.article_id).candidate_links.includes(c.id));}
+ const qs=data.quiz.questions.filter(q=>q.id.startsWith("sport31-q"));assert.deepEqual(qs,pilot.quiz.questions);assert.equal(qs.length,18);assert.deepEqual([0,1,2].map(i=>qs.filter(q=>q.correct_index===i).length),[6,6,6]);
+ const item=data.articles.find(a=>a.id==="general:bredde_elite");
+ assert.ok(searchAtlas(data,{itemId:item.id,query:"bredde",subject:"sport"}).items.some(a=>a.id===item.id));
+ assert.ok(relatedAtlasItems(data,item).some(a=>a.id==="general:mulighetslikhet_resultatlikhet"));
 });
