@@ -121,11 +121,51 @@ async function placeIds(): Promise<{ ids: Set<unknown>; files: number }> {
   }
   const files = (manifest.files as unknown[]).map(text).filter(Boolean)
     .map((file) => file.startsWith('data/') ? file : `data/${file}`);
-  for (const file of files) {
+  // City packages are loaded separately by js/data/city-package-loader.js.
+  // Validate references to registered package places without changing map activation.
+  const cityRegistryFile = 'data/cities/manifest.json';
+  const cityRegistry = await json(cityRegistryFile, 'Byregister');
+  const allFiles = new Set(files);
+  if (!isObj(cityRegistry) || !Array.isArray(cityRegistry.cities)) {
+    errors.push(`Byregister må ha cities-array: ${cityRegistryFile}`);
+  } else {
+    const cityIds = new Set<string>();
+    for (const entry of cityRegistry.cities) {
+      const cityId = isObj(entry) ? text(entry.cityId) : '';
+      const raw = isObj(entry) ? text(entry.manifest) : '';
+      if (!cityId || !raw || cityIds.has(cityId)) {
+        errors.push(`Ugyldig eller duplisert bypakke: ${cityId}`);
+        continue;
+      }
+      cityIds.add(cityId);
+      const relative = raw.replace(/^\.?\//, '');
+      const cityFile = relative.startsWith('data/') ? relative : `data/cities/${relative}`;
+      const city = await json(cityFile, 'Bymanifest');
+      if (!isObj(city) || city.cityId !== cityId || !isObj(city.places) || !Array.isArray(city.places.files)) {
+        errors.push(`Ugyldig bymanifest eller places.files: ${cityFile}`);
+        continue;
+      }
+      const packageFiles = new Set<string>();
+      for (const item of city.places.files) {
+        const rawPath = text(item).replace(/^\.?\//, '');
+        const file = rawPath.startsWith('data/') ? rawPath : `data/${rawPath}`;
+        if (!rawPath || packageFiles.has(file)) {
+          errors.push(`Ugyldig eller duplisert place-fil i bypakke: ${cityId}: ${file}`);
+          continue;
+        }
+        packageFiles.add(file);
+        allFiles.add(file);
+      }
+      if (typeof city.places.count === 'number' && city.places.count !== packageFiles.size) {
+        errors.push(`Antall place-filer avviker i bypakke: ${cityId}`);
+      }
+    }
+  }
+  for (const file of allFiles) {
     const data = await json(file, 'Place-sourcefil');
     for (const id of idsFrom(data, file, 'Place', ['places']) ?? []) out.add(id);
   }
-  return { ids: out, files: files.length };
+  return { ids: out, files: allFiles.size };
 }
 
 async function peopleIds(): Promise<Set<unknown> | undefined> {
