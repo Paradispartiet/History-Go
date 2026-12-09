@@ -402,9 +402,11 @@
       "visualReview": {
         "status": "inspected_legacy_asset",
         "view": "overhead",
-        "note": "Avlang park sett ovenfra; eldre variant, ikke dokumentert geometrigodkjent.",
+        "note": "Legacy overhead asset inspected. Long tapering park and church recognizable. Tree canopy and generalized paths obscure the Rathkes gate division and the distinct eastern section. Preserve, not approved.",
         "approved": false,
-        "date": "2026-12-08"
+        "date": "2026-12-09",
+        "reviewedGitBlob": "08f1e9baf34dd6a70114921257b92525089742d9",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/sofienbergparken/ ; https://oslobyleksikon.no/side/Sofienbergparken ; https://lokalhistoriewiki.no/index.php/Sofienbergparken ; https://oslobyleksikon.no/side/Sofienberg_kirke ; https://www.arkitektur.no/aktuelt/byutvikling/et-helt-enestaaende-eksempel-paa-brukermedvirkning/ ; https://www.openstreetmap.org/way/3235895"
       }
     },
     {
@@ -548,13 +550,17 @@
       "sha256": "fbd8a2f228bef5715432eb24cc48f39a5fb79fe3e5452056370464f6654ec8e7",
       "gitBlob": "d49d948e104cc7399ebf83db425f081595f47460",
       "bytes": 45340,
-      "review": "geometry_review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/by/oslo/sofienbergparken.json",
       "canonicalName": "Sofienbergparken",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "d49d948e104cc7399ebf83db425f081595f47460",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/sofienbergparken/ ; https://oslobyleksikon.no/side/Sofienbergparken ; https://lokalhistoriewiki.no/index.php/Sofienbergparken ; https://oslobyleksikon.no/side/Sofienberg_kirke ; https://www.arkitektur.no/aktuelt/byutvikling/et-helt-enestaaende-eksempel-paa-brukermedvirkning/ ; https://www.openstreetmap.org/way/3235895",
+        "date": "2026-12-09",
+        "note": "V2 exact WebP inspected against municipal park description, published aerial photo and map reference. Long park and church toward east recognizable, but Rathkes gate must visibly divide the park at church/Jewish cemetery, not be a purely internal path. Eastern Hundeparken/barnepark and surrounding street boundaries require accurate representation. Path junctions, building orientation and stop/kiosk position not verified. Preserve V2. Canonical verified OSM way 3235895 and existing place coordinates unchanged."
       }
     },
     {
@@ -1439,6 +1445,34 @@
         "referencePhoto": "https://www.linstow.no/images/projects/quadraturen/csm_Utvendig_bfd83a9b7d_200210_100116.jpg",
         "notes": "Firkantet hjørnetårn, bred fasettert tårnhjelm og klokke på sideflaten. To store hjørnebuer og mindre buer langs fløyene. Ornamentikken er stilisert.",
         "reviewedGitBlob": "cea5d02ba1b7e64229abcf30c495aeb0de264e34"
+      }
+    },
+    {
+      "placeId": "sofienbergparken",
+      "variantId": "sofienbergparken-v3",
+      "src": "bilder/kart/steder/sofienbergparken-v3.webp",
+      "originalFilename": "sofienbergparken-v3-original.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "d4f961e166b5a6ac43d90d8e53caa8e441f1ef3b01b1c205dd60dd16f4ba897b",
+      "width": 512,
+      "height": 256,
+      "sha256": "290f9c8a2f59719386da062ac109de1463463784869915303e7818a5d670256b",
+      "gitBlob": "127e0e58a90f5e17a9e3c990f3ca34f5f4e61dde",
+      "bytes": 41346,
+      "placeFile": "data/places/by/oslo/sofienbergparken.json",
+      "canonicalName": "Sofienbergparken",
+      "review": "geometry_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "reviewedGitBlob": "127e0e58a90f5e17a9e3c990f3ca34f5f4e61dde",
+        "date": "2026-12-09",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/sofienbergparken/ ; https://oslobyleksikon.no/side/Sofienbergparken ; https://www.openstreetmap.org/way/3235895 ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/paulus-sofienberg/sofienberg-kirke1/",
+        "note": "V3 generated using the canonical park outline as a descriptive reference, not a surveyed rendering. Shows Rathkes gate separating the park sections, the church and a cemetery. Exact path layout, church proportions and orientation, cemetery and eastern playground details remain unverified; tram stop and kiosk not shown. Preserve V1/V2. Inactive archive only."
       }
     },
     {
