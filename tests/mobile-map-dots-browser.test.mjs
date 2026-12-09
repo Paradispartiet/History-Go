@@ -117,6 +117,8 @@ try {
       }]);
     });
     const usesNativeDots = width <= 1199 || touch;
+    const settleLabels = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await settleLabels();
     const first = await page.evaluate(() => {
       const el = document.querySelector(".hg-place-detail-marker");
       const rect = el?.getBoundingClientRect();
@@ -149,9 +151,9 @@ try {
       assert.equal(first.name, "Torggata", "a visible place name must accompany native dots");
       assert.equal(first.nameDisplay, "none", "touch name must stay hidden below zoom 15 before style.load");
       assert.equal(first.nameColor, "rgb(0, 0, 0)", "phone and iPad names must render in actual black, not white");
-      assert.equal(first.nameTextTransform, "none", "phone and iPad must preserve the original capitalization");
-      assert.match(first.nameFontFamily, /Open Sans/, "native labels prefer Open Sans with system fallbacks");
-      assert.equal(first.nameFontWeight, "500", "native labels use the new lighter weight");
+      assert.equal(first.nameTextTransform, "none", "phone and iPad must preserve mixed-case place names for readability");
+      assert.match(first.nameFontFamily, /Open Sans/);
+      assert.equal(first.nameFontWeight, "500");
       assert.equal(first.nameShadow, "none", "place name must not have the white halo that made text look white");
       assert.equal(first.nameBackground, "rgba(0, 0, 0, 0)", "touch labels must not have a visible background");
       assert.equal(first.namePadding, "0px", "touch labels must not have a padded box");
@@ -185,18 +187,18 @@ try {
       areaMinZoom: window.__testMap.getLayer("hg-place-areas-label")?.minzoom,
       detailMinZoom: window.__testMap.getLayer("hg-places-label")?.minzoom
     }));
-    assert.equal(firstStyle.detailTextTransform, "none", "detail vector labels preserve original capitalization");
-    assert.deepEqual(firstStyle.detailFont, ["Open Sans Regular", "Arial Unicode MS Regular"], "individual places use the regular font");
-    assert.equal(firstStyle.areaTextTransform, "none", "area labels preserve original capitalization");
-    assert.deepEqual(firstStyle.areaFont, ["Open Sans Semibold", "Arial Unicode MS Regular"], "areas use a stronger weight");
+    assert.equal(firstStyle.detailTextTransform, "none");
+    assert.deepEqual(firstStyle.detailFont, ["Open Sans Regular", "Arial Unicode MS Regular"]);
+    assert.equal(firstStyle.areaTextTransform, "none");
+    assert.deepEqual(firstStyle.areaFont, ["Open Sans Semibold", "Arial Unicode MS Regular"]);
     assert.equal(firstStyle.areaMinZoom, 15, "area names appear earlier at zoom 15");
     assert.equal(firstStyle.detailMinZoom, 15, "detail names appear earlier at zoom 15");
     assert.equal(firstStyle.visibility, usesNativeDots ? "none" : "visible");
     assert.equal(firstStyle.dotCount, usesNativeDots ? 1 : 0);
-    assert.equal(firstStyle.vectorLabelVisibility, usesNativeDots ? "none" : "visible",
+    assert.equal(firstStyle.vectorLabelVisibility, "none",
       "do not overlap native touch names with duplicate WebGL labels");
     if (usesNativeDots) {
-      const zoomSizes = await page.evaluate(() => {
+      const zoomSizes = await page.evaluate(async () => {
         const map = window.__testMap;
         const dot = document.querySelector(".hg-place-detail-marker");
         const widths = [];
@@ -204,6 +206,7 @@ try {
         for (const zoom of [10, 12, 14, 15.9, 16, 17]) {
           map.zoom = zoom;
           map.emit("zoom");
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           widths.push(Number(dot.style.width.replace("px", "")));
           nameDisplay.push(dot.querySelector(".hg-place-detail-label")?.style.display);
         }
@@ -228,15 +231,16 @@ try {
         window.__testMap.finishStyle();
         window.HGMap.refreshMarkers();
       });
+      await settleLabels();
       const after = await page.evaluate(() => ({
         sameDot: document.querySelector(".hg-place-detail-marker") === window.__originalDot,
         count: document.querySelectorAll(".hg-place-detail-marker").length,
         calls: window.__testMap.nativeMarkers.find(m =>
           m.element.classList.contains("hg-place-detail-marker")).setCount,
         visibility: window.__testMap.getLayer("hg-places-dots")?.layout?.visibility,
-        label: document.querySelector(".hg-place-detail-label")?.textContent,
-        labelVisible: document.querySelector(".hg-place-detail-label")?.style.display,
-        labelColor: getComputedStyle(document.querySelector(".hg-place-detail-label")).color
+        label: document.querySelector(".hg-place-detail-marker .hg-place-detail-label")?.textContent,
+        labelVisible: document.querySelector(".hg-place-detail-marker .hg-place-detail-label")?.style.display,
+        labelColor: getComputedStyle(document.querySelector(".hg-place-detail-marker .hg-place-detail-label")).color
       }));
       assert.deepEqual(after, {
         sameDot: true, count: 1, calls: 1, visibility: "none",

@@ -4,8 +4,8 @@ import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
 
 function runCases(source) {
-  const start=source.indexOf("function updateNativeDetailLabelVisibility()");
-  const end=source.indexOf("function updateNativeDetailDotSizes()",start);
+  const start=source.indexOf("function hideNativeDetailLabels()");
+  const end=source.indexOf("function syncMapLogoFeatureState(",start);
   assert.ok(start>=0 && end>start);
   const rect=(x,y,w,h)=>({left:x,top:y,right:x+w,bottom:y+h,width:w,height:h});
   const entry=(x,y,w=40,h=40,lw=100,lh=15)=>{
@@ -22,7 +22,7 @@ function runCases(source) {
   function run(entries,extra=[],controls=[],moving=false,zoom=17,native=true,favorite=false){
     const MAP={getZoom:()=>zoom,isMoving:()=>moving,getContainer:()=>({getBoundingClientRect:()=>rect(0,0,400,400),querySelectorAll:()=>[...entries.map(e=>e.element),...extra]})};
     const placeDetailMarkers=new Map(entries.map((e,i)=>[i,e]));
-    runInNewContext(source.slice(start,end)+"\nupdateNativeDetailLabelVisibility()",{MAP,placeDetailMarkers,START:{zoom:13},PLACE_DETAIL_LABEL_MIN_ZOOM:15,useNativeTouchDetailMarkers:()=>native,favoriteSymbolMode:()=>favorite,document:{querySelectorAll:()=>controls}});
+    runInNewContext(source.slice(start,end)+"\nupdateNativeDetailLabelVisibility()",{MAP,placeAreaMarkers:new Map(),placeDetailMarkers,START:{zoom:13},PLACE_DETAIL_LABEL_MIN_ZOOM:15,useNativeTouchDetailMarkers:()=>native,favoriteSymbolMode:()=>favorite,document:{querySelectorAll:()=>controls}});
   }
   let a=entry(120,100);run([a]);assert.equal(a.label.style.top,"calc(100% + 7px)");assert.equal(a.label.style.visibility,"visible");
   a=entry(120,100);run([a,entry(120,150)]);assert.equal(a.label.style.top,"auto");
@@ -33,7 +33,7 @@ function runCases(source) {
   a=entry(120,100);run([a],[],[obstacle(80,145,160,35)]);assert.equal(a.label.style.top,"auto");
   a=entry(120,100);run([a],[],[],true);assert.equal(a.label.style.display,"none");
   a=entry(120,100);run([a],[],[],false,14);assert.equal(a.label.style.display,"none");
-  a=entry(120,100);run([a],[],[],false,17,false);assert.equal(a.label.style.display,"none");
+  a=entry(120,100);run([a],[],[],false,17,false);assert.equal(a.label.style.visibility,"visible");
   a=entry(120,100);run([a],[],[],false,17,false,true);assert.equal(a.label.style.visibility,"visible");
   a=entry(120,100,40,40,120,30);run([a],vertical);assert.equal(a.label.style.left,"calc(100% + 7px)");run([a]);assert.equal(a.label.style.left,"50%");assert.equal(a.label.style.right,"auto");
 }
