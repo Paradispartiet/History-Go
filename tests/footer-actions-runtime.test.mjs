@@ -23,7 +23,7 @@ test("canonical Note, Observation and Routes APIs load before place selection", 
   assert.ok(routes > placeCard && routes < routerStart, "Routes available before the first routed place");
   assert.equal((app.match(/loadScriptOnce\("js\/routes\.js/g) || []).length, 1, "one route-runtime load");
   assert.match(card, /function bindFooterActionsOnce\(\)/);
-  assert.match(card, /function getFooterActionPlace\(\)/);
+  assert.match(card, /function getFooterActionPlace\(allowPendingPlaceRoute = false\)/);
   assert.match(card, /document\.addEventListener\("click", \(e\) => \{/);
   assert.doesNotMatch(card, /btn(?:Quiz|Route|Note|Obs)\.onclick\s*=/);
   assert.match(card, /window\.handlePlaceNote\(place\)/);
@@ -172,6 +172,26 @@ test("all four always-present footer actions respond before and after selection,
     press("pcRoute");
     w.document.querySelector('[data-route-action="go"]').click();
     assert.equal(calls.route.at(-1), "stortorget");
+
+    // On a direct-link reload the map can reset the visible card between
+    // two pointer events. Routes belongs to the explicit, known route.
+    w.document.getElementById("placeCard").dataset.currentPlaceId = "";
+    w.HGAppRouter.parseHash = () => ({name:"place",params:["torggata"]});
+    press("pcRoute");
+    assert.ok(w.document.querySelector("#pcRouteMenu"));
+    w.document.querySelector('[data-route-action="go"]').click();
+    assert.equal(calls.route.at(-1), "torggata");
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "the fallback is only for Routes");
+
+    // Neither the plain map nor an unknown place may inherit the last place.
+    const drawerBefore = calls.drawer;
+    w.HGAppRouter.parseHash = () => ({name:"map",params:[]});
+    press("pcRoute");
+    w.HGAppRouter.parseHash = () => ({name:"place",params:["missing"]});
+    press("pcRoute");
+    assert.equal(calls.drawer, drawerBefore + 2);
+    assert.equal(w.document.querySelector("#pcRouteMenu"), null);
     assert.equal(w.__HG_FOOTER_ACTIONS_BOUND__, true);
   } finally {
     dom.window.close();

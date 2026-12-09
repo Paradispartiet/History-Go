@@ -2740,15 +2740,26 @@ return true;
 
 // Read the current place at the time of each click, not when PlaceCard last
 // rendered. All five permanent footer buttons work even before first render.
-function getFooterActionPlace() {
-  const id = String(document.getElementById("placeCard")?.dataset?.currentPlaceId || "").trim();
-  if (!id) return null;
+function getFooterPlaceById(id) {
   const loaded = window.HGPlaceOpen?.getPlace?.(id);
   if (loaded && String(loaded.id || "").trim() === id) return loaded;
   const last = window.__HG_LAST_FOOTER_PLACE;
   if (last && String(last.id || "").trim() === id) return last;
-  const listed = Array.isArray(window.PLACES) ? window.PLACES.find(p => String(p?.id || "").trim() === id) : null;
-  return listed || { id, name: String(document.getElementById("pcTitle")?.textContent || id) };
+  return Array.isArray(window.PLACES) ? window.PLACES.find(p => String(p?.id || "").trim() === id) : null;
+}
+function getFooterActionPlace(allowPendingPlaceRoute = false) {
+  const id = String(document.getElementById("placeCard")?.dataset?.currentPlaceId || "").trim();
+  if (id) return getFooterPlaceById(id)
+    || { id, name: String(document.getElementById("pcTitle")?.textContent || id) };
+  if (!allowPendingPlaceRoute) return null;
+  // A same-page map transition can temporarily clear the visible card.
+  // On an explicit place route, Routes still belongs to that known place.
+  // A plain map route (or an unresolved ID) keeps the global routes drawer.
+  try {
+    const route = window.HGAppRouter?.parseHash?.();
+    const pending = route?.name === "place" ? String(route.params?.[0] || "").trim() : "";
+    return pending ? getFooterPlaceById(pending) || null : null;
+  } catch { return null; }
 }
 function openFooterRoutesDrawer() {
   const select = /** @type {HTMLSelectElement|null} */ (document.getElementById("leftPanelMode"));
@@ -2772,7 +2783,7 @@ function bindFooterActionsOnce() {
     if (!button?.closest(".app-footer")) return;
     e.preventDefault();
     e.stopPropagation();
-    const place = getFooterActionPlace();
+    const place = getFooterActionPlace(button.id === "pcRoute");
     if (button.id === "pcRoute") {
       const alreadyOpen = Boolean(document.getElementById("pcRouteMenu"));
       closeRoute();
@@ -2796,7 +2807,7 @@ function bindFooterActionsOnce() {
         ev.preventDefault();
         ev.stopPropagation();
         closeRoute();
-        const selected = getFooterActionPlace();
+        const selected = getFooterActionPlace(true);
         if (choice === "routes") return openFooterRoutesDrawer();
         if (!selected) return window.showToast?.("Velg et sted på kartet først.");
         if (typeof window.showNavRouteToPlace === "function") return void window.showNavRouteToPlace(selected);
