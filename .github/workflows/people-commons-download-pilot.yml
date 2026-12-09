@@ -1,0 +1,26 @@
+name: People Commons download pilot
+on:
+  push:
+    branches: [people/commons-download-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  download:
+    if: github.ref == 'refs/heads/people/commons-download-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up image processing
+        run: python -m pip install Pillow
+      - name: Retrieve and validate review candidates
+        run: python scripts/people-commons-download-pilot.py
+      - name: Upload candidate portraits and review sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: people-commons-review
+          path: /tmp/people-commons-review/
+          if-no-files-found: error
+          retention-days: 14
