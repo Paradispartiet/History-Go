@@ -1884,16 +1884,26 @@
     return {ok:true,minutes:end-clock.currentMinutes,completed:completing};
   }
 
+  function socialDepartureQuote(appointment, clock = W.CivicationCalendar?.getClock?.()) {
+    const travel = W.CivicationTravelState;
+    if (!appointment || appointment.status !== "accepted" || appointment.completed
+        || !["upcoming", "current"].includes(appointment.timeState)
+        || appointment.dayIndex !== clock?.dayIndex || !Number.isInteger(clock?.currentMinutes)
+        || !Number.isInteger(appointment.startMinute) || travel?.getActiveMapTrip?.()) return null;
+    const walking = travel?.estimateMapTravelMinutes?.(appointment.placeId);
+    if (!Number.isInteger(walking) || walking < 0) return null;
+    return { walking, latestDeparture: appointment.startMinute - walking };
+  }
+
   function starterWalkDeparture(){
     const clock=W.CivicationCalendar?.getClock?.();
     const p=acceptedSocialWalks().find(a=>isPlannedParkWalk(a)&&!a.completed&&a.timeState!=="elapsed");
-    if(!p||W.CivicationTravelState?.getActiveMapTrip?.())return [];
-    const minutes=W.CivicationTravelState?.estimateMapTravelMinutes?.(p.placeId);
-    if(!Number.isInteger(minutes))return [];
-    const latestDeparture=p.startMinute-minutes,slack=latestDeparture-clock.currentMinutes;
+    const quote=socialDepartureQuote(p,clock);
+    if(!quote)return [];
+    const {walking,latestDeparture}=quote,slack=latestDeparture-clock.currentMinutes;
     return [{id:p.id,dayIndex:p.dayIndex,title:"gåturen med "+p.friendName,
       latestDeparture,currentMinute:clock.currentMinutes,
-      agendaStatus:slack<0?"late":minutes===0?"arrived":slack===0?"depart_now":slack<=20?"depart_soon":"later"}];
+      agendaStatus:slack<0?"late":walking===0?"arrived":slack===0?"depart_now":slack<=20?"depart_soon":"later"}];
   }
 
   function friendInitiatives(){
@@ -2026,12 +2036,11 @@
           : fixedCultureEvent(p.kind)&&!["paid","free"].includes(cultureEventQuote(p.eventId)?.ticketStatus)?'<small>Kjøp egen billett under Kulturprogram før gjennomføring.</small>'
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
-        const travelMinutes = !atPlace && !travel?.getActiveMapTrip?.() && (p.kind==="restaurant_visit"||fixedCultureEvent(p.kind)||isPlannedParkWalk(p)) &&
-          p.timeState==="upcoming" ? travel?.estimateMapTravelMinutes?.(p.placeId) : null;
-        const departure = Number.isInteger(travelMinutes) && travelMinutes > 0
-          ? '<small>'+escapeHtml(p.startMinute-travelMinutes < clock.currentMinutes
+        const quote = atPlace ? null : socialDepartureQuote(p, clock);
+        const departure = quote && quote.walking > 0
+          ? '<small>'+escapeHtml(quote.latestDeparture < clock.currentMinutes
             ? "For sent til fots med dagens ganganslag."
-            : "Dra senest kl. "+timeLabel(p.startMinute-travelMinutes)+" til fots (anslag).")+'</small>' : "";
+            : "Dra senest kl. "+timeLabel(quote.latestDeparture)+" til fots (anslag).")+'</small>' : "";
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(socialActorName(p)||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
           +escapeHtml(p.completed?"Gjennomført":p.timeState==="in_progress"?"Pågående arrangement":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
@@ -2039,10 +2048,10 @@
       }).join("")+'</ul>';
     const starter=walks.find(p=>isPlannedParkWalk(p)&&!p.completed&&p.timeState!=="elapsed");
     const catalog=W.CivicationHistoryGoPlaceLayer;
-    if(starter) {
-      if(catalog?.getPlaces?.()===null)catalog.ensureLoaded?.();
-      loadPlannedWalkMap();
+    if (walks.some(p => ["upcoming", "current"].includes(p.timeState)) && catalog?.getPlaces?.()===null) {
+      catalog.ensureLoaded?.();
     }
+    if(starter) loadPlannedWalkMap();
     notifyCultureDepartures(starterWalkDeparture());
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
@@ -2358,6 +2367,7 @@
     socialActivityPlaceAllowed,
     socialWalkAction,
     socialWalkReadiness,
+    socialDepartureQuote,
     outdoorActivityQuote,
     afterShiftActivityHtml,
     afterShiftRoutePlan,

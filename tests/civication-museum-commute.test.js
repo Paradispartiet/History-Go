@@ -340,3 +340,32 @@ test("Min dag forecasts both journeys from the museum without recording a trip",
   assert.equal(s.travel.estimateMapTravelMinutes(cinema.id),routes.detour.onwardMinutes);
   assert.equal(bridge.afterShiftRoutePlan(),null,"the museum comparison ends once the player leaves");
 });
+
+test("a confirmed shared reading gets a walking deadline without moving the player", () => {
+  const s=afterShiftSchedule();
+  const plan={id:"reading",kind:"library_shared_read",placeId:s.theatre.id,placeName:"Bibliotek B",
+    friendName:"Sara",status:"accepted",dayIndex:19,phase:"dinner",startMinute:1060,endMinute:1105};
+  s.w.CivicationMailEngine={getAcceptedWalkAppointments:()=>[plan]};
+  const appointment=()=>s.bridge.acceptedSocialWalks()[0];
+  const quote=()=>s.bridge.socialDepartureQuote(appointment());
+  const state=JSON.stringify(s.travel.getState());
+  assert.equal(quote().walking,24);
+  assert.equal(quote().latestDeparture,1036);
+  s.clock.currentMinutes=1036;
+  assert.equal(quote().latestDeparture,s.clock.currentMinutes,"exact departure still works");
+  s.clock.currentMinutes=1037;
+  assert.ok(quote().latestDeparture<s.clock.currentMinutes,"the deadline is already past");
+  s.estimates.delete(plan.placeId);
+  assert.equal(quote(),null,"a missing walking estimate cannot yield a made-up deadline");
+  s.estimates.set(plan.placeId,24);
+  s.travel.getActiveMapTrip=()=>({leg:{}});
+  assert.equal(quote(),null,"do not start another route while travelling");
+  s.travel.getActiveMapTrip=()=>null;
+  s.clock.currentMinutes=1061;
+  assert.equal(quote(),null,"a missed meeting no longer has a departure deadline");
+  s.clock.currentMinutes=1026;
+  assert.equal(s.bridge.socialDepartureQuote({...appointment(),status:"proposed"}),null);
+  assert.equal(s.bridge.socialDepartureQuote({...appointment(),completed:true}),null);
+  assert.equal(s.bridge.socialDepartureQuote({...appointment(),dayIndex:20}),null);
+  assert.equal(JSON.stringify(s.travel.getState()),state,"estimates never book or move the player");
+});

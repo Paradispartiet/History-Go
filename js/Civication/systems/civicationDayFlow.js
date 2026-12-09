@@ -311,10 +311,18 @@
       const a = route.appointment;
       description.textContent = `Vakta er ferdig. Neste: ${a.title}, ${a.placeName}, kl. ${minuteLabel(a.startMinute)}.`;
       // A real arrival still requires the normal confirmation on the map.
+      const samePlace = a.placeId === plan.destination.id;
+      const activityName = route.activity.title.toLowerCase();
       const detourText = route.detour.ok
-        ? `${route.detour.firstMinutes} min gange til ${plan.destination.name} + ${route.activity.minutes} min ${route.activity.title.toLowerCase()} + ${route.detour.onwardMinutes} min dit. Ankomst ca. kl. ${minuteLabel(route.detour.arrivalMinute)}.`
+        ? samePlace
+          ? `${route.detour.firstMinutes} min til fots. Der rekker du ${route.activity.minutes} min ${activityName} før avtalen.`
+          : `${route.detour.firstMinutes} min gange til ${plan.destination.name} + ${route.activity.minutes} min ${activityName} + ${route.detour.onwardMinutes} min dit. Ankomst ca. kl. ${minuteLabel(route.detour.arrivalMinute)}.`
         : route.detour.arrivalMinute !== null && route.detour.arrivalMinute > a.startMinute
-          ? `Med avstikkeren er du framme ca. kl. ${minuteLabel(route.detour.arrivalMinute)}, etter starten kl. ${minuteLabel(a.startMinute)}.`
+          ? samePlace
+            ? route.direct.ok
+              ? `Du rekker å gå dit, men ikke ${route.activity.minutes} min ${activityName} før avtalen kl. ${minuteLabel(a.startMinute)}.`
+              : `Det er ikke tid til ${route.activity.minutes} min ${activityName} før avtalen kl. ${minuteLabel(a.startMinute)}.`
+            : `Med avstikkeren er du framme ca. kl. ${minuteLabel(route.detour.arrivalMinute)}, etter starten kl. ${minuteLabel(a.startMinute)}.`
         : route.detour.arrivalMinute !== null && route.prep.minutes > 0
           && route.detour.arrivalMinute + route.prep.minutes > a.startMinute
           ? `Avstikkeren blir for lang når du også må sette av minst ${route.prep.minutes} min til dagens gjøremål.`
@@ -330,7 +338,7 @@
       const options = doc.createElement("div");
       options.className = "civi-museum-route-options";
       for (const [key,title,copy,allowed] of [
-        ["detour","Med avstikker",detourText,route.detour.ok],
+        ["detour",samePlace ? "Med en pause før avtalen" : "Med avstikker",detourText,route.detour.ok],
         ["direct","Rett dit",directText,route.direct.ok]
       ]) {
         const option = doc.createElement("div"), heading = doc.createElement("strong"), info = doc.createElement("p");
