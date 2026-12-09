@@ -93,7 +93,12 @@ test("a previous day's arrival and a visit to the wrong museum cannot unlock a s
   assert.equal(s.flow.museumShiftLabel(),"Vent til kl. 09.00 og start vakta");
   s.clock.dayIndex+=1; s.clock.currentMinutes=480;
   assert.equal(s.flow.goToWork().reason,"workplace_arrival_required");
-  s.travel.setState({currentLocation:{placeId:m.id, dayIndex:s.clock.dayIndex, calendarMinute:480,status:"arrived"}});
+  const nextMorning=s.travel.previewMapTravel(n);
+  assert.equal(nextMorning.fromName,"Sagene","yesterday's destination cannot become today's origin");
+  assert.equal(nextMorning.durationMinutes,54);
+  assert.equal(s.travel.getState().travelLog.length,1,"a new day keeps the previous arrival in history");
+  s.travel.setState({currentLocation:{placeId:m.id, placeName:"MUNCH", dayIndex:s.clock.dayIndex, calendarMinute:480,status:"arrived",mapCoordinates:{lat:m.lat,lon:m.lon}}});
+  assert.equal(s.travel.previewMapTravel(n).fromName,"MUNCH","a true same-day arrival replaces the morning origin");
   assert.equal(s.flow.goToWork().reason,"workplace_arrival_required");
   assert.equal(s.started(),0);
 });

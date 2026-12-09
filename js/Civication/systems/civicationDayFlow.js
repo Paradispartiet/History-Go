@@ -195,16 +195,23 @@
     const current = window.CivicationNextActionSelector?.getCurrent?.();
     const ready = current?.slot === "go_to_work" && !current.isStoryCheckpoint;
     const arrived = place && !museumArrivalPending(active);
-    const minutes = place && window.CivicationTravelState?.estimateMapTravelMinutes?.(place.id);
+    const layer = window.CivicationHistoryGoPlaceLayer;
+    const travel = window.CivicationTravelState;
+    const destination = place && !arrived ? layer?.getCatalogPlace?.(place.id) : null;
+    const quote = destination ? travel?.previewMapTravel?.(destination) : null;
+    const minutes = quote?.durationMinutes ?? (place && travel?.estimateMapTravelMinutes?.(place.id));
     const anchor = museumShiftMinute();
     const now = calendar()?.getClock?.()?.currentMinutes;
-    const estimate = Number.isInteger(minutes) && minutes > 0 ? ` Ca. ${minutes} min til fots.` : "";
+    const origin = !quote?.resume && quote?.fromName ? `Fra ${quote.fromName} til ${place.name}` : null;
+    const estimate = Number.isInteger(minutes) && minutes > 0
+      ? ` Ca. ${minutes} min ${quote?.resume ? "igjen " : ""}til fots.` : "";
     const departure = estimate && Number.isInteger(anchor) && Number.isInteger(now)
       ? (now + minutes > anchor ? " Du rekker ikke vaktstart til fots nå."
+        : ready && now + minutes === anchor ? ` Gå nå for å rekke vaktstart kl. ${minuteLabel(anchor)} (ganganslag).`
         : ` Dra senest kl. ${minuteLabel(anchor - minutes)} (ganganslag).`) : "";
     const label = place ? (arrived ? `Du er framme ved ${place.name}. `
       + (Number.isInteger(anchor) && now < anchor ? `Vakta starter kl. ${minuteLabel(anchor)}.` : "Du kan starte vakta.")
-      : `Arbeidssted: ${place.name}.${estimate}${departure}`
+      : `${origin || `Arbeidssted: ${place.name}`}.${estimate}${departure}`
         + (ready ? "" : " Gjør ferdig morgenens valg før du drar.")) : "Velg et simulert arbeidssted for museumsjobben.";
     const signature = JSON.stringify([place?.id, label, ready, arrived]);
     if (existing?.dataset.signature === signature) return;
@@ -232,7 +239,6 @@
     if (!existing) heading.after(section);
     const nextFocus = /** @type {HTMLButtonElement | null} */ (section.querySelector("button:not(:disabled)"));
     if (previouslyFocused) nextFocus?.focus();
-    const layer = window.CivicationHistoryGoPlaceLayer;
     if (place && !arrived && !Number.isInteger(minutes) && layer?.getPlaces?.() === null) layer.ensureLoaded?.();
   }
 
