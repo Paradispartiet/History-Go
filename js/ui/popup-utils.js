@@ -1231,7 +1231,8 @@ function renderStoriesSection(stories) {
     const hasBoth = fullStory && summary && summary !== fullStory;
     const bodyText = fullStory || summary;
 
-    const year = st.year ? `<div class="pc-story-year-badge">${wkEsc(String(st.year))}</div>` : "";
+    const dateLabel = String(st.dating?.label ?? st.year ?? "").trim();
+    const year = dateLabel ? `<div class="pc-story-year-badge">${wkEsc(dateLabel)}</div>` : "";
 
     const related = [];
     const relPeople = Array.isArray(st.related_people) ? st.related_people : [];

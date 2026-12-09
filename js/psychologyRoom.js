@@ -2132,7 +2132,7 @@
     if (privateBackupScriptPromise) return privateBackupScriptPromise;
     privateBackupScriptPromise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "js/psychologyPrivateBackup.js?v=20261120-psychology-crypto-v1";
+      script.src = "js/psychologyPrivateBackup.js?v=20261208-full-archive-v1";
       script.async = true;
       script.onload = () => window.HGPsychologyPrivateBackup ?
         resolve(window.HGPsychologyPrivateBackup) : reject(new Error("backup module unavailable"));
@@ -2168,12 +2168,13 @@
       'aria-labelledby="psychologyPrivateBackupHeading">' +
       '<h3 id="psychologyPrivateBackupHeading">Min krypterte sikkerhetskopi</h3>' +
       '<p class="psychology-room-muted">Lagre Tankeverksted-notater og Mitt indre kart i én passordkryptert fil. ' +
-      'Du velger selv når du laster den ned. Filen inneholder ikke screening, profil eller sjudagersløp.</p>' +
+      'Du velger selv når du laster den ned. Standardfilen inneholder ikke screening, profil eller sjudagersløp. Velg komplett lokalt arkiv for å inkludere disse ved flytting til PsykoRom. Komplett arkiv skal ikke lastes opp i AHA-kontohvelvet.</p>' +
       '<form id="psychologyPrivateBackupExport" class="psychology-room-form">' +
       '<label>Velg passord (minst 12 tegn)<input type="password" name="password" minlength="12" ' +
       'maxlength="512" autocomplete="new-password" required></label>' +
       '<label>Gjenta passordet<input type="password" name="confirm_password" minlength="12" ' +
       'maxlength="512" autocomplete="new-password" required></label>' +
+      '<label><input type="checkbox" name="full_archive"> Inkluder hele den lokale historikken (også screening og profil)</label>' +
       '<button type="submit" class="psychology-room-primary">Lag kryptert sikkerhetskopi</button>' +
       '<p role="status" aria-live="polite" class="psychology-room-muted"></p>' +
       '<div class="psychology-room-backup-download"></div></form>' +
@@ -2218,14 +2219,15 @@
       downloadArea.replaceChildren();
       try {
         const backup = await loadPrivateBackupScript();
-        const result = await backup.exportEncrypted(localStorage, input.value);
+        const full = /** @type {HTMLInputElement | null} */ (form.querySelector('input[name="full_archive"]'))?.checked === true;
+        const result = full ? await backup.exportFullEncrypted(localStorage, input.value) : await backup.exportEncrypted(localStorage, input.value);
         const blob = new Blob([result.text], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "psykologirommet-kryptert-" + new Date().toISOString().slice(0, 10) + ".json";
+        link.download = (full ? "psykorom-komplett-" : "psykologirommet-kryptert-") + new Date().toISOString().slice(0, 10) + ".json";
         link.className = "psychology-room-inner-open";
-        link.textContent = "Last ned kryptert fil (" + result.count + " refleksjoner)";
+        link.textContent = "Last ned kryptert fil (" + result.count + (full ? " datalagre)" : " refleksjoner)");
         downloadArea.appendChild(link);
         link.addEventListener("click", () => window.setTimeout(() => URL.revokeObjectURL(url), 60000),
           { once: true });

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { validateStoryDating } from './lib/storyDating.mjs';
 
 const ROOT = process.cwd();
 const STORIES_MANIFEST = 'data/stories/stories_manifest.json';
@@ -12,7 +13,7 @@ const LEGACY_CATEGORIES = new Set<unknown>(['populaerkultur']);
 
 type Obj = Record<string, unknown>;
 type Story = Obj & {
-  id?: unknown; type?: unknown; title?: unknown; year?: unknown;
+  id?: unknown; type?: unknown; title?: unknown; year?: unknown; dating?: unknown;
   place_id?: unknown; person_id?: unknown; summary?: unknown; story?: unknown;
   sources?: unknown; score?: unknown; quality_profile?: unknown; episode?: unknown;
   related_people?: unknown; related_places?: unknown; next_scenes?: unknown;
@@ -190,9 +191,8 @@ function validateEpisode(story: Story, label: unknown, file: string, types: Set<
     errors.push(`Ugyldig canonical story-type: story=${String(label)} type=${String(story.type)} file=${file}`);
   }
   if (!text(story.summary)) errors.push(`Episode-v1-story mangler summary: story=${String(label)} file=${file}`);
-  if (typeof story.year !== 'number' || !Number.isInteger(story.year)) {
-    errors.push(`Episode-v1-story krever heltallsår: story=${String(label)} year=${String(story.year)} file=${file}`);
-  }
+  const datingError = validateStoryDating(story.year, story.dating, isObj(story.episode) ? story.episode.date : undefined);
+  if (datingError) errors.push(`Episode-v1-story ${datingError}: story=${String(label)} file=${file}`);
   if (!Array.isArray(story.sources) || story.sources.length < 2) {
     errors.push(`Episode-v1-story krever minst to kilder: story=${String(label)} file=${file}`);
   } else {

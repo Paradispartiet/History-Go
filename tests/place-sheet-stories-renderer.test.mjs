@@ -105,3 +105,18 @@ test("direct Place Sheet Stories keep popup-quality editorial styling", () => {
   assert.match(css, /pc-story-related/);
   assert.match(css, /pc-story-sources/);
 });
+
+
+test("Story dates show documentary intervals and ages rather than fabricated years", () => {
+  const dom = new JSDOM("<!doctype html><html><body></body></html>", {url:"https://history-go.test/", runScripts:"outside-only"});
+  dom.window.eval(runtimeSource);
+  const render = dom.window.HGPlaceSheetSections.stories.renderHtml;
+  const examples = [{year:1901,label:"1901"},{year:null,dating:{kind:"range",label:"410–560 e.Kr.",start_year:410,end_year:560},label:"410–560 e.Kr."},{year:null,dating:{kind:"age",label:"Kring 1,5 milliardar år sidan",years_ago:1500000000},label:"Kring 1,5 milliardar år sidan"},{year:null,dating:{kind:"period",label:"Bronsealderen <test>"},label:"Bronsealderen <test>"},{year:null,label:null}];
+  for (const row of examples) {
+    const html = render([{id:"dating-fixture",title:"Fortelling",story:"Historie",...row}]);
+    const host = dom.window.document.createElement("div"); host.innerHTML=html;
+    assert.equal(host.querySelector(".pc-story-year-badge")?.textContent ?? null,row.label);
+    assert.equal(host.querySelector("test"),null);
+  }
+  dom.window.close();
+});
