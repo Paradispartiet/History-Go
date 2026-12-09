@@ -35,6 +35,7 @@ const KNOWLEDGE_ROOT = path.join(ROOT, 'data/knowledge');
  * No legacy question is reactivated by this mechanism.
  */
 const PRESERVED_QUIZ_KNOWLEDGE_SOURCES = [
+  'data/knowledge/preserved_quiz_sources/fossveien_elvestrekning_legacy_20261205.json',
   'data/knowledge/preserved_quiz_sources/grini_fangeleir_legacy_1x3.json',
 ];
 
