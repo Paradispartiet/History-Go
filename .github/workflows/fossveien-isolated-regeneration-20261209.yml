@@ -1,0 +1,85 @@
+name: Fossveien isolated canonical regeneration
+on:
+  push:
+    branches: [work/fossveien-isolated-20261209]
+    paths: ['.github/workflows/fossveien-isolated-regeneration-20261209.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fossveien-isolated-regeneration-20261209
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Verify candidate before generation
+        run: |
+          node --test tests/fossveien-quiz-migration.test.mjs
+          cp data/knowledge/knowledge_units.generated.json /tmp/fossveien-previous-knowledge.json
+      - name: Regenerate canonical data on the isolated branch
+        run: |
+          npm run knowledge:canonical:write
+          HG_FOSSVEIEN_VERIFY_KNOWLEDGE=1 node --test tests/fossveien-quiz-migration.test.mjs
+          npm run knowledge:canonical:check
+          npm run places:index:build
+          npm run places:index:check
+          npm run civication:history-people:build
+          npm run civication:history-people:check
+          npm run place-open:build
+          npm run place-open:check
+      - name: Guard existing Knowledge and Fossveien runtime references
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+          const previous=read('/tmp/fossveien-previous-knowledge.json').units;
+          const current=read('data/knowledge/knowledge_units.generated.json').units;
+          const byId=new Map(current.map(u=>[u.knowledge_unit_id,u]));
+          for(const u of previous){
+            const next=byId.get(u.knowledge_unit_id);
+            assert.ok(next,'Missing existing Knowledge ID: '+u.knowledge_unit_id);
+            for(const q of u.quiz_refs||[]) assert.ok(next.quiz_refs.includes(q),'Lost quiz reference: '+q);
+          }
+          const runtime=read('data/runtime/place-open/fossveien_elvestrekning.json');
+          assert.equal(runtime.place.id,'fossveien_elvestrekning');
+          assert.equal(runtime.place.fagverk.status,'curated');
+          assert.ok(runtime.people.some(p=>p.id==='anne_bolette_holsen'));
+          assert.ok(runtime.fauna.some(p=>p.id==='emne_fauna_laks'));
+          assert.ok(runtime.fauna.some(p=>p.id==='emne_fauna_orret'));
+          assert.ok(runtime.stories.some(s=>s.id==='st_fossveien_elvestrekning_elva_mellom_byggene'&&s.title==='Fra seilduk til arbeiderboliger'));
+          assert.equal(runtime.leksikon[0].facts.length,6);
+          assert.equal(runtime.leksikon[0].chronology.length,9);
+          console.log('Preserved existing Knowledge IDs and quiz references:',previous.length,'; verified Fossveien runtime.');
+          JS
+      - name: Commit only expected generated outputs
+        env:
+          TARGET_BRANCH: work/fossveien-isolated-20261209
+        run: |
+          python3 - <<'PY'
+          import subprocess, re, sys
+          changed=subprocess.check_output(['git','status','--porcelain','-z','--untracked-files=all']).decode().split('\0')
+          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json)$')
+          files=[]
+          for entry in filter(None,changed):
+              state,path=entry[:2],entry[3:]
+              if 'D' in state or 'R' in state or 'C' in state or not allowed.fullmatch(path):
+                  sys.exit('Unexpected generated change: '+repr(entry))
+              files.append(path)
+          if not files: sys.exit('Expected regenerated data, but no changes found')
+          subprocess.run(['git','add','--',*files],check=True)
+          print('Validated output scope:',len(files),'files')
+          PY
+          git diff --cached --check
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate Fossveien Knowledge and runtime with preservation checks'
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
