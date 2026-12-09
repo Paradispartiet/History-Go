@@ -4,6 +4,30 @@
     {
       "placeId": "torshovparken",
       "src": "bilder/kart/steder/torshovparken-v1.webp"
+    },
+    {
+      "placeId": "sagene_festivitetshus",
+      "src": "bilder/kart/steder/sagene_festivitetshus-v2.webp"
+    },
+    {
+      "placeId": "arbeidermuseet",
+      "src": "bilder/kart/steder/arbeidermuseet-v3.webp"
+    },
+    {
+      "placeId": "glads_molle",
+      "src": "bilder/kart/steder/glads_molle.webp"
+    },
+    {
+      "placeId": "nydalsdammen",
+      "src": "bilder/kart/steder/nydalsdammen.webp"
+    },
+    {
+      "placeId": "nedre_foss",
+      "src": "bilder/kart/steder/nedre_foss-v1.webp"
+    },
+    {
+      "placeId": "aamot_bru",
+      "src": "bilder/kart/steder/aamot_bru-v1.webp"
     }
   ],
   "candidates": [
@@ -19,9 +43,11 @@
       "visualReview": {
         "status": "inspected_legacy_asset",
         "view": "oblique",
-        "note": "Bro sett fra siden med fabrikkbygning, ikke helhetlig kartmotiv.",
+        "note": "Exact asset compared with photographs: flat timber beam/deck, dark horizontal railing and industrial brick setting resemble Beierbrua more closely than V2. Side view remains incomplete as a map landmark; orthophoto/layout review pending. Preserve asset.",
         "approved": false,
-        "date": "2026-12-08"
+        "date": "2026-12-09",
+        "reviewedGitBlob": "15af3dbce0949e5c6ed6e17bd00de9e8655961b6",
+        "reference": "https://snl.no/Beierbrua ; https://oslobyleksikon.no/side/Beierbrua ; https://lokalhistoriewiki.no/wiki/Beierbrua ; https://commons.wikimedia.org/wiki/Category:Beierbrua"
       }
     },
     {
@@ -47,15 +73,16 @@
       "src": "bilder/kart/steder/bjoelsenfossen.webp",
       "gitBlob": "6111266a00d03bda7fd3bd7059e02587f05c7658",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "geometry_revision_required",
       "canonicalName": "Bjølsenfossen",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Vannspeil, mur og fabrikk sett på skrå; ikke hele fosseområdet.",
         "approved": false,
-        "date": "2026-12-08"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "6111266a00d03bda7fd3bd7059e02587f05c7658",
+        "reference": "https://www.oslo.kommune.no/slik-bygger-vi-oslo/bjolsenfossen-hvordan-gjore-omradet-rundt-fossen-tilgjengelig-forprosjekt-med-omregulering/ ; https://www.akerselvasvenner.no/2016/01/01/2396/ ; https://www.aftenposten.no/kultur/i/KMr82o/akerselvas-stoerste-foss-naa-kan-bjoelsenfossen-bli-aapnet-for-alle",
+        "date": "2026-12-09",
+        "note": "Current artwork shows calm impounded water and a gate rather than the characteristic steep cascade. Sources describe 16–17 m total fall in two stages. Redraw actual waterfall, rocky ravine and mill setting. Do not use as an approved waterfall icon."
       }
     },
     {
@@ -133,16 +160,18 @@
       "src": "bilder/kart/steder/glads_molle.webp",
       "gitBlob": "0cc6574e809d3f69fc46adfd0ac3036cbe599479",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Glads mølle",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "facade",
-        "note": "Gul møllebygning sett på skrå.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "0cc6574e809d3f69fc46adfd0ac3036cbe599479",
+        "reference": "https://lokalhistoriewiki.no/wiki/Glads_m%C3%B8lle ; https://oslobyleksikon.no/side/Glads_m%C3%B8lle ; https://commons.wikimedia.org/wiki/Category:Glads_m%C3%B8lle ; https://www.finn.no/realestate/businessrent/ad.html?finnkode=457324738",
+        "date": "2026-12-09",
+        "note": "Exact WebP inspected against reference photographs. Characteristic yellow timber facade, red mansard roof with two rows of dormers, white-framed windows and tall masonry foundation recognizable. Chimney, window count, dormer dimensions and foundation colour simplified; river and terrain omitted. Symbolic landmark, not measured reconstruction. Address Sandakerveien 10A consistent; address point approximately 20 m from documented building point."
+      },
+      "approved": true
     },
     {
       "placeId": "kuba_parken",
@@ -167,15 +196,16 @@
       "src": "bilder/kart/steder/kulturkirken_jakob_litteratur.webp",
       "gitBlob": "22c30dd3dc5eb7327e357c980bf817f69809d35c",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "revision_full_building_required",
       "canonicalName": "Kulturkirken Jakob",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "facade",
-        "note": "Utsnitt av kirketårn; ikke hele kirken.",
         "approved": false,
-        "date": "2026-12-08"
+        "status": "revision_full_building_required",
+        "reviewedGitBlob": "22c30dd3dc5eb7327e357c980bf817f69809d35c",
+        "reference": "https://oslobyleksikon.no/side/Jakob_kirke ; https://commons.wikimedia.org/wiki/File:Jacob_kulturkirke.jpg",
+        "date": "2026-12-09",
+        "note": "Recognizable tower crop but full church body and entrance missing. Preserve original; prefer full transparent building silhouette before activation."
       }
     },
     {
@@ -201,16 +231,18 @@
       "src": "bilder/kart/steder/nydalsdammen.webp",
       "gitBlob": "4543b170a7571257ea4bd76d21209568d7542bcf",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Nydalsdammen",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Vannspeil og trær sett fra bakken.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "4543b170a7571257ea4bd76d21209568d7542bcf",
+        "date": "2026-12-09",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/nydalsdammen/ ; https://www.kulpguiden.no/badeplasser/nydalsdammen ; https://commons.wikimedia.org/wiki/File:Nydalsdammen_foilage_Akersleva_(161215).jpg ; https://badeguiden.no/badeplasser/oslo/oslo/nydalsdammen/",
+        "note": "Exact WebP visually inspected. Calm wide pool, grassy bank, concrete platform at left and wooded opposite bank are consistent with bathing-place photographs. Accept as symbolic waterfront landmark only; dam structure, detailed shoreline, background buildings and surveyed geometry are not verified. Current low-resolution variant may be replaced by a clearer full-plan illustration. Canonical coordinates corroborated by Badeguiden and municipal place identity."
+      },
+      "approved": true
     },
     {
       "placeId": "olaf_ryes_plass",
@@ -321,15 +353,15 @@
       "src": "bilder/kart/steder/sofienberg_kirke.webp",
       "gitBlob": "bfa74763e04df9f42fe6ccba85e4f5807e49fd6f",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "revision_visibility_required",
       "canonicalName": "Sofienberg kirke",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "facade",
-        "note": "Kirke delvis skjult av trær.",
         "approved": false,
-        "date": "2026-12-08"
+        "status": "revision_visibility_required",
+        "reviewedGitBlob": "bfa74763e04df9f42fe6ccba85e4f5807e49fd6f",
+        "date": "2026-12-09",
+        "note": "Existing image shows only tower above a dense mass of trees; church body concealed. Preserve original; produce clearer full-building silhouette with minimal vegetation before approval."
       }
     },
     {
@@ -355,15 +387,16 @@
       "src": "bilder/kart/steder/vulkan_industriomrade.webp",
       "gitBlob": "2e61e831674b9022f21be182610b5e388b97e060",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "geometry_revision_required",
       "canonicalName": "Vulkan industriområde",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Byrom mellom bygninger; ikke oversiktsmotiv over hele området.",
         "approved": false,
-        "date": "2026-12-08"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "2e61e831674b9022f21be182610b5e388b97e060",
+        "date": "2026-12-09",
+        "reference": "https://www.lpo.no/prosjekter/vulkan-omradeplan ; https://www.lpo.no/prosjekter/mathallen ; https://www.lpo.no/prosjekter/bellonabygget ; https://snl.no/Vulkan_-_omr%C3%A5de_i_Oslo",
+        "note": "Historic brick and modern buildings are plausible but generic. Mathallen's documented facade and its spatial relationship to Bellonahuset need clearer depiction and comparison to the architect's plan before activation. Preserve original."
       }
     }
   ],
@@ -383,13 +416,17 @@
       "sha256": "e3e79aa3d4b778a40ab49d7de8bb75e87fbac188b1f3753701f26dd603c15d27",
       "gitBlob": "2a640cb160add992e9e990303937ddd392cf4a47",
       "bytes": 47538,
-      "review": "review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",
       "canonicalName": "Myraløkka",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "2a640cb160add992e9e990303937ddd392cf4a47",
+        "reference": "https://oslobyleksikon.no/side/Myral%C3%B8kka ; https://lokalhistoriewiki.no/Myral%C3%B8kka ; https://www.aftenposten.no/oslo/i/G3Bkdq/i-vaar-fant-de-kvikkleire-her-naa-sikres-omraadet-mot-skred",
+        "date": "2026-12-09",
+        "note": "Green park and curving river identifiable but the characteristic amphitheatre-like excavated valley is not clearly represented. Park outline, river course and path intersections require orthophoto comparison before activation."
       }
     },
     {
@@ -431,13 +468,17 @@
       "sha256": "59e0d62e330a54c00ea605d8431c80efed43830a96731d973e462c85ba2e8a96",
       "gitBlob": "b0a72062e2287951427aefa2cff395751882819e",
       "bytes": 85704,
-      "review": "review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/beierbrua.json",
       "canonicalName": "Beierbrua",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "b0a72062e2287951427aefa2cff395751882819e",
+        "reference": "https://snl.no/Beierbrua ; https://oslobyleksikon.no/side/Beierbrua ; https://lokalhistoriewiki.no/wiki/Beierbrua ; https://commons.wikimedia.org/wiki/Category:Beierbrua",
+        "date": "2026-12-09",
+        "note": "Exact WebP compared with photographs. V2 depicts a green curved steel truss and prominent masonry posts instead of the documented flat timber bridge with dark slender metal railing. Industrial riverscape is recognizable, but bridge silhouette must be corrected. Preserve V2. Check riverbank/building layout against orthophoto before activation."
       }
     },
     {
@@ -505,13 +546,17 @@
       "sha256": "a65e64ea7cea6fc882ea432cb7c934d9ed4077ca5d27139b3ce638744c395d9a",
       "gitBlob": "2beef40f4b9f6819571482d64e4857c72c10892d",
       "bytes": 70628,
-      "review": "review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",
       "canonicalName": "Kuba-parken",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "2beef40f4b9f6819571482d64e4857c72c10892d",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Kuba ; https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://www.kubafyrhuset.no/",
+        "note": "Both banks and the former gas-holder circle identify Kuba, but the circular foundation is depicted as a dry plaza rather than the documented shallow pool; bridge construction and actual path layout require correction. Preserve V2."
       }
     },
     {
@@ -553,13 +598,17 @@
       "sha256": "710afda1bc4945dfbd116699565b82c1f8bd987558bdb9b5231611b0195b9dff",
       "gitBlob": "a14c8ed56556f780d148d09b58042b20cae72029",
       "bytes": 69624,
-      "review": "review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/nedre_foss.json",
       "canonicalName": "Nedre Foss",
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "a14c8ed56556f780d148d09b58042b20cae72029",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Nedre_Foss_park ; https://commons.wikimedia.org/wiki/Category:Nedre_Foss_park ; https://ilaks.no/bk40dager-villaksen-ari/akerselva-fisketrappa-ved-nedre-foss-2/ ; https://mapcarta.com/N4171862592 ; https://lokalhistoriewiki.no/Nedre_foss_(foss_i_Oslo)",
+        "note": "Exact WebP inspected. The low broad waterfall, adjacent fish passage, wooden riverside walkway, silo and white historic farm building are documented landmarks. The arrangement is a compressed symbolic composition, not surveyed geography: silo and farm building proportions, fish-ladder chamber details and distances are simplified. The fall's canonical OSM node is corroborated; Lokalhistoriewiki gives a point approximately 21 m away in the same fall area."
       }
     },
     {
@@ -601,13 +650,17 @@
       "sha256": "5e4bb88ea2d84d49dfd56981dd95b506dcd5d4cd46b3152561689d99f2f67cb9",
       "gitBlob": "e73b3dba94d18334c166414ec4cc2707744c010d",
       "bytes": 62486,
-      "review": "review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "placeFile": "data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_05/sagene_festivitetshus.json",
       "canonicalName": "Sagene festivitetshus",
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "e73b3dba94d18334c166414ec4cc2707744c010d",
+        "date": "2026-12-09",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/sagene-festivitetshus/ ; https://lokalhistoriewiki.no/wiki/Sagene_festivitetshus ; https://enerhaugen.com/pf/holsts-gate/ ; https://ws.geonorge.no/adresser/v1/sok?sok=Holsts%20gate%203%20Oslo",
+        "note": "Compared exact derivative with municipal courtyard photograph and historical yellow-facade photograph. Hall form, pitched roof, green window frames, decorative pale window surrounds, covered passage and lilac match recognizable features. Symbolic landmark only: current facade appears lighter in municipal photo, gable opening shape and count differ, surroundings are simplified. Existing address-derived canonical ID corresponds to Holsts gate 3."
       }
     },
     {
@@ -649,13 +702,17 @@
       "sha256": "02e479d6ce9096da12cf253de4bb8885f86ed1f744dcc25aea0a6c72ef560c89",
       "gitBlob": "9121d4b338b4cd9e0d6b6d5117989507e43443cb",
       "bytes": 65094,
-      "review": "review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/schous_bryggeri.json",
       "canonicalName": "Schous bryggeri",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "9121d4b338b4cd9e0d6b6d5117989507e43443cb",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Schous_Bryggeri ; https://www.klpeiendom.no/oslo/nyhetsarkiv/kulturkvartalet-schous",
+        "note": "Red brick, yellow facade and gateway are recognizable but the actual portal building has the arch directly below its ornate gable and the roof sign above the building. The illustration separates these elements and introduces a different gable configuration. Correct the facade before activation."
       }
     },
     {
@@ -823,11 +880,15 @@
       "bytes": 84682,
       "placeFile": "data/places/by/oslo/torshovdalen.json",
       "canonicalName": "Torshovdalen",
-      "review": "reference_review",
+      "review": "geometry_revision_required",
       "approved": false,
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "74eeac791444913251e022c6cc39f72448fa5f12",
+        "date": "2026-12-09",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/torshovdalen/ ; https://www.skulpturstopp.no/oslo",
+        "note": "The valley and bronze head identify the park, but the real small amphitheatre is immediately behind the sculpture; illustration places a much larger semicircular theatre at a distance. The sculpture's shape is also simplified into an adult-profile bust. Revise landmark relationship before activation."
       }
     },
     {
@@ -895,11 +956,15 @@
       "bytes": 55402,
       "placeFile": "data/places/historie/oslo/places_historie/arbeidermuseet.json",
       "canonicalName": "Arbeidermuseet",
-      "review": "reference_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "815b9346cc1ff1a18047c6fe6cb7cd8af3e0a261",
+        "reference": "https://www.oslomuseum.no/besok-oss/arbeidermuseet/ ; https://www.oslomuseum.no/skole/industrien-kommer/ ; https://lokalhistoriewiki.no/wiki/Arbeidermuseet_(Oslo) ; https://no.tripadvisor.com/Attraction_Review-g190479-d7594676-Reviews-The_Labour_Museum-Oslo_Eastern_Norway.html",
+        "date": "2026-12-09",
+        "note": "Exact WebP inspected against facade and gate photos. Two-storey cream/light plaster facade, blue-grey lower floor, red roof, five upper bays, large left arch and central entrance recognizable. Window divisions, arch transom and roof shape simplified. Symbolic landmark, not measured reconstruction. Sagveien 28 and coordinates independently corroborated (difference about 3 m)."
       }
     },
     {
@@ -947,8 +1012,8 @@
       "bytes": 54856,
       "placeFile": "data/places/historie/oslo/places_historie/aamot_bru.json",
       "canonicalName": "Åmot bru",
-      "review": "approved_motif_coordinate_identity_blocked",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
         "approved": true,
         "status": "approved_stylized_landmark",
@@ -958,11 +1023,213 @@
         "note": "Exact 512px derivative visually inspected and matches the user-praised illustration. Identifiable single-span chain suspension bridge, narrow timber deck, four pale columns, Akerselva. Accepted as stylized map landmark, not measured reconstruction: column ornamentation and chain color differ from photos."
       },
       "coordinateReview": {
-        "status": "blocked_wrong_named_bridge",
+        "status": "verified_corrected_geometry",
         "incorrectSourceObjectId": "osm-way:791117473",
         "correctSourceObjectCandidate": "osm-way:381752960",
-        "reference": "https://mapcarta.com/29514330",
-        "note": "Visual review remains approved. Do not activate until canonical geometry and derived indices are corrected."
+        "reference": "https://www.openstreetmap.org/way/381752960",
+        "note": "Canonical bridge polygon, centroid, place index and place-open payload corrected.",
+        "sourceObjectId": "osm-way:381752960"
+      }
+    },
+    {
+      "variantId": "beierbrua-v3",
+      "placeId": "beierbrua",
+      "src": "bilder/kart/steder/beierbrua-v3.webp",
+      "originalFilename": "beierbrua-v3-original.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "d74a1deb370fd6062c39ac77cff9ce2c9840ca90477b5f0887e6b5f24b855ba8",
+      "width": 512,
+      "height": 341,
+      "sha256": "ee53e7c4640295945bff334f4f6b918b75a4443f062494e898d9be9939e9a309",
+      "gitBlob": "6adec41c6f8a4a7087ac229777a55995f59fe84d",
+      "bytes": 82242,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/beierbrua.json",
+      "canonicalName": "Beierbrua",
+      "review": "geometry_revision_required",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "6adec41c6f8a4a7087ac229777a55995f59fe84d",
+        "date": "2026-12-09",
+        "note": "Straight timber bridge and railing improve V2; bridge supports, building placement and terrain remain imprecise. Superseded as preferred variant by V4. Preserve original."
+      }
+    },
+    {
+      "variantId": "beierbrua-v4",
+      "placeId": "beierbrua",
+      "src": "bilder/kart/steder/beierbrua-v4.webp",
+      "originalFilename": "beierbrua-v4-original.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "21156965fae29a906a6d88f4a8df5a3006942691e4191bb59fc22ac8a29fc7d6",
+      "width": 512,
+      "height": 341,
+      "sha256": "a0174a0d397fb1e1868a74128e4289ae53b3168b37bc99f4f5adddd73329e721",
+      "gitBlob": "5182ba9ae787614cc22edf118b2ab761bf88d566",
+      "bytes": 100774,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/beierbrua.json",
+      "canonicalName": "Beierbrua",
+      "review": "user_accepted_style_geographic_review_pending",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "user_accepted_original_geographic_review_pending",
+        "reviewedGitBlob": "5182ba9ae787614cc22edf118b2ab761bf88d566",
+        "date": "2026-12-09",
+        "note": "User preferred V4 over V3. Straight deck, cross-braced supports and industrial setting improved; exact terrain, building layout and statue group still require geographic reference review. Archive now, keep inactive."
+      }
+    },
+    {
+      "variantId": "lilleborg_fabrikker-v2",
+      "placeId": "lilleborg_fabrikker",
+      "src": "bilder/kart/steder/lilleborg_fabrikker-v2.webp",
+      "originalFilename": "lilleborg_fabrikker-v2-original.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "e57111f925d16372650083eff4c08406b9c9bc2eb7bbe35d49fec668af35a591",
+      "width": 512,
+      "height": 341,
+      "sha256": "2df5ec0454735d378dc88c64feffd9fb91e9ae1597fe3cddc0324f65296fd265",
+      "gitBlob": "405a5f814810efbde9ca5a89163eb281ba5908e6",
+      "bytes": 87612,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/lilleborg_fabrikker.json",
+      "canonicalName": "Lilleborg Fabrikker",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "reviewedGitBlob": "405a5f814810efbde9ca5a89163eb281ba5908e6",
+        "date": "2026-12-09",
+        "note": "New interpretation of the current residential and conserved industrial environment, rather than active historical factory. Exact architecture and geographic layout require verification. Archive now, keep inactive."
+      }
+    },
+    {
+      "placeId": "centralbanken_kirkegata",
+      "variantId": "centralbanken_kirkegata-v1",
+      "src": "bilder/kart/steder/centralbanken_kirkegata-v1.webp",
+      "originalFilename": "centralbanken_kirkegata_v4.webp",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "224deb8d2319ab770284aef9dda42c40aade5cb79a9916d61bea63f981d27ca8",
+      "width": 512,
+      "height": 341,
+      "sha256": "8ba35cb38ec4cb1d9aaf2d5f7cf6a9b57737fa9181dfdf4787cc482f57cedbce",
+      "gitBlob": "62da9257f57366750cb8c8370d52dd30f99da735",
+      "bytes": 76912,
+      "review": "reference_review",
+      "approved": false,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_01/centralbanken_kirkegata.json",
+      "canonicalName": "Centralbanken",
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review"
+      }
+    },
+    {
+      "placeId": "cinemateket_oslo",
+      "variantId": "cinemateket_oslo-v1",
+      "src": "bilder/kart/steder/cinemateket_oslo-v1.webp",
+      "originalFilename": "cinemateket_oslo_candidate.webp",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "e72900dc92525ad61eb3fb988001ae17ef773a54c299f1cc0e7b09bb3aeffd41",
+      "width": 512,
+      "height": 341,
+      "sha256": "cf8c8c6153aae5ef322da25a526af8ff3f513df653f988d0f513d92c52f31997",
+      "gitBlob": "8f08e8c06b69a8166e6962499b3439779dc53ba9",
+      "bytes": 78036,
+      "review": "reference_review",
+      "approved": false,
+      "placeFile": "data/places/film_tv/oslo/cinemateket_oslo.json",
+      "canonicalName": "Cinemateket i Oslo",
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review"
+      }
+    },
+    {
+      "placeId": "magistratgarden",
+      "variantId": "magistratgarden-v1",
+      "src": "bilder/kart/steder/magistratgarden-v1.webp",
+      "originalFilename": "magistratgarden_v2.webp",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "68c25ca88fd00d72c4e9e6a68f6d5998a565587f2acdc5e0cc48577c7939480c",
+      "width": 512,
+      "height": 341,
+      "sha256": "44c88b1d1b0c1d54d1c31a83803684b423b4dd2882a5538d452b4ac7a54dc1f8",
+      "gitBlob": "82c4413b827551c47a86b6a5f932f7a0a5b62c32",
+      "bytes": 91104,
+      "review": "reference_review",
+      "approved": false,
+      "placeFile": "data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_02/magistratgarden.json",
+      "canonicalName": "Magistratgården",
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review"
+      }
+    },
+    {
+      "placeId": "hotel_du_nord",
+      "variantId": "hotel_du_nord-v1",
+      "src": "bilder/kart/steder/hotel_du_nord-v1.webp",
+      "originalFilename": "hotel_du_nord_v2.webp",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "75e7c268f84086606cd29834b7acfca70dd2b073bc5af07375e826113a0abba0",
+      "width": 512,
+      "height": 341,
+      "sha256": "0b755faa65b46756375c7ca43c7415c8026ac8e3fdd0730c143661f0b6ba8f52",
+      "gitBlob": "84d87aeab17142fc8395c6e888c855f4c33a598a",
+      "bytes": 81532,
+      "review": "reference_review",
+      "approved": false,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/hotel_du_nord.json",
+      "canonicalName": "Hotel du Nord",
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review"
+      }
+    },
+    {
+      "placeId": "oslo_posthus",
+      "variantId": "oslo_posthus-v1",
+      "src": "bilder/kart/steder/oslo_posthus-v1.webp",
+      "originalFilename": "oslo_posthus_candidate.webp",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "e021283b650b768cb6a6d0194ecfea91fdffe99403c2f5cbfc0b5a0d3dc00a0e",
+      "width": 512,
+      "height": 341,
+      "sha256": "e2698d73e3ff20ac068bfe30f84fc6d56f39f151685e81287f29f8ab0494961b",
+      "gitBlob": "16d7c3bd0d1a6b98673ac75a3650eb8955e96be4",
+      "bytes": 74878,
+      "review": "reference_review",
+      "approved": false,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/oslo_posthus.json",
+      "canonicalName": "Oslo Posthus",
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review"
       }
     }
   ]
