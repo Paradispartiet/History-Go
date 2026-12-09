@@ -28,6 +28,14 @@
     {
       "placeId": "sagene_skole",
       "src": "bilder/kart/steder/sagene_skole.webp"
+    },
+    {
+      "placeId": "kuba_parken",
+      "src": "bilder/kart/steder/kuba_parken.webp"
+    },
+    {
+      "placeId": "myralokka",
+      "src": "bilder/kart/steder/myralokka.webp"
     }
   ],
   "candidates": [
@@ -37,15 +45,16 @@
       "src": "bilder/kart/steder/beierbrua.webp",
       "gitBlob": "15af3dbce0949e5c6ed6e17bd00de9e8655961b6",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "geometry_revision_required",
       "canonicalName": "Beierbrua",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Bro sett fra siden med fabrikkbygning, ikke helhetlig kartmotiv.",
         "approved": false,
-        "date": "2026-12-08"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "15af3dbce0949e5c6ed6e17bd00de9e8655961b6",
+        "date": "2026-12-09",
+        "reference": "https://snl.no/Beierbrua ; https://lokalhistoriewiki.no/wiki/Beierbrua ; https://digitaltmuseum.no/021018501520/beierbrua-med-hjula-veveri",
+        "note": "Legacy bridge artwork lacks documented waterfall setting (Nedre Vøyenfallene) and the Fabrikkjentene sculpture, and support structure not established from current references. Preserve original, do not activate until bridge-specific motif review."
       }
     },
     {
@@ -177,16 +186,18 @@
       "src": "bilder/kart/steder/kuba_parken.webp",
       "gitBlob": "6147196ba64e6dd7b331fa1716659a6dcd9cd17c",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Kuba-parken",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Plen, gangvei og siloer; ikke kart over hele parken.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "6147196ba64e6dd7b331fa1716659a6dcd9cd17c",
+        "date": "2026-12-09",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://www.wikidata.org/wiki/Q19014743 ; https://lokalhistoriewiki.no/Gassklokka_%28Kuba%29",
+        "note": "Exact legacy WebP matches the municipality's photograph of the open former gas-holder circle, green lawn, trees and student silo in the background. The paved circle is NOT a visual error: Lokalhistoriewiki documents the former wading pool as a dry paved area by 2013. Approve as symbolic park landmark rather than full plan. Benches, tree positions and distances simplified; low resolution retained. OSM relation 1103963 confirmed by Wikidata."
+      },
+      "approved": true
     },
     {
       "placeId": "kulturkirken_jakob_litteratur",
@@ -212,16 +223,18 @@
       "src": "bilder/kart/steder/myralokka.webp",
       "gitBlob": "bdbbcdc1975510f2289035bc50de6f6cd0dfea34",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Myraløkka",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Parkskråning og elvevei sett på skrå; ikke nyere kartmotiv.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "bdbbcdc1975510f2289035bc50de6f6cd0dfea34",
+        "date": "2026-12-09",
+        "reference": "https://lokalhistoriewiki.no/Myral%C3%B8kka ; https://mapcarta.com/W4648305 ; https://www.aftenposten.no/oslo/i/G3Bkdq/i-vaar-fant-de-kvikkleire-her-naa-sikres-omraadet-mot-skred ; https://www.vartoslo.no/anders-hoilund-lisa-nielsen-monica-t-olsen/akerselva-kan-fa-en-badeplass-ved-myralokka-15-ar-etter-at-sagene-bydelsutvalg-vedtok-det/202114",
+        "note": "Exact legacy WebP depicts the sloping grassy terrain toward the river, curving path, trees and residential backdrop documented in photographs. Prefer this symbolic landscape over V2's unverified plan geometry. Buildings and precise paths are generalized, low resolution retained; full park silhouette and amphitheatre shape remain a separate revision task. OSM way 4648305 confirmed by Mapcarta; other published park reference points differ within the park area, not a surveyed anchor verification."
+      },
+      "approved": true
     },
     {
       "placeId": "nydalsdammen",
@@ -551,8 +564,8 @@
         "status": "geometry_revision_required",
         "reviewedGitBlob": "2beef40f4b9f6819571482d64e4857c72c10892d",
         "date": "2026-12-09",
-        "reference": "https://oslobyleksikon.no/side/Kuba ; https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://www.kubafyrhuset.no/",
-        "note": "Both banks and the former gas-holder circle identify Kuba, but the circular foundation is depicted as a dry plaza rather than the documented shallow pool; bridge construction and actual path layout require correction. Preserve V2."
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://lokalhistoriewiki.no/Gassklokka_%28Kuba%29 ; https://oslobyleksikon.no/side/Kuba",
+        "note": "Correction to prior review: a dry former gas-holder circle is consistent with the municipality photograph and Lokalhistoriewiki's 2013 description. Do not add water merely because historical sources call it a wading pool. V2 still needs accurate bridge geometry, park outline and fyrhus placement; older photo-based motif preferred."
       }
     },
     {
