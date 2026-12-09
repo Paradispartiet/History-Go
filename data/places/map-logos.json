@@ -24,6 +24,10 @@
     {
       "placeId": "nedre_foss",
       "src": "bilder/kart/steder/nedre_foss-v1.webp"
+    },
+    {
+      "placeId": "aamot_bru",
+      "src": "bilder/kart/steder/aamot_bru-v1.webp"
     }
   ],
   "candidates": [
@@ -1002,8 +1006,8 @@
       "bytes": 54856,
       "placeFile": "data/places/historie/oslo/places_historie/aamot_bru.json",
       "canonicalName": "Åmot bru",
-      "review": "approved_motif_coordinate_identity_blocked",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
         "approved": true,
         "status": "approved_stylized_landmark",
@@ -1013,11 +1017,12 @@
         "note": "Exact 512px derivative visually inspected and matches the user-praised illustration. Identifiable single-span chain suspension bridge, narrow timber deck, four pale columns, Akerselva. Accepted as stylized map landmark, not measured reconstruction: column ornamentation and chain color differ from photos."
       },
       "coordinateReview": {
-        "status": "blocked_wrong_named_bridge",
+        "status": "verified_corrected_geometry",
         "incorrectSourceObjectId": "osm-way:791117473",
         "correctSourceObjectCandidate": "osm-way:381752960",
-        "reference": "https://mapcarta.com/29514330",
-        "note": "Visual review remains approved. Do not activate until canonical geometry and derived indices are corrected."
+        "reference": "https://www.openstreetmap.org/way/381752960",
+        "note": "Canonical bridge polygon, centroid, place index and place-open payload corrected.",
+        "sourceObjectId": "osm-way:381752960"
       }
     }
   ]
