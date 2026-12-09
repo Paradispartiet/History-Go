@@ -1,0 +1,81 @@
+{
+  "schema": "history-go-stories-source-preparation-v1",
+  "date": "2026-12-09",
+  "status": "source_preparation_only",
+  "auditSnapshot": "0903ac451b8fb97529867949264d27ac0e89a95b",
+  "scope": "Five existing IDs from reports/stories-runtime-scope-20261209.json; no runtime or production changes. Drafts require comparison to original story metadata, source-to-sentence mapping, canonical schema validation and regeneration before counting as migrated.",
+  "browserBlocker": {
+    "pr": 7808,
+    "run": 48239618893,
+    "passed": 8,
+    "failed": 2,
+    "condition": "document.querySelector('#quizChoices button:not(:disabled)')",
+    "test": "tests/oslo-next-five-real-app-browser-20261027.mjs:115",
+    "failedScenarios": [
+      "kontraskjaeret/1440",
+      "mustadgarden_kongens_gate_3/1440"
+    ],
+    "rootCause": "not established"
+  },
+  "entries": [
+    {
+      "id": "st_lisbon_museu_nacional_do_azulejo_byen_som_flisfortelling",
+      "year": 1965,
+      "title": "Byen som flisfortelling",
+      "draft": "I 1965 fikk det tidligere Madre de Deus-klosteret i Lisboa en ny oppgave: å formidle historien om portugisiske azulejos. Klosteret var grunnlagt av dronning Leonor i 1509. Museet var først en avdeling av Museu Nacional de Arte Antiga, men fikk selvstendig nasjonal museumsstatus i 1980. Bygningens egen flisdekor gjør arkitekturen til en del av utstillingen.",
+      "sources": [
+        "https://mnazulejo.gov.pt/museu",
+        "https://diariodarepublica.pt/dr/detalhe/decreto-lei/404-1980-461796",
+        "https://culturaportugal.gov.pt/pt/conhecer/local/mmp-locais/museu-nacional-do-azulejo/"
+      ],
+      "note": "1965 etablering, ikke nasjonal status; skille 1980."
+    },
+    {
+      "id": "st_lisbon_museu_nacional_de_arte_antiga_kanon_og_kontaktsoner",
+      "year": 1884,
+      "title": "Kanon og kontaktsoner",
+      "draft": "Den 12. juni 1884 åpnet forløperen til Museu Nacional de Arte Antiga i Alvor-palasset. Opprettelsen hang sammen med behovet for å ta vare på kunstverk som var blitt statens eiendom etter oppløsningen av de religiøse ordenene i 1834. I 1911 ble samlingen delt mellom eldre kunst og et nytt museum for samtidskunst. Dagens samling rommer også verk fra Afrika og Asia og viser hvordan portugisisk kunsthistorie inngår i en større geografisk sammenheng.",
+      "sources": [
+        "https://www.culturaportugal.gov.pt/pt/conhecer/local/mmp-locais/museu-nacional-de-arte-antiga/",
+        "https://www.museusemonumentos.pt/en/museus-e-monumentos/national-museum-of-ancient-art",
+        "https://museuartecontemporanea.gov.pt/en/museu/historia"
+      ],
+      "note": "Skille forløperens åpning 1884 fra delingen og institusjonens nye navn i 1911."
+    },
+    {
+      "id": "st_lisbon_museu_do_oriente_kunst_etter_handel_og_imperium",
+      "year": 2008,
+      "title": "Kunst etter handel og imperium",
+      "draft": "Den 8. mai 2008 innviet president Aníbal Cavaco Silva Museu do Oriente ved Lisboas elvefront. Museet bygger på to samlinger: den ene dokumenterer portugisisk tilstedeværelse i Asia, den andre, Kwok On, formidler asiatiske kulturtradisjoner. Sammen gir de et utgangspunkt for å undersøke kulturelle forbindelser uten å gjøre portugisisk ekspansjon til hele fortellingen.",
+      "sources": [
+        "https://www.arquivo.presidencia.pt/details?id=129637",
+        "https://www.foriente.pt/list.php?area=o-museu"
+      ],
+      "note": "Siste setning er redaksjonell fortolkning, ikke en selvstendig historisk påstand."
+    },
+    {
+      "id": "st_lisbon_maat_kraftstasjon_ble_kunstmaskin",
+      "year": 2016,
+      "title": "Da kraftstasjonen ble kunstmaskin",
+      "draft": "Den 30. juni 2016 begynte MAATs program med fire utstillinger i oppussede rom i den tidligere kraftstasjonen Central Tejo. Den 5. oktober åpnet det nye museumsbygget, tegnet av Amanda Levete og hennes arkitektstudio. Den gamle kraftstasjonen og den nye galleribygningen inngår sammen i en institusjon for kunst, arkitektur og teknologi. Dermed kan industrihistorien leses i sammenheng med samtidens kunstneriske og teknologiske spørsmål.",
+      "sources": [
+        "https://www.fundacaoedp.pt/pt/conteudo/o-maat",
+        "https://www.fundacaoedp.pt/pt/noticias/o-novo-edificio-do-maat-ja-abriu-portas",
+        "https://www.maat.pt/pt/sobre"
+      ],
+      "note": "Ikke fremstille nybygget som selve kraftstasjonen; skille programstart og nybyggåpning."
+    },
+    {
+      "id": "st_lisbon_centro_cultural_de_belem_samtid_i_minnelandskapet",
+      "year": 1992,
+      "title": "Samtid i minnelandskapet",
+      "draft": "Den 1. januar 1992 markerte Portugal starten på sitt formannskap i Det europeiske økonomiske fellesskap ved Centro Cultural de Belém. Komplekset ble brukt til møter under formannskapet, før det åpnet for publikum 21. mars 1993. Utstillingssenteret ble innviet 9. juni samme år. Ved å gi bygningen et offentlig kulturprogram etter den politiske oppgaven fikk Lisboa en ny arena for kunst og scenekunst.",
+      "sources": [
+        "https://arquivos.rtp.pt/colecoes/centro-cultural-de-belem/",
+        "https://www.ccb.pt/sobreoccb/",
+        "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/121-2008-455413"
+      ],
+      "note": "1992 formannskap i EØF, ikke EU under senere traktatnavn; offentlig åpning i 1993."
+    }
+  ]
+}
