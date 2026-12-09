@@ -173,29 +173,30 @@
       "topic": "kultur",
       "requiresAnyProfileTags": ["culture", "kunst", "litteratur"],
       "weightFrom": ["privatePhaseWeights.culture", "capital.cultural"],
-      "subject": "En liten kulturell omvei",
-      "summary": "Ruta hjem kan legges forbi et sted som pleier å gi deg noe.",
+      "subject": "Steder du vil tilbake til",
+      "summary": "Du vurderer å bruke en liten pause på et sted du har lagret i History Go.",
       "situation": [
-        "På vei gjennom byen passerer du strøket der du har samlet flere av stedene dine.",
-        "En bokhandel, et galleri eller et vindu du liker å se inn i ligger noen minutter unna.",
-        "Små kulturelle omveier er blitt en del av hvem du er."
+        "Du blar tilbake til stedene du har lagret i History Go.",
+        "Noen har du besøkt. Andre husker du bare fra et bilde eller en setning du leste.",
+        "Du kan lese litt mer om ett av dem hvis du har tid."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Ta omveien innom",
-          "reply": "Jeg tar den lille omveien og ser innom.",
+          "label": "Les om et lagret sted · 10 spillmin",
+          "duration_minutes": 10,
+          "reply": "Jeg bruker ti minutter på å lese om et av stedene.",
           "effect": 1,
           "tags": ["kultur", "fritid", "psyke"],
-          "feedback": "Ti minutter der inne, og du går ut litt rikere."
+          "feedback": "Nå vet du hva du vil se etter neste gang du er der."
         },
         {
           "id": "B",
-          "label": "Gå rett hjem i dag",
-          "reply": "Jeg går rett hjem i dag.",
+          "label": "La det ligge i dag",
+          "reply": "Jeg tar det en annen gang.",
           "effect": 0,
           "tags": ["tempo"],
-          "feedback": "Stedet står der fortsatt neste gang du går forbi."
+          "feedback": "Stedet ligger fortsatt i samlingen din."
         }
       ]
     },
