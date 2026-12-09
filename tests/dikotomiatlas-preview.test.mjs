@@ -5,11 +5,11 @@ import {searchAtlas,quizResult,relatedAtlasItems} from "../js/leksikon/dikotomia
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const data=JSON.parse(read("data/leksikon/sprak/dikotomiatlas/preview.json"));
 test("all original conflict IDs, references and meta drafts survive",()=>{
- assert.equal(data.articles.length,259);
- assert.equal(new Set(data.articles.map(a=>a.id)).size,259);
+ assert.equal(data.articles.length,271);
+ assert.equal(new Set(data.articles.map(a=>a.id)).size,271);
  assert.equal(data.articles.filter(a=>a.kind==="conflict").length,57);
  assert.equal(data.articles.filter(a=>a.kind==="meta").length,8);
- assert.equal(data.articles.filter(a=>a.kind==="general").length,194);
+ assert.equal(data.articles.filter(a=>a.kind==="general").length,206);
  assert.ok(data.articles.filter(a=>a.kind==="general").every(a=>a.external_sources.length&&a.example_origin==="constructed"));
  assert.equal(data.articles.reduce((n,a)=>n+(a.source_refs?.length??0),0),58);
  assert.ok(data.articles.every(a=>a.status==="editorial_draft"));
@@ -31,7 +31,7 @@ test("both poles, normalization and filters",()=>{
  assert.equal(searchAtlas(data,{query:"zzqqzzqq"}).total,0);
 });
 test("view selection and pagination",()=>{
- assert.equal(searchAtlas(data).total,259);
+ assert.equal(searchAtlas(data).total,271);
  assert.equal(searchAtlas(data,{view:"candidates"}).total,3302);
  assert.equal(searchAtlas(data,{view:"multi"}).total,4);
  assert.equal(searchAtlas(data,{view:"candidates",page:9999}).page,110);
@@ -39,13 +39,13 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,138);
- assert.equal(new Set(q.map(x=>x.id)).size,138);
+ assert.equal(q.length,147);
+ assert.equal(new Set(q.map(x=>x.id)).size,147);
  assert.ok(q.every(x=>typeof x.id==='string'&&x.id.length));
  assert.deepEqual(q.slice(0,6).map(x=>x.id),['legacy-q1','legacy-q2','legacy-q3','legacy-q4','legacy-q5','legacy-q6']);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[46,46,46]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:138,correct:138,total:138});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:138});
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[49,49,49]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:147,correct:147,total:147});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:147});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -245,4 +245,21 @@ test("dialectics distinctions preserve existing articles and navigation",()=>{
  const questions=data.quiz.questions.filter(q=>q.id.startsWith("dialectics-q"));
  assert.equal(questions.length,9);
  assert.deepEqual([0,1,2].map(i=>questions.filter(q=>q.correct_index===i).length),[3,3,3]);
+});
+
+
+test("structuralism and poststructuralism pilot links and quiz",()=>{
+ const fresh=data.articles.filter(a=>a.editorial_source.endsWith("dikotomier-strukturalisme-pilot-01.json"));
+ assert.equal(fresh.length,12);
+ assert.equal(fresh.reduce((n,a)=>n+a.related_article_ids.length,0),24);
+ assert.ok(fresh.every(a=>a.status==="editorial_draft"&&a.example_origin==="constructed"&&a.external_sources.length&&a.related_article_ids.every(id=>data.articles.some(x=>x.id===id))));
+ const item=data.articles.find(a=>a.id==="general:binaer_opposisjon_dekonstruksjon");
+ assert.ok(searchAtlas(data,{itemId:item.id,query:"dekonstruksjon"}).items.some(a=>a.id===item.id));
+ const prior=data.articles.find(a=>a.id==="general:opposisjon_hierarki");
+ assert.ok(relatedAtlasItems(data,item).some(a=>a.id===prior.id));
+ assert.ok(relatedAtlasItems(data,prior).some(a=>a.id===item.id));
+ assert.equal(data.articles.filter(a=>a.id==="general:tale_skrift").length,1);
+ const qs=data.quiz.questions.filter(q=>q.id.startsWith("structuralism-q"));
+ assert.equal(qs.length,9);
+ assert.deepEqual([0,1,2].map(i=>qs.filter(q=>q.correct_index===i).length),[3,3,3]);
 });
