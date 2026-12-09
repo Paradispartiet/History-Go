@@ -1,4 +1,4 @@
-# Second pass: source-backed 1960/2003/2010 chronology correction.
+# Final candidate pass: source chronology, Fagverk release and real-app QA.
 name: Fossveien isolated canonical regeneration
 on:
   push:
@@ -35,6 +35,10 @@ jobs:
           npm run civication:history-people:check
           npm run place-open:build
           npm run place-open:check
+          node scripts/materialize-natur-final-registry.mjs
+          node --test tests/fagverk-release-manifest.test.mjs
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/build-fagverk-release-manifest.mjs --check
       - name: Guard existing Knowledge and Fossveien runtime references
         run: |
           node --input-type=module <<'JS'
@@ -58,8 +62,22 @@ jobs:
           assert.ok(runtime.stories.some(s=>s.id==='st_fossveien_elvestrekning_elva_mellom_byggene'&&s.title==='Fra seilduk til arbeiderboliger'));
           assert.equal(runtime.leksikon[0].facts.length,6);
           assert.equal(runtime.leksikon[0].chronology.length,9);
+          assert.ok(runtime.place.popupDesc.includes('produksjonen flyttet ut av lokalene ved Akerselva'));
+          assert.ok(runtime.place.popupDesc.includes('fra 2010 var kunstutdanningene samlet i anlegget'));
+          assert.ok(!runtime.place.popupDesc.includes('1976'));
           console.log('Preserved existing Knowledge IDs and quiz references:',previous.length,'; verified Fossveien runtime.');
           JS
+      - name: Real app browser QA on candidate generated data
+        run: |
+          npm run build:web
+          npx playwright install --with-deps chromium webkit
+          node tests/fossveien-real-app-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fossveien-isolated-browser-qa
+          path: artifacts/fossveien_elvestrekning-real-app/
+          if-no-files-found: warn
       - name: Commit only expected generated outputs
         env:
           TARGET_BRANCH: work/fossveien-isolated-20261209
@@ -67,14 +85,14 @@ jobs:
           python3 - <<'PY'
           import subprocess, re, sys
           changed=subprocess.check_output(['git','status','--porcelain','-z','--untracked-files=all']).decode().split('\0')
-          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json)$')
+          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json|data/fagverk/fagverk_release\.json)$')
           files=[]
           for entry in filter(None,changed):
               state,path=entry[:2],entry[3:]
               if 'D' in state or 'R' in state or 'C' in state or not allowed.fullmatch(path):
                   sys.exit('Unexpected generated change: '+repr(entry))
               files.append(path)
-          if not files: sys.exit('Expected regenerated data, but no changes found')
+          if not files: sys.exit('Expected Fagverk release regeneration, but no changes found')
           subprocess.run(['git','add','--',*files],check=True)
           print('Validated output scope:',len(files),'files')
           PY
