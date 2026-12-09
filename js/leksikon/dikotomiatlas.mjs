@@ -8,6 +8,7 @@ export function quizResult(questions,answers){return {answered:questions.filter(
 
 async function init(){
  if(!document.getElementById("atlas"))return;
+ if(!(await window.HGLoginGate?.ready))return;
  const $=id=>document.getElementById(id);
  const status=$("status"),controls=$("controls"),list=$("results"),query=$("query"),view=$("view"),subject=$("subject"),previous=$("prev"),next=$("next"),pageLabel=$("pageLabel"),quiz=$("quiz"),clearSelection=$("clearSelection");
  let data;try{const response=await fetch(new URL("../../data/leksikon/sprak/dikotomiatlas/preview.json",import.meta.url));if(!response.ok)throw Error("HTTP "+response.status);data=await response.json();if(data.schema!=="sprakleksikon_dikotomiatlas_v1"||!Array.isArray(data.articles)||!Array.isArray(data.candidates)||!Array.isArray(data.multi))throw Error("Ugyldig datasett");}catch(error){status.textContent="Dikotomiatlaset kunne ikke lastes. Last siden på nytt for å prøve igjen.";return;}
@@ -66,7 +67,8 @@ async function init(){
  const reset=()=>{selectedId="";page=0;render()};
  clearSelection.addEventListener("click",reset);
  query.addEventListener("input",reset);view.addEventListener("change",()=>{resetSubjects();reset()});subject.addEventListener("change",reset);previous.addEventListener("click",()=>{page--;render();list.scrollIntoView({block:"start"})});next.addEventListener("click",()=>{page++;render();list.scrollIntoView({block:"start"})});
- const questions=data.quiz?.questions??[];const answers=[];const feedback=el("div",undefined,"muted");feedback.setAttribute("aria-live","polite");const form=el("form");
+ const questions=data.quiz?.questions??[];
+ const quizIntro=quiz.querySelector("p");if(quizIntro)quizIntro.textContent=questions.length.toLocaleString("nb-NO")+" flervalgsspørsmål med forklaring. Øvingen gir ingen formell sertifisering.";const answers=[];const feedback=el("div",undefined,"muted");feedback.setAttribute("aria-live","polite");const form=el("form");
  questions.forEach((q,i)=>{const fs=el("fieldset");fs.append(el("legend",(i+1)+". "+q.prompt));q.options.forEach((option,k)=>{const label=el("label");const radio=el("input");radio.type="radio";radio.name="q"+i;radio.value=String(k);radio.addEventListener("change",()=>{answers[i]=k;feedback.textContent="";});label.append(radio,document.createTextNode(option));fs.append(label)});form.append(fs)});
  const check=el("button","Kontroller svar");check.type="submit";form.append(check,feedback);
  form.addEventListener("submit",event=>{event.preventDefault();const result=quizResult(questions,answers);if(result.answered!==result.total){feedback.textContent="Svar på alle spørsmål først ("+result.answered+"/"+result.total+").";return;}feedback.textContent=result.correct+" av "+result.total+" riktige. Dette er en øvingstest; den gir ikke sertifisering.";const explanations=el("ol");questions.forEach((q,i)=>{explanations.append(el("li",(answers[i]===q.correct_index?"Riktig. ":"Feil. Riktig svar: "+q.options[q.correct_index]+". ")+q.explanation))});feedback.append(explanations)});

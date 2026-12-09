@@ -5,11 +5,11 @@ import {searchAtlas,quizResult,relatedAtlasItems} from "../js/leksikon/dikotomia
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const data=JSON.parse(read("data/leksikon/sprak/dikotomiatlas/preview.json"));
 test("all original conflict IDs, references and meta drafts survive",()=>{
- assert.equal(data.articles.length,319);
- assert.equal(new Set(data.articles.map(a=>a.id)).size,319);
+ assert.equal(data.articles.length,331);
+ assert.equal(new Set(data.articles.map(a=>a.id)).size,331);
  assert.equal(data.articles.filter(a=>a.kind==="conflict").length,57);
  assert.equal(data.articles.filter(a=>a.kind==="meta").length,8);
- assert.equal(data.articles.filter(a=>a.kind==="general").length,254);
+ assert.equal(data.articles.filter(a=>a.kind==="general").length,266);
  assert.ok(data.articles.filter(a=>a.kind==="general").every(a=>a.external_sources.length&&a.example_origin==="constructed"));
  assert.equal(data.articles.reduce((n,a)=>n+(a.source_refs?.length??0),0),58);
  assert.ok(data.articles.every(a=>a.status==="editorial_draft"));
@@ -31,7 +31,7 @@ test("both poles, normalization and filters",()=>{
  assert.equal(searchAtlas(data,{query:"zzqqzzqq"}).total,0);
 });
 test("view selection and pagination",()=>{
- assert.equal(searchAtlas(data).total,319);
+ assert.equal(searchAtlas(data).total,331);
  assert.equal(searchAtlas(data,{view:"candidates"}).total,3302);
  assert.equal(searchAtlas(data,{view:"multi"}).total,4);
  assert.equal(searchAtlas(data,{view:"candidates",page:9999}).page,110);
@@ -39,13 +39,13 @@ test("view selection and pagination",()=>{
 });
 test("quiz scores and incomplete answers",()=>{
  const q=data.quiz.questions;
- assert.equal(q.length,183);
- assert.equal(new Set(q.map(x=>x.id)).size,183);
+ assert.equal(q.length,195);
+ assert.equal(new Set(q.map(x=>x.id)).size,195);
  assert.ok(q.every(x=>typeof x.id==='string'&&x.id.length));
  assert.deepEqual(q.slice(0,6).map(x=>x.id),['legacy-q1','legacy-q2','legacy-q3','legacy-q4','legacy-q5','legacy-q6']);
- assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[61,61,61]);
- assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:183,correct:183,total:183});
- assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:183});
+ assert.deepEqual([0,1,2].map(i=>q.filter(x=>x.correct_index===i).length),[65,65,65]);
+ assert.deepEqual(quizResult(q,q.map(x=>x.correct_index)),{answered:195,correct:195,total:195});
+ assert.deepEqual(quizResult(q,[]),{answered:0,correct:0,total:195});
 });
 test("menu links to standalone preview, page links back",()=>{
  assert.match(read("index.html"),/id="btnDikotomiatlas"[^>]*href="dikotomiatlas.html"/);
@@ -327,4 +327,20 @@ test("political philosophy pilot links and quiz",()=>{
  const qs=data.quiz.questions.filter(q=>q.id.startsWith("politicalphilosophy-q"));
  assert.equal(qs.length,9);
  assert.deepEqual([0,1,2].map(i=>qs.filter(q=>q.correct_index===i).length),[3,3,3]);
+});
+
+
+test("argumentation pilot and separate candidate review",()=>{
+ const pilot=JSON.parse(read("docs/sprakleksikon/dikotomier-retorikk-argumentasjon-pilot-02.json"));
+ const fresh=data.articles.filter(a=>a.editorial_source==="docs/sprakleksikon/dikotomier-retorikk-argumentasjon-pilot-02.json");
+ assert.equal(fresh.length,12);assert.deepEqual(fresh,pilot.articles);
+ assert.equal(fresh.reduce((n,a)=>n+a.related_article_ids.length,0),24);
+ assert.ok(fresh.every(a=>a.status==="editorial_draft"&&a.related_article_ids.every(id=>data.articles.some(x=>x.id===id))));
+ assert.equal(pilot.candidate_review.length,11);assert.equal(pilot.candidate_review.filter(r=>r.article_id).length,4);
+ for(const r of pilot.candidate_review){const c=data.candidates.find(c=>c.id===r.candidate_id);assert.equal(c.status,"unreviewed");assert.deepEqual(c.poles,r.poles);assert.deepEqual(c.wordings,r.wordings);assert.equal(c.occurrences,r.occurrences);if(r.article_id)assert.ok(fresh.find(a=>a.id===r.article_id).candidate_links.includes(c.id));}
+ const qs=data.quiz.questions.filter(q=>q.id.startsWith("argumentation25-q"));assert.deepEqual(qs,pilot.quiz.questions);assert.deepEqual([0,1,2].map(i=>qs.filter(q=>q.correct_index===i).length),[4,4,4]);
+ const item=data.articles.find(a=>a.id==="general:falskt_dilemma_reelt_dilemma");assert.ok(searchAtlas(data,{itemId:item.id,query:"falskt dilemma"}).items.some(a=>a.id===item.id));
+});
+test("standalone preview uses login gate and dynamic quiz length",()=>{
+ const page=read("dikotomiatlas.html"),module=read("js/leksikon/dikotomiatlas.mjs");assert.ok(page.includes("html:not(.hg-auth-verified) body"));assert.ok(page.includes('src="js/auth/require-login.js'));assert.equal(page.split('src="js/aha.js"').length,2);assert.ok(module.includes("await window.HGLoginGate?.ready"));assert.ok(module.includes('quizIntro.textContent=questions.length.toLocaleString("nb-NO")'));assert.ok(!page.includes("45 flervalgsspørsmål"));
 });
