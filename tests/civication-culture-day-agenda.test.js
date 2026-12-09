@@ -129,6 +129,13 @@ async function main(){
   assert.equal(entry().confirmed,true);
   assert.equal(entry().selected,false);
   assert.equal(entry().friendName,"Sara");
+  assert.match(bridge.cultureDayAgendaHtml(),/Spillbillett: 810 kr. Kjøp den under Arrangementer når du er framme/);
+  const quoteWallet=wallet();
+  state.updateWallet({...quoteWallet,nok_v1:{...quoteWallet.nok_v1,active:false}});
+  assert.match(bridge.cultureDayAgendaHtml(),/Spillbillett: 810 kr. Du trenger kroneøkonomi. Se Min økonomi/);
+  state.updateWallet({...quoteWallet,balance:10});
+  assert.match(bridge.cultureDayAgendaHtml(),/Spillbillett: 810 kr. Du har ikke nok spillpenger nå/);
+  state.updateWallet(quoteWallet);
   const advice=()=>bridge.culturePhaseAdvanceAdvice("evening");
   assert.equal(advice().phase,"dinner","the evening button stops in time for the 18:00 meeting");
   assert.equal(advice().warning,false);

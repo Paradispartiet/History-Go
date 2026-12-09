@@ -1084,6 +1084,18 @@
     return {phase:stop===from?target:PHASES[stop],warning:stop===from,title:first.title};
   }
 
+  // Paying for a simulated ticket is a separate action from making a plan.
+  // Show the prerequisite where the player makes the decision, not only
+  // after they have walked to the venue.
+  function cultureTicketAgendaText(q){
+    if(!q.priceMinor)return "";
+    if(q.ticketStatus==="paid")return "Spillbilletten er kjøpt.";
+    if(q.ticketStatus==="nok_inactive")return "Spillbillett: "+q.priceMinor/100+" kr. Du trenger kroneøkonomi. Se Min økonomi.";
+    if(q.ticketStatus==="insufficient_funds")return "Spillbillett: "+q.priceMinor/100+" kr. Du har ikke nok spillpenger nå.";
+    if(q.ticketStatus==="available")return "Spillbillett: "+q.priceMinor/100+" kr. Kjøp den under Arrangementer når du er framme.";
+    return "Spillbilletten er ikke tilgjengelig. Sjekk billettstatus under Arrangementer.";
+  }
+
   function cultureDayAgendaHtml(rows=cultureDayAgenda()){
     const fmt=n=>String(Math.floor(Math.max(0,n)/60)).padStart(2,"0")+"."+String(Math.max(0,n)%60).padStart(2,"0");
     const labels={completed:"Gjennomført",interrupted:"Avbrutt",in_progress:"Pågående arrangement",missed:"Starttid passert",
@@ -1099,6 +1111,7 @@
       return '<li><strong>'+escapeHtml(q.title)+'</strong><small>'+escapeHtml(q.venue+" · "+fmt(q.startMinute)+"–"+fmt(q.endMinute))+'</small>'
         +'<small>'+escapeHtml(q.confirmed?"Bekreftet venneavtale"+(q.friendName?" med "+q.friendName:""):"Eget planlagt ønske")+'</small>'
         +'<small>'+escapeHtml(q.state==="restoring"?"Henter stedet for å fortsette …":labels[q.agendaStatus]||"Ikke tilgjengelig")+'</small>'+time
+        +(open&&q.priceMinor?'<small>'+escapeHtml(cultureTicketAgendaText(q))+'</small>':"")
         +(open?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-agenda-map="'+escapeHtml(q.id)+'">Se sted og mulige møter</button>':"")+'</li>';
     }).join("")+'</ul>';
   }
@@ -1932,10 +1945,18 @@
     const time=n=>String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
     const button=(p,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'
       +escapeHtml(p.id)+'" data-civi-walk-action="'+action+'">'+label+'</button>';
+    const wallet=W.CivicationState?.getWallet?.();
+    const ticketNote=p=>{
+      if(p.expired||isPlannedParkWalk(p)||!p.amountMinor)return "";
+      const precondition=wallet?.nok_v1?.active!==true||wallet.nok_v1.version!==1
+        ? " Du trenger kroneøkonomi. Se Min økonomi."
+        : (cultureBalanceMinor(wallet)??Infinity)<p.amountMinor ? " Du har ikke nok spillpenger nå." : "";
+      return '<small>'+escapeHtml("Du kjøper billetten selv på arrangementsdagen."+precondition)+'</small>';
+    };
     return '<h4>Invitasjoner fra venner</h4><p class="muted">Forslag fra figurer i spillet. Ingen avtale før du takker ja.</p><ul>'
       +rows.map(p=>'<li><strong>'+escapeHtml(socialActorName(p)+" inviterer deg "+(isPlannedParkWalk(p)?"med på gåtur":"til "+fixedCultureEvent(p.kind).title))+'</strong><small>'
         +escapeHtml(p.gameDate+" · "+time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName)+'</small><small>'
-        +escapeHtml(isPlannedParkWalk(p)?"Gratis · ingen billett":p.amountMinor/100+" kr for egen spillbillett")+'</small>'
+        +escapeHtml(isPlannedParkWalk(p)?"Gratis · ingen billett":p.amountMinor/100+" kr for egen spillbillett")+'</small>'+ticketNote(p)
         +(p.expired?'<small>Starttidspunktet er passert.</small>':button(p,"friend_accept","Takk ja")+button(p,"friend_decline","Takk nei"))+'</li>').join("")+'</ul>';
   }
   function decorateFriendInitiatives(){
@@ -2033,13 +2054,13 @@
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
         const readiness = isPlannedParkWalk(p) && atPlace && !p.completed && p.phase===clock?.phase
           && ["upcoming","current"].includes(p.timeState) ? socialWalkReadiness(p,clock) : "ready";
-        const controls = p.completed || p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Kulturprogram.</small>' : !atPlace ? button(p.id,"map","Se møtested")
+        const controls = p.completed || p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Arrangementer.</small>' : !atPlace ? button(p.id,"map","Se møtested")
           : p.timeState==="upcoming" && p.phase!==clock.phase ? '<small>Avtalen er i en senere dagsfase.</small>'
           : readiness==="loading" ? '<small role="status">Klargjør dagsplanen og møtestedet …</small>'
           : readiness==="day_action" ? '<small>Fullfør det åpne valget i Min dag før du kan vente eller gå tur.</small>'
           : readiness!=="ready" ? '<small>Gåturen kan ikke startes her akkurat nå.</small>'
           : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
-          : fixedCultureEvent(p.kind)&&!["paid","free"].includes(cultureEventQuote(p.eventId)?.ticketStatus)?'<small>Kjøp egen billett under Kulturprogram før gjennomføring.</small>'
+          : fixedCultureEvent(p.kind)&&!["paid","free"].includes(cultureEventQuote(p.eventId)?.ticketStatus)?'<small>Kjøp egen billett under Arrangementer før gjennomføring.</small>'
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
             +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
         const quote = atPlace ? null : socialDepartureQuote(p, clock);

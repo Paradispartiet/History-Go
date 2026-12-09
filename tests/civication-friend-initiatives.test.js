@@ -137,6 +137,16 @@ async function main(){
  assert.equal(window.CivicationDayProgression.inspect().canAdvance,true,"an unanswered invitation is optional");
  assert.equal(bridge.friendInitiativesHtml().includes("Takk ja"),true);
  assert.equal(bridge.friendInitiativesHtml().includes("Takk nei"),true);
+ const quoteWallet=wallet();
+ assert.match(bridge.friendInitiativesHtml(),/Du kjøper billetten selv på arrangementsdagen/);
+ assert.doesNotMatch(bridge.friendInitiativesHtml(),/ikke nok spillpenger|Du trenger kroneøkonomi/);
+ state.updateWallet({...quoteWallet,balance:6,nok_v1:{...quoteWallet.nok_v1,active:false}});
+ assert.match(bridge.friendInitiativesHtml(),/Du trenger kroneøkonomi. Se Min økonomi/);
+ assert.equal(wallet().balance,6,"reading the invitation cannot change funds");
+ state.updateWallet({...quoteWallet,balance:6});
+ assert.match(bridge.friendInitiativesHtml(),/Du har ikke nok spillpenger nå/);
+ assert.match(bridge.friendInitiativesHtml(),/Takk ja/,"current funds must not block planning");
+ state.updateWallet(quoteWallet);
  assert.equal(mail.getAcceptedWalkAppointments(4).length,0);
  assert.equal(bridge.cultureDayAgenda().length,0);
  assert.equal((await messages.refreshFriendInitiatives()).created,0);
