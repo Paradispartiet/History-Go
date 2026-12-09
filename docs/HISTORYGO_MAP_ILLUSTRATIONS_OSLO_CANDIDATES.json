@@ -20,13 +20,16 @@
       "referenceUrl": "https://www.oppdagkvadraturen.no/stoppesteder/kirkegata-14-18-et-bankpalass",
       "reviewNote": "Revised corner entrance, curved tower, copper roof and dark window band; retains both wings. Small-size preview checked at 56, 64 and 80 px against pale map and green park backgrounds. Architecture remains an approximation and requires photo comparison before activation. Rejected intermediate temple-front rendering. Not approved or uploaded.",
       "approved": false,
-      "proposedMapPath": "bilder/kart/oslo/centralbanken_kirkegata.webp",
+      "proposedMapPath": "bilder/kart/steder/centralbanken_kirkegata-v1.webp",
       "previousCandidate": {
         "file": "centralbanken_kirkegata_v3.webp",
         "bytes": 519210,
         "sha256": "b915fc3e184af05ed4ebc123778375eaab2cba37731e3db9448abb3417e0cfed",
         "reviewNote": "Kuppelens proporsjoner må korrigeres."
-      }
+      },
+      "supersededProposedMapPath": "bilder/kart/oslo/centralbanken_kirkegata.webp",
+      "variantId": "centralbanken_kirkegata-v1",
+      "mapDerivativeStatus": "pending"
     },
     {
       "placeId": "cinemateket_oslo",
@@ -38,7 +41,10 @@
       "referenceUrl": "https://www.energiaktuelt.no/groenn-byggallianse-og-selvaag-eiendom-baner-vei-for-baerekraftig-oppgradering-av-kulturminner.6526528-575505.html",
       "reviewNote": "Inngangspartiet må sammenlignes med dagens fasade.",
       "approved": false,
-      "proposedMapPath": "bilder/kart/oslo/cinemateket_oslo.webp"
+      "proposedMapPath": "bilder/kart/steder/cinemateket_oslo-v1.webp",
+      "supersededProposedMapPath": "bilder/kart/oslo/cinemateket_oslo.webp",
+      "variantId": "cinemateket_oslo-v1",
+      "mapDerivativeStatus": "pending"
     },
     {
       "placeId": "magistratgarden",
@@ -50,13 +56,16 @@
       "referenceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/magistratgarden",
       "reviewNote": "Revised rectangular carriage gate with chevron boarding, small heraldic relief, pink-red facade and dark tiled roof. Previewed at 56, 64 and 80 px against pale and green map backgrounds. Still requires architectural approval; binary not uploaded.",
       "approved": false,
-      "proposedMapPath": "bilder/kart/oslo/magistratgarden.webp",
+      "proposedMapPath": "bilder/kart/steder/magistratgarden-v1.webp",
       "previousCandidate": {
         "file": "magistratgarden_candidate.webp",
         "bytes": 734178,
         "sha256": "976bc7e8eebbdd85f8186859a60558a60a8e31bbe417d5e1c4040a7aa09751b4",
         "reviewNote": "Portens proporsjoner og utsmykking må korrigeres; våpenskjold over porten er dokumentert."
-      }
+      },
+      "supersededProposedMapPath": "bilder/kart/oslo/magistratgarden.webp",
+      "variantId": "magistratgarden-v1",
+      "mapDerivativeStatus": "pending"
     },
     {
       "placeId": "hotel_du_nord",
@@ -68,13 +77,16 @@
       "referenceUrl": "https://www.oppdagkvadraturen.no/stoppesteder/dronningensgate-13-hotel-du-nord",
       "reviewNote": "Revised to four full storeys with recessed attic pavilion and balcony. Small-size preview checked at 56, 64 and 80 px against pale map and green park backgrounds. Architectural match still needs reference-photo review; not approved or uploaded.",
       "approved": false,
-      "proposedMapPath": "bilder/kart/oslo/hotel_du_nord.webp",
+      "proposedMapPath": "bilder/kart/steder/hotel_du_nord-v1.webp",
       "previousCandidate": {
         "file": "hotel_du_nord_candidate.webp",
         "bytes": 580292,
         "sha256": "f6267f18ea286708c526ec713ab61f1d0a6b61a46498946318155533bd9380c9",
         "reviewNote": "Dagens bygning har fire etasjer pluss loft etter påbygging i 1899; kandidaten mangler en etasje."
-      }
+      },
+      "supersededProposedMapPath": "bilder/kart/oslo/hotel_du_nord.webp",
+      "variantId": "hotel_du_nord-v1",
+      "mapDerivativeStatus": "pending"
     },
     {
       "placeId": "oslo_posthus",
@@ -86,7 +98,30 @@
       "referenceUrl": "https://www.linstow.no/prosjekter/quadraturen",
       "reviewNote": "Tårnhjelm og fasadens etasjeinndeling avviker fra dokumentert Hovedpostkontor.",
       "approved": false,
-      "proposedMapPath": "bilder/kart/oslo/oslo_posthus.webp"
+      "proposedMapPath": "bilder/kart/steder/oslo_posthus-v1.webp",
+      "supersededProposedMapPath": "bilder/kart/oslo/oslo_posthus.webp",
+      "variantId": "oslo_posthus-v1",
+      "mapDerivativeStatus": "pending"
     }
-  ]
+  ],
+  "integration": {
+    "status": "consolidated-intake-pending-binaries",
+    "canonicalRegistry": "data/places/map-logos.json",
+    "canonicalAssetDirectory": "bilder/kart/steder/",
+    "canonicalResolver": "js/ui/place-map-logos.js",
+    "mergedIntegrationPR": 7786,
+    "previousParallelEnginePR": 7807,
+    "doNotActivateVia": "mapIllustration",
+    "masterImagePolicy": "Preserve 1536x1024 WebP master; generate a separate transparent map derivative with longest side <=512 pixels for the existing importer.",
+    "activationPolicy": "Use the shared register's existing candidate/variant intake. Record actual derivative dimensions, bytes, SHA-256 and Git blob SHA after upload. Require reference-based visual review of the exact binary before adding to approved. Do not duplicate existing places or replace PlaceCard image/frontImage.",
+    "audit": {
+      "date": "2026-12-09",
+      "existingFiles": 45,
+      "approvedPlaces": 6,
+      "legacyCandidates": 21,
+      "intakeVariants": 24,
+      "identifiedPlaces": 29,
+      "pilotMatches": 0
+    }
+  }
 }
