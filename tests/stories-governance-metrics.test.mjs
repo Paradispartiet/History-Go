@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 
 function readMetrics() {
   const output = execFileSync(
@@ -62,4 +63,17 @@ test('Stories governance report keeps percentage calculations deterministic', ()
     metrics.episodeReadyPlaceCoveragePercent,
     percent(metrics.episodeReadyPlaces, metrics.totalPlaceRecords),
   );
+});
+
+test('Stories governance covers the complete generated runtime register', () => {
+  const read = file => JSON.parse(readFileSync(file, 'utf8'));
+  const metrics = readMetrics();
+  const rows = read('data/runtime/stories-all.json').files.flatMap(read);
+  const ids = new Set(rows.map(row => row.id));
+  const episodeRows = rows.filter(row => row.quality_profile === 'episode_v1');
+  assert.equal(ids.size, rows.length, 'runtime Story IDs must be unique');
+  assert.equal(metrics.totalStories, rows.length, 'all runtime manifests must be included');
+  assert.equal(metrics.episodeStories, episodeRows.length, 'runtime episode count must match governance');
+  assert.equal(metrics.storyCoveredPlaces, new Set(rows.map(row => row.place_id).filter(Boolean)).size);
+  assert.equal(metrics.episodeReadyPlaces, new Set(episodeRows.map(row => row.place_id).filter(Boolean)).size);
 });
