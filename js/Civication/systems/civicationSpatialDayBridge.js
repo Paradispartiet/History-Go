@@ -1385,7 +1385,7 @@
       : nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
     if (!place || place.phaseMinutesAfterTravel <= duration) return null;
     const conflict = leisureScheduleConflict(clock, duration, afterShift);
-    if (conflict) return { conflict };
+    if (conflict) return { conflict, quote: null };
     const key = "civi_leisure_" + kind + ":" + place.id;
     const trainingKey = "civi_leisure_training_day";
     const training = kind.startsWith("training_");
@@ -1398,15 +1398,15 @@
     const completed = recovered || clock.dailyFlags?.[key]?.day === clock.dayIndex || history.some(r=>r.id===clock.dayIndex+":"+key)
       || (training && (clock.dailyFlags?.[trainingKey]?.day === clock.dayIndex
         || history.some(r=>r.dayIndex===clock.dayIndex && (r.kind.startsWith("training_")||r.kind==="shared_training"))));
-    return { placeId: place.id, name: place.name, day: clock.dayIndex,
+    const quote = { placeId: place.id, name: place.name, day: clock.dayIndex,
       start: clock.currentMinutes, end: clock.currentMinutes + duration,
       phase: clock.phase, kind, duration, costNok: 0,
       key, completed, ...(training ? { trainingKey } : {}) };
+    return { conflict: null, quote };
   }
 
   function outdoorActivityQuote(placeId, kind = "outdoor") {
-    const available = outdoorActivityAvailability(placeId, kind);
-    return available?.conflict ? null : available;
+    return outdoorActivityAvailability(placeId, kind)?.quote ?? null;
   }
 
   // A receipt is part of the same calendar write as elapsed time.
@@ -1515,7 +1515,7 @@
       return "<small>" + escapeHtml("Ikke tid til " + LEISURE_ACTIVITIES[kind].duration
         + " min før " + conflict.title + ". " + guidance) + "</small>";
     }
-    return outdoorActivityHtml({ id: placeId }, kind, available);
+    return outdoorActivityHtml({ id: placeId }, kind, available?.quote ?? null);
   }
 
   function decorateLeisure() {
