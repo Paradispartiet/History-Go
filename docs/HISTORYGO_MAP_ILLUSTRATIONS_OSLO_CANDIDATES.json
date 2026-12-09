@@ -29,7 +29,14 @@
       },
       "supersededProposedMapPath": "bilder/kart/oslo/centralbanken_kirkegata.webp",
       "variantId": "centralbanken_kirkegata-v1",
-      "mapDerivativeStatus": "pending"
+      "mapDerivativeStatus": "packaged-local-not-uploaded",
+      "mapDerivative": {
+        "width": 512,
+        "height": 341,
+        "bytes": 76912,
+        "sha256": "8ba35cb38ec4cb1d9aaf2d5f7cf6a9b57737fa9181dfdf4787cc482f57cedbce",
+        "expectedGitBlob": "62da9257f57366750cb8c8370d52dd30f99da735"
+      }
     },
     {
       "placeId": "cinemateket_oslo",
@@ -44,7 +51,14 @@
       "proposedMapPath": "bilder/kart/steder/cinemateket_oslo-v1.webp",
       "supersededProposedMapPath": "bilder/kart/oslo/cinemateket_oslo.webp",
       "variantId": "cinemateket_oslo-v1",
-      "mapDerivativeStatus": "pending"
+      "mapDerivativeStatus": "packaged-local-not-uploaded",
+      "mapDerivative": {
+        "width": 512,
+        "height": 341,
+        "bytes": 78036,
+        "sha256": "cf8c8c6153aae5ef322da25a526af8ff3f513df653f988d0f513d92c52f31997",
+        "expectedGitBlob": "8f08e8c06b69a8166e6962499b3439779dc53ba9"
+      }
     },
     {
       "placeId": "magistratgarden",
@@ -65,7 +79,14 @@
       },
       "supersededProposedMapPath": "bilder/kart/oslo/magistratgarden.webp",
       "variantId": "magistratgarden-v1",
-      "mapDerivativeStatus": "pending"
+      "mapDerivativeStatus": "packaged-local-not-uploaded",
+      "mapDerivative": {
+        "width": 512,
+        "height": 341,
+        "bytes": 91104,
+        "sha256": "44c88b1d1b0c1d54d1c31a83803684b423b4dd2882a5538d452b4ac7a54dc1f8",
+        "expectedGitBlob": "82c4413b827551c47a86b6a5f932f7a0a5b62c32"
+      }
     },
     {
       "placeId": "hotel_du_nord",
@@ -86,7 +107,14 @@
       },
       "supersededProposedMapPath": "bilder/kart/oslo/hotel_du_nord.webp",
       "variantId": "hotel_du_nord-v1",
-      "mapDerivativeStatus": "pending"
+      "mapDerivativeStatus": "packaged-local-not-uploaded",
+      "mapDerivative": {
+        "width": 512,
+        "height": 341,
+        "bytes": 81532,
+        "sha256": "0b755faa65b46756375c7ca43c7415c8026ac8e3fdd0730c143661f0b6ba8f52",
+        "expectedGitBlob": "84d87aeab17142fc8395c6e888c855f4c33a598a"
+      }
     },
     {
       "placeId": "oslo_posthus",
@@ -101,11 +129,18 @@
       "proposedMapPath": "bilder/kart/steder/oslo_posthus-v1.webp",
       "supersededProposedMapPath": "bilder/kart/oslo/oslo_posthus.webp",
       "variantId": "oslo_posthus-v1",
-      "mapDerivativeStatus": "pending"
+      "mapDerivativeStatus": "packaged-local-not-uploaded",
+      "mapDerivative": {
+        "width": 512,
+        "height": 341,
+        "bytes": 74878,
+        "sha256": "e2698d73e3ff20ac068bfe30f84fc6d56f39f151685e81287f29f8ab0494961b",
+        "expectedGitBlob": "16d7c3bd0d1a6b98673ac75a3650eb8955e96be4"
+      }
     }
   ],
   "integration": {
-    "status": "consolidated-intake-pending-binaries",
+    "status": "consolidated-intake-package-ready-local",
     "canonicalRegistry": "data/places/map-logos.json",
     "canonicalAssetDirectory": "bilder/kart/steder/",
     "canonicalResolver": "js/ui/place-map-logos.js",
@@ -122,6 +157,19 @@
       "intakeVariants": 24,
       "identifiedPlaces": 29,
       "pilotMatches": 0
+    },
+    "package": {
+      "file": "historygo-kvartal-kartlogo-intake.zip",
+      "bytes": 406665,
+      "format": "historygo-map-logo-intake-batch",
+      "count": 5,
+      "localValidation": "Exact importer blob verified; actual package passed validation and sandbox dry-run/apply/idempotence. Legacy two-part import passed; partial, duplicate, mixed, activation, overwrite rejected.",
+      "uploaded": false
+    },
+    "parallelWork": {
+      "pr": 7812,
+      "placeId": "aamot_bru",
+      "status": "owned by existing coordinate correction; no overlapping changes"
     }
   }
 }
