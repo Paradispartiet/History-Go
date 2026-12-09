@@ -28,6 +28,10 @@
     {
       "placeId": "aamot_bru",
       "src": "bilder/kart/steder/aamot_bru-v1.webp"
+    },
+    {
+      "placeId": "christiania_seildugsfabrik",
+      "src": "bilder/kart/steder/christiania_seildugsfabrik-v1.webp"
     }
   ],
   "candidates": [
@@ -273,9 +277,11 @@
       "visualReview": {
         "status": "inspected_legacy_asset",
         "view": "facade",
-        "note": "Kirken sett på skrå, uten kartmessig grunnflate.",
+        "note": "Exact legacy asset viewed. Narrow tower and brick church recognizable; entrance and window composition differ from documented facade. Preserve V1; not approved for map activation.",
         "approved": false,
-        "date": "2026-12-08"
+        "date": "2026-12-09",
+        "reviewedGitBlob": "c0bfe37f0e00ca9939f8b8983b3b3a26661df830",
+        "reference": "https://oslobyleksikon.no/side/Paulus_kirke ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/paulus-sofienberg/paulus-kirke/ ; https://www.arkitekteneas.no/krematorier-1/paulus-kirke ; https://commons.wikimedia.org/wiki/Category:Paulus_kirke,_Oslo"
       }
     },
     {
@@ -752,13 +758,17 @@
       "sha256": "5a57df21a495f807fffdc5070e6de6d1bf79533e1f5eca5f5ef93305f33b3ccd",
       "gitBlob": "416eb4eed8e17c93d61fe0295c4bd627901792f0",
       "bytes": 67210,
-      "review": "review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/historie/oslo/places_historie/paulus_kirke.json",
       "canonicalName": "Paulus kirke",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "416eb4eed8e17c93d61fe0295c4bd627901792f0",
+        "reference": "https://oslobyleksikon.no/side/Paulus_kirke ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/paulus-sofienberg/paulus-kirke/ ; https://www.arkitekteneas.no/krematorier-1/paulus-kirke ; https://commons.wikimedia.org/wiki/Category:Paulus_kirke,_Oslo",
+        "date": "2026-12-09",
+        "note": "Compared exact WebP to front, side and historic photographs. Red brick, tall slender tower, clock and transept are recognizable. V2 depicts a tall pointed window above entrance where photographs show round portal window and paired narrow openings below clock; transept has a single large pointed window instead of two neighboring traceried windows. Copper spire should reflect green patina seen in daylight. Revise these elements and keep entrance east toward Birkelunden. Preserve V2; no activation."
       }
     },
     {
@@ -932,11 +942,15 @@
       "bytes": 60106,
       "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/christiania_seildugsfabrik.json",
       "canonicalName": "Christiania Seildugsfabrik",
-      "review": "reference_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "b7ca640f13013678e516d0f6dd8cb5d6d5f0004c",
+        "reference": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik ; https://commons.wikimedia.org/wiki/Category:Christiania_Seildugsfabrik ; https://www.lundhagem.no/work/khio?view=all ; https://snl.no/Kunsth%C3%B8gskolen_i_Oslo",
+        "date": "2026-12-09",
+        "note": "Exact WebP inspected against KHiO entrance and riverside photographs. Polygonal brick tower with decorative cornice, brick industrial wings with tall arched windows, grey roofs and modern pitched glass entrance are recognizable documented features. The river and entrance court are combined into a compressed symbolic composition; roof count, tower placement, river edge and building proportions are simplified, not a surveyed plan. Accepted as stylized landmark only. Canonical address anchor Fossveien 24 is retained."
       }
     },
     {
@@ -1110,6 +1124,34 @@
         "reviewedGitBlob": "405a5f814810efbde9ca5a89163eb281ba5908e6",
         "date": "2026-12-09",
         "note": "New interpretation of the current residential and conserved industrial environment, rather than active historical factory. Exact architecture and geographic layout require verification. Archive now, keep inactive."
+      }
+    },
+    {
+      "variantId": "paulus_kirke-v3",
+      "placeId": "paulus_kirke",
+      "src": "bilder/kart/steder/paulus_kirke-v3.webp",
+      "originalFilename": "paulus_kirke-v3-original.png",
+      "originalSize": [
+        1312,
+        1199
+      ],
+      "originalSha256": "0255c4d18e4eb25fed3d1900cd02a73c26dbd9cf20a4ff8feec19f2dab9b7947",
+      "width": 512,
+      "height": 468,
+      "sha256": "b03562c3fe46ca8dc29bb45c6a90453b23df9dc3a09b13d74fcbb4d0c9b9f3ba",
+      "gitBlob": "688f4383afba56ef1b7db3552879ddad21f2b650",
+      "bytes": 53682,
+      "placeFile": "data/places/historie/oslo/places_historie/paulus_kirke.json",
+      "canonicalName": "Paulus kirke",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "reviewedGitBlob": "688f4383afba56ef1b7db3552879ddad21f2b650",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Paulus_kirke ; https://www.arkitekteneas.no/krematorier-1/paulus-kirke ; https://commons.wikimedia.org/wiki/Category:Paulus_kirke,_Oslo",
+        "note": "New illustration with green patinated spire, round portal window and paired openings below clock. The decorated entrance gable and side-window arrangement still need detailed reference comparison. Preserve all previous versions. Keep inactive until approval."
       }
     }
   ]
