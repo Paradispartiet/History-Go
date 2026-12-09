@@ -30,6 +30,10 @@
       "src": "bilder/kart/steder/aamot_bru-v1.webp"
     },
     {
+      "placeId": "christiania_seildugsfabrik",
+      "src": "bilder/kart/steder/christiania_seildugsfabrik-v1.webp"
+    },
+    {
       "placeId": "sagene_skole",
       "src": "bilder/kart/steder/sagene_skole.webp"
     },
@@ -49,16 +53,17 @@
       "src": "bilder/kart/steder/beierbrua.webp",
       "gitBlob": "15af3dbce0949e5c6ed6e17bd00de9e8655961b6",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "geometry_revision_required",
+      "review": "orthophoto_review",
       "canonicalName": "Beierbrua",
       "placeIdVerified": true,
       "visualReview": {
+        "status": "inspected_legacy_asset",
+        "view": "oblique",
+        "note": "Exact asset compared with photographs: flat timber beam/deck, dark horizontal railing and industrial brick setting resemble Beierbrua more closely than V2. Side view remains incomplete as a map landmark; orthophoto/layout review pending. Preserve asset.",
         "approved": false,
-        "status": "geometry_revision_required",
-        "reviewedGitBlob": "15af3dbce0949e5c6ed6e17bd00de9e8655961b6",
         "date": "2026-12-09",
-        "reference": "https://snl.no/Beierbrua ; https://lokalhistoriewiki.no/wiki/Beierbrua ; https://digitaltmuseum.no/021018501520/beierbrua-med-hjula-veveri",
-        "note": "Legacy bridge artwork lacks documented waterfall setting (Nedre Vøyenfallene) and the Fabrikkjentene sculpture, and support structure not established from current references. Preserve original, do not activate until bridge-specific motif review."
+        "reviewedGitBlob": "15af3dbce0949e5c6ed6e17bd00de9e8655961b6",
+        "reference": "https://snl.no/Beierbrua ; https://oslobyleksikon.no/side/Beierbrua ; https://lokalhistoriewiki.no/wiki/Beierbrua ; https://commons.wikimedia.org/wiki/Category:Beierbrua"
       }
     },
     {
@@ -288,9 +293,11 @@
       "visualReview": {
         "status": "inspected_legacy_asset",
         "view": "facade",
-        "note": "Kirken sett på skrå, uten kartmessig grunnflate.",
+        "note": "Exact legacy asset viewed. Narrow tower and brick church recognizable; entrance and window composition differ from documented facade. Preserve V1; not approved for map activation.",
         "approved": false,
-        "date": "2026-12-08"
+        "date": "2026-12-09",
+        "reviewedGitBlob": "c0bfe37f0e00ca9939f8b8983b3b3a26661df830",
+        "reference": "https://oslobyleksikon.no/side/Paulus_kirke ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/paulus-sofienberg/paulus-kirke/ ; https://www.arkitekteneas.no/krematorier-1/paulus-kirke ; https://commons.wikimedia.org/wiki/Category:Paulus_kirke,_Oslo"
       }
     },
     {
@@ -485,13 +492,17 @@
       "sha256": "59e0d62e330a54c00ea605d8431c80efed43830a96731d973e462c85ba2e8a96",
       "gitBlob": "b0a72062e2287951427aefa2cff395751882819e",
       "bytes": 85704,
-      "review": "review",
+      "review": "geometry_revision_required",
       "approved": false,
       "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/beierbrua.json",
       "canonicalName": "Beierbrua",
       "visualReview": {
         "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "b0a72062e2287951427aefa2cff395751882819e",
+        "reference": "https://snl.no/Beierbrua ; https://oslobyleksikon.no/side/Beierbrua ; https://lokalhistoriewiki.no/wiki/Beierbrua ; https://commons.wikimedia.org/wiki/Category:Beierbrua",
+        "date": "2026-12-09",
+        "note": "Exact WebP compared with photographs. V2 depicts a green curved steel truss and prominent masonry posts instead of the documented flat timber bridge with dark slender metal railing. Industrial riverscape is recognizable, but bridge silhouette must be corrected. Preserve V2. Check riverbank/building layout against orthophoto before activation."
       }
     },
     {
@@ -777,9 +788,9 @@
         "approved": false,
         "status": "geometry_revision_required",
         "reviewedGitBlob": "416eb4eed8e17c93d61fe0295c4bd627901792f0",
+        "reference": "https://oslobyleksikon.no/side/Paulus_kirke ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/paulus-sofienberg/paulus-kirke/ ; https://www.arkitekteneas.no/krematorier-1/paulus-kirke ; https://commons.wikimedia.org/wiki/Category:Paulus_kirke,_Oslo",
         "date": "2026-12-09",
-        "reference": "https://www.kirken.no/globalassets/fellesrad/oslo/menigheter/paulus-sofienberg/bilder/kirke-paulus/paulus-kirke-sommer-2013.jpg ; https://www.arkitekteneas.no/krematorier-1/paulus-kirke ; https://oslobyleksikon.no/side/Paulus_kirke",
-        "note": "Exact V2 inspected against parish facade photograph and architect's entrance photograph. Red brick church and tall spire recognizable, but green-patinated copper spire, paired narrow openings below clock and round window over the entrance must replace the gray spire and elongated pointed portal window. Preserve V2; do not activate."
+        "note": "Compared exact WebP to front, side and historic photographs. Red brick, tall slender tower, clock and transept are recognizable. V2 depicts a tall pointed window above entrance where photographs show round portal window and paired narrow openings below clock; transept has a single large pointed window instead of two neighboring traceried windows. Copper spire should reflect green patina seen in daylight. Revise these elements and keep entrance east toward Birkelunden. Preserve V2; no activation."
       }
     },
     {
@@ -957,11 +968,15 @@
       "bytes": 60106,
       "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/christiania_seildugsfabrik.json",
       "canonicalName": "Christiania Seildugsfabrik",
-      "review": "reference_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "b7ca640f13013678e516d0f6dd8cb5d6d5f0004c",
+        "reference": "https://oslobyleksikon.no/side/Christiania_Seildugsfabrik ; https://commons.wikimedia.org/wiki/Category:Christiania_Seildugsfabrik ; https://www.lundhagem.no/work/khio?view=all ; https://snl.no/Kunsth%C3%B8gskolen_i_Oslo",
+        "date": "2026-12-09",
+        "note": "Exact WebP inspected against KHiO entrance and riverside photographs. Polygonal brick tower with decorative cornice, brick industrial wings with tall arched windows, grey roofs and modern pitched glass entrance are recognizable documented features. The river and entrance court are combined into a compressed symbolic composition; roof count, tower placement, river edge and building proportions are simplified, not a surveyed plan. Accepted as stylized landmark only. Canonical address anchor Fossveien 24 is retained."
       }
     },
     {
@@ -1054,6 +1069,115 @@
         "reference": "https://www.openstreetmap.org/way/381752960",
         "note": "Canonical bridge polygon, centroid, place index and place-open payload corrected.",
         "sourceObjectId": "osm-way:381752960"
+      }
+    },
+    {
+      "variantId": "beierbrua-v3",
+      "placeId": "beierbrua",
+      "src": "bilder/kart/steder/beierbrua-v3.webp",
+      "originalFilename": "beierbrua-v3-original.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "d74a1deb370fd6062c39ac77cff9ce2c9840ca90477b5f0887e6b5f24b855ba8",
+      "width": 512,
+      "height": 341,
+      "sha256": "ee53e7c4640295945bff334f4f6b918b75a4443f062494e898d9be9939e9a309",
+      "gitBlob": "6adec41c6f8a4a7087ac229777a55995f59fe84d",
+      "bytes": 82242,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/beierbrua.json",
+      "canonicalName": "Beierbrua",
+      "review": "geometry_revision_required",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "geometry_revision_required",
+        "reviewedGitBlob": "6adec41c6f8a4a7087ac229777a55995f59fe84d",
+        "date": "2026-12-09",
+        "note": "Straight timber bridge and railing improve V2; bridge supports, building placement and terrain remain imprecise. Superseded as preferred variant by V4. Preserve original."
+      }
+    },
+    {
+      "variantId": "beierbrua-v4",
+      "placeId": "beierbrua",
+      "src": "bilder/kart/steder/beierbrua-v4.webp",
+      "originalFilename": "beierbrua-v4-original.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "21156965fae29a906a6d88f4a8df5a3006942691e4191bb59fc22ac8a29fc7d6",
+      "width": 512,
+      "height": 341,
+      "sha256": "a0174a0d397fb1e1868a74128e4289ae53b3168b37bc99f4f5adddd73329e721",
+      "gitBlob": "5182ba9ae787614cc22edf118b2ab761bf88d566",
+      "bytes": 100774,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/beierbrua.json",
+      "canonicalName": "Beierbrua",
+      "review": "user_accepted_style_geographic_review_pending",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "user_accepted_original_geographic_review_pending",
+        "reviewedGitBlob": "5182ba9ae787614cc22edf118b2ab761bf88d566",
+        "date": "2026-12-09",
+        "note": "User preferred V4 over V3. Straight deck, cross-braced supports and industrial setting improved; exact terrain, building layout and statue group still require geographic reference review. Archive now, keep inactive."
+      }
+    },
+    {
+      "variantId": "lilleborg_fabrikker-v2",
+      "placeId": "lilleborg_fabrikker",
+      "src": "bilder/kart/steder/lilleborg_fabrikker-v2.webp",
+      "originalFilename": "lilleborg_fabrikker-v2-original.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "e57111f925d16372650083eff4c08406b9c9bc2eb7bbe35d49fec668af35a591",
+      "width": 512,
+      "height": 341,
+      "sha256": "2df5ec0454735d378dc88c64feffd9fb91e9ae1597fe3cddc0324f65296fd265",
+      "gitBlob": "405a5f814810efbde9ca5a89163eb281ba5908e6",
+      "bytes": 87612,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/lilleborg_fabrikker.json",
+      "canonicalName": "Lilleborg Fabrikker",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "reviewedGitBlob": "405a5f814810efbde9ca5a89163eb281ba5908e6",
+        "date": "2026-12-09",
+        "note": "New interpretation of the current residential and conserved industrial environment, rather than active historical factory. Exact architecture and geographic layout require verification. Archive now, keep inactive."
+      }
+    },
+    {
+      "variantId": "paulus_kirke-v3",
+      "placeId": "paulus_kirke",
+      "src": "bilder/kart/steder/paulus_kirke-v3.webp",
+      "originalFilename": "paulus_kirke-v3-original.png",
+      "originalSize": [
+        1312,
+        1199
+      ],
+      "originalSha256": "0255c4d18e4eb25fed3d1900cd02a73c26dbd9cf20a4ff8feec19f2dab9b7947",
+      "width": 512,
+      "height": 468,
+      "sha256": "b03562c3fe46ca8dc29bb45c6a90453b23df9dc3a09b13d74fcbb4d0c9b9f3ba",
+      "gitBlob": "688f4383afba56ef1b7db3552879ddad21f2b650",
+      "bytes": 53682,
+      "placeFile": "data/places/historie/oslo/places_historie/paulus_kirke.json",
+      "canonicalName": "Paulus kirke",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "reviewedGitBlob": "688f4383afba56ef1b7db3552879ddad21f2b650",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Paulus_kirke ; https://www.arkitekteneas.no/krematorier-1/paulus-kirke ; https://commons.wikimedia.org/wiki/Category:Paulus_kirke,_Oslo",
+        "note": "New illustration with green patinated spire, round portal window and paired openings below clock. The decorated entrance gable and side-window arrangement still need detailed reference comparison. Preserve all previous versions. Keep inactive until approval."
       }
     },
     {
@@ -1179,6 +1303,388 @@
         "approved": false,
         "status": "awaiting_reference_review",
         "note": "Exact archived PNG converted to transparent WebP and verified by Git blob. Preserve prior artwork and existing active version; visual and geographic review required before changing active selection."
+      }
+    },
+    {
+      "variantId": "frysja_industriomrade-archive-v1",
+      "placeId": "frysja_industriomrade",
+      "src": "bilder/kart/steder/frysja_industriomrade-archive-v1.webp",
+      "originalFilename": "frysja-industriomrade-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "fd823249815746e6b3c2c243ff3f313ebd135c67cbd073579c8e403c621d1bd7",
+      "width": 512,
+      "height": 341,
+      "sha256": "4904d3a348d5e525fb65788aadc9dfdee5706d154be23f6be4fdf83b4b947abf",
+      "gitBlob": "2fb134fb86860e880c9303236e4e86a388453f39",
+      "bytes": 64136,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/frysja_industriomrade.json",
+      "canonicalName": "Frysja industriområde",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "frysja_industriomrade-archive-v2",
+      "placeId": "frysja_industriomrade",
+      "src": "bilder/kart/steder/frysja_industriomrade-archive-v2.webp",
+      "originalFilename": "frysja-industriomrade-v2.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "0c3afbf812f442493df98b64cd05558af69158477a5dc51f477a1e93f96ea610",
+      "width": 512,
+      "height": 341,
+      "sha256": "bfa84b5b61f51ddd13efc8c19270e1e4c52a4ce0bab17c4f1aee6df6fbc65fbb",
+      "gitBlob": "d450833c2f6dd904ef8891d769babe188d360e51",
+      "bytes": 64870,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/frysja_industriomrade.json",
+      "canonicalName": "Frysja industriområde",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "bjoelsen_skole-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/bjoelsen_skole-archive-v1.webp",
+      "originalFilename": "bjoelsen-skole.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "c26a57ceea89681fda0d3668f32effb15e77e067ad5390b7497df61888de2f3d",
+      "width": 512,
+      "height": 341,
+      "sha256": "e95e0fa8024026fa4ab7ff7239622031aa86d97a3c88e957815e885b59652c55",
+      "gitBlob": "b2d481f27e92308f0ecad5d7838f078ce0b8f2a3",
+      "bytes": 46590,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "grunerbrua-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/grunerbrua-archive-v1.webp",
+      "originalFilename": "gruenerbrua.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "e45a696b3b0502c38c9acf59efe4a4ffebe67ecf6cee6e5974cc4503a9f0d32c",
+      "width": 512,
+      "height": 341,
+      "sha256": "544d7a84fdd5fd993417e8cf73964f67770d350d505d7ae903ad32b0f9177f3f",
+      "gitBlob": "8271761252423df5317a141f202b08e98d6af0f9",
+      "bytes": 70580,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "frysjadammen-archive-v1",
+      "placeId": "frysjadammen",
+      "src": "bilder/kart/steder/frysjadammen-archive-v1.webp",
+      "originalFilename": "frysjadammen.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "502a16fea852275c5518a7769ed6763e31d82b93b95a8be2a1d52370958d2c21",
+      "width": 512,
+      "height": 341,
+      "sha256": "3f1a660bd272b16a0f9e957981c0e80ed2780c3622ff024e02048b9d40d69077",
+      "gitBlob": "dfcf9f32688c816cb07f056a0a68fba5ce30a823",
+      "bytes": 79354,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/frysjadammen.json",
+      "canonicalName": "Oset slusebru – damanlegget ved Maridalsoset",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "seilduksfabrikken_nydalen-archive-v1",
+      "placeId": "seilduksfabrikken_nydalen",
+      "src": "bilder/kart/steder/seilduksfabrikken_nydalen-archive-v1.webp",
+      "originalFilename": "seilduksfabrikken-nydalen.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "657717bf03f1781735024afa87ac67e202d3678a202296890bf44d257de4c8b0",
+      "width": 512,
+      "height": 341,
+      "sha256": "d07a31c306256f00c62b8f33b1b754466eb64b3e8645ef1ecef4ed3d53d46d46",
+      "gitBlob": "7b346b392e5f60df98ce549eff82bec4de97afc8",
+      "bytes": 57466,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/seilduksfabrikken_nydalen.json",
+      "canonicalName": "Øvre spinneri (Nydalens Compagnie)",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "birkelunden-archive-v4",
+      "placeId": "birkelunden",
+      "src": "bilder/kart/steder/birkelunden-archive-v4.webp",
+      "originalFilename": "birkelunden-v4.png",
+      "originalSize": [
+        935,
+        1683
+      ],
+      "originalSha256": "f8ca44afca51fb53fb10219966abb5733955cfc44105165b8466d971f3c394c3",
+      "width": 284,
+      "height": 512,
+      "sha256": "0fc662c91b84b9abe1c0626ce0672247a35d2939e5247e6c61a30e73e3c4bd2c",
+      "gitBlob": "729b9934b9640ad865c389525dd8fb423bf3ed70",
+      "bytes": 38812,
+      "placeFile": "data/places/by/oslo/places/birkelunden.json",
+      "canonicalName": "Birkelunden",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "bentsebrua-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/bentsebrua-archive-v1.webp",
+      "originalFilename": "bentsebrua-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "f194311652cbda57e535760a09876917a243f848f9a4e1a15b6c1afad5320e0b",
+      "width": 512,
+      "height": 256,
+      "sha256": "7e5a415c5ecfe093d4c4151a4ec13b0dfa80779b596205300824d849a23eb96b",
+      "gitBlob": "50d21e97f8b37ab534315bd3a85d30866155b28c",
+      "bytes": 54120,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "voiens_bomuldsspinderi-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/voiens_bomuldsspinderi-archive-v1.webp",
+      "originalFilename": "voiens-bomuldsspinderi-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "bb1e01430743041a4011763cafb3978d7b26d3d36cff3cc22013289b1f3fce04",
+      "width": 512,
+      "height": 341,
+      "sha256": "8480cab22c9cb50cf2f3958b835fb4c325658b365aa4520d53bcd0052b0aaafe",
+      "gitBlob": "7f1f453c9f8f0f305aa813c577734c209dc2fb12",
+      "bytes": 64638,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "arbeidermuseet-rejected-v2",
+      "placeId": "arbeidermuseet",
+      "src": "bilder/kart/steder/arbeidermuseet-rejected-v2.webp",
+      "originalFilename": "arbeidermuseet-v2-feil-motiv.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "4cc34c0029de421d0bf594bc738f827f7c0f115ae87ca1c7cd86bf6954321cab",
+      "width": 512,
+      "height": 341,
+      "sha256": "c2c93fd994d5fafae302d57df3b844b7adf07c22ea5511d500afe16e48750425",
+      "gitBlob": "3f357599d8be021df4d2ed971b8080754dedae54",
+      "bytes": 66352,
+      "placeFile": "data/places/historie/oslo/places_historie/arbeidermuseet.json",
+      "canonicalName": "Arbeidermuseet",
+      "review": "rejected_wrong_motif",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "rejected_wrong_motif",
+        "note": "Preserved at user request; previously rejected because the image depicts the wrong motif. Never activate this version."
+      }
+    },
+    {
+      "variantId": "hjula_vaeverier-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/hjula_vaeverier-archive-v1.webp",
+      "originalFilename": "hjula-vaeverier-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "99455048741a9259e9867264519d95283db85494890d1deca40780d4e9d04de3",
+      "width": 512,
+      "height": 341,
+      "sha256": "d0f02ba9551e7e247513257d7b0c506395d373d5accf3949a2668dae6b04c313",
+      "gitBlob": "beaa92f888bf20de6dce4b1acfd9374960da0b2c",
+      "bytes": 64276,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "sagene_brannstasjon-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/sagene_brannstasjon-archive-v1.webp",
+      "originalFilename": "sagene-brannstasjon-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "0f59dccf7b4d4d1ce384ca406c11de1f481ada8cbe97848e7ae6067b9bb5a6ca",
+      "width": 512,
+      "height": 256,
+      "sha256": "f5c61c36cb68460e2dd54a006f44f2498e8a35662e31b453e0799544b1703b97",
+      "gitBlob": "bd955286e8509ac849b52f5240ab18c527627314",
+      "bytes": 43588,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "sagene_folkebad-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/sagene_folkebad-archive-v1.webp",
+      "originalFilename": "sagene-folkebad-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "3d14c131183453aa10c960388812f2a7596dd5890016e9e4b6d28017a90c6bec",
+      "width": 512,
+      "height": 256,
+      "sha256": "9034dcbd71bfe43a630992e36641d780f757cdd1d84adad219614097bdcf67c1",
+      "gitBlob": "773841b4eae213705541229ea01277cc2771df34",
+      "bytes": 44746,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "voyenbrua-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/voyenbrua-archive-v1.webp",
+      "originalFilename": "voyenbrua-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "8ade7ed2192b8503717e03f412c555fa70b3f977306db507ec03f0e52ce514dc",
+      "width": 512,
+      "height": 341,
+      "sha256": "4646b8b50e79fac771f17ca5c5acd6a5aac10a5ca21b0b8a95d4f9ce6032d076",
+      "gitBlob": "89903c6628e1e7f7ed86b99864a99c805c9ab820",
+      "bytes": 66582,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "arbeidermuseet-rejected-v1",
+      "placeId": "arbeidermuseet",
+      "src": "bilder/kart/steder/arbeidermuseet-rejected-v1.webp",
+      "originalFilename": "arbeidermuseet-v1-feil-motiv.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "6f96ada38e95d26d152d331203f182e0fe9e55286668d3187b8df3a91f552aa5",
+      "width": 512,
+      "height": 341,
+      "sha256": "cd188bd998b993be4cb1215b0460cc177afebf6dc257dec540220ebfc2c6d89d",
+      "gitBlob": "2f440ac89616639d285a5aa34578862542702a9d",
+      "bytes": 63774,
+      "placeFile": "data/places/historie/oslo/places_historie/arbeidermuseet.json",
+      "canonicalName": "Arbeidermuseet",
+      "review": "rejected_wrong_motif",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "rejected_wrong_motif",
+        "note": "Preserved at user request; previously rejected because the image depicts the wrong motif. Never activate this version."
+      }
+    },
+    {
+      "variantId": "brenna_sagveien_8-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/brenna_sagveien_8-archive-v1.webp",
+      "originalFilename": "brenna-sagveien-8-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "1121ec61ba5b205ca28af3a99f6449006b7999e2b4c804eac9a36772e4c09dc8",
+      "width": 512,
+      "height": 256,
+      "sha256": "5437ab95263fcdf509e0c491d3c1aada34851cc3cd8a939f7d418a592e1d9342",
+      "gitBlob": "f93f187c4504aaa18084ab0de5054fff94b911d9",
+      "bytes": 43630,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
       }
     }
   ]
