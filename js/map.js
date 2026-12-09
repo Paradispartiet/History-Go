@@ -690,10 +690,10 @@
       return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
     }
     function selectMapLogoEntries(entries, features, zoom) {
-      const selected = new Set();
+      const selected = /* @__PURE__ */ new Set();
       const candidates = entries.filter((entry) => mapLogoVisible(entry, zoom) && entry.element.style.opacity !== "0");
       if (!candidates.length || !MAP || typeof MAP.project !== "function") return selected;
-      const points = new Map();
+      const points = /* @__PURE__ */ new Map();
       for (const feature of features) {
         const id = String(feature.properties.id || "");
         if (!id || feature.properties.coordinateTrust === "invalid") continue;
@@ -701,8 +701,8 @@
         if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
         const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
         const fallback = area ? interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) : Math.max(12, nativeDetailDotDiameter(zoom));
-        const half = Math.max(fallback, mapLogoSrc(id, zoom) ? mapLogoSize(zoom) : 0) / 2;
-        points.set(id, { point, half });
+        const half2 = Math.max(fallback, mapLogoSrc(id, zoom) ? mapLogoSize(zoom) : 0) / 2;
+        points.set(id, { point, half: half2 });
       }
       const half = mapLogoSize(zoom) / 2;
       for (const entry of candidates) {
