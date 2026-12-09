@@ -201,3 +201,83 @@ test("after-work card reuses the leisure ledger once and keeps the dinner phase"
     assert.equal(bridge.getLeisureHistory().length,1);
   }
 });
+
+function afterShiftSchedule() {
+  const s=scenario(), work=place("munch_museet"), nearby="deichman_bjorvika";
+  const dest=JSON.parse(read(`data/places/by/oslo/places/${nearby}.json`));
+  const theatre={id:"oslo_nye_teater_hovedscenen",name:"Oslo Nye"};
+  const catalog=[dest,theatre];
+  s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>catalog.find(p=>p.id===id),getPlaces:()=>catalog};
+  s.w.CivicationCityMap={get:id=>id===nearby?{buildingTypeId:"building_library_urban",mapFunction:"learning_and_reflection_place"}:null};
+  s.w.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
+  s.w.CivicationCalendar.getGameDate=day=>day===19?"2026-12-09":null;
+  const bridge=s.loadBridge();
+  s.flow.selectMuseumWorkplace(work.id);
+  assert.equal(s.travel.takeMapTravel(work,s.travel.previewMapTravel(work)).ok,true);
+  s.flow.goToWork();
+  s.clock.phase="dinner";s.clock.currentMinutes=1020;s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>1140;
+  s.setAction({slot:"private_dinner"});s.completeToday();
+  assert.equal(s.travel.takeMapTravel(dest,s.travel.previewMapTravel(dest)).ok,true);
+  const estimates=new Map([[nearby,0],[theatre.id,24]]);
+  s.travel.estimateMapTravelMinutes=id=>estimates.get(id)??null;
+  return { ...s, bridge, nearby, estimates, theatre, eventId:"oslonye_snofall_20261209" };
+}
+
+test("reading fits at the exact departure deadline, but not a minute later",()=>{
+  for (const late of [0,1]) {
+    const s=afterShiftSchedule();
+    assert.equal(s.clock.currentMinutes,1026);
+    // Preview is saved before the culture plan is added, at the same time and place.
+    s.clock.currentMinutes+=late;
+    const q=s.bridge.outdoorActivityQuote(s.nearby,"library_read");
+    assert.equal(s.bridge.setCulturePlan(s.eventId,true).ok,true);
+    if (late) {
+      assert.match(s.bridge.afterShiftActivityHtml(s.nearby),/Ikke tid til 30 min før Snøfall\. Dra senest kl\. 17\.36/);
+      assert.doesNotMatch(s.bridge.afterShiftActivityHtml(s.nearby),/data-civi-outdoor-place/);
+      assert.equal(s.bridge.completeOutdoorActivity(q).ok,false,"stale click must recheck the plan");
+      assert.equal(s.clock.currentMinutes,1027);
+      assert.equal(s.bridge.getLeisureHistory().length,0);
+      assert.equal(s.bridge.setCulturePlan(s.eventId,false).ok,true);
+      assert.match(s.bridge.afterShiftActivityHtml(s.nearby),/data-civi-outdoor-place/);
+    } else {
+      assert.equal(s.bridge.completeOutdoorActivity(q).ok,true);
+      assert.equal(s.clock.currentMinutes,1056);
+      assert.equal(s.clock.currentMinutes+s.estimates.get(s.theatre.id),1080);
+      assert.equal(s.bridge.getLeisureHistory().length,1);
+      assert.deepEqual(Array.from(s.clock.culturePlanIds),[s.eventId]);
+    }
+  }
+});
+
+test("an already paid ticket is protected without a shortlist entry",()=>{
+  const s=afterShiftSchedule(), event=s.bridge.cultureEventQuote(s.eventId);
+  const receipt={id:`19:culture-ticket:${event.id}`,eventId:event.id,eventTitle:event.title,dayIndex:19,
+    gameDateISO:event.date,eventDateISO:event.date,currency:"NOK",status:"paid",amountMinor:event.priceMinor,
+    sourceUrl:event.sourceUrl,priceSourceUrl:event.priceSourceUrl};
+  s.w.CivicationState.getWallet=()=>({nok_v1:{cultureTicketPurchases:[receipt]}});
+  s.estimates.set(s.theatre.id,25);
+  assert.equal(s.bridge.cultureEventQuote(event.id).ticketStatus,"paid");
+  assert.match(s.bridge.afterShiftActivityHtml(s.nearby),/Snøfall.*17\.35/);
+  assert.equal(s.bridge.outdoorActivityQuote(s.nearby,"library_read"),null);
+  assert.equal(s.clock.currentMinutes,1026);
+  assert.deepEqual(s.w.CivicationState.getWallet().nok_v1.cultureTicketPurchases,[receipt]);
+  s.estimates.delete(s.theatre.id);
+  assert.match(s.bridge.afterShiftActivityHtml(s.nearby),/Se gangtid i Min dag/);
+});
+
+test("a later accepted invitation can demand the earliest departure; cancellation frees the slot",()=>{
+  const s=afterShiftSchedule();
+  const walk={id:"a",kind:"park_walk",placeId:"park_a",placeName:"Park A",friendName:"Venn A",status:"accepted",
+    dayIndex:19,phase:"dinner",startMinute:1060,endMinute:1090};
+  const later={...walk,id:"b",placeId:"park_b",placeName:"Park B",friendName:"Venn B",startMinute:1085,endMinute:1115};
+  let invites=[walk,later];
+  s.w.CivicationMailEngine={getAcceptedWalkAppointments:()=>invites};
+  s.estimates.set("park_a",4);
+  s.estimates.set("park_b",31);
+  assert.match(s.bridge.afterShiftActivityHtml(s.nearby),/avtalen med Venn B.*17\.34/);
+  invites=[walk,{...later,status:"cancelled"}];
+  const quote=s.bridge.outdoorActivityQuote(s.nearby,"library_read");
+  assert.ok(quote);
+  assert.equal(s.bridge.completeOutdoorActivity(quote).ok,true);
+  assert.equal(s.clock.currentMinutes+s.estimates.get("park_a"),walk.startMinute);
+});

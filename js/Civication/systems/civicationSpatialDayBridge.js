@@ -833,6 +833,7 @@
       const saved=state.getWallet();
       const paid=cultureTicketRows(saved)?.find(r=>r.id===q.ticketId);
       if(!paid||JSON.stringify(paid)!==JSON.stringify(receipt))return {ok:false,reason:"wallet_write_failed"};
+      W.dispatchEvent(new Event("civi:leisureActivityChanged"));
       scheduleRender();
       return {ok:true,purchased:true,receipt,minutes:0};
     }catch{return {ok:false,reason:"payment_unavailable"};}
@@ -993,6 +994,7 @@
     try{cal.setClock({culturePlanIds:next});}catch{return {ok:false,reason:"storage"};}
     const saved=culturePlanIds(cal.getClock());
     if(!saved||saved.length!==next.length||next.some((id,i)=>saved[i]!==id))return {ok:false,reason:"storage"};
+    W.dispatchEvent(new Event("civi:leisureActivityChanged"));
     scheduleRender();
     return {ok:true,selected};
   }
@@ -1225,7 +1227,37 @@
         +'</li>').join("")+'</ul>':'<p>Ingen registrerte arrangementer på dagens spilldato.</p>')
       +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Du kan invitere venner til utvalgte arrangementer. Ingen forhåndskjøp.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small>'+(selectedIds.has(e.id)?'<small>I min arrangementsplan</small>':"")+planButton(e)+futureControls(e)+'<small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
   }
-  function outdoorActivityQuote(placeId, kind = "outdoor") {
+  function leisureScheduleConflict(clock, duration, protectPersonalPlan) {
+    const now = clock.currentMinutes;
+    const travel = W.CivicationTravelState;
+    const accepted = acceptedSocialWalks().filter(p => !p.completed && p.startMinute >= now);
+    const commitments = accepted.map(p => ({
+      placeId: p.placeId, startMinute: p.startMinute,
+      title: fixedCultureEvent(p.kind)?.title || "avtalen" + (p.friendName ? " med " + p.friendName : ""),
+      confirmed: true
+    }));
+    if (protectPersonalPlan) {
+      const selected = new Set(culturePlanIds(clock) || []);
+      for (const event of cultureEventsToday()) {
+        if (["completed", "missed", "too_late", "interrupted"].includes(event.state)
+          || accepted.some(p => p.eventId === event.id)
+          || (!selected.has(event.id) && event.ticketStatus !== "paid")) continue;
+        commitments.push({ placeId: event.placeId, startMinute: event.startMinute, title: event.title,
+          confirmed: event.ticketStatus === "paid" });
+      }
+    }
+    // A later event can need an earlier departure. Use the same walking
+    // estimate as the map, from the place where the optional activity ends.
+    return commitments.map(item => {
+      const walking = travel?.estimateMapTravelMinutes?.(item.placeId);
+      return { ...item, latestDeparture: Number.isInteger(walking) && walking >= 0 ? item.startMinute - walking : null };
+    }).filter(item => item.latestDeparture === null
+      ? item.confirmed || now + duration > item.startMinute
+      : now + duration > item.latestDeparture)
+      .sort((a, b) => (a.latestDeparture ?? a.startMinute) - (b.latestDeparture ?? b.startMinute))[0] || null;
+  }
+
+  function outdoorActivityAvailability(placeId, kind = "outdoor") {
     if (!Object.prototype.hasOwnProperty.call(LEISURE_ACTIVITIES, kind)) return null;
     if (kind === "park_walk" && !isMappedPark(placeId)) return null;
     if (["library_read", "library_project"].includes(kind) && !isMappedLibrary(placeId)) return null;
@@ -1247,12 +1279,8 @@
       phaseMinutesAfterTravel: Math.min(1440, calendar.getCurrentPhaseEndMinute()) - clock.currentMinutes }
       : nearbyLeisurePlaces().find(p => p.id === placeId && p.travelMinutes === 0);
     if (!place || place.phaseMinutesAfterTravel <= duration) return null;
-    // Other optional activities cannot occupy a confirmed appointment.
-    const nextWalk = acceptedSocialWalks().find(p => !p.completed && p.startMinute >= clock.currentMinutes);
-    if (nextWalk) {
-      const travelToWalk = W.CivicationTravelState?.estimateMapTravelMinutes?.(nextWalk.placeId);
-      if (!Number.isInteger(travelToWalk) || clock.currentMinutes + duration + travelToWalk > nextWalk.startMinute) return null;
-    }
+    const conflict = leisureScheduleConflict(clock, duration, afterShift);
+    if (conflict) return { conflict };
     const key = "civi_leisure_" + kind + ":" + place.id;
     const trainingKey = "civi_leisure_training_day";
     const training = kind.startsWith("training_");
@@ -1269,6 +1297,11 @@
       start: clock.currentMinutes, end: clock.currentMinutes + duration,
       phase: clock.phase, kind, duration, costNok: 0,
       key, completed, ...(training ? { trainingKey } : {}) };
+  }
+
+  function outdoorActivityQuote(placeId, kind = "outdoor") {
+    const available = outdoorActivityAvailability(placeId, kind);
+    return available?.conflict ? null : available;
   }
 
   // A receipt is part of the same calendar write as elapsed time.
@@ -1339,8 +1372,7 @@
     return { ok: true, activity: current };
   }
 
-  function outdoorActivityHtml(place, kind = "outdoor") {
-    const quote = outdoorActivityQuote(place.id, kind);
+  function outdoorActivityHtml(place, kind = "outdoor", quote = outdoorActivityQuote(place.id, kind)) {
     if (!quote) return "";
     const { title, label, duration } = LEISURE_ACTIVITIES[kind];
     if (quote.completed) return '<small>' + (kind.startsWith("training_") ? "Dagens treningsøkt er registrert." : title + " gjennomført i dag.") + '</small>';
@@ -1363,7 +1395,22 @@
     const day = W.CivicationCalendar?.getClock?.()?.dayIndex;
     const receipt = getLeisureHistory().find(r => r.dayIndex === day && r.placeId === placeId && r.kind === kind);
     if (receipt) return "<small>" + escapeHtml(LEISURE_ACTIVITIES[kind].title + " gjennomført i dag.") + "</small>";
-    return outdoorActivityHtml({ id: placeId }, kind);
+    const available = outdoorActivityAvailability(placeId, kind);
+    const conflict = available?.conflict;
+    if (conflict) {
+      const now = W.CivicationCalendar.getClock().currentMinutes;
+      const departure = conflict.latestDeparture;
+      const time = departure !== null
+        ? String(Math.floor(Math.max(0, departure) / 60)).padStart(2, "0") + "." + String(Math.max(0, departure) % 60).padStart(2, "0")
+        : "";
+      const guidance = departure === null ? "Se gangtid i Min dag."
+        : departure < now ? "Ganganslaget sier at du allerede er sent ute. Se Min dag."
+        : departure === now ? "Dra nå ifølge ganganslaget. Se Min dag."
+        : "Dra senest kl. " + time + " til fots (anslag).";
+      return "<small>" + escapeHtml("Ikke tid til " + LEISURE_ACTIVITIES[kind].duration
+        + " min før " + conflict.title + ". " + guidance) + "</small>";
+    }
+    return outdoorActivityHtml({ id: placeId }, kind, available);
   }
 
   function decorateLeisure() {
