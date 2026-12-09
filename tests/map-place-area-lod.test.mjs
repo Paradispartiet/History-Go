@@ -81,10 +81,29 @@ test("TypeScript source og committed runtime-builds inneholder LOD v2", () => {
   }
 });
 
-test("kartets område- og detaljetiketter vises i blokkbokstaver", () => {
+test("kartetiketter bevarer original skrivemåte og bruker lesbar Open Sans med tydelig nivåhierarki", () => {
   for (const [name, code] of [["source", source], ["legacy", legacy], ["dist", dist]]) {
-    assert.match(code, /function getPlaceLabelLayout\(isArea = false\)[\s\S]*?"text-transform": "uppercase"/, name + ": kartetiketter skal være store bokstaver");
+    const layoutCode = code.match(/function getPlaceLabelLayout\(isArea = false\) \{[\s\S]*?\n\s*\};\s*\n\s*\}/)?.[0];
+    assert.ok(layoutCode, name + ": mangler etikettlayout");
+    const layout = vm.runInNewContext("(" + layoutCode + ")");
+    for (const isArea of [false, true]) {
+      const style = layout(isArea);
+      assert.equal(style["text-transform"], "none");
+      assert.equal(JSON.stringify(style["text-field"]), '["get","name"]');
+      assert.equal(style["text-font"][0], isArea ? "Open Sans Semibold" : "Open Sans Regular");
+      assert.equal(style["text-font"][1], "Arial Unicode MS Regular");
+      assert.equal(style["text-allow-overlap"], false);
+      assert.equal(style["text-ignore-placement"], false);
+    }
   }
+  const css = read("css/map.css");
+  const label = css.match(/body\.hg-app #map \.hg-place-area-marker \.hg-place-detail-label \{([^}]*)\}/)?.[1] || "";
+  assert.match(label, /font-family:\s*"Open Sans", "Avenir Next", system-ui/);
+  assert.match(label, /text-transform:\s*none/);
+  assert.match(label, /font-weight:\s*500/);
+  assert.match(label, /pointer-events:\s*none/);
+  assert.match(label, /overflow-wrap:\s*anywhere/);
+  assert.match(label, /max-width:\s*154px/);
 });
 
 test("detaljprikker beholdes sammen med stedsnavn og er mindre enn gammel profil", () => {

@@ -1,13 +1,13 @@
 [
   {
     "id": "st_vannes_geologiske_omrade_batch6",
-    "type": "environmental",
-    "title": "Å sjå før ein forklarer",
+    "type": "historical_event",
+    "title": "Vulkanane ved Vannes",
     "year": null,
     "place_id": "vannes_geologiske_omrade",
     "person_id": null,
-    "summary": "Vannes er eit geologistad der den viktigaste ferdigheita er å vite kvar kunnskapen sluttar.",
-    "story": "Etne kommune trekkjer fram Vannes i Skånevik som ein geologisk lokalitet med særskilde kvalitetar i berggrunnen. Kommunen nemner også Vannes som ei naturoppleving utanom det vanlege. Det gjer staden relevant for History Go, men det gir ikkje automatisk svar på kva bergart ein ser, kor gammal ho er eller nøyaktig korleis kvar struktur blei danna.\n\nDifor byrjar rundinga med observasjon. Ei bergflate kan ha linjer, sprekker, fargeskifte, glatte parti og ru parti. Desse trekka kan skildrast presist utan at spelaren gjer seg til geolog og set namn på noko kjeldene ikkje har dokumentert.\n\nDenne avgrensinga er ikkje eit tap av innhald. Ho er sjølve læringa. Naturfag handlar ikkje berre om å kunne mange namn, men om å skilje det ein ser, det ein tolkar og det ein faktisk har kjelde for.\n\nHistory Go-markøren er dessutan eit semantisk Vannes-anker og ikkje ei kartfesta grense for heile den geologiske lokaliteten. Spelaren skal derfor bruke trygg, lovleg ferdsel og lære å sjå berggrunnen nøyaktig – utan å fylle tomromma med ei historie som kjeldene ikkje støttar.",
+    "summary": "Berggrunnen nordaust for Skånevik vart danna for kring 1,5 milliardar år sidan i ein gammal vulkansk fjellkjede.",
+    "story": "For kring 1,5 milliardar år sidan låg det ein vulkansk boge i jordskorpa der berggrunnen ved Skånevik seinare skulle bli til. Geologane kallar denne bergartsformasjonen Suldalsbogen. Han hadde trekk som liknar dei geologiske tilhøva langs Andesfjella i dag.\n\nVed Vannes finst både bergartar frå den gamle overflata og bergartar som størkna djupt nede i jordskorpa. I gabbroen går det mørke gangar av diabas. Dei vart danna då smelta stein trengde inn i sprekkene, og kan ha vore tilførselsvegar for magma på veg mot vulkanane.\n\nGeopark Sunnhordland har registrert Vannes som geologisk lokalitet nummer 46. Berggrunnen viser fleire nivå i det gamle vulkanske systemet, frå djupbergartar til bergartar som vart danna ved overflata.",
     "sources": [
       {
         "title": "Etne kommune – naturforvaltning",
@@ -16,6 +16,10 @@
       {
         "title": "Etne kommune – friluftsliv",
         "url": "https://www.etne.kommune.no/kultur-og-fritid/idrett-og-friluftsliv/friluftsliv/"
+      },
+      {
+        "title": "Geopark Sunnhordland – Geological heritage and conservation, lokalitet 46 Vannes",
+        "url": "https://www.geoparksunnhordland.no/wp-content/uploads/2022/05/3-Geological-heritage-conservation.pdf#page=91"
       }
     ],
     "tags": [
@@ -31,42 +35,55 @@
       "skaneviksfjella"
     ],
     "score": {
-      "narrative": 5,
-      "historical": 4,
+      "narrative": 3,
+      "historical": 2,
       "source": 5,
-      "play_value": 5,
-      "originality": 5,
-      "total": 24
+      "play_value": 3,
+      "originality": 3,
+      "total": 16
     },
     "arc": {
-      "start": "Vannes er eit geologistad der den viktigaste ferdigheita er å vite kvar kunnskapen sluttar.",
-      "middle": "Staden er blitt lettare å lese som geologisk lokalitet, samtidig som den faglege disiplinen ligg i å skilje observasjon frå påstand.",
-      "end": "Markøren er et semantisk områdeanker ved Vannes og skal gjennom visuell QA før eventuell oppgradering."
+      "start": "Vulkansk aktivitet formar Suldalsbogen for kring 1,5 milliardar år sidan.",
+      "middle": "Magma størknar i djupet og i gangar gjennom gabbroen.",
+      "end": "Bergartane ved Vannes viser ulike nivå av det gamle vulkanske systemet."
     },
-    "next_scenes": [
-      {
-        "place_id": "skanevik_sentrum",
-        "reason": "Neste landskapsledd frå Vannes geologiske område."
-      },
-      {
-        "place_id": "skaneviksfjella",
-        "reason": "Neste landskapsledd frå Vannes geologiske område."
-      }
-    ]
+    "next_scenes": [],
+    "dating": {
+      "kind": "age",
+      "label": "For kring 1,5 milliardar år sidan",
+      "years_ago": 1500000000
+    },
+    "quality_profile": "episode_v1",
+    "episode": {
+      "actors": [
+        "vulkansk aktivitet i Suldalsbogen"
+      ],
+      "date": "For kring 1,5 milliardar år sidan",
+      "action": "Magma størkna på ulike djup i jordskorpa i eit vulkansk system.",
+      "consequence": "Ved Vannes er bergartar frå fleire nivå av det gamle systemet bevarte."
+    }
   },
   {
     "id": "st_flateskar_stordalen_batch6",
-    "type": "environmental",
-    "title": "Skaret som både bind og skil",
-    "year": null,
+    "type": "historical_event",
+    "title": "Reinrosa i Floteskaret",
+    "year": 1984,
     "place_id": "flateskar_stordalen",
     "person_id": null,
-    "summary": "Flåteskar viser at topografi kan forståast gjennom ei enkel form: eit lågare parti mellom høgare terreng.",
-    "story": "Flåteskar i Stordalen er ikkje først og fremst eit punkt på eit kart. Namnet peikar på ei form. Etne kommune trekkjer staden fram som ei geologisk lokalitet, og place-dataen skildrar han som eit sadelskar – eit lågare parti mellom høgare terrengformer.\n\nDet gjer staden særleg eigna til landskapslesing. Eit skar kan opplevast som noko som bind terreng saman fordi det gir eit lågare kryssingspunkt, men det viser også tydeleg kvar terrenget stig på begge sider. Forma blir derfor forståeleg utan kompliserte instrument.\n\nSamtidig har rundinga ei klar kjeldegrense. Dei tilgjengelege kjeldene dokumenterer landforma, men ikkje ei detaljert istids- eller erosjonsforklaring for akkurat Flåteskar. History Go skal derfor ikkje fylle inn ei standardhistorie om korleis skaret blei danna berre fordi slike forklaringar kan vere vanlege andre stader.\n\nSpelaren skal i staden finne lågpunktet, følgje terrenget opp med blikket og teikne eit enkelt tverrsnitt. Slik blir staden eit kurs i topografi: sjå forma først, forstå omgrepet, og la vidare geologisk forklaring vente til det finst ei kjelde som faktisk gjeld akkurat denne lokaliteten.",
+    "summary": "Botaniske registreringar frå 1984 dokumenterer reinrose og andre fjellplantar i det kalkrike Flåteskaret.",
+    "story": "I artsregistreringane frå 1. juni 1984 står tretten karplantar oppførte frå Flåteskar, mellom dei reinrose, rynkevier, raudsildre og gulsildre. Den siste feltsjekken som er oppgjeven i naturtyperapporten frå 2009, var 31. juli 1984.\n\nI skaret sør for Flåte i Stordalen gir fyllitten grunnlag for kalkkrevjande vegetasjon. I dalbotnen ligg steinblokker med beita gras mellom, medan fjellsidene har rikare fjellflora. Kringom forklarer at dei bratte berghyllene vernar plantane mot mykje av beitinga og konkurransen frå gras og lyng.\n\nI naturtyperapporten frå 2009 vart lokaliteten vurdert som viktig (B), fordi slik fjellvegetasjon er godt utvikla her så langt vest.",
     "sources": [
       {
         "title": "Etne kommune – naturforvaltning",
         "url": "https://www.etne.kommune.no/naring-natur-og-miljo/natur-og-miljovern/naturforvaltning/"
+      },
+      {
+        "title": "Kringom – Floteskaret",
+        "url": "https://kringom.no/nb/sunnhordland/etne/floteskaret"
+      },
+      {
+        "title": "Miljøfaglig Utredning – Naturtyper i Etne (2009), lokalitet 95, s. 159–160",
+        "url": "https://www.statsforvalteren.no/contentassets/8c0dcd8b3ce34dfcabe512eb8178a00e/mva-rapportarfmho/2009-03_etne_natyp.pdf#page=159"
       }
     ],
     "tags": [
@@ -82,17 +99,17 @@
       "driftevegen_stordalen_roldal"
     ],
     "score": {
-      "narrative": 5,
-      "historical": 4,
+      "narrative": 3,
+      "historical": 2,
       "source": 5,
-      "play_value": 5,
-      "originality": 5,
-      "total": 24
+      "play_value": 3,
+      "originality": 3,
+      "total": 16
     },
     "arc": {
-      "start": "Flåteskar viser at topografi kan forståast gjennom ei enkel form: eit lågare parti mellom høgare terreng.",
-      "middle": "Det same låge partiet mellom høgare terreng kan no lesast både som landskapsform og som presist naturfagleg omgrep, utan at kjeldene blir pressa til ei udokumentert danningshistorie.",
-      "end": "Spør som konkret landform og topografi, ikke som en generell turdestinasjon."
+      "start": "Karplantar vart registrerte i 1984.",
+      "middle": "Fyllitten og dei bratte fjellsidene gir gode vekstvilkår.",
+      "end": "Naturtyperapporten frå 2009 vurderte lokaliteten som viktig."
     },
     "next_scenes": [
       {
@@ -103,17 +120,26 @@
         "place_id": "driftevegen_stordalen_roldal",
         "reason": "Neste landskapsledd frå Flåteskar i Stordalen."
       }
-    ]
+    ],
+    "quality_profile": "episode_v1",
+    "episode": {
+      "actors": [
+        "botaniske feltregistratorar"
+      ],
+      "date": "1984",
+      "action": "Reinrose og tolv andre karplantar vart registrerte i Flåteskar.",
+      "consequence": "Funnmaterialet dokumenterte den kalkkrevjande fjellfloraen som seinare gav lokaliteten naturtypeverdien viktig (B)."
+    }
   },
   {
     "id": "st_moreneryggen_skanevik_batch6",
-    "type": "environmental",
-    "title": "Ryggen breen la att",
+    "type": "historical_event",
+    "title": "Moreneryggen og strandflata ved Tjedla",
     "year": null,
     "place_id": "moreneryggen_skanevik",
     "person_id": null,
-    "summary": "Skånevikmorenen er ei langstrakt landform som viser både ein brefront frå Yngre Dryas og eit landskap der havet ein gong stod høgare.",
-    "story": "Sør for Skånevik ligg ein rygg som ikkje blei bygd av menneske. Kringom skildrar Skånevikmorenen som ei langstrakt endemorene frå Yngre Dryas, den kalde fasen mot slutten av siste istid då brefronten igjen rykte fram.\n\nRyggen er særleg tydeleg mellom Miljaelva og Valdraelva. Der kan han lokalt vere om lag ti meter høg og trettifem meter brei, og bekkene har skore seg gjennom lausmassane. Vest for Tjedla kan forma følgjast vidare mot Leiknesvika.\n\nDen flate terrassen ved Tjedla legg til eit anna tidslag: han viser kor høgt havet stod då isen trekte seg tilbake. Dagens landskap kan derfor lesast med to store rørsler i bakhovudet – is som la att materiale, og eit havnivå som seinare endra seg.\n\nBøkeskogen på Milja ligg delvis på den same geologiske ryggen, men History Go held stadene frå kvarandre. Skogen er eit eige natur- og økologisted; moreneryggen er sjølve landforma. Rundinga lærer spelaren å sjå ryggen, retninga og gjennomskjeringane frå trygg ferdsel utan å late som det semantiske kartpunktet er ei eksakt grense for heile morenen.",
+    "summary": "Under yngre dryas la ein brearm att moreneryggen ved Skånevik. Ved Tjedla ligg ei gammal strandflate 83 meter over sjøen.",
+    "story": "Under den siste kuldeperioden av istida gjekk ein brearm frå Åkrafjorden inn mot Skånevik. Breen førte stein og grus kring Prestafjellet og la materialet att langs iskanten.\n\nMellom Miljaelva og Valdraelva står ein morenerygg som er opptil ti meter høg og 35 meter brei. Bekkene har grave seg gjennom ryggen. Ved Tjedla ligg ei strandflate 83 meter over dagens havnivå, forma av bølgjer for kring 11 500 år sidan.\n\nOgså på botnen av fjorden ligg det morenemateriale. Mellom Skånevik og Ølfernes er det registrert ein undersjøisk morenerygg på kring 50 meter.",
     "sources": [
       {
         "title": "Kringom – Skånevikmorenen",
@@ -139,17 +165,17 @@
       "skanevik_sentrum"
     ],
     "score": {
-      "narrative": 5,
-      "historical": 4,
-      "source": 5,
-      "play_value": 5,
-      "originality": 5,
-      "total": 24
+      "narrative": 3,
+      "historical": 2,
+      "source": 4,
+      "play_value": 3,
+      "originality": 3,
+      "total": 15
     },
     "arc": {
-      "start": "Skånevikmorenen er ei langstrakt landform som viser både ein brefront frå Yngre Dryas og eit landskap der havet ein gong stod høgare.",
-      "middle": "Eit spor etter is og hav er blitt del av dagens skog- og bygdelandskap, men ryggen kan framleis lesast som ei sjølvstendig kvartærgeologisk landform.",
-      "end": "Markøren er semantisk og krever visuell QA. Bøkeskogen er et eget natursted selv om deler av den ligger på moreneryggen."
+      "start": "Under den siste kuldeperioden av istida gjekk ein brearm frå Åkrafjorden inn mot Skånevik. Breen førte stein og grus kring Prestafjellet og la materialet att langs iskanten.",
+      "middle": "Mellom Miljaelva og Valdraelva står ein morenerygg som er opptil ti meter høg og 35 meter brei. Bekkene har grave seg gjennom ryggen. Ved Tjedla ligg ei strandflate 83 meter over dagens havnivå, forma av bølgjer for kring 11 500 år sidan.",
+      "end": "Også på botnen av fjorden ligg det morenemateriale. Mellom Skånevik og Ølfernes er det registrert ein undersjøisk morenerygg på kring 50 meter."
     },
     "next_scenes": [
       {
@@ -160,6 +186,19 @@
         "place_id": "skaneviksfjella",
         "reason": "Neste landskapsledd frå Moreneryggen i Skånevik."
       }
-    ]
+    ],
+    "dating": {
+      "kind": "period",
+      "label": "Yngre dryas"
+    },
+    "quality_profile": "episode_v1",
+    "episode": {
+      "actors": [
+        "brearmen frå Åkrafjorden"
+      ],
+      "date": "Yngre dryas",
+      "action": "Brearmen la att stein og grus langs iskanten ved Skånevik.",
+      "consequence": "Ein morenerygg vart liggjande; ved Tjedla vart strandflata forma kring 11 500 år sidan."
+    }
   }
 ]

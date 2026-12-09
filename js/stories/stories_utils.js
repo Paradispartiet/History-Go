@@ -30,7 +30,8 @@
     const el = document.createElement("div");
     el.className = "hg-story-card";
 
-    const year = story.year ? `<div class="hg-story-year">${escapeHtml(story.year)}</div>` : "";
+    const dateLabel = String(story.dating?.label ?? story.year ?? "").trim();
+    const year = dateLabel ? `<div class="hg-story-year">${escapeHtml(dateLabel)}</div>` : "";
     const source = sourceLabel(story.sources?.[0]);
 
     el.innerHTML = `

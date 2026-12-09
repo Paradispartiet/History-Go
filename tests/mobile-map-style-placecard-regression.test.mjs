@@ -15,12 +15,16 @@ class FakeElement {
     this.attributes = {};
     this.listeners = new Map();
     this.children = [];
+    const classes = new Set();
     this.classList = {
       add: () => {},
       remove: () => {},
-      toggle: () => {},
-      contains: () => false
+      toggle: (name, enabled) => enabled ? classes.add(name) : classes.delete(name),
+      contains: name => classes.has(name)
     };
+  }
+  getBoundingClientRect() {
+    return { left: 100, top: 120, right: 145, bottom: 135, width: 45, height: 15 };
   }
   addEventListener(name, fn) {
     const list = this.listeners.get(name) || [];
@@ -125,6 +129,9 @@ class FakeMap {
 function setup({ savedStyle = null, delayedPlaces = false, pendingTiles = false, mobile = false, ipad = false, emptyBounds = false, skipStyleLoad = false } = {}) {
   const controls = new FakeElement("controls");
   const mapElement = new FakeElement("map");
+  mapElement.getBoundingClientRect = () => ({
+    left: 0, top: 0, right: 390, bottom: 700, width: 390, height: 700
+  });
   const placeCard = new FakeElement("placeCard");
   const main = new FakeMap();
   main.pendingTiles = pendingTiles;
@@ -457,7 +464,8 @@ test("mobile dots stay mounted across resize and style changes without duplicate
 test("desktop retains vector circles as its single detail renderer", () => {
   const { main } = setup({ mobile: false });
   assert.equal(main.getLayer("hg-places-dots")?.layout?.visibility, "visible");
-  assert.equal(main.nativeMarkers.filter(m => m.element.className === "hg-place-detail-marker").length, 0);
+  const marker = main.nativeMarkers.find(m => m.element.className === "hg-place-detail-marker");
+  assert.ok(marker?.element.classList.contains("is-label-only"));
 });
 
 test("large landscape iPad uses native dots rather than invisible vector-only circles", () => {
@@ -526,7 +534,11 @@ test("changing a touch place name updates its existing marker text", () => {
   assert.ok(!dot.removed, "label update does not recreate the dot");
 });
 
-test("desktop continues to use original vector place-name labels", () => {
+test("desktop draws measured DOM place names without duplicate vector labels", () => {
   const { main } = setup({ mobile: false });
-  assert.equal(main.getLayer("hg-places-label")?.layout?.visibility, "visible");
+  assert.equal(main.getLayer("hg-places-label")?.layout?.visibility, "none");
+  const marker = main.nativeMarkers.find(m => m.element.className === "hg-place-detail-marker");
+  const label = marker.element.children.find(el => el.className === "hg-place-detail-label");
+  assert.equal(label.textContent, "Park");
+  assert.equal(label.style.visibility, "visible");
 });

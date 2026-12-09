@@ -4,7 +4,7 @@
   "status": "candidate_not_activated",
   "controlLevel": "K1",
   "relatedSourceCorrectionPR": 7773,
-  "sourceCorrectionHead": "928683c55163d2b570facdb18028245e10d85b97",
+  "sourceCorrectionHead": "bc590a6f49806c51a23c7c5fc47a501a73144454",
   "activeRuntimeCount": 372,
   "activeRuntimeUniqueIds": 372,
   "activeRuntimeConflicts": [],
@@ -281,5 +281,30 @@
     "total": 22,
     "gatePassed": false,
     "evidence": "Static candidate schema/ID checks, source review of species 84–86, existing corrected source record copied exactly for 83. Browser, complete identity search, runtime integration and visual gates pending."
+  },
+  "pinnedRuntimeAudit": {
+    "main": "d67b59d4df8763a18fe948ac8c308956c13384b9",
+    "method": "Git blob SHA-1 recomputed from base64-decoded bytes, matching all 3 fetched file hashes. JSON record counts and unique IDs checked; exact candidate-name/ID search had zero matches in UTF-8 fetches pinned to same commit.",
+    "shards": [
+      {
+        "file": "fauna-001.json",
+        "records": 156,
+        "bytes": 238608,
+        "sha": "83c05953e71b8d96b8f3f0729ecdaf4af6e91719"
+      },
+      {
+        "file": "fauna-002.json",
+        "records": 144,
+        "bytes": 238948,
+        "sha": "64b98f44d3e1409f9eb351241a6bf9050d4dbc45"
+      },
+      {
+        "file": "fauna-003.json",
+        "records": 72,
+        "bytes": 113889,
+        "sha": "fd0ebcb3983b15f34a7ad2ddfa69e9494d8c18ae"
+      }
+    ],
+    "previous446": "Not confirmed against the pinned byte content; superseded for these three shards only."
   }
 }
