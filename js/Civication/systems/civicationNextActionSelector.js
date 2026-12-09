@@ -294,6 +294,8 @@
     const inspection = getInspection();
     const phaseAction = getPhaseAction(inspection);
     const action = phaseAction || getInboxAction();
+    const culture = (/** @type {any} */ (window)).CivicationSpatialDayBridge;
+    if (action && culture?.activeCultureWindow?.() && culture.deferrableCultureMail?.(action.id)) return null;
     const story = inspection?.storyCheckpoint;
     if (!action) return story ? {
       ...story, source: "lifestory", phase: inspection.phase, phaseLabel: inspection.phaseLabel,

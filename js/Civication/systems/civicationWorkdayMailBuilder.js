@@ -1095,13 +1095,15 @@
   }
   function runtimeMatchesActive(runtime, active, date) {
     if (!runtime || !Array.isArray(runtime?.items) || !runtime.items.length) return false;
-    return norm(runtime.date) === norm(date) && norm(runtime.role_scope) === resolveRoleScope(active);
+    const day = window.CivicationCalendar?.getClock?.()?.dayIndex;
+    return norm(runtime.date) === norm(date) && norm(runtime.role_scope) === resolveRoleScope(active)
+      && (!Number.isInteger(day) || runtime.calendar_day == null || runtime.calendar_day === day);
   }
   async function ensureCatalogOwnedDailyRuntime(builder, director, active, options = {}) {
     if (!active || !builder || !director) return null;
-    const date = norm(options.date || todayKey());
     const state = getState();
     const existing = state?.[DAY_RUNTIME_KEY];
+    const date = builder.getRuntimeDate?.(options.date, existing) || norm(options.date || todayKey());
     if (options.forceNew !== true && runtimeMatchesActive(existing, active, date)) {
       if (existing?.[DAILY_RUNTIME_MARKER] === true) return existing;
       const adopted = await director.populateDailyExtraSlots(active, state, existing, {

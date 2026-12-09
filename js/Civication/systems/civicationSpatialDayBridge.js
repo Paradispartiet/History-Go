@@ -839,18 +839,36 @@
     }catch{return {ok:false,reason:"payment_unavailable"};}
     finally{culturePurchaseInFlight=false;}
   }
-  function cultureGateOpen(phase,nextPhase=null){
+  function deferrableCultureMail(eventId) {
+    const ev = findRawMailById(eventId);
+    return ev?.source_type === "daily_private_phase" && !ev.spatial_appointment
+      && !ev.task_id && !ev.task_payload && ev.workday_related !== true
+      && !W.CivicationTaskEngine?.getTaskByMailId?.(eventId);
+  }
+
+  function culturePhaseCanStartAfterEvent(phase, end) {
+    const progression = W.CivicationDayProgression;
+    const rows = progression?.getOpenItemsForPhase?.(phase);
+    if (!Array.isArray(rows) || !rows.every(row => deferrableCultureMail(row.id))
+        || W.CivicationLifestoryUI?.calendarStoryCheckpoint?.(phase)) return false;
+    if (!rows.length) return progression.getPhaseCompletion?.(phase)?.isComplete === true;
+    const boundary = W.CivicationCalendar?.getPhaseEndMinute?.(phase);
+    let minutes = 0;
+    for (const row of rows) {
+      const ev = findRawMailById(row.id);
+      const durations = (ev.choices || []).map(c => Number(c.duration_minutes ?? ev.work_minutes ?? ev.duration_minutes ?? 0));
+      if (!durations.length || !durations.every(n => Number.isSafeInteger(n) && n >= 0)) return false;
+      minutes += Math.max(...durations);
+    }
+    return Number.isInteger(boundary) && end + minutes < boundary;
+  }
+
+  function cultureGateOpen(phase,nextPhase=null,end=null){
     const progression=W.CivicationDayProgression;
     if(progression?.isAdvanceInFlight?.()!==false)return false;
     const state=progression.inspect?.();
     if(state?.phase!==phase||state.canAdvance!==true||state.phaseBundle?.isComplete!==true)return false;
-    if(nextPhase){
-      const nextOpen=progression.getOpenItemsForPhase?.(nextPhase);
-      if(!Array.isArray(nextOpen)||nextOpen.length
-        ||progression.getPhaseCompletion?.(nextPhase)?.isComplete!==true
-        ||W.CivicationLifestoryUI?.calendarStoryCheckpoint?.(nextPhase))return false;
-    }
-    return true;
+    return !nextPhase || culturePhaseCanStartAfterEvent(nextPhase,end);
   }
   function cultureConflicts(now,end,atPlace,travel,ignoreMailId=null){
     for(const appt of acceptedSocialWalks().filter(p=>!p.completed&&p.timeState!=="elapsed")){
@@ -884,7 +902,7 @@
       ||nextCulturePhase(active.fromPhase)!==active.toPhase
       ||active.endMinute>=cal.getPhaseEndMinute?.(active.toPhase))return null;
     if(event.priceMinor>0&&cultureTicketStatus(event,clock.dayIndex,W.CivicationState?.getWallet?.()).ticketStatus!=="paid")return null;
-    return {title:event.title, toPhase:active.toPhase};
+    return {id:event.id,title:event.title,fromPhase:active.fromPhase,toPhase:active.toPhase};
   }
   function cultureEventQuote(eventId) {
     const event=CULTURE_PROGRAM.find(e=>e.id===eventId);
@@ -919,8 +937,10 @@
         ||![active.fromPhase,active.toPhase].includes(clock.phase))return state("interrupted");
       if(W.CivicationDayProgression?.isAdvanceInFlight?.()===true)return state("transitioning");
       if(!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)||cultureConflicts(now,end,atPlace,travel,social?.id))return state("paused");
-      if(clock.phase===active.fromPhase)return state(cultureGateOpen(active.fromPhase,active.toPhase)?"phase_transition":"paused");
-      if(!leisurePhaseAvailable(true)||!cultureGateOpen(active.toPhase))return state("paused");
+      if(clock.phase===active.fromPhase)return state(cultureGateOpen(active.fromPhase,active.toPhase,end)?"phase_transition":"paused");
+      if(!leisurePhaseAvailable(true)||!culturePhaseCanStartAfterEvent(active.toPhase,end)
+          ||(W.CivicationDayProgression.getOpenItemsForPhase(active.toPhase).length === 0
+            && !cultureGateOpen(active.toPhase)))return state("paused");
       return state("resume");
     }
     if(now>event.startMinute)return withState("missed");
@@ -933,7 +953,7 @@
     const crosses=end>phaseEnd&&!!nextPhase&&Number.isFinite(nextEnd)&&end<nextEnd;
     if(end>=phaseEnd&&!crosses)return withState("phase_boundary");
     if(!leisurePhaseAvailable(true)||!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items))return withState("blocked");
-    if(crosses&&!cultureGateOpen(clock.phase,nextPhase))return withState("blocked");
+    if(crosses&&!cultureGateOpen(clock.phase,nextPhase,end))return withState("blocked");
     if(cultureConflicts(now,end,atPlace,travel,social?.id))return withState("schedule_conflict");
     const extra=crosses?{boundary:phaseEnd,fromPhase:clock.phase,toPhase:nextPhase}:{};
     if(!atPlace)return withState("travel",extra);
@@ -1030,6 +1050,16 @@
   // A story button can cross several phases. Stop in the last reachable
   // departure phase instead of silently stepping past a plan. This is advice
   // for that button, not a mandatory task or another source of calendar time.
+  function pendingCultureDeparture() {
+    const cal = W.CivicationCalendar, clock = cal?.getClock?.();
+    const end = cal?.getCurrentPhaseEndMinute?.();
+    if (!Number.isInteger(end) || clock?.cultureEventProgress?.dayIndex === clock?.dayIndex) return null;
+    const plans = new Set(culturePlanIds(clock) || []);
+    return cultureEventsToday().find(q => q.startMinute < end && q.startMinute >= clock.currentMinutes
+      && ["travel", "wait", "ready"].includes(q.state)
+      && (q.ticketStatus === "paid" || ((plans.has(q.id) || q.socialMailId) && ["free", "available"].includes(q.ticketStatus)))) || null;
+  }
+
   function culturePhaseAdvanceAdvice(target,rows=cultureDayAgenda()){
     const cal=W.CivicationCalendar,phase=cal?.getPhase?.();
     const from=PHASES.indexOf(phase),to=PHASES.indexOf(target);
@@ -1122,7 +1152,7 @@
     const q=cultureEventQuote(quoted?.id);
     if(!sameCultureQuote(q,quoted)||q.state!=="phase_transition")return {ok:false,reason:"stale"};
     // The ordinary controller owns phase changes, gates and inbox delivery.
-    const result=await W.CivicationDayProgression.advancePhaseIfReady();
+    const result=await W.CivicationDayProgression.advancePhaseIfReady({cultureEventId:q.id});
     scheduleRender();
     return {ok:result?.advanced===true,reason:result?.reason,completed:false,transition:true,minutes:0};
   }
@@ -1165,6 +1195,8 @@
         ||(q.inProgress&&saved.cultureEventProgress!==null))))return {ok:false,reason:"storage"};
     if(complete&&q.socialMailId)W.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(q.receiptId);
     if(startCross||(complete&&q.inProgress))W.dispatchEvent?.(new Event("civi:cultureOccupationChanged"));
+    if(complete&&q.inProgress) void W.CivicationDailyMailBuilder?.enqueuePhaseBundle?.(W.HG_CiviEngine || null)
+      ?.catch?.(() => {});
     scheduleRender();
     return {ok:true,completed:complete,inProgress:startCross,minutes:nextMinute-q.currentMinute};
   }
@@ -2314,6 +2346,8 @@
     cultureDayAgendaHtml,
     culturePhaseAdvanceAdvice,
     activeCultureWindow,
+    pendingCultureDeparture,
+    deferrableCultureMail,
     friendInitiatives,
     friendInitiativesHtml,
     notifyCultureDepartures,

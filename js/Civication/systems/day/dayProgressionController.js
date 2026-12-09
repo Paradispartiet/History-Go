@@ -397,20 +397,30 @@
   let phaseAdvanceInFlight = false;
 
   /**
+   * @param {{cultureEventId?:string, holdForCulture?:boolean}} [options]
    * @returns {Promise<DayProgAdvanceResult>}
    */
-  async function advancePhaseIfReady() {
+  async function advancePhaseIfReady(options = {}) {
     if (phaseAdvanceInFlight) return { advanced: false, reason: "advance_in_flight" };
+    const culture = (/** @type {any} */ (window)).CivicationSpatialDayBridge;
+    const occupation = culture?.activeCultureWindow?.();
+    if ((occupation && !(occupation.id === options.cultureEventId && occupation.fromPhase === getCurrentPhase()))
+        || (options.holdForCulture && culture?.pendingCultureDeparture?.())) {
+      return { advanced: false, reason: "culture_reserved_time" };
+    }
     phaseAdvanceInFlight = true;
     try {
-      return await advancePhaseOnce();
+      return await advancePhaseOnce(options);
     } finally {
       phaseAdvanceInFlight = false;
     }
   }
 
-  async function advancePhaseOnce() {
+  async function advancePhaseOnce(options) {
+    const culture = (/** @type {any} */ (window)).CivicationSpatialDayBridge;
+    const occupation = culture?.activeCultureWindow?.();
     const state = inspect();
+    const cultureTransition = occupation && occupation.id === options.cultureEventId && occupation.fromPhase === state.phase;
     const canAdvanceToNextPhase = state.canAdvance;
     const canResetAtDayEnd = state.reason === "at_last_phase"
       && state.phase === "day_end"
@@ -474,7 +484,8 @@
     // Dagsrullnings (day_end → ny dag) gjenbruker IKKE gårsdagens (ferdigbesvarte) bunke:
     // runtime er datokeyet (todayKey), så en ny in-game-dag i samme kalenderdøgn må tvinge en
     // ny buildQueue. Uten forceNew finner enqueueNext ingen ubesvarte items → tom/fast ny dag.
-    try { await window.CivicationDailyMailBuilder?.enqueueNext?.(window.HG_CiviEngine || null, {
+    const deferCultureMail = cultureTransition && getOpenItemsForPhaseForCulture(toPhase);
+    try { if (!deferCultureMail) await window.CivicationDailyMailBuilder?.enqueueNext?.(window.HG_CiviEngine || null, {
       ignorePending: false, forceNew: fromPhase === "day_end",
       samePhaseOnly: window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
         || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
@@ -482,6 +493,11 @@
     try { window.dispatchEvent(new Event("updateProfile")); } catch {}
 
     return { advanced: true, fromPhase, toPhase };
+  }
+
+  function getOpenItemsForPhaseForCulture(phase) {
+    const rows = getPhaseItems(phase).filter(isOpenRow);
+    return rows.length > 0 && rows.every(row => (/** @type {any} */ (window)).CivicationSpatialDayBridge?.deferrableCultureMail?.(summarizeRow(row).id));
   }
 
   function getDayEndSummary() {

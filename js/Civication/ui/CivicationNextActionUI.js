@@ -1031,7 +1031,7 @@
     return { ok: false, action: null, reason: debug.reason, debug };
   }
 
-  async function advanceUntilNextRealAction() {
+  async function advanceUntilNextRealAction(holdForCulture = true) {
     const maxLoops = 12;
     for (let i = 0; i < maxLoops; i += 1) {
       const current = getCurrentAction();
@@ -1046,7 +1046,7 @@
         return { advanced: i > 0, action: null, reason: inspection.reason || "not_ready" };
       }
 
-      const result = await Promise.resolve(window.CivicationDayProgression?.advancePhaseIfReady?.());
+      const result = await Promise.resolve(window.CivicationDayProgression?.advancePhaseIfReady?.({holdForCulture}));
       dispatchNextActionUpdates();
       if (!result || result.advanced === false) {
         return { advanced: i > 0, action: getCurrentAction(), reason: result?.reason || "advance_failed" };
@@ -1216,7 +1216,7 @@
         dispatchNextActionUpdates();
         return { advanced: result?.advanced === true, action: getCurrentAction(), reason: result?.reason };
       })
-      : advanceUntilNextRealAction();
+      : advanceUntilNextRealAction(false);
 
     runner
       .then(function (progressResult) {

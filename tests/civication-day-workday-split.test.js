@@ -212,6 +212,34 @@ async function run() {
   assert.strictEqual(workday.getWorkdayDayIndex(), 2);
   assert.strictEqual(workday.getRuntime().completed_dates['2026-06-22'], undefined);
 
+  // Restore an old UTC timestamp while the player is still in the same
+  // simulated dinner. Auto-refill must not rebuild and re-deliver morning.
+  const savedDay = calendar.getClock().dayIndex;
+  calendar.setPhase('dinner');
+  const savedRuntime = {
+    ...builder.inspect().runtime, date: '2001-01-01', current_index: 0,
+    items: [
+      { phase:'dinner', status:'answered', event:{ id:'dinner_saved', thread_key:'dinner.saved' } },
+      { phase:'evening', status:'queued', event:{ id:'evening_saved', thread_key:'evening.saved', phase_tag:'evening' } }
+    ]
+  };
+  global.CivicationState.setState({ [builder.DAY_RUNTIME_KEY]: savedRuntime });
+  const kept = await builder.startToday({active, enqueue:false});
+  assert.equal(kept.runtime.date, '2001-01-01');
+  assert.equal(kept.runtime.items[0].status, 'answered');
+  assert.equal(builder.hasBuiltDayForActiveRole({active}), true);
+  global.CivicationSpatialDayBridge = { pendingCultureDeparture:()=>({id:'film'}) };
+  await builder.enqueueNext(null, {active, ignorePending:true});
+  assert.equal(calendar.getPhase(), 'dinner');
+  assert.equal(builder.inspect().runtime.items[1].status, 'queued');
+  delete global.CivicationSpatialDayBridge;
+  calendar.setPhase('day_end');
+  calendar.advancePhase();
+  const fresh = await builder.startToday({active, enqueue:false});
+  assert.equal(fresh.runtime.calendar_day, savedDay + 1);
+  assert.notEqual(fresh.runtime.date, '2001-01-01');
+  assert.ok(!fresh.runtime.items.some(r=>r.event.id === 'dinner_saved'));
+
   console.log('civication-day-workday-split.test.js passed');
 }
 

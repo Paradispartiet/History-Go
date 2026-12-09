@@ -145,6 +145,15 @@
     return new Date().toISOString().slice(0, 10);
   }
 
+  // A saved queue belongs to the played day, not to a new UTC date
+  // on the device. Keep its building date (and the generated mail IDs)
+  // until the game rolls the day or a caller explicitly requests a date.
+  function getRuntimeDate(requestedDate, runtime = getRuntime()) {
+    const day = calendarDay();
+    return norm(requestedDate) || (day !== null && runtime?.calendar_day === day && norm(runtime.date))
+      || todayKey();
+  }
+
   // Stabil dedupe-nøkkel per melding/tråd. Eksplisitt thread_key i data vinner;
   // deretter deler case-typene tråd per (role_scope + narrative_arc); alle andre
   // får unik tråd per kildemail (source_mail_id før instans-id, slik at daglige
@@ -1768,8 +1777,10 @@
     if (!active) return false;
     const rt = getRuntime();
     if (!rt || !Array.isArray(rt.items) || !rt.items.length) return false;
-    const date = norm(options.date || todayKey());
-    return norm(rt.date) === date && norm(rt.role_scope) === resolveRoleScope(active);
+    const date = getRuntimeDate(options.date, rt);
+    const day = calendarDay();
+    return norm(rt.date) === date && norm(rt.role_scope) === resolveRoleScope(active)
+      && (day === null || rt.calendar_day == null || rt.calendar_day === day);
   }
 
   // Migrering/opprydding for eksisterende saves: en gjenbrukt dagskø kan være
@@ -1827,8 +1838,8 @@
 
   async function ensureRuntime(active, options = {}) {
     const roleScope = resolveRoleScope(active);
-    const date = norm(options.date || todayKey());
     const existing = getRuntime();
+    const date = getRuntimeDate(options.date, existing);
 
     const reusable = existing &&
       existing.date === date &&
@@ -2087,6 +2098,8 @@
   }
 
   async function enqueuePhaseBundle(engine, options = {}) {
+    const culture = /** @type {any} */ (window.CivicationSpatialDayBridge);
+    if (culture?.activeCultureWindow?.()) return { enqueued: false, reason: "culture_in_progress" };
     const active = options.active || getActive();
     const runtime = await ensureRuntime(active, options);
     const phase = norm(options.phase || window.CivicationCalendar?.getPhase?.() || "morning");
@@ -2162,7 +2175,9 @@
     }
     // Automatic refill also runs after answering mail. On clock-owned
     // days only the phase controller may take the player to a future row.
-    const stayInPhase = options.samePhaseOnly === true
+    const culture = /** @type {any} */ (window.CivicationSpatialDayBridge);
+    if (culture?.activeCultureWindow?.()) return { enqueued: false, reason: "culture_in_progress", runtime: runtimeWithBlock };
+    const stayInPhase = options.samePhaseOnly === true || !!culture?.pendingCultureDeparture?.()
       || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
       || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true;
     const idx = requestedId ? targetIndex : stayInPhase
@@ -2618,6 +2633,7 @@
 
   window.CivicationDailyMailBuilder = {
     DAY_RUNTIME_KEY,
+    getRuntimeDate,
     boot,
     prewarm,
     inspect,
