@@ -1227,12 +1227,12 @@
         +'</li>').join("")+'</ul>':'<p>Ingen registrerte arrangementer på dagens spilldato.</p>')
       +(upcoming.length?'<details data-civi-upcoming-programme'+(upcomingOpen?' open':'')+'><summary>Neste 14 spilldager · '+upcoming.length+' arrangementer</summary><p>Reisetid, saldo, venner og deltakelse kontrolleres på arrangementsdagen. Du kan invitere venner til utvalgte arrangementer. Ingen forhåndskjøp.</p><ul>'+upcoming.map(e=>'<li><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.date+" · "+fmt(e.startMinute)+"–"+fmt(e.endMinute)+" · "+e.venue)+'</small><small>'+escapeHtml((e.approximateDuration?"ca. ":"")+e.duration+" min · "+(e.priceKind==="published_minimum"?"fra ":"")+e.priceMinor/100+" kr")+'</small>'+(selectedIds.has(e.id)?'<small>I min arrangementsplan</small>':"")+planButton(e)+futureControls(e)+'<small><a href="'+escapeHtml(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small></li>').join("")+'</ul></details>':'<p>Ingen registrerte arrangementer de neste 14 spilldagene.</p>');
   }
-  function leisureScheduleConflict(clock, duration, protectPersonalPlan) {
+  function leisureCommitments(clock, protectPersonalPlan) {
     const now = clock.currentMinutes;
-    const travel = W.CivicationTravelState;
     const accepted = acceptedSocialWalks().filter(p => !p.completed && p.startMinute >= now);
     const commitments = accepted.map(p => ({
-      placeId: p.placeId, startMinute: p.startMinute,
+      placeId: p.placeId, placeName: p.placeName, startMinute: p.startMinute,
+      eventId: fixedCultureEvent(p.kind)?.id || null,
       title: fixedCultureEvent(p.kind)?.title || "avtalen" + (p.friendName ? " med " + p.friendName : ""),
       confirmed: true
     }));
@@ -1242,19 +1242,92 @@
         if (["completed", "missed", "too_late", "interrupted"].includes(event.state)
           || accepted.some(p => p.eventId === event.id)
           || (!selected.has(event.id) && event.ticketStatus !== "paid")) continue;
-        commitments.push({ placeId: event.placeId, startMinute: event.startMinute, title: event.title,
+        commitments.push({ placeId: event.placeId, placeName: event.venue, startMinute: event.startMinute, title: event.title, eventId: event.id,
           confirmed: event.ticketStatus === "paid" });
       }
     }
-    // A later event can need an earlier departure. Use the same walking
-    // estimate as the map, from the place where the optional activity ends.
+    return commitments;
+  }
+
+  function commitmentDepartures(commitments, estimate) {
     return commitments.map(item => {
-      const walking = travel?.estimateMapTravelMinutes?.(item.placeId);
-      return { ...item, latestDeparture: Number.isInteger(walking) && walking >= 0 ? item.startMinute - walking : null };
-    }).filter(item => item.latestDeparture === null
+      const minutes = estimate(item.placeId);
+      const walking = Number.isInteger(minutes) && minutes >= 0 ? minutes : null;
+      return { ...item, walking, latestDeparture: walking === null ? null : item.startMinute - walking };
+    }).sort((a, b) => (a.latestDeparture ?? a.startMinute) - (b.latestDeparture ?? b.startMinute));
+  }
+
+  function firstLeisureConflict(rows, now, duration) {
+    // A later event can need an earlier departure. Check all commitments.
+    return rows.find(item => item.latestDeparture === null
       ? item.confirmed || now + duration > item.startMinute
-      : now + duration > item.latestDeparture)
-      .sort((a, b) => (a.latestDeparture ?? a.startMinute) - (b.latestDeparture ?? b.startMinute))[0] || null;
+      : now + duration > item.latestDeparture) || null;
+  }
+
+  function leisureScheduleConflict(clock, duration, protectPersonalPlan) {
+    const travel = W.CivicationTravelState;
+    const rows = commitmentDepartures(leisureCommitments(clock, protectPersonalPlan),
+      id => travel?.estimateMapTravelMinutes?.(id));
+    return firstLeisureConflict(rows, clock.currentMinutes, duration);
+  }
+
+  function culturePrepBeforeDeparture(appointment, clock, phaseEnd) {
+    const event = CULTURE_PROGRAM.find(e => e.id === appointment.eventId);
+    if (!event || !Number.isInteger(phaseEnd) || event.startMinute >= phaseEnd
+        || event.startMinute + event.duration <= phaseEnd) return { minutes: 0, pending: false };
+    // An event crossing phases needs the current phase cleared before it
+    // starts. Count only the minimum duration implied by the real choices;
+    // do not select an answer or claim that later tasks are accounted for.
+    const progression = W.CivicationDayProgression;
+    const open = progression?.getOpenItemsForPhase?.(clock.phase);
+    if (!Array.isArray(open)) return { minutes: 0, pending: true };
+    let minutes = 0;
+    for (const row of open) {
+      const ev = findRawMailById(row.id);
+      if (ev?.source_type !== "daily_private_phase" || ev.spatial_appointment || ev.task_id
+          || ev.task_payload || !Array.isArray(ev.choices) || !ev.choices.length) continue;
+      const durations = ev.choices.map(c => Number(c.duration_minutes ?? ev.work_minutes ?? ev.duration_minutes ?? 0));
+      if (durations.every(n => Number.isSafeInteger(n) && n >= 0)) minutes += Math.min(...durations);
+    }
+    return { minutes, pending: open.length > 0 || progression.inspect?.()?.canAdvance !== true };
+  }
+
+  function afterShiftRoutePlan() {
+    const plan = W.CivicationDayFlow?.museumAfterShift?.();
+    const cal = W.CivicationCalendar, clock = cal?.getClock?.();
+    const travel = W.CivicationTravelState;
+    const nearby = plan?.destination;
+    const activity = nearby && LEISURE_ACTIVITIES[nearby.activity];
+    if (!activity || !Number.isInteger(clock?.currentMinutes)) return null;
+    const commitments = leisureCommitments(clock, true);
+    if (!commitments.length) return null;
+    const catalog = W.CivicationHistoryGoPlaceLayer;
+    const now = clock.currentMinutes;
+    const directRows = commitmentDepartures(commitments, id => travel?.estimateMapTravelMinutes?.(id));
+    const appointment = directRows.find(row => row.latestDeparture === null || row.latestDeparture >= now) || directRows[0];
+    const onwardRows = commitmentDepartures(commitments, id => travel?.estimateWalkBetweenPlaces?.(nearby.id, id));
+    const onward = onwardRows.find(row => row.placeId === appointment.placeId && row.startMinute === appointment.startMinute);
+    const directPlace = catalog?.getCatalogPlace?.(appointment.placeId);
+    const directQuote = travel?.previewMapTravel?.(directPlace);
+    const via = travel?.previewMapTravel?.(catalog?.getCatalogPlace?.(nearby.id));
+    const phaseEnd = cal.getCurrentPhaseEndMinute?.();
+    const prep = culturePrepBeforeDeparture(appointment, clock, phaseEnd);
+    const stopEnd = now + plan.minutes + activity.duration;
+    const directArrival = appointment.walking === null ? null : now + appointment.walking;
+    const conflict = firstLeisureConflict(onwardRows, now, plan.minutes + activity.duration);
+    const detourArrival = onward?.walking == null ? null : stopEnd + onward.walking;
+    const canPause = via?.ok === true && !via.crossesPhase
+      && Number.isInteger(phaseEnd) && stopEnd < phaseEnd
+      && clock.cultureEventProgress?.dayIndex !== clock.dayIndex && leisurePhaseAvailable(true)
+      && Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
+      && !getLeisureHistory().some(r => r.dayIndex === clock.dayIndex && r.kind === nearby.activity && r.placeId === nearby.id);
+    return { now, appointment, prep, activity: { title: activity.title, minutes: activity.duration },
+      detour: { firstMinutes: plan.minutes, onwardMinutes: onward?.walking ?? null, arrivalMinute: detourArrival,
+        ok: canPause && detourArrival !== null && !conflict && detourArrival + prep.minutes <= appointment.startMinute
+          && onwardRows.every(row => row.walking !== null),
+        conflictTitle: conflict?.title || null },
+      direct: { arrivalMinute: directArrival,
+        ok: directQuote?.ok === true && appointment.latestDeparture !== null && now + prep.minutes <= appointment.latestDeparture } };
   }
 
   function outdoorActivityAvailability(placeId, kind = "outdoor") {
@@ -2233,6 +2306,7 @@
     socialWalkReadiness,
     outdoorActivityQuote,
     afterShiftActivityHtml,
+    afterShiftRoutePlan,
     cultureEventsToday,
     cultureProgramme,
     culturePlan,

@@ -271,6 +271,8 @@
     const plan = museumAfterShift();
     if (!plan) return false;
     const map = /** @type {any} */ (window.CivicationSpatialDayBridge);
+    const route = map?.afterShiftRoutePlan?.();
+    if (route && !route.detour.ok) return false;
     return map?.openPlannedPlace?.({
       place_id: plan.destination.id, label: plan.destination.name, purpose: "leisure"
     }) === true;
@@ -291,7 +293,9 @@
       if (workplace && layer?.getPlaces?.() === null) layer.ensureLoaded?.();
       return;
     }
-    const signature = JSON.stringify(plan);
+    const map = /** @type {any} */ (window.CivicationSpatialDayBridge);
+    const route = map?.afterShiftRoutePlan?.();
+    const signature = JSON.stringify([plan,route]);
     if (existing?.dataset.signature === signature) return;
     const section = existing || doc.createElement("section");
     section.id = "civiMuseumAfterShift";
@@ -300,16 +304,84 @@
     section.dataset.signature = signature;
     const description = doc.createElement("p");
     description.textContent = `Vakta er ferdig. Fra ${plan.workplace} er det ca. ${plan.minutes} min å gå til ${plan.destination.name}.`;
-    const button = doc.createElement("button");
-    button.type = "button";
-    button.className = "civi-btn";
-    button.dataset.civiAfterShift = "1";
-    button.textContent = `Se turen til ${plan.destination.name}`;
-    button.addEventListener("click", openMuseumAfterShift);
-    const previouslyFocused = section.contains(doc.activeElement);
-    section.replaceChildren(description, button);
+    const focus = doc.activeElement === section.querySelector("[data-civi-after-shift-direct]") ? "direct"
+      : section.contains(doc.activeElement) ? "detour" : null;
+    section.replaceChildren(description);
+    if (route) {
+      const a = route.appointment;
+      description.textContent = `Vakta er ferdig. Neste: ${a.title}, ${a.placeName}, kl. ${minuteLabel(a.startMinute)}.`;
+      // A real arrival still requires the normal confirmation on the map.
+      const detourText = route.detour.ok
+        ? `${route.detour.firstMinutes} min gange til ${plan.destination.name} + ${route.activity.minutes} min ${route.activity.title.toLowerCase()} + ${route.detour.onwardMinutes} min dit. Ankomst ca. kl. ${minuteLabel(route.detour.arrivalMinute)}.`
+        : route.detour.arrivalMinute !== null && route.detour.arrivalMinute > a.startMinute
+          ? `Med avstikkeren er du framme ca. kl. ${minuteLabel(route.detour.arrivalMinute)}, etter starten kl. ${minuteLabel(a.startMinute)}.`
+        : route.detour.arrivalMinute !== null && route.prep.minutes > 0
+          && route.detour.arrivalMinute + route.prep.minutes > a.startMinute
+          ? `Avstikkeren blir for lang når du også må sette av minst ${route.prep.minutes} min til dagens gjøremål.`
+        : route.detour.conflictTitle ? `Avstikkeren får ikke plass før ${route.detour.conflictTitle}.`
+        : "Avstikkeren kan ikke bekreftes med tiden og gjøremålene som gjenstår.";
+      const directText = a.walking === 0 ? "Du er allerede på møtestedet."
+        : a.walking === null ? "Gangtid for direkte rute er ikke tilgjengelig."
+        : route.direct.ok ? `${a.walking} min til fots. Ankomst ca. kl. ${minuteLabel(route.direct.arrivalMinute)}. Dra senest kl. ${minuteLabel(a.latestDeparture)}.`
+        : route.prep.minutes > 0 && route.now + route.prep.minutes > a.latestDeparture
+          ? "Du rekker ikke både gjøremålene og starten etter ganganslaget."
+        : route.now > a.latestDeparture ? "Det er for sent å rekke starten til fots etter ganganslaget."
+        : "Ordne gjøremålene som står i veien før du drar.";
+      const options = doc.createElement("div");
+      options.className = "civi-museum-route-options";
+      for (const [key,title,copy,allowed] of [
+        ["detour","Med avstikker",detourText,route.detour.ok],
+        ["direct","Rett dit",directText,route.direct.ok]
+      ]) {
+        const option = doc.createElement("div"), heading = doc.createElement("strong"), info = doc.createElement("p");
+        heading.textContent = String(title);
+        info.textContent = String(copy);
+        option.append(heading, info);
+        if (allowed) {
+          const action = doc.createElement("button");
+          action.type = "button";
+          action.className = "civi-btn";
+          if (key === "detour") {
+            action.dataset.civiAfterShift = "1";
+            action.textContent = `Vis ${plan.destination.name} på kartet`;
+            action.addEventListener("click", openMuseumAfterShift);
+          } else {
+            action.dataset.civiAfterShiftDirect = "1";
+            action.textContent = `Vis ${a.placeName} på kartet`;
+            action.addEventListener("click", () => {
+              const current = map?.afterShiftRoutePlan?.();
+              if (!current?.direct.ok || current.appointment.placeId !== a.placeId
+                  || current.appointment.startMinute !== a.startMinute) return;
+              map.openPlannedPlace({ place_id: a.placeId, label: a.placeName, purpose: "activity" });
+            });
+          }
+          option.append(action);
+        }
+        options.append(option);
+      }
+      section.append(options);
+      if (route.prep.pending) {
+        const prep = doc.createElement("p");
+        prep.textContent = route.prep.minutes > 0
+          ? `Sett også av minst ${route.prep.minutes} min til dagens gjøremål før start.`
+          : "Dagens gjøremål må fortsatt avklares før start.";
+        section.append(prep);
+      }
+    } else {
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.className = "civi-btn";
+      button.dataset.civiAfterShift = "1";
+      button.textContent = `Se turen til ${plan.destination.name}`;
+      button.addEventListener("click", openMuseumAfterShift);
+      section.append(button);
+    }
     if (!existing) heading.after(section);
-    if (previouslyFocused) button.focus();
+    if (focus) {
+      const selector = focus === "direct" ? "[data-civi-after-shift-direct]" : "[data-civi-after-shift]";
+      const next = /** @type {HTMLElement | null} */ (section.querySelector(selector) || section.querySelector("button"));
+      if (next) next.focus({preventScroll:true});
+    }
   }
 
   function renderMuseumDay() {
@@ -369,7 +441,7 @@
   if (window.document && window.addEventListener) {
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
       "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayCompleted",
-      "updateProfile", "pageshow"]) {
+      "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "updateProfile", "pageshow"]) {
       window.addEventListener(event, renderMuseumDay);
     }
     renderMuseumDay();

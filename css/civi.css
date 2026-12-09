@@ -1624,3 +1624,18 @@ body.civi-app:has(#civiSectionPopup.is-open) #toast{
 #civiDayPsychologyStatus:empty {
   display: none;
 }
+
+/* Keep both forecasts readable side by side, and stacked on small screens. */
+#civiMuseumAfterShift > p,
+.civi-museum-route-options { flex-basis: 100%; }
+.civi-museum-route-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+}
+.civi-museum-route-options > div {
+  padding: 10px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+.civi-museum-route-options p { margin: 4px 0 8px; }

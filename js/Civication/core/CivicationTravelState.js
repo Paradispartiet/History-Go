@@ -348,13 +348,24 @@
       && from.placeId === id && Number.isInteger(from.calendarMinute)
       && from.calendarMinute <= clock.currentMinutes;
     if (here) return 0;
-    const catalog = root.CivicationHistoryGoPlaceLayer;
-    const target = catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
-      || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
-    const quote = previewMapTravel(target);
+    const quote = previewMapTravel(catalogMapPlace(id));
     // For forecasts retain the duration when today's phase is too short.
     // Callers independently check the relevant deadline/phase boundary.
     return Number.isInteger(quote?.durationMinutes)?quote.durationMinutes:null;
+  }
+
+  function catalogMapPlace(id) {
+    const catalog = root.CivicationHistoryGoPlaceLayer;
+    return catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
+      || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
+  }
+
+  // Forecast an onward leg from a proposed stop, never move the player.
+  function estimateWalkBetweenPlaces(fromId, toId) {
+    const from = mapCoordinates(catalogMapPlace(fromId));
+    const to = mapCoordinates(catalogMapPlace(toId));
+    if (!from || !to) return null;
+    return fromId === toId ? 0 : estimateWalk(from, to).durationMinutes;
   }
 
   function mapCoordinates(place) {
@@ -612,6 +623,7 @@
     handleTravelRequest,
     previewMapTravel,
     estimateMapTravelMinutes,
+    estimateWalkBetweenPlaces,
     takeMapTravel,
     travelAcrossDayPhase,
     getActiveMapTrip,
