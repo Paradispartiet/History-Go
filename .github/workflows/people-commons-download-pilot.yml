@@ -2,12 +2,15 @@ name: People Commons download pilot
 on:
   push:
     branches: [people/commons-download-pilot]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   download:
-    if: github.ref == 'refs/heads/people/commons-download-pilot'
+    if: github.ref == 'refs/heads/people/commons-download-pilot' || (github.event_name == 'pull_request' && github.head_ref == 'people/commons-download-pilot' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
