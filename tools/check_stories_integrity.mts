@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { validateStoryDating } from './lib/storyDating.mjs';
 
@@ -300,7 +300,12 @@ function validateStory(
 }
 
 async function main(): Promise<void> {
-  const manifest = await json(STORIES_MANIFEST, 'Stories-manifest');
+  // Use the same manifest discovery rule and ordering as build-place-open-payloads.mjs.
+  const manifestFiles = (await readdir(path.join(ROOT, 'data/stories')))
+    .filter((name) => /^stories_manifest.*\.json$/u.test(name))
+    .map((name) => `data/stories/${name}`)
+    .sort();
+  if (!manifestFiles.includes(STORIES_MANIFEST)) errors.push(`Mangler hovedmanifest: ${STORIES_MANIFEST}`);
   const placeData = await placeIds();
   const people = await peopleIds();
   const categories = await validCategories();
@@ -314,17 +319,24 @@ async function main(): Promise<void> {
     nextScenes: 0, episodeFiles: 0, episodeStories: 0,
   };
 
-  if (!isObj(manifest) || !Array.isArray(manifest.files)) {
-    errors.push(`Stories-manifest må ha files-array: ${STORIES_MANIFEST}`);
-  } else {
+  for (const manifestFile of manifestFiles) {
+    const manifest = await json(manifestFile, 'Stories-manifest');
+    if (!isObj(manifest) || !Array.isArray(manifest.files)) {
+      errors.push(`Stories-manifest må ha files-array: ${manifestFile}`);
+      continue;
+    }
     for (const [index, entry] of manifest.files.entries()) {
-      if (!isObj(entry) || !text(entry.path)) {
-        errors.push(`Manifest-entry mangler path: index=${index}`);
+      // Runtime accepts string paths and object entries; retain the main manifest's
+      // stricter object/category contract while checking optional categories in submanifests.
+      const file = typeof entry === 'string' ? text(entry) : isObj(entry) ? text(entry.path) : '';
+      if (!file || (manifestFile === STORIES_MANIFEST && !isObj(entry))) {
+        errors.push(`Manifest-entry mangler path: manifest=${manifestFile} index=${index}`);
         continue;
       }
-      const file = text(entry.path);
       active.add(file);
-      if (!categories.has(entry.category)) errors.push(`Ugyldig manifest category: category=${String(entry.category)} path=${file}`);
+      if (isObj(entry) && (manifestFile === STORIES_MANIFEST || present(entry.category)) && !categories.has(entry.category)) {
+        errors.push(`Ugyldig manifest category: category=${String(entry.category)} path=${file}`);
+      }
       if (loaded.has(file)) continue;
       loaded.add(file);
       const stories = await json(file, 'Story-fil');
@@ -347,6 +359,7 @@ async function main(): Promise<void> {
   }
 
   console.log('Stories integrity summary');
+  console.log(`- Stories-manifester: ${manifestFiles.length}`);
   console.log(`- Story-filer: ${stats.files}`);
   console.log(`- Stories: ${stats.stories}`);
   console.log(`- Place-koblede stories: ${stats.placeLinked}`);
