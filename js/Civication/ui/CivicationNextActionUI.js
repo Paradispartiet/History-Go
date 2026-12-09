@@ -251,12 +251,10 @@
   }
 
   function metaLine(action) {
-    const parts = [
-      action.phaseLabel || action.phase,
-      action.mail_type,
-      action.slot,
-      action.status
-    ]
+    const sender = norm(findInboxEventById(norm(action.id))?.from);
+    const parts = (window.DEBUG
+      ? [action.phaseLabel || action.phase, action.mail_type, action.slot, action.status]
+      : [action.phaseLabel, sender ? "Fra " + sender : ""])
       .map(function (part) { return String(part || "").trim(); })
       .filter(Boolean);
     if (!parts.length) return "";

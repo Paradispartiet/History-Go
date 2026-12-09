@@ -586,7 +586,9 @@
   function mapContextHtml(action) {
     const ctx = action?.map_context;
     if (!ctx) return "";
-    const purpose = ctx.purpose ? humanize(ctx.purpose) : "Sted";
+    const labels = { work: "Arbeidssted", commute: "Arbeidsreise", home: "Hjemme",
+      meeting: "Møtested", activity: "Aktivitet", task: "Oppgave", study: "Læringssted" };
+    const purpose = labels[ctx.purpose] || (ctx.purpose ? humanize(ctx.purpose) : "Sted");
     return `<div id="${ACTION_ID}" class="civi-spatial-context"><div class="civi-spatial-context-line"><div class="civi-spatial-context-label"><small>${escapeHtml(purpose)}</small><strong>📍 ${escapeHtml(ctx.label || ctx.place_id || ctx.district_id || "Sted")}</strong></div><button type="button" class="civi-spatial-map-btn" data-civi-spatial-open-map="1">${escapeHtml(ctx.action_label || "Vis på kart")}</button></div></div>`;
   }
 

@@ -14,7 +14,7 @@
 - Persistent editorial object: `publikumsmote_formidling_tilgjengelighet_hendelses_og_eskaleringslogg`.
 - Work loops preserved exactly: `forbered -> motta -> avklare behov -> formidle -> observer -> dokumenter` and `hendelse -> sikre situasjon -> eskaler -> informer -> dokumenter -> lær`.
 - Authority boundary preserved exactly.
-- All 15 canonical prerequisite mails remain source refs and each is reused at least three times in the 56-beat season.
+- All 15 canonical prerequisite mails remain source refs and each is reused at least three times in the 56-beat season. The sixteenth source, «Før neste gruppe kommer», is reserved for the final playable work-plan step and is not inserted into the season beats.
 
 ## Situated standing
 
