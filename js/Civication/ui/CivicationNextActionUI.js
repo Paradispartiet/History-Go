@@ -840,6 +840,8 @@
         return "<p>" + escapeHtml(line) + "</p>";
       }).join("") + "</div>" : "")
       + currentMealContextHtml(action)
+      + (action.phase === "day_end" && action.slot === "day_summary" && !isQueuedAction(action)
+        ? (window.CivicationSpatialDayBridge?.renderDayLeisureRecap?.() || "") : "")
       + buildChoicesHtml(action)
       + "</article>");
     return action;

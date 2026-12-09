@@ -156,3 +156,30 @@ global.CivicationNextActionSelector = { getCurrent() { return { id: 'now', subje
 }
 
 console.log('civication spatial day bridge ok');
+
+{
+  const row = (id, dayIndex, kind, startMinute, endMinute, payload = {}) => ({
+    id, dayIndex, kind, startMinute, endMinute,
+    placeId: 'deichman_bjorvika', placeName: 'Deichman Bjørvika', ...payload
+  });
+  const earlier = global.CivicationCalendar;
+  global.CivicationCalendar = { getClock: () => ({ dayIndex: 19, leisureHistory: [
+    row('cinema', 19, 'culture_event', 1080, 1200, {
+      eventTitle: 'Film <&>', placeName: 'Cinemateket'
+    }),
+    row('old', 18, 'culture_event', 1120, 1200, { eventTitle: 'Gårsdagens film' }),
+    row('walk', 19, 'shared_walk', 550, 580, { friendName: 'Jonas <' }),
+    row('reading', 19, 'library_read', 1026, 1056),
+    row('duplicate', 19, 'library_read', 1056, 1056),
+    row('reading', 19, 'library_read', 1026, 1056)
+  ], culturePlanIds: ['plan_not_completed'] }) };
+  try {
+    const recap = bridge.renderDayLeisureRecap();
+    assert.match(recap, /Jonas &lt;[\s\S]*09\.10–09\.40[\s\S]*Leseøkt[\s\S]*17\.06–17\.36 · Deichman Bjørvika[\s\S]*Film &lt;&amp;&gt;[\s\S]*18\.00–20\.00 · Cinemateket/);
+    assert.equal((recap.match(/<li>/g) || []).length, 3);
+    assert.doesNotMatch(recap, /Gårsdagens film|plan_not_completed/);
+    assert.match(bridge.renderDayLeisureRecap(18), /Gårsdagens film/);
+    assert.equal(bridge.renderDayLeisureRecap(20), '');
+    assert.equal(bridge.renderDayLeisureRecap(null), '');
+  } finally { global.CivicationCalendar = earlier; }
+}

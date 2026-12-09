@@ -2195,6 +2195,8 @@
       + "<h4>Meter-endringer siden morgenen</h4><div class=\"civi-lifestory-deltas\">" + (meterHtml || "<span class=\"muted\">Ingen målbare endringer.</span>") + "</div>"
       + (traadHtml ? "<h4>Tråder som endret status</h4><ul>" + traadHtml + "</ul>" : "")
       + "<h4>Viktige valg i dag</h4><ul>" + valgHtml + "</ul></details>"
+      + (state.kalenderDag === getShellDay()
+        ? (window.CivicationSpatialDayBridge?.renderDayLeisureRecap?.(state.kalenderDag) || "") : "")
       + endingHtml
       + (continuationError ? '<p class="civi-lifestory-day-blocker" data-lifestory-day-blocker role="alert" tabindex="-1">' + escapeHtml(continuationError) + '</p>' : "")
       + handlingsHtml

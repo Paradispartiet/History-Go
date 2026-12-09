@@ -2051,6 +2051,27 @@
     return true;
   }
 
+  function leisureReceiptTitle(r) {
+    const shared = Object.values(SOCIAL_ACTIVITY_KINDS).find(a => a.receiptKind === r.kind);
+    if (shared) return (r.eventTitle || shared.label) + " med " + (r.friendName || "en venn");
+    if (r.kind === "culture_event") return r.eventTitle || "Kulturarrangement";
+    return LEISURE_ACTIVITIES[r.kind].title;
+  }
+
+  // Show only completed activities from this exact game day. The calendar's
+  // existing receipts are the source; a planned or cancelled visit never counts.
+  function renderDayLeisureRecap(dayIndex = W.CivicationCalendar?.getClock?.()?.dayIndex) {
+    if (!Number.isSafeInteger(dayIndex) || dayIndex < 1) return "";
+    const rows = getLeisureHistory().filter(r => r.dayIndex === dayIndex)
+      .sort((a,b) => a.startMinute - b.startMinute || a.id.localeCompare(b.id));
+    if (!rows.length) return "";
+    const time = n => String(Math.floor(n/60)).padStart(2,"0") + "." + String(n%60).padStart(2,"0");
+    return '<section data-civi-day-leisure-recap aria-label="Fritid i dag"><h4>Fritid i dag</h4><ul>'
+      + rows.map(r => '<li><strong>' + escapeHtml(leisureReceiptTitle(r)) + '</strong><br>'
+        + escapeHtml(time(r.startMinute) + "–" + time(r.endMinute) + " · " + (r.placeName || r.placeId))
+        + '</li>').join("") + '</ul></section>';
+  }
+
   let leisureHistoryVisible = 5;
   function getLeisureHistoryPage(limit=5) {
     const rows = getLeisureHistory().slice().sort((a,b)=>b.dayIndex-a.dayIndex || b.endMinute-a.endMinute || a.id.localeCompare(b.id));
@@ -2069,8 +2090,7 @@
       +summary.activityMinutes+' spillminutter de siste sju spilldagene.</p><p>'
       +summary.movementMinutes+' min fysisk aktivitet fordelt på '+summary.movementDays+' dager. '
       +summary.trainingMinutes+' min gjennomført trening · '+summary.recoveryMinutes+' min hvile etter trening.</p><ul>'+rows.map(r=>{
-        const shared=Object.values(SOCIAL_ACTIVITY_KINDS).find(a=>a.receiptKind===r.kind);
-        const title = shared ? (r.eventTitle||shared.label)+" med "+(r.friendName||"en venn") : r.kind==="culture_event"?(r.eventTitle||"Kulturarrangement"):LEISURE_ACTIVITIES[r.kind].title;
+        const title = leisureReceiptTitle(r);
         return '<li><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml("Dag "+r.dayIndex+" · "
           +(r.placeName||r.placeId)+" · "+(r.endMinute-r.startMinute)+" min")+'</small></li>';
       }).join("")+'</ul><small>Viser '+rows.length+' av '+history.total+' registrerte aktiviteter.</small>'
@@ -2360,6 +2380,7 @@
     completeOutdoorActivity,
     getLeisureHistory,
     getLeisureHistoryPage,
+    renderDayLeisureRecap,
     leisureSummary,
     reconcileLeisureRelationships,
     contextAnchor,
