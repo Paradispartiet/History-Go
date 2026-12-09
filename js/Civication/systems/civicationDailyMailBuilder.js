@@ -1521,17 +1521,27 @@
       || !Number.isInteger(progress?.step_index) || progress.step_index < plan.sequence.length
       || !Array.isArray(progress?.consumed_ids) || !progress.consumed_ids.includes(finishedMail)) return null;
     const previous = state?.[DAY_RUNTIME_KEY];
-    const previousAnswer = previous?.role_scope === role && previous.calendar_day === day - 1
-      && Array.isArray(previous.items) ? previous.items.find(row =>
-        row?.event?.id === finishedMail && row.status === "answered") : null;
+    const yesterday = previous?.role_scope === role && previous.calendar_day === day - 1
+      && Array.isArray(previous.items) ? previous.items.filter(row =>
+        row?.status === "answered" && !row.suppressed_duplicate) : [];
+    const previousAnswer = yesterday.find(row => row.event?.id === finishedMail);
     const rotation = Array.isArray(config.rotation) ? config.rotation : [];
     const mail = previousAnswer ? config.first_shift : rotation[day % rotation.length];
     if (!norm(mail?.id) || !norm(mail?.subject) || !Array.isArray(mail?.situation)
       || mail.situation.length === 0 || normalizeChoices(mail.choices).length < 2) return null;
     const opening = previousAnswer ? norm(mail.opening_by_choice?.[norm(previousAnswer.choice_id)]) : "";
-    const { opening_by_choice, ...source } = mail;
-    return { ...source, role_scope: role, id: `${source.id}_dag_${day}`,
-      situation: opening ? [opening, ...source.situation.slice(1)] : source.situation };
+    const { opening_by_choice, handoff_by_choice, ...source } = mail;
+    const first = config.first_shift;
+    const firstId = norm(first?.id);
+    // Read the previous day's actual answer, not its feedback text. Existing
+    // saves can carry the handoff even if their copied mail predates the note.
+    const followup = !previousAnswer && firstId ? yesterday.find(row =>
+      row.event?.source_type === "daily_extra" && row.event.role_scope === role
+        && row.event.source_mail_id === `${firstId}_dag_${day - 1}`) : null;
+    const note = followup ? norm(first.handoff_by_choice?.[norm(followup.choice_id)]) : "";
+    const situation = opening ? [opening, ...source.situation.slice(1)]
+      : note ? [note, ...source.situation] : source.situation;
+    return { ...source, role_scope: role, id: `${source.id}_dag_${day}`, situation };
   }
 
   async function buildQueue(active, options = {}) {

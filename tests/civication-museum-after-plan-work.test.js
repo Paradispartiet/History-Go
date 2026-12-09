@@ -108,3 +108,24 @@ test('the actual assessment stays actionable ahead of the shift and is not a sev
   outcome.career_outcome_meta.status='FIRED';
   assert.equal(work(await build()).length,1,'a termination does not promise another museum task');
 });
+
+test('the next shift carries the actual first-shift answer once, even for an older save', () => {
+  const base = completed();
+  const firstSource = `${plan.after_plan_work.first_shift.id}_dag_23`;
+  const event = { source_type:'daily_extra', source_mail_id:firstSource, role_scope:role };
+  const select = (choice, rowPatch={}, day=24, scope=role) => b.selectAfterPlanWork(plan,{
+    ...base, mail_day_runtime_v1:{ role_scope:scope, calendar_day:23,
+      items:[{status:'answered',choice_id:choice,event,...rowPatch}] }
+  },day);
+  const a=select('A'), other=select('B');
+  assert.match(a.situation[0],/lagt inn et stopp i opplegget/);
+  assert.match(other.situation[0],/ba Amal ta inngangen/);
+  assert.equal(a.id,other.id);
+  assert.equal(a.subject,'En benk og et spørsmål');
+  assert.equal(a.situation[1],select('A',{status:'delivered'}).situation[0]);
+  assert.equal(select('A',{suppressed_duplicate:true}).situation[0],a.situation[1]);
+  assert.equal(select('A',{},24,'test_annen_rolle').situation[0],a.situation[1]);
+  assert.doesNotMatch(select('A',{},25).situation[0],/lagt en lapp/);
+  assert.ok(!Object.hasOwn(a,'handoff_by_choice'));
+  assert.deepEqual(select('A'),a);
+});
