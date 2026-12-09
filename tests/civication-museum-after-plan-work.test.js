@@ -129,3 +129,24 @@ test('the next shift carries the actual first-shift answer once, even for an old
   assert.ok(!Object.hasOwn(a,'handoff_by_choice'));
   assert.deepEqual(select('A'),a);
 });
+
+test('the entrance choice changes Jon’s next-day note without replaying the door case', () => {
+  const based = completed();
+  const busy = plan.after_plan_work.rotation.find(mail => mail.subject === 'To grupper, én dør');
+  const make = (choice, day=26, sourceType='daily_extra', sourceDay=25) => b.selectAfterPlanWork(plan,{
+    ...based, mail_day_runtime_v1:{role_scope:role,calendar_day:25,
+      items:[{status:'answered', choice_id:choice, event:{
+        role_scope:role,source_type:sourceType,source_mail_id:`${busy.id}_dag_${sourceDay}`
+      }}]}
+  },day);
+  const scheduled = make('A'), swapped = make('B');
+  assert.match(scheduled.situation[0],/inngangsbildet mens de venter/);
+  assert.match(swapped.situation[0],/avklarer vi med begge/);
+  assert.equal(swapped.subject,'En benk og et spørsmål');
+  assert.equal(swapped.id,scheduled.id);
+  assert.deepEqual(swapped.situation.slice(1),scheduled.situation.slice(1));
+  assert.deepEqual(make('missing').situation,swapped.situation.slice(1));
+  assert.deepEqual(make('B',26,'planned').situation,swapped.situation.slice(1));
+  assert.deepEqual(make('B',26,'daily_extra',24).situation,swapped.situation.slice(1));
+  assert.doesNotMatch(make('B',27).situation[0],/avklarer vi med begge/);
+});

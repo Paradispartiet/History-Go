@@ -1531,14 +1531,20 @@
       || mail.situation.length === 0 || normalizeChoices(mail.choices).length < 2) return null;
     const opening = previousAnswer ? norm(mail.opening_by_choice?.[norm(previousAnswer.choice_id)]) : "";
     const { opening_by_choice, handoff_by_choice, ...source } = mail;
-    const first = config.first_shift;
-    const firstId = norm(first?.id);
-    // Read the previous day's actual answer, not its feedback text. Existing
-    // saves can carry the handoff even if their copied mail predates the note.
-    const followup = !previousAnswer && firstId ? yesterday.find(row =>
-      row.event?.source_type === "daily_extra" && row.event.role_scope === role
-        && row.event.source_mail_id === `${firstId}_dag_${day - 1}`) : null;
-    const note = followup ? norm(first.handoff_by_choice?.[norm(followup.choice_id)]) : "";
+    // Only the previous day's answered instance can carry an authored note.
+    // Resolve the note from the plan, so older saves need no migration.
+    let note = "";
+    if (!previousAnswer) {
+      for (const template of [config.first_shift, ...rotation]) {
+        const id = norm(template?.id);
+        if (!id || !template?.handoff_by_choice) continue;
+        const prior = yesterday.find(row =>
+          row.event?.source_type === "daily_extra" && row.event.role_scope === role
+            && row.event.source_mail_id === `${id}_dag_${day - 1}`);
+        if (prior) note = norm(template.handoff_by_choice[norm(prior.choice_id)]);
+        if (note) break;
+      }
+    }
     const situation = opening ? [opening, ...source.situation.slice(1)]
       : note ? [note, ...source.situation] : source.situation;
     return { ...source, role_scope: role, id: `${source.id}_dag_${day}`, situation };
