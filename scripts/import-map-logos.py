@@ -23,6 +23,8 @@ def git_blob(data):
 
 
 def load_intake(archives):
+    require(len(archives) in (1, 2), 'Expected one batch or two legacy packages')
+    single = len(archives) == 1
     parts, records, files = set(), [], {}
     for archive in archives:
         with zipfile.ZipFile(archive) as z:
@@ -34,13 +36,15 @@ def load_intake(archives):
                 require(i.file_size <= 2_000_000 and i.compress_type == zipfile.ZIP_STORED, 'Unexpected ZIP member size or compression')
                 require(not stat.S_ISLNK(i.external_attr >> 16), 'ZIP symlink rejected')
             manifest = json.loads(z.read('manifest.json'))
-            require(manifest.get('version') == 1 and manifest.get('type') == 'historygo-map-logo-intake', 'Unknown intake format')
+            expected_type = 'historygo-map-logo-intake-batch' if single else 'historygo-map-logo-intake'
+            require(manifest.get('version') == 1 and manifest.get('type') == expected_type, 'Unknown intake format')
             part = manifest.get('part')
-            require(manifest.get('parts') == 2 and part in (1, 2) and part not in parts, 'Invalid or duplicate package part')
+            expected_parts = 1 if single else 2
+            require(manifest.get('parts') == expected_parts and part in range(1, expected_parts + 1) and part not in parts, 'Invalid or duplicate package part')
             parts.add(part)
             require(manifest.get('approved') == [], 'Intake must not approve images')
             batch = manifest['candidates']
-            require(len(batch) == 8, 'Expected eight variants per part')
+            require(isinstance(batch, list) and (1 <= len(batch) <= 32 if single else len(batch) == 8), 'Invalid batch size')
             expected = {'manifest.json'}
             for row in batch:
                 variant = row['variantId']
@@ -59,7 +63,7 @@ def load_intake(archives):
                 files[src] = data
                 records.append(row)
             require(set(names) == expected, 'Unexpected ZIP members')
-    require(parts == {1, 2} and len(records) == 16, 'Both complete packages required')
+    require(parts == ({1} if single else {1, 2}) and (1 <= len(records) <= 32 if single else len(records) == 16), 'Incomplete intake')
     return records, files
 
 
@@ -112,7 +116,7 @@ def run(root, archives, apply=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('archives', nargs=2, type=Path)
+    parser.add_argument('archives', nargs='+', type=Path)
     parser.add_argument('--root', type=Path, default=Path.cwd())
     parser.add_argument('--apply', action='store_true', help='Write validated new variants; default is dry-run')
     args = parser.parse_args()
