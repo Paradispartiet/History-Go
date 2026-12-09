@@ -9,7 +9,7 @@ const EPISODE_MANIFEST = 'data/stories/stories_episode_v1_manifest.json';
 const STORY_TYPES = 'data/stories/story_types.json';
 const PEOPLE_MANIFEST = 'data/people/manifest.json';
 const CATEGORY_CONTRACT = 'data/categories/category_contract.json';
-const LEGACY_CATEGORIES = new Set<unknown>(['populaerkultur']);
+const LEGACY_CATEGORIES = new Set<unknown>(['populaerkultur', 'popkultur']);
 
 type Obj = Record<string, unknown>;
 type Story = Obj & {
