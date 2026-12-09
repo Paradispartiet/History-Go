@@ -333,6 +333,78 @@
         "handoff_by_choice": {
           "A": "Jon har lagt om velkomsten for grupper som kommer tidlig. «Hvis jeg har ledig tid, tar jeg dem med bort til inngangsbildet mens de venter. Da får den andre gruppa gå inn når vi har lovet.»",
           "B": "Jon har skrevet opp tidene til begge gruppene på samme ark. «Det fungerte å bytte i går fordi begge lederne visste hva de sa ja til. Neste gang avklarer vi med begge før vi gir noen en ny tid.»"
+        },
+        "next_shift_by_choice": {
+          "A": {
+            "case_id": "publikum_formidling_vakt_stille_start",
+            "situation": [
+              "En besøkende blir sittende på benken etter at de andre har gått. Hun spør om hun kan bli litt til.",
+              "Jon har allerede tatt den neste gruppa med bort til inngangsbildet. Dere kan bruke velkomsten der som første stopp, eller la gruppa komme inn når du har funnet en plass som ikke stenger rundt benken."
+            ],
+            "choices": [
+              {
+                "id": "A",
+                "label": "La Jon ta første stopp ved inngangsbildet",
+                "feedback": "Hun får sitte i ro. Du møter gruppa ved inngangsbildet og tar den videre derfra. Bildet ved benken får dere komme tilbake til hvis det blir plass.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 2,
+                    "energy": -1,
+                    "quality": 1
+                  }
+                }
+              },
+              {
+                "id": "B",
+                "label": "Klargjør plass i salen mens Jon tar velkomsten",
+                "feedback": "Du spør om hun vil bli sittende når gruppa kommer. Hun vil det. Med Jon i inngangen rekker du å finne en plass til gruppa på motsatt side før dere begynner.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 1,
+                    "energy": 0,
+                    "quality": 1
+                  }
+                }
+              }
+            ]
+          },
+          "B": {
+            "case_id": "publikum_formidling_vakt_stille_start",
+            "situation": [
+              "En besøkende sitter igjen på benken. «Kan jeg bare bli her litt til?» spør hun.",
+              "Jon peker på arket med tidene. Gruppa har fått beskjed om å møte utenfor denne salen. Han kan ta imot der som avtalt, men dere må velge hvor første stopp skal være før gruppa kommer."
+            ],
+            "choices": [
+              {
+                "id": "A",
+                "label": "Ta imot som avtalt, men legg første stopp til neste rom",
+                "feedback": "Gruppa slipper å lete etter verten. Du forklarer hvorfor dere går videre før dere stopper, og lar den besøkende sitte i fred.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 2,
+                    "energy": -1,
+                    "quality": 1
+                  }
+                }
+              },
+              {
+                "id": "B",
+                "label": "Behold møtestedet og finn plass på den andre siden av benken",
+                "feedback": "Gruppa møter til avtalt tid. Du viser dem hvor de kan stå uten å stenge rundt benken, og sier til den besøkende at hun gjerne kan bli sittende.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 1,
+                    "energy": 0,
+                    "quality": 1
+                  }
+                }
+              }
+            ]
+          }
         }
       }
     ]

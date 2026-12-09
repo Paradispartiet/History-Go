@@ -144,9 +144,16 @@ test('the entrance choice changes Jon’s next-day note without replaying the do
   assert.match(swapped.situation[0],/avklarer vi med begge/);
   assert.equal(swapped.subject,'En benk og et spørsmål');
   assert.equal(swapped.id,scheduled.id);
-  assert.deepEqual(swapped.situation.slice(1),scheduled.situation.slice(1));
-  assert.deepEqual(make('missing').situation,swapped.situation.slice(1));
-  assert.deepEqual(make('B',26,'planned').situation,swapped.situation.slice(1));
-  assert.deepEqual(make('B',26,'daily_extra',24).situation,swapped.situation.slice(1));
+  assert.match(scheduled.choices[0].label,/inngangsbildet/);
+  assert.match(swapped.choices[0].label,/som avtalt/);
+  assert.notDeepEqual(scheduled.choices,swapped.choices);
+  assert.deepEqual(swapped.choices.map(x=>x.id),scheduled.choices.map(x=>x.id));
+  assert.match(scheduled.choices[0].feedback,/sitte i ro/);
+  assert.match(swapped.choices[0].feedback,/sitte i fred/);
+  const idle = plan.after_plan_work.rotation[0];
+  for(const noPrior of [make('missing'),make('B',26,'planned'),make('B',26,'daily_extra',24)]) {
+    assert.deepEqual(noPrior.situation,idle.situation);
+    assert.deepEqual(noPrior.choices,idle.choices);
+  }
   assert.doesNotMatch(make('B',27).situation[0],/avklarer vi med begge/);
 });

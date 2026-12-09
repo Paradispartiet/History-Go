@@ -1530,10 +1530,11 @@
     if (!norm(mail?.id) || !norm(mail?.subject) || !Array.isArray(mail?.situation)
       || mail.situation.length === 0 || normalizeChoices(mail.choices).length < 2) return null;
     const opening = previousAnswer ? norm(mail.opening_by_choice?.[norm(previousAnswer.choice_id)]) : "";
-    const { opening_by_choice, handoff_by_choice, ...source } = mail;
+    const { opening_by_choice, handoff_by_choice, next_shift_by_choice, ...source } = mail;
     // Only the previous day's answered instance can carry an authored note.
     // Resolve the note from the plan, so older saves need no migration.
     let note = "";
+    let changedShift = null;
     if (!previousAnswer) {
       for (const template of [config.first_shift, ...rotation]) {
         const id = norm(template?.id);
@@ -1541,13 +1542,20 @@
         const prior = yesterday.find(row =>
           row.event?.source_type === "daily_extra" && row.event.role_scope === role
             && row.event.source_mail_id === `${id}_dag_${day - 1}`);
-        if (prior) note = norm(template.handoff_by_choice[norm(prior.choice_id)]);
-        if (note) break;
+        if (!prior) continue;
+        const choiceId = norm(prior.choice_id);
+        note = norm(template.handoff_by_choice[choiceId]);
+        const next = template.next_shift_by_choice?.[choiceId];
+        if (next?.case_id === source.id && Array.isArray(next.situation) && next.situation.length > 0
+            && normalizeChoices(next.choices).length >= 2) changedShift = next;
+        if (note || changedShift) break;
       }
     }
-    const situation = opening ? [opening, ...source.situation.slice(1)]
-      : note ? [note, ...source.situation] : source.situation;
-    return { ...source, role_scope: role, id: `${source.id}_dag_${day}`, situation };
+    const story = changedShift?.situation || source.situation;
+    const situation = opening ? [opening, ...story.slice(1)]
+      : note ? [note, ...story] : story;
+    return { ...source, role_scope: role, id: `${source.id}_dag_${day}`,
+      choices: changedShift?.choices || source.choices, situation };
   }
 
   async function buildQueue(active, options = {}) {
