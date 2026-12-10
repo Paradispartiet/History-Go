@@ -6,7 +6,17 @@ function createCV(root){
   const str=x=>typeof x==="string"?x.trim().slice(0,240):"";
   const read=(key,fallback)=>{try{const raw=root.localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch{return fallback;}};
   const history=()=>{const rows=read("hg_job_history_v1",[]);return Array.isArray(rows)?rows.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)):[];};
-  const jobView=(x,active)=>({title:str(x.title),employer:str(x.brand_name),careerId:str(x.career_id),started:str(x.achieved_at),ended:active?"":str(x.ended_at),status:active?"active":"ended"});
+  const gameDay=value=>{
+    if(!Number.isSafeInteger(value?.dayIndex)||value.dayIndex<1||typeof value.dateISO!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value.dateISO))return null;
+    const date=new Date(value.dateISO+"T00:00:00.000Z");
+    return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value.dateISO?{dayIndex:value.dayIndex,dateISO:value.dateISO}:null;
+  };
+  const jobView=(x,active)=>{
+    const startedGameDay=gameDay(x.started_game_day),endedGameDay=active?null:gameDay(x.ended_game_day);
+    const validEnd=endedGameDay&&startedGameDay&&(endedGameDay.dayIndex<startedGameDay.dayIndex||endedGameDay.dateISO<startedGameDay.dateISO)?null:endedGameDay;
+    return {title:str(x.title),employer:str(x.brand_name),careerId:str(x.career_id),started:str(x.achieved_at),ended:active?"":str(x.ended_at),
+      startedGameDay,endedGameDay:validEnd,status:active?"active":"ended"};
+  };
   const enabled=()=>new URLSearchParams(root.location?.search||"").get("civicationCVPilot")==="1";
   const routes=[
     {jobId:"retail_assistant_tariff_1",title:"Ekspeditør / butikkmedarbeider",threshold:5,roles:[{id:"naer_ekspeditor",min:7}]},
@@ -437,7 +447,7 @@ function createCV(root){
         return {id:str(id),points:typeof p==="number"&&Number.isFinite(p)&&p>=0?p:null,completed:Array.isArray(q)?new Set(q.filter(x=>typeof x==="string"&&x.trim())).size:null};
       }).filter(x=>x.id&&(x.points!==null||x.completed!==null));
       const jobs=[...(active&&typeof active==="object"?[jobView(active,true)]:[]),...history().map(x=>jobView(x,false))].filter(x=>x.title);
-      const progress=Object.entries(rec(state.job_learning_progress)).map(([id,e])=>({id:str(id),steps:Number.isSafeInteger(e?.steps)&&e.steps>=0?e.steps:null,mastered:e?.mastered===true,documented:Array.isArray(e?.counted_mail_ids)?new Set(e.counted_mail_ids.filter(x=>typeof x==="string"&&x.trim())).size:null})).filter(x=>x.id&&x.steps!==null);
+      const progress=Object.entries(rec(state.job_learning_progress)).map(([id,e])=>({id:str(id),steps:Number.isSafeInteger(e?.steps)&&e.steps>=0?e.steps:null,mastered:e?.mastered===true,documented:Array.isArray(e?.counted_mail_ids)?new Set(e.counted_mail_ids.filter(x=>typeof x==="string"&&x.trim())).size:null,history:root.CivicationJobLearningRuntime?.getDocumentedLearningHistory?.(state,id)||null})).filter(x=>x.id&&x.steps!==null);
       const practice=Array.isArray(state.academy_practice_v1)&&state.academy_practice_v1.length===1?state.academy_practice_v1[0]:null;
       const academy=practice?.version==="12.0.0-prototype"&&practice.moduleId==="MOD-0001"&&Array.isArray(practice.attempts)?{moduleId:practice.moduleId,attempts:practice.attempts.filter(x=>typeof x?.id==="string"&&Array.isArray(x.answers)&&x.answers.length===3&&[...x.answers].every(a=>["A","B","C","D"].includes(a))).length,practiceOnly:true}:null;
       const nok=host.getWallet?.()?.nok_v1;
@@ -471,10 +481,17 @@ function install(root,api){
     content.append(el("h3","Min CV"),el("p","Spillkompetanse fra eksisterende registre. Øvingsprøver er ikke sertifikater. Ingen personlige opplysninger sendes ut av spillet fra denne flaten."));
     if(!v.ok){content.append(el("p","Spilltilstanden er ikke tilgjengelig ennå."));return;}
     function group(title,items,empty){content.append(el("h4",title));if(!items.length){content.append(el("p",empty));return;}const list=el("ul");for(const item of items)list.append(el("li",item));content.append(list);}
-    group("Arbeidshistorikk",v.jobs.map(j=>[j.title,j.employer,j.status==="active"?"Aktiv":"Avsluttet",j.started,j.ended].filter(Boolean).join(" · ")),"Ingen registrerte stillinger.");
+    group("Arbeidshistorikk",v.jobs.map(j=>[j.title,j.employer,j.status==="active"?"Aktiv":"Avsluttet",j.startedGameDay?"Start "+j.startedGameDay.dateISO+" (spilldag "+j.startedGameDay.dayIndex+")":"Startdato i spillet ikke registrert",j.status==="active"?"":j.endedGameDay?"Slutt "+j.endedGameDay.dateISO+" (spilldag "+j.endedGameDay.dayIndex+")":"Sluttdato i spillet ikke registrert"].filter(Boolean).join(" · ")),"Ingen registrerte stillinger.");
     group("History Go – kunnskap",v.knowledge.map(k=>k.id+" · "+(k.points===null?"meritter ukjent":k.points+" meritter")+" · "+(k.completed===null?"quiz ukjent":k.completed+" quiz")),"Ingen registrert kunnskapsprogresjon.");
     group("Praktiske ferdigheter",v.skills.map(s=>s.label+": "+s.score+"/100"),"Ingen målte ferdigheter ennå.");
     group("Jobblæring",v.learning.map(x=>x.id+" · "+x.steps+" læringssteg"+(x.mastered?" · registrert mestret":"")+(x.documented===null?"":" · "+x.documented+" dokumenterte jobbmailer")),"Ingen registrert jobblæring.");
+    const milestones={not_documented:"Ingen dokumenterte jobboppgaver",documented_learning:"Dokumentert jobblæring",multi_day_practice:"Jobblæring over flere spilldager",documented_mastery:"Dokumentert rollemestring over flere spilldager"};
+    content.append(el("p","Jobblæring er spillkompetanse, ikke formell sertifisering eller dokumentert oppmøtetid."));
+    group("Praksis og læringshistorikk",v.learning.filter(x=>x.history).map(x=>{
+      const h=x.history;
+      return x.id+" · "+(milestones[h.level]||"Uavklart")+" · "+h.datedCount+" daterte jobboppgaver på "+h.practiceDays+" spilldager"
+        +(h.firstDate?" · "+h.firstDate+"–"+h.lastDate:"")+(h.undatedCount?" · "+h.undatedCount+" eldre/udaterte oppgaver":"");
+    }),"Ingen datert jobblæring registrert.");
     group("Overførbar kompetanse",v.transferable,"Ingen registrert overførbar kompetanse.");
     group("Samfunnsakademiet",v.academy?[v.academy.moduleId+" · "+v.academy.attempts+" øvingsforsøk (ikke sertifikat)"]:[],"Ingen registrert akademiøving.");
     content.append(el("h4","Alternative karriereveier"),el("p","Prøveordning: søk på tre eksisterende spillstillinger med dokumentert jobblæring eller bestått arbeidsprøve når aktivert. Alle øvrige jobbkrav gjelder."));

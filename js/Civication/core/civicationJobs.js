@@ -830,6 +830,8 @@
     }
 
     const nowIso = new Date().toISOString();
+    let gameDay = null;
+    try { gameDay = window.CivicationCalendar?.getCurrentGameDayAnchor?.() || null; } catch {}
     const role_key = slugify(offer.title || offer.career_id || "");
 
     const nextOffers = offers.map(function (o, i) {
@@ -863,6 +865,7 @@
       title: offer.title,
       threshold: offer.threshold ?? null,
       achieved_at: nowIso,
+      ...(gameDay ? { started_game_day: gameDay } : {}),
       ...(nokContract ? { nok_salary_contract: nokContract } : {}),
       role_key: role_key,
       brand_id: String(offer.brand_id || "").trim() || null,

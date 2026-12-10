@@ -476,9 +476,12 @@ function updateWallet(wallet) {
     const previousHistory = safeParse(localStorage.getItem(LS_JOB_HISTORY), []);
     const hist = Array.isArray(previousHistory) ? previousHistory : [];
 
+    let gameDay = null;
+    try { gameDay = window.CivicationCalendar?.getCurrentGameDayAnchor?.() || null; } catch {}
     const entry = {
       ...prevPos,
       ended_at: new Date().toISOString(),
+      ...(gameDay ? { ended_game_day: gameDay } : {}),
       end_reason: reason || "ended"
     };
 

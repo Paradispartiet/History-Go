@@ -205,9 +205,31 @@
 
   // Coerce any stored/legacy entry into a safe, fully-formed entry (also produces the
   // default entry from {} / missing input). Never throws.
+  function validLearningAnchor(value) {
+    if (!Number.isSafeInteger(value?.dayIndex) || value.dayIndex < 1
+        || typeof value.dateISO !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.dateISO)) return false;
+    const date = new Date(value.dateISO + "T00:00:00.000Z");
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value.dateISO;
+  }
+
+  // Dated evidence is a bounded subset of existing counted mail IDs.
+  function normalizeDatedMailReceipts(raw, countedIds) {
+    if (!Array.isArray(raw)) return [];
+    const ids = new Set(countedIds), unique = new Map(), conflicts = new Set();
+    for (const row of raw) {
+      if (!row || typeof row.mailId !== "string" || !row.mailId.trim()
+          || !ids.has(row.mailId) || !validLearningAnchor(row)) continue;
+      const old = unique.get(row.mailId);
+      if (old && (old.dayIndex !== row.dayIndex || old.dateISO !== row.dateISO)) conflicts.add(row.mailId);
+      else if (!old) unique.set(row.mailId, { mailId: row.mailId, dayIndex: row.dayIndex, dateISO: row.dateISO });
+    }
+    return [...unique.values()].filter(row => !conflicts.has(row.mailId)).slice(-200);
+  }
+
   function normalizeProgressEntry(raw) {
     const e = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
     const steps = Math.max(0, Math.floor(Number(e.steps) || 0));
+    const countedIds = Array.isArray(e.counted_mail_ids) ? e.counted_mail_ids.filter(x => typeof x === "string") : [];
     return {
       steps,
       mastered: e.mastered === true,
@@ -216,7 +238,10 @@
       unlocked_teaches: Array.isArray(e.unlocked_teaches) ? e.unlocked_teaches.filter((x) => typeof x === "string") : [],
       unlocked_skills: Array.isArray(e.unlocked_skills) ? e.unlocked_skills.filter((x) => typeof x === "string") : [],
       // Mail ids already counted toward learning, so re-answers/replays never double count.
-      counted_mail_ids: Array.isArray(e.counted_mail_ids) ? e.counted_mail_ids.filter((x) => typeof x === "string") : []
+      counted_mail_ids: countedIds,
+      ...(Array.isArray(e.dated_mail_receipts_v1) ? {
+        dated_mail_receipts_v1: normalizeDatedMailReceipts(e.dated_mail_receipts_v1, countedIds)
+      } : {})
     };
   }
 
@@ -430,8 +455,8 @@
   function currentLearningDay() {
     try {
       const clock = window.CivicationCalendar?.getClock?.();
-      const day = Number(clock?.dayIndex);
-      return Number.isFinite(day) ? day : null;
+      const day = clock?.dayIndex;
+      return Number.isSafeInteger(day) && day > 0 ? day : null;
     } catch (_err) {
       return null;
     }
@@ -455,8 +480,39 @@
     if (mailId) {
       const entry = patch[PROGRESS_KEY][key];
       entry.counted_mail_ids = [...new Set([...prev.counted_mail_ids, mailId])].slice(-200);
+      const gameDay = opts.gameDay;
+      if (Array.isArray(prev.dated_mail_receipts_v1) || (validLearningAnchor(gameDay) && gameDay.dayIndex === opts.day)) {
+        const dated = [...(prev.dated_mail_receipts_v1 || [])];
+        if (validLearningAnchor(gameDay) && gameDay.dayIndex === opts.day) {
+          dated.push({ mailId, dayIndex: gameDay.dayIndex, dateISO: gameDay.dateISO });
+        }
+        entry.dated_mail_receipts_v1 = normalizeDatedMailReceipts(dated, entry.counted_mail_ids);
+      }
     }
     return patch;
+  }
+
+  function getDocumentedLearningHistory(state, roleKey) {
+    const entry = normalizeProgressEntry(getProgressMap(state)[roleKey]);
+    const ids = [...new Set(entry.counted_mail_ids.filter(id => id.trim()))];
+    const receipts = (entry.dated_mail_receipts_v1 || []).slice().sort((a,b) => a.dayIndex-b.dayIndex || a.mailId.localeCompare(b.mailId));
+    const dayDates = new Map(), dateDays = new Map(), badDays = new Set(), badDates = new Set();
+    for (const row of receipts) {
+      if (dayDates.has(row.dayIndex) && dayDates.get(row.dayIndex) !== row.dateISO) badDays.add(row.dayIndex);
+      if (dateDays.has(row.dateISO) && dateDays.get(row.dateISO) !== row.dayIndex) badDates.add(row.dateISO);
+      dayDates.set(row.dayIndex, row.dateISO); dateDays.set(row.dateISO, row.dayIndex);
+    }
+    const confirmed = receipts.filter(r => !badDays.has(r.dayIndex) && !badDates.has(r.dateISO));
+    const days = [...new Set(confirmed.map(r => r.dayIndex))];
+    const threshold = masteryThresholdFor({role_id:roleKey});
+    const mastery = entry.mastered === true && entry.steps >= threshold && ids.length >= threshold;
+    // Local learning milestones, not credentials, attendance hours or job eligibility.
+    const level = mastery && days.length >= 3 ? "documented_mastery" : days.length >= 3 ? "multi_day_practice"
+      : ids.length ? "documented_learning" : "not_documented";
+    return { roleKey, documentedCount:ids.length, datedCount:confirmed.length,
+      undatedCount:ids.length-confirmed.length, practiceDays:days.length,
+      firstDate:confirmed[0]?.dateISO || null, lastDate:confirmed[confirmed.length-1]?.dateISO || null,
+      masteryThreshold:threshold, level, receipts:confirmed };
   }
 
   function stagnationFlagSet(state) {
@@ -625,11 +681,19 @@
   async function jobLearningAnswerMiddleware(ctx, next) {
     const eventObj = ctx?.eventObj || null;
     const active = getActive();
+    let before = null;
+    try { before = window.CivicationCalendar?.getCurrentGameDayAnchor?.() || null; } catch {}
     const result = await next();
 
     if (result?.ok !== false && eventObj && active) {
       try {
-        const patch = recordJobLearningForAnsweredMail(getState(), active, eventObj, { day: currentLearningDay() });
+        const day = currentLearningDay();
+        let after = null;
+        try { after = window.CivicationCalendar?.getCurrentGameDayAnchor?.() || null; } catch {}
+        // Only explicitly confirmed answers with an unambiguous played day get a date.
+        const gameDay = result?.ok === true && validLearningAnchor(before) && validLearningAnchor(after)
+          && before.dayIndex === after.dayIndex && before.dateISO === after.dateISO ? after : null;
+        const patch = recordJobLearningForAnsweredMail(getState(), active, eventObj, { day, gameDay });
         if (patch) {
           setState(patch);
           try { window.dispatchEvent(new Event("updateProfile")); } catch (_e) {}
@@ -696,6 +760,7 @@
     // Wiring from answered job mails to learning steps (PR: step from job mails).
     shouldMailGrantLearning,
     recordJobLearningForAnsweredMail,
+    getDocumentedLearningHistory,
     patchEventEngineAnswer,
     registerAnswerMiddleware,
     PROGRESS_KEY,

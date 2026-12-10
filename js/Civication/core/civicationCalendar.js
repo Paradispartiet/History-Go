@@ -181,6 +181,14 @@
     return date.toISOString().slice(0, 10);
   }
 
+  // Played date, never the device wall-clock date.
+  function getCurrentGameDayAnchor() {
+    const clock = getClock();
+    if (!Number.isSafeInteger(clock.dayIndex) || clock.dayIndex < 1) return null;
+    const dateISO = getGameDate(clock.dayIndex);
+    return dateISO ? { dayIndex: clock.dayIndex, dateISO } : null;
+  }
+
   function getMonthPeriod(dayIndex = getClock().dayIndex) {
     const iso = getGameDate(dayIndex);
     if (!iso) return null;
@@ -196,6 +204,7 @@
     setClock,
     getDisplayModel,
     getGameDate,
+    getCurrentGameDayAnchor,
     getMonthPeriod,
     minutesToLabel,
     getWindow,
