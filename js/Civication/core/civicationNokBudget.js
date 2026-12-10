@@ -263,7 +263,31 @@ function monthlyCashFlow(wallet, monthId, gameDateForDayIndex) {
       restaurantCents, cultureCents, expenseCents, netCents, entries };
   } catch { return { ok: false, reason: 'INVALID_PAYMENT_HISTORY' }; }
 }
-const api = { preview, projectMonths, getElectricityProfile, monthlyCashFlow, getSalaryJobs, resolveSalaryJob, costOfLivingScenario };
+
+// Previous completed game calendar months, using the same settled-payment
+// ledger as the current statement. No pre-game months or balance estimates.
+/** @param {any} wallet @param {string} currentMonthId @param {string} firstMonthId
+ * @param {(dayIndex: number) => string|null} gameDateForDayIndex */
+function previousMonthlyCashFlows(wallet, currentMonthId, firstMonthId, gameDateForDayIndex) {
+  const monthIndex = (/** @type {any} */ id) => {
+    if (typeof id !== "string" || !/^\d{4}-(?:0[1-9]|1[0-2])$/.test(id)) return null;
+    const year = Number(id.slice(0,4));
+    if (year < 1) return null;
+    return year*12 + Number(id.slice(5,7))-1;
+  };
+  const current = monthIndex(currentMonthId), first = monthIndex(firstMonthId);
+  if (current === null || first === null || first > current) return null;
+  const out = [];
+  for (let i=current-1; i>=first && i>=current-2; i--) {
+    const id = String(Math.floor(i/12)).padStart(4,"0") + "-" + String(i%12+1).padStart(2,"0");
+    const result = monthlyCashFlow(wallet,id,gameDateForDayIndex);
+    // No partial totals from malformed payment history.
+    if (!result.ok) return null;
+    out.push(result);
+  }
+  return out;
+}
+const api = { preview, projectMonths, getElectricityProfile, monthlyCashFlow, previousMonthlyCashFlows, getSalaryJobs, resolveSalaryJob, costOfLivingScenario };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else /** @type {any} */ (root).CivicationNokBudget = api;
 
