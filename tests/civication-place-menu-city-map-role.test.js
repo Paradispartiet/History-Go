@@ -174,6 +174,64 @@ async function bootWindow() {
     assert.strictEqual(roleEl.innerHTML, "", "rolleseksjonen skal være tom for ukartlagt sted");
   });
 
+  await check("aktivitetsveien bruker den faktiske handlingen og skjuler tomme lister", () => {
+    const ready = '<button type="button" data-civi-outdoor-place="radhusplassen">Ta en pause</button>';
+    let html = ready;
+    window.CivicationSpatialDayBridge = {
+      afterShiftActivityHtml: id => id === "radhusplassen" ? html : ""
+    };
+    const open = (id, options = {}) => window.CivicationHistoryGoPlaceLayer.openPlaceMenu({
+      id, name: id, category: "by", lat: 59.91, lon: 10.73, ...options
+    });
+    const doc = window.document;
+    const button = doc.querySelector('[data-place-action="activities"]');
+    const region = doc.getElementById("civiHgAfterShift");
+    const proposals = doc.getElementById("civiHgActivitySuggestions");
+    let started = 0;
+    region.addEventListener("click", () => started++);
+    open("radhusplassen");
+    assert.strictEqual(button.hidden, false);
+    assert.strictEqual(button.textContent, "Etter vakta");
+    assert.strictEqual(button.getAttribute("aria-controls"), region.id);
+    button.click();
+    assert.strictEqual(doc.activeElement, region.querySelector("button"));
+    assert.strictEqual(started, 0, "Å finne handlingen skal ikke starte den");
+    assert.strictEqual(proposals.hidden, true);
+    assert.strictEqual(proposals.textContent, "");
+    html = "<small>Utendørsavbrekk gjennomført i dag.</small>";
+    window.dispatchEvent(new window.Event("civi:leisureActivityChanged"));
+    assert.strictEqual(doc.activeElement, region);
+    button.focus();
+    button.click();
+    assert.strictEqual(doc.activeElement, region);
+    assert.match(region.textContent, /gjennomført i dag/);
+
+    open("radhusplassen", {activities: [{label: "Se på skulpturene"}]});
+    assert.strictEqual(button.getAttribute("aria-controls"), region.id + " " + proposals.id);
+    button.click();
+    assert.strictEqual(doc.activeElement, region);
+    assert.match(proposals.textContent, /AktivitetsforslagSe på skulpturene/);
+
+    open("torggata", {activities: ["Se på bygningene"]});
+    assert.strictEqual(button.textContent, "Se aktiviteter");
+    assert.strictEqual(button.getAttribute("aria-controls"), proposals.id);
+    button.click();
+    assert.strictEqual(doc.activeElement, proposals);
+    assert.match(proposals.textContent, /Se på bygningene/);
+    assert.strictEqual(region.hidden, true);
+
+    open("radhusplassen");
+    button.focus();
+    html = "";
+    window.dispatchEvent(new window.Event("civi:dayPhaseChanged"));
+    assert.strictEqual(button.hidden, true);
+    assert.strictEqual(button.hasAttribute("aria-controls"), false);
+    assert.strictEqual(doc.activeElement, doc.querySelector('[data-place-action="day"]'));
+    assert.strictEqual(region.hidden, true);
+    assert.strictEqual(proposals.hidden, true);
+    assert.strictEqual(proposals.textContent, "");
+  });
+
   if (failures > 0) {
     console.error("\n" + failures + " sjekk(er) feilet.");
     process.exit(1);
