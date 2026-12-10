@@ -2045,8 +2045,10 @@
     if (!invites.length && !walks.length && !later.length) { old?.remove(); return false; }
     const timeLabel = minute => String(Math.floor(minute / 60)).padStart(2, "0")
       + "." + String(minute % 60).padStart(2, "0");
-    const button = (id,action,label)=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'
-      + escapeHtml(id) + '" data-civi-walk-action="' + escapeHtml(action) + '">'+escapeHtml(label)+'</button>';
+    const button = (id,action,label,descriptionId="")=>'<button type="button" class="civi-spatial-map-btn" data-civi-walk-id="'
+      + escapeHtml(id) + '" data-civi-walk-action="' + escapeHtml(action) + '"'
+      + (descriptionId ? ' aria-describedby="' + escapeHtml(descriptionId) + '"' : '')
+      + '>'+escapeHtml(label)+'</button>';
     const paid=W.CivicationMealPlan?.getSettledDiningReceipts?.();
     const cancelButton=p=>{
       const start=p.status==="counterproposed"?p.counterStartMinute:p.startMinute;
@@ -2070,24 +2072,33 @@
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))
           +'</small><small>'+escapeHtml(p.responseText||(p.status==="proposed"?"Venter på svar":"Ingen avtale"))+'</small>'+diningLabel(p)+controls+cancelButton(p)+'</li>';
       }).join("")
-      + walks.map(p=>{
+      + walks.map((p,index)=>{
         const travel = W.CivicationTravelState;
         const here = travel?.getCurrentLocation?.();
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
         const readiness = isPlannedParkWalk(p) && atPlace && !p.completed && p.phase===clock?.phase
           && ["upcoming","current"].includes(p.timeState) ? socialWalkReadiness(p,clock) : "ready";
+        // A separate player agreement stays in its own inbox. Only advise
+        // about the walk from the current venue; never change either plan.
+        const readingWarning = p.kind==="library_shared_read" && atPlace && p.phase===clock?.phase
+          && ["upcoming","current"].includes(p.timeState) && socialWalkReadiness(p,clock)==="ready"
+          ? W.CivicationPlayerMeetForecast?.leisureArrivalWarning?.(p.endMinute) : null;
+        const warningId = readingWarning ? "civiSharedReadingMeetWarning-" + index : "";
+        const warning = readingWarning ? '<small id="' + warningId + '" data-civi-player-meet-social-warning>'
+          + escapeHtml("Med felles lesing blir anslått ankomst kl. " + timeLabel(readingWarning.arrivalMinute)
+            + ", etter spillavtalen kl. " + timeLabel(readingWarning.startMinute) + ".") + '</small>' : "";
         const ticket = atPlace && p.timeState==="current" && fixedCultureEvent(p.kind) ? cultureEventQuote(p.eventId) : null;
         const controls = p.completed || p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Arrangementer.</small>' : !atPlace ? button(p.id,"map","Se møtested")
           : p.timeState==="upcoming" && p.phase!==clock.phase ? '<small>Avtalen er i en senere dagsfase.</small>'
           : readiness==="loading" ? '<small role="status">Klargjør dagsplanen og møtestedet …</small>'
           : readiness==="day_action" ? '<small>Fullfør det åpne valget i Min dag før du kan vente eller gå tur.</small>'
           : readiness!=="ready" ? '<small>Gåturen kan ikke startes her akkurat nå.</small>'
-          : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute))
+          : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute),warningId)
           : fixedCultureEvent(p.kind)&&!["paid","free"].includes(ticket?.ticketStatus)
             ? '<small>'+escapeHtml(ticket?.ticketStatus==="nok_inactive"?cultureNokTicketText()
               :"Kjøp egen billett under Arrangementer før gjennomføring.")+'</small>'
           : button(p.id,"complete",socialActivityDefinition(p.kind).completionLabel+" · "+socialActivityDefinition(p.kind).duration+" min"
-            +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""));
+            +(p.kind==="restaurant_visit"?" · betal "+(p.amountMinor/100)+" kr i spillet":""),warningId);
         const quote = atPlace ? null : socialDepartureQuote(p, clock);
         const departure = quote && quote.walking > 0
           ? '<small>'+escapeHtml(quote.latestDeparture < clock.currentMinutes
@@ -2096,7 +2107,7 @@
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(socialActorName(p)||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
           +escapeHtml(p.completed?"Gjennomført":p.timeState==="in_progress"?"Pågående arrangement":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
-          +'</small>'+diningLabel(p)+departure+controls+cancelButton(p)+'</li>';
+          +'</small>'+diningLabel(p)+departure+warning+controls+cancelButton(p)+'</li>';
       }).join("")+'</ul>';
     const starter=walks.find(p=>isPlannedParkWalk(p)&&!p.completed&&p.timeState!=="elapsed");
     const catalog=W.CivicationHistoryGoPlaceLayer;
@@ -2388,7 +2399,7 @@
   function boot() {
     if (typeof document === "undefined") return false;
     document.addEventListener("click", handleClick);
-    ["civi:dataReady", "civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:placeCatalogLoaded", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "civi:nokActivationReady", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
+    ["civi:dataReady", "civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:placeCatalogLoaded", "civi:mapRendered", "civi:canvasMapTransformChanged", "civi:threeMapTransformChanged", "civi:nokActivationReady", "civi:playerMeetAgendaUpdated", "updateProfile", "resize"].forEach((name) => W.addEventListener(name, scheduleRender));
     [0, 120, 500, 1400].forEach((ms) => setTimeout(scheduleRender, ms));
     return true;
   }

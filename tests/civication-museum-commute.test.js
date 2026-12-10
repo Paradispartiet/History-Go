@@ -33,7 +33,17 @@ function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidl
   }
   return { w:window, clock, opened, started:()=>started, act:()=>active, setAction:v=>{action=v;},
     completeToday:()=>{ completedDay=clock.dayIndex; },
-    loadBridge(){ vm.runInContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),context); return window.CivicationSpatialDayBridge; },
+    loadBridge(document){
+      let source=read("js/Civication/systems/civicationSpatialDayBridge.js");
+      if(document){
+        context.document=document;
+        window.addEventListener=()=>{};
+        document.addEventListener=()=>{};
+        source=source.replace("const api = {","const api = { decorateSocialWalks,");
+      }
+      vm.runInContext(source,context);
+      return window.CivicationSpatialDayBridge;
+    },
     flow:window.CivicationDayFlow, travel:window.CivicationTravelState };
 }
 
@@ -380,4 +390,39 @@ test("a confirmed shared reading gets a walking deadline without moving the play
   assert.equal(s.bridge.socialDepartureQuote({...appointment(),completed:true}),null);
   assert.equal(s.bridge.socialDepartureQuote({...appointment(),dayIndex:20}),null);
   assert.equal(JSON.stringify(s.travel.getState()),state,"estimates never book or move the player");
+});
+
+test("shared reading warns about an independent player arrival without blocking or changing either plan",()=>{
+  const s=scenario(), placeId="deichman_bjorvika";
+  const dest=JSON.parse(read(`data/places/by/oslo/places/${placeId}.json`));
+  Object.assign(s.clock,{phase:"lunch",currentMinutes:840});
+  s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>900;
+  s.setAction({slot:"private_lunch"});
+  s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>id===placeId?dest:null,getPlaces:()=>[dest]};
+  s.w.CivicationCityMap={get:id=>id===placeId?{buildingTypeId:"building_library_urban",mapFunction:"learning_and_reflection_place"}:null};
+  s.w.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
+  const reading={id:"local-reading",dayIndex:19,kind:"library_shared_read",status:"accepted",phase:"lunch",
+    startMinute:850,endMinute:895,placeId,placeName:"Deichman Bjørvika",friendName:"Sara"};
+  s.w.CivicationMailEngine={getAcceptedWalkAppointments:()=>[reading]};
+  s.w.CivicationTravelState.getCurrentLocation=()=>({status:"arrived",dayIndex:19,placeId,calendarMinute:841});
+  s.w.CivicationTravelState.estimateMapTravelMinutes=id=>id===placeId?0:null;
+  let gameMeeting=900;
+  s.w.CivicationPlayerMeetForecast={leisureArrivalWarning(end){
+    assert.equal(end,895);
+    return end+36>gameMeeting?{arrivalMinute:end+36,startMinute:gameMeeting}:null;
+  }};
+  const panel={first:null,querySelector(){return this.first;},appendChild(node){this.first=node;}};
+  const doc={getElementById:id=>id==="civiDayPlaces"?panel:null,createElement:()=>({setAttribute(){}})};
+  const bridge=s.loadBridge(doc);
+  s.clock.currentMinutes=850;
+  assert.equal(bridge.decorateSocialWalks(),true);
+  const html=panel.first.innerHTML;
+  assert.match(html,/Med felles lesing blir anslått ankomst kl. 15.31, etter spillavtalen kl. 15.00/);
+  assert.match(html,/data-civi-walk-action="complete" aria-describedby="civiSharedReadingMeetWarning-0"/);
+  assert.equal(s.clock.currentMinutes,850);
+  assert.equal(reading.status,"accepted");
+  gameMeeting=931;
+  assert.equal(bridge.decorateSocialWalks(),true);
+  assert.doesNotMatch(panel.first.innerHTML,/data-civi-player-meet-social-warning/);
+  assert.match(panel.first.innerHTML,/data-civi-walk-action="complete"/);
 });
