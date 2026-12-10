@@ -161,12 +161,15 @@ try {
       await story.waitFor({state:'visible',timeout:15000});
       assert.match(await story.innerText(), /Fra seilduk til arbeiderboliger/u);
       const illustration = story.locator('.pc-story-illustration');
+      await illustration.waitFor({state:'visible',timeout:15000});
       await illustration.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => {
         const image = document.querySelector('#placeCard .pc-story-illustration img');
         return image?.complete && image.naturalWidth === 1536;
       }, null, {timeout:15000});
       assert.match(await illustration.locator('figcaption').innerText(), /KI-generert illustrasjon/u);
+      assert.equal(await illustration.locator('img').getAttribute('src'),'bilder/stories/christiania-seildugsfabrik-illustrasjon.webp');
+      await page.screenshot({path:`${outDir}/${mode.name}-story.png`});
 
       await page.evaluate(placeId => window.HGLeksikon.openPlace(placeId), id);
       const leksikon = page.locator('.leksikon-entry-popup:visible');

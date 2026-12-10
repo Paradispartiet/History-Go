@@ -73,6 +73,19 @@
     return String(source.title || source.url || source.id || "").trim();
   }
 
+  // Only documented, local Story assets with accessible source disclosure.
+  function renderIllustration(story) {
+    const asset = story?.illustration;
+    const src = typeof asset?.src === "string" ? asset.src.trim() : "";
+    const alt = typeof asset?.alt === "string" ? asset.alt.trim() : "";
+    const caption = typeof asset?.caption === "string" ? asset.caption.trim() : "";
+    if (!/^bilder\/stories\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g|avif)$/i.test(src) || !alt || !caption) return "";
+    return `<figure class="pc-story-illustration" style="margin:0.75rem 0">
+      <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px">
+      <figcaption style="font-size:0.8em;margin-top:0.4rem;line-height:1.4">${escapeHtml(caption)}</figcaption>
+    </figure>`;
+  }
+
   function renderStoryFallback(stories) {
     if (!stories.length) return `<div class="hg-no-stories">Ingen historier ennå</div>`;
 
@@ -87,6 +100,7 @@
             ${year}
           </div>
           <div class="hg-story-title">${escapeHtml(story.title || "Fortelling")}</div>
+          ${renderIllustration(story)}
           <div class="hg-story-text">${escapeHtml(story.story || story.summary || "")}</div>
           ${source ? `<div class="hg-story-source">${escapeHtml(source)}</div>` : ""}
         </article>
@@ -161,6 +175,7 @@
   }
 
   window.HGStories = {
+    renderIllustration,
     ready: false,
     initPromise: null,
     manifest: null,
