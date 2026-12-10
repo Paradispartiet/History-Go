@@ -1,0 +1,33 @@
+name: Psyko retirement and recovery
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'psyko-recovery.html'
+      - 'js/aha.js'
+      - 'js/auth/require-login.js'
+      - 'tests/psyko-recovery-browser.test.cjs'
+      - 'js/ui/psychology-room-entry.js'
+      - 'js/ui/psyko-legacy-recovery.js'
+      - 'js/psychologyPrivateBackup.js'
+      - 'tests/civication-psyko-retirement.test.js'
+      - '.github/workflows/psyko-retirement.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  retirement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check js/ui/psychology-room-entry.js && node --check js/ui/psyko-legacy-recovery.js
+      - run: node --test tests/civication-psyko-retirement.test.js
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node --test tests/psyko-recovery-browser.test.cjs
