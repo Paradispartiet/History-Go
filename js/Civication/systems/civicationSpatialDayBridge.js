@@ -1335,7 +1335,12 @@
     const travel = W.CivicationTravelState;
     const rows = commitmentDepartures(leisureCommitments(clock, true),
       id => travel?.estimateWalkBetweenPlaces?.(homeId, id));
-    return firstLeisureConflict(rows, clock.currentMinutes, minutes);
+    const local = firstLeisureConflict(rows, clock.currentMinutes, minutes);
+    const player = W.CivicationPlayerMeetForecast?.leisureArrivalWarning?.(clock.currentMinutes + minutes, homeId);
+    // Consult the shared server-owned forecast. Do not turn a participant
+    // agreement into local mail, a local calendar row or a completion.
+    return player && (!local || player.startMinute < local.startMinute)
+      ? { title: "spillermøtet på St. Hanshaugen", startMinute: player.startMinute } : local;
   }
 
   function culturePrepBeforeDeparture(appointment, clock, phaseEnd) {

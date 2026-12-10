@@ -209,6 +209,13 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     const advisory=end=>JSON.parse(JSON.stringify(w.CivicationPlayerMeetForecast.leisureArrivalWarning(end)));
     assert.equal(advisory(958),null,"leaving exactly on the deadline is fine");
     assert.deepEqual(advisory(959),{arrivalMinute:981,startMinute:980});
+    w.CivicationTravelState.estimateWalkBetweenPlaces=(from,to)=>{
+      assert.equal(from,"civi_home_sagene");assert.equal(to,"st_hanshaugen_park");return 30;
+    };
+    const warning=w.CivicationPlayerMeetForecast.leisureArrivalWarning;
+    assert.equal(warning(950,"civi_home_sagene"),null,"the exact deadline from home still fits");
+    assert.deepEqual({...warning(951,"civi_home_sagene")},{arrivalMinute:981,startMinute:980});
+    assert.equal(advisory(951),null,"an activity that stays put still uses current walking time");
     assert.equal(advisory(570),null,"a nonfuture leisure end is not a forecast");
     game.open=false;
     await wait();

@@ -95,10 +95,15 @@
     return {now, walk, starts};
   }
 
-  function leisureArrivalWarning(endMinute){
+  function leisureArrivalWarning(endMinute, fromPlaceId = ""){
     const today=todayMeetingWalks();
     if(!today || !Number.isInteger(endMinute) || endMinute<=today.now || endMinute>=1440) return null;
-    const arrivalMinute=endMinute+today.walk;
+    // A home trip changes the origin of the onward walk. Reachability
+    // before that choice still uses the player's actual current location.
+    const onward = fromPlaceId
+      ? root.CivicationTravelState?.estimateWalkBetweenPlaces?.(fromPlaceId, PARK) : today.walk;
+    if(!Number.isInteger(onward) || onward<0) return null;
+    const arrivalMinute=endMinute+onward;
     // Only warn when this choice makes a reachable agreement impossible.
     const startMinute=today.starts.find(minute=>minute>=today.now+today.walk && minute<arrivalMinute);
     return startMinute===undefined ? null : {arrivalMinute,startMinute};

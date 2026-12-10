@@ -547,7 +547,7 @@
   if (window.document && window.addEventListener) {
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
       "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayCompleted",
-      "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "updateProfile", "pageshow"]) {
+      "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "civi:playerMeetAgendaUpdated", "updateProfile", "pageshow"]) {
       window.addEventListener(event, renderMappedWorkday);
     }
     renderMappedWorkday();
