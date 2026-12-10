@@ -509,8 +509,52 @@
     }
   }
 
+  // Min dag can still show an unanswered private morning scene when a
+  // museum shift starts. Expose the actual job case without answering or
+  // skipping that private choice, or creating another inbox.
+  function currentMuseumTask() {
+    const active = getActive();
+    if (workplacePilot(active)?.source !== "museum_commute_pilot" || !mappedWorkplace(active)
+        || !isWorkPhase(getCurrentPhase()) || !shiftStartedToday()
+        || isWorkdayCompletedToday() || workplaceArrivalPending(active)) return null;
+    const action = window.CivicationNextActionSelector?.getCurrent?.();
+    return action?.slot === "primary_work_mail" && action.id && (action.isQueued || action.isAnswerable)
+      ? action : null;
+  }
+
+  function renderMuseumTask() {
+    const doc = window.document;
+    const heading = doc?.getElementById?.("civiDayHeading");
+    if (!heading) return;
+    const existing = doc.getElementById("civiMuseumCurrentTask");
+    const action = currentMuseumTask();
+    if (!action) { existing?.remove(); return; }
+    const label = action.subject ? `På jobb nå: ${action.subject}` : "Du har en oppgave på jobb.";
+    const signature = JSON.stringify([action.id, label]);
+    if (existing?.dataset.signature === signature) return;
+    const section = existing || doc.createElement("section");
+    section.id = "civiMuseumCurrentTask";
+    section.className = "civi-day-detours";
+    section.setAttribute("aria-label", "Oppgave på jobb");
+    section.dataset.signature = signature;
+    const description = doc.createElement("p");
+    description.textContent = label;
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.className = "civi-btn";
+    button.textContent = "Åpne arbeidsoppgaven";
+    button.addEventListener("click", () => {
+      if (currentMuseumTask()?.id === action.id) window.CivicationNextActionUI?.open?.();
+    });
+    const refocus = section.contains(doc.activeElement);
+    section.replaceChildren(description, button);
+    if (!existing) heading.after(section);
+    if (refocus) button.focus({preventScroll:true});
+  }
+
   function renderMappedWorkday() {
     renderWorkCommute();
+    renderMuseumTask();
     renderAfterShift();
     renderHomeWalk();
   }
@@ -566,7 +610,7 @@
   };
   if (window.document && window.addEventListener) {
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
-      "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayCompleted",
+      "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayStarted", "civi:workdayCompleted",
       "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "civi:playerMeetAgendaUpdated", "updateProfile", "pageshow"]) {
       window.addEventListener(event, renderMappedWorkday);
     }

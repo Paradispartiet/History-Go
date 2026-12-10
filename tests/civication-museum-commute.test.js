@@ -6,14 +6,15 @@ const path = require("node:path");
 const read = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
 const place = id => JSON.parse(read(`data/places/kunst/oslo/places_kunst/${id}.json`));
 
-function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidling", title:"Vertskap", salary_tier:1 }) {
+function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidling", title:"Vertskap", salary_tier:1 }, document) {
   let active = job, started = 0, action = { slot:"go_to_work" };
   let date = "calendar-day:18", completedDay = null;
   const clock = { dayIndex:19, currentMinutes:480, phase:"morning" };
   let state = {};
-  const opened = [];
+  const opened = [], listeners = new Map();
   const window = {
-    Event, dispatchEvent() {},
+    document, Event, addEventListener(type, cb){listeners.set(type,cb);},
+    dispatchEvent(event){listeners.get(event.type)?.(event);},
     CivicationCalendar:{ getClock:()=>({...clock}), getPhase:()=>clock.phase,
       getCurrentPhaseEndMinute:()=>540, getPhaseEndMinute:phase=>phase==="morning"?540:600, getMapTravelDayEndMinute:()=>1380,
       advanceByMinutes(n){clock.currentMinutes+=n;return {...clock};}, setClock(p){Object.assign(clock,p);},
@@ -77,6 +78,41 @@ test("MUNCH commute reaches 09:00 while the required morning mail remains pendin
   assert.equal(s.clock.phase,"forenoon");
   assert.equal(s.flow.goToWork().reason,"workday_already_started");
   assert.equal(s.started(),1);
+});
+
+test("Min dag opens the current museum assignment without requiring the private morning scene", () => {
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM('<h2 id="civiDayHeading">Min dag</h2><button id="private-choice">Mitt private valg</button>');
+  const doc = dom.window.document;
+  try {
+    const s = scenario(undefined, doc), dest = place("munch_museet");
+    const task = () => doc.querySelector("#civiMuseumCurrentTask");
+    const refresh = () => s.w.dispatchEvent(new Event("civi:inboxChanged"));
+    let opened = 0;
+    s.w.CivicationNextActionUI = {open() { opened++; }};
+    assert.equal(s.flow.selectMappedWorkplace(dest.id), true);
+    assert.equal(s.travel.takeMapTravel(dest, s.travel.previewMapTravel(dest)).ok, true);
+    assert.equal(s.flow.goToWork().ok, true);
+    assert.equal(task(), null, "shift start itself is not a pending work case");
+    s.setAction({id:"work-19", slot:"primary_work_mail", subject:"To grupper, én dør", isQueued:true});
+    refresh();
+    assert.match(task().textContent, /På jobb nå: To grupper, én dør/);
+    assert.ok(doc.getElementById("private-choice"), "does not hide or choose the private scene");
+    const button = task().querySelector("button");
+    button.click();
+    assert.equal(opened, 1);
+    assert.equal(s.clock.currentMinutes, 540);
+    assert.equal(s.started(), 1);
+    s.setAction({id:"private", slot:"private_message", isAnswerable:true});
+    button.click();
+    assert.equal(opened, 1, "a stale shortcut cannot open a different action");
+    refresh();
+    assert.equal(task(), null);
+    s.setAction({id:"work-20", slot:"primary_work_mail", isQueued:true});
+    s.clock.dayIndex += 1;
+    refresh();
+    assert.equal(task(), null, "cannot reuse the previous day's active shift");
+  } finally { dom.window.close(); }
 });
 
 test("only the selected workplace and a real current commute get the extended boundary",()=>{
