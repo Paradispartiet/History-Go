@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Flytt lokale Psyko-data</title>
+  <style>
+    :root{color-scheme:dark;background:#10151d;color:#f2f5fa;font:17px/1.5 system-ui,sans-serif}
+    main{max-width:38rem;margin:0 auto;padding:2rem 1.25rem}
+    h1{font-size:1.8rem;line-height:1.2} a{color:#9fc5ff}
+    label{display:block;margin:1rem 0 .35rem} input,button{box-sizing:border-box;font:inherit;min-height:44px;border-radius:.5rem;padding:.6rem .8rem}
+    input{width:100%;background:#1e293b;color:inherit;border:1px solid #8a99ad}
+    button{background:#2459cc;color:white;border:0;margin:1rem 0;cursor:pointer}
+    button:disabled{opacity:.5;cursor:default} #download a{display:inline-block;padding:.6rem 0} :focus-visible{outline:3px solid #9fc5ff;outline-offset:3px}
+  </style>
+  <script defer src="js/psychologyPrivateBackup.js"></script>
+  <script defer src="js/ui/psyko-legacy-recovery.js"></script>
+</head>
+<body><main>
+  <h1>Psyko har flyttet</h1>
+  <p>Det gamle psykologirommet i History Go er erstattet av <a href="https://aha-echonet.github.io/Psyko/" rel="noreferrer">Psyko</a>. Denne siden brukes bare til å hente en kryptert kopi av tidligere lokale data i denne nettleseren.</p>
+  <p>Ingen data sendes til AHA eller slettes. Bruk samme nettleserprofil som før. Komplett arkiv skal ikke lastes opp i kontohvelvet.</p>
+  <form id="recovery-form">
+    <label for="archive-password">Velg et passord (minst 12 tegn)</label>
+    <input id="archive-password" type="password" autocomplete="new-password" minlength="12" maxlength="512" required>
+    <label for="archive-confirm">Gjenta passordet</label>
+    <input id="archive-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="512" required>
+    <button id="archive-export" type="submit" disabled>Lag komplett kryptert arkiv</button>
+  </form>
+  <p id="recovery-status" role="status" aria-live="polite">Laster gjenoppretting …</p>
+  <div id="download"></div>
+  <noscript>JavaScript må være aktivert for lokal kryptering. Ingen data er endret.</noscript>
+  <p>Last ned filen og behold passordet separat. Åpne deretter Psyko → Min oversikt → Min krypterte sikkerhetskopi → Gjenopprett fra kryptert fil. Bruk komplett arkiv i et tomt lokalt arkiv. Ikke slett eksisterende notater for å gjøre plass.</p>
+  <p><a href="https://aha-echonet.github.io/Psyko/" rel="noreferrer">Åpne Psyko</a> · <a href="./">Tilbake til History Go</a></p>
+</main></body>
+</html>
