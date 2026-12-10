@@ -130,6 +130,14 @@ for (const file of NON_SHELL_ENGINES) {
 
 // --- 5. Shell-loaderen deler produkt-skall, day/mail og legacy/debug ---
 const loader = require("../js/Civication/civicationShellLoader.js");
+// Both entry modes must see the same History Go quiz log before weekly
+// maintenance. A missing API used to treat eight completed quizzes as zero.
+for (const scripts of [loader.SHELL_SCRIPTS, loader.LEGACY_SCRIPTS]) {
+  const learning = scripts.indexOf("js/learningLog.js");
+  const economy = scripts.indexOf("js/Civication/core/civicationEconomyEngine.js");
+  assert.ok(learning >= 0 && learning < economy);
+  assert.equal(scripts.filter(file => file === "js/learningLog.js").length, 1);
+}
 assert.ok(Array.isArray(loader.SHELL_SCRIPTS) && loader.SHELL_SCRIPTS.length >= 40,
   "shell-loaderen skal bære produkt-skallet");
 assert.ok(Array.isArray(loader.DAY_SCRIPTS) && loader.DAY_SCRIPTS.length >= 20,
