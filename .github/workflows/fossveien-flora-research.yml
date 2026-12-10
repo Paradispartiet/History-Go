@@ -1,0 +1,28 @@
+name: Fossveien flora evidence research
+on:
+  push:
+    branches: [prep/fossveien-nature-closeout-20261210]
+    paths: ['tools/fossveien-flora-research.mjs', '.github/workflows/fossveien-flora-research.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fossveien-flora-research
+  cancel-in-progress: true
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tools/fossveien-flora-research.mjs
+      - run: node tools/fossveien-flora-research.mjs --self-test
+      - run: node tools/fossveien-flora-research.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fossveien-flora-candidates
+          path: artifacts/fossveien-flora-research/candidates.json
+          if-no-files-found: warn
