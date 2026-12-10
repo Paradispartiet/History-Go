@@ -806,7 +806,7 @@
     if (section.innerHTML !== html) {
       const wasFocused = section.contains(document.activeElement);
       section.innerHTML = html;
-      if (wasFocused && !section.querySelector("button")) menu.dayAction.focus({ preventScroll: true });
+      if (wasFocused) (section.querySelector("button") || menu.dayAction).focus({ preventScroll: true });
     }
     section.hidden = !activity;
   }
@@ -1253,7 +1253,7 @@
     renderDayArrival();
   });
   ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:travelStateUpdated",
-    "civi:leisureActivityChanged", "storage"].forEach(name =>
+    "civi:leisureActivityChanged", "civi:playerMeetAgendaUpdated", "storage"].forEach(name =>
     window.addEventListener(name, () => {
       if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
     }));

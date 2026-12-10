@@ -182,6 +182,13 @@ test("after-work card reuses the leisure ledger once and keeps the dinner phase"
     assert.equal(s.flow.museumAfterShiftActivity(nearby),kind);
     assert.equal(bridge.outdoorActivityQuote(nearby,kind==="outdoor"?"library_read":"library_project"),null);
     assert.match(bridge.afterShiftActivityHtml(nearby),/data-civi-outdoor-place/);
+    s.w.CivicationPlayerMeetForecast={leisureArrivalWarning(end){
+      assert.equal(end,s.clock.currentMinutes+duration);
+      return {arrivalMinute:1097,startMinute:1080};
+    }};
+    const html=bridge.afterShiftActivityHtml(nearby);
+    assert.match(html,/data-civi-outdoor-place/,"the warning cannot block voluntary time");
+    assert.match(html,/ankomst ca. kl. 18.17, etter spillavtalen kl. 18.00/);
     assert.equal(s.clock.currentMinutes,start,"reading the card must not spend game time");
     const q=bridge.outdoorActivityQuote(nearby,kind);
     assert.equal(q.duration,duration);

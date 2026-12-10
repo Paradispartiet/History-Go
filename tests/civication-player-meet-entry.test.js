@@ -188,6 +188,10 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     w.dispatchEvent(new w.Event("civi:placeCatalogLoaded"));
     assert.match(el("civiGameMeetAgenda").textContent,/Dra senest 15.58/);
     assert.equal(d.activeElement,mapButton(),"loading the catalog preserves focus");
+    const advisory=end=>JSON.parse(JSON.stringify(w.CivicationPlayerMeetForecast.leisureArrivalWarning(end)));
+    assert.equal(advisory(958),null,"leaving exactly on the deadline is fine");
+    assert.deepEqual(advisory(959),{arrivalMinute:981,startMinute:980});
+    assert.equal(advisory(570),null,"a nonfuture leisure end is not a forecast");
     game.open=false;
     await wait();
     assert.match(reminder(),/I dag kl. 16.20 · Dra senest 15.58/);
@@ -238,6 +242,7 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     w.dispatchEvent(new w.CustomEvent("aha:auth-ready",{detail:{signed_in:false}}));
     await wait();
     assert.equal(reminder(),"","signed-out sessions cannot see the last player's reminder");
+    assert.equal(advisory(981),null,"unreadable agreements must not produce advice");
     clock.dayIndex=3;
     w.dispatchEvent(new w.CustomEvent(event));
     await wait();

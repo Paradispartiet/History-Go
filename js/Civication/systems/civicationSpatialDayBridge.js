@@ -1540,7 +1540,16 @@
       return "<small>" + escapeHtml("Ikke tid til " + LEISURE_ACTIVITIES[kind].duration
         + " min før " + conflict.title + ". " + guidance) + "</small>";
     }
-    return outdoorActivityHtml({ id: placeId }, kind, available?.quote ?? null);
+    const quote=available?.quote;
+    const activity=outdoorActivityHtml({ id: placeId }, kind, quote ?? null);
+    const warning=quote && !quote.completed && W.CivicationPlayerMeetForecast?.leisureArrivalWarning?.(quote.end);
+    const hhmm=n=>String(Math.floor(n/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
+    return activity + (warning
+      ? '<small data-civi-player-meet-leisure-warning>' + escapeHtml(
+        (kind==="library_read"?"Med leseøkten":"Med denne pausen")
+        + " gir ganganslaget ankomst ca. kl. " + hhmm(warning.arrivalMinute)
+        + ", etter spillavtalen kl. " + hhmm(warning.startMinute) + ".") + '</small>'
+      : "");
   }
 
   function decorateLeisure() {

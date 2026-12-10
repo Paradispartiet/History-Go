@@ -73,6 +73,22 @@
   // Read only. No merging of calendars, simulated mail, live location, rewards
   // or automatic travel. The server invitation remains the only agreement.
   let visibleMeetings=new Map();
+  // Gives nearby leisure cards a forecast only. No meeting identity or other
+  // player's position enters the travel, calendar or activity systems.
+  function leisureArrivalWarning(endMinute){
+    const day=startOfDay(), today=gameDate(day);
+    const now=root.CivicationCalendar?.getClock?.()?.currentMinutes;
+    if(!meetingBackend() || !today || !Number.isInteger(now) ||
+        !Number.isInteger(endMinute) || endMinute<=now || endMinute>=1440) return null;
+    const next=[...visibleMeetings.values()]
+      .filter(item=>item.date===today && item.minute>=now)
+      .sort((a,b)=>a.minute-b.minute)[0];
+    const walk=next ? root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK) : null;
+    if(!next || !Number.isInteger(walk) || walk<0 || endMinute+walk<=next.minute) return null;
+    return { arrivalMinute:endMinute+walk, startMinute:next.minute };
+  }
+  (/** @type {any} */ (root)).CivicationPlayerMeetForecast={ leisureArrivalWarning };
+
   function drawAgenda(){
     const active = root.document.activeElement;
     const focusedMeet = active instanceof root.HTMLButtonElement ? active.dataset.civiGameMeetMap : null;
@@ -149,8 +165,8 @@
     visibleMeetings=new Map();
     drawAgenda();
     const backend=meetingBackend();
-    if (!backend?.listInvites || !Number.isSafeInteger(startOfDay())) return;
     try {
+      if (!backend?.listInvites || !Number.isSafeInteger(startOfDay())) return;
       let cursor=0;
       const confirmed=new Map();
       for(let page=0;page<5;page++){
@@ -170,6 +186,9 @@
       visibleMeetings=confirmed;
       drawAgenda();
     } catch { /* Availability of the meeting server never blocks the game. */ }
+    finally {
+      if(request===refreshId) root.dispatchEvent(new root.Event("civi:playerMeetAgendaUpdated"));
+    }
   }
   game.addEventListener("toggle",()=>{
     drawAgenda();
