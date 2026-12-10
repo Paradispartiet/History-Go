@@ -461,15 +461,15 @@
     const allowed = quote?.ok === true && (!quote.crossesPhase || plan.late) && !plan.conflict;
     const forecast = plan.atHome ? "Du er hjemme på Sagene."
       : plan.conflict ? `Går du hjem nå, kan det bli for knapt med tid til ${plan.conflict.title}.`
-      : !quote ? "Du kan avbryte hvis du ikke får fortsette."
+      : !quote ? "Gjør klar resten av hjemturen …"
       : quote.reason === "after_midnight"
-        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Avslutter du dagen her, starter du neste dag på samme sted.`
+        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Du kan avslutte dagen nå og våkne hjemme.`
       : quote.reason === "phase_tasks" && plan.late ? "Gjør ferdig kveldens valg før du går hjem."
       : allowed && quote.resume ? `Ca. ${quote.durationMinutes} min igjen til Sagene. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : allowed ? `Fra ${quote.fromName} til hjemmet på Sagene: ca. ${quote.durationMinutes} min til fots. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : `Ca. ${quote.durationMinutes} min hjem til fots. Hjemturen får ikke plass i denne delen av dagen.`;
     const text = plan.pending
-      ? `Hjemturen er på vent. ${forecast} Fortsett eller avbryt før du avslutter dagen. Tiden du allerede har brukt, får du ikke tilbake.`
+      ? `Hjemturen er på vent. ${forecast}`
       : forecast;
     if (existing?.dataset.signature === text) return;
     const section = existing || doc.createElement("section");
@@ -501,18 +501,6 @@
         if (!answer?.ok && button.isConnected) description.textContent += " Hjemturen kunne ikke fortsette. Prøv igjen.";
       });
       section.append(button);
-    }
-    if (plan.pending) {
-      const cancel = doc.createElement("button");
-      cancel.type = "button";
-      cancel.className = "civi-btn secondary";
-      cancel.textContent = "Avbryt hjemturen";
-      cancel.addEventListener("click", () => {
-        if (!window.CivicationTravelState.cancelMapTrip?.()) {
-          description.textContent = "Hjemturen kunne ikke avbrytes. Prøv igjen.";
-        }
-      });
-      section.append(cancel);
     }
     if (!existing) heading.after(section);
     if (refocus) {

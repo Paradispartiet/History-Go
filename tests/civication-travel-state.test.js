@@ -283,8 +283,10 @@ assert.equal(travel.previewMapTravel(library).reason,"phase","arrival on a phase
 assert.equal(travel.takeMapTravel(library,travel.previewMapTravel(library)).reason,"phase");
 assert.equal(cal.getClock().currentMinutes,895);
 cal.setClock({dayIndex:8,currentMinutes:480,phase:"morning"});
-assert.equal(travel.previewMapTravel(library).durationMinutes,5,"the new day starts where the player actually stayed");
-assert.equal(travel.getCurrentLocation().carriedFromDayIndex,7);
+assert.equal(travel.getCurrentLocation().placeId,travel.getMapHome().id,
+  "a public place visited yesterday does not become an overnight stay");
+assert.equal(travel.previewMapTravel(library).durationMinutes,55,"morning travel starts at home");
+assert.equal(travel.previewMapTravel(library).fromId,travel.getMapHome().id);
 assert.equal(travel.getState().currentLocation.dayIndex,7,"the recorded arrival is not rewritten");
 assert.equal(travel.getState().travelLog.length,1,"a morning rollover is not another trip");
 {
@@ -467,7 +469,9 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1", "hg_civi_calendar_v1"]);
   assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika", "library_read"), null);
   cal.setClock({ dayIndex: 9, currentMinutes: 730 });
-  assert.ok(leisure().some(row => row.id === "deichman_bjorvika" && row.travelMinutes === 0), "a settled location is still usable the next day");
+  assert.equal(travel.getCurrentLocation().placeId,travel.getMapHome().id);
+  assert.ok(!leisure().some(row => row.id === "deichman_bjorvika" && row.travelMinutes === 0),
+    "yesterday's library visit does not grant free travel today");
 
   // MUNCH pilot: the canonical simulated date controls the free evening,
   // not the computer clock or a claimed real-world ticket.
@@ -538,11 +542,13 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(bridge.completeOutdoorActivity(rest).ok,false);
   assert.equal(bridge.outdoorActivityQuote(field.id,"recovery_break").completed,true);
   assert.equal(bridge.leisureSummary().recoveryMinutes,15);
-  cal.setClock({ dayIndex: 184, currentMinutes: 960, dailyFlags: {} });
-  assert.equal(travel.previewMapTravel(field).reason, "already_here");
+  cal.setClock({ dayIndex: 184, phase:"lunch", currentMinutes: 740, dailyFlags: {} });
+  const returnToField = travel.previewMapTravel(field);
+  assert.equal(returnToField.fromId,travel.getMapHome().id);
+  assert.equal(travel.takeMapTravel(field,returnToField).ok,true);
   const second = bridge.outdoorActivityQuote(field.id, "training_endurance");
   assert.equal(second.completed, false);
-  assert.equal(second.end, 1000);
+  assert.equal(second.end, returnToField.arrivalMinute + 40);
   assert.equal(bridge.completeOutdoorActivity(second).ok, true);
   assert.equal(cal.getClock().dailyFlags.civi_leisure_training_day.duration, 40);
 }
@@ -976,6 +982,8 @@ async function testCrossPhaseWalks() {
   adapter.writeTravelState = savedWrite;
   assert.equal(cal.getPhase(),"day_end");
   assert.equal(cal.getClock().currentMinutes,1380);
+  assert.equal(reloaded.cancelMapTrip(),false,"a home walk is not a cancellable visit");
+  assert.equal(reloaded.getActiveMapTrip().quote.placeId,home.id);
   assert.deepEqual(await window.CivicationDayProgression.advancePhaseIfReady(),{advanced:false,reason:"home_walk_pending"},
     "a checkpointed home trip cannot silently disappear into the next day");
   global.dispatchEvent(new CustomEvent("civi:dayCalendarReady"));
@@ -986,24 +994,6 @@ async function testCrossPhaseWalks() {
   assert.equal(reloaded.getCurrentLocation().durationMinutes,50);
   assert.equal(reloaded.getState().travelLog.length,2,"only a completed leg sequence logs one arrival");
   assert.deepEqual(crossed,["day_end"]);
-  // The other player decision must keep elapsed time but no arrival.
-  reset("evening",1355);
-  const cancelQuote = reloaded.previewMapTravel(home);
-  adapter.writeTravelState = value => value.activeTrip?.remaining === 25 ? false : savedWrite(value);
-  try {
-    assert.deepEqual(await reloaded.travelAcrossDayPhase(home,cancelQuote),
-      {ok:false,reason:"storage",paused:true});
-  } finally {
-    adapter.writeTravelState = savedWrite;
-  }
-  global.dispatchEvent(new CustomEvent("civi:dayCalendarReady"));
-  assert.equal(reloaded.cancelMapTrip(),true);
-  assert.equal(reloaded.getActiveMapTrip(),null);
-  assert.equal(cal.getClock().currentMinutes,1380);
-  assert.equal(reloaded.getCurrentLocation().placeId,station.id);
-  assert.equal(reloaded.getState().travelLog.length,1);
-  assert.equal(window.CivicationDayProgression.inspect().reason,"at_last_phase",
-    "cancelling lets the player end the day normally again");
   reset("day_end",1380);
   assert.equal(reloaded.previewMapTravel(home).ok,true,"the last waking hour still permits a home walk");
   assert.equal(reloaded.previewMapTravel(library).reason,"phase","not a general extension for visiting the city");

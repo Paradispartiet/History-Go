@@ -261,13 +261,15 @@
   function getCurrentLocation() {
     const location = getState().currentLocation;
     const clock = root.CivicationCalendar?.getClock?.();
-    // Keep the actual arrival in storage and the travel log. At the start of
-    // a later day the player is still there, without a new arrival or trip.
-    if (location?.status === "arrived" && Number.isInteger(location.dayIndex)
-        && Number.isInteger(clock?.dayIndex) && location.dayIndex > 0
-        && location.dayIndex < clock.dayIndex && mapCoordinates(location.mapCoordinates)) {
-      return { ...location, dayIndex: clock.dayIndex, calendarMinute: 0,
-        carriedFromDayIndex: location.dayIndex };
+    // The last stop is not where the player sleeps. In the absence of an
+    // explicit overnight stay, a new day begins at home. Keep the real
+    // arrival in storage and never record an off-screen journey.
+    if (Number.isInteger(location?.dayIndex) && Number.isInteger(clock?.dayIndex)
+        && location.dayIndex > 0 && location.dayIndex < clock.dayIndex) {
+      return { placeId: MAP_HOME.id, placeName: MAP_HOME.placeName,
+        category: MAP_HOME.category, origin: "simulated_home", status: "arrived",
+        phase: "morning", dayIndex: clock.dayIndex, calendarMinute: 0,
+        mapCoordinates: mapCoordinates(MAP_HOME) };
     }
     return location || null;
   }
@@ -294,7 +296,7 @@
       destination.tripId ||
       `travel-${destination.placeId || "destination"}-${completedAt}`
     );
-    const previousLocation = state.currentLocation || null;
+    const previousLocation = getCurrentLocation();
     const currentLocation = {
       ...destination,
       status: "arrived",
@@ -596,7 +598,8 @@
   }
 
   function cancelMapTrip() {
-    if (mapTripInFlight || !getActiveMapTrip() || !storeMapTrip(null)) return false;
+    const trip = getActiveMapTrip();
+    if (mapTripInFlight || !trip || trip.quote.placeId === MAP_HOME.id || !storeMapTrip(null)) return false;
     dispatch("civi:travelStateUpdated", { state: getState(), source: SOURCE, reason: "map_trip_cancelled" });
     return true;
   }

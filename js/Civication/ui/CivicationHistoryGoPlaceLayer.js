@@ -1357,7 +1357,6 @@
     }
     const home = location.origin === "simulated_home";
     const position = home ? "Hjemme på Sagene"
-      : location.carriedFromDayIndex ? `Du er fortsatt ved ${location.placeName}`
       : `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)}`;
     const label = `${position} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
     const bridge = /** @type {any} */ (window).CivicationSpatialDayBridge;
