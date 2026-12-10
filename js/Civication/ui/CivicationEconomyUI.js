@@ -291,6 +291,40 @@
         statement.appendChild(details);
       } else statement.appendChild(node("p", "Betalingsoversikten er ikke tilgjengelig. Lagret historikk eller spillmåned kunne ikke bekreftes."));
       panel.appendChild(statement);
+      const firstGameDate = root.CivicationCalendar?.getGameDate?.(1);
+      const previousStatements = typeof firstGameDate === "string"
+        ? root.CivicationNokBudget?.previousMonthlyCashFlows?.(wallet, month?.id, firstGameDate.slice(0,7),
+          (/** @type {number} */ dayIndex) => root.CivicationCalendar?.getGameDate?.(dayIndex))
+        : null;
+      if (Array.isArray(previousStatements) && previousStatements.length) {
+        const past = node("details");
+        past.setAttribute("data-nok-previous-statements", "");
+        past.appendChild(node("summary", "Tidligere spillmåneder (" + previousStatements.length + ")"));
+        past.appendChild(node("p", "Registrerte betalinger, ikke budsjettanslag eller historisk saldo."));
+        for (const flow of previousStatements) {
+          const period = node("details");
+          period.appendChild(node("summary", flow.monthId + " · inn minus ut: " + money(flow.netCents/100) + " kr"));
+          period.appendChild(node("p", "Utbetalt lønn: " + money(flow.incomeCents/100)
+            + " kr · utgifter: " + money(flow.expenseCents/100) + " kr"));
+          period.appendChild(node("p", "Regninger: " + money(flow.invoiceCents/100)
+            + " kr · varekjøp: " + money(flow.groceryCents/100)
+            + " kr · transport: " + money(flow.transportCents/100)
+            + " kr · restaurant: " + money(flow.restaurantCents/100)
+            + " kr · kultur: " + money(flow.cultureCents/100) + " kr"));
+          if (!flow.entries.length) period.appendChild(node("p", "Ingen registrerte betalinger."));
+          for (const entry of flow.entries) {
+            const row = node("p", entry.dateISO + " · " + entry.label + " · "
+              + (entry.category === "salary" ? "+" : "−") + money(entry.amountCents/100) + " kr");
+            row.style.overflowWrap = "anywhere";
+            period.appendChild(row);
+          }
+          past.appendChild(period);
+        }
+        panel.appendChild(past);
+      } else if (previousStatements === null && month?.id && typeof firstGameDate === "string"
+          && firstGameDate.slice(0,7) < month.id) {
+        panel.appendChild(node("p", "Tidligere månedsregnskap kunne ikke bekreftes."));
+      }
       const days = /** @type {Array<Record<string, any>>} */ (Array.isArray(nok.earnedDays) ? nok.earnedDays : []);
       const earned = days.filter(d => d.monthId === month?.id);
       const sum = (/** @type {string} */ key) => earned.every(d => Number.isSafeInteger(d[key]))
