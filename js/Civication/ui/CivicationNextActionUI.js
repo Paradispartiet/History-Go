@@ -1119,6 +1119,9 @@
     const action = getCurrentAction();
     const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
     const appointment = spatial?.getAppointmentForAction?.(mailId);
+    const isStandaloneLifeReply = action?.source === "inbox"
+      && window.CivicationMailEngine?.getMail?.(mailId)?.event?.source_type === "life"
+      && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
     answerDebugContext = {
       mailId,
       choiceId,
@@ -1205,9 +1208,9 @@
           try { window.showToast?.(String(answerResult.feedback)); } catch (_e) {}
         }
         dispatchNextActionUpdates();
-        // A dismissal changes the day, but reading it does not use up the
-        // rest of the shift. Let the player return to Min dag at the same time.
-        if (answerResult?.careerOutcomeStatus === "FIRED") {
+        // Reading a dismissal or sending a standalone reply is not a phase
+        // choice. Return to Min dag with the rest of that time still available.
+        if (answerResult?.careerOutcomeStatus === "FIRED" || isStandaloneLifeReply) {
           close();
           return answerResult;
         }

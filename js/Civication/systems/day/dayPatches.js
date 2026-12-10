@@ -557,7 +557,9 @@ async function dayPatchesAnswerMiddleware(ctx, proceed) {
   // In the integrated pilots, a reply is not permission to skip a
   // Life Story phase. The same phase controller owns both mail and story.
   const storyClockOwnsPhase = window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
-    || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true;
+    || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
+    || (pending?.event?.source_type === "life"
+      && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true);
   if (!dailyRuntimeEvent && !storyClockOwnsPhase) {
     if (phaseTag === "morning") {
       cal.markDailyFlag?.("morning_done", true);

@@ -49,3 +49,38 @@ test("restored mail exposes its real choices only after the answer engine starts
     assert.ok(button());
   } finally { dom.window.close(); }
 });
+
+test("a standalone jobless reply leaves time for the rest of the morning", async () => {
+  for (const { source, sourceType, privateFallback, expectedAdvances } of [
+    {source:"inbox",sourceType:"life",privateFallback:true,expectedAdvances:0},
+    {source:"inbox",sourceType:"life",privateFallback:false,expectedAdvances:1},
+    {source:"day_phase",sourceType:"daily_private_phase",privateFallback:true,expectedAdvances:1}
+  ]) {
+    const dom = new JSDOM('<section id="civiInboxSection"><div class="civi-section-body"></div></section>', {
+      url:"https://example.invalid/Civication.html",runScripts:"outside-only"
+    });
+    const w = dom.window;
+    try {
+      let mail = {id:"morning-mail",source,phase:"morning",status:"pending",isAnswerable:true,
+        subject:"Forespørsel",choices:[{id:"C",label:"Takk nei"}]};
+      let advances = 0;
+      const replies = [];
+      w.CivicationLifestoryUI = { usesJoblessPrivateFallback: () => privateFallback };
+      w.CivicationNextActionSelector = { getCurrent: () => mail };
+      w.CivicationMailEngine = {
+        getMail: id => ({id,event:{id,source_type:sourceType}}),
+        isAnswerEngineReady: () => true,
+        answerMail: async (id,choice) => {replies.push([id,choice]);mail = null;return {ok:true};}
+      };
+      w.CivicationDayProgression = {
+        inspect: () => ({phase:"morning",canAdvance:true}),
+        advancePhaseIfReady: async () => {advances++;return {advanced:false};}
+      };
+      w.eval(readFileSync("js/Civication/ui/CivicationNextActionUI.js","utf8"));
+      const result = await w.CivicationNextActionUI.answerCurrent("morning-mail","C");
+      assert.equal(result.ok,true,String(result.reason || "") + ": " + String(result.error?.stack || ""));
+      assert.deepEqual(replies,[["morning-mail","C"]]);
+      assert.equal(advances,expectedAdvances);
+    } finally { dom.window.close(); }
+  }
+});
