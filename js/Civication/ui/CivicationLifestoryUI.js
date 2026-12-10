@@ -421,15 +421,24 @@
     } : null;
   }
 
+  function calendarWaitKind(scene = null) {
+    if (hasRetailCalendarRhythm()) return "retail";
+    if (isJoblessRhythmPilot()) return "jobless";
+    const phase = window.CivicationCalendar?.getPhase?.();
+    const canFinishEvening = state?.dagFerdig === true
+      && ["lunch", "afternoon", "dinner", "evening"].includes(phase);
+    return typeof window.CivicationDayProgression?.advancePhaseIfReady === "function"
+      ? mappedStoryRhythmKind(scene, canFinishEvening) : null;
+  }
+
   function ownsCalendarWait() {
     const scene = state && content && window.CivicationLifestoryRunner?.selectNextScene?.(state, content);
-    return isJoblessRhythmPilot() || hasRetailCalendarRhythm()
-      || (mappedStoryRhythmKind(scene) && typeof window.CivicationDayProgression?.advancePhaseIfReady === "function");
+    return !!calendarWaitKind(scene);
   }
 
   let calendarAdvanceInFlight = false;
   function renderCalendarWait(phase, scene = null) {
-    const attr = hasRetailCalendarRhythm() ? "retail" : isJoblessStoryDay() ? "jobless" : mappedStoryRhythmKind(scene);
+    const attr = calendarWaitKind(scene) || (isJoblessStoryDay() ? "jobless" : mappedStoryRhythmKind(scene));
     const ready = window.CivicationDayProgression?.inspect?.()?.canAdvance;
     const advice = window.CivicationSpatialDayBridge?.culturePhaseAdvanceAdvice?.(phase);
     const target = { forenoon: "formiddagen", workday: "arbeidsdagen", lunch: "lunsjen", afternoon: "ettermiddagen", dinner: "middagstid", evening: "kvelden", day_end: "dagslutt" }[advice?.phase || phase];
@@ -506,19 +515,19 @@
 
   // Run private scenes and the Lilleborg handover on the shared day clock,
   // without changing the saved phase of a standalone story.
-  function mappedStoryRhythmKind(scene) {
-    if (!scene || EXPLICIT_ROLE_ID || shellStoryUnavailable() || !getShellDay()
+  function mappedStoryRhythmKind(scene, finishedForToday = false) {
+    if ((!scene && !finishedForToday) || EXPLICIT_ROLE_ID || shellStoryUnavailable() || !getShellDay()
         || getShellDay() !== state?.kalenderDag) return null;
-    const privateThread = (content?.threads || []).some(t => t.id === scene.threadId && t.type === "privatliv");
+    const privateThread = (content?.threads || []).some(t => t.id === scene?.threadId && t.type === "privatliv");
     const active = window.CivicationState?.getActivePosition?.();
-    if (privateThread && content?.personalOnly && active?.employer_context?.source === "museum_commute_pilot") {
+    if ((privateThread || finishedForToday) && content?.personalOnly && active?.employer_context?.source === "museum_commute_pilot") {
       return "museum-private";
     }
     // This context is already persisted when the day-flow UI is still loading.
     const hasLilleborgShift = state?.rolle === "renholder" && active?.employer_context?.source === "renholder_commute_pilot"
       && active.employer_context.place_id === "lilleborg_fabrikker";
-    const timedShiftScene = scene.id === "ren_u2_d9_kari_mottak" || LILLEBORG_SCHEDULED_STORY_PHASES.has(scene.id);
-    return hasLilleborgShift && (privateThread || timedShiftScene) ? "cleaning-calendar" : null;
+    const timedShiftScene = scene?.id === "ren_u2_d9_kari_mottak" || LILLEBORG_SCHEDULED_STORY_PHASES.has(scene?.id);
+    return hasLilleborgShift && (privateThread || timedShiftScene || finishedForToday) ? "cleaning-calendar" : null;
   }
 
   function hasMappedCleaningPosition(active) {
@@ -2786,7 +2795,10 @@
       ? '<section class="civi-lifestory-scene" data-lifestory-culture-hold><h3>Du er på '
         + escapeHtml(occupation.title)
         + '</h3><p>Fortsett arrangementet i Min dag. Dagens løse tråder venter på deg etterpå.</p></section>' : "";
-    const needsClose = (jobless || retail) && view.dagFerdig && window.CivicationCalendar?.getPhase?.() !== "day_end";
+    // A completed private story can precede the end of the mapped workday.
+    // Keep the normal phase control reachable, including the appointment warning.
+    const needsClose = view.dagFerdig && (jobless || retail || !!calendarWaitKind())
+      && window.CivicationCalendar?.getPhase?.() !== "day_end";
     const summaryHtml = view.dagFerdig && !paused && !needsClose ? renderSummaryHtml(view) : "";
     const personalBanner = shellStory?.status === "private-only"
       ? '<section class="civi-lifestory-personal-mode" data-lifestory-personal-only>'
