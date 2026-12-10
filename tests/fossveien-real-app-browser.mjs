@@ -94,8 +94,12 @@ const modes = [
   {name:'ipad-webkit-834',engine:webkit,width:834,height:1112,mobile:true,touch:true},
   {name:'desktop-1440',engine:chromium,width:1440,height:1000,mobile:false,touch:false}
 ];
+const modeFilter = process.env.HG_FOSSVEIEN_BROWSER_MODE;
+const selectedModes = modeFilter ? modes.filter(mode=>mode.name===modeFilter) : modes;
+assert.ok(selectedModes.length,'Unknown browser mode: '+modeFilter);
+const failures=[];
 try {
-  for (const mode of modes) {
+  for (const mode of selectedModes) {
     const browser = await mode.engine.launch({
       headless:true,
       ...(mode.engine === chromium ? {args:['--no-sandbox','--disable-dev-shm-usage']} : {})
@@ -231,12 +235,14 @@ try {
           throw error;
         }
         assert.equal((await modal.locator('.nature-card-latin').innerText()).trim(),asset.latin);
+        await collection.waitFor({state:'hidden',timeout:15000});
         await page.waitForFunction(name=>Array.from(document.querySelectorAll('#natureCard img')).some(img=>img.src.includes(name)&&img.complete&&img.naturalWidth>0),asset.path.split('/').at(-1),{timeout:30000});
         assert.ok((await modal.locator('.nature-card-image-credit').innerText()).includes(asset.disclosure));
         assert.ok((await modal.locator('.nature-card-image-credit').innerText()).includes(asset.credit));
         assert.equal(await modal.locator('.nature-card-image-credit a').getAttribute('href'),asset.sourcePage);
         assert.equal(await modal.locator('.nature-card-inner').getAttribute('data-documented-image'),'true');
         await page.screenshot({path:`${outDir}/${mode.name}-${asset.id}.png`});
+        await modal.locator('.nature-card-close').click({trial:true,timeout:15000});
         await modal.locator('.nature-card-close').click({timeout:15000});
         await modal.waitFor({state:'hidden',timeout:15000});
         console.log('PASS',mode.name,'canonical fauna member',asset.id,'with credit and disclosure');
@@ -302,11 +308,15 @@ try {
       assert.deepEqual(quizFailures,[],mode.name + ': failed local quiz requests');
       assert.deepEqual(actualAppErrors,[],mode.name + ': page errors');
       console.log('PASS', mode.name, 'PlaceCard photo, QuizCard flip/expand, fullquiz route, Fagverk');
+    } catch(error) {
+      console.error('FAIL',mode.name,error);
+      failures.push(mode.name+': '+String(error));
     } finally {
       await context.close();
       await browser.close();
     }
   }
+  assert.deepEqual(failures,[],'Fossveien real app browser failures');
 } finally {
   await new Promise(resolve => server.close(resolve));
 }

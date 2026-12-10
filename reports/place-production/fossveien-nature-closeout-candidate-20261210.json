@@ -1,0 +1,157 @@
+{
+  "schema": "history_go_fossveien_nature_closeout_candidate_v1",
+  "place_id": "fossveien_elvestrekning",
+  "category": "natur",
+  "review_date": "2026-12-10",
+  "reviewed_head": "fba4667be5d181012aae278162cd79fca7077ea6",
+  "status": "candidate_pending_review",
+  "canonical_scope": {
+    "source_file": "data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json",
+    "anchor": [
+      59.9232309947939,
+      10.753360734775319
+    ],
+    "south_crossing_osm_way": 4826556,
+    "north_crossing_osm_way": 3236542,
+    "clipped_length_m": 584.8,
+    "street_identity_source": "https://oslobyleksikon.no/side/Fossveien",
+    "river_geometry_source": "https://www.openstreetmap.org/way/80915045",
+    "note": "Street extent supports naming; river segment boundary is owned by existing canonical segmentScope, not independently established by street description. Existing geometry unchanged."
+  },
+  "baseline": {
+    "active_mapping_files_checked": 5,
+    "active_mapping_owner": "data/natur/nature_oslo_expansion_place_map.json",
+    "flora": [],
+    "fauna": [
+      "emne_fauna_laks",
+      "emne_fauna_orret"
+    ],
+    "route_id": "akerselva_grontdrag",
+    "nearby_place_ids": [
+      "elvestrekning_bla_brenneriveien",
+      "nedre_foss",
+      "kuba_parken"
+    ],
+    "profile_status": "not_confirmed",
+    "current_workcard": "not_present",
+    "legacy_year": 1890
+  },
+  "collections": {
+    "map": {
+      "status": "pending_runtime_review",
+      "evidence": "Canonical clipped river geometry and existing Akerselva routeId. This is not proof that a dedicated nature map exists or works.",
+      "next": "Resolve route geometry and verify dedicated map and preview, not main-map zoom."
+    },
+    "flora": {
+      "status": "BLOCKED",
+      "rejected_candidates": [
+        {
+          "source": "data/natur/nature_place_map_candidates.json",
+          "species": "Cardamine hirsuta",
+          "candidate_id": "emne_flora_villkarse",
+          "candidate_anchor": [
+            59.9218,
+            10.7391
+          ],
+          "locality": "Hammersborg, Stensberggata",
+          "year": 2007,
+          "reason": "Old query points outside Fossveien; no valid local evidence."
+        },
+        {
+          "source": "data/natur/nature_oslo_expansion_place_map.json",
+          "candidate_id": "emne_flora_snobaer",
+          "reason": "Existing Kuba park mapping is not a documented observation inside Fossveien segment. Do not transfer automatically."
+        }
+      ],
+      "reviewed_sources": [
+        {
+          "url": "https://naturvernforbundet.no/content/uploads/2023/07/Naturkart-for-Akerselva-nedre-del.pdf",
+          "title": "Naturkart for Akerselva nedre del",
+          "publication_year": 2009,
+          "pages_inspected": [
+            12,
+            14,
+            15,
+            16,
+            17
+          ],
+          "result": "Post 7 is north of Sannergata; post 8 and 9 lie further south. No sufficiently precise match to the clipped segment established from the map. Published species descriptions are historical, not proof of current presence."
+        },
+        {
+          "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+          "result": "Documents rain gardens and park restoration but does not establish named plant species."
+        },
+        {
+          "url": "https://doga.no/forbilder-og-eksempler/nedre-foss-bypark",
+          "result": "Documents rainwater routing and plant beds; no reliable species identification."
+        }
+      ],
+      "next": "Query Artskart against corrected clipped geometry (not old anchor), check date, precision, habitat, exact taxon, existing canonical ID and image provenance. No filler.",
+      "query_result": {
+        "run_id": 48542080360,
+        "filter_tests": "5/5",
+        "artskart": {
+          "raw_records": 2400,
+          "pages": 12,
+          "complete": false,
+          "qualified_candidates": 0
+        },
+        "gbif": {
+          "raw_records": 284,
+          "pages": 2,
+          "complete": true,
+          "qualified_candidates": 0
+        },
+        "artifact_id": 16405622192,
+        "interpretation": "No qualified candidates under initial filter; audit nested flora registry, pagination, taxon-name and precision parsing before drawing conclusions. No claim of absence."
+      }
+    },
+    "fauna": {
+      "status": "materialized_pending_browser_and_visual_review",
+      "species": [
+        "emne_fauna_laks",
+        "emne_fauna_orret"
+      ],
+      "source": "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6",
+      "observation_year": 2015,
+      "report_year": 2016,
+      "scope": "Research stretch Nedre Foss–Seilduksfossen in report terminology; not current population census.",
+      "browser_run": "https://github.com/Paradispartiet/History-Go/actions/runs/48540201542",
+      "next": "Confirm both canonical species cards, image provenance, visual presentation and real member preview.",
+      "browser_evidence": {
+        "run_id": 48545596308,
+        "first_species": "emne_fauna_laks",
+        "result": "Reached correct species detail, image and attribution assertions before close-button timeout; collection z-index 10000 intercepts detail modal z-index 2000.",
+        "remaining": "Correct popup transition, both cards, all browser modes and visual review."
+      }
+    },
+    "destinations": {
+      "status": "candidate_pending_materialization_and_preview",
+      "candidates": [
+        {
+          "id": "nedre_foss",
+          "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+          "reason": "Adjacent waterfall/park history and public riverside path; preserve distinct existing historical place."
+        },
+        {
+          "id": "kuba_parken",
+          "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/nedre-foss-park/",
+          "reason": "Named park linked by riverside walking path; existing canonical place confirmed."
+        },
+        {
+          "id": "elvestrekning_bla_brenneriveien",
+          "reason": "Already in nature_profile nearby_place_ids, but not confirmed as independently suitable destination in this review."
+        }
+      ],
+      "next": "Resolve actual destination owner and images, check member click navigation; do not equate nearby IDs with finished destination collection."
+    }
+  },
+  "remaining": {
+    "brands": "Historical emblem found; reproduction rights unresolved; keep inactive.",
+    "factual_review": "37 registered claims and prior source review recorded in PR comment 7581371657; geographic coverage and legacy year still open.",
+    "editorial_review": "pending",
+    "read_first_preflight": "not recorded; no PASS claimed. Full canonical rule set and actual workflow/workcard required before confirming profile.",
+    "production": "Not merged; no release claim."
+  },
+  "notes": "Research candidate only. No source data, mapping, profile, approvals or existing IDs changed. Integrate with actual workcard after SHA-locked CI."
+}
