@@ -20,6 +20,7 @@ function runTests(lesson,createPractice){
   test("write failure not success",()=>assert(!createPractice(lesson,{getState:()=>({}),setState:()=>{throw Error("quota");}}).submit("x",["B","B","A"]).ok,"quota"));
   test("silent storage failure not success",()=>assert(!createPractice(lesson,{getState:()=>({}),setState:()=>{}}).submit("x",["B","B","A"]).ok,"silent"));
   test("score is recomputed from answers",()=>{const row={version:lesson.version,moduleId:lesson.id,attempts:[{id:"x",answers:["A","A","B"],score:3,passed:true}]};assert(!createPractice(lesson,{getState:()=>({academy_practice_v1:[row]}),setState:()=>{}}).progress().latest.passed,"tamper score");});
+  test("sparse answer array rejected",()=>{const before=writes;assert(!s.submit("sparse",Array(3)).ok&&writes===before,"sparse");});
   return tests;
 }
 const results=runTests(lesson,createPractice);for(const name of results)console.log('PASS '+name);console.log(results.length+' tests passed');
