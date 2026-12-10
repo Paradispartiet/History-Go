@@ -43,7 +43,7 @@ function createPortfolio(root){
   for(const item of positions){
    const p=identity(item.p);if(!p||seen.has(p.id))continue;seen.add(p.id);
    const days=list.filter(x=>x.employmentId===p.id).map(x=>x.day).sort((a,b)=>Number(a.split(":")[1])-Number(b.split(":")[1]));
-   attestations.push({employmentId:p.id,title:p.title,career:p.career,role:p.role,employerId:p.employerId,employerName:str(item.p.brand_name),start:p.start,end:item.active?"":str(item.p.ended_at),active:item.active,days,referenceEligible:!!p.employerId&&days.length>=5});
+   attestations.push({employmentId:p.id,title:p.title,career:p.career,role:p.role,employerId:p.employerId,employerName:str(item.p.brand_name),start:p.start,end:item.active?"":str(item.p.ended_at),active:item.active,days,referenceEligible:!item.active&&!!p.employerId&&Number.isFinite(Date.parse(item.p.ended_at))&&Date.parse(item.p.ended_at)>=Date.parse(p.start)&&days.length>=5});
   }
   return {ok:true,attestations};
  }
