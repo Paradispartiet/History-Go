@@ -2168,7 +2168,8 @@
       'aria-labelledby="psychologyPrivateBackupHeading">' +
       '<h3 id="psychologyPrivateBackupHeading">Min krypterte sikkerhetskopi</h3>' +
       '<p class="psychology-room-muted">Lagre Tankeverksted-notater og Mitt indre kart i én passordkryptert fil. ' +
-      'Du velger selv når du laster den ned. Standardfilen inneholder ikke screening, profil eller sjudagersløp. Velg komplett lokalt arkiv for å inkludere disse ved flytting til PsykoRom. Komplett arkiv skal ikke lastes opp i AHA-kontohvelvet.</p>' +
+      'Du velger selv når du laster den ned. Standardfilen inneholder ikke screening, profil eller sjudagersløp. Velg komplett lokalt arkiv for å inkludere disse ved flytting til Psyko. Komplett arkiv skal ikke lastes opp i AHA-kontohvelvet.</p>' +
+      '<p class="psychology-room-privacy">Dette er det gamle lokale arkivet i History Go. Last ned en kryptert sikkerhetskopi før du åpner <a href="https://aha-echonet.github.io/Psyko/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">nye Psyko</a>. Gjenopprett bare i et tomt lokalt arkiv. Ingen data flyttes automatisk.</p>' +
       '<form id="psychologyPrivateBackupExport" class="psychology-room-form">' +
       '<label>Velg passord (minst 12 tegn)<input type="password" name="password" minlength="12" ' +
       'maxlength="512" autocomplete="new-password" required></label>' +
@@ -2198,7 +2199,7 @@
       '<h4>Kryptert kontohvelv i AHA – begrenset pilot</h4>' +
       '<p>Ordinær kontolagring er ikke åpnet. Bare godkjente pilotkontoer kan laste opp, og da kun syntetiske testfiler. Ikke bruk ekte private refleksjoner.</p>' +
       '<p>Åpne AHA separat. Ingen fil, tekst eller passord følger med lenken. Du velger selv filen i AHA.</p>' +
-      '<a href="https://aha-echo-net.vercel.app/psykologi-vault.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Åpne kontohvelvets testpilot (ny fane)</a>' +
+      '<a href="https://echonetaha.github.io/AHA-EchoNet/psykologi-vault.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Åpne kontohvelvets testpilot (ny fane)</a>' +
       '</div></section>';
   }
 
