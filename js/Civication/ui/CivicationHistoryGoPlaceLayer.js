@@ -1337,9 +1337,11 @@
       cancel.addEventListener("click", () => {
         if (travel.cancelMapTrip?.()) document.getElementById("btnCiviDayMap")?.focus();
       });
-      status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
+      const home = trip.place.id === travel.getMapHome?.()?.id;
+      if (home) status.replaceChildren("Hjemturen er på vent. Fortsett under Hjemreise, eller avbryt. ", cancel);
+      else status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
       status.hidden = false;
-      if (refocus) button.focus({ preventScroll: true });
+      if (refocus) (home ? cancel : button).focus({ preventScroll: true });
       return;
     }
     const location = travel?.getCurrentLocation?.();

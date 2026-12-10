@@ -332,7 +332,14 @@
     // that is not readable yet is not an empty or completed day.
     const restoringDayEnd = phase === "day_end" && !getBuilderInspect()
       && Array.isArray(window.CivicationState?.getState?.()?.mail_day_runtime_v1?.items);
-    if (restoringDayEnd) {
+    const travel = window.CivicationTravelState;
+    const homeId = travel?.getMapHome?.()?.id;
+    const homeWalkPending = phase === "day_end" && homeId
+      && travel.getActiveMapTrip?.()?.quote?.placeId === homeId;
+    if (homeWalkPending) {
+      canAdvance = false;
+      reason = "home_walk_pending";
+    } else if (restoringDayEnd) {
       canAdvance = false;
       reason = "restoring_day_end";
     } else if (!nextPhase) {

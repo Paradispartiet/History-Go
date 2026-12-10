@@ -960,5 +960,41 @@ async function testCrossPhaseWalks() {
   reset("evening",1375);
   assert.equal((await go(library)).reason,"phase","a trip cannot start a new day or skip the daily summary");
   assert.equal(cal.getClock().dayIndex,7);
+  // Verify the home-only extension. Until 23:00 the normal calendar
+  // phase checkpoint owns the transition; midnight is still a hard stop.
+  const home = reloaded.getMapHome();
+  reset("evening",1355);
+  items = required("evening");
+  assert.equal(reloaded.previewMapTravel(home).reason,"phase_tasks");
+  assert.equal(cal.getClock().currentMinutes,1355);
+  items = [];
+  const homeQuote = reloaded.previewMapTravel(home);
+  assert.equal(homeQuote.arrivalMinute,1405);
+  assert.equal(homeQuote.crossesPhase,true);
+  adapter.writeTravelState = value => value.activeTrip?.remaining === 25 ? false : savedWrite(value);
+  assert.equal((await reloaded.travelAcrossDayPhase(home,homeQuote)).reason,"storage");
+  adapter.writeTravelState = savedWrite;
+  assert.equal(cal.getPhase(),"day_end");
+  assert.equal(cal.getClock().currentMinutes,1380);
+  assert.deepEqual(await window.CivicationDayProgression.advancePhaseIfReady(),{advanced:false,reason:"home_walk_pending"},
+    "a checkpointed home trip cannot silently disappear into the next day");
+  global.dispatchEvent(new CustomEvent("civi:dayCalendarReady"));
+  assert.equal(reloaded.previewMapTravel(home).durationMinutes,25);
+  assert.equal((await reloaded.travelAcrossDayPhase(home,reloaded.previewMapTravel(home))).ok,true);
+  assert.equal(cal.getClock().dayIndex,7);
+  assert.equal(cal.getClock().currentMinutes,1405);
+  assert.equal(reloaded.getCurrentLocation().durationMinutes,50);
+  assert.equal(reloaded.getState().travelLog.length,2,"only a completed leg sequence logs one arrival");
+  assert.deepEqual(crossed,["day_end"]);
+  reset("day_end",1380);
+  assert.equal(reloaded.previewMapTravel(home).ok,true,"the last waking hour still permits a home walk");
+  assert.equal(reloaded.previewMapTravel(library).reason,"phase","not a general extension for visiting the city");
+  reset("day_end",1390);
+  const atMidnight = reloaded.previewMapTravel(home);
+  assert.equal(atMidnight.arrivalMinute,1440);
+  assert.equal(atMidnight.reason,"after_midnight");
+  assert.equal(reloaded.takeMapTravel(home,atMidnight).ok,false);
+  assert.equal(cal.getClock().dayIndex,7);
+  assert.equal(reloaded.getState().travelLog.length,1);
   console.log("Cross-phase map walking preserves required choices and charges each segment once.");
 }

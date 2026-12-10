@@ -409,10 +409,19 @@
     return progression?.advancePhaseIfReady ? progression : null;
   }
 
+  function mapPhaseBoundary(placeId, clock) {
+    // Only the explicit walk home can use the last waking hour. Ordinary map
+    // trips and day settlement keep their existing end-of-day permissions.
+    return placeId === MAP_HOME.id && clock?.phase === "day_end" ? 1440
+      : root.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+  }
+
   function tripQuoteAtClock(quote, clock, phaseEndMinute) {
     const crossesPhase = quote.arrivalMinute >= phaseEndMinute;
-    const dayEnd = root.CivicationCalendar?.getMapTravelDayEndMinute?.() ?? 1440;
+    const home = quote.placeId === MAP_HOME.id;
+    const dayEnd = home ? 1440 : root.CivicationCalendar?.getMapTravelDayEndMinute?.() ?? 1440;
     const output = { ...quote, phase: clock.phase, phaseEndMinute, crossesPhase };
+    if (home && quote.arrivalMinute >= dayEnd) return { ...output, ok: false, reason: "after_midnight" };
     if (!Number.isFinite(phaseEndMinute) || quote.arrivalMinute >= dayEnd ||
       (crossesPhase && !mapTransition())) return { ...output, ok: false, reason: "phase" };
     if (crossesPhase && !mapTransition().inspect?.()?.canAdvance) {
@@ -445,7 +454,7 @@
     const placeId = place?.id == null ? "" : String(place.id).trim();
     const dayIndex = Number(clock?.dayIndex);
     const departureMinute = Number(clock?.currentMinutes);
-    const phaseEnd = calendar?.getCurrentPhaseEndMinute?.();
+    const phaseEnd = mapPhaseBoundary(placeId, clock);
     // The approved commute itself is the morning obligation. Capture arrival
     // on the same clock without answering its mail or starting the shift.
     // Keep other map destinations on the normal phase boundary.
@@ -551,7 +560,7 @@
           trip = { ...trip, remaining: pendingMinutes(trip, clock), leg: null };
           if (!storeMapTrip(trip)) return fail("storage");
         }
-        const boundary = calendar.getCurrentPhaseEndMinute();
+        const boundary = mapPhaseBoundary(trip.quote.placeId, clock);
         const next = resumeQuote(trip, clock, boundary);
         if (!next.ok) return fail(next.reason);
         if (!next.crossesPhase) {

@@ -434,16 +434,19 @@
     const clock = calendar()?.getClock?.();
     const home = travel?.getMapHome?.();
     const here = travel?.getCurrentLocation?.();
-    if (!home || !bridge || !clock || here?.status !== "arrived" || here.dayIndex !== clock?.dayIndex
-        || !["lunch", "afternoon", "dinner", "evening"].includes(clock.phase)
+    const trip = travel?.getActiveMapTrip?.();
+    if (!home || !bridge || !clock || here?.status !== "arrived" || here.dayIndex !== clock.dayIndex
+        || !["lunch", "afternoon", "dinner", "evening", "day_end"].includes(clock.phase)
         || clock.cultureEventProgress?.dayIndex === clock.dayIndex
-        || travel.getActiveMapTrip?.()) return null;
+        || (trip && trip.quote.placeId !== home.id)) return null;
     if (here.placeId === home.id) return { atHome: true };
-    if (!Array.isArray(window.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
-        || !bridge.canTakeAfterShiftPause?.()) return null;
+    const late = ["evening", "day_end"].includes(clock.phase);
+    if (!Array.isArray(window.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return null;
     const quote = travel.previewMapTravel?.(home);
     if (!Number.isInteger(quote?.durationMinutes) || quote.durationMinutes < 1) return null;
-    return { home, quote, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
+    if (clock.phase !== "day_end" && !bridge.canTakeAfterShiftPause?.()
+        && !(late && quote.reason === "phase_tasks")) return null;
+    return { home, quote, late, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
   }
 
   function renderHomeWalk() {
@@ -454,9 +457,13 @@
     const plan = homeWalkPlan();
     if (!plan) { existing?.remove(); return; }
     const quote = plan.quote;
-    const allowed = quote?.ok === true && !quote.crossesPhase && !plan.conflict;
+    const allowed = quote?.ok === true && (!quote.crossesPhase || plan.late) && !plan.conflict;
     const text = plan.atHome ? "Du er hjemme på Sagene."
       : plan.conflict ? `Går du hjem nå, kan det bli for knapt med tid til ${plan.conflict.title}.`
+      : quote.reason === "after_midnight"
+        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Avslutter du dagen her, starter du neste dag på samme sted.`
+      : quote.reason === "phase_tasks" && plan.late ? "Gjør ferdig kveldens valg før du går hjem."
+      : allowed && quote.resume ? `Ca. ${quote.durationMinutes} min igjen til Sagene. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : allowed ? `Fra ${quote.fromName} til hjemmet på Sagene: ca. ${quote.durationMinutes} min til fots. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : `Ca. ${quote.durationMinutes} min hjem til fots. Hjemturen får ikke plass i denne delen av dagen.`;
     if (existing?.dataset.signature === text) return;
@@ -473,12 +480,17 @@
       const button = doc.createElement("button");
       button.type = "button";
       button.className = "civi-btn";
-      button.textContent = "Gå hjem til Sagene";
-      button.addEventListener("click", () => {
+      button.textContent = quote.resume ? "Fortsett hjem til Sagene" : "Gå hjem til Sagene";
+      button.addEventListener("click", async () => {
         const fresh = homeWalkPlan();
-        if (!fresh?.quote?.ok || fresh.quote.crossesPhase || fresh.conflict) return;
-        window.CivicationTravelState.takeMapTravel(fresh.home, quote);
+        if (!fresh?.quote?.ok || (fresh.quote.crossesPhase && !fresh.late) || fresh.conflict) return;
+        button.disabled = true;
+        const travel = window.CivicationTravelState;
+        const answer = quote.crossesPhase || quote.resume
+          ? await travel.travelAcrossDayPhase(fresh.home, quote) : travel.takeMapTravel(fresh.home, quote);
+        button.disabled = false;
         renderHomeWalk();
+        if (!answer?.ok && button.isConnected) description.textContent += " Hjemturen kunne ikke fortsette. Prøv igjen.";
       });
       section.append(button);
     }
