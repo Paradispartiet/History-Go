@@ -7,7 +7,9 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
-  z-index: 2000;
+  /* Nature detail is a child interaction of the collection popup (10000).
+     Keep it above that popup but below reward popups (10060). */
+  z-index: 10050;
   display: flex;
   align-items: flex-start;
   justify-content: center;

@@ -324,16 +324,6 @@
     const bio = await ensureNatureLoaded();
     const item = kind === "fauna" ? bio.faunaById[id] : bio.floraById[id];
     if (!item || !target.isConnected) return;
-    // A canonical round popup sits above the nature modal in the shared
-    // layer stack. Use its own close control before opening the detail,
-    // matching People and other collection-to-detail navigation.
-    const collection = target.closest(".hg-popup.placecard-round-popup");
-    if (collection) {
-      const close = collection.querySelector("[data-close-popup]");
-      if (!(close instanceof HTMLElement)) return;
-      close.click();
-      if (collection.isConnected) return;
-    }
     showNatureItemPopup(item, kind);
   }, true);
 

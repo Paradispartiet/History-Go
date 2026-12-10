@@ -235,13 +235,21 @@ try {
           throw error;
         }
         assert.equal((await modal.locator('.nature-card-latin').innerText()).trim(),asset.latin);
-        await collection.waitFor({state:'hidden',timeout:15000});
+        // A detail can overlay its parent collection. Require the actual
+        // close button to receive pointer input, not a forced click.
         await page.waitForFunction(name=>Array.from(document.querySelectorAll('#natureCard img')).some(img=>img.src.includes(name)&&img.complete&&img.naturalWidth>0),asset.path.split('/').at(-1),{timeout:30000});
         assert.ok((await modal.locator('.nature-card-image-credit').innerText()).includes(asset.disclosure));
         assert.ok((await modal.locator('.nature-card-image-credit').innerText()).includes(asset.credit));
         assert.equal(await modal.locator('.nature-card-image-credit a').getAttribute('href'),asset.sourcePage);
         assert.equal(await modal.locator('.nature-card-inner').getAttribute('data-documented-image'),'true');
         await page.screenshot({path:`${outDir}/${mode.name}-${asset.id}.png`});
+        await page.waitForFunction(()=>{
+          const close=document.querySelector('#natureCard .nature-card-close');
+          if(!close)return false;
+          const r=close.getBoundingClientRect();
+          const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+          return top===close||close.contains(top);
+        },null,{timeout:15000});
         await modal.locator('.nature-card-close').click({trial:true,timeout:15000});
         await modal.locator('.nature-card-close').click({timeout:15000});
         await modal.waitFor({state:'hidden',timeout:15000});

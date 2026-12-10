@@ -1,4 +1,4 @@
-# Close collection before opening nature detail; test all three browser modes independently.
+# Nature modal stacking and stable deterministic output; no metadata-only bot commit.
 name: Fossveien isolated canonical regeneration
 on:
   push:
@@ -51,13 +51,16 @@ jobs:
           const path='data/places/place_image_backlog_summary.json';
           const old=JSON.parse(fs.readFileSync(path,'utf8'));
           const a=JSON.parse(fs.readFileSync('/tmp/fossveien-image-audit.json','utf8'));
+          const previous=JSON.stringify([old.totalPlaces,old.summary,old.byCategory]);
           old.totalPlaces=a.totalPlaces;
           old.summary={validLocal:a.summary.local,validRemote:a.summary.remote,optionalMissing:a.summary.optional,missing:a.summary.missing,invalidLocalPath:a.summary.invalid,remaining:a.summary.missing+a.summary.invalid};
           old.byCategory=Object.fromEntries(Object.entries(a.byCategory).map(([k,v])=>[k,{total:v.total,valid:v.local+v.remote,optional:v.optional,missing:v.missing,invalid:v.invalid}]));
-          old.generatedAt='2026-12-10';
-          old.generatedFromCommit=process.env.GITHUB_SHA;
-          old.note='Avstemt mot full bildeaudit etter Fossveien-integrering.';
-          fs.writeFileSync(path,JSON.stringify(old,null,2)+'\n');
+          if(previous!==JSON.stringify([old.totalPlaces,old.summary,old.byCategory])){
+            old.generatedAt='2026-12-10';
+            old.generatedFromCommit=process.env.GITHUB_SHA;
+            old.note='Avstemt mot full bildeaudit etter Fossveien-integrering.';
+            fs.writeFileSync(path,JSON.stringify(old,null,2)+'\n');
+          }
           JS
           node scripts/audit-place-images.mjs --mode=all --verify-summary=data/places/place_image_backlog_summary.json
           node --input-type=module <<'JS'

@@ -104,6 +104,45 @@
         },
         "artifact_id": 16405622192,
         "interpretation": "No qualified candidates under initial filter; audit nested flora registry, pagination, taxon-name and precision parsing before drawing conclusions. No claim of absence."
+      },
+      "query_result_v2": {
+        "run_id": 48557095000,
+        "artifact_id": 16415085752,
+        "filter_tests": "10/10",
+        "canonical_scientific_names": 208,
+        "artskart": {
+          "raw_records": 3247,
+          "unique_records": 3247,
+          "complete": true,
+          "qualified_observation_candidates": 27,
+          "unique_species_candidates": 14
+        },
+        "gbif": {
+          "raw_records": 284,
+          "unique_records": 284,
+          "complete": true,
+          "qualified_observation_candidates": 0
+        },
+        "priority_candidates": [
+          {
+            "id": "emne_ved_svartor",
+            "records": 5
+          },
+          {
+            "id": "emne_ved_spisslonn",
+            "records": 3
+          },
+          {
+            "id": "emne_flora_parkslirekne",
+            "records": 4
+          },
+          {
+            "id": "emne_flora_legepestrot",
+            "records": 4
+          }
+        ],
+        "status": "candidate_only",
+        "remaining": "Confirm exact clipped river geometry, observation localities and image evidence; do not activate from approximate crossing envelope."
       }
     },
     "fauna": {
@@ -123,6 +162,16 @@
         "first_species": "emne_fauna_laks",
         "result": "Reached correct species detail, image and attribution assertions before close-button timeout; collection z-index 10000 intercepts detail modal z-index 2000.",
         "remaining": "Correct popup transition, both cards, all browser modes and visual review."
+      },
+      "browser_evidence_v2": {
+        "run_id": 48556873415,
+        "passed_all_three": [
+          "Story",
+          "Leksikon",
+          "People",
+          "Holsen portrait"
+        ],
+        "failure": "All three browsers reached nature detail, but collection remained visible; prior close-parent assumption was incorrect. Set nature modal above ordinary popup; verify actual pointer hit-test and close, both species."
       }
     },
     "destinations": {
