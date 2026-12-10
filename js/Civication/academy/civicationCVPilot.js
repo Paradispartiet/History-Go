@@ -13,6 +13,280 @@ function createCV(root){
     {jobId:"cleaner_day_virke_2026",title:"Renholder",threshold:8,roles:[{id:"naer_renholder",min:7}]},
     {jobId:"warehouse_virke_2026",title:"Lager- og driftsmedarbeider",threshold:10,roles:[{id:"naer_lager_og_driftsmedarbeider",min:7},{id:"naer_arbeider",min:8}]}
   ];
+
+  // Local opt-in work sample, not a professional credential.
+  const samples={
+  "retail_assistant_tariff_1": [
+    [
+      "Grunnforståelse",
+      [
+        [
+          "En kunde spør etter en vare du ikke kjenner. Hva gjør du?",
+          [
+            "Gjetter plasseringen",
+            "Undersøker vareinformasjon eller spør en kollega",
+            "Avviser kunden"
+          ],
+          1,
+          "Kontroller informasjon før du svarer."
+        ],
+        [
+          "Hylleprisen og kasseprisen er ulike. Hva gjør du?",
+          [
+            "Overser forskjellen",
+            "Endrer alle priser selv",
+            "Kontrollerer pris og følger butikkens avviksrutine"
+          ],
+          2,
+          "Avklar prisavvik med ansvarlig rutine."
+        ],
+        [
+          "En vare er skadet. Hva gjør du?",
+          [
+            "Tar den ut av salg og melder fra etter rutinen",
+            "Lar den stå",
+            "Skjuler skaden"
+          ],
+          0,
+          "Skadet vare håndteres etter rutinen."
+        ]
+      ]
+    ],
+    [
+      "Situasjonsprøve",
+      [
+        [
+          "To kunder trenger hjelp samtidig. Hva gjør du?",
+          [
+            "Ignorerer den første",
+            "Bekrefter begge og avklarer rekkefølgen",
+            "Avslutter begge samtaler"
+          ],
+          1,
+          "Synliggjør køen og avklar forventninger."
+        ],
+        [
+          "En kunde ønsker retur, men du er usikker på vilkårene.",
+          [
+            "Kontrollerer vilkårene og spør ansvarlig ved tvil",
+            "Lover alltid kontant refusjon",
+            "Avslår uten å undersøke"
+          ],
+          0,
+          "Retur håndteres etter vilkår og fullmakt."
+        ],
+        [
+          "En bestilling er uavklart ved vaktskifte.",
+          [
+            "Venter en uke",
+            "Sletter bestillingen",
+            "Overleverer status og neste handling"
+          ],
+          2,
+          "Presis overlevering sikrer oppfølging."
+        ]
+      ]
+    ]
+  ],
+  "cleaner_day_virke_2026": [
+    [
+      "Grunnforståelse",
+      [
+        [
+          "Gulvet er vått der folk går. Hva prioriterer du?",
+          [
+            "Sikrer området og følger renholdsrutinen",
+            "Skjuler problemet",
+            "Lar området være åpent uten varsel"
+          ],
+          0,
+          "Sikre ferdsel før arbeidet fortsetter."
+        ],
+        [
+          "Du er usikker på hvilket middel en overflate tåler.",
+          [
+            "Prøver et tilfeldig middel",
+            "Blander tilgjengelige midler",
+            "Sjekker produkt- og overflateinstruksjonene"
+          ],
+          2,
+          "Bruk godkjent middel og metode."
+        ],
+        [
+          "En klut er brukt på toalettet. Hva gjør du før et annet område?",
+          [
+            "Bruker den uten skifte",
+            "Bytter til ren, riktig klut etter rutinen",
+            "Skyller den kort og bruker den overalt"
+          ],
+          1,
+          "Riktig utstyr forebygger kryssforurensning."
+        ]
+      ]
+    ],
+    [
+      "Situasjonsprøve",
+      [
+        [
+          "En uventet oppgave gjør at du ikke rekker planen.",
+          [
+            "Krysser av alt som ferdig",
+            "Avklarer prioriteringer og dokumenterer restarbeid",
+            "Slutter å følge planen"
+          ],
+          1,
+          "Synliggjør utført arbeid og restarbeid."
+        ],
+        [
+          "Du oppdager en skade på inventaret.",
+          [
+            "Skjuler skaden",
+            "Registrerer den som ferdig renhold",
+            "Melder fra og følger avviksrutinen"
+          ],
+          2,
+          "Skader meldes og dokumenteres."
+        ],
+        [
+          "Hva kontrollerer du før området åpnes igjen?",
+          [
+            "At arbeid er avsluttet, utstyr fjernet og ferdsel trygg",
+            "Bare lukten",
+            "Bare om tiden er ute"
+          ],
+          0,
+          "Sluttkontroll gjelder utførelse og sikker ferdsel."
+        ]
+      ]
+    ]
+  ],
+  "warehouse_virke_2026": [
+    [
+      "Grunnforståelse",
+      [
+        [
+          "Antall mottatte varer avviker fra følgeseddelen.",
+          [
+            "Endrer følgeseddelen uten spor",
+            "Registrerer avviket og avklarer mottaket",
+            "Setter alt inn uten kontroll"
+          ],
+          1,
+          "Registrer avvik før mottak godkjennes."
+        ],
+        [
+          "En vare står i feil lagerplass.",
+          [
+            "Fjerner etiketten",
+            "Lar den stå uten registrering",
+            "Kontrollerer plassering og korrigerer etter rutinen"
+          ],
+          2,
+          "Plassering og lagerregister må samsvare."
+        ],
+        [
+          "En pakke er skadet ved mottak.",
+          [
+            "Skiller den ut og melder avvik",
+            "Sender den videre",
+            "Legger den blant uskadede varer"
+          ],
+          0,
+          "Skadet vare håndteres separat."
+        ]
+      ]
+    ],
+    [
+      "Situasjonsprøve",
+      [
+        [
+          "To plukkordrer har ulik frist.",
+          [
+            "Følger bekreftet prioritering og avklarer uklarheter",
+            "Velger alltid den største",
+            "Plukker uten å se på ordren"
+          ],
+          0,
+          "Følg avtalt prioritering."
+        ],
+        [
+          "Varen på plukklisten mangler.",
+          [
+            "Registrerer en annen vare som plukket",
+            "Kontrollerer register og melder mangel",
+            "Avslutter som komplett"
+          ],
+          1,
+          "Kontroller og dokumenter mangel."
+        ],
+        [
+          "Hva kontrolleres ved overlevering av ferdig ordre?",
+          [
+            "Bare kolliantall",
+            "Bare kundenavn",
+            "Riktig vare, antall, merking og registrert status"
+          ],
+          2,
+          "Kontrollpunktene reduserer feil."
+        ]
+      ]
+    ]
+  ]
+};
+  const sampleKey="cv_work_samples_v1",sampleVersion="cv-work-sample-v1";
+  const samplesEnabled=()=>enabled()&&new URLSearchParams(root.location?.search||"").get("civicationWorkSamplePilot")==="1";
+  const validAttemptId=id=>typeof id==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(id);
+  const knownJob=id=>Object.prototype.hasOwnProperty.call(samples,id);
+  const validAnswers=(stage,answers)=>!!stage&&Array.isArray(answers)&&answers.length===stage[1].length&&[...answers].every(x=>["A","B","C"].includes(x));
+  function grade(stage,answers){
+    const feedback=stage[1].map((q,i)=>({correct:answers[i]==="ABC"[q[2]],explanation:q[3]}));
+    const score=feedback.filter(x=>x.correct).length;
+    return {score,total:feedback.length,passed:score===feedback.length,feedback};
+  }
+  function sampleRecords(state){
+    const raw=state?.[sampleKey];
+    if(raw===undefined)return [];
+    if(!Array.isArray(raw)||raw.length>180)return null;
+    const ids=new Set(),passed=new Set(),counts=new Map();
+    for(const r of raw){
+      if(!r||r.version!==sampleVersion||!validAttemptId(r.id)||ids.has(r.id)||!knownJob(r.jobId)||![0,1].includes(r.stage)||!validAnswers(samples[r.jobId][r.stage],r.answers))return null;
+      const key=r.jobId+":"+r.stage;
+      counts.set(key,(counts.get(key)||0)+1);
+      if(counts.get(key)>30||passed.has(key)||(r.stage===1&&!passed.has(r.jobId+":0")))return null;
+      ids.add(r.id);
+      if(grade(samples[r.jobId][r.stage],r.answers).passed)passed.add(key);
+    }
+    return raw;
+  }
+  function workSampleProgress(state,jobId){
+    if(!knownJob(jobId))return null;
+    const rows=sampleRecords(state);
+    if(!rows)return {ok:false,reason:"WORK_SAMPLE_HISTORY_INVALID"};
+    const stages=samples[jobId].map((stage,i)=>{
+      const records=rows.filter(r=>r.jobId===jobId&&r.stage===i);
+      return {index:i,title:stage[0],attempts:records.length,passed:records.some(r=>grade(stage,r.answers).passed)};
+    });
+    const next=stages.find(s=>!s.passed);
+    return {ok:true,stages,completed:!next,nextStage:next?.index??null,questions:next?samples[jobId][next.index][1].map(q=>({question:q[0],options:[...q[1]]})):[]};
+  }
+  function submitWorkSample(jobId,stage,id,answers){
+    const fail=reason=>({ok:false,reason}),host=root.CivicationState;
+    if(!samplesEnabled()||typeof host?.getState!=="function"||typeof host?.setState!=="function")return fail("WORK_SAMPLE_NOT_READY");
+    if(!knownJob(jobId)||![0,1].includes(stage)||!validAttemptId(id)||!validAnswers(samples[jobId][stage],answers))return fail("INVALID_WORK_SAMPLE");
+    try{
+      const state=host.getState(),rows=sampleRecords(state);
+      if(!rows)return fail("WORK_SAMPLE_HISTORY_INVALID");
+      const old=rows.find(r=>r.id===id);
+      if(old)return old.jobId===jobId&&old.stage===stage&&old.answers.every((x,i)=>x===answers[i])?{ok:true,replayed:true,...grade(samples[jobId][stage],answers)}:fail("WORK_SAMPLE_ATTEMPT_CONFLICT");
+      const progress=workSampleProgress(state,jobId);
+      if(!progress?.ok||progress.nextStage!==stage)return fail("WORK_SAMPLE_STAGE_LOCKED");
+      if(progress.stages[stage].attempts>=30||rows.length>=180)return fail("WORK_SAMPLE_LIMIT");
+      host.setState({[sampleKey]:[...rows,{version:sampleVersion,id,jobId,stage,answers:[...answers]}]});
+      const saved=sampleRecords(host.getState());
+      if(!saved?.some(r=>r.id===id&&r.jobId===jobId&&r.stage===stage&&r.answers.every((x,i)=>x===answers[i])))return fail("WORK_SAMPLE_SAVE_UNCONFIRMED");
+      return {ok:true,replayed:false,...grade(samples[jobId][stage],answers)};
+    }catch{return fail("WORK_SAMPLE_STORAGE_UNAVAILABLE");}
+  }
   function evidence(state,requirement){
     const e=rec(rec(state.job_learning_progress)[requirement.id]);
     const ids=Array.isArray(e.counted_mail_ids)?[...new Set(e.counted_mail_ids.filter(x=>typeof x==="string"&&x.trim()))]:[];
@@ -24,8 +298,9 @@ function createCV(root){
     return route.roles.some(r=>evidence(state,r));
   }
   // Only an explicit application to an existing direct-policy role may use the pilot.
-  function allowsExperience(state,offer){
-    if(!enabled()||typeof offer?.nok_application_id!=="string"||!offer.nok_application_id.trim()||offer.nok_application_id.length>128||!experienceRoute(state,offer))return false;
+  function explicitDirectPolicy(offer){
+    if(!enabled()||typeof offer?.nok_application_id!=="string"||!offer.nok_application_id.trim()||offer.nok_application_id.length>128)return false;
+    if(!routes.some(r=>r.jobId===offer?.nok_job_id&&r.title===offer?.title&&r.threshold===offer?.threshold&&offer?.career_id==="naeringsliv"))return false;
     try{
       const badge=Array.isArray(root.BADGES)?root.BADGES.find(x=>x?.id==="naeringsliv"):null;
       if(!badge||badge.career_contract_overlay!=="data/Civication/badgeCareerContracts/naeringsliv.json"||badge.career_contract_overlay_error)return false;
@@ -36,6 +311,8 @@ function createCV(root){
       return gate?.ok===true&&gate.policy==="direct";
     }catch{return false;}
   }
+  function allowsExperience(state,offer){return experienceRoute(state,offer)&&explicitDirectPolicy(offer);}
+  function allowsWorkSample(state,offer){return samplesEnabled()&&explicitDirectPolicy(offer)&&workSampleProgress(state,offer.nok_job_id)?.completed===true;}
   function getView(){
     const host=root.CivicationState;
     if(typeof host?.getState!=="function"||typeof host?.getActivePosition!=="function")return {ok:false,reason:"state_unavailable"};
@@ -57,15 +334,15 @@ function createCV(root){
       const routeViews=routes.map(r=>{
         const job=available.find(j=>j.id===r.jobId&&j.roleTitle===r.title&&j.careerId==="naeringsliv"&&j.minimumOfferThreshold===r.threshold);
         const offer={career_id:"naeringsliv",title:r.title,threshold:r.threshold,nok_job_id:r.jobId,nok_application_id:"cv-preview"};
-        const exp=experienceRoute(state,offer),allowed=allowsExperience(state,offer);
+        const exp=experienceRoute(state,offer),experienceAllowed=allowsExperience(state,offer),sampleAllowed=allowsWorkSample(state,offer),allowed=experienceAllowed||sampleAllowed;
         let gate=null;try{gate=root.CivicationJobEligibilityRuntime?.getJobOfferEligibility?.(state,offer,{active:null});}catch{}
         const points=merits.naeringsliv?.points;
-        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:allowed,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
+        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:experienceAllowed,workSamplePolicy:sampleAllowed,workSample:samplesEnabled()?workSampleProgress(state,r.jobId):null,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
       });
       return {ok:true,jobs,knowledge,skills:Array.isArray(skills?.skills)?skills.skills.filter(s=>s.measured===true&&typeof s.score==="number"&&Number.isFinite(s.score)).map(s=>({id:str(s.id),label:str(s.label),score:s.score})):[],learning:progress,transferable:Array.isArray(learning?.unlockedSkills)?learning.unlockedSkills.map(str).filter(Boolean):[],academy,routes:routeViews};
     }catch{return {ok:false,reason:"state_unavailable"};}
   }
-  return {enabled,getView,allowsExperience,experienceRoute};
+  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,workSampleProgress,submitWorkSample,allowsWorkSample};
 }
 function install(root,api){
   if(!api.enabled())return;
@@ -89,12 +366,52 @@ function install(root,api){
     group("Jobblæring",v.learning.map(x=>x.id+" · "+x.steps+" læringssteg"+(x.mastered?" · registrert mestret":"")+(x.documented===null?"":" · "+x.documented+" dokumenterte jobbmailer")),"Ingen registrert jobblæring.");
     group("Overførbar kompetanse",v.transferable,"Ingen registrert overførbar kompetanse.");
     group("Samfunnsakademiet",v.academy?[v.academy.moduleId+" · "+v.academy.attempts+" øvingsforsøk (ikke sertifikat)"]:[],"Ingen registrert akademiøving.");
-    content.append(el("h4","Alternative karriereveier"),el("p","Prøveordning: søk på tre eksisterende spillstillinger med relevant, dokumentert jobblæring. Alle øvrige jobbkrav gjelder."));
+    content.append(el("h4","Alternative karriereveier"),el("p","Prøveordning: søk på tre eksisterende spillstillinger med dokumentert jobblæring eller bestått arbeidsprøve når aktivert. Alle øvrige jobbkrav gjelder."));
     for(const r of v.routes){
       const block=el("div");block.append(el("h5",r.title),el("p","Quizvei: "+(r.quizReady?"merittgrense oppfylt":"merittgrense ikke bekreftet")+". Erfaringsvei: "+(r.experience?"dokumentert rollemestring":"relevant dokumentasjon mangler")+"."));
-      if(r.experience&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
+
+      if(r.workSample){
+        const sample=r.workSample,group=el("section");
+        group.append(el("h6","Arbeidsprøve – lokal spillpilot"),el("p","Ingen tidligere jobb nødvendig. To trinn, alle svar må være riktige. Ikke et eksternt sertifikat eller en autorisasjon."));
+        if(!sample.ok)group.append(el("p","Arbeidsprøvehistorikken kan ikke bekreftes."));
+        else{
+          for(const stage of sample.stages)group.append(el("p",stage.title+" · "+(stage.passed?"Bestått":stage.index===sample.nextStage?"Tilgjengelig":"Låst")+" · "+stage.attempts+" forsøk"));
+          if(sample.completed)group.append(el("p","Begge trinn bestått. Du kan søke dersom øvrige vilkår er oppfylt."));
+          else if(sample.stages[sample.nextStage].attempts>=30)group.append(el("p","Forsøksgrensen i den lokale piloten er nådd."));
+          else{
+            const form=el("form");
+            for(const [i,q] of sample.questions.entries()){
+              const field=el("fieldset");field.append(el("legend",q.question));
+              q.options.forEach((option,k)=>{
+                const label=el("label"),radio=el("input");radio.type="radio";radio.name="work-sample-"+r.id+"-"+i;radio.value="ABC"[k];radio.required=true;
+                label.append(radio,d.createTextNode(" "+option));field.append(label,el("br"));
+              });
+              form.append(field);
+            }
+            const submit=el("button","Lever arbeidsprøven");submit.type="submit";submit.className="civi-btn";form.append(submit);
+            let attemptId=null;
+            form.addEventListener("submit",event=>{
+              event.preventDefault();if(submitting)return;
+              const answers=sample.questions.map((_,i)=>form.querySelector('input[name="work-sample-'+r.id+'-'+i+'"]:checked')?.value);
+              if(answers.some(x=>!x))return;
+              try{attemptId=attemptId||root.crypto?.randomUUID?.();}catch{}
+              if(!attemptId){status.textContent="Forsøks-ID er ikke tilgjengelig.";return;}
+              submitting=true;submit.disabled=true;
+              let refresh=false;
+              try{
+                const result=api.submitWorkSample(r.id,sample.nextStage,attemptId,answers);
+                status.textContent=result.ok?result.score+"/"+result.total+" riktige. "+(result.passed?"Trinn bestått. ":"Prøv igjen. ")+result.feedback.map(f=>(f.correct?"Riktig: ":"Øv videre: ")+f.explanation).join(" "):"Arbeidsprøven kunne ikke bekreftes: "+result.reason;
+                refresh=result.ok;
+              }finally{submitting=false;if(refresh)render();else submit.disabled=false;}
+            });
+            group.append(form);
+          }
+        }
+        block.append(group);
+      }
+      if((r.experience||r.workSample?.completed)&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
       if(r.canApply)for(const percent of r.percents){
-        const button=el("button","Søk med arbeidserfaring – "+percent+" %");button.type="button";button.className="civi-btn";
+        const button=el("button",(r.experiencePolicy?"Søk med arbeidserfaring":"Søk med bestått arbeidsprøve")+" – "+percent+" %");button.type="button";button.className="civi-btn";
         button.addEventListener("click",()=>{
           if(submitting)return;
           const jobs=root.CivicationJobs;let id;
