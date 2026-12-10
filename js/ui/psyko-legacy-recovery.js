@@ -17,6 +17,8 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (busy || !backup || button.disabled) return;
+    if (!window.HGLoginGate?.allowed || !await window.HGLoginGate.ready) return;
+    if (busy || button.disabled || !window.HGLoginGate.allowed) return;
     clearDownload();
     if (password.value.length < 12 || password.value.length > 512 || password.value !== confirm.value) {
       status.textContent = "Passordene må være like og inneholde minst 12 tegn.";
@@ -53,6 +55,9 @@
     status.textContent = "Lokal kryptering er ikke tilgjengelig. Åpne siden over HTTPS i en støttet nettleser.";
     return;
   }
-  button.disabled = false;
-  status.textContent = "Klar til lokal eksport. Ingen data leses før du velger å lage arkivet.";
+  Promise.resolve(window.HGLoginGate?.ready).then(allowed => {
+    if (!allowed || !window.HGLoginGate?.allowed) return;
+    button.disabled = false;
+    status.textContent = "Klar til lokal eksport. Ingen psykologidata leses før du velger å lage arkivet.";
+  }).catch(() => { status.textContent = "Innloggingen kunne ikke bekreftes."; });
 })();
