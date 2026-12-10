@@ -1495,9 +1495,9 @@
     }
   }
 
-  function toAfterPlanOutcomeMail(active, outcome, phase, slot) {
+  function toDailyOutcomeMail(active, outcome, phase, slot, afterPlanWork) {
     const event = toDailyPlannedMail(active, outcome, phase, slot);
-    const narration = outcome.career_outcome_meta?.status === "STAGNATED" ? {
+    const narration = afterPlanWork && outcome.career_outcome_meta?.status === "STAGNATED" ? {
       subject: "En prat etter prøveperioden",
       situation: [
         "Sara ber deg komme innom før gruppene kommer. Hun vil at du fortsetter som vert, men har ikke en ny rolle å tilby nå.",
@@ -1737,8 +1737,8 @@
               status: "queued",
               phase: phaseId,
               slot: norm(slot?.slot || slot?.type),
-              event: afterPlanWork && outcome
-                ? toAfterPlanOutcomeMail(active, outcome, phase, slot)
+              event: outcome
+                ? toDailyOutcomeMail(active, outcome, phase, slot, afterPlanWork)
                 : toDailyPlannedMail(active, plannedPrimary, phase, slot)
             });
             continue;
@@ -1950,14 +1950,35 @@
     return runtime;
   }
 
+  function retireWorkAfterTermination(previousRole) {
+    const runtime = getRuntime();
+    const role = norm(previousRole);
+    if (!role || runtime?.role_scope !== role || !Array.isArray(runtime.items)) return false;
+    const day = calendarDay();
+    if (day !== null && Number(runtime.calendar_day) !== day) return false;
+    const statuses = new Set(["queued", "delivered", "pending", "open"]);
+    const cancelled = [];
+    const items = runtime.items.map(row => {
+      if (!statuses.has(norm(row?.status)) || !isWorkContentEvent(row?.event)) return row;
+      if (row.status !== "queued") cancelled.push(norm(row.event?.id));
+      // Historical answers remain answers. An interrupted shift cannot earn
+      // completion simply because there is no more work left in the queue.
+      return { ...row, status: "cancelled", optional: true };
+    });
+    setRuntime({ ...runtime, role_scope: resolveRoleScope(getActive()),
+      terminated_role_scope: role, items, updated_at: new Date().toISOString() });
+    for (const id of cancelled.filter(Boolean)) window.CivicationMailEngine?.setArchived?.(id, true);
+    return true;
+  }
+
   function findNextIndex(runtime) {
     const items = Array.isArray(runtime?.items) ? runtime.items : [];
     const start = Math.max(0, Number(runtime?.current_index || 0));
     for (let i = start; i < items.length; i += 1) {
-      if (items[i]?.status !== "answered") return i;
+      if (!["answered", "cancelled"].includes(items[i]?.status)) return i;
     }
     for (let i = 0; i < items.length; i += 1) {
-      if (items[i]?.status !== "answered") return i;
+      if (!["answered", "cancelled"].includes(items[i]?.status)) return i;
     }
     return -1;
   }
@@ -2156,7 +2177,7 @@
   // Idempotent: WorkdayRuntime hopper over hvis dagen allerede er registrert.
   function maybeCompleteWorkday(runtime) {
     const wr = window.CivicationWorkdayRuntime;
-    if (!wr?.completeWorkday) return;
+    if (!wr?.completeWorkday || runtime?.terminated_role_scope) return;
     try {
       const day = calendarDay();
       const queueDay = Number(runtime?.calendar_day);
@@ -2736,6 +2757,7 @@
     startToday,
     buildQueue,
     selectAfterPlanWork,
+    retireWorkAfterTermination,
     enqueueNext,
     enqueuePhaseBundle,
     getCurrentPhaseBundle: () => getPhaseBundle(),

@@ -428,7 +428,8 @@ function tickPCIncomeWeekly() {
 
     window.CivicationState.setState({
       unemployed_since_week: thisWeek,
-      unemployed_since_day_index: settlementDay
+      unemployed_since_day_index: settlementDay,
+      last_layoff_day_index: dayIndex
     });
 
     try {

@@ -157,3 +157,48 @@ test('the entrance choice changes Jon’s next-day note without replaying the do
   }
   assert.doesNotMatch(make('B',27).situation[0],/avklarer vi med begge/);
 });
+
+test('ordinary roles preserve their terminal assessment as well as the museum pilot', async () => {
+  const ordinary = {career_id:'naeringsliv',role_key:'renholder'};
+  const ordinaryPlan = require('../data/Civication/mailPlans/naeringsliv/renholder_plan.json');
+  state={mail_runtime_v1:{role_scope:'renholder',role_plan_id:ordinaryPlan.id,step_index:ordinaryPlan.sequence.length}};
+  gameDay=22;
+  for(const status of ['FIRED','STAGNATED']){
+    const assessment={id:'renholder-assessment-'+status,source_type:'role_outcome',mail_type:'job_outcome',
+      mail_class:'career_outcome',subject:'Vurdering på Lilleborg',situation:['Fra Kari'],
+      choices:[{id:'A',label:'Lest'}],career_outcome_meta:{status,role_scope:'renholder',role_plan_id:ordinaryPlan.id}};
+    global.CivicationMailRuntime.makeCandidateMailsForActiveRole=async()=>[assessment];
+    const queue=await b.buildQueue(ordinary,{date:'2026-12-11'});
+    const event=queue.items.find(row=>row.event?.id===assessment.id)?.event;
+    assert.ok(event);
+    assert.equal(event.source_type,'role_outcome');
+    assert.equal(event.mail_class,'career_outcome');
+    assert.deepEqual(event.career_outcome_meta,assessment.career_outcome_meta);
+    assert.equal(event.daily_mail_meta.advances_role_plan,false);
+    assert.deepEqual(event.situation,['Fra Kari']);
+    assert.equal(state.mail_runtime_v1.step_index,ordinaryPlan.sequence.length);
+  }
+});
+
+test('retiring a role cancels only remaining work without fabricating completion', () => {
+  gameDay=22;
+  const mail=(id,status,phase,mail_class)=>({phase,status,event:{id,mail_class}});
+  const alreadyAnswered=mail('answered-work','answered','forenoon','daily_workday');
+  const workToCancel=mail('pending-work','delivered','workday','daily_workday');
+  const privatePlan=mail('private-plan','queued','afternoon','daily_private');
+  const archived=[];
+  global.CivicationMailEngine={setArchived:(id,value)=>{archived.push([id,value]);}};
+  state={mail_day_runtime_v1:{role_scope:'renholder',calendar_day:22,items:[alreadyAnswered,workToCancel,privatePlan]}};
+  assert.equal(b.retireWorkAfterTermination('another-role'),false);
+  assert.equal(b.retireWorkAfterTermination('renholder'),true);
+  const runtime=state.mail_day_runtime_v1;
+  assert.equal(runtime.terminated_role_scope,'renholder');
+  assert.equal(runtime.items[0],alreadyAnswered);
+  assert.equal(runtime.items[1].status,'cancelled');
+  assert.equal(runtime.items[1].optional,true);
+  assert.equal(runtime.items[1].choice_id,undefined);
+  assert.equal(runtime.items[2],privatePlan);
+  assert.deepEqual(archived,[['pending-work',true]]);
+  assert.equal(b.retireWorkAfterTermination('renholder'),false,'repeat retirement must not alter the next role');
+  delete global.CivicationMailEngine;
+});

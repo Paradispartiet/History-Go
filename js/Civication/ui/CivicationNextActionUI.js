@@ -1189,6 +1189,12 @@
           try { window.showToast?.(String(answerResult.feedback)); } catch (_e) {}
         }
         dispatchNextActionUpdates();
+        // A dismissal changes the day, but reading it does not use up the
+        // rest of the shift. Let the player return to Min dag at the same time.
+        if (answerResult?.careerOutcomeStatus === "FIRED") {
+          close();
+          return answerResult;
+        }
         return advanceUntilNextRealAction().then(function (progressResult) {
           const next = progressResult?.action || getCurrentAction();
           perfMark("civi-answer-after-advanceUntilNextRealAction");

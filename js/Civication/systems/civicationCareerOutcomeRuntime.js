@@ -368,6 +368,9 @@
     patch.career = {
       ...(state.career && typeof state.career === "object" ? state.career : {}),
       activeJob: null,
+      obligations: [],
+      contract: null,
+      progress: null,
       outcome: {
         status: "FIRED",
         role_plan_id: norm(meta.role_plan_id),
@@ -380,7 +383,9 @@
     try { window.CivicationState?.appendJobHistoryEnded?.(active, "fired"); } catch {}
     try { window.CivicationState?.setActivePosition?.(null); } catch {}
     patch.active_role_key = null;
-    try { window.CivicationPsyche?.registerCollapse?.(active?.career_id || meta.role_scope, "fired"); } catch {}
+    if (active?.career_id) {
+      try { window.CivicationPsyche?.registerCollapse?.(active.career_id, "fired"); } catch {}
+    }
   }
 
   function applyPromotedConsequences(state, meta, patch) {
@@ -430,7 +435,12 @@
     if (status === "FIRED") applyFiredConsequences(state, meta, patch);
     if (status === "PROMOTED") applyPromotedConsequences(state, meta, patch);
 
-    return setState(patch);
+    const next = setState(patch);
+    if (status === "FIRED") {
+      window.CivicationWorkdayRuntime?.interruptWorkday?.(roleScope);
+      window.CivicationDailyMailBuilder?.retireWorkAfterTermination?.(roleScope);
+    }
+    return next;
   }
 
   async function getTerminalPlanState(active, state) {
@@ -558,8 +568,9 @@
     const result = await next();
 
     if (result?.ok !== false && isOutcome) {
-      applyOutcomeState(eventObj);
+      const updated = applyOutcomeState(eventObj);
       try { window.dispatchEvent(new Event("updateProfile")); } catch {}
+      if (updated && outcomeStatus === "FIRED") return { ...(result || {}), careerOutcomeStatus: "FIRED" };
     }
 
     return result;

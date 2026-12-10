@@ -76,6 +76,10 @@ async function run() {
   const workday = global.CivicationWorkdayRuntime;
   const dayFlow = global.CivicationDayFlow;
   const calendar = global.CivicationCalendar;
+  assert.strictEqual(dayFlow.getNextAction({current_day_phase:"forenoon",has_active_job:false,
+    workday_completed_today:false}),"continue_day","a lost job cannot leave a stale shift prompt");
+  assert.strictEqual(dayFlow.getNextAction({current_day_phase:"forenoon",has_active_job:true,
+    workday_completed_today:false}),"continue_workday","a real active job still owns the work phase");
 
   const active = {
     career_id: 'by',

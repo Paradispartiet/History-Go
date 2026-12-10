@@ -71,7 +71,7 @@
     if (s.current_day_phase === "morning" && s.has_active_job && !s.workday_completed_today) {
       return "go_to_work";
     }
-    if (isWorkPhase(s.current_day_phase) && !s.workday_completed_today) {
+    if (s.has_active_job && isWorkPhase(s.current_day_phase) && !s.workday_completed_today) {
       return "continue_workday";
     }
     return "continue_day";

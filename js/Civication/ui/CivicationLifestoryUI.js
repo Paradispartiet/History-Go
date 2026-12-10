@@ -324,7 +324,37 @@
   // The shared four-part story format has no lunch chapter. Keep the original
   // scene and its saved ID, but use the calendar's actual lunch window.
   const LUNCH_STORY_IDS = new Set(["lunsj_01_pausen", "d2_lunsj_02_ut_i_lufta", "d2_formiddag_maten"]);
+  // Place known work and handover scenes on the live game clock. The authored
+  // chapter phases remain intact for standalone play and previously saved choices.
+  const LILLEBORG_SCHEDULED_STORY_PHASES = new Map([
+    ["ren_u2_d11_rengjor", "workday"], ["ren_u2_d11_avklaring", "workday"],
+    ["ren_u2_d12_arbeid", "workday"], ["ren_u2_d12_veiledning", "workday"],
+    ["ren_u2_d13_tilkomst", "forenoon"],
+    ["ren_u2_d13_lagerarbeid", "workday"], ["ren_u2_d13_sperret", "workday"],
+    ["ren_u2_d14_rapport", "afternoon"],
+    ["ren_u2_d14_kari_mottak", "evening"], ["ren_u2_d14_utkast", "evening"], ["ren_u2_d14_ukeslutt", "evening"],
+    ["ren_u3_d15_arbeid", "workday"], ["ren_u3_d15_lonnsstatus", "evening"],
+    ["ren_u3_d16_materiell", "forenoon"],
+    ["ren_u3_d16_kjent_rute", "workday"], ["ren_u3_d16_mangel", "workday"],
+    ["ren_u3_d17_klage", "forenoon"],
+    ["ren_u3_d17_etterkontroll", "workday"], ["ren_u3_d17_avklaring", "workday"],
+    ["ren_u3_d18_hms", "forenoon"],
+    ["ren_u3_d18_utforsel", "workday"], ["ren_u3_d18_avvent", "workday"],
+    ["ren_u3_d19_tilkomst", "forenoon"],
+    ["ren_u3_d19_romarbeid", "workday"], ["ren_u3_d19_opptatt", "workday"],
+    ["ren_u3_d20_avstemming", "forenoon"],
+    ["ren_u3_d20_sporbar_liste", "workday"], ["ren_u3_d20_uavklart_liste", "workday"],
+    ["ren_u3_d21_ukeoversikt", "forenoon"], ["ren_u3_d21_rapport", "afternoon"],
+    ["ren_u3_d21_mottak", "evening"], ["ren_u3_d21_utkast", "evening"], ["ren_u3_d21_ukeslutt", "evening"]
+  ]);
+  function mappedLilleborgStoryPhase(scene) {
+    const target = LILLEBORG_SCHEDULED_STORY_PHASES.get(scene?.id);
+    return target && mappedStoryRhythmKind(scene) === "cleaning-calendar" ? target : null;
+  }
+
   function storyTargetPhase(scene) {
+    const mappedPhase = mappedLilleborgStoryPhase(scene);
+    if (mappedPhase) return mappedPhase;
     return LUNCH_STORY_IDS.has(scene?.id) ? "lunch" : AUTHORED_PHASES[scene?.fase];
   }
 
@@ -355,8 +385,11 @@
 
   function isJoblessStoryDay() {
     const day = getShellDay();
+    // Returning to the jobless role can resume chapter day 1 on life day 22.
+    // The authored chapter counter must not bypass the shared clock.
+    const resumedRole = state?.rolleBytter?.at(-1)?.til === DEFAULT_ROLE_ID;
     return hasIntegratedJoblessStory() && !shellStoryUnavailable() && state?.rolle === DEFAULT_ROLE_ID
-      && day !== null && state.dag === day && state.livsdag === day && state.kalenderDag === day;
+      && day !== null && (state.dag === day || resumedRole) && state.livsdag === day && state.kalenderDag === day;
   }
 
   function isJoblessRhythmPilot() {
@@ -482,8 +515,8 @@
     // This context is already persisted when the day-flow UI is still loading.
     const hasLilleborgShift = state?.rolle === "renholder" && active?.employer_context?.source === "renholder_commute_pilot"
       && active.employer_context.place_id === "lilleborg_fabrikker";
-    const lateHandover = scene.id === "ren_u2_d9_kari_mottak";
-    return hasLilleborgShift && (privateThread || lateHandover) ? "cleaning-calendar" : null;
+    const timedShiftScene = scene.id === "ren_u2_d9_kari_mottak" || LILLEBORG_SCHEDULED_STORY_PHASES.has(scene.id);
+    return hasLilleborgShift && (privateThread || timedShiftScene) ? "cleaning-calendar" : null;
   }
 
   function hasMappedCleaningPosition(active) {
@@ -1988,6 +2021,31 @@
     if (panel) updateAudioControls(panel);
   });
 
+  // Week three reads the actual handover and access flags. It does not
+  // reinterpret them as a new work order or invent a receipt on older saves.
+  function lilleborgCarryoverText(scene) {
+    if (state?.rolle !== "renholder"
+        || !["ren_u3_d15_status", "ren_u3_d15_arbeid"].includes(scene.id)) return scene.tekst;
+    const flags = state.tidligereValg || {};
+    const warehouse = flags.ren_u2_d13_lager_status === "utfort" && flags.ren_u2_lager_utfort === true
+      ? "Den delen av lageret du tok sist, står som rengjort."
+      : flags.ren_u2_d13_lager_status === "sperret" || flags.ren_u2_d13_lager_tilkomst === "sperret"
+        ? "Lageret var fortsatt sperret sist du sjekket."
+        : flags.ren_u2_d13_lager_tilkomst === "fri"
+          ? "Du fikk bekreftet fri passasje, men har ikke ført lageret som rengjort." : "";
+    if (scene.id === "ren_u3_d15_arbeid") {
+      return [warehouse, "Amina har funnet et ledig møterom. Det kan du ta hvis du rekker både vasken og egenkontrollen."].filter(Boolean).join(" ");
+    }
+    const report = flags.ren_u2_d14_rapport_status === "utkast"
+      ? "Ukesrapporten ligger fortsatt som utkast. Kari har ikke fått den."
+      : flags.ren_u2_d14_rapport_status === "sendt"
+        ? flags.ren_u2_d14_kari_mottatt === true
+          ? "Kari bekreftet at hun fikk ukesrapporten. Det betyr ikke at alle rom er godkjent."
+          : "Ukesrapporten er sendt, men Kari har ikke bekreftet mottak."
+        : "Kari ber deg se over romlista fra forrige uke.";
+    return [report, warehouse, "Før dere legger dagens rute, må dere skille det som er gjort fra det som står igjen."].filter(Boolean).join(" ");
+  }
+
   /** @param {any} scene @returns {string} */
   function renderSceneHtml(scene) {
     const thread = content.threads.find((t) => t.id === scene.threadId);
@@ -2020,15 +2078,22 @@
       + " data-lifestory-audio-scene=\"" + escapeLiteral(scene.id) + "\""
       + " data-lifestory-location=\"" + escapeHtml(scene.stedId || "") + "\""
       + " data-lifestory-spoken-message=\"" + (scene.avsender ? /^(melding|sms|mail|e-post|telefon|dialog|samtale|brev)$/i.exec(String(scene.visningstype || ""))?.[0].toLowerCase() || "" : "") + "\">"
-      + "<div class=\"civi-lifestory-kicker\"><span>NÅ</span><span>" + escapeHtml(viewPhaseName(scene.fase)) + "</span><span>" + escapeHtml(scene.visningstype) + "</span>" + (scene.avsender ? "<span>Fra " + escapeHtml(personNavn(scene.avsender)) + "</span>" : "") + "</div>"
+      + "<div class=\"civi-lifestory-kicker\"><span>NÅ</span><span>" + escapeHtml(scenePhaseName(scene)) + "</span><span>" + escapeHtml(scene.visningstype) + "</span>" + (scene.avsender ? "<span>Fra " + escapeHtml(personNavn(scene.avsender)) + "</span>" : "") + "</div>"
       + "<h3>" + escapeHtml(scene.tittel) + "</h3>"
-      + "<p>" + escapeHtml(scene.tekst) + "</p>"
+      + "<p>" + escapeHtml(lilleborgCarryoverText(scene)) + "</p>"
       + (representative?.personId && representative.beskrivelse
         ? '<p class="muted"><strong>Fra History Go:</strong> ' + escapeLiteral(representative.beskrivelse) + '</p>' : "")
       + dramatizationNote(sceneHasRepresentative(scene))
       + "<div class=\"civi-lifestory-threadline\">Tråd: <strong>" + escapeHtml(formatThreadTitle(thread || { id: scene.threadId })) + "</strong>" + (ts ? " <span class=\"civi-thread-badge is-" + escapeHtml(ts.status) + "\">" + escapeHtml(formatThreadStatus(ts.status)) + "</span>" : "") + "</div>"
       + "<div class=\"civi-lifestory-choices\" aria-label=\"Valg\">" + valgHtml + "</div>"
       + "</article>";
+  }
+
+  function scenePhaseName(scene) {
+    const phase = mappedLilleborgStoryPhase(scene);
+    if (phase === "forenoon" || phase === "workday") return "I vakta";
+    if (phase === "afternoon") return "Etter vakta";
+    return viewPhaseName(scene.fase);
   }
 
   /**
@@ -2314,7 +2379,7 @@
       "<li><span class=\"muted\">" + escapeHtml(avtale.klokke) + "</span> " + escapeHtml(avtale.tekst) + "</li>"
     ).join("");
     const senereHtml = view.senereIDag.map((scene) =>
-      "<li><span class=\"muted\">" + escapeHtml(viewPhaseName(scene.fase)) + "</span> " + escapeHtml(scene.tittel || scene.visningstype) + "</li>"
+      "<li><span class=\"muted\">" + escapeHtml(scenePhaseName(scene)) + "</span> " + escapeHtml(scene.tittel || scene.visningstype) + "</li>"
     ).join("");
 
     const arkivHtml = view.arkiv.length
@@ -2643,6 +2708,20 @@
     return !window.CivicationDailyMailBuilder?.inspect?.()?.runtime && !sharedPriceDayReady;
   }
 
+  function renderLayoffNotice() {
+    const app = window.CivicationState;
+    const jobLossDay = Number(app?.getState?.()?.last_layoff_day_index);
+    const today = Number(window.CivicationCalendar?.getClock?.()?.dayIndex);
+    if (!Number.isSafeInteger(today) || today < 1 || jobLossDay !== today
+        || app?.getActivePosition?.()) return "";
+    // An explanation, not a new task: the player's first jobless choice stays available.
+    return '<section class="civi-lifestory-job-transition" data-lifestory-layoff-notice aria-labelledby="civiLayoffHeading">'
+      + '<div class="civi-lifestory-kicker"><span>Fra arbeidsplassen</span></div>'
+      + '<h3 id="civiLayoffHeading">Stillingen din er lagt ned</h3>'
+      + '<p>Arbeidsplassen kutter bemanningen, og stillingen din er borte. Du har ingen vakt i dag. '
+      + 'Det du tjente før nedbemanningen, inngår fortsatt i oppgjøret.</p></section>';
+  }
+
   let sharedPriceDayReady = false;
 
   function render() {
@@ -2659,7 +2738,7 @@
         stopVoiceInput();
       }
       panel.removeAttribute?.("data-lifestory-listening");
-      panel.innerHTML = renderShellStoryHtml();
+      panel.innerHTML = renderLayoffNotice() + renderShellStoryHtml();
       window.CivicationWaveAInboxBridge?.sync?.();
       return;
     }
@@ -2714,7 +2793,8 @@
         + ' har ennå ingen egen jobbfortelling her. Dine private historier og relasjoner fortsetter; '
         + 'arbeidsoppgaver og meldinger finner du i innboksen.</p></section>'
       : "";
-    panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml() + priceFollowUpHtml
+    panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + renderLayoffNotice()
+      + personalBanner + renderKonsekvensHtml() + priceFollowUpHtml
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
         : (cultureHold || (view.dagFerdig ? (needsClose ? renderCalendarWait("day_end") : summaryHtml)
