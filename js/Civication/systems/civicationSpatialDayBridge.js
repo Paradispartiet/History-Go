@@ -265,6 +265,15 @@
     }
 
     if (["morning", "dinner", "day_end"].includes(phase)) {
+      // A private phase is not an arrival. Keep explicit map targets above,
+      // but don't draw a home pin on an unbound mail while the player is away.
+      const travel = W.CivicationTravelState;
+      const here = travel?.getCurrentLocation?.();
+      const clock = W.CivicationCalendar?.getClock?.();
+      const homeId = travel?.getMapHome?.()?.id;
+      if (homeId && here?.status === "arrived" && here.placeId && here.placeId !== homeId &&
+          Number.isInteger(clock?.dayIndex) && here.dayIndex === clock.dayIndex &&
+          Number.isInteger(here.calendarMinute) && here.calendarMinute <= clock.currentMinutes) return null;
       const district = homeDistrict();
       return {
         place_id: null,

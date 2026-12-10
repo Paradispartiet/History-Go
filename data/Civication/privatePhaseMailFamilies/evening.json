@@ -141,29 +141,29 @@
       "topic": "kultur",
       "requiresAnyProfileTags": ["culture", "kunst", "litteratur", "musikk", "historie"],
       "weightFrom": ["capital.cultural", "identity.focus.cultural", "privatePhaseWeights.culture"],
-      "subject": "Et sted du har lagret trekker i deg",
-      "summary": "Du går forbi et sted du har lagret før, og kvelden er fortsatt åpen.",
+      "subject": "Tid til noe du liker",
+      "summary": "Kvelden er fortsatt åpen. Har du lyst til å finne på noe?",
       "situation": [
-        "Du går forbi et sted du har lagret før.",
-        "Du vurderer å bruke kvelden på lesing, en liten utstilling eller bare dra hjem.",
-        "Det du har samlet i byen har gjort slike kvelder til dine."
+        "Du får lyst til å finne på noe før kvelden er over.",
+        "Det kunne vært fint med noen sider i en bok eller en tur innom en utstilling.",
+        "Du kan også la planene ligge."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Bruk kvelden på kultur",
-          "reply": "Jeg gir kvelden til lesing eller en utstilling.",
+          "label": "Se etter noe å gjøre i kveld",
+          "reply": "Jeg ser etter noe jeg har lyst til.",
           "effect": 1,
           "tags": ["kultur", "fritid", "læring"],
-          "feedback": "Kvelden fylles av noe du bryr deg om. Det kjennes riktig."
+          "feedback": "Du kan se hva som finnes på kartet før du bestemmer deg."
         },
         {
           "id": "B",
-          "label": "La besøket vente til en annen kveld",
+          "label": "La det vente til en annen kveld",
           "reply": "Jeg tar det en annen kveld.",
           "effect": 0,
           "tags": ["hvile"],
-          "feedback": "Stedet venter. Du vet hvor det er."
+          "feedback": "Du trenger ikke noen plan for resten av kvelden."
         }
       ]
     },
