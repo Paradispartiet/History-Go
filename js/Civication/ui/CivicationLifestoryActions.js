@@ -6,6 +6,7 @@
 //   velg_bosted    -> åpner Personlig-panelet der nabolagsvalget bor
 //                     (CivicationHome/MiniSections' bostedskontroller)
 //   aapne_butikk   -> åpner Kommers-panelet (CivicationStoreUI)
+//   aapne_matplan -> åpner mat og handel uten å forlate Min dag
 //   aapne_karriere -> åpner Karriere-panelet (jobbtilbudene)
 //   gaa_til_quiz   -> navigerer til History GO (index.html#/map) — byen er
 //                     spillbrettet, quizzene tas på stedene
@@ -28,6 +29,7 @@
   const HANDLING_LABELS = {
     velg_bosted: "åpner nabolagsvalget",
     aapne_butikk: "åpner butikken",
+    aapne_matplan: "åpner matoversikten",
     aapne_karriere: "åpner karrierepanelet",
     aapne_livsposisjoner: "åpner livsposisjonene",
     gaa_til_quiz: "går til History GO",
@@ -67,6 +69,11 @@
   function perform(handling) {
     const type = handling && typeof handling === "object" ? String(handling.type || "") : "";
     if (!type) return { utfoert: false, type: null };
+
+    if (type === "aapne_matplan") {
+      const economy = /** @type {any} */ (globalScope).CivicationEconomyUI;
+      return { utfoert: economy?.openDailyDestination?.("food") === true, type };
+    }
 
     if (type === "aapne_livsposisjoner") {
       if (!openCategory(HANDLING_TO_CATEGORY[type])) return { utfoert: false, type };

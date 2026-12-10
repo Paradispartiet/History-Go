@@ -143,6 +143,26 @@
       mealsToday: week?.ok ? week.entries.filter(e => e.date === date).length : null,
       shoppingCostCents: week?.ok ? week.shoppingCostCents : null };
   }
+  // The same shop/ledger body serves both Min dag shortcuts and story
+  // choices. Opening it does not change the footer tab or touch game state.
+  function openDailyDestination(/** @type {string} */ kind) {
+    if (!["balance", "bills", "food"].includes(kind)) return false;
+    const store = document.getElementById("civiStoreSection");
+    const panels = root.CivicationMiniSectionsUI;
+    if (!store || typeof panels?.openPopup !== "function") return false;
+    panels.openPopup(store, { category:"kommers", label:kind === "food" ? "Mat og handel" : "Min økonomi" });
+    const modal = document.querySelector("#civiSectionPopup.is-open");
+    if (!modal) return false;
+    const primary = kind === "bills" ? "[data-civi-economy-bills-heading]"
+      : kind === "food" ? "#civiStorePanel [data-meal-week] summary" : "#civiEconomyPanel h3";
+    const destination = /** @type {HTMLElement|null} */ (
+      modal.querySelector(primary) || modal.querySelector(kind === "food" ? "#civiStorePanel h3" : "#civiEconomyPanel h3")
+    );
+    const details = destination?.closest("details"); if (details) details.open = true;
+    destination?.focus({ preventScroll: true });
+    destination?.scrollIntoView?.({ block: "nearest" });
+    return true;
+  }
   function renderDailyLifeOverview() {
     const dayPanel = document.getElementById("civiLifestoryPanel");
     const previous = document.getElementById("civiNokDailyLifeOverview");
@@ -175,21 +195,8 @@
       button.type = "button"; button.className = "btn";
       button.setAttribute("data-nok-daily-open", kind);
       button.addEventListener("click", () => {
-        // Open the same live shop/ledger body without selecting a different
-        // footer tab. Closing the sheet returns to the original day and choice.
-        const panels = root.CivicationMiniSectionsUI;
-        if (typeof panels?.openPopup !== "function") return;
         button.focus({ preventScroll: true });
-        panels.openPopup(store, { category:"kommers", label:kind === "food" ? "Mat og handel" : "Min økonomi" });
-        const modal = document.querySelector("#civiSectionPopup.is-open");
-        const primary = kind === "bills" ? "[data-civi-economy-bills-heading]"
-          : kind === "food" ? "#civiStorePanel [data-meal-week] summary" : "#civiEconomyPanel h3";
-        const destination = /** @type {HTMLElement|null} */ (
-          modal?.querySelector(primary) || modal?.querySelector(kind === "food" ? "#civiStorePanel h3" : "#civiEconomyPanel h3")
-        );
-        const details = destination?.closest("details"); if (details) details.open = true;
-        destination?.focus({ preventScroll: true });
-        destination?.scrollIntoView?.({ block: "nearest" });
+        openDailyDestination(kind);
       });
       section.appendChild(button);
     }
@@ -399,7 +406,7 @@
       (next && !next.disabled ? next : heading).focus({ preventScroll: true });
     }
   }
-  root.CivicationEconomyUI = { render, loadActivationConfig, nokActivationBlocker, dailyOverview, renderDailyLifeOverview };
+  root.CivicationEconomyUI = { render, loadActivationConfig, nokActivationBlocker, dailyOverview, renderDailyLifeOverview, openDailyDestination };
   document.addEventListener("DOMContentLoaded", function () {
     render();
     void loadActivationConfig();

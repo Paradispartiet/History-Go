@@ -60,6 +60,24 @@ for (const type of ["velg_bosted", "aapne_butikk", "gaa_til_quiz", "gaa_til_byen
   assert.ok(brukteTyper.has(type), `handlingen "${type}" er ikke i bruk i noe valg`);
 }
 
+// Opening the meal view is an optional in-place destination, not a purchase.
+{
+  const shop = content.scenes.find(s => s.id === "wave_f_c05_oversikt_bevart");
+  const draft = content.scenes.find(s => s.id === "wave_f_c05_henvendelse_utkast");
+  assert.deepEqual(shop.valg.find(v => v.id === "behold").handling, { type:"aapne_matplan" });
+  assert.equal(shop.valg.find(v => v.id === "avgrens").handling, undefined);
+  assert.ok(draft.valg.every(v => !v.handling), "a draft does not navigate or send a message");
+  const calls = [];
+  globalThis.CivicationEconomyUI = { openDailyDestination(kind) { calls.push(kind); return true; } };
+  try {
+    assert.deepEqual(Actions.perform(shop.valg[0].handling), { utfoert:true, type:"aapne_matplan" });
+    assert.deepEqual(calls,["food"]);
+  } finally {
+    delete globalThis.CivicationEconomyUI;
+  }
+  assert.deepEqual(Actions.perform(shop.valg[0].handling), { utfoert:false, type:"aapne_matplan" });
+}
+
 // --- 2b. Debatt-handlinger peker på EKTE debatter (id-sync mot data/debates) ---
 {
   const debateIds = new Set();
