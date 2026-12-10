@@ -924,7 +924,10 @@
       currentMinute:now,travelMinutes:Number.isInteger(minutes)?minutes:null,
       latestDeparture:Number.isInteger(minutes)?event.startMinute-minutes:null};
     const withState=(state,extra={})=>({...result,...extra,state});
-    if(getLeisureHistory().some(r=>r.id===receiptId)||clock.dailyFlags?.[key]?.day===clock.dayIndex)return withState("completed");
+    const outcome=clock.dailyFlags?.[key];
+    if(getLeisureHistory().some(r=>r.id===receiptId))return withState("completed");
+    if(outcome?.day===clock.dayIndex)
+      return withState(outcome.kind==="culture_event_left"?"interrupted":"completed");
     if(active?.dayIndex===clock.dayIndex){
       if(active.id!==event.id)return withState("blocked");
       const extra={inProgress:true,boundary:active.boundary,fromPhase:active.fromPhase,toPhase:active.toPhase};
@@ -1187,8 +1190,12 @@
     if(!sameCultureQuote(q,quoted))return {ok:false,reason:"stale"};
     const cal=W.CivicationCalendar,before=cal.getClock();
     if(action==="cancel"&&q.inProgress&&!["transitioning","restoring"].includes(q.state)){
-      try{cal.setClock({cultureEventProgress:null});}catch{return {ok:false,reason:"storage"};}
-      if(cal.getClock().cultureEventProgress!==null)return {ok:false,reason:"storage"};
+      const outcome={day:q.dayIndex,kind:"culture_event_left",minute:before.currentMinutes};
+      try{cal.setClock({cultureEventProgress:null,dailyFlags:{...(before.dailyFlags||{}),[q.key]:outcome}});}
+      catch{return {ok:false,reason:"storage"};}
+      const saved=cal.getClock();
+      if(saved.cultureEventProgress!==null||saved.dailyFlags?.[q.key]?.kind!==outcome.kind)
+        return {ok:false,reason:"storage"};
       W.dispatchEvent?.(new Event("civi:cultureOccupationChanged"));
       scheduleRender();return {ok:true,cancelled:true,completed:false,minutes:0};
     }
@@ -1274,8 +1281,8 @@
         +(q.registrationRequired?'<small>Kilden krever påmelding i resepsjonen. Ingen ekte påmelding foretas.</small>':"")
         +(q.priceKind==="published_minimum"?'<small>'+escapeHtml((Number.isSafeInteger(q.maxPriceMinor)?"Publisert prisintervall: "+q.priceMinor/100+"–"+q.maxPriceMinor/100:"Publisert fra-pris: "+q.priceMinor/100)+" kr. Spillet bruker nedre prispunkt, ikke bekreftet ledig sete eller rabattberettigelse.")+'</small>':"")
         +(q.priceMinor>0&&q.ticketStatus==="available"&&["wait","ready"].includes(q.state)?button(q,"buy","Kjøp spillbillett · "+q.priceMinor/100+" kr"):"")
-        +(Number.isInteger(q.latestDeparture)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
-        +(Number.isInteger(q.arrivalBufferMinutes)&&Number.isInteger(q.travelMinutes)&&!q.inProgress&&!["completed","missed","too_late"].includes(q.state)
+        +(Number.isInteger(q.latestDeparture)&&!q.inProgress&&!["completed","missed","too_late","interrupted"].includes(q.state)?'<small>'+escapeHtml("Senest avreise kl. "+fmt(q.latestDeparture)+" (gangtidsanslag)")+'</small>':"")
+        +(Number.isInteger(q.arrivalBufferMinutes)&&Number.isInteger(q.travelMinutes)&&!q.inProgress&&!["completed","missed","too_late","interrupted"].includes(q.state)
           ?'<small>'+escapeHtml("Anbefalt framme kl. "+fmt(q.startMinute-q.arrivalBufferMinutes)+(q.travelMinutes>0?" · anbefalt avreise kl. "+fmt(Math.max(0,q.startMinute-q.arrivalBufferMinutes-q.travelMinutes)):""))+' · <a href="'+escapeHtml(q.arrivalSourceUrl)+'" target="_blank" rel="noopener noreferrer">Arrangørens oppmøteråd</a></small>':"")
         +'<small><a href="'+escapeHtml(q.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Programkilde</a></small>'
         +(["travel","phase_boundary"].includes(q.state)?'<button type="button" class="civi-spatial-map-btn" data-civi-culture-map="'+escapeHtml(q.id)+'">Se sted</button>':"")
@@ -2354,9 +2361,15 @@
     if(cultureBtn){
       event.preventDefault();
       const q=cultureEventQuote(cultureBtn.getAttribute("data-civi-culture-event"));
-      const valid=q&&q.state===cultureBtn.getAttribute("data-civi-culture-state")&&q.dayIndex===Number(cultureBtn.getAttribute("data-civi-culture-day"))
-        &&q.currentMinute===Number(cultureBtn.getAttribute("data-civi-culture-minute"))&&q.phase===cultureBtn.getAttribute("data-civi-culture-phase");
       const action=cultureBtn.getAttribute("data-civi-culture-action");
+      // A pending-to-ready refresh can change the label on an ongoing event
+      // without changing its clock. Leaving is valid in either state; buying
+      // or completing still needs the exact displayed quote.
+      const stateMatches=action==="cancel"
+        ? q?.inProgress&&!["transitioning","restoring"].includes(q.state)
+        : q?.state===cultureBtn.getAttribute("data-civi-culture-state");
+      const valid=q&&stateMatches&&q.dayIndex===Number(cultureBtn.getAttribute("data-civi-culture-day"))
+        &&q.currentMinute===Number(cultureBtn.getAttribute("data-civi-culture-minute"))&&q.phase===cultureBtn.getAttribute("data-civi-culture-phase");
       cultureBtn.disabled=true;
       Promise.resolve(valid?(action==="advance"?advanceCultureEventPhase(q):action==="buy"?purchaseCultureTicket(q):performCultureEvent(q,action)):{ok:false}).then(result=>{
         try{W.showToast?.(result.ok?(result.purchased?"Spillbilletten er kjøpt.":result.completed?"Kulturarrangementet er gjennomført.":result.cancelled?"Arrangementet er avbrutt.":result.transition?"Neste dagsfase er åpnet.":result.inProgress?"Første del er gjennomført.":"Du ventet til programstart."):"Program eller spilltid har endret seg.");}catch{}
