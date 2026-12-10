@@ -2547,6 +2547,7 @@ if (fortellingerEl) {
             <div class="pc-relation-chip">${escapePlaceCardHTML(story.type || "fortelling")}</div>
             <div class="pc-relation-title">${escapePlaceCardHTML(story.title || "Fortelling")}</div>
             ${story.summary ? `<p class="pc-relation-desc">${escapePlaceCardHTML(story.summary)}</p>` : ""}
+            ${window.HGStories?.renderIllustration?.(story) || ""}
           </article>
         `).join("")
       : `<div class="pc-empty">Ingen fortellinger ennå</div>`;
