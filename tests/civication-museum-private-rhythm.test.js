@@ -48,7 +48,8 @@ test("mapped museum private choices wait for the calendar and reject a stale eve
     cal.setClock({ dayIndex: 26, phase: "lunch", currentMinutes: 720 });
     const trace = [];
     w.CivicationDayProgression = {
-      inspect: () => ({ canAdvance: true }),
+      inspect: () => ({ canAdvance: true, phase: cal.getPhase() }),
+      getOpenItemsForPhase: phase => phase === "dinner" ? [{id:"middag"}] : [],
       advancePhaseIfReady: async () => {
         const before = cal.getPhase();
         trace.push(before);
@@ -67,6 +68,8 @@ test("mapped museum private choices wait for the calendar and reject a stale eve
     assert.equal(ui.getCurrentSceneInfo().sceneId, null, "no early map marker");
     assert.equal(ui.calendarStoryCheckpoint("lunch"), null, "the future scene does not block lunch");
     assert.equal(cal.getClock().currentMinutes, 720);
+    assert.equal(advance().textContent, "Fortsett til middagstid",
+      "the label names an intervening phase with open tasks, not the later story");
     advance().click();
     await until(choice, "canonical phase advancement should make the waiting choice playable");
     assert.deepEqual(trace, ["lunch", "afternoon", "dinner"]);
