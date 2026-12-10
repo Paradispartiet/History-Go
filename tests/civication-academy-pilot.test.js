@@ -24,3 +24,24 @@ function runTests(lesson,createPractice){
   return tests;
 }
 const results=runTests(lesson,createPractice);for(const name of results)console.log('PASS '+name);console.log(results.length+' tests passed');
+
+
+ // Run the adapter against Civication's actual state module, with simulated storage.
+ const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
+ const hostCode=fs.readFileSync(path.join(__dirname,'../js/Civication/core/civicationState.js'),'utf8');
+ const values=new Map();
+ const storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,String(v)),removeItem:k=>values.delete(k)};
+ function createHost(){const window={localStorage:storage,dispatchEvent:()=>{}};new Function('window','localStorage',hostCode)(window,storage);return window.CivicationState;}
+ const host=createHost();
+ host.setState({career:{reputation:73},score:18,tracks:['existing'],track_progress:{existing:2}});
+ const before=JSON.stringify(host.getState()), initialKeys=[...values.keys()];
+ const practice=createPractice(lesson,host);
+ assert.equal(practice.progress().attemptCount,0);
+ assert.equal(JSON.stringify(host.getState()),before);
+ assert.equal(practice.submit('actual-host-test',['B','B','A']).passed,true);
+ const other=host.getState();delete other.academy_practice_v1;
+ assert.equal(JSON.stringify(other),before);
+ assert.equal(practice.submit('actual-host-test',['B','B','A']).replayed,true);
+ assert.equal(createPractice(lesson,createHost()).progress().latest.score,3);
+ assert.deepEqual([...values.keys()],initialKeys);
+ console.log('PASS actual CivicationState with simulated localStorage: six invariants');
