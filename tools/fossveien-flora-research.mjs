@@ -40,6 +40,45 @@ function corridorDistance(lon,lat){
  for(let i=1;i<pts.length;i++){const a=project(pts[i-1]),b=project(pts[i]);const vx=b[0]-a[0],vy=b[1]-a[1];const t=Math.max(0,Math.min(1,((p[0]-a[0])*vx+(p[1]-a[1])*vy)/(vx*vx+vy*vy)));best=Math.min(best,Math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vy));}
  return best;
 }
+
+// The first pass used an approximate polyline through four crossings.
+// This pass verifies the actual OSM river way, clips it at the recorded
+// endpoints, and only accepts uncertainty disks wholly inside the search corridor.
+const xy=([lon,lat])=>[(lon-place.lon)*R*rad*Math.cos(lat0*rad),(lat-lat0)*R*rad];
+function projectToLine(point,line){
+ const q=xy(point);let along=0,best={distance:Infinity,along:0};
+ for(let i=1;i<line.length;i++){
+  const a=xy(line[i-1]),b=xy(line[i]),vx=b[0]-a[0],vy=b[1]-a[1],len=Math.hypot(vx,vy);
+  if(len===0)continue;
+  const t=Math.max(0,Math.min(1,((q[0]-a[0])*vx+(q[1]-a[1])*vy)/(len*len)));
+  const distance=Math.hypot(q[0]-a[0]-t*vx,q[1]-a[1]-t*vy);
+  if(distance<best.distance)best={distance,along:along+t*len};
+  along+=len;
+ }
+ return best;
+}
+let verifiedGeometry=null,geometryStatus={status:'not_checked'};
+async function verifyGeometry(){
+ const url='https://api.openstreetmap.org/api/0.6/way/'+scope.riverWayId+'/full.json';
+ const json=await get(url);
+ const way=json.elements?.find(e=>e.type==='way'&&e.id===scope.riverWayId);
+ if(!way||way.tags?.waterway!=='river')throw Error('River way identity not verified');
+ const nodes=new Map(json.elements.filter(e=>e.type==='node').map(e=>[e.id,[e.lon,e.lat]]));
+ const line=way.nodes.map(id=>nodes.get(id));
+ if(line.length<2||line.some(p=>!p||!p.every(Number.isFinite)))throw Error('Missing river geometry nodes');
+ const projections=pts.map(p=>projectToLine(p,line));
+ const first=projections[0],last=projections.at(-1),direction=Math.sign(last.along-first.along),length=Math.abs(last.along-first.along);
+ if(projections.some(p=>p.distance>18)||Math.abs(length-scope.clippedLengthM)>50||!direction||projections.some((p,i)=>i>0&&direction*(p.along-projections[i-1].along)<=0))throw Error('Current OSM way differs from recorded crossings: '+JSON.stringify({length,distances:projections.map(p=>Math.round(p.distance))}));
+ verifiedGeometry={line,start:first.along,direction,length};
+ geometryStatus={status:'verified_for_research',url,way_version:way.version,clipped_length_m:Math.round(length*10)/10,reference_length_m:scope.clippedLengthM,crossing_projection_distances_m:projections.map(p=>Math.round(p.distance*10)/10),attribution:'© OpenStreetMap contributors, ODbL'};
+}
+function exactEvidence(lon,lat,precision){
+ if(!verifiedGeometry)return {status:'geometry_unverified'};
+ const g=verifiedGeometry,p=projectToLine([lon,lat],g.line),along=(p.along-g.start)*g.direction;
+ const qualified=along>=precision&&along<=g.length-precision&&p.distance+precision<=45;
+ return {status:qualified?'inside_verified_corridor_with_uncertainty':'not_wholly_inside_verified_corridor',distance_m:Math.round(p.distance),along_m:Math.round(along)};
+}
+
 function evaluate(o,source){
  const lon=number(o.decimalLongitude??o.Longitude??o.longitude),lat=number(o.decimalLatitude??o.Latitude??o.latitude);
  const raw=o.coordinateUncertaintyInMeters??o.Precision??o.precision??o.CoordinateUncertaintyInMeters;
@@ -61,7 +100,7 @@ function evaluate(o,source){
  if(matches.length!==1)return reject('ambiguous_canonical_match');
  const f=matches[0];
  // No precise coordinates or observer names are included in research output.
- return {reason:'candidate',candidate:{source,canonical_id:f.id,scientific_name:f.latin||f.taxonomy?.latin_navn,year,precision_m:precision,approx_corridor_distance_m:Math.round(distance),dataset:source==='GBIF'?String(o.datasetKey||''):String(o.DatasetName||o.Institution||''),source_record:source==='GBIF'&&o.key?'https://www.gbif.org/occurrence/'+o.key:typeof o.ObsUrl==='string'&&/^https:\/\/[^\s]+$/i.test(o.ObsUrl)?o.ObsUrl:null,status:'candidate_only'}};
+ return {reason:'candidate',candidate:{source,canonical_id:f.id,scientific_name:f.latin||f.taxonomy?.latin_navn,year,precision_m:precision,approx_corridor_distance_m:Math.round(distance),dataset:source==='GBIF'?String(o.datasetKey||''):String(o.DatasetName||o.Institution||''),source_record:source==='GBIF'&&o.key?'https://www.gbif.org/occurrence/'+o.key:typeof o.ObsUrl==='string'&&/^https:\/\/[^\s]+$/i.test(o.ObsUrl)?o.ObsUrl:null,status:'candidate_only',exact_geometry:exactEvidence(lon,lat,precision),locality_review:String(o.Locality??o.locality??'').replace(/[\r\n]+/g,' ').slice(0,160),basis_of_record:String(o.BasisOfRecord??o.basisOfRecord??'').slice(0,80)}};
 }
 function eligible(o,source){return evaluate(o,source).candidate;}
 
@@ -113,11 +152,16 @@ if(process.argv.includes('--self-test')){
  assert.equal(evaluate({...valid,sensitive:true},'Artskart').reason,'restricted_or_geospatial_issue');
  console.log('Ten candidate-filter checks passed; canonical scientific names:',index.size);
 }else{
+ try{await verifyGeometry();}catch(e){geometryStatus={status:'unverified',error:String(e.message).slice(0,350)};}
  const sources=await Promise.all(['Artskart','GBIF'].map(query));
  // Cross-provider duplicate observations are possible; do not sum counts as independent evidence.
- const report={schema:'history_go_fossveien_flora_candidate_query_v1',place_id:place.id,generated_at:new Date().toISOString(),status:'candidate_only',scope:{query_bbox:[west,south,east,north],method:'45 m padded crossing envelope; approximate distance to crossing polyline, not exact river geometry',max_precision_m:35,min_year:2000},sources,note:'No candidate is approved. Check exact river geometry, observation locality and habitat, identity, duplicates, sensitive data and image rights before mapping. API error or zero matches is not absence of flora.'};
+ const report={schema:'history_go_fossveien_flora_candidate_query_v1',place_id:place.id,generated_at:new Date().toISOString(),status:'candidate_only',scope:{query_bbox:[west,south,east,north],method:'45 m padded crossing envelope; approximate distance to crossing polyline, not exact river geometry',max_precision_m:35,min_year:2000},geometry:geometryStatus,sources,note:'No candidate is approved. Check exact river geometry, observation locality and habitat, identity, duplicates, sensitive data and image rights before mapping. API error or zero matches is not absence of flora.'};
  fs.mkdirSync('artifacts/fossveien-flora-research',{recursive:true});
  fs.writeFileSync('artifacts/fossveien-flora-research/candidates.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(sources.map(s=>({source:s.source,pages:s.pages,raw_count:s.raw_count,unique_count:s.unique_count,candidate_count:s.candidates.length,rejections:s.rejections,complete:s.complete,error:s.error})),null,2));
- if(!sources.some(s=>s.complete))process.exitCode=1;
+ console.log('Geometry verification:',JSON.stringify(geometryStatus));
+ const priority=new Set(['emne_ved_svartor','emne_ved_spisslonn','emne_flora_parkslirekne','emne_flora_legepestrot','emne_ved_graor']);
+ const shortlist=sources.flatMap(s=>s.candidates).filter(c=>priority.has(c.canonical_id)&&c.exact_geometry.status==='inside_verified_corridor_with_uncertainty');
+ console.log('Priority shortlist (still candidates):',JSON.stringify(shortlist,null,2));
+ if(!sources.some(s=>s.complete)||!verifiedGeometry)process.exitCode=1;
 }
