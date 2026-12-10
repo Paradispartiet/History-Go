@@ -1567,6 +1567,17 @@
     const state = getState();
     const date = norm(options.date || todayKey());
     const gameDay = calendarDay();
+    const previous = getRuntime();
+    const previousPrivateByPhase = new Map();
+    if (gameDay !== null && previous?.calendar_day === gameDay - 1 && !previous.role_scope
+      && Array.isArray(previous.items)) {
+      for (const row of previous.items) {
+        if (["answered", "delivered"].includes(row?.status)
+          && row?.event?.source_type === "daily_private_phase" && row.event.source_mail_id) {
+          previousPrivateByPhase.set(row.phase, row.event.source_mail_id);
+        }
+      }
+    }
     // Rebuilding the same played day keeps its selection. A player can play
     // several days on the same real date, so the wall clock cannot rotate work.
     const selectionDay = gameDay !== null ? `calendar-day:${gameDay}` : date;
@@ -1672,7 +1683,8 @@
         const fallback = !npc && usePrivateSourceAdapter && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true
           ? await sceneCatalog.getSourceScenes("private", { phaseId, active, date,
               runtimeInstanceKey: runtimeInstanceKey || (gameDay === null ? "" : `__calendar_day_${gameDay}`),
-              rotation: selectionDay, consumer: "daily_mail_builder_private_phase" }) : null;
+              rotation: selectionDay, previousPrivateSourceId: previousPrivateByPhase.get(phaseId),
+              consumer: "daily_mail_builder_private_phase" }) : null;
         const event = npc || (Array.isArray(fallback) ? fallback[0] : null);
         if (event) {
           ordinal += 1;

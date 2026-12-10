@@ -230,7 +230,12 @@ test('older dismissed saves archive an orphan work follow-up before building the
 
 test('empty late jobless days use existing private mail; authored days and jobs do not use this fallback', async () => {
   gameDay=31;
-  state={};
+  const previous = { calendar_day:30, role_scope:'',date:'2026-12-10', items:[
+    {status:'answered',phase:'morning',event:{source_type:'daily_private_phase',source_mail_id:'yesterday-morning'}},
+    {status:'queued',phase:'lunch',event:{source_type:'daily_private_phase',source_mail_id:'unseen-lunch'}},
+    {status:'answered',phase:'afternoon',event:{source_type:'narrative',source_mail_id:'npc-correspondence'}}
+  ]};
+  state={mail_day_runtime_v1:previous};
   let fallback=false;
   const calls=[];
   global.CivicationLifestoryUI={usesJoblessPrivateFallback:()=>fallback};
@@ -258,8 +263,12 @@ test('empty late jobless days use existing private mail; authored days and jobs 
     assert.equal(privateDay.items.filter(row=>row.status==='delivered').length,1);
     assert.equal(calls[0].rotation,'calendar-day:31');
     assert.equal(calls[0].runtimeInstanceKey,'__calendar_day_31');
+    assert.equal(calls[0].previousPrivateSourceId,'yesterday-morning');
+    assert.equal(calls.find(call=>call.phaseId==='lunch').previousPrivateSourceId,undefined);
+    assert.equal(calls.find(call=>call.phaseId==='afternoon').previousPrivateSourceId,undefined);
     await b.prepareJoblessDay(engine);
     assert.equal(delivered.length,1,'reload must not issue the morning mail twice');
+    assert.equal(calls.filter(call=>call.phaseId==='morning').length,1,'saved morning is not re-selected');
   } finally {delete global.CivicationLifestoryUI; delete global.CivicationSceneCatalog; delete global.CivicationCalendar.getPhase;}
 });
 
