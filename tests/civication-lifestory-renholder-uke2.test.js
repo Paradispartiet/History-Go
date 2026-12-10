@@ -330,3 +330,75 @@ function roleEndingsAreSafe() {
 }
 
 console.log("renholder week-2 day 8–14: 4 actual playthroughs; day-15 and day-22 canonical payroll boundaries passed");
+
+for (const timing of [
+  {day:8,id:"wave_e_life21_d8_foerste_spor",target:"afternoon",early:"lunch",earlyMinute:720,minute:900,
+    trace:["forenoon","workday","lunch"],played:["ren_u2_d8_ukeplan"],thread:"wave_e_life21"},
+  {day:9,id:"ren_u2_d9_kari_mottak",target:"evening",early:"dinner",earlyMinute:1020,minute:1140,
+    trace:["forenoon","workday","lunch","afternoon","dinner"],
+    played:["ren_u2_d9_soner","wave_e_life21_d9_utkastet"],thread:"renholder_uke2_oppfolging"}
+]) require("node:test").test("Lilleborg: "+timing.id+" waits for "+timing.target, async () => {
+  const {JSDOM}=require("jsdom");
+  const dom=new JSDOM('<body><section id="civiLifestoryPanel"></section></body>',{
+    url:"https://example.test/Civication.html",runScripts:"outside-only"
+  });
+  const w=dom.window;
+  try {
+    const fs=require("node:fs"), path=require("node:path");
+    const read=file=>fs.readFileSync(path.join(__dirname,"..",file),"utf8");
+    const position={career_id:"naeringsliv",role_key:"renholder",title:"Renholder",
+      place_id:"lilleborg_fabrikker",employer_context:{place_id:"lilleborg_fabrikker",source:"renholder_commute_pilot"}};
+    w.CivicationState={getActivePosition:()=>position};
+    w.fetch=async resource=>{
+      try {const json=JSON.parse(read(String(resource).replace(/^\.?\//,"")));return {ok:true,json:async()=>json};}
+      catch{return {ok:false,status:404};}
+    };
+    const load=(...names)=>names.forEach(file=>w.eval(read("js/Civication/"+file)));
+    load("core/CivicationStorageAdapter.js","core/civicationJsonStore.js","core/civicationCalendar.js",
+      "systems/day/dayCalendarBridge.js","systems/civicationCareerRoleResolver.js",
+      "lifestory/lifestoryContent.js","lifestory/lifestoryState.js","lifestory/lifestoryRunner.js",
+      "lifestory/lifestoryEndings.js");
+    const C=w.CivicationLifestoryContent,S=w.CivicationLifestoryState,cal=w.CivicationCalendar;
+    const saved=S.createInitialState(await C.loadContent("renholder"));
+    const {id,day,target}=timing;
+    Object.assign(saved,{dag:day,livsdag:day,kalenderDag:day,fase:day===8?"ettermiddag":"kveld",
+      threadState:{[timing.thread]:{status:"active",step:0,lastSceneId:null}},
+      spilteScener:timing.played.slice()});
+    if (day===9) saved.tidligereValg.ren_u2_spor="soner";
+    S.save(saved);cal.setClock({dayIndex:day,phase:"forenoon",currentMinutes:540});
+    const trace=[];
+    w.CivicationDayProgression={
+      inspect:()=>({canAdvance:true}),
+      advancePhaseIfReady:async()=>{
+        const before=cal.getPhase();trace.push(before);
+        cal.setPhase(cal.DAY_PHASES[cal.DAY_PHASES.indexOf(before)+1]);
+        w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+        return {advanced:true};
+      }
+    };
+    load("ui/CivicationLifestoryUI.js");
+    const panel=w.document.getElementById("civiLifestoryPanel");
+    const select=()=>panel.querySelector('[data-lifestory-scene="'+id+'"][data-lifestory-choice]');
+    const wait=()=>panel.querySelector('[data-cleaning-calendar-advance="'+target+'"]');
+    const until=async(fn)=>{
+      for(let i=0;i<75;i++){if(fn())return;await new Promise(resolve=>setTimeout(resolve,15));}
+      throw Error("Expected the calendar-aware story view");
+    };
+    await until(()=>wait()||select());
+    assert.equal(select(),null,"later choices are not 09:00 work choices");
+    assert.ok(wait());
+    const ui=w.CivicationLifestoryUI;
+    assert.equal(ui.getCurrentSceneInfo().sceneId,null);
+    assert.equal(ui.calendarStoryCheckpoint("forenoon"),null);
+    wait().click();await until(select);
+    assert.deepEqual(trace,timing.trace);
+    assert.equal(cal.getPhase(),target);
+    assert.equal(ui.calendarStoryCheckpoint(target).id,"cleaning-calendar-story:"+id);
+    const stale=select();
+    cal.setClock({phase:timing.early,currentMinutes:timing.earlyMinute});stale.click();
+    assert.ok(!S.load().spilteScener.includes(id));
+    cal.setClock({phase:target,currentMinutes:timing.minute});ui.refresh();select().click();
+    assert.equal(S.load().spilteScener.filter(x=>x===id).length,1);
+    assert.equal(cal.getClock().dayIndex,day);
+  }finally{dom.window.close();}
+});

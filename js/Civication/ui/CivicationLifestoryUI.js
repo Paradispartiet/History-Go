@@ -377,10 +377,10 @@
     if (!state || !content || state.dagFerdig || phase === "day_end") return null;
     const retail = hasRetailCalendarRhythm();
     const scene = window.CivicationLifestoryRunner?.selectNextScene?.(state, content);
-    const museum = hasMuseumPrivateRhythm(scene);
-    if (!jobless && !retail && !museum) return null;
+    const mappedRhythm = mappedStoryRhythmKind(scene);
+    if (!jobless && !retail && !mappedRhythm) return null;
     return scene && !storyWaitPhase(scene) && !storyDeferredByCulture(scene) ? {
-      id: (jobless ? "jobless-story:" : retail ? "retail-story:" : "museum-private-story:") + scene.id,
+      id: (jobless ? "jobless-story:" : retail ? "retail-story:" : mappedRhythm + "-story:") + scene.id,
       subject: window.CivicationLifestoryState.presentText(state, content, scene.tittel),
       body: "Denne hendelsen spilles i Min dag."
     } : null;
@@ -389,12 +389,12 @@
   function ownsCalendarWait() {
     const scene = state && content && window.CivicationLifestoryRunner?.selectNextScene?.(state, content);
     return isJoblessRhythmPilot() || hasRetailCalendarRhythm()
-      || (hasMuseumPrivateRhythm(scene) && typeof window.CivicationDayProgression?.advancePhaseIfReady === "function");
+      || (mappedStoryRhythmKind(scene) && typeof window.CivicationDayProgression?.advancePhaseIfReady === "function");
   }
 
   let calendarAdvanceInFlight = false;
-  function renderCalendarWait(phase) {
-    const attr = hasRetailCalendarRhythm() ? "retail" : isJoblessStoryDay() ? "jobless" : "museum-private";
+  function renderCalendarWait(phase, scene = null) {
+    const attr = hasRetailCalendarRhythm() ? "retail" : isJoblessStoryDay() ? "jobless" : mappedStoryRhythmKind(scene);
     const ready = window.CivicationDayProgression?.inspect?.()?.canAdvance;
     const advice = window.CivicationSpatialDayBridge?.culturePhaseAdvanceAdvice?.(phase);
     const target = { forenoon: "formiddagen", workday: "arbeidsdagen", lunch: "lunsjen", afternoon: "ettermiddagen", dinner: "middagstid", evening: "kvelden", day_end: "dagslutt" }[advice?.phase || phase];
@@ -469,24 +469,33 @@
       && typeof window.CivicationDayProgression?.advancePhaseIfReady === "function";
   }
 
-  // The museum pilot uses the ordinary work queue and shared private
-  // chapters. Keep their timing on the same clock without synchronizing or
-  // rewriting the standalone story's chapter phase.
-  function hasMuseumPrivateRhythm(scene) {
-    if (!scene || EXPLICIT_ROLE_ID || shellStoryUnavailable() || !content?.personalOnly
-        || !getShellDay() || getShellDay() !== state?.kalenderDag) return false;
+  // Run private scenes and the Lilleborg handover on the shared day clock,
+  // without changing the saved phase of a standalone story.
+  function mappedStoryRhythmKind(scene) {
+    if (!scene || EXPLICIT_ROLE_ID || shellStoryUnavailable() || !getShellDay()
+        || getShellDay() !== state?.kalenderDag) return null;
+    const privateThread = (content?.threads || []).some(t => t.id === scene.threadId && t.type === "privatliv");
     const active = window.CivicationState?.getActivePosition?.();
-    return active?.employer_context?.source === "museum_commute_pilot"
-      && (content.threads || []).some(t => t.id === scene.threadId && t.type === "privatliv");
+    if (privateThread && content?.personalOnly && active?.employer_context?.source === "museum_commute_pilot") {
+      return "museum-private";
+    }
+    // This context is already persisted when the day-flow UI is still loading.
+    const hasLilleborgShift = state?.rolle === "renholder" && active?.employer_context?.source === "renholder_commute_pilot"
+      && active.employer_context.place_id === "lilleborg_fabrikker";
+    const lateHandover = scene.id === "ren_u2_d9_kari_mottak";
+    return hasLilleborgShift && (privateThread || lateHandover) ? "cleaning-calendar" : null;
+  }
+
+  function hasMappedCleaningPosition(active) {
+    return active?.employer_context?.source === "renholder_commute_pilot"
+      && window.CivicationDayFlow?.mappedWorkplace?.(active)?.id === "lilleborg_fabrikker";
   }
 
   // Authored order is not a second clock. An overdue choice stays playable
   // (notably in old saves); a future choice cannot be acted on or shown on the map.
   function onMappedCleaningMorning() {
     if (EXPLICIT_ROLE_ID || shellStoryUnavailable() || getShellDay() !== state?.kalenderDag) return false;
-    const active = window.CivicationState?.getActivePosition?.();
-    return active?.employer_context?.source === "renholder_commute_pilot"
-      && window.CivicationDayFlow?.mappedWorkplace?.(active)?.id === "lilleborg_fabrikker"
+    return hasMappedCleaningPosition(window.CivicationState?.getActivePosition?.())
       && window.CivicationCalendar?.getPhase?.() === "morning";
   }
 
@@ -518,7 +527,7 @@
 
   function storyWaitPhase(scene) {
     const target = storyTargetPhase(scene);
-    if (!target || target === "morning" || (!isRetailRhythmPilot() && !isJoblessStoryDay() && !hasMuseumPrivateRhythm(scene))) return null;
+    if (!target || target === "morning" || (!isRetailRhythmPilot() && !isJoblessStoryDay() && !mappedStoryRhythmKind(scene))) return null;
     const cal = window.CivicationCalendar;
     const phase = cal?.getPhase?.();
     const clock = isRetailRhythmPilot() ? retailClock()
@@ -691,7 +700,7 @@
   window.addEventListener("civi:dayCalendarReady", refreshDayEvent);
   for (const event of ["civi:cultureAgendaChanged", "civi:travelStateUpdated", "civi:placeCatalogLoaded"]) {
     window.addEventListener(event, () => {
-      if (getPanel()?.querySelector("[data-jobless-wait], [data-retail-wait], [data-museum-private-wait], [data-cleaning-shift-wait]")) render();
+      if (getPanel()?.querySelector("[data-jobless-wait], [data-retail-wait], [data-museum-private-wait], [data-cleaning-calendar-wait], [data-cleaning-shift-wait]")) render();
     });
   }
   window.addEventListener("civi:cultureOccupationChanged", render);
@@ -713,7 +722,7 @@
   function refreshDayEvent(event = null) {
     if ((isJoblessRhythmPilot() && getPanel()?.querySelector("[data-jobless-wait]"))
         || (hasRetailCalendarRhythm() && getPanel()?.querySelector("[data-retail-wait]"))
-        || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-shift-wait]")
+        || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-calendar-wait], [data-cleaning-shift-wait]")
         || (state?.dagFerdig && event?.type !== "civi:inboxChanged")) { render(); return; }
     if (shellStory?.status === "unavailable") { render(); return; }
     // A day-end inbox action can become pending after Min dag was first
@@ -2709,8 +2718,8 @@
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
         : (cultureHold || (view.dagFerdig ? (needsClose ? renderCalendarWait("day_end") : summaryHtml)
-          : (view.scene ? (waitsForCleaningShift(view.scene) ? renderCleaningShiftWait() : storyWait ? (jobless || hasMuseumPrivateRhythm(view.scene) || (retail && storyWait !== "forenoon")
-            ? renderCalendarWait(storyWait) : renderRetailWait(storyWait))
+          : (view.scene ? (waitsForCleaningShift(view.scene) ? renderCleaningShiftWait() : storyWait ? (jobless || mappedStoryRhythmKind(view.scene) || (retail && storyWait !== "forenoon")
+            ? renderCalendarWait(storyWait, view.scene) : renderRetailWait(storyWait))
           : sharedPrice || sharedPriceLoading(view.scene)
             ? renderSharedPriceCase(sharedPrice) : renderSceneHtml(view.scene)) : renderEmptyPhaseHtml()))))
       + renderPreviousChoiceHtml(view)
@@ -2878,11 +2887,11 @@
           threadBtn.getAttribute("data-wave-a-command") || "");
         return;
       }
-      const phaseAdvance = target.closest("[data-jobless-advance], [data-retail-advance], [data-museum-private-advance]");
+      const phaseAdvance = target.closest("[data-jobless-advance], [data-retail-advance], [data-museum-private-advance], [data-cleaning-calendar-advance]");
       if (phaseAdvance && !phaseAdvance.disabled) {
         event.preventDefault();
         advanceCalendarTo(phaseAdvance.getAttribute("data-jobless-advance") || phaseAdvance.getAttribute("data-retail-advance")
-          || phaseAdvance.getAttribute("data-museum-private-advance"), panel, event.detail === 0,
+          || phaseAdvance.getAttribute("data-museum-private-advance") || phaseAdvance.getAttribute("data-cleaning-calendar-advance"), panel, event.detail === 0,
           phaseAdvance.getAttribute("data-calendar-stop"), phaseAdvance.getAttribute("data-calendar-skip"));
         return;
       }
