@@ -106,19 +106,23 @@
     }
     const upcoming=[...visibleMeetings].sort(([,a],[,b])=>a.date.localeCompare(b.date)||a.minute-b.minute);
     const nextToday=upcoming.find(([,item])=>item.date===today && item.minute>=minuteNow)?.[1];
-    const walking=nextToday ? root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK) : null;
+    const layer = root.CivicationHistoryGoPlaceLayer;
+    const travel = root.CivicationTravelState;
+    const walking=nextToday ? travel?.estimateMapTravelMinutes?.(PARK) : null;
+    const park=Number.isInteger(walking) && walking>0 ? layer?.getCatalogPlace?.(PARK) : null;
+    const pendingChoice=park && travel?.previewMapTravel?.(park)?.reason==="phase_tasks";
     const departureCopy = minute => {
       if(walking===0) return "Du er på møtestedet";
       if(!Number.isInteger(walking) || walking<0) return "";
       const leaveBy=minute-walking;
       if(minuteNow>leaveBy) return "For sent å gå nå (anslag)";
-      return "Dra senest "+label(leaveBy)+" til fots (anslag)";
+      return "Dra senest "+label(leaveBy)+" til fots (anslag)"+
+        (pendingChoice ? " · Ta valget i Min dag før du går" : "");
     };
     if(nextToday){
       const departure=departureCopy(nextToday.minute);
       setReminder(" · I dag kl. "+label(nextToday.minute)+(departure ? " · "+departure : ""));
     } else setReminder("");
-    const layer = root.CivicationHistoryGoPlaceLayer;
     if(nextToday && !Number.isInteger(walking) && layer?.getPlaces?.()===null) layer.ensureLoaded?.();
     if(!game.open) return;
     const datesByDay=new Map([{date:today,day},...dateOptions()].map(x=>[x.date,x.day]));
@@ -197,7 +201,7 @@
   root.addEventListener("civi:dayCalendarReady",()=>void refreshAgenda());
   root.addEventListener("aha:auth-ready",()=>void refreshAgenda());
   root.addEventListener("hg:spotmeetingChanged",()=>void refreshAgenda());
-  for(const name of ["updateProfile","civi:dayPhaseChanged","civi:placeCatalogLoaded"]) {
+  for(const name of ["updateProfile","civi:dayReady","civi:dayPhaseChanged","civi:placeCatalogLoaded","civi:inboxChanged","civi:lifestoryChanged"]) {
     root.addEventListener(name,drawAgenda);
   }
   root.document.addEventListener("visibilitychange",()=>{if(!root.document.hidden)void refreshAgenda();});

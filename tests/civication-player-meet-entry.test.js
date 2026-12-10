@@ -99,6 +99,7 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
   const profile="8bbd33d3-d93f-423a-a4f3-550ee304ac2f";
   const clock={dayIndex:3,currentMinutes:570};
   let walking=null, requestedParkCatalog=0;
+  let pendingChoice=false;
   const opened=[];
   const game=w.document.getElementById("civiGameMeet");
   const event="hg:spotmeetingChanged";
@@ -109,8 +110,12 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
   w.CivicationTravelState={estimateMapTravelMinutes(place){
     assert.equal(place,"st_hanshaugen_park");
     return walking;
+  }, previewMapTravel(place){
+    assert.equal(place.id,"st_hanshaugen_park");
+    return {reason:pendingChoice?"phase_tasks":null};
   }};
-  w.CivicationHistoryGoPlaceLayer={getPlaces:()=>walking===null?null:[],ensureLoaded(){requestedParkCatalog++;}};
+  w.CivicationHistoryGoPlaceLayer={getPlaces:()=>walking===null?null:[],
+    getCatalogPlace:id=>walking===null?null:{id},ensureLoaded(){requestedParkCatalog++;}};
   w.CivicationSpatialDayBridge={openPlannedPlace(...args){opened.push(args);return true;}};
   w.CivicationCalendar={
     getClock:()=>clock,
@@ -201,10 +206,21 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     clock.currentMinutes=958;
     w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
     assert.match(el("civiGameMeetAgenda").textContent,/Dra senest 15.58/);
+    pendingChoice=true;
+    w.dispatchEvent(new w.Event("civi:dayReady"));
+    assert.match(reminder(),/Dra senest 15.58.*Ta valget i Min dag før du går/);
+    assert.match(el("civiGameMeetAgenda").textContent,/Ta valget i Min dag før du går/);
+    pendingChoice=false;
+    w.dispatchEvent(new w.Event("civi:lifestoryChanged"));
+    assert.doesNotMatch(reminder(),/Ta valget/);
+    pendingChoice=true;
+    w.dispatchEvent(new w.Event("civi:inboxChanged"));
+    assert.match(reminder(),/Ta valget/);
     clock.currentMinutes=959;
     w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
     assert.match(el("civiGameMeetAgenda").textContent,/For sent å gå nå/);
     assert.match(reminder(),/For sent å gå nå/);
+    assert.doesNotMatch(reminder(),/Ta valget/);
     mapButton().click();
     assert.equal(opened.length,1);
     assert.equal(opened[0].length,1,"map navigation cannot receive an invitation ID as a local activity");
