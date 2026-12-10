@@ -52,6 +52,18 @@
     {
       "placeId": "oslo_posthus",
       "src": "bilder/kart/steder/oslo_posthus-v2.webp"
+    },
+    {
+      "placeId": "sagene_skole",
+      "src": "bilder/kart/steder/sagene_skole.webp"
+    },
+    {
+      "placeId": "kuba_parken",
+      "src": "bilder/kart/steder/kuba_parken.webp"
+    },
+    {
+      "placeId": "myralokka",
+      "src": "bilder/kart/steder/myralokka.webp"
     }
   ],
   "candidates": [
@@ -203,16 +215,18 @@
       "src": "bilder/kart/steder/kuba_parken.webp",
       "gitBlob": "6147196ba64e6dd7b331fa1716659a6dcd9cd17c",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Kuba-parken",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Plen, gangvei og siloer; ikke kart over hele parken.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "6147196ba64e6dd7b331fa1716659a6dcd9cd17c",
+        "date": "2026-12-09",
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://www.wikidata.org/wiki/Q19014743 ; https://lokalhistoriewiki.no/Gassklokka_%28Kuba%29",
+        "note": "Exact legacy WebP matches the municipality's photograph of the open former gas-holder circle, green lawn, trees and student silo in the background. The paved circle is NOT a visual error: Lokalhistoriewiki documents the former wading pool as a dry paved area by 2013. Approve as symbolic park landmark rather than full plan. Benches, tree positions and distances simplified; low resolution retained. OSM relation 1103963 confirmed by Wikidata."
+      },
+      "approved": true
     },
     {
       "placeId": "kulturkirken_jakob_litteratur",
@@ -238,16 +252,18 @@
       "src": "bilder/kart/steder/myralokka.webp",
       "gitBlob": "bdbbcdc1975510f2289035bc50de6f6cd0dfea34",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Myraløkka",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "oblique",
-        "note": "Parkskråning og elvevei sett på skrå; ikke nyere kartmotiv.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "bdbbcdc1975510f2289035bc50de6f6cd0dfea34",
+        "date": "2026-12-09",
+        "reference": "https://lokalhistoriewiki.no/Myral%C3%B8kka ; https://mapcarta.com/W4648305 ; https://www.aftenposten.no/oslo/i/G3Bkdq/i-vaar-fant-de-kvikkleire-her-naa-sikres-omraadet-mot-skred ; https://www.vartoslo.no/anders-hoilund-lisa-nielsen-monica-t-olsen/akerselva-kan-fa-en-badeplass-ved-myralokka-15-ar-etter-at-sagene-bydelsutvalg-vedtok-det/202114",
+        "note": "Exact legacy WebP depicts the sloping grassy terrain toward the river, curving path, trees and residential backdrop documented in photographs. Prefer this symbolic landscape over V2's unverified plan geometry. Buildings and precise paths are generalized, low resolution retained; full park silhouette and amphitheatre shape remain a separate revision task. OSM way 4648305 confirmed by Mapcarta; other published park reference points differ within the park area, not a surveyed anchor verification."
+      },
+      "approved": true
     },
     {
       "placeId": "nydalsdammen",
@@ -327,16 +343,18 @@
       "src": "bilder/kart/steder/sagene_skole.webp",
       "gitBlob": "9d8f8bf81b91eaedeb4a78e68a0642929f7658de",
       "sourceCommit": "da624ad4192b5fe44519157c06d64c87c9030095",
-      "review": "orthophoto_review",
+      "review": "approved_stylized_landmark",
       "canonicalName": "Sagene skole",
       "placeIdVerified": true,
       "visualReview": {
-        "status": "inspected_legacy_asset",
-        "view": "facade",
-        "note": "Skolebygning sett på skrå.",
-        "approved": false,
-        "date": "2026-12-08"
-      }
+        "approved": true,
+        "status": "approved_stylized_landmark",
+        "reviewedGitBlob": "9d8f8bf81b91eaedeb4a78e68a0642929f7658de",
+        "date": "2026-12-09",
+        "reference": "https://lokalhistoriewiki.no/wiki/Sagene_skole ; https://oslobyleksikon.no/side/Sagene_skole ; https://sagene.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+        "note": "Exact legacy WebP inspected. The pale yellow three-storey historic Nordan school facade, shallow arched window openings, projecting cornice, chimney and gray roof are recognizable against the photograph of the old building at Biermanns gate 2. Approved only as symbolic landmark representing the historic building, not a plan of the entire school complex. Window counts and proportions simplified; lower-resolution original preserved. The larger school courtyard and later brick buildings require separate geometrically faithful revision."
+      },
+      "approved": true
     },
     {
       "placeId": "schous_bryggeri",
@@ -587,8 +605,8 @@
         "status": "geometry_revision_required",
         "reviewedGitBlob": "2beef40f4b9f6819571482d64e4857c72c10892d",
         "date": "2026-12-09",
-        "reference": "https://oslobyleksikon.no/side/Kuba ; https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://www.kubafyrhuset.no/",
-        "note": "Both banks and the former gas-holder circle identify Kuba, but the circular foundation is depicted as a dry plaza rather than the documented shallow pool; bridge construction and actual path layout require correction. Preserve V2."
+        "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/kubaparken/ ; https://lokalhistoriewiki.no/Gassklokka_%28Kuba%29 ; https://oslobyleksikon.no/side/Kuba",
+        "note": "Correction to prior review: a dry former gas-holder circle is consistent with the municipality photograph and Lokalhistoriewiki's 2013 description. Do not add water merely because historical sources call it a wading pool. V2 still needs accurate bridge geometry, park outline and fyrhus placement; older photo-based motif preferred."
       }
     },
     {
@@ -720,7 +738,7 @@
         "reviewedGitBlob": "a8018f97686b2910a41eeaff0bf2f28b39f8359c",
         "date": "2026-12-09",
         "reference": "https://sagene.osloskolen.no/om-skolen/om-oss/skolens-historie/ ; https://oslobyleksikon.no/side/Sagene_skole ; https://lokalhistoriewiki.no/wiki/Sagene_skole ; https://www.vartoslo.no/bydel-sagene-elever-sagene-skole/storre-skolegard-pa-sagene-skole-vil-gi-oss-bedre-hverdag/272991",
-        "note": "Exact image compared with school and courtyard photographs. Recognizable yellow older school building, brick block and arcade; brick block floor count, decorated gable and building arrangement need correction. Preserve earlier version."
+        "note": "Exact image compared with school and courtyard photographs. Recognizable yellow older school building, brick block and arcade; brick block floor count, decorated gable and building arrangement need correction. Preserve earlier version. Parallel review: The old yellow school, later brick building and arcade are identifiable. Courtyard photographs show a plain large gable, rectangular windows and a different storey count/arcade relationship compared with the illustrated ornate gable and stylized complex. Verify orientation and building footprints from orthophoto; include documented Anna Sethne bust and foal sculpture accurately. Preserve variant."
       }
     },
     {
@@ -854,7 +872,7 @@
         "reviewedGitBlob": "fd69622c6a876e8d0011948a8071b7ea2c7ab2c3",
         "date": "2026-12-09",
         "reference": "https://sagene.osloskolen.no/om-skolen/om-oss/skolens-historie/ ; https://oslobyleksikon.no/side/Sagene_skole ; https://lokalhistoriewiki.no/wiki/Sagene_skole ; https://www.vartoslo.no/bydel-sagene-elever-sagene-skole/storre-skolegard-pa-sagene-skole-vil-gi-oss-bedre-hverdag/272991",
-        "note": "Exact image compared with school and courtyard photographs. Recognizable yellow older school building, brick block and arcade; brick block floor count, decorated gable and building arrangement need correction. Preserve earlier version."
+        "note": "Exact image compared with school and courtyard photographs. Recognizable yellow older school building, brick block and arcade; brick block floor count, decorated gable and building arrangement need correction. Preserve earlier version. Parallel review: The old yellow school, later brick building and arcade are identifiable. Courtyard photographs show a plain large gable, rectangular windows and a different storey count/arcade relationship compared with the illustrated ornate gable and stylized complex. Verify orientation and building footprints from orthophoto; include documented Anna Sethne bust and foal sculpture accurately. Preserve variant."
       }
     },
     {
@@ -1261,13 +1279,19 @@
       "sha256": "8ba35cb38ec4cb1d9aaf2d5f7cf6a9b57737fa9181dfdf4787cc482f57cedbce",
       "gitBlob": "62da9257f57366750cb8c8370d52dd30f99da735",
       "bytes": 76912,
-      "review": "reference_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_01/centralbanken_kirkegata.json",
       "canonicalName": "Centralbanken",
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "approved-for-map-icon",
+        "referencePhoto": "https://koro.no/content/uploads/2016/12/01_sRGB.jpg",
+        "notes": "Gjenkjennelig avrundet hjørne, grønn kobberkrone med mørkt vindusbånd, tre høye buede vinduer og inngang i hjørnet. Sidefløyene og sokkelen er forenklet.",
+        "reviewedGitBlob": "62da9257f57366750cb8c8370d52dd30f99da735",
+        "approved": true,
+        "reference": "https://koro.no/content/uploads/2016/12/01_sRGB.jpg",
+        "note": "Gjenkjennelig avrundet hjørne, grønn kobberkrone med mørkt vindusbånd, tre høye buede vinduer og inngang i hjørnet. Sidefløyene og sokkelen er forenklet.",
+        "date": "2026-12-09"
       }
     },
     {
@@ -1309,13 +1333,19 @@
       "sha256": "44c88b1d1b0c1d54d1c31a83803684b423b4dd2882a5538d452b4ac7a54dc1f8",
       "gitBlob": "82c4413b827551c47a86b6a5f932f7a0a5b62c32",
       "bytes": 91104,
-      "review": "reference_review",
-      "approved": false,
+      "review": "approved_stylized_landmark",
+      "approved": true,
       "placeFile": "data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_02/magistratgarden.json",
       "canonicalName": "Magistratgården",
       "visualReview": {
-        "approved": false,
-        "status": "awaiting_reference_review"
+        "status": "approved-for-map-icon",
+        "referencePhoto": "https://www.oppdagkvadraturen.no/uploads/attractions/Dronningensgate-11-Magistratsgaarden_Foto-Mahlum-Wikimedia-Commons.jpg",
+        "notes": "Porten til venstre, fiskebensmønsteret, våpenskjoldet og det mørke, bratte tegltaket gjør bygningen gjenkjennelig. Vindusrekken er forkortet og nabobyggene er utelatt.",
+        "reviewedGitBlob": "82c4413b827551c47a86b6a5f932f7a0a5b62c32",
+        "approved": true,
+        "reference": "https://www.oppdagkvadraturen.no/uploads/attractions/Dronningensgate-11-Magistratsgaarden_Foto-Mahlum-Wikimedia-Commons.jpg",
+        "note": "Porten til venstre, fiskebensmønsteret, våpenskjoldet og det mørke, bratte tegltaket gjør bygningen gjenkjennelig. Vindusrekken er forkortet og nabobyggene er utelatt.",
+        "date": "2026-12-09"
       }
     },
     {
@@ -1381,7 +1411,7 @@
       "sha256": "232d859ed38fb10fae507671d6db36235c57100ea4e8e76f7222353849a4a21f",
       "gitBlob": "e7b8f78f51451cef2889f252d00cb97cd8afa136",
       "bytes": 67024,
-      "review": "reference_review",
+      "review": "approved_stylized_landmark",
       "approved": true,
       "placeFile": "data/places/film_tv/oslo/cinemateket_oslo.json",
       "canonicalName": "Cinemateket i Oslo",
@@ -1390,7 +1420,10 @@
         "status": "approved-for-map-icon",
         "referencePhoto": "https://www.vartoslo.no/bydel-sentrum-cinemateket-dronningens-gate/denne-uka-gjenapnet-endelig-cinemateket-filmparadiset-i-dronningens-gate/454601",
         "notes": "Bred messingfarget baldakin, CINEMATEKET-skilt og NFI-merke. Store glassfelt på hver side av plakatfeltet. Øvre fasade er stilisert.",
-        "reviewedGitBlob": "e7b8f78f51451cef2889f252d00cb97cd8afa136"
+        "reviewedGitBlob": "e7b8f78f51451cef2889f252d00cb97cd8afa136",
+        "reference": "https://www.vartoslo.no/bydel-sentrum-cinemateket-dronningens-gate/denne-uka-gjenapnet-endelig-cinemateket-filmparadiset-i-dronningens-gate/454601",
+        "note": "Bred messingfarget baldakin, CINEMATEKET-skilt og NFI-merke. Store glassfelt på hver side av plakatfeltet. Øvre fasade er stilisert.",
+        "date": "2026-12-09"
       }
     },
     {
@@ -1408,7 +1441,7 @@
       "sha256": "5ce478d042e57ef37fe91ea3a3aff31a33ccb41896bb9bb93aa4f3769c2f16d0",
       "gitBlob": "aea1c614846269dfbf290f69366b6de98a81a41c",
       "bytes": 62284,
-      "review": "reference_review",
+      "review": "approved_stylized_landmark",
       "approved": true,
       "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/hotel_du_nord.json",
       "canonicalName": "Hotel du Nord",
@@ -1417,7 +1450,10 @@
         "status": "approved-for-map-icon",
         "referencePhoto": "https://www.oppdagkvadraturen.no/uploads/attractions/_1290x774_crop_Center-Center_85_none/Dronningensgate-13-Foto-Byantikvaren.JPG",
         "notes": "Fire etasjer og loft, mørkt tak uten kuppel, parvise buevinduer i de markerte fasadefeltene og buer på gateplan. Vindusrekken er forenklet.",
-        "reviewedGitBlob": "aea1c614846269dfbf290f69366b6de98a81a41c"
+        "reviewedGitBlob": "aea1c614846269dfbf290f69366b6de98a81a41c",
+        "reference": "https://www.oppdagkvadraturen.no/uploads/attractions/_1290x774_crop_Center-Center_85_none/Dronningensgate-13-Foto-Byantikvaren.JPG",
+        "note": "Fire etasjer og loft, mørkt tak uten kuppel, parvise buevinduer i de markerte fasadefeltene og buer på gateplan. Vindusrekken er forenklet.",
+        "date": "2026-12-09"
       }
     },
     {
@@ -1435,7 +1471,7 @@
       "sha256": "18c70bb7df6b9a5cc6d6fdb9c8645a3a732eaca024e4953a4d82050a6c4bc4c6",
       "gitBlob": "cea5d02ba1b7e64229abcf30c495aeb0de264e34",
       "bytes": 69322,
-      "review": "reference_review",
+      "review": "approved_stylized_landmark",
       "approved": true,
       "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/oslo_posthus.json",
       "canonicalName": "Oslo Posthus",
@@ -1444,7 +1480,10 @@
         "status": "approved-for-map-icon",
         "referencePhoto": "https://www.linstow.no/images/projects/quadraturen/csm_Utvendig_bfd83a9b7d_200210_100116.jpg",
         "notes": "Firkantet hjørnetårn, bred fasettert tårnhjelm og klokke på sideflaten. To store hjørnebuer og mindre buer langs fløyene. Ornamentikken er stilisert.",
-        "reviewedGitBlob": "cea5d02ba1b7e64229abcf30c495aeb0de264e34"
+        "reviewedGitBlob": "cea5d02ba1b7e64229abcf30c495aeb0de264e34",
+        "reference": "https://www.linstow.no/images/projects/quadraturen/csm_Utvendig_bfd83a9b7d_200210_100116.jpg",
+        "note": "Firkantet hjørnetårn, bred fasettert tårnhjelm og klokke på sideflaten. To store hjørnebuer og mindre buer langs fløyene. Ornamentikken er stilisert.",
+        "date": "2026-12-09"
       }
     },
     {
@@ -1473,6 +1512,545 @@
         "date": "2026-12-09",
         "reference": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/sofienbergparken/ ; https://oslobyleksikon.no/side/Sofienbergparken ; https://www.openstreetmap.org/way/3235895 ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/paulus-sofienberg/sofienberg-kirke1/",
         "note": "V3 generated using the canonical park outline as a descriptive reference, not a surveyed rendering. Shows Rathkes gate separating the park sections, the church and a cemetery. Exact path layout, church proportions and orientation, cemetery and eastern playground details remain unverified; tram stop and kiosk not shown. Preserve V1/V2. Inactive archive only."
+      }
+    },
+    {
+      "variantId": "glads_molle-archive-v1",
+      "placeId": "glads_molle",
+      "src": "bilder/kart/steder/glads_molle-archive-v1.webp",
+      "originalFilename": "glads-molle.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "b78f204cfee48ab6433f5c2d72faf5fdad0be5a3ff9d0eedd888153fde2f8186",
+      "width": 512,
+      "height": 341,
+      "sha256": "f9b971b98fa2494c9c9c2b4a56672d573d1c48f8c261d982c79db3d4599e4e30",
+      "gitBlob": "cde9966b67e864480404eb38574917cddfc05682",
+      "bytes": 77714,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/glads_molle.json",
+      "canonicalName": "Glads mølle",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP and verified by Git blob. Preserve prior artwork and existing active version; visual and geographic review required before changing active selection."
+      }
+    },
+    {
+      "variantId": "nydalsdammen-archive-v1",
+      "placeId": "nydalsdammen",
+      "src": "bilder/kart/steder/nydalsdammen-archive-v1.webp",
+      "originalFilename": "nydalsdammen.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "ebd748089d378776621bb3ae37f64a132642d2e04942958b58d47a5a429a5338",
+      "width": 512,
+      "height": 341,
+      "sha256": "59c1886353a8a0dbcd28d295d9c466c7443198d0ec495ac5ffa70e4ab6781589",
+      "gitBlob": "c3bdb26baede35e089082da84610e12b203ca292",
+      "bytes": 72390,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/nydalsdammen.json",
+      "canonicalName": "Nydalsdammen",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP and verified by Git blob. Preserve prior artwork and existing active version; visual and geographic review required before changing active selection."
+      }
+    },
+    {
+      "variantId": "bjoelsenfossen-archive-v1",
+      "placeId": "bjoelsenfossen",
+      "src": "bilder/kart/steder/bjoelsenfossen-archive-v1.webp",
+      "originalFilename": "bjoelsenfossen.png",
+      "originalSize": [
+        1109,
+        1419
+      ],
+      "originalSha256": "9246a59bb93122d8ec168c6cd81a174633961ae096db10bdffc15245589e739f",
+      "width": 400,
+      "height": 512,
+      "sha256": "af21692b89a32ea57f1f4ea1b1190eaf560d8808451cc61d400e4345201610e4",
+      "gitBlob": "1b5aaec21e07b287943cf149b43f202363a8fe66",
+      "bytes": 91912,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/bjoelsenfossen.json",
+      "canonicalName": "Bjølsenfossen",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP and verified by Git blob. Preserve prior artwork and existing active version; visual and geographic review required before changing active selection."
+      }
+    },
+    {
+      "variantId": "vulkan_industriomrade-archive-v1",
+      "placeId": "vulkan_industriomrade",
+      "src": "bilder/kart/steder/vulkan_industriomrade-archive-v1.webp",
+      "originalFilename": "vulkan.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "2f11676129f4924eefd74da426f898a2d44860dc68d932bef06e40d9614ad512",
+      "width": 512,
+      "height": 341,
+      "sha256": "81df4ee79e05b62e54f1dfd871ecc39a38585d52d99ced63e4b3dcfb68201ca9",
+      "gitBlob": "0b6169244e532a786f0570aff125a42cd8e83343",
+      "bytes": 88990,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/vulkan_industriomrade.json",
+      "canonicalName": "Vulkan industriområde",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP and verified by Git blob. Preserve prior artwork and existing active version; visual and geographic review required before changing active selection."
+      }
+    },
+    {
+      "variantId": "kulturkirken_jakob_litteratur-archive-v1",
+      "placeId": "kulturkirken_jakob_litteratur",
+      "src": "bilder/kart/steder/kulturkirken_jakob_litteratur-archive-v1.webp",
+      "originalFilename": "kulturkirken-jakob.png",
+      "originalSize": [
+        1156,
+        1360
+      ],
+      "originalSha256": "703b996696c89e93dd899e5def109649cc93e5338703ab67ab804596ab3e3f65",
+      "width": 435,
+      "height": 512,
+      "sha256": "cf5dfd1734085117989139a960cf5bd50116e316c1d2ec84bf174a1577a8f06b",
+      "gitBlob": "5391bb0516534d8af601b529335ab66ebf72057d",
+      "bytes": 49194,
+      "placeFile": "data/places/musikk/oslo/places_musikk/kulturkirken_jakob_litteratur.json",
+      "canonicalName": "Kulturkirken Jakob",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP and verified by Git blob. Preserve prior artwork and existing active version; visual and geographic review required before changing active selection."
+      }
+    },
+    {
+      "variantId": "frysja_industriomrade-archive-v1",
+      "placeId": "frysja_industriomrade",
+      "src": "bilder/kart/steder/frysja_industriomrade-archive-v1.webp",
+      "originalFilename": "frysja-industriomrade-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "fd823249815746e6b3c2c243ff3f313ebd135c67cbd073579c8e403c621d1bd7",
+      "width": 512,
+      "height": 341,
+      "sha256": "4904d3a348d5e525fb65788aadc9dfdee5706d154be23f6be4fdf83b4b947abf",
+      "gitBlob": "2fb134fb86860e880c9303236e4e86a388453f39",
+      "bytes": 64136,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/frysja_industriomrade.json",
+      "canonicalName": "Frysja industriområde",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "frysja_industriomrade-archive-v2",
+      "placeId": "frysja_industriomrade",
+      "src": "bilder/kart/steder/frysja_industriomrade-archive-v2.webp",
+      "originalFilename": "frysja-industriomrade-v2.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "0c3afbf812f442493df98b64cd05558af69158477a5dc51f477a1e93f96ea610",
+      "width": 512,
+      "height": 341,
+      "sha256": "bfa84b5b61f51ddd13efc8c19270e1e4c52a4ce0bab17c4f1aee6df6fbc65fbb",
+      "gitBlob": "d450833c2f6dd904ef8891d769babe188d360e51",
+      "bytes": 64870,
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/frysja_industriomrade.json",
+      "canonicalName": "Frysja industriområde",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "bjoelsen_skole-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/bjoelsen_skole-archive-v1.webp",
+      "originalFilename": "bjoelsen-skole.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "c26a57ceea89681fda0d3668f32effb15e77e067ad5390b7497df61888de2f3d",
+      "width": 512,
+      "height": 341,
+      "sha256": "e95e0fa8024026fa4ab7ff7239622031aa86d97a3c88e957815e885b59652c55",
+      "gitBlob": "b2d481f27e92308f0ecad5d7838f078ce0b8f2a3",
+      "bytes": 46590,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "grunerbrua-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/grunerbrua-archive-v1.webp",
+      "originalFilename": "gruenerbrua.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "e45a696b3b0502c38c9acf59efe4a4ffebe67ecf6cee6e5974cc4503a9f0d32c",
+      "width": 512,
+      "height": 341,
+      "sha256": "544d7a84fdd5fd993417e8cf73964f67770d350d505d7ae903ad32b0f9177f3f",
+      "gitBlob": "8271761252423df5317a141f202b08e98d6af0f9",
+      "bytes": 70580,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "frysjadammen-archive-v1",
+      "placeId": "frysjadammen",
+      "src": "bilder/kart/steder/frysjadammen-archive-v1.webp",
+      "originalFilename": "frysjadammen.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "502a16fea852275c5518a7769ed6763e31d82b93b95a8be2a1d52370958d2c21",
+      "width": 512,
+      "height": 341,
+      "sha256": "3f1a660bd272b16a0f9e957981c0e80ed2780c3622ff024e02048b9d40d69077",
+      "gitBlob": "dfcf9f32688c816cb07f056a0a68fba5ce30a823",
+      "bytes": 79354,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/frysjadammen.json",
+      "canonicalName": "Oset slusebru – damanlegget ved Maridalsoset",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "seilduksfabrikken_nydalen-archive-v1",
+      "placeId": "seilduksfabrikken_nydalen",
+      "src": "bilder/kart/steder/seilduksfabrikken_nydalen-archive-v1.webp",
+      "originalFilename": "seilduksfabrikken-nydalen.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "657717bf03f1781735024afa87ac67e202d3678a202296890bf44d257de4c8b0",
+      "width": 512,
+      "height": 341,
+      "sha256": "d07a31c306256f00c62b8f33b1b754466eb64b3e8645ef1ecef4ed3d53d46d46",
+      "gitBlob": "7b346b392e5f60df98ce549eff82bec4de97afc8",
+      "bytes": 57466,
+      "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/seilduksfabrikken_nydalen.json",
+      "canonicalName": "Øvre spinneri (Nydalens Compagnie)",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "birkelunden-archive-v4",
+      "placeId": "birkelunden",
+      "src": "bilder/kart/steder/birkelunden-archive-v4.webp",
+      "originalFilename": "birkelunden-v4.png",
+      "originalSize": [
+        935,
+        1683
+      ],
+      "originalSha256": "f8ca44afca51fb53fb10219966abb5733955cfc44105165b8466d971f3c394c3",
+      "width": 284,
+      "height": 512,
+      "sha256": "0fc662c91b84b9abe1c0626ce0672247a35d2939e5247e6c61a30e73e3c4bd2c",
+      "gitBlob": "729b9934b9640ad865c389525dd8fb423bf3ed70",
+      "bytes": 38812,
+      "placeFile": "data/places/by/oslo/places/birkelunden.json",
+      "canonicalName": "Birkelunden",
+      "review": "awaiting_reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Exact archived PNG converted to transparent WebP; visual and geographic review required before selection. Existing active image remains unchanged."
+      }
+    },
+    {
+      "variantId": "bentsebrua-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/bentsebrua-archive-v1.webp",
+      "originalFilename": "bentsebrua-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "f194311652cbda57e535760a09876917a243f848f9a4e1a15b6c1afad5320e0b",
+      "width": 512,
+      "height": 256,
+      "sha256": "7e5a415c5ecfe093d4c4151a4ec13b0dfa80779b596205300824d849a23eb96b",
+      "gitBlob": "50d21e97f8b37ab534315bd3a85d30866155b28c",
+      "bytes": 54120,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "voiens_bomuldsspinderi-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/voiens_bomuldsspinderi-archive-v1.webp",
+      "originalFilename": "voiens-bomuldsspinderi-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "bb1e01430743041a4011763cafb3978d7b26d3d36cff3cc22013289b1f3fce04",
+      "width": 512,
+      "height": 341,
+      "sha256": "8480cab22c9cb50cf2f3958b835fb4c325658b365aa4520d53bcd0052b0aaafe",
+      "gitBlob": "7f1f453c9f8f0f305aa813c577734c209dc2fb12",
+      "bytes": 64638,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "arbeidermuseet-rejected-v2",
+      "placeId": "arbeidermuseet",
+      "src": "bilder/kart/steder/arbeidermuseet-rejected-v2.webp",
+      "originalFilename": "arbeidermuseet-v2-feil-motiv.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "4cc34c0029de421d0bf594bc738f827f7c0f115ae87ca1c7cd86bf6954321cab",
+      "width": 512,
+      "height": 341,
+      "sha256": "c2c93fd994d5fafae302d57df3b844b7adf07c22ea5511d500afe16e48750425",
+      "gitBlob": "3f357599d8be021df4d2ed971b8080754dedae54",
+      "bytes": 66352,
+      "placeFile": "data/places/historie/oslo/places_historie/arbeidermuseet.json",
+      "canonicalName": "Arbeidermuseet",
+      "review": "rejected_wrong_motif",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "rejected_wrong_motif",
+        "note": "Preserved at user request; previously rejected because the image depicts the wrong motif. Never activate this version."
+      }
+    },
+    {
+      "variantId": "hjula_vaeverier-archive-v1",
+      "placeId": "ovre_foss",
+      "src": "bilder/kart/steder/hjula_vaeverier-archive-v1.webp",
+      "originalFilename": "hjula-vaeverier-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "99455048741a9259e9867264519d95283db85494890d1deca40780d4e9d04de3",
+      "width": 512,
+      "height": 341,
+      "sha256": "d0f02ba9551e7e247513257d7b0c506395d373d5accf3949a2668dae6b04c313",
+      "gitBlob": "beaa92f888bf20de6dce4b1acfd9374960da0b2c",
+      "bytes": 64276,
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "note": "Canonical identity resolved from existing Place source: Øvre Foss – Hjula Veveri explicitly describes Hjula Væverier, the conserved industrial building at Sagveien 23, and cultural heritage ID 164747. This is the same named industrial site, not a nearby substitute. Exact illustration inspected; architecture and geometry not yet photo-approved. Preserve inactive.",
+        "reviewedGitBlob": "beaa92f888bf20de6dce4b1acfd9374960da0b2c",
+        "date": "2026-12-09"
+      },
+      "placeFile": "data/places/naeringsliv/oslo/places_naeringsliv/ovre_foss.json",
+      "canonicalName": "Øvre Foss – Hjula Veveri"
+    },
+    {
+      "variantId": "sagene_brannstasjon-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/sagene_brannstasjon-archive-v1.webp",
+      "originalFilename": "sagene-brannstasjon-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "0f59dccf7b4d4d1ce384ca406c11de1f481ada8cbe97848e7ae6067b9bb5a6ca",
+      "width": 512,
+      "height": 256,
+      "sha256": "f5c61c36cb68460e2dd54a006f44f2498e8a35662e31b453e0799544b1703b97",
+      "gitBlob": "bd955286e8509ac849b52f5240ab18c527627314",
+      "bytes": 43588,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "sagene_folkebad-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/sagene_folkebad-archive-v1.webp",
+      "originalFilename": "sagene-folkebad-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "3d14c131183453aa10c960388812f2a7596dd5890016e9e4b6d28017a90c6bec",
+      "width": 512,
+      "height": 256,
+      "sha256": "9034dcbd71bfe43a630992e36641d780f757cdd1d84adad219614097bdcf67c1",
+      "gitBlob": "773841b4eae213705541229ea01277cc2771df34",
+      "bytes": 44746,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "voyenbrua-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/voyenbrua-archive-v1.webp",
+      "originalFilename": "voyenbrua-v1.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "8ade7ed2192b8503717e03f412c555fa70b3f977306db507ec03f0e52ce514dc",
+      "width": 512,
+      "height": 341,
+      "sha256": "4646b8b50e79fac771f17ca5c5acd6a5aac10a5ca21b0b8a95d4f9ce6032d076",
+      "gitBlob": "89903c6628e1e7f7ed86b99864a99c805c9ab820",
+      "bytes": 66582,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "variantId": "arbeidermuseet-rejected-v1",
+      "placeId": "arbeidermuseet",
+      "src": "bilder/kart/steder/arbeidermuseet-rejected-v1.webp",
+      "originalFilename": "arbeidermuseet-v1-feil-motiv.png",
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "originalSha256": "6f96ada38e95d26d152d331203f182e0fe9e55286668d3187b8df3a91f552aa5",
+      "width": 512,
+      "height": 341,
+      "sha256": "cd188bd998b993be4cb1215b0460cc177afebf6dc257dec540220ebfc2c6d89d",
+      "gitBlob": "2f440ac89616639d285a5aa34578862542702a9d",
+      "bytes": 63774,
+      "placeFile": "data/places/historie/oslo/places_historie/arbeidermuseet.json",
+      "canonicalName": "Arbeidermuseet",
+      "review": "rejected_wrong_motif",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "rejected_wrong_motif",
+        "note": "Preserved at user request; previously rejected because the image depicts the wrong motif. Never activate this version."
+      }
+    },
+    {
+      "variantId": "brenna_sagveien_8-archive-v1",
+      "placeId": null,
+      "src": "bilder/kart/steder/brenna_sagveien_8-archive-v1.webp",
+      "originalFilename": "brenna-sagveien-8-v1.png",
+      "originalSize": [
+        1774,
+        887
+      ],
+      "originalSha256": "1121ec61ba5b205ca28af3a99f6449006b7999e2b4c804eac9a36772e4c09dc8",
+      "width": 512,
+      "height": 256,
+      "sha256": "5437ab95263fcdf509e0c491d3c1aada34851cc3cd8a939f7d418a592e1d9342",
+      "gitBlob": "f93f187c4504aaa18084ab0de5054fff94b911d9",
+      "bytes": 43630,
+      "review": "canonical_id_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "canonical_id_review",
+        "note": "Original preserved; canonical Place-ID has not been established. Do not activate or assign to a nearby substitute."
+      }
+    },
+    {
+      "placeId": "sofienberg_kirke",
+      "variantId": "sofienberg_kirke-v2",
+      "src": "bilder/kart/steder/sofienberg_kirke-v2.webp",
+      "originalFilename": "sofienberg_kirke-v2-original.png",
+      "originalSize": [
+        1312,
+        1199
+      ],
+      "originalSha256": "4e66f131fd5c1f37f630eceaec448a9c92ff2e4ef0ecc664b3f83174ac2c58db",
+      "width": 512,
+      "height": 468,
+      "sha256": "d38a35ac9410ac8ee98a01cee63cfc19153029737ef9381f2b2fc37d2a487775",
+      "gitBlob": "ffac4ef891b175b4e96276fb04578cc8ff3c67e5",
+      "bytes": 53342,
+      "placeFile": "data/places/by/oslo/sofienberg_kirke/sofienberg_kirke.json",
+      "canonicalName": "Sofienberg kirke",
+      "review": "reference_review",
+      "approved": false,
+      "visualReview": {
+        "approved": false,
+        "status": "awaiting_reference_review",
+        "reviewedGitBlob": "ffac4ef891b175b4e96276fb04578cc8ff3c67e5",
+        "date": "2026-12-09",
+        "reference": "https://oslobyleksikon.no/side/Sofienberg_kirke ; https://lokalhistoriewiki.no/Sofienberg_kirke ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/paulus-sofienberg/sofienberg-kirke1/ ; https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/aktuelt/sofienberg-kirke-140-ar/",
+        "note": "V2 shows the full neo-Romanesque brick church, slender spire, paired rounded bell openings and three-aisled form without obstructing trees. The projected entrance gable is not consistent with the reference facade, where the portal and round window are in the flat tower wall. Clock placement and proportions also need revision. Archive inactive; preserve original candidate."
       }
     },
     {
