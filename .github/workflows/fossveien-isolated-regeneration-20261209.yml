@@ -11,8 +11,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   regenerate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      tested_sha: ${{ steps.generated.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -103,6 +105,7 @@ jobs:
       - name: Build deploy-critical Place Sheet bundle
         run: npm run build:web
       - name: Commit only expected generated outputs
+        id: generated
         env:
           TARGET_BRANCH: work/fossveien-isolated-20261209
         run: |
@@ -129,14 +132,44 @@ jobs:
             git push origin "HEAD:refs/heads/$TARGET_BRANCH"
           fi
 
-      - name: Real app browser QA on candidate generated data
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  browser:
+    needs: regenerate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: phone-390
+            engine: chromium
+          - mode: ipad-webkit-834
+            engine: webkit
+          - mode: desktop-1440
+            engine: chromium
+    env:
+      HG_FOSSVEIEN_BROWSER_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.regenerate.outputs.tested_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install only the required browser
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Build and exercise the real app
         run: |
           npm run build:web
-          npx playwright install --with-deps chromium webkit
           node tests/fossveien-real-app-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fossveien-isolated-browser-qa
+          name: fossveien-qa-${{ matrix.mode }}
           path: artifacts/fossveien_elvestrekning-real-app/
           if-no-files-found: warn

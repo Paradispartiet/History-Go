@@ -33,9 +33,9 @@ assert.match(psychologyStyles, /\.psychology-room-back\.psychology-room-back-nav
 assert.match(psychologyRoom, /data-psych-clear-workbench="1"/, "Other psychology actions are not changed");
 
 assert.match(stories, /index.html#\/place\//);
-assert.match(psychology, /HGPsychologyRoomEntry = \{ open: openRoom \}/);
+assert.match(psychology, /HGPsychologyRoomEntry = \{ open: openPsyko \}/);
 assert.ok(welcome.includes("async function openPsychologyRoom()"));
-assert.ok(welcome.includes('script.src = "js/ui/psychology-room-entry.js"'));
+assert.ok(welcome.includes('script.src = "js/ui/psychology-room-entry.js?v=20261210-psyko-cutover"'));
 assert.doesNotMatch(read("js/app.js"), /loadPsychologyRoomEntry/,
   "Keep the psychology-room entry deferred to avoid changing map boot timing");
 assert.match(css, /hg-onb-card-link/);
