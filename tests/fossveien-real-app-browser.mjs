@@ -216,12 +216,26 @@ try {
         const member=collection.locator('[data-visual-round-item="'+asset.id+'"]');
         await member.waitFor({state:'visible',timeout:15000});
         assert.equal(await member.count(),1,'Duplicate canonical fauna item: '+asset.id);
+        assert.equal(await member.getAttribute('data-fauna'),asset.id,'Canonical member must use existing nature bridge');
         await member.click({timeout:15000});
         const modal=page.locator('#natureCard:visible');
-        await modal.waitFor({state:'visible',timeout:30000});
+        try { await modal.waitFor({state:'visible',timeout:30000}); }
+        catch (error) {
+          console.error('Fauna navigation diagnostics',await page.evaluate(()=>({
+            cardApi:typeof window.openNatureCard,
+            bridgeApi:typeof window.HGNaturePlaceMap?.getForPlace,
+            visiblePopups:[...document.querySelectorAll('.hg-popup.visible')].map(p=>p.className),
+            natureCard:document.querySelector('#natureCard')?.outerHTML?.slice(0,2500)
+          })));
+          await page.screenshot({path:`${outDir}/${mode.name}-${asset.id}-navigation-failure.png`});
+          throw error;
+        }
+        assert.equal((await modal.locator('.nature-card-latin').innerText()).trim(),asset.latin);
         await page.waitForFunction(name=>Array.from(document.querySelectorAll('#natureCard img')).some(img=>img.src.includes(name)&&img.complete&&img.naturalWidth>0),asset.path.split('/').at(-1),{timeout:30000});
         assert.ok((await modal.locator('.nature-card-image-credit').innerText()).includes(asset.disclosure));
         assert.ok((await modal.locator('.nature-card-image-credit').innerText()).includes(asset.credit));
+        assert.equal(await modal.locator('.nature-card-image-credit a').getAttribute('href'),asset.sourcePage);
+        assert.equal(await modal.locator('.nature-card-inner').getAttribute('data-documented-image'),'true');
         await page.screenshot({path:`${outDir}/${mode.name}-${asset.id}.png`});
         await modal.locator('.nature-card-close').click({timeout:15000});
         await modal.waitFor({state:'hidden',timeout:15000});

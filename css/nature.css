@@ -67,6 +67,27 @@
   display: block;
 }
 
+.nature-card-inner[data-documented-image="true"] .nature-card-image {
+  object-fit: contain;
+}
+
+.nature-card-image-credit {
+  margin: 0 0 12px;
+  color: #454545;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nature-card-image-credit[hidden] {
+  display: none;
+}
+
+.nature-card-image-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .nature-card-icon {
   font-size: 72px;
 }
