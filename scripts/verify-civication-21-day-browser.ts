@@ -1,4 +1,4 @@
-// Real 21-day Civication UI regression. No injected Life Story days,
+// Real 30-day Civication UI regression (21-day mode remains available). No injected Life Story days,
 // Skills, job offers, Badge points or precompleted chapters.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
@@ -53,7 +53,7 @@ export async function advanceStoryPhaseViaUi(page: any, day: number) {
   return { clockBefore, clockAfter };
 }
 
-export default async function verifyThreeWeekLife(browser: any, origin: string, outputDir: string) {
+export default async function verifyThreeWeekLife(browser: any, origin: string, outputDir: string, days: 21 | 30 = 30) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   const pageErrors: string[] = [];
@@ -113,7 +113,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
     };
     const timedScenes = new Set<string>();
     let totalSteps = 0;
-    for (let day = 1; day <= 21; day++) {
+    for (let day = 1; day <= days; day++) {
       let scenesPlayedToday = 0;
       let phaseActions = 0;
       while (true) {
@@ -166,7 +166,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
         if (!(await page.locator('#civiLifestoryPanel').isVisible())) {
           await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
         }
-        if ([9, 15, 20].includes(day) && scenesPlayedToday === 1) {
+        if ([9, 15, 20, 26, 29].includes(day) && scenesPlayedToday === 1) {
           const snapshot = await readState();
           const moneyBeforeReload = await readEconomy();
           const archivedChoices = snapshot.arkiv.map((row: any) => [row.sceneId, row.valgId, row.livsdag]);
@@ -195,10 +195,18 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
               'reloading cannot reset ' + meter + ' on day ' + day);
           }
         }
-        assert.ok(++totalSteps < 950, '21 days terminate without repeated scenes');
+        assert.ok(++totalSteps < days * 50, 'life journey terminates without repeated scenes');
       }
       assert.ok(scenesPlayedToday > 0, 'no empty Life Story day ' + day);
       assert.equal((await readClock()).phase, 'day_end', 'the calendar closes before day ' + day + ' can roll over');
+      if (day >= 22) {
+        const monthState = await readState();
+        const rows = monthState.arkiv.filter((row: any) =>
+          row.livsdag === day && new RegExp('^wave_e_life21_d' + day + '_').test(row.sceneId));
+        assert.equal(rows.length, 1, 'one authored month scene on day ' + day);
+        assert.equal(monthState.privatHistorie.flagg['life21_month_d' + day], rows[0].valgId,
+          'month choice persists in private history on day ' + day);
+      }
       dayCounts.push(scenesPlayedToday);
       // Follow the canonical wallet and calendar, not narrative meters.
       // A seven-day salary/NAV settlement occurs on day 8 and 15; the
@@ -206,8 +214,8 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
       // the next real game-clock rollover to day 22.
       const economy = await readEconomy();
       assert.equal(economy.day, day, 'calendar matches personal life day ' + day);
-      if ([8, 15, 21].includes(day)) {
-        const expectedCheckpoint = day === 21 ? 15 : day;
+      if ([8, 15, 21, 22, 28, 29, 30].includes(day)) {
+        const expectedCheckpoint = 1 + 7 * Math.floor((day - 1) / 7);
         assert.equal(economy.lastSettledDay, expectedCheckpoint,
           'only fully elapsed game weeks are settled on day ' + day);
         assert.ok(Number.isFinite(economy.balance), 'canonical wallet stays numeric');
@@ -224,11 +232,16 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
       if (day < 21) {
         assert.equal(await page.evaluate(() => (globalThis as any).CivicationLifePositions.getUnlockedPositions('liv_treuker').length),
           0, 'identity is not unlocked before real day-21 choice');
-        await nextDayViaUi(page, 'organic-21-day', day);
       }
+      if (day === 21) await page.screenshot({ path: join(outputDir, 'civication-organic-21-day.png'), fullPage: true });
+      if (day < days) await nextDayViaUi(page, 'organic-21-day', day);
     }
     const final = await readState();
-    assert.equal(final.livsdag, 21);
+    assert.equal(final.livsdag, days);
+    if (days === 30) {
+      assert.equal(final.arkiv.filter((row: any) => /^wave_e_life21_d(2[2-9]|30)_/.test(row.sceneId)).length, 9,
+        'all nine month scenes played exactly once');
+    }
     assert.deepEqual([...timedScenes], Object.keys(earliestSceneMinute),
       'the run plays morning-to-evening phase gates after the first three days');
     assert.ok(phaseTrace.some(step => step.day === 1 && step.from === 'morning'),
@@ -248,14 +261,15 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
     assert.equal(unlocked.primary, null, 'life path is offered, never activated automatically');
     assert.equal(unlocked.job, null, 'no job assigned for Life Story progress');
     assert.equal(unlocked.merits, null, 'ordinary private days do not award History Go merit points');
-    assert.equal(weeklyBalances.length, 3, 'three game-week checkpoints audited');
+    assert.deepEqual(weeklyBalances.map(row => row.lastSettledDay), days === 30 ? [8, 15, 15, 22, 22, 29, 29] : [8, 15, 15],
+      'all completed weekly settlement checkpoints audited; never pay a partial week');
     assert.equal(weeklyBalances[0].lastSettledDay, 8);
     assert.equal(weeklyBalances[1].lastSettledDay, 15);
     assert.equal(weeklyBalances[2].lastSettledDay, 15,
       'do not settle a third week early at the end of day 21');
     assert.deepEqual(pageErrors, [], 'no browser JavaScript errors');
-    await page.screenshot({ path: join(outputDir, 'civication-organic-21-day.png'), fullPage: true });
-    console.log('PASS: 21 actual browser days, no empty days, saved/reloaded private actions, optional documented Skaper, no synthetic job or merits.');
+    if (days === 30) await page.screenshot({ path: join(outputDir, 'civication-organic-30-day.png'), fullPage: true });
+    console.log('PASS: ' + days + ' actual browser days, no empty days, saved/reloaded private actions, optional documented Skaper, no synthetic job or merits.');
     return { passed: true, completedDays: dayCounts.length, totalScenes: totalSteps,
       weeklyBalances, dayCounts, phaseTrace, trace: trace.slice(-30) };
   } catch (error) {
