@@ -477,10 +477,21 @@ test("Renholder can choose a simulated workplace without changing the employment
   assert.equal(s.flow.goToWork().reason,"workday_already_started");
   assert.equal(s.started(),1);
   s.clock.phase="morning";s.clock.dayIndex++;s.clock.currentMinutes=480;
-  assert.equal(s.travel.previewMapTravel(destination).reason,"already_here");
-  assert.equal(s.flow.goToWork().ok,true,"same place, but a new shift");
+  assert.equal(s.travel.getCurrentLocation().placeId,s.travel.getMapHome().id);
+  assert.equal(s.flow.goToWork().reason,"workplace_arrival_required",
+    "an arrival yesterday cannot open today's shift");
+  assert.equal(s.started(),1);
+  assert.equal(s.travel.getState().travelLog.length,1,"the new day is not a logged journey");
+  const nextQuote=s.travel.previewMapTravel(destination);
+  assert.equal(nextQuote.fromId,s.travel.getMapHome().id);
+  assert.equal(nextQuote.durationMinutes,14);
+  assert.equal(nextQuote.arrivalMinute,494);
+  assert.equal(s.travel.takeMapTravel(destination,nextQuote).ok,true);
+  assert.equal(s.travel.getState().travelLog.at(-1).previousLocation.placeId,s.travel.getMapHome().id);
+  assert.equal(s.flow.goToWork().ok,true);
+  assert.equal(s.clock.currentMinutes,540);
   assert.equal(s.started(),2);
-  assert.equal(s.travel.getState().travelLog.length,1,"no false repeat commute");
+  assert.equal(s.travel.getState().travelLog.length,2,"one journey per chosen commute");
 });
 
 test("old and explicitly assigned cleaning jobs are not silently redirected", () => {
