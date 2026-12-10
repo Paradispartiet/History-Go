@@ -5,7 +5,24 @@ on:
       - 'infra/r2-media/**'
       - 'tests/r2-media-worker.test.mjs'
       - 'docs/R2_MEDIA_VERIFIED_PILOT.json'
+      - 'docs/R2_MEDIA_LITERATURE_TRANSFER_20261209.json'
+      - 'data/badges/musikk.json'
+      - 'data/badges/litteratur.json'
+      - 'data/badges/litteratur_eight_visual_candidates_20261124.json'
+      - 'bilder/merker/musikk-brodert-v1.webp'
+      - 'bilder/merker/musikk/undermerker/**'
+      - 'bilder/merker/litteratur/undermerker/**'
       - '.github/workflows/r2-media-worker.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Read-only live verification target (main only)'
+        type: choice
+        options:
+          - direct
+          - worker-v1
+          - worker-v2
+        default: direct
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -13,6 +30,7 @@ permissions:
   contents: read
 jobs:
   test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,3 +39,16 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/r2-media-worker.test.mjs
+  live-verification:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify public copies without writes
+        env:
+          TARGET: ${{ inputs.target }}
+        run: node infra/r2-media/verify-live.mjs "$TARGET"

@@ -26,3 +26,18 @@ test('Story illustration escapes user-facing text',()=>{
   assert.ok(html.includes('&lt;script&gt;'));
   assert.ok(!html.includes('<script>'));
 });
+
+// Test the canonical TypeScript Place Sheet, not just its legacy preview.
+test('Canonical Place Sheet renders the same documented illustration',async()=>{
+  const prior=globalThis.window;
+  globalThis.window=window;
+  try {
+    const {renderCanonicalStoriesHtml}=await import('../js/ui/place-sheet/sections/stories.ts');
+    const html=renderCanonicalStoriesHtml([story]);
+    assert.match(html,/data-hg-place-sheet-owner="stories"/);
+    assert.match(html,/class="pc-story-illustration"/);
+    assert.match(html,/<figcaption[^>]*>KI-generert illustrasjon/);
+    assert.ok(!renderCanonicalStoriesHtml([{...story,illustration:null}]).includes('pc-story-illustration'));
+    assert.ok(!renderCanonicalStoriesHtml([{...story,illustration:{src:'javascript:alert(1)',alt:'A',caption:'B'}}]).includes('pc-story-illustration'));
+  } finally { if(prior===undefined) delete globalThis.window; else globalThis.window=prior; }
+});

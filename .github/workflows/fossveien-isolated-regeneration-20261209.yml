@@ -1,4 +1,4 @@
-# Fresh-main integration: story illustration renderer and complete deterministic verification.
+# Canonical Place Sheet illustration and committed browser bundle.
 name: Fossveien isolated canonical regeneration
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
         run: |
           node --check js/stories/stories_loader.js
           node --check js/ui/place-card.js
-          node --test tests/story-illustration-renderer.test.mjs tests/fossveien-quiz-migration.test.mjs
+          node --experimental-strip-types --test tests/story-illustration-renderer.test.mjs tests/fossveien-quiz-migration.test.mjs
           cp data/knowledge/knowledge_units.generated.json /tmp/fossveien-previous-knowledge.json
       - name: Regenerate canonical data on the isolated branch
         run: |
@@ -97,6 +97,8 @@ jobs:
           assert.ok(!runtime.place.popupDesc.includes('1976'));
           console.log('Preserved existing Knowledge IDs and quiz references:',previous.length,'; verified Fossveien runtime.');
           JS
+      - name: Build deploy-critical Place Sheet bundle
+        run: npm run build:web
       - name: Commit only expected generated outputs
         env:
           TARGET_BRANCH: work/fossveien-isolated-20261209
@@ -104,7 +106,7 @@ jobs:
           python3 - <<'PY'
           import subprocess, re, sys
           changed=subprocess.check_output(['git','status','--porcelain','-z','--untracked-files=all']).decode().split('\0')
-          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json|data/fagverk/fagverk_release\.json|data/Civication/scenarioPeople/generated/politikk\.json|data/Civication/scenarioPeople_index\.json|data/epoker/epoke-place-index\.json|data/places/place_image_backlog_summary\.json|data/quiz/production_context/politikk/regjeringskvartalet\.json)$')
+          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json|data/fagverk/fagverk_release\.json|data/Civication/scenarioPeople/generated/politikk\.json|data/Civication/scenarioPeople_index\.json|data/epoker/epoke-place-index\.json|data/places/place_image_backlog_summary\.json|data/quiz/production_context/politikk/regjeringskvartalet\.json|dist/web/place-unified-surface\.js(?:\.map)?)$')
           files=[]
           for entry in filter(None,changed):
               state,path=entry[:2],entry[3:]
