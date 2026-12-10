@@ -114,4 +114,11 @@ jobs:
           node-version: '20'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-fauna-butterflies-083-086-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fauna-candidate-preview
+          path: artifacts/fauna-candidate-preview/
+          if-no-files-found: warn
       - run: node scripts/test-fauna-approved-browser.mjs
