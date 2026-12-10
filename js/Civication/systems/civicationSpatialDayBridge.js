@@ -1478,6 +1478,58 @@
       recoveryMinutes:entries.filter(r=>r.kind==="recovery_break").reduce((n,r)=>n+r.endMinute-r.startMinute,0),
       recoveryDays:new Set(entries.filter(r=>r.kind==="recovery_break").map(r=>r.dayIndex)).size};
   }
+
+  // Calendar-month projection of completed receipts. No payment, date or
+  // history is written. Do not use the independent Life Story day counter.
+  function leisureMonthSummary(monthId, dayIndex = W.CivicationCalendar?.getClock?.()?.dayIndex) {
+    const calendar = W.CivicationCalendar;
+    const validDate = value => {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+      const date = new Date(value + "T00:00:00.000Z");
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === value;
+    };
+    if (typeof monthId !== "string" || !/^\d{4}-\d{2}$/.test(monthId)
+        || !validDate(monthId + "-01") || !Number.isSafeInteger(dayIndex)
+        || dayIndex < 1 || typeof calendar?.getGameDate !== "function") return null;
+    const currentDate = calendar.getGameDate(dayIndex);
+    if (!validDate(currentDate) || monthId > currentDate.slice(0,7)) return null;
+    const entries = [];
+    for (const receipt of getLeisureHistory()) {
+      if (receipt.dayIndex > dayIndex) continue;
+      const date = calendar.getGameDate(receipt.dayIndex);
+      if (!validDate(date) || date > currentDate) return null;
+      if (date.slice(0,7) === monthId) entries.push(receipt);
+    }
+    return {
+      monthId, activityCount: entries.length,
+      activeDays: new Set(entries.map(r => r.dayIndex)).size,
+      activityMinutes: entries.reduce((n,r) => n + r.endMinute - r.startMinute, 0),
+      sharedActivities: entries.filter(isSharedReceipt).length,
+      cultureActivities: entries.filter(r => r.kind === "culture_event"
+        || r.kind === "shared_culture" || r.kind === "shared_cinema").length
+    };
+  }
+
+  function renderMonthLeisureRecap() {
+    const calendar = W.CivicationCalendar;
+    const dayIndex = calendar?.getClock?.()?.dayIndex;
+    const date = calendar?.getGameDate?.(dayIndex);
+    if (typeof date !== "string") return "";
+    const current = leisureMonthSummary(date.slice(0,7), dayIndex);
+    if (!current) return "";
+    const row = (label, summary) => '<p><strong>' + escapeHtml(label + " (" + summary.monthId + ")")
+      + '</strong> · ' + summary.activityCount + ' aktiviteter · ' + summary.activityMinutes
+      + ' min · ' + summary.activeDays + ' aktive dager · ' + summary.sharedActivities
+      + ' fellesaktiviteter · ' + summary.cultureActivities + ' kulturaktiviteter</p>';
+    const previous = new Date(current.monthId + "-01T00:00:00.000Z");
+    previous.setUTCMonth(previous.getUTCMonth()-1);
+    const prior = leisureMonthSummary(previous.toISOString().slice(0,7), dayIndex);
+    return '<section data-civi-month-leisure-recap aria-label="Fritid per spillmåned"><h5>Månedshistorikk – fritid</h5>'
+      + row("Denne spillmåneden",current)
+      + (prior && prior.activityCount ? row("Forrige spillmåned",prior) : "")
+      + '<small>Kun registrerte, gjennomførte fritidsaktiviteter. Betalinger føres i økonomien.</small></section>';
+  }
+
   function reconcileLeisureRelationships() {
     const reconcile = W.CivicationFriendMessages?.reconcileSharedWalkRelationship;
     if (typeof reconcile!=="function") return [];
@@ -2199,7 +2251,8 @@
       }).join("")+'</ul><small>Viser '+rows.length+' av '+history.total+' registrerte aktiviteter.</small>'
       +(history.hasMore?'<button type="button" class="civi-spatial-map-btn" data-civi-history-more="1">Vis flere aktiviteter</button>':"")
       +(leisureHistoryVisible>5?'<button type="button" class="civi-spatial-map-btn" data-civi-history-collapse="1">Vis bare de siste fem</button>':"")
-      +'<small>Registrert aktivitet i spillet, ikke målt kondisjon, energinivå eller helseeffekt.</small>';
+      +'<small>Registrert aktivitet i spillet, ikke målt kondisjon, energinivå eller helseeffekt.</small>'
+      +renderMonthLeisureRecap();
     if (old && old.innerHTML===html) return true;
     const section = old || document.createElement("section");
     section.id="civiLeisureHistory";section.setAttribute("aria-label","Aktivitetshistorikk");
@@ -2493,6 +2546,8 @@
     getLeisureHistoryPage,
     renderDayLeisureRecap,
     leisureSummary,
+    leisureMonthSummary,
+    renderMonthLeisureRecap,
     reconcileLeisureRelationships,
     contextAnchor,
     openMap,
