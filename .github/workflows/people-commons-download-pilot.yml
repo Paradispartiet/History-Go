@@ -1,29 +1,66 @@
-name: People Commons download pilot
+name: People Commons verified artifact transfer
 on:
-  push:
-    branches: [people/commons-download-pilot]
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [synchronize]
     branches: [main]
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  download:
-    if: github.ref == 'refs/heads/people/commons-download-pilot' || (github.event_name == 'pull_request' && github.head_ref == 'people/commons-download-pilot' && github.event.pull_request.head.repo.full_name == github.repository)
+  stage:
+    if: github.repository == 'Paradispartiet/History-Go' && github.event.pull_request.number == 7829 && github.head_ref == 'people/commons-download-pilot' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up image processing
-        run: python -m pip install Pillow
-      - name: Retrieve and validate review candidates
-        run: python scripts/people-commons-download-pilot.py
-      - name: Upload candidate portraits and review sheet
-        if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: people-commons-review
-          path: /tmp/people-commons-review/
-          if-no-files-found: error
-          retention-days: 14
+          run-id: 48312426040
+          github-token: ${{ github.token }}
+          path: /tmp/people-transfer
+      - uses: actions/checkout@v4
+        with:
+          ref: people/staged-eight-portraits-20261210
+          sparse-checkout: |
+            bilder/kort/people
+          sparse-checkout-cone-mode: true
+      - name: Stage exactly eight previously reviewed images
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c8ee88d568e467749513564ca8ad671247cc4001"
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import shutil
+          expected = {
+              "arvid_nilssen": "ecd865d19f90e577aad83e79bceb818f00cf827f86ad8b567520928e0e948377",
+              "dan_fosse": "6e112770cb4d4b7b7d58649840b99af91dc9f6ab90e44b316f9c506ab8b058d5",
+              "ernst_diesen": "12a38c06ba8982778b03ed66c83515811c399c7c7f0a5481e74460b8d3ebeba2",
+              "lalla_carlsen": "602fe836d3f8c0d0dc1fbdd4cbc032b12febd65ef8478fee339e9964f49f7ccd",
+              "leif_juster": "284cc8a7cb082878668e234d66fffd61bd9264aba7e2808fb3233b905073e063",
+              "per_kvist": "87c00929faa6a9543a1ccaa4ecac81b98a7cc7597b1bc03b4e649fc6a814cae5",
+              "rolv_wesenlund": "58524a9809629fdd0794829dc5314545b68dd2073b5df4226d127183ae86909c",
+              "willie_hoel": "3a76c799b4d934aba1bdec9a7caa0ef92d669fdc4581ea6bbb213cc08ba1b08a",
+          }
+          root = Path("/tmp/people-transfer")
+          dest = Path("bilder/kort/people")
+          dest.mkdir(parents=True, exist_ok=True)
+          for name, digest in expected.items():
+              source = root / (name + "_candidate_1.webp")
+              target = dest / (name + ".webp")
+              data = source.read_bytes()
+              assert hashlib.sha256(data).hexdigest() == digest, name
+              assert data[:4] == b"RIFF" and data[8:12] == b"WEBP", name
+              assert not target.exists(), target
+              shutil.copyfile(source, target)
+              print("Verified", name, digest)
+          PY
+          git add -- bilder/kort/people/{arvid_nilssen,dan_fosse,ernst_diesen,lalla_carlsen,leif_juster,per_kvist,rolv_wesenlund,willie_hoel}.webp
+          test "$(git diff --cached --name-only | wc -l)" -eq 8
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Stage eight reviewed portraits from verified Commons artifact'
+          git push origin HEAD:refs/heads/people/staged-eight-portraits-20261210
