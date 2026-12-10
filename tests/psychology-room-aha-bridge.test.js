@@ -24,10 +24,12 @@ assert.doesNotMatch(room, /ahaShareTarget|ahaTrustedOrigins|ahaShareConsent/);
 assert.doesNotMatch(room, /window\.open\(ahaShareTarget|destination\.postMessage/);
 assert.doesNotMatch(room, /name="aha_share_confirm"|Åpne AHA med valgt tekst/);
 
-// Keep existing local backup and Psychology Room entry intact.
-assert.match(entry, /20261208-full-archive-v1/);
+// Old UI is retired; authenticated recovery and private-data boundary remain.
+assert.match(entry, /psyko-recovery\.html/);
+assert.match(entry, /HGLoginGate\?\.allowed/);
+assert.doesNotMatch(entry, /js\/psychologyRoom\.js/);
 assert.ok(fs.readFileSync("index.html", "utf8").includes(
-  "js/ui/psychology-room-entry.js?v=20261208-full-archive-v1"));
+  "js/ui/psychology-room-entry.js?v=20261210-psyko-cutover"));
 assert.match(entry, /get\("room"\) === "psychology"/);
 assert.doesNotMatch(room, /localStorage\.setItem\(["']aha_psychology_/);
 console.log("psychology-room-aha-bridge.test.js: private remote share blocked, manual pilot link available PASS");
