@@ -25,6 +25,7 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
       remove() { if(this.id) elements.delete(this.id); },
       setAttribute(k,v) { this.attributes[k] = v; },
       getAttribute(k) { return this.attributes[k] ?? null; },
+      removeAttribute(k) { delete this.attributes[k]; },
       appendChild(e) { this.children.push(e); if(e.id) elements.set(e.id,e); return e; },
       addEventListener(name, handler) { this["on_" + name] = handler; },
       set innerHTML(value) { this.children = []; this._html = value; },
@@ -269,6 +270,8 @@ for (const active of [true, false]) {
   Object.assign(history.context.location, { pathname: "/History-Go/index.html", hash: "#/place/jernbanetorget" });
   assert.equal(history.context.HGCivicationMode.isMapArrivalRoute(), true);
   const strip = history.context.HGCivicationMode.render();
+  assert.equal(strip.getAttribute("data-map-return"), "true");
+  assert.match(strip.style.bottom, /--hg-map-return-bottom/);
   assert.match(strip.innerHTML, /&lt;Jernbanetorget&gt;/);
   assert.match(strip.innerHTML, /Tilbake til Civication/);
   assert.doesNotMatch(strip.innerHTML, /oppdrag|1\/3/);
@@ -296,6 +299,7 @@ for (const active of [true, false]) {
   assert.equal(JSON.parse(civi.storage.get("hg_civi_map_return_v1")).returning, true);
   history.context.HGCivicationMode.saveSession({active:true,title:"Tidligere oppdrag",target_type:"place",place_id:"akershus",return_href:"Civication.html?oppdrag=1"});
   assert.match(history.context.HGCivicationMode.render().innerHTML, /Tidligere oppdrag/);
+  assert.equal(history.context.HGCivicationMode.render().getAttribute("data-map-return"), null, "actual missions are not map detours");
   history.context.HGCivicationMode.returnToCivication();
   assert.equal(history.context.location.href, "Civication.html?oppdrag=1");
   assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
