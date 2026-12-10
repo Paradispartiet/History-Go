@@ -8,23 +8,22 @@ import {fileURLToPath} from "node:url";
 import {chromium} from "playwright";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
-const preview=JSON.parse(read("reports/fauna/butterflies-083-086-browser-preview-20261210.json"));
+const preview=JSON.parse(read("reports/fauna/butterflies-083-086-release-20261210.json"));
 const original=read("js/ui/nature-fauna-approved.js");
 const sandbox={window:{}};vm.runInNewContext(original,sandbox);
 const registry=sandbox.window.HG_NATURE_FAUNA_APPROVED;
-assert.equal(registry.count,preview.baselineApprovedCount);
-assert.equal(preview.status,"browser_test_only_not_approved");
+assert.equal(registry.count,preview.expectedRegistryCount);
+assert.equal(preview.status,"approved_illustration_candidate_pending_final_ci");
 assert(!read("finn-fauna.html").includes("browser-preview"),"Preview must never load in production");
-const entries=Object.fromEntries(preview.items.map(x=>[x.id,{src:x.src,scientificName:x.scientificName,exampleLabel:x.exampleLabel,gitBlobSha:x.gitBlobSha}]));
+
 for(const item of preview.items){
- assert.equal(registry.get(item.id),null,"Pending candidates must not be publicly approved");
+ assert.equal(registry.get(item.id).src,item.src);assert.equal(registry.get(item.id).gitBlobSha,item.gitBlobSha);
  const bytes=fs.readFileSync(path.join(root,item.src));
  assert.equal(bytes.length,item.sizeBytes);
  assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"),item.sha256);
  assert.equal(crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+bytes.length+"\0"),bytes])).digest("hex"),item.gitBlobSha);
 }
-const overlay=original+"\n;(()=>{const old=window.HG_NATURE_FAUNA_APPROVED;const p="+JSON.stringify(entries)+";const get=id=>p[String(id)]||old.get(id);window.HG_NATURE_FAUNA_APPROVED=Object.freeze({get,has:id=>Boolean(get(id)),count:old.count+Object.keys(p).length});})();";
-const artifacts=path.join(root,"artifacts","fauna-candidate-preview");fs.mkdirSync(artifacts,{recursive:true});
+const artifacts=path.join(root,"artifacts","fauna-final-candidate");fs.mkdirSync(artifacts,{recursive:true});
 const mime={".html":"text/html",".js":"application/javascript",".json":"application/json",".css":"text/css",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml"};
 const server=http.createServer((req,res)=>{
  const pathname=decodeURIComponent(new URL(req.url||"/","http://127.0.0.1").pathname),file=path.resolve(root,"."+pathname);
@@ -41,7 +40,6 @@ try{
   const context=await browser.newContext({viewport:{width,height:900}});
   try{
    for(const pattern of ["**/js/aha.js","**/js/auth/require-login.js*"])await context.route(pattern,r=>r.fulfill({contentType:"application/javascript",body:auth}));
-   await context.route("**/js/ui/nature-fauna-approved.js*",r=>r.fulfill({contentType:"application/javascript",body:overlay}));
    if(broken)for(const item of preview.items)await context.route("**/"+item.src,r=>r.abort("failed"));
    const page=await context.newPage();await page.goto(origin+"/finn-fauna.html",{waitUntil:"domcontentloaded"});
    await page.locator("#natureGrid .ne-card").first().waitFor({timeout:20000});
@@ -84,7 +82,7 @@ try{
    const legacy=page.locator("#natureGrid").getByRole("button",{name:/^Vespula-veps,/i}).first();await legacy.waitFor();
    assert((await legacy.locator("img").getAttribute("src")).startsWith("data:image/svg+xml"));
    assert.equal(await page.evaluate(()=>localStorage.getItem("hg_nature_unlocks_v2")),initialUnlocks);
-   console.log("Candidate browser "+width+"px "+(broken?"fallback":"normal")+": 4 cards/dialogs, sources, aliases and quiz storage checked");
+   console.log("Final candidate browser "+width+"px "+(broken?"fallback":"normal")+": 4 cards/dialogs, sources, aliases and quiz storage checked");
   }finally{await context.close();}
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

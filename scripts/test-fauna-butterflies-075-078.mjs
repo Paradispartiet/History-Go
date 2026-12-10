@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8"),json=p=>JSON.parse(read(p));
 const ctx={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);
-const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,82);
+const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,86);
 const source=json("data/natur/fauna/sommerfugler_oslo.json");assert.equal(source.length,15);
 const flat=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flat(x.items):[x]);
 const runtime=flat(json("data/runtime/nature-all.json").groups.fauna.flatMap(json));
@@ -29,5 +29,5 @@ assert.equal(reg.get("emne_fauna_sommerfugl_stor_kalsommerfugl").exampleLabel,"H
 assert.equal(source.find(x=>x.id==="emne_fauna_sommerfugl_stor_kalsommerfugl").title,"Stor kålsommerfugl");
 assert.deepEqual(source.find(x=>x.id==="emne_fauna_sommerfugl_aurorasommerfugl").fenologi.flytid,["mai","juni"]);
 assert.equal(reg.get("emne_fauna_jordveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261207-82"));
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261210-86"));
 console.log("Butterflies 75–78: exact originals, 450 runtime IDs, source/quiz preservation, curated title and sex labels verified");

@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
+import vm from "node:vm";
 const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8"),json=p=>JSON.parse(read(p));
 const report=json("reports/fauna/butterflies-083-086-identity-integration-candidate-20261209.json");
 const source=json("data/natur/fauna/sommerfugler_oslo.json");
+const release=json("reports/fauna/butterflies-083-086-release-20261210.json");
+const env={window:{}};vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),env);const registry=env.window.HG_NATURE_FAUNA_APPROVED;assert.equal(registry.count,86);
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261210-86"));
 const flat=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flat(x.items):[x]);
 const runtime=flat(json("data/runtime/nature-all.json").groups.fauna.flatMap(json));
 assert.equal(source.length,15);assert.equal(runtime.length,450);assert.equal(new Set(runtime.map(x=>x.id)).size,450);
@@ -33,6 +37,7 @@ for(const [number,name,size,sha] of files){
  }
  const b=fs.readFileSync(new URL("../bilder/natur/fauna/kandidater/"+name,import.meta.url));
  assert.equal(b.length,size);
+ const selected=release.items.find(x=>x.number===number);const approved=registry.get(record.id);assert.equal(approved.src,selected.src);assert.equal(approved.gitBlobSha,sha);assert.equal(approved.scientificName,record.latin);assert.deepEqual(b,fs.readFileSync(new URL("../"+selected.src,import.meta.url)));const evidence=json(approved.evidence);assert.equal(evidence.items[0].gitBlobSha,sha);assert.equal(evidence.items[0].sha256,crypto.createHash("sha256").update(b).digest("hex"));
  assert.equal(crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+b.length+"\0"),b])).digest("hex"),sha);
  assert.equal(b.toString("ascii",12,16),"VP8L");const bits=b.readUInt32LE(21);
  assert.deepEqual([(bits&0x3fff)+1,((bits>>>14)&0x3fff)+1],[1536,1024]);

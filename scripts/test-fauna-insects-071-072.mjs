@@ -7,7 +7,7 @@ const json=p=>JSON.parse(read(p));
 const ctx={window:{}};
 vm.runInNewContext(read("js/ui/nature-fauna-approved.js"),ctx);
 const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;
-assert.equal(reg.count,82);
+assert.equal(reg.count,86);
 const manifest=json("data/natur/fauna/manifest.json");
 assert(manifest.files.includes("sommerfugler_oslo.json"));
 assert(!manifest.files.includes("insekter_sommerfugler_og_larver.json"),"Legacy batch must not be activated without review");
@@ -47,5 +47,5 @@ assert.equal(active.find(x=>x.id==="emne_fauna_bille_neshornbille").status.type,
 const restored=structuredClone(active.find(x=>x.id===dag));delete restored.source_urls;
 assert.deepEqual(restored,legacy.find(x=>x.id===dag),"Original species fields and quiz reference preserved");
 assert.equal(reg.get("emne_fauna_jordveps"),null);
-assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261207-82"));
+assert(read("finn-fauna.html").includes("nature-fauna-approved.js?v=20261210-86"));
 console.log("Fauna 71–72: exact originals, preserved source/runtime, sex label and reviewed legacy isolation verified");
