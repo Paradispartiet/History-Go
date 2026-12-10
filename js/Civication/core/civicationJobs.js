@@ -947,14 +947,15 @@
     const meritPassed = typeof points === "number" && Number.isFinite(points) && points >= threshold;
     // Explicit CV pilot only: no change to automatic starter offers or formal
     // qualification policies. The same evidence must still pass at acceptance.
-    let experiencePassed = false;
+    let alternativePassed = false;
     if (!meritPassed) {
       try {
-        experiencePassed = window.CivicationCVPilot?.allowsExperience?.(
-          window.CivicationState.getState(), offer) === true;
+        const state = window.CivicationState.getState();
+        alternativePassed = window.CivicationCVPilot?.allowsExperience?.(state, offer) === true
+          || window.CivicationCVPilot?.allowsWorkSample?.(state, offer) === true;
       } catch {}
     }
-    if (!meritPassed && !experiencePassed)
+    if (!meritPassed && !alternativePassed)
       return { ok: false, reason: "NOK_MERITS_REQUIRED" };
     const gate = window.CivicationJobEligibilityRuntime?.getJobOfferEligibility;
     if (typeof gate !== "function") return { ok: false, reason: "JOB_GATE_NOT_READY" };
