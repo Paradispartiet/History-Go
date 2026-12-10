@@ -25,7 +25,13 @@ function runSuite(read,Query){
     storage.setItem("hg_civi_inbox_v1","[]");
     const state=window.CivicationState, jobs=window.CivicationJobs;
     const train=(role,n)=>{for(let i=0;i<n;i++){const patch=window.CivicationJobLearningRuntime.recordJobLearningForAnsweredMail(state.getState(),{role_id:role,career_id:"naeringsliv"},{id:role+"-mail-"+i,source_type:"planned"},{});if(patch)state.setState(patch);}};
-    return {m,storage,window,state,jobs,cv,train,entry};
+    load("js/Civication/systems/civicationCareerRoleResolver.js");
+    let day=1;
+    window.CivicationCalendar={getClock:()=>({dayIndex:day})};
+    const portfolio=load("js/Civication/academy/civicationWorkPortfolio.js",true).createPortfolio(window);
+    window.CivicationWorkPortfolio=portfolio;
+    load("js/Civication/systems/civicationWorkdayRuntime.js");
+    return {m,storage,window,state,jobs,cv,train,entry,portfolio,work:window.CivicationWorkdayRuntime,setDay:n=>{day=n;}};
   }
   const warehouse="warehouse_virke_2026",retail="retail_assistant_tariff_1",cleaner="cleaner_day_virke_2026";
   const snapshot=f=>JSON.stringify([...f.m.entries()]);
@@ -74,6 +80,33 @@ function runSuite(read,Query){
   test("entry acceptance rechecks actual answers",()=>{const f=fixture();finish(f,retail);const r=f.jobs.applyForNokJob(retail,100,"x");assert(r.ok,"apply");f.state.setState({career_entry_pilot_v1:[]});assert(!f.jobs.acceptOffer(r.offer.offer_key).ok&&!f.state.getActivePosition(),"recheck");});
   test("malformed stored data is not overwritten",()=>{const f=fixture();f.state.setState({career_entry_pilot_v1:[{jobId:retail,version:999}]});const before=snapshot(f);assert(!f.entry.submitPractice(retail,samples[retail][0]).ok&&snapshot(f)===before&&!f.jobs.applyForNokJob(retail,100,"x").ok,"version");});
   test("failed save cannot qualify",()=>{const f=fixture();f.state.setState=()=>{};assert(f.entry.submitPractice(retail,samples[retail][0]).reason==="SAVE_NOT_CONFIRMED","save");assert(!f.jobs.applyForNokJob(retail,100,"x").ok,"no grant");});
+
+  const position=(role="arbeider",brand="test_employer",start="2026-01-01T08:00:00Z")=>({career_id:"naeringsliv",role_key:role,title:role==="arbeider"?"Arbeider":role==="renholder"?"Renholder":"Ekspeditør / butikkmedarbeider",brand_id:brand,brand_name:brand,achieved_at:start});
+  const shift=(f,day)=>{f.setDay(day);f.work.startWorkday(f.state.getActivePosition());f.work.completeWorkday();};
+  const endJob=f=>{f.state.appendJobHistoryEnded(f.state.getActivePosition(),"ended");f.state.setActivePosition(null);};
+  const attest=f=>f.portfolio.view(f.state.getState(),f.state.getActivePosition()).attestations;
+  const history5=(f,p=position())=>{f.state.setActivePosition(p);for(let d=1;d<=5;d++)shift(f,d);endJob(f);};
+  test("five actual workdays generate employment evidence and no merits",()=>{const f=fixture();history5(f);const v=attest(f);assert(v.length===1&&v[0].days.length===5&&v[0].referenceEligible&&!v[0].active&&f.storage.getItem("merits_by_category")===null,"attestation "+JSON.stringify(v));assert(f.cv.getView().portfolio.attestations[0].days.length===5,"CV");});
+  test("first workday starts without evidence and completes only once",()=>{const f=fixture();f.state.setActivePosition(position());f.work.startWorkday();assert(attest(f)[0].days.length===0,"start");f.work.completeWorkday();f.work.completeWorkday();assert(attest(f)[0].days.length===1,"dedupe");});
+  test("completion without started shift does not grant evidence",()=>{const f=fixture();f.state.setActivePosition(position());f.work.completeWorkday();assert(attest(f)[0].days.length===0,"no start");});
+  test("changed employer or contract during shift cannot get credit",()=>{const f=fixture();f.state.setActivePosition(position());f.work.startWorkday();f.state.setActivePosition(position("arbeider","other"));f.work.completeWorkday();assert(attest(f)[0].days.length===0,"mismatch");});
+  test("prior employer days are not transferred to next employment",()=>{const f=fixture();history5(f);f.state.setActivePosition(position("arbeider","other","2026-02-01T08:00:00Z"));shift(f,6);const v=attest(f);assert(v[0].days.length===1&&v[1].days.length===5,"separate employment");});
+  test("re-hire at same employer has separate evidence",()=>{const f=fixture();history5(f);f.state.setActivePosition(position("arbeider","test_employer","2026-02-01T08:00:00Z"));shift(f,6);const v=attest(f);assert(v[0].days.length===1&&v[1].days.length===5,"rehire");});
+  test("legacy completed dates do not create retroactive proof",()=>{const f=fixture();f.state.setActivePosition(position());f.state.setState({workday_runtime_v1:{completed_dates:{"calendar-day:1":true},workday_day_index:10}});assert(attest(f)[0].days.length===0,"legacy");});
+  test("unidentified employer cannot create reference",()=>{const f=fixture();history5(f,position("arbeider",""));assert(attest(f)[0].days.length===5&&!attest(f)[0].referenceEligible,"unknown employer");assert(!f.jobs.applyForNokJob(warehouse,100,"ref").ok,"no reference");});
+  test("five workdays can open explicit relevant application without mastery or quiz",()=>{const f=fixture();history5(f);const r=f.jobs.applyForNokJob(warehouse,50,"ref");assert(r.ok&&r.offer.points_at_offer===0,"apply "+JSON.stringify(r));assert(f.jobs.acceptOffer(r.offer.offer_key).ok,"accept");});
+  test("four days or irrelevant previous role do not qualify",()=>{const f=fixture();f.state.setActivePosition(position());for(let d=1;d<=4;d++)shift(f,d);endJob(f);assert(!f.jobs.applyForNokJob(warehouse,100,"short").ok,"four");const g=fixture();history5(g);assert(!g.jobs.applyForNokJob(retail,100,"irrelevant").ok,"role");});
+  test("reference route preserves hard policy and reentry locks",()=>{const f=fixture();history5(f);const t=f.window.BADGES[0].tiers.find(x=>x.label==="Lager- og driftsmedarbeider");t.career_offer={...t.career_offer,policy:"qualification_required",qualification_ids:["required"]};assert(!f.jobs.applyForNokJob(warehouse,100,"policy").ok,"policy");t.career_offer.policy="direct";f.state.setState({career_reentry_locks:{naeringsliv:{status:"locked"}}});assert(!f.jobs.applyForNokJob(warehouse,100,"lock").ok,"lock");});
+  test("reference evidence rechecked at acceptance",()=>{const f=fixture();history5(f);const r=f.jobs.applyForNokJob(warehouse,100,"ref");assert(r.ok,"apply");f.state.setState({career_work_evidence_v1:[]});assert(!f.jobs.acceptOffer(r.offer.offer_key).ok,"recheck");});
+  test("portfolio disabled with flag off",()=>{const f=fixture(false);history5(f);assert(attest(f)[0].days.length===0&&!f.jobs.applyForNokJob(warehouse,100,"ref").ok,"flag");});
+  test("invalid evidence is not overwritten and workday still completes",()=>{const f=fixture();f.state.setActivePosition(position());f.state.setState({career_work_evidence_v1:[{version:999}]});shift(f,1);assert(f.work.isWorkdayCompletedToday()&&!f.portfolio.view(f.state.getState(),f.state.getActivePosition()).ok&&f.state.getState().career_work_evidence_v1[0].version===999,"invalid state");});
+  test("read-only CV preserves canonical state",()=>{const f=fixture();history5(f);const before=snapshot(f);assert(f.cv.getView().ok&&snapshot(f)===before,"read only");});
+  test("reference evidence does not automatically issue offers",()=>{const f=fixture();history5(f);assert(!f.jobs.ensureNokStarterOffer().ok&&f.jobs.getOffers().length===0,"auto");});
+
+  test("retail and cleaner work certificates open their matching roles",()=>{for(const [role,id] of [["ekspeditor",retail],["renholder",cleaner]]){const f=fixture();history5(f,position(role));const r=f.jobs.applyForNokJob(id,100,"reference-"+role);assert(r.ok,"matching "+role+" "+JSON.stringify(r));}});
+  test("current employment is not a completed reference",()=>{const f=fixture();f.state.setActivePosition(position());for(let d=1;d<=5;d++)shift(f,d);assert(attest(f)[0].days.length===5&&!attest(f)[0].referenceEligible,"active");});
+  test("missing end date cannot qualify as a completed reference",()=>{const f=fixture();history5(f);const h=JSON.parse(f.storage.getItem("hg_job_history_v1"));delete h[0].ended_at;f.storage.setItem("hg_job_history_v1",JSON.stringify(h));assert(!attest(f)[0].referenceEligible&&!f.jobs.applyForNokJob(warehouse,100,"missing-end").ok,"end date");});
+  test("wrong completion day cannot attach prior shift evidence",()=>{const f=fixture();f.state.setActivePosition(position());f.work.startWorkday();f.setDay(2);f.work.completeWorkday();assert(attest(f)[0].days.length===0,"wrong day");});
   return log;
 }
 const results=runSuite(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),URLSearchParams); for(const r of results)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:'')); if(results.some(r=>!r.ok))process.exitCode=1;

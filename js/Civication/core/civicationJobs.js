@@ -951,7 +951,7 @@
     if (!meritPassed) {
       try {
         experiencePassed = window.CivicationCVPilot?.allowsExperience?.(
-          window.CivicationState.getState(), offer) === true || window.CivicationCVPilot?.allowsEntry?.(window.CivicationState.getState(), offer) === true;
+          window.CivicationState.getState(), offer) === true || window.CivicationCVPilot?.allowsEntry?.(window.CivicationState.getState(), offer) === true || window.CivicationCVPilot?.allowsReference?.(window.CivicationState.getState(), offer) === true;
       } catch {}
     }
     if (!meritPassed && !experiencePassed)
