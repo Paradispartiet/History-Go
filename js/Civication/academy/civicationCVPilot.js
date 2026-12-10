@@ -233,8 +233,119 @@ function createCV(root){
     ]
   ]
 };
-  const sampleKey="cv_work_samples_v1",sampleVersion="cv-work-sample-v1";
+  // Interview is an optional, separately enabled local third-stage pilot.
+  const interviews={
+  "retail_assistant_tariff_1": [
+    "Intervju – kundeservice",
+    [
+      [
+        "Intervjueren spør om en vanskelig kundesituasjon. Du har ikke arbeidet i butikk før. Hva svarer du?",
+        [
+          "Finner på en erfaring fra butikk",
+          "Forteller ærlig om en relevant situasjon fra hverdagen og hva du lærte",
+          "Sier at erfaring ikke har betydning"
+        ],
+        1,
+        "Gi et ærlig, konkret eksempel og beskriv hva du lærte."
+      ],
+      [
+        "Arbeidsgiveren spør hvordan du lærer et nytt kassasystem.",
+        [
+          "Ber om opplæring, øver etter rutinen og spør ved tvil",
+          "Lover å mestre det uten opplæring",
+          "Bruker en kollegas innlogging"
+        ],
+        0,
+        "Opplæring og egen autorisert tilgang er viktig."
+      ],
+      [
+        "Du får spørsmål om vakter du ikke vet om du kan ta.",
+        [
+          "Lover alle vakter",
+          "Avslår alt uten å undersøke",
+          "Oppgir faktisk tilgjengelighet og avklarer forventninger"
+        ],
+        2,
+        "Vær presis om tilgjengelighet og avklar arbeidstiden."
+      ]
+    ]
+  ],
+  "cleaner_day_virke_2026": [
+    "Intervju – renhold",
+    [
+      [
+        "Intervjueren spør hvordan du sikrer kvalitet uten tidligere renholdsjobb.",
+        [
+          "Beskriver hvordan du følger opplæring, sjekkliste og sluttkontroll",
+          "Påstår at du har hatt en jobb du ikke har hatt",
+          "Sier at kvalitet ikke kan kontrolleres"
+        ],
+        0,
+        "Beskriv en konkret, ærlig arbeidsmetode."
+      ],
+      [
+        "Arbeidsgiveren spør hvordan du håndterer et avvik du ikke kan løse selv.",
+        [
+          "Skjuler avviket",
+          "Venter uten å informere noen",
+          "Sikrer situasjonen, melder fra og avklarer videre arbeid"
+        ],
+        2,
+        "Sikkerhet og avviksmelding går foran å improvisere."
+      ],
+      [
+        "Du blir spurt om hvilke arbeidsoppgaver du trenger opplæring i.",
+        [
+          "Sier at du aldri trenger opplæring",
+          "Nevner reelle behov og ber om gjennomgang av arbeidsrutiner",
+          "Sier det er kollegenes ansvar alene"
+        ],
+        1,
+        "Å avklare behov for opplæring er ansvarlig."
+      ]
+    ]
+  ],
+  "warehouse_virke_2026": [
+    "Intervju – lager og drift",
+    [
+      [
+        "Du blir bedt om å beskrive hvordan du arbeider nøyaktig.",
+        [
+          "Sier bare at du er rask",
+          "Gir et konkret eksempel på kontroll og hvordan du retter feil",
+          "Lover at feil aldri oppstår"
+        ],
+        1,
+        "Et konkret eksempel gir bedre grunnlag for vurdering."
+      ],
+      [
+        "Intervjueren spør om du har opplæring i utstyr du aldri har brukt.",
+        [
+          "Sier ærlig at du trenger opplæring og bruker det først når du har tillatelse",
+          "Påstår å ha godkjenning",
+          "Tilbyr å prøve alene med en gang"
+        ],
+        0,
+        "Ikke påstå kompetanse du ikke har; følg opplæring og tillatelser."
+      ],
+      [
+        "Arbeidsgiveren spør hvordan du håndterer høyt tempo og motstridende oppgaver.",
+        [
+          "Dropper kvalitetskontroll",
+          "Prioriterer selv uten å avklare",
+          "Avklarer prioriteringer og beholder nødvendige kontroller"
+        ],
+        2,
+        "Avklar prioriteringer og bevar kvaliteten."
+      ]
+    ]
+  ]
+};
+  const sampleKey="cv_work_samples_v1",sampleVersion="cv-work-sample-v1",interviewVersion="cv-interview-v1";
   const samplesEnabled=()=>enabled()&&new URLSearchParams(root.location?.search||"").get("civicationWorkSamplePilot")==="1";
+  const interviewsEnabled=()=>samplesEnabled()&&new URLSearchParams(root.location?.search||"").get("civicationInterviewPilot")==="1";
+  const stageFor=(jobId,index)=>index===2?interviews[jobId]:samples[jobId]?.[index];
+  const versionFor=index=>index===2?interviewVersion:sampleVersion;
   const validAttemptId=id=>typeof id==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(id);
   const knownJob=id=>Object.prototype.hasOwnProperty.call(samples,id);
   const validAnswers=(stage,answers)=>!!stage&&Array.isArray(answers)&&answers.length===stage[1].length&&[...answers].every(x=>["A","B","C"].includes(x));
@@ -246,15 +357,15 @@ function createCV(root){
   function sampleRecords(state){
     const raw=state?.[sampleKey];
     if(raw===undefined)return [];
-    if(!Array.isArray(raw)||raw.length>180)return null;
+    if(!Array.isArray(raw)||raw.length>270)return null;
     const ids=new Set(),passed=new Set(),counts=new Map();
     for(const r of raw){
-      if(!r||r.version!==sampleVersion||!validAttemptId(r.id)||ids.has(r.id)||!knownJob(r.jobId)||![0,1].includes(r.stage)||!validAnswers(samples[r.jobId][r.stage],r.answers))return null;
+      if(!r||![0,1,2].includes(r.stage)||r.version!==versionFor(r.stage)||!validAttemptId(r.id)||ids.has(r.id)||!knownJob(r.jobId)||!validAnswers(stageFor(r.jobId,r.stage),r.answers))return null;
       const key=r.jobId+":"+r.stage;
       counts.set(key,(counts.get(key)||0)+1);
-      if(counts.get(key)>30||passed.has(key)||(r.stage===1&&!passed.has(r.jobId+":0")))return null;
+      if(counts.get(key)>30||passed.has(key)||(r.stage>0&&!passed.has(r.jobId+":"+(r.stage-1))))return null;
       ids.add(r.id);
-      if(grade(samples[r.jobId][r.stage],r.answers).passed)passed.add(key);
+      if(grade(stageFor(r.jobId,r.stage),r.answers).passed)passed.add(key);
     }
     return raw;
   }
@@ -262,29 +373,29 @@ function createCV(root){
     if(!knownJob(jobId))return null;
     const rows=sampleRecords(state);
     if(!rows)return {ok:false,reason:"WORK_SAMPLE_HISTORY_INVALID"};
-    const stages=samples[jobId].map((stage,i)=>{
+    const stages=(interviewsEnabled()?[...samples[jobId],interviews[jobId]]:samples[jobId]).map((stage,i)=>{
       const records=rows.filter(r=>r.jobId===jobId&&r.stage===i);
       return {index:i,title:stage[0],attempts:records.length,passed:records.some(r=>grade(stage,r.answers).passed)};
     });
     const next=stages.find(s=>!s.passed);
-    return {ok:true,stages,completed:!next,nextStage:next?.index??null,questions:next?samples[jobId][next.index][1].map(q=>({question:q[0],options:[...q[1]]})):[]};
+    return {ok:true,stages,completed:!next,nextStage:next?.index??null,questions:next?stageFor(jobId,next.index)[1].map(q=>({question:q[0],options:[...q[1]]})):[]};
   }
   function submitWorkSample(jobId,stage,id,answers){
     const fail=reason=>({ok:false,reason}),host=root.CivicationState;
     if(!samplesEnabled()||typeof host?.getState!=="function"||typeof host?.setState!=="function")return fail("WORK_SAMPLE_NOT_READY");
-    if(!knownJob(jobId)||![0,1].includes(stage)||!validAttemptId(id)||!validAnswers(samples[jobId][stage],answers))return fail("INVALID_WORK_SAMPLE");
+    if(!knownJob(jobId)||![0,1,2].includes(stage)||(stage===2&&!interviewsEnabled())||!validAttemptId(id)||!validAnswers(stageFor(jobId,stage),answers))return fail("INVALID_WORK_SAMPLE");
     try{
       const state=host.getState(),rows=sampleRecords(state);
       if(!rows)return fail("WORK_SAMPLE_HISTORY_INVALID");
       const old=rows.find(r=>r.id===id);
-      if(old)return old.jobId===jobId&&old.stage===stage&&old.answers.every((x,i)=>x===answers[i])?{ok:true,replayed:true,...grade(samples[jobId][stage],answers)}:fail("WORK_SAMPLE_ATTEMPT_CONFLICT");
+      if(old)return old.jobId===jobId&&old.stage===stage&&old.answers.every((x,i)=>x===answers[i])?{ok:true,replayed:true,...grade(stageFor(jobId,stage),answers)}:fail("WORK_SAMPLE_ATTEMPT_CONFLICT");
       const progress=workSampleProgress(state,jobId);
       if(!progress?.ok||progress.nextStage!==stage)return fail("WORK_SAMPLE_STAGE_LOCKED");
-      if(progress.stages[stage].attempts>=30||rows.length>=180)return fail("WORK_SAMPLE_LIMIT");
-      host.setState({[sampleKey]:[...rows,{version:sampleVersion,id,jobId,stage,answers:[...answers]}]});
+      if(progress.stages[stage].attempts>=30||rows.length>=270)return fail("WORK_SAMPLE_LIMIT");
+      host.setState({[sampleKey]:[...rows,{version:versionFor(stage),id,jobId,stage,answers:[...answers]}]});
       const saved=sampleRecords(host.getState());
       if(!saved?.some(r=>r.id===id&&r.jobId===jobId&&r.stage===stage&&r.answers.every((x,i)=>x===answers[i])))return fail("WORK_SAMPLE_SAVE_UNCONFIRMED");
-      return {ok:true,replayed:false,...grade(samples[jobId][stage],answers)};
+      return {ok:true,replayed:false,...grade(stageFor(jobId,stage),answers)};
     }catch{return fail("WORK_SAMPLE_STORAGE_UNAVAILABLE");}
   }
   function evidence(state,requirement){
@@ -342,7 +453,7 @@ function createCV(root){
       return {ok:true,jobs,knowledge,skills:Array.isArray(skills?.skills)?skills.skills.filter(s=>s.measured===true&&typeof s.score==="number"&&Number.isFinite(s.score)).map(s=>({id:str(s.id),label:str(s.label),score:s.score})):[],learning:progress,transferable:Array.isArray(learning?.unlockedSkills)?learning.unlockedSkills.map(str).filter(Boolean):[],academy,routes:routeViews};
     }catch{return {ok:false,reason:"state_unavailable"};}
   }
-  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,workSampleProgress,submitWorkSample,allowsWorkSample};
+  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,interviewsEnabled,workSampleProgress,submitWorkSample,allowsWorkSample};
 }
 function install(root,api){
   if(!api.enabled())return;
@@ -372,11 +483,11 @@ function install(root,api){
 
       if(r.workSample){
         const sample=r.workSample,group=el("section");
-        group.append(el("h6","Arbeidsprøve – lokal spillpilot"),el("p","Ingen tidligere jobb nødvendig. To trinn, alle svar må være riktige. Ikke et eksternt sertifikat eller en autorisasjon."));
+        group.append(el("h6",api.interviewsEnabled()?"Arbeidsprøve og intervju – lokal spillpilot":"Arbeidsprøve – lokal spillpilot"),el("p","Ingen tidligere jobb nødvendig. "+(api.interviewsEnabled()?"Tre trinn, inkludert et simulert intervju. ":"To trinn. ")+"Alle svar må være riktige. Ikke et eksternt sertifikat eller en autorisasjon."));
         if(!sample.ok)group.append(el("p","Arbeidsprøvehistorikken kan ikke bekreftes."));
         else{
           for(const stage of sample.stages)group.append(el("p",stage.title+" · "+(stage.passed?"Bestått":stage.index===sample.nextStage?"Tilgjengelig":"Låst")+" · "+stage.attempts+" forsøk"));
-          if(sample.completed)group.append(el("p","Begge trinn bestått. Du kan søke dersom øvrige vilkår er oppfylt."));
+          if(sample.completed)group.append(el("p","Alle aktiverte trinn bestått. Du kan søke dersom øvrige vilkår er oppfylt."));
           else if(sample.stages[sample.nextStage].attempts>=30)group.append(el("p","Forsøksgrensen i den lokale piloten er nådd."));
           else{
             const form=el("form");
@@ -388,7 +499,7 @@ function install(root,api){
               });
               form.append(field);
             }
-            const submit=el("button","Lever arbeidsprøven");submit.type="submit";submit.className="civi-btn";form.append(submit);
+            const submit=el("button",sample.nextStage===2?"Lever intervjusvar":"Lever arbeidsprøven");submit.type="submit";submit.className="civi-btn";form.append(submit);
             let attemptId=null;
             form.addEventListener("submit",event=>{
               event.preventDefault();if(submitting)return;
@@ -411,7 +522,7 @@ function install(root,api){
       }
       if((r.experience||r.workSample?.completed)&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
       if(r.canApply)for(const percent of r.percents){
-        const button=el("button",(r.experiencePolicy?"Søk med arbeidserfaring":"Søk med bestått arbeidsprøve")+" – "+percent+" %");button.type="button";button.className="civi-btn";
+        const button=el("button",(r.experiencePolicy?"Søk med arbeidserfaring":api.interviewsEnabled()?"Søk med bestått prøve og intervju":"Søk med bestått arbeidsprøve")+" – "+percent+" %");button.type="button";button.className="civi-btn";
         button.addEventListener("click",()=>{
           if(submitting)return;
           const jobs=root.CivicationJobs;let id;
