@@ -1977,7 +1977,7 @@
     };
     return '<h4>Invitasjoner fra venner</h4><p class="muted">Forslag fra figurer i spillet. Ingen avtale før du takker ja.</p><ul>'
       +rows.map(p=>'<li><strong>'+escapeHtml(socialActorName(p)+" inviterer deg "+(isPlannedParkWalk(p)?"med på gåtur":"til "+fixedCultureEvent(p.kind).title))+'</strong><small>'
-        +escapeHtml(p.gameDate+" · "+time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName)+'</small><small>'
+        +escapeHtml((isPlannedParkWalk(p)?"Spilldag "+p.dayIndex+" · kl. ":p.gameDate+" · ")+time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName)+'</small><small>'
         +escapeHtml(isPlannedParkWalk(p)?"Gratis · ingen billett":p.amountMinor/100+" kr for egen spillbillett")+'</small>'+ticketNote(p)
         +(p.expired?'<small>Starttidspunktet er passert.</small>':button(p,"friend_accept","Takk ja")+button(p,"friend_decline","Takk nei"))+'</li>').join("")+'</ul>';
   }

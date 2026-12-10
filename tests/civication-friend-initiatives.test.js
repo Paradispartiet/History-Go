@@ -56,6 +56,8 @@ async function starterWalk(){
  assert.equal(p.friendId,jonas.id);
  assert.equal(bridge.friendInitiatives().length,1);
  assert.match(bridge.friendInitiativesHtml(),/Gratis · ingen billett/);
+ assert.match(bridge.friendInitiativesHtml(),/Spilldag 3 · kl. 16.00–16.30 · St. Hanshaugen park/);
+ assert.doesNotMatch(bridge.friendInitiativesHtml(),/2026-01-03/,"the simulated walk is described by game day");
  assert.equal(mail.getAcceptedWalkAppointments(3).length,0);
  assert.equal((await messages.refreshFriendInitiatives()).created,0);
  assert.equal(mail.recordWalkInvitationResponse(id,{kind:"accepted"}).ok,false);
@@ -139,6 +141,7 @@ async function main(){
  assert.equal(bridge.friendInitiativesHtml().includes("Takk nei"),true);
  const quoteWallet=wallet();
  assert.match(bridge.friendInitiativesHtml(),/Du kjøper billetten selv på arrangementsdagen/);
+ assert.match(bridge.friendInitiativesHtml(),/2026-12-09 · /,"public programme entries still show their actual date");
  assert.doesNotMatch(bridge.friendInitiativesHtml(),/ikke nok spillpenger|Du trenger kroneøkonomi/);
  state.updateWallet({...quoteWallet,balance:6,nok_v1:{...quoteWallet.nok_v1,active:false}});
  assert.match(bridge.friendInitiativesHtml(),/Du trenger kroneøkonomi. Se Min økonomi/);
