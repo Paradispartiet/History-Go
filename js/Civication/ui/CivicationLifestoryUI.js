@@ -2399,11 +2399,42 @@
       + '<details class="civi-lifestory-disclosure civi-lifestory-history" data-lifestory-disclosure="history"><summary>Historikk og tidligere valg (' + view.arkiv.length + ')</summary><div class="civi-lifestory-history-content">'
       + '<details class="civi-lifestory-disclosure" data-lifestory-disclosure="threads"><summary>Historietråder (' + allThreads.length + ')</summary><ul>' + (traaderHtml || '<li class="muted">Ingen tråder ennå.</li>') + '</ul></details>'
       + '<details class="civi-lifestory-disclosure" data-lifestory-disclosure="archive"><summary>Tidligere valg (' + view.arkiv.length + ')</summary><ul>' + arkivHtml + '</ul></details>'
+      + renderStoryHistoryPeriods()
       + renderSymposiumHtml(symposium)
       + '</div></details>'
       + '</aside>';
   }
 
+
+
+  // Archived choices, not inferred events, and never an assumed calendar date.
+  function renderStoryHistoryPeriods() {
+    const history = window.CivicationLifestoryState?.getHistoryPeriods?.(state);
+    if (!history) return "";
+    const periods = history.periods.map(period => {
+      const days = new Map();
+      for (const entry of period.entries) {
+        if (!days.has(entry.livsdag)) days.set(entry.livsdag, []);
+        days.get(entry.livsdag).push(entry);
+      }
+      const dayMarkup = [...days.entries()].map(([day, entries]) =>
+        '<li><strong>Livsdag ' + day + '</strong><ul>' + entries.map(entry =>
+          '<li><strong>' + escapeHtml(entry.sceneTittel) + '</strong> – ' + escapeHtml(entry.valgTekst)
+          + (entry.rolle && !entry.shared ? ' <small>(' + escapeHtml(entry.rolle) + ')</small>' : '')
+          + (entry.konsekvensTekst ? '<br><small>' + escapeHtml(entry.konsekvensTekst) + '</small>' : '')
+          + '</li>').join("") + '</ul></li>').join("");
+      return '<details class="civi-lifestory-disclosure" data-lifestory-disclosure="life-period-' + period.fromDay
+        + '"><summary>Livsdag ' + period.fromDay + '–' + period.toDay + ' · '
+        + period.entries.length + ' valg · ' + period.activeDays + ' dager med valg</summary><ul>'
+        + dayMarkup + '</ul></details>';
+    }).join("");
+    const omitted = history.undatedCount + history.conflictCount;
+    return '<details class="civi-lifestory-disclosure" data-lifestory-disclosure="life-periods"><summary>Livshistorikk – '
+      + history.choiceCount + ' dokumenterte valg</summary><p class="muted">Viser lagrede fortellingsvalg fra nåværende og tidligere roller i perioder på 30 livsdager, ikke kalenderdatoer.</p>'
+      + (periods || '<p class="muted">Ingen daterte valg i arkivet ennå.</p>')
+      + (omitted ? '<p class="muted">' + omitted + ' arkivvalg uten sikker livsdag eller med motstridende opplysninger vises ikke her.</p>' : '')
+      + '</details>';
+  }
 
   // A projection of the SAME saved Life Story state, including role snapshots.
   // No past visit/meeting is invented from a scheduled calendar entry.
