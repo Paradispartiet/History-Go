@@ -441,12 +441,13 @@
         || (trip && trip.quote.placeId !== home.id)) return null;
     if (here.placeId === home.id) return { atHome: true };
     const late = ["evening", "day_end"].includes(clock.phase);
-    if (!Array.isArray(window.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return null;
+    const pendingPlan = trip ? { home, late, pending: true, quote: null, conflict: null } : null;
+    if (!Array.isArray(window.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)) return pendingPlan;
     const quote = travel.previewMapTravel?.(home);
-    if (!Number.isInteger(quote?.durationMinutes) || quote.durationMinutes < 1) return null;
+    if (!Number.isInteger(quote?.durationMinutes) || quote.durationMinutes < 1) return pendingPlan;
     if (clock.phase !== "day_end" && !bridge.canTakeAfterShiftPause?.()
-        && !(late && quote.reason === "phase_tasks")) return null;
-    return { home, quote, late, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
+        && !(late && quote.reason === "phase_tasks")) return pendingPlan;
+    return { home, quote, late, pending: !!trip, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
   }
 
   function renderHomeWalk() {
@@ -458,24 +459,31 @@
     if (!plan) { existing?.remove(); return; }
     const quote = plan.quote;
     const allowed = quote?.ok === true && (!quote.crossesPhase || plan.late) && !plan.conflict;
-    const text = plan.atHome ? "Du er hjemme på Sagene."
+    const forecast = plan.atHome ? "Du er hjemme på Sagene."
       : plan.conflict ? `Går du hjem nå, kan det bli for knapt med tid til ${plan.conflict.title}.`
+      : !quote ? "Du kan avbryte hvis du ikke får fortsette."
       : quote.reason === "after_midnight"
         ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Avslutter du dagen her, starter du neste dag på samme sted.`
       : quote.reason === "phase_tasks" && plan.late ? "Gjør ferdig kveldens valg før du går hjem."
       : allowed && quote.resume ? `Ca. ${quote.durationMinutes} min igjen til Sagene. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : allowed ? `Fra ${quote.fromName} til hjemmet på Sagene: ca. ${quote.durationMinutes} min til fots. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : `Ca. ${quote.durationMinutes} min hjem til fots. Hjemturen får ikke plass i denne delen av dagen.`;
+    const text = plan.pending
+      ? `Hjemturen er på vent. ${forecast} Fortsett eller avbryt før du avslutter dagen. Tiden du allerede har brukt, får du ikke tilbake.`
+      : forecast;
     if (existing?.dataset.signature === text) return;
     const section = existing || doc.createElement("section");
     section.id = "civiHomeWalk";
     section.className = "civi-day-detours";
-    section.setAttribute("aria-label", "Hjemreise");
+    section.setAttribute("aria-labelledby", "civiHomeWalkTitle");
     section.dataset.signature = text;
+    const title = doc.createElement("h3");
+    title.id = "civiHomeWalkTitle";
+    title.textContent = "Hjemreise";
     const description = doc.createElement("p");
     description.textContent = text;
     const refocus = section.contains(doc.activeElement);
-    section.replaceChildren(description);
+    section.replaceChildren(title, description);
     if (allowed) {
       const button = doc.createElement("button");
       button.type = "button";
@@ -493,6 +501,18 @@
         if (!answer?.ok && button.isConnected) description.textContent += " Hjemturen kunne ikke fortsette. Prøv igjen.";
       });
       section.append(button);
+    }
+    if (plan.pending) {
+      const cancel = doc.createElement("button");
+      cancel.type = "button";
+      cancel.className = "civi-btn secondary";
+      cancel.textContent = "Avbryt hjemturen";
+      cancel.addEventListener("click", () => {
+        if (!window.CivicationTravelState.cancelMapTrip?.()) {
+          description.textContent = "Hjemturen kunne ikke avbrytes. Prøv igjen.";
+        }
+      });
+      section.append(cancel);
     }
     if (!existing) heading.after(section);
     if (refocus) {

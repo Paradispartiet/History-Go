@@ -986,6 +986,24 @@ async function testCrossPhaseWalks() {
   assert.equal(reloaded.getCurrentLocation().durationMinutes,50);
   assert.equal(reloaded.getState().travelLog.length,2,"only a completed leg sequence logs one arrival");
   assert.deepEqual(crossed,["day_end"]);
+  // The other player decision must keep elapsed time but no arrival.
+  reset("evening",1355);
+  const cancelQuote = reloaded.previewMapTravel(home);
+  adapter.writeTravelState = value => value.activeTrip?.remaining === 25 ? false : savedWrite(value);
+  try {
+    assert.deepEqual(await reloaded.travelAcrossDayPhase(home,cancelQuote),
+      {ok:false,reason:"storage",paused:true});
+  } finally {
+    adapter.writeTravelState = savedWrite;
+  }
+  global.dispatchEvent(new CustomEvent("civi:dayCalendarReady"));
+  assert.equal(reloaded.cancelMapTrip(),true);
+  assert.equal(reloaded.getActiveMapTrip(),null);
+  assert.equal(cal.getClock().currentMinutes,1380);
+  assert.equal(reloaded.getCurrentLocation().placeId,station.id);
+  assert.equal(reloaded.getState().travelLog.length,1);
+  assert.equal(window.CivicationDayProgression.inspect().reason,"at_last_phase",
+    "cancelling lets the player end the day normally again");
   reset("day_end",1380);
   assert.equal(reloaded.previewMapTravel(home).ok,true,"the last waking hour still permits a home walk");
   assert.equal(reloaded.previewMapTravel(library).reason,"phase","not a general extension for visiting the city");

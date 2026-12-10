@@ -1320,6 +1320,11 @@
     const travel = window.CivicationTravelState;
     const trip = travel?.getActiveMapTrip?.();
     if (trip) {
+      if (trip.place.id === travel.getMapHome?.()?.id) {
+        status.textContent = "Hjemturen er på vent. Se Hjemreise i Min dag.";
+        status.hidden = false;
+        return;
+      }
       const button = document.createElement("button");
       button.type = "button";
       button.className = "civi-btn";
@@ -1337,11 +1342,9 @@
       cancel.addEventListener("click", () => {
         if (travel.cancelMapTrip?.()) document.getElementById("btnCiviDayMap")?.focus();
       });
-      const home = trip.place.id === travel.getMapHome?.()?.id;
-      if (home) status.replaceChildren("Hjemturen er på vent. Fortsett under Hjemreise, eller avbryt. ", cancel);
-      else status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
+      status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
       status.hidden = false;
-      if (refocus) (home ? cancel : button).focus({ preventScroll: true });
+      if (refocus) button.focus({ preventScroll: true });
       return;
     }
     const location = travel?.getCurrentLocation?.();
