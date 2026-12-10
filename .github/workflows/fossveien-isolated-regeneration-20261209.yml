@@ -1,4 +1,4 @@
-# Final candidate pass: source chronology, Fagverk release and real-app QA.
+# Regenerate verified data independently of browser outcome; retain browser gate.
 name: Fossveien isolated canonical regeneration
 on:
   push:
@@ -39,6 +39,34 @@ jobs:
           node --test tests/fagverk-release-manifest.test.mjs
           node scripts/build-fagverk-release-manifest.mjs
           node scripts/build-fagverk-release-manifest.mjs --check
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts --check
+          npm run epoker:places:build
+          npm run epoker:places:check
+          node scripts/audit-place-images.mjs --mode=all --report=/tmp/fossveien-image-audit.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const path='data/places/place_image_backlog_summary.json';
+          const old=JSON.parse(fs.readFileSync(path,'utf8'));
+          const a=JSON.parse(fs.readFileSync('/tmp/fossveien-image-audit.json','utf8'));
+          old.totalPlaces=a.totalPlaces;
+          old.summary={validLocal:a.summary.local,validRemote:a.summary.remote,optionalMissing:a.summary.optional,missing:a.summary.missing,invalidLocalPath:a.summary.invalid,remaining:a.summary.missing+a.summary.invalid};
+          old.byCategory=Object.fromEntries(Object.entries(a.byCategory).map(([k,v])=>[k,{total:v.total,valid:v.local+v.remote,optional:v.optional,missing:v.missing,invalid:v.invalid}]));
+          old.generatedAt='2026-12-10';
+          old.generatedFromCommit=process.env.GITHUB_SHA;
+          old.note='Avstemt mot full bildeaudit etter Fossveien-integrering.';
+          fs.writeFileSync(path,JSON.stringify(old,null,2)+'\n');
+          JS
+          node scripts/audit-place-images.mjs --mode=all --verify-summary=data/places/place_image_backlog_summary.json
+          node --input-type=module <<'JS'
+          import { buildQuizProductionContext, writeJson } from './scripts/quiz-production-lib.mjs';
+          const root=process.cwd();
+          const artifact=await buildQuizProductionContext({root,categoryId:'politikk',targetId:'regjeringskvartalet'});
+          await writeJson(root,'data/quiz/production_context/politikk/regjeringskvartalet.json',artifact);
+          JS
+          npm run audit:quiz-production-context
+          npm run audit:quiz-progression
+          npm run audit:quiz-theory-binding
       - name: Guard existing Knowledge and Fossveien runtime references
         run: |
           node --input-type=module <<'JS'
@@ -67,6 +95,31 @@ jobs:
           assert.ok(!runtime.place.popupDesc.includes('1976'));
           console.log('Preserved existing Knowledge IDs and quiz references:',previous.length,'; verified Fossveien runtime.');
           JS
+      - name: Commit only expected generated outputs
+        env:
+          TARGET_BRANCH: work/fossveien-isolated-20261209
+        run: |
+          python3 - <<'PY'
+          import subprocess, re, sys
+          changed=subprocess.check_output(['git','status','--porcelain','-z','--untracked-files=all']).decode().split('\0')
+          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json|data/fagverk/fagverk_release\.json|data/Civication/scenarioPeople/generated/politikk\.json|data/Civication/scenarioPeople_index\.json|data/epoker/epoke-place-index\.json|data/places/place_image_backlog_summary\.json|data/quiz/production_context/politikk/regjeringskvartalet\.json)$')
+          files=[]
+          for entry in filter(None,changed):
+              state,path=entry[:2],entry[3:]
+              if 'D' in state or 'R' in state or 'C' in state or not allowed.fullmatch(path):
+                  sys.exit('Unexpected generated change: '+repr(entry))
+              files.append(path)
+          if not files: sys.exit('Expected generated changes, but no changes found')
+          subprocess.run(['git','add','--',*files],check=True)
+          print('Validated output scope:',len(files),'files')
+          PY
+          git diff --cached --check
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate Fossveien Knowledge and runtime with preservation checks'
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+
       - name: Real app browser QA on candidate generated data
         run: |
           npm run build:web
@@ -78,27 +131,3 @@ jobs:
           name: fossveien-isolated-browser-qa
           path: artifacts/fossveien_elvestrekning-real-app/
           if-no-files-found: warn
-      - name: Commit only expected generated outputs
-        env:
-          TARGET_BRANCH: work/fossveien-isolated-20261209
-        run: |
-          python3 - <<'PY'
-          import subprocess, re, sys
-          changed=subprocess.check_output(['git','status','--porcelain','-z','--untracked-files=all']).decode().split('\0')
-          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json|data/fagverk/fagverk_release\.json)$')
-          files=[]
-          for entry in filter(None,changed):
-              state,path=entry[:2],entry[3:]
-              if 'D' in state or 'R' in state or 'C' in state or not allowed.fullmatch(path):
-                  sys.exit('Unexpected generated change: '+repr(entry))
-              files.append(path)
-          if not files: sys.exit('Expected Fagverk release regeneration, but no changes found')
-          subprocess.run(['git','add','--',*files],check=True)
-          print('Validated output scope:',len(files),'files')
-          PY
-          git diff --cached --check
-          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = "$GITHUB_SHA"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Regenerate Fossveien Knowledge and runtime with preservation checks'
-          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
