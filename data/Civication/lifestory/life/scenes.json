@@ -12184,6 +12184,312 @@
           }
         }
       ]
+    },
+    {
+      "id": "wave_e_life21_d22_det_som_faar_plass",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 22,
+      "fase": "ettermiddag",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "En uke uten ferdig fasit",
+      "tekst": "Tre uker har gått. En ny uke ligger foran deg, men kalenderen behøver ikke fylles bare fordi den er tom. Hva vil du gi plass til?",
+      "valg": [
+        {
+          "id": "ett_prosjekt",
+          "tekst": "Noter én ting du ønsker å vende tilbake til.",
+          "konsekvensTekst": "Du skriver ned en avgrenset prioritet. Den er ikke en bindende avtale.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d22": "ett_prosjekt"
+            }
+          }
+        },
+        {
+          "id": "aapen_uke",
+          "tekst": "La en del av uka stå åpen.",
+          "konsekvensTekst": "Du setter ingen ny forpliktelse. Det er rom for å ombestemme deg.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d22": "aapen_uke"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d23_regnestykket",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 23,
+      "fase": "morgen",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "Før du bruker penger",
+      "tekst": "En liten utgift kan være ubetydelig én dag og merkbar når flere kommer etter hverandre. Du vil ha oversikt før du bestemmer deg.",
+      "valg": [
+        {
+          "id": "oversikt",
+          "tekst": "Skriv ned hvilke utgifter du bør undersøke i budsjettet.",
+          "konsekvensTekst": "Du lager en huskeliste, uten å registrere noen betaling eller inntekt.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d23": "oversikt"
+            }
+          }
+        },
+        {
+          "id": "utsett",
+          "tekst": "La ikke et uavklart kjøp bli en hastebeslutning.",
+          "konsekvensTekst": "Du avventer kjøpet. Ingen saldo er endret.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d23": "utsett"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d24_tid_til_andre",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 24,
+      "fase": "ettermiddag",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "Plass til et annet menneske",
+      "tekst": "Du tenker på hvor lett det er å spørre noen om å møtes uten å vite når de har tid. Et vennskap har plass til to kalendere.",
+      "valg": [
+        {
+          "id": "sporsmal",
+          "tekst": "Formuler et åpent spørsmål om hva den andre har lyst til.",
+          "konsekvensTekst": "Du lager et utkast som ikke binder noen av dere. Ingen melding er sendt.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d24": "sporsmal"
+            }
+          }
+        },
+        {
+          "id": "egen_tid",
+          "tekst": "La et eventuelt møte vente til dere begge har tid.",
+          "konsekvensTekst": "Du lar kalenderen stå åpen. Ingen avtale er opprettet.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d24": "egen_tid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d25_laering_uten_prestisje",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 25,
+      "fase": "ettermiddag",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "Et spørsmål du ikke kan svare på",
+      "tekst": "Du kommer over noe du ikke forstår. Det frister å hoppe over det, men det kan også være utgangspunktet for en ny interesse.",
+      "valg": [
+        {
+          "id": "undersok",
+          "tekst": "Skriv ett konkret spørsmål du vil undersøke senere.",
+          "konsekvensTekst": "Du har formulert et kunnskapshull. Det er ennå ikke dokumentert faglig mestring.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d25": "undersok"
+            }
+          }
+        },
+        {
+          "id": "avgrens",
+          "tekst": "Bestem at du ikke trenger å fordype deg i alt.",
+          "konsekvensTekst": "Du lar spørsmålet ligge uten å late som du har funnet svaret.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d25": "avgrens"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d26_egen_rytme",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 26,
+      "fase": "kveld",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "Hva var egentlig nødvendig?",
+      "tekst": "En dag kan være full uten at alt på lista var nødvendig. Du ser på hvilke ting som får mest plass i tankene dine.",
+      "valg": [
+        {
+          "id": "velg_bort",
+          "tekst": "Velg én frivillig ambisjon som kan vente.",
+          "konsekvensTekst": "Du gir deg selv tillatelse til å utsette den. Ingen eksisterende avtale avlyses.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d26": "velg_bort"
+            }
+          }
+        },
+        {
+          "id": "behold",
+          "tekst": "Behold ambisjonen, men vurder hvor mye tid den tåler.",
+          "konsekvensTekst": "Du noterer en grense for videre planlegging. Dagens klokke og avtaler står urørt.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d26": "behold"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d27_byen_du_kjenner",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 27,
+      "fase": "ettermiddag",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "Et sted du vil forstå",
+      "tekst": "Det finnes steder i byen du kjenner som navn, men ikke som miljø. Du kunne tenke deg å forstå mer av hva de betyr for folk som bruker dem.",
+      "valg": [
+        {
+          "id": "sted",
+          "tekst": "Noter et sted du vil utforske når det passer.",
+          "konsekvensTekst": "Du har et mulig mål for en senere tur. Ingen reise eller History Go-besøk er registrert.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d27": "sted"
+            }
+          }
+        },
+        {
+          "id": "hverdagsliv",
+          "tekst": "Skriv et spørsmål om ditt eget nærmiljø i stedet.",
+          "konsekvensTekst": "Du velger å begynne med en observasjon. Du har ennå ikke innhentet ny kunnskap.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d27": "hverdagsliv"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d28_ukegrensen",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 28,
+      "fase": "kveld",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "Fire uker, mange små valg",
+      "tekst": "Fire uker er snart gått. Det er lett å måle dem etter det du skulle ha oppnådd, men også beslutninger om å la være kan ha betydning.",
+      "valg": [
+        {
+          "id": "se_tilbake",
+          "tekst": "Tenk gjennom én beslutning du fremdeles står inne for.",
+          "konsekvensTekst": "Du formulerer hva som gjorde beslutningen viktig. Oppsummeringen endrer ikke tidligere valg.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d28": "se_tilbake"
+            }
+          }
+        },
+        {
+          "id": "se_frem",
+          "tekst": "Tenk gjennom én beslutning du gjerne vil ta annerledes neste gang.",
+          "konsekvensTekst": "Du gir deg selv et nytt spørsmål, ikke et nytt utfall av en gammel hendelse.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d28": "se_frem"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d29_forpliktelse",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 29,
+      "fase": "morgen",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "Et løfte som kan holdes",
+      "tekst": "En ny uke begynner. Du ønsker ikke å love mer enn du kan følge opp. Hva skal være rammen for den neste perioden?",
+      "valg": [
+        {
+          "id": "liten_ramme",
+          "tekst": "Velg en liten, realistisk ramme for egne prosjekter.",
+          "konsekvensTekst": "Du skriver ned en ramme for egen tid, uten å avtale noe på andres vegne.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d29": "liten_ramme"
+            }
+          }
+        },
+        {
+          "id": "ingen_fast",
+          "tekst": "Vent med en fast ramme til du vet mer om uka.",
+          "konsekvensTekst": "Du holder mulighetene åpne. Uavklarte forpliktelser blir ikke behandlet som utført.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d29": "ingen_fast"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave_e_life21_d30_maanedens_spor",
+      "threadId": "wave_e_life21",
+      "dag": 1,
+      "livsdagFra": 30,
+      "fase": "kveld",
+      "visningstype": "refleksjon",
+      "tilgjengelighet": "start",
+      "prioritet": 3,
+      "tittel": "En måned er ikke et ferdig liv",
+      "tekst": "En måned med valg ligger bak deg. Noe er i gang, noe ble lagt bort, og noe trenger fortsatt tid. Du behøver ikke velge en ny identitet for å fortsette.",
+      "valg": [
+        {
+          "id": "videre",
+          "tekst": "Formuler én ting du vil fortsette å undersøke.",
+          "konsekvensTekst": "Du velger en foreløpig retning for neste periode. Ingen ny rolle, meritt eller ferdighet tildeles.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d30": "videre"
+            }
+          }
+        },
+        {
+          "id": "aapen",
+          "tekst": "La spørsmålet om neste retning stå åpent.",
+          "konsekvensTekst": "Du avslutter måneden uten å fastsette hvem du må bli. Tidligere erfaringer beholdes.",
+          "effekter": {
+            "flagg": {
+              "life21_month_d30": "aapen"
+            }
+          }
+        }
+      ]
     }
   ]
 }
