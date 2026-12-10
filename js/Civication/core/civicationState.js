@@ -473,10 +473,11 @@ function updateWallet(wallet) {
   function appendJobHistoryEnded(prevPos, reason) {
     if (!prevPos) return;
 
-    const hist = safeParse(
+    const storedHistory = safeParse(
       localStorage.getItem(LS_JOB_HISTORY),
       []
     );
+    const hist = Array.isArray(storedHistory) ? storedHistory : [];
 
     const entry = {
       ...prevPos,
