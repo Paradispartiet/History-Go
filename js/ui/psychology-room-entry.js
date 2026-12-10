@@ -100,88 +100,18 @@
 
   installQuizManifestAdditions();
 
-  function ensureCss() {
-    if (document.getElementById("psychology-room-css")) return;
-
-    const link = document.createElement("link");
-    link.id = "psychology-room-css";
-    link.rel = "stylesheet";
-    link.href = "css/psychologyRoom.css?v=20261120-psychology-backup-v1";
-    document.head.appendChild(link);
+  // Keep the quiz manifest adapter above: it is independent of Psyko.
+  const PSYKO_URL = "https://aha-echonet.github.io/Psyko/";
+  function openPsyko() {
+    window.location.assign(PSYKO_URL);
   }
 
-  function loadRoomScript() {
-    return new Promise((resolve, reject) => {
-      if (window.PsychologyRoom?.open) {
-        resolve();
-        return;
-      }
+  // Compatibility for older welcome buttons: open the standalone application.
+  window.HGPsychologyRoomEntry = { open: openPsyko };
 
-      const existing = document.getElementById("psychology-room-script");
-      if (existing) {
-        existing.addEventListener("load", () => resolve(), { once: true });
-        existing.addEventListener("error", reject, { once: true });
-        return;
-      }
-
-      const script = document.createElement("script");
-      script.id = "psychology-room-script";
-      script.src = "js/psychologyRoom.js?v=20261208-full-archive-v1";
-      script.onload = () => resolve();
-      script.onerror = reject;
-      document.body.appendChild(script);
-    });
-  }
-
-  function closeHeaderMenu() {
-    const root = document.getElementById("headerMenu");
-    const button = document.getElementById("headerMenuButton");
-    const panel = document.getElementById("headerMenuPanel");
-
-    root?.classList.remove("is-open");
-    if (panel) panel.hidden = true;
-    button?.setAttribute("aria-expanded", "false");
-    button?.setAttribute("aria-label", "Åpne meny");
-  }
-
-  async function openRoom() {
-    closeHeaderMenu();
-    ensureCss();
-
-    try {
-      await loadRoomScript();
-      window.PsychologyRoom?.open?.();
-    } catch (error) {
-      console.warn("[psychology-room-entry]", error);
-      window.showToast?.("Psykologirommet kunne ikke lastes");
-    }
-  }
-
-  // Reuse the canonical lazy-loaded room from welcome and header entry points.
-  window.HGPsychologyRoomEntry = { open: openRoom };
-
-  function init() {
-    const button = document.getElementById("btnOpenPsychologyRoom");
-    if (button && button.dataset.hgPsychologyRoomBound !== "1") {
-      button.dataset.hgPsychologyRoomBound = "1";
-      button.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        openRoom();
-      });
-    }
-
-    // Direkte inngang fra AHA. Det åpner bare rommet, aldri private data.
-    if (new URLSearchParams(window.location.search).get("room") === "psychology"
-        && !window.__HG_PSYCHOLOGY_DEEPLINK_OPENED__) {
-      window.__HG_PSYCHOLOGY_DEEPLINK_OPENED__ = true;
-      openRoom();
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
-  } else {
-    init();
+  // Preserve old recovery links from AHA on the original storage origin.
+  // No room runtime, private-data access or storage changes occur here.
+  if (new URLSearchParams(window.location.search).get("room") === "psychology") {
+    window.location.replace(new URL("psyko-recovery.html", document.baseURI).href);
   }
 })();
