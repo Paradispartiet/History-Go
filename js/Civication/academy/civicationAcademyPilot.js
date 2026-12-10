@@ -60,7 +60,7 @@ const lesson={
 function createPractice(lesson,host) {
   const key="academy_practice_v1";
   const fail=reason=>({ok:false,reason});
-  const validAnswers=a=>Array.isArray(a)&&a.length===lesson.questions.length&&a.every(x=>["A","B","C","D"].includes(x));
+  const validAnswers=a=>Array.isArray(a)&&a.length===lesson.questions.length&&[...a].every(x=>["A","B","C","D"].includes(x));
   const validId=id=>typeof id==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(id);
   function read(){
     if(typeof host?.getState!=="function"||typeof host?.setState!=="function")return fail("HOST_NOT_READY");
@@ -141,7 +141,7 @@ function installPilot(root,lesson,createPractice){
     try{
       const result=service().submit(attemptId,answers);
       feedback.replaceChildren();
-      if(!result.ok){feedback.textContent="Prøven ble ikke bekreftet: "+result.reason;return;}
+      if(!result.ok){feedback.textContent="Prøven ble ikke bekreftet: "+result.reason;retry.hidden=false;return;}
       completed=true;retry.hidden=false;
       feedback.append(el("p",result.score+"/"+result.total+" riktige – "+(result.passed?"bestått øvingsprøve":"øv videre")));
       for(const f of result.feedback)feedback.append(el("p",(f.correct?"Riktig: ":"Ikke riktig: ")+f.explanation));
