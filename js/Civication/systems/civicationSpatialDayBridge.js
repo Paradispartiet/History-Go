@@ -1052,9 +1052,9 @@
         minutesToRecommendedDeparture:recommendedSlack,remainingMinor:completed||q.ticketStatus==="paid"?0:q.priceMinor};
     }).sort((a,b)=>a.startMinute-b.startMinute||a.id.localeCompare(b.id));
   }
-  // A story button can cross several phases. Stop in the last reachable
-  // departure phase instead of silently stepping past a plan. This is advice
-  // for that button, not a mandatory task or another source of calendar time.
+  // Canonical stop for automatic inbox progression. Despite the original
+  // name, a confirmed activity with a friend also reserves its departure
+  // window. Explicit phase and travel actions keep their own advice/guards.
   function pendingCultureDeparture() {
     const cal = W.CivicationCalendar, clock = cal?.getClock?.();
     const end = cal?.getCurrentPhaseEndMinute?.();
@@ -1062,7 +1062,9 @@
     const plans = new Set(culturePlanIds(clock) || []);
     return cultureEventsToday().find(q => q.startMinute < end && q.startMinute >= clock.currentMinutes
       && ["travel", "wait", "ready"].includes(q.state)
-      && (q.ticketStatus === "paid" || ((plans.has(q.id) || q.socialMailId) && ["free", "available"].includes(q.ticketStatus)))) || null;
+      && (q.ticketStatus === "paid" || ((plans.has(q.id) || q.socialMailId) && ["free", "available"].includes(q.ticketStatus))))
+      || nonCultureSocialDepartures().find(q => q.latestDeparture >= clock.currentMinutes && q.latestDeparture < end)
+      || null;
   }
 
   function culturePhaseAdvanceAdvice(target,rows=cultureDayAgenda()){
