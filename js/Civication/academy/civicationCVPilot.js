@@ -24,8 +24,8 @@ function createCV(root){
     return route.roles.some(r=>evidence(state,r));
   }
   // Only an explicit application to an existing direct-policy role may use the pilot.
-  function allowsExperience(state,offer){
-    if(!enabled()||typeof offer?.nok_application_id!=="string"||!offer.nok_application_id.trim()||offer.nok_application_id.length>128||!experienceRoute(state,offer))return false;
+  function allowsAlternative(state,offer,qualifies){
+    if(!enabled()||typeof offer?.nok_application_id!=="string"||!offer.nok_application_id.trim()||offer.nok_application_id.length>128||!routes.some(r=>r.jobId===offer?.nok_job_id&&r.title===offer?.title&&r.threshold===offer?.threshold&&offer?.career_id==="naeringsliv")||!qualifies)return false;
     try{
       const badge=Array.isArray(root.BADGES)?root.BADGES.find(x=>x?.id==="naeringsliv"):null;
       if(!badge||badge.career_contract_overlay!=="data/Civication/badgeCareerContracts/naeringsliv.json"||badge.career_contract_overlay_error)return false;
@@ -36,6 +36,8 @@ function createCV(root){
       return gate?.ok===true&&gate.policy==="direct";
     }catch{return false;}
   }
+  function allowsExperience(state,offer){return allowsAlternative(state,offer,experienceRoute(state,offer));}
+  function allowsEntry(state,offer){return allowsAlternative(state,offer,root.CivicationEntryPilot?.passed?.(state,offer?.nok_job_id)===true);}
   function getView(){
     const host=root.CivicationState;
     if(typeof host?.getState!=="function"||typeof host?.getActivePosition!=="function")return {ok:false,reason:"state_unavailable"};
@@ -57,15 +59,15 @@ function createCV(root){
       const routeViews=routes.map(r=>{
         const job=available.find(j=>j.id===r.jobId&&j.roleTitle===r.title&&j.careerId==="naeringsliv"&&j.minimumOfferThreshold===r.threshold);
         const offer={career_id:"naeringsliv",title:r.title,threshold:r.threshold,nok_job_id:r.jobId,nok_application_id:"cv-preview"};
-        const exp=experienceRoute(state,offer),allowed=allowsExperience(state,offer);
+        const exp=experienceRoute(state,offer),allowed=allowsExperience(state,offer),entry=root.CivicationEntryPilot?.result?.(state,r.jobId),entryAllowed=allowsEntry(state,offer);
         let gate=null;try{gate=root.CivicationJobEligibilityRuntime?.getJobOfferEligibility?.(state,offer,{active:null});}catch{}
         const points=merits.naeringsliv?.points;
-        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:allowed,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
+        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:allowed,entryPassed:entry?.passed===true,entryPracticePassed:entry?.practicePassed===true,entryCanApply:!!job&&!active&&!state.career?.activeJob&&entryAllowed&&gate?.eligible===true,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
       });
       return {ok:true,jobs,knowledge,skills:Array.isArray(skills?.skills)?skills.skills.filter(s=>s.measured===true&&typeof s.score==="number"&&Number.isFinite(s.score)).map(s=>({id:str(s.id),label:str(s.label),score:s.score})):[],learning:progress,transferable:Array.isArray(learning?.unlockedSkills)?learning.unlockedSkills.map(str).filter(Boolean):[],academy,routes:routeViews};
     }catch{return {ok:false,reason:"state_unavailable"};}
   }
-  return {enabled,getView,allowsExperience,experienceRoute};
+  return {enabled,getView,allowsExperience,allowsEntry,experienceRoute};
 }
 function install(root,api){
   if(!api.enabled())return;
@@ -89,9 +91,10 @@ function install(root,api){
     group("Jobblæring",v.learning.map(x=>x.id+" · "+x.steps+" læringssteg"+(x.mastered?" · registrert mestret":"")+(x.documented===null?"":" · "+x.documented+" dokumenterte jobbmailer")),"Ingen registrert jobblæring.");
     group("Overførbar kompetanse",v.transferable,"Ingen registrert overførbar kompetanse.");
     group("Samfunnsakademiet",v.academy?[v.academy.moduleId+" · "+v.academy.attempts+" øvingsforsøk (ikke sertifikat)"]:[],"Ingen registrert akademiøving.");
-    content.append(el("h4","Alternative karriereveier"),el("p","Prøveordning: søk på tre eksisterende spillstillinger med relevant, dokumentert jobblæring. Alle øvrige jobbkrav gjelder."));
+    content.append(el("h4","Alternative karriereveier"),el("p","Prøveordning: søk med dokumentert jobblæring eller bestått arbeidsprøve og simulert intervju. Alle øvrige jobbkrav gjelder."));
     for(const r of v.routes){
       const block=el("div");block.append(el("h5",r.title),el("p","Quizvei: "+(r.quizReady?"merittgrense oppfylt":"merittgrense ikke bekreftet")+". Erfaringsvei: "+(r.experience?"dokumentert rollemestring":"relevant dokumentasjon mangler")+"."));
+      block.append(el("p","Inngangsvei: "+(r.entryPassed?"arbeidsprøve og intervju bestått":r.entryPracticePassed?"arbeidsprøve bestått, intervju gjenstår":"arbeidsprøve og intervju gjenstår")+". Åpne Arbeidsprøver og jobbintervju i Min dag."));
       if(r.experience&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
       if(r.canApply)for(const percent of r.percents){
         const button=el("button","Søk med arbeidserfaring – "+percent+" %");button.type="button";button.className="civi-btn";

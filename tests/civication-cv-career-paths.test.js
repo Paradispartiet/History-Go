@@ -20,11 +20,12 @@ function runSuite(read,Query){
     window.CivicationJobEligibilityRuntime.patchJobsPushOffer();
     load("js/Civication/systems/civicationSkills.js");
     const cv=load("js/Civication/academy/civicationCVPilot.js",true).createCV(window);window.CivicationCVPilot=cv;
+    const entry=load("js/Civication/academy/civicationEntryPilot.js",true).createEntry(window);window.CivicationEntryPilot=entry;
     storage.setItem("hg_civi_wallet_v1",JSON.stringify({balance:42,nok_v1:{active:true,version:1,config:json("data/Civication/economy/nok-budget-prototype-2026.json")}}));
     storage.setItem("hg_civi_inbox_v1","[]");
     const state=window.CivicationState, jobs=window.CivicationJobs;
     const train=(role,n)=>{for(let i=0;i<n;i++){const patch=window.CivicationJobLearningRuntime.recordJobLearningForAnsweredMail(state.getState(),{role_id:role,career_id:"naeringsliv"},{id:role+"-mail-"+i,source_type:"planned"},{});if(patch)state.setState(patch);}};
-    return {m,storage,window,state,jobs,cv,train};
+    return {m,storage,window,state,jobs,cv,train,entry};
   }
   const warehouse="warehouse_virke_2026",retail="retail_assistant_tariff_1",cleaner="cleaner_day_virke_2026";
   const snapshot=f=>JSON.stringify([...f.m.entries()]);
@@ -49,6 +50,30 @@ function runSuite(read,Query){
   test("acceptance starts existing salary contract",()=>{const f=fixture();f.train("naer_arbeider",8);const r=f.jobs.applyForNokJob(warehouse,50,"a");assert(r.ok,"apply");const a=f.jobs.acceptOffer(r.offer.offer_key);const p=f.state.getActivePosition();assert(a.ok&&p.nok_salary_contract?.jobId===warehouse&&p.nok_salary_contract.employmentPercent===50&&f.state.getWallet().balance===42,"contract "+JSON.stringify(a));});
   test("active employment blocks new application",()=>{const f=fixture();f.train("naer_arbeider",8);f.state.setActivePosition({title:"Aktiv jobb",career_id:"naeringsliv"});assert(f.jobs.applyForNokJob(warehouse,100,"a").reason==="active_job","active");});
   test("invalid fraction does not qualify",()=>{const f=fixture();f.train("naer_arbeider",8);assert(!f.jobs.applyForNokJob(warehouse,75,"a").ok,"fraction");});
+
+  const samples={
+    [retail]:[["check","explain","refer"],[0,1]],
+    [cleaner]:[["secure","clean","inspect"],[0,1]],
+    [warehouse]:[["count","record","release"],[1,0]]
+  };
+  const finish=(f,id)=>{const [order,interview]=samples[id];assert(f.entry.submitPractice(id,order).practicePassed,"practice");assert(f.entry.submitInterview(id,interview).passed,"interview");};
+  for(const id of [retail,cleaner,warehouse]) test("new player can apply and accept after both assessments: "+id,()=>{
+    const f=fixture();finish(f,id);const r=f.jobs.applyForNokJob(id,50,"entry-"+id);assert(r.ok&&r.offer.points_at_offer===0,"application "+JSON.stringify(r));
+    assert(f.cv.getView().routes.find(x=>x.id===id).entryPassed,"CV");
+    const a=f.jobs.acceptOffer(r.offer.offer_key);assert(a.ok&&f.state.getActivePosition().nok_salary_contract.jobId===id&&f.state.getWallet().balance===42,"contract");
+  });
+  test("interview cannot precede practice",()=>{const f=fixture();assert(f.entry.submitInterview(retail,[0,1]).reason==="PRACTICE_REQUIRED","order");});
+  test("wrong work sequence and interview do not qualify",()=>{const f=fixture();assert(!f.entry.submitPractice(retail,["explain","check","refer"]).practicePassed,"wrong order");assert(!f.jobs.applyForNokJob(retail,100,"x").ok,"wrong blocked");assert(f.entry.submitPractice(retail,samples[retail][0]).practicePassed,"retry");assert(!f.entry.submitInterview(retail,[1,1]).passed,"wrong interview");assert(!f.jobs.applyForNokJob(retail,100,"y").ok,"wrong interview blocked");});
+  test("work sample alone does not qualify",()=>{const f=fixture();f.entry.submitPractice(warehouse,samples[warehouse][0]);assert(!f.jobs.applyForNokJob(warehouse,100,"x").ok,"partial");});
+  test("completion is role-specific",()=>{const f=fixture();finish(f,retail);assert(!f.jobs.applyForNokJob(cleaner,100,"x").ok,"wrong role");});
+  test("malformed answers and replay preserve state",()=>{const f=fixture(),before=snapshot(f);assert(!f.entry.submitPractice(retail,["check","check","refer"]).ok&&!f.entry.submitPractice(retail,Array(3)).ok&&snapshot(f)===before,"invalid");finish(f,retail);const after=snapshot(f);assert(f.entry.submitInterview(retail,[0,1]).replayed&&snapshot(f)===after,"replay");});
+  test("entry completion preserves other state and no merit is invented",()=>{const f=fixture();f.state.setState({score:25,tracks:["prior"]});const before=JSON.stringify(f.state.getState()),wallet=JSON.stringify(f.state.getWallet());finish(f,retail);const after=f.state.getState();delete after.career_entry_pilot_v1;assert(JSON.stringify(after)===before&&JSON.stringify(f.state.getWallet())===wallet&&f.storage.getItem("merits_by_category")===null,"preserve");});
+  test("entry does not generate automatic offers",()=>{const f=fixture();finish(f,retail);assert(!f.jobs.ensureNokStarterOffer().ok&&f.jobs.getOffers().length===0,"auto");});
+  test("entry is disabled outside pilot",()=>{const f=fixture();finish(f,retail);f.window.location.search="";assert(!f.jobs.applyForNokJob(retail,100,"x").ok&&!f.entry.submitPractice(cleaner,samples[cleaner][0]).ok,"flag");});
+  test("entry is subject to direct policy and lock",()=>{const f=fixture();finish(f,retail);const t=f.window.BADGES[0].tiers.find(x=>x.label==="Ekspeditør / butikkmedarbeider");t.career_offer={...t.career_offer,policy:"authorization_required",qualification_ids:["must_have"]};assert(!f.jobs.applyForNokJob(retail,100,"x").ok,"policy");t.career_offer.policy="direct";f.state.setState({career_reentry_locks:{naeringsliv:{status:"locked"}}});assert(!f.jobs.applyForNokJob(retail,100,"y").ok,"lock");});
+  test("entry acceptance rechecks actual answers",()=>{const f=fixture();finish(f,retail);const r=f.jobs.applyForNokJob(retail,100,"x");assert(r.ok,"apply");f.state.setState({career_entry_pilot_v1:[]});assert(!f.jobs.acceptOffer(r.offer.offer_key).ok&&!f.state.getActivePosition(),"recheck");});
+  test("malformed stored data is not overwritten",()=>{const f=fixture();f.state.setState({career_entry_pilot_v1:[{jobId:retail,version:999}]});const before=snapshot(f);assert(!f.entry.submitPractice(retail,samples[retail][0]).ok&&snapshot(f)===before&&!f.jobs.applyForNokJob(retail,100,"x").ok,"version");});
+  test("failed save cannot qualify",()=>{const f=fixture();f.state.setState=()=>{};assert(f.entry.submitPractice(retail,samples[retail][0]).reason==="SAVE_NOT_CONFIRMED","save");assert(!f.jobs.applyForNokJob(retail,100,"x").ok,"no grant");});
   return log;
 }
 const results=runSuite(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),URLSearchParams); for(const r of results)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:'')); if(results.some(r=>!r.ok))process.exitCode=1;

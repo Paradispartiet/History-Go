@@ -1,0 +1,11 @@
+# Civication – første jobb uten quizmeritter
+
+Avgrenset, eksplisitt pilot: Civication.html?civicationCVPilot=1. Bygger på CV-grenen (#7858) og akademipiloten (#7856).
+Tre eksisterende NOK-stillinger får en tredje alternativ kompetansevei: rollespesifikk arbeidsprøve med tre ordnede handlinger, etterfulgt av to situasjonsbaserte intervjuspørsmål. Alle handlinger og begge intervjusvar må være riktige. Feil kan forsøkes på nytt; fullført vurdering registreres én gang per rolle.
+- Butikk: priskontroll, kommunikasjon, ansvarlig avklaring.
+- Renhold: sikre område, rengjøre etter rutine, kontrollere.
+- Lager: kontrollere leveranse, registrere avvik, frigi etter avklaring.
+Valg og vurderingskriterier er redaksjonelt utformede spilløvelser; ikke reell yrkesautorisasjon. Ingen tidligere quiz eller arbeidsforhold kreves for denne veien. Intervjuet er strukturert og simulert, ikke fri dialog med en arbeidsgiver.
+CV leser status fra career_entry_pilot_v1 i eksisterende CivicationState. Svarene lagres og vurderes på nytt; ingen selvrapportert score, ingen nye quizmeritter, lønnsbeløp eller skillpoeng. Kun eksplisitte søknader til de tre verifiserte direct-policy-rollene kan bruke denne veien. Eksisterende kunnskapskrav, gjeninntredelseslås, aktiv-jobb-sperre, lønnskontrakt, duplikatkontroll og akseptport består. Økonomimodus og pilotflagg må være aktive. Ingen automatisk utstedelse av tilbud.
+36/36 isolerte integrasjonskontroller, inkludert 21 tidligere og 15 nye. Faktisk kildekode fra grenen og eksisterende jobb-/lønnsdata ble kjørt i isolert JS med simulerte lagrings- og hendelsesmiljøer. Testfil: tests/civication-cv-career-paths.test.js. Ingen full browser-, Node/CI-, konto-/skysave- eller iPad-verifisering. Klientlagring er ikke autoritativ attestasjon. Ingen tidsreservasjon, fysisk praksis eller dynamiske arbeidsgivere ennå.
+Neste: samordne de tre utkast-PR-ene og øvrige Civication-grener, test nettleserflyten, utvid inngangsveien til flere roller og knytt praktisk opplæring, referanser og godkjent utdanning til eksisterende kvalifikasjonsmotor.
