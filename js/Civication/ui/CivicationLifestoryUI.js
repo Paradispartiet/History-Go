@@ -398,6 +398,16 @@
     return isJoblessStoryDay() && typeof window.CivicationDayProgression?.advancePhaseIfReady === "function";
   }
 
+  // An authored day with a future scene or an already-made choice keeps its
+  // usual rhythm. Only a genuinely empty simulated day needs private mail.
+  function usesJoblessPrivateFallback() {
+    const day = getShellDay();
+    return hasIntegratedJoblessStory() && !shellStoryUnavailable()
+      && state?.rolle === DEFAULT_ROLE_ID && day !== null && state.kalenderDag === day
+      && state.dagFerdig === true && state.livsdag >= 21
+      && !(state.arkiv || []).some(entry => entry.livsdag === day);
+  }
+
   // A private message from a friend can wait until the lights come back on.
   // Its choice remains pending; work, deadlines and real inbox gates do not
   // become leisure. Apply the same rule to Min dag and its inbox projection.
@@ -423,7 +433,8 @@
 
   function calendarWaitKind(scene = null) {
     if (hasRetailCalendarRhythm()) return "retail";
-    if (isJoblessRhythmPilot()) return "jobless";
+    if (isJoblessRhythmPilot() || (usesJoblessPrivateFallback() &&
+        typeof window.CivicationDayProgression?.advancePhaseIfReady === "function")) return "jobless";
     const phase = window.CivicationCalendar?.getPhase?.();
     const canFinishEvening = state?.dagFerdig === true
       && ["lunch", "afternoon", "dinner", "evening"].includes(phase);
@@ -448,7 +459,7 @@
     const to = phases.indexOf(phase);
     // The next story is later, but the ordinary day still stops at an open
     // phase in between. Describe that stop, without altering progression.
-    const intervening = attr === "museum-private" && !advice && from >= 0 && to > from
+    const intervening = (attr === "museum-private" || usesJoblessPrivateFallback()) && !advice && from >= 0 && to > from
       ? phases.slice(from + 1, to).find(step => progression?.getOpenItemsForPhase?.(step)?.length)
       : null;
     const displayPhase = advice?.phase || intervening || phase;
@@ -458,8 +469,13 @@
     const planNote = advice ? '<p>' + escapeHtml(advice.warning
       ? "Går du videre nå, rekker du ikke " + advice.title + "."
       : "Dagen stopper før avreise til " + advice.title + ".") + '</p>' : "";
+    const currentPhaseTitle = usesJoblessPrivateFallback() && !advice && (!ready || !ownsCalendarWait())
+      ? { morning: "Morgen", forenoon: "Formiddag", workday: "Arbeidsdag", lunch: "Lunsj",
+          afternoon: "Ettermiddag", dinner: "Middag", evening: "Kveld" }[inspection?.phase || window.CivicationCalendar?.getPhase?.()]
+      : null;
+    const heading = currentPhaseTitle || (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target);
     return '<section class="civi-lifestory-scene" data-' + attr + '-wait="' + phase + '">'
-      + '<h3>' + (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target) + '</h3>'
+      + '<h3>' + heading + '</h3>'
       + planNote
       + (!ownsCalendarWait()
         ? '<p role="status">Henter dagens hendelser …</p>'
@@ -775,7 +791,7 @@
   window.addEventListener("civi:lifePositionChanged", refreshDayEvent);
 
   function refreshDayEvent(event = null) {
-    if ((isJoblessRhythmPilot() && getPanel()?.querySelector("[data-jobless-wait]"))
+    if (((isJoblessRhythmPilot() || usesJoblessPrivateFallback()) && getPanel()?.querySelector("[data-jobless-wait]"))
         || (hasRetailCalendarRhythm() && getPanel()?.querySelector("[data-retail-wait]"))
         || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-calendar-wait], [data-cleaning-shift-wait]")
         || (state?.dagFerdig && event?.type !== "civi:inboxChanged")) { render(); return; }
@@ -3205,7 +3221,7 @@
 
   window.CivicationLifestoryUI = {
     render, refresh: render, getCurrentSceneInfo, getRoleSuggestion, getDaySyncState,
-    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, workStoryCheckpoint, calendarStoryCheckpoint, reservesJoblessStoryMail, isJoblessRhythmPilot, hasRetailCalendarRhythm
+    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, workStoryCheckpoint, calendarStoryCheckpoint, reservesJoblessStoryMail, isJoblessRhythmPilot, usesJoblessPrivateFallback, hasRetailCalendarRhythm
   };
 })();
 

@@ -161,7 +161,8 @@ test("if a chapter still ends in summary, give summary a focus landing point", a
 });
 
 function mappedEvening({ source = "museum_commute_pilot", finished = true, holds = false,
-  eveningMail = false, activeCulture = false, calendarDay = 28, startPhase = "dinner" } = {}) {
+  eveningMail = false, morningMail = false, joblessFallback = false,
+  activeCulture = false, calendarDay = 28, startPhase = "dinner" } = {}) {
   // Exercise the same phase renderer and click handler used by Min dag.
   const controls = sourceText("  function calendarWaitKind(", "  function isRetailRhythmPilot(");
   const mapped = sourceText("  function mappedStoryRhythmKind(", "  function hasMappedCleaningPosition(");
@@ -178,14 +179,14 @@ function mappedEvening({ source = "museum_commute_pilot", finished = true, holds
           ? { warning: true, phase: "day_end", title: "Kampen på Jordal" } : null
       },
       CivicationDayProgression: {
-        inspect: () => ({ canAdvance: !(phase === "evening" && eveningMail) }),
+        inspect: () => ({ phase, canAdvance: !(phase === "evening" && eveningMail) && !(phase === "morning" && morningMail) }),
         advancePhaseIfReady: async () => { advances++; phase = phases[phases.indexOf(phase) + 1]; return { advanced: true }; }
       },
       CivicationNextActionUI: { open() {} }
     },
     state: { kalenderDag: 28, dagFerdig: finished, rolle: source === "museum_commute_pilot" ? "privatliv" : "renholder" },
     content: { personalOnly: true, threads: [] },
-    isJoblessRhythmPilot: () => false, hasRetailCalendarRhythm: () => false, isJoblessStoryDay: () => false,
+    isJoblessRhythmPilot: () => false, usesJoblessPrivateFallback: () => joblessFallback, hasRetailCalendarRhythm: () => false, isJoblessStoryDay: () => false,
     shellStoryUnavailable: () => false, getShellDay: () => calendarDay,
     EXPLICIT_ROLE_ID: null, LILLEBORG_SCHEDULED_STORY_PHASES: new Set(),
     escapeHtml: x => x, render() {}, revealNextDay() {},
@@ -230,4 +231,15 @@ test("an unfinished or unsynced story and ongoing culture activity cannot use ma
     await day.advanceCalendarTo("day_end", null, false, null, null);
     assert.equal(day.advances(), 0);
   }
+});
+
+
+test("a private jobless morning is shown as morning, without skipping its mail", async () => {
+  const day = mappedEvening({ startPhase: "morning", morningMail: true, joblessFallback: true });
+  const menu = day.renderCalendarWait("day_end");
+  assert.match(menu, /<h3>Morgen<\/h3>/);
+  assert.match(menu, /data-lifestory-next-action/);
+  assert.doesNotMatch(menu, /Avslutt dagen|Kvelden er ferdig/);
+  await day.advanceCalendarTo("day_end", null, false, null, null);
+  assert.equal(day.advances(), 0);
 });

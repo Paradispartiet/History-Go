@@ -1665,13 +1665,19 @@
       const slots = Array.isArray(phase?.mail_slots) ? phase.mail_slots : [];
       if (!hasActiveJob && !privatePhase) continue;
 
-      // Without a job this queue carries only ongoing NPC correspondence. The
-      // existing unemployed life-mail loop remains responsible for other content.
+      // Let authored Life Story days lead. On a day with no authored choices,
+      // reuse the ordinary private renderer; NPC correspondence still wins.
       if (!hasActiveJob) {
-        const event = await narrativeForSlot(phase, { slot: "private_npc" }, true);
+        const npc = await narrativeForSlot(phase, { slot: "private_npc" }, true);
+        const fallback = !npc && usePrivateSourceAdapter && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true
+          ? await sceneCatalog.getSourceScenes("private", { phaseId, active, date,
+              runtimeInstanceKey: runtimeInstanceKey || (gameDay === null ? "" : `__calendar_day_${gameDay}`),
+              rotation: selectionDay, consumer: "daily_mail_builder_private_phase" }) : null;
+        const event = npc || (Array.isArray(fallback) ? fallback[0] : null);
         if (event) {
           ordinal += 1;
-          items.push({ status: "queued", phase: phaseId, slot: "private_npc", event });
+          items.push({ status: "queued", phase: phaseId, slot: npc ? "private_npc" : `private_${phaseId}`,
+            ...(phaseId === "day_end" && !npc ? { optional: true } : {}), event });
         }
         continue;
       }
@@ -1960,6 +1966,35 @@
     return runtime;
   }
 
+  // Choice-triggered work threads can live only in the inbox, not in that
+  // day's queue. Archive their unanswered choices with the job, preserving
+  // their content and all private correspondence and settled answers.
+  function archiveTerminatedWorkThreads(role, ids = []) {
+    const mail = window.CivicationMailEngine;
+    if (!role || typeof mail?.setArchived !== "function") return;
+    const targets = new Set(ids.filter(Boolean));
+    for (const item of getInbox(null)) {
+      const event = eventOfInboxItem(item);
+      if (!isActionablePendingInboxItem(item) || norm(event?.role_scope) !== role ||
+          norm(event?.source_type) === "role_outcome" || !isWorkContentEvent(event)) continue;
+      const channel = norm(event.channel || event.messageChannel);
+      if (channel === "job" || (!channel && norm(event.mail_class) === WORK_MAIL_CLASS)) {
+        const id = norm(item.id || event.id);
+        if (id) targets.add(id);
+      }
+    }
+    for (const id of targets) mail.setArchived(id, true);
+  }
+
+  function repairTerminatedRoleInbox(active) {
+    if (active) return;
+    const outcome = getState()?.career_outcome_state;
+    const role = norm(outcome?.role_scope);
+    if (outcome?.status === "FIRED" && role === norm(getRuntime()?.terminated_role_scope)) {
+      archiveTerminatedWorkThreads(role);
+    }
+  }
+
   function retireWorkAfterTermination(previousRole) {
     const runtime = getRuntime();
     const role = norm(previousRole);
@@ -1977,7 +2012,7 @@
     });
     setRuntime({ ...runtime, role_scope: resolveRoleScope(getActive()),
       terminated_role_scope: role, items, updated_at: new Date().toISOString() });
-    for (const id of cancelled.filter(Boolean)) window.CivicationMailEngine?.setArchived?.(id, true);
+    archiveTerminatedWorkThreads(role, cancelled);
     return true;
   }
 
@@ -2262,6 +2297,7 @@
 
   async function enqueueNext(engine, options = {}) {
     const active = options.active || getActive();
+    repairTerminatedRoleInbox(active);
     if (!options.ignorePending && hasPending(engine)) return { enqueued: false, reason: "pending_exists" };
 
     const runtime = await ensureRuntime(active, options);
@@ -2303,7 +2339,8 @@
     if (culture?.activeCultureWindow?.()) return { enqueued: false, reason: "culture_in_progress", runtime: runtimeWithBlock };
     const stayInPhase = options.samePhaseOnly === true || !!culture?.pendingCultureDeparture?.()
       || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
-      || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true;
+      || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
+      || window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
     const idx = requestedId ? targetIndex : stayInPhase
       ? runtimeWithBlock.items.findIndex(row => norm(row?.status) === "queued"
         && norm(row?.phase || row?.event?.phase_tag) === phaseNow)
@@ -2627,6 +2664,17 @@
     return true;
   }
 
+  // Startup wrappers can return early for a pending inbox item. Heal old
+  // role loss before that check, then feature only mail for the active phase.
+  async function prepareJoblessDay(engine) {
+    const active = getActive();
+    if (active) return;
+    repairTerminatedRoleInbox(active);
+    if (window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true) {
+      await enqueueNext(engine, { samePhaseOnly: true });
+    }
+  }
+
   async function startToday(options = {}) {
     const engine = options.engine || window.HG_CiviEngine || null;
     const active = options.active || getActive();
@@ -2768,6 +2816,7 @@
     buildQueue,
     selectAfterPlanWork,
     retireWorkAfterTermination,
+    prepareJoblessDay,
     enqueueNext,
     enqueuePhaseBundle,
     getCurrentPhaseBundle: () => getPhaseBundle(),

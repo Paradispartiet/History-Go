@@ -187,7 +187,14 @@ test('retiring a role cancels only remaining work without fabricating completion
   const workToCancel=mail('pending-work','delivered','workday','daily_workday');
   const privatePlan=mail('private-plan','queued','afternoon','daily_private');
   const archived=[];
-  global.CivicationMailEngine={setArchived:(id,value)=>{archived.push([id,value]);}};
+  const olderThread={status:'pending',event:{id:'older-shift-thread',source_type:'thread',role_scope:'renholder',channel:'job',choices:[{id:'A'}]}};
+  const protectedRows=[
+    {status:'pending',event:{...olderThread.event,id:'other-role',role_scope:'another-role'}},
+    {status:'pending',event:{...olderThread.event,id:'private-from-same-role',channel:'private'}},
+    {status:'pending',event:{...olderThread.event,id:'outcome-notice',source_type:'role_outcome'}},
+    {status:'resolved',resolved:true,event:{...olderThread.event,id:'old-answer'}}
+  ];
+  global.CivicationMailEngine={getInbox:()=>[olderThread,...protectedRows],setArchived:(id,value)=>{archived.push([id,value]);}};
   state={mail_day_runtime_v1:{role_scope:'renholder',calendar_day:22,items:[alreadyAnswered,workToCancel,privatePlan]}};
   assert.equal(b.retireWorkAfterTermination('another-role'),false);
   assert.equal(b.retireWorkAfterTermination('renholder'),true);
@@ -198,9 +205,62 @@ test('retiring a role cancels only remaining work without fabricating completion
   assert.equal(runtime.items[1].optional,true);
   assert.equal(runtime.items[1].choice_id,undefined);
   assert.equal(runtime.items[2],privatePlan);
-  assert.deepEqual(archived,[['pending-work',true]]);
+  assert.deepEqual(archived,[['pending-work',true],['older-shift-thread',true]]);
   assert.equal(b.retireWorkAfterTermination('renholder'),false,'repeat retirement must not alter the next role');
   delete global.CivicationMailEngine;
+});
+
+test('older dismissed saves archive an orphan work follow-up before building the next day', async () => {
+  gameDay=31;
+  state={career_outcome_state:{status:'FIRED',role_scope:'renholder'},
+    mail_day_runtime_v1:{role_scope:'',terminated_role_scope:'renholder',calendar_day:22,items:[]}};
+  const old={status:'pending',event:{id:'older-shift-thread',source_type:'thread',role_scope:'renholder',channel:'job',choices:[{id:'A'}]}};
+  const archived=[];
+  global.CivicationMailEngine={getInbox:()=>[old],setArchived:(id,value)=>{
+    archived.push([id,value]); if(id===old.event.id) old.archived=value;
+  }};
+  try{
+    await b.enqueueNext(null);
+    assert.deepEqual(archived,[['older-shift-thread',true]]);
+    assert.equal(state.mail_day_runtime_v1.calendar_day,31);
+    await b.enqueueNext(null);
+    assert.deepEqual(archived,[['older-shift-thread',true]],'reload/refill do not reopen or archive twice');
+  } finally { delete global.CivicationMailEngine; }
+});
+
+test('empty late jobless days use existing private mail; authored days and jobs do not use this fallback', async () => {
+  gameDay=31;
+  state={};
+  let fallback=false;
+  const calls=[];
+  global.CivicationLifestoryUI={usesJoblessPrivateFallback:()=>fallback};
+  global.CivicationCalendar.getPhase=()=> 'morning';
+  global.CivicationSceneCatalog={
+    getSourceAdapter:name=>name==='private'?{}:null,
+    getSourceScenes:async(name, context)=>{
+      if(name!=='private')return [];
+      calls.push(context);
+      return [{id:'private-sample-'+context.phaseId,phase_tag:context.phaseId,source_type:'daily_private_phase',choices:[{id:'A'}]}];
+    }
+  };
+  const delivered=[];
+  const engine={getInbox:()=>delivered,enqueueEvent:event=>delivered.push({status:'pending',event})};
+  try{
+    const authored=await b.buildQueue(null);
+    assert.equal(authored.items.length,0);
+    assert.equal(calls.length,0);
+    fallback=true;
+    await b.prepareJoblessDay(engine);
+    const privateDay=state.mail_day_runtime_v1;
+    assert.equal(privateDay.calendar_day,31);
+    assert.equal(privateDay.items[0].slot,'private_morning');
+    assert.ok(privateDay.items.every(row=>row.phase!=='forenoon'&&row.phase!=='workday'));
+    assert.equal(privateDay.items.filter(row=>row.status==='delivered').length,1);
+    assert.equal(calls[0].rotation,'calendar-day:31');
+    assert.equal(calls[0].runtimeInstanceKey,'__calendar_day_31');
+    await b.prepareJoblessDay(engine);
+    assert.equal(delivered.length,1,'reload must not issue the morning mail twice');
+  } finally {delete global.CivicationLifestoryUI; delete global.CivicationSceneCatalog; delete global.CivicationCalendar.getPhase;}
 });
 
 test('the same real date can contain different authored Renholder workdays', async () => {
