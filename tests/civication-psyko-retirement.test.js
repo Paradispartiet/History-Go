@@ -1,0 +1,68 @@
+const assert = require("node:assert/strict");
+const {test} = require("node:test");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const {webcrypto} = require("node:crypto");
+const entry = fs.readFileSync("js/ui/psychology-room-entry.js","utf8");
+const recovery = fs.readFileSync("js/ui/psyko-legacy-recovery.js","utf8");
+const html = fs.readFileSync("index.html","utf8");
+const recoveryHtml = fs.readFileSync("psyko-recovery.html","utf8");
+const backup = fs.readFileSync("js/psychologyPrivateBackup.js","utf8");
+const origin = "https://paradispartiet.github.io/History-Go/";
+const target = "https://aha-echonet.github.io/Psyko/";
+test("only one primary Psyko menu link; legacy room runtime no longer loaded by entry", () => {
+  assert.equal((html.match(/id="btnOpenPsykoApp"/g)||[]).length,1);
+  assert.match(html,/id="btnOpenPsykoApp"[\s\S]*?href="https:\/\/aha-echonet\.github\.io\/Psyko\/"/);
+  assert.doesNotMatch(html,/id="btnOpenPsychologyRoom"/);
+  assert.doesNotMatch(entry,/js\/psychologyRoom\.js|css\/psychologyRoom\.css/);
+  assert.doesNotMatch(recoveryHtml,/js\/psychologyRoom\.js|css\/psychologyRoom\.css/);
+  assert.match(recoveryHtml,/connect-src 'none'; form-action 'none'/);
+});
+test("old deep link routes only to same-origin recovery; normal entry and quiz adapter survive",()=>{
+  for(const search of ["","?room=psychology"]){
+    const calls=[];
+    const window={location:{search,assign:url=>calls.push(["assign",url]),replace:url=>calls.push(["replace",url])},fetch:async()=>{throw Error("unexpected network")}};
+    vm.runInNewContext(entry,{window,document:{baseURI:origin+search},URL,URLSearchParams,Headers,Response,console});
+    assert.equal(typeof window.HGQuizManifestAdditions.mergeManifest,"function");
+    const merged=window.HGQuizManifestAdditions.mergeManifest({files:["base"],sets:[]},{files:["extra"],sets:[]});
+    assert.equal(JSON.stringify(merged.files),JSON.stringify(["base","extra"]));
+    assert.equal(JSON.stringify(calls),JSON.stringify(search?[["replace",origin+"psyko-recovery.html"]]:[]));
+    window.HGPsychologyRoomEntry.open();
+    assert.deepEqual(calls.at(-1),["assign",target]);
+  }
+});
+test("recovery exports existing data without writing, uploading, or deleting",async()=>{
+  const noteKey="hg_psychology_workbench_v1";
+  const raw=JSON.stringify([{id:"synthetic",situation:"Synthetic note"}]);
+  const writes=[];
+  const storage={getItem:k=>k===noteKey?raw:null,setItem:(...a)=>writes.push(a),removeItem:(...a)=>writes.push(a)};
+  const ids=["recovery-form","archive-password","archive-confirm","archive-export","recovery-status","download"];
+  const elements=Object.fromEntries(ids.map(id=>[id,{value:"",disabled:id==="archive-export",children:[],addEventListener(type,fn){this[type]=fn},replaceChildren(){this.children=[]},appendChild(el){this.children.push(el)}}]));
+  const doc={getElementById:id=>elements[id],createElement:()=>({})};
+  let blob,revoked=false;
+  const context={document:doc,crypto:webcrypto,TextEncoder,TextDecoder,btoa,atob,Blob,URL:{createObjectURL:b=>(blob=b,"blob:synthetic"),revokeObjectURL:()=>{revoked=true}},localStorage:storage,isSecureContext:true,addEventListener(type,fn){this[type]=fn}};
+  context.window=context;
+  vm.runInNewContext(backup,context);
+  vm.runInNewContext(recovery,context);
+  const pass="synthetic-password-123";
+  assert.equal(elements["archive-export"].disabled,false);
+  elements["archive-password"].value=pass;
+  elements["archive-confirm"].value="different-password";
+  await elements["recovery-form"].submit({preventDefault(){}});
+  assert.equal(blob,undefined);
+  elements["archive-confirm"].value=pass;
+  await elements["recovery-form"].submit({preventDefault(){}});
+  assert.ok(blob);
+  const exported=await blob.text();
+  assert.ok(!exported.includes("Synthetic note"));
+  assert.equal(JSON.parse(exported).format,context.HGPsychologyPrivateBackup.fullFormat);
+  const decrypted=await context.HGPsychologyPrivateBackup.decryptFullArchive(exported,pass);
+  assert.equal(JSON.stringify(decrypted[noteKey]),raw);
+  assert.equal(elements["archive-password"].value,"");
+  assert.equal(elements["archive-confirm"].value,"");
+  assert.equal(elements.download.children.length,1);
+  assert.deepEqual(writes,[]);
+  assert.equal(storage.getItem(noteKey),raw);
+  context.pagehide();
+  assert.equal(revoked,true);
+});
