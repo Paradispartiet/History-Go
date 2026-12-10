@@ -8,7 +8,7 @@
   <script defer src="js/social/HGSocialMeetSupabaseClient.js?v=20260913-social-ready1"></script>
   <script defer src="js/social/HGSocialMeetAdapter.js?v=20261207-civication-invites1"></script>
   <script defer src="js/social/HGSocialMeetUI.js?v=20261207-civication-invites1"></script>
-  <script defer src="js/Civication/ui/CivicationPlayerMeetEntry.js?v=20261208-civication-meet-map1"></script>
+  <script defer src="js/Civication/ui/CivicationPlayerMeetEntry.js?v=20261210-civication-meet-reminder1"></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -130,7 +130,7 @@
           <small id="civiPlayerMeetHint" class="muted">History Go-treff. Avtaler på spillklokka finner du nedenfor.</small>
           <p id="civiPlayerMeetStatus" role="status"></p>
           <details id="civiGameMeet">
-            <summary>Avtaler i Civication</summary>
+            <summary>Avtaler i Civication<span id="civiGameMeetToday" aria-live="polite"></span></summary>
             <p class="muted">Avtales på spillklokka. Dere møtes ikke fysisk, og spillene går fortsatt hver for seg.</p>
             <button id="btnCiviGameMeetInbox" type="button" class="civi-btn">Se og svar på spillavtaler</button>
             <button id="btnCiviGameMeetFind" type="button" class="civi-btn">Finn en History Go-profil å invitere</button>

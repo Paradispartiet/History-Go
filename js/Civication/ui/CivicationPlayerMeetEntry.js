@@ -48,6 +48,7 @@
   const inbox = el("btnCiviGameMeetInbox");
   const form = /** @type {HTMLFormElement | null} */ (el("civiGameMeetForm"));
   const gameStatus = el("civiGameMeetStatus"), agenda = el("civiGameMeetAgenda");
+  const todayReminder = el("civiGameMeetToday");
   const players = /** @type {HTMLSelectElement | null} */ (el("civiGameMeetPlayer"));
   const dates = /** @type {HTMLSelectElement | null} */ (el("civiGameMeetDate"));
   const time = /** @type {HTMLInputElement | null} */ (el("civiGameMeetTime"));
@@ -75,30 +76,43 @@
   function drawAgenda(){
     const active = root.document.activeElement;
     const focusedMeet = active instanceof root.HTMLButtonElement ? active.dataset.civiGameMeetMap : null;
-    let nextFocus = null, loadPark = false;
+    let nextFocus = null;
     agenda.hidden=true;
     agenda.replaceChildren();
-    if(!game.open || !meetingBackend()) return;
-    const day=startOfDay();
-    if(!Number.isSafeInteger(day) || !gameDate(day)) return;
+    const setReminder = text => {
+      if(todayReminder && todayReminder.textContent!==text) todayReminder.textContent=text;
+    };
+    const day=startOfDay(), today=gameDate(day);
     const minuteNow=root.CivicationCalendar?.getClock?.()?.currentMinutes;
-    if(!Number.isInteger(minuteNow)) return;
-    const today=gameDate(day);
+    if(!meetingBackend() || !Number.isSafeInteger(day) || !today || !Number.isInteger(minuteNow)) {
+      setReminder("");
+      return;
+    }
+    const upcoming=[...visibleMeetings].sort(([,a],[,b])=>a.date.localeCompare(b.date)||a.minute-b.minute);
+    const nextToday=upcoming.find(([,item])=>item.date===today && item.minute>=minuteNow)?.[1];
+    const walking=nextToday ? root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK) : null;
+    const departureCopy = minute => {
+      if(walking===0) return "Du er på møtestedet";
+      if(!Number.isInteger(walking) || walking<0) return "";
+      const leaveBy=minute-walking;
+      if(minuteNow>leaveBy) return "For sent å gå nå (anslag)";
+      return "Dra senest "+label(leaveBy)+" til fots (anslag)";
+    };
+    if(nextToday){
+      const departure=departureCopy(nextToday.minute);
+      setReminder(" · I dag kl. "+label(nextToday.minute)+(departure ? " · "+departure : ""));
+    } else setReminder("");
+    const layer = root.CivicationHistoryGoPlaceLayer;
+    if(nextToday && !Number.isInteger(walking) && layer?.getPlaces?.()===null) layer.ensureLoaded?.();
+    if(!game.open) return;
     const datesByDay=new Map([{date:today,day},...dateOptions()].map(x=>[x.date,x.day]));
-    for(const [id,item] of [...visibleMeetings].sort(([,a],[,b])=>a.date.localeCompare(b.date)||a.minute-b.minute)){
+    for(const [id,item] of upcoming){
       if(!datesByDay.has(item.date) || item.date===today&&item.minute<minuteNow) continue;
       const li=root.document.createElement("li");
       li.textContent="Spilldag "+datesByDay.get(item.date)+" · "+label(item.minute)+" · "+PLACE+" · "+item.name;
       if(item.date===today){
-        const walking=root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK);
-        if(Number.isInteger(walking)&&walking>0){
-          li.textContent+=minuteNow+walking>item.minute?" · For sent å gå nå (anslag)"
-            :" · Dra senest "+label(item.minute-walking)+" til fots (anslag)";
-        } else if (walking===0) {
-          li.textContent+=" · Du er på møtestedet";
-        } else {
-          loadPark=true;
-        }
+        const departure=departureCopy(item.minute);
+        if(departure) li.textContent+=" · "+departure;
         li.append(" ");
         const map = root.document.createElement("button");
         map.type="button";
@@ -115,8 +129,6 @@
     if(focusedMeet&&!root.document.body.classList.contains("civi-mapmode")){
       (nextFocus||inbox).focus({preventScroll:true});
     }
-    const layer = root.CivicationHistoryGoPlaceLayer;
-    if(loadPark && layer?.getPlaces?.()===null) layer.ensureLoaded?.();
   }
   agenda.addEventListener("click",event=>{
     const target=/** @type {Element|null} */ (event.target);
@@ -137,13 +149,13 @@
     visibleMeetings=new Map();
     drawAgenda();
     const backend=meetingBackend();
-    if (!game.open || !backend?.listInvites) return;
+    if (!backend?.listInvites || !Number.isSafeInteger(startOfDay())) return;
     try {
       let cursor=0;
       const confirmed=new Map();
       for(let page=0;page<5;page++){
         const result=await backend.listInvites({state:"accepted",limit:100,cursor});
-        if(request!==refreshId || !game.open || backend!==meetingBackend()) return;
+        if(request!==refreshId || backend!==meetingBackend()) return;
         if(!result?.ok || !Array.isArray(result.invites)) return;
         for(const invite of result.invites){
           if(invite.status!=="accepted" || invite.context?.contextType!=="civication" || !UUID.test(invite.inviteId)) continue;
@@ -159,7 +171,12 @@
       drawAgenda();
     } catch { /* Availability of the meeting server never blocks the game. */ }
   }
-  game.addEventListener("toggle",()=>void refreshAgenda());
+  game.addEventListener("toggle",()=>{
+    drawAgenda();
+    if(game.open) void refreshAgenda();
+  });
+  root.addEventListener("civi:dayCalendarReady",()=>void refreshAgenda());
+  root.addEventListener("aha:auth-ready",()=>void refreshAgenda());
   root.addEventListener("hg:spotmeetingChanged",()=>void refreshAgenda());
   for(const name of ["updateProfile","civi:dayPhaseChanged","civi:placeCatalogLoaded"]) {
     root.addEventListener(name,drawAgenda);
