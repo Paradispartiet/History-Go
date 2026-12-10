@@ -496,7 +496,77 @@
     return text;
   }
 
-  const api = { STORAGE_KEY, VERSION, CLAMPED_METERS, THREAD_STATUSES, createInitialState, selectRole, reconcileContent, applyEffects, capturePrivateStory, recordPrivateScene, hydratePrivateStory, snapshotThreadStatus, save, load, reset, bindPersonTypes, lockScenePeople, presentText, sceneMentionsPerson };
+
+  // Read-only projection across the active role, inactive snapshots and the
+  // shared private mirror. A life day is not an historical calendar date.
+  /** @param {any} state */
+  function getHistoryPeriods(state) {
+    const current = state?.livsdag;
+    if (!Number.isSafeInteger(current) || current < 1) return null;
+    const validText = (/** @type {any} */ v) => typeof v === "string" && v.trim().length > 0;
+    const records = new Map();
+    const conflicts = new Set();
+    const missing = new Set();
+    const sources = [{ role: state.rolle, entries: state.arkiv },
+      ...Object.entries(state.rolleTilstander || {}).map(([role, snapshot]) =>
+        ({ role, entries: snapshot?.arkiv })),
+      { role: null, entries: state.privatHistorie?.arkiv }];
+    for (const source of sources) {
+      if (!Array.isArray(source.entries)) continue;
+      for (const entry of source.entries) {
+        if (!entry || !validText(entry.sceneId) || !validText(entry.valgId)) continue;
+        const role = validText(entry.rolle) ? entry.rolle : source.role;
+        const shared = isPrivateEntry(entry) || source.role === null;
+        if (!shared && !validText(role)) continue;
+        const key = JSON.stringify([shared ? "private" : "role", shared ? null : role, entry.sceneId]);
+        if (!Number.isSafeInteger(entry.livsdag) || entry.livsdag < 1 || entry.livsdag > current) {
+          missing.add(key);
+          continue;
+        }
+        if (conflicts.has(key)) continue;
+        const previous = records.get(key);
+        if (previous) {
+          if (previous.livsdag !== entry.livsdag || previous.valgId !== entry.valgId) {
+            records.delete(key);
+            conflicts.add(key);
+          }
+          continue;
+        }
+        records.set(key, {
+          sceneId: entry.sceneId, valgId: entry.valgId, livsdag: entry.livsdag,
+          rolle: validText(role) ? role : null,
+          fase: validText(entry.fase) ? entry.fase : "",
+          sceneTittel: validText(entry.sceneTittel) ? entry.sceneTittel : entry.sceneId,
+          valgTekst: validText(entry.valgTekst) ? entry.valgTekst : entry.valgId,
+          konsekvensTekst: validText(entry.konsekvensTekst) ? entry.konsekvensTekst : "",
+          shared
+        });
+      }
+    }
+    // An undated mirror is harmless if another copy has a documented life day.
+    for (const key of records.keys()) missing.delete(key);
+    for (const key of conflicts) missing.delete(key);
+    const phaseOrder = ["morgen","formiddag","arbeidsdag","lunsj","ettermiddag","middag","kveld","natt"];
+    const phaseRank = (/** @type {string} */ phase) => {
+      const rank = phaseOrder.indexOf(phase);
+      return rank < 0 ? phaseOrder.length : rank;
+    };
+    const entries = [...records.values()].sort((a,b) =>
+      b.livsdag - a.livsdag || phaseRank(b.fase) - phaseRank(a.fase)
+      || a.sceneId.localeCompare(b.sceneId) || String(a.rolle).localeCompare(String(b.rolle)));
+    const byPeriod = new Map();
+    for (const entry of entries) {
+      const start = Math.floor((entry.livsdag - 1)/30)*30 + 1;
+      if (!byPeriod.has(start)) byPeriod.set(start, { fromDay: start, toDay: Math.min(start+29,current), entries: [] });
+      byPeriod.get(start).entries.push(entry);
+    }
+    return { currentLifeDay: current, choiceCount: entries.length,
+      undatedCount: missing.size, conflictCount: conflicts.size,
+      periods: [...byPeriod.values()].map(period => ({ ...period,
+        activeDays: new Set(period.entries.map(entry => entry.livsdag)).size })) };
+  }
+
+  const api = { STORAGE_KEY, VERSION, getHistoryPeriods, CLAMPED_METERS, THREAD_STATUSES, createInitialState, selectRole, reconcileContent, applyEffects, capturePrivateStory, recordPrivateScene, hydratePrivateStory, snapshotThreadStatus, save, load, reset, bindPersonTypes, lockScenePeople, presentText, sceneMentionsPerson };
   /** @type {any} */ (globalScope).CivicationLifestoryState = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
