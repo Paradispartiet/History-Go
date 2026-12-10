@@ -159,3 +159,75 @@ test("if a chapter still ends in summary, give summary a focus landing point", a
   assert.equal(actions.focus, 1);
   assert.equal(actions.scroll, 1);
 });
+
+function mappedEvening({ source = "museum_commute_pilot", finished = true, holds = false,
+  eveningMail = false, activeCulture = false, calendarDay = 28, startPhase = "dinner" } = {}) {
+  // Exercise the same phase renderer and click handler used by Min dag.
+  const controls = sourceText("  function calendarWaitKind(", "  function isRetailRhythmPilot(");
+  const mapped = sourceText("  function mappedStoryRhythmKind(", "  function hasMappedCleaningPosition(");
+  const phases = ["morning", "forenoon", "workday", "lunch", "afternoon", "dinner", "evening", "day_end"];
+  let phase = startPhase, advances = 0;
+  const scope = {
+    window: {
+      CivicationState: { getActivePosition: () => ({ employer_context: { source, place_id: "lilleborg_fabrikker" } }) },
+      CivicationCalendar: { DAY_PHASES: phases, getPhase: () => phase },
+      CivicationLifestoryRunner: { selectNextScene: () => null, getView: () => ({ dagFerdig: finished }) },
+      CivicationSpatialDayBridge: {
+        activeCultureWindow: () => activeCulture,
+        culturePhaseAdvanceAdvice: () => holds && phase === "dinner"
+          ? { warning: true, phase: "day_end", title: "Kampen på Jordal" } : null
+      },
+      CivicationDayProgression: {
+        inspect: () => ({ canAdvance: !(phase === "evening" && eveningMail) }),
+        advancePhaseIfReady: async () => { advances++; phase = phases[phases.indexOf(phase) + 1]; return { advanced: true }; }
+      },
+      CivicationNextActionUI: { open() {} }
+    },
+    state: { kalenderDag: 28, dagFerdig: finished, rolle: source === "museum_commute_pilot" ? "privatliv" : "renholder" },
+    content: { personalOnly: true, threads: [] },
+    isJoblessRhythmPilot: () => false, hasRetailCalendarRhythm: () => false, isJoblessStoryDay: () => false,
+    shellStoryUnavailable: () => false, getShellDay: () => calendarDay,
+    EXPLICIT_ROLE_ID: null, LILLEBORG_SCHEDULED_STORY_PHASES: new Set(),
+    escapeHtml: x => x, render() {}, revealNextDay() {},
+    document: { body: { classList: { contains: () => false } }, querySelector: () => null }
+  };
+  const api = vm.runInNewContext(`(function() { ${mapped}\n${controls}
+    return { ownsCalendarWait, renderCalendarWait, advanceCalendarTo };
+  })()`, scope);
+  return { ...api, advances: () => advances, phase: () => phase };
+}
+
+function sourceText(startMarker, endMarker) {
+  const start = source.indexOf(startMarker);
+  const end = source.indexOf(endMarker, start);
+  assert.ok(start >= 0 && end > start);
+  return source.slice(start, end);
+}
+
+test("a finished mapped museum story warns before skipping an event that requires a ticket, then reaches only day end", async () => {
+  const day = mappedEvening({ holds: true });
+  assert.match(day.renderCalendarWait("day_end"), /du ikke Kampen på Jordal/);
+  assert.match(day.renderCalendarWait("day_end"), /data-calendar-skip="true"/);
+  await day.advanceCalendarTo("day_end", null, false, null, null);
+  assert.equal(day.advances(), 0, "without the warning the calendar may not advance");
+  await day.advanceCalendarTo("day_end", null, false, "day_end", "true");
+  assert.equal(day.phase(), "day_end");
+  assert.equal(day.advances(), 2);
+});
+
+test("a finished Lilleborg story can close an open evening but still cannot skip new mail", async () => {
+  const day = mappedEvening({ source: "renholder_commute_pilot", eveningMail: true });
+  assert.match(day.renderCalendarWait("day_end"), /data-cleaning-calendar-advance/);
+  await day.advanceCalendarTo("day_end", null, false, null, null);
+  assert.equal(day.phase(), "evening");
+  assert.equal(day.advances(), 1);
+  assert.match(day.renderCalendarWait("day_end"), /Se hva som gjenstår/);
+});
+
+test("an unfinished or unsynced story and ongoing culture activity cannot use mapped day close", async () => {
+  for (const options of [{ finished: false }, { calendarDay: 29 }, { source: "generic" }, { startPhase: "morning" }, { activeCulture: true }]) {
+    const day = mappedEvening(options);
+    await day.advanceCalendarTo("day_end", null, false, null, null);
+    assert.equal(day.advances(), 0);
+  }
+});

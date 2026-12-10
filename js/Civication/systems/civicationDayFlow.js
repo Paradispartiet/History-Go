@@ -461,15 +461,15 @@
     const allowed = quote?.ok === true && (!quote.crossesPhase || plan.late) && !plan.conflict;
     const forecast = plan.atHome ? "Du er hjemme på Sagene."
       : plan.conflict ? `Går du hjem nå, kan det bli for knapt med tid til ${plan.conflict.title}.`
-      : !quote ? "Du kan avbryte hvis du ikke får fortsette."
+      : !quote ? "Gjør klar resten av hjemturen …"
       : quote.reason === "after_midnight"
-        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Avslutter du dagen her, starter du neste dag på samme sted.`
+        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Du kan avslutte dagen nå og våkne hjemme.`
       : quote.reason === "phase_tasks" && plan.late ? "Gjør ferdig kveldens valg før du går hjem."
       : allowed && quote.resume ? `Ca. ${quote.durationMinutes} min igjen til Sagene. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : allowed ? `Fra ${quote.fromName} til hjemmet på Sagene: ca. ${quote.durationMinutes} min til fots. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : `Ca. ${quote.durationMinutes} min hjem til fots. Hjemturen får ikke plass i denne delen av dagen.`;
     const text = plan.pending
-      ? `Hjemturen er på vent. ${forecast} Fortsett eller avbryt før du avslutter dagen. Tiden du allerede har brukt, får du ikke tilbake.`
+      ? `Hjemturen er på vent. ${forecast}`
       : forecast;
     if (existing?.dataset.signature === text) return;
     const section = existing || doc.createElement("section");
@@ -502,18 +502,6 @@
       });
       section.append(button);
     }
-    if (plan.pending) {
-      const cancel = doc.createElement("button");
-      cancel.type = "button";
-      cancel.className = "civi-btn secondary";
-      cancel.textContent = "Avbryt hjemturen";
-      cancel.addEventListener("click", () => {
-        if (!window.CivicationTravelState.cancelMapTrip?.()) {
-          description.textContent = "Hjemturen kunne ikke avbrytes. Prøv igjen.";
-        }
-      });
-      section.append(cancel);
-    }
     if (!existing) heading.after(section);
     if (refocus) {
       description.tabIndex = -1;
@@ -521,8 +509,52 @@
     }
   }
 
+  // Min dag can still show an unanswered private morning scene when a
+  // museum shift starts. Expose the actual job case without answering or
+  // skipping that private choice, or creating another inbox.
+  function currentMuseumTask() {
+    const active = getActive();
+    if (workplacePilot(active)?.source !== "museum_commute_pilot" || !mappedWorkplace(active)
+        || !isWorkPhase(getCurrentPhase()) || !shiftStartedToday()
+        || isWorkdayCompletedToday() || workplaceArrivalPending(active)) return null;
+    const action = window.CivicationNextActionSelector?.getCurrent?.();
+    return action?.slot === "primary_work_mail" && action.id && (action.isQueued || action.isAnswerable)
+      ? action : null;
+  }
+
+  function renderMuseumTask() {
+    const doc = window.document;
+    const heading = doc?.getElementById?.("civiDayHeading");
+    if (!heading) return;
+    const existing = doc.getElementById("civiMuseumCurrentTask");
+    const action = currentMuseumTask();
+    if (!action) { existing?.remove(); return; }
+    const label = action.subject ? `På jobb nå: ${action.subject}` : "Du har en oppgave på jobb.";
+    const signature = JSON.stringify([action.id, label]);
+    if (existing?.dataset.signature === signature) return;
+    const section = existing || doc.createElement("section");
+    section.id = "civiMuseumCurrentTask";
+    section.className = "civi-day-detours";
+    section.setAttribute("aria-label", "Oppgave på jobb");
+    section.dataset.signature = signature;
+    const description = doc.createElement("p");
+    description.textContent = label;
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.className = "civi-btn";
+    button.textContent = "Åpne arbeidsoppgaven";
+    button.addEventListener("click", () => {
+      if (currentMuseumTask()?.id === action.id) window.CivicationNextActionUI?.open?.();
+    });
+    const refocus = section.contains(doc.activeElement);
+    section.replaceChildren(description, button);
+    if (!existing) heading.after(section);
+    if (refocus) button.focus({preventScroll:true});
+  }
+
   function renderMappedWorkday() {
     renderWorkCommute();
+    renderMuseumTask();
     renderAfterShift();
     renderHomeWalk();
   }
@@ -578,7 +610,7 @@
   };
   if (window.document && window.addEventListener) {
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
-      "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayCompleted",
+      "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayStarted", "civi:workdayCompleted",
       "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "civi:playerMeetAgendaUpdated", "updateProfile", "pageshow"]) {
       window.addEventListener(event, renderMappedWorkday);
     }

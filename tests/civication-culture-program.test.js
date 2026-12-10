@@ -206,10 +206,34 @@ assert.equal(bridge.getLeisureHistory().length,3);
 // Alternative test branches restore the pre-start fixture, not the player's clock.
 resetFixture();
 assert.equal(bridge.performCultureEvent(q(nrk),"complete").ok,true);
-assert.equal(bridge.performCultureEvent(q(nrk),"cancel").cancelled,true);
+rows=[queued];
+assert.equal(q(nrk).state,"paused");
+const cancelledFrom={...q(nrk)};
+rows=[];
+assert.equal(q(nrk).state,"phase_transition");
+let click;
+vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),{
+  ...context,document:{readyState:"complete",addEventListener(type,handler){if(type==="click")click=handler;}}
+});
+bridge=window.CivicationSpatialDayBridge;
+const renderedButton=action=>{
+  const attrs={"event":nrk,state:cancelledFrom.state,day:String(cancelledFrom.dayIndex),
+    minute:String(cancelledFrom.currentMinute),phase:cancelledFrom.phase,action};
+  return {closest(sel){return sel==="[data-civi-culture-event]"?this:null;},
+    getAttribute(name){return attrs[name.slice("data-civi-culture-".length)];}};
+};
+click({target:renderedButton("complete"),preventDefault(){}});
+assert.equal(cal.getClock().cultureEventProgress.id,nrk,"the stale Complete button must be rejected");
+click({target:renderedButton("cancel"),preventDefault(){}});
+assert.equal(cal.getClock().cultureEventProgress,null,"the same ongoing event can be left after a readiness refresh");
 assert.equal(cal.getClock().currentMinutes,1140);
-assert.equal(q(nrk).state,"missed");
-assert.equal(bridge.getLeisureHistory().length,2);
+assert.equal(q(nrk).state,"interrupted","leaving is not the same as never arriving");
+assert.equal(q(nrk).inProgress,undefined,"the player is free to continue the evening");
+assert.equal(bridge.getLeisureHistory().length,2,"leaving does not grant an attendance receipt");
+vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),{...context});
+bridge=window.CivicationSpatialDayBridge;
+assert.equal(q(nrk).state,"interrupted","reload keeps the outcome distinct from a no-show");
+assert.equal(bridge.performCultureEvent(q(nrk),"complete").ok,false,"an interrupted activity cannot be completed later");
 resetFixture();
 assert.equal(bridge.performCultureEvent(q(nrk),"complete").ok,true);
 assert.equal((await progression.advancePhaseIfReady()).reason,"culture_reserved_time");

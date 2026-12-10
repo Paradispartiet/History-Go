@@ -15,7 +15,7 @@ assert.ok(gate >= 0 && gate < loadToast && loadToast < firstCoreDependency,
   "return strip loads after auth but before a later startup failure can strand a player");
 
 function harness({ ready = true, greeted = true, isCivication = false, storage = new Map(), tabStorage = new Map() } = {}) {
-  const timers = new Map(), listeners = new Map(), elements = new Map();
+  const timers = new Map(), listeners = new Map(), elements = new Map(), documentListeners = new Map();
   let clock = 0, nextId = 1;
   const style = () => ({ display: "", removeProperty(key) { delete this[key]; } });
   function element(tag = "div") {
@@ -45,7 +45,7 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
       createElement: element,
       getElementById(id) { return elements.get(id) || null; },
       querySelector() { return null; },
-      addEventListener() {}
+      addEventListener(type, fn) { documentListeners.set(type, fn); }
     },
     localStorage: {
       getItem(k) { return storage.has(k) ? storage.get(k) : null; },
@@ -82,7 +82,8 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
     clock = stop;
   }
   const toastText = () => toast.children.find(x=>x.className==="toast-body")?.textContent;
-  return { context, storage, toast, tick, toastText, fire: (type) => context.dispatchEvent({type}) };
+  return { context, storage, toast, tick, toastText, fire: (type) => context.dispatchEvent({type}),
+    click: (selector) => documentListeners.get("click")?.({ target: {closest: key => selector === key || key === "#hgCivicationModeToast" ? {} : null}, preventDefault() {} }) };
 }
 
 // Two messages must be shown in full sequence, never overwritten after 350 ms.
@@ -228,6 +229,47 @@ for (const active of [true, false]) {
   assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),true);
   assert.equal(history.context.location.href,"Civication.html?civiReturnPlace=karl_johan");
   assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),false,"single-use ticket");
+}
+
+// An explicit side trip should not lose the precise return when another
+// History Go mission is active. The mission's own route still works separately.
+{
+  const tab = new Map();
+  const civi = harness({isCivication:true,tabStorage:tab});
+  const file = path.join(__dirname, "..", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, {filename:file});
+  civi.context.CivicationCalendar = { getClock: () => ({ currentMinutes: 540 }) };
+  civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("munch_museet");
+  const key = "hg_civi_map_return_v1";
+  const before = civi.storage.get(key);
+  const history = harness({storage:civi.storage,tabStorage:tab});
+  Object.assign(history.context.location, {pathname:"/index.html",hash:"#/place/munch_museet"});
+  history.context.HGCivicationMode.saveSession({active:true,title:"Oppdrag ved festningen",place_id:"akershus_festning",return_href:"Civication.html?oppdrag=1"});
+  const savedMission = history.storage.get("hg_civication_mode_v1");
+  history.context.HGCivicationMode.boot();
+  const visible = history.context.HGCivicationMode.render();
+  assert.match(visible.innerHTML, /Oppdrag ved festningen/);
+  assert.match(visible.innerHTML, /data-return-map-detour/);
+  assert.match(visible.innerHTML, /Spilltid 09:00/);
+  assert.equal(visible.getAttribute("data-map-return"), null, "the mission remains visible");
+  history.tick(260);
+  assert.match(history.toastText(), /Spillklokka i Civication står på 09:00/);
+
+  const other = harness({storage:civi.storage});
+  Object.assign(other.context.location, history.context.location);
+  other.context.HGCivicationMode.boot();
+  assert.doesNotMatch(other.context.HGCivicationMode.render().innerHTML, /data-return-map-detour/);
+  other.click("[data-return-map-detour]");
+  assert.equal(other.context.location.href, undefined);
+  other.context.HGCivicationMode.returnToCivication();
+  assert.equal(other.context.location.href, "Civication.html?oppdrag=1");
+  assert.equal(JSON.parse(civi.storage.get(key)).entry_token, JSON.parse(before).entry_token);
+
+  history.click("[data-return-map-detour]");
+  assert.equal(history.context.location.href, "Civication.html?civiReturnPlace=munch_museet");
+  assert.equal(history.storage.get("hg_civication_mode_v1"), savedMission);
+  assert.equal(JSON.parse(civi.storage.get(key)).returning, true);
+  assert.doesNotMatch(history.context.HGCivicationMode.render().innerHTML, /data-return-map-detour/);
 }
 
 // Civication must load the real ordinary queue before its first producers.
