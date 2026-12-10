@@ -162,6 +162,27 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   assert.equal(t.context.HGToastRuntime.getPendingCount(), 0);
 }
 
+// A cancelled departure can be on screen or still in the shared queue.
+for (const active of [true, false]) {
+  const t = harness();
+  const key = "civication:departure:28:jordal";
+  if (!active) t.context.showToast("En annen melding", 800);
+  t.context.showToast("Avreise til Jordal", 3800, { key });
+  t.context.showToast("Ny avreisetid til Jordal", 3800, { key });
+  t.context.showToast("Avreise til en annen aktivitet", 1100, { key: "other-event" });
+  t.context.HGToastRuntime.enqueueReward(done => t.context.setTimeout(done, 500));
+  t.context.showToast("Avtalen er avlyst");
+  t.tick(260);
+  assert.equal(t.toastText(), active ? "Avreise til Jordal" : "En annen melding");
+  t.context.HGToastRuntime.dismissByKey(key);
+  assert.equal(t.context.HGToastRuntime.getPendingCount(), 3);
+  assert.equal(t.context.HGToastRuntime.isShowing(), !active);
+  t.tick(active ? 120 : 920);
+  assert.equal(t.toastText(), "Avreise til en annen aktivitet");
+  t.tick(1100 + 120 + 500 + 120);
+  assert.equal(t.toastText(), "Avtalen er avlyst");
+}
+
 // The Civication mission survives a reload even when older than 24 hours.
 {
   const t = harness();

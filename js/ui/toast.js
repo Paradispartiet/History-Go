@@ -5,6 +5,7 @@ const HG_TOAST_NEXT_DELAY_MS = 120;
 const pendingToasts = [];
 let toastReadyListenerBound = false;
 let toastActive = false;
+let activeToastKey = null;
 let toastQueueTimer = null;
 
 function getToastDuration(msg) {
@@ -88,6 +89,7 @@ function finishToast() {
     t.style.display = "none";
   }
   toastActive = false;
+  activeToastKey = null;
   flushPendingToasts(HG_TOAST_NEXT_DELAY_MS);
 }
 
@@ -147,6 +149,7 @@ function flushPendingToasts(delay = HG_TOAST_READY_DELAY_MS) {
     const item = pendingToasts.shift();
     if (!item) return;
     toastActive = true;
+    activeToastKey = item.options?.key ?? null;
     if (item.kind === "reward") {
       try { item.render(finishToast); }
       catch (error) {
@@ -163,6 +166,15 @@ function showToast(msg, ms = null, options = null) {
   const normalized = normalizeToastArgs(ms, options);
   pendingToasts.push({ msg, ms: normalized.ms, options: normalized.options });
   flushPendingToasts();
+}
+
+// Remove obsolete feedback without affecting unrelated messages or rewards.
+function dismissToastByKey(key) {
+  if (typeof key !== "string" || !key) return;
+  for (let i = pendingToasts.length - 1; i >= 0; i--) {
+    if (pendingToasts[i].options?.key === key) pendingToasts.splice(i, 1);
+  }
+  if (activeToastKey === key) finishToast();
 }
 
 // Reward cards use the same display slot and sequence as ordinary messages.
@@ -189,7 +201,8 @@ window.API.showToast = showToast;
 window.HGToastRuntime = {
   getPendingCount: () => pendingToasts.length,
   isShowing: () => toastActive,
-  enqueueReward
+  enqueueReward,
+  dismissByKey: dismissToastByKey
 };
 
 earlyToastQueue.forEach((args) => {

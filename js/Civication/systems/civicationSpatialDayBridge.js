@@ -1128,6 +1128,7 @@
   // Toast only while the game is open; the inline agenda remains visible
   // on every render. A new runtime may announce an imminent departure again.
   const cultureDepartureNotices=new Set();
+  const cultureDepartureToastKey=(dayIndex,id)=>"civication:departure:"+dayIndex+":"+id;
   /** @param {Array<{id:string,dayIndex:number,title:string,agendaStatus:string}>} [rows] */
   function notifyCultureDepartures(rows=cultureDayAgenda()){
     if(typeof W.showToast!=="function")return 0;
@@ -1139,7 +1140,7 @@
       const message=q.agendaStatus==="late"?"Du rekker ikke "+q.title+" til fots etter dagens anslag."
         :q.agendaStatus==="depart_now"?"Dra nå til "+q.title+" (gangtidsanslag)."
         :"Snart tid for avreise til "+q.title+".";
-      try{W.showToast(message);cultureDepartureNotices.add(key);count++;}catch{}
+      try{W.showToast(message,null,{key:cultureDepartureToastKey(q.dayIndex,q.id)});cultureDepartureNotices.add(key);count++;}catch{}
     }
     return count;
   }
@@ -2266,6 +2267,11 @@
         : act==="cancel_culture" ? W.CivicationMailEngine?.cancelCultureInvitation?.(id)
         : socialWalkAction(id,act);
       Promise.resolve(result).then(r=>{
+        // A separately saved plan for this event survives the cancelled invitation.
+        if(act==="cancel_culture"&&r?.ok&&r.proposal?.eventId
+          &&!cultureDayAgenda().some(q=>q.id===r.proposal.eventId)){
+          W.HGToastRuntime?.dismissByKey?.(cultureDepartureToastKey(r.proposal.dayIndex,r.proposal.eventId));
+        }
         try { W.showToast?.(r?.ok?(r.responseText||(r.completed?"Aktiviteten er gjennomført.":"Du ventet til avtalt tid."))
           :(r?.responseText||"Ingen endring. Svar eller avtale er ikke tilgjengelig akkurat nå.")); } catch {}
       }).catch(()=>{}).finally(()=>{walkBtn.disabled=false;scheduleRender();});
