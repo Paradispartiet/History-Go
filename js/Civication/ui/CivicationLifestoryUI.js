@@ -1230,7 +1230,7 @@
   }
 
   // Spoken navigation is an alias for a unique, existing labeled action.
-  // A next-day attribute is also used for private life and week settlement;
+  // A next-day attribute is also used for private life and day continuation;
   // require its exact label so "neste dag" cannot trigger either by mistake.
   /** @param {HTMLElement} panel @param {string} kind */
   function voiceNavigationButton(panel, kind) {
@@ -2317,10 +2317,10 @@
         + ' før du starter neste dag.</p>'
       : pendingPhaseNote;
     const nextDayDisabled = needsInboxFirst ? ' disabled title="Fullfør dagens meldinger først"' : '';
-    const chapterReadyToSettle = sisteDag && !pendingPrivate && state.livsdag >= 21
+    const completedChapterCanCloseDay = sisteDag && !pendingPrivate && state.livsdag >= 21
       && getShellDay() === state.livsdag && state.kalenderDag === state.livsdag;
     const completedChapterNotice = sisteDag && !pendingPrivate && state.livsdag >= 21
-      && !chapterReadyToSettle
+      && !completedChapterCanCloseDay
       ? '<p class="muted" role="status">Dette Life Story-kapitlet er ferdig. Arbeid, privatliv og økonomi fortsetter i Civication mens nye kapitler blir tilgjengelige.</p>'
       : '';
     const cal = window.CivicationCalendar;
@@ -2331,7 +2331,8 @@
         + continuationHtml
         + nextChapterHint
         + (pendingPrivate ? '<button class="civi-btn primary" type="button" data-lifestory-next-day' + nextDayDisabled + '>Fortsett privatlivet</button>' : "")
-        + (chapterReadyToSettle ? '<button class="civi-btn primary" type="button" data-lifestory-next-day' + nextDayDisabled + '>Avslutt dag 21 og gjør opp uken</button>' : "")
+        + (completedChapterCanCloseDay ? '<button class="civi-btn primary" type="button" data-lifestory-next-day' + nextDayDisabled + '>'
+          + (dayStillOpen ? "Fortsett dagen" : "Start neste dag") + '</button>' : "")
         + completedChapterNotice
         + blockedDayNote
         + pendingDayActionHtml
