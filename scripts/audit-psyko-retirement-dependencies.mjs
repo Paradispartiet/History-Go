@@ -7,6 +7,7 @@ const tracked = execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',m
 const candidate = /^(?:js\/psychologyRoom\.js|css\/psychologyRoom\.css|data\/psychology\/[^/]+)$/;
 const candidates = tracked.filter(p=>candidate.test(p));
 const patterns = [
+ ['obsolete-profile-entry', /profileInsightRoomEntry/],
  ['old-room-runtime', /(?:psychologyRoom\.js|window\.PsychologyRoom\b|\.PsychologyRoom\b|psychologyRoomOverlay)/],
  ['old-room-styles', /(?:psychologyRoom\.css|psychology-room-panel)/],
  ['psychology-data', /(?:data\/psychology\/|psychology_theor(?:ies|y_coverage_v1)\.json|psychology_(?:tests|exercises|paths|phenomena|badges)\.json|cbt_tools\.json|module_text_config\.json)/],
