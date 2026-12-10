@@ -112,6 +112,10 @@
   // Preserve old recovery links from AHA on the original storage origin.
   // No room runtime, private-data access or storage changes occur here.
   if (new URLSearchParams(window.location.search).get("room") === "psychology") {
-    window.location.replace(new URL("psyko-recovery.html", document.baseURI).href);
+    Promise.resolve(window.HGLoginGate?.ready).then(allowed => {
+      if (allowed && window.HGLoginGate?.allowed) {
+        window.location.replace(new URL("psyko-recovery.html", document.baseURI).href);
+      }
+    }).catch(() => { /* login gate remains fail-closed */ });
   }
 })();
