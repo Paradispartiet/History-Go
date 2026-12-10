@@ -102,6 +102,11 @@ function runSuite(read,Query){
   test("invalid evidence is not overwritten and workday still completes",()=>{const f=fixture();f.state.setActivePosition(position());f.state.setState({career_work_evidence_v1:[{version:999}]});shift(f,1);assert(f.work.isWorkdayCompletedToday()&&!f.portfolio.view(f.state.getState(),f.state.getActivePosition()).ok&&f.state.getState().career_work_evidence_v1[0].version===999,"invalid state");});
   test("read-only CV preserves canonical state",()=>{const f=fixture();history5(f);const before=snapshot(f);assert(f.cv.getView().ok&&snapshot(f)===before,"read only");});
   test("reference evidence does not automatically issue offers",()=>{const f=fixture();history5(f);assert(!f.jobs.ensureNokStarterOffer().ok&&f.jobs.getOffers().length===0,"auto");});
+
+  test("retail and cleaner work certificates open their matching roles",()=>{for(const [role,id] of [["ekspeditor",retail],["renholder",cleaner]]){const f=fixture();history5(f,position(role));const r=f.jobs.applyForNokJob(id,100,"reference-"+role);assert(r.ok,"matching "+role+" "+JSON.stringify(r));}});
+  test("current employment is not a completed reference",()=>{const f=fixture();f.state.setActivePosition(position());for(let d=1;d<=5;d++)shift(f,d);assert(attest(f)[0].days.length===5&&!attest(f)[0].referenceEligible,"active");});
+  test("missing end date cannot qualify as a completed reference",()=>{const f=fixture();history5(f);const h=JSON.parse(f.storage.getItem("hg_job_history_v1"));delete h[0].ended_at;f.storage.setItem("hg_job_history_v1",JSON.stringify(h));assert(!attest(f)[0].referenceEligible&&!f.jobs.applyForNokJob(warehouse,100,"missing-end").ok,"end date");});
+  test("wrong completion day cannot attach prior shift evidence",()=>{const f=fixture();f.state.setActivePosition(position());f.work.startWorkday();f.setDay(2);f.work.completeWorkday();assert(attest(f)[0].days.length===0,"wrong day");});
   return log;
 }
 const results=runSuite(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),URLSearchParams); for(const r of results)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:'')); if(results.some(r=>!r.ok))process.exitCode=1;
