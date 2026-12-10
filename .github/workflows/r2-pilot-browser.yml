@@ -14,6 +14,8 @@ on:
       - 'tests/r2-media-offline-browser.mjs'
       - 'sw.js'
       - 'r2-media-pilot.html'
+      - 'r2-media-literature-pilot.html'
+      - 'docs/R2_MEDIA_LITERATURE_TRANSFER_20261209.json'
       - 'docs/R2_MEDIA_VERIFIED_PILOT.json'
       - '.github/workflows/r2-pilot-browser.yml'
 permissions:
@@ -36,7 +38,9 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
       - name: Test isolated pilot page with simulated network outcomes
-        run: node tests/r2-media-pilot-browser.mjs
+        run: |
+          node tests/r2-media-pilot-browser.mjs
+          node tests/r2-media-pilot-browser.mjs --literature
       - name: Test real PlaceCard badge renderer in isolated dev session
         run: node tests/r2-placecard-dev-pilot-browser.mjs
       - name: Test real area and detail marker R2 pilot
@@ -47,4 +51,5 @@ jobs:
       - name: Test WebKit touch viewports and PlaceCard R2 fallback
         run: |
           node tests/r2-media-pilot-browser.mjs --webkit
+          node tests/r2-media-pilot-browser.mjs --webkit --literature
           node tests/r2-placecard-dev-pilot-browser.mjs --webkit
