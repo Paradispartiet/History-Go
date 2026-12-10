@@ -2117,11 +2117,25 @@
     if(starter) loadPlannedWalkMap();
     notifyCultureDepartures(starterWalkDeparture());
     if (old && old.innerHTML === html) return true;
+    // A player-agenda refresh may change a warning without changing the
+    // focused action. Keep that same button in the keyboard flow.
+    const selector = "button[data-civi-walk-id][data-civi-walk-action]";
+    const active = document.activeElement?.closest?.(selector);
+    const focused = active && old?.contains(active) ? {
+      id:active.getAttribute("data-civi-walk-id"), action:active.getAttribute("data-civi-walk-action")
+    } : null;
     const section = old || document.createElement("section");
     section.id = "civiSpatialSocialWalks";
     section.setAttribute("aria-label", "Felles aktiviteter");
     section.innerHTML = html;
     if (!old) panel.appendChild(section);
+    if (focused) {
+      const replacement = /** @type {HTMLButtonElement | undefined} */ (
+        Array.from(section.querySelectorAll(selector)).find(button =>
+          button.getAttribute("data-civi-walk-id") === focused.id
+          && button.getAttribute("data-civi-walk-action") === focused.action));
+      if (replacement && !replacement.disabled) replacement.focus({ preventScroll:true });
+    }
     return true;
   }
 

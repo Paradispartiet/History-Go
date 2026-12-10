@@ -392,7 +392,7 @@ test("a confirmed shared reading gets a walking deadline without moving the play
   assert.equal(JSON.stringify(s.travel.getState()),state,"estimates never book or move the player");
 });
 
-test("shared reading warns about an independent player arrival without blocking or changing either plan",()=>{
+test("shared reading warns about an independent player arrival without blocking or changing either plan",t=>{
   const s=scenario(), placeId="deichman_bjorvika";
   const dest=JSON.parse(read(`data/places/by/oslo/places/${placeId}.json`));
   Object.assign(s.clock,{phase:"lunch",currentMinutes:840});
@@ -411,18 +411,32 @@ test("shared reading warns about an independent player arrival without blocking 
     assert.equal(end,895);
     return end+36>gameMeeting?{arrivalMinute:end+36,startMinute:gameMeeting}:null;
   }};
-  const panel={first:null,querySelector(){return this.first;},appendChild(node){this.first=node;}};
-  const doc={getElementById:id=>id==="civiDayPlaces"?panel:null,createElement:()=>({setAttribute(){}})};
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM('<main id="civiDayPlaces"></main><button id="outside">Et annet valg</button>');
+  t.after(()=>dom.window.close());
+  const doc=dom.window.document;
+  const panel=doc.getElementById("civiDayPlaces");
+  const complete=()=>panel.querySelector('[data-civi-walk-action="complete"]');
   const bridge=s.loadBridge(doc);
   s.clock.currentMinutes=850;
   assert.equal(bridge.decorateSocialWalks(),true);
-  const html=panel.first.innerHTML;
+  const html=panel.firstElementChild.innerHTML;
   assert.match(html,/Med felles lesing blir anslått ankomst kl. 15.31, etter spillavtalen kl. 15.00/);
   assert.match(html,/data-civi-walk-action="complete" aria-describedby="civiSharedReadingMeetWarning-0"/);
   assert.equal(s.clock.currentMinutes,850);
   assert.equal(reading.status,"accepted");
+  complete().focus();
+  assert.equal(doc.activeElement,complete());
   gameMeeting=931;
   assert.equal(bridge.decorateSocialWalks(),true);
-  assert.doesNotMatch(panel.first.innerHTML,/data-civi-player-meet-social-warning/);
-  assert.match(panel.first.innerHTML,/data-civi-walk-action="complete"/);
+  assert.doesNotMatch(panel.firstElementChild.innerHTML,/data-civi-player-meet-social-warning/);
+  assert.match(panel.firstElementChild.innerHTML,/data-civi-walk-action="complete"/);
+  assert.equal(doc.activeElement,complete(),"an agenda refresh keeps focus on the same reading action");
+  assert.equal(complete().hasAttribute("aria-describedby"),false);
+  const outside=doc.getElementById("outside");
+  outside.focus();
+  gameMeeting=900;
+  assert.equal(bridge.decorateSocialWalks(),true);
+  assert.equal(doc.activeElement,outside,"a refresh does not steal focus from another control");
+
 });
