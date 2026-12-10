@@ -98,13 +98,32 @@
     { id: "nasjonalmuseet", name: "Nasjonalmuseet", nearby: { id: "radhusplassen", name: "Rådhusplassen", activity: "outdoor" } }
   ];
 
-  function isMuseumPosition(active) {
+  const CLEANING_WORKPLACES = [
+    { id: "lilleborg_fabrikker", name: "Lilleborg", nearby: { id: "myralokka", name: "Myraløkka", activity: "outdoor" } }
+  ];
+
+  function workplacePilot(active) {
+    if (!active) return null;
     const scope = window.CivicationWorkdayRuntime?.getRoleScope?.(active)
-      || active?.role_scope || active?.role_key || active?.role_id;
-    return active?.career_id === "kunst" && scope === "kunst_publikum_og_formidling";
+      || active.role_scope || active.role_key || active.role_id;
+    if (active.career_id === "kunst" && scope === "kunst_publikum_og_formidling") {
+      return { source: "museum_commute_pilot", options: MUSEUM_WORKPLACES,
+        prompt: "Velg et simulert arbeidssted for museumsjobben." };
+    }
+    if (active.career_id === "naeringsliv" && scope === "renholder") {
+      return { source: "renholder_commute_pilot", options: CLEANING_WORKPLACES,
+        prompt: "Vil du gå til jobb på kartet? Du kan legge renholdervaktene til et simulert arbeidssted på Lilleborg." };
+    }
+    return null;
   }
 
-  function museumShiftStartedToday() {
+  function hasAssignedWorkplace(active) {
+    return active?.place_id || active?.brand_place_id || active?.workplace_place_id
+      || active?.employer_context?.place_id || active?.employer_context?.placeId
+      || active?.employer_context?.sourcePlaceId;
+  }
+
+  function shiftStartedToday() {
     const runtime = workday()?.getRuntime?.();
     if (!runtime) return workday()?.isWorkdayActive?.() === true;
     const day = calendar()?.getClock?.()?.dayIndex;
@@ -112,31 +131,31 @@
     return runtime.active === true && Number.isInteger(day) && runtime.started_date === `calendar-day:${day}`;
   }
 
-  function museumWorkplace(active = getActive()) {
-    if (!isMuseumPosition(active) || active?.employer_context?.source !== "museum_commute_pilot") return null;
-    return MUSEUM_WORKPLACES.find(place => place.id === active.employer_context.place_id) || null;
+  function mappedWorkplace(active = getActive()) {
+    const pilot = workplacePilot(active);
+    if (!pilot || active?.employer_context?.source !== pilot.source) return null;
+    return pilot.options.find(place => place.id === active.employer_context.place_id) || null;
   }
 
-  function selectMuseumWorkplace(id) {
+  function selectMappedWorkplace(id) {
     const active = /** @type {any} */ (getActive());
-    const place = MUSEUM_WORKPLACES.find(p => p.id === id);
-    if (!place || !isMuseumPosition(active) || getCurrentPhase() !== "morning"
-        || isWorkdayCompletedToday() || museumShiftStartedToday()
-        || active.place_id || active.brand_place_id || active.workplace_place_id
-        || active.employer_context?.place_id || active.employer_context?.placeId
-        || active.employer_context?.sourcePlaceId) return false;
+    const pilot = workplacePilot(active);
+    const place = pilot?.options.find(p => p.id === id);
+    if (!place || getCurrentPhase() !== "morning" || isWorkdayCompletedToday()
+        || shiftStartedToday() || hasAssignedWorkplace(active)
+        || (pilot.source === "renholder_commute_pilot" && (active.brand_id || active.employer_id))) return false;
     window.CivicationState.setActivePosition({
       ...active,
-      employer_name: place.name,
+      ...(pilot.source === "museum_commute_pilot" ? { employer_name: place.name } : {}),
       place_id: place.id,
-      employer_context: { ...active.employer_context, place_id: place.id, source: "museum_commute_pilot" }
+      employer_context: { ...active.employer_context, place_id: place.id, source: pilot.source }
     });
     window.dispatchEvent(new Event("updateProfile"));
     return true;
   }
 
-  function museumArrivalPending(active = getActive()) {
-    const place = museumWorkplace(active);
+  function workplaceArrivalPending(active = getActive()) {
+    const place = mappedWorkplace(active);
     if (!place) return false;
     const clock = calendar()?.getClock?.();
     const location = window.CivicationTravelState?.getCurrentLocation?.();
@@ -146,23 +165,23 @@
       || location.calendarMinute > clock.currentMinutes;
   }
 
-  function isMorningMuseumCommute(placeId) {
-    if (getCurrentPhase() !== "morning" || museumWorkplace()?.id !== placeId
-        || !museumArrivalPending()) return false;
+  function isMorningWorkCommute(placeId) {
+    if (getCurrentPhase() !== "morning" || mappedWorkplace()?.id !== placeId
+        || !workplaceArrivalPending()) return false;
     const current = window.CivicationNextActionSelector?.getCurrent?.();
     return current?.slot === "go_to_work" && !current.isStoryCheckpoint;
   }
 
-  function openMuseumCommute() {
-    const place = museumWorkplace();
-    if (!place || !isMorningMuseumCommute(place.id)) return false;
+  function openWorkCommute() {
+    const place = mappedWorkplace();
+    if (!place || !isMorningWorkCommute(place.id)) return false;
     const map = /** @type {any} */ (window).CivicationSpatialDayBridge;
     return map?.openPlannedPlace?.({ place_id: place.id, label: place.name, purpose: "commute" }) === true;
   }
 
-  // These are simulated workplaces, not jobs at the real institutions. A
+  // These are simulated workplaces, not jobs at the real locations. A
   // generic older save stays generic until the player deliberately chooses.
-  function museumShiftMinute() {
+  function shiftStartMinute() {
     return calendar()?.getPhaseEndMinute?.("morning") ?? null;
   }
 
@@ -170,37 +189,40 @@
     return `${String(Math.floor(minute / 60)).padStart(2, "0")}.${String(minute % 60).padStart(2, "0")}`;
   }
 
-  function museumShiftLabel() {
-    const anchor = museumShiftMinute();
+  function shiftStartLabel() {
+    const anchor = shiftStartMinute();
     const now = calendar()?.getClock?.()?.currentMinutes;
     return Number.isInteger(anchor) && Number.isInteger(now) && now < anchor
       ? `Vent til kl. ${minuteLabel(anchor)} og start vakta` : "Start vakta";
   }
 
-  function renderMuseumCommute() {
+  function renderWorkCommute() {
     const doc = window.document;
     const heading = doc?.getElementById?.("civiDayHeading");
     if (!heading) return;
     const active = /** @type {any} */ (getActive());
-    const place = museumWorkplace(active);
+    const place = mappedWorkplace(active);
     const existing = doc.getElementById("civiMuseumCommute");
-    const canChoose = isMuseumPosition(active) && !active.place_id && !active.brand_place_id
-      && !active.workplace_place_id && !active.employer_context?.place_id
-      && !active.employer_context?.placeId && !active.employer_context?.sourcePlaceId;
-    if (getCurrentPhase() !== "morning" || isWorkdayCompletedToday() || museumShiftStartedToday()
+    const pilot = workplacePilot(active);
+    const canChoose = pilot && !hasAssignedWorkplace(active)
+      && (pilot.source !== "renholder_commute_pilot" || !(active.brand_id || active.employer_id));
+    if (getCurrentPhase() !== "morning" || isWorkdayCompletedToday() || shiftStartedToday()
         || (!place && !canChoose)) {
       existing?.remove();
       return;
     }
     const current = window.CivicationNextActionSelector?.getCurrent?.();
     const ready = current?.slot === "go_to_work" && !current.isStoryCheckpoint;
-    const arrived = place && !museumArrivalPending(active);
+    const builder = window.CivicationDailyMailBuilder;
+    const canPrepareDay = place && !current && typeof builder?.startToday === "function"
+      && builder.hasBuiltDayForActiveRole?.() === false;
+    const arrived = place && !workplaceArrivalPending(active);
     const layer = window.CivicationHistoryGoPlaceLayer;
     const travel = window.CivicationTravelState;
     const destination = place && !arrived ? layer?.getCatalogPlace?.(place.id) : null;
     const quote = destination ? travel?.previewMapTravel?.(destination) : null;
     const minutes = quote?.durationMinutes ?? (place && travel?.estimateMapTravelMinutes?.(place.id));
-    const anchor = museumShiftMinute();
+    const anchor = shiftStartMinute();
     const now = calendar()?.getClock?.()?.currentMinutes;
     const origin = !quote?.resume && quote?.fromName ? `Fra ${quote.fromName} til ${place.name}` : null;
     const estimate = Number.isInteger(minutes) && minutes > 0
@@ -212,8 +234,9 @@
     const label = place ? (arrived ? `Du er framme ved ${place.name}. `
       + (Number.isInteger(anchor) && now < anchor ? `Vakta starter kl. ${minuteLabel(anchor)}.` : "Du kan starte vakta.")
       : `${origin || `Arbeidssted: ${place.name}`}.${estimate}${departure}`
-        + (ready ? "" : " Gjør ferdig morgenens valg før du drar.")) : "Velg et simulert arbeidssted for museumsjobben.";
-    const signature = JSON.stringify([place?.id, label, ready, arrived]);
+        + (ready ? "" : canPrepareDay ? " Dagens oppgaver må lastes inn før du drar."
+          : " Gjør ferdig morgenens valg før du drar.")) : pilot.prompt;
+    const signature = JSON.stringify([pilot?.source, place?.id, label, ready, arrived, canPrepareDay]);
     if (existing?.dataset.signature === signature) return;
     const section = existing || doc.createElement("section");
     section.id = "civiMuseumCommute";
@@ -233,8 +256,12 @@
       button.addEventListener("click", click);
       section.append(button);
     }
-    if (!place) for (const option of MUSEUM_WORKPLACES) add(option.name, () => selectMuseumWorkplace(option.id));
-    else if (!arrived) add("Vis arbeidssted på kartet", openMuseumCommute, !ready);
+    if (!place) for (const option of pilot.options) {
+      add(pilot.source === "renholder_commute_pilot" ? "Velg Lilleborg som arbeidssted" : option.name,
+        () => selectMappedWorkplace(option.id));
+    }
+    else if (canPrepareDay) add("Klargjør arbeidsdagen", () => window.CivicationNextActionUI?.open?.());
+    else if (!arrived) add("Vis arbeidssted på kartet", openWorkCommute, !ready);
     else add("Åpne vaktstart", () => window.CivicationNextActionUI?.open?.(), !ready);
     if (!existing) heading.after(section);
     const nextFocus = /** @type {HTMLButtonElement | null} */ (section.querySelector("button:not(:disabled)"));
@@ -242,17 +269,17 @@
     if (place && !arrived && !Number.isInteger(minutes) && layer?.getPlaces?.() === null) layer.ensureLoaded?.();
   }
 
-  function museumAfterShiftWorkplace() {
+  function afterShiftWorkplace() {
     const active = /** @type {any} */ (getActive());
-    const workplace = museumWorkplace(active);
-    if (!workplace || !isWorkdayCompletedToday() || museumArrivalPending(active)
+    const workplace = mappedWorkplace(active);
+    if (!workplace || !isWorkdayCompletedToday() || workplaceArrivalPending(active)
         || !["lunch", "afternoon", "dinner", "evening"].includes(getCurrentPhase())
         || window.CivicationTravelState?.getActiveMapTrip?.()) return null;
     return workplace;
   }
 
-  function museumAfterShiftActivity(placeId) {
-    const workplace = museumWorkplace();
+  function afterShiftActivity(placeId) {
+    const workplace = mappedWorkplace();
     const clock = calendar()?.getClock?.();
     const travel = window.CivicationTravelState;
     const location = travel?.getCurrentLocation?.();
@@ -265,16 +292,19 @@
     return workplace.nearby.activity;
   }
 
-  function museumAfterShift(workplace = museumAfterShiftWorkplace()) {
-    if (!workplace) return null;
+  function afterShift(workplace = afterShiftWorkplace()) {
+    // A walk is optional. Do not promise a pause at the destination while
+    // the same shared scheduler says a task or meeting still comes first.
+    const map = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    if (!workplace || map?.canTakeAfterShiftPause?.() === false) return null;
     const destination = workplace.nearby;
     const minutes = window.CivicationTravelState?.estimateMapTravelMinutes?.(destination.id);
     if (!Number.isInteger(minutes) || minutes < 1) return null;
     return { workplace: workplace.name, destination, minutes };
   }
 
-  function openMuseumAfterShift() {
-    const plan = museumAfterShift();
+  function openAfterShift() {
+    const plan = afterShift();
     if (!plan) return false;
     const map = /** @type {any} */ (window.CivicationSpatialDayBridge);
     const route = map?.afterShiftRoutePlan?.();
@@ -284,13 +314,13 @@
     }) === true;
   }
 
-  function renderMuseumAfterShift() {
+  function renderAfterShift() {
     const doc = window.document;
     const heading = doc?.getElementById?.("civiDayHeading");
     if (!heading) return;
     const existing = doc.getElementById("civiMuseumAfterShift");
-    const workplace = museumAfterShiftWorkplace();
-    const plan = museumAfterShift(workplace);
+    const workplace = afterShiftWorkplace();
+    const plan = afterShift(workplace);
     if (!plan) {
       existing?.remove();
       // A new tab/reload in Min dag may not have loaded the map catalog.
@@ -358,7 +388,7 @@
           if (key === "detour") {
             action.dataset.civiAfterShift = "1";
             action.textContent = `Vis ${plan.destination.name} på kartet`;
-            action.addEventListener("click", openMuseumAfterShift);
+            action.addEventListener("click", openAfterShift);
           } else {
             action.dataset.civiAfterShiftDirect = "1";
             action.textContent = `Vis ${a.placeName} på kartet`;
@@ -387,7 +417,7 @@
       button.className = "civi-btn";
       button.dataset.civiAfterShift = "1";
       button.textContent = `Se turen til ${plan.destination.name}`;
-      button.addEventListener("click", openMuseumAfterShift);
+      button.addEventListener("click", openAfterShift);
       section.append(button);
     }
     if (!existing) heading.after(section);
@@ -398,9 +428,9 @@
     }
   }
 
-  function renderMuseumDay() {
-    renderMuseumCommute();
-    renderMuseumAfterShift();
+  function renderMappedWorkday() {
+    renderWorkCommute();
+    renderAfterShift();
   }
 
   // Spilleren går til jobb fra morgenfasen: start arbeidsdag-runtime og flytt
@@ -410,8 +440,8 @@
     const active = options.active || getActive();
     if (!hasActiveJob(active)) return { ok: false, reason: "no_active_job" };
     if (isWorkdayCompletedToday()) return { ok: false, reason: "workday_already_completed" };
-    if (museumArrivalPending(active)) return { ok: false, reason: "workplace_arrival_required" };
-    if (museumWorkplace(active) && museumShiftStartedToday()) {
+    if (workplaceArrivalPending(active)) return { ok: false, reason: "workplace_arrival_required" };
+    if (mappedWorkplace(active) && shiftStartedToday()) {
       return { ok: false, reason: "workday_already_started" };
     }
     workday()?.startWorkday?.(active, options);
@@ -440,15 +470,15 @@
     getCurrentPhase,
     getNextAction,
     getFlowState,
-    museumWorkplace,
-    museumShiftLabel,
-    museumArrivalPending,
-    isMorningMuseumCommute,
-    openMuseumCommute,
-    museumAfterShift,
-    museumAfterShiftActivity,
-    openMuseumAfterShift,
-    selectMuseumWorkplace,
+    mappedWorkplace,
+    shiftStartLabel,
+    workplaceArrivalPending,
+    isMorningWorkCommute,
+    openWorkCommute,
+    afterShift,
+    afterShiftActivity,
+    openAfterShift,
+    selectMappedWorkplace,
     goToWork,
     finishWorkday
   };
@@ -456,8 +486,8 @@
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
       "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayCompleted",
       "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "updateProfile", "pageshow"]) {
-      window.addEventListener(event, renderMuseumDay);
+      window.addEventListener(event, renderMappedWorkday);
     }
-    renderMuseumDay();
+    renderMappedWorkday();
   }
 })();

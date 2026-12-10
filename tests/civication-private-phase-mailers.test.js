@@ -357,6 +357,26 @@ async function run() {
   const completedWork = { ...second, items: second.items.map(row =>
     WORK_PHASES.includes(row.phase) ? { ...row, status: 'answered' } : row) };
   assert.equal(builder.workPhaseRequiredComplete(completedWork), true, 'home mail is not needed to complete the shift');
+  const originalGetMail = global.CivicationMailEngine.getMail;
+  try {
+    const retired = { phase: 'forenoon', status: 'queued',
+      event: { id: 'old-once-only-case', source_type: 'planned' } };
+    const answered = { phase: 'workday', status: 'answered',
+      event: { id: 'real-work-today', source_type: 'daily_extra' } };
+    const shift = (...items) => ({ items });
+    global.CivicationMailEngine.getMail = id => id === retired.event.id
+      ? { id, status: 'resolved', resolved: true } : null;
+    assert.equal(builder.workPhaseRequiredComplete(shift(retired, answered)), true,
+      'one retired case must not keep a genuinely worked shift open');
+    assert.equal(builder.workPhaseRequiredComplete(shift(retired)), false,
+      'old work cannot complete an otherwise empty shift');
+    assert.equal(builder.workPhaseRequiredComplete(shift(retired, { ...answered, status: 'queued' })), false,
+      'an unanswered current work task is still required');
+    assert.equal(builder.workPhaseRequiredComplete(shift({ ...retired, event: { ...retired.event, repeatable: true } }, answered)), false,
+      'an earlier answer does not resolve a repeatable assignment');
+  } finally {
+    global.CivicationMailEngine.getMail = originalGetMail;
+  }
   assert(second.items.some(row => WORK_PHASES.includes(row.phase) && channels.isJobMail(row.event)));
   const reserved = [
     'ekspeditor_lukking_001', 'ekspeditor_lukking_002', 'job_ekspeditor_week1_first_week_behind_counter',

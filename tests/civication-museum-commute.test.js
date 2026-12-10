@@ -49,12 +49,12 @@ function scenario(job = { career_id:"kunst", role_key:"kunst_publikum_og_formidl
 
 test("explicit museum assignment preserves the job and never starts the shift or moves the clock",()=>{
   const s=scenario();
-  assert.equal(s.flow.selectMuseumWorkplace("bakke"),false);
-  assert.equal(s.flow.selectMuseumWorkplace("munch_museet"),true);
+  assert.equal(s.flow.selectMappedWorkplace("bakke"),false);
+  assert.equal(s.flow.selectMappedWorkplace("munch_museet"),true);
   assert.equal(s.act().salary_tier,1);
   assert.equal(s.act().place_id,"munch_museet");
-  assert.equal(s.flow.selectMuseumWorkplace("nasjonalmuseet"),false);
-  assert.equal(s.flow.openMuseumCommute(),true);
+  assert.equal(s.flow.selectMappedWorkplace("nasjonalmuseet"),false);
+  assert.equal(s.flow.openWorkCommute(),true);
   assert.equal(s.opened[0].place_id,"munch_museet");
   assert.equal(s.clock.currentMinutes,480);
   assert.equal(s.started(),0);
@@ -63,7 +63,7 @@ test("explicit museum assignment preserves the job and never starts the shift or
 
 test("MUNCH commute reaches 09:00 while the required morning mail remains pending",()=>{
   const s=scenario(), dest=place("munch_museet");
-  s.flow.selectMuseumWorkplace(dest.id);
+  s.flow.selectMappedWorkplace(dest.id);
   const quote=s.travel.previewMapTravel(dest);
   assert.equal(quote.durationMinutes,60);
   assert.equal(quote.arrivalMinute,540);
@@ -81,7 +81,7 @@ test("MUNCH commute reaches 09:00 while the required morning mail remains pendin
 
 test("only the selected workplace and a real current commute get the extended boundary",()=>{
   const s=scenario(), m=place("munch_museet"), n=place("nasjonalmuseet");
-  s.flow.selectMuseumWorkplace(m.id);
+  s.flow.selectMappedWorkplace(m.id);
   s.setAction({slot:"other_task"});
   assert.equal(s.travel.previewMapTravel(m).reason,"phase_tasks");
   s.setAction({slot:"go_to_work",isStoryCheckpoint:true});
@@ -98,9 +98,9 @@ test("only the selected workplace and a real current commute get the extended bo
 
 test("a previous day's arrival and a visit to the wrong museum cannot unlock a shift",()=>{
   const s=scenario(), m=place("munch_museet"), n=place("nasjonalmuseet");
-  s.flow.selectMuseumWorkplace(n.id);
+  s.flow.selectMappedWorkplace(n.id);
   assert.equal(s.travel.takeMapTravel(n,s.travel.previewMapTravel(n)).ok,true);
-  assert.equal(s.flow.museumShiftLabel(),"Vent til kl. 09.00 og start vakta");
+  assert.equal(s.flow.shiftStartLabel(),"Vent til kl. 09.00 og start vakta");
   s.clock.dayIndex+=1; s.clock.currentMinutes=480;
   assert.equal(s.flow.goToWork().reason,"workplace_arrival_required");
   const nextMorning=s.travel.previewMapTravel(n);
@@ -117,7 +117,7 @@ test("generic and existing real employer jobs remain unchanged",()=>{
   const generic=scenario();
   assert.equal(generic.flow.goToWork().ok,true);
   const employer=scenario({career_id:"kunst",role_key:"kunst_publikum_og_formidling",employer_context:{place_id:"other"}});
-  assert.equal(employer.flow.selectMuseumWorkplace("munch_museet"),false);
+  assert.equal(employer.flow.selectMappedWorkplace("munch_museet"),false);
   assert.equal(employer.flow.goToWork().ok,true);
 });
 
@@ -126,25 +126,25 @@ test("after a finished shift offer a nearby walk from the actual museum without 
     const s=scenario(), dest=JSON.parse(read(`data/places/by/oslo/places/${nearby}.json`));
     s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>id===nearby?dest:null};
     s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>1320;
-    s.flow.selectMuseumWorkplace(museum);
+    s.flow.selectMappedWorkplace(museum);
     const work=place(museum);
     assert.equal(s.travel.takeMapTravel(work,s.travel.previewMapTravel(work)).ok,true);
     s.flow.goToWork();
     s.clock.phase="evening";s.clock.currentMinutes=1140;
-    assert.equal(s.flow.museumAfterShift(),null,"an unfinished shift cannot offer a walk");
+    assert.equal(s.flow.afterShift(),null,"an unfinished shift cannot offer a walk");
     s.completeToday();
     const quote=s.travel.previewMapTravel(dest);
-    const plan=s.flow.museumAfterShift();
+    const plan=s.flow.afterShift();
     assert.equal(plan.destination.id,nearby);
     assert.equal(plan.minutes,quote.durationMinutes);
     assert.equal(quote.fromId,museum);
-    assert.equal(s.flow.openMuseumAfterShift(),true);
+    assert.equal(s.flow.openAfterShift(),true);
     assert.deepEqual(JSON.parse(JSON.stringify(s.opened[0])),{place_id:nearby,label:dest.name,purpose:"leisure"});
     assert.equal(s.clock.currentMinutes,1140,"opening a card does not advance time");
     assert.equal(s.travel.getState().travelLog.length,1);
     assert.equal(s.travel.takeMapTravel(dest,quote).ok,true);
     assert.equal(s.clock.currentMinutes,1140+quote.durationMinutes);
-    assert.equal(s.flow.museumAfterShift(),null,"once you leave the museum the suggestion is no longer relevant");
+    assert.equal(s.flow.afterShift(),null,"once you leave the museum the suggestion is no longer relevant");
   }
 });
 
@@ -153,19 +153,19 @@ test("an old arrival, unassigned job, pre-private phase or paused trip cannot su
   s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:()=>dest};
   s.completeToday();
   s.clock.phase="evening";
-  assert.equal(s.flow.museumAfterShift(),null);
+  assert.equal(s.flow.afterShift(),null);
   s.clock.phase="morning";s.clock.dayIndex+=1;s.clock.currentMinutes=480;
-  s.flow.selectMuseumWorkplace("munch_museet");
+  s.flow.selectMappedWorkplace("munch_museet");
   s.completeToday();
   s.travel.setState({currentLocation:{placeId:"munch_museet",dayIndex:19,calendarMinute:540,status:"arrived"}});
   s.clock.phase="evening";s.clock.currentMinutes=1140;
-  assert.equal(s.flow.openMuseumAfterShift(),false);
+  assert.equal(s.flow.openAfterShift(),false);
   s.travel.setState({currentLocation:{placeId:"munch_museet",dayIndex:20,calendarMinute:540,status:"arrived",mapCoordinates:{lat:59.905,lon:10.756}}});
   s.clock.phase="workday";
-  assert.equal(s.flow.museumAfterShift(),null);
+  assert.equal(s.flow.afterShift(),null);
   s.clock.phase="evening";
   s.travel.getActiveMapTrip=()=>({leg:{}});
-  assert.equal(s.flow.openMuseumAfterShift(),false);
+  assert.equal(s.flow.openAfterShift(),false);
   assert.equal(s.opened.length,0);
 });
 
@@ -179,7 +179,7 @@ test("after-work card reuses the leisure ledger once and keeps the dinner phase"
     s.w.CivicationCityMap={get:id=>id==="deichman_bjorvika"?{buildingTypeId:"building_library_urban",mapFunction:"learning_and_reflection_place"}:null};
     s.w.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
     const bridge=s.loadBridge();
-    s.flow.selectMuseumWorkplace(museum);
+    s.flow.selectMappedWorkplace(museum);
     assert.equal(s.travel.takeMapTravel(work,s.travel.previewMapTravel(work)).ok,true);
     s.flow.goToWork();
     s.clock.phase="dinner";s.clock.currentMinutes=1020;s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>1140;
@@ -189,7 +189,7 @@ test("after-work card reuses the leisure ledger once and keeps the dinner phase"
     assert.equal(bridge.afterShiftActivityHtml(nearby),"","must walk to the place first");
     assert.equal(s.travel.takeMapTravel(dest,s.travel.previewMapTravel(dest)).ok,true);
     const start=s.clock.currentMinutes;
-    assert.equal(s.flow.museumAfterShiftActivity(nearby),kind);
+    assert.equal(s.flow.afterShiftActivity(nearby),kind);
     assert.equal(bridge.outdoorActivityQuote(nearby,kind==="outdoor"?"library_read":"library_project"),null);
     assert.match(bridge.afterShiftActivityHtml(nearby),/data-civi-outdoor-place/);
     s.w.CivicationPlayerMeetForecast={leisureArrivalWarning(end){
@@ -234,7 +234,7 @@ function afterShiftSchedule() {
   s.w.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
   s.w.CivicationCalendar.getGameDate=day=>day===19?"2026-12-09":null;
   const bridge=s.loadBridge();
-  s.flow.selectMuseumWorkplace(work.id);
+  s.flow.selectMappedWorkplace(work.id);
   assert.equal(s.travel.takeMapTravel(work,s.travel.previewMapTravel(work)).ok,true);
   s.flow.goToWork();
   s.clock.phase="dinner";s.clock.currentMinutes=1020;s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>1140;
@@ -315,7 +315,7 @@ test("Min dag forecasts both journeys from the museum without recording a trip",
   let phaseEnd=540;
   s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>phaseEnd;
   const bridge=s.loadBridge();
-  s.flow.selectMuseumWorkplace(museum.id);
+  s.flow.selectMappedWorkplace(museum.id);
   assert.equal(s.travel.takeMapTravel(museum,s.travel.previewMapTravel(museum)).ok,true);
   s.flow.goToWork();
   s.clock.phase="dinner";s.clock.currentMinutes=1020;phaseEnd=1140;
@@ -351,13 +351,13 @@ test("Min dag forecasts both journeys from the museum without recording a trip",
   s.clock.currentMinutes++;
   assert.equal(bridge.afterShiftRoutePlan().detour.ok,false);
   assert.equal(bridge.afterShiftRoutePlan().direct.ok,true);
-  assert.equal(s.flow.openMuseumAfterShift(),false,"a stale detour click must not open an infeasible route");
+  assert.equal(s.flow.openAfterShift(),false,"a stale detour click must not open an infeasible route");
   s.clock.currentMinutes=1020;
   phaseEnd=1056;
   assert.equal(bridge.afterShiftRoutePlan().detour.ok,false,"the reading would end at the phase boundary");
   phaseEnd=1140;
   bridge.openPlannedPlace=ctx=>{s.opened.push(ctx);return true;};
-  assert.equal(s.flow.openMuseumAfterShift(),true);
+  assert.equal(s.flow.openAfterShift(),true);
   assert.equal(s.travel.takeMapTravel(library,s.travel.previewMapTravel(library)).ok,true);
   assert.equal(s.travel.estimateMapTravelMinutes(cinema.id),routes.detour.onwardMinutes);
   assert.equal(bridge.afterShiftRoutePlan(),null,"the museum comparison ends once the player leaves");
@@ -439,4 +439,82 @@ test("shared reading warns about an independent player arrival without blocking 
   assert.equal(bridge.decorateSocialWalks(),true);
   assert.equal(doc.activeElement,outside,"a refresh does not steal focus from another control");
 
+});
+
+const cleaning = {career_id:"naeringsliv",role_key:"renholder",title:"Renholder",
+  threshold:8,brand_id:null,employer_context:null};
+const lilleborg = () => JSON.parse(read("data/places/naeringsliv/oslo/places_naeringsliv/lilleborg_fabrikker.json"));
+const myralokka = () => JSON.parse(read("data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json"));
+
+test("Renholder can choose a simulated workplace without changing the employment terms", () => {
+  const s=scenario({...cleaning});
+  assert.equal(s.flow.mappedWorkplace(),null);
+  assert.equal(s.flow.selectMappedWorkplace("munch_museet"),false);
+  assert.equal(s.flow.selectMappedWorkplace("lilleborg_fabrikker"),true);
+  assert.equal(s.act().threshold,8);
+  assert.equal(s.act().title,"Renholder");
+  assert.equal(s.act().brand_id,null);
+  assert.equal(s.act().employer_context.source,"renholder_commute_pilot");
+  assert.equal(s.flow.openWorkCommute(),true);
+  assert.equal(s.opened[0].place_id,"lilleborg_fabrikker");
+  assert.equal(s.clock.currentMinutes,480,"selecting or opening the workplace does not move time");
+  assert.equal(s.flow.goToWork().reason,"workplace_arrival_required");
+  assert.equal(s.travel.getState().travelLog.length,0);
+  const destination=lilleborg(), quote=s.travel.previewMapTravel(destination);
+  assert.equal(quote.fromName,"Sagene");
+  assert.equal(quote.durationMinutes,14);
+  assert.equal(quote.arrivalMinute,494);
+  assert.equal(s.travel.takeMapTravel(destination,quote).ok,true);
+  assert.equal(s.flow.shiftStartLabel(),"Vent til kl. 09.00 og start vakta");
+  assert.equal(s.flow.goToWork().ok,true);
+  assert.equal(s.clock.currentMinutes,540);
+  assert.equal(s.flow.goToWork().reason,"workday_already_started");
+  assert.equal(s.started(),1);
+  s.clock.phase="morning";s.clock.dayIndex++;s.clock.currentMinutes=480;
+  assert.equal(s.flow.goToWork().reason,"workplace_arrival_required");
+});
+
+test("old and explicitly assigned cleaning jobs are not silently redirected", () => {
+  for(const job of [cleaning,{...cleaning,place_id:"different"},
+      {...cleaning,brand_id:"different"},{...cleaning,employer_id:"different"},
+      {...cleaning,employer_context:{placeId:"different"}}]) {
+    const s=scenario(job);
+    if(job!==cleaning) assert.equal(s.flow.selectMappedWorkplace("lilleborg_fabrikker"),false);
+    assert.equal(s.flow.mappedWorkplace(),null);
+    assert.equal(s.flow.goToWork().ok,true);
+    assert.equal(s.act(),job);
+  }
+});
+
+test("a finished Lilleborg shift unlocks a nearby free outdoor pause, not a second shift", () => {
+  const s=scenario(cleaning), work=lilleborg(), park=myralokka();
+  const catalog=[work,park];
+  s.w.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>catalog.find(p=>p.id===id),getPlaces:()=>catalog};
+  s.w.CivicationDailyMailBuilder={inspect:()=>({runtime:{items:[]}})};
+  const bridge=s.loadBridge();
+  s.flow.selectMappedWorkplace(work.id);
+  assert.equal(s.travel.takeMapTravel(work,s.travel.previewMapTravel(work)).ok,true);
+  assert.equal(s.flow.goToWork().ok,true);
+  assert.equal(s.flow.afterShift(),null);
+  s.completeToday();s.clock.phase="dinner";s.clock.currentMinutes=1020;
+  s.w.CivicationCalendar.getCurrentPhaseEndMinute=()=>1140;
+  assert.equal(s.flow.afterShift().destination.id,park.id);
+  s.setAction({slot:"lunch_task",isTaskGate:true});
+  assert.equal(s.flow.afterShift(),null,"do not recommend the park until a required task is handled");
+  assert.equal(s.flow.openAfterShift(),false);
+  s.setAction({slot:"private_lunch"});
+  bridge.openPlannedPlace=ctx=>{ s.opened.push(ctx); return true; };
+  assert.ok(s.flow.afterShift().minutes>0&&s.flow.afterShift().minutes<15);
+  assert.equal(s.flow.openAfterShift(),true);
+  assert.equal(s.travel.getState().travelLog.length,1);
+  const walk=s.travel.previewMapTravel(park);
+  assert.equal(s.travel.takeMapTravel(park,walk).ok,true);
+  const activity=bridge.outdoorActivityQuote(park.id,"outdoor");
+  assert.ok(activity);
+  assert.equal(bridge.completeOutdoorActivity(activity).ok,true);
+  assert.equal(bridge.completeOutdoorActivity(activity).ok,false);
+  assert.equal(bridge.getLeisureHistory().length,1);
+  assert.equal(bridge.getLeisureHistory()[0].costNok,0);
+  assert.equal(s.clock.currentMinutes,walk.arrivalMinute+15);
+  assert.equal(s.started(),1);
 });

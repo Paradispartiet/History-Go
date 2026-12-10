@@ -1351,7 +1351,7 @@
   }
 
   function afterShiftRoutePlan() {
-    const plan = W.CivicationDayFlow?.museumAfterShift?.();
+    const plan = W.CivicationDayFlow?.afterShift?.();
     const cal = W.CivicationCalendar, clock = cal?.getClock?.();
     const travel = W.CivicationTravelState;
     const nearby = plan?.destination;
@@ -1400,10 +1400,10 @@
     // A not-yet-loaded day queue is not evidence of free time.
     const runtime = W.CivicationDailyMailBuilder?.inspect?.()?.runtime;
     if (!Array.isArray(runtime?.items) || !calendar?.setClock) return null;
-    // At the end of the mapped museum shift, allow only its matching
+    // At the end of the mapped shift, allow only its matching
     // local activity during the dinner phase. Do not widen general leisure
     // hours or let this branch override tasks, appointments or an active show.
-    const afterShift = W.CivicationDayFlow?.museumAfterShiftActivity?.(placeId) === kind
+    const afterShift = W.CivicationDayFlow?.afterShiftActivity?.(placeId) === kind
       && clock?.cultureEventProgress?.dayIndex !== clock?.dayIndex && leisurePhaseAvailable(true);
     const destination = afterShift && W.CivicationHistoryGoPlaceLayer?.getCatalogPlace?.(placeId);
     const place = destination ? { id: placeId, name: destination.name,
@@ -1521,7 +1521,7 @@
   }
 
   function afterShiftActivityHtml(placeId) {
-    const kind = W.CivicationDayFlow?.museumAfterShiftActivity?.(placeId);
+    const kind = W.CivicationDayFlow?.afterShiftActivity?.(placeId);
     if (!kind) return "";
     const day = W.CivicationCalendar?.getClock?.()?.dayIndex;
     const receipt = getLeisureHistory().find(r => r.dayIndex === day && r.placeId === placeId && r.kind === kind);
@@ -2452,6 +2452,7 @@
     socialDepartureQuote,
     outdoorActivityQuote,
     afterShiftActivityHtml,
+    canTakeAfterShiftPause: () => leisurePhaseAvailable(true),
     afterShiftRoutePlan,
     cultureEventsToday,
     cultureProgramme,

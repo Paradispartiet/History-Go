@@ -690,11 +690,11 @@
         + '</div>';
     }
 
-    if (action.slot === "go_to_work" && window.CivicationDayFlow?.museumArrivalPending?.()) {
+    if (action.slot === "go_to_work" && window.CivicationDayFlow?.workplaceArrivalPending?.()) {
       return '<p>Du må komme fram til arbeidsstedet før vakta starter.</p>'
         + '<button type="button" class="civi-btn" data-civi-museum-commute>Gå til arbeidsstedet</button>';
     }
-    if (action.slot === "go_to_work" && window.CivicationDayFlow?.museumWorkplace?.()
+    if (action.slot === "go_to_work" && window.CivicationDayFlow?.mappedWorkplace?.()
         && typeof window.HG_CiviEngine?.answer !== "function") {
       return '<p role="status">Gjør vakta klar …</p>';
     }
@@ -736,8 +736,8 @@
         const forecast = activityForecastHtml(mailId, choiceId);
         return "<button class=\"civi-btn\" type=\"button\" data-civi-next-action-answer=\"1\" data-mail-id=\""
           + escapeHtml(mailId) + "\" data-choice-id=\"" + escapeHtml(choiceId) + "\">"
-          + escapeHtml(action.slot === "go_to_work" && window.CivicationDayFlow?.museumWorkplace?.()
-            ? (window.CivicationDayFlow?.museumShiftLabel?.() || "Start vakta") : (choice?.label || choiceId)) + (forecast ? "<br>" + forecast : "") + "</button>";
+          + escapeHtml(action.slot === "go_to_work" && window.CivicationDayFlow?.mappedWorkplace?.()
+            ? (window.CivicationDayFlow?.shiftStartLabel?.() || "Start vakta") : (choice?.label || choiceId)) + (forecast ? "<br>" + forecast : "") + "</button>";
       }).join("")
       + "</div>";
   }
@@ -973,7 +973,12 @@
     const initialRebuild = runtimeNeedsRebuild(initialInspection, active);
     if (existing && !initialRebuild.needsRebuild) return { ok: true, action: existing, stage: "current" };
 
-    const advanceResult = existing && initialRebuild.needsRebuild
+    // A reload immediately after accepting a mapped job can restore the
+    // position before its first daily queue has been saved. Build that queue
+    // in place; an empty morning is not permission to skip the commute.
+    const recoverMappedMorning = phase === "morning" && initialRebuild.needsRebuild
+      && window.CivicationDayFlow?.mappedWorkplace?.(active);
+    const advanceResult = (existing && initialRebuild.needsRebuild) || recoverMappedMorning
       ? { advanced: false, action: null, reason: initialRebuild.reason }
       : await advanceUntilNextRealAction();
     let current = existing && initialRebuild.needsRebuild ? null : (advanceResult?.action || getCurrentAction());
@@ -1374,7 +1379,7 @@
       const commute = target.closest("[data-civi-museum-commute]");
       if (commute && modal.contains(commute)) {
         event.preventDefault();
-        if (window.CivicationDayFlow?.openMuseumCommute?.()) close();
+        if (window.CivicationDayFlow?.openWorkCommute?.()) close();
         return;
       }
 

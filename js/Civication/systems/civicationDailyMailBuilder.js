@@ -2136,8 +2136,20 @@
     const items = Array.isArray(runtime?.items) ? runtime.items : [];
     const workRows = items.filter(row =>
       WORK_PHASES.has(norm(row?.phase || row?.event?.phase_tag)) && row?.optional !== true);
-    if (!workRows.length) return false;
-    return workRows.every(row => norm(row?.status) === "answered" || row?.suppressed_duplicate === true);
+    const answered = row => norm(row?.status) === "answered" && row?.suppressed_duplicate !== true;
+    // A once-only planned case can be encountered again when its plan cursor
+    // has not caught up. The phase controller already ignores that exact
+    // resolved inbox copy. Treat it as retired, not as today's work done.
+    const retiredPlannedRow = row => {
+      const event = row?.event;
+      if (row?.status !== "queued" || event?.source_type !== "planned" || event?.repeatable === true) return false;
+      const id = norm(event?.id);
+      if (!id) return false;
+      const mail = window.CivicationMailEngine?.getMail?.(id);
+      return mail?.resolved === true || norm(mail?.status).toLowerCase() === "resolved";
+    };
+    return workRows.some(answered)
+      && workRows.every(row => answered(row) || row?.suppressed_duplicate === true || retiredPlannedRow(row));
   }
 
   // Øk arbeidsdag-telleren når (og bare når) arbeidsdagen faktisk fullføres.
@@ -2358,7 +2370,7 @@
     // threadKey ut av dagskøen, slik at samme case ikke dukker opp igjen i en
     // senere fase. Besvarte rader røres ikke (historikk bevares).
     const answeredEvent = runtime.items?.[foundIndex]?.event || {};
-    if (answeredEvent.go_to_work === true && window.CivicationDayFlow?.museumArrivalPending?.(getActive())) return null;
+    if (answeredEvent.go_to_work === true && window.CivicationDayFlow?.workplaceArrivalPending?.(getActive())) return null;
     const answeredThreadKey = norm(answeredEvent.thread_key) || threadKeyForMail(answeredEvent);
     if (answeredThreadKey) {
       for (let i = 0; i < items.length; i += 1) {
@@ -2476,10 +2488,10 @@
     const kind = eventObj?.go_to_work === true ? "commute"
       : window.CivicationSharedPriceCase?.isLinked?.(eventObj) ? "price" : null;
     // Refuse stale buttons and direct inbox answers before any queue or clock write.
-    if (kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind)) {
+    if (kind && (window.CivicationLifestoryUI?.workStoryCheckpoint?.(kind) || window.CivicationLifestoryUI?.retailCheckpoint?.(kind))) {
       return { ok: false, reason: "story_checkpoint_pending" };
     }
-    if (kind === "commute" && window.CivicationDayFlow?.museumArrivalPending?.(getActive())) {
+    if (kind === "commute" && window.CivicationDayFlow?.workplaceArrivalPending?.(getActive())) {
       return { ok: false, reason: "workplace_arrival_required" };
     }
     // Story flags are written by markAnswered before the inner answer. Keep

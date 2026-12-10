@@ -482,6 +482,40 @@
 
   // Authored order is not a second clock. An overdue choice stays playable
   // (notably in old saves); a future choice cannot be acted on or shown on the map.
+  function onMappedCleaningMorning() {
+    if (EXPLICIT_ROLE_ID || shellStoryUnavailable() || getShellDay() !== state?.kalenderDag) return false;
+    const active = window.CivicationState?.getActivePosition?.();
+    return active?.employer_context?.source === "renholder_commute_pilot"
+      && window.CivicationDayFlow?.mappedWorkplace?.(active)?.id === "lilleborg_fabrikker"
+      && window.CivicationCalendar?.getPhase?.() === "morning";
+  }
+
+  function waitsForCleaningShift(scene) {
+    const target = storyTargetPhase(scene);
+    return !!target && target !== "morning" && onMappedCleaningMorning();
+  }
+
+  function workStoryCheckpoint(kind) {
+    if (kind === "commute" && onMappedCleaningMorning() && !state.dagFerdig) {
+      const scene = window.CivicationLifestoryRunner?.selectNextScene?.(state, content);
+      if (storyTargetPhase(scene) === "morning"
+          && content?.threads?.some(t => t.id === scene.threadId && t.type === "privatliv")) {
+        return { subject: "Før du går til Lilleborg",
+          body: "Gjør morgenvalget i Min dag før du drar på jobb." };
+      }
+    }
+    return retailCheckpoint(kind);
+  }
+
+  function renderCleaningShiftWait() {
+    const pending = window.CivicationDayFlow?.workplaceArrivalPending?.();
+    const title = pending ? "Første stopp: Lilleborg" : "Du er framme på Lilleborg";
+    const body = pending ? "Gå til arbeidsstedet før du tar fatt på dagens oppgaver."
+      : "Start vakta når du er klar. Historien fortsetter når arbeidsdagen er i gang.";
+    return '<section class="civi-lifestory-scene" data-cleaning-shift-wait><h3>' + title + '</h3><p>' + body + '</p>'
+      + '<button class="civi-btn primary" type="button" data-lifestory-next-action>Se neste gjøremål</button></section>';
+  }
+
   function storyWaitPhase(scene) {
     const target = storyTargetPhase(scene);
     if (!target || target === "morning" || (!isRetailRhythmPilot() && !isJoblessStoryDay() && !hasMuseumPrivateRhythm(scene))) return null;
@@ -657,7 +691,7 @@
   window.addEventListener("civi:dayCalendarReady", refreshDayEvent);
   for (const event of ["civi:cultureAgendaChanged", "civi:travelStateUpdated", "civi:placeCatalogLoaded"]) {
     window.addEventListener(event, () => {
-      if (getPanel()?.querySelector("[data-jobless-wait], [data-retail-wait], [data-museum-private-wait]")) render();
+      if (getPanel()?.querySelector("[data-jobless-wait], [data-retail-wait], [data-museum-private-wait], [data-cleaning-shift-wait]")) render();
     });
   }
   window.addEventListener("civi:cultureOccupationChanged", render);
@@ -679,7 +713,7 @@
   function refreshDayEvent() {
     if ((isJoblessRhythmPilot() && getPanel()?.querySelector("[data-jobless-wait]"))
         || (hasRetailCalendarRhythm() && getPanel()?.querySelector("[data-retail-wait]"))
-        || getPanel()?.querySelector("[data-museum-private-wait]")) { render(); return; }
+        || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-shift-wait]")) { render(); return; }
     if (shellStory?.status === "unavailable") { render(); return; }
     // A day-end inbox action can become pending after Min dag was first
     // rendered. Refresh only the finished-day summary so the real "Åpne
@@ -810,7 +844,7 @@
     choiceActionDepth += 1;
     try {
       const scene = content.scenes.find((s) => s.id === sceneId);
-      if (storyWaitPhase(scene) || storyDeferredByCulture(scene)) return false;
+      if (waitsForCleaningShift(scene) || storyWaitPhase(scene) || storyDeferredByCulture(scene)) return false;
       const valg = scene ? (scene.valg || []).find((c) => c.id === choiceId) : null;
       const before = snapshotMetersAndRelations();
       const result = Runner.applyChoice(state, content, sceneId, choiceId);
@@ -2663,7 +2697,7 @@
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
         : (cultureHold || (view.dagFerdig ? (needsClose ? renderCalendarWait("day_end") : summaryHtml)
-          : (view.scene ? (storyWait ? (jobless || hasMuseumPrivateRhythm(view.scene) || (retail && storyWait !== "forenoon")
+          : (view.scene ? (waitsForCleaningShift(view.scene) ? renderCleaningShiftWait() : storyWait ? (jobless || hasMuseumPrivateRhythm(view.scene) || (retail && storyWait !== "forenoon")
             ? renderCalendarWait(storyWait) : renderRetailWait(storyWait))
           : sharedPrice || sharedPriceLoading(view.scene)
             ? renderSharedPriceCase(sharedPrice) : renderSceneHtml(view.scene)) : renderEmptyPhaseHtml()))))
@@ -3044,7 +3078,7 @@
 
   window.CivicationLifestoryUI = {
     render, refresh: render, getCurrentSceneInfo, getRoleSuggestion, getDaySyncState,
-    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, calendarStoryCheckpoint, reservesJoblessStoryMail, isJoblessRhythmPilot, hasRetailCalendarRhythm
+    getPendingWaveAEvent, answerWaveAChoice, retailCheckpoint, workStoryCheckpoint, calendarStoryCheckpoint, reservesJoblessStoryMail, isJoblessRhythmPilot, hasRetailCalendarRhythm
   };
 })();
 

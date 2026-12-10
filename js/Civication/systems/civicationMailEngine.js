@@ -340,10 +340,23 @@
   }
 
 
+  function trimInbox(items) {
+    if (items.length <= MAX_INBOX) return items.slice();
+    // A compatibility sync can provide a full list of older, resolved
+    // messages while a fresh actionable message exists only in this store.
+    // Keep the open action instead of evicting it to preserve old history.
+    const keep = new Set(items.filter(isActiveThreadItem).slice(0, MAX_INBOX));
+    for (const item of items) {
+      if (keep.size >= MAX_INBOX) break;
+      keep.add(item);
+    }
+    return items.filter(item => keep.has(item));
+  }
+
   function mergeByIdPreserveHistory(existingItems, incomingItems) {
     const existing = Array.isArray(existingItems) ? existingItems.slice() : [];
     const incoming = Array.isArray(incomingItems) ? incomingItems : [];
-    if (!incoming.length) return existing.slice(0, MAX_INBOX);
+    if (!incoming.length) return trimInbox(existing);
 
     const map = new Map();
     existing.forEach((item) => {
@@ -377,7 +390,7 @@
       ordered.push(item);
     }
 
-    return ordered.slice(0, MAX_INBOX);
+    return trimInbox(ordered);
   }
 
   // Defensivt sikkerhetsnett når meldingslisten bygges: skulle to AKTIVE

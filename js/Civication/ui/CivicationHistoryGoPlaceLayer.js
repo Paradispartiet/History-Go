@@ -1308,8 +1308,31 @@
     const clock = window.CivicationCalendar?.getClock?.();
     status.hidden = !location || location.status !== "arrived" ||
       !Number.isInteger(location.calendarMinute) || location.dayIndex !== clock?.dayIndex;
-    status.textContent = status.hidden ? "" :
-      `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
+    if (status.hidden) {
+      status.textContent = "";
+      return;
+    }
+    const label = `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
+    const bridge = /** @type {any} */ (window).CivicationSpatialDayBridge;
+    if (!location.placeId || typeof bridge?.openPlannedPlace !== "function") {
+      status.textContent = label;
+      return;
+    }
+    const refocus = status.contains(document.activeElement);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "civi-btn";
+    button.dataset.civiArrivalPlace = location.placeId;
+    button.textContent = "Vis stedet på kartet";
+    button.addEventListener("click", () => {
+      const current = travel.getCurrentLocation?.();
+      const today = window.CivicationCalendar?.getClock?.()?.dayIndex;
+      if (travel.getActiveMapTrip?.() || current?.status !== "arrived" || current.dayIndex !== today
+          || current.placeId !== location.placeId || current.dayIndex !== location.dayIndex) return;
+      bridge.openPlannedPlace({ place_id: current.placeId, label: current.placeName, purpose: "location" });
+    });
+    status.replaceChildren(label, " ", button);
+    if (refocus) button.focus({ preventScroll: true });
   }
 
   document.addEventListener("DOMContentLoaded", scheduleRender);

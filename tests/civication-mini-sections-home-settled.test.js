@@ -362,6 +362,13 @@ run();
   assert.ok(!w.document.body.classList.contains("civi-mapmode"));
   assert.match($("#civiDayArrival").textContent,/Jernbanetorget kl\. 08:50/);
   assert.equal($("#civiDayArrival").hidden,false);
+  const reopen = $("#civiDayArrival [data-civi-arrival-place]");
+  assert.equal(reopen.textContent,"Vis stedet på kartet");
+  reopen.click();
+  assert.equal($("#civiHgPlaceMenuTitle").textContent,"Jernbanetorget");
+  assert.equal(w.CivicationCalendar.getClock().currentMinutes,530);
+  assert.equal(w.CivicationTravelState.getState().travelLog.length,1,"reopening is not travel");
+  $('[data-place-action="day"]').click();
   assert.equal(w.localStorage.getItem("visited_places"),null);
   assert.equal(w.CivicationNextActionSelector.getCurrent().id,"planned-meeting",
     "arriving does not consume or finish the pending activity");

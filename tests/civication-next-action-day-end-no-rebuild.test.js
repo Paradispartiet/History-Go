@@ -35,8 +35,36 @@ async function check(existingAction) {
   assert.equal(enqueueCalls, 0, "NextAction must not enqueue earlier mails at day end");
 }
 
+async function restoresMappedCommuteBeforePhaseAdvance() {
+  const active = { career_id: "naeringsliv", role_key: "renholder", place_id: "lilleborg_fabrikker" };
+  const firstMail = { id: "first-commute", slot: "go_to_work", phase: "morning", status: "queued" };
+  let current = null, startCalls = 0, phaseAdvances = 0;
+  const win = {
+    addEventListener() {},
+    dispatchEvent() {},
+    CivicationState: { getActivePosition: () => active },
+    CivicationCalendar: { getPhase: () => "morning" },
+    CivicationDayFlow: { mappedWorkplace: job => job === active ? { id: active.place_id } : null },
+    CivicationDayProgression: {
+      inspect: () => ({ phase: "morning", canAdvance: !current, nextPhase: "forenoon" }),
+      advancePhaseIfReady: async () => { phaseAdvances += 1; return { advanced: true }; }
+    },
+    CivicationNextActionSelector: { getCurrent: () => current },
+    CivicationDailyMailBuilder: {
+      inspect: () => ({ runtime: null }),
+      startToday: async opts => { assert.equal(opts.active, active); startCalls += 1; current = firstMail; return {}; }
+    }
+  };
+  vm.runInNewContext(source, { window: win, Event, setTimeout, document: { readyState: "loading", addEventListener() {} }, console });
+  const result = await win.CivicationNextActionUI.prepareNextActionSurface();
+  assert.equal(result.action, firstMail, "recover the actual commute action, not a new phase");
+  assert.equal(startCalls, 1);
+  assert.equal(phaseAdvances, 0, "an unbuilt morning is not an answered morning");
+}
+
 (async () => {
   await check({ source: "day_phase_advance", id: "start_new_day:day_end", subject: "Start ny dag" });
   await check(null);
+  await restoresMappedCommuteBeforePhaseAdvance();
   console.log("Civication next-action day-end rebuild guard passed");
 })().catch(error => { console.error(error); process.exitCode = 1; });
