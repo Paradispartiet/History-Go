@@ -219,6 +219,7 @@
     const rows2 = Array.isArray(stories) ? stories : [];
     if (!rows2.length) return "";
     const items = rows2.map((story) => {
+      var _a, _b;
       const fullStory = text4(story == null ? void 0 : story.story);
       const summary = text4(story == null ? void 0 : story.summary);
       const hasBoth = Boolean(fullStory && summary && summary !== fullStory);
@@ -244,6 +245,7 @@
           <h4 class="pc-story-title">${escapeHtml4(story == null ? void 0 : story.title)}</h4>
         </header>
         ${hasBoth ? `<p class="pc-story-lede">${escapeHtml4(summary)}</p>` : ""}
+        ${((_b = (_a = runtime4.HGStories) == null ? void 0 : _a.renderIllustration) == null ? void 0 : _b.call(_a, story)) || ""}
         <div class="pc-story-body">${escapeHtml4(bodyText)}</div>
         ${related.length ? `<div class="pc-story-related">${related.join("")}</div>` : ""}
         ${tags.length ? `<div class="pc-story-tags">${tags.map((tag) => `<span class="pc-story-tag">#${escapeHtml4(tag)}</span>`).join("")}</div>` : ""}
