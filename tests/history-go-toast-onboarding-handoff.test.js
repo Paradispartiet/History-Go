@@ -246,7 +246,8 @@ for (const active of [true, false]) {
 // It is not an earned visit or a mission and cannot replace an active mission.
 {
   const file = path.join(__dirname, "..", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
-  const civi = harness({ isCivication:true });
+  const tabStorage = new Map();
+  const civi = harness({ isCivication:true, tabStorage });
   vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, { filename: file });
   civi.context.CivicationCalendar = { getClock: () => ({ currentMinutes: 495 }) };
   civi.context.showToast("Privat påminnelse fra Civication", 1600);
@@ -265,7 +266,7 @@ for (const active of [true, false]) {
   different.tick(600);
   assert.equal(different.toastText(), undefined, "a different URL does not announce the trip");
 
-  const history = harness({ storage: civi.storage, greeted: false, ready: false });
+  const history = harness({ storage: civi.storage, tabStorage, greeted: false, ready: false });
   history.storage.delete("hg_onboarding_shown_v1");
   Object.assign(history.context.location, { pathname: "/History-Go/index.html", hash: "#/place/jernbanetorget" });
   assert.equal(history.context.HGCivicationMode.isMapArrivalRoute(), true);
@@ -284,6 +285,14 @@ for (const active of [true, false]) {
   history.context.HGCivicationMode.render();
   history.tick(500);
   assert.match(history.toastText(), /Spillklokka i Civication står på 08:15/);
+  history.context.showToast("Separat melding som skal bli stående");
+  history.context.location.hash = "#/quiz/jernbanetorget";
+  history.context.HGCivicationMode.render();
+  assert.equal(history.toast.style.display, "none", "the clock should not cover quiz choices");
+  assert.match(strip.innerHTML, /map-return-clock">Spilltid 08:15/);
+  history.tick(120);
+  assert.equal(history.toastText(), "Separat melding som skal bli stående");
+  history.context.location.hash = "#/place/jernbanetorget";
   history.context.HGCivicationMode.render();
   history.fire("hashchange");
   history.tick(16000);

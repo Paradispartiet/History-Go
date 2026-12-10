@@ -531,6 +531,10 @@ body.hg-app:has(> :is(#quizModal, #quizSummaryModal)) > #hgCivicationModeToast[d
   text-overflow: ellipsis;
 }
 
+body.hg-app:has(> :is(#quizModal, #quizSummaryModal)) > #hgCivicationModeToast[data-map-return="true"] .map-return-origin{
+  display: none;
+}
+
 @media (max-width: 640px){
   body.hg-app:has(> #hgCivicationModeToast[data-map-return="true"]) > :is(#quizModal, #quizSummaryModal) .modal-body{
     max-height: calc(100dvh - 20px - var(--hg-map-return-quiz-space));

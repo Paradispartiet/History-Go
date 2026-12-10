@@ -38,6 +38,10 @@ function isWaitingForIndexAppReady() {
     && !document.body.classList.contains("hg-loaded");
 }
 
+function isHistoryGoQuizRoute() {
+  return /^#\/quiz\/[^/?#]+/.test(window.location?.hash || "");
+}
+
 function onboardingBlocksToasts() {
   const modal = document.getElementById("hgOnboardingModal");
   if (modal && modal.getAttribute("aria-hidden") !== "true") return true;
@@ -47,7 +51,8 @@ function onboardingBlocksToasts() {
     const mission = JSON.parse(localStorage.getItem("hg_civication_mode_v1") || "null");
     if (mission && mission.active === true) return false;
   } catch {}
-  if (/** @type {any} */ (window).HGCivicationMode?.isMapArrivalRoute?.()) return false;
+  const mode = /** @type {any} */ (window).HGCivicationMode;
+  if (mode?.isMapArrivalRoute?.() || (isHistoryGoQuizRoute() && mode?.hasOwnedMapReturn?.())) return false;
   // A first-visit modal is scheduled shortly after appReady. Do not consume
   // queued messages invisibly behind it before it has had time to open.
   try {
@@ -216,6 +221,7 @@ earlyToastQueue.forEach((args) => {
   const W = /** @type {any} */ (window), KEY = "hg_civication_mode_v1", ROOT = "hgCivicationModeToast";
   const MAP_RETURN_KEY = "hg_civi_map_return_v1", MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
   const MAP_RETURN_TAB_KEY = "hg_civi_map_return_tab_v1";
+  const MAP_CLOCK_TOAST_KEY = "civication:map-clock";
   const s = (v) => v == null ? "" : String(v).trim();
   const j = (k, f = {}) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? f; } catch { return f; } };
   const a = (v) => Array.isArray(v) ? v.map(s).filter(Boolean) : (s(v) ? [s(v)] : []);
@@ -258,16 +264,19 @@ earlyToastQueue.forEach((args) => {
     n.setAttribute("data-map-return", "true");
     n.setAttribute("aria-label", "Tilbake fra History Go");
     const clock = pausedClock(v);
+    // The dock already shows the paused clock. Do not cover quiz choices
+    // with the same information, or change unrelated notifications.
+    if (isHistoryGoQuizRoute()) dismissToastByKey(MAP_CLOCK_TOAST_KEY);
     // A fresh inbound map trip can carry its own short message. Do not
     // replay pending job/private toasts or count it as a physical visit.
     if (clock && !isWaitingForIndexAppReady() && v.clock_notice_shown !== true && isMapArrivalRoute(v)) {
       try {
         localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...v, clock_notice_shown: true }));
-        showToast(`Spillklokka i Civication står på ${clock}. Denne avstikkeren bruker ikke spilltid.`);
+        showToast(`Spillklokka i Civication står på ${clock}. Denne avstikkeren bruker ikke spilltid.`, { key: MAP_CLOCK_TOAST_KEY });
       } catch {}
     }
     const returnFocused = n.contains?.(document.activeElement);
-    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>Fra Civication-kartet${clock ? ` · kl. ${clock}` : ""}</small><strong>${esc(v.place_name || v.place_id)}</strong></span></div><button type="button" class="return" data-return>Tilbake til Civication</button></div>`;
+    n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>${clock ? `<span class="map-return-origin">Fra Civication-kartet · </span><span class="map-return-clock">Spilltid ${clock}</span>` : "Fra Civication-kartet"}</small><strong>${esc(v.place_name || v.place_id)}</strong></span></div><button type="button" class="return" data-return>Tilbake til Civication</button></div>`;
     if (returnFocused) {
       const returnButton = /** @type {HTMLButtonElement | null} */ (n.querySelector("button[data-return]"));
       returnButton?.focus({ preventScroll: true });

@@ -182,7 +182,16 @@ test("all four always-present footer actions respond before and after selection,
     w.document.querySelector('[data-route-action="go"]').click();
     assert.equal(calls.route.at(-1), "torggata");
     press("pcQuiz");
-    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "the fallback is only for Routes");
+    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "a plain History Go quiz must use the active card");
+    w.HGCivicationMode = { hasOwnedMapReturn: () => false, isMapArrivalRoute: () => true };
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "another tab cannot use the detour fallback");
+    w.HGCivicationMode = { hasOwnedMapReturn: () => true, isMapArrivalRoute: () => false };
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "another route cannot use the detour fallback");
+    w.HGCivicationMode.isMapArrivalRoute = () => true;
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/torggata", "the detour opens its own place even while its card is reloading");
 
     // Neither the plain map nor an unknown place may inherit the last place.
     const drawerBefore = calls.drawer;
@@ -190,6 +199,8 @@ test("all four always-present footer actions respond before and after selection,
     press("pcRoute");
     w.HGAppRouter.parseHash = () => ({name:"place",params:["missing"]});
     press("pcRoute");
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/torggata", "an unknown place stays unresolved even in a detour");
     assert.equal(calls.drawer, drawerBefore + 2);
     assert.equal(w.document.querySelector("#pcRouteMenu"), null);
     assert.equal(w.__HG_FOOTER_ACTIONS_BOUND__, true);

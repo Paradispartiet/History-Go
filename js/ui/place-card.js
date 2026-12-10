@@ -2753,7 +2753,8 @@ function getFooterActionPlace(allowPendingPlaceRoute = false) {
     || { id, name: String(document.getElementById("pcTitle")?.textContent || id) };
   if (!allowPendingPlaceRoute) return null;
   // A same-page map transition can temporarily clear the visible card.
-  // On an explicit place route, Routes still belongs to that known place.
+  // Use only the explicit canonical place, never a previous card. A pending
+  // Quiz place is accepted only during its own Civication detour.
   // A plain map route (or an unresolved ID) keeps the global routes drawer.
   try {
     const route = window.HGAppRouter?.parseHash?.();
@@ -2783,7 +2784,9 @@ function bindFooterActionsOnce() {
     if (!button?.closest(".app-footer")) return;
     e.preventDefault();
     e.stopPropagation();
-    const place = getFooterActionPlace(button.id === "pcRoute");
+    const mode = window.HGCivicationMode;
+    const detourQuiz = button.id === "pcQuiz" && mode?.hasOwnedMapReturn?.() === true && mode?.isMapArrivalRoute?.() === true;
+    const place = getFooterActionPlace(button.id === "pcRoute" || detourQuiz);
     if (button.id === "pcRoute") {
       const alreadyOpen = Boolean(document.getElementById("pcRouteMenu"));
       closeRoute();
