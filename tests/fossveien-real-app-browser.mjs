@@ -204,11 +204,18 @@ try {
       const fishRefs=read('reports/place-production/fossveien-fish-image-provenance-20261206.json');
       const natureButton = () => page.locator("#pcFaunaIcon:visible");
       await natureButton().waitFor({state:'visible',timeout:45000});
-      await natureButton().click({timeout:15000});
+      const collection = page.locator('.hg-popup.placecard-round-popup:visible').filter({has:page.locator('[data-visual-round-item="emne_fauna_laks"]')});
       for(const asset of fishRefs){
-        const member=page.locator('[data-place-fauna="'+asset.id+'"]:visible').first();
-        if(!(await member.isVisible()))await natureButton().click({timeout:15000});
-        await member.waitFor({state:'visible',timeout:45000});
+        // The canonical collection uses data-visual-round-item. Closing an
+        // individual species can return to the still-open collection.
+        // Never click through that modal to reopen the underlying round.
+        if(!(await collection.isVisible())) {
+          await natureButton().click({timeout:15000});
+        }
+        await collection.waitFor({state:'visible',timeout:15000});
+        const member=collection.locator('[data-visual-round-item="'+asset.id+'"]');
+        await member.waitFor({state:'visible',timeout:15000});
+        assert.equal(await member.count(),1,'Duplicate canonical fauna item: '+asset.id);
         await member.click({timeout:15000});
         const modal=page.locator('#natureCard:visible');
         await modal.waitFor({state:'visible',timeout:30000});
@@ -217,6 +224,12 @@ try {
         assert.ok((await modal.locator('.nature-card-image-credit').innerText()).includes(asset.credit));
         await page.screenshot({path:`${outDir}/${mode.name}-${asset.id}.png`});
         await modal.locator('.nature-card-close').click({timeout:15000});
+        await modal.waitFor({state:'hidden',timeout:15000});
+        console.log('PASS',mode.name,'canonical fauna member',asset.id,'with credit and disclosure');
+      }
+      if(await collection.isVisible()){
+        await collection.locator('[data-close-popup]').click({timeout:15000});
+        await collection.waitFor({state:'hidden',timeout:15000});
       }
       await settleQuizBeforeNavigation();
       await page.reload({waitUntil:'domcontentloaded',timeout:90000});
