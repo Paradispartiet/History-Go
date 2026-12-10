@@ -31,6 +31,10 @@ const q=id=>bridge.cultureEventQuote(id),clock=()=>cal.getClock(),wallet=()=>sta
 const day=(dayIndex,phase,currentMinutes)=>cal.setClock({startDateISO:"2026-12-09",dayIndex,phase,currentMinutes,shiftStartMinutes:480,dailyFlags:{},cultureEventProgress:null});
 function arrive(p){
   const route=travel.previewMapTravel(p);
+  if(route.reason==="already_here"){
+    assert.equal(travel.estimateMapTravelMinutes(p.id),0);
+    return;
+  }
   assert.equal(route.ok,true);
   assert.equal(travel.takeMapTravel(p,route).ok,true);
   assert.equal(clock().currentMinutes,route.arrivalMinute);

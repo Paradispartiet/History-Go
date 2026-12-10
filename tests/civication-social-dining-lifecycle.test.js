@@ -53,6 +53,11 @@ const menu={restaurant:{id:"fixture-db-engebret",slug:"engebret-cafe-oslo",name:
 function arriveEarlier(place,phase,minute){
   cal.setClock({phase:"lunch",currentMinutes:780});
   const q=travel.previewMapTravel(place);
+  if(q.reason==="already_here"){
+    assert.equal(travel.estimateMapTravelMinutes(place.id),0);
+    cal.setClock({phase,currentMinutes:minute});
+    return;
+  }
   assert.equal(q.ok,true);
   assert.equal(travel.estimateMapTravelMinutes(place.id),q.durationMinutes);
   assert.equal(q.durationMinutes>15,true,"real catalog travel is not a fixed 15-minute trip");

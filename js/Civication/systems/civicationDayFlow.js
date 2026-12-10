@@ -428,9 +428,71 @@
     }
   }
 
+  function homeWalkPlan() {
+    const travel = window.CivicationTravelState;
+    const bridge = window.CivicationSpatialDayBridge;
+    const clock = calendar()?.getClock?.();
+    const home = travel?.getMapHome?.();
+    const here = travel?.getCurrentLocation?.();
+    if (!home || !bridge || !clock || here?.status !== "arrived" || here.dayIndex !== clock?.dayIndex
+        || !["lunch", "afternoon", "dinner", "evening"].includes(clock.phase)
+        || clock.cultureEventProgress?.dayIndex === clock.dayIndex
+        || travel.getActiveMapTrip?.()) return null;
+    if (here.placeId === home.id) return { atHome: true };
+    if (!Array.isArray(window.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
+        || !bridge.canTakeAfterShiftPause?.()) return null;
+    const quote = travel.previewMapTravel?.(home);
+    if (!Number.isInteger(quote?.durationMinutes) || quote.durationMinutes < 1) return null;
+    return { home, quote, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
+  }
+
+  function renderHomeWalk() {
+    const doc = window.document;
+    const heading = doc?.getElementById?.("civiDayHeading");
+    if (!heading) return;
+    const existing = doc.getElementById("civiHomeWalk");
+    const plan = homeWalkPlan();
+    if (!plan) { existing?.remove(); return; }
+    const quote = plan.quote;
+    const allowed = quote?.ok === true && !quote.crossesPhase && !plan.conflict;
+    const text = plan.atHome ? "Du er hjemme på Sagene."
+      : plan.conflict ? `Går du hjem nå, kan det bli for knapt med tid til ${plan.conflict.title}.`
+      : allowed ? `Fra ${quote.fromName} til hjemmet på Sagene: ca. ${quote.durationMinutes} min til fots. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
+      : `Ca. ${quote.durationMinutes} min hjem til fots. Hjemturen får ikke plass i denne delen av dagen.`;
+    if (existing?.dataset.signature === text) return;
+    const section = existing || doc.createElement("section");
+    section.id = "civiHomeWalk";
+    section.className = "civi-day-detours";
+    section.setAttribute("aria-label", "Hjemreise");
+    section.dataset.signature = text;
+    const description = doc.createElement("p");
+    description.textContent = text;
+    const refocus = section.contains(doc.activeElement);
+    section.replaceChildren(description);
+    if (allowed) {
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.className = "civi-btn";
+      button.textContent = "Gå hjem til Sagene";
+      button.addEventListener("click", () => {
+        const fresh = homeWalkPlan();
+        if (!fresh?.quote?.ok || fresh.quote.crossesPhase || fresh.conflict) return;
+        window.CivicationTravelState.takeMapTravel(fresh.home, quote);
+        renderHomeWalk();
+      });
+      section.append(button);
+    }
+    if (!existing) heading.after(section);
+    if (refocus) {
+      description.tabIndex = -1;
+      (section.querySelector("button") || description).focus({ preventScroll: true });
+    }
+  }
+
   function renderMappedWorkday() {
     renderWorkCommute();
     renderAfterShift();
+    renderHomeWalk();
   }
 
   // Spilleren går til jobb fra morgenfasen: start arbeidsdag-runtime og flytt

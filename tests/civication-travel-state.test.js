@@ -283,7 +283,26 @@ assert.equal(travel.previewMapTravel(library).reason,"phase","arrival on a phase
 assert.equal(travel.takeMapTravel(library,travel.previewMapTravel(library)).reason,"phase");
 assert.equal(cal.getClock().currentMinutes,895);
 cal.setClock({dayIndex:8,currentMinutes:480,phase:"morning"});
-assert.equal(travel.previewMapTravel(library).durationMinutes,55,"a new day starts at the simulated home, not at yesterday’s destination");
+assert.equal(travel.previewMapTravel(library).durationMinutes,5,"the new day starts where the player actually stayed");
+assert.equal(travel.getCurrentLocation().carriedFromDayIndex,7);
+assert.equal(travel.getState().currentLocation.dayIndex,7,"the recorded arrival is not rewritten");
+assert.equal(travel.getState().travelLog.length,1,"a morning rollover is not another trip");
+{
+  const home = travel.getMapHome();
+  assert.notEqual(home.id,"sagene","the home anchor is not the public History Go place");
+  cal.setClock({ dayIndex:7, currentMinutes:1140, phase:"evening" });
+  const walk = travel.previewMapTravel(home);
+  assert.equal(walk.durationMinutes,50);
+  assert.equal(travel.takeMapTravel(home,walk).ok,true);
+  assert.equal(travel.getCurrentLocation().origin,"simulated_home");
+  assert.equal(cal.getClock().currentMinutes,1190);
+  assert.equal(travel.takeMapTravel(home,walk).reason,"already_here");
+  cal.setClock({ dayIndex:8, currentMinutes:480, phase:"morning" });
+  assert.equal(travel.previewMapTravel(library).durationMinutes,55);
+  assert.equal(travel.previewMapTravel(library).fromId,home.id);
+  assert.equal(travel.getState().travelLog.length,2);
+  travel.setState(current);
+}
 cal.setClock({dayIndex:7,phase:"lunch",currentMinutes:895});
 cal.setPhase("day_end");
 assert.equal(travel.previewMapTravel(museum).reason,"phase");
@@ -303,6 +322,7 @@ assert.equal(cal.getClock().dayIndex, 7);
 // registers an activity, trip, appointment answer or calendar write.
 {
   cal.setClock({ dayIndex: 8, phase: "lunch", currentMinutes: 730 });
+  travel.setState({...travel.getState(),currentLocation:null}); // Separate, fresh home-origin forecast.
   // Synthetic coordinates intentionally give 15 minutes from the simulated home.
   const destination = { id:"deichman_bjorvika",name:"Deichman Bjørvika",lat:59.9299,lon:10.7516 };
   global.CivicationHistoryGoPlaceLayer={getCatalogPlace:id=>id===destination.id?destination:null};
@@ -447,12 +467,13 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.deepEqual(localStorage.writes, ["hg_civi_calendar_v1", "hg_civi_calendar_v1"]);
   assert.equal(bridge.outdoorActivityQuote("deichman_bjorvika", "library_read"), null);
   cal.setClock({ dayIndex: 9, currentMinutes: 730 });
-  assert.equal(leisure().length, 0, "yesterday's location is not today's confirmed arrival");
+  assert.ok(leisure().some(row => row.id === "deichman_bjorvika" && row.travelMinutes === 0), "a settled location is still usable the next day");
 
   // MUNCH pilot: the canonical simulated date controls the free evening,
   // not the computer clock or a claimed real-world ticket.
   const museumPlace = { id: "munch_museet", name: "MUNCH", category: "kunst", lat: 59.906106, lon: 10.755350 };
   function arriveMuseumEarlier(){
+    travel.setState({...travel.getState(),currentLocation:null}); // Independent museum-date scenario.
     cal.setClock({phase:"lunch",currentMinutes:780});
     const q=travel.previewMapTravel(museumPlace);
     assert.equal(q.ok,true);
@@ -492,6 +513,7 @@ assert.equal(cal.getClock().dayIndex, 7);
   scope.CivicationCityMap = { get: id => id === field.id
     ? { buildingTypeId: "building_district_sports_park", mapFunction: "sport_memory_place" }
     : null };
+  travel.setState({...travel.getState(),currentLocation:null}); // Independent training scenario.
   cal.setClock({ dayIndex: 183, phase: "afternoon", currentMinutes: 900, dailyFlags: {} });
   assert.equal(bridge.outdoorActivityQuote(field.id, "training_light"), null);
   assert.equal(travel.takeMapTravel(field, travel.previewMapTravel(field)).ok, true);
@@ -517,10 +539,10 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(bridge.outdoorActivityQuote(field.id,"recovery_break").completed,true);
   assert.equal(bridge.leisureSummary().recoveryMinutes,15);
   cal.setClock({ dayIndex: 184, currentMinutes: 960, dailyFlags: {} });
-  assert.equal(travel.takeMapTravel(field, travel.previewMapTravel(field)).ok, true);
+  assert.equal(travel.previewMapTravel(field).reason, "already_here");
   const second = bridge.outdoorActivityQuote(field.id, "training_endurance");
   assert.equal(second.completed, false);
-  assert.equal(second.end, 1015);
+  assert.equal(second.end, 1000);
   assert.equal(bridge.completeOutdoorActivity(second).ok, true);
   assert.equal(cal.getClock().dailyFlags.civi_leisure_training_day.duration, 40);
 }
@@ -554,6 +576,7 @@ assert.equal(cal.getClock().dayIndex, 7);
   engine.getCityModel=async()=>({dayIndex:cal.getClock().dayIndex,phase:cal.getPhase(),snapshotPhase:"leisure",
     friends:[{friend,presence}],locations:[loc],activeLocationIds:[loc.id]});
   function begin(day,person=mariam,availability="open_to_contact",start=930,kind="park_walk") {
+    travel.setState({...travel.getState(),currentLocation:null}); // Independent invitation starts at home.
     friend=person;
     presence={...original,source:"snapshot",locationId:loc.id,socialAvailability:availability};
     cal.setClock({dayIndex:day,phase:"afternoon",currentMinutes:900,dailyFlags:{}});
@@ -574,6 +597,8 @@ assert.equal(cal.getClock().dayIndex, 7);
   assert.equal(reply.proposal.status,"accepted");
   assert.equal(cal.getClock().currentMinutes,915);
   assert.equal(bridge().acceptedSocialWalks()[0].timeState,"upcoming");
+  assert.equal(bridge().homeWalkConflict(travel.getMapHome().id,15).title, "avtalen med Mariam Holt");
+  assert.equal(cal.getClock().currentMinutes,915,"checking the return plus onward route is read-only");
   const privateChoice={id:"private_choice_fixture",source_type:"daily_private_phase",phase_tag:"afternoon",
     choices:[{id:"long",duration_minutes:20},{id:"short",duration_minutes:10}]};
   rows.push({status:"delivered",event:privateChoice});

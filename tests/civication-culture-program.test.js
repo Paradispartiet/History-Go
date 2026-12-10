@@ -81,6 +81,7 @@ cal.resetForNewDay();
 assert.equal(bridge.cultureEventsToday().length,0);
 assert.equal(bridge.getLeisureHistory().length,1);
 // Lecture starts at the dinner-phase anchor; no artificial 15-minute shift.
+travel.setState({...travel.getState(),currentLocation:null}); // Independent lecture starts from Sagene.
 set("2026-11-30",2,"lunch",780);
 assert.equal(cal.getGameDate(2),"2026-12-01");
 assert.equal(q(lecture).state,"phase_boundary");
@@ -94,6 +95,7 @@ assert.equal(bridge.getLeisureHistory().length,2);
 assert.equal(q(lecture).state,"completed");
 assert.equal(state.getWallet().balance,240);
 // One dinner-to-evening transition through the real progression controller.
+travel.setState({...travel.getState(),currentLocation:null}); // Independent opening-night route.
 set("2026-12-06",3,"dinner",1080);
 assert.equal(q(nrk).duration,120);
 assert.equal(q(nrk).endMinute,1200);

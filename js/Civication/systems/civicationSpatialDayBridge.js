@@ -1329,6 +1329,15 @@
     return firstLeisureConflict(rows, clock.currentMinutes, duration);
   }
 
+  function homeWalkConflict(homeId, minutes) {
+    const clock = W.CivicationCalendar?.getClock?.();
+    if (!clock || !Number.isInteger(minutes) || minutes < 1) return null;
+    const travel = W.CivicationTravelState;
+    const rows = commitmentDepartures(leisureCommitments(clock, true),
+      id => travel?.estimateWalkBetweenPlaces?.(homeId, id));
+    return firstLeisureConflict(rows, clock.currentMinutes, minutes);
+  }
+
   function culturePrepBeforeDeparture(appointment, clock, phaseEnd) {
     const event = CULTURE_PROGRAM.find(e => e.id === appointment.eventId);
     if (!event || !Number.isInteger(phaseEnd) || event.startMinute >= phaseEnd
@@ -2455,6 +2464,7 @@
     afterShiftActivityHtml,
     canTakeAfterShiftPause: () => leisurePhaseAvailable(true),
     afterShiftRoutePlan,
+    homeWalkConflict,
     cultureEventsToday,
     cultureProgramme,
     culturePlan,

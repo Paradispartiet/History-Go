@@ -31,7 +31,11 @@ const wallet=()=>state.getWallet();
 const cash=()=>window.CivicationNokBudget.monthlyCashFlow(wallet(),"2026-12");
 const ticketCount=()=>wallet().nok_v1.cultureTicketPurchases?.length||0;
 const setDay=(dayIndex,phase,currentMinutes)=>cal.setClock({startDateISO:"2026-12-10",dayIndex,phase,currentMinutes,shiftStartMinutes:480,dailyFlags:{},cultureEventProgress:null});
-const arrive=()=>assert.equal(travel.takeMapTravel(place,travel.previewMapTravel(place)).ok,true);
+const arrive=()=>{
+  const route=travel.previewMapTravel(place);
+  if(route.reason==="already_here")assert.equal(travel.estimateMapTravelMinutes(place.id),0);
+  else assert.equal(travel.takeMapTravel(place,route).ok,true);
+};
 const write=localStorage.setItem;
 async function main(){
   state.updateWallet({balance:240,nok_v1:{active:true,version:1,restaurantPurchases:[]},legacy:{preserved:true}});

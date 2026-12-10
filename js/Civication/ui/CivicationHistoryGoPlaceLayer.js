@@ -1350,9 +1350,13 @@
       status.textContent = "";
       return;
     }
-    const label = `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
+    const home = location.origin === "simulated_home";
+    const position = home ? "Hjemme på Sagene"
+      : location.carriedFromDayIndex ? `Du er fortsatt ved ${location.placeName}`
+      : `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)}`;
+    const label = `${position} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
     const bridge = /** @type {any} */ (window).CivicationSpatialDayBridge;
-    if (!location.placeId || typeof bridge?.openPlannedPlace !== "function") {
+    if (home || !location.placeId || typeof bridge?.openPlannedPlace !== "function") {
       status.textContent = label;
       return;
     }

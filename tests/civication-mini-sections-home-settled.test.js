@@ -374,7 +374,8 @@ run();
     "arriving does not consume or finish the pending activity");
   w.CivicationCalendar.setClock({dayIndex:2,currentMinutes:480});
   w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
-  assert.equal($("#civiDayArrival").hidden,true);
+  assert.match($("#civiDayArrival").textContent,/Du er fortsatt ved Jernbanetorget · Nå kl\. 08:00/);
+  assert.equal(w.CivicationTravelState.getState().travelLog.length,1,"the new day is not a new arrival");
   dom.window.close();
   console.log("PASS: confirmed map action advances the same clock and reaches Min dag.");
 })();
@@ -552,6 +553,8 @@ run();
     assert.ok(outcomes.some(text => /god prat/.test(text)));
     assert.equal(clock.getClock().currentMinutes, 770, "only the stated 20 minutes are charged for lunch");
 
+    const home = w.CivicationTravelState.getMapHome();
+    assert.equal(w.CivicationTravelState.takeMapTravel(home,w.CivicationTravelState.previewMapTravel(home)).ok,true);
     clock.setClock({ dayIndex: 2, phase: "lunch", currentMinutes: 720 });
     assert.equal(board.describeAppointment(source).state, "unavailable", "yesterday's appointment cannot reopen");
     const late = await w.CivicationPrivatePhaseMailBuilder.buildPhaseMail("lunch", null, {
@@ -559,7 +562,7 @@ run();
       signals: { profileTags: ["social"], privatePhaseWeights: { social: 1 } }
     });
     engine.enqueueEvent(late);
-    assert.equal(board.getAppointmentForAction(late.id).state, "travel", "yesterday's place is not today's arrival");
+    assert.equal(board.getAppointmentForAction(late.id).state, "travel", "the new lunch requires travel because we went home yesterday");
     w.CivicationHistoryGoPlaceLayer.openPlaceMenu(deichman);
     assert.match($("[data-place-travel-hint]").textContent, /Sagene.*12:55.*12\.30.*rekker du ikke/);
     clock.setClock({ phase: "workday", currentMinutes: 660 });

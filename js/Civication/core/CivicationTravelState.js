@@ -14,7 +14,8 @@
   const SOURCE = "CivicationTravelState";
   // The simulated home district in phaseLocations.json is Sagene. This is a
   // public neighbourhood anchor, not the player's GPS or private address.
-  const MAP_HOME = Object.freeze({ lat: 59.9379, lon: 10.7516, placeName: "Sagene" });
+  const MAP_HOME = Object.freeze({ id: "civi_home_sagene", name: "Hjemmet på Sagene",
+    category: "bolig", lat: 59.9379, lon: 10.7516, placeName: "Sagene" });
   const WALK_METERS_PER_MINUTE = 75; // 4.5 km/h in the simulation
   let mapTripInFlight = false;
   const WALK_DETOUR_FACTOR = 1.25; // street detours; not a calculated footpath
@@ -196,7 +197,7 @@
     const calendar = readCalendarSnapshot();
     const requestedAt = nowIso();
     const source = detail && detail.source ? String(detail.source) : null;
-    const origin = place
+    const origin = placeId === MAP_HOME.id ? "simulated_home" : place
       ? source === "CivicationHistoryGoPlaceLayer" ? "history_go_place" : "unknown"
       : "unknown";
     const base = {
@@ -258,7 +259,17 @@
   }
 
   function getCurrentLocation() {
-    return getState().currentLocation || null;
+    const location = getState().currentLocation;
+    const clock = root.CivicationCalendar?.getClock?.();
+    // Keep the actual arrival in storage and the travel log. At the start of
+    // a later day the player is still there, without a new arrival or trip.
+    if (location?.status === "arrived" && Number.isInteger(location.dayIndex)
+        && Number.isInteger(clock?.dayIndex) && location.dayIndex > 0
+        && location.dayIndex < clock.dayIndex && mapCoordinates(location.mapCoordinates)) {
+      return { ...location, dayIndex: clock.dayIndex, calendarMinute: 0,
+        carriedFromDayIndex: location.dayIndex };
+    }
+    return location || null;
   }
 
   function appendTravelLog(entry) {
@@ -355,6 +366,7 @@
   }
 
   function catalogMapPlace(id) {
+    if (id === MAP_HOME.id) return MAP_HOME;
     const catalog = root.CivicationHistoryGoPlaceLayer;
     return catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
       || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
@@ -487,7 +499,7 @@
         throw new Error("Map travel crossed its quoted clock window");
       }
       const { destination } = normalizeTravelRequest({
-        placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer"
+        placeId: quote.placeId, place, source: quote.placeId === MAP_HOME.id ? SOURCE : "CivicationHistoryGoPlaceLayer"
       });
       const original = trip?.quote || quote;
       const next = commitArrival(state, { ...destination, dayIndex: quote.dayIndex,
@@ -633,6 +645,7 @@
     clearPendingTravelRequest,
     getCurrentDestination,
     getCurrentLocation,
+    getMapHome: () => MAP_HOME,
     appendTravelLog,
     completeCurrentTravel
   };
