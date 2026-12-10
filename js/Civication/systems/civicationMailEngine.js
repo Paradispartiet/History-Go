@@ -712,6 +712,13 @@
       store.items = (store.items || []).map((m) => m.id === mailId || m?.event?.id === mailId ? { ...m, deleted: true } : m);
       saveStore(store);
     },
+    isAnswerEngineReady(mailId) {
+      const mail = this.getMail(mailId);
+      if (mail?.event?.source_type === "lifestory_wave_a") {
+        return typeof window.CivicationWaveAInboxBridge?.answer === "function";
+      }
+      return typeof window.HG_CiviEngine?.answer === "function";
+    },
     async answerMail(mailId, choiceId) {
       const mail = this.getMail(mailId);
       const eventId = mail?.event?.id || mailId;

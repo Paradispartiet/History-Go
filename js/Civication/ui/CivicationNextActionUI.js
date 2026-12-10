@@ -645,6 +645,14 @@
       + escapeHtml(notes.join(" ")) + '</small>';
   }
 
+  function awaitingAnswerEngine(mailId) {
+    return window.CivicationMailEngine?.isAnswerEngineReady?.(mailId) === false;
+  }
+
+  function answerLoadingHtml() {
+    return '<p class="civi-next-action-sub muted" role="status">Gjør klar svaret …</p>';
+  }
+
   function buildChoicesHtml(action) {
     const mailId = String(action.id || "");
     if (action.isStoryCheckpoint) {
@@ -660,6 +668,7 @@
 
     if (action.isTaskGate && !generatedPhaseDecisionInTaskSlot(action)) {
       if (expandedTaskGateId === mailId) {
+        if (awaitingAnswerEngine(mailId)) return answerLoadingHtml();
         return ""
           + "<p class=\"civi-next-action-sub muted\">Oppgave som må gjøres før du kan gå videre.</p>"
           + buildTaskGateSheetHtml(action, mailId);
@@ -713,6 +722,9 @@
         && typeof window.HG_CiviEngine?.answer !== "function") {
       return '<p role="status">Gjør vakta klar …</p>';
     }
+    // The saved queue can render before the day boot has an answer engine.
+    // Keep the message readable and let the normal day-ready event reveal its choices.
+    if (awaitingAnswerEngine(mailId)) return answerLoadingHtml();
     const choices = resolveActionChoices(action);
     if (!choices.length) {
       if (isAnswerableAction(action)) {
@@ -1092,6 +1104,10 @@
     if (getCurrentAction()?.id !== mailId) {
       open();
       return Promise.resolve({ ok: false, reason: "action_changed" });
+    }
+    if (awaitingAnswerEngine(mailId)) {
+      render();
+      return Promise.resolve({ ok: false, reason: "answer_initializing" });
     }
 
     perfMark("civi-answer-click");
