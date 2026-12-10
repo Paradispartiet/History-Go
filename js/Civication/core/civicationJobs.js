@@ -942,8 +942,19 @@
     const threshold = job.minimumOfferThreshold;
     const merits = safeParse(localStorage.getItem("merits_by_category") || "{}", {});
     const points = merits?.[job.careerId]?.points;
-    if (!Number.isFinite(threshold) || threshold <= 0 || typeof points !== "number"
-        || !Number.isFinite(points) || points < threshold)
+    if (!Number.isFinite(threshold) || threshold <= 0)
+      return { ok: false, reason: "NOK_MERITS_REQUIRED" };
+    const meritPassed = typeof points === "number" && Number.isFinite(points) && points >= threshold;
+    // Explicit CV pilot only: no change to automatic starter offers or formal
+    // qualification policies. The same evidence must still pass at acceptance.
+    let experiencePassed = false;
+    if (!meritPassed) {
+      try {
+        experiencePassed = window.CivicationCVPilot?.allowsExperience?.(
+          window.CivicationState.getState(), offer) === true;
+      } catch {}
+    }
+    if (!meritPassed && !experiencePassed)
       return { ok: false, reason: "NOK_MERITS_REQUIRED" };
     const gate = window.CivicationJobEligibilityRuntime?.getJobOfferEligibility;
     if (typeof gate !== "function") return { ok: false, reason: "JOB_GATE_NOT_READY" };
