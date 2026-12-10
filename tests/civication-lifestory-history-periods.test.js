@@ -1,0 +1,34 @@
+'use strict';
+const assert = require('node:assert/strict');
+const S = require('../js/Civication/lifestory/lifestoryState');
+const row = (sceneId, livsdag, rolle, extra={}) => ({sceneId,livsdag,rolle,valgId:'ja',fase:'morgen',sceneTittel:sceneId,valgTekst:'Ja',...extra});
+const common = row('wave_e_life21_d22_shared',22,'arbeidsledig');
+const state = {rolle:'renholder',livsdag:61,arkiv:[row('work',61,'renholder'),common,row('work-old',30,'renholder'),row('conflict',35,'renholder'),row('invalid',null,'renholder'),row('future',62,'renholder'),row('dated',40,'renholder'),row('same-day',61,'renholder',{fase:'kveld'}),row('unknown-phase',61,'renholder',{fase:'?'}),row('shared-other',31,'renholder',{threadId:'byen_og_deg'})],
+  rolleTilstander:{arbeidsledig:{arkiv:[common,row('work',29,'arbeidsledig'),row('work-at-31',31,'arbeidsledig'),row('shared-other',31,'arbeidsledig',{threadId:'byen_og_deg'})]},renholder:{arkiv:[row('conflict',35,'renholder',{valgId:'nei'}),row('dated',null,'renholder')]}},
+  privatHistorie:{arkiv:[common,row('wave_e_life21_d60_private',60,'arbeidsledig')]}};
+const before=JSON.stringify(state);
+const h=S.getHistoryPeriods(state);
+assert.equal(h.currentLifeDay,61);
+assert.equal(h.choiceCount,10);
+assert.equal(h.undatedCount,2);
+assert.equal(h.conflictCount,1);
+assert.deepEqual(h.periods.map(p=>[p.fromDay,p.toDay,p.entries.length,p.activeDays]),[[61,61,3,1],[31,60,4,3],[1,30,3,3]]);
+assert.deepEqual(h.periods[0].entries.map(e=>e.sceneId),['unknown-phase','same-day','work']);
+assert.equal(h.periods[2].entries.filter(e=>e.sceneId===common.sceneId).length,1);
+assert.equal(h.periods[1].entries.filter(e=>e.sceneId==='shared-other').length,1);
+assert.equal(h.periods.flatMap(p=>p.entries).filter(e=>e.sceneId==='work').length,2);
+assert.equal(h.periods.flatMap(p=>p.entries).some(e=>e.sceneId==='conflict'),false);
+assert.equal(h.periods.flatMap(p=>p.entries).some(e=>e.sceneId==='future'),false);
+assert.equal(h.periods.flatMap(p=>p.entries).some(e=>e.sceneId==='dated'),true);
+assert.equal(JSON.stringify(state),before);
+assert.deepEqual(S.getHistoryPeriods(JSON.parse(before)),h);
+assert.equal(S.getHistoryPeriods({livsdag:0}),null);
+assert.equal(S.getHistoryPeriods({dag:30}),null);
+assert.deepEqual(S.getHistoryPeriods({livsdag:1,arkiv:[]}),{currentLifeDay:1,choiceCount:0,undatedCount:0,conflictCount:0,periods:[]});
+assert.equal(S.getHistoryPeriods({livsdag:31,rolle:'a',arkiv:[row('legacy',undefined,'a',{dag:1})]}).undatedCount,1);
+assert.equal(S.getHistoryPeriods({livsdag:31,rolle:'a',arkiv:[row('legacy',undefined,'a',{dag:1})]}).choiceCount,0);
+const same={livsdag:30,rolle:'a',arkiv:[row('a',30,'a'),row('b',1,'a')]};
+assert.deepEqual(S.getHistoryPeriods(same).periods.map(p=>[p.fromDay,p.toDay,p.entries.length]),[[1,30,2]]);
+same.livsdag=31; same.arkiv.push(row('c',31,'a'));
+assert.deepEqual(S.getHistoryPeriods(same).periods.map(p=>[p.fromDay,p.toDay,p.entries.length]),[[31,31,1],[1,30,2]]);
+console.log('PASS: Life Story history periods, role snapshots, shared mirrors and uncertain dates (21 assertions).');
