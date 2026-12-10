@@ -59,18 +59,26 @@ function projectToLine(point,line){
 }
 let verifiedGeometry=null,geometryStatus={status:'not_checked'};
 async function verifyGeometry(){
- const url='https://api.openstreetmap.org/api/0.6/way/'+scope.riverWayId+'/full.json';
- const json=await get(url);
+ let url='https://api.openstreetmap.org/api/0.6/way/'+scope.riverWayId+'/full.json';
+ let json, primaryError=null;
+ try{json=await get(url);}
+ catch(error){
+  primaryError=String(error.message);
+  // One bounded read from the public Overpass service. No retry storm,
+  // no weakened geometry checks, and no fabricated crossing geometry.
+  url='https://overpass-api.de/api/interpreter?data='+encodeURIComponent('[out:json][timeout:20];way('+scope.riverWayId+');out meta geom;');
+  json=await get(url);
+ }
  const way=json.elements?.find(e=>e.type==='way'&&e.id===scope.riverWayId);
  if(!way||way.tags?.waterway!=='river')throw Error('River way identity not verified');
  const nodes=new Map(json.elements.filter(e=>e.type==='node').map(e=>[e.id,[e.lon,e.lat]]));
- const line=way.nodes.map(id=>nodes.get(id));
+ const line=Array.isArray(way.geometry)?way.geometry.map(p=>[p.lon,p.lat]):(way.nodes||[]).map(id=>nodes.get(id));
  if(line.length<2||line.some(p=>!p||!p.every(Number.isFinite)))throw Error('Missing river geometry nodes');
  const projections=pts.map(p=>projectToLine(p,line));
  const first=projections[0],last=projections.at(-1),direction=Math.sign(last.along-first.along),length=Math.abs(last.along-first.along);
  if(projections.some(p=>p.distance>18)||Math.abs(length-scope.clippedLengthM)>50||!direction||projections.some((p,i)=>i>0&&direction*(p.along-projections[i-1].along)<=0))throw Error('Current OSM way differs from recorded crossings: '+JSON.stringify({length,distances:projections.map(p=>Math.round(p.distance))}));
  verifiedGeometry={line,start:first.along,direction,length};
- geometryStatus={status:'verified_for_research',url,way_version:way.version,clipped_length_m:Math.round(length*10)/10,reference_length_m:scope.clippedLengthM,crossing_projection_distances_m:projections.map(p=>Math.round(p.distance*10)/10),attribution:'© OpenStreetMap contributors, ODbL'};
+ geometryStatus={status:'verified_for_research',url,primary_error:primaryError,way_version:way.version,clipped_length_m:Math.round(length*10)/10,reference_length_m:scope.clippedLengthM,crossing_projection_distances_m:projections.map(p=>Math.round(p.distance*10)/10),attribution:'© OpenStreetMap contributors, ODbL'};
 }
 function exactEvidence(lon,lat,precision){
  if(!verifiedGeometry)return {status:'geometry_unverified'};
