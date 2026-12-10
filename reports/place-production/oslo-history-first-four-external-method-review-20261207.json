@@ -1,0 +1,560 @@
+{
+  "schema": "history_go_staged_external_method_review_v1",
+  "date": "2026-12-07",
+  "status": "draft_not_runtime",
+  "source_ref": "b4fa9a417e5c3036b27ae55a24217d2b601a18f0",
+  "summary": {
+    "method_candidates_reviewed": 6,
+    "external_method_support_found": 6,
+    "requiring_question_or_claim_revision": 5,
+    "theory_candidates_retained": 8,
+    "final_theory_approved": 0,
+    "new_source_conflicts": 1,
+    "new_knowledge_ids": 0
+  },
+  "source_catalog": [
+    {
+      "key": "method",
+      "url": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "access": "web_article_read"
+    },
+    {
+      "key": "jord",
+      "url": "https://snl.no/jordebok",
+      "access": "web_article_read"
+    },
+    {
+      "key": "byg",
+      "url": "https://snl.no/bygsling",
+      "access": "web_article_read"
+    },
+    {
+      "key": "kart",
+      "url": "https://www.kartverket.no/om-kartverket/nyheter/alle/2023/januar/innsynslosning-for-historiske-kart",
+      "access": "web_article_read"
+    },
+    {
+      "key": "san",
+      "url": "https://oslobyleksikon.no/side/Sander_g%C3%A5rd",
+      "access": "web_article_read"
+    },
+    {
+      "key": "nor",
+      "url": "https://oslobyleksikon.no/side/Nordberg_g%C3%A5rd",
+      "access": "web_article_read"
+    },
+    {
+      "key": "gal",
+      "url": "https://oslobyleksikon.no/side/Galgeberg",
+      "access": "web_article_read"
+    },
+    {
+      "key": "jus",
+      "url": "https://lokalhistoriewiki.no/wiki/Justiskroken",
+      "access": "web_article_read"
+    },
+    {
+      "key": "arch",
+      "url": "https://innsyn.pbe.oslo.kommune.no/saksinnsyn/showfile.asp?fileid=3944883&jno=2013024686",
+      "access": "pdf_text_and_page_index_9_screenshot_read"
+    },
+    {
+      "key": "ven",
+      "url": "https://baankallvenner.org/dugnader/bankalls-historie/",
+      "access": "web_article_read"
+    },
+    {
+      "key": "tob",
+      "url": "https://www.oslo.kommune.no/OBA/tobias/tobiasartikler/pdf_arkiv/tobias2018.pdf#page=44",
+      "access": "pdf_extracted_text_and_caption_read_screenshot_failed"
+    }
+  ],
+  "reviews": [
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_02",
+      "decision": "method_supported",
+      "previous_status": "method_blocked",
+      "method_binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "knut_kjeldstadli",
+        "work": "Fortida er ikke hva den en gang var",
+        "theory_ref": {
+          "why_it_helps": "Skille mellom eierskap og drift er et kildekritisk problem. Eieropplysningene alene dokumenterer ikke leilendinger eller arbeidet; finn en eksplisitt metode- eller agrarhistorisk kilde."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "external_sources": [
+        "https://snl.no/jordebok",
+        "https://snl.no/bygsling",
+        "https://oslobyleksikon.no/side/Sander_g%C3%A5rd",
+        "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html"
+      ],
+      "reason": "SNL distinguishes the land user from the rights-holder and notes that rent registers often record obligations rather than actual payments. The Sander article identifies institutions with two holdings but not workers. The question can test the difference without identifying unverified tenants.",
+      "proposed_claim": "Opplysninger om at Nonneseter hadde jordegods, fastslår ikke hvem som dyrket jorda. I middelalderen kunne en jorddrott eie jorda mens en leilending brukte den.",
+      "proposed_question": "Hvilken forskjell må man gjøre mellom en gårds eier og dem som dyrket jorda?",
+      "original_answer": "Eierskap og praktisk gårdsdrift kunne være adskilt",
+      "case_gate_status": "pending_final_case_and_work_validation",
+      "production_approved": false
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_03",
+      "decision": "method_supported_with_revision",
+      "previous_status": "method_blocked",
+      "method_binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "marc_bloch",
+        "work": "The Historian's Craft",
+        "theory_ref": {
+          "why_it_helps": "En dokumentert eieropplysning kan være mer direkte enn navnelikhet, men autentisitet, opphav og formål må undersøkes. Ikke likestill dokument med automatisk sannhet."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "external_sources": [
+        "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+        "https://oslobyleksikon.no/side/Nordberg_g%C3%A5rd",
+        "https://snl.no/jordebok"
+      ],
+      "reason": "Functional source criticism depends on the question. Explicit attribution in a relevant authenticated source is more direct evidence than a similar place name, but not automatically true. Nordberg article reports ownership of Lille Sogn in 1347; original deed not read.",
+      "proposed_claim": "Et historisk dokument som uttrykkelig knytter en navngitt gård til Nonneseter, gir mer direkte belegg for eierskap enn navnelikhet alene, forutsatt at dokumentets opphav og troverdighet er vurdert.",
+      "proposed_question": "Hvilken opplysning gir mest direkte belegg for at en gård tilhørte Nonneseter, når kildenes troverdighet er vurdert?",
+      "original_answer": "Et dokument som navngir gården og eieren",
+      "case_gate_status": "pending_final_case_and_work_validation",
+      "production_approved": false
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_01",
+      "decision": "method_supported_with_revision",
+      "previous_status": "method_blocked",
+      "method_binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "knut_kjeldstadli",
+        "work": "Fortida er ikke hva den en gang var",
+        "theory_ref": {
+          "why_it_helps": "Kartet fra 1745 må sammenholdes med senere gatenett etter vurdering av opphav, målestokk og formål. Originalkartet og ekstern metodetekst gjenstår."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "external_sources": [
+        "https://www.kartverket.no/om-kartverket/nyheter/alle/2023/januar/innsynslosning-for-historiske-kart",
+        "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+        "https://oslobyleksikon.no/side/Galgeberg",
+        "https://innsyn.pbe.oslo.kommune.no/saksinnsyn/showfile.asp?fileid=3944883&jno=2013024686"
+      ],
+      "reason": "Kartverket describes georeferencing old maps and distortion, scale and symbol differences. Archaeological report includes visually inspected reproduction of 1797 Davie map, not the 1745 map. Keep 1745 reference attributed to byleksikon; do not assert actual georeferencing performed.",
+      "proposed_claim": "Historiske kart kan sammenholdes med dagens gatenett for å undersøke tidligere veiforløp. Kartverket beskriver hvordan georeferering knytter eldre kart til moderne kart, samtidig som målestokk og kartfeil må vurderes. Oslo byleksikon omtaler et kart fra 1745 som viser Justiskroken.",
+      "proposed_question": "Hvordan kan et historisk kart som kartet fra 1745 omtalt i Oslo byleksikon, brukes til å undersøke Galgebergets veihistorie?",
+      "original_answer": "Ved å sammenholde eldre veier og stedsmarkeringer med dagens gatenett",
+      "case_gate_status": "pending_final_case_and_work_validation",
+      "production_approved": false
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_02",
+      "decision": "method_supported_with_revision",
+      "previous_status": "method_blocked",
+      "method_binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "knut_kjeldstadli",
+        "work": "Fortida er ikke hva den en gang var",
+        "theory_ref": {
+          "why_it_helps": "En kartmarkering er ikke automatisk en presis moderne koordinat. Historisk kart må vurderes før stedfesting; original og kartmetode gjenstår."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "external_sources": [
+        "https://www.kartverket.no/om-kartverket/nyheter/alle/2023/januar/innsynslosning-for-historiske-kart",
+        "https://oslobyleksikon.no/side/Galgeberg",
+        "https://innsyn.pbe.oslo.kommune.no/saksinnsyn/showfile.asp?fileid=3944883&jno=2013024686"
+      ],
+      "reason": "General method of approximate historical map location is supported. Byleksikon explicitly qualifies gallows location. Archaeological report also qualifies location. No original 1745 map accuracy measurement performed.",
+      "proposed_claim": "En retterstedsmarkering på et historisk kart er ikke i seg selv en nøyaktig moderne posisjonsangivelse. Kartets målestokk, symboler og geografiske nøyaktighet må vurderes før presis stedfesting; galgens plassering på Galgeberg er omtalt med forbehold.",
+      "proposed_question": "Hvorfor kan ikke en retterstedsmarkering på et eldre kart alene fastslå galgens nøyaktige plassering i dagens Galgeberg?",
+      "original_answer": "Markeringen viser funksjon og omtrentlig plassering, ikke nødvendigvis nøyaktige koordinater",
+      "case_gate_status": "pending_final_case_and_work_validation",
+      "production_approved": false
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_04",
+      "decision": "method_supported_with_revision",
+      "previous_status": "method_blocked",
+      "method_binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "marc_bloch",
+        "work": "The Historian's Craft",
+        "theory_ref": {
+          "why_it_helps": "Kartreferat og bevart veitrase er forskjellige kildeformer. Sammenhold dem, men uavhengighet og kontinuitet må testes; ikke påstå direkte middelalderdatering."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "external_sources": [
+        "https://oslobyleksikon.no/side/Galgeberg",
+        "https://lokalhistoriewiki.no/wiki/Justiskroken",
+        "https://innsyn.pbe.oslo.kommune.no/saksinnsyn/showfile.asp?fileid=3944883&jno=2013024686",
+        "https://www.kartverket.no/om-kartverket/nyheter/alle/2023/januar/innsynslosning-for-historiske-kart"
+      ],
+      "reason": "Byleksikon and wiki refer to 1745 map; archaeological report describes 1797 map and gives qualified medieval origin. The latter reproduction was visually inspected. Avoid treating modern path or early modern maps as proof of medieval construction date.",
+      "proposed_claim": "Historiske kart og bevarte veiforløp kan sammenholdes for å undersøke Justiskrokens historie. Kart fra 1700-tallet dokumenterer eller omtales som dokumentasjon av veien på den tiden, men fastslår ikke alene at den ble anlagt i middelalderen.",
+      "proposed_question": "Hvilke to typer kilder kan sammenholdes for å undersøke Justiskrokens eldre veihistorie?",
+      "original_answer": "Historisk kartmateriale og bevart veitrase",
+      "case_gate_status": "pending_final_case_and_work_validation",
+      "production_approved": false
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_07",
+      "decision": "method_supported_with_revision",
+      "previous_status": "method_blocked",
+      "method_binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "knut_kjeldstadli",
+        "work": "Fortida er ikke hva den en gang var",
+        "theory_ref": {
+          "why_it_helps": "Kartet fra 1866 kan brukes til sammenligning, men kartoriginal, kartformål, skala og dagens sammenligningsgrunnlag må kontrolleres."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "external_sources": [
+        "https://baankallvenner.org/dugnader/bankalls-historie/",
+        "https://www.oslo.kommune.no/OBA/tobias/tobiasartikler/pdf_arkiv/tobias2018.pdf#page=44",
+        "https://www.kartverket.no/om-kartverket/nyheter/alle/2023/januar/innsynslosning-for-historiske-kart",
+        "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html"
+      ],
+      "reason": "Both sources describe 1866 farm map; Tobias printed p.44 reproduces it and states 160 mål, whereas friends state 146 mål. Screenshot failed twice; only extracted caption and page description accessed, not legible original map. No actual modern survey comparison performed.",
+      "proposed_claim": "Et gårdskart fra 1866 kan sammenholdes med dagens tun på Bånkall for å undersøke endringer i bebyggelse og jordbruksareal. Kildene oppgir ulike arealtall for innmarken, og målestokk og arealavgrensning må kontrolleres før tallfesting.",
+      "proposed_question": "Hvordan kan gårdskartet fra 1866 brukes sammen med dagens tun?",
+      "original_answer": "Til å undersøke endringer i bygningenes plassering og innmarkens utstrekning",
+      "case_gate_status": "pending_final_case_and_work_validation",
+      "production_approved": false
+    }
+  ],
+  "theory_candidates": [
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_04",
+      "binding": {
+        "emne_id": "em_his_brudd_kontinuitet",
+        "topic_hook_id": "his_brudd_kontinuitet",
+        "method_id": "met_for_etter_historisk",
+        "fag_concept_id": "con_his_kontinuitet",
+        "thinker_id": "eric_hobsbawm",
+        "work": "The Age of Revolution",
+        "theory_ref": {
+          "why_it_helps": "Betegnelsen Nonneseter-gods fortsatte etter reformasjonen; skill dokumentert kontinuitet i betegnelsen fra ubevist kontinuitet i klosterdriften. Hobsbawm er registrert fordypning, ikke historisk kilde til Tøyen."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Betegnelsen Nonneseter-gods fortsatte etter reformasjonen; skill dokumentert kontinuitet i betegnelsen fra ubevist kontinuitet i klosterdriften. Hobsbawm er registrert fordypning, ikke historisk kilde til Tøyen.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_06",
+      "binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "knut_kjeldstadli",
+        "work": "Fortida er ikke hva den en gang var",
+        "theory_ref": {
+          "why_it_helps": "Regesten er en bearbeidet kilde: oppsummering kan bevare innhold, men ikke nødvendigvis juridiske detaljer. Bruk kildekritikk til å avgrense hva den kan bevise. Felles kunnskap med N4.3."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Regesten er en bearbeidet kilde: oppsummering kan bevare innhold, men ikke nødvendigvis juridiske detaljer. Bruk kildekritikk til å avgrense hva den kan bevise. Felles kunnskap med N4.3.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set7_new_07",
+      "binding": {
+        "emne_id": "em_his_kronologi_datering_usikkerhet",
+        "topic_hook_id": "his_kronologi_datering",
+        "method_id": "met_kronologisk_rekonstruksjon",
+        "fag_concept_id": "con_his_kronologi",
+        "thinker_id": "marc_bloch",
+        "work": "The Historian's Craft",
+        "theory_ref": {
+          "why_it_helps": "Omtale av hendelser i 1161 gir et relativt dateringsholdepunkt, ikke eksakt grunnleggelsesdato. Skille hendelsesår fra tidspunktet da sagaberetningen ble skrevet; sagateksten er ikke kontrollert selvstendig."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Omtale av hendelser i 1161 gir et relativt dateringsholdepunkt, ikke eksakt grunnleggelsesdato. Skille hendelsesår fra tidspunktet da sagaberetningen ble skrevet; sagateksten er ikke kontrollert selvstendig.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_07",
+      "binding": {
+        "emne_id": "em_his_historiske_lag_i_byrom",
+        "topic_hook_id": "his_tidslag_samtidighet",
+        "method_id": "met_tidslagsanalyse",
+        "fag_concept_id": "con_his_lag",
+        "thinker_id": "fernand_braudel",
+        "work": "The Mediterranean and the Mediterranean World",
+        "theory_ref": {
+          "why_it_helps": "Skill tre bygge- og bruksfaser på samme tomt. Det er en lokal tidslagsanalyse, ikke dokumentasjon av Braudels longue durée i seg selv; skill bevart fysisk lag fra revet bygning."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Skill tre bygge- og bruksfaser på samme tomt. Det er en lokal tidslagsanalyse, ikke dokumentasjon av Braudels longue durée i seg selv; skill bevart fysisk lag fra revet bygning.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_03",
+      "binding": {
+        "emne_id": "em_his_spor_materialitet",
+        "topic_hook_id": "his_spor_materialitet",
+        "method_id": "met_sporlesning",
+        "fag_concept_id": "con_his_spor",
+        "thinker_id": "carlo_ginzburg",
+        "work": "Clues, Myths, and the Historical Method",
+        "theory_ref": {
+          "why_it_helps": "Bygging både avdekket spor og fjernet terreng; skill funnets fremkomst fra levningens tilblivelse og bevaringsskjevhet. Feltjournal er ikke lest."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Bygging både avdekket spor og fjernet terreng; skill funnets fremkomst fra levningens tilblivelse og bevaringsskjevhet. Feltjournal er ikke lest.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_06",
+      "binding": {
+        "emne_id": "em_his_kildekritikk_arkiv_spor",
+        "topic_hook_id": "his_kildekritikk",
+        "method_id": "met_kildekritikk",
+        "fag_concept_id": "con_his_kildekritikk",
+        "thinker_id": "knut_kjeldstadli",
+        "work": "Fortida er ikke hva den en gang var",
+        "theory_ref": {
+          "why_it_helps": "Kildens forbehold om galgens plassering må bevares. Tradert lokalisering er ikke presis oppmåling, og gårdsrommets plassering er ikke et selvstendig bevis."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Kildens forbehold om galgens plassering må bevares. Tradert lokalisering er ikke presis oppmåling, og gårdsrommets plassering er ikke et selvstendig bevis.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_05",
+      "binding": {
+        "emne_id": "em_his_brudd_kontinuitet",
+        "topic_hook_id": "his_brudd_kontinuitet",
+        "method_id": "met_for_etter_historisk",
+        "fag_concept_id": "con_his_kontinuitet",
+        "thinker_id": "marc_bloch",
+        "work": "The Historian's Craft",
+        "theory_ref": {
+          "why_it_helps": "Overgang fra gårdsbruk til kulturarena viser funksjonsendring samtidig med materiell bevaring. Ikke påstå ubrutt gårdsdrift eller full bevart bygningsmasse."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Overgang fra gårdsbruk til kulturarena viser funksjonsendring samtidig med materiell bevaring. Ikke påstå ubrutt gårdsdrift eller full bevart bygningsmasse.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_06",
+      "binding": {
+        "emne_id": "em_his_historiske_lag_i_byrom",
+        "topic_hook_id": "his_tidslag_samtidighet",
+        "method_id": "met_tidslagsanalyse",
+        "fag_concept_id": "con_his_lag",
+        "thinker_id": "jacques_le_goff",
+        "work": "Time, Work, and Culture in the Middle Ages",
+        "theory_ref": {
+          "why_it_helps": "Eldre stall inngår i nyere låve. Dater bygningsdel separat fra helhet; Le Goff er registrert tidsfaglig fordypning, ikke kilde til bygningen."
+        },
+        "case_gate_required": true,
+        "case_requirement_ids": [
+          "case_req_his_temporal_sequence",
+          "case_req_his_actor_conflict",
+          "case_req_his_source_comparison",
+          "case_req_his_comparative_scale"
+        ],
+        "registry_relationships_verified": true,
+        "work_content_independently_read": false,
+        "case_gate_status": "not_completed"
+      },
+      "decision": "retained_pending_work_and_case_review",
+      "reason": "Eldre stall inngår i nyere låve. Dater bygningsdel separat fra helhet; Le Goff er registrert tidsfaglig fordypning, ikke kilde til bygningen.",
+      "method_support_source": "https://www.norgeshistorie.no/studere-fortid/historie/2042-Kildekritikk-og-kildegransking.html",
+      "work_independently_read": false
+    }
+  ],
+  "source_conflict_patch": {
+    "candidate_id": "bankall_gard_set5_new_01",
+    "previous_claim": "Ifølge Bånkall Gårds Venners historikk viser et gårdskart fra 1866 at innmarken på Bånkall var 146 mål.",
+    "sources": [
+      {
+        "url": "https://baankallvenner.org/dugnader/bankalls-historie/",
+        "location": "line 89",
+        "reported_innmark_mal": 146
+      },
+      {
+        "url": "https://www.oslo.kommune.no/OBA/tobias/tobiasartikler/pdf_arkiv/tobias2018.pdf#page=44",
+        "location": "printed p.44, retrieved text lines 981–992",
+        "reported_innmark_mal": 160,
+        "reported_cultivated_mal": 106
+      }
+    ],
+    "decision": "Do not reconcile by guessing different boundaries; remove numeric premise from question and knowledge pending original map and measurement review.",
+    "proposed_question": "Hvilken type kilde fra 1866 viser gårdens bygninger og innmark?",
+    "proposed_options": [
+      "Et fotografi fra 1700",
+      "Et gårdskart",
+      "En folketelling fra middelalderen"
+    ],
+    "proposed_answer": "Et gårdskart",
+    "proposed_answerIndex": 1,
+    "proposed_claim": "Et gårdskart fra 1866 viser bygningene og innmarken på Bånkall. Kartet er omtalt av Bånkall Gårds Venner og gjengitt i Oslo byarkivs publikasjon Tobias 2018.",
+    "status": "revision_proposed_not_applied"
+  },
+  "limits": [
+    "External support for general methodology is not verification of a named historian's work or fulfillment of all canonical case requirements.",
+    "The 1797 reproduction was visually examined, not the original 1745 map; medieval dating remains qualified.",
+    "Tobias PDF screenshot returned an access error twice; extracted caption and text were available. No direct measurement or comparison of the 1866 map with a current survey.",
+    "No original deeds, no final theory activation, no Knowledge ID creation, no runtime changes or manual CI dispatch."
+  ]
+}

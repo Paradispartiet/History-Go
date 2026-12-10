@@ -1,0 +1,1559 @@
+{
+  "schema": "history_go_staged_semantic_overlap_review_v1",
+  "status": "draft_not_runtime",
+  "date": "2026-12-06",
+  "source_ref": "480f7233b7a4c7c40fcf83abc62be853cab9255c",
+  "registry": {
+    "path": "data/knowledge/knowledge_units.generated.json",
+    "sha": "9aef32a3d225ba6868678cc7deeccf2e6f22f943",
+    "unit_count": 11760
+  },
+  "summary": {
+    "questions": 187,
+    "flagged_reviewed": 71,
+    "lexical_pairs_reviewed": 113,
+    "equivalent_among_listed_pairs": 0,
+    "flagged_by_place": {
+      "nonneseter_kloster": 13,
+      "oslo_ladegard": 20,
+      "galgeberg": 25,
+      "bankall_gard": 13
+    },
+    "unflagged_not_cleared": 116,
+    "legacy_preserved": 9,
+    "new_knowledge_ids_created": 0
+  },
+  "decision_scope": "Only supplied lexical matches are adjudicated. This is not a claim of global semantic uniqueness or historical source approval. Claim equivalence must preserve entity, scope, time, relation, certainty and the tested answer. Contextual relevance may be recorded separately without reusing an ID.",
+  "reviews": [
+    {
+      "candidate_id": "nonneseter_kloster_set1_new_03",
+      "question": "Hvilken institusjon fikk rådighet over klosteret etter reformasjonen?",
+      "answer": "Akershus slott",
+      "staged_claim": "Klosteret ble lagt under Akershus slott etter reformasjonen.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_reformasjonen_endret_klo_6490d86940",
+          "claim": "Reformasjonen endret klostrenes rolle i Norge.",
+          "score": 0.249,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "National reform context is broader than specific transfer of Nonneseter to Akershus.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set1_new_01",
+      "question": "Hvem lot dagens hovedbygning reise?",
+      "answer": "Karen Toller",
+      "staged_claim": "Karen Toller lot oppføre den nye hovedbygningen i 1725.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_stenersen_lot_oppf_re_dr_7b7da03544",
+          "claim": "Stenersen lot oppføre drengestuen med karakteristisk mansardtak.",
+          "score": 0.283,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_naeringsliv_gerhard_treschow_lot_opp_f8e0be77a9",
+          "claim": "Gerhard Treschow lot oppføre den store gården i 1710.",
+          "score": 0.283,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set1_new_01",
+      "question": "Hvilket navn hadde retterstedet i middelalderen?",
+      "answer": "Martestokker",
+      "staged_claim": "Retterstedet var kjent som Martestokker i middelalderen.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_lokalhistoriewiki_oppgir_26ae16a922",
+          "claim": "Lokalhistoriewiki oppgir at deler av området i middelalderen var kjent som Øra.",
+          "score": 0.226,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set1_new_02",
+      "question": "Hvilken retning førte veiene fra middelalderbyen forbi Galgeberg?",
+      "answer": "Nordover",
+      "staged_claim": "Retterstedet lå ved veiene som førte nordover fra middelalderens Oslo.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_bj_rvika_ligger_ved_det__32001fe008",
+          "claim": "Bjørvika ligger ved det historiske tyngdepunktet for middelalderens Oslo.",
+          "score": 0.226,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set1_new_03",
+      "question": "Hva skjedde med berget da området ble bygd ut med boliger?",
+      "answer": "Store deler ble sprengt bort",
+      "staged_claim": "Boligbyggingen førte til at store deler av berget ble sprengt bort.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_bilder_dokumenterer_moti_5762007c4f",
+          "claim": "Saneringen fra 1959 førte til at store deler av den eldre bygningsmassen i Vaterland forsvant.",
+          "score": 0.24,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_01",
+      "question": "Hvem var ifølge Oslo byleksikon grunnleggeren av Nonneseter?",
+      "answer": "Oslo biskop",
+      "staged_claim": "Byleksikonet tilskriver opprettelsen på 1100-tallet biskopen i Oslo.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_oslo_byleksikon_plassere_a9f65e9559",
+          "claim": "Oslo byleksikon plasserer katedralens oppføring tidlig på 1100-tallet.",
+          "score": 0.27,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_04",
+      "question": "Hvilken abbedisse er dokumentert i perioden 1418–1439?",
+      "answer": "Katarine",
+      "staged_claim": "Katarine er blant de navngitte middelalderlederne.",
+      "lexical_matches": [
+        {
+          "id": "ku_politikk_youngstorget_06",
+          "claim": "Torggata krysser den navngitte plassflaten.",
+          "score": 0.251,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set2_new_06",
+      "question": "Hvor ble stein fra klosterkirken brukt i 1616?",
+      "answer": "I byens rådhus",
+      "staged_claim": "Kirken ble brukt som materialkilde til rådhuset.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_radhusplassen_og_radhuse_916f20e8f4",
+          "claim": "Rådhusplassen og rådhuset er et tydelig eksempel.",
+          "score": 0.27,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_his_gamle_radhus_20",
+          "claim": "Rådhuset er bygningen; torvet er plassrommet",
+          "score": 0.27,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_01",
+      "question": "Hva het Hovinbekken tidligere?",
+      "answer": "Nonnebekken",
+      "staged_claim": "Det eldre bekkenavnet har tilknytning til klosteret.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_familien_hadde_tilknytni_6b89c9b926",
+          "claim": "Familien hadde tilknytning til sagbruksvirksomheten i Hønefoss.",
+          "score": 0.227,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_03",
+      "question": "Hvilken arkitekt deltok i undersøkelsen i 1879?",
+      "answer": "Peter Blix",
+      "staged_claim": "Blix undersøkte funn ved gatearbeidet.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_olaf_ryes_plass_10",
+          "claim": "Sundt undersøkte levekår og samfunnsforhold.",
+          "score": 0.227,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_bygdeborgene_er_lite_ark_000fda6193",
+          "claim": "Bygdeborgene er lite arkeologisk undersøkte.",
+          "score": 0.227,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_05",
+      "question": "Hva kan murhjørnet fra 1879 fortelle om klosterkirken?",
+      "answer": "Det kan stamme fra kirken",
+      "staged_claim": "Murfunnets tilhørighet er en arkeologisk tolkning, ikke sikker identifikasjon.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_ekeberg_helleristninger_14",
+          "claim": "Arkeologisk kontroll og identifikasjon",
+          "score": 0.342,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Identification as a method is not the specific uncertainty about the 1879 masonry.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set3_new_06",
+      "question": "Hvor mange stående, synlige klosterbygninger er bevart?",
+      "answer": "Ingen",
+      "staged_claim": "Bygningsrestene er ikke synlige over bakken.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_krossen_er_1_96_meter_h__9113068c1f",
+          "claim": "Krossen er 1,96 meter høg over bakken.",
+          "score": 0.243,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_02",
+      "question": "Hvilket embete hadde Christen Mule?",
+      "answer": "Borgermester",
+      "staged_claim": "Mule var borgermester da han fikk den gamle bispegården.",
+      "lexical_matches": [
+        {
+          "id": "ku_naeringsliv_borgermester_hans_eggert_3ef96bdd81",
+          "claim": "Borgermester Hans Eggertsen Stockfleth fikk reist huset i 1643.",
+          "score": 0.235,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_04",
+      "question": "Hvilken dansk-norsk konges søster var bruden Anna?",
+      "answer": "Christian IV",
+      "staged_claim": "Anna var eldre søster av Christian IV.",
+      "lexical_matches": [
+        {
+          "id": "ku_politikk_stortinget_12",
+          "claim": "Anna Rogstad",
+          "score": 0.288,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set2_new_05",
+      "question": "Hvem kjøpte anlegget etter at bybrannen hadde skadet det?",
+      "answer": "Niels Toller",
+      "staged_claim": "Kjøpmannen Toller overtok den brannskadde eiendommen.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_heftye_overtok_eiendomme_d823f88eec",
+          "claim": "Heftye overtok eiendommen fra farens firma i 1852.",
+          "score": 0.253,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_01",
+      "question": "Hvorfor overtok staten eiendommen i 1894?",
+      "answer": "Jernbaneformål",
+      "staged_claim": "Staten eksproprierte eiendommen i forbindelse med jernbanen.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_bernt_anker_testamentert_fc61e9dd7a",
+          "claim": "Bernt Anker testamenterte eiendommen til staten.",
+          "score": 0.386,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_02",
+      "question": "Hvilken del av middelalderanleggets ytre avgrensning er påvist?",
+      "answer": "Ringmuren",
+      "staged_claim": "Utgravningene har avdekket deler av muren rundt bispegården.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_rettssaken_avdekket_utny_ff8d9ec598",
+          "claim": "Rettssaken avdekket utnyttelse og hallikvirksomhet i miljøet rundt gården.",
+          "score": 0.251,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_04",
+      "question": "Hvilken offentlig eier overtok Ladegården i 1956?",
+      "answer": "Oslo kommune",
+      "staged_claim": "Staten overførte eiendommen til kommunen.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_bernt_anker_testamentert_fc61e9dd7a",
+          "claim": "Bernt Anker testamenterte eiendommen til staten.",
+          "score": 0.393,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_thorvald_meyer_overf_rte_020bdfc059",
+          "claim": "Thorvald Meyer overførte parken til kommunen i 1882.",
+          "score": 0.339,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_politikk_slottet_08",
+          "claim": "Staten",
+          "score": 0.264,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_05",
+      "question": "Hva ble brukt som grunnlag for rekonstruksjonen av barokkhagen?",
+      "answer": "En oppmålingstegning fra 1779",
+      "staged_claim": "Hageanlegget ble gjenskapt med utgangspunkt i en historisk tegning.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_gamle_radhus_17",
+          "claim": "Det ble gjenskapt",
+          "score": 0.224,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set3_new_06",
+      "question": "Hva brukes sidefløyen til i formidlingen av området?",
+      "answer": "Besøkssenter for middelalderbyen",
+      "staged_claim": "Sidefløyen rommer et senter for historisk formidling.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_sidefl_yen_og_mellomfl_y_cc43d4a97c",
+          "claim": "Sidefløyen og mellomfløyen ble oppført lenge etter den eldste delen.",
+          "score": 0.236,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_01",
+      "question": "Hvilke to innretninger er avmerket ved Galgeberg på kartet fra 1745?",
+      "answer": "Galge og steile",
+      "staged_claim": "Kartet dokumenterer retterstedets funksjon.",
+      "lexical_matches": [
+        {
+          "id": "ku_natur_kartet_dokumenterer_sene_9e11c6a8bb",
+          "claim": "Kartet dokumenterer senere historisk elvetrase.",
+          "score": 0.354,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_natur_turbinproduksjonen_satte_f74f190d2c",
+          "claim": "Turbinproduksjonen satte bedriften på kartet.",
+          "score": 0.282,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_natur_gr_nn_farge_alene_dokume_8d25e9381c",
+          "claim": "Grønn farge alene dokumenterer ikke funksjon eller tiltak.",
+          "score": 0.238,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Other uses of maps do not document the features marked at Galgeberg in 1745.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_02",
+      "question": "Hvilken annen straffeinnretning fantes på Galgeberg?",
+      "answer": "Gapestokk",
+      "staged_claim": "Gapestokken var en innretning for offentlig straff.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_kaken_og_gapestokken_vis_2ab7b96621",
+          "claim": "Kaken og gapestokken viser at offentlig straff var synlig i det samme rommet som handel og hverdagsliv.",
+          "score": 0.277,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Christiania Torv unit concerns visibility of public punishment in a particular public space, not the definition and local presence of a gapestokk.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_04",
+      "question": "Hvilken bygning i Justiskroken ble oppført i tilknytning til retterstedet?",
+      "answer": "Agdergata 1",
+      "staged_claim": "Agdergata 1 stammer fra midten av 1700-tallet og er fredet.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_v_ienvolden_er_et_bevart_7f9253bde1",
+          "claim": "Vøienvolden er et bevart gårdstun med bygninger fra 1700-tallet.",
+          "score": 0.276,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_05",
+      "question": "Hva viser den blå plaketten på boligblokken til?",
+      "answer": "Det tidligere retterstedet",
+      "staged_claim": "Plaketten markerer stedets historie.",
+      "lexical_matches": [
+        {
+          "id": "ku_musikk_dette_er_forskjellige_st_5356ff8f99",
+          "claim": "Dette er forskjellige stadier i stedets historie.",
+          "score": 0.413,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_1883_utstillingen_som_er_192b92f31e",
+          "claim": "1883-utstillingen som er borte fysisk, men dokumentert i stedets historie.",
+          "score": 0.236,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_faktum_fra_stedets_kilde_bc056658b9",
+          "claim": "Faktum fra stedets kildebaserte historietekst.",
+          "score": 0.222,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set2_new_06",
+      "question": "Hvem var den siste som ble henrettet på Galgeberg ifølge Lokalhistoriewiki?",
+      "answer": "Anders Flatebydalen",
+      "staged_claim": "Flatebydalens henrettelse fant sted i 1815.",
+      "lexical_matches": [
+        {
+          "id": "ku_politikk_innvielsen_fant_sted_21__65f30ebbb5",
+          "claim": "Innvielsen fant sted 21. oktober 1935.",
+          "score": 0.29,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_politikk_rivingen_fant_sted_i_202_65a82d9ee5",
+          "claim": "Rivingen fant sted i 2020.",
+          "score": 0.29,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_his_mollergata_skole_09",
+          "claim": "Første opptreden fant sted 17. mai 1902.",
+          "score": 0.242,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_02",
+      "question": "Hvem samlet styrker ved Martestokker i 1240?",
+      "answer": "Hertug Skule",
+      "staged_claim": "Skule samlet styrker ved stedet under konflikten om kongemakten.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_holmengra_brukes_som_ste_cc3e05c700",
+          "claim": "Holmengrå brukes som stedlig anker for sjøslaget i 1139 og konflikten om kongemakten.",
+          "score": 0.289,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Holmengrå and the power struggle of 1139 are a different event from Skule's gathering in 1240.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set3_new_06",
+      "question": "Hva het plassen i gatekrysset før 1934?",
+      "answer": "Justisplassen",
+      "staged_claim": "Navnet Justisplassen ble brukt fra 1866 til 1934.",
+      "lexical_matches": [
+        {
+          "id": "ku_politikk_stortinget_01",
+          "claim": "5. mars 1866",
+          "score": 0.227,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_01",
+      "question": "Hva viser det norrøne navneleddet ruð til?",
+      "answer": "En rydning",
+      "staged_claim": "Navneleddet betegner ryddet mark.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_t_mmeret_var_skadet_av_m_7e3a49c017",
+          "claim": "Tømmeret var skadet av mark.",
+          "score": 0.234,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_02",
+      "question": "Hvilken type eiendom var Bånkall før reformasjonen?",
+      "answer": "Kirkegods",
+      "staged_claim": "Gården tilhørte kirken før kronen tok over.",
+      "lexical_matches": [
+        {
+          "id": "ku_naeringsliv_olsen_restaurerte_garden_d125a99039",
+          "claim": "Olsen restaurerte gården og tok den i bruk for rederiet.",
+          "score": 0.274,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_03",
+      "question": "Hvem kjøpte gården fra kronen i 1662?",
+      "answer": "Nils Lauritssøn",
+      "staged_claim": "Borgermesteren kjøpte gården fra kronen.",
+      "lexical_matches": [
+        {
+          "id": "ku_naeringsliv_peder_holter_kj_pte_gard_184432b0d6",
+          "claim": "Peder Holter kjøpte gården i 1762.",
+          "score": 0.294,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set2_new_04",
+      "question": "Hvilken eier samlet gården i 1787?",
+      "answer": "Erik Ellingssøn",
+      "staged_claim": "Ellingssøn hadde tilknytning til Bondkall-familien.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_familien_hadde_tilknytni_6b89c9b926",
+          "claim": "Familien hadde tilknytning til sagbruksvirksomheten i Hønefoss.",
+          "score": 0.412,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_01",
+      "question": "Hvilken tunform hadde gården på 1700-tallet?",
+      "answer": "Firkanttun",
+      "staged_claim": "Bygningene omsluttet en gårdsplass med porter.",
+      "lexical_matches": [
+        {
+          "id": "ku_natur_skraperud_var_en_eldre_g_ac64878756",
+          "claim": "Skraperud var en eldre gårdsplass i området.",
+          "score": 0.253,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set3_new_06",
+      "question": "Hvilken eldre bygning er delvis bevart inne i den nyere låven?",
+      "answer": "Stallen",
+      "staged_claim": "Den eldre stallen ble stående da den gamle låven ellers ble revet.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_den_eldre_plasseringa_er_90ae8f3957",
+          "claim": "Den eldre plasseringa er formulert i høve til låven og køyrebrua.",
+          "score": 0.287,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_de_ble_staende_etter_bra_949dfe6512",
+          "claim": "De ble stående etter brannen og utgjør et viktig eldre bygningslag.",
+          "score": 0.226,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_den_gamle_kongeboligen_b_70787e0117",
+          "claim": "Den gamle kongeboligen ble ødelagt ved brann i 1942 og deretter revet.",
+          "score": 0.223,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Other retained or destroyed structures are not the Bånkall stall and barn.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set4_new_05",
+      "question": "Hvilken kompetanse hadde riksskriver Thomes Jenssøn som var nyttig ved registreringen?",
+      "answer": "Han kunne lese gammelnorsk",
+      "staged_claim": "Eldre diplom krevde kunnskap om historisk språk.",
+      "lexical_matches": [
+        {
+          "id": "ku_musikk_ombruk_av_huset_krevde_r_c5a46ca8a9",
+          "claim": "Ombruk av huset krevde restaurering og tilpasning av en eldre bygning.",
+          "score": 0.264,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_03",
+      "question": "Hva betegner calefactorium i klosterets rekonstruerte plan?",
+      "answer": "Et oppvarmet rom",
+      "staged_claim": "Begrepet viser til et rom med oppvarming.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_akershus_slott_36",
+          "claim": "Begrepet viser residensfunksjonen.",
+          "score": 0.418,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_religion_begrepet_viser_til_parvi_a7ee5bb269",
+          "claim": "Begrepet viser til parvis gravlegging i én sarkofag.",
+          "score": 0.335,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_begrepet_beskriver_apne__0610bbd179",
+          "claim": "Begrepet beskriver åpne rom som også er sterkt kuratert.",
+          "score": 0.315,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set5_new_07",
+      "question": "Hva forteller eierskapet til Akershagen om klosterets økonomiske rolle?",
+      "answer": "At klosteret rådet over arealer som senere inngikk i byens jordbruksområde",
+      "staged_claim": "Akershagen inngikk i jordegodset og ble senere del av Christianias bymark.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_christianias_bymark_ble__b37548f5e9",
+          "claim": "Christianias bymark ble fastsatt i 1629.",
+          "score": 0.319,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_christianias_bymark_band_2250d00ca5",
+          "claim": "Christianias bymark bandt byen til jordbruk og naturressurser.",
+          "score": 0.319,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_christianias_bymark_var__b3e0f4a9cb",
+          "claim": "Christianias bymark var et forsyningslandskap.",
+          "score": 0.319,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "General bymark history does not establish Akershagen's specific ownership trajectory.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_01",
+      "question": "Hvilket anlegg skulle den opprinnelige ladegården forsyne?",
+      "answer": "Akershus festning",
+      "staged_claim": "Ladegårdsjorda skulle bidra til forsyningen av Akershus.",
+      "lexical_matches": [
+        {
+          "id": "ku_natur_feltarbeidet_skal_ikke_b_82dbabbb06",
+          "claim": "Feltarbeidet skal ikke bidra til spredning.",
+          "score": 0.259,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_02",
+      "question": "Hvilket nåværende områdenavn stammer fra ladegårdens søndre eng?",
+      "answer": "Sørenga",
+      "staged_claim": "Sørenga har navn etter den sørlige delen av de tidligere engene.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_repoets_stedsprofil_besk_bda2d8f804",
+          "claim": "Repoets stedsprofil beskriver Sørenga som utviklet på tidligere havnearealer.",
+          "score": 0.222,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set4_new_05",
+      "question": "Hvilken tidligere klosterbygning tjente som våningshus for selve ladegårdsbruket?",
+      "answer": "Olavsklosterets vestfløy",
+      "staged_claim": "Driftsbygningen må skilles fra den senere lystgården på bispegårdens grunn.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_milit_re_forsvarsverk_ko_13ff441b8e",
+          "claim": "Militære forsvarsverk kom til på samme grunn senere.",
+          "score": 0.227,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_01",
+      "question": "Hvem arvet bygningen etter Karen Toller?",
+      "answer": "Datteren Helene Margrete",
+      "staged_claim": "Eiendommen gikk først videre til Tollers datter.",
+      "lexical_matches": [
+        {
+          "id": "ku_kunst_eiendommen_var_knyttet_t_51324b0405",
+          "claim": "Eiendommen var knyttet til vilkår om videre allmennyttig bruk.",
+          "score": 0.268,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_06",
+      "question": "Hvilken gruppe bodde i Ladegården i jernbanens eiertid?",
+      "answer": "Jernbanefunksjonærer",
+      "staged_claim": "Bygningen ble brukt som bolig for ansatte ved jernbanen.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_det_romantiske_hageanleg_607b34d7c1",
+          "claim": "Det romantiske hageanlegget ble brukt av både pasienter og ansatte.",
+          "score": 0.342,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_kunst_bygningen_var_gustav_vig_f72174f6c2",
+          "claim": "Bygningen var Gustav Vigelands atelier og bolig før den ble museum.",
+          "score": 0.317,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_eiendommen_ble_brukt_til_461d9bda25",
+          "claim": "Eiendommen ble brukt til tollarbeid og bolig for tolleren ved Larvik havn.",
+          "score": 0.287,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set5_new_07",
+      "question": "Hva slags formidlingsmateriale er beskrevet i loftsutstillingen?",
+      "answer": "Modeller, plansjer og arkeologiske funn",
+      "staged_claim": "Utstillingen presenterer middelalderbyen med ulike typer historisk materiale.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_mollergata_skole_21",
+          "claim": "Samlingen består av flere typer skolehistorisk materiale.",
+          "score": 0.296,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_den_verneverdige_stasjon_34abc6d1c9",
+          "claim": "Den verneverdige stasjonsbygningen viser en annen historisk epoke enn middelalderbyen.",
+          "score": 0.236,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_plassen_forbinder_flere__f242a695b2",
+          "claim": "Plassen forbinder flere gateløp og må tåle ulike typer byliv.",
+          "score": 0.221,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_01",
+      "question": "Hvem tegnet boligkomplekset Galgeberg 3?",
+      "answer": "Frithjof Rojahn",
+      "staged_claim": "Rojahn var arkitekt for boligprosjektet fra 1930-årene.",
+      "lexical_matches": [
+        {
+          "id": "ku_natur_oslo_kommunes_historikk__294b71caea",
+          "claim": "Oslo kommunes historikk oppgir 90 ansatte i 1930-årene.",
+          "score": 0.222,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_03",
+      "question": "Hvor mange boliger omfattet boligkomplekset opprinnelig ifølge byleksikonet?",
+      "answer": "178",
+      "staged_claim": "Det opprinnelige prosjektet besto av 178 små leiligheter.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_sam_eyde_var_byggherre_f_ccdafe3405",
+          "claim": "Sam Eyde var byggherre for det opprinnelige prosjektet på Bygdøy.",
+          "score": 0.271,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_i_byfornyelsen_ble_mange_73104536c9",
+          "claim": "I byfornyelsen ble mange små leiligheter slått sammen til større enheter.",
+          "score": 0.223,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set4_new_06",
+      "question": "Hvilken butikkorganisasjon etablerte lokaler i boligkomplekset?",
+      "answer": "Oslo Samvirkelag",
+      "staged_claim": "Samvirkelagets avdeling 3 fikk butikkplass i anlegget.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_botsfengselet_19",
+          "claim": "Botsen er det fredede avdeling A-anlegget; Bayer'n var avdeling B",
+          "score": 0.346,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_02",
+      "question": "Hvilken stil har murvillaen som ble føyd til løkkehuset på Store Munkengen?",
+      "answer": "Nygotikk",
+      "staged_claim": "Den nyere delen av huset er en nygotisk villa fra 1870-årene.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_bybrannen_i_1870_dela_de_4fc8565b3f",
+          "claim": "Bybrannen i 1870 ødela den gamle tollboden; en ny ble reist i 1870-årene.",
+          "score": 0.275,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_i_1870_arene_f5bfdb267f",
+          "claim": "I 1870-årene.",
+          "score": 0.275,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_rodelokka_02",
+          "claim": "Rodeløkka er kjent for trehusbebyggelsen fra 1860- og 1870-årene.",
+          "score": 0.275,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_05",
+      "question": "Hva er det synlige naturpreget som er igjen av selve berget?",
+      "answer": "En liten fjellknaus",
+      "staged_claim": "Et mindre parti av det opprinnelige terrenget er bevart ved Justiskroken.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_anlegget_er_bevart_for_k_eea496317c",
+          "claim": "Anlegget er bevart for kulturformål etter at den opprinnelige kurvirksomheten opphørte.",
+          "score": 0.271,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_paulus_kirke_14",
+          "claim": "Orgelet ble restaurert i 2010 med den opprinnelige fasaden bevart.",
+          "score": 0.271,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set5_new_07",
+      "question": "Hva er den mest presise tolkningen av skarpretterboligens historiske funksjon?",
+      "answer": "Den omtales som en antatt bolig for skarpretteren",
+      "staged_claim": "Kildene beskriver tilknytningen til skarpretteren med forbehold.",
+      "lexical_matches": [
+        {
+          "id": "ku_natur_kildene_beskriver_alnsj__13e5bdbf1f",
+          "claim": "Kildene beskriver Alnsjøfeltet som geologisk verneverdig.",
+          "score": 0.227,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_02",
+      "question": "Hvilken historisk kilde inneholder det gamle gårdsnavnet?",
+      "answer": "Biskop Eysteins jordebok",
+      "staged_claim": "Jordeboka dokumenterer middelalderens navn på gården.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_v_yenfallene_er_et_samme_c0e99b62c7",
+          "claim": "Fossefallene har navn etter den historiske gården Vøyen.",
+          "score": 0.34,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_vinderen_08",
+          "claim": "Oslo byleksikon og Lokalhistoriewiki oppgir at Vinderen har navn etter gården Vinderen.",
+          "score": 0.243,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_06",
+      "question": "Hva er bevart i gårdens hage fra mølledriften?",
+      "answer": "En møllestein",
+      "staged_claim": "En stein fra mølla er bevart på gårdsanlegget.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_samdriften_knyttet_m_lla_23b996b4a2",
+          "claim": "Samdriften knyttet mølla til et større papirmiljø.",
+          "score": 0.244,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set4_new_07",
+      "question": "Hvilket funn under vannledningsarbeid på 1950-tallet kan stamme fra eldre trebygninger?",
+      "answer": "Tømmerflåter i bakken",
+      "staged_claim": "Tømmerfunnet kan ha vært fundament for bygninger fra før den kjente 1700-tallsbebyggelsen.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_v_ienvolden_er_et_bevart_7f9253bde1",
+          "claim": "Vøienvolden er et bevart gårdstun med bygninger fra 1700-tallet.",
+          "score": 0.234,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_03",
+      "question": "Hvilken kirke eide den andre delen av Sander, ved siden av Nonneseters bruk?",
+      "answer": "Korskirken",
+      "staged_claim": "Sander var delt mellom to kirkelige eiere.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_katedralen_var_sentral_i_73f60abad3",
+          "claim": "Katedralen var sentral i det kirkelige Oslo.",
+          "score": 0.228,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "nonneseter_kloster_set6_new_06",
+      "question": "Hvilket annet kloster hadde jord på Vinderen?",
+      "answer": "Hovedøya kloster",
+      "staged_claim": "Vinderen hadde bruk med tilknytning til to forskjellige klostre.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_munkeliv_var_et_av_norge_e6591029fd",
+          "claim": "Munkeliv var et av Norges eldste og rikeste klostre.",
+          "score": 0.281,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_dagens_jernbanedrift_og__665e2c4255",
+          "claim": "Dagens jernbanedrift og museumsbane er forskjellige former for bruk.",
+          "score": 0.248,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set6_new_06",
+      "question": "Hvilken hendelse førte til at eiendommen gikk ut av Storms eie?",
+      "answer": "Hans konkurs",
+      "staged_claim": "Etter Storms økonomiske sammenbrudd i 1772 fikk eiendommen andre private eiere.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_caspar_herman_storm_og_f_c9c14022f1",
+          "claim": "Caspar Herman Storm og flere senere eiere fikk økonomiske problemer.",
+          "score": 0.29,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The older unit concerns the Old Military Academy; Storm's shared financial difficulty does not identify the transfer of Oslo Ladegård in 1772.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_01",
+      "question": "Hvordan er de middelalderske rommene i kjelleren overdekket?",
+      "answer": "Med hvelv",
+      "staged_claim": "Hvelvede rom er bevart under den senere hovedbygningen.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_akershus_slott_14",
+          "claim": "Arneberg formet senere planer og rom.",
+          "score": 0.266,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_hovedbygningen_er_bygd_i_35310b7619",
+          "claim": "Hovedbygningen er bygd i panelt tømmer.",
+          "score": 0.243,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_hovedbygningen_har_mansa_782b463600",
+          "claim": "Hovedbygningen har mansardtak.",
+          "score": 0.243,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_03",
+      "question": "Hva betyr makeskifte i forbindelse med ladegårdens opprettelse?",
+      "answer": "Bytte av eiendommer",
+      "staged_claim": "Ladegårdens jord ble lagt ut som erstatning for annen grunn som gikk til byen.",
+      "lexical_matches": [
+        {
+          "id": "ku_historie_l_kkene_koblet_hushold_j_e146125b87",
+          "claim": "Løkkene koblet hushold, jord, dyr og ressurser til byen.",
+          "score": 0.221,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_06",
+      "question": "Hva markerer vannspeilet i Middelalderparken?",
+      "answer": "Den tidligere strandlinjen og Alnas utløp",
+      "staged_claim": "Vannspeilet gjør en del av det gamle kystlandskapet lesbart.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_narrativ_er_fortellingen_67769d20cb",
+          "claim": "Narrativ er fortellingen som gjør et sted lesbart.",
+          "score": 0.27,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_den_gj_r_elverommet_lesb_784cb86591",
+          "claim": "Den gjør elverommet lesbart fra flere sider.",
+          "score": 0.27,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_natur_vannspeilet_ble_etablert_534e4179c1",
+          "claim": "Vannspeilet ble etablert i 2000.",
+          "score": 0.256,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The date of creating Vannspeilet and general legibility are not the claim about which landscape feature it represents.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "oslo_ladegard_set7_new_07",
+      "question": "Hva er den kronologiske forskjellen mellom bispegården, Mules hus og Tollers hovedbygning?",
+      "answer": "Bispegården kom først, deretter Mules hus og til slutt Tollers bygning",
+      "staged_claim": "Tre bygningsfaser på samme tomt må holdes fra hverandre i en historisk fremstilling.",
+      "lexical_matches": [
+        {
+          "id": "ku_sport_det_nye_badeanlegget_ble_b97e8d17be",
+          "claim": "Det nye badeanlegget ble reist på samme tomt som 1976-anlegget.",
+          "score": 0.23,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_his_norges_hjemmefrontmuseum_12",
+          "claim": "Etablering og offentlig åpning må holdes kronologisk fra hverandre.",
+          "score": 0.23,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_ulike_kildearter_og_date_6edc620c8b",
+          "claim": "Ulike kildearter og dateringer må holdes fra hverandre.",
+          "score": 0.23,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "General chronology and distinct construction phases at other sites do not encode the three local building phases.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_01",
+      "question": "Hvilke gater møtes ved gateplassen Galgeberg?",
+      "answer": "St. Halvards gate og Åkebergveien",
+      "staged_claim": "Gateplassen ligger i krysset mellom disse to gatene.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_torshovdalen_ligger_mell_20700c4c87",
+          "claim": "Torshovdalen ligger mellom Torshov og Sinsen.",
+          "score": 0.236,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_det_er_sammenf_yningen_a_659a9f1e98",
+          "claim": "Det er sammenføyningen av gatene som forklarer formen.",
+          "score": 0.23,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_olaf_ryes_plass_01",
+          "claim": "Kommunen avgrenser plassen med disse fire gatene.",
+          "score": 0.23,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_02",
+      "question": "Hvor mange etasjer har boligkomplekset fra 1936 ifølge byleksikonet?",
+      "answer": "Fem",
+      "staged_claim": "Komplekset ble oppført som et femetasjes boliganlegg.",
+      "lexical_matches": [
+        {
+          "id": "ku_politikk_komplekset_ble_oppf_rt_s_6b55f6d6d4",
+          "claim": "Komplekset ble oppført som eksklusive boliger i 1880-årene.",
+          "score": 0.259,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_politikk_gestapo_brukte_komplekse_3c66352fa2",
+          "claim": "Gestapo brukte komplekset under okkupasjonen.",
+          "score": 0.225,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_03",
+      "question": "Hva hadde enkelte av de små leilighetene i tillegg til kjøkken og bad?",
+      "answer": "Balkong",
+      "staged_claim": "Balkonger inngikk i deler av det kooperative anlegget.",
+      "lexical_matches": [
+        {
+          "id": "ku_sport_flere_former_for_aktivit_c22b954d64",
+          "claim": "Flere former for aktivitet på hjul deler anlegget.",
+          "score": 0.23,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_05",
+      "question": "Hva skiller årstallet 1934 fra 1936 i Galgebergets nyere historie?",
+      "answer": "Det første gjelder veinavnet, det andre boligkomplekset",
+      "staged_claim": "Navnevedtaket kom før ferdigstillelsen av OBOS-anlegget.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_navnevedtaket_kom_mellom_6489db7c83",
+          "claim": "Navnevedtaket kom mellom den første opparbeidingen i 1846 og senere forlengelser nordover.",
+          "score": 0.225,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_06",
+      "question": "Hvilken forening satte opp det blå minneskiltet på Galgeberg?",
+      "answer": "Oslo Byes Vel",
+      "staged_claim": "Skiltet inngår i Oslo Byes Vels formidling av byhistorien.",
+      "lexical_matches": [
+        {
+          "id": "ku_naeringsliv_oslo_byleksikon_skriver__e32655588d",
+          "claim": "Oslo byleksikon skriver at Tollboden er markert med et av Oslo Byes Vels blå skilt.",
+          "score": 0.298,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_politikk_oslo_byes_vels_bla_skilt_6e8251a436",
+          "claim": "Oslo Byes Vels blå skilt markerer inngangen til det gamle Christiania Tivoli.",
+          "score": 0.268,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Other blue plaques are examples of the same organisation's work, not the identity of the Galgeberg plaque.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set6_new_07",
+      "question": "Hvilket trekk ved Store Munkengen skiller eiendommen fra den senere blokkbebyggelsen?",
+      "answer": "En stor hagetomt knyttet til villaen",
+      "staged_claim": "Villaeiendommen med hage representerer en annen bebyggelsestype enn OBOS-komplekset.",
+      "lexical_matches": [
+        {
+          "id": "ku_sport_mark_ren_representerer_h_5482fe7b11",
+          "claim": "Markøren representerer hele EKT-komplekset, ikke den opprinnelige startlokasjonen eller hele Ekebergsletta.",
+          "score": 0.237,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_02",
+      "question": "Hva skiller kartets markering av retterstedet fra en presis moderne oppmåling?",
+      "answer": "Markeringen viser funksjon og omtrentlig plassering, ikke nødvendigvis nøyaktige koordinater",
+      "staged_claim": "Historiske kart må sammenholdes med øvrige kilder før en eksakt lokalisering kan forsvares.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_prinds_christian_augusts_minde_25",
+          "claim": "Et skilt er et fysisk ettertidsspor og må sammenholdes med historiske og institusjonelle kilder.",
+          "score": 0.292,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_kart_og_bygningsspor_ma__e3bd4529cf",
+          "claim": "Kart og bygningsspor må sammenholdes med arkiver for å forstå utviklingen.",
+          "score": 0.247,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_historie_stedsobservasjon_ma_samm_95c812c4b7",
+          "claim": "Stedsobservasjon må sammenholdes med eldre beskrivelser og kart.",
+          "score": 0.247,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Similar source criticism principle, but older units do not establish the specific limits of positioning Galgeberg from a historical map.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_03",
+      "question": "Hvilken betydning har byggearbeidene i 1935 for kunnskapen om eldre Galgeberg?",
+      "answer": "De gjorde det mulig å oppdage arkeologiske funn samtidig som terrenget ble endret",
+      "staged_claim": "Utbygging kan både avdekke eldre kulturminner og fjerne historisk terreng.",
+      "lexical_matches": [
+        {
+          "id": "ku_naeringsliv_arbeidet_endret_bruken_u_e8abba5b28",
+          "claim": "Arbeidet endret bruken uten å fjerne alle eldre bygningsspor.",
+          "score": 0.26,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "galgeberg_set7_new_06",
+      "question": "Hvordan bør opplysningen om galgens plassering i dagens gårdsrom formuleres?",
+      "answer": "Som en tradert eller antatt plassering",
+      "staged_claim": "Byleksikonets formulering gir ikke sikkert grunnlag for en eksakt lokalisering.",
+      "lexical_matches": [
+        {
+          "id": "ku_his_peststotten_krist_kirkegard_26",
+          "claim": "Kildebegrensning beskriver hva materialet ikke gir sikkert grunnlag for.",
+          "score": 0.322,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "General definition of source limitation does not establish the particular uncertainty in Oslo Byleksikon's Galgeberg wording.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set6_new_03",
+      "question": "Hvilken funksjon hadde bygningene på vestsiden av det gamle tunet?",
+      "answer": "Stall og vognskjul",
+      "staged_claim": "Vestsiden var knyttet til hest og transport.",
+      "lexical_matches": [
+        {
+          "id": "ku_natur_aborbekken_er_et_mindre__6f524ee5e1",
+          "claim": "Åborbekken er et mindre tilløp på vestsiden av innsjøen.",
+          "score": 0.228,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_01",
+      "question": "Hvilke andre kulturminner inngår sammen med Bånkall i veimiljøet langs Trondheimsveien?",
+      "answer": "Sveiva landhandleri og Gamle Rommen skole",
+      "staged_claim": "Kommunen beskriver disse som deler av et større historisk veimiljø.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_sofienbergparken_01",
+          "claim": "Kommunen beskriver hovedpark, Hundeparken og barnepark som deler av anlegget.",
+          "score": 0.364,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_natur_ogsa_smale_strekk_kan_v__1a6ff0eb4a",
+          "claim": "Også smale strekk kan være viktige deler av en større struktur.",
+          "score": 0.294,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "make_claim_self_contained_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_06",
+      "question": "Hvorfor er den gamle låvens bevarte stall et eksempel på bygningshistoriske lag?",
+      "answer": "En del av et eldre anlegg inngår i en nyere bygning",
+      "staged_claim": "Gjenbruk av den eldre stallen viser at ulike byggefaser kan finnes innenfor samme bygning.",
+      "lexical_matches": [
+        {
+          "id": "ku_by_stasjonens_ulike_byggefa_a861418cae",
+          "claim": "Stasjonens ulike byggefaser viser endringer i trafikk og offentlig arkitektur.",
+          "score": 0.259,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_politikk_fordelingen_viser_at_en__ff74a00d95",
+          "claim": "Fordelingen viser at én virksomhet kan bruke flere bygg innenfor samme institusjonsområde.",
+          "score": 0.237,
+          "decision": "reject_as_equivalent_claim"
+        },
+        {
+          "id": "ku_by_gamle_trikkestallen_22",
+          "claim": "Vognhall, karosseriverksted og kulturhus er ulike tidslag i samme bygning.",
+          "score": 0.235,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "Other examples of multiple building phases are not evidence for the retained stall at Bånkall.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    },
+    {
+      "candidate_id": "bankall_gard_set7_new_07",
+      "question": "Hvordan kan gårdskartet fra 1866 brukes sammen med dagens tun?",
+      "answer": "Til å undersøke endringer i bygningenes plassering og innmarkens utstrekning",
+      "staged_claim": "Kartet gir et historisk sammenligningsgrunnlag for gårdens fysiske utvikling.",
+      "lexical_matches": [
+        {
+          "id": "ku_natur_kartet_dokumenterer_sene_9e11c6a8bb",
+          "claim": "Kartet dokumenterer senere historisk elvetrase.",
+          "score": 0.27,
+          "decision": "reject_as_equivalent_claim"
+        }
+      ],
+      "decision": "no_equivalent_among_screened_matches",
+      "reason": "The candidate and listed register claims refer to different entities, locations, events, attributes or propositions; shared wording does not establish equivalence.",
+      "next": "check_internal_overlap_and_verify_source_before_id"
+    }
+  ],
+  "additional_named_register_scan": {
+    "registry_blob": "9aef32a3d225ba6868678cc7deeccf2e6f22f943",
+    "matches": 12,
+    "observations": [
+      {
+        "candidate_id": "nonneseter_kloster_set1_new_02",
+        "related_ids": [
+          "ku_historie_gamle_aker_la_ved_garden_c9322d58c2",
+          "ku_historie_nonneseter_kloster_overt_ab3b7bbecf"
+        ],
+        "decision": "hold_for_source_scope_review",
+        "reason": "Distinguish Store Aker farm ownership from church ownership; the existing combined claim is ambiguous."
+      },
+      {
+        "candidate_id": "nonneseter_kloster_set7_new_01",
+        "related_ids": [
+          "ku_by_garden_var_middelaldersk_950db3d928"
+        ],
+        "decision": "related_evidence_only",
+        "reason": "Sten gård is another concrete property, not the same multi-property proposition."
+      }
+    ]
+  },
+  "internal_review_priorities": [
+    {
+      "ids": [
+        "nonneseter_kloster_set4_new_03",
+        "nonneseter_kloster_set7_new_06"
+      ],
+      "decision": "potential_shared_definition",
+      "reason": "Both concern the limitations of regests; inspect answer options and source to decide if one claim suffices."
+    },
+    {
+      "ids": [
+        "galgeberg_set1_new_04",
+        "galgeberg_set5_new_04"
+      ],
+      "decision": "potential_shared_location_fact",
+      "reason": "Both concern Justiskroken and the historic road network; the western branch adds specificity."
+    },
+    {
+      "ids": [
+        "nonneseter_kloster_set6_new_01",
+        "nonneseter_kloster_set7_new_04"
+      ],
+      "decision": "shared_evidence_distinct_analysis",
+      "reason": "Tøyen registration is historical evidence; distinction between label and institutional survival is the analytical inference."
+    },
+    {
+      "ids": [
+        "bankall_gard_set3_new_06",
+        "bankall_gard_set7_new_06"
+      ],
+      "decision": "shared_evidence_distinct_analysis",
+      "reason": "Retained stall is the local fact; construction phases are the general inference."
+    },
+    {
+      "ids": [
+        "oslo_ladegard_set1_new_02",
+        "oslo_ladegard_set7_new_07"
+      ],
+      "decision": "shared_evidence_distinct_analysis",
+      "reason": "Mule's construction is one of several phases tested in the analysis."
+    }
+  ],
+  "blockers": [
+    "Source review remains open; honor ownership date conflict patch in c682231d.",
+    "Several claims omit answer/entity/date or are context-dependent. Normalize to standalone propositions before assigning IDs.",
+    "116 unflagged candidates and within-package semantic groups still require review.",
+    "Theory work and method relevance not approved; no runtime edits."
+  ]
+}
