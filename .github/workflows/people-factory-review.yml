@@ -1,0 +1,123 @@
+name: People factory visual review
+on:
+  push:
+    branches: ['people/factory-review-48574638197']
+    paths: ['.github/workflows/people-factory-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  download:
+    if: github.repository == 'Paradispartiet/History-Go'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: people-image-candidates-48574638197
+          run-id: 48574638197
+          github-token: ${{ github.token }}
+          path: /tmp/people-research
+      - name: Install image tools
+        run: python -m pip install Pillow
+      - name: Retrieve licensed portrait candidates and prepare visual review
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import io, json, hashlib, time
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from PIL import Image, ImageOps, ImageDraw
+          root = Path('/tmp/people-factory-review')
+          root.mkdir(exist_ok=True)
+          source = Path('/tmp/people-research')
+          reports = source/'reports/people-image-quality-ranking'
+          candidates = json.loads((source/'data/people/people_image_candidates.json').read_text())
+          before = json.loads((reports/'people_image_candidates.before.json').read_text())
+          verification = json.loads((reports/'verification.json').read_text())
+          ids = set(verification['selectedPeople'])
+          assert len(ids)==100 and verification['noNewAutoApprovals'] is True
+          baseline = {c['candidateId'] for c in before}
+          allowed={'Public domain','CC0','CC BY 2.0','CC BY 2.5','CC BY 3.0','CC BY 4.0','CC BY-SA 2.0','CC BY-SA 2.5','CC BY-SA 3.0','CC BY-SA 4.0'}
+          scoped = [c for c in candidates if c['personId'] in ids and c['candidateId'] not in baseline]
+          assert len(scoped)==136 and len({c['candidateId'] for c in scoped})==136
+          assert all(c['approved'] is False for c in scoped)
+          def eligible(c):
+              import re
+              q=c.get('quality') or {}
+              return (re.fullmatch(r'[a-z0-9_]+',c['personId']) and c.get('identity',{}).get('status')=='strong'
+                      and c.get('license') in allowed and c.get('creator') and c.get('credit') and c.get('licenseUrl')
+                      and c.get('width',0)>0 and c.get('height',0)>0 and q.get('analysisStatus')=='complete'
+                      and not q.get('hardErrors') and q.get('tier')!='unusable'
+                      and urlsplit(c.get('commonsPage','')).hostname=='commons.wikimedia.org')
+          best={}
+          for c in sorted(scoped,key=lambda c:(c['personId'],c.get('rank',999))):
+              if eligible(c): best.setdefault(c['personId'],c)
+          selected=list(best.values())
+          assert selected
+          (root/'selection.json').write_text(json.dumps({'requested':len(ids),'candidates':len(scoped),'selected':len(selected),'unselectedPeople':sorted(ids-set(best)),'sourceRun':48574638197},indent=2))
+          print('Selected',len(selected),'distinct people for visual review',flush=True)
+          Image.MAX_IMAGE_PIXELS=100_000_000
+          def retrieve(url):
+              p=urlsplit(url)
+              assert p.scheme=='https' and p.hostname=='upload.wikimedia.org' and p.path.startswith('/wikipedia/commons/')
+              for attempt in range(3):
+                  try:
+                      request=Request(url,headers={'User-Agent':'HistoryGoPeopleReview/1.0 (https://github.com/Paradispartiet/History-Go; Wikimedia portrait review)','Accept':'image/*'})
+                      with urlopen(request,timeout=60) as response:
+                          assert urlsplit(response.geturl()).scheme=='https' and urlsplit(response.geturl()).hostname=='upload.wikimedia.org'
+                          data=response.read(60_000_001)
+                          assert len(data)<=60_000_000
+                          return data
+                  except (HTTPError, URLError, TimeoutError) as e:
+                      if isinstance(e,HTTPError) and e.code not in (429,500,502,503,504): raise
+                      if attempt==2: raise
+                      time.sleep(10*(attempt+1))
+          manifest=[]
+          tiles=[]
+          for c in selected:
+              row=dict(c)
+              try:
+                  assert c['license'] in allowed and c['creator'] and c['credit'] and c['licenseUrl']
+                  assert not c['quality'].get('hardErrors') and c['quality']['tier']!='unusable'
+                  data=retrieve(c['originalImageUrl'])
+                  with Image.open(io.BytesIO(data)) as probe: probe.verify()
+                  with Image.open(io.BytesIO(data)) as original:
+                      original_size=original.size
+                      image=ImageOps.exif_transpose(original).convert('RGB')
+                      image.thumbnail((1536,1536),Image.Resampling.LANCZOS)
+                      filename=c['personId']+'.webp'
+                      image.save(root/filename,'WEBP',quality=95,method=6)
+                      row.update(status='downloaded_pending_visual_review',file=filename,originalSize=original_size,outputSize=image.size,sha256=hashlib.sha256((root/filename).read_bytes()).hexdigest(),modification='Resize without upscaling; WebP conversion')
+                      tile=Image.new('RGB',(320,400),'white')
+                      preview=ImageOps.contain(image,(300,345))
+                      tile.paste(preview,((320-preview.width)//2,5))
+                      draw=ImageDraw.Draw(tile)
+                      draw.text((8,353),c['personName'],fill='black')
+                      draw.text((8,373),str(original_size[0])+' x '+str(original_size[1]),fill='black')
+                      tiles.append(tile)
+                  print('OK',c['personId'],flush=True)
+              except Exception as e:
+                  row.update(status='error',error=str(e))
+                  print('ERROR',c['personId'],str(e),flush=True)
+              manifest.append(row)
+              (root/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+              time.sleep(2)
+          for start in range(0,len(tiles),12):
+              group=tiles[start:start+12]
+              sheet=Image.new('RGB',(1280,400*((len(group)+3)//4)),'#eeeeee')
+              for i,tile in enumerate(group): sheet.paste(tile,((i%4)*320,(i//4)*400))
+              sheet.save(root/('contact-sheet-'+str(start//12+1)+'.png'))
+          print('Downloaded',len(tiles),'of',len(selected),'pending visual review')
+          if not tiles: raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: people-factory-review-48574638197
+          path: /tmp/people-factory-review/
+          if-no-files-found: error
+          retention-days: 14
