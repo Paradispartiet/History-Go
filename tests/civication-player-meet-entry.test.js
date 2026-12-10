@@ -100,6 +100,8 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
   const clock={dayIndex:3,currentMinutes:570};
   let walking=null, requestedParkCatalog=0;
   let pendingChoice=false;
+  let advancedWithoutTravel=0;
+  let quoteBlocked=false;
   const opened=[];
   const game=w.document.getElementById("civiGameMeet");
   const event="hg:spotmeetingChanged";
@@ -112,13 +114,24 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     return walking;
   }, previewMapTravel(place){
     assert.equal(place.id,"st_hanshaugen_park");
-    return {reason:pendingChoice?"phase_tasks":null};
+    return {ok:!pendingChoice&&!quoteBlocked,arrivalMinute:clock.currentMinutes+walking,
+      reason:pendingChoice?"phase_tasks":quoteBlocked?"other_trip":null};
   }};
   w.CivicationHistoryGoPlaceLayer={getPlaces:()=>walking===null?null:[],
     getCatalogPlace:id=>walking===null?null:{id},ensureLoaded(){requestedParkCatalog++;}};
   w.CivicationSpatialDayBridge={openPlannedPlace(...args){opened.push(args);return true;}};
+  w.CivicationDayProgression = {
+    inspect:()=>({canAdvance:!pendingChoice}),
+    async advancePhaseIfReady(){
+      advancedWithoutTravel++;
+      await wait();
+      clock.currentMinutes=960;
+      return {advanced:true};
+    }
+  };
   w.CivicationCalendar={
     getClock:()=>clock,
+    getCurrentPhaseEndMinute:()=>960,
     getGameDate:day=>new Date(Date.UTC(2026,11,5+day)).toISOString().slice(0,10),
     setClock(){throw Error("Invite did not change time");}
   };
@@ -213,6 +226,40 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     pendingChoice=false;
     w.dispatchEvent(new w.Event("civi:lifestoryChanged"));
     assert.doesNotMatch(reminder(),/Ta valget/);
+    assert.match(reminder(),/Du kan gå nå/);
+    const choiceSection=el("civiGameMeetDepartureChoice"), skip=el("btnCiviGameMeetAdvance"),
+      walkNow=el("btnCiviGameMeetWalk");
+    assert.equal(choiceSection.hidden,false);
+    assert.match(el("civiGameMeetDepartureNote").textContent,/rekker du ikke avtalen/);
+    quoteBlocked=true;
+    w.dispatchEvent(new w.Event("civi:travelStateUpdated"));
+    assert.equal(choiceSection.hidden,true,"a different active trip makes this route unavailable");
+    skip.click();
+    assert.equal(advancedWithoutTravel,0,"a stale action cannot advance");
+    quoteBlocked=false;
+    w.dispatchEvent(new w.Event("civi:travelStateUpdated"));
+    walkNow.click();
+    assert.equal(opened.length,1);
+    assert.equal(clock.currentMinutes,958,"opening the map is free");
+    opened.length=0;
+    skip.focus();
+    skip.click();
+    skip.dispatchEvent(new w.Event("click"));
+    await new Promise(resolve=>w.setTimeout(resolve,40));
+    assert.equal(advancedWithoutTravel,1,"only one canonical phase advance");
+    assert.equal(choiceSection.hidden,true);
+    assert.equal(opened.length,0,"skipping does not start a trip");
+    assert.equal(clock.currentMinutes,960);
+    assert.equal(w.document.activeElement,game.querySelector("summary"));
+    assert.match(reminder(),/For sent å gå nå/);
+    clock.currentMinutes=958;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    const depart = w.CivicationPlayerMeetForecast.departureBeforePhase;
+    assert.deepEqual({...depart(958)},{arrivalMinute:980,startMinute:980},"exact deadline is still reachable");
+    assert.equal(depart(957),null,"cannot depart in the past");
+    assert.equal(depart(959),null,"too late after a longer choice");
+    assert.deepEqual({...w.CivicationPlayerMeetForecast.leisureArrivalWarning(959)},
+      {arrivalMinute:981,startMinute:980});
     pendingChoice=true;
     w.dispatchEvent(new w.Event("civi:inboxChanged"));
     assert.match(reminder(),/Ta valget/);
@@ -221,6 +268,7 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     assert.match(el("civiGameMeetAgenda").textContent,/For sent å gå nå/);
     assert.match(reminder(),/For sent å gå nå/);
     assert.doesNotMatch(reminder(),/Ta valget/);
+    assert.equal(depart(959),null,"a missed departure must not hold the day");
     mapButton().click();
     assert.equal(opened.length,1);
     assert.equal(opened[0].length,1,"map navigation cannot receive an invitation ID as a local activity");

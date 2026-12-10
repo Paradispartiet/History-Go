@@ -683,7 +683,7 @@
   // Skallet booter etter Min dag (shell-loaderen injiserer resolver +
   // CivicationState); jobbaksept dispatcher updateProfile.
   window.addEventListener("civi:booted", () => { syncQueuedSkills(); ensureCalendarCheckpoint(); syncToShellCalendar(); maybeAdoptShellRole(); refreshPersonTypes(); render(); });
-  window.addEventListener("civi:dayPhaseChanged", () => { syncToShellCalendar(); refreshDayEvent(); });
+  window.addEventListener("civi:dayPhaseChanged", event => { syncToShellCalendar(); refreshDayEvent(event); });
   // A role without a Life Story package still lives in the canonical day
   // program. Its preview follows that program; it never answers or advances it.
   window.addEventListener("civi:inboxChanged", refreshDayEvent);
@@ -710,10 +710,11 @@
   window.addEventListener("civi:dayReady", () => { sharedPriceDayReady = true; refreshSharedPriceCase(); });
   window.addEventListener("civi:lifePositionChanged", refreshDayEvent);
 
-  function refreshDayEvent() {
+  function refreshDayEvent(event = null) {
     if ((isJoblessRhythmPilot() && getPanel()?.querySelector("[data-jobless-wait]"))
         || (hasRetailCalendarRhythm() && getPanel()?.querySelector("[data-retail-wait]"))
-        || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-shift-wait]")) { render(); return; }
+        || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-shift-wait]")
+        || (state?.dagFerdig && event?.type !== "civi:inboxChanged")) { render(); return; }
     if (shellStory?.status === "unavailable") { render(); return; }
     // A day-end inbox action can become pending after Min dag was first
     // rendered. Refresh only the finished-day summary so the real "Åpne
@@ -1069,10 +1070,17 @@
    * @param {any} view
    * @returns {string}
    */
+  function visiblePhaseLabel(view) {
+    const cal = window.CivicationCalendar;
+    const phase = cal?.getPhase?.() || cal?.getClock?.()?.phase;
+    return phase ? (cal?.getPhaseLabel?.(phase) || phase)
+      : view.dagFerdig ? "Dagen er over" : (view.fase ? view.fase.navn : state.fase);
+  }
+
   function renderStatusHtml(view) {
     const m = state.meters;
     const items = [
-      ["Rolle", content.role.navn], ["Dag", state.dag], ["Fase", view.dagFerdig ? "Dagen er over" : (view.fase ? view.fase.navn : state.fase)],
+      ["Rolle", content.role.navn], ["Dag", state.dag], ["Fase", visiblePhaseLabel(view)],
       ["Psyke", m.psyke], ["Energi", m.energi], ["Fortellingsøkonomi", m.penger]
     ];
     const stamp = lifestyleStamp();
@@ -2219,6 +2227,9 @@
       && !chapterReadyToSettle
       ? '<p class="muted" role="status">Dette Life Story-kapitlet er ferdig. Arbeid, privatliv og økonomi fortsetter i Civication mens nye kapitler blir tilgjengelige.</p>'
       : '';
+    const cal = window.CivicationCalendar;
+    const phase = cal?.getPhase?.() || cal?.getClock?.()?.phase;
+    const dayStillOpen = !!phase && phase !== "day_end";
     const handlingsHtml = sisteDag
       ? "<div class=\"civi-lifestory-actions\">"
         + continuationHtml
@@ -2231,15 +2242,16 @@
         + "</div>"
       : "<div class=\"civi-lifestory-actions\">"
         + continuationHtml
-        + '<button class="civi-btn primary" type="button" data-lifestory-next-day' + nextDayDisabled + '>Start neste dag</button>'
+        + '<button class="civi-btn primary" type="button" data-lifestory-next-day' + nextDayDisabled + '>' + (dayStillOpen ? 'Fortsett dagen' : 'Start neste dag') + '</button>'
         + blockedDayNote
         + pendingDayActionHtml
         + "</div>";
     return ""
       + "<section class=\"civi-lifestory-summary\" aria-label=\"Dagsoppsummering\">"
       + "<div class=\"civi-lifestory-section-label\">Dagsoppsummering</div>"
-      + "<h3>Dag " + escapeHtml(summary.dag) + " er over</h3>"
-      + (narrative ? "<p>" + escapeHtml(narrative) + "</p>" : "<p class=\"muted\">Dagen er avsluttet og valgene dine er lagret i arkivet.</p>")
+      + (dayStillOpen ? "<h3>Valgene dine er lagret</h3><p>Spilldagen fortsetter.</p>"
+        : "<h3>Dag " + escapeHtml(summary.dag) + " er over</h3>"
+          + (narrative ? "<p>" + escapeHtml(narrative) + "</p>" : "<p class=\"muted\">Dagen er avsluttet og valgene dine er lagret i arkivet.</p>"))
       + dramatizationNote(summary.valg.some(entry => Object.keys(entry.personRepresentanter || {}).some(id => entry.personRepresentanter[id]?.personId)))
       + stampHtml
       + "<details class=\"civi-lifestory-disclosure\" data-lifestory-disclosure=\"day-recap\"><summary>Dagens valg, tråder og endringer</summary>"
@@ -2494,7 +2506,7 @@
       // its circular score control once CivicationDashboardUI has loaded.
       ["role is-empty", "Ingen aktiv rolle"],
       ["day", "Dag " + state.dag],
-      ["phase", view.dagFerdig ? "Dagen er over" : (view.fase ? view.fase.navn : state.fase)]
+      ["phase", visiblePhaseLabel(view)]
     ];
     header.textContent = "";
     chips.map(function (chip) {

@@ -626,6 +626,20 @@
         notes.push("Kan kollidere med avtalen, inkludert reise eller faseskifte.");
       }
     }
+    const playerMeet = /** @type {any} */ (window).CivicationPlayerMeetForecast;
+    const direct = !forecast.crossesMidnight && playerMeet?.leisureArrivalWarning?.(forecast.end);
+    if (direct) {
+      const starts = "Spillavtale kl. " + label(direct.startMinute) + ": ";
+      notes.push(starts + (direct.arrivalMinute === forecast.end
+        ? "valget varer til kl. " + label(forecast.end) + "."
+        : "beregnet framme kl. " + label(direct.arrivalMinute) + ", selv om du går straks etterpå."));
+    } else if (!forecast.crossesMidnight) {
+      const departure = playerMeet?.departureBeforePhase?.(forecast.end);
+      if (departure) {
+        notes.push("Spillavtale kl. " + label(departure.startMinute) +
+          ": går du straks etterpå, er beregnet ankomst kl. " + label(departure.arrivalMinute) + ".");
+      }
+    }
     return '<small class="civi-next-action-sub" data-civi-activity-forecast>'
       + escapeHtml(notes.join(" ")) + '</small>';
   }
@@ -983,6 +997,9 @@
       : await advanceUntilNextRealAction();
     let current = existing && initialRebuild.needsRebuild ? null : (advanceResult?.action || getCurrentAction());
     if (current) return { ok: true, action: current, stage: "advanced", advance: advanceResult };
+    if (advanceResult?.reason === "player_meet_departure") {
+      return { ok: true, action: null, stage: "player_meet_departure", advance: advanceResult };
+    }
 
     const builder = window.CivicationDailyMailBuilder || null;
     if (!builder || typeof builder.startToday !== "function") {
@@ -1036,7 +1053,7 @@
     return { ok: false, action: null, reason: debug.reason, debug };
   }
 
-  async function advanceUntilNextRealAction(holdForCulture = true) {
+  async function advanceUntilNextRealAction(holdForPlans = true) {
     const maxLoops = 12;
     for (let i = 0; i < maxLoops; i += 1) {
       const current = getCurrentAction();
@@ -1051,7 +1068,14 @@
         return { advanced: i > 0, action: null, reason: inspection.reason || "not_ready" };
       }
 
-      const result = await Promise.resolve(window.CivicationDayProgression?.advancePhaseIfReady?.({holdForCulture}));
+      // Do not erase a usable walking window by jumping the clock to the
+      // next phase after an answer. Explicit phase advance and travel still
+      // use the shared controller and cannot bypass required choices.
+      const meeting = /** @type {any} */ (window).CivicationPlayerMeetForecast;
+      if (holdForPlans && meeting?.availableDeparture?.()) {
+        return { advanced: i > 0, action: null, reason: "player_meet_departure" };
+      }
+      const result = await Promise.resolve(window.CivicationDayProgression?.advancePhaseIfReady?.({holdForCulture:holdForPlans}));
       dispatchNextActionUpdates();
       if (!result || result.advanced === false) {
         return { advanced: i > 0, action: getCurrentAction(), reason: result?.reason || "advance_failed" };
@@ -1397,7 +1421,7 @@
   }
 
   function setupEvents() {
-    ["civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "updateProfile"].forEach(function (eventName) {
+    ["civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:playerMeetAgendaUpdated", "updateProfile"].forEach(function (eventName) {
       window.addEventListener(eventName, refresh);
     });
   }

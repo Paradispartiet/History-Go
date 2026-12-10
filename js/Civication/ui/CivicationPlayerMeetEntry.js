@@ -49,6 +49,12 @@
   const form = /** @type {HTMLFormElement | null} */ (el("civiGameMeetForm"));
   const gameStatus = el("civiGameMeetStatus"), agenda = el("civiGameMeetAgenda");
   const todayReminder = el("civiGameMeetToday");
+  const departureChoice = el("civiGameMeetDepartureChoice");
+  const departureNote = el("civiGameMeetDepartureNote");
+  const departureStatus = el("civiGameMeetDepartureStatus");
+  const walkNow = /** @type {HTMLButtonElement|null} */ (el("btnCiviGameMeetWalk"));
+  const advanceWithoutWalk = /** @type {HTMLButtonElement|null} */ (el("btnCiviGameMeetAdvance"));
+  let advancingWithoutWalk = false;
   const players = /** @type {HTMLSelectElement | null} */ (el("civiGameMeetPlayer"));
   const dates = /** @type {HTMLSelectElement | null} */ (el("civiGameMeetDate"));
   const time = /** @type {HTMLInputElement | null} */ (el("civiGameMeetTime"));
@@ -75,22 +81,102 @@
   let visibleMeetings=new Map();
   // Gives nearby leisure cards a forecast only. No meeting identity or other
   // player's position enters the travel, calendar or activity systems.
-  function leisureArrivalWarning(endMinute){
-    const day=startOfDay(), today=gameDate(day);
+  function nextMeetingWalk(){
+    const today=gameDate(startOfDay());
     const now=root.CivicationCalendar?.getClock?.()?.currentMinutes;
-    if(!meetingBackend() || !today || !Number.isInteger(now) ||
-        !Number.isInteger(endMinute) || endMinute<=now || endMinute>=1440) return null;
+    if(!meetingBackend() || !today || !Number.isInteger(now)) return null;
     const next=[...visibleMeetings.values()]
       .filter(item=>item.date===today && item.minute>=now)
       .sort((a,b)=>a.minute-b.minute)[0];
     const walk=next ? root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK) : null;
-    if(!next || !Number.isInteger(walk) || walk<0 || endMinute+walk<=next.minute) return null;
-    return { arrivalMinute:endMinute+walk, startMinute:next.minute };
+    if(!next || !Number.isInteger(walk) || walk<0) return null;
+    return {now, walk, startMinute:next.minute};
   }
-  (/** @type {any} */ (root)).CivicationPlayerMeetForecast={ leisureArrivalWarning };
+
+  function leisureArrivalWarning(endMinute){
+    const next=nextMeetingWalk();
+    if(!next || !Number.isInteger(endMinute) || endMinute<=next.now || endMinute>=1440 ||
+        endMinute+next.walk<=next.startMinute) return null;
+    return { arrivalMinute:endMinute+next.walk, startMinute:next.startMinute };
+  }
+
+  function departureBeforePhase(endMinute){
+    const next=nextMeetingWalk();
+    const boundary=root.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+    if (!next || next.walk<=0 || !Number.isInteger(boundary) || !Number.isInteger(endMinute)
+        || endMinute<next.now || endMinute>=boundary || endMinute+next.walk>next.startMinute
+        || boundary+next.walk<=next.startMinute) return null;
+    return { arrivalMinute:endMinute+next.walk, startMinute:next.startMinute };
+  }
+
+
+  function currentDepartureChoice(){
+    const now = root.CivicationCalendar?.getClock?.()?.currentMinutes;
+    const estimate = departureBeforePhase(now);
+    const progress = root.CivicationDayProgression;
+    if (!estimate || !progress?.inspect?.()?.canAdvance || typeof progress.advancePhaseIfReady !== "function") return null;
+    const park = root.CivicationHistoryGoPlaceLayer?.getCatalogPlace?.(PARK);
+    const preview = park && root.CivicationTravelState?.previewMapTravel?.(park);
+    // Another trip or pending choice can block this route independently of its ETA.
+    return preview?.ok && preview.arrivalMinute === estimate.arrivalMinute ? estimate : null;
+  }
+
+  (/** @type {any} */ (root)).CivicationPlayerMeetForecast={
+    leisureArrivalWarning, departureBeforePhase, availableDeparture:currentDepartureChoice
+  };
+
+  function drawDepartureChoice(choice){
+    if (!departureChoice || !departureNote) return;
+    departureChoice.hidden = !choice;
+    if (!choice) {
+      if (departureStatus) departureStatus.textContent = "";
+      return;
+    }
+    const note = "Du kan gå til avtalen kl. " + label(choice.startMinute) +
+      " nå. Hopper du til neste del av dagen, rekker du ikke avtalen til fots.";
+    if (departureNote.textContent !== note) departureNote.textContent = note;
+  }
+
+  function openPark(){
+    // The server's arrangement is never a local activity ID.
+    return root.CivicationSpatialDayBridge?.openPlannedPlace?.({place_id:PARK,label:PLACE,purpose:"meeting"});
+  }
+
+  walkNow?.addEventListener("click", () => {
+    if (!currentDepartureChoice() || advancingWithoutWalk) return;
+    if (!openPark() && departureStatus) departureStatus.textContent = "Kartet er ikke klart. Prøv igjen om litt.";
+  });
+
+  advanceWithoutWalk?.addEventListener("click", async () => {
+    if (!currentDepartureChoice() || advancingWithoutWalk) return;
+    advancingWithoutWalk = true;
+    if (advanceWithoutWalk) advanceWithoutWalk.disabled = true;
+    if (walkNow) walkNow.disabled = true;
+    if (departureStatus) departureStatus.textContent = "";
+    let failed = false;
+    try {
+      const result = await root.CivicationDayProgression?.advancePhaseIfReady?.();
+      failed = !result?.advanced;
+    } catch { failed = true; }
+    finally {
+      advancingWithoutWalk = false;
+      if (advanceWithoutWalk) advanceWithoutWalk.disabled = false;
+      if (walkNow) walkNow.disabled = false;
+      drawAgenda();
+      if (failed && departureStatus && !departureChoice?.hidden) {
+        departureStatus.textContent = "Dagen kunne ikke gå videre akkurat nå.";
+      }
+      if (departureChoice?.hidden && !root.document.body.classList.contains("civi-mapmode")
+          && (root.document.activeElement === root.document.body || departureChoice.contains(root.document.activeElement))) {
+        game.querySelector("summary")?.focus({preventScroll:true});
+      }
+    }
+  });
 
   function drawAgenda(){
     const active = root.document.activeElement;
+    const immediateDeparture = currentDepartureChoice();
+    drawDepartureChoice(immediateDeparture);
     const focusedMeet = active instanceof root.HTMLButtonElement ? active.dataset.civiGameMeetMap : null;
     let nextFocus = null;
     agenda.hidden=true;
@@ -116,8 +202,9 @@
       if(!Number.isInteger(walking) || walking<0) return "";
       const leaveBy=minute-walking;
       if(minuteNow>leaveBy) return "For sent å gå nå (anslag)";
+      const roomToLeave = immediateDeparture?.startMinute === minute;
       return "Dra senest "+label(leaveBy)+" til fots (anslag)"+
-        (pendingChoice ? " · Ta valget i Min dag før du går" : "");
+        (pendingChoice ? " · Ta valget i Min dag før du går" : roomToLeave ? " · Du kan gå nå" : "");
     };
     if(nextToday){
       const departure=departureCopy(nextToday.minute);
@@ -160,7 +247,7 @@
         || !Number.isInteger(clock?.currentMinutes) || item.minute<clock.currentMinutes) return;
     // Open the canonical park card only. A server agreement is not a local
     // appointment ID and must not enable waiting, attendance or rewards.
-    const opened=root.CivicationSpatialDayBridge?.openPlannedPlace?.({place_id:PARK,label:PLACE,purpose:"meeting"});
+    const opened=openPark();
     if(!opened) gameStatus.textContent="Kartet er ikke klart. Prøv igjen om litt.";
   });
   let refreshId=0;
@@ -201,7 +288,7 @@
   root.addEventListener("civi:dayCalendarReady",()=>void refreshAgenda());
   root.addEventListener("aha:auth-ready",()=>void refreshAgenda());
   root.addEventListener("hg:spotmeetingChanged",()=>void refreshAgenda());
-  for(const name of ["updateProfile","civi:dayReady","civi:dayPhaseChanged","civi:placeCatalogLoaded","civi:inboxChanged","civi:lifestoryChanged"]) {
+  for(const name of ["updateProfile","civi:dayReady","civi:dayPhaseChanged","civi:placeCatalogLoaded","civi:inboxChanged","civi:lifestoryChanged","civi:travelStateUpdated"]) {
     root.addEventListener(name,drawAgenda);
   }
   root.document.addEventListener("visibilitychange",()=>{if(!root.document.hidden)void refreshAgenda();});

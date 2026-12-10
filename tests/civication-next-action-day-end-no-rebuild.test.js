@@ -62,9 +62,56 @@ async function restoresMappedCommuteBeforePhaseAdvance() {
   assert.equal(phaseAdvances, 0, "an unbuilt morning is not an answered morning");
 }
 
+async function preserveDepartureWithoutRebuildingAnsweredChoices() {
+  let departure = { startMinute: 920, arrivalMinute: 910 };
+  let minute = 868, advances = 0, starts = 0, current = null;
+  const afternoon = { id: "afternoon-choice" };
+  const win = {
+    addEventListener() {},
+    dispatchEvent() {},
+    CivicationState: { getActivePosition: () => ({ career_id: "test_career", role_key: "tester" }) },
+    CivicationCalendar: { getPhase: () => minute < 900 ? "lunch" : "afternoon" },
+    CivicationPlayerMeetForecast: { availableDeparture: () => departure },
+    CivicationNextActionSelector: { getCurrent: () => current },
+    CivicationDayProgression: {
+      inspect: () => ({ phase: win.CivicationCalendar.getPhase(), canAdvance: !current }),
+      advancePhaseIfReady: async () => {
+        advances++;
+        minute = 900;
+        current = afternoon;
+        return { advanced: true };
+      }
+    },
+    CivicationDailyMailBuilder: {
+      inspect: () => ({ runtime: { role_scope: "tester", items: [
+        { status: "answered", phase: "lunch", event: { id: "chosen-lunch" } },
+        { status: "queued", phase: "afternoon", event: { id: afternoon.id } }
+      ] } }),
+      startToday: async () => { starts++; }
+    }
+  };
+  vm.runInNewContext(source, { window: win, Event, setTimeout,
+    document: { readyState: "loading", addEventListener() {} }, console });
+  const prepare = win.CivicationNextActionUI.prepareNextActionSurface;
+  const held = await prepare();
+  assert.equal(held.stage, "player_meet_departure");
+  assert.equal(held.action, null);
+  assert.equal(minute, 868);
+  assert.equal(starts, 0);
+  assert.equal(advances, 0);
+
+  departure = null;
+  const next = await prepare();
+  assert.equal(next.action, afternoon, "after cancellation the normal phase path works");
+  assert.equal(minute, 900);
+  assert.equal(starts, 0, "neither path recreates the private lunch choice");
+  assert.equal(advances, 1);
+}
+
 (async () => {
   await check({ source: "day_phase_advance", id: "start_new_day:day_end", subject: "Start ny dag" });
   await check(null);
   await restoresMappedCommuteBeforePhaseAdvance();
+  await preserveDepartureWithoutRebuildingAnsweredChoices();
   console.log("Civication next-action day-end rebuild guard passed");
 })().catch(error => { console.error(error); process.exitCode = 1; });

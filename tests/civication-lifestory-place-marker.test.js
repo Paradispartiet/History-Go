@@ -52,6 +52,19 @@ const Marker = require("../js/Civication/ui/CivicationLifestoryPlaceMarker.js");
   assert.ok(done.label.includes("Dagen er over"));
 }
 
+// Actual travel and the shared calendar beat a finished authored story.
+{
+  const scene = { dagFerdig: true };
+  const clock = { dayIndex: 2, currentMinutes: 790, phase: "lunch" };
+  const here = { status: "arrived", placeName: "Myraløkka", dayIndex: 2, calendarMinute: 775 };
+  assert.equal(Marker.resolveSceneMapLoc(scene, { clock, arrival: here }).label, "Myraløkka");
+  assert.equal(Marker.resolveSceneMapLoc(scene, { clock, arrival: { ...here, dayIndex: 1 } }).label, "Dagen fortsetter");
+  assert.equal(Marker.resolveSceneMapLoc(scene, { clock, arrival: { ...here, calendarMinute: 800 } }).label, "Dagen fortsetter");
+  assert.equal(Marker.resolveSceneMapLoc(scene, { clock, arrival: here, trip: {
+    quote: { dayIndex: 2 }, place: { name: "St. Hanshaugen" }
+  } }).label, "Reise til St. Hanshaugen på vent");
+}
+
 // --- 4. Ingen scene-info ennå: null (markøren skjules) ---
 assert.strictEqual(Marker.resolveSceneMapLoc(null, {}), null);
 

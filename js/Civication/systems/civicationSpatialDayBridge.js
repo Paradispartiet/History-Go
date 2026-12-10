@@ -2174,7 +2174,8 @@
     if (!history.total) {old?.remove();return false;}
     const summary = leisureSummary();
     const rows = history.items;
-    const html = '<h4>Aktivitetshistorikk</h4><p>'+summary.activityCount+' aktiviteter · '
+    const activityLabel = summary.activityCount === 1 ? ' aktivitet' : ' aktiviteter';
+    const html = '<h4>Aktivitetshistorikk</h4><p>'+summary.activityCount+activityLabel+' · '
       +summary.activityMinutes+' spillminutter de siste sju spilldagene.</p><p>'
       +summary.movementMinutes+' min fysisk aktivitet fordelt på '+summary.movementDays+' dager. '
       +summary.trainingMinutes+' min gjennomført trening · '+summary.recoveryMinutes+' min hvile etter trening.</p><ul>'+rows.map(r=>{

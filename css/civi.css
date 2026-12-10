@@ -1639,3 +1639,46 @@ body.civi-app:has(#civiSectionPopup.is-open) #toast{
   border-radius: 8px;
 }
 .civi-museum-route-options p { margin: 4px 0 8px; }
+
+/* Keep place, time and status readable in the same small day panel. */
+.civi-day-detours #btnCiviDayPsychology {
+  flex: 0 0 auto;
+  min-inline-size: max-content;
+  max-inline-size: 100%;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+#civiDayArrival {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0 0.75rem;
+}
+
+#civiDayArrival button { min-height: 44px; }
+#civiDayArrival[hidden] { display: none; }
+
+#civiLeisureHistory li > small,
+#civiSpatialSocialWalks li > small,
+#civiLeisureHistory > small {
+  display: block;
+  margin-block: 0.18rem 0.35rem;
+}
+
+.civi-game-meet-departure-choice:not([hidden]) {
+  margin-block: .55rem;
+  padding: .65rem;
+  border: 1px solid var(--civi-border, #bac6cc);
+  border-radius: .65rem;
+}
+.civi-game-meet-departure-choice p { margin: 0 0 .4rem; }
+.civi-game-meet-departure-choice p:empty { display: none; }
+.civi-game-meet-departure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.civi-game-meet-departure-actions .civi-btn { min-height: 44px; }

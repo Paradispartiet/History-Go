@@ -141,24 +141,31 @@
     /** @type {CiviHeaderChip[]} */
     const chips = [];
 
+    // The career-specific story day can reset after a role switch. In the
+    // actual shell, the canonical calendar owns the player's displayed day.
+    const clock = window.CivicationCalendar?.getClock?.();
+    const clockDay = asNumber(clock?.dayIndex, NaN);
+    const calendarDay = Number.isInteger(clockDay) && clockDay >= 1
+      ? clockDay : asNumber(lifeState.dag, 1);
+    const shellPhase = String(window.CivicationCalendar?.getPhase?.() || clock?.phase || "").trim();
+    const shellPhaseLabel = shellPhase
+      ? String(window.CivicationCalendar?.getPhaseLabel?.(shellPhase) || shellPhase)
+      : "";
+    chips.push({ kind: "day", label: "Dag " + calendarDay });
+    const minute = clock?.currentMinutes;
+    const minutesKnown = Number.isInteger(minute) && minute >= 0 && minute < 1440;
+    const time = minutesKnown
+      ? String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0") : "";
+    chips.push({ kind: "phase", label: shellPhaseLabel
+      ? shellPhaseLabel + (time ? " · " + time : "")
+      : (view.dagFerdig ? "Dagen er over" : String(view.fase?.navn || lifeState.fase || "Morgen")) });
+    // On a narrow HUD the day and time should never disappear behind the role.
     if (activeRoleTitle) {
       chips.push({ kind: "role", label: activeRoleTitle });
     } else if (opts.includeEmptyRole !== false) {
       chips.push({ kind: "role is-empty", label: "Ingen aktiv rolle" });
     }
 
-    // The career-specific story day can reset after a role switch. In the
-    // actual shell, the canonical calendar owns the player's displayed day.
-    const clockDay = asNumber(window.CivicationCalendar?.getClock?.()?.dayIndex, NaN);
-    const calendarDay = Number.isInteger(clockDay) && clockDay >= 1
-      ? clockDay : asNumber(lifeState.dag, 1);
-    const shellPhase = String(window.CivicationCalendar?.getPhase?.() || "").trim();
-    const shellPhaseLabel = shellPhase
-      ? String(window.CivicationCalendar?.getPhaseLabel?.(shellPhase) || shellPhase)
-      : "";
-    chips.push({ kind: "day", label: "Dag " + calendarDay });
-    chips.push({ kind: "phase", label: shellPhaseLabel ||
-      (view.dagFerdig ? "Dagen er over" : String(view.fase?.navn || lifeState.fase || "Morgen")) });
     // Vital meters and narrative money come from the same saved Life Story as
     // the status dialog; currency is never counted towards the 0–100 score.
     const meters = lifeState.meters || {};
@@ -386,6 +393,10 @@
   window.CivicationDashboardUI = { render, renderCivicationHeaderStatus, updateHeaderStatus, getCanonicalActiveRoleTitle };
 
   document.addEventListener("DOMContentLoaded", scheduleRender);
+  // The layered shell may restore the story before it has its calendar.
+  // Refresh only the header when that calendar catches up or moves.
+  ["civi:dayReady", "civi:dayCalendarReady", "civi:dayPhaseChanged", "civi:leisureActivityChanged", "pageshow"]
+    .forEach(name => window.addEventListener(name, () => updateHeaderStatus()));
 
   [
     "civi:dataReady",

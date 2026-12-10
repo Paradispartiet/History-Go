@@ -834,11 +834,26 @@
     return window.CivicationCalendar?.minutesToLabel?.(minute) || "—";
   }
 
+  function blockedTravelAction(quote) {
+    if (quote?.reason !== "phase_tasks") return null;
+    const action = window.CivicationNextActionSelector?.getCurrent?.();
+    if (action?.phase !== quote.phase) return null;
+    if (action?.isStoryCheckpoint) return "story";
+    if ((action?.isAnswerable || action?.isQueued || action?.isTaskGate) &&
+      typeof window.CivicationNextActionUI?.open === "function") return "inbox";
+    return null;
+  }
+
   function refreshTravelChoice(place) {
     const menu = _placeMenu;
     const quote = window.CivicationTravelState?.previewMapTravel?.(place);
     menu.travelQuote = quote;
     menu.travel.disabled = !quote?.ok;
+    const hidePhaseAction = !blockedTravelAction(quote);
+    if (hidePhaseAction && document.activeElement === menu.phaseAction) {
+      (quote?.ok ? menu.travel : menu.dayAction).focus({ preventScroll: true });
+    }
+    menu.phaseAction.hidden = hidePhaseAction;
     const hasEstimate = Number.isInteger(quote?.durationMinutes);
     const verb = quote?.resume ? "Fortsett reisen" : "Gå dit";
     menu.travel.textContent = hasEstimate ? `${verb} · ca. ${quote.durationMinutes} min` : verb;
@@ -956,6 +971,7 @@
           '<button type="button" data-place-menu-close>Lukk</button>' +
         '</div>' +
         '<p id="civiHgTravelHint" data-place-travel-hint></p>' +
+        '<button type="button" class="civi-btn primary" data-place-action="phase-choice" hidden>Åpne valget i Min dag</button>' +
         '<p id="civiHgVisitHint" class="muted">Se stedskortet i History Go uten å bruke spilltid.</p>' +
         '<div class="civi-hg-place-menu-feedback" role="status" hidden></div>' +
         '<p data-place-appointment-hint hidden></p>' +
@@ -980,6 +996,7 @@
       firstAction: root.querySelector('[data-place-action="visit"]'),
       travel: root.querySelector('[data-place-action="travel"]'),
       travelHint: root.querySelector("[data-place-travel-hint]"),
+      phaseAction: root.querySelector('[data-place-action="phase-choice"]'),
       appointmentAction: root.querySelector('[data-place-action="appointment"]'),
       appointmentHint: root.querySelector("[data-place-appointment-hint]"),
       dayAction: root.querySelector('[data-place-action="day"]'),
@@ -1002,6 +1019,27 @@
       document.getElementById("civiDayHeading")?.focus({ preventScroll: true });
     }
     _placeMenu.dayAction.addEventListener("click", returnToDay);
+    _placeMenu.phaseAction.addEventListener("click", () => {
+      if (!_activeMenuPlace || root.hidden) return;
+      // The day may have changed while the menu was open. Never open a stale
+      // answer or advance the clock on behalf of the player.
+      const quote = window.CivicationTravelState?.previewMapTravel?.(_activeMenuPlace);
+      const action = blockedTravelAction(quote);
+      if (!action) {
+        refreshTravelChoice(_activeMenuPlace);
+        return;
+      }
+      returnToDay();
+      if (action === "inbox") {
+        window.CivicationNextActionUI?.open?.();
+      } else {
+        const heading = /** @type {HTMLElement|null} */ (document.querySelector("#civiLifestoryPanel h3"));
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus();
+        }
+      }
+    });
     _placeMenu.appointmentAction.addEventListener("click", () => {
       const appointment = _activeMenuPlace && getMapAppointment(_activeMenuPlace);
       const quote = _activeMenuPlace && window.CivicationTravelState?.previewMapTravel?.(_activeMenuPlace);
@@ -1340,7 +1378,7 @@
     if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);
     renderDayArrival();
   });
-  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:travelStateUpdated",
+  ["civi:dayReady", "civi:inboxChanged", "civi:dayPhaseChanged", "civi:lifestoryChanged", "civi:travelStateUpdated",
     "civi:leisureActivityChanged", "civi:playerMeetAgendaUpdated", "storage"].forEach(name =>
     window.addEventListener(name, () => {
       if (_activeMenuPlace && _placeMenu && !_placeMenu.root.hidden) refreshTravelChoice(_activeMenuPlace);

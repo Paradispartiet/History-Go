@@ -8,7 +8,7 @@
   <script defer src="js/social/HGSocialMeetSupabaseClient.js?v=20260913-social-ready1"></script>
   <script defer src="js/social/HGSocialMeetAdapter.js?v=20261207-civication-invites1"></script>
   <script defer src="js/social/HGSocialMeetUI.js?v=20261207-civication-invites1"></script>
-  <script defer src="js/Civication/ui/CivicationPlayerMeetEntry.js?v=20261210-civication-meet-departure-gate1"></script>
+  <script defer src="js/Civication/ui/CivicationPlayerMeetEntry.js?v=20261210-civication-meet-departure-choice1"></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -119,6 +119,7 @@
            …) er resten av Civication-produktet, ikke legacy. -->
       <section id="civiLifestorySection">
         <h2 id="civiDayHeading" tabindex="-1">Min dag</h2>
+        <p id="civiDayArrival" class="muted" role="status" hidden></p>
         <nav class="civi-day-detours" aria-label="Avstikkere fra Min dag">
           <button id="btnCiviDayMap" type="button" class="civi-btn" aria-controls="civiMapWorld">Utforsk kartet</button>
           <button id="btnCiviDayPsychology" type="button" class="civi-btn" aria-haspopup="dialog" aria-describedby="civiDayDetourHint">Psykologrommet</button>
@@ -129,6 +130,14 @@
           <button id="btnCiviPlayerMeet" type="button" class="civi-btn" aria-haspopup="dialog" aria-describedby="civiPlayerMeetHint">Andre spillere · Mine møter</button>
           <small id="civiPlayerMeetHint" class="muted">History Go-treff. Avtaler på spillklokka finner du nedenfor.</small>
           <p id="civiPlayerMeetStatus" role="status"></p>
+          <section id="civiGameMeetDepartureChoice" class="civi-game-meet-departure-choice" aria-label="Når vil du dra?" hidden>
+            <p id="civiGameMeetDepartureNote"></p>
+            <div class="civi-game-meet-departure-actions">
+              <button id="btnCiviGameMeetWalk" class="civi-btn primary" type="button" aria-controls="civiMapWorld">Vis møtested på kartet</button>
+              <button id="btnCiviGameMeetAdvance" class="civi-btn" type="button" aria-describedby="civiGameMeetDepartureNote">Fortsett dagen uten å gå</button>
+            </div>
+            <p id="civiGameMeetDepartureStatus" role="status"></p>
+          </section>
           <details id="civiGameMeet">
             <summary>Avtaler i Civication<span id="civiGameMeetToday" aria-live="polite"></span></summary>
             <p class="muted">Avtales på spillklokka. Dere møtes ikke fysisk, og spillene går fortsatt hver for seg.</p>
@@ -153,7 +162,6 @@
           </div>
           <div class="civi-day-miniature-art" aria-hidden="true"></div>
         </div>
-        <p id="civiDayArrival" class="muted" role="status" hidden></p>
         <div id="civiDayPlaces"></div>
         <div id="civiLifestoryPanel"></div>
       </section>
