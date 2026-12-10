@@ -257,6 +257,49 @@ jobs:
             --merge-existing \
             2>&1 | tee "$REPORT_DIR/candidates.txt"
 
+      - name: Quarantine unusable new candidates
+        if: ${{ env.PEOPLE_FACTORY_REQUEST != '' }}
+        shell: bash
+        env:
+          PEOPLE_IDS: ${{ steps.validate_inputs.outputs.people_ids }}
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const reportDir = process.env.REPORT_DIR;
+          const file = process.env.CANDIDATE_FILE;
+          const before = JSON.parse(fs.readFileSync(path.join(reportDir, 'people_image_candidates.before.json'), 'utf8'));
+          const after = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (!Array.isArray(before) || !Array.isArray(after)) throw new Error('Invalid candidate registry.');
+          const selected = new Set(process.env.PEOPLE_IDS.split(',').filter(Boolean));
+          const old = new Map(before.map(row => [row.candidateId, row]));
+          if (old.size !== before.length || old.has(undefined)) throw new Error('Invalid baseline candidate IDs.');
+          const seen = new Set();
+          const quarantined = [];
+          const kept = [];
+          for (const row of after) {
+            if (!row || typeof row.candidateId !== 'string' || !row.candidateId || seen.has(row.candidateId)) throw new Error('Invalid or duplicate candidate ID.');
+            seen.add(row.candidateId);
+            if (old.has(row.candidateId)) {
+              if (JSON.stringify(old.get(row.candidateId)) !== JSON.stringify(row)) throw new Error('Existing candidate was modified: ' + row.candidateId);
+              kept.push(row);
+              continue;
+            }
+            if (!selected.has(row.personId) || row.approved !== false) throw new Error('Unexpected new candidate scope or approval: ' + row.candidateId);
+            const reasons = [];
+            if (!(Number(row.width) > 0) || !(Number(row.height) > 0)) reasons.push('invalid dimensions');
+            if (row.quality?.analysisStatus !== 'complete') reasons.push('pixel analysis not complete');
+            if (reasons.length) quarantined.push({ reasons, candidate: row });
+            else kept.push(row);
+          }
+          for (const id of old.keys()) if (!seen.has(id)) throw new Error('Existing candidate was removed: ' + id);
+          fs.writeFileSync(path.join(reportDir, 'quarantined-candidates.json'), JSON.stringify(quarantined, null, 2) + '\n');
+          fs.writeFileSync(file, JSON.stringify(kept, null, 2) + '\n');
+          console.log(JSON.stringify({ keptNew: kept.length - before.length, quarantined: quarantined.length, affectedPeople: [...new Set(quarantined.map(x => x.candidate.personId))] }, null, 2));
+          if (kept.length === before.length) throw new Error('No usable new candidates; refusing empty batch.');
+          NODE
+
       - name: Verify people image candidate output
         shell: bash
         env:
