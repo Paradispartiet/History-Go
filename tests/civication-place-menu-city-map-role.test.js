@@ -84,8 +84,7 @@ async function bootWindow() {
   });
 
   await check("meny for et groundhopper-sted viser mapRole, tags og groundhopper-merke", () => {
-    const entry = model.entries.find((e) => e.groundhopperRelevant && e.mapRole &&
-      Array.isArray(e.socialFunctions) && e.socialFunctions.length > 0);
+    const entry = model.entries.find(e => e.historyGoPlaceId === "bislett_stadion");
     assert.ok(entry, "fant ikke et egnet groundhopper-sted");
 
     window.CivicationHistoryGoPlaceLayer.openPlaceMenu({
@@ -101,26 +100,69 @@ async function bootWindow() {
 
     const nameEl = roleEl.querySelector(".civi-hg-place-menu-role-name");
     assert.ok(nameEl, "mapRole-navn skal vises");
-    assert.strictEqual(nameEl.textContent, entry.mapRole.replace(/_/g, " "),
-      "mapRole skal vises humanisert (uten understrek)");
+    assert.strictEqual(nameEl.textContent, "Friidrett og stevner på Bislett.");
 
     const tags = roleEl.querySelectorAll(".civi-hg-place-menu-role-tags li");
-    assert.ok(tags.length >= 1 && tags.length <= 4, "1-4 sosiale funksjoner skal vises");
+    assert.deepStrictEqual(Array.from(tags, tag => tag.textContent),
+      ["Idrett", "Arrangementer", "Landemerke", "Folkeliv"]);
   });
 
-  await check("meny for et ikke-groundhopper kartlagt sted viser rolle uten merke", () => {
-    const entry = model.entries.find((e) => !e.groundhopperRelevant && e.mapRole);
-    assert.ok(entry, "fant ikke et egnet ikke-groundhopper-sted");
+  await check("stedsmenyen viser stedstype, naturlig ingress og norske merker", () => {
+    for (const [id, type, intro, tags] of [
+      ["st_hanshaugen_park", "Park", "Stier opp mot utsikten, med plass til en pause underveis.",
+        ["Gåtur", "Pause", "Trening", "Utsikt"]],
+      ["radhusplassen", "Torg", "En åpen plass ved fjorden, brukt til festivaler og markeringer.",
+        ["Festivaler", "Markeringer", "Byliv", "Ved fjorden"]],
+      ["deichman_bjorvika", "Bibliotek", "Et sted å lese, studere eller ta en rolig pause.",
+        ["Kunnskap", "Lesing", "Pause", "Studier"]],
+      ["nasjonalmuseet", "Kunstmuseum", "Kunst fra flere epoker, samlet under samme tak.",
+        ["Kultur", "Kunst", "Turisme", "Læring"]],
+      ["munch_museet", "Kunstmuseum", "Edvard Munchs kunst i Bjørvika.",
+        ["Kultur", "Kunst", "Turisme", "Landemerke"]]
+    ]) {
+      const entry = model.entries.find(e => e.historyGoPlaceId === id);
+      assert.ok(entry, id);
+      window.CivicationHistoryGoPlaceLayer.openPlaceMenu({
+        id, name: entry.name, category: entry.category
+      });
+      const menu = window.document.querySelector(".civi-hg-place-menu");
+      const role = menu.querySelector('[data-place-section="role"]');
+      assert.strictEqual(role.hidden, false, id);
+      assert.strictEqual(menu.querySelector(".civi-hg-place-menu-kicker").textContent, type, id);
+      assert.strictEqual(role.querySelector(".civi-hg-place-menu-role-name").textContent, intro, id);
+      assert.deepStrictEqual(Array.from(role.querySelectorAll("li"), tag => tag.textContent), tags, id);
+      assert.strictEqual(role.querySelector("[data-civi-groundhopper]"), null, id);
+    }
+  });
 
+  await check("utestedsrollen skjuler interne koder, men beholder oversatte merker", () => {
+    const entry = model.entries.find(e => e.historyGoPlaceId === "torggata");
+    assert.ok(entry);
     window.CivicationHistoryGoPlaceLayer.openPlaceMenu({
-      id: entry.historyGoPlaceId, name: entry.name, category: entry.category
+      id: entry.historyGoPlaceId, name: entry.name, category: "unknown"
     });
+    const menu = window.document.querySelector(".civi-hg-place-menu");
+    const role = menu.querySelector('[data-place-section="role"]');
+    assert.strictEqual(menu.querySelector(".civi-hg-place-menu-kicker").textContent, "By og arkitektur");
+    assert.strictEqual(role.querySelector(".civi-hg-place-menu-role-name"), null);
+    assert.deepStrictEqual(Array.from(role.querySelectorAll("li"), tag => tag.textContent),
+      ["Gåtur", "Handel", "Uteliv", "Møtested"]);
+  });
 
-    const roleEl = window.document.querySelector('[data-place-section="role"]');
-    assert.strictEqual(roleEl.hidden, false, "rolleseksjonen skal være synlig");
-    assert.strictEqual(roleEl.querySelector('[data-civi-groundhopper="true"]'), null,
-      "ikke-groundhopper-sted skal ikke ha merke");
-    assert.ok(roleEl.querySelector(".civi-hg-place-menu-role-name"), "mapRole-navn skal vises");
+  await check("alle innlastede roller har lesbare merker og beholder Groundhopper", () => {
+    for (const entry of model.entries) {
+      window.CivicationHistoryGoPlaceLayer.openPlaceMenu({
+        id: entry.historyGoPlaceId, name: entry.name, category: entry.category
+      });
+      const menu = window.document.querySelector(".civi-hg-place-menu");
+      const role = menu.querySelector('[data-place-section="role"]');
+      assert.ok(menu.querySelector(".civi-hg-place-menu-kicker").textContent);
+      assert.strictEqual(!!role.querySelector("[data-civi-groundhopper]"), entry.groundhopperRelevant === true);
+      const tags = Array.from(role.querySelectorAll("li"), tag => tag.textContent);
+      assert.ok(tags.length <= 4);
+      assert.strictEqual(new Set(tags).size, tags.length);
+      assert.doesNotMatch(role.textContent, /_/);
+    }
   });
 
   await check("meny for et ukjent/ikke-kartlagt sted skjuler rolleseksjonen", () => {

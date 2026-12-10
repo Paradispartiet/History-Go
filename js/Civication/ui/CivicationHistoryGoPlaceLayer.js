@@ -353,8 +353,47 @@
   // Kobler stedmenyen til det curerte bykart-grunnlaget (window.CivicationCityMap).
   // Degraderer stille: er ikke read-modellen lastet/tilgjengelig, eller er stedet
   // ikke kartlagt, vises ingen rolleseksjon (get() gir null før load() fullfører).
-  function humanizeToken(value) {
-    return String(value == null ? "" : value).replace(/_/g, " ").trim();
+  // Mapping codes describe the city model, not controls the player can use.
+  // Only show labels we can explain in ordinary Norwegian.
+  const PLACE_TYPES = {
+    hill_park: "Park", large_public_square: "Torg", art_museum: "Kunstmuseum",
+    public_library_landmark: "Bibliotek", ice_arena: "Ishall", stadium: "Stadion",
+    stadium_neighborhood: "Idrett og byliv"
+  };
+  const PLACE_CATEGORIES = {
+    by: "By og arkitektur", kunst: "Kunst", historie: "Historie", natur: "Natur",
+    sport: "Idrett", vitenskap: "Vitenskap", musikk: "Musikk", litteratur: "Litteratur",
+    naeringsliv: "Næringsliv", politikk: "Politikk", populaerkultur: "Populærkultur",
+    subkultur: "Subkultur", film_tv: "Film og TV", media: "Medier", psykologi: "Psykologi"
+  };
+  const PLACE_INTROS = {
+    park_as_social_infrastructure: "Stier opp mot utsikten, med plass til en pause underveis.",
+    civic_event_square: "En åpen plass ved fjorden, brukt til festivaler og markeringer.",
+    democratic_knowledge_meeting_house: "Et sted å lese, studere eller ta en rolig pause.",
+    national_art_canon_institution: "Kunst fra flere epoker, samlet under samme tak.",
+    monographic_waterfront_art_tower: "Edvard Munchs kunst i Bjørvika.",
+    sport_identity_and_everyday_city_mix: "Idrett og store arrangementer midt i nabolaget.",
+    athletics_record_stadium: "Friidrett og stevner på Bislett.",
+    jordal_hockey_arena: "Ishockey og kampdager på Jordal."
+  };
+  const PLACE_TAGS = {
+    walking: "Gåtur", rest: "Pause", training: "Trening", viewpoint: "Utsikt",
+    public_reflection: "Et sted for ettertanke", family_life: "Familieliv",
+    festival: "Festivaler", public_marking: "Markeringer", civic_identity: "Byliv",
+    fjord_access: "Ved fjorden", crowd_gathering: "Folkeliv",
+    knowledge: "Kunnskap", reading: "Lesing", public_rest: "Pause", study: "Studier",
+    culture: "Kultur", art_observation: "Kunst", tourism: "Turisme", education: "Læring",
+    city_symbol: "Landemerke", skyline_identity: "Landemerke", sport: "Idrett",
+    event: "Arrangementer", student_life: "Studentliv", local_identity: "Nærmiljø",
+    meeting_point: "Møtested", recreation: "Fritid", green_pause: "Grønn pause",
+    park_life: "Parkliv", bathing: "Bading", street_life: "Gateliv", nightlife: "Uteliv",
+    commerce: "Handel", local_commerce: "Lokal handel", work: "Arbeid",
+    local_memory: "Lokalhistorie", worker_history: "Arbeiderhistorie",
+    industrial_memory: "Industrihistorie", literary_memory: "Litteraturhistorie",
+    historical_layer: "Historie", photo_point: "Fotomotiv"
+  };
+  function placeLabel(labels, value) {
+    return Object.prototype.hasOwnProperty.call(labels, value) ? labels[value] : "";
   }
 
   function ensureCityMapLoaded() {
@@ -379,9 +418,9 @@
     if (!entry) return "";
     const parts = [];
     const header = [];
-    if (entry.mapRole) {
-      header.push('<span class="civi-hg-place-menu-role-name">' +
-        escapeHtml(humanizeToken(entry.mapRole)) + "</span>");
+    const intro = placeLabel(PLACE_INTROS, entry.mapRole);
+    if (intro) {
+      header.push('<span class="civi-hg-place-menu-role-name">' + escapeHtml(intro) + "</span>");
     }
     if (entry.groundhopperRelevant) {
       header.push('<span class="civi-hg-place-menu-badge" data-civi-groundhopper="true">Groundhopper</span>');
@@ -389,10 +428,12 @@
     if (header.length) {
       parts.push('<p class="civi-hg-place-menu-role-header">' + header.join(" ") + "</p>");
     }
-    const fns = Array.isArray(entry.socialFunctions) ? entry.socialFunctions.slice(0, 4) : [];
-    if (fns.length) {
-      parts.push('<ul class="civi-hg-place-menu-role-tags">' +
-        fns.map((fn) => "<li>" + escapeHtml(humanizeToken(fn)) + "</li>").join("") + "</ul>");
+    const tags = Array.isArray(entry.socialFunctions)
+      ? [...new Set(entry.socialFunctions.map(fn => placeLabel(PLACE_TAGS, fn)).filter(Boolean))].slice(0, 4)
+      : [];
+    if (tags.length) {
+      parts.push('<ul class="civi-hg-place-menu-role-tags" aria-label="Stedets preg">' +
+        tags.map(label => "<li>" + escapeHtml(label) + "</li>").join("") + "</ul>");
     }
     return parts.join("");
   }
@@ -402,16 +443,14 @@
     const html = buildCivicationRoleHtml(place);
     _placeMenu.role.innerHTML = html;
     _placeMenu.role.hidden = !html;
+    _placeMenu.kicker.textContent = placeTypeLabel(place);
   }
 
   function placeTypeLabel(place) {
-    const candidates = [
-      place && place.category,
-      place && place.raw && place.raw.category,
-      place && place.civiMap && place.civiMap.assetType
-    ];
-    const value = candidates.find((candidate) => candidate && String(candidate).toLowerCase() !== "unknown");
-    return value ? String(value).replace(/_/g, " ") : "Sted";
+    const entry = civicationCityMapEntry(place);
+    return placeLabel(PLACE_TYPES, entry?.visibleAs) ||
+      placeLabel(PLACE_CATEGORIES, String(place?.category || entry?.category || "").toLowerCase()) ||
+      placeLabel(PLACE_CATEGORIES, entry?.category) || "Sted";
   }
 
   function itemLabel(item) {
@@ -990,7 +1029,6 @@
   function renderPlaceMenu(place) {
     const menu = ensurePlaceMenu();
     menu.title.textContent = place.name || place.id;
-    menu.kicker.textContent = placeTypeLabel(place);
     const peopleAction = menu.root.querySelector('[data-place-action="people"]');
     if (peopleAction) peopleAction.textContent = window.CivicationMealPlan?.hasCuratedDiningPlace?.(String(place.id))
       ? "Planlegg besøk eller se hvem som er der" : "Se hvem som er der";
