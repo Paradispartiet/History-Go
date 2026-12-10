@@ -21,3 +21,47 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/r2-media-worker.test.mjs
+      - name: Verify eight literature objects on existing R2 test origin (read-only diagnostic)
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.parse import quote
+          music = json.loads(Path("docs/R2_MEDIA_VERIFIED_PILOT.json").read_text())
+          report = json.loads(Path("docs/R2_MEDIA_LITERATURE_TRANSFER_20261209.json").read_text())
+          approved = json.loads(Path("data/badges/litteratur_eight_visual_candidates_20261124.json").read_text())
+          origin = "https://pub-abe2a64010c3432ca0c0f4bb0e8fa547.r2.dev"
+          assert music["test_origin"] == origin
+          assert report["production_enabled"] is False and report["worker_allowlist_enabled"] is False
+          rows = report["images"]
+          candidates = {a["webp"]["path"]: a["webp"] for a in approved["candidates"]}
+          assert len(rows) == len(candidates) == 8
+          assert {r["path"] for r in rows} == set(candidates)
+          assert sum(r["bytes"] for r in rows) == report["total_bytes"] == 4069316
+          failures = []
+          for row in rows:
+              path = row["path"]
+              try:
+                  candidate = candidates[path]
+                  assert path.startswith("bilder/merker/litteratur/undermerker/")
+                  raw = Path(path).read_bytes()
+                  digest = hashlib.sha256(raw).hexdigest()
+                  assert len(raw) == row["bytes"] == candidate["bytes"]
+                  assert digest == row["sha256"] == candidate["sha256"]
+                  assert row["key"] == f"media/v1/{digest}/{Path(path).name}"
+                  assert row["content_type"] == "image/webp"
+                  url = origin + "/" + quote(row["key"], safe="/")
+                  with urlopen(Request(url, headers={"Accept-Encoding":"identity","User-Agent":"HistoryGo-R2-ReadOnly-Verification/1.0"}), timeout=20) as res:
+                      assert res.status == 200 and res.geturl() == url
+                      assert res.headers.get_content_type() == "image/webp"
+                      remote = res.read(len(raw)+1)
+                  assert len(remote) == len(raw)
+                  assert hashlib.sha256(remote).hexdigest() == digest
+                  print(f"PASS {path}: HTTP 200, WebP, {len(raw)} bytes, SHA-256 {digest}", flush=True)
+              except Exception as exc:
+                  failures.append(path)
+                  print(f"FAIL {path}: {type(exc).__name__}: {exc}", flush=True)
+          print(f"Literature live R2 verification: {len(rows)-len(failures)}/8; failures: {len(failures)}")
+          assert not failures
+          PY
