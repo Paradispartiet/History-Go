@@ -1,0 +1,54 @@
+'use strict';
+const fs=require('node:fs'), path=require('node:path');
+function runSuite(read,Query){
+  const log=[];const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
+  const test=(name,fn)=>{try{fn();log.push({name,ok:true});}catch(e){log.push({name,ok:false,error:String(e)});}};
+  function fixture(flag=true){
+    const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)};
+    const window={localStorage:storage,location:{search:flag?"?civicationCVPilot=1":""},addEventListener(){},dispatchEvent(){}};
+    const document={readyState:"loading",addEventListener(){}};
+    function load(p,asModule=false){const mod=asModule?{exports:{}}:undefined;new Function("window","localStorage","document","module","fetch","URLSearchParams","Event",read(p))(window,storage,document,mod,undefined,Query,class Event{constructor(type){this.type=type;}});return mod?.exports;}
+    const json=p=>JSON.parse(read(p));
+    load("js/Civication/core/civicationState.js");load("js/Civication/core/civicationJobs.js");load("js/Civication/core/civicationNokBudget.js");
+    const badge=json("data/badges/naeringsliv.json");window.BADGES=badge.badges||[badge];
+    load("js/Civication/merits-and-jobs.js");
+    window.applyBadgeCareerContractOverlay(window.BADGES,json("data/Civication/badgeCareerContracts/naeringsliv.json"));
+    load("js/Civication/systems/civicationJobLearningRuntime.js");
+    window.CivicationJobLearningRuntime.registerProfiles(json("data/Civication/jobLearningProfiles.json"));
+    load("js/Civication/systems/civicationJobEligibilityRuntime.js");
+    window.CivicationJobEligibilityRuntime.registerKnowledgeRequirements(json("data/Civication/jobKnowledgeRequirements.json"));
+    window.CivicationJobEligibilityRuntime.patchJobsPushOffer();
+    load("js/Civication/systems/civicationSkills.js");
+    const cv=load("js/Civication/academy/civicationCVPilot.js",true).createCV(window);window.CivicationCVPilot=cv;
+    storage.setItem("hg_civi_wallet_v1",JSON.stringify({balance:42,nok_v1:{active:true,version:1,config:json("data/Civication/economy/nok-budget-prototype-2026.json")}}));
+    storage.setItem("hg_civi_inbox_v1","[]");
+    const state=window.CivicationState, jobs=window.CivicationJobs;
+    const train=(role,n)=>{for(let i=0;i<n;i++){const patch=window.CivicationJobLearningRuntime.recordJobLearningForAnsweredMail(state.getState(),{role_id:role,career_id:"naeringsliv"},{id:role+"-mail-"+i,source_type:"planned"},{});if(patch)state.setState(patch);}};
+    return {m,storage,window,state,jobs,cv,train};
+  }
+  const warehouse="warehouse_virke_2026",retail="retail_assistant_tariff_1",cleaner="cleaner_day_virke_2026";
+  const snapshot=f=>JSON.stringify([...f.m.entries()]);
+  test("CV read-only with empty profile",()=>{const f=fixture(),before=snapshot(f),v=f.cv.getView();assert(v.ok&&v.jobs.length===0&&v.skills.length===0&&snapshot(f)===before,"read only");});
+  test("CV projects jobs, measured skills and merits",()=>{const f=fixture();f.state.setActivePosition({title:"Ekspeditør",brand_name:"Eksempelbutikk",career_id:"naeringsliv"});f.state.appendJobHistoryEnded({title:"Renholder",career_id:"naeringsliv"},"ended");f.state.setState({skills_v1:{scores:{communication:44}},academy_practice_v1:[{version:"12.0.0-prototype",moduleId:"MOD-0001",attempts:[{id:"a",answers:["A","B","C"]}]}]});f.storage.setItem("merits_by_category",JSON.stringify({naeringsliv:{points:3}}));const before=snapshot(f),v=f.cv.getView();assert(v.ok&&v.jobs.length===2&&v.skills[0]?.score===44&&v.knowledge[0]?.points===3&&v.academy?.practiceOnly===true&&v.academy.attempts===1&&snapshot(f)===before,"projection");});
+  test("first ended job initializes missing history",()=>{const f=fixture();f.state.appendJobHistoryEnded({title:"Renholder"},"ended");assert(JSON.parse(f.storage.getItem("hg_job_history_v1")).length===1,"history");});
+  test("no experience and no merits cannot apply",()=>{const f=fixture();assert(f.jobs.applyForNokJob(warehouse,100,"a").reason==="NOK_MERITS_REQUIRED","blocked");});
+  test("automatic offers remain merit-only",()=>{const f=fixture();f.train("naer_arbeider",8);assert(!f.jobs.ensureNokStarterOffer().ok&&f.jobs.getOffers().length===0,"auto");});
+  test("documented worker mastery opens warehouse application",()=>{const f=fixture();f.train("naer_arbeider",8);const r=f.jobs.applyForNokJob(warehouse,50,"a");assert(r.ok&&r.offer.nok_job_id===warehouse&&r.offer.nok_employment_percent===50&&r.offer.points_at_offer===0,"experience "+JSON.stringify(r));assert(!f.state.getActivePosition()&&f.state.getWallet().balance===42,"not employed/paid");});
+  test("documented retail mastery opens retail application",()=>{const f=fixture();f.train("naer_ekspeditor",7);assert(f.jobs.applyForNokJob(retail,100,"a").ok,"retail");});
+  test("documented cleaner mastery opens cleaner application",()=>{const f=fixture();f.train("naer_renholder",7);assert(f.jobs.applyForNokJob(cleaner,50,"a").ok,"cleaner");});
+  test("unrelated mastery cannot qualify",()=>{const f=fixture();f.train("naer_renholder",7);assert(f.jobs.applyForNokJob(retail,100,"a").reason==="NOK_MERITS_REQUIRED","wrong role");});
+  test("duplicate completed mails do not qualify",()=>{const f=fixture();f.state.setState({job_learning_progress:{naer_arbeider:{mastered:true,steps:8,counted_mail_ids:Array(8).fill("same")}}});assert(!f.jobs.applyForNokJob(warehouse,100,"a").ok,"duplicate evidence");});
+  test("pilot flag off preserves merit requirement",()=>{const f=fixture(false);f.train("naer_arbeider",8);assert(f.jobs.applyForNokJob(warehouse,100,"a").reason==="NOK_MERITS_REQUIRED","flag");});
+  test("existing quiz path works without pilot flag",()=>{const f=fixture(false);f.storage.setItem("merits_by_category",JSON.stringify({naeringsliv:{points:10}}));assert(f.jobs.applyForNokJob(warehouse,100,"a").ok,"quiz");});
+  test("missing verified overlay blocks experience",()=>{const f=fixture();f.train("naer_arbeider",8);delete f.window.BADGES[0].career_contract_overlay;assert(!f.jobs.applyForNokJob(warehouse,100,"a").ok,"overlay");});
+  test("required qualification policy cannot be bypassed",()=>{const f=fixture();f.train("naer_arbeider",8);const t=f.window.BADGES[0].tiers.find(x=>x.label==="Lager- og driftsmedarbeider");t.career_offer={...t.career_offer,policy:"qualification_required",qualification_ids:["must_have"]};assert(!f.jobs.applyForNokJob(warehouse,100,"a").ok,"policy");});
+  test("existing category reentry lock still blocks",()=>{const f=fixture();f.train("naer_arbeider",8);f.state.setState({career_reentry_locks:{naeringsliv:{status:"locked",reason:"fired"}}});assert(f.jobs.applyForNokJob(warehouse,100,"a").reason==="JOB_GATE_BLOCKED","lock");});
+  test("required knowledge gate still blocks",()=>{const f=fixture();f.train("naer_arbeider",8);f.storage.setItem("quiz_progress",JSON.stringify({naeringsliv:{completed:[]}}));f.window.CivicationJobEligibilityRuntime.registerKnowledgeRequirements({categories:{naeringsliv:{mode:"required",requirements:[{type:"category_quiz_count",category:"naeringsliv",min_completed:1}]}}});assert(f.jobs.applyForNokJob(warehouse,100,"a").reason==="JOB_GATE_BLOCKED","hard gate");});
+  test("duplicate application id remains idempotent",()=>{const f=fixture();f.train("naer_arbeider",8);assert(f.jobs.applyForNokJob(warehouse,100,"a").ok,"first");assert(f.jobs.applyForNokJob(warehouse,100,"a").skipped===true&&f.jobs.getOffers().length===1,"idempotent");assert(f.jobs.applyForNokJob(warehouse,50,"a").reason==="NOK_APPLICATION_CONFLICT","conflict");});
+  test("acceptance rechecks evidence",()=>{const f=fixture();f.train("naer_arbeider",8);const r=f.jobs.applyForNokJob(warehouse,100,"a");assert(r.ok,"apply");f.state.setState({job_learning_progress:{naer_arbeider:{mastered:false,steps:0,counted_mail_ids:[]}}});const a=f.jobs.acceptOffer(r.offer.offer_key);assert(!a.ok&&!f.state.getActivePosition()&&f.jobs.getOffers()[0].status==="pending","acceptance");});
+  test("acceptance starts existing salary contract",()=>{const f=fixture();f.train("naer_arbeider",8);const r=f.jobs.applyForNokJob(warehouse,50,"a");assert(r.ok,"apply");const a=f.jobs.acceptOffer(r.offer.offer_key);const p=f.state.getActivePosition();assert(a.ok&&p.nok_salary_contract?.jobId===warehouse&&p.nok_salary_contract.employmentPercent===50&&f.state.getWallet().balance===42,"contract "+JSON.stringify(a));});
+  test("active employment blocks new application",()=>{const f=fixture();f.train("naer_arbeider",8);f.state.setActivePosition({title:"Aktiv jobb",career_id:"naeringsliv"});assert(f.jobs.applyForNokJob(warehouse,100,"a").reason==="active_job","active");});
+  test("invalid fraction does not qualify",()=>{const f=fixture();f.train("naer_arbeider",8);assert(!f.jobs.applyForNokJob(warehouse,75,"a").ok,"fraction");});
+  return log;
+}
+const results=runSuite(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),URLSearchParams); for(const r of results)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:'')); if(results.some(r=>!r.ok))process.exitCode=1;
