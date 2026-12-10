@@ -4,7 +4,7 @@ on:
   # A change to this controlled request file starts a candidate-production batch.
   # Generated candidate PRs do not modify the request, avoiding recursive runs.
   push:
-    branches: [main]
+    branches: [main, 'people/factory-queue']
     paths:
       - data/people/portrait_image_batch_request.json
   workflow_dispatch:
@@ -58,6 +58,18 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Isolate factory queue from production data
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/people/factory-queue' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          request="$RUNNER_TEMP/people-factory-request.json"
+          git show "HEAD:data/people/portrait_image_batch_request.json" > "$request"
+          git fetch origin main
+          git switch --detach origin/main
+          echo "PEOPLE_FACTORY_REQUEST=$request" >> "$GITHUB_ENV"
+          echo "Candidate generation base: $(git rev-parse HEAD)"
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -146,9 +158,10 @@ jobs:
           const path = require('node:path');
 
           const request = process.env.EVENT_NAME === 'push'
-            ? JSON.parse(fs.readFileSync('data/people/portrait_image_batch_request.json', 'utf8'))
+            ? JSON.parse(fs.readFileSync(process.env.PEOPLE_FACTORY_REQUEST || 'data/people/portrait_image_batch_request.json', 'utf8'))
             : null;
           if (request && (typeof request !== 'object' || Array.isArray(request))) throw new Error('Portrait batch request must be an object.');
+          if (process.env.PEOPLE_FACTORY_REQUEST && (request?.no_automatic_approval !== true || request?.publication !== 'draft_pr_candidates_only')) throw new Error('Factory queue requires explicit candidate-only scope and no automatic approval.');
           const explicitIds = String(request?.people_ids || process.env.PEOPLE_IDS || '')
             .split(',')
             .map((id) => id.trim())
@@ -177,6 +190,7 @@ jobs:
           const manifest = readJson('data/people/manifest.json');
           const files = Array.isArray(manifest.files) ? manifest.files : [];
           const matches = new Map();
+          const alreadyImaged = new Set();
           for (const file of files) {
             if (typeof file !== 'string') continue;
             const sourceFile = `data/people/${file.slice('people/'.length)}`;
@@ -187,6 +201,7 @@ jobs:
             for (const person of people) {
               if (!person || typeof person !== 'object' || typeof person.id !== 'string') continue;
               if (placeId && (person.placeId === placeId || (Array.isArray(person.places) && person.places.includes(placeId)))) matchingPlaceIds.push(person.id);
+              if (String(person.image || '').trim() || String(person.cardImage || '').trim()) alreadyImaged.add(person.id);
               const rows = matches.get(person.id) || [];
               rows.push(sourceFile);
               matches.set(person.id, rows);
@@ -213,6 +228,16 @@ jobs:
             if (rows.length > 1) errors.push(`Ambiguous people ID in manifest data: ${id} (${rows.join(', ')})`);
           }
 
+          if (process.env.PEOPLE_FACTORY_REQUEST) {
+            const existing = readJson('data/people/people_image_candidates.json');
+            const attributions = readJson('data/people/people_image_attributions.json');
+            if (!Array.isArray(existing) || !Array.isArray(attributions)) throw new Error('Invalid candidate or attribution registry.');
+            const covered = new Set([...existing, ...attributions].map(row => row.personId || row.person_id).filter(Boolean));
+            for (const id of ids) {
+              if (alreadyImaged.has(id)) errors.push(`Factory queue ID already has a portrait: ${id}`);
+              if (covered.has(id)) errors.push(`Factory queue ID already has a candidate or attribution: ${id}`);
+            }
+          }
           const summary = { ids, placeId: placeId || null, count: ids.length, limit, maxCandidates, errors };
           if (!errors.length) fs.appendFileSync(process.env.GITHUB_OUTPUT, `people_ids=${ids.join(',')}\nlimit=${limit}\nmax_candidates_per_person=${maxCandidates}\n`);
           console.log(JSON.stringify(summary, null, 2));
