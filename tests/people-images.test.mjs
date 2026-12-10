@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
-import { isAllowedLicense, loadPeople, applyCandidates, candidateIdFor, rankCandidates, validateEditorialIllustrationMeta, validateEditorialIllustrationFile, validateOriginalGeneratedEditorialMeta, validateOriginalGeneratedEditorialFile } from '../dist/tools/people-image-pipeline.mjs';
+import { assessWikidataIdentity, isAllowedLicense, loadPeople, applyCandidates, candidateIdFor, rankCandidates, validateEditorialIllustrationMeta, validateEditorialIllustrationFile, validateOriginalGeneratedEditorialMeta, validateOriginalGeneratedEditorialFile } from '../dist/tools/people-image-pipeline.mjs';
 
 assert.equal(isAllowedLicense('Public Domain'), true);
 assert.equal(isAllowedLicense('CC0'), true);
@@ -76,6 +76,20 @@ async function fixture(){
 function wikidataEntityResponse(qid, claims){ return new Response(JSON.stringify({ entities: { [qid]: { claims } } })); }
 function humanClaim(){ return { mainsnak: { datavalue: { value: { id: 'Q5' } } } }; }
 function p18Claim(file){ return { mainsnak: { datavalue: { value: file } } }; }
+// Search results with a P18 are not proof of the sitter's identity.
+{
+  const human = { claims: { P31: [humanClaim()] }, labels: { en: { value: 'Tom Sandberg' } } };
+  const born = (date, precision = 11) => ({ ...human, claims: { ...human.claims, P569: [{ mainsnak: { datavalue: { value: { time: '+' + date + 'T00:00:00Z', precision } } } }] } });
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg' }, human, '').status, 'review');
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg', birth_date: '1953-09-14' }, born('1955-09-14'), ''), null);
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg', birth_date: '1953-09-14' }, born('1953-09-15'), ''), null);
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg', birth_date: '1953-09-14' }, born('1953-09-14'), '').status, 'strong');
+  assert.equal(assessWikidataIdentity({ name: 'Another person', birth_date: '1953-09-14' }, born('1953-09-14'), '').status, 'review');
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg', birth_year: 1953 }, born('1953-00-00', 9), '').status, 'review');
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg' }, human, 'Q123').status, 'strong');
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg' }, { claims: {} }, 'Q123'), null);
+  assert.equal(assessWikidataIdentity({ name: 'Tom Sandberg', birth_year: 1953 }, born('1955-00-00', 9), 'Q123'), null);
+}
 function candidate(overrides={}){ return { personId:'ada', personName:'Ada', sourceFile:'data/people/folder/array.json', personIndex:0, pointer:'/0', wikidataId:'Q1', commonsFileName:'Ada.jpg', originalImageUrl:'https://upload.wikimedia.org/wikipedia/commons/a/ada.jpg', commonsPage:'https://commons.wikimedia.org/wiki/File:Ada.jpg', creator:'Creator', credit:'Credit', license:'CC BY-SA 4.0', licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/', width:10, height:10, approved:true, reason:'test', score:100, ...overrides }; }
 async function withCwd(dir, fn){ const old=process.cwd(); process.chdir(dir); try { return await fn(); } finally { process.chdir(old); } }
 
@@ -308,6 +322,7 @@ console.log('people image pipeline tests passed');
     const out = JSON.parse(await readFile('data/people/people_image_candidates.json','utf8'));
     assert.equal(out.length, 1);
     assert.equal(out[0].personId, 'grace');
+    assert.equal(out[0].identity.status, 'review', 'search-derived P18 must not imply verified identity');
   });
 }
 
