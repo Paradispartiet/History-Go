@@ -1,0 +1,24 @@
+name: Psyko retirement and recovery
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'psyko-recovery.html'
+      - 'js/ui/psychology-room-entry.js'
+      - 'js/ui/psyko-legacy-recovery.js'
+      - 'js/psychologyPrivateBackup.js'
+      - 'tests/civication-psyko-retirement.test.js'
+      - '.github/workflows/psyko-retirement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retirement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check js/ui/psychology-room-entry.js && node --check js/ui/psyko-legacy-recovery.js
+      - run: node --test tests/civication-psyko-retirement.test.js
