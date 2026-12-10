@@ -341,3 +341,52 @@ assert.match(styles, /has\(#hgCivicationModeToast\)/);
 assert.match(styles, /body\.hg-app\.hg-load-failed > #hgCivicationModeToast\s*\{[^}]*opacity:\s*1[^}]*pointer-events:\s*auto/,
   "a failed History Go load must not hide or disable the Civication return");
 console.log("history go toast, welcome and Civication handoff contracts ok");
+
+// Run the real progression engine's boot listener, capturing only its timer
+// so asynchronous progress evaluation can complete before the toast assertions.
+const { test } = require("node:test");
+const onboardingEngine = fs.readFileSync(path.join(__dirname, "..", "js/onboarding/onboardingEngine.js"), "utf8");
+test("Only an ordinary entry offers the generic welcome, without silencing Civication progress", async () => {
+  const key = "hg_welcome_toast_seen_v1";
+  for (const surface of ["civi", "arrival", "history"]) {
+    const tab = new Map();
+    const t = harness({isCivication:surface === "civi", tabStorage:tab});
+    if (surface === "arrival") {
+      t.storage.set("hg_civi_map_return_v1",JSON.stringify({place_id:"radhusplassen",started_ts:Date.now()}));
+      Object.assign(t.context.location,{pathname:"/index.html",hash:"#/place/radhusplassen"});
+      assert.equal(t.context.HGCivicationMode.isMapArrivalRoute(),true);
+    }
+    t.storage.set("quiz_progress",JSON.stringify({radhusplassen:{completed:["first"]}}));
+    let onReady;
+    t.context.document.addEventListener = (name, fn) => {
+      if (name === "DOMContentLoaded") onReady = fn;
+    };
+    vm.runInContext(onboardingEngine,t.context,{filename:"js/onboarding/onboardingEngine.js"});
+    async function boot() {
+      let run;
+      const schedule = t.context.setTimeout;
+      t.context.setTimeout = fn => { run = fn; return 0; };
+      onReady();
+      t.context.setTimeout = schedule;
+      await run();
+    }
+    await boot();
+    assert.ok(t.context.HGOnboarding.getState().announced.first_quiz,"historic progress still initializes");
+    t.tick(500);
+    if (surface === "history") {
+      assert.match(t.toastText(),/Velkommen tilbake/);
+      assert.equal(tab.get(key),"1");
+      t.tick(6000);
+      await boot();
+      t.tick(500);
+      assert.equal(t.context.HGToastRuntime.isShowing(),false,"welcome remains session-scoped");
+    } else {
+      assert.equal(tab.has(key),false,"a game or detour does not consume the welcome");
+      assert.equal(t.context.HGToastRuntime.isShowing(),false);
+      t.context.CivicationState = {getActivePosition:() => ({career_id:"kunst"})};
+      await t.context.HGOnboarding.refresh();
+      t.tick(500);
+      assert.match(t.toastText(),/Første rolle valgt/);
+    }
+  }
+});
