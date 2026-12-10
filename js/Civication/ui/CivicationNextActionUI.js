@@ -633,7 +633,8 @@
       notes.push(starts + (direct.arrivalMinute === forecast.end
         ? "valget varer til kl. " + label(forecast.end) + "."
         : "beregnet framme kl. " + label(direct.arrivalMinute) + ", selv om du går straks etterpå."));
-    } else if (!forecast.crossesMidnight) {
+    }
+    if (!forecast.crossesMidnight) {
       const departure = playerMeet?.departureBeforePhase?.(forecast.end);
       if (departure) {
         notes.push("Spillavtale kl. " + label(departure.startMinute) +

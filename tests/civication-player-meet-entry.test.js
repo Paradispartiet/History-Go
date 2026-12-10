@@ -314,3 +314,71 @@ test("Spillavtaler use opt-in profiles, server state and their own date", async 
     assert.deepEqual(clock,{dayIndex:3,currentMinutes:570});
   } finally { dom.window.close(); }
 });
+
+test("Min dag keeps elapsed agreements readable today without reminding, routing or recording attendance", async () => {
+  const dom=new JSDOM(read("Civication.html"),{url:"http://localhost/Civication.html",runScripts:"outside-only",pretendToBeVisual:true});
+  const w=dom.window, d=w.document, el=id=>d.getElementById(id);
+  const wait=()=>new Promise(resolve=>w.setTimeout(resolve,15));
+  const clock={dayIndex:4,currentMinutes:976}, date="2026-12-09";
+  const laterId="6a0032c2-e751-41e9-b168-db97d0581da4";
+  const accepted=(inviteId,minute,name)=>({inviteId,status:"accepted",targetDisplayName:name,
+    context:{contextType:"civication",contextId:"st_hanshaugen_park:"+date+":"+minute}});
+  let rows=[accepted(laterId,"0989","Testprofil B"),accepted(id,"0980","Testprofil A")];
+  let previews=0, writes=0;
+  w.CivicationCalendar={getClock:()=>clock,getCurrentPhaseEndMinute:()=>982,
+    getGameDate:day=>new Date(Date.UTC(2026,11,5+day)).toISOString().slice(0,10)};
+  w.CivicationTravelState={estimateMapTravelMinutes:()=>8,previewMapTravel:()=>({ok:true,arrivalMinute:clock.currentMinutes+8})};
+  w.CivicationHistoryGoPlaceLayer={getCatalogPlace:()=>({id:"st_hanshaugen_park"})};
+  w.CivicationDayProgression={inspect:()=>({canAdvance:true}),advancePhaseIfReady(){writes++;}};
+  w.CivicationSpatialDayBridge={openPlannedPlace(){previews++;return true;}};
+  w.HG_SocialMeetBackend={backendMode:()=>"fastapi",listInvites:async()=>({ok:true,invites:rows}),
+    transitionInvite(){writes++;throw Error("Min dag does not change agreements");}};
+  try {
+    vm.runInContext(read(entry),dom.getInternalVMContext(),{filename:entry});
+    const game=el("civiGameMeet"), agenda=el("civiGameMeetAgenda"), reminder=el("civiGameMeetToday");
+    game.open=true;
+    w.dispatchEvent(new w.Event("hg:spotmeetingChanged"));
+    await wait();
+    const [first,second]=agenda.children;
+    assert.match(first.textContent,/16.20.*Testprofil A/);
+    assert.match(second.textContent,/16.29.*Testprofil B/);
+    assert.match(first.textContent,/For sent å gå nå/);
+    assert.match(second.textContent,/Dra senest 16.21.*Du kan gå nå/);
+    assert.match(el("civiGameMeetDepartureNote").textContent,/avtalen kl. 16.29/);
+    const forecast=w.CivicationPlayerMeetForecast;
+    assert.equal(forecast.leisureArrivalWarning(981),null,"an activity does not cause an already missed departure");
+    assert.deepEqual({...forecast.leisureArrivalWarning(982)},{arrivalMinute:990,startMinute:989});
+    clock.currentMinutes=980;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.doesNotMatch(agenda.children[0].textContent,/passert/,"the exact scheduled minute is still current");
+    agenda.children[0].querySelector("button").focus();
+    clock.currentMinutes=981;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.match(reminder.textContent,/16.29/);
+    assert.equal(agenda.children.length,2,"the earlier agreement remains visible today");
+    assert.match(agenda.children[0].textContent,/16.20.*Testprofil A.*Tidspunktet har passert/);
+    assert.doesNotMatch(agenda.children[0].textContent,/Dra senest|For sent å gå|Gjennomført|Oppmøte registrert/);
+    assert.equal(agenda.children[0].querySelector("button"),null);
+    assert.equal(d.activeElement,el("btnCiviGameMeetInbox"),"expired map control returns focus to the inbox");
+    agenda.children[1].querySelector("button").click();
+    assert.equal(previews,1);
+    clock.currentMinutes=982;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.equal(forecast.leisureArrivalWarning(985),null,"no stale penalty after both departures are missed");
+    assert.equal(el("civiGameMeetDepartureChoice").hidden,true);
+    clock.currentMinutes=990;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.equal(reminder.textContent,"");
+    assert.equal(agenda.querySelectorAll("button").length,0);
+    assert.equal(agenda.children.length,2);
+    rows=rows.slice(0,1);
+    w.dispatchEvent(new w.Event("hg:spotmeetingChanged"));
+    await wait();
+    assert.equal(agenda.children.length,1,"server cancellation still removes the agreement");
+    clock.dayIndex=5;
+    clock.currentMinutes=480;
+    w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+    assert.equal(agenda.children.length,0,"yesterday is not copied into the new day");
+    assert.equal(writes,0);
+  } finally { dom.window.close(); }
+});

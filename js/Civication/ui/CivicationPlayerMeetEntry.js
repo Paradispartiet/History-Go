@@ -81,34 +81,39 @@
   let visibleMeetings=new Map();
   // Gives nearby leisure cards a forecast only. No meeting identity or other
   // player's position enters the travel, calendar or activity systems.
-  function nextMeetingWalk(){
-    const today=gameDate(startOfDay());
-    const now=root.CivicationCalendar?.getClock?.()?.currentMinutes;
+  function todayMeetingWalks(){
+    const clock=root.CivicationCalendar?.getClock?.();
+    const today=gameDate(clock?.dayIndex), now=clock?.currentMinutes;
     if(!meetingBackend() || !today || !Number.isInteger(now)) return null;
-    const next=[...visibleMeetings.values()]
+    const starts=[...visibleMeetings.values()]
       .filter(item=>item.date===today && item.minute>=now)
-      .sort((a,b)=>a.minute-b.minute)[0];
-    const walk=next ? root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK) : null;
-    if(!next || !Number.isInteger(walk) || walk<0) return null;
-    return {now, walk, startMinute:next.minute};
+      .map(item=>item.minute)
+      .sort((a,b)=>a-b);
+    // The current game-slot contract offers only the canonical park.
+    const walk=starts.length ? root.CivicationTravelState?.estimateMapTravelMinutes?.(PARK) : null;
+    if(!Number.isInteger(walk) || walk<0) return null;
+    return {now, walk, starts};
   }
 
   function leisureArrivalWarning(endMinute){
-    const next=nextMeetingWalk();
-    if(!next || !Number.isInteger(endMinute) || endMinute<=next.now || endMinute>=1440 ||
-        endMinute+next.walk<=next.startMinute) return null;
-    return { arrivalMinute:endMinute+next.walk, startMinute:next.startMinute };
+    const today=todayMeetingWalks();
+    if(!today || !Number.isInteger(endMinute) || endMinute<=today.now || endMinute>=1440) return null;
+    const arrivalMinute=endMinute+today.walk;
+    // Only warn when this choice makes a reachable agreement impossible.
+    const startMinute=today.starts.find(minute=>minute>=today.now+today.walk && minute<arrivalMinute);
+    return startMinute===undefined ? null : {arrivalMinute,startMinute};
   }
 
   function departureBeforePhase(endMinute){
-    const next=nextMeetingWalk();
+    const today=todayMeetingWalks();
     const boundary=root.CivicationCalendar?.getCurrentPhaseEndMinute?.();
-    if (!next || next.walk<=0 || !Number.isInteger(boundary) || !Number.isInteger(endMinute)
-        || endMinute<next.now || endMinute>=boundary || endMinute+next.walk>next.startMinute
-        || boundary+next.walk<=next.startMinute) return null;
-    return { arrivalMinute:endMinute+next.walk, startMinute:next.startMinute };
+    if(!today || today.walk<=0 || !Number.isInteger(boundary) || !Number.isInteger(endMinute)
+        || endMinute<today.now || endMinute>=boundary) return null;
+    const arrivalMinute=endMinute+today.walk;
+    // An earlier, unreachable agreement must not hide a later departure.
+    const startMinute=today.starts.find(minute=>minute>=arrivalMinute && minute<boundary+today.walk);
+    return startMinute===undefined ? null : {arrivalMinute,startMinute};
   }
-
 
   function currentDepartureChoice(){
     const now = root.CivicationCalendar?.getClock?.()?.currentMinutes;
@@ -214,10 +219,13 @@
     if(!game.open) return;
     const datesByDay=new Map([{date:today,day},...dateOptions()].map(x=>[x.date,x.day]));
     for(const [id,item] of upcoming){
-      if(!datesByDay.has(item.date) || item.date===today&&item.minute<minuteNow) continue;
+      if(!datesByDay.has(item.date)) continue;
       const li=root.document.createElement("li");
       li.textContent="Spilldag "+datesByDay.get(item.date)+" · "+label(item.minute)+" · "+PLACE+" · "+item.name;
-      if(item.date===today){
+      if(item.date===today && item.minute<minuteNow){
+        // The invitation confirms the plan, not whether anyone met.
+        li.textContent+=" · Tidspunktet har passert";
+      } else if(item.date===today){
         const departure=departureCopy(item.minute);
         if(departure) li.textContent+=" · "+departure;
         li.append(" ");
