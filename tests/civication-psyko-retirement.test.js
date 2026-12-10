@@ -16,17 +16,19 @@ test("only one primary Psyko menu link; legacy room runtime no longer loaded by 
   assert.doesNotMatch(html,/id="btnOpenPsychologyRoom"/);
   assert.doesNotMatch(entry,/js\/psychologyRoom\.js|css\/psychologyRoom\.css/);
   assert.doesNotMatch(recoveryHtml,/js\/psychologyRoom\.js|css\/psychologyRoom\.css/);
-  assert.match(recoveryHtml,/connect-src 'none'; form-action 'none'/);
+  assert.match(recoveryHtml,/connect-src https:\/\/wshmybqyksrwkawqleiz\.supabase\.co\/auth\/v1\/; form-action 'none'/);
+  assert.match(recoveryHtml,/js\/auth\/require-login\.js/);
 });
-test("old deep link routes only to same-origin recovery; normal entry and quiz adapter survive",()=>{
-  for(const search of ["","?room=psychology"]){
+test("old deep link routes only to same-origin recovery; normal entry and quiz adapter survive",async()=>{
+  for(const [search,allowed] of [["",true],["?room=psychology",true],["?room=psychology",false]]){
     const calls=[];
-    const window={location:{search,assign:url=>calls.push(["assign",url]),replace:url=>calls.push(["replace",url])},fetch:async()=>{throw Error("unexpected network")}};
+    const window={HGLoginGate:{allowed,ready:Promise.resolve(allowed)},location:{search,assign:url=>calls.push(["assign",url]),replace:url=>calls.push(["replace",url])},fetch:async()=>{throw Error("unexpected network")}};
     vm.runInNewContext(entry,{window,document:{baseURI:origin+search},URL,URLSearchParams,Headers,Response,console});
     assert.equal(typeof window.HGQuizManifestAdditions.mergeManifest,"function");
     const merged=window.HGQuizManifestAdditions.mergeManifest({files:["base"],sets:[]},{files:["extra"],sets:[]});
     assert.equal(JSON.stringify(merged.files),JSON.stringify(["base","extra"]));
-    assert.equal(JSON.stringify(calls),JSON.stringify(search?[["replace",origin+"psyko-recovery.html"]]:[]));
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(JSON.stringify(calls),JSON.stringify(search&&allowed?[["replace",origin+"psyko-recovery.html"]]:[]));
     window.HGPsychologyRoomEntry.open();
     assert.deepEqual(calls.at(-1),["assign",target]);
   }
@@ -34,18 +36,29 @@ test("old deep link routes only to same-origin recovery; normal entry and quiz a
 test("recovery exports existing data without writing, uploading, or deleting",async()=>{
   const noteKey="hg_psychology_workbench_v1";
   const raw=JSON.stringify([{id:"synthetic",situation:"Synthetic note"}]);
-  const writes=[];
-  const storage={getItem:k=>k===noteKey?raw:null,setItem:(...a)=>writes.push(a),removeItem:(...a)=>writes.push(a)};
+  const writes=[],reads=[];
+  const storage={getItem:k=>{reads.push(k);return k===noteKey?raw:null},setItem:(...a)=>writes.push(a),removeItem:(...a)=>writes.push(a)};
   const ids=["recovery-form","archive-password","archive-confirm","archive-export","recovery-status","download"];
   const elements=Object.fromEntries(ids.map(id=>[id,{value:"",disabled:id==="archive-export",children:[],addEventListener(type,fn){this[type]=fn},replaceChildren(){this.children=[]},appendChild(el){this.children.push(el)}}]));
   const doc={getElementById:id=>elements[id],createElement:()=>({})};
   let blob,revoked=false;
-  const context={document:doc,crypto:webcrypto,TextEncoder,TextDecoder,btoa,atob,Blob,URL:{createObjectURL:b=>(blob=b,"blob:synthetic"),revokeObjectURL:()=>{revoked=true}},localStorage:storage,isSecureContext:true,addEventListener(type,fn){this[type]=fn}};
+  let verify;
+  const gate={allowed:false,ready:new Promise(resolve=>{verify=resolve})};
+  const context={HGLoginGate:gate,document:doc,crypto:webcrypto,TextEncoder,TextDecoder,btoa,atob,Blob,URL:{createObjectURL:b=>(blob=b,"blob:synthetic"),revokeObjectURL:()=>{revoked=true}},localStorage:storage,isSecureContext:true,addEventListener(type,fn){this[type]=fn}};
   context.window=context;
   vm.runInNewContext(backup,context);
   vm.runInNewContext(recovery,context);
   const pass="synthetic-password-123";
+  assert.equal(elements["archive-export"].disabled,true);
+  elements["archive-password"].value=pass;
+  elements["archive-confirm"].value=pass;
+  await elements["recovery-form"].submit({preventDefault(){}});
+  assert.deepEqual(reads,[]);
+  gate.allowed=true;
+  verify(true);
+  await new Promise(resolve=>setImmediate(resolve));
   assert.equal(elements["archive-export"].disabled,false);
+  assert.deepEqual(reads,[]);
   elements["archive-password"].value=pass;
   elements["archive-confirm"].value="different-password";
   await elements["recovery-form"].submit({preventDefault(){}});
