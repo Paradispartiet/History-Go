@@ -202,3 +202,51 @@ test('retiring a role cancels only remaining work without fabricating completion
   assert.equal(b.retireWorkAfterTermination('renholder'),false,'repeat retirement must not alter the next role');
   delete global.CivicationMailEngine;
 });
+
+test('the same real date can contain different authored Renholder workdays', async () => {
+  const ordinary={career_id:'naeringsliv',role_key:'renholder',title:'Renholder'};
+  state={mail_runtime_v1:{role_scope:'renholder',role_plan_id:'renholder_naeringsliv_v1',step_index:20}};
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole=async()=>[];
+  const build=async(day,date)=>{
+    gameDay=day;
+    const q=await b.buildQueue(ordinary,{date});
+    assert.equal(q.calendar_day,day);
+    return q.items.filter(row=>row.event?.source_type==='daily_extra'&&['forenoon','workday'].includes(row.phase))
+      .map(row=>[row.slot,row.event.source_mail_id]);
+  };
+  const sequence=[];
+  for(let day=17;day<=21;day++)sequence.push(await build(day,'2026-12-10'));
+  assert.ok(sequence.every(rows=>rows.length>0),'rotate existing work, not empty filler');
+  assert.ok(new Set(sequence.map(rows=>JSON.stringify(rows))).size>=3);
+  assert.deepEqual(await build(17,'2026-12-10'),sequence[0],'reopening the same played day keeps the queue');
+  assert.deepEqual(await build(17,'2026-12-11'),sequence[0],'the unchanged played day must not gain new work at real midnight');
+});
+
+test('Lilleborg retains real rotating tasks after the player answers the final Renholder assignment', async () => {
+  const ordinary={career_id:'naeringsliv',role_key:'renholder',title:'Renholder'};
+  const ordinaryPlan=require('../data/Civication/mailPlans/naeringsliv/renholder_plan.json');
+  const answeredFinal='personal_renholder_week2_cannot_leave_half_done';
+  const lastStep=ordinaryPlan.sequence.length-1;
+  const actual={role_scope:'renholder',role_plan_id:ordinaryPlan.id,step_index:lastStep+1,consumed_ids:[answeredFinal],
+    history:[{id:answeredFinal,source_type:'planned',plan_id:ordinaryPlan.id,step_index:lastStep,choice_id:'A'}]};
+  state={mail_runtime_v1:{...actual,history:[]}};
+  assert.equal(b.selectAfterPlanWork(ordinaryPlan,state,17),null,'plan counter alone does not prove the player finished');
+  assert.equal(b.selectAfterPlanWork(ordinaryPlan,{mail_runtime_v1:{...actual,consumed_ids:[]}},17),null);
+  state={mail_runtime_v1:actual};
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole=async()=>[];
+  const titles=[];
+  for(gameDay=17;gameDay<=19;gameDay++){
+    const q=await b.buildQueue(ordinary,{date:'2026-12-11'});
+    const rows=q.items.filter(i=>['forenoon','workday'].includes(i.phase));
+    const real=rows.find(i=>i.event.source_mail_id?.startsWith('renholder_vakta_'));
+    assert.ok(real);
+    assert.equal(real.phase,'workday');
+    assert.equal(real.slot,'main_delivery');
+    assert.equal(real.event.daily_mail_meta.advances_role_plan,false);
+    assert.equal(rows.some(i=>i.event.source_type==='daily_generated'),false,'no fake small cases pad the shift');
+    assert.equal(q.items.some(i=>i.phase==='afternoon'),true,'private life remains part of the same day');
+    titles.push(real.event.subject);
+  }
+  assert.equal(new Set(titles).size,3,'the existing rotation offers three genuinely distinct duties');
+  assert.equal(state.mail_runtime_v1.step_index,lastStep+1);
+});

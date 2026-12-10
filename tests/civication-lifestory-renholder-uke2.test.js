@@ -364,6 +364,11 @@ thirdWeekClosingScenes.push(
 
 for (const timing of [
   ...thirdWeekClosingScenes,
+  ...[[11,"soel"],[12,"metode"]].map(([day,name])=>({
+    day,id:"ren_u2_d"+day+"_"+name,target:"forenoon",start:"morning",authored:"morgen",
+    early:"morning",earlyMinute:480,minute:540,trace:["morning"],played:[],
+    thread:"renholder_uke2_oppfolging",shift:true
+  })),
   {day:8,id:"wave_e_life21_d8_foerste_spor",target:"afternoon",early:"lunch",earlyMinute:720,minute:900,
     trace:["forenoon","workday","lunch"],played:["ren_u2_d8_ukeplan"],thread:"wave_e_life21"},
   {day:9,id:"ren_u2_d9_kari_mottak",target:"evening",early:"dinner",earlyMinute:1020,minute:1140,

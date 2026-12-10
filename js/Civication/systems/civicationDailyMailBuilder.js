@@ -1497,7 +1497,8 @@
 
   function toDailyOutcomeMail(active, outcome, phase, slot, afterPlanWork) {
     const event = toDailyPlannedMail(active, outcome, phase, slot);
-    const narration = afterPlanWork && outcome.career_outcome_meta?.status === "STAGNATED" ? {
+    const narration = afterPlanWork && resolveRoleScope(active) === "kunst_publikum_og_formidling"
+      && outcome.career_outcome_meta?.status === "STAGNATED" ? {
       subject: "En prat etter prøveperioden",
       situation: [
         "Sara ber deg komme innom før gruppene kommer. Hun vil at du fortsetter som vert, men har ikke en ny rolle å tilby nå.",
@@ -1514,7 +1515,11 @@
     const config = plan?.after_plan_work;
     const progress = state?.mail_runtime_v1;
     const role = norm(plan?.role_scope);
-    const finishedMail = norm(config?.requires_answered_mail_id);
+    const finalAnswer = config?.requires_final_planned_answer === true && Array.isArray(progress?.history)
+      ? progress.history.findLast(row => row?.source_type === "planned" && row?.plan_id === plan.id
+        && row?.step_index === plan.sequence?.length - 1 && norm(row?.choice_id))
+      : null;
+    const finishedMail = norm(config?.requires_answered_mail_id || finalAnswer?.id);
     if (!config || !role || !finishedMail || !Number.isInteger(day) || day < 1
       || !Array.isArray(plan?.sequence) || !plan.sequence.length
       || progress?.role_scope !== role || progress?.role_plan_id !== plan.id
@@ -1561,6 +1566,10 @@
   async function buildQueue(active, options = {}) {
     const state = getState();
     const date = norm(options.date || todayKey());
+    const gameDay = calendarDay();
+    // Rebuilding the same played day keeps its selection. A player can play
+    // several days on the same real date, so the wall clock cannot rotate work.
+    const selectionDay = gameDay !== null ? `calendar-day:${gameDay}` : date;
     const runtimeInstanceKey = options.forceNew === true
       ? `__run_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`
       : "";
@@ -1589,7 +1598,8 @@
     const outcome = candidate?.source_type === "role_outcome" ? candidate : null;
     const plannedPrimary = afterPlanWork ? outcome : candidate;
     const outcomeStatus = norm(outcome?.career_outcome_meta?.status || state?.career_outcome_state?.status);
-    const routineSlot = outcome ? "operational_mail" : "primary_work_mail";
+    const routinePhase = plan?.after_plan_work?.shift_phase === "workday" ? "workday" : "forenoon";
+    const routineSlot = routinePhase === "workday" ? "main_delivery" : outcome ? "operational_mail" : "primary_work_mail";
     const usedSourceIds = consumedSet(state);
     // Dagens planmail eier sin tråd: er den en case-variant, skal ingen annen
     // variant av samme case kunne plukkes fra katalogen samme dag.
@@ -1727,7 +1737,7 @@
 
         for (let i = 0; i < count; i += 1) {
           ordinal += 1;
-          const seed = `${date}:${roleScope}:${phase?.id}:${slot?.slot}:${i}:${ordinal}`;
+          const seed = `${selectionDay}:${roleScope}:${phase?.id}:${slot?.slot}:${i}:${ordinal}`;
 
           // Planlagt rollemail (jobbprogresjon) hører KUN til arbeidsfasene.
           if (!privatePhase && !homePrimary && !plannedUsed && (slotType === "job" || slotType === "primary_work_mail") && plannedPrimary) {
@@ -1746,7 +1756,7 @@
 
           // After the role plan is finished, one real shift brief takes
           // the main slot. Other authored work and narrative are still eligible.
-          if (afterPlanWork && outcomeStatus !== "FIRED" && phaseId === "forenoon"
+          if (afterPlanWork && outcomeStatus !== "FIRED" && phaseId === routinePhase
               && norm(slot?.slot) === routineSlot && i === 0) {
             items.push({ status: "queued", phase: phaseId, slot: routineSlot,
               event: toDailyExtraMail(active, afterPlanWork, phase, slot, ordinal, runtimeInstanceKey) });
@@ -1794,7 +1804,7 @@
     return compactDayEndSummaries({
       version: 1,
       date,
-      calendar_day: calendarDay(),
+      calendar_day: gameDay,
       role_scope: roleScope,
       role_id: norm(active?.role_id),
       career_id: norm(active?.career_id),

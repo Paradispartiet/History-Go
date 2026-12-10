@@ -327,7 +327,9 @@
   // Place known work and handover scenes on the live game clock. The authored
   // chapter phases remain intact for standalone play and previously saved choices.
   const LILLEBORG_SCHEDULED_STORY_PHASES = new Map([
+    ["ren_u2_d11_soel", "forenoon"],
     ["ren_u2_d11_rengjor", "workday"], ["ren_u2_d11_avklaring", "workday"],
+    ["ren_u2_d12_metode", "forenoon"],
     ["ren_u2_d12_arbeid", "workday"], ["ren_u2_d12_veiledning", "workday"],
     ["ren_u2_d13_tilkomst", "forenoon"],
     ["ren_u2_d13_lagerarbeid", "workday"], ["ren_u2_d13_sperret", "workday"],
