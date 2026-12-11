@@ -258,7 +258,10 @@ test("collapsed PlaceCard thumbnail reopens the selected card through its real c
     const start = card.indexOf("function setPlaceCardMiniVisible(on)");
     const end = card.indexOf('window.addEventListener("hg:langchange"', start);
     assert.ok(start !== -1 && end > start, "actual PlaceCard collapse controller found");
-    w.eval(card.slice(start, end));
+    const dismissStart = card.indexOf("function hidePlaceCardUntilReady()");
+    const dismissEnd = card.indexOf("function forcePlaceCardOpenState(", dismissStart);
+    assert.ok(dismissStart !== -1 && dismissEnd > dismissStart, "actual PlaceCard dismissal found");
+    w.eval(card.slice(dismissStart, dismissEnd) + card.slice(start, end));
     w.initPlaceCardCollapse();
     w.collapsePlaceCard();
     const mini = w.document.getElementById("pcMini");
@@ -270,6 +273,17 @@ test("collapsed PlaceCard thumbnail reopens the selected card through its real c
     assert.equal(mini.style.display, "none");
     assert.equal(mini.getAttribute("aria-hidden"), "true");
     assert.deepEqual(transitions.slice(-2), ["hide", "open"]);
+    w.collapsePlaceCard();
+    const preference = w.localStorage.getItem("hg_placecard_collapsed_v1");
+    w.dismissPlaceCard();
+    assert.equal(w.document.getElementById("placeCard").dataset.currentPlaceId, "");
+    assert.equal(mini.style.display, "none", "route dismissal leaves no thumbnail");
+    assert.equal(mini.getAttribute("aria-hidden"), "true");
+    assert.equal(w.localStorage.getItem("hg_placecard_collapsed_v1"), preference,
+      "route dismissal does not rewrite the user's minimize choice");
+    const dismissed = transitions.length;
+    mini.click();
+    assert.equal(transitions.length, dismissed, "no place can be reopened after dismissal");
   } finally {
     dom.window.close();
   }

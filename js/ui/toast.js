@@ -248,7 +248,7 @@ earlyToastQueue.forEach((args) => {
     const age = Date.now() - Number(v?.started_ts);
     return v?.place_id && Number.isFinite(age) && age >= 0 && age < MAP_RETURN_MAX_AGE ? v : null;
   }
-  function isMapArrivalRoute(v = getMapReturn()) {
+  function isMapArrivalRoute(v = getVisibleMapReturn()) {
     if (!v || v.returning === true || !(W.location?.pathname || "").endsWith("/index.html")) return false;
     const route = (W.location?.hash || "").match(/^#\/place\/([^/?#]+)$/);
     try { return !!route && decodeURIComponent(route[1]) === v.place_id; }
@@ -272,12 +272,9 @@ earlyToastQueue.forEach((args) => {
     if (clock && !isWaitingForIndexAppReady() && v.clock_notice_shown !== true && isMapArrivalRoute(v)) {
       try {
         const { departure_notice: notice, ...ticket } = v;
-        const owned = getTabMapReturn();
-        // A different History Go tab may show the usual return strip, but
-        // must not consume an owned tab's reminder or mark its message shown.
-        if (notice && v.entry_token && owned?.entry_token !== v.entry_token) return;
+        if (v.entry_token && getTabMapReturn()?.entry_token !== v.entry_token) return;
         localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...ticket, clock_notice_shown: true }));
-        if (owned?.entry_token && typeof notice === "string" && notice.trim() && notice.length <= 240
+        if (v.entry_token && typeof notice === "string" && notice.trim() && notice.length <= 240
             && Date.now() - Number(v.started_ts) < 60000) {
           showToast(notice, { key: MAP_DEPARTURE_TOAST_KEY });
         }
@@ -364,6 +361,13 @@ earlyToastQueue.forEach((args) => {
       return W.sessionStorage.getItem(MAP_RETURN_TAB_KEY) === v.entry_token ? v : null;
     } catch { return null; }
   }
+  function getVisibleMapReturn() {
+    const v = getMapReturn();
+    if (!v || v.returning === true) return null;
+    // Older tickets had no tab marker. New tickets, their clock and the
+    // return action belong only to the tab that opened the side trip.
+    return v.entry_token ? getTabMapReturn() : v;
+  }
   function getOwnedMapReturn() {
     const v = getTabMapReturn();
     return !get() && v?.returning !== true ? v : null;
@@ -384,7 +388,7 @@ earlyToastQueue.forEach((args) => {
   function returnFromOwnedMap() { return commitMapReturn(getOwnedMapReturn()); }
   function back() {
     const mission = get();
-    if (!mission && commitMapReturn(getMapReturn())) return true;
+    if (!mission && commitMapReturn(getVisibleMapReturn())) return true;
     // Taking the mission's return path must not consume another tab's
     // map detour. Clear only an owned ticket or a legacy unscoped one.
     if (getTabMapReturn() || !getMapReturn()?.entry_token) clearMapReturn();
@@ -394,7 +398,7 @@ earlyToastQueue.forEach((args) => {
   }
   function render(){if(typeof document==="undefined"||!document.body)return null;
   if (document.body.classList.contains("civi-app")) return null;
-  const x=get();if(!x){const mapReturn=getMapReturn();if(mapReturn)return renderMapReturn(mapReturn);remove();return null;}
+  const x=get();if(!x){const mapReturn=getVisibleMapReturn();if(mapReturn)return renderMapReturn(mapReturn);remove();return null;}
   const detour = getMapDetourWhileOnMission();
   if (detour) notifyMapClock(detour);
   const detourClock = detour && pausedClock(detour);

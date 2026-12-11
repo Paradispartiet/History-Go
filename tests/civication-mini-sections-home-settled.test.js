@@ -243,6 +243,20 @@ run();
   }
   const tabStateKey = "civicationMapReturnEntry";
   const token = "entry-token-deichman";
+  for (const owned of [false, true]) {
+    const explicit = make("Civication.html?civiReturnPlace=jernbanetorget",
+      "<body class=civi-app><div id=civiMapWorld></div><button id=btnCiviMap>Kart</button></body>");
+    const ew = explicit.window;
+    const ticket = JSON.stringify({ ...snapshot, returning: true, entry_token: token });
+    ew.localStorage.setItem(key, ticket);
+    if (owned) ew.sessionStorage.setItem("hg_civi_map_return_tab_v1", token);
+    ew.eval(layer);
+    ew.dispatchEvent(new ew.Event("civi:booted"));
+    assert.equal(!!ew.document.querySelector(".civi-hg-place-menu:not([hidden])"), owned);
+    assert.equal(ew.localStorage.getItem(key), owned ? null : ticket,
+      "only the owning tab consumes an explicit return ticket");
+    explicit.window.close();
+  }
   for (const [label, navigation, marker, ticket, shouldRestore] of [
     ["ordinary Back", "back_forward", token, { entry_token: token }, true],
     ["opening another tab", "navigate", null, { entry_token: token }, false],

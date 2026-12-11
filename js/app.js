@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     // The Civication return strip must be present even if a later boot
     // dependency fails. Ordinary toasts still wait for app-ready.
-    await safeRun("loadToast", () => loadScriptOnce("js/ui/toast.js"));
+    await safeRun("loadToast", () => loadScriptOnce("js/ui/toast.js?v=20261211-map-return-owner1"));
     // Kritiske globale index-runtimescripts. Rekkefølgen er bevisst og eksplisitt:
     // kjernemoduler → kartmotor → lister/venstrepanel, slik at bootCritical
     // og initLeftPanel har det de trenger før de kjøres. js/map.js MÅ være lastet

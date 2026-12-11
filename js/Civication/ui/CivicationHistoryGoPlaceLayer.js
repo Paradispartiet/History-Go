@@ -1151,6 +1151,9 @@
     const explicit = url.searchParams.has("civiReturnPlace");
     if (explicit) {
       if (saved.returning !== true || url.searchParams.get("civiReturnPlace") !== target) return false;
+      try {
+        if (saved.entry_token && window.sessionStorage.getItem(MAP_RETURN_TAB_KEY) !== saved.entry_token) return false;
+      } catch { return false; }
     } else {
       // pageshow.persisted is the signal for a preserved page. A reloaded
       // document instead gets a back_forward navigation timing entry.

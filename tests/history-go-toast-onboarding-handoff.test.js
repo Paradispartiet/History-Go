@@ -214,6 +214,11 @@ for (const active of [true, false]) {
   const key = "hg_civi_map_return_v1";
   const original = civi.storage.get(key);
   const other = harness({storage:civi.storage});
+  Object.assign(other.context.location, { pathname: "/index.html", hash: "#/place/karl_johan" });
+  assert.equal(other.context.HGCivicationMode.isMapArrivalRoute(),false);
+  assert.equal(other.context.HGCivicationMode.render(),null,"another tab at the very same place must be ordinary History Go");
+  other.context.HGCivicationMode.returnToCivication();
+  assert.equal(other.context.location.href,"Civication.html","a normal navigation cannot consume the other tab's return");
   assert.equal(other.context.HGCivicationMode.hasOwnedMapReturn(),false);
   assert.equal(other.context.HGCivicationMode.returnFromOwnedMap(),false);
   assert.equal(civi.storage.get(key),original);
@@ -340,7 +345,7 @@ for (const active of [true, false]) {
   history.tick(16000);
   assert.equal(history.toast.style.display, "none");
   assert.equal(history.storage.has("hg_onboarding_shown_v1"), false, "the ordinary welcome is not consumed");
-  const reload = harness({ storage: civi.storage, greeted: false });
+  const reload = harness({ storage: civi.storage, tabStorage, greeted: false });
   Object.assign(reload.context.location, history.context.location);
   reload.context.HGCivicationMode.render();
   reload.tick(1000);
@@ -498,7 +503,8 @@ test("Only an ordinary entry offers the generic welcome, without silencing Civic
     return hg;
   };
   const unrelated=arrive(new Map());
-  assert.notEqual(unrelated.toastText(),departure);
+  assert.equal(unrelated.context.HGCivicationMode.render(),null);
+  assert.equal(unrelated.toastText(),undefined,"an ordinary tab sees neither the clock nor the departure reminder");
   assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,departure,"other tab cannot consume it");
   const hg=arrive(tab);
   assert.equal(hg.toastText(),departure,"the owned view shows the important notice first");
