@@ -1384,6 +1384,25 @@
     return firstLeisureConflict(rows, clock.currentMinutes, duration);
   }
 
+  function previewPrivateStoryTime(minutes) {
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const runtime = W.CivicationDailyMailBuilder?.inspect?.()?.runtime;
+    if (!clock || !Number.isSafeInteger(minutes) || minutes < 1
+        || runtime?.calendar_day !== clock.dayIndex || !Array.isArray(runtime?.items)) {
+      return { ok: false, reason: "loading" };
+    }
+    if (!leisurePhaseAvailable() || W.CivicationWorkdayRuntime?.getRuntime?.()?.active === true
+        || W.CivicationTravelState?.getActiveMapTrip?.()) return { ok: false, reason: "busy" };
+    const end = clock.currentMinutes + minutes;
+    if (end > calendar.getCurrentPhaseEndMinute()) return { ok: false, reason: "phase" };
+    const conflict = leisureScheduleConflict(clock, minutes, true);
+    const here = W.CivicationTravelState?.getCurrentLocation?.()?.placeId;
+    const player = W.CivicationPlayerMeetForecast?.leisureArrivalWarning?.(end, here);
+    if (conflict || player) return { ok: false, reason: "commitment" };
+    return { ok: true, day: clock.dayIndex, start: clock.currentMinutes, end, phase: clock.phase };
+  }
+
   function homeWalkConflict(homeId, minutes) {
     const clock = W.CivicationCalendar?.getClock?.();
     if (!clock || !Number.isInteger(minutes) || minutes < 1) return null;
@@ -2697,6 +2716,7 @@
     canTakeAfterShiftPause: () => leisurePhaseAvailable(true),
     afterShiftRoutePlan,
     homeWalkConflict,
+    previewPrivateStoryTime,
     cultureEventsToday,
     cultureProgramme,
     culturePlan,

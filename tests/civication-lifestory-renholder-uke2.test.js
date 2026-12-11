@@ -371,6 +371,9 @@ for (const timing of [
   })),
   {day:8,id:"wave_e_life21_d8_foerste_spor",target:"afternoon",early:"lunch",earlyMinute:720,minute:900,
     trace:["forenoon","workday","lunch"],played:["ren_u2_d8_ukeplan"],thread:"wave_e_life21"},
+  {day:9,id:"wave_e_life21_d9_utkastet",target:"afternoon",early:"forenoon",earlyMinute:540,minute:900,
+    authored:"formiddag",trace:["forenoon","workday","lunch"],played:["wave_e_life21_d8_foerste_spor","ren_u2_d9_soner"],thread:"wave_e_life21",
+    flag:["life21_initial_focus","skape"],caption:"Etter vakta"},
   {day:9,id:"ren_u2_d9_kari_mottak",target:"evening",early:"dinner",earlyMinute:1020,minute:1140,
     trace:["forenoon","workday","lunch","afternoon","dinner"],
     played:["ren_u2_d9_soner","wave_e_life21_d9_utkastet"],thread:"renholder_uke2_oppfolging"},
@@ -463,6 +466,11 @@ for (const timing of [
         return {advanced:true};
       }
     };
+    const isHour = id === "wave_e_life21_d8_foerste_spor";
+    if (isHour) {
+      w.CivicationDailyMailBuilder = { inspect: () => ({ runtime: { calendar_day: day, items: [] } }) };
+      load("systems/civicationSpatialDayBridge.js");
+    }
     load("ui/CivicationLifestoryUI.js");
     const panel=w.document.getElementById("civiLifestoryPanel");
     const select=()=>panel.querySelector('[data-lifestory-scene="'+id+'"][data-lifestory-choice]');
@@ -495,8 +503,41 @@ for (const timing of [
     const stale=select();
     cal.setClock({phase:timing.early,currentMinutes:timing.earlyMinute});stale.click();
     assert.ok(!S.load().spilteScener.includes(id));
-    cal.setClock({phase:target,currentMinutes:timing.minute});ui.refresh();select().click();
+    cal.setClock({phase:target,currentMinutes:timing.minute});ui.refresh();
+    if (isHour) {
+      w.CivicationPlayerMeetForecast = { leisureArrivalWarning: () => ({ startMinute: 930 }) };
+      ui.refresh();
+      assert.ok(select().disabled);
+      assert.match(select().textContent,/ikke tid før neste avtale/);
+      select().click();
+      assert.equal(cal.getClock().currentMinutes,900);
+      assert.ok(!S.load().spilteScener.includes(id));
+      delete w.CivicationPlayerMeetForecast;
+      cal.setClock({currentMinutes:1000});
+      ui.refresh();
+      assert.ok(select().disabled, "do not cross the calendar boundary to fit an hour");
+      assert.match(select().textContent,/mindre enn en time igjen/);
+      cal.setClock({currentMinutes:900});
+      ui.refresh();
+      assert.match(select().textContent,/60 spillminutter · ferdig kl\. 16\.00/i);
+      const save = S.save;
+      S.save = () => {};
+      select().click();
+      S.save = save;
+      assert.equal(cal.getClock().currentMinutes,900,"an unsuccessful story save cannot consume the hour");
+      assert.equal(cal.getClock().dailyFlags?.civi_life21_creative_hour,undefined);
+      assert.ok(!S.load().spilteScener.includes(id));
+    }
+    select().click();
     assert.equal(S.load().spilteScener.filter(x=>x===id).length,1);
     assert.equal(cal.getClock().dayIndex,day);
+    if (isHour) {
+      assert.equal(cal.getClock().currentMinutes,960);
+      assert.deepEqual(JSON.parse(JSON.stringify(cal.getClock().dailyFlags.civi_life21_creative_hour)),
+        { day:8,start:900,end:960 });
+      stale.click();
+      assert.equal(cal.getClock().currentMinutes,960,"a stale choice does not spend another hour");
+      assert.equal(S.load().spilteScener.filter(x=>x===id).length,1);
+    }
   }finally{dom.window.close();}
 });

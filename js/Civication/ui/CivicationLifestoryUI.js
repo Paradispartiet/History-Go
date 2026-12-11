@@ -327,6 +327,7 @@
   // Place known work and handover scenes on the live game clock. The authored
   // chapter phases remain intact for standalone play and previously saved choices.
   const LILLEBORG_SCHEDULED_STORY_PHASES = new Map([
+    ["wave_e_life21_d9_utkastet", "afternoon"],
     ["ren_u2_d11_soel", "forenoon"],
     ["ren_u2_d11_rengjor", "workday"], ["ren_u2_d11_avklaring", "workday"],
     ["ren_u2_d12_metode", "forenoon"],
@@ -811,9 +812,9 @@
   window.addEventListener("civi:inboxChanged", refreshDayEvent);
   window.addEventListener("civi:dayReady", refreshDayEvent);
   window.addEventListener("civi:dayCalendarReady", refreshDayEvent);
-  for (const event of ["civi:cultureAgendaChanged", "civi:travelStateUpdated", "civi:placeCatalogLoaded"]) {
+  for (const event of ["civi:cultureAgendaChanged", "civi:travelStateUpdated", "civi:placeCatalogLoaded", "civi:playerMeetAgendaUpdated", "civi:dayQueueRestored"]) {
     window.addEventListener(event, () => {
-      if (getPanel()?.querySelector("[data-jobless-wait], [data-retail-wait], [data-museum-private-wait], [data-cleaning-calendar-wait], [data-cleaning-shift-wait]")) render();
+      if (getPanel()?.querySelector("[data-jobless-wait], [data-retail-wait], [data-museum-private-wait], [data-cleaning-calendar-wait], [data-cleaning-shift-wait], [data-creative-hour]")) render();
     });
   }
   window.addEventListener("civi:cultureOccupationChanged", render);
@@ -835,7 +836,7 @@
   function refreshDayEvent(event = null) {
     if (((isJoblessRhythmPilot() || usesJoblessPrivateFallback()) && getPanel()?.querySelector("[data-jobless-wait]"))
         || (hasRetailCalendarRhythm() && getPanel()?.querySelector("[data-retail-wait]"))
-        || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-calendar-wait], [data-cleaning-shift-wait]")
+        || getPanel()?.querySelector("[data-museum-private-wait], [data-cleaning-calendar-wait], [data-cleaning-shift-wait], [data-creative-hour]")
         || (state?.dagFerdig && event?.type !== "civi:inboxChanged")) { render(); return; }
     if (shellStory?.status === "unavailable") { render(); return; }
     // A day-end inbox action can become pending after Min dag was first
@@ -945,6 +946,55 @@
     render();
   });
 
+  const CREATIVE_HOUR = "civi_life21_creative_hour";
+  function creativeHourQuote(sceneId, choiceId) {
+    if (sceneId !== "wave_e_life21_d8_foerste_spor" || choiceId !== "skape" || EXPLICIT_ROLE_ID
+        || !window.CivicationCalendar?.getClock) return null;
+    const day = getShellDay();
+    if (!day || state?.kalenderDag !== day) return { ok: false, reason: "loading" };
+    const clock = window.CivicationCalendar.getClock();
+    const saved = clock?.dailyFlags?.[CREATIVE_HOUR];
+    // If time was saved but the browser stopped before the story write,
+    // finish that same choice without taking another hour.
+    if (saved?.day === clock?.dayIndex && saved?.end - saved?.start === 60 && clock.currentMinutes >= saved.end) {
+      return { ok: true, resumed: true, end: saved.end };
+    }
+    return window.CivicationSpatialDayBridge?.previewPrivateStoryTime?.(60) || { ok: false, reason: "loading" };
+  }
+
+  function saveCreativeHourChoice(quote, nextState, sceneId, choiceId) {
+    const cal = window.CivicationCalendar;
+    const store = window.CivicationLifestoryState;
+    const before = cal.getClock();
+    const marker = quote.resumed ? before.dailyFlags?.[CREATIVE_HOUR]
+      : { day: quote.day, start: quote.start, end: quote.end };
+    if (!quote.resumed && (before.dayIndex !== quote.day || before.currentMinutes !== quote.start
+        || before.phase !== quote.phase)) return false;
+    try {
+      if (!quote.resumed) cal.setClock({
+        currentMinutes: quote.end, lastAdvancedAt: Date.now(),
+        dailyFlags: { ...(before.dailyFlags || {}), [CREATIVE_HOUR]: marker }
+      });
+      const savedClock = cal.getClock();
+      if (savedClock.dayIndex !== marker.day || savedClock.currentMinutes < marker.end
+          || savedClock.dailyFlags?.[CREATIVE_HOUR]?.start !== marker.start) return false;
+      store.save(nextState);
+    } catch (error) {
+      console.warn("[CivicationLifestoryUI] egen arbeidsøkt kunne ikke lagres", error);
+    }
+    if (store.load()?.arkiv?.some(entry => entry.sceneId === sceneId && entry.valgId === choiceId)) return true;
+    const current = cal.getClock();
+    if (!quote.resumed && current.dayIndex === quote.day && current.phase === quote.phase
+        && current.currentMinutes === quote.end && current.dailyFlags?.[CREATIVE_HOUR]?.start === quote.start) {
+      try {
+        const flags = { ...current.dailyFlags };
+        delete flags[CREATIVE_HOUR];
+        cal.setClock({ currentMinutes: before.currentMinutes, lastAdvancedAt: before.lastAdvancedAt, dailyFlags: flags });
+      } catch { /* the saved marker allows recovery without a second charge */ }
+    }
+    return false;
+  }
+
   /**
    * @param {string} sceneId
    * @param {string} choiceId
@@ -969,21 +1019,27 @@
       const scene = content.scenes.find((s) => s.id === sceneId);
       if (waitsForCleaningShift(scene) || storyWaitPhase(scene) || storyDeferredByCulture(scene)) return false;
       const valg = scene ? (scene.valg || []).find((c) => c.id === choiceId) : null;
+      const hour = creativeHourQuote(sceneId, choiceId);
+      if (hour && !hour.ok) return false;
       const before = snapshotMetersAndRelations();
-      const result = Runner.applyChoice(state, content, sceneId, choiceId);
-      const deltas = diffMetersAndRelations(before);
-      sisteKonsekvens = result.konsekvensTekst || deltas.length
-        ? { tekst: result.konsekvensTekst || "Valget er registrert.", valgTekst: valg ? valg.tekst : "", sceneId, choiceId, deltas, dramatisert: sceneHasRepresentative(scene, valg) }
-        : null;
+      const nextState = hour ? JSON.parse(JSON.stringify(state)) : state;
+      const result = Runner.applyChoice(nextState, content, sceneId, choiceId);
       // A private scene may have been answered from the inactive role's
       // inbox while this job scene was open. Preserve those snapshots
       // instead of overwriting them with this UI's older in-memory copy.
       const latest = State.load();
-      if (latest?.rolle === state.rolle) {
-        state.rolleTilstander = latest.rolleTilstander || {};
-        state.rolleBytter = latest.rolleBytter || [];
+      if (latest?.rolle === nextState.rolle) {
+        nextState.rolleTilstander = latest.rolleTilstander || {};
+        nextState.rolleBytter = latest.rolleBytter || [];
       }
-      State.save(state);
+      if (hour) {
+        if (!saveCreativeHourChoice(hour, nextState, sceneId, choiceId)) return false;
+        state = nextState;
+      } else State.save(state);
+      const deltas = diffMetersAndRelations(before);
+      sisteKonsekvens = result.konsekvensTekst || deltas.length
+        ? { tekst: result.konsekvensTekst || "Valget er registrert.", valgTekst: valg ? valg.tekst : "", sceneId, choiceId, deltas, dramatisert: sceneHasRepresentative(scene, valg) }
+        : null;
       accepted = true;
       // Skills are credited only for a successfully played and saved authored
       // Life Story choice, with the concrete effect flag as evidence.
@@ -2136,6 +2192,11 @@
       const letter = audioChoiceLetter(index);
       const required = valg.skills_requirement;
       const status = Runner.getChoiceAvailability(valg);
+      const time = creativeHourQuote(scene.id, valg.id);
+      const timeHint = time?.ok ? (time.resumed ? "Økta er allerede ført på spillklokka." : "60 spillminutter · ferdig kl. "
+          + String(Math.floor(time.end / 60)).padStart(2, "0") + "." + String(time.end % 60).padStart(2, "0"))
+        : time ? ({ commitment: "Det er ikke tid før neste avtale.", phase: "Det er mindre enn en time igjen i denne delen av dagen.",
+          busy: "Du har noe annet å gjøre ferdig først.", loading: "Sjekker hvor mye tid du har igjen …" })[time.reason] : "";
       const detail = !required ? "" : status.available
         ? "Skills: " + status.label + " " + status.score + " / 100 – tilgjengelig"
         : "Krever " + status.label + " " + status.required + " / 100. Du har "
@@ -2144,9 +2205,11 @@
         + " data-lifestory-choice=\"" + escapeHtml(valg.id) + "\""
         + " data-lifestory-letter=\"" + escapeHtml(letter) + "\""
         + (valg.handling ? " data-lifestory-navigates=\"true\"" : "")
-        + (status.available ? "" : " disabled aria-disabled=\"true\"") + ">"
+        + (time ? " data-creative-hour" : "")
+        + (status.available && (!time || time.ok) ? "" : " disabled aria-disabled=\"true\"") + ">"
         + "<span>" + (letter ? escapeHtml(letter) + ". " : "") + escapeHtml(valg.tekst) + "</span>"
         + (valg.tone ? " <small>" + escapeHtml(valg.tone) + "</small>" : "")
+        + (timeHint ? " <small>" + escapeHtml(timeHint) + "</small>" : "")
         + (required ? " <small class=\"civi-lifestory-skill-hint\">" + escapeHtml(detail) + "</small>" : "")
         + (/** @type {any} */ (valg).handling ? " <small class=\"civi-lifestory-action-hint\">→ "
           + escapeHtml(/** @type {any} */ (window).CivicationLifestoryActions?.HANDLING_LABELS?.[/** @type {any} */ (valg).handling.type] || "utfører handlingen")
