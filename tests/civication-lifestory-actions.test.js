@@ -78,6 +78,32 @@ for (const type of ["velg_bosted", "aapne_butikk", "gaa_til_quiz", "gaa_til_byen
   assert.deepEqual(Actions.perform(shop.valg[0].handling), { utfoert:false, type:"aapne_matplan" });
 }
 
+// Opening local suggestions is an intention, not a walk or participation.
+{
+  const find = id => content.scenes.find(s => s.id === id);
+  const first = find("wave_e_life21_d8_foerste_spor").valg.find(v => v.id === "narmiljo");
+  const next = find("wave_e_life21_d9_runden");
+  const programme = find("wave_e_life21_d13_aktivitet");
+  const explore = [first, next.valg.find(v => v.id === "undersok"), programme.valg.find(v => v.id === "mott_opp")];
+  let calls = 0;
+  globalThis.CivicationSpatialDayBridge = { showLeisureDiscovery() { calls++; return true; } };
+  try {
+    for (const choice of explore) {
+      assert.deepEqual(choice.handling, { type: "aapne_naermiljo" });
+      assert.deepEqual(Actions.perform(choice.handling), { utfoert:true, type:"aapne_naermiljo" });
+      assert.equal(choice.effekter.meters, undefined, "opening an overview is not exertion");
+    }
+    assert.equal(first.effekter.flagg.life21_initial_focus, "narmiljo", "existing storyline branch is preserved");
+    assert.doesNotMatch(first.konsekvensTekst, /Du går til fots/i);
+    assert.doesNotMatch(next.tekst, /gårsdagens runde|husker du en plakat/i);
+    assert.doesNotMatch(programme.tekst, /Du har sett hvor|En plakat/i);
+    assert.equal(calls,3,"the three entries reuse one navigation surface");
+  } finally {
+    delete globalThis.CivicationSpatialDayBridge;
+  }
+  assert.deepEqual(Actions.perform(first.handling), { utfoert:false, type:"aapne_naermiljo" });
+}
+
 // --- 2b. Debatt-handlinger peker på EKTE debatter (id-sync mot data/debates) ---
 {
   const debateIds = new Set();

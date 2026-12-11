@@ -4510,15 +4510,15 @@
         },
         {
           "id": "narmiljo",
-          "tekst": "Gå en konkret runde i nabolaget og se etter noe du ikke har lagt merke til",
-          "konsekvensTekst": "Du går til fots, ser hvor folk møtes og noterer ett sted du vil undersøke. Ingen hevder å kjenne deg ennå.",
+          "tekst": "Se steder i nærheten og velg hvor du vil begynne",
+          "konsekvensTekst": "Kanskje er det noe du ikke har lagt merke til rett rundt hjørnet. Du kan åpne et sted på kartet uten å gå dit.",
           "effekter": {
             "flagg": {
               "life21_initial_focus": "narmiljo"
-            },
-            "meters": {
-              "energi": -1
             }
+          },
+          "handling": {
+            "type": "aapne_naermiljo"
           }
         },
         {
@@ -4617,8 +4617,8 @@
       "visningstype": "privat hendelse",
       "tilgjengelighet": "start",
       "prioritet": 3,
-      "tittel": "Et kjent sted ser annerledes ut",
-      "tekst": "Fra gårsdagens runde husker du et sted der noen hadde satt opp en plakat om aktivitet i nærmiljøet. Du vet ikke om arrangementet passer deg.",
+      "tittel": "Hvor vil du begynne?",
+      "tekst": "Du fikk lyst til å se nærmere på nabolaget i går. Nå kan du sjekke stedene og det som står i programmet, eller tenke gjennom hvilke gater du allerede kjenner.",
       "conditions": {
         "flagg": {
           "life21_initial_focus": "narmiljo"
@@ -4627,21 +4627,21 @@
       "valg": [
         {
           "id": "undersok",
-          "tekst": "Les informasjonen og finn ut når og hvor det skjer",
-          "konsekvensTekst": "Du finner tidspunkt og sted og legger det i egne notater. Ingen deltakelse eller sosial kontakt er registrert ennå.",
+          "tekst": "Se steder og aktiviteter i nærheten",
+          "konsekvensTekst": "Du kan se hva som faktisk er registrert, og velge om noe er verdt en tur.",
           "effekter": {
             "flagg": {
               "life21_first_followup": "undersok"
-            },
-            "meters": {
-              "energi": -1
             }
+          },
+          "handling": {
+            "type": "aapne_naermiljo"
           }
         },
         {
           "id": "ny_runde",
-          "tekst": "Ta en annen gate og tegn et enkelt nærmiljøkart",
-          "konsekvensTekst": "Du skriver ned tre steder du faktisk passerte. Kartet er foreløpig bare ditt eget.",
+          "tekst": "Tegn en skisse over gatene du kjenner",
+          "konsekvensTekst": "På skissen ser du hvor du er kjent, og hvor du fortsatt er nysgjerrig. Det kan du bruke når du velger en tur.",
           "effekter": {
             "flagg": {
               "life21_first_followup": "ny_runde"
@@ -4946,7 +4946,7 @@
       "tilgjengelighet": "start",
       "prioritet": 3,
       "tittel": "Nærmiljøet har plass, men ingen reserverte roller",
-      "tekst": "Du har sett hvor en åpen aktivitet finner sted. En plakat betyr ikke at du er medlem, og du kan møte opp eller fortsette å observere.",
+      "tekst": "Du vil finne ut om det finnes en åpen aktivitet du kan stikke innom. Det avhenger av hva som står i programmet, og om det passer i dagen din.",
       "conditions": {
         "flagg": {
           "life21_initial_focus": "narmiljo"
@@ -4955,21 +4955,21 @@
       "valg": [
         {
           "id": "mott_opp",
-          "tekst": "Gå til den annonserte åpne aktiviteten som besøkende",
-          "konsekvensTekst": "Du møter opp og orienterer deg. Du har deltatt som besøkende, ikke fått ansvar, tillit eller nytt nettverk uten samtaler.",
+          "tekst": "Se om det finnes en åpen aktivitet du vil besøke",
+          "konsekvensTekst": "Du åpner programmet. Det er først hvis du velger et arrangement og møter opp at det blir et besøk.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "mott_opp"
-            },
-            "meters": {
-              "energi": -2
             }
+          },
+          "handling": {
+            "type": "aapne_naermiljo"
           }
         },
         {
           "id": "kartlegg",
-          "tekst": "Undersøk hvem som arrangerer og hvilke oppgaver som finnes",
-          "konsekvensTekst": "Du får oversikt over den offentlige informasjonen. Et bidrag krever fortsatt en konkret henvendelse.",
+          "tekst": "Skriv ned hva du vil vite før du melder deg på noe",
+          "konsekvensTekst": "Du noterer det viktigste for deg: hvem som står bak, og hva som forventes av en som kommer for første gang.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "kartlegg"
