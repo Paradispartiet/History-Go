@@ -120,6 +120,9 @@ async function run() {
   assert.strictEqual(privateReads.get(morningPath), 1, 'concurrent private and shared consumers fetch the source once');
   assert(simultaneous[0] && simultaneous.every(value => value === simultaneous[0]), 'all consumers share the actual loaded source');
   assert.strictEqual(global.CivicationJsonStore.getCached(morningPath), simultaneous[0]);
+  const calmStart = simultaneous[0].mails.find(mail => mail.id === 'private_morning_rutine_001').choices[0];
+  assert.strictEqual(calmStart.duration_minutes, 15);
+  assert.doesNotMatch(calmStart.reply, /ti rolige minutter/i);
 
   const privateItems = await privateBuilder.buildPrivatePhaseItems(active, { date: '2026-06-22' });
   // Maks 1 aktiv mail per private fase.
@@ -129,6 +132,12 @@ async function run() {
   }
   for (const phase of PRIVATE_PHASES) assert.strictEqual(privateReads.get(`data/Civication/privatePhaseMailFamilies/${phase}.json`), 1, 'each private source is fetched once');
   assert(privateItems.length >= 5, `private builder skal produsere mailer for de private fasene (fant ${privateItems.length})`);
+  const eveningReflection = (await privateBuilder.loadPhaseFamily('evening')).mails
+    .find(mail => mail.id === 'private_evening_laering_profile_006').choices[0];
+  assert.strictEqual(eveningReflection.duration_minutes, 20);
+  assert.match(eveningReflection.label, /spørsmål/);
+  assert.doesNotMatch(eveningReflection.reply, /en time/i);
+  assert.doesNotMatch(eveningReflection.feedback, /samlingen/i);
 
   for (const row of privateItems) {
     const ev = row.event;
@@ -149,6 +158,52 @@ async function run() {
       assert(!text.includes(term), `private mail ${ev.id} må ikke inneholde jobbordet «${term}»`);
     }
   }
+
+  // The family dinner fallback used to put the player at a shared dinner
+  // table even when the actual map location was the library.
+  let dinnerPlan = null;
+  for (let day = 1; day <= 14 && !dinnerPlan; day += 1) {
+    const date = `2026-12-${String(day).padStart(2, '0')}`;
+    const event = await privateBuilder.buildPhaseMail('dinner', active, { date, signals: { profileTags: [] } });
+    if (event?.source_mail_id === 'private_dinner_familie_002') dinnerPlan = event;
+  }
+  assert(dinnerPlan, 'family dinner planning remains in the normal dinner rotation');
+  assert(!dinnerPlan.spatial_appointment, 'thinking of a suggestion does not book a meeting');
+  assert.deepStrictEqual(dinnerPlan.choices.map(({ id, duration_minutes }) => [id, duration_minutes ?? 0]), [['A', 5], ['B', 0]]);
+  assert.match(dinnerPlan.choices[0].feedback, /Ingenting er avtalt/);
+  assert.doesNotMatch([dinnerPlan.summary, ...dinnerPlan.situation].join(' '), /samlet rundt bordet|mens du spiser/i);
+
+  // An unaddressed idea is a private choice, not an accepted invitation.
+  const socialIdeas = [
+    ['private_afternoon_venn_004', 'afternoon', [], /Ingen avtale er lagt inn/],
+    ['private_dinner_venn_004', 'dinner', [], /Ingen er invitert/],
+    ['private_dinner_nettverk_profile_001', 'dinner', ['social'], /Ingen melding er sendt/]
+  ];
+  for (const [id, phase, profileTags, clarify] of socialIdeas) {
+    let idea = null;
+    for (let day = 1; day <= 14 && !idea; day += 1) {
+      const date = `2026-12-${String(day).padStart(2, '0')}`;
+      const event = await privateBuilder.buildPhaseMail(phase, active, { date, signals: { profileTags } });
+      if (event?.source_mail_id === id) idea = event;
+    }
+    assert(idea, `${id} remains available to the same play style`);
+    assert.strictEqual(idea.daily_mail_meta.profile_matched, profileTags.length > 0);
+    assert(!idea.spatial_appointment && !idea.activityProposal);
+    assert.deepStrictEqual(idea.choices.map(({ id, duration_minutes }) => [id, duration_minutes ?? 0]), [['A', 5], ['B', 0]]);
+    assert.match(idea.choices[0].feedback, clarify);
+    assert(!idea.choices.some(choice => /^Si ja|avtal noe konkret/i.test(choice.label)));
+  }
+
+  loadScript('js/Civication/systems/day/dayContacts.js');
+  const privatePhaseSource = { source_type: 'daily_private_phase' };
+  const privatePhaseClass = { mail_class: 'daily_private' };
+  assert.strictEqual(global.maybeCreateContactFromChoice('afternoon', privatePhaseSource, { id: 'A' }, { effect: 1 }), false);
+  assert.strictEqual(global.maybeCreateContactFromChoice('lunch', privatePhaseClass, { id: 'B' }, { effect: 1 }), false);
+  assert.strictEqual(global.maybeCreateContactFromChoice('evening', privatePhaseSource, { id: 'C' }, { effect: 1 }), false);
+  assert.deepStrictEqual(global.getCiviContacts(), [], 'choosing a private activity cannot invent a lunch, work or evening contact');
+  assert.strictEqual(global.maybeCreateContactFromChoice('afternoon', { mail_class: 'daily_workday' }, { id: 'A' }, { effect: 1 }), true);
+  assert.strictEqual(global.getCiviContacts()[0].name, 'Arbeidskontakt', 'preserve the existing work contact rule');
+  global.localStorage.removeItem('hg_civi_contacts_v1');
 
   // ============================================================
   // B) CivicationWorkdayMailBuilder — kun forenoon/workday

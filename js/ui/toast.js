@@ -6,6 +6,7 @@ const pendingToasts = [];
 let toastReadyListenerBound = false;
 let toastActive = false;
 let activeToastKey = null;
+let activeDepartureNotice = null;
 let toastQueueTimer = null;
 
 function getToastDuration(msg) {
@@ -95,6 +96,7 @@ function finishToast() {
   }
   toastActive = false;
   activeToastKey = null;
+  activeDepartureNotice = null;
   flushPendingToasts(HG_TOAST_NEXT_DELAY_MS);
 }
 
@@ -163,6 +165,10 @@ function flushPendingToasts(delay = HG_TOAST_READY_DELAY_MS) {
       }
       return;
     }
+    // A map detour may carry this one already visible public programme
+    // reminder. Do not copy the queue, private mail, or rewards.
+    activeDepartureNotice = /^civication:departure:[0-9]+:[a-z0-9_-]+$/.test(activeToastKey ?? "")
+      && typeof item.msg === "string" && item.msg.length <= 240 ? item.msg : null;
     showToastNow(item.msg, item.ms, item.options);
   }, delay);
 }
@@ -206,6 +212,7 @@ window.API.showToast = showToast;
 window.HGToastRuntime = {
   getPendingCount: () => pendingToasts.length,
   isShowing: () => toastActive,
+  getActiveDepartureNotice: () => activeDepartureNotice,
   enqueueReward,
   dismissByKey: dismissToastByKey
 };
@@ -222,6 +229,7 @@ earlyToastQueue.forEach((args) => {
   const MAP_RETURN_KEY = "hg_civi_map_return_v1", MAP_RETURN_MAX_AGE = 30 * 60 * 1000;
   const MAP_RETURN_TAB_KEY = "hg_civi_map_return_tab_v1";
   const MAP_CLOCK_TOAST_KEY = "civication:map-clock";
+  const MAP_DEPARTURE_TOAST_KEY = "civication:map-departure";
   const s = (v) => v == null ? "" : String(v).trim();
   const j = (k, f = {}) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? f; } catch { return f; } };
   const a = (v) => Array.isArray(v) ? v.map(s).filter(Boolean) : (s(v) ? [s(v)] : []);
@@ -240,7 +248,7 @@ earlyToastQueue.forEach((args) => {
     const age = Date.now() - Number(v?.started_ts);
     return v?.place_id && Number.isFinite(age) && age >= 0 && age < MAP_RETURN_MAX_AGE ? v : null;
   }
-  function isMapArrivalRoute(v = getMapReturn()) {
+  function isMapArrivalRoute(v = getVisibleMapReturn()) {
     if (!v || v.returning === true || !(W.location?.pathname || "").endsWith("/index.html")) return false;
     const route = (W.location?.hash || "").match(/^#\/place\/([^/?#]+)$/);
     try { return !!route && decodeURIComponent(route[1]) === v.place_id; }
@@ -255,12 +263,21 @@ earlyToastQueue.forEach((args) => {
   function notifyMapClock(v, clock = pausedClock(v)) {
     // The dock already shows the paused clock. Do not cover quiz choices
     // with the same information, or change unrelated notifications.
-    if (isHistoryGoQuizRoute()) dismissToastByKey(MAP_CLOCK_TOAST_KEY);
-    // A fresh inbound map trip can carry its own short message. Do not
-    // replay pending job/private toasts or count it as a physical visit.
+    if (isHistoryGoQuizRoute()) {
+      dismissToastByKey(MAP_CLOCK_TOAST_KEY);
+      dismissToastByKey(MAP_DEPARTURE_TOAST_KEY);
+    }
+    // A fresh inbound map trip can carry its own short message and the
+    // visible departure reminder, once and only in the tab that left Civication.
     if (clock && !isWaitingForIndexAppReady() && v.clock_notice_shown !== true && isMapArrivalRoute(v)) {
       try {
-        localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...v, clock_notice_shown: true }));
+        const { departure_notice: notice, ...ticket } = v;
+        if (v.entry_token && getTabMapReturn()?.entry_token !== v.entry_token) return;
+        localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({ ...ticket, clock_notice_shown: true }));
+        if (v.entry_token && typeof notice === "string" && notice.trim() && notice.length <= 240
+            && Date.now() - Number(v.started_ts) < 60000) {
+          showToast(notice, { key: MAP_DEPARTURE_TOAST_KEY });
+        }
         showToast(`Spillklokka i Civication står på ${clock}. Denne avstikkeren bruker ikke spilltid.`, { key: MAP_CLOCK_TOAST_KEY });
       } catch {}
     }
@@ -344,6 +361,13 @@ earlyToastQueue.forEach((args) => {
       return W.sessionStorage.getItem(MAP_RETURN_TAB_KEY) === v.entry_token ? v : null;
     } catch { return null; }
   }
+  function getVisibleMapReturn() {
+    const v = getMapReturn();
+    if (!v || v.returning === true) return null;
+    // Older tickets had no tab marker. New tickets, their clock and the
+    // return action belong only to the tab that opened the side trip.
+    return v.entry_token ? getTabMapReturn() : v;
+  }
   function getOwnedMapReturn() {
     const v = getTabMapReturn();
     return !get() && v?.returning !== true ? v : null;
@@ -364,7 +388,7 @@ earlyToastQueue.forEach((args) => {
   function returnFromOwnedMap() { return commitMapReturn(getOwnedMapReturn()); }
   function back() {
     const mission = get();
-    if (!mission && commitMapReturn(getMapReturn())) return true;
+    if (!mission && commitMapReturn(getVisibleMapReturn())) return true;
     // Taking the mission's return path must not consume another tab's
     // map detour. Clear only an owned ticket or a legacy unscoped one.
     if (getTabMapReturn() || !getMapReturn()?.entry_token) clearMapReturn();
@@ -374,7 +398,7 @@ earlyToastQueue.forEach((args) => {
   }
   function render(){if(typeof document==="undefined"||!document.body)return null;
   if (document.body.classList.contains("civi-app")) return null;
-  const x=get();if(!x){const mapReturn=getMapReturn();if(mapReturn)return renderMapReturn(mapReturn);remove();return null;}
+  const x=get();if(!x){const mapReturn=getVisibleMapReturn();if(mapReturn)return renderMapReturn(mapReturn);remove();return null;}
   const detour = getMapDetourWhileOnMission();
   if (detour) notifyMapClock(detour);
   const detourClock = detour && pausedClock(detour);

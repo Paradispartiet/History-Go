@@ -243,6 +243,20 @@ run();
   }
   const tabStateKey = "civicationMapReturnEntry";
   const token = "entry-token-deichman";
+  for (const owned of [false, true]) {
+    const explicit = make("Civication.html?civiReturnPlace=jernbanetorget",
+      "<body class=civi-app><div id=civiMapWorld></div><button id=btnCiviMap>Kart</button></body>");
+    const ew = explicit.window;
+    const ticket = JSON.stringify({ ...snapshot, returning: true, entry_token: token });
+    ew.localStorage.setItem(key, ticket);
+    if (owned) ew.sessionStorage.setItem("hg_civi_map_return_tab_v1", token);
+    ew.eval(layer);
+    ew.dispatchEvent(new ew.Event("civi:booted"));
+    assert.equal(!!ew.document.querySelector(".civi-hg-place-menu:not([hidden])"), owned);
+    assert.equal(ew.localStorage.getItem(key), owned ? null : ticket,
+      "only the owning tab consumes an explicit return ticket");
+    explicit.window.close();
+  }
   for (const [label, navigation, marker, ticket, shouldRestore] of [
     ["ordinary Back", "back_forward", token, { entry_token: token }, true],
     ["opening another tab", "navigate", null, { entry_token: token }, false],
@@ -372,10 +386,14 @@ run();
   assert.equal(w.localStorage.getItem("visited_places"),null);
   assert.equal(w.CivicationNextActionSelector.getCurrent().id,"planned-meeting",
     "arriving does not consume or finish the pending activity");
+  const arrivalLog = JSON.stringify(w.CivicationTravelState.getState().travelLog);
   w.CivicationCalendar.setClock({dayIndex:2,currentMinutes:480});
   w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
-  assert.match($("#civiDayArrival").textContent,/Du er fortsatt ved Jernbanetorget · Nå kl\. 08:00/);
-  assert.equal(w.CivicationTravelState.getState().travelLog.length,1,"the new day is not a new arrival");
+  assert.match($("#civiDayArrival").textContent,/Hjemme på Sagene · Nå kl\. 08:00/);
+  assert.doesNotMatch($("#civiDayArrival").textContent,/fortsatt ved Jernbanetorget/);
+  assert.equal(w.CivicationTravelState.getCurrentLocation().placeId,"civi_home_sagene");
+  assert.equal(w.CivicationTravelState.getState().currentLocation.placeId,"jernbanetorget","last actual arrival is still recorded");
+  assert.equal(JSON.stringify(w.CivicationTravelState.getState().travelLog),arrivalLog,"morning at home does not invent another walk");
   dom.window.close();
   console.log("PASS: confirmed map action advances the same clock and reaches Min dag.");
 })();

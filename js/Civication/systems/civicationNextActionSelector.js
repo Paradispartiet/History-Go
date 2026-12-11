@@ -208,6 +208,7 @@
     // life/role-mail state. Use the same answer truth here: a stale inbox copy
     // must never become "Neste handling" again after the player answered it.
     if (window.CivicationDayProgression?.isPreviouslyAnsweredInboxItem?.(item)) return false;
+    if (window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item)) return false;
     return true;
   }
 

@@ -447,7 +447,10 @@
     if (!Number.isInteger(quote?.durationMinutes) || quote.durationMinutes < 1) return pendingPlan;
     if (clock.phase !== "day_end" && !bridge.canTakeAfterShiftPause?.()
         && !(late && quote.reason === "phase_tasks")) return pendingPlan;
-    return { home, quote, late, pending: !!trip, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
+    const stay = clock.friendOvernight;
+    const staying = stay?.dayIndex === clock.dayIndex && stay.placeId === here.placeId
+      && stay.arrivedAt === here.arrivedAt;
+    return { home, quote, late, staying, pending: !!trip, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
   }
 
   function renderHomeWalk() {
@@ -463,7 +466,8 @@
       : plan.conflict ? `Går du hjem nå, kan det bli for knapt med tid til ${plan.conflict.title}.`
       : !quote ? "Gjør klar resten av hjemturen …"
       : quote.reason === "after_midnight"
-        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Du kan avslutte dagen nå og våkne hjemme.`
+        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. ${plan.staying
+          ? "Du har valgt å bli over hos Sara." : "Du kan avslutte dagen nå og våkne hjemme."}`
       : quote.reason === "phase_tasks" && plan.late ? "Gjør ferdig kveldens valg før du går hjem."
       : allowed && quote.resume ? `Ca. ${quote.durationMinutes} min igjen til Sagene. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : allowed ? `Fra ${quote.fromName} til hjemmet på Sagene: ca. ${quote.durationMinutes} min til fots. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
@@ -509,17 +513,22 @@
     }
   }
 
-  // Min dag can still show an unanswered private morning scene when a
-  // museum shift starts. Expose the actual job case without answering or
-  // skipping that private choice, or creating another inbox.
+  // The private story and the real work queue can coexist. Keep the
+  // currently scheduled work action reachable throughout the museum shift.
   function currentMuseumTask() {
     const active = getActive();
     if (workplacePilot(active)?.source !== "museum_commute_pilot" || !mappedWorkplace(active)
         || !isWorkPhase(getCurrentPhase()) || !shiftStartedToday()
         || isWorkdayCompletedToday() || workplaceArrivalPending(active)) return null;
     const action = window.CivicationNextActionSelector?.getCurrent?.();
-    return action?.slot === "primary_work_mail" && action.id && (action.isQueued || action.isAnswerable)
-      ? action : null;
+    if (!action?.id || action.isStoryCheckpoint || (!action.isQueued && !action.isAnswerable)) return null;
+    // A delivered item can be selected via the inbox view of the same queue.
+    // Validate that fallback against the authoritative phase, not mail labels.
+    const phase = getCurrentPhase();
+    const phaseRow = action.source === "day_phase" && action.phase === phase;
+    const inboxRow = action.source === "inbox" && window.CivicationDailyMailBuilder
+      ?.getCurrentPhaseBundle?.()?.pendingItems?.some(row => row.id === action.id || row.event?.id === action.id);
+    return action.slot === "primary_work_mail" || phaseRow || inboxRow ? action : null;
   }
 
   function renderMuseumTask() {
@@ -542,7 +551,7 @@
     const button = doc.createElement("button");
     button.type = "button";
     button.className = "civi-btn";
-    button.textContent = "Åpne arbeidsoppgaven";
+    button.textContent = action.slot === "primary_work_mail" ? "Åpne arbeidsoppgaven" : "Fortsett arbeidsdagen";
     button.addEventListener("click", () => {
       if (currentMuseumTask()?.id === action.id) window.CivicationNextActionUI?.open?.();
     });
@@ -609,6 +618,9 @@
     finishWorkday
   };
   if (window.document && window.addEventListener) {
+    // Re-evaluate the same travel and appointment guards once the saved
+    // queue becomes readable, without waiting for a phase change.
+    window.addEventListener("civi:dayQueueRestored", renderHomeWalk);
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
       "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayStarted", "civi:workdayCompleted",
       "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "civi:playerMeetAgendaUpdated", "updateProfile", "pageshow"]) {

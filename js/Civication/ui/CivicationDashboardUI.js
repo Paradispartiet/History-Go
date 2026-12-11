@@ -277,7 +277,8 @@
   }
 
   function isOpenInboxItem(item) {
-    if (!item || typeof item !== "object") return false;
+    if (!item || typeof item !== "object"
+        || window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item)) return false;
 
     const wrapperStatus = String(item.status || "").toLowerCase();
     const wrapperResolved = item.resolved === true;
@@ -302,7 +303,7 @@
   function getPendingLabel(inbox) {
     const pending = /** @type {any} */ (window.HG_CiviEngine?.getPendingEvent?.());
     const fallbackItem = Array.isArray(inbox) ? inbox.find(isOpenInboxItem) : null;
-    const event = pending?.event || fallbackItem?.event || fallbackItem || null;
+    const event = (isOpenInboxItem(pending) ? pending.event : null) || fallbackItem?.event || fallbackItem || null;
 
     if (!event) return NO_FOCUS_LABEL;
 
@@ -354,10 +355,13 @@
     const homeLabel = getHomeLabel();
     const focusLabel = getFocusLabel(focusInboxItems);
 
+    const lookingAgain = !active && (statusLabel === "Avsluttet" || state?.career_outcome_state?.status === "FIRED");
     const roleTitle = active?.title ? String(active.title) : "Ingen aktiv rolle";
     const roleField = active
       ? String(active.career_name || active.career_id || "Ukjent felt")
-      : "Ta quiz og åpne jobbtilbud for å starte et livsløp.";
+      : lookingAgain
+        ? "Du står uten jobb nå. Under «Neste steg» ser du hva du kan gjøre videre."
+        : "Ta quiz og åpne jobbtilbud for å starte et livsløp.";
 
     setText("civiDashRole", roleTitle);
     setText("civiDashSummary", roleField);
@@ -367,7 +371,7 @@
       weeklyIncome === null ? "Ingen ukeinntekt" : `+${weeklyIncome} PC / uke`
     );
     setText("civiDashStatus", statusLabel);
-    setText("civiDashStatusMeta", active ? "Aktiv situasjon" : "Startfase");
+    setText("civiDashStatusMeta", active ? "Aktiv situasjon" : lookingAgain ? "Mellom jobber" : "Startfase");
     setText("civiDashInbox", String(inboxCount));
     setText("civiDashInboxMeta", inboxCount === 1 ? "åpen melding" : "åpne meldinger");
     setText("civiDashHome", homeLabel);
@@ -395,12 +399,14 @@
   document.addEventListener("DOMContentLoaded", scheduleRender);
   // The layered shell may restore the story before it has its calendar.
   // Refresh only the header when that calendar catches up or moves.
-  ["civi:dayReady", "civi:dayCalendarReady", "civi:dayPhaseChanged", "civi:leisureActivityChanged", "pageshow"]
+  ["civi:dayCalendarReady", "civi:dayPhaseChanged", "civi:leisureActivityChanged", "pageshow"]
     .forEach(name => window.addEventListener(name, () => updateHeaderStatus()));
 
   [
     "civi:dataReady",
     "civi:booted",
+    // The inbox/calendar rules load after the lightweight dashboard.
+    "civi:dayReady",
     "updateProfile",
     "civi:inboxChanged",
     "civi:homeChanged",

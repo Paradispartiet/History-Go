@@ -143,45 +143,65 @@
       mealsToday: week?.ok ? week.entries.filter(e => e.date === date).length : null,
       shoppingCostCents: week?.ok ? week.shoppingCostCents : null };
   }
+  // The same shop/ledger body serves both Min dag shortcuts and story
+  // choices. Opening it does not change the footer tab or touch game state.
+  function openDailyDestination(/** @type {string} */ kind) {
+    if (!["balance", "bills", "food"].includes(kind)) return false;
+    const store = document.getElementById("civiStoreSection");
+    const panels = root.CivicationMiniSectionsUI;
+    if (!store || typeof panels?.openPopup !== "function") return false;
+    panels.openPopup(store, { category:"kommers", label:kind === "food" ? "Mat og handel" : "Min økonomi" });
+    const modal = document.querySelector("#civiSectionPopup.is-open");
+    if (!modal) return false;
+    const primary = kind === "bills" ? "[data-civi-economy-bills-heading]"
+      : kind === "food" ? "#civiStorePanel [data-meal-week] summary" : "#civiEconomyPanel h3";
+    const destination = /** @type {HTMLElement|null} */ (
+      modal.querySelector(primary) || modal.querySelector(kind === "food" ? "#civiStorePanel h3" : "#civiEconomyPanel h3")
+    );
+    const details = destination?.closest("details"); if (details) details.open = true;
+    destination?.focus({ preventScroll: true });
+    destination?.scrollIntoView?.({ block: "nearest" });
+    return true;
+  }
   function renderDailyLifeOverview() {
     const dayPanel = document.getElementById("civiLifestoryPanel");
     const previous = document.getElementById("civiNokDailyLifeOverview");
+    const wallet = root.CivicationState?.getWallet?.();
     const today = dailyOverview();
-    if (!dayPanel || !today) { previous?.remove(); return; }
+    const store = document.getElementById("civiStoreSection");
+    if (!dayPanel || !store || typeof wallet?.balance !== "number" || !Number.isFinite(wallet.balance)) {
+      previous?.remove(); return;
+    }
+    const inKroner = wallet.nok_v1?.active === true && wallet.nok_v1.version === 1;
     const section = previous || node("details");
     section.id = "civiNokDailyLifeOverview";
     const wasOpen = /** @type {HTMLDetailsElement} */ (section).open;
     section.replaceChildren();
-    const summary = node("summary", "Min hverdag · " + today.date);
+    const summary = node("summary", today ? "Min hverdag · " + today.date : "Min hverdag");
     summary.style.minHeight = "44px"; section.appendChild(summary);
-    section.appendChild(node("p", today.jobTitle ? "Jobb: " + today.jobTitle : "Ingen aktiv jobb registrert."));
-    section.appendChild(node("p", today.dueCount === null ? "Regningsoversikten er utilgjengelig."
-      : "Ubetalte regninger med forfall senest i dag: " + today.dueCount));
-    section.appendChild(node("p", today.mealsToday === null ? "Velg en datofestet ukemeny i butikken."
-      : "Måltider som gjenstår i dag: " + today.mealsToday));
-    if (today.shoppingCostCents !== null) section.appendChild(node("p", "Manglende varer til ukemenyen: "
-      + money(today.shoppingCostCents / 100) + " kr"));
-    for (const [kind, label] of [["bills", "Se regninger"], ["food", "Planlegg og lag mat"]]) {
+    section.appendChild(node("p", "Saldo i spillet: " + money(wallet.balance) + (inKroner ? " kr" : " PC")));
+    if (today) {
+      section.appendChild(node("p", today.jobTitle ? "Jobb: " + today.jobTitle : "Ingen aktiv jobb registrert."));
+      section.appendChild(node("p", today.dueCount === null ? "Regningsoversikten er utilgjengelig."
+        : "Ubetalte regninger med forfall senest i dag: " + today.dueCount));
+      section.appendChild(node("p", today.mealsToday === null ? "Velg en datofestet ukemeny i butikken."
+        : "Måltider som gjenstår i dag: " + today.mealsToday));
+      if (today.shoppingCostCents !== null) section.appendChild(node("p", "Manglende varer til ukemenyen: "
+        + money(today.shoppingCostCents / 100) + " kr"));
+    }
+    const links = today ? [["bills", "Se regninger"], ["food", "Planlegg og lag mat"]] : [["balance", "Se spilløkonomien"]];
+    for (const [kind, label] of links) {
       const button = /** @type {HTMLButtonElement} */ (node("button", label));
       button.type = "button"; button.className = "btn";
       button.setAttribute("data-nok-daily-open", kind);
-      button.disabled = !document.querySelector('#civiStoreSection > .civi-mini-card [data-civi-mini-open]');
       button.addEventListener("click", () => {
-        const opener = /** @type {HTMLElement|null} */ (document.querySelector('#civiStoreSection > .civi-mini-card [data-civi-mini-open]'));
-        if (!opener) return;
-        /** @type {HTMLElement|null} */ (document.querySelector('.civi-footer [data-category="kommers"]'))?.click();
-        opener.click();
-        const destination = /** @type {HTMLElement|null} */ (document.querySelector(kind === "bills"
-          ? '#civiEconomyPanel [data-nok-invoice], #civiEconomyPanel h3'
-          : '#civiStorePanel [data-meal-week] summary, #civiStorePanel h3'));
-        const details = destination?.closest("details"); if (details) details.open = true;
-        destination?.focus({ preventScroll: true });
-        destination?.scrollIntoView?.({ block: "nearest" });
+        button.focus({ preventScroll: true });
+        openDailyDestination(kind);
       });
       section.appendChild(button);
     }
     /** @type {HTMLDetailsElement} */ (section).open = wasOpen;
-    dayPanel.before(section);
+    if (section.nextElementSibling !== dayPanel) dayPanel.before(section);
   }
   function render() {
     renderDailyLifeOverview();
@@ -366,7 +386,10 @@
           panel.appendChild(buy);
         }
       }
-      panel.appendChild(node("h4", "Regninger"));
+      const billsHeading = node("h4", "Regninger");
+      billsHeading.tabIndex = -1;
+      billsHeading.setAttribute("data-civi-economy-bills-heading", "");
+      panel.appendChild(billsHeading);
       const invoices = /** @type {Array<Record<string, any>>} */ (Array.isArray(nok.invoices) ? nok.invoices : []);
       if (!invoices.length) panel.appendChild(node("p", "Ingen registrerte regninger."));
       for (const invoice of invoices) {
@@ -417,7 +440,7 @@
       (next && !next.disabled ? next : heading).focus({ preventScroll: true });
     }
   }
-  root.CivicationEconomyUI = { render, loadActivationConfig, nokActivationBlocker, dailyOverview, renderDailyLifeOverview };
+  root.CivicationEconomyUI = { render, loadActivationConfig, nokActivationBlocker, dailyOverview, renderDailyLifeOverview, openDailyDestination };
   document.addEventListener("DOMContentLoaded", function () {
     render();
     void loadActivationConfig();

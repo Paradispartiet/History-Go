@@ -88,6 +88,7 @@
     // Dagsruntimen eier sannheten for dagens saker: er runtime-raden besvart,
     // skal en hengende innbokskopi ikke blokkere faseavansering.
     if (isPreviouslyAnsweredInboxItem(item, answeredRuntimeIds)) return false;
+    if (isOutsidePrivateInboxDay(item)) return false;
     return Array.isArray(ev?.choices) && ev.choices.length > 0;
   }
 
@@ -146,6 +147,18 @@
     if (ev?.repeatable === true && norm(ev?.cycle_policy) !== "once") return false;
     const id = norm(ev?.id || item?.id);
     return !!id && answeredIds.has(id);
+  }
+
+  function isOutsidePrivateInboxDay(item) {
+    const ev = inboxEventOf(item);
+    if (norm(ev?.source_type) !== "daily_private_phase") return false;
+    // Jobless private mail IDs carry the in-game day, not the local date.
+    // A copy delivered during rollover may still sit in the inbox after the
+    // new day's queue takes over. Leave it in history, not in today's actions.
+    const instanceDay = norm(ev?.id || item?.id).match(/__calendar_day_([0-9]+)$/);
+    const currentDay = getCalendar()?.getClock?.()?.dayIndex;
+    return !!instanceDay && Number.isInteger(currentDay) && currentDay > 0
+      && Number(instanceDay[1]) !== currentDay;
   }
 
   function getOpenInboxActionItems(phase) {
@@ -330,8 +343,16 @@
 
     // The calendar and selector load ahead of the day queue. A saved queue
     // that is not readable yet is not an empty or completed day.
-    const restoringDayEnd = phase === "day_end" && !getBuilderInspect()
+    const builder = getBuilderInspect();
+    const restoringDayEnd = phase === "day_end" && !builder
       && Array.isArray(window.CivicationState?.getState?.()?.mail_day_runtime_v1?.items);
+    // After rollover the previous day's private queue can still be here.
+    // No choices in that queue does not mean the new morning is finished.
+    const queue = builder?.runtime;
+    const restoringPrivateDay = phase !== "day_end"
+      && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true
+      && (!Array.isArray(queue?.items)
+        || (Number.isInteger(queue.calendar_day) && queue.calendar_day !== getDayIndex()));
     const travel = window.CivicationTravelState;
     const homeId = travel?.getMapHome?.()?.id;
     const homeWalkPending = phase === "day_end" && homeId
@@ -342,6 +363,9 @@
     } else if (restoringDayEnd) {
       canAdvance = false;
       reason = "restoring_day_end";
+    } else if (restoringPrivateDay) {
+      canAdvance = false;
+      reason = "restoring_private_day";
     } else if (!nextPhase) {
       canAdvance = false;
       reason = "at_last_phase";
@@ -557,6 +581,7 @@
     getAnsweredItemsForPhase: (phase) => getAnsweredItemsForPhase(phase).map(summarizeRow),
     getPhaseCompletion,
     getDayEndSummary,
-    isPreviouslyAnsweredInboxItem
+    isPreviouslyAnsweredInboxItem,
+    isOutsidePrivateInboxDay
   };
 })();

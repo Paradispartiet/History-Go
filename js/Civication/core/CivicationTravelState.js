@@ -197,7 +197,8 @@
     const calendar = readCalendarSnapshot();
     const requestedAt = nowIso();
     const source = detail && detail.source ? String(detail.source) : null;
-    const origin = placeId === MAP_HOME.id ? "simulated_home" : place
+    const origin = placeId === MAP_HOME.id ? "simulated_home" : source === "CivicationFriendVisit"
+      ? "simulated_friend_home" : place
       ? source === "CivicationHistoryGoPlaceLayer" ? "history_go_place" : "unknown"
       : "unknown";
     const base = {
@@ -266,6 +267,15 @@
     // arrival in storage and never record an off-screen journey.
     if (Number.isInteger(location?.dayIndex) && Number.isInteger(clock?.dayIndex)
         && location.dayIndex > 0 && location.dayIndex < clock.dayIndex) {
+      const stay=clock.friendOvernight;
+      if (stay?.dayIndex===clock.dayIndex-1 && location.dayIndex===stay.dayIndex
+          && location.origin==="simulated_friend_home" && location.placeId===stay.placeId
+          && location.arrivedAt===stay.arrivedAt && mapCoordinates(location.mapCoordinates)
+          && clock.leisureHistory?.some(r=>r.kind==="shared_home_visit" && r.id===stay.receiptId
+            && r.dayIndex===stay.dayIndex && r.placeId===stay.placeId && r.friendId===stay.friendId)) {
+        return {...location, phase:"morning",dayIndex:clock.dayIndex,
+          calendarMinute:0,overnight:true};
+      }
       return { placeId: MAP_HOME.id, placeName: MAP_HOME.placeName,
         category: MAP_HOME.category, origin: "simulated_home", status: "arrived",
         phase: "morning", dayIndex: clock.dayIndex, calendarMinute: 0,
@@ -369,6 +379,8 @@
 
   function catalogMapPlace(id) {
     if (id === MAP_HOME.id) return MAP_HOME;
+    const guest=root.CivicationSpatialDayBridge?.acceptedHomeVisitTarget?.(id);
+    if (guest) return guest;
     const catalog = root.CivicationHistoryGoPlaceLayer;
     return catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
       || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
@@ -510,7 +522,9 @@
         throw new Error("Map travel crossed its quoted clock window");
       }
       const { destination } = normalizeTravelRequest({
-        placeId: quote.placeId, place, source: quote.placeId === MAP_HOME.id ? SOURCE : "CivicationHistoryGoPlaceLayer"
+        placeId: quote.placeId, place, source: quote.placeId === MAP_HOME.id ? SOURCE
+          : root.CivicationSpatialDayBridge?.acceptedHomeVisitTarget?.(quote.placeId)
+            ? "CivicationFriendVisit" : "CivicationHistoryGoPlaceLayer"
       });
       const original = trip?.quote || quote;
       const next = commitArrival(state, { ...destination, dayIndex: quote.dayIndex,

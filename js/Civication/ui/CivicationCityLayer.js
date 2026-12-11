@@ -950,6 +950,40 @@
       '<ul class="civi-city-detail-list">' + items + "</ul></div>";
   }
 
+  function openFriendDirectory() {
+    const eng = engine();
+    const map = document.getElementById("btnCiviMap");
+    if (!eng?.getCityModel || !map) return false;
+    if (!document.body.classList.contains("civi-mapmode")) map.click();
+    if (!document.body.classList.contains("civi-mapmode") || !detailEl()) return false;
+    const heading = '<h3 tabindex="-1" data-civi-friend-directory-title>Spillvenner</h3>';
+    showDetail('<section data-civi-friend-directory>' + heading + '<p role="status">Henter spillvenner …</p></section>');
+    const loading = detailEl().querySelector("[data-civi-friend-directory]");
+    loading.querySelector("h3").focus({ preventScroll: true });
+    const stillOpen = () => loading.isConnected && !detailEl()?.hasAttribute("hidden")
+      && document.body.classList.contains("civi-mapmode");
+    void eng.getCityModel().then(model => {
+      if (!stillOpen()) return;
+      // The city model owns fictional friends. Real players and historical
+      // figures are not recipients in this local draft flow.
+      const contacts = (model.friends || []).map(row => row.friend).filter(friend =>
+        friend?.id && friend.name && friend.actor_type !== "history_go_simulation_pilot"
+        && !String(friend.id).startsWith("hg-sim:"));
+      const rows = contacts.map(friend => '<li><button type="button" class="civi-btn" data-civi-friend-directory-id="'
+        + esc(friend.id) + '">' + esc(friend.name) + '</button></li>').join("");
+      const focused = loading.contains(document.activeElement);
+      _model = model;
+      showDetail('<section data-civi-friend-directory>' + heading
+        + '<p>Velg en fiktiv spillfigur. Å åpne et kort sender ingen melding.</p>'
+        + (rows ? '<ul class="civi-city-detail-list">' + rows + '</ul>'
+          : '<p>Ingen spillvenner å vise akkurat nå.</p>') + '</section>');
+      if (focused) (/** @type {HTMLElement|null} */ (detailEl()?.querySelector("[data-civi-friend-directory-title]")))?.focus({ preventScroll: true });
+    }).catch(() => {
+      if (stillOpen()) loading.querySelector("[role=status]").textContent = "Spillvennene kunne ikke lastes. Åpne listen på nytt for å prøve igjen.";
+    });
+    return true;
+  }
+
   function openFriendDetail(friendId) {
     const eng = engine();
     if (!eng || !_model) return;
@@ -1078,7 +1112,7 @@
       //    "Besøk"). "Henvend deg" (approach) lager en personlig henvendelse.
       (sim ? '<p class="civi-city-detail-hint">Gå til parken i spillet og åpne «Se hvem som er der» for å henvende deg.</p>' :
       '<div class="civi-city-detail-actions">' +
-        actionBtn("message", "Send melding") +
+        actionBtn("message", "Klargjør meldingsutkast") +
         actionBtn("approach", "Henvend deg") +
         actionBtn("invite", "Inviter") +
         actionBtn("profile", "Se profil", ' data-civi-goto-section="civiPeopleSection"') +
@@ -1166,6 +1200,18 @@
   // Detalj-handlinger
   // ---------------------------------------------------------------------------
   function bindDetailActions(detail) {
+    detail.querySelectorAll("[data-civi-friend-directory-id]").forEach(button => {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!document.body.classList.contains("civi-mapmode")) return;
+        openFriendDetail(button.getAttribute("data-civi-friend-directory-id"));
+        const title = /** @type {HTMLElement|null} */ (detail.querySelector(".civi-city-detail-body > h3"));
+        title?.setAttribute("tabindex", "-1");
+        title?.focus({ preventScroll: true });
+      });
+    });
+
     detail.querySelectorAll("[data-civi-goto-section]").forEach((btn) => {
       btn.addEventListener("click", function (e) {
         e.preventDefault();
@@ -1491,6 +1537,7 @@
     scheduleRender,
     openPlaceDetail,
     openFriendDetail,
+    openFriendDirectory,
     buildFriendDetailHtml,
     buildLiveRelationshipHtml,
     buildPlaceEncountersHtml,

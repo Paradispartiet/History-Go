@@ -614,8 +614,8 @@
       if (appointment.travelMinutes === 0) {
         notes.push("Registrert framme ved " + place + ".");
       } else if (appointment.travelMinutes !== null) {
-        notes.push("Til " + place + ": " + appointment.travelMinutes
-          + " min standard reisetid fra nåværende posisjon.");
+        notes.push("Til " + place + ": ca. " + appointment.travelMinutes
+          + " min til fots herfra.");
         if (appointment.latestDeparture >= 0) {
           notes.push("Beregnet seneste avreise kl. " + label(appointment.latestDeparture) + ".");
         }
@@ -645,6 +645,14 @@
       + escapeHtml(notes.join(" ")) + '</small>';
   }
 
+  function awaitingAnswerEngine(mailId) {
+    return window.CivicationMailEngine?.isAnswerEngineReady?.(mailId) === false;
+  }
+
+  function answerLoadingHtml() {
+    return '<p class="civi-next-action-sub muted" role="status">Gjør klar svaret …</p>';
+  }
+
   function buildChoicesHtml(action) {
     const mailId = String(action.id || "");
     if (action.isStoryCheckpoint) {
@@ -660,6 +668,7 @@
 
     if (action.isTaskGate && !generatedPhaseDecisionInTaskSlot(action)) {
       if (expandedTaskGateId === mailId) {
+        if (awaitingAnswerEngine(mailId)) return answerLoadingHtml();
         return ""
           + "<p class=\"civi-next-action-sub muted\">Oppgave som må gjøres før du kan gå videre.</p>"
           + buildTaskGateSheetHtml(action, mailId);
@@ -713,6 +722,9 @@
         && typeof window.HG_CiviEngine?.answer !== "function") {
       return '<p role="status">Gjør vakta klar …</p>';
     }
+    // The saved queue can render before the day boot has an answer engine.
+    // Keep the message readable and let the normal day-ready event reveal its choices.
+    if (awaitingAnswerEngine(mailId)) return answerLoadingHtml();
     const choices = resolveActionChoices(action);
     if (!choices.length) {
       if (isAnswerableAction(action)) {
@@ -998,8 +1010,8 @@
       : await advanceUntilNextRealAction();
     let current = existing && initialRebuild.needsRebuild ? null : (advanceResult?.action || getCurrentAction());
     if (current) return { ok: true, action: current, stage: "advanced", advance: advanceResult };
-    if (advanceResult?.reason === "player_meet_departure") {
-      return { ok: true, action: null, stage: "player_meet_departure", advance: advanceResult };
+    if (["player_meet_departure", "museum_lunch_time"].includes(advanceResult?.reason)) {
+      return { ok: true, action: null, stage: advanceResult.reason, advance: advanceResult };
     }
 
     const builder = window.CivicationDailyMailBuilder || null;
@@ -1072,6 +1084,9 @@
       // Do not erase a usable walking window by jumping the clock to the
       // next phase after an answer. Explicit phase advance and travel still
       // use the shared controller and cannot bypass required choices.
+      if (holdForPlans && window.CivicationDailyMailBuilder?.hasAnsweredMuseumLunch?.()) {
+        return { advanced: i > 0, action: null, reason: "museum_lunch_time" };
+      }
       const meeting = /** @type {any} */ (window).CivicationPlayerMeetForecast;
       if (holdForPlans && meeting?.availableDeparture?.()) {
         return { advanced: i > 0, action: null, reason: "player_meet_departure" };
@@ -1093,6 +1108,10 @@
       open();
       return Promise.resolve({ ok: false, reason: "action_changed" });
     }
+    if (awaitingAnswerEngine(mailId)) {
+      render();
+      return Promise.resolve({ ok: false, reason: "answer_initializing" });
+    }
 
     perfMark("civi-answer-click");
     answerInFlight = true;
@@ -1103,6 +1122,12 @@
     const action = getCurrentAction();
     const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
     const appointment = spatial?.getAppointmentForAction?.(mailId);
+    const mailEvent = window.CivicationMailEngine?.getMail?.(mailId)?.event;
+    const joblessDay = window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
+    const isStandaloneLifeReply = action?.source === "inbox"
+      && mailEvent?.source_type === "life" && joblessDay;
+    const isJoblessMorningReply = joblessDay && mailEvent?.source_type === "daily_private_phase"
+      && action?.slot === "private_morning" && window.CivicationCalendar?.getPhase?.() === "morning";
     answerDebugContext = {
       mailId,
       choiceId,
@@ -1189,9 +1214,11 @@
           try { window.showToast?.(String(answerResult.feedback)); } catch (_e) {}
         }
         dispatchNextActionUpdates();
-        // A dismissal changes the day, but reading it does not use up the
-        // rest of the shift. Let the player return to Min dag at the same time.
-        if (answerResult?.careerOutcomeStatus === "FIRED") {
+        // Reading a dismissal or sending a standalone reply is not a phase
+        // choice. Return to Min dag with the rest of that time still available.
+        // Finishing a short morning routine likewise leaves a usable morning
+        // for the rest of the world, rather than automatically skipping to lunch.
+        if (answerResult?.careerOutcomeStatus === "FIRED" || isStandaloneLifeReply || isJoblessMorningReply) {
           close();
           return answerResult;
         }

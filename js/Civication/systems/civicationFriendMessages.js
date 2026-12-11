@@ -375,6 +375,30 @@
     return reg.registered?{ok:true,created:1,id:reg.event.id}:{ok:false,reason:"registration_failed",created:0};
   }
 
+  // A single invitation follows an actually completed shared reading. No
+  // fictitious calendar entry, and nothing is sent outside the game.
+  const saraHomeVisitMailId=(friendId,dayIndex)=>resolvePrivateThreadForFriend(friendId)+"_home_visit_day_"+dayIndex;
+  async function maybeInviteToSaraHome(clock,friends,bridge,engine,mail){
+    const offer=bridge.saraHomeVisitOffer?.(clock);
+    const friend=friends.find(f=>f.id===offer?.friendId);
+    if(!offer||!friend)return null;
+    const id=saraHomeVisitMailId(friend.id,offer.dayIndex);
+    await engine.loadLocations?.();
+    const current=window.CivicationCalendar?.getClock?.();
+    if(!current||current.dayIndex!==clock.dayIndex||current.currentMinutes>=offer.startMinute)return null;
+    if(mail.getMail(id))return null;
+    if(!bridge.socialActivityPlaceAllowed(offer.kind,offer.placeId))
+      return {ok:false,reason:"catalogue_not_ready",created:0};
+    const reg=registerPrivateMessage({
+      ...createInviteMessageFromFriendAction({friendId:friend.id,friendName:friend.name,
+        phase:"evening",locationId:offer.placeId,locationLabel:offer.placeName}),
+      source:"civication_friend_initiative",title:"Sara inviterer deg hjem",
+      body:"Hei! Så hyggelig å lese sammen i går. Vil du komme innom på te hos meg på Frogner kl. åtte? Hilsen Sara",
+      status:"pending_response",activityProposal:{...offer,status:"proposed",relationshipSeed:friend.relationshipLevel}
+    });
+    return reg.registered?{ok:true,created:1,id:reg.event.id}:{ok:false,reason:"registration_failed",created:0};
+  }
+
   // Authored, date-bound initiatives. No invitation is a confirmed appointment.
   // The deterministic friend/day mail ID is shared with outgoing proposals,
   // so reopening the app or deleting a message cannot create another invitation.
@@ -393,6 +417,8 @@
       if(!Array.isArray(friends)||!friends.length)return {ok:false,reason:"friends_unavailable",created:0};
       const starter=await maybeInviteToStarterWalk(clock,friends,bridge,engine,mail);
       if(starter)return starter;
+      const visit=await maybeInviteToSaraHome(clock,friends,bridge,engine,mail);
+      if(visit)return visit;
       const candidates=[];
       for(const friend of friends){
         for(const [kind,pref] of Object.entries(friend.socialActivityPreferences||{})){
@@ -458,7 +484,7 @@
     for(const row of inbox){
       const ev=row.event,p=ev?.activityProposal;
       const starter=bridge?.isPlannedParkWalk?.(p)===true;
-      if(p?.direction!=="incoming"||p.status!=="proposed"||(!starter&&!bridge?.fixedCultureEvent?.(p.kind)))continue;
+      if(p?.direction!=="incoming"||p.status!=="proposed"||(!starter&&!bridge?.isSaraHomeVisit?.(p)&&!bridge?.fixedCultureEvent?.(p.kind)))continue;
       if(p.dayIndex<clock.dayIndex||(p.dayIndex===clock.dayIndex&&(clock.currentMinutes>=p.startMinute
         ||(starter?["dinner","evening","day_end"].includes(clock.phase):!bridge.socialAppointmentPhaseAllowed(p.kind,p.phase,clock))))){
         if(mail.recordWalkInvitationResponse(ev.id,{kind:"expired"}).ok)expired++;
@@ -608,6 +634,7 @@
     const threadId = norm(m.threadId) || resolvePrivateThreadForFriend(m.friendId);
     const actionId = norm(m.actionId) || "message";
     const id = m.activityProposal?.historyRoutineId ? historyWalkMailId(m.friendId)
+      : m.activityProposal?.kind==="home_visit" ? saraHomeVisitMailId(m.friendId,m.activityProposal.dayIndex)
       : m.activityProposal ? threadId + "_walk_proposal_day_" + m.activityProposal.dayIndex
       : actionId === "approach" && Number.isInteger(m.simulationDayIndex) && norm(m.friendId).startsWith("hg-sim:")
         ? simulationApproachMailId(m.friendId, m.simulationDayIndex)
@@ -736,7 +763,18 @@
     else message = createPrivateMessageFromFriendAction(actionResult);
 
     if (ctx.friendId.startsWith("hg-sim:")) message.simulationDayIndex = simulationDayIndex;
-    const reg = registerPrivateMessage(message);
+    // Reopening an unsent draft is not another message. Keep the same
+    // private row and thread, even after a reload or a phase change.
+    const inbox = actionId === "message" ? window.CivicationMailEngine?.getInbox?.() : null;
+    const openDraft = Array.isArray(inbox) && inbox.find(item => {
+      const event = item?.event || item;
+      return !item?.archived && !item?.resolved && !["archived", "resolved"].includes(item?.status)
+        && event?.source === SOURCE && event?.actionId === "message" && event?.status === "draft"
+        && event?.friendId === ctx.friendId && event?.threadId === message.threadId;
+    });
+    const reg = openDraft
+      ? { registered: true, event: openDraft.event || openDraft }
+      : registerPrivateMessage(message);
 
     // Send melding åpner/forbereder tråden; Inviter/Henvend deg legges i innkommende.
     if (actionId === "message") {
@@ -746,7 +784,9 @@
     const first = firstName(ctx.friendName);
     let feedbackText;
     if (actionId === "message") {
-      feedbackText = "Personlig melding til " + first + " er klar i Innkommende.";
+      feedbackText = reg.registered
+        ? "Meldingsutkastet til " + first + " ligger i Innkommende. Ingen melding er sendt."
+        : "Meldingsutkastet kunne ikke lagres. Ingen melding er sendt.";
     } else if (actionId === "approach") {
       const place = ctx.locationLabel || ctx.locationId || "stedet";
       feedbackText = "Du henvender deg til " + first + " på " + place + " i " + phaseInWords(ctx.phase) + ". Henvendelsen er lagt i Personlige meldinger.";
@@ -1100,9 +1140,11 @@
   function reconcileSharedWalkRelationship(receiptId) {
     const calendar = window.CivicationCalendar;
     const receipt = calendar?.getClock?.()?.leisureHistory?.find?.(r => r.id === receiptId);
-    if (!["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema","shared_culture"].includes(receipt?.kind) || !receipt.friendId || !receipt.mailId
+    if (!["shared_walk","shared_training","shared_art","shared_dining","shared_home_visit","shared_reading","shared_study","shared_cinema","shared_culture"].includes(receipt?.kind) || !receipt.friendId || !receipt.mailId
       || (!["shared_cinema","shared_culture"].includes(receipt.kind)&&receipt.endMinute - receipt.startMinute !== (receipt.kind==="shared_reading"?45:receipt.kind==="shared_study"?60:30))) return {ok:false,reason:"no_receipt"};
     if(["shared_cinema","shared_culture"].includes(receipt.kind)&&window.CivicationSpatialDayBridge?.validateSharedCultureReceipt?.(receipt)!==true)return {ok:false,reason:"invalid_culture_receipt"};
+    if(receipt.kind==="shared_home_visit"&&window.CivicationSpatialDayBridge?.validateSaraVisitReceipt?.(receipt)!==true)
+      return {ok:false,reason:"invalid_visit_receipt"};
     const engine = window.CivicationRelationshipEngine;
     if (!engine?.applyRelationshipDelta) return {ok:false,reason:"engine_unavailable"};
     const store = loadRelationshipStore();
@@ -1113,7 +1155,7 @@
     if (!prior && (!Number.isInteger(seed) || seed < 0 || seed > 5)) return {ok:false,reason:"missing_seed"};
     const base = prior || {friendId:receipt.friendId,relationshipLevel:seed};
     const previousWalks = (Array.isArray(base.socialHistory) ? base.socialHistory : [])
-      .filter(h => ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema","shared_culture"].includes(h.actionId)).length;
+      .filter(h => ["shared_walk","shared_training","shared_art","shared_dining","shared_home_visit","shared_reading","shared_study","shared_cinema","shared_culture"].includes(h.actionId)).length;
     // Familiarity grows with a completed meeting. Every third meeting
     // advances the relationship one stage; trust and availability stay unchanged.
     const levelDelta = (previousWalks+1)%3===0 ? 1 : 0;

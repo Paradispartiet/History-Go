@@ -417,6 +417,9 @@ function hidePlaceCardUntilReady() {
   card.classList.remove("is-open", "is-collapsed");
   card.classList.add("is-hidden");
   card.dataset.currentPlaceId = "";
+  delete card.dataset.userCollapsedPlaceId;
+  document.body.classList.remove("pc-collapsed");
+  setPlaceCardMiniVisible(false);
   if (window.bottomSheetController?.hide) {
     window.bottomSheetController.hide();
   } else if (window.bottomSheetController?.setState) {
@@ -2947,7 +2950,7 @@ function collapsePlaceCard(explicitUserAction = true) {
  */
 function expandPlaceCard() {
   const pc = getPlaceCardEl();
-  if (!pc) return;
+  if (!pc?.dataset.currentPlaceId) return;
 
   delete pc.dataset.userCollapsedPlaceId;
   pc.classList.remove("is-collapsed");
@@ -3037,6 +3040,7 @@ function initPlaceCardCollapse() {
 }
 
 window.initPlaceCardCollapse = initPlaceCardCollapse;
+window.dismissPlaceCard = hidePlaceCardUntilReady;
 window.collapsePlaceCard = collapsePlaceCard;
 window.expandPlaceCard = expandPlaceCard;
 window.togglePlaceCard = togglePlaceCard;

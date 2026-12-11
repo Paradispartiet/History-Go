@@ -329,12 +329,127 @@ async function historyWalk(outcome){
  }
  console.log("PASS: historical routine → private invitation → "+outcome);
 }
+async function saraHomeVisit(outcome){
+ const home="friend_home_demo_03", museum=places[3];
+ const landmark=json("data/places/by/oslo/places/frogner_kirke.json");
+ const homes=json("data/Civication/map/phaseLocations.json").phaseLocations;
+ const getPublicPlace=id=>id===landmark.id?landmark:places.find(p=>p.id===id);
+ window.CivicationHistoryGoPlaceLayer.getCatalogPlace=getPublicPlace;
+ engine.loadLocations=async()=>homes;
+ const resolve=engine.getFriendHomeTravelTarget;
+ engine.getFriendHomeTravelTarget=id=>resolve(id,{friends,locations:homes,getPublicPlace});
+ state.updateWallet({balance:1000});
+ day(51,"lunch",720);
+ assert.equal(bridge.saraHomeVisitOffer(),null);
+ const reading={id:"read-together",kind:"shared_reading",friendId:sara.id,dayIndex:50,
+   placeId:"deichman_bjorvika",startMinute:960,endMinute:1005};
+ cal.setClock({leisureHistory:[reading]});
+ const created=await messages.refreshFriendInitiatives();
+ assert.equal(created.created,1,JSON.stringify(created));
+ const id=created.id;
+ assert.match(bridge.friendInitiativesHtml(),/hjem på te/);
+ assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ assert.equal(mail.getAcceptedWalkAppointments(51).length,0);
+ assert.equal(bridge.acceptedHomeVisitTarget(home),null);
+ assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false);
+ assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+ assert.equal(mail.recordWalkInvitationResponse(id,{kind:"accepted"}).ok,false,"explicit player response");
+ if(outcome==="decline"){
+   assert.equal(messages.respondToFriendInitiative(id,false).ok,true);
+   assert.equal((await messages.refreshFriendInitiatives()).created,0);
+   assert.equal(bridge.acceptedHomeVisitTarget(home),null);
+   assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+   assert.equal(travel.getState().travelLog.length,0);
+   return;
+ }
+ assert.equal(messages.respondToFriendInitiative(id,true).ok,true);
+ assert.equal(clock().currentMinutes,720);
+ assert.equal(bridge.acceptedHomeVisitTarget(landmark.id),null,"the public landmark is not her home");
+ const guest=bridge.acceptedHomeVisitTarget(home);
+ assert.equal(guest.id,home);
+ assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+ assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false,"only once dinner starts");
+ if(outcome==="missed"){
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"do not skip an earlier phase");
+   cal.setClock({phase:"evening",currentMinutes:1140});
+   let advanceCalls=0;
+   const controller=window.CivicationDayProgression;
+   const advance=controller.advancePhaseIfReady;
+   const inspect=controller.inspect;
+   controller.advancePhaseIfReady=async()=>{
+     advanceCalls++;
+     cal.setPhase("day_end");
+     return {advanced:true};
+   };
+   controller.inspect=()=>({canAdvance:false});
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"required choices still block");
+   controller.inspect=()=>({canAdvance:true});
+   window.CivicationPlayerMeetForecast={availableDeparture:()=>({id:"other-accepted-meet"})};
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"no skipping a second appointment");
+   delete window.CivicationPlayerMeetForecast;
+   assert.equal(advanceCalls,0);
+   assert.equal((await bridge.socialWalkAction(id,"finish_without_visit")).ok,true);
+   assert.equal(cal.getPhase(),"day_end");
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"stale button cannot advance days");
+   assert.equal(advanceCalls,1);
+   controller.advancePhaseIfReady=advance;
+   controller.inspect=inspect;
+   assert.equal(bridge.acceptedSocialWalks().find(p=>p.id===id).timeState,"elapsed");
+   assert.equal(bridge.getLeisureHistory().length,1);
+   assert.equal(messages.getSocialRelationship(sara.id),null);
+   assert.equal(travel.getState().travelLog.length,0);
+   assert.equal(wallet().balance,1000);
+   console.log("PASS: deliberately skipping a visit releases the evening without awards or travel");
+   return;
+ }
+ cal.setClock({phase:"dinner",currentMinutes:1020});
+ const outbound=travel.previewMapTravel(guest);
+ assert.ok(outbound.durationMinutes>30);
+ assert.ok((await bridge.socialWalkAction(id,"visit_travel")).ok);
+ assert.equal(travel.getCurrentLocation().origin,"simulated_friend_home");
+ assert.equal(travel.getCurrentLocation().calendarMinute,1020+outbound.durationMinutes);
+ assert.equal(travel.getState().travelLog.length,1);
+ assert.equal(bridge.socialWalkAction(id,"stay").ok,false,"arrival by itself is not a stay");
+ cal.setClock({phase:"evening",currentMinutes:1140});
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,true);
+ assert.equal(clock().currentMinutes,1200);
+ assert.equal(bridge.socialWalkAction(id,"complete").ok,true);
+ assert.equal(clock().currentMinutes,1230);
+ assert.equal(bridge.socialWalkAction(id,"complete").ok,false);
+ const receipts=bridge.getLeisureHistory().filter(r=>r.mailId===id);
+ assert.equal(receipts.length,1);
+ assert.equal(receipts[0].costNok,0);
+ assert.equal(messages.getSocialRelationship(sara.id).socialHistory.length,1);
+ if(outcome==="stay"||outcome==="leave"){
+   assert.equal(bridge.socialWalkAction(id,"stay").ok,true);
+   assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+ }
+ if(outcome==="leave"){
+   const homeQuote=travel.previewMapTravel(travel.getMapHome());
+   assert.ok(travel.takeMapTravel(travel.getMapHome(),homeQuote).ok);
+ }
+ const trips=travel.getState().travelLog.length;
+ cal.resetForNewDay();
+ const location=travel.getCurrentLocation();
+ assert.equal(location.placeId,outcome==="stay"?home:travel.getMapHome().id);
+ assert.equal(clock().currentMinutes,480);
+ assert.equal(wallet().balance,1000);
+ assert.equal(travel.getState().travelLog.length,trips,"overnight is not another trip");
+ if(outcome==="stay"){
+   const fromSara=travel.previewMapTravel(museum);
+   assert.equal(fromSara.fromId,home);
+   assert.equal(fromSara.durationMinutes,50);
+ }
+ cal.resetForNewDay();
+ assert.equal(travel.getCurrentLocation().placeId,travel.getMapHome().id,"overnight never sticks for subsequent days");
+ console.log("PASS: Sara home visit, exact attendance and morning choice: "+outcome);
+}
 const { spawnSync } = require("node:child_process");
 const mode=process.argv[2];
 if(!mode){
- for(const choice of ["--starter","accept","decline","expire"]){
+ for(const choice of ["--starter","accept","decline","expire","home-decline","home-stay","home-default","home-leave","home-missed"]){
    const isolated=spawnSync(process.execPath,[__filename,choice],{stdio:"inherit"});
    assert.equal(isolated.status,0,choice+" uses a clean calendar and inbox");
  }
 }
-(mode==="--starter"?starterWalk():mode?historyWalk(mode):main()).catch(e=>{console.error(e);process.exitCode=1;});
+(mode==="--starter"?starterWalk():mode?.startsWith("home-")?saraHomeVisit(mode.slice(5)):mode?historyWalk(mode):main()).catch(e=>{console.error(e);process.exitCode=1;});

@@ -186,6 +186,22 @@ let inbox = [{ status: "pending", event: { id: "event-1", subject: "Svar på nab
 global.CivicationMailEngine = { getInbox() { return inbox; } };
 assert.strictEqual(renderAndReadFocus(), "Åpen sak i dagens fase", "pending inbox focus is summarized instead of duplicating the mail title");
 
+// The legacy pending-event lookup can still return a dated historical copy.
+const stalePrivateMail = { status: "pending", event: { id: "morning__calendar_day_31",
+  status: "pending", source_type: "daily_private_phase", subject: "En tidligere spilldag" } };
+global.CivicationCalendar = { getClock: () => ({ dayIndex: 32 }) };
+vm.runInThisContext(read("js/Civication/systems/day/dayProgressionController.js"));
+global.HG_CiviEngine = { getPendingEvent: () => stalePrivateMail };
+inbox = [stalePrivateMail];
+window.dispatchEvent(new Event("civi:dayReady"));
+assert.strictEqual(global.document.getElementById("civiDashFocus").textContent, "Mål: Akershus festning",
+  "restored inbox must refresh the dashboard and not mask the current route");
+assert.strictEqual(global.document.getElementById("civiDashInbox").textContent, "0");
+inbox = [{ status: "pending", event: { ...stalePrivateMail.event, id: "morning__calendar_day_32" } }];
+assert.strictEqual(renderAndReadFocus(), "Åpen sak i dagens fase", "the current day's mail still takes priority");
+assert.strictEqual(global.document.getElementById("civiDashInbox").textContent, "1");
+delete global.HG_CiviEngine;
+
 inbox = [];
 destination = { placeId: "mangler_navn" };
 window.dispatchEvent(new CustomEvent("civi:travelDestinationSet", { detail: { destination } }));
@@ -202,6 +218,51 @@ assert.strictEqual(
   "Mål: Vigelandsparken",
   "travel state update event re-renders dashboard from the current TravelState destination"
 );
+
+// Career guidance should not replay first-job onboarding after a real job loss.
+let job = null;
+let careerState = {};
+let pendingOffer = null;
+global.CivicationState.getState = () => careerState;
+global.CivicationState.getActivePosition = () => job;
+global.CivicationJobs = { getLatestPendingOffer: () => pendingOffer };
+global.HGOnboarding = {
+  getState: () => ({ current_step: "first_role" }),
+  getCurrentStepMeta: () => ({ title: "Første rolle valgt", nextText: "Se den første arbeidsdagen." })
+};
+vm.runInThisContext(read("js/Civication/systems/civicationJobEligibilityRuntime.js"));
+vm.runInThisContext(read("js/Civication/ui/CivicationOnboardingUI.js"));
+const advice = () => global.document.getElementById("civiOnboardingPanel").innerHTML;
+const dashSummary = () => global.document.getElementById("civiDashSummary").textContent;
+
+window.dispatchEvent(new Event("updateProfile"));
+assert.match(advice(), /Første rolle valgt/, "the first-time path is unchanged");
+assert.match(dashSummary(), /starte et livsløp/);
+
+careerState = { stability: "FIRED", career_reentry_locks: { naeringsliv: { status: "locked" } } };
+window.dispatchEvent(new Event("civi:booted"));
+assert.match(advice(), /Prøv et annet fagfelt i History Go/);
+assert.match(advice(), /oppgave som teller i arbeidsplanen/);
+assert.doesNotMatch(advice(), /Første rolle valgt/);
+assert.match(dashSummary(), /Du står uten jobb nå/);
+assert.strictEqual(global.document.getElementById("civiDashStatusMeta").textContent, "Mellom jobber");
+
+pendingOffer = { career_id: "kunst", status: "pending" };
+window.dispatchEvent(new Event("updateProfile"));
+assert.match(advice(), /Du har et jobbtilbud/);
+assert.doesNotMatch(advice(), /Prøv et annet fagfelt/);
+assert.strictEqual(global.CivicationState.getActivePosition(), null, "an offer is not a hire");
+
+pendingOffer = null;
+careerState.career_reentry_locks.naeringsliv.status = "cleared";
+window.dispatchEvent(new Event("updateProfile"));
+assert.doesNotMatch(advice(), /Prøv et annet fagfelt/, "a cleared category is not portrayed as locked");
+assert.match(advice(), /Se etter tilbud/);
+
+job = { career_id: "kunst", title: "Vertskap (museum/galleri)" };
+window.dispatchEvent(new Event("updateProfile"));
+assert.doesNotMatch(advice(), /På jobbjakt igjen/);
+assert.strictEqual(global.document.getElementById("civiDashRole").textContent, job.title);
 
 assert.deepStrictEqual(localStorage.writes, [], "dashboard travel focus test does not write storage keys");
 

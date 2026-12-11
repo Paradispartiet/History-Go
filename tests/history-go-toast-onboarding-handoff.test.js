@@ -214,6 +214,11 @@ for (const active of [true, false]) {
   const key = "hg_civi_map_return_v1";
   const original = civi.storage.get(key);
   const other = harness({storage:civi.storage});
+  Object.assign(other.context.location, { pathname: "/index.html", hash: "#/place/karl_johan" });
+  assert.equal(other.context.HGCivicationMode.isMapArrivalRoute(),false);
+  assert.equal(other.context.HGCivicationMode.render(),null,"another tab at the very same place must be ordinary History Go");
+  other.context.HGCivicationMode.returnToCivication();
+  assert.equal(other.context.location.href,"Civication.html","a normal navigation cannot consume the other tab's return");
   assert.equal(other.context.HGCivicationMode.hasOwnedMapReturn(),false);
   assert.equal(other.context.HGCivicationMode.returnFromOwnedMap(),false);
   assert.equal(civi.storage.get(key),original);
@@ -340,7 +345,7 @@ for (const active of [true, false]) {
   history.tick(16000);
   assert.equal(history.toast.style.display, "none");
   assert.equal(history.storage.has("hg_onboarding_shown_v1"), false, "the ordinary welcome is not consumed");
-  const reload = harness({ storage: civi.storage, greeted: false });
+  const reload = harness({ storage: civi.storage, tabStorage, greeted: false });
   Object.assign(reload.context.location, history.context.location);
   reload.context.HGCivicationMode.render();
   reload.tick(1000);
@@ -466,3 +471,49 @@ test("Only an ordinary entry offers the generic welcome, without silencing Civic
     }
   }
 });
+
+// Only a visible departure notice can cross in the initiating tab. Ordinary
+// private feedback, dismissed reminders and queued messages stay in Civication.
+{
+  const key = "hg_civi_map_return_v1";
+  const tab = new Map();
+  const civi = harness({isCivication:true,tabStorage:tab});
+  const file = path.join(__dirname,"..","js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  vm.runInContext(fs.readFileSync(file,"utf8"),civi.context,{filename:file});
+  civi.context.CivicationCalendar = {getClock:()=>({currentMinutes:1070})};
+  const visit=()=>civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("jordal_amfi");
+  const departure="Snart tid for avreise til Vålerenga – Lillehammer.";
+  const options={key:"civication:departure:28:jordal_vif_lillehammer_20261217"};
+  civi.context.showToast("Privat melding fra en venn");
+  civi.context.showToast(departure,options);
+  civi.tick(260);
+  visit();
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"queued notice is not carried");
+  civi.toast.children[0].on_click();
+  civi.tick(120);
+  assert.equal(civi.toastText(),departure);
+  visit();
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,departure);
+
+  const arrive=(sessionStorage)=>{
+    const hg=harness({storage:civi.storage,tabStorage:sessionStorage});
+    Object.assign(hg.context.location,{pathname:"/index.html",hash:"#/place/jordal_amfi"});
+    hg.context.HGCivicationMode.boot();
+    hg.tick(260);
+    return hg;
+  };
+  const unrelated=arrive(new Map());
+  assert.equal(unrelated.context.HGCivicationMode.render(),null);
+  assert.equal(unrelated.toastText(),undefined,"an ordinary tab sees neither the clock nor the departure reminder");
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,departure,"other tab cannot consume it");
+  const hg=arrive(tab);
+  assert.equal(hg.toastText(),departure,"the owned view shows the important notice first");
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"one-shot payload removed");
+  hg.toast.children[0].on_click();
+  hg.tick(120);
+  assert.match(hg.toastText(),/Spillklokka i Civication står på 17:50/);
+  assert.notEqual(arrive(tab).toastText(),departure,"no replay on reload");
+  civi.toast.children[0].on_click();
+  visit();
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"dismissal is respected");
+}

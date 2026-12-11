@@ -4510,28 +4510,28 @@
         },
         {
           "id": "narmiljo",
-          "tekst": "Gå en konkret runde i nabolaget og se etter noe du ikke har lagt merke til",
-          "konsekvensTekst": "Du går til fots, ser hvor folk møtes og noterer ett sted du vil undersøke. Ingen hevder å kjenne deg ennå.",
+          "tekst": "Se steder i nærheten og velg hvor du vil begynne",
+          "konsekvensTekst": "Kanskje er det noe du ikke har lagt merke til rett rundt hjørnet. Du kan åpne et sted på kartet uten å gå dit.",
           "effekter": {
             "flagg": {
               "life21_initial_focus": "narmiljo"
-            },
-            "meters": {
-              "energi": -1
             }
+          },
+          "handling": {
+            "type": "aapne_naermiljo"
           }
         },
         {
           "id": "relasjoner",
-          "tekst": "Skriv en ærlig melding til noen du faktisk kjenner",
-          "konsekvensTekst": "Du sender et spørsmål om hvordan vedkommende har det. Du har tatt kontakt; et svar er ikke garantert.",
+          "tekst": "Se hvem du kan ta kontakt med i spillet",
+          "konsekvensTekst": "Du åpner listen over spillvenner. Du velger selv hvem du vil åpne et kort for. Ingen melding er sendt.",
           "effekter": {
             "flagg": {
               "life21_initial_focus": "relasjoner"
-            },
-            "meters": {
-              "psyke": 1
             }
+          },
+          "handling": {
+            "type": "aapne_spillvenner"
           }
         },
         {
@@ -4617,8 +4617,8 @@
       "visningstype": "privat hendelse",
       "tilgjengelighet": "start",
       "prioritet": 3,
-      "tittel": "Et kjent sted ser annerledes ut",
-      "tekst": "Fra gårsdagens runde husker du et sted der noen hadde satt opp en plakat om aktivitet i nærmiljøet. Du vet ikke om arrangementet passer deg.",
+      "tittel": "Hvor vil du begynne?",
+      "tekst": "Du fikk lyst til å se nærmere på nabolaget i går. Nå kan du sjekke stedene og det som står i programmet, eller tenke gjennom hvilke gater du allerede kjenner.",
       "conditions": {
         "flagg": {
           "life21_initial_focus": "narmiljo"
@@ -4627,21 +4627,21 @@
       "valg": [
         {
           "id": "undersok",
-          "tekst": "Les informasjonen og finn ut når og hvor det skjer",
-          "konsekvensTekst": "Du finner tidspunkt og sted og legger det i egne notater. Ingen deltakelse eller sosial kontakt er registrert ennå.",
+          "tekst": "Se steder og aktiviteter i nærheten",
+          "konsekvensTekst": "Du kan se hva som faktisk er registrert, og velge om noe er verdt en tur.",
           "effekter": {
             "flagg": {
               "life21_first_followup": "undersok"
-            },
-            "meters": {
-              "energi": -1
             }
+          },
+          "handling": {
+            "type": "aapne_naermiljo"
           }
         },
         {
           "id": "ny_runde",
-          "tekst": "Ta en annen gate og tegn et enkelt nærmiljøkart",
-          "konsekvensTekst": "Du skriver ned tre steder du faktisk passerte. Kartet er foreløpig bare ditt eget.",
+          "tekst": "Tegn en skisse over gatene du kjenner",
+          "konsekvensTekst": "På skissen ser du hvor du er kjent, og hvor du fortsatt er nysgjerrig. Det kan du bruke når du velger en tur.",
           "effekter": {
             "flagg": {
               "life21_first_followup": "ny_runde"
@@ -4663,7 +4663,7 @@
       "tilgjengelighet": "start",
       "prioritet": 3,
       "tittel": "En melding er ikke et vennskap på autopilot",
-      "tekst": "Det du sendte i går, står fortsatt i samtalen. Du kan ikke bestemme når noen svarer, men du kan velge hvordan du håndterer ventingen.",
+      "tekst": "I går vurderte du å ta kontakt. Et utkast er ikke en samtale, og du trenger ikke gjøre noe med det i dag hvis du ikke vil.",
       "conditions": {
         "flagg": {
           "life21_initial_focus": "relasjoner"
@@ -4672,8 +4672,8 @@
       "valg": [
         {
           "id": "rom",
-          "tekst": "La mottakeren få tid og gjør noe annet med dagen",
-          "konsekvensTekst": "Du lar meldingen stå uten å mase og retter oppmerksomheten mot en vanlig oppgave. Relasjonen er fortsatt åpen.",
+          "tekst": "La det ligge foreløpig og gjør noe annet",
+          "konsekvensTekst": "Du trenger ikke gjøre et ønske om kontakt til et gjøremål akkurat nå. Du vender tilbake til det du holdt på med.",
           "effekter": {
             "flagg": {
               "life21_first_followup": "rom"
@@ -4946,7 +4946,7 @@
       "tilgjengelighet": "start",
       "prioritet": 3,
       "tittel": "Nærmiljøet har plass, men ingen reserverte roller",
-      "tekst": "Du har sett hvor en åpen aktivitet finner sted. En plakat betyr ikke at du er medlem, og du kan møte opp eller fortsette å observere.",
+      "tekst": "Du vil finne ut om det finnes en åpen aktivitet du kan stikke innom. Det avhenger av hva som står i programmet, og om det passer i dagen din.",
       "conditions": {
         "flagg": {
           "life21_initial_focus": "narmiljo"
@@ -4955,21 +4955,21 @@
       "valg": [
         {
           "id": "mott_opp",
-          "tekst": "Gå til den annonserte åpne aktiviteten som besøkende",
-          "konsekvensTekst": "Du møter opp og orienterer deg. Du har deltatt som besøkende, ikke fått ansvar, tillit eller nytt nettverk uten samtaler.",
+          "tekst": "Se om det finnes en åpen aktivitet du vil besøke",
+          "konsekvensTekst": "Du åpner programmet. Det er først hvis du velger et arrangement og møter opp at det blir et besøk.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "mott_opp"
-            },
-            "meters": {
-              "energi": -2
             }
+          },
+          "handling": {
+            "type": "aapne_naermiljo"
           }
         },
         {
           "id": "kartlegg",
-          "tekst": "Undersøk hvem som arrangerer og hvilke oppgaver som finnes",
-          "konsekvensTekst": "Du får oversikt over den offentlige informasjonen. Et bidrag krever fortsatt en konkret henvendelse.",
+          "tekst": "Skriv ned hva du vil vite før du melder deg på noe",
+          "konsekvensTekst": "Du noterer det viktigste for deg: hvem som står bak, og hva som forventes av en som kommer for første gang.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "kartlegg"
@@ -5000,21 +5000,21 @@
       "valg": [
         {
           "id": "inviter",
-          "tekst": "Foreslå en kort samtale på et bestemt tidspunkt",
-          "konsekvensTekst": "Du sender en konkret invitasjon. Tiden blir ikke en avtale før den andre har svart.",
+          "tekst": "Se hvem du eventuelt vil invitere",
+          "konsekvensTekst": "Du kan se hvem du kjenner i spillet før du velger tid og sted. Ingen invitasjon eller avtale er laget her.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "inviter"
-            },
-            "meters": {
-              "psyke": 1
             }
+          },
+          "handling": {
+            "type": "aapne_spillvenner"
           }
         },
         {
           "id": "lytt",
-          "tekst": "Spør hvordan den andre har det, uten å styre samtalen",
-          "konsekvensTekst": "Du stiller et åpent spørsmål. Det du gjør er å åpne for kontakt, ikke å skrive den andres svar.",
+          "tekst": "Tenk på ett åpent spørsmål du kan stille",
+          "konsekvensTekst": "Du finner en enkel måte å begynne på hvis dere får snakket sammen. Du lar svaret være opp til den andre.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "lytt"
@@ -6363,8 +6363,8 @@
       "visningstype": "intern vurdering",
       "tilgjengelighet": "start",
       "prioritet": 5,
-      "tittel": "Frokostbordet er ikke et arkiv",
-      "tekst": "Papirene fra NAV ligger mellom brødsmuler og handleliste. Du vet hva du har sendt, men ikke hva utfallet blir. Da du leter etter smørkniven, velter bunken utover bordet. Det går opp for deg at saken har begynt å ta plass selv når du bare skal spise frokost.",
+      "tittel": "Handlelista ligger under saksmappa",
+      "tekst": "Handlelista stikker fram under papirene fra NAV. Når du drar den ut, følger kvitteringen fra innsendingen med. Du legger kvitteringen tilbake i mappa. Den forteller deg hva du har sendt, ikke hva du mangler til middag.",
       "conditions": {
         "flagg": {
           "wa_e_c05_etterspill": "oversikt_bevart"
@@ -6373,8 +6373,11 @@
       "valg": [
         {
           "id": "behold",
-          "tekst": "Legg papirene unna og gå ut for å handle",
-          "konsekvensTekst": "Du rydder bordet og tar handleposen. Saken er ikke ferdig, men frokosten og ærendene trenger heller ikke vente på den.",
+          "tekst": "Legg mappa bort og sjekk hva du trenger til middag",
+          "konsekvensTekst": "Du legger mappa til side. I matoversikten kan du sjekke hva du trenger før du bestemmer deg for å handle.",
+          "handling": {
+            "type": "aapne_matplan"
+          },
           "effekter": {
             "flagg": {
               "wa_f_c05_status": "skille_dokumentert"
@@ -6387,7 +6390,7 @@
         {
           "id": "avgrens",
           "tekst": "Merk datoene du faktisk kjenner, og legg så mappen bort",
-          "konsekvensTekst": "Du skriver innsendingsdatoen og andre bekreftede tidspunkter. Ingen ukjent avgjørelse fylles inn, og mappen får en plass utenfor frokostbordet.",
+          "konsekvensTekst": "Du skriver innsendingsdatoen og andre bekreftede tidspunkter. Du skriver ikke ned noen avgjørelse du ennå ikke har fått.",
           "effekter": {
             "flagg": {
               "wa_f_c05_status": "oversikt_klar"
@@ -6409,8 +6412,8 @@
       "visningstype": "intern vurdering",
       "tilgjengelighet": "start",
       "prioritet": 5,
-      "tittel": "Et utkast mellom to busstopp",
-      "tekst": "Bussen står fast i kø, og på skjermen lyser meldingen du fortsatt ikke har sendt til veilederen. Den begynner med «jeg viser til», enda du egentlig bare vil vite hvilke arbeidsdokumenter som mangler. Du kjenner irritasjonen presse seg fram i teksten. Ved neste stopp pakker folk sammen posene sine. Du må bestemme hva du faktisk trenger i dag.",
+      "tittel": "Spørsmålet du ikke har sendt",
+      "tekst": "Du åpner igjen utkastet til veilederen. Det begynner med «jeg viser til», men du vil egentlig bare vite hvilket arbeidsdokument som mangler. Du leser gjennom til punktum uten å finne det spørsmålet.",
       "conditions": {
         "flagg": {
           "wa_e_c05_etterspill": "henvendelse_utkast"
@@ -6429,8 +6432,8 @@
         },
         {
           "id": "avgrens",
-          "tekst": "La utkastet ligge og gå hjem for å finne papirene",
-          "konsekvensTekst": "Du lukker telefonen og setter deg ved kjøkkenbordet når du kommer hjem. Du finner fram bunken du må undersøke før du kan svare presist.",
+          "tekst": "La utkastet ligge til du har sjekket papirene",
+          "konsekvensTekst": "Du lar utkastet være usendt. Før du skriver mer, vil du se hvilke vedlegg du allerede har levert.",
           "effekter": {
             "flagg": {
               "wa_f_c05_status": "mangelliste_utkast"

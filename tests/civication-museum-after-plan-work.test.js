@@ -187,7 +187,14 @@ test('retiring a role cancels only remaining work without fabricating completion
   const workToCancel=mail('pending-work','delivered','workday','daily_workday');
   const privatePlan=mail('private-plan','queued','afternoon','daily_private');
   const archived=[];
-  global.CivicationMailEngine={setArchived:(id,value)=>{archived.push([id,value]);}};
+  const olderThread={status:'pending',event:{id:'older-shift-thread',source_type:'thread',role_scope:'renholder',channel:'job',choices:[{id:'A'}]}};
+  const protectedRows=[
+    {status:'pending',event:{...olderThread.event,id:'other-role',role_scope:'another-role'}},
+    {status:'pending',event:{...olderThread.event,id:'private-from-same-role',channel:'private'}},
+    {status:'pending',event:{...olderThread.event,id:'outcome-notice',source_type:'role_outcome'}},
+    {status:'resolved',resolved:true,event:{...olderThread.event,id:'old-answer'}}
+  ];
+  global.CivicationMailEngine={getInbox:()=>[olderThread,...protectedRows],setArchived:(id,value)=>{archived.push([id,value]);}};
   state={mail_day_runtime_v1:{role_scope:'renholder',calendar_day:22,items:[alreadyAnswered,workToCancel,privatePlan]}};
   assert.equal(b.retireWorkAfterTermination('another-role'),false);
   assert.equal(b.retireWorkAfterTermination('renholder'),true);
@@ -198,9 +205,71 @@ test('retiring a role cancels only remaining work without fabricating completion
   assert.equal(runtime.items[1].optional,true);
   assert.equal(runtime.items[1].choice_id,undefined);
   assert.equal(runtime.items[2],privatePlan);
-  assert.deepEqual(archived,[['pending-work',true]]);
+  assert.deepEqual(archived,[['pending-work',true],['older-shift-thread',true]]);
   assert.equal(b.retireWorkAfterTermination('renholder'),false,'repeat retirement must not alter the next role');
   delete global.CivicationMailEngine;
+});
+
+test('older dismissed saves archive an orphan work follow-up before building the next day', async () => {
+  gameDay=31;
+  state={career_outcome_state:{status:'FIRED',role_scope:'renholder'},
+    mail_day_runtime_v1:{role_scope:'',terminated_role_scope:'renholder',calendar_day:22,items:[]}};
+  const old={status:'pending',event:{id:'older-shift-thread',source_type:'thread',role_scope:'renholder',channel:'job',choices:[{id:'A'}]}};
+  const archived=[];
+  global.CivicationMailEngine={getInbox:()=>[old],setArchived:(id,value)=>{
+    archived.push([id,value]); if(id===old.event.id) old.archived=value;
+  }};
+  try{
+    await b.enqueueNext(null);
+    assert.deepEqual(archived,[['older-shift-thread',true]]);
+    assert.equal(state.mail_day_runtime_v1.calendar_day,31);
+    await b.enqueueNext(null);
+    assert.deepEqual(archived,[['older-shift-thread',true]],'reload/refill do not reopen or archive twice');
+  } finally { delete global.CivicationMailEngine; }
+});
+
+test('empty late jobless days use existing private mail; authored days and jobs do not use this fallback', async () => {
+  gameDay=31;
+  const previous = { calendar_day:30, role_scope:'',date:'2026-12-10', items:[
+    {status:'answered',phase:'morning',event:{source_type:'daily_private_phase',source_mail_id:'yesterday-morning'}},
+    {status:'queued',phase:'lunch',event:{source_type:'daily_private_phase',source_mail_id:'unseen-lunch'}},
+    {status:'answered',phase:'afternoon',event:{source_type:'narrative',source_mail_id:'npc-correspondence'}}
+  ]};
+  state={mail_day_runtime_v1:previous};
+  let fallback=false;
+  const calls=[];
+  global.CivicationLifestoryUI={usesJoblessPrivateFallback:()=>fallback};
+  global.CivicationCalendar.getPhase=()=> 'morning';
+  global.CivicationSceneCatalog={
+    getSourceAdapter:name=>name==='private'?{}:null,
+    getSourceScenes:async(name, context)=>{
+      if(name!=='private')return [];
+      calls.push(context);
+      return [{id:'private-sample-'+context.phaseId,phase_tag:context.phaseId,source_type:'daily_private_phase',choices:[{id:'A'}]}];
+    }
+  };
+  const delivered=[];
+  const engine={getInbox:()=>delivered,enqueueEvent:event=>delivered.push({status:'pending',event})};
+  try{
+    const authored=await b.buildQueue(null);
+    assert.equal(authored.items.length,0);
+    assert.equal(calls.length,0);
+    fallback=true;
+    await b.prepareJoblessDay(engine);
+    const privateDay=state.mail_day_runtime_v1;
+    assert.equal(privateDay.calendar_day,31);
+    assert.equal(privateDay.items[0].slot,'private_morning');
+    assert.ok(privateDay.items.every(row=>row.phase!=='forenoon'&&row.phase!=='workday'));
+    assert.equal(privateDay.items.filter(row=>row.status==='delivered').length,1);
+    assert.equal(calls[0].rotation,'calendar-day:31');
+    assert.equal(calls[0].runtimeInstanceKey,'__calendar_day_31');
+    assert.equal(calls[0].previousPrivateSourceId,'yesterday-morning');
+    assert.equal(calls.find(call=>call.phaseId==='lunch').previousPrivateSourceId,undefined);
+    assert.equal(calls.find(call=>call.phaseId==='afternoon').previousPrivateSourceId,undefined);
+    await b.prepareJoblessDay(engine);
+    assert.equal(delivered.length,1,'reload must not issue the morning mail twice');
+    assert.equal(calls.filter(call=>call.phaseId==='morning').length,1,'saved morning is not re-selected');
+  } finally {delete global.CivicationLifestoryUI; delete global.CivicationSceneCatalog; delete global.CivicationCalendar.getPhase;}
 });
 
 test('the same real date can contain different authored Renholder workdays', async () => {
@@ -249,4 +318,130 @@ test('Lilleborg retains real rotating tasks after the player answers the final R
   }
   assert.equal(new Set(titles).size,3,'the existing rotation offers three genuinely distinct duties');
   assert.equal(state.mail_runtime_v1.step_index,lastStep+1);
+});
+
+test("a former dismissal stays in history but cannot suppress the current job's shift", async () => {
+  const setState = global.CivicationState.setState;
+  const oldActive = global.CivicationState.getActivePosition;
+  const oldWork = global.CivicationWorkdayRuntime;
+  const row = { phase:'workday', status:'delivered', event:{id:'answer-new-work', source_type:'daily_extra'} };
+  const wrapped = (queueRole, formerRole) => ({
+    role_scope:queueRole, calendar_day:41, terminated_role_scope:formerRole, items:[row]
+  });
+  let completed = 0;
+  const prevDay = gameDay;
+  gameDay = 41;
+  global.CivicationState.getActivePosition = () => active;
+  global.CivicationWorkdayRuntime = {
+    isWorkdayCompletedToday: () => completed > 0,
+    completeWorkday: ({date}) => { assert.equal(date, 'calendar-day:41'); completed++; }
+  };
+  global.CivicationState.setState = patch => setState(patch.mail_day_runtime_v1 ? {
+    ...patch, mail_day_runtime_v1:{ ...state.mail_day_runtime_v1, ...patch.mail_day_runtime_v1 }
+  } : patch);
+  try {
+    for (const queue of [wrapped('', role), wrapped(role, role), wrapped('former_role', 'other_retired')]) {
+      state = { mail_day_runtime_v1:queue };
+      await b.markAnswered(row.event.id, 'A');
+      assert.equal(completed, 0, 'an ended or unrelated shift must not pay');
+    }
+    state = { mail_day_runtime_v1:wrapped(role, 'former_role') };
+    await b.markAnswered(row.event.id, 'A');
+    await b.markAnswered(row.event.id, 'A');
+    assert.equal(completed, 1, 'old save can finish the current shift exactly once');
+
+    await b.startToday({ active, forceNew:true, enqueue:false });
+    assert.equal(state.mail_day_runtime_v1.role_scope, role);
+    assert.equal(state.mail_day_runtime_v1.terminated_role_scope, null,
+      'fresh queue explicitly clears the property rather than merging it from a dismissed job');
+  } finally {
+    global.CivicationState.setState = setState;
+    global.CivicationState.getActivePosition = oldActive;
+    global.CivicationWorkdayRuntime = oldWork;
+    gameDay = prevDay;
+  }
+});
+
+test('an opening museum shift keeps the planned case, group and one practical task, not six unrelated prompts', async () => {
+  state = {};
+  gameDay = 1;
+  const primary = { id: 'museum-opening-fixture', source_type: 'planned', mail_type: 'job',
+    subject: 'Et spørsmål om bildet',
+    mail_plan_meta: { plan_id: plan.id, step_index: 0 } };
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole = async () => [primary];
+  const work = q => q.items.filter(row => ['forenoon', 'workday'].includes(row.phase));
+  const q = await b.buildQueue(active, { date: '2026-12-11' });
+  const rows = work(q);
+  assert.deepEqual(rows.map(row => row.slot), ['primary_work_mail', 'main_delivery', 'task_gate']);
+  assert.equal(rows[0].event.id, primary.id);
+  assert.deepEqual(rows.map(row => row.event.daily_mail_meta.advances_role_plan), [true, false, false]);
+  assert.ok(q.items.some(row => row.slot === 'go_to_work'));
+  assert.ok(q.items.some(row => row.phase === 'lunch'));
+  primary.mail_plan_meta.step_index = 1;
+  assert.ok(work(await b.buildQueue(active, { date: '2026-12-11' })).some(row => row.slot === 'people_ping'));
+});
+
+test('Sara follows up on the actual earlier answer and gives the second shift one focus', async () => {
+  const f = plan.planned_shift_followup;
+  const source = require('../data/Civication/mailFamilies/kunst/people/kunst_publikum_og_formidling_people.json')
+    .families.flatMap(family => family.mails).find(mail => mail.id === f.mail_id);
+  const candidate = { ...source, source_type: 'planned',
+    mail_plan_meta: { plan_id: plan.id, step_index: 1 } };
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole = async () => [candidate];
+  gameDay = 32;
+  const previous = { id: f.previous_mail_id, source_type: 'planned', plan_id: plan.id, step_index: 0 };
+  const queue = async (history, roleScope = role) => {
+    state = {mail_runtime_v1: {role_scope: roleScope, role_plan_id: plan.id, step_index: 1, history}};
+    return b.buildQueue(active, {date: '2026-12-11'});
+  };
+  const work = q => q.items.filter(row => ['forenoon', 'workday'].includes(row.phase));
+  const qa = await queue([{...previous, choice_id: 'A'}]);
+  assert.equal(work(qa).length, 1);
+  const a = work(qa)[0].event;
+  assert.match(a.situation[0], /spørsmålet du noterte/);
+  assert.equal(a.id, candidate.id);
+  assert.equal(a.daily_mail_meta.advances_role_plan, true);
+  assert.deepEqual(a.mail_plan_meta, candidate.mail_plan_meta);
+  assert.deepEqual(a.choices.map(({id, effect, effects, tags}) => ({id, effect, effects, tags})),
+    source.choices.map(({id, effect, effects, tags}) => ({id, effect, effects, tags})));
+  assert.ok(qa.items.some(row => row.slot === 'go_to_work'));
+  assert.ok(qa.items.some(row => row.phase === 'lunch'));
+  const alt = work(await queue([{...previous, choice_id: 'B'}]))[0].event;
+  assert.match(alt.situation[0], /mest sannsynlig/);
+  assert.notEqual(a.situation[0], alt.situation[0]);
+  assert.deepEqual(a.choices, alt.choices);
+  for (const q of [await queue([]), await queue([{...previous, step_index: 3, choice_id: 'A'}]),
+    await queue([{...previous, choice_id: 'B'}], 'other_role')]) {
+    assert.match(work(q)[0].event.situation[0], /^Sara venter ved bildet/);
+  }
+  candidate.mail_plan_meta.step_index = 2;
+  assert.equal(work(await queue([]))[0].event.subject, source.subject);
+});
+
+test('mail refill cannot end an answered lunch after a mapped museum shift', async () => {
+  gameDay = 32;
+  const phaseCalls = [];
+  let phase = 'lunch';
+  global.CivicationCalendar = {
+    getClock: () => ({dayIndex:gameDay, phase}), getPhase: () => phase,
+    setPhase: next => {phaseCalls.push(next);phase=next;}
+  };
+  const position = {...active,employer_context:{source:'museum_commute_pilot'}};
+  global.CivicationWorkdayRuntime = {isWorkdayCompletedToday: () => true, hasActiveJob: () => true};
+  const date = new Date().toISOString().slice(0,10);
+  state = {mail_day_runtime_v1: {version:1,date,calendar_day:gameDay,role_scope:role,
+    delivered_ids:[],answered_ids:['lunch'],current_index:1,items:[
+      {phase:'lunch',slot:'private_lunch',status:'answered',event:{id:'lunch',source_type:'daily_private_phase'}},
+      {phase:'afternoon',slot:'private_afternoon',status:'queued',event:{id:'afternoon',source_type:'daily_private_phase'}}
+    ]}};
+  const options = {active:position,date,ignorePending:true};
+  const held = await b.enqueueNext(null,options);
+  assert.equal(held.enqueued,false);
+  assert.equal(state.mail_day_runtime_v1.items[1].status,'queued');
+  assert.deepEqual(phaseCalls,[]);
+  phase = 'afternoon'; // explicit shared calendar advance
+  const next = await b.enqueueNext(null,options);
+  assert.equal(next.enqueued,true);
+  assert.equal(state.mail_day_runtime_v1.items[1].status,'delivered');
+  assert.deepEqual(phaseCalls,['afternoon']);
 });

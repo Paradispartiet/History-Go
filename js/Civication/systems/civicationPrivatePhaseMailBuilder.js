@@ -211,6 +211,15 @@
       : [];
   }
 
+  function matchesProfile(mail, tags) {
+    return mailTags(mail).some(tag => tags.has(tag)) && !mailAvoidTags(mail).some(tag => tags.has(tag));
+  }
+
+  function isRestMail(mail) {
+    const tags = mailTags(mail);
+    return tags.includes("rest") || tags.includes("low_energy");
+  }
+
   // Slår opp en "a.b.c"-sti i signalobjektet. Verdier over 1 tolkes som
   // 0..100-skala (kapital/psyke) og normaliseres til 0..1.
   function resolveWeightPath(signals, pathStr) {
@@ -241,9 +250,9 @@
     // Lav energi: hvile/søvn/ro skal vinne — aldri mer press. Alt som ikke selv
     // er hvile dempes, og hvile-mailer løftes.
     const lowEnergy = profileTagSet.has("low_energy");
-    const isRestMail = tags.includes("rest") || tags.includes("low_energy");
-    if (lowEnergy && !isRestMail) score *= LOW_ENERGY_DAMPING;
-    if (lowEnergy && isRestMail) score += 0.5;
+    const offersRest = isRestMail(mail);
+    if (lowEnergy && !offersRest) score *= LOW_ENERGY_DAMPING;
+    if (lowEnergy && offersRest) score += 0.5;
 
     return { score, matched };
   }
@@ -262,8 +271,7 @@
     let best = null;
     if (signals && profileTagSet.size) {
       for (const mail of profilePool) {
-        if (!mailTags(mail).some((tag) => profileTagSet.has(tag))) continue;
-        if (mailAvoidTags(mail).some((tag) => profileTagSet.has(tag))) continue;
+        if (!matchesProfile(mail, profileTagSet)) continue;
         const { score, matched } = scoreProfileMail(mail, signals, profileTagSet);
         // Deterministisk tie-break på mail-id, uavhengig av fil-rekkefølge.
         const jitter = (hashString(`${seed}:${mail.id}`) % 1000) / 1000000;
@@ -286,6 +294,18 @@
     return { mail: chosen, profileMatched: false, matchedTags: [] };
   }
 
+  function avoidYesterdayRepeat(selection, mails, signals, seed, previousId) {
+    if (!previousId || norm(selection?.mail?.id) !== previousId || selection.mail.spatial_appointment) return selection;
+    const tags = new Set((Array.isArray(signals?.profileTags) ? signals.profileTags : [])
+      .map(tag => norm(tag).toLowerCase()).filter(Boolean));
+    const preserveRest = tags.has("low_energy") && isRestMail(selection.mail);
+    // Prefer another relevant activity, not a made-up appointment or a card
+    // the player is ineligible for. Keep the original if there is no fit.
+    const alternatives = mails.filter(mail => norm(mail.id) !== previousId && !mail.spatial_appointment
+      && (!mailTags(mail).length || matchesProfile(mail, tags)) && (!preserveRest || isRestMail(mail)));
+    return chooseMail(alternatives, signals, seed) || selection;
+  }
+
   // Bygger ÉN privat fase-mail for gitt fase. Profilmatch er deterministisk pr.
   // profil; generisk fallback er deterministisk pr. dato + fase, så dagen er
   // stabil, men roterer over dager. Returnerer null hvis fasen ikke er privat
@@ -303,8 +323,9 @@
     const seed = `${date}:${phase}:${norm(options.rotation || "")}`;
 
     const signals = await readProfileSignals(options);
-    const selection = chooseMail(mails, signals, seed);
-    if (!selection) return null;
+    const primary = chooseMail(mails, signals, seed);
+    if (!primary) return null;
+    const selection = avoidYesterdayRepeat(primary, mails, signals, seed, norm(options.previousPrivateSourceId));
     const chosen = selection.mail;
 
     const baseId = slugify(chosen?.id || `${phase}_private`);
@@ -360,6 +381,7 @@
       date: norm(context?.date),
       runtimeInstanceKey: norm(context?.runtimeInstanceKey || context?.runtime_instance_key),
       rotation: norm(context?.rotation),
+      previousPrivateSourceId: norm(context?.previousPrivateSourceId),
       ...(context?.signals && typeof context.signals === "object" ? { signals: context.signals } : {})
     });
     return event ? [event] : [];

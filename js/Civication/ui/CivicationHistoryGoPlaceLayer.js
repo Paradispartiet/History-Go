@@ -303,6 +303,7 @@
     // A map visit is a return trip, not a formal mission or a physical check-in.
     const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
     const minute = window.CivicationCalendar?.getClock?.()?.currentMinutes;
+    const departureNotice = window.HGToastRuntime?.getActiveDepartureNotice?.();
     const entryToken = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
     try {
       localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({
@@ -311,6 +312,7 @@
         category: place?.category,
         ...(_activeMenuPlace?.id === placeId && _activeAppointmentId ? { appointment_id: _activeAppointmentId } : {}),
         ...(Number.isInteger(minute) && minute >= 0 && minute < 1440 ? { clock_minute: minute } : {}),
+        ...(departureNotice ? { departure_notice: departureNotice } : {}),
         started_ts: Date.now()
       }));
       // Mark only the existing Civication history entry. No extra Back step
@@ -1149,6 +1151,9 @@
     const explicit = url.searchParams.has("civiReturnPlace");
     if (explicit) {
       if (saved.returning !== true || url.searchParams.get("civiReturnPlace") !== target) return false;
+      try {
+        if (saved.entry_token && window.sessionStorage.getItem(MAP_RETURN_TAB_KEY) !== saved.entry_token) return false;
+      } catch { return false; }
     } else {
       // pageshow.persisted is the signal for a preserved page. A reloaded
       // document instead gets a back_forward navigation timing entry.
@@ -1325,6 +1330,8 @@
         status.hidden = false;
         return;
       }
+      const guestTrip = /** @type {any} */ (window).CivicationSpatialDayBridge
+        ?.acceptedHomeVisitTarget?.(trip.place.id);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "civi-btn";
@@ -1342,9 +1349,10 @@
       cancel.addEventListener("click", () => {
         if (travel.cancelMapTrip?.()) document.getElementById("btnCiviDayMap")?.focus();
       });
-      status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
+      if (guestTrip) status.replaceChildren("Besøksreisen er på vent. Se Felles aktiviteter i Min dag. ", cancel);
+      else status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
       status.hidden = false;
-      if (refocus) button.focus({ preventScroll: true });
+      if (refocus) (guestTrip ? cancel : button).focus({ preventScroll: true });
       return;
     }
     const location = travel?.getCurrentLocation?.();
@@ -1356,11 +1364,13 @@
       return;
     }
     const home = location.origin === "simulated_home";
+    const guest = location.origin === "simulated_friend_home";
     const position = home ? "Hjemme på Sagene"
+      : guest && location.overnight ? "Du våknet hos Sara på Frogner"
       : `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)}`;
     const label = `${position} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
     const bridge = /** @type {any} */ (window).CivicationSpatialDayBridge;
-    if (home || !location.placeId || typeof bridge?.openPlannedPlace !== "function") {
+    if (home || guest || !location.placeId || typeof bridge?.openPlannedPlace !== "function") {
       status.textContent = label;
       return;
     }

@@ -103,9 +103,23 @@ test("Min dag opens the current museum assignment without requiring the private 
     assert.equal(opened, 1);
     assert.equal(s.clock.currentMinutes, 540);
     assert.equal(s.started(), 1);
-    s.setAction({id:"private", slot:"private_message", isAnswerable:true});
+    s.setAction({id:"work-followup", source:"day_phase", phase:"forenoon", slot:"operational_mail",
+      subject:"Følg opp spørsmålet fra gruppa", isAnswerable:true});
+    refresh();
+    assert.match(task().textContent, /Følg opp spørsmålet fra gruppa/);
+    assert.equal(task().querySelector("button").textContent, "Fortsett arbeidsdagen");
     button.click();
-    assert.equal(opened, 1, "a stale shortcut cannot open a different action");
+    assert.equal(opened, 1, "the earlier primary shortcut cannot open the new case");
+    task().querySelector("button").click();
+    assert.equal(opened, 2);
+    s.w.CivicationDailyMailBuilder = { getCurrentPhaseBundle: () => ({ pendingItems: [{id:"work-followup"}] }) };
+    s.setAction({id:"work-followup", source:"inbox", slot:"operational_mail", isAnswerable:true,
+      subject:"Følg opp spørsmålet fra gruppa"});
+    refresh();
+    assert.ok(task(), "the inbox projection of today's work row stays reachable");
+    s.setAction({id:"private", source:"inbox", slot:"private_message", isAnswerable:true});
+    button.click();
+    assert.equal(opened, 2, "a stale shortcut cannot open a different action");
     refresh();
     assert.equal(task(), null);
     s.setAction({id:"work-20", slot:"primary_work_mail", isQueued:true});
@@ -130,6 +144,41 @@ test("only the selected workplace and a real current commute get the extended bo
   assert.equal(s.travel.takeMapTravel(m,later).ok,true);
   assert.equal(s.flow.goToWork().ok,true);
   assert.equal(s.clock.currentMinutes,580,"late arrival is not moved back to 09:00");
+});
+
+test("Min dag restores the home option when the saved queue becomes readable", () => {
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM('<h2 id="civiDayHeading">Min dag</h2>');
+  try {
+    const doc = dom.window.document;
+    const s = scenario(undefined, doc);
+    const dest = JSON.parse(read("data/places/by/oslo/places/deichman_bjorvika.json"));
+    s.clock.phase = "dinner";
+    s.clock.currentMinutes = 1056;
+    s.w.CivicationCalendar.getCurrentPhaseEndMinute = () => 1140;
+    s.travel.setState({currentLocation:{
+      placeId:dest.id, placeName:dest.name, dayIndex:s.clock.dayIndex,
+      calendarMinute:1026, status:"arrived", mapCoordinates:{lat:dest.lat,lon:dest.lon}
+    }});
+    const card = () => doc.getElementById("civiHomeWalk");
+    const refresh = type => s.w.dispatchEvent(new Event(type));
+    refresh("civi:booted");
+    assert.equal(card(), null, "no home option before the day queue is readable");
+    let conflict = { title:"avtalen med Sara" };
+    s.w.CivicationDailyMailBuilder = { inspect:()=>({ runtime:{ items:[] } }) };
+    s.w.CivicationSpatialDayBridge.canTakeAfterShiftPause = () => true;
+    s.w.CivicationSpatialDayBridge.homeWalkConflict = () => conflict;
+    refresh("civi:dayQueueRestored");
+    assert.match(card().textContent, /avtalen med Sara/);
+    assert.equal(card().querySelector("button"), null, "restoration must keep the existing appointment guard");
+    conflict = null;
+    refresh("civi:dayQueueRestored");
+    assert.match(card().textContent, /55 min til fots.*18\.31/);
+    assert.equal(card().querySelector("button").textContent, "Gå hjem til Sagene");
+    assert.equal(s.clock.currentMinutes, 1056);
+    assert.equal(s.travel.getCurrentLocation().placeId, dest.id);
+    assert.equal(s.travel.getState().travelLog.length, 0);
+  } finally { dom.window.close(); }
 });
 
 test("after an explicit return home, only reaching the correct museum unlocks the next shift",()=>{

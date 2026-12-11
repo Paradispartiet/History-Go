@@ -165,7 +165,8 @@
       .map(other => ({ spec: other.spatial_appointment, phase: phaseOf(other) }))
       .concat(acceptedSocialWalks().filter(p => !p.completed && p.timeState !== "elapsed").map(p => ({
         phase: p.phase, spec: { day_index:p.dayIndex, place_id:p.placeId,
-          place_name:(socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(socialActorName(p)||"en venn")+" ved "+p.placeName, deadline_minute:p.startMinute }
+          place_name:p.kind==="home_visit"?"Kveldsbesøk hos Sara på Frogner"
+            :(socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(socialActorName(p)||"en venn")+" ved "+p.placeName, deadline_minute:p.startMinute }
       })))
       .filter(({spec}) => spec?.day_index === clock.dayIndex && norm(spec.place_id)
         && norm(spec.place_name) && Number.isInteger(spec.deadline_minute)
@@ -265,6 +266,15 @@
     }
 
     if (["morning", "dinner", "day_end"].includes(phase)) {
+      // A private phase is not an arrival. Keep explicit map targets above,
+      // but don't draw a home pin on an unbound mail while the player is away.
+      const travel = W.CivicationTravelState;
+      const here = travel?.getCurrentLocation?.();
+      const clock = W.CivicationCalendar?.getClock?.();
+      const homeId = travel?.getMapHome?.()?.id;
+      if (homeId && here?.status === "arrived" && here.placeId && here.placeId !== homeId &&
+          Number.isInteger(clock?.dayIndex) && here.dayIndex === clock.dayIndex &&
+          Number.isInteger(here.calendarMinute) && here.calendarMinute <= clock.currentMinutes) return null;
       const district = homeDistrict();
       return {
         place_id: null,
@@ -683,6 +693,42 @@
     return true;
   }
 
+  // A free morning offers map cards, not a new activity or commitment.
+  // TravelState supplies the same walking estimate as the destination card.
+  let morningCityMapRequested = false;
+  function morningWalkSuggestions() {
+    const clock = W.CivicationCalendar?.getClock?.();
+    if (clock?.phase !== "morning" || W.CivicationState?.getActivePosition?.()
+        || !document.querySelector("#civiLifestoryPanel [data-civi-free-morning]")
+        || !W.CivicationDayProgression?.inspect?.()?.canAdvance
+        || pendingCultureDeparture() || W.CivicationPlayerMeetForecast?.availableDeparture?.()) return [];
+    const travel = W.CivicationTravelState;
+    const location = travel?.getCurrentLocation?.();
+    if (!travel || travel.getActiveMapTrip?.()
+        || (location && (location.status !== "arrived" || location.dayIndex !== clock.dayIndex))) return [];
+    const cityMap = W.CivicationCityMap;
+    if (!morningCityMapRequested && cityMap?.isLoaded?.() === false && cityMap.load) {
+      morningCityMapRequested = true;
+      cityMap.load().then(scheduleRender, () => {});
+    }
+    const layer = W.CivicationHistoryGoPlaceLayer;
+    const places = layer?.getPlaces?.();
+    if (places === null && W.DataHub?.loadPlacesBase) layer.ensureLoaded?.();
+    if (!Array.isArray(places)) return [];
+    const suggestions = [];
+    for (const place of places) {
+      if (!place?.id || !place.name || place.id === location.placeId
+          || (!isMappedPark(place.id) && !isMappedTrainingArea(place.id))) continue;
+      const quote = travel.previewMapTravel?.(place);
+      if (!quote?.ok || quote.crossesPhase || quote.resume || !Number.isInteger(quote.durationMinutes)
+          || quote.durationMinutes < 1 || quote.durationMinutes > 25
+          || quote.phaseEndMinute - quote.arrivalMinute < 15
+          || W.CivicationPlayerMeetForecast?.leisureArrivalWarning?.(quote.arrivalMinute, place.id)) continue;
+      suggestions.push({ id: place.id, name: place.name, travelMinutes: quote.durationMinutes });
+    }
+    return suggestions.sort((a, b) => a.travelMinutes - b.travelMinutes || a.id.localeCompare(b.id)).slice(0, 2);
+  }
+
   function nearbyLeisurePlaces() {
     if (!leisurePhaseAvailable()) return [];
     const calendar=W.CivicationCalendar,clock=calendar.getClock();
@@ -1052,9 +1098,9 @@
         minutesToRecommendedDeparture:recommendedSlack,remainingMinor:completed||q.ticketStatus==="paid"?0:q.priceMinor};
     }).sort((a,b)=>a.startMinute-b.startMinute||a.id.localeCompare(b.id));
   }
-  // A story button can cross several phases. Stop in the last reachable
-  // departure phase instead of silently stepping past a plan. This is advice
-  // for that button, not a mandatory task or another source of calendar time.
+  // Canonical stop for automatic inbox progression. Despite the original
+  // name, a confirmed activity with a friend also reserves its departure
+  // window. Explicit phase and travel actions keep their own advice/guards.
   function pendingCultureDeparture() {
     const cal = W.CivicationCalendar, clock = cal?.getClock?.();
     const end = cal?.getCurrentPhaseEndMinute?.();
@@ -1062,7 +1108,9 @@
     const plans = new Set(culturePlanIds(clock) || []);
     return cultureEventsToday().find(q => q.startMinute < end && q.startMinute >= clock.currentMinutes
       && ["travel", "wait", "ready"].includes(q.state)
-      && (q.ticketStatus === "paid" || ((plans.has(q.id) || q.socialMailId) && ["free", "available"].includes(q.ticketStatus)))) || null;
+      && (q.ticketStatus === "paid" || ((plans.has(q.id) || q.socialMailId) && ["free", "available"].includes(q.ticketStatus))))
+      || nonCultureSocialDepartures().find(q => q.latestDeparture >= clock.currentMinutes && q.latestDeparture < end)
+      || null;
   }
 
   function culturePhaseAdvanceAdvice(target,rows=cultureDayAgenda()){
@@ -1334,6 +1382,25 @@
     const rows = commitmentDepartures(leisureCommitments(clock, protectPersonalPlan),
       id => travel?.estimateMapTravelMinutes?.(id));
     return firstLeisureConflict(rows, clock.currentMinutes, duration);
+  }
+
+  function previewPrivateStoryTime(minutes) {
+    const calendar = W.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const runtime = W.CivicationDailyMailBuilder?.inspect?.()?.runtime;
+    if (!clock || !Number.isSafeInteger(minutes) || minutes < 1
+        || runtime?.calendar_day !== clock.dayIndex || !Array.isArray(runtime?.items)) {
+      return { ok: false, reason: "loading" };
+    }
+    if (!leisurePhaseAvailable() || W.CivicationWorkdayRuntime?.getRuntime?.()?.active === true
+        || W.CivicationTravelState?.getActiveMapTrip?.()) return { ok: false, reason: "busy" };
+    const end = clock.currentMinutes + minutes;
+    if (end > calendar.getCurrentPhaseEndMinute()) return { ok: false, reason: "phase" };
+    const conflict = leisureScheduleConflict(clock, minutes, true);
+    const here = W.CivicationTravelState?.getCurrentLocation?.()?.placeId;
+    const player = W.CivicationPlayerMeetForecast?.leisureArrivalWarning?.(end, here);
+    if (conflict || player) return { ok: false, reason: "commitment" };
+    return { ok: true, day: clock.dayIndex, start: clock.currentMinutes, end, phase: clock.phase };
   }
 
   function homeWalkConflict(homeId, minutes) {
@@ -1626,24 +1693,53 @@
       : "");
   }
 
+  let leisureDiscoveryRequested = false;
+  function showLeisureDiscovery() {
+    leisureDiscoveryRequested = true;
+    decorateLeisure();
+    const section = document.getElementById(LEISURE_ID);
+    if (!section) return false;
+    const layer = W.CivicationHistoryGoPlaceLayer;
+    if (layer?.getPlaces?.() === null) layer.ensureLoaded?.();
+    section.focus({ preventScroll: true });
+    section.scrollIntoView?.({ block: "start" });
+    return true;
+  }
+
   function decorateLeisure() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
     const old = panel.querySelector("#" + LEISURE_ID);
     const suggestions = nearbyLeisurePlaces();
-    const culture=cultureEventsHtml(old?.querySelector("[data-civi-upcoming-programme]")?.open===true);
-    if (!suggestions.length&&!culture) { old?.remove(); return false; }
-    const html =culture+(suggestions.length? '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
+    const morning = morningWalkSuggestions();
+    const programmeHtml=cultureEventsHtml(old?.querySelector("[data-civi-upcoming-programme]")?.open===true);
+    const clock = W.CivicationCalendar?.getClock?.();
+    const culture = programmeHtml || (leisureDiscoveryRequested ? '<h4>Arrangementer</h4><p class="muted">'
+      + (validCultureDate(W.CivicationCalendar?.getGameDate?.(clock?.dayIndex))
+        ? "Ingen registrerte arrangementer de neste 14 spilldagene."
+        : "Spilldatoen er ikke tilgjengelig ennå.") + '</p>' : "");
+    const mapLink = leisureDiscoveryRequested && !suggestions.length && !morning.length
+      ? '<button type="button" class="civi-spatial-map-btn" data-civi-leisure-explore>Utforsk kartet</button>' : "";
+    if (!suggestions.length && !morning.length && !culture) { old?.remove(); return false; }
+    const morningHtml = morning.length
+      ? '<h4>En liten tur før lunsj?</h4><ul>'
+        + morning.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
+          + '</strong><small>Ca. ' + p.travelMinutes + ' min gange</small></span>'
+          + '<button type="button" class="civi-spatial-map-btn" data-civi-morning-place="' + escapeHtml(p.id)
+          + '" aria-label="Se ' + escapeHtml(p.name) + ' på kartet">Se på kartet</button></li>').join("")
+        + '</ul>' : "";
+    const html =morningHtml+culture+(suggestions.length? '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
       + suggestions.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
         + '</strong><small>' + escapeHtml(p.type + " · " + p.distanceMeters + " m i luftlinje")
         + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " min gange (anslag)")
           + " · " + p.phaseMinutesAfterTravel + " min igjen i fasen etter reise")
         + '</small></span><button type="button" class="civi-spatial-map-btn" data-civi-leisure-place="'
-        + escapeHtml(p.id) + '">Se sted</button>' + Object.keys(LEISURE_ACTIVITIES).map(kind => outdoorActivityHtml(p, kind)).join("") + '</li>').join("") + '</ul>':"");
+        + escapeHtml(p.id) + '">Se sted</button>' + Object.keys(LEISURE_ACTIVITIES).map(kind => outdoorActivityHtml(p, kind)).join("") + '</li>').join("") + '</ul>':"") + mapLink;
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
     section.id = LEISURE_ID;
     section.setAttribute("aria-label", "Arrangementer og steder å utforske");
+    section.setAttribute("tabindex", "-1");
     section.innerHTML = html;
     if (!old) panel.appendChild(section);
     return true;
@@ -1654,6 +1750,7 @@
   // Shared activities deliberately share one 30-minute, zero-cost
   // appointment contract. The place and character gates differ by kind.
   const SOCIAL_ACTIVITY_KINDS = Object.freeze({
+    home_visit:{label:"Kveldsbesøk",receiptKind:"shared_home_visit",completionLabel:"Drikk te hos Sara",duration:30},
     park_walk:{label:"Gåtur",receiptKind:"shared_walk",completionLabel:"Gå tur sammen",duration:30,socialPlaceType:"park_public_space"},
     park_training:{label:"Trening",receiptKind:"shared_training",completionLabel:"Tren sammen utendørs",duration:30,socialPlaceType:"park_public_space"},
     park_art:{label:"Kunstsamtale",receiptKind:"shared_art",completionLabel:"Se på skulpturer og snakk sammen",duration:30,socialPlaceType:"park_public_space"},
@@ -1717,6 +1814,35 @@
     return true;
   }
 
+  const SARA_HOME_VISIT = Object.freeze({kind:"home_visit", friendId:"friend_demo_03",
+    placeId:"friend_home_demo_03",placeName:"Saras hjem",phase:"evening",
+    direction:"incoming",startMinute:1200,endMinute:1230,durationMinutes:30,costNok:0});
+  function saraHomeVisitOffer(clock=W.CivicationCalendar?.getClock?.()){
+    if (!Number.isSafeInteger(clock?.dayIndex) || clock.currentMinutes>=SARA_HOME_VISIT.startMinute) return null;
+    if (!clock.leisureHistory?.some(r=>r.kind==="shared_reading"&&r.friendId===SARA_HOME_VISIT.friendId
+      &&r.dayIndex===clock.dayIndex-1)) return null;
+    const gameDate=W.CivicationCalendar?.getGameDate?.(clock.dayIndex);
+    return validCultureDate(gameDate) ? {...SARA_HOME_VISIT,dayIndex:clock.dayIndex,
+      initiatedAtDayIndex:clock.dayIndex,gameDate} : null;
+  }
+  function isSaraHomeVisit(p){
+    return !!p && Object.keys(SARA_HOME_VISIT).every(key=>p[key]===SARA_HOME_VISIT[key])
+      && Number.isSafeInteger(p.dayIndex) && p.dayIndex>1 && p.initiatedAtDayIndex===p.dayIndex
+      && validCultureDate(p.gameDate) && p.gameDate===W.CivicationCalendar?.getGameDate?.(p.dayIndex)
+      && W.CivicationCalendar?.getClock?.()?.leisureHistory?.some(r=>r.kind==="shared_reading"
+        &&r.friendId===p.friendId&&r.dayIndex===p.dayIndex-1)===true;
+  }
+  function saraVisitTarget(){
+    const target=W.CivicationFriendsEngine?.getFriendHomeTravelTarget?.(SARA_HOME_VISIT.friendId);
+    return target?.id===SARA_HOME_VISIT.placeId?target:null;
+  }
+  function acceptedHomeVisitTarget(placeId){
+    if(placeId!==SARA_HOME_VISIT.placeId)return null;
+    const day=W.CivicationCalendar?.getClock?.()?.dayIndex;
+    if(!Number.isInteger(day))return null;
+    const visits=W.CivicationMailEngine?.getAcceptedWalkAppointments?.(day);
+    return visits?.some(isSaraHomeVisit)?saraVisitTarget():null;
+  }
   function socialActivityDefinition(kind) {
     return Object.prototype.hasOwnProperty.call(SOCIAL_ACTIVITY_KINDS,kind)?SOCIAL_ACTIVITY_KINDS[kind]:null;
   }
@@ -1756,9 +1882,9 @@
       &&p.amountMinor===e.priceMinor;
   }
   function validateSharedCultureReceipt(r){
-    const def=Object.values(SOCIAL_ACTIVITY_KINDS).find(d=>d.eventId===r?.eventId);
+    const def=Object.values(SOCIAL_ACTIVITY_KINDS).find(d=>"eventId" in d && d.eventId===r?.eventId);
     const e=CULTURE_PROGRAM.find(x=>x.id===r?.eventId);
-    if(!def||!e||r.kind!==def.receiptKind||r.placeId!==e.placeId||r.startMinute!==e.startMinute
+    if(!def||!("phase" in def)||!e||r.kind!==def.receiptKind||r.placeId!==e.placeId||r.startMinute!==e.startMinute
       ||r.endMinute!==e.startMinute+e.duration||r.costNok!==e.priceMinor/100||r.phase!==def.phase)return false;
     if(e.priceMinor===0)return true;
     const ticketId=r.dayIndex+":culture-ticket:"+e.id;
@@ -1770,6 +1896,7 @@
     if(event)return placeId===event.placeId&&W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
     if(kind==="restaurant_visit")return W.CivicationMealPlan?.hasCuratedDiningPlace?.(placeId)===true
       && W.CivicationHistoryGoPlaceLayer?.getPlaces?.()?.some(p=>p.id===placeId)===true;
+    if(kind==="home_visit")return placeId===SARA_HOME_VISIT.placeId&&!!saraVisitTarget();
     if(["library_shared_read","library_shared_study"].includes(kind))return isMappedLibrary(placeId);
     if(!isMappedPark(placeId))return false;
     if(kind==="park_walk")return true;
@@ -1778,13 +1905,14 @@
     return false;
   }
   function isSharedReceipt(r) {
-    return ["shared_walk","shared_training","shared_art","shared_dining","shared_reading","shared_study","shared_cinema","shared_culture"].includes(r?.kind);
+    return ["shared_walk","shared_training","shared_art","shared_dining","shared_home_visit","shared_reading","shared_study","shared_cinema","shared_culture"].includes(r?.kind);
   }
   // Only restaurant reservations support planning into a later phase today.
   // Execution still requires the actual phase, venue and time.
   function socialAppointmentPhaseAllowed(kind, phase, clock) {
     if (!clock?.phase || !phase || phaseRank(phase) >= PHASES.length) return false;
     const def=socialActivityDefinition(kind);
+    if(kind==="home_visit")return phase==="evening"&&phaseRank(clock.phase)<=phaseRank(phase);
     if(def?.eventId)return phase===def.phase&&phaseRank(clock.phase)<=phaseRank(phase);
     return phase === clock.phase || (kind === "restaurant_visit" &&
       ["lunch", "afternoon", "evening"].includes(phase) &&
@@ -1819,6 +1947,15 @@
       if(proposal.kind==="cinema_mongoland"&&(q.state!=="wait"||q.travelMinutes!==0))return false;
       return !acceptedSocialWalks().some(p=>!p.completed&&p.timeState!=="elapsed"&&p.startMinute<proposal.endMinute&&proposal.startMinute<p.endMinute);
     }
+    if(proposal?.kind==="home_visit"){
+      const meeting=socialAppointmentWindow(proposal.kind,proposal.phase,clock), target=saraVisitTarget();
+      if(!meeting||!target||!isSaraHomeVisit(proposal)||proposal.dayIndex!==clock.dayIndex
+        ||proposal.startMinute<=clock.currentMinutes||proposal.startMinute<meeting.start||proposal.endMinute>=meeting.end
+        ||W.CivicationTravelState?.getActiveMapTrip?.())return false;
+      const quote=W.CivicationTravelState?.previewMapTravel?.(target);
+      const walking=quote?.reason==="already_here"?0:quote?.durationMinutes;
+      return Number.isInteger(walking)&&clock.currentMinutes+walking<=proposal.startMinute;
+    }
     const meeting = socialAppointmentWindow(proposal?.kind, proposal?.phase, clock);
     if (!proposal || !meeting || proposal.dayIndex !== clock?.dayIndex
       || !Number.isInteger(clock.currentMinutes) || !Number.isInteger(proposal.startMinute)
@@ -1850,6 +1987,7 @@
     return appointments.filter(p => p?.status === "accepted" && p.dayIndex === clock.dayIndex
       && socialActivityDefinition(p.kind) && Number.isInteger(p.startMinute) && p.endMinute === p.startMinute + socialActivityDefinition(p.kind).duration
       && (!(p.starterWalk||p.historyRoutineId)||isPlannedParkWalk(p))
+      && (p.kind!=="home_visit"||isSaraHomeVisit(p))
       && (!fixedCultureEvent(p.kind)||cultureProposalMatches(p,clock,true))
       && p.startMinute >= 0 && p.endMinute < 1440 && norm(p.placeId) && norm(p.placeName))
       .sort((a,b) => a.startMinute - b.startMinute)
@@ -1929,8 +2067,9 @@
     if (!socialActivityPlaceAllowed(walk.kind,walk.placeId)) return "not_available";
     const pos=W.CivicationTravelState?.getCurrentLocation?.();
     // A confirmed plan is not one of the optional, capped nearby suggestions.
-    const here=walk.kind==="restaurant_visit" || planned
+    const here=walk.kind==="restaurant_visit" || walk.kind==="home_visit" || planned
       ? pos?.status==="arrived"&&pos.dayIndex===clock.dayIndex&&pos.placeId===walk.placeId
+        &&(walk.kind!=="home_visit"||pos.origin==="simulated_friend_home")
         &&Number.isInteger(pos.calendarMinute)&&pos.calendarMinute<=clock.currentMinutes
       : nearbyLeisurePlaces().find(p=>p.id===walk.placeId && p.travelMinutes===0);
     const phaseEnd=W.CivicationCalendar?.getCurrentPhaseEndMinute?.();
@@ -1941,13 +2080,20 @@
     const walk = acceptedSocialWalks().find(p => p.id === mailId);
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
-    if (!walk || walk.completed || walk.phase !== clock?.phase) return {ok:false,reason:"not_available"};
+    if (walk?.kind==="home_visit"&&action==="stay")return stayAtSara(walk,clock);
+    if (walk?.kind==="home_visit"&&action==="finish_without_visit") {
+      if (!canFinishEveningWithoutVisit(walk,clock)) return {ok:false,reason:"not_available"};
+      return W.CivicationDayProgression.advancePhaseIfReady().then(r=>r?.advanced===true
+        ? {ok:true,responseText:"Du avsluttet kvelden uten å besøke Sara."} : {ok:false,reason:"not_available"});
+    }
+    if (!walk || walk.completed || (walk.phase !== clock?.phase && action!=="visit_travel")) return {ok:false,reason:"not_available"};
     if(fixedCultureEvent(walk.kind)){
       if (!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
           || !socialActivityPlaceAllowed(walk.kind,walk.placeId)) return {ok:false,reason:"not_available"};
       const q=cultureEventQuote(walk.eventId);
       return q?.socialMailId===mailId?performCultureEvent(q,action):{ok:false,reason:"not_available"};
     }
+    if(walk.kind==="home_visit"&&action==="visit_travel")return travelToSara(walk,clock);
     const readiness = socialWalkReadiness(walk,clock);
     if (readiness !== "ready") return {ok:false,reason:"not_available"};
     if(walk.kind==="park_training" && getLeisureHistory().some(r=>r.dayIndex===clock.dayIndex
@@ -1990,6 +2136,58 @@
     return {ok:true,minutes:end-clock.currentMinutes,completed:completing};
   }
 
+  // Do not let the inbox skip an achievable invitation, but offer a
+  // deliberate exit instead of leaving Min dag with no usable next step.
+  function canFinishEveningWithoutVisit(walk,clock) {
+    const day=W.CivicationDayProgression;
+    if (walk?.kind!=="home_visit" || walk.completed || clock?.phase!=="evening"
+      || getCurrentAction() || !day?.advancePhaseIfReady || !day.inspect?.()?.canAdvance
+      || day.isAdvanceInFlight?.() || W.CivicationTravelState?.getActiveMapTrip?.()
+      || clock.cultureEventProgress?.dayIndex===clock.dayIndex
+      || W.CivicationPlayerMeetForecast?.availableDeparture?.()) return false;
+    if (acceptedSocialWalks().some(p=>p.id!==walk.id && !p.completed && p.timeState!=="elapsed")) return false;
+    return !cultureDayAgenda().some(q=>["later","depart_soon","depart_now","arrived","travelling"].includes(q.agendaStatus));
+  }
+
+  function travelToSara(walk,clock){
+    if (!["dinner","evening"].includes(clock.phase)) return {ok:false,reason:"not_available"};
+    const travel=W.CivicationTravelState, target=acceptedHomeVisitTarget(walk.placeId);
+    const quote=target&&travel?.previewMapTravel?.(target);
+    if(!quote?.ok || quote.arrivalMinute>walk.startMinute || clock.currentMinutes>walk.startMinute
+      || clock.cultureEventProgress?.dayIndex===clock.dayIndex)return {ok:false,reason:"not_available"};
+    return travel.travelAcrossDayPhase(target,quote,walk.id).then(r=>r.ok
+      ? {...r,responseText:"Du er framme hos Sara."}:r);
+  }
+
+  function validateSaraVisitReceipt(receipt){
+    const appointment=W.CivicationMailEngine?.getAcceptedWalkAppointments?.(receipt?.dayIndex)
+      ?.find(p=>p.id===receipt?.mailId);
+    return isSaraHomeVisit(appointment) && receipt?.kind==="shared_home_visit"
+      && receipt.friendId===appointment.friendId && receipt.placeId===appointment.placeId
+      && receipt.startMinute===appointment.startMinute && receipt.endMinute===appointment.endMinute;
+  }
+  function saraStayContext(walk,clock){
+    if(walk?.kind!=="home_visit")return null;
+    const travel=W.CivicationTravelState, here=travel?.getCurrentLocation?.();
+    const receipt=clock?.leisureHistory?.find(r=>r.kind==="shared_home_visit" && r.dayIndex===clock.dayIndex
+      &&r.mailId===walk.id&&r.friendId===walk.friendId&&r.placeId===walk.placeId&&r.endMinute===walk.endMinute);
+    return walk.completed && receipt && here?.status==="arrived" && here.origin==="simulated_friend_home" && here.placeId===walk.placeId
+      && here.dayIndex===clock.dayIndex && !!here.arrivedAt && here.calendarMinute<=walk.startMinute
+      && clock.currentMinutes>=walk.endMinute && ["evening","day_end"].includes(clock.phase)
+      && !travel?.getActiveMapTrip?.() ? {receipt,here}:null;
+  }
+  function stayAtSara(walk,clock){
+    const ctx=saraStayContext(walk,clock);
+    if(!ctx||clock.friendOvernight?.dayIndex===clock.dayIndex)return {ok:false,reason:"not_available"};
+    const stay={dayIndex:clock.dayIndex,placeId:walk.placeId,receiptId:ctx.receipt.id,
+      friendId:walk.friendId,arrivedAt:ctx.here.arrivedAt};
+    try{W.CivicationCalendar.setClock({friendOvernight:stay});}
+    catch{return {ok:false,reason:"storage"};}
+    if(W.CivicationCalendar.getClock().friendOvernight?.receiptId!==stay.receiptId)
+      return {ok:false,reason:"storage"};
+    return {ok:true,responseText:"Du blir over hos Sara. Neste morgen starter her hvis du blir værende."};
+  }
+
   function socialDepartureQuote(appointment, clock = W.CivicationCalendar?.getClock?.()) {
     const travel = W.CivicationTravelState;
     if (!appointment || appointment.status !== "accepted" || appointment.completed
@@ -2025,7 +2223,7 @@
     const future=mail?.getFutureCultureInvitations?.()||[];
     const starter=(mail?.getStarterWalkInvitations?.()||[]).filter(p=>p.dayIndex>clock.dayIndex);
     return [...today,...future,...starter].filter(p=>p.direction==="incoming"&&p.status==="proposed"
-      &&(isPlannedParkWalk(p)||(fixedCultureEvent(p.kind)&&cultureProposalMatches(p,{dayIndex:p.dayIndex},true))))
+      &&(isPlannedParkWalk(p)||isSaraHomeVisit(p)||(fixedCultureEvent(p.kind)&&cultureProposalMatches(p,{dayIndex:p.dayIndex},true))))
       .map(p=>({...p,expired:p.dayIndex===clock.dayIndex&&(clock.currentMinutes>=p.startMinute
         ||(!isPlannedParkWalk(p)&&!socialAppointmentPhaseAllowed(p.kind,p.phase,clock)))}))
       .sort((a,b)=>a.dayIndex-b.dayIndex||a.startMinute-b.startMinute||a.id.localeCompare(b.id));
@@ -2048,10 +2246,13 @@
         : (cultureBalanceMinor(wallet)??Infinity)<p.amountMinor ? " Du har ikke nok spillpenger nå." : "";
       return '<small>'+escapeHtml(billing+precondition)+'</small>';
     };
+    const inviteTitle=p=>isPlannedParkWalk(p)?"med på gåtur":isSaraHomeVisit(p)
+      ?"hjem på te":"til "+fixedCultureEvent(p.kind).title;
+    const isFreeVisit=p=>isPlannedParkWalk(p)||isSaraHomeVisit(p);
     return '<h4>Invitasjoner fra venner</h4><p class="muted">Forslag fra figurer i spillet. Ingen avtale før du takker ja.</p><ul>'
-      +rows.map(p=>'<li><strong>'+escapeHtml(socialActorName(p)+" inviterer deg "+(isPlannedParkWalk(p)?"med på gåtur":"til "+fixedCultureEvent(p.kind).title))+'</strong><small>'
-        +escapeHtml((isPlannedParkWalk(p)?"Spilldag "+p.dayIndex+" · kl. ":p.gameDate+" · ")+time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName)+'</small><small>'
-        +escapeHtml(isPlannedParkWalk(p)?"Gratis · ingen billett":p.amountMinor/100+" kr for egen spillbillett")+'</small>'+ticketNote(p)
+      +rows.map(p=>'<li><strong>'+escapeHtml(socialActorName(p)+" inviterer deg "+inviteTitle(p))+'</strong><small>'
+        +escapeHtml((isFreeVisit(p)?"Spilldag "+p.dayIndex+" · kl. ":p.gameDate+" · ")+time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName)+'</small><small>'
+        +escapeHtml(isFreeVisit(p)?"Gratis · ingen billett":p.amountMinor/100+" kr for egen spillbillett")+'</small>'+ticketNote(p)
         +(p.expired?'<small>Starttidspunktet er passert.</small>':button(p,"friend_accept","Takk ja")+button(p,"friend_decline","Takk nei"))+'</li>').join("")+'</ul>';
   }
   function decorateFriendInitiatives(){
@@ -2149,7 +2350,7 @@
         const travel = W.CivicationTravelState;
         const here = travel?.getCurrentLocation?.();
         const atPlace = here?.status==="arrived" && here.dayIndex===clock.dayIndex && here.placeId===p.placeId;
-        const readiness = isPlannedParkWalk(p) && atPlace && !p.completed && p.phase===clock?.phase
+        const readiness = (isPlannedParkWalk(p)||p.kind==="home_visit") && atPlace && !p.completed && p.phase===clock?.phase
           && ["upcoming","current"].includes(p.timeState) ? socialWalkReadiness(p,clock) : "ready";
         // A separate player agreement stays in its own inbox. Only advise
         // about the walk from the current venue; never change either plan.
@@ -2161,11 +2362,27 @@
           + escapeHtml("Med felles lesing blir anslått ankomst kl. " + timeLabel(readingWarning.arrivalMinute)
             + ", etter spillavtalen kl. " + timeLabel(readingWarning.startMinute) + ".") + '</small>' : "";
         const ticket = atPlace && p.timeState==="current" && fixedCultureEvent(p.kind) ? cultureEventQuote(p.eventId) : null;
-        const controls = p.completed || p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Arrangementer.</small>' : !atPlace ? button(p.id,"map","Se møtested")
+        const visitTarget=p.kind==="home_visit"&&!atPlace ? acceptedHomeVisitTarget(p.placeId) : null;
+        const visitTrip=visitTarget?travel?.previewMapTravel?.(visitTarget):null;
+        const visitControls=p.kind!=="home_visit"?button(p.id,"map","Se møtested")
+          : !["dinner","evening"].includes(clock.phase) ? "<small>Du kan gå til Sara fra middagsfasen.</small>"
+          : visitTrip?.ok&&visitTrip.arrivalMinute<=p.startMinute
+            ? button(p.id,"visit_travel",(visitTrip.resume?"Fortsett til Sara":"Gå til Sara")+" · ca. "+visitTrip.durationMinutes+" min")
+            : '<small>'+escapeHtml(visitTrip?.reason==="phase_tasks"?"Gjør ferdig det åpne valget før du går."
+              : visitTrip?.arrivalMinute>p.startMinute?"Det er for sent å rekke besøket til fots.":"Reisen kan ikke startes akkurat nå.")+'</small>';
+        const stay=p.completed?saraStayContext(p,clock):null;
+        const stayControls=stay?clock.friendOvernight?.dayIndex===clock.dayIndex
+          ? '<small>Du blir over hos Sara.</small>' : '<small>Sara spør om du vil bli over. Det er også greit å gå hjem.</small>'
+            +button(p.id,"stay","Bli over hos Sara") : "";
+        const controls = p.completed ? stayControls : p.timeState==="elapsed" ? "" : p.timeState==="in_progress"?'<small>Fortsett under Arrangementer.</small>' : !atPlace ? visitControls
           : p.timeState==="upcoming" && p.phase!==clock.phase ? '<small>Avtalen er i en senere dagsfase.</small>'
           : readiness==="loading" ? '<small role="status">Klargjør dagsplanen og møtestedet …</small>'
-          : readiness==="day_action" ? '<small>Fullfør det åpne valget i Min dag før du kan vente eller gå tur.</small>'
-          : readiness!=="ready" ? '<small>Gåturen kan ikke startes her akkurat nå.</small>'
+          : readiness==="day_action" ? (p.kind==="home_visit"
+            ? '<small>Gjør ferdig det åpne valget i Min dag før besøket.</small>'
+            : '<small>Fullfør det åpne valget i Min dag før du kan vente eller gå tur.</small>')
+          : readiness!=="ready" ? (p.kind==="home_visit"
+            ? '<small>Besøket kan ikke starte her akkurat nå.</small>'
+            : '<small>Gåturen kan ikke startes her akkurat nå.</small>')
           : p.timeState==="upcoming" ? button(p.id,"wait","Vent til kl. "+timeLabel(p.startMinute),warningId)
           : fixedCultureEvent(p.kind)&&!["paid","free"].includes(ticket?.ticketStatus)
             ? '<small>'+escapeHtml(ticket?.ticketStatus==="nok_inactive"?cultureNokTicketText()
@@ -2177,10 +2394,13 @@
           ? '<small>'+escapeHtml(quote.latestDeparture < clock.currentMinutes
             ? "For sent til fots med dagens ganganslag."
             : "Dra senest kl. "+timeLabel(quote.latestDeparture)+" til fots (anslag).")+'</small>' : "";
+        const exit=canFinishEveningWithoutVisit(p,clock)
+          ? '<small>Avslutter du kvelden nå, blir det ikke noe besøk hos Sara.</small>'
+            +button(p.id,"finish_without_visit","Avslutt kvelden uten besøket") : "";
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(socialActorName(p)||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
-          +escapeHtml(p.completed?"Gjennomført":p.timeState==="in_progress"?"Pågående arrangement":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
-          +'</small>'+diningLabel(p)+departure+warning+controls+cancelButton(p)+'</li>';
+          +escapeHtml(p.completed?"Gjennomført":p.timeState==="in_progress"?"Pågående arrangement":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":p.kind==="home_visit"?"Du besøkte ikke Sara denne kvelden.":"Tidspunktet passerte uten registrert gjennomføring")
+          +'</small>'+diningLabel(p)+departure+warning+controls+exit+cancelButton(p)+'</li>';
       }).join("")+'</ul>';
     const starter=walks.find(p=>isPlannedParkWalk(p)&&!p.completed&&p.timeState!=="elapsed");
     const catalog=W.CivicationHistoryGoPlaceLayer;
@@ -2340,6 +2560,13 @@
   function handleClick(event) {
     const target = event?.target;
     if (!target?.closest) return;
+    if (target.closest("[data-civi-leisure-explore]")) {
+      event.preventDefault();
+      const map = document.getElementById("btnCiviMap");
+      map?.click();
+      map?.focus({ preventScroll: true });
+      return;
+    }
     const historyBtn = target.closest("[data-civi-history-more], [data-civi-history-collapse]");
     if (historyBtn) {
       event.preventDefault();
@@ -2447,11 +2674,12 @@
       scheduleRender();
       return;
     }
-    const leisureBtn = target.closest("[data-civi-leisure-place]");
+    const leisureBtn = target.closest("[data-civi-leisure-place], [data-civi-morning-place]");
     if (leisureBtn) {
       event.preventDefault();
-      const id = leisureBtn.getAttribute("data-civi-leisure-place");
-      const place = nearbyLeisurePlaces().find(p => p.id === id);
+      const morningId = leisureBtn.getAttribute("data-civi-morning-place");
+      const id = morningId ?? leisureBtn.getAttribute("data-civi-leisure-place");
+      const place = (morningId ? morningWalkSuggestions() : nearbyLeisurePlaces()).find(p => p.id === id);
       if (place) openPlannedPlace({ place_id: place.id, label: place.name, purpose: "activity" });
       else scheduleRender();
       return;
@@ -2510,6 +2738,7 @@
     enrichAction,
     getDayPlan,
     nearbyLeisurePlaces,
+    morningWalkSuggestions,
     acceptedSocialWalks,
     socialAppointmentPhaseAllowed,
     socialAppointmentWindow,
@@ -2518,6 +2747,10 @@
     reconcileDiningPayments,
     socialActivityDefinition,
     starterWalkOffer,
+    saraHomeVisitOffer,
+    isSaraHomeVisit,
+    validateSaraVisitReceipt,
+    acceptedHomeVisitTarget,
     isStarterWalk,
     isHistoryRoutineWalk,
     isPlannedParkWalk,
@@ -2536,6 +2769,7 @@
     canTakeAfterShiftPause: () => leisurePhaseAvailable(true),
     afterShiftRoutePlan,
     homeWalkConflict,
+    previewPrivateStoryTime,
     cultureEventsToday,
     cultureProgramme,
     culturePlan,
@@ -2574,6 +2808,7 @@
     renderMapLayer,
     decorateNextAction,
     decorateMinDay,
+    showLeisureDiscovery,
     scheduleRender,
     boot
   };

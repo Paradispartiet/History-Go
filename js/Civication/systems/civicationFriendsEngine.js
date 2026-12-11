@@ -452,6 +452,30 @@
     };
   }
 
+  // A public landmark gives the simulation a walking estimate, not a door
+  // number. Keep the home ID separate so an arrival at the landmark is not
+  // an arrival for a visit. This resolves geography only, never an invitation.
+  function getFriendHomeTravelTarget(friendId, {
+    friends = _friendsData?.friends,
+    locations = _locationsCache,
+    getPublicPlace = id => window.CivicationHistoryGoPlaceLayer?.getCatalogPlace?.(id)
+  } = {}) {
+    if (!Array.isArray(friends) || !Array.isArray(locations)) return null;
+    const id = norm(friendId);
+    if (!id || id.startsWith("hg-sim:")) return null;
+    const friend = friends.find(f => f?.id === id);
+    const home = getFriendHomeLocation(friend, locations);
+    const landmarkId = norm(home?.walkingAnchorPlaceId);
+    if (!isFriendHomeLocation(home) || !landmarkId || typeof getPublicPlace !== "function") return null;
+    const landmark = getPublicPlace(landmarkId);
+    const {lat, lon} = landmark || {};
+    if (landmark?.id !== landmarkId || !Number.isFinite(lat) || !Number.isFinite(lon)
+      || lat < 59.75 || lat > 60.10 || lon < 10.45 || lon > 11.00) return null;
+    return { id: home.id, name: getFriendHomeLabel(friend, locations), category: "bolig", lat, lon,
+      friendId: id, mapZone: norm(home.mapZone), walkingAnchorPlaceId: landmarkId,
+      approximate: true, visibility: "game_only", isPrivateRealAddress: false };
+  }
+
   // ---------------------------------------------------------------------------
   // Kartnode-klassifisering (Del A) – semantisk rolle pr. location
   // ---------------------------------------------------------------------------
@@ -2303,6 +2327,7 @@
     resolveFriendHomeMapAnchor,
     getFriendHomeLabel,
     buildFriendHomeModel,
+    getFriendHomeTravelTarget,
     // kartnode-klassifisering (Del A) – semantisk rolle pr. location
     LOCATION_ROLES: { ...LOCATION_ROLES },
     GENERIC_SOCIAL_LOCATION_TYPE: { ...GENERIC_SOCIAL_LOCATION_TYPE },

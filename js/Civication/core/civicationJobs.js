@@ -878,6 +878,14 @@
     });
 
     const active = window.CivicationState?.getActivePosition?.();
+    // The dated first shift can bypass the old EventEngine role-sync reset.
+    // Reset only employment performance; keep history, reentry locks and wallet.
+    window.CivicationState?.setState?.({
+      stability: "STABLE",
+      warning_used: false,
+      strikes: 0,
+      score: 0
+    });
     window.CivicationState?.ensureOnboardingState?.(active);
     window.CivicationState?.setOnboardingState?.(active, {
       intro_done: false,

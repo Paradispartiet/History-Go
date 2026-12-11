@@ -320,6 +320,49 @@ assert.equal(cal.setPhase("afternoon").currentMinutes, 906, "a late transition n
 assert.equal(cal.setPhase("dinner").currentMinutes, 1020, "an early transition goes forward to its scheduled phase");
 assert.equal(cal.getClock().dayIndex, 7);
 
+// A free-morning suggestion is a read-only map preview, not leisure credit.
+{
+  cal.setClock({ dayIndex: 8, phase: "morning", currentMinutes: 490 });
+  const home = travel.getMapHome();
+  const places = [
+    { id: "park_near", name: "Park A", lat: home.lat - 0.004, lon: home.lon },
+    { id: "park_second", name: "Park B", lat: home.lat - 0.005, lon: home.lon },
+    { id: "park_far", name: "Park C", lat: home.lat - 0.021, lon: home.lon },
+    { id: "shop", name: "Butikk", lat: home.lat - 0.001, lon: home.lon }
+  ];
+  let free = true, canAdvance = true, job = null, meetingConflict = false;
+  const scope = { CivicationCalendar: cal, CivicationTravelState: travel,
+    CivicationState: { getActivePosition: () => job },
+    CivicationDayProgression: { inspect: () => ({ canAdvance }) },
+    CivicationCityMap: { get: id => id.startsWith("park_")
+      ? { mapFunction: "urban_nature_place", buildingTypeId: "building_urban_hill_park" } : null },
+    CivicationHistoryGoPlaceLayer: { getPlaces: () => places },
+    CivicationPlayerMeetForecast: { leisureArrivalWarning: (_arrival, placeId) => meetingConflict && placeId === "park_near" }
+  };
+  const document = { readyState: "loading", addEventListener() {}, querySelector: selector => free && selector.includes("[data-civi-free-morning]") };
+  vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"), { window: scope, document });
+  const bridge = scope.CivicationSpatialDayBridge;
+  const names = () => bridge.morningWalkSuggestions().map(p => p.id).join(",");
+  localStorage.writes.length = 0;
+  assert.equal(names(), "park_near,park_second");
+  assert.equal(bridge.morningWalkSuggestions()[0].travelMinutes, travel.previewMapTravel(places[0]).durationMinutes);
+  assert.equal(bridge.outdoorActivityQuote("park_near"), null);
+  meetingConflict = true;
+  assert.equal(names(), "park_second");
+  canAdvance = false;
+  assert.equal(names(), "");
+  canAdvance = true;
+  job = { career_id: "employed_fixture" };
+  assert.equal(names(), "");
+  job = null;
+  free = false;
+  assert.equal(names(), "");
+  free = true;
+  assert.deepEqual(localStorage.writes, []);
+  cal.setClock({ currentMinutes: 534 });
+  assert.equal(names(), "", "a walk needs time to arrive before the ordinary phase boundary");
+}
+
 // Activity forecast uses the real calendar and travel policy, but never
 // registers an activity, trip, appointment answer or calendar write.
 {

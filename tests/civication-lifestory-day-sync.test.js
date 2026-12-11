@@ -32,7 +32,7 @@ async function waitFor(fn, label) {
   }
   throw new Error("Timed out: " + label);
 }
-async function start({ resumedJobless = false } = {}) {
+async function start({ resumedJobless = false, finishedChapterDay = 0 } = {}) {
   const dom = new JSDOM('<!doctype html><body>'
     + '<header id="civiLifestoryHeaderStatus"></header>'
     + '<section id="civiLifestoryPanel"></section></body>', {
@@ -65,6 +65,16 @@ async function start({ resumedJobless = false } = {}) {
   window.CivicationMailEngine = { getInbox: () => [] };
   window.addEventListener("civi:workdayCompleted", () => { counters.workdayCompleted++; });
   for (const file of LOAD) {
+    if (finishedChapterDay && file.endsWith("/CivicationLifestoryUI.js")) {
+      const content = await window.CivicationLifestoryContent.loadContent("arbeidsledig");
+      const state = window.CivicationLifestoryState.createInitialState(content);
+      Object.assign(state, { dag: finishedChapterDay, livsdag: finishedChapterDay, kalenderDag: finishedChapterDay,
+        fase: "kveld", dagFerdig: true, spilteScener: content.scenes.map(scene => scene.id) });
+      assert.equal(window.CivicationLifestoryEndings.isFinalDay(state, content), true);
+      assert.equal(window.CivicationLifestoryRunner.hasPendingPrivateScenes(state, content), false);
+      window.CivicationLifestoryState.save(state);
+      window.CivicationCalendar.setClock({ dayIndex: finishedChapterDay, phase: "day_end", currentMinutes: 1380 });
+    }
     if (resumedJobless && file.endsWith("/CivicationLifestoryUI.js")) {
       const content = await window.CivicationLifestoryContent.loadContent("arbeidsledig");
       const state = window.CivicationLifestoryState.createInitialState(content);
@@ -78,7 +88,7 @@ async function start({ resumedJobless = false } = {}) {
   const panel = window.document.getElementById("civiLifestoryPanel");
   const current = () => JSON.parse(window.localStorage.getItem("civication_lifestory_v1"));
   const calendar = window.CivicationCalendar;
-  await waitFor(() => panel.querySelector(resumedJobless ? "[data-jobless-advance]" : "[data-lifestory-choice]") && current(), "Life Story first scene");
+  await waitFor(() => panel.querySelector(finishedChapterDay ? "[data-lifestory-next-day]" : resumedJobless ? "[data-jobless-advance]" : "[data-lifestory-choice]") && current(), "Life Story first scene");
   return {
     window, dom, panel, current, calendar, counters,
     setJob: pos => { activePosition = pos; },
@@ -531,6 +541,16 @@ async function main() {
   assert.ok(resumed.panel.querySelector("[data-lifestory-choice]"), "the same role-local day is playable in the afternoon");
   assert.equal(resumed.current().livsdag, 22);
   resumed.dom.window.close();
+  const end = await start({ finishedChapterDay: 30 });
+  const close = end.panel.querySelector("[data-lifestory-next-day]");
+  assert.match(close.textContent, /Start neste dag$/, "day 30 must not name day 21 or promise a weekly settlement");
+  assert.equal(close.disabled, false);
+  close.click();
+  await waitFor(() => end.calendar.getClock().dayIndex === 31 && end.current().kalenderDag === 31, "day after completed chapter");
+  assert.equal(end.current().livsdag, 30, "the finished story remains at its final authored day");
+  assert.equal(end.counters.weeklyFinalize, 1, "same canonical end-of-day accounting runs exactly once");
+  await delay(); // let the next-day click finish rendering before closing the DOM
+  end.dom.window.close();
   console.log("civication lifestory day sync ok (shell blocks, calendar rolls once, workday idempotent)");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
