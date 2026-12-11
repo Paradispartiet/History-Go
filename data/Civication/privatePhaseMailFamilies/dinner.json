@@ -107,62 +107,66 @@
     {
       "id": "private_dinner_venn_004",
       "topic": "sosialt liv",
-      "subject": "Middag med en venn?",
-      "summary": "En venn foreslår å spise sammen. Du velger om kvelden får selskap.",
+      "subject": "Hva kunne du laget til to?",
+      "summary": "Du får lyst til å lage noe enkelt til en venn en annen dag.",
       "situation": [
-        "En venn spør om dere skal dele en middag, hjemme eller ute.",
-        "Det koster litt planlegging, men gir en kveld med noe innhold.",
-        "Å dele et måltid er en enkel måte å holde vennskap ved like."
+        "Du trenger ikke rydde hele leiligheten eller øve på en ny rett for å be noen hjem.",
+        "Kanskje det holder med en gryte på bordet og brød til å få opp det siste av sausen. Det er en idé, ikke en avtale for i kveld."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Si ja og lag noe enkelt sammen · 45 spillmin",
-          "duration_minutes": 45,
-          "reply": "Jeg sier ja, vi finner ut av noe enkelt.",
+          "label": "Planlegg én enkel rett du kan dele · 5 spillmin",
+          "duration_minutes": 5,
+          "reply": "Jeg velger en gryterett som er lett å lage litt ekstra av.",
           "effect": 1,
           "tags": ["venner", "sosialt liv", "mat"],
-          "feedback": "Maten blir bedre med selskap, og kvelden får varme."
+          "feedback": "Du har en rett i tankene. Ingen er invitert, og du har ikke brukt penger."
         },
         {
           "id": "B",
-          "label": "Ta det som en rolig kveld alene · 30 spillmin",
-          "duration_minutes": 30,
-          "reply": "Jeg tar en stille kveld for meg selv i kveld.",
+          "label": "La middagsideen ligge",
+          "reply": "Jeg tar det ikke videre i kveld.",
           "effect": 0,
           "tags": ["hvile"],
-          "feedback": "En rolig kveld alene kan også være akkurat det du trenger."
+          "feedback": "Du har ikke lovet bort kvelden."
         }
       ]
     },
     {
       "id": "private_dinner_nettverk_profile_001",
       "topic": "nettverk",
-      "requiresAnyProfileTags": ["social", "people"],
-      "weightFrom": ["privatePhaseWeights.social", "capital.social"],
-      "subject": "En invitasjon fra en du har møtt",
-      "summary": "En kontakt fra et sted du tidligere besøkte spør om du vil møtes til middag.",
+      "requiresAnyProfileTags": [
+        "social",
+        "people"
+      ],
+      "weightFrom": [
+        "privatePhaseWeights.social",
+        "capital.social"
+      ],
+      "subject": "Ta opp tråden?",
+      "summary": "Hvis det er noen du kunne tenke deg å snakke mer med, kan du finne et enkelt sted å begynne.",
       "situation": [
-        "En kontakt fra et sted du tidligere besøkte spør om du vil møtes.",
-        "Det koster energi, men kan styrke nettverket ditt.",
-        "Du kjenner igjen følelsen: relasjoner bygges i akkurat slike valg."
+        "Det er lettere å ta kontakt når du har noe konkret å spørre om.",
+        "Kanskje finnes det en utstilling eller et sted i byen du kunne tatt utgangspunkt i, i stedet for bare å skrive at dere må finne på noe."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Si ja til middagen",
-          "reply": "Ja, la oss møtes til middag.",
+          "label": "Tenk ut et konkret samtaleemne · 5 spillmin",
+          "duration_minutes": 5,
+          "reply": "Jeg finner én ting jeg faktisk har lyst til å spørre om.",
           "effect": 1,
           "tags": ["nettverk", "sosialt liv", "venner"],
-          "feedback": "En god kveld, og båndet er blitt litt sterkere."
+          "feedback": "Du har en åpning til en framtidig samtale. Ingen melding er sendt."
         },
         {
           "id": "B",
-          "label": "Foreslå en annen dag",
-          "reply": "Ikke i kveld, men la oss finne en annen dag.",
+          "label": "Vent til du har noe på hjertet",
+          "reply": "Jeg tar kontakt når jeg vet hva jeg vil si.",
           "effect": 0,
           "tags": ["hvile", "tempo"],
-          "feedback": "Du holder døren åpen uten å tømme deg selv i kveld."
+          "feedback": "Ingen ny avtale eller melding."
         }
       ]
     },
