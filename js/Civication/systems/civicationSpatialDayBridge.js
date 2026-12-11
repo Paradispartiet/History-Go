@@ -1746,9 +1746,9 @@
       &&p.amountMinor===e.priceMinor;
   }
   function validateSharedCultureReceipt(r){
-    const def=Object.values(SOCIAL_ACTIVITY_KINDS).find(d=>d.eventId===r?.eventId);
+    const def=Object.values(SOCIAL_ACTIVITY_KINDS).find(d=>"eventId" in d && d.eventId===r?.eventId);
     const e=CULTURE_PROGRAM.find(x=>x.id===r?.eventId);
-    if(!def||!e||r.kind!==def.receiptKind||r.placeId!==e.placeId||r.startMinute!==e.startMinute
+    if(!def||!("phase" in def)||!e||r.kind!==def.receiptKind||r.placeId!==e.placeId||r.startMinute!==e.startMinute
       ||r.endMinute!==e.startMinute+e.duration||r.costNok!==e.priceMinor/100||r.phase!==def.phase)return false;
     if(e.priceMinor===0)return true;
     const ticketId=r.dayIndex+":culture-ticket:"+e.id;
