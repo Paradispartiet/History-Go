@@ -447,7 +447,10 @@
     if (!Number.isInteger(quote?.durationMinutes) || quote.durationMinutes < 1) return pendingPlan;
     if (clock.phase !== "day_end" && !bridge.canTakeAfterShiftPause?.()
         && !(late && quote.reason === "phase_tasks")) return pendingPlan;
-    return { home, quote, late, pending: !!trip, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
+    const stay = clock.friendOvernight;
+    const staying = stay?.dayIndex === clock.dayIndex && stay.placeId === here.placeId
+      && stay.arrivedAt === here.arrivedAt;
+    return { home, quote, late, staying, pending: !!trip, conflict: bridge.homeWalkConflict?.(home.id, quote.durationMinutes) };
   }
 
   function renderHomeWalk() {
@@ -463,7 +466,8 @@
       : plan.conflict ? `Går du hjem nå, kan det bli for knapt med tid til ${plan.conflict.title}.`
       : !quote ? "Gjør klar resten av hjemturen …"
       : quote.reason === "after_midnight"
-        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. Du kan avslutte dagen nå og våkne hjemme.`
+        ? `Ca. ${quote.durationMinutes} min til fots. Du ville vært hjemme rundt kl. ${minuteLabel(quote.arrivalMinute % 1440)}, etter midnatt. ${plan.staying
+          ? "Du har valgt å bli over hos Sara." : "Du kan avslutte dagen nå og våkne hjemme."}`
       : quote.reason === "phase_tasks" && plan.late ? "Gjør ferdig kveldens valg før du går hjem."
       : allowed && quote.resume ? `Ca. ${quote.durationMinutes} min igjen til Sagene. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`
       : allowed ? `Fra ${quote.fromName} til hjemmet på Sagene: ca. ${quote.durationMinutes} min til fots. Framme rundt kl. ${minuteLabel(quote.arrivalMinute)}.`

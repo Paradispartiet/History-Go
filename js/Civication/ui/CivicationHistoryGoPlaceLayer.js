@@ -1325,6 +1325,8 @@
         status.hidden = false;
         return;
       }
+      const guestTrip = /** @type {any} */ (window).CivicationSpatialDayBridge
+        ?.acceptedHomeVisitTarget?.(trip.place.id);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "civi-btn";
@@ -1342,9 +1344,10 @@
       cancel.addEventListener("click", () => {
         if (travel.cancelMapTrip?.()) document.getElementById("btnCiviDayMap")?.focus();
       });
-      status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
+      if (guestTrip) status.replaceChildren("Besøksreisen er på vent. Se Felles aktiviteter i Min dag. ", cancel);
+      else status.replaceChildren(`Reise til ${trip.place.name} på vent. `, button, " ", cancel);
       status.hidden = false;
-      if (refocus) button.focus({ preventScroll: true });
+      if (refocus) (guestTrip ? cancel : button).focus({ preventScroll: true });
       return;
     }
     const location = travel?.getCurrentLocation?.();
@@ -1356,11 +1359,13 @@
       return;
     }
     const home = location.origin === "simulated_home";
+    const guest = location.origin === "simulated_friend_home";
     const position = home ? "Hjemme på Sagene"
+      : guest && location.overnight ? "Du våknet hos Sara på Frogner"
       : `Sist ankommet: ${location.placeName} kl. ${clockLabel(location.calendarMinute)}`;
     const label = `${position} · Nå kl. ${clockLabel(clock.currentMinutes)}`;
     const bridge = /** @type {any} */ (window).CivicationSpatialDayBridge;
-    if (home || !location.placeId || typeof bridge?.openPlannedPlace !== "function") {
+    if (home || guest || !location.placeId || typeof bridge?.openPlannedPlace !== "function") {
       status.textContent = label;
       return;
     }
