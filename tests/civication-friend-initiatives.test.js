@@ -369,6 +369,39 @@ async function saraHomeVisit(outcome){
  assert.equal(guest.id,home);
  assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
  assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false,"only once dinner starts");
+ if(outcome==="missed"){
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"do not skip an earlier phase");
+   cal.setClock({phase:"evening",currentMinutes:1140});
+   let advanceCalls=0;
+   const controller=window.CivicationDayProgression;
+   const advance=controller.advancePhaseIfReady;
+   const inspect=controller.inspect;
+   controller.advancePhaseIfReady=async()=>{
+     advanceCalls++;
+     cal.setPhase("day_end");
+     return {advanced:true};
+   };
+   controller.inspect=()=>({canAdvance:false});
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"required choices still block");
+   controller.inspect=()=>({canAdvance:true});
+   window.CivicationPlayerMeetForecast={availableDeparture:()=>({id:"other-accepted-meet"})};
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"no skipping a second appointment");
+   delete window.CivicationPlayerMeetForecast;
+   assert.equal(advanceCalls,0);
+   assert.equal((await bridge.socialWalkAction(id,"finish_without_visit")).ok,true);
+   assert.equal(cal.getPhase(),"day_end");
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"stale button cannot advance days");
+   assert.equal(advanceCalls,1);
+   controller.advancePhaseIfReady=advance;
+   controller.inspect=inspect;
+   assert.equal(bridge.acceptedSocialWalks().find(p=>p.id===id).timeState,"elapsed");
+   assert.equal(bridge.getLeisureHistory().length,1);
+   assert.equal(messages.getSocialRelationship(sara.id),null);
+   assert.equal(travel.getState().travelLog.length,0);
+   assert.equal(wallet().balance,1000);
+   console.log("PASS: deliberately skipping a visit releases the evening without awards or travel");
+   return;
+ }
  cal.setClock({phase:"dinner",currentMinutes:1020});
  const outbound=travel.previewMapTravel(guest);
  assert.ok(outbound.durationMinutes>30);
@@ -414,7 +447,7 @@ async function saraHomeVisit(outcome){
 const { spawnSync } = require("node:child_process");
 const mode=process.argv[2];
 if(!mode){
- for(const choice of ["--starter","accept","decline","expire","home-decline","home-stay","home-default","home-leave"]){
+ for(const choice of ["--starter","accept","decline","expire","home-decline","home-stay","home-default","home-leave","home-missed"]){
    const isolated=spawnSync(process.execPath,[__filename,choice],{stdio:"inherit"});
    assert.equal(isolated.status,0,choice+" uses a clean calendar and inbox");
  }

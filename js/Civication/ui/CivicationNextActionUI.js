@@ -614,8 +614,8 @@
       if (appointment.travelMinutes === 0) {
         notes.push("Registrert framme ved " + place + ".");
       } else if (appointment.travelMinutes !== null) {
-        notes.push("Til " + place + ": " + appointment.travelMinutes
-          + " min standard reisetid fra nåværende posisjon.");
+        notes.push("Til " + place + ": ca. " + appointment.travelMinutes
+          + " min til fots herfra.");
         if (appointment.latestDeparture >= 0) {
           notes.push("Beregnet seneste avreise kl. " + label(appointment.latestDeparture) + ".");
         }

@@ -1945,6 +1945,11 @@
     const calendar = W.CivicationCalendar;
     const clock = calendar?.getClock?.();
     if (walk?.kind==="home_visit"&&action==="stay")return stayAtSara(walk,clock);
+    if (walk?.kind==="home_visit"&&action==="finish_without_visit") {
+      if (!canFinishEveningWithoutVisit(walk,clock)) return {ok:false,reason:"not_available"};
+      return W.CivicationDayProgression.advancePhaseIfReady().then(r=>r?.advanced===true
+        ? {ok:true,responseText:"Du avsluttet kvelden uten å besøke Sara."} : {ok:false,reason:"not_available"});
+    }
     if (!walk || walk.completed || (walk.phase !== clock?.phase && action!=="visit_travel")) return {ok:false,reason:"not_available"};
     if(fixedCultureEvent(walk.kind)){
       if (!Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
@@ -1993,6 +1998,19 @@
     try { W.dispatchEvent(new Event("updateProfile")); } catch {}
     scheduleRender();
     return {ok:true,minutes:end-clock.currentMinutes,completed:completing};
+  }
+
+  // Do not let the inbox skip an achievable invitation, but offer a
+  // deliberate exit instead of leaving Min dag with no usable next step.
+  function canFinishEveningWithoutVisit(walk,clock) {
+    const day=W.CivicationDayProgression;
+    if (walk?.kind!=="home_visit" || walk.completed || clock?.phase!=="evening"
+      || getCurrentAction() || !day?.advancePhaseIfReady || !day.inspect?.()?.canAdvance
+      || day.isAdvanceInFlight?.() || W.CivicationTravelState?.getActiveMapTrip?.()
+      || clock.cultureEventProgress?.dayIndex===clock.dayIndex
+      || W.CivicationPlayerMeetForecast?.availableDeparture?.()) return false;
+    if (acceptedSocialWalks().some(p=>p.id!==walk.id && !p.completed && p.timeState!=="elapsed")) return false;
+    return !cultureDayAgenda().some(q=>["later","depart_soon","depart_now","arrived","travelling"].includes(q.agendaStatus));
   }
 
   function travelToSara(walk,clock){
@@ -2240,10 +2258,13 @@
           ? '<small>'+escapeHtml(quote.latestDeparture < clock.currentMinutes
             ? "For sent til fots med dagens ganganslag."
             : "Dra senest kl. "+timeLabel(quote.latestDeparture)+" til fots (anslag).")+'</small>' : "";
+        const exit=canFinishEveningWithoutVisit(p,clock)
+          ? '<small>Avslutter du kvelden nå, blir det ikke noe besøk hos Sara.</small>'
+            +button(p.id,"finish_without_visit","Avslutt kvelden uten besøket") : "";
         return '<li><strong>'+escapeHtml((socialActivityDefinition(p.kind)?.label||"Avtale")+" med "+(socialActorName(p)||"en venn"))+'</strong><small>'
           +escapeHtml(p.placeName+" · "+timeLabel(p.startMinute)+"–"+timeLabel(p.endMinute))+'</small><small>'
-          +escapeHtml(p.completed?"Gjennomført":p.timeState==="in_progress"?"Pågående arrangement":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":"Tidspunktet passerte uten registrert gjennomføring")
-          +'</small>'+diningLabel(p)+departure+warning+controls+cancelButton(p)+'</li>';
+          +escapeHtml(p.completed?"Gjennomført":p.timeState==="in_progress"?"Pågående arrangement":p.timeState==="upcoming"?"Bekreftet avtale":p.timeState==="current"?"Avtaletid nå":p.kind==="home_visit"?"Du besøkte ikke Sara denne kvelden.":"Tidspunktet passerte uten registrert gjennomføring")
+          +'</small>'+diningLabel(p)+departure+warning+controls+exit+cancelButton(p)+'</li>';
       }).join("")+'</ul>';
     const starter=walks.find(p=>isPlannedParkWalk(p)&&!p.completed&&p.timeState!=="elapsed");
     const catalog=W.CivicationHistoryGoPlaceLayer;
