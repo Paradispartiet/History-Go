@@ -1,8 +1,8 @@
-name: People batch 003 identity pilot (artifact only)
+name: People batch 001 identity recheck (artifact only)
 
 on:
   push:
-    branches: ['people/factory-batch-003-identity-pilot']
+    branches: ['people/factory-batch-001-identity-recheck']
     paths:
       - '.github/workflows/people-batch-003-identity-pilot.yml'
 
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: people-image-batch-003-identity-pilot
+  group: people-image-batch-001-identity-recheck
   cancel-in-progress: false
 
 env:
@@ -373,6 +373,9 @@ jobs:
           const summary = {
             selectedPeople: selectedIds,
             processedPeople,
+            peopleWithCandidates: candidatePeople.size,
+            peopleWithoutCandidates: selectedIds.filter(id => !candidatePeople.has(id)),
+            identityCounts: scopedCandidates.reduce((counts, row) => { const key = row.identity?.status || 'missing'; counts[key] = (counts[key] || 0) + 1; return counts; }, {}),
             candidates: candidateCount,
             lookupErrors: lookupErrorCount,
             wikidataIds: [...wikidataIds].sort(),
