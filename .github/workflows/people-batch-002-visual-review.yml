@@ -1,0 +1,37 @@
+name: People batch 002 visual review (artifact only)
+on:
+  push:
+    branches: ['people/batch-002-visual-review']
+    paths:
+      - '.github/workflows/people-batch-002-visual-review.yml'
+      - 'scripts/prepare-people-batch-002-review.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: people-batch-002-visual-review
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --check scripts/prepare-people-batch-002-review.mjs
+      - run: node scripts/prepare-people-batch-002-review.mjs
+      - name: Verify no tracked files changed
+        if: always()
+        run: git diff --exit-code HEAD --
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: people-batch-002-visual-review
+          path: tmp/people-batch-002-review/
+          if-no-files-found: error
+          retention-days: 30
