@@ -352,7 +352,7 @@ assert.equal(cal.getClock().dayIndex, 7);
   canAdvance = false;
   assert.equal(names(), "");
   canAdvance = true;
-  job = { career_id: "renholder" };
+  job = { career_id: "employed_fixture" };
   assert.equal(names(), "");
   job = null;
   free = false;
