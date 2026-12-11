@@ -467,8 +467,10 @@
     if (item.deleted === true || item.archived === true || item.resolved === true) return false;
     const status = normalize(item.status || "pending");
     if (status !== "pending" && status !== "open") return false;
-    // Do not show an already answered legacy inbox copy as today's next step.
-    return !window.CivicationDayProgression?.isPreviouslyAnsweredInboxItem?.(item);
+    // A legacy copy can remain in history without demanding a new response.
+    const progression = window.CivicationDayProgression;
+    return !progression?.isPreviouslyAnsweredInboxItem?.(item)
+      && !progression?.isOutsidePrivateInboxDay?.(item);
   }
 
   function hasChoices(item) {

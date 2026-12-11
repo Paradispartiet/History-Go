@@ -186,6 +186,22 @@ let inbox = [{ status: "pending", event: { id: "event-1", subject: "Svar på nab
 global.CivicationMailEngine = { getInbox() { return inbox; } };
 assert.strictEqual(renderAndReadFocus(), "Åpen sak i dagens fase", "pending inbox focus is summarized instead of duplicating the mail title");
 
+// The legacy pending-event lookup can still return a dated historical copy.
+const stalePrivateMail = { status: "pending", event: { id: "morning__calendar_day_31",
+  status: "pending", source_type: "daily_private_phase", subject: "En tidligere spilldag" } };
+global.CivicationCalendar = { getClock: () => ({ dayIndex: 32 }) };
+vm.runInThisContext(read("js/Civication/systems/day/dayProgressionController.js"));
+global.HG_CiviEngine = { getPendingEvent: () => stalePrivateMail };
+inbox = [stalePrivateMail];
+window.dispatchEvent(new Event("civi:dayReady"));
+assert.strictEqual(global.document.getElementById("civiDashFocus").textContent, "Mål: Akershus festning",
+  "restored inbox must refresh the dashboard and not mask the current route");
+assert.strictEqual(global.document.getElementById("civiDashInbox").textContent, "0");
+inbox = [{ status: "pending", event: { ...stalePrivateMail.event, id: "morning__calendar_day_32" } }];
+assert.strictEqual(renderAndReadFocus(), "Åpen sak i dagens fase", "the current day's mail still takes priority");
+assert.strictEqual(global.document.getElementById("civiDashInbox").textContent, "1");
+delete global.HG_CiviEngine;
+
 inbox = [];
 destination = { placeId: "mangler_navn" };
 window.dispatchEvent(new CustomEvent("civi:travelDestinationSet", { detail: { destination } }));

@@ -277,7 +277,8 @@
   }
 
   function isOpenInboxItem(item) {
-    if (!item || typeof item !== "object") return false;
+    if (!item || typeof item !== "object"
+        || window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item)) return false;
 
     const wrapperStatus = String(item.status || "").toLowerCase();
     const wrapperResolved = item.resolved === true;
@@ -302,7 +303,7 @@
   function getPendingLabel(inbox) {
     const pending = /** @type {any} */ (window.HG_CiviEngine?.getPendingEvent?.());
     const fallbackItem = Array.isArray(inbox) ? inbox.find(isOpenInboxItem) : null;
-    const event = pending?.event || fallbackItem?.event || fallbackItem || null;
+    const event = (isOpenInboxItem(pending) ? pending.event : null) || fallbackItem?.event || fallbackItem || null;
 
     if (!event) return NO_FOCUS_LABEL;
 
@@ -395,12 +396,14 @@
   document.addEventListener("DOMContentLoaded", scheduleRender);
   // The layered shell may restore the story before it has its calendar.
   // Refresh only the header when that calendar catches up or moves.
-  ["civi:dayReady", "civi:dayCalendarReady", "civi:dayPhaseChanged", "civi:leisureActivityChanged", "pageshow"]
+  ["civi:dayCalendarReady", "civi:dayPhaseChanged", "civi:leisureActivityChanged", "pageshow"]
     .forEach(name => window.addEventListener(name, () => updateHeaderStatus()));
 
   [
     "civi:dataReady",
     "civi:booted",
+    // The inbox/calendar rules load after the lightweight dashboard.
+    "civi:dayReady",
     "updateProfile",
     "civi:inboxChanged",
     "civi:homeChanged",
