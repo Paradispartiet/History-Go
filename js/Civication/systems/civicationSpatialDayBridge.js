@@ -1622,13 +1622,33 @@
       : "");
   }
 
+  let leisureDiscoveryRequested = false;
+  function showLeisureDiscovery() {
+    leisureDiscoveryRequested = true;
+    decorateLeisure();
+    const section = document.getElementById(LEISURE_ID);
+    if (!section) return false;
+    const layer = W.CivicationHistoryGoPlaceLayer;
+    if (layer?.getPlaces?.() === null) layer.ensureLoaded?.();
+    section.focus({ preventScroll: true });
+    section.scrollIntoView?.({ block: "start" });
+    return true;
+  }
+
   function decorateLeisure() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
     const old = panel.querySelector("#" + LEISURE_ID);
     const suggestions = nearbyLeisurePlaces();
     const morning = morningWalkSuggestions();
-    const culture=cultureEventsHtml(old?.querySelector("[data-civi-upcoming-programme]")?.open===true);
+    const programmeHtml=cultureEventsHtml(old?.querySelector("[data-civi-upcoming-programme]")?.open===true);
+    const clock = W.CivicationCalendar?.getClock?.();
+    const culture = programmeHtml || (leisureDiscoveryRequested ? '<h4>Arrangementer</h4><p class="muted">'
+      + (validCultureDate(W.CivicationCalendar?.getGameDate?.(clock?.dayIndex))
+        ? "Ingen registrerte arrangementer de neste 14 spilldagene."
+        : "Spilldatoen er ikke tilgjengelig ennå.") + '</p>' : "");
+    const mapLink = leisureDiscoveryRequested && !suggestions.length && !morning.length
+      ? '<button type="button" class="civi-spatial-map-btn" data-civi-leisure-explore>Utforsk kartet</button>' : "";
     if (!suggestions.length && !morning.length && !culture) { old?.remove(); return false; }
     const morningHtml = morning.length
       ? '<h4>En liten tur før lunsj?</h4><ul>'
@@ -1643,11 +1663,12 @@
         + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " min gange (anslag)")
           + " · " + p.phaseMinutesAfterTravel + " min igjen i fasen etter reise")
         + '</small></span><button type="button" class="civi-spatial-map-btn" data-civi-leisure-place="'
-        + escapeHtml(p.id) + '">Se sted</button>' + Object.keys(LEISURE_ACTIVITIES).map(kind => outdoorActivityHtml(p, kind)).join("") + '</li>').join("") + '</ul>':"");
+        + escapeHtml(p.id) + '">Se sted</button>' + Object.keys(LEISURE_ACTIVITIES).map(kind => outdoorActivityHtml(p, kind)).join("") + '</li>').join("") + '</ul>':"") + mapLink;
     if (old && old.innerHTML === html) return true;
     const section = old || document.createElement("section");
     section.id = LEISURE_ID;
     section.setAttribute("aria-label", "Arrangementer og steder å utforske");
+    section.setAttribute("tabindex", "-1");
     section.innerHTML = html;
     if (!old) panel.appendChild(section);
     return true;
@@ -2467,6 +2488,13 @@
   function handleClick(event) {
     const target = event?.target;
     if (!target?.closest) return;
+    if (target.closest("[data-civi-leisure-explore]")) {
+      event.preventDefault();
+      const map = document.getElementById("btnCiviMap");
+      map?.click();
+      map?.focus({ preventScroll: true });
+      return;
+    }
     const historyBtn = target.closest("[data-civi-history-more], [data-civi-history-collapse]");
     if (historyBtn) {
       event.preventDefault();
@@ -2705,6 +2733,7 @@
     renderMapLayer,
     decorateNextAction,
     decorateMinDay,
+    showLeisureDiscovery,
     scheduleRender,
     boot
   };
