@@ -415,6 +415,16 @@ test("Min dag forecasts both journeys from the museum without recording a trip",
   assert.equal(bridge.afterShiftRoutePlan(),null,"no routes during a shift");
   s.completeToday();
   const before=JSON.stringify(s.travel.getState());
+  assert.equal(bridge.setCulturePlan(eventId,false).ok,true);
+  const free=bridge.afterShiftRoutePlan();
+  assert.equal(free.appointment,null);
+  assert.equal(free.activity.title,"Leseøkt");
+  assert.equal(free.activity.minutes,30);
+  assert.equal(free.finishMinute,1056);
+  phaseEnd=1056;
+  assert.equal(bridge.afterShiftRoutePlan(),null,"do not offer reading through a phase boundary");
+  phaseEnd=1140;
+  assert.equal(bridge.setCulturePlan(eventId,true).ok,true);
   const routes=bridge.afterShiftRoutePlan();
   assert.equal(routes.appointment.placeId,cinema.id);
   assert.equal(routes.detour.firstMinutes,6);

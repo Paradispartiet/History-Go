@@ -451,16 +451,29 @@
   }
 
   let calendarAdvanceInFlight = false;
+  function calendarWaitDestination(phase, attr) {
+    const progression = window.CivicationDayProgression;
+    const phases = window.CivicationCalendar?.DAY_PHASES || [];
+    const from = phases.indexOf(window.CivicationCalendar?.getPhase?.());
+    const to = phases.indexOf(phase);
+    const followsQueue = attr === "museum-private" || attr === "cleaning-calendar" || usesJoblessPrivateFallback();
+    const queued = followsQueue && from >= 0 && to > from
+      ? phases.slice(from + 1, to).find(step => progression?.getOpenItemsForPhase?.(step)?.length)
+      : null;
+    const bridge = window.CivicationSpatialDayBridge;
+    const advice = bridge?.culturePhaseAdvanceAdvice?.(queued || phase);
+    const laterPlan = queued && !advice ? bridge?.culturePhaseAdvanceAdvice?.(phase) : null;
+    return { stop: advice?.phase || queued || phase, advice, laterPlan };
+  }
+
   function renderCalendarWait(phase, scene = null) {
     const attr = calendarWaitKind(scene) || (isJoblessStoryDay() ? "jobless" : mappedStoryRhythmKind(scene));
     const progression = window.CivicationDayProgression;
     const inspection = progression?.inspect?.();
     const ready = inspection?.canAdvance;
     const waitingForPrivateDay = inspection?.reason === "restoring_private_day";
-    const advice = window.CivicationSpatialDayBridge?.culturePhaseAdvanceAdvice?.(phase);
+    const { stop: displayPhase, advice, laterPlan } = calendarWaitDestination(phase, attr);
     const phases = window.CivicationCalendar?.DAY_PHASES || [];
-    const from = phases.indexOf(inspection?.phase);
-    const to = phases.indexOf(phase);
     const ownsWait = ownsCalendarWait();
     const freeDay = usesJoblessPrivateFallback();
     const work = window.CivicationWorkdayRuntime?.getRuntime?.();
@@ -482,18 +495,13 @@
       + escapeHtml(workAction.id) + '">' + (canonicalSlot === "primary_work_mail"
         ? "Åpne arbeidsoppgaven" : "Åpne neste gjøremål") + '</button>' : "";
 
-    // The next story is later, but the ordinary day still stops at an open
-    // phase in between. Describe that stop, without altering progression.
-    const intervening = (attr === "museum-private" || attr === "cleaning-calendar" || freeDay) && !advice && from >= 0 && to > from
-      ? phases.slice(from + 1, to).find(step => progression?.getOpenItemsForPhase?.(step)?.length)
-      : null;
-    const displayPhase = advice?.phase || intervening || phase;
     const target = { forenoon: "formiddagen", workday: "arbeidsdagen", lunch: "lunsjen", afternoon: "ettermiddagen", dinner: "middagstid", evening: "kvelden", day_end: "dagslutt" }[displayPhase];
     const label = advice?.warning ? "Fortsett likevel til " + target
       : displayPhase === "day_end" && !advice ? "Avslutt dagen" : "Fortsett til " + target;
-    const planNote = advice ? '<p>' + escapeHtml(advice.warning
-      ? "Går du videre nå, rekker du ikke " + advice.title + "."
-      : "Dagen stopper før avreise til " + advice.title + ".") + '</p>' : "";
+    const plan = advice || laterPlan;
+    const planNote = plan ? '<p>' + escapeHtml(advice?.warning
+      ? "Går du videre nå, rekker du ikke " + plan.title + "."
+      : "Dagen stopper før avreise til " + plan.title + ".") + '</p>' : "";
     const currentPhaseTitle = freeDay && !advice && (!ready || !ownsWait)
       ? { morning: "Morgen", forenoon: "Formiddag", workday: "Arbeidsdag", lunch: "Lunsj",
           afternoon: "Ettermiddag", dinner: "Middag", evening: "Kveld" }[inspection?.phase || window.CivicationCalendar?.getPhase?.()]
@@ -527,24 +535,25 @@
         : !ready && window.CivicationNextActionUI?.open
           ? (nextWork || '<p>Se om det er en melding eller oppgave å følge opp før du går videre.</p><button class="civi-btn primary" type="button" data-lifestory-next-action>Se hva som gjenstår</button>')
           : '<button class="civi-btn primary" type="button" data-' + attr + '-advance="' + phase + '"'
+          + ' data-calendar-destination="' + displayPhase + '"'
           + (advice ? ' data-calendar-stop="' + advice.phase + '" data-calendar-skip="' + String(advice.warning) + '"' : '')
           + (calendarAdvanceInFlight ? ' disabled' : '') + '>' + label + '</button>')
       + '</section>';
   }
 
-  async function advanceCalendarTo(target, panel, keyboardActivated, renderedStop, renderedSkip) {
+  async function advanceCalendarTo(target, panel, keyboardActivated, renderedStop, renderedSkip, renderedDestination = null) {
     if (calendarAdvanceInFlight || !ownsCalendarWait() || window.CivicationSpatialDayBridge?.activeCultureWindow?.()) return;
     const cal = window.CivicationCalendar;
     const progression = window.CivicationDayProgression;
     const day = getShellDay();
     const phases = cal?.DAY_PHASES || [];
-    const advice = window.CivicationSpatialDayBridge?.culturePhaseAdvanceAdvice?.(target);
-    if ((advice?.phase || null) !== renderedStop || (advice ? String(advice.warning) : null) !== renderedSkip) {
+    const story = window.CivicationLifestoryRunner.getView(state, content);
+    const { stop, advice } = calendarWaitDestination(target, calendarWaitKind(story.scene));
+    if ((renderedDestination && stop !== renderedDestination) || (advice?.phase || null) !== renderedStop || (advice ? String(advice.warning) : null) !== renderedSkip) {
       render();
       return;
     }
-    const to = phases.indexOf(advice?.phase || target);
-    const story = window.CivicationLifestoryRunner.getView(state, content);
+    const to = phases.indexOf(stop);
     if (to < 0 || (target === "day_end" ? !story.dagFerdig : storyWaitPhase(story.scene) !== target)) return;
     calendarAdvanceInFlight = true;
     render();
@@ -3152,7 +3161,8 @@
         event.preventDefault();
         advanceCalendarTo(phaseAdvance.getAttribute("data-jobless-advance") || phaseAdvance.getAttribute("data-retail-advance")
           || phaseAdvance.getAttribute("data-museum-private-advance") || phaseAdvance.getAttribute("data-cleaning-calendar-advance"), panel, event.detail === 0,
-          phaseAdvance.getAttribute("data-calendar-stop"), phaseAdvance.getAttribute("data-calendar-skip"));
+          phaseAdvance.getAttribute("data-calendar-stop"), phaseAdvance.getAttribute("data-calendar-skip"),
+          phaseAdvance.getAttribute("data-calendar-destination"));
         return;
       }
       const nextActionButton = target.closest("[data-lifestory-next-action]");

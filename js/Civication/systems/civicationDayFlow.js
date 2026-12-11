@@ -308,7 +308,7 @@
     if (!plan) return false;
     const map = /** @type {any} */ (window.CivicationSpatialDayBridge);
     const route = map?.afterShiftRoutePlan?.();
-    if (route && !route.detour.ok) return false;
+    if (route?.appointment && !route.detour.ok) return false;
     return map?.openPlannedPlace?.({
       place_id: plan.destination.id, label: plan.destination.name, purpose: "leisure"
     }) === true;
@@ -343,7 +343,7 @@
     const focus = doc.activeElement === section.querySelector("[data-civi-after-shift-direct]") ? "direct"
       : section.contains(doc.activeElement) ? "detour" : null;
     section.replaceChildren(description);
-    if (route) {
+    if (route?.appointment) {
       const a = route.appointment;
       description.textContent = `Vakta er ferdig. Neste: ${a.title}, ${a.placeName}, kl. ${minuteLabel(a.startMinute)}.`;
       // A real arrival still requires the normal confirmation on the map.
@@ -364,18 +364,21 @@
           ? `Avstikkeren blir for lang når du også må sette av minst ${route.prep.minutes} min til dagens gjøremål.`
         : route.detour.conflictTitle ? `Avstikkeren får ikke plass før ${route.detour.conflictTitle}.`
         : "Avstikkeren kan ikke bekreftes med tiden og gjøremålene som gjenstår.";
-      const directText = a.walking === 0 ? "Du er allerede på møtestedet."
+      const visitOpensLater = a.homeVisitId && !["dinner", "evening"].includes(getCurrentPhase());
+      const directText = visitOpensLater ? "Du kan gå til Sara fra middagsfasen."
+        : a.walking === 0 ? "Du er allerede på møtestedet."
         : a.walking === null ? "Gangtid for direkte rute er ikke tilgjengelig."
         : route.direct.ok ? `${a.walking} min til fots. Ankomst ca. kl. ${minuteLabel(route.direct.arrivalMinute)}. Dra senest kl. ${minuteLabel(a.latestDeparture)}.`
         : route.prep.minutes > 0 && route.now + route.prep.minutes > a.latestDeparture
           ? "Du rekker ikke både gjøremålene og starten etter ganganslaget."
         : route.now > a.latestDeparture ? "Det er for sent å rekke starten til fots etter ganganslaget."
-        : "Ordne gjøremålene som står i veien før du drar.";
+        : route.direct.reason === "phase_tasks" ? "Gjør ferdig det åpne valget før du drar."
+        : "Direkteruten kan ikke bekreftes akkurat nå.";
       const options = doc.createElement("div");
       options.className = "civi-museum-route-options";
       for (const [key,title,copy,allowed] of [
         ["detour",samePlace ? "Med en pause før avtalen" : "Med avstikker",detourText,route.detour.ok],
-        ["direct","Rett dit",directText,route.direct.ok]
+        ["direct","Rett dit",directText,route.direct.ok && !visitOpensLater]
       ]) {
         const option = doc.createElement("div"), heading = doc.createElement("strong"), info = doc.createElement("p");
         heading.textContent = String(title);
@@ -391,11 +394,17 @@
             action.addEventListener("click", openAfterShift);
           } else {
             action.dataset.civiAfterShiftDirect = "1";
-            action.textContent = `Vis ${a.placeName} på kartet`;
+            action.textContent = a.homeVisitId ? "Vis avreisen til Sara" : `Vis ${a.placeName} på kartet`;
             action.addEventListener("click", () => {
               const current = map?.afterShiftRoutePlan?.();
-              if (!current?.direct.ok || current.appointment.placeId !== a.placeId
+              if (!current?.direct?.ok || current.appointment.placeId !== a.placeId
                   || current.appointment.startMinute !== a.startMinute) return;
+              if (a.homeVisitId) {
+                if (current.appointment.homeVisitId !== a.homeVisitId) return;
+                const departure = doc.querySelector('[data-civi-walk-action="visit_travel"][data-civi-walk-id="' + CSS.escape(a.homeVisitId) + '"]');
+                departure?.focus();
+                return;
+              }
               map.openPlannedPlace({ place_id: a.placeId, label: a.placeName, purpose: "activity" });
             });
           }
@@ -415,6 +424,9 @@
       const button = doc.createElement("button");
       button.type = "button";
       button.className = "civi-btn";
+      if (route?.activity) {
+        description.textContent += ` Der kan du velge ${route.activity.title.toLowerCase()} · ${route.activity.minutes} min · 0 kr i spillet. Går du nå, er du ferdig ca. kl. ${minuteLabel(route.finishMinute)}.`;
+      }
       button.dataset.civiAfterShift = "1";
       button.textContent = `Se turen til ${plan.destination.name}`;
       button.addEventListener("click", openAfterShift);
