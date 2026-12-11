@@ -8,7 +8,7 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync(path.join(__dirname, "../js/Civication/systems/day/dayProgressionController.js"), "utf8");
 const selector = fs.readFileSync(path.join(__dirname, "../js/Civication/systems/civicationNextActionSelector.js"), "utf8");
-function load(rows, mails, dayIndex = 1) {
+function load(rows, mails, dayIndex = 1, queueDay = dayIndex, fallback = false) {
   const window = {
     CivicationCalendar: {
       DAY_PHASES: ["morning", "workday", "day_end"],
@@ -16,8 +16,9 @@ function load(rows, mails, dayIndex = 1) {
       getPhaseLabel: () => "Morgen",
       getClock: () => ({ dayIndex })
     },
-    CivicationDailyMailBuilder: { inspect: () => ({ runtime: { items: rows } }) },
+    CivicationDailyMailBuilder: { inspect: () => ({ runtime: { items: rows, calendar_day: queueDay } }) },
     CivicationMailEngine: { getInbox: () => mails },
+    CivicationLifestoryUI: { usesJoblessPrivateFallback: () => fallback },
     CivicationState: { getState: () => ({ consumed: {} }) },
     CivicationEventChannels: { getMessageChannel: ev => ev.mail_class === "daily_workday" ? "job" : "private" }
   };
@@ -62,4 +63,11 @@ assert.equal(yesterday.status,"pending","do not rewrite an older save or claim t
 const personal = { ...yesterday, event: { ...yesterday.event, source_type: "authored_personal_note" } };
 assert.equal(load([], [personal], 31).CivicationNextActionSelector.getCurrent()?.id, personal.event.id,
   "unrelated personal correspondence is not time-limited by this rule");
+const restoring = load([], [yesterday], 31, 30, true).CivicationDayProgression.inspect();
+assert.equal(restoring.canAdvance, false, "an old queue does not complete the new private day");
+assert.equal(restoring.reason, "restoring_private_day");
+assert.equal(load([], [], 31, 31, true).CivicationDayProgression.inspect().canAdvance, true,
+  "an empty current queue may advance normally");
+assert.equal(load([], [], 31, 30).CivicationDayProgression.inspect().canAdvance, true,
+  "other day rhythms do not acquire the private fallback gate");
 console.log("Civication day/inbox action count regression passed");

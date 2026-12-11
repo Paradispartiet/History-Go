@@ -160,7 +160,7 @@ test("if a chapter still ends in summary, give summary a focus landing point", a
   assert.equal(actions.scroll, 1);
 });
 
-function mappedEvening({ source = "museum_commute_pilot", finished = true, holds = false,
+function mappedEvening({ restoringPrivate = false, source = "museum_commute_pilot", finished = true, holds = false,
   eveningMail = false, morningMail = false, joblessFallback = false,
   activeCulture = false, calendarDay = 28, startPhase = "dinner", minute = null, lunchAt = null, lunchMail = false } = {}) {
   // Exercise the same phase renderer and click handler used by Min dag.
@@ -180,7 +180,9 @@ function mappedEvening({ source = "museum_commute_pilot", finished = true, holds
           ? { warning: true, phase: "day_end", title: "Kampen på Jordal" } : null
       },
       CivicationDayProgression: {
-        inspect: () => ({ phase, canAdvance: !(phase === "evening" && eveningMail) && !(phase === "morning" && morningMail) }),
+        inspect: () => ({ phase,
+          reason: restoringPrivate ? "restoring_private_day" : null,
+          canAdvance: !restoringPrivate && !(phase === "evening" && eveningMail) && !(phase === "morning" && morningMail) }),
         getOpenItemsForPhase: phase => phase === "lunch" && lunchMail ? [{ id: "lunch" }] : [],
         advancePhaseIfReady: async () => { advances++; phase = phases[phases.indexOf(phase) + 1]; return { advanced: true }; }
       },
@@ -255,4 +257,14 @@ test("a free morning shows the live clock and the next stop without advancing", 
     assert.match(menu, /Fortsett til lunsjen/);
     assert.equal(day.advances(), 0);
   }
+});
+
+test("a private morning with yesterday's queue loading shows no premature advance", async () => {
+  const day = mappedEvening({ startPhase: "morning", joblessFallback: true, restoringPrivate: true });
+  const menu = day.renderCalendarWait("day_end");
+  assert.match(menu, /<h3>Morgen<\/h3>/);
+  assert.match(menu, /role="status">Henter dagens hendelser/);
+  assert.doesNotMatch(menu, /data-jobless-advance|data-lifestory-next-action|Kvelden er ferdig/);
+  await day.advanceCalendarTo("day_end", null, false, null, null);
+  assert.equal(day.advances(), 0);
 });

@@ -343,8 +343,16 @@
 
     // The calendar and selector load ahead of the day queue. A saved queue
     // that is not readable yet is not an empty or completed day.
-    const restoringDayEnd = phase === "day_end" && !getBuilderInspect()
+    const builder = getBuilderInspect();
+    const restoringDayEnd = phase === "day_end" && !builder
       && Array.isArray(window.CivicationState?.getState?.()?.mail_day_runtime_v1?.items);
+    // After rollover the previous day's private queue can still be here.
+    // No choices in that queue does not mean the new morning is finished.
+    const queue = builder?.runtime;
+    const restoringPrivateDay = phase !== "day_end"
+      && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true
+      && (!Array.isArray(queue?.items)
+        || (Number.isInteger(queue.calendar_day) && queue.calendar_day !== getDayIndex()));
     const travel = window.CivicationTravelState;
     const homeId = travel?.getMapHome?.()?.id;
     const homeWalkPending = phase === "day_end" && homeId
@@ -355,6 +363,9 @@
     } else if (restoringDayEnd) {
       canAdvance = false;
       reason = "restoring_day_end";
+    } else if (restoringPrivateDay) {
+      canAdvance = false;
+      reason = "restoring_private_day";
     } else if (!nextPhase) {
       canAdvance = false;
       reason = "at_last_phase";

@@ -453,6 +453,7 @@
     const progression = window.CivicationDayProgression;
     const inspection = progression?.inspect?.();
     const ready = inspection?.canAdvance;
+    const waitingForPrivateDay = inspection?.reason === "restoring_private_day";
     const advice = window.CivicationSpatialDayBridge?.culturePhaseAdvanceAdvice?.(phase);
     const phases = window.CivicationCalendar?.DAY_PHASES || [];
     const from = phases.indexOf(inspection?.phase);
@@ -490,7 +491,7 @@
       + (freeMorning ? ' data-civi-free-morning' : '') + '>'
       + '<h3>' + heading + '</h3>'
       + planNote + morningNote
-      + (!ownsWait
+      + (!ownsWait || waitingForPrivateDay
         ? '<p role="status">Henter dagens hendelser …</p>'
         : !ready && window.CivicationNextActionUI?.open
           ? '<p>Se om det er en melding eller oppgave å følge opp før du går videre.</p><button class="civi-btn primary" type="button" data-lifestory-next-action>Se hva som gjenstår</button>'

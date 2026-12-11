@@ -283,6 +283,9 @@
     const eventObj = eventOfInboxItem(item) || {};
     const status = norm(item.status || eventObj.status || "pending").toLowerCase();
     if (status !== "pending" && status !== "open") return false;
+    // The selector and phase gate already exclude these dated copies.
+    // Leaving them visible in history must not block building today's queue.
+    if (window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item)) return false;
 
     const choices = Array.isArray(eventObj.choices) ? eventObj.choices : [];
     if (choices.length > 0) return true;
