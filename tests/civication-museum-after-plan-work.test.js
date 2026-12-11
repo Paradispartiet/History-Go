@@ -380,3 +380,40 @@ test('an opening museum shift keeps the planned case, group and one practical ta
   primary.mail_plan_meta.step_index = 1;
   assert.ok(work(await b.buildQueue(active, { date: '2026-12-11' })).some(row => row.slot === 'people_ping'));
 });
+
+test('Sara follows up on the actual earlier answer and gives the second shift one focus', async () => {
+  const f = plan.planned_shift_followup;
+  const source = require('../data/Civication/mailFamilies/kunst/people/kunst_publikum_og_formidling_people.json')
+    .families.flatMap(family => family.mails).find(mail => mail.id === f.mail_id);
+  const candidate = { ...source, source_type: 'planned',
+    mail_plan_meta: { plan_id: plan.id, step_index: 1 } };
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole = async () => [candidate];
+  gameDay = 32;
+  const previous = { id: f.previous_mail_id, source_type: 'planned', plan_id: plan.id, step_index: 0 };
+  const queue = async (history, roleScope = role) => {
+    state = {mail_runtime_v1: {role_scope: roleScope, role_plan_id: plan.id, step_index: 1, history}};
+    return b.buildQueue(active, {date: '2026-12-11'});
+  };
+  const work = q => q.items.filter(row => ['forenoon', 'workday'].includes(row.phase));
+  const qa = await queue([{...previous, choice_id: 'A'}]);
+  assert.equal(work(qa).length, 1);
+  const a = work(qa)[0].event;
+  assert.match(a.situation[0], /spørsmålet du noterte/);
+  assert.equal(a.id, candidate.id);
+  assert.equal(a.daily_mail_meta.advances_role_plan, true);
+  assert.deepEqual(a.mail_plan_meta, candidate.mail_plan_meta);
+  assert.deepEqual(a.choices.map(({id, effect, effects, tags}) => ({id, effect, effects, tags})),
+    source.choices.map(({id, effect, effects, tags}) => ({id, effect, effects, tags})));
+  assert.ok(qa.items.some(row => row.slot === 'go_to_work'));
+  assert.ok(qa.items.some(row => row.phase === 'lunch'));
+  const alt = work(await queue([{...previous, choice_id: 'B'}]))[0].event;
+  assert.match(alt.situation[0], /mest sannsynlig/);
+  assert.notEqual(a.situation[0], alt.situation[0]);
+  assert.deepEqual(a.choices, alt.choices);
+  for (const q of [await queue([]), await queue([{...previous, step_index: 3, choice_id: 'A'}]),
+    await queue([{...previous, choice_id: 'B'}], 'other_role')]) {
+    assert.match(work(q)[0].event.situation[0], /^Sara venter ved bildet/);
+  }
+  candidate.mail_plan_meta.step_index = 2;
+  assert.equal(work(await queue([]))[0].event.subject, source.subject);
+});

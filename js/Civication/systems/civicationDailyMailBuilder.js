@@ -1572,6 +1572,30 @@
       choices: changedShift?.choices || source.choices, situation };
   }
 
+  function projectPlannedShiftFollowup(plan, mail, state, roleScope) {
+    const followup = plan?.planned_shift_followup;
+    const meta = mail?.mail_plan_meta;
+    if (!followup || !roleScope || plan.role_scope !== roleScope || mail?.source_type !== "planned"
+      || meta?.plan_id !== plan.id || meta?.step_index !== followup.step_index
+      || mail.id !== followup.mail_id || !Array.isArray(followup.situation) || !followup.situation.length) return null;
+    const progress = state?.mail_runtime_v1;
+    const history = progress?.role_scope === roleScope && progress.role_plan_id === plan.id
+      && Array.isArray(progress.history) ? progress.history : [];
+    const previous = history.findLast(row => row?.source_type === "planned" && row.plan_id === plan.id
+      && row.step_index === meta.step_index - 1 && row.id === followup.previous_mail_id);
+    const opening = previous ? norm(followup.opening_by_choice?.[norm(previous.choice_id)]) : "";
+    return {
+      ...mail,
+      subject: followup.subject,
+      summary: followup.summary,
+      situation: opening ? [opening, ...followup.situation.slice(1)] : followup.situation,
+      choices: normalizeChoices(mail.choices).map(choice => {
+        const copy = followup.choice_copy?.[choice.id];
+        return copy ? { ...choice, label: copy.label, reply: copy.reply, feedback: copy.feedback } : choice;
+      })
+    };
+  }
+
   async function buildQueue(active, options = {}) {
     const state = getState();
     const date = norm(options.date || todayKey());
@@ -1616,7 +1640,9 @@
     const afterPlanWork = roleScope === plan?.role_scope ? selectAfterPlanWork(plan, state) : null;
     const candidate = hasActiveJob ? await getPlannedPrimary(active, state) : null;
     const outcome = candidate?.source_type === "role_outcome" ? candidate : null;
-    const plannedPrimary = afterPlanWork ? outcome : candidate;
+    const plannedShiftFollowup = !afterPlanWork && !outcome
+      ? projectPlannedShiftFollowup(plan, candidate, state, roleScope) : null;
+    const plannedPrimary = afterPlanWork ? outcome : plannedShiftFollowup || candidate;
     const outcomeStatus = norm(outcome?.career_outcome_meta?.status || state?.career_outcome_state?.status);
     const isMuseumIntroShift = roleScope === "kunst_publikum_og_formidling"
       && !outcome && !afterPlanWork
@@ -1801,7 +1827,8 @@
             continue;
           }
 
-          if (isMuseumIntroShift && WORK_PHASES.has(phaseId) && !MUSEUM_INTRO_WORK_SLOTS.has(norm(slot?.slot))) continue;
+          if (WORK_PHASES.has(phaseId) && (plannedShiftFollowup
+            || (isMuseumIntroShift && !MUSEUM_INTRO_WORK_SLOTS.has(norm(slot?.slot))))) continue;
 
           // Rollekatalogen (dayPool) ER jobbverdenen til den aktive rollen. Den
           // fyller kun arbeidsfasene. Private faser får personlige narrativer og
