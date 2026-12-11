@@ -486,7 +486,8 @@
         + '. Du kan bruke kartet eller bli der du er før du går videre.</p>' : "";
     const heading = freeMorning ? "Du har morgenen fri"
       : currentPhaseTitle || (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target);
-    return '<section class="civi-lifestory-scene" data-' + attr + '-wait="' + phase + '">'
+    return '<section class="civi-lifestory-scene" data-' + attr + '-wait="' + phase + '"'
+      + (freeMorning ? ' data-civi-free-morning' : '') + '>'
       + '<h3>' + heading + '</h3>'
       + planNote + morningNote
       + (!ownsWait

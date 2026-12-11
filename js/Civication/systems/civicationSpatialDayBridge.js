@@ -693,6 +693,42 @@
     return true;
   }
 
+  // A free morning offers map cards, not a new activity or commitment.
+  // TravelState supplies the same walking estimate as the destination card.
+  let morningCityMapRequested = false;
+  function morningWalkSuggestions() {
+    const clock = W.CivicationCalendar?.getClock?.();
+    if (clock?.phase !== "morning" || W.CivicationState?.getActivePosition?.()
+        || !document.querySelector("#civiLifestoryPanel [data-civi-free-morning]")
+        || !W.CivicationDayProgression?.inspect?.()?.canAdvance
+        || pendingCultureDeparture() || W.CivicationPlayerMeetForecast?.availableDeparture?.()) return [];
+    const travel = W.CivicationTravelState;
+    const location = travel?.getCurrentLocation?.();
+    if (!travel || travel.getActiveMapTrip?.()
+        || (location && (location.status !== "arrived" || location.dayIndex !== clock.dayIndex))) return [];
+    const cityMap = W.CivicationCityMap;
+    if (!morningCityMapRequested && cityMap?.isLoaded?.() === false && cityMap.load) {
+      morningCityMapRequested = true;
+      cityMap.load().then(scheduleRender, () => {});
+    }
+    const layer = W.CivicationHistoryGoPlaceLayer;
+    const places = layer?.getPlaces?.();
+    if (places === null && W.DataHub?.loadPlacesBase) layer.ensureLoaded?.();
+    if (!Array.isArray(places)) return [];
+    const suggestions = [];
+    for (const place of places) {
+      if (!place?.id || !place.name || place.id === location.placeId
+          || (!isMappedPark(place.id) && !isMappedTrainingArea(place.id))) continue;
+      const quote = travel.previewMapTravel?.(place);
+      if (!quote?.ok || quote.crossesPhase || quote.resume || !Number.isInteger(quote.durationMinutes)
+          || quote.durationMinutes < 1 || quote.durationMinutes > 25
+          || quote.phaseEndMinute - quote.arrivalMinute < 15
+          || W.CivicationPlayerMeetForecast?.leisureArrivalWarning?.(quote.arrivalMinute, place.id)) continue;
+      suggestions.push({ id: place.id, name: place.name, travelMinutes: quote.durationMinutes });
+    }
+    return suggestions.sort((a, b) => a.travelMinutes - b.travelMinutes || a.id.localeCompare(b.id)).slice(0, 2);
+  }
+
   function nearbyLeisurePlaces() {
     if (!leisurePhaseAvailable()) return [];
     const calendar=W.CivicationCalendar,clock=calendar.getClock();
@@ -1591,9 +1627,17 @@
     if (!panel) return false;
     const old = panel.querySelector("#" + LEISURE_ID);
     const suggestions = nearbyLeisurePlaces();
+    const morning = morningWalkSuggestions();
     const culture=cultureEventsHtml(old?.querySelector("[data-civi-upcoming-programme]")?.open===true);
-    if (!suggestions.length&&!culture) { old?.remove(); return false; }
-    const html =culture+(suggestions.length? '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
+    if (!suggestions.length && !morning.length && !culture) { old?.remove(); return false; }
+    const morningHtml = morning.length
+      ? '<h4>En liten tur før lunsj?</h4><ul>'
+        + morning.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
+          + '</strong><small>Ca. ' + p.travelMinutes + ' min gange</small></span>'
+          + '<button type="button" class="civi-spatial-map-btn" data-civi-morning-place="' + escapeHtml(p.id)
+          + '" aria-label="Se ' + escapeHtml(p.name) + ' på kartet">Se på kartet</button></li>').join("")
+        + '</ul>' : "";
+    const html =morningHtml+culture+(suggestions.length? '<h4>Steder å utforske</h4><p class="muted">Ut fra registrert spillposisjon og tid igjen i fasen. Luftlinje, ikke rute. Åpning og pris er ikke kontrollert.</p><ul>'
       + suggestions.map(p => '<li><span class="civi-spatial-copy"><strong>' + escapeHtml(p.name)
         + '</strong><small>' + escapeHtml(p.type + " · " + p.distanceMeters + " m i luftlinje")
         + '</small><small>' + escapeHtml((p.travelMinutes === 0 ? "Registrert framme" : p.travelMinutes + " min gange (anslag)")
@@ -2530,11 +2574,12 @@
       scheduleRender();
       return;
     }
-    const leisureBtn = target.closest("[data-civi-leisure-place]");
+    const leisureBtn = target.closest("[data-civi-leisure-place], [data-civi-morning-place]");
     if (leisureBtn) {
       event.preventDefault();
-      const id = leisureBtn.getAttribute("data-civi-leisure-place");
-      const place = nearbyLeisurePlaces().find(p => p.id === id);
+      const morningId = leisureBtn.getAttribute("data-civi-morning-place");
+      const id = morningId ?? leisureBtn.getAttribute("data-civi-leisure-place");
+      const place = (morningId ? morningWalkSuggestions() : nearbyLeisurePlaces()).find(p => p.id === id);
       if (place) openPlannedPlace({ place_id: place.id, label: place.name, purpose: "activity" });
       else scheduleRender();
       return;
@@ -2593,6 +2638,7 @@
     enrichAction,
     getDayPlan,
     nearbyLeisurePlaces,
+    morningWalkSuggestions,
     acceptedSocialWalks,
     socialAppointmentPhaseAllowed,
     socialAppointmentWindow,
