@@ -84,3 +84,55 @@ test("a standalone jobless reply leaves time for the rest of the morning", async
     } finally { dom.window.close(); }
   }
 });
+
+test("answered private museum lunch leaves time to move before the next phase", async () => {
+  for (const fixture of [
+    { source: "day_phase", slot: "private_lunch", phase: "lunch", type: "daily_private_phase",
+      employer: "museum_commute_pilot", completed: true, status: "answered", expected: 0 },
+    { employer: "other", expected: 1 },
+    { completed: false, expected: 1 },
+    { slot: "task_gate", expected: 1 },
+    { type: "planned", expected: 1 },
+    { source: "inbox", expected: 0 },
+    { oldDay: true, expected: 1 },
+    { status: "delivered", expected: 1 }
+  ]) {
+    const {
+      source = "day_phase", slot = "private_lunch", phase = "lunch",
+      type = "daily_private_phase", employer = "museum_commute_pilot",
+      completed = true, status = "answered", oldDay = false, expected
+    } = fixture;
+    const dom = new JSDOM('<section id="civiInboxSection"><div class="civi-section-body"></div></section>', {
+      url: "https://example.invalid/Civication.html", runScripts: "outside-only"
+    });
+    const w = dom.window;
+    try {
+      const id = "private-lunch-test";
+      let current = {id,source,slot,phase,status:"delivered",isAnswerable:true,
+        subject:"Lunsj",choices:[{id:"A",label:"Ta en pause"}]};
+      let advances = 0;
+      const seen = [];
+      w.CivicationCalendar = {getPhase: () => phase, getClock: () => ({phase, dayIndex: 32})};
+      w.CivicationState = {getActivePosition: () => ({employer_context: {source:employer}}),
+        getState: () => ({mail_day_runtime_v1: {version:1, calendar_day: oldDay ? 31 : 32,
+          items: [{status, slot, phase, event: {id, source_type:type}}]}})};
+      w.CivicationWorkdayRuntime = {isWorkdayCompletedToday: () => completed};
+      w.CivicationNextActionSelector = {getCurrent: () => current};
+      w.eval(readFileSync("js/Civication/systems/civicationDailyMailBuilder.js","utf8"));
+      w.CivicationMailEngine = {
+        getMail: () => ({event: {id, source_type:type}}),
+        isAnswerEngineReady: () => true,
+        answerMail: async (mailId,choice) => {seen.push([mailId,choice]);current=null;return {ok:true};}
+      };
+      w.CivicationDayProgression = {inspect: () => ({phase,canAdvance:true}),
+        advancePhaseIfReady: async () => {advances++;return {advanced:false};}};
+      w.eval(readFileSync("js/Civication/ui/CivicationNextActionUI.js","utf8"));
+      const result = await w.CivicationNextActionUI.answerCurrent(id,"A");
+      assert.equal(result.ok,true,String(result.error?.stack || ""));
+      assert.deepEqual(seen,[[id,"A"]]);
+      assert.equal(advances,expected,JSON.stringify(fixture));
+      await w.CivicationNextActionUI.advanceUntilNextRealAction(false);
+      assert.equal(advances,expected+1,"explicit phase advance still goes through the shared controller");
+    } finally {dom.window.close();}
+  }
+});

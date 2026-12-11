@@ -417,3 +417,31 @@ test('Sara follows up on the actual earlier answer and gives the second shift on
   candidate.mail_plan_meta.step_index = 2;
   assert.equal(work(await queue([]))[0].event.subject, source.subject);
 });
+
+test('mail refill cannot end an answered lunch after a mapped museum shift', async () => {
+  gameDay = 32;
+  const phaseCalls = [];
+  let phase = 'lunch';
+  global.CivicationCalendar = {
+    getClock: () => ({dayIndex:gameDay, phase}), getPhase: () => phase,
+    setPhase: next => {phaseCalls.push(next);phase=next;}
+  };
+  const position = {...active,employer_context:{source:'museum_commute_pilot'}};
+  global.CivicationWorkdayRuntime = {isWorkdayCompletedToday: () => true, hasActiveJob: () => true};
+  const date = new Date().toISOString().slice(0,10);
+  state = {mail_day_runtime_v1: {version:1,date,calendar_day:gameDay,role_scope:role,
+    delivered_ids:[],answered_ids:['lunch'],current_index:1,items:[
+      {phase:'lunch',slot:'private_lunch',status:'answered',event:{id:'lunch',source_type:'daily_private_phase'}},
+      {phase:'afternoon',slot:'private_afternoon',status:'queued',event:{id:'afternoon',source_type:'daily_private_phase'}}
+    ]}};
+  const options = {active:position,date,ignorePending:true};
+  const held = await b.enqueueNext(null,options);
+  assert.equal(held.enqueued,false);
+  assert.equal(state.mail_day_runtime_v1.items[1].status,'queued');
+  assert.deepEqual(phaseCalls,[]);
+  phase = 'afternoon'; // explicit shared calendar advance
+  const next = await b.enqueueNext(null,options);
+  assert.equal(next.enqueued,true);
+  assert.equal(state.mail_day_runtime_v1.items[1].status,'delivered');
+  assert.deepEqual(phaseCalls,['afternoon']);
+});

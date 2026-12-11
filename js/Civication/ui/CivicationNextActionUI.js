@@ -1010,8 +1010,8 @@
       : await advanceUntilNextRealAction();
     let current = existing && initialRebuild.needsRebuild ? null : (advanceResult?.action || getCurrentAction());
     if (current) return { ok: true, action: current, stage: "advanced", advance: advanceResult };
-    if (advanceResult?.reason === "player_meet_departure") {
-      return { ok: true, action: null, stage: "player_meet_departure", advance: advanceResult };
+    if (["player_meet_departure", "museum_lunch_time"].includes(advanceResult?.reason)) {
+      return { ok: true, action: null, stage: advanceResult.reason, advance: advanceResult };
     }
 
     const builder = window.CivicationDailyMailBuilder || null;
@@ -1084,6 +1084,9 @@
       // Do not erase a usable walking window by jumping the clock to the
       // next phase after an answer. Explicit phase advance and travel still
       // use the shared controller and cannot bypass required choices.
+      if (holdForPlans && window.CivicationDailyMailBuilder?.hasAnsweredMuseumLunch?.()) {
+        return { advanced: i > 0, action: null, reason: "museum_lunch_time" };
+      }
       const meeting = /** @type {any} */ (window).CivicationPlayerMeetForecast;
       if (holdForPlans && meeting?.availableDeparture?.()) {
         return { advanced: i > 0, action: null, reason: "player_meet_departure" };

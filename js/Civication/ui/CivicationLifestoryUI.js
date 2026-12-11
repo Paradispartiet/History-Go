@@ -481,16 +481,24 @@
     const lunchAt = cal?.getPhaseEndMinute?.(phases[phases.indexOf("lunch") - 1]);
     const freeMorning = freeDay && ownsWait && ready && !advice && inspection?.phase === "morning"
       && displayPhase === "lunch" && Number.isInteger(now) && Number.isInteger(lunchAt) && now < lunchAt;
+    const afternoonAt = cal?.getPhaseEndMinute?.("lunch");
+    const openMuseumLunch = attr === "museum-private" && ownsWait && ready && !advice
+      && inspection?.phase === "lunch" && displayPhase === "afternoon"
+      && Number.isInteger(now) && Number.isInteger(afternoonAt) && now < afternoonAt
+      && window.CivicationWorkdayRuntime?.isWorkdayCompletedToday?.() === true;
     const time = minute => String(Math.floor(minute / 60)).padStart(2, "0") + "." + String(minute % 60).padStart(2, "0");
     const morningNote = freeMorning
       ? '<p>Kl. ' + time(now) + '. Lunsjen begynner kl. ' + time(lunchAt)
         + '. Du kan bruke kartet eller bli der du er før du går videre.</p>' : "";
-    const heading = freeMorning ? "Du har morgenen fri"
+    const lunchNote = openMuseumLunch
+      ? '<p>Kl. ' + time(now) + '. Ettermiddagen begynner kl. ' + time(afternoonAt)
+        + '. Du kan se deg om på kartet eller bli der du er.</p>' : "";
+    const heading = openMuseumLunch ? "Du har lunsjpausen igjen" : freeMorning ? "Du har morgenen fri"
       : currentPhaseTitle || (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target);
     return '<section class="civi-lifestory-scene" data-' + attr + '-wait="' + phase + '"'
       + (freeMorning ? ' data-civi-free-morning' : '') + '>'
       + '<h3>' + heading + '</h3>'
-      + planNote + morningNote
+      + planNote + morningNote + lunchNote
       + (!ownsWait || waitingForPrivateDay
         ? '<p role="status">Henter dagens hendelser …</p>'
         : !ready && window.CivicationNextActionUI?.open

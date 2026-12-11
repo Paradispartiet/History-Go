@@ -2356,6 +2356,17 @@
     return { enqueued: true, count: delivered.length, events: delivered, runtime: nextRuntime, phase };
   }
 
+  function hasAnsweredMuseumLunch(runtime = getRuntime(), active = getActive()) {
+    const clock = window.CivicationCalendar?.getClock?.();
+    if (clock?.phase !== "lunch" || !Number.isInteger(clock.dayIndex)
+        || active?.employer_context?.source !== "museum_commute_pilot"
+        || window.CivicationWorkdayRuntime?.isWorkdayCompletedToday?.() !== true) return false;
+    return runtime?.calendar_day === clock.dayIndex && Array.isArray(runtime.items)
+      && runtime.items.some(row => row.phase === "lunch" && row.slot === "private_lunch"
+        && row.status === "answered" && !row.suppressed_duplicate
+        && row.event?.source_type === "daily_private_phase");
+  }
+
   async function enqueueNext(engine, options = {}) {
     const active = options.active || getActive();
     repairTerminatedRoleInbox(active);
@@ -2398,7 +2409,8 @@
     // days only the phase controller may take the player to a future row.
     const culture = /** @type {any} */ (window.CivicationSpatialDayBridge);
     if (culture?.activeCultureWindow?.()) return { enqueued: false, reason: "culture_in_progress", runtime: runtimeWithBlock };
-    const stayInPhase = options.samePhaseOnly === true || !!culture?.pendingCultureDeparture?.()
+    const stayInPhase = options.samePhaseOnly === true || hasAnsweredMuseumLunch(runtimeWithBlock, active)
+      || !!culture?.pendingCultureDeparture?.()
       || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
       || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
       || window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
@@ -2904,6 +2916,7 @@
     isActionablePendingInboxItem,
     hasBlockingPendingAction: hasPending,
     hasBuiltDayForActiveRole,
+    hasAnsweredMuseumLunch,
     loadJson,
     getFamilyPaths
   };
