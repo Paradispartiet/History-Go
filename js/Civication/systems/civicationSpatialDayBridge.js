@@ -1347,6 +1347,7 @@
       placeId: p.placeId, placeName: p.placeName, startMinute: p.startMinute,
       eventId: fixedCultureEvent(p.kind)?.id || null,
       title: fixedCultureEvent(p.kind)?.title || "avtalen" + (p.friendName ? " med " + p.friendName : ""),
+      ...(p.kind === "home_visit" ? { homeVisitId: p.id } : {}),
       confirmed: true
     }));
     if (protectPersonalPlan) {
@@ -1465,7 +1466,8 @@
     const prep = culturePrepBeforeDeparture(appointment, clock, phaseEnd);
     const onwardRows = commitmentDepartures(commitments, id => travel?.estimateWalkBetweenPlaces?.(nearby.id, id));
     const onward = onwardRows.find(row => row.placeId === appointment.placeId && row.startMinute === appointment.startMinute);
-    const directPlace = catalog?.getCatalogPlace?.(appointment.placeId);
+    const directPlace = appointment.homeVisitId ? acceptedHomeVisitTarget(appointment.placeId)
+      : catalog?.getCatalogPlace?.(appointment.placeId);
     const directQuote = travel?.previewMapTravel?.(directPlace);
     const directArrival = appointment.walking === null ? null : now + appointment.walking;
     const conflict = firstLeisureConflict(onwardRows, now, plan.minutes + activity.duration);
@@ -1475,7 +1477,7 @@
         ok: canPause && detourArrival !== null && !conflict && detourArrival + prep.minutes <= appointment.startMinute
           && onwardRows.every(row => row.walking !== null),
         conflictTitle: conflict?.title || null },
-      direct: { arrivalMinute: directArrival,
+      direct: { arrivalMinute: directArrival, reason: directQuote?.reason,
         ok: directQuote?.ok === true && appointment.latestDeparture !== null && now + prep.minutes <= appointment.latestDeparture } };
   }
 

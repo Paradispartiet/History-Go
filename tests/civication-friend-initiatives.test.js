@@ -369,6 +369,32 @@ async function saraHomeVisit(outcome){
  assert.equal(guest.id,home);
  assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
  assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false,"only once dinner starts");
+ if(outcome==="route"){
+   const library=json("data/places/by/oslo/places/deichman_bjorvika.json");
+   window.CivicationHistoryGoPlaceLayer.getCatalogPlace=id=>id===library.id?library:getPublicPlace(id);
+   cal.setClock({phase:"dinner",currentMinutes:1020});
+   assert.ok(travel.takeMapTravel(museum,travel.previewMapTravel(museum)).ok);
+   window.CivicationDayFlow={afterShift:()=>({destination:{id:library.id,activity:"library_read"},
+     minutes:travel.estimateMapTravelMinutes(library.id)})};
+   const initial=bridge.afterShiftRoutePlan();
+   assert.ok(initial.detour.ok);
+   assert.equal(initial.detour.onwardMinutes,46);
+   assert.equal(initial.appointment.homeVisitId,id);
+   assert.equal(getPublicPlace(home),undefined);
+   const trips=travel.getState().travelLog.length;
+   cal.setClock({phase:"evening",currentMinutes:1150});
+   const exact=bridge.afterShiftRoutePlan();
+   assert.equal(exact.appointment.latestDeparture,1150);
+   assert.equal(exact.direct.arrivalMinute,1200);
+   assert.equal(exact.direct.ok,true);
+   assert.equal(exact.detour.ok,false);
+   cal.setClock({currentMinutes:1151});
+   assert.equal(bridge.afterShiftRoutePlan().direct.ok,false);
+   assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false);
+   assert.equal(travel.getState().travelLog.length,trips);
+   assert.equal(wallet().balance,1000);
+   return;
+ }
  if(outcome==="missed"){
    assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"do not skip an earlier phase");
    cal.setClock({phase:"evening",currentMinutes:1140});
@@ -447,7 +473,7 @@ async function saraHomeVisit(outcome){
 const { spawnSync } = require("node:child_process");
 const mode=process.argv[2];
 if(!mode){
- for(const choice of ["--starter","accept","decline","expire","home-decline","home-stay","home-default","home-leave","home-missed"]){
+ for(const choice of ["--starter","accept","decline","expire","home-decline","home-stay","home-default","home-leave","home-missed","home-route"]){
    const isolated=spawnSync(process.execPath,[__filename,choice],{stdio:"inherit"});
    assert.equal(isolated.status,0,choice+" uses a clean calendar and inbox");
  }
