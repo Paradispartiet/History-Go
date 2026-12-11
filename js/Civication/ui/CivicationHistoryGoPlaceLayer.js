@@ -303,6 +303,7 @@
     // A map visit is a return trip, not a formal mission or a physical check-in.
     const place = _activeMenuPlace?.id === placeId ? _activeMenuPlace : placeFromInput(placeId);
     const minute = window.CivicationCalendar?.getClock?.()?.currentMinutes;
+    const departureNotice = window.HGToastRuntime?.getActiveDepartureNotice?.();
     const entryToken = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
     try {
       localStorage.setItem(MAP_RETURN_KEY, JSON.stringify({
@@ -311,6 +312,7 @@
         category: place?.category,
         ...(_activeMenuPlace?.id === placeId && _activeAppointmentId ? { appointment_id: _activeAppointmentId } : {}),
         ...(Number.isInteger(minute) && minute >= 0 && minute < 1440 ? { clock_minute: minute } : {}),
+        ...(departureNotice ? { departure_notice: departureNotice } : {}),
         started_ts: Date.now()
       }));
       // Mark only the existing Civication history entry. No extra Back step
