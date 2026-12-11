@@ -102,7 +102,7 @@
     "audit:civication:career-knowledge-bridge": "node scripts/audit-civication-career-knowledge-bridge.mjs",
     "audit:civication:fwg-governance": "node scripts/audit-civication-fwg-governance.mjs",
     "audit:writing-academy-literature-index": "node scripts/audit-writing-academy-literature-index.mjs",
-    "build:litteratur-assessment": "node scripts/build-litteratur-subject-pathways-v1.mjs && node --experimental-strip-types scripts/knowledge-canonical-data.mts --write",
+    "build:litteratur-assessment": "node scripts/build-litteratur-subject-pathways-v1.mjs && npm run build:scripts && node dist/scripts/knowledge-canonical-data.mjs --write",
     "audit:litteratur-assessment": "node scripts/audit-litteratur-assessment-v1.mjs",
     "test:litteratur-assessment": "node --test tests/litteratur-assessment-v1.test.mjs",
     "goodreads:literature:dry-run": "node scripts/import-goodreads-literature-canon.mjs --input goodreads_library_export.csv --dry-run",
