@@ -308,7 +308,7 @@
     if (!plan) return false;
     const map = /** @type {any} */ (window.CivicationSpatialDayBridge);
     const route = map?.afterShiftRoutePlan?.();
-    if (route && !route.detour.ok) return false;
+    if (route?.appointment && !route.detour.ok) return false;
     return map?.openPlannedPlace?.({
       place_id: plan.destination.id, label: plan.destination.name, purpose: "leisure"
     }) === true;
@@ -343,7 +343,7 @@
     const focus = doc.activeElement === section.querySelector("[data-civi-after-shift-direct]") ? "direct"
       : section.contains(doc.activeElement) ? "detour" : null;
     section.replaceChildren(description);
-    if (route) {
+    if (route?.appointment) {
       const a = route.appointment;
       description.textContent = `Vakta er ferdig. Neste: ${a.title}, ${a.placeName}, kl. ${minuteLabel(a.startMinute)}.`;
       // A real arrival still requires the normal confirmation on the map.
@@ -394,7 +394,7 @@
             action.textContent = `Vis ${a.placeName} på kartet`;
             action.addEventListener("click", () => {
               const current = map?.afterShiftRoutePlan?.();
-              if (!current?.direct.ok || current.appointment.placeId !== a.placeId
+              if (!current?.direct?.ok || current.appointment.placeId !== a.placeId
                   || current.appointment.startMinute !== a.startMinute) return;
               map.openPlannedPlace({ place_id: a.placeId, label: a.placeName, purpose: "activity" });
             });
@@ -415,6 +415,9 @@
       const button = doc.createElement("button");
       button.type = "button";
       button.className = "civi-btn";
+      if (route?.activity) {
+        description.textContent += ` Der kan du velge ${route.activity.title.toLowerCase()} · ${route.activity.minutes} min · 0 kr i spillet. Går du nå, er du ferdig ca. kl. ${minuteLabel(route.finishMinute)}.`;
+      }
       button.dataset.civiAfterShift = "1";
       button.textContent = `Se turen til ${plan.destination.name}`;
       button.addEventListener("click", openAfterShift);

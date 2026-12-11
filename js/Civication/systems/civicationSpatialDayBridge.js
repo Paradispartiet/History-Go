@@ -1446,27 +1446,30 @@
     const activity = nearby && LEISURE_ACTIVITIES[nearby.activity];
     if (!activity || !Number.isInteger(clock?.currentMinutes)) return null;
     const commitments = leisureCommitments(clock, true);
-    if (!commitments.length) return null;
     const catalog = W.CivicationHistoryGoPlaceLayer;
     const now = clock.currentMinutes;
-    const directRows = commitmentDepartures(commitments, id => travel?.estimateMapTravelMinutes?.(id));
-    const appointment = directRows.find(row => row.latestDeparture === null || row.latestDeparture >= now) || directRows[0];
-    const onwardRows = commitmentDepartures(commitments, id => travel?.estimateWalkBetweenPlaces?.(nearby.id, id));
-    const onward = onwardRows.find(row => row.placeId === appointment.placeId && row.startMinute === appointment.startMinute);
-    const directPlace = catalog?.getCatalogPlace?.(appointment.placeId);
-    const directQuote = travel?.previewMapTravel?.(directPlace);
     const via = travel?.previewMapTravel?.(catalog?.getCatalogPlace?.(nearby.id));
     const phaseEnd = cal.getCurrentPhaseEndMinute?.();
-    const prep = culturePrepBeforeDeparture(appointment, clock, phaseEnd);
     const stopEnd = now + plan.minutes + activity.duration;
-    const directArrival = appointment.walking === null ? null : now + appointment.walking;
-    const conflict = firstLeisureConflict(onwardRows, now, plan.minutes + activity.duration);
-    const detourArrival = onward?.walking == null ? null : stopEnd + onward.walking;
     const canPause = via?.ok === true && !via.crossesPhase
       && Number.isInteger(phaseEnd) && stopEnd < phaseEnd
       && clock.cultureEventProgress?.dayIndex !== clock.dayIndex && leisurePhaseAvailable(true)
       && Array.isArray(W.CivicationDailyMailBuilder?.inspect?.()?.runtime?.items)
       && !getLeisureHistory().some(r => r.dayIndex === clock.dayIndex && r.kind === nearby.activity && r.placeId === nearby.id);
+    if (!commitments.length) {
+      return canPause ? { appointment: null, activity: { title: activity.title, minutes: activity.duration },
+        finishMinute: stopEnd } : null;
+    }
+    const directRows = commitmentDepartures(commitments, id => travel?.estimateMapTravelMinutes?.(id));
+    const appointment = directRows.find(row => row.latestDeparture === null || row.latestDeparture >= now) || directRows[0];
+    const prep = culturePrepBeforeDeparture(appointment, clock, phaseEnd);
+    const onwardRows = commitmentDepartures(commitments, id => travel?.estimateWalkBetweenPlaces?.(nearby.id, id));
+    const onward = onwardRows.find(row => row.placeId === appointment.placeId && row.startMinute === appointment.startMinute);
+    const directPlace = catalog?.getCatalogPlace?.(appointment.placeId);
+    const directQuote = travel?.previewMapTravel?.(directPlace);
+    const directArrival = appointment.walking === null ? null : now + appointment.walking;
+    const conflict = firstLeisureConflict(onwardRows, now, plan.minutes + activity.duration);
+    const detourArrival = onward?.walking == null ? null : stopEnd + onward.walking;
     return { now, appointment, prep, activity: { title: activity.title, minutes: activity.duration },
       detour: { firstMinutes: plan.minutes, onwardMinutes: onward?.walking ?? null, arrivalMinute: detourArrival,
         ok: canPause && detourArrival !== null && !conflict && detourArrival + prep.minutes <= appointment.startMinute
