@@ -372,10 +372,14 @@ run();
   assert.equal(w.localStorage.getItem("visited_places"),null);
   assert.equal(w.CivicationNextActionSelector.getCurrent().id,"planned-meeting",
     "arriving does not consume or finish the pending activity");
+  const arrivalLog = JSON.stringify(w.CivicationTravelState.getState().travelLog);
   w.CivicationCalendar.setClock({dayIndex:2,currentMinutes:480});
   w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
-  assert.match($("#civiDayArrival").textContent,/Du er fortsatt ved Jernbanetorget · Nå kl\. 08:00/);
-  assert.equal(w.CivicationTravelState.getState().travelLog.length,1,"the new day is not a new arrival");
+  assert.match($("#civiDayArrival").textContent,/Hjemme på Sagene · Nå kl\. 08:00/);
+  assert.doesNotMatch($("#civiDayArrival").textContent,/fortsatt ved Jernbanetorget/);
+  assert.equal(w.CivicationTravelState.getCurrentLocation().placeId,"civi_home_sagene");
+  assert.equal(w.CivicationTravelState.getState().currentLocation.placeId,"jernbanetorget","last actual arrival is still recorded");
+  assert.equal(JSON.stringify(w.CivicationTravelState.getState().travelLog),arrivalLog,"morning at home does not invent another walk");
   dom.window.close();
   console.log("PASS: confirmed map action advances the same clock and reaches Min dag.");
 })();

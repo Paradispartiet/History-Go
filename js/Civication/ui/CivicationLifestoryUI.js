@@ -460,9 +460,28 @@
     const to = phases.indexOf(phase);
     const ownsWait = ownsCalendarWait();
     const freeDay = usesJoblessPrivateFallback();
+    const work = window.CivicationWorkdayRuntime?.getRuntime?.();
+    const cleaningOnShift = attr === "cleaning-calendar" && ["forenoon", "workday"].includes(inspection?.phase)
+      && work?.active === true && work.started_date === "calendar-day:" + getShellDay();
+    const activeAction = cleaningOnShift && ownsWait && !ready && !waitingForPrivateDay
+      ? window.CivicationNextActionSelector?.getCurrent?.() : null;
+    // The same case can be open in the inbox while its current work row
+    // is still queued. Match its ID to this phase, never to a similar title.
+    const inboxCurrent = activeAction?.source === "inbox" && [inspection?.pendingItem, inspection?.nextQueuedItem]
+      .some(row => row?.id === activeAction.id && row.phase === inspection.phase);
+    const phaseCurrent = activeAction?.source === "day_phase" && activeAction.phase === inspection.phase;
+    const workAction = (phaseCurrent || inboxCurrent) && !activeAction.isStoryCheckpoint
+      && (activeAction.isQueued || activeAction.isAnswerable) && activeAction.id && activeAction.subject ? activeAction : null;
+    const canonicalSlot = workAction && (workAction.slot || inspection.phaseBundle?.items
+      ?.find(row => row.id === workAction.id && row.phase === inspection.phase)?.slot);
+    const nextWork = workAction ? '<p>' + escapeHtml(workAction.subject) + '</p>'
+      + '<button class="civi-btn primary" type="button" data-lifestory-next-action data-cleaning-current-action="'
+      + escapeHtml(workAction.id) + '">' + (canonicalSlot === "primary_work_mail"
+        ? "Åpne arbeidsoppgaven" : "Åpne neste gjøremål") + '</button>' : "";
+
     // The next story is later, but the ordinary day still stops at an open
     // phase in between. Describe that stop, without altering progression.
-    const intervening = (attr === "museum-private" || freeDay) && !advice && from >= 0 && to > from
+    const intervening = (attr === "museum-private" || attr === "cleaning-calendar" || freeDay) && !advice && from >= 0 && to > from
       ? phases.slice(from + 1, to).find(step => progression?.getOpenItemsForPhase?.(step)?.length)
       : null;
     const displayPhase = advice?.phase || intervening || phase;
@@ -494,7 +513,8 @@
       ? '<p>Kl. ' + time(now) + '. Ettermiddagen begynner kl. ' + time(afternoonAt)
         + '. Du kan se deg om på kartet eller bli der du er.</p>' : "";
     const heading = openMuseumLunch ? "Du har lunsjpausen igjen" : freeMorning ? "Du har morgenen fri"
-      : currentPhaseTitle || (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target);
+      : cleaningOnShift ? "På jobb på Lilleborg"
+        : currentPhaseTitle || (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target);
     return '<section class="civi-lifestory-scene" data-' + attr + '-wait="' + phase + '"'
       + (freeMorning ? ' data-civi-free-morning' : '') + '>'
       + '<h3>' + heading + '</h3>'
@@ -502,7 +522,7 @@
       + (!ownsWait || waitingForPrivateDay
         ? '<p role="status">Henter dagens hendelser …</p>'
         : !ready && window.CivicationNextActionUI?.open
-          ? '<p>Se om det er en melding eller oppgave å følge opp før du går videre.</p><button class="civi-btn primary" type="button" data-lifestory-next-action>Se hva som gjenstår</button>'
+          ? (nextWork || '<p>Se om det er en melding eller oppgave å følge opp før du går videre.</p><button class="civi-btn primary" type="button" data-lifestory-next-action>Se hva som gjenstår</button>')
           : '<button class="civi-btn primary" type="button" data-' + attr + '-advance="' + phase + '"'
           + (advice ? ' data-calendar-stop="' + advice.phase + '" data-calendar-skip="' + String(advice.warning) + '"' : '')
           + (calendarAdvanceInFlight ? ' disabled' : '') + '>' + label + '</button>')
@@ -3039,7 +3059,13 @@
           phaseAdvance.getAttribute("data-calendar-stop"), phaseAdvance.getAttribute("data-calendar-skip"));
         return;
       }
-      if (target.closest("[data-lifestory-next-action]")) {
+      const nextActionButton = target.closest("[data-lifestory-next-action]");
+      if (nextActionButton) {
+        const promised = nextActionButton.getAttribute("data-cleaning-current-action");
+        if (promised && window.CivicationNextActionSelector?.getCurrent?.()?.id !== promised) {
+          render();
+          return;
+        }
         if (typeof stopVoiceInput === "function") {
           stopVoiceInput(); stopStoryAudio(); audioKey = ""; audioOwner = null;
           updateAudioControls(/** @type {HTMLElement} */ (panel));
