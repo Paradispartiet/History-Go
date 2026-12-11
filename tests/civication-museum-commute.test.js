@@ -132,6 +132,41 @@ test("only the selected workplace and a real current commute get the extended bo
   assert.equal(s.clock.currentMinutes,580,"late arrival is not moved back to 09:00");
 });
 
+test("Min dag restores the home option when the saved queue becomes readable", () => {
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM('<h2 id="civiDayHeading">Min dag</h2>');
+  try {
+    const doc = dom.window.document;
+    const s = scenario(undefined, doc);
+    const dest = JSON.parse(read("data/places/by/oslo/places/deichman_bjorvika.json"));
+    s.clock.phase = "dinner";
+    s.clock.currentMinutes = 1056;
+    s.w.CivicationCalendar.getCurrentPhaseEndMinute = () => 1140;
+    s.travel.setState({currentLocation:{
+      placeId:dest.id, placeName:dest.name, dayIndex:s.clock.dayIndex,
+      calendarMinute:1026, status:"arrived", mapCoordinates:{lat:dest.lat,lon:dest.lon}
+    }});
+    const card = () => doc.getElementById("civiHomeWalk");
+    const refresh = type => s.w.dispatchEvent(new Event(type));
+    refresh("civi:booted");
+    assert.equal(card(), null, "no home option before the day queue is readable");
+    let conflict = { title:"avtalen med Sara" };
+    s.w.CivicationDailyMailBuilder = { inspect:()=>({ runtime:{ items:[] } }) };
+    s.w.CivicationSpatialDayBridge.canTakeAfterShiftPause = () => true;
+    s.w.CivicationSpatialDayBridge.homeWalkConflict = () => conflict;
+    refresh("civi:dayQueueRestored");
+    assert.match(card().textContent, /avtalen med Sara/);
+    assert.equal(card().querySelector("button"), null, "restoration must keep the existing appointment guard");
+    conflict = null;
+    refresh("civi:dayQueueRestored");
+    assert.match(card().textContent, /55 min til fots.*18\.31/);
+    assert.equal(card().querySelector("button").textContent, "Gå hjem til Sagene");
+    assert.equal(s.clock.currentMinutes, 1056);
+    assert.equal(s.travel.getCurrentLocation().placeId, dest.id);
+    assert.equal(s.travel.getState().travelLog.length, 0);
+  } finally { dom.window.close(); }
+});
+
 test("after an explicit return home, only reaching the correct museum unlocks the next shift",()=>{
   const s=scenario(), m=place("munch_museet"), n=place("nasjonalmuseet");
   s.flow.selectMappedWorkplace(n.id);

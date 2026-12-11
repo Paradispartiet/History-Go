@@ -2859,6 +2859,14 @@
     getFamilyPaths
   };
 
+  // A saved queue is readable as soon as this API exists. The rest of
+  // DayBoot may still be loading unrelated job or inbox data.
+  const restored = getRuntime();
+  const restoredDay = calendarDay();
+  if (restoredDay !== null && restored?.calendar_day === restoredDay && Array.isArray(restored.items)) {
+    window.dispatchEvent(new Event("civi:dayQueueRestored"));
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot, { once: true });
   } else {

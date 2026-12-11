@@ -613,6 +613,9 @@
     finishWorkday
   };
   if (window.document && window.addEventListener) {
+    // Re-evaluate the same travel and appointment guards once the saved
+    // queue becomes readable, without waiting for a phase change.
+    window.addEventListener("civi:dayQueueRestored", renderHomeWalk);
     for (const event of ["civi:booted", "civi:dayReady", "civi:dayPhaseChanged", "civi:travelStateUpdated",
       "civi:placeCatalogLoaded", "civi:inboxChanged", "civi:lifestoryChanged", "civi:workdayStarted", "civi:workdayCompleted",
       "civi:leisureActivityChanged", "civi:cultureOccupationChanged", "civi:playerMeetAgendaUpdated", "updateProfile", "pageshow"]) {
