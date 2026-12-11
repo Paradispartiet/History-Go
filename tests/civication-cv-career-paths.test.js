@@ -246,6 +246,31 @@ function runSuite(read,Query){
   test("actual BrandAccess excludes locked irrelevant and archive employers",()=>{const f=actualWorkplaceRegistry();f.storage.setItem("visited_places",JSON.stringify([f.a.placeId]));const options=f.cv.workplaceOptions();assert(options.length===1&&options[0].brandId===f.a.brandId,"registry");});
   test("actual BrandAccess unlock enables place-bound quote",()=>{const f=actualWorkplaceRegistry();f.storage.setItem("visited_places",JSON.stringify([f.a.placeId]));assert(f.cv.practiceQuote(retail,f.a).ok,"quote");});
   test("actual BrandAccess revocation invalidates pending quote",()=>{const f=actualWorkplaceRegistry();f.storage.setItem("visited_places",JSON.stringify([f.a.placeId]));const q=f.cv.practiceQuote(retail,f.a);f.storage.setItem("visited_places","[]");const before=snapshot(f);assert(q.ok&&!f.cv.submitPractice(q,"revoked","B").ok&&snapshot(f)===before,"revoked");});
+
+  function networkFixture(){
+    const f=fixture(),doc={readyState:"loading",addEventListener(){}};
+    const catalog=JSON.parse(read("data/Civication/npcs/naeringsliv.json"));
+    const rows=catalog.npcs.map(n=>({...n,category:catalog.category}));
+    f.window.CivicationNPCs={lookup:id=>rows.find(n=>n.id===id)||null};
+    new Function("window","document","localStorage","Event",read("js/Civication/systems/day/dayNpcCharacterThreads.js"))(f.window,doc,f.storage,class Event{constructor(type){this.type=type;}});
+    const threads=f.window.CivicationNpcCharacterThreads;
+    return {...f,threads,rows};
+  }
+  function reaction(f,id,event="s1",name="Navn i gammel lagring"){
+    return f.threads.updateCharacterThreadFromReaction({personId:id,personName:name,personType:"test",story_event_id:event,subject:"Arbeidsoppgave",title:"Tilbakemelding",line:"Neste arbeidssteg",trustDelta:1});
+  }
+  test("empty network does not turn catalog into contacts",()=>{const f=networkFixture(),before=snapshot(f);assert(f.cv.getView().network.contacts.length===0&&snapshot(f)===before,"empty");});
+  test("actual character thread unlocks canonical professional contact",()=>{const f=networkFixture();reaction(f,"solveig_kollega");const before=snapshot(f),n=f.cv.getView().network.contacts[0];assert(n.id==="npc:solveig_kollega"&&n.name==="Solveig Andresen"&&n.title==="Operatør, samme linje"&&n.encounters===1&&n.kind==="fictional_npc"&&!n.referenceGranted&&snapshot(f)===before,"actual thread");});
+  test("same story event cannot inflate contact encounters",()=>{const f=networkFixture();reaction(f,"solveig_kollega");reaction(f,"solveig_kollega");assert(f.cv.professionalNetwork().contacts[0].encounters===1,"replay");});
+  test("different events update same professional contact",()=>{const f=networkFixture();reaction(f,"solveig_kollega");reaction(f,"solveig_kollega","s2");assert(f.cv.professionalNetwork().contacts.length===1&&f.cv.professionalNetwork().contacts[0].encounters===2,"same ID");});
+  test("same display name is not canonical identity",()=>{const f=networkFixture();reaction(f,"unknown-id","s1","Solveig Andresen");assert(f.cv.professionalNetwork().contacts.length===0,"name matching forbidden");});
+  test("history simulation and player identifiers not treated as professional NPC",()=>{const f=networkFixture();reaction(f,"hg-sim:edvard_munch");reaction(f,"player:example","s2");assert(f.cv.professionalNetwork().contacts.length===0,"identity separation");});
+  test("role history without recorded encounter does not count",()=>{const f=networkFixture();f.storage.setItem("hg_civi_npc_character_threads_v1",JSON.stringify({characters:{inger_avdelingsleder:{id:"inger_avdelingsleder",appearances:0,beats:[],role_history:[{event_id:"r",from:"a",to:"b"}]}}}));assert(f.cv.professionalNetwork().contacts.length===0,"no meeting");});
+  test("professional contacts not limited to active top-four threads",()=>{const f=networkFixture();for(const n of f.rows.slice(0,6))reaction(f,n.id);assert(f.cv.professionalNetwork().contacts.length===6,"all encountered");});
+  test("professional contacts never grant offer or employment",()=>{const f=networkFixture();for(let i=0;i<6;i++)reaction(f,"inger_avdelingsleder","s"+i);const before=snapshot(f);assert(!f.jobs.applyForNokJob(retail,100,"contact").ok&&!f.jobs.ensureNokStarterOffer().ok&&!f.state.getActivePosition()&&f.cv.professionalNetwork().contacts[0].referenceGranted===false,"no gate");});
+  test("missing catalog and malformed thread store fail without creating contacts",()=>{const f=networkFixture();reaction(f,"solveig_kollega");delete f.window.CivicationNPCs;assert(f.cv.professionalNetwork().contacts.length===0,"catalog");f.window.CivicationNpcCharacterThreads={getState:()=>{throw Error("unavailable");}};assert(!f.cv.professionalNetwork().ok&&f.cv.getView().ok,"isolated failure");});
+  test("practice network records only completed attempts and no fictive person",()=>{const f=workplaceFixture();assert(f.cv.professionalNetwork().workplaces.length===0,"no mere access");f.cv.submitPractice(f.cv.practiceQuote(retail,f.a),"w","B");const before=snapshot(f),v=f.cv.professionalNetwork();assert(v.workplaces.length===1&&v.workplaces[0].brandId===f.a.brandId&&v.workplaces[0].passed===1&&v.workplaces[0].minutes===30&&v.contacts.length===0&&snapshot(f)===before,"practice");});
+  test("practice network keeps separate sites after access changes",()=>{const f=workplaceFixture();f.cv.submitPractice(f.cv.practiceQuote(retail,f.a),"w","B");nextPracticeDay(f);f.arrive(f.b);f.cv.submitPractice(f.cv.practiceQuote(retail,f.b),"w2","B");f.setOptions([]);const v=f.cv.professionalNetwork();assert(v.workplaces.length===2&&v.workplaces.every(w=>w.passed===1)&&v.contacts.length===0,"historic sites");});
   return log;
 }
 const results=runSuite(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),URLSearchParams); for(const r of results)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:'')); if(results.some(r=>!r.ok))process.exitCode=1;

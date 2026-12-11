@@ -678,6 +678,38 @@ function createCV(root){
   function allowsReference(state,offer){return explicitDirectPolicy(offer)&&root.CivicationWorkPortfolio?.referenceRoute?.(state,offer)===true;}
   function allowsExperience(state,offer){return experienceRoute(state,offer)&&explicitDirectPolicy(offer);}
   function allowsWorkSample(state,offer){return samplesEnabled()&&explicitDirectPolicy(offer)&&workSampleProgress(state,offer.nok_job_id)?.completed===true;}
+
+  // Read-only professional contact view. Character threads and employment
+  // remain canonical owners; a narrative encounter is not a recommendation.
+  function professionalNetwork(){
+    try{
+      const catalog=root.CivicationNPCs,threads=root.CivicationNpcCharacterThreads;
+      const raw=threads?.getState?.()?.characters;
+      const contacts=[];
+      if(raw&&typeof raw==="object"&&!Array.isArray(raw)&&typeof catalog?.lookup==="function"){
+        for(const [id,thread] of Object.entries(raw)){
+          if(!thread||thread.id!==id||!Number.isSafeInteger(thread.appearances)||thread.appearances<1
+             ||!Array.isArray(thread.beats)||!thread.beats.some(b=>b&&typeof b==="object"&&str(b.subject)&&str(b.title)))continue;
+          const npc=catalog.lookup(id);
+          if(npc?.id!==id||npc.category!=="naeringsliv"||!str(npc.name)||!str(npc.title))continue;
+          // Never match by a name, promote a historical person or imply that
+          // the catalog's home_place_id is their current employer.
+          const latest=thread.beats.slice().reverse().find(b=>b&&typeof b==="object"&&str(b.subject)&&str(b.title));
+          const trust=typeof thread.trust_score==="number"&&Number.isFinite(thread.trust_score)?thread.trust_score:null;
+          contacts.push({id:"npc:"+id,npcId:id,name:str(npc.name),title:str(npc.title),
+            kind:"fictional_npc",encounters:thread.appearances,trust,
+            latestSubject:str(latest.subject),latestTitle:str(latest.title),
+            latestLine:str(latest.line),referenceGranted:false});
+        }
+      }
+      contacts.sort((a,b)=>b.encounters-a.encounters||a.id.localeCompare(b.id));
+      const workplaces=workplaceHistory().filter(w=>w.progress?.ok&&w.progress.attempts>0)
+        .map(w=>({brandId:w.brandId,placeId:w.placeId,name:w.brandName,
+          passed:w.progress.stage,total:w.progress.total,minutes:w.progress.minutes,
+          completed:w.progress.completed,kind:"simulated_training_site"}));
+      return {ok:true,contacts,workplaces,source:"existing_character_threads_and_practice"};
+    }catch{return {ok:false,contacts:[],workplaces:[],reason:"NETWORK_UNAVAILABLE"};}
+  }
   function getView(){
     const host=root.CivicationState;
     if(typeof host?.getState!=="function"||typeof host?.getActivePosition!=="function")return {ok:false,reason:"state_unavailable"};
@@ -704,10 +736,10 @@ function createCV(root){
         const points=merits.naeringsliv?.points;
         return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:experienceAllowed,workSamplePolicy:sampleAllowed,practicePolicy:practiceAllowed,referencePolicy:referenceAllowed,practice:practiceEnabled()?practiceProgress(r.jobId):null,practiceQuote:practiceEnabled()?practiceQuote(r.jobId):null,workplaces:r.jobId===RETAIL_PRACTICE_JOB?workplaceViews():[],workSample:samplesEnabled()?workSampleProgress(state,r.jobId):null,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
       });
-      return {ok:true,jobs,knowledge,portfolio:root.CivicationWorkPortfolio?.view?.(state,active)||null,skills:Array.isArray(skills?.skills)?skills.skills.filter(s=>s.measured===true&&typeof s.score==="number"&&Number.isFinite(s.score)).map(s=>({id:str(s.id),label:str(s.label),score:s.score})):[],learning:progress,transferable:Array.isArray(learning?.unlockedSkills)?learning.unlockedSkills.map(str).filter(Boolean):[],academy,routes:routeViews};
+      return {ok:true,jobs,knowledge,network:professionalNetwork(),portfolio:root.CivicationWorkPortfolio?.view?.(state,active)||null,skills:Array.isArray(skills?.skills)?skills.skills.filter(s=>s.measured===true&&typeof s.score==="number"&&Number.isFinite(s.score)).map(s=>({id:str(s.id),label:str(s.label),score:s.score})):[],learning:progress,transferable:Array.isArray(learning?.unlockedSkills)?learning.unlockedSkills.map(str).filter(Boolean):[],academy,routes:routeViews};
     }catch{return {ok:false,reason:"state_unavailable"};}
   }
-  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,interviewsEnabled,workSampleProgress,submitWorkSample,allowsWorkSample,practiceEnabled,practiceProgress,practiceQuote,submitPractice,allowsPractice,allowsReference,workplaceEnabled,workplaceOptions,workplaceHistory,openWorkplace};
+  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,interviewsEnabled,workSampleProgress,submitWorkSample,allowsWorkSample,practiceEnabled,practiceProgress,practiceQuote,submitPractice,allowsPractice,allowsReference,workplaceEnabled,workplaceOptions,workplaceHistory,openWorkplace,professionalNetwork};
 }
 function install(root,api){
   if(!api.enabled())return;
@@ -727,6 +759,12 @@ function install(root,api){
     function group(title,items,empty){content.append(el("h4",title));if(!items.length){content.append(el("p",empty));return;}const list=el("ul");for(const item of items)list.append(el("li",item));content.append(list);}
     group("Arbeidshistorikk",v.jobs.map(j=>[j.title,j.employer,j.status==="active"?"Aktiv":"Avsluttet",j.startedGameDay?"Start "+j.startedGameDay.dateISO+" (spilldag "+j.startedGameDay.dayIndex+")":"Startdato i spillet ikke registrert",j.status==="active"?"":j.endedGameDay?"Slutt "+j.endedGameDay.dateISO+" (spilldag "+j.endedGameDay.dayIndex+")":"Sluttdato i spillet ikke registrert"].filter(Boolean).join(" · ")),"Ingen registrerte stillinger.");
     group("Arbeidsforholdsbevis",v.portfolio?.ok?v.portfolio.attestations.map(a=>[a.title,a.employerName||"Arbeidsgiver ikke navngitt",a.days.length?a.days.length+" dokumenterte arbeidsdager":"Ingen arbeidsdager registrert i denne piloten",a.referenceEligible?"Grunnlag for søknad (ikke signert attest)":"",a.active?"Aktiv":"Avsluttet"].filter(Boolean).join(" · ")):[],"Ingen arbeidsforholdsbevis tilgjengelig.");
+    content.append(el("h4","Profesjonelt nettverk"),el("p","Kontakter fra gjennomførte spillhendelser. Fiktive personer er ikke ekte ansatte, og kontakt gir ikke anbefaling, ansettelse eller vennskap automatisk."));
+    if(!v.network?.ok)content.append(el("p","Nettverket kan ikke leses nå."));
+    else{
+      group("Faglige kontakter",v.network.contacts.map(n=>[n.name,n.title,"Fiktiv spillperson",n.encounters+" registrerte karakterhendelser",n.latestSubject+" – "+n.latestTitle].join(" · ")),"Ingen dokumenterte faglige kontakter ennå.");
+      group("Praksissteder",v.network.workplaces.map(w=>w.name+" · "+w.passed+"/"+w.total+" beståtte økter · "+w.minutes+" min · Simulert opplæring"),"Ingen dokumenterte stedbundne praksisøkter.");
+    }
     group("History Go – kunnskap",v.knowledge.map(k=>k.id+" · "+(k.points===null?"meritter ukjent":k.points+" meritter")+" · "+(k.completed===null?"quiz ukjent":k.completed+" quiz")),"Ingen registrert kunnskapsprogresjon.");
     group("Praktiske ferdigheter",v.skills.map(s=>s.label+": "+s.score+"/100"),"Ingen målte ferdigheter ennå.");
     group("Jobblæring",v.learning.map(x=>x.id+" · "+x.steps+" læringssteg"+(x.mastered?" · registrert mestret":"")+(x.documented===null?"":" · "+x.documented+" dokumenterte jobbmailer")),"Ingen registrert jobblæring.");
