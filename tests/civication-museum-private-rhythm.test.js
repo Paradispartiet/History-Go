@@ -47,16 +47,22 @@ test("mapped museum private choices wait for the calendar and reject a stale eve
     S.save(saved);
     cal.setClock({ dayIndex: 26, phase: "lunch", currentMinutes: 720 });
     const trace = [];
+    let newAfternoonMail = false;
     w.CivicationDayProgression = {
-      inspect: () => ({ canAdvance: true, phase: cal.getPhase() }),
+      inspect: () => ({ canAdvance: !newAfternoonMail, phase: cal.getPhase() }),
       getOpenItemsForPhase: phase => phase === "dinner" ? [{id:"middag"}] : [],
       advancePhaseIfReady: async () => {
         const before = cal.getPhase();
         trace.push(before);
+        if (before === "lunch") newAfternoonMail = true;
         cal.setPhase(cal.DAY_PHASES[cal.DAY_PHASES.indexOf(before) + 1]);
         w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
         return { advanced: true };
       }
+    };
+    w.CivicationSpatialDayBridge = {
+      culturePhaseAdvanceAdvice: target => target === "evening" && cal.getPhase() === "lunch"
+        ? { phase: "evening", warning: false, title: "besøk hos Sara" } : null
     };
     load("ui/CivicationLifestoryUI.js");
     const panel = w.document.getElementById("civiLifestoryPanel");
@@ -71,7 +77,18 @@ test("mapped museum private choices wait for the calendar and reject a stale eve
     assert.equal(advance().textContent, "Fortsett til middagstid",
       "the label names an intervening phase with open tasks, not the later story");
     advance().click();
+    await until(() => cal.getPhase() === "afternoon" && advance() && !advance().disabled,
+      "a choice materialized on phase entry must stop the shared advancement loop");
+    assert.deepEqual(trace, ["lunch"]);
+    newAfternoonMail = false;
+    ui.refresh();
+    advance().click();
+    await until(() => cal.getPhase() === "dinner" && advance() && !advance().disabled,
+      "stop at the advertised phase before the evening appointment");
+    assert.ok(panel.textContent.includes("Fortsett til kvelden"));
+    advance().click();
     await until(choice, "canonical phase advancement should make the waiting choice playable");
+    await new Promise(resolve => w.setTimeout(resolve, 0));
     assert.deepEqual(trace, ["lunch", "afternoon", "dinner"]);
     assert.equal(cal.getClock().currentMinutes, 1140);
     assert.equal(ui.calendarStoryCheckpoint("evening").id, "museum-private-story:" + sceneId);
