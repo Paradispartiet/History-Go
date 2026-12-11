@@ -165,7 +165,33 @@ async function exerciseAreaNavigation(page, entry) {
   await page.evaluate(()=>window.HGAppRouter.toPlace('akerselva',{replace:true}));
   assert.equal(await area.isVisible(),true,'Rendering the same place must preserve Area');
   assert.equal(await page.evaluate(()=>window.HGAreaOverview.getState().radiusKm),5);
-  await page.goto(freshEntry+'#/place/stortinget',{waitUntil:'domcontentloaded',timeout:60000});
+  await cardVisible(page,'akerselva');
+  const transition=await page.evaluate(()=>new Promise(resolve=>{
+   const card=document.getElementById('placeCard');
+   const mini=document.getElementById('pcMini');
+   const prefKey='hg_placecard_collapsed_v1';
+   const preference=localStorage.getItem(prefKey);
+   let vacant=false,staleMini=false,preferenceChanged=false;
+   const sample=()=>{
+    if(!card.dataset.currentPlaceId){
+     vacant=true;
+     staleMini ||= mini.getBoundingClientRect().width>0 || mini.getAttribute('aria-hidden')!=='true';
+    }
+    preferenceChanged ||= localStorage.getItem(prefKey)!==preference;
+    if(card.dataset.currentPlaceId==='stortinget'&&card.getAttribute('aria-hidden')==='false'){
+     observer.disconnect();
+     clearTimeout(timeout);
+     resolve({vacant,staleMini,preferenceChanged});
+    }
+   };
+   const observer=new MutationObserver(sample);
+   observer.observe(card,{attributes:true,attributeFilter:['data-current-place-id','aria-hidden']});
+   observer.observe(mini,{attributes:true,attributeFilter:['style','aria-hidden']});
+   const timeout=setTimeout(()=>{observer.disconnect();resolve({timedOut:true});},15000);
+   window.HGAppRouter.toPlace('stortinget');
+  }));
+  assert.deepEqual(transition,{vacant:true,staleMini:false,preferenceChanged:false},
+   'Going to a different place is not the same as minimizing the previous card');
   await cardVisible(page,'stortinget');
   await area.waitFor({state:'hidden'});
   assert.equal(await page.evaluate(()=>window.HGAreaOverview.getState().open),false);

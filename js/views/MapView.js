@@ -14,10 +14,6 @@
   let quizColdStartComplete = false;
   let activeQuizStartPromise = null;
 
-  function getPlaceCard() {
-    return document.getElementById("placeCard");
-  }
-
   function closeQuizModals() {
     const quizModal = document.getElementById("quizModal");
     if (quizModal) quizModal.remove();
@@ -173,19 +169,8 @@
   };
 
   function hidePlaceCardForMap() {
-    const card = getPlaceCard();
-    if (!card) return;
-
-    card.setAttribute("aria-hidden", "true");
-    card.dataset.currentPlaceId = "";
-
-    if (typeof window.collapsePlaceCard === "function") {
-      window.collapsePlaceCard();
-    } else {
-      card.classList.add("is-collapsed");
-    }
-
-    window.bottomSheetController?.hide?.();
+    // Leaving a place is not the player's choice to minimize its card.
+    window.dismissPlaceCard?.();
   }
 
   // A pending navigation is deliberately kept here, beside the route view state.
@@ -260,9 +245,15 @@
       return true;
     }
 
-    hidePlaceCardForMap();
+    // Keep the current card if the router renders its place again. A stationary
+    // map may not emit another movement event; a different place must still
+    // wait for the map to arrive before revealing its card.
+    const id = String(place.id || "");
+    if (document.getElementById("placeCard")?.dataset.currentPlaceId !== id) {
+      hidePlaceCardForMap();
+    }
 
-    const pending = { place, id: String(place.id || "") };
+    const pending = { place, id };
     pendingPlaceNavigation = pending;
     const openWhenMapStops = () => {
       if (pendingPlaceNavigation !== pending) return;
