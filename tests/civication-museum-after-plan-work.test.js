@@ -361,3 +361,22 @@ test("a former dismissal stays in history but cannot suppress the current job's 
     gameDay = prevDay;
   }
 });
+
+test('an opening museum shift keeps the planned case, group and one practical task, not six unrelated prompts', async () => {
+  state = {};
+  gameDay = 1;
+  const primary = { id: 'museum-opening-fixture', source_type: 'planned', mail_type: 'job',
+    subject: 'Et spørsmål om bildet',
+    mail_plan_meta: { plan_id: plan.id, step_index: 0 } };
+  global.CivicationMailRuntime.makeCandidateMailsForActiveRole = async () => [primary];
+  const work = q => q.items.filter(row => ['forenoon', 'workday'].includes(row.phase));
+  const q = await b.buildQueue(active, { date: '2026-12-11' });
+  const rows = work(q);
+  assert.deepEqual(rows.map(row => row.slot), ['primary_work_mail', 'main_delivery', 'task_gate']);
+  assert.equal(rows[0].event.id, primary.id);
+  assert.deepEqual(rows.map(row => row.event.daily_mail_meta.advances_role_plan), [true, false, false]);
+  assert.ok(q.items.some(row => row.slot === 'go_to_work'));
+  assert.ok(q.items.some(row => row.phase === 'lunch'));
+  primary.mail_plan_meta.step_index = 1;
+  assert.ok(work(await b.buildQueue(active, { date: '2026-12-11' })).some(row => row.slot === 'people_ping'));
+});

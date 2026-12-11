@@ -47,6 +47,10 @@
   // Denne separasjonen er hovedløsningen; tråd-dedupe er bare et sikkerhetsnett.
   const PRIVATE_PHASES = new Set(["morning", "lunch", "afternoon", "dinner", "evening", "day_end"]);
   const WORK_PHASES = new Set(["forenoon", "workday"]);
+  // Let the first museum shift breathe: one documented visitor question,
+  // then group work and one practical task. Keep authored narrative inserts;
+  // don't make unrelated catalogue/placeholder slots compulsory on this shift.
+  const MUSEUM_INTRO_WORK_SLOTS = new Set(["primary_work_mail", "main_delivery", "task_gate"]);
   // Narrativ-strømtyper som er jobb/rolleinnhold og derfor ikke hører hjemme i
   // private faser. «leisure» og øvrige personlige strømmer er tillatt privat.
   const WORK_STREAM_TYPES = new Set(["work", "class_case", "class_cases", "conflict"]);
@@ -1614,6 +1618,11 @@
     const outcome = candidate?.source_type === "role_outcome" ? candidate : null;
     const plannedPrimary = afterPlanWork ? outcome : candidate;
     const outcomeStatus = norm(outcome?.career_outcome_meta?.status || state?.career_outcome_state?.status);
+    const isMuseumIntroShift = roleScope === "kunst_publikum_og_formidling"
+      && !outcome && !afterPlanWork
+      && plannedPrimary?.source_type === "planned"
+      && plannedPrimary?.mail_plan_meta?.plan_id === "kunst_publikum_og_formidling_foundation_v1"
+      && plannedPrimary?.mail_plan_meta?.step_index === 0;
     const routinePhase = plan?.after_plan_work?.shift_phase === "workday" ? "workday" : "forenoon";
     const routineSlot = routinePhase === "workday" ? "main_delivery" : outcome ? "operational_mail" : "primary_work_mail";
     const usedSourceIds = consumedSet(state);
@@ -1791,6 +1800,8 @@
             items.push({ status: "queued", phase: phaseId, slot: norm(slot?.slot || slot?.type), event: narrativeEvent });
             continue;
           }
+
+          if (isMuseumIntroShift && WORK_PHASES.has(phaseId) && !MUSEUM_INTRO_WORK_SLOTS.has(norm(slot?.slot))) continue;
 
           // Rollekatalogen (dayPool) ER jobbverdenen til den aktive rollen. Den
           // fyller kun arbeidsfasene. Private faser får personlige narrativer og
