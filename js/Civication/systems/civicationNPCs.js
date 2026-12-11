@@ -49,6 +49,25 @@
     return Array.from(_by.values());
   }
 
+  // Read-only projection of explicitly authored role-relevant fictional
+  // contacts. A candidate is not an encounter or an employment affiliation.
+  function getProfessionalCandidates(category, roleScope) {
+    const cat = String(category || "").trim();
+    const scope = String(roleScope || "").trim();
+    if (!cat || !scope) return [];
+    return all().filter(npc => npc.category === cat &&
+      npc.role_ref?.category === cat &&
+      Array.isArray(npc.professional_encounter?.role_scopes) &&
+      npc.professional_encounter.role_scopes.includes(scope) &&
+      typeof npc.professional_encounter.description === "string" &&
+      npc.professional_encounter.description.trim()).map(npc => ({
+        id: npc.id, type: "fiktiv fagkontakt", name: npc.name,
+        category: cat, role_scopes: [scope],
+        role_function: npc.title, description: npc.professional_encounter.description,
+        character_potential: "medium", character_roles: ["fagkontakt"]
+      }));
+  }
+
   // An explicit canonical role_ref may exist on a fictional catalog NPC.
   // Load the shared index ONLY for an actual actor lookup, never on normal
   // mail lookup/render. Old mail IDs and display names remain unchanged.
@@ -119,7 +138,7 @@
     return contract.changeActorRole(catalog, actor, nextRef, eventId);
   }
 
-  window.CivicationNPCs = { load, lookup, all, resolveActor, previewRoleTransition };
+  window.CivicationNPCs = { load, lookup, all, getProfessionalCandidates, resolveActor, previewRoleTransition };
 
   // Last automatisk ved boot.
   if (document.readyState === "loading") {

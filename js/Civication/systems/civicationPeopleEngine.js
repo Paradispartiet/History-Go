@@ -348,6 +348,16 @@
 
     const mapEntries = await loadPeopleMap();
     const roleEntries = await loadRolePeopleBase(active);
+    // Reuse the canonical fictional NPC catalog; no new identity or contact
+    // ledger, and no actual character encounter is recorded by this projection.
+    let professionalCandidates = [];
+    try {
+      const npcs = window.CivicationNPCs;
+      if (npcs?.getProfessionalCandidates) {
+        await npcs.load?.();
+        professionalCandidates = npcs.getProfessionalCandidates(active.career_id, normalizeRoleScope(active));
+      }
+    } catch {}
     const categoryEntries = await loadCategoryPeople(active);
     const peopleAccess = getPeopleAccess();
     const placeAccess = getPlaceAccess();
@@ -366,7 +376,8 @@
 
     const categoryIds = new Set(scoredCategoryEntries.map((row) => String(row.entry?.id || "").trim()).filter(Boolean));
 
-    const scoredRoleEntries = roleEntries
+    const legacyRoleIds = new Set(roleEntries.map(entry => String(entry?.id || "").trim()));
+    const scoredRoleEntries = [...roleEntries, ...professionalCandidates.filter(entry => !legacyRoleIds.has(entry.id))]
       .filter((entry) => matchesRoleBase(entry, active))
       .filter((entry) => !categoryIds.has(String(entry?.id || "").trim()))
       .map((entry) => ({
