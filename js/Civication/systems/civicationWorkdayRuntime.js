@@ -95,8 +95,8 @@
     return migrated;
   }
 
-  function setRuntime(next) {
-    patchState({ [WORKDAY_KEY]: next });
+  function setRuntime(next, evidencePatch = {}) {
+    patchState({ ...evidencePatch, [WORKDAY_KEY]: next });
     return next;
   }
 
@@ -147,6 +147,9 @@
       active: true,
       started_date: date
     };
+    // Keep evidence tied to the employment that actually starts the shift.
+    next.portfolio_employment_id = null;
+    try { next.portfolio_employment_id = window.CivicationWorkPortfolio?.startIdentity?.(pos, next) || null; } catch {}
     return setRuntime(next);
   }
 
@@ -165,7 +168,9 @@
       workday_day_index: Number(rt.workday_day_index || 0) + 1,
       completed_dates: { ...(rt.completed_dates || {}), [date]: true }
     };
-    setRuntime(next);
+    let evidencePatch = {};
+    try { evidencePatch = window.CivicationWorkPortfolio?.completionPatch?.(getStateBag(), getActive(), rt, next, date) || {}; } catch {}
+    setRuntime(next, evidencePatch);
     try { window.dispatchEvent(new Event("civi:workdayCompleted")); } catch {}
     return { ...next, changed: true };
   }
