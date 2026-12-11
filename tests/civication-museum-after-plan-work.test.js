@@ -319,3 +319,45 @@ test('Lilleborg retains real rotating tasks after the player answers the final R
   assert.equal(new Set(titles).size,3,'the existing rotation offers three genuinely distinct duties');
   assert.equal(state.mail_runtime_v1.step_index,lastStep+1);
 });
+
+test("a former dismissal stays in history but cannot suppress the current job's shift", async () => {
+  const setState = global.CivicationState.setState;
+  const oldActive = global.CivicationState.getActivePosition;
+  const oldWork = global.CivicationWorkdayRuntime;
+  const row = { phase:'workday', status:'delivered', event:{id:'answer-new-work', source_type:'daily_extra'} };
+  const wrapped = (queueRole, formerRole) => ({
+    role_scope:queueRole, calendar_day:41, terminated_role_scope:formerRole, items:[row]
+  });
+  let completed = 0;
+  const prevDay = gameDay;
+  gameDay = 41;
+  global.CivicationState.getActivePosition = () => active;
+  global.CivicationWorkdayRuntime = {
+    isWorkdayCompletedToday: () => completed > 0,
+    completeWorkday: ({date}) => { assert.equal(date, 'calendar-day:41'); completed++; }
+  };
+  global.CivicationState.setState = patch => setState(patch.mail_day_runtime_v1 ? {
+    ...patch, mail_day_runtime_v1:{ ...state.mail_day_runtime_v1, ...patch.mail_day_runtime_v1 }
+  } : patch);
+  try {
+    for (const queue of [wrapped('', role), wrapped(role, role), wrapped('former_role', 'other_retired')]) {
+      state = { mail_day_runtime_v1:queue };
+      await b.markAnswered(row.event.id, 'A');
+      assert.equal(completed, 0, 'an ended or unrelated shift must not pay');
+    }
+    state = { mail_day_runtime_v1:wrapped(role, 'former_role') };
+    await b.markAnswered(row.event.id, 'A');
+    await b.markAnswered(row.event.id, 'A');
+    assert.equal(completed, 1, 'old save can finish the current shift exactly once');
+
+    await b.startToday({ active, forceNew:true, enqueue:false });
+    assert.equal(state.mail_day_runtime_v1.role_scope, role);
+    assert.equal(state.mail_day_runtime_v1.terminated_role_scope, null,
+      'fresh queue explicitly clears the property rather than merging it from a dismissed job');
+  } finally {
+    global.CivicationState.setState = setState;
+    global.CivicationState.getActivePosition = oldActive;
+    global.CivicationWorkdayRuntime = oldWork;
+    gameDay = prevDay;
+  }
+});

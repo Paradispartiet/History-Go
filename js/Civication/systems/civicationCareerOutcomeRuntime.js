@@ -151,7 +151,9 @@
     const expectedSteps = Math.max(1, sequence.length);
     const score = Number(state?.score || 0);
     const history = Array.isArray(runtime?.history) ? runtime.history : [];
-    const plannedHistory = history.filter(row => norm(row?.source_type) === "planned");
+    const planId = norm(plan?.id);
+    const plannedHistory = history.filter(row => norm(row?.source_type) === "planned"
+      && (!planId || !norm(row?.plan_id) || norm(row.plan_id) === planId));
     const plannedAnswers = plannedHistory.length;
     const strikes = Number(state?.strikes || 0);
     const warningUsed = state?.warning_used === true;

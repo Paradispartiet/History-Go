@@ -513,17 +513,22 @@
     }
   }
 
-  // Min dag can still show an unanswered private morning scene when a
-  // museum shift starts. Expose the actual job case without answering or
-  // skipping that private choice, or creating another inbox.
+  // The private story and the real work queue can coexist. Keep the
+  // currently scheduled work action reachable throughout the museum shift.
   function currentMuseumTask() {
     const active = getActive();
     if (workplacePilot(active)?.source !== "museum_commute_pilot" || !mappedWorkplace(active)
         || !isWorkPhase(getCurrentPhase()) || !shiftStartedToday()
         || isWorkdayCompletedToday() || workplaceArrivalPending(active)) return null;
     const action = window.CivicationNextActionSelector?.getCurrent?.();
-    return action?.slot === "primary_work_mail" && action.id && (action.isQueued || action.isAnswerable)
-      ? action : null;
+    if (!action?.id || action.isStoryCheckpoint || (!action.isQueued && !action.isAnswerable)) return null;
+    // A delivered item can be selected via the inbox view of the same queue.
+    // Validate that fallback against the authoritative phase, not mail labels.
+    const phase = getCurrentPhase();
+    const phaseRow = action.source === "day_phase" && action.phase === phase;
+    const inboxRow = action.source === "inbox" && window.CivicationDailyMailBuilder
+      ?.getCurrentPhaseBundle?.()?.pendingItems?.some(row => row.id === action.id || row.event?.id === action.id);
+    return action.slot === "primary_work_mail" || phaseRow || inboxRow ? action : null;
   }
 
   function renderMuseumTask() {
@@ -546,7 +551,7 @@
     const button = doc.createElement("button");
     button.type = "button";
     button.className = "civi-btn";
-    button.textContent = "Åpne arbeidsoppgaven";
+    button.textContent = action.slot === "primary_work_mail" ? "Åpne arbeidsoppgaven" : "Fortsett arbeidsdagen";
     button.addEventListener("click", () => {
       if (currentMuseumTask()?.id === action.id) window.CivicationNextActionUI?.open?.();
     });

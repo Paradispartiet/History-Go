@@ -509,7 +509,9 @@
     const byPlan = planId && progress[planId] && typeof progress[planId] === "object"
       ? progress[planId]
       : null;
-    const candidates = [byPlan?.step_index, progress.step_index, progress.current_step_index];
+    const priorPlanId = norm(progress.role_plan_id);
+    const candidates = [byPlan?.step_index, ...(!priorPlanId || !planId || priorPlanId === planId
+      ? [progress.step_index, progress.current_step_index] : [])];
     for (const value of candidates) {
       const n = Number(value);
       if (Number.isFinite(n) && n >= 0) return Math.floor(n);
@@ -1972,8 +1974,9 @@
     }
 
     const next = await buildQueue(active, { date, forceNew: options.forceNew === true });
-    setState({ [DAY_RUNTIME_KEY]: next });
-    return next;
+    // CivicationState merges object properties; omission would retain the
+    // last dismissal in a new job's queue and suppress all later completions.
+    return setRuntime(active && roleScope ? { ...next, terminated_role_scope: null } : next);
   }
 
   function setRuntime(runtime) {
@@ -2237,7 +2240,12 @@
   // Idempotent: WorkdayRuntime hopper over hvis dagen allerede er registrert.
   function maybeCompleteWorkday(runtime) {
     const wr = window.CivicationWorkdayRuntime;
-    if (!wr?.completeWorkday || runtime?.terminated_role_scope) return;
+    if (!wr?.completeWorkday) return;
+    const retiredScope = norm(runtime?.terminated_role_scope);
+    const queueScope = norm(runtime?.role_scope);
+    // Older saves may already carry another role's dismissal in today's
+    // live queue. Only ignore it if the queue belongs to the actual new job.
+    if (retiredScope && (!queueScope || retiredScope === queueScope || queueScope !== resolveRoleScope(getActive()))) return;
     try {
       const day = calendarDay();
       const queueDay = Number(runtime?.calendar_day);

@@ -103,9 +103,23 @@ test("Min dag opens the current museum assignment without requiring the private 
     assert.equal(opened, 1);
     assert.equal(s.clock.currentMinutes, 540);
     assert.equal(s.started(), 1);
-    s.setAction({id:"private", slot:"private_message", isAnswerable:true});
+    s.setAction({id:"work-followup", source:"day_phase", phase:"forenoon", slot:"operational_mail",
+      subject:"Følg opp spørsmålet fra gruppa", isAnswerable:true});
+    refresh();
+    assert.match(task().textContent, /Følg opp spørsmålet fra gruppa/);
+    assert.equal(task().querySelector("button").textContent, "Fortsett arbeidsdagen");
     button.click();
-    assert.equal(opened, 1, "a stale shortcut cannot open a different action");
+    assert.equal(opened, 1, "the earlier primary shortcut cannot open the new case");
+    task().querySelector("button").click();
+    assert.equal(opened, 2);
+    s.w.CivicationDailyMailBuilder = { getCurrentPhaseBundle: () => ({ pendingItems: [{id:"work-followup"}] }) };
+    s.setAction({id:"work-followup", source:"inbox", slot:"operational_mail", isAnswerable:true,
+      subject:"Følg opp spørsmålet fra gruppa"});
+    refresh();
+    assert.ok(task(), "the inbox projection of today's work row stays reachable");
+    s.setAction({id:"private", source:"inbox", slot:"private_message", isAnswerable:true});
+    button.click();
+    assert.equal(opened, 2, "a stale shortcut cannot open a different action");
     refresh();
     assert.equal(task(), null);
     s.setAction({id:"work-20", slot:"primary_work_mail", isQueued:true});
