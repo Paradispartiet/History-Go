@@ -221,14 +221,15 @@
   }
 
   function loadAreaOverviewSurface() {
+    const src = "js/ui/area-overview.js?v=20261211-stable-area1";
     if (
       global.__HG_AREA_OVERVIEW_SCRIPT_REQUESTED__ ||
       global.HGAreaOverview ||
-      document.querySelector('script[src="js/ui/area-overview.js"]')
+      document.querySelector('script[src^="js/ui/area-overview.js"]')
     ) return;
     global.__HG_AREA_OVERVIEW_SCRIPT_REQUESTED__ = true;
     const script = document.createElement("script");
-    script.src = "js/ui/area-overview.js";
+    script.src = src;
     script.defer = true;
     script.addEventListener("load", () => {
       if (document.querySelector('script[src="js/ui/area-overview-scroll.js"]')) return;

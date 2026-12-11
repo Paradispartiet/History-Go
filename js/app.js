@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadEpokerRuntime", () => loadScriptOnce("js/epoker-runtime.js"));
     await safeRun("loadTimeResolver", () => loadScriptOnce("js/time-resolver.js"));
     await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js"));
-    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6"));
+    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261211-stable-area1"));
 
     await safeRun("LayerManager.init", () => window.LayerManager?.init?.());
     await safeRun("bottomSheetController.init", () => window.bottomSheetController?.init?.());
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Disse lastes fra app-entry for å slippe å gjøre index.html mer skjør.
     await safeRun("loadBootFast", () => loadScriptOnce("js/boot-fast.js"));
-    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261111-map-clickthrough1"));
+    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261211-area-navigation1"));
     await safeRun("loadAppRouter", () => loadScriptOnce("js/router/AppRouter.js"));
 
     // Critical boot gjør bare index brukbar: kart + places_index + markører.

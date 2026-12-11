@@ -248,6 +248,7 @@
    * @returns {boolean}
    */
   function navigateToPlace(place) {
+    window.HGAreaOverview?.closeUnlessCenteredOn?.(place?.id);
     void window.HGPlaceOpen?.preload?.(place);
     const map = window.HGMap?.getMap?.() || window.MAP;
     if (!Number.isFinite(place?.lon) || !Number.isFinite(place?.lat)) return false;
@@ -297,6 +298,7 @@
   /** @type {MapViewApi} */
   const MapView = {
     showMap() {
+      window.HGAreaOverview?.close?.();
       closeQuizModals();
       showExploreBase();
       cancelPendingPlaceNavigation();
@@ -327,6 +329,7 @@
       const id = String(targetId || "").trim();
       if (!id) return false;
 
+      window.HGAreaOverview?.close?.();
       // Quiz er en overlay på stedet brukeren allerede ser på. Ikke naviger til
       // stedet på nytt her: navigateToPlace() skjuler PlaceCard, flyr kartet og
       // åpner kortet igjen, som ga et synlig lukke/åpne-flimmer ved hvert quiztrykk.
@@ -354,6 +357,7 @@
     openDebate(debateId) {
       const id = String(debateId || "").trim();
       if (!id) return false;
+      window.HGAreaOverview?.close?.();
       showExploreBase();
       // HGDebatesContent.open is async (loads data, then renders); kick it off optimistically.
       if (window.HGDebatesContent?.open) {
