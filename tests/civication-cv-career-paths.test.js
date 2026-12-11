@@ -231,6 +231,21 @@ function runSuite(read,Query){
   test("workplace receipt replay and conflicting context",()=>{const f=workplaceFixture(),q=f.cv.practiceQuote(retail,f.a);f.cv.submitPractice(q,"w","B");const before=snapshot(f);assert(f.cv.submitPractice(q,"w","B").replayed&&f.cv.submitPractice({...q,workplace:f.b},"w","B").reason==="PRACTICE_ATTEMPT_CONFLICT"&&snapshot(f)===before,"idempotent");});
   test("workplace history keeps original general receipts",()=>{const f=workplaceFixture();f.cv.submitPractice(f.cv.practiceQuote(retail),"g","B");nextPracticeDay(f);f.arrive(f.a);f.cv.submitPractice(f.cv.practiceQuote(retail,f.a),"w","B");assert(f.cv.practiceProgress(retail).stage===1&&f.cv.practiceProgress(retail,f.a).stage===1&&f.cal.getClock().cv_practice_receipts_v1.length===2,"legacy");});
   test("workplace course cannot award real employment or workday proof",()=>{const f=workplaceFixture(),before=JSON.stringify(f.state.getState());completeWorkplace(f,f.a);assert(JSON.stringify(f.state.getState())===before&&!f.state.getActivePosition()&&f.state.getWallet().balance===42&&!f.jobs.ensureNokStarterOffer().ok,"no fabricated employment");});
+
+  function actualWorkplaceRegistry(){
+    const f=workplaceFixture();
+    f.window.HGBrands={all:[
+      {id:f.a.brandId,name:f.a.brandName,sector:"retail",place_ids:[f.a.placeId]},
+      {id:f.b.brandId,name:f.b.brandName,sector:"retail",place_ids:[f.b.placeId]},
+      {id:"archive",name:"Arkiv",brand_type:"archive",sector:"retail",place_ids:[f.a.placeId]},
+      {id:"industrial",name:"Annen bransje",sector:"industrial",place_ids:[f.a.placeId]}]};
+    new Function("window",read("js/Civication/systems/civicationBrandAccess.js"))(f.window);
+    return f;
+  }
+  test("actual BrandAccess has no candidates before unlock",()=>{const f=actualWorkplaceRegistry();assert(f.cv.workplaceOptions().length===0,"locked");});
+  test("actual BrandAccess excludes locked irrelevant and archive employers",()=>{const f=actualWorkplaceRegistry();f.storage.setItem("visited_places",JSON.stringify([f.a.placeId]));const options=f.cv.workplaceOptions();assert(options.length===1&&options[0].brandId===f.a.brandId,"registry");});
+  test("actual BrandAccess unlock enables place-bound quote",()=>{const f=actualWorkplaceRegistry();f.storage.setItem("visited_places",JSON.stringify([f.a.placeId]));assert(f.cv.practiceQuote(retail,f.a).ok,"quote");});
+  test("actual BrandAccess revocation invalidates pending quote",()=>{const f=actualWorkplaceRegistry();f.storage.setItem("visited_places",JSON.stringify([f.a.placeId]));const q=f.cv.practiceQuote(retail,f.a);f.storage.setItem("visited_places","[]");const before=snapshot(f);assert(q.ok&&!f.cv.submitPractice(q,"revoked","B").ok&&snapshot(f)===before,"revoked");});
   return log;
 }
 const results=runSuite(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),URLSearchParams); for(const r of results)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:'')); if(results.some(r=>!r.ok))process.exitCode=1;
