@@ -1,46 +1,16 @@
-name: Build people image candidates
+name: People batch 003 identity pilot (artifact only)
 
 on:
-  # A change to this controlled request file starts a candidate-production batch.
-  # Generated candidate PRs do not modify the request, avoiding recursive runs.
   push:
-    branches: [main]
+    branches: ['people/factory-batch-003-identity-pilot']
     paths:
-      - data/people/portrait_image_batch_request.json
-  workflow_dispatch:
-    inputs:
-      people_ids:
-        description: "Comma-separated person IDs (leave empty when using place_id)"
-        required: false
-        type: string
-        default: ""
-      place_id:
-        description: "Optional canonical place ID; automatically find every linked person"
-        required: false
-        type: string
-        default: ""
-      limit:
-        description: "Maximum number of people to process"
-        required: true
-        type: string
-        default: "100"
-      max_candidates_per_person:
-        description: "Maximum unique image candidates per person (1-8)"
-        required: true
-        type: string
-        default: "5"
-      open_draft_pr:
-        description: "Commit valid candidate output to an automation branch and open a draft PR"
-        required: false
-        type: boolean
-        default: false
+      - '.github/workflows/build-people-image-candidates.yml'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
-  group: people-image-candidates
+  group: people-image-batch-003-identity-pilot
   cancel-in-progress: false
 
 env:
@@ -58,6 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -146,9 +117,10 @@ jobs:
           const path = require('node:path');
 
           const request = process.env.EVENT_NAME === 'push'
-            ? JSON.parse(fs.readFileSync('data/people/portrait_image_batch_request.json', 'utf8'))
+            ? JSON.parse(fs.readFileSync(process.env.PEOPLE_FACTORY_REQUEST || 'data/people/portrait_image_batch_request.json', 'utf8'))
             : null;
           if (request && (typeof request !== 'object' || Array.isArray(request))) throw new Error('Portrait batch request must be an object.');
+          if (process.env.PEOPLE_FACTORY_REQUEST && (request?.no_automatic_approval !== true || request?.publication !== 'draft_pr_candidates_only')) throw new Error('Factory queue requires explicit candidate-only scope and no automatic approval.');
           const explicitIds = String(request?.people_ids || process.env.PEOPLE_IDS || '')
             .split(',')
             .map((id) => id.trim())
@@ -177,6 +149,7 @@ jobs:
           const manifest = readJson('data/people/manifest.json');
           const files = Array.isArray(manifest.files) ? manifest.files : [];
           const matches = new Map();
+          const alreadyImaged = new Set();
           for (const file of files) {
             if (typeof file !== 'string') continue;
             const sourceFile = `data/people/${file.slice('people/'.length)}`;
@@ -187,6 +160,7 @@ jobs:
             for (const person of people) {
               if (!person || typeof person !== 'object' || typeof person.id !== 'string') continue;
               if (placeId && (person.placeId === placeId || (Array.isArray(person.places) && person.places.includes(placeId)))) matchingPlaceIds.push(person.id);
+              if (String(person.image || '').trim() || String(person.cardImage || '').trim()) alreadyImaged.add(person.id);
               const rows = matches.get(person.id) || [];
               rows.push(sourceFile);
               matches.set(person.id, rows);
@@ -213,6 +187,16 @@ jobs:
             if (rows.length > 1) errors.push(`Ambiguous people ID in manifest data: ${id} (${rows.join(', ')})`);
           }
 
+          if (process.env.PEOPLE_FACTORY_REQUEST) {
+            const existing = readJson('data/people/people_image_candidates.json');
+            const attributions = readJson('data/people/people_image_attributions.json');
+            if (!Array.isArray(existing) || !Array.isArray(attributions)) throw new Error('Invalid candidate or attribution registry.');
+            const covered = new Set([...existing, ...attributions].map(row => row.personId || row.person_id).filter(Boolean));
+            for (const id of ids) {
+              if (alreadyImaged.has(id)) errors.push(`Factory queue ID already has a portrait: ${id}`);
+              if (covered.has(id)) errors.push(`Factory queue ID already has a candidate or attribution: ${id}`);
+            }
+          }
           const summary = { ids, placeId: placeId || null, count: ids.length, limit, maxCandidates, errors };
           if (!errors.length) fs.appendFileSync(process.env.GITHUB_OUTPUT, `people_ids=${ids.join(',')}\nlimit=${limit}\nmax_candidates_per_person=${maxCandidates}\n`);
           console.log(JSON.stringify(summary, null, 2));
@@ -231,6 +215,49 @@ jobs:
             --max-candidates-per-person="${{ steps.validate_inputs.outputs.max_candidates_per_person }}" \
             --merge-existing \
             2>&1 | tee "$REPORT_DIR/candidates.txt"
+
+      - name: Quarantine unusable new candidates
+        if: ${{ env.PEOPLE_FACTORY_REQUEST != '' }}
+        shell: bash
+        env:
+          PEOPLE_IDS: ${{ steps.validate_inputs.outputs.people_ids }}
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const reportDir = process.env.REPORT_DIR;
+          const file = process.env.CANDIDATE_FILE;
+          const before = JSON.parse(fs.readFileSync(path.join(reportDir, 'people_image_candidates.before.json'), 'utf8'));
+          const after = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (!Array.isArray(before) || !Array.isArray(after)) throw new Error('Invalid candidate registry.');
+          const selected = new Set(process.env.PEOPLE_IDS.split(',').filter(Boolean));
+          const old = new Map(before.map(row => [row.candidateId, row]));
+          if (old.size !== before.length || old.has(undefined)) throw new Error('Invalid baseline candidate IDs.');
+          const seen = new Set();
+          const quarantined = [];
+          const kept = [];
+          for (const row of after) {
+            if (!row || typeof row.candidateId !== 'string' || !row.candidateId || seen.has(row.candidateId)) throw new Error('Invalid or duplicate candidate ID.');
+            seen.add(row.candidateId);
+            if (old.has(row.candidateId)) {
+              if (JSON.stringify(old.get(row.candidateId)) !== JSON.stringify(row)) throw new Error('Existing candidate was modified: ' + row.candidateId);
+              kept.push(row);
+              continue;
+            }
+            if (!selected.has(row.personId) || row.approved !== false) throw new Error('Unexpected new candidate scope or approval: ' + row.candidateId);
+            const reasons = [];
+            if (!(Number(row.width) > 0) || !(Number(row.height) > 0)) reasons.push('invalid dimensions');
+            if (row.quality?.analysisStatus !== 'complete') reasons.push('pixel analysis not complete');
+            if (reasons.length) quarantined.push({ reasons, candidate: row });
+            else kept.push(row);
+          }
+          for (const id of old.keys()) if (!seen.has(id)) throw new Error('Existing candidate was removed: ' + id);
+          fs.writeFileSync(path.join(reportDir, 'quarantined-candidates.json'), JSON.stringify(quarantined, null, 2) + '\n');
+          fs.writeFileSync(file, JSON.stringify(kept, null, 2) + '\n');
+          console.log(JSON.stringify({ keptNew: kept.length - before.length, quarantined: quarantined.length, affectedPeople: [...new Set(quarantined.map(x => x.candidate.personId))] }, null, 2));
+          if (kept.length === before.length) throw new Error('No usable new candidates; refusing empty batch.');
+          NODE
 
       - name: Verify people image candidate output
         shell: bash
@@ -416,81 +443,3 @@ jobs:
             data/people/people_image_candidates.json
           if-no-files-found: warn
           retention-days: 14
-
-      - name: Open draft PR for candidate batch
-        if: ${{ github.event_name == 'push' || inputs.open_draft_pr == true }}
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PEOPLE_IDS: ${{ steps.validate_inputs.outputs.people_ids }}
-        run: |
-          set -euo pipefail
-          branch="automation/people-image-candidates-${{ github.run_id }}"
-
-          fail_pr_publish() {
-            echo "::error title=Draft PR publishing failed::$1"
-            echo "Candidate generation and verification completed before this publishing failure."
-            exit 1
-          }
-
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
-            fail_pr_publish "Automation branch already exists: $branch. Refusing to overwrite an existing branch."
-          fi
-
-          git switch -c "$branch"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          if git diff --quiet -- "$CANDIDATE_FILE"; then
-            fail_pr_publish "No candidate file changes were produced; draft PR publishing was skipped."
-          fi
-
-          git add "$CANDIDATE_FILE"
-          git add -f "$REPORT_DIR/verification.json" "$REPORT_DIR/verification.md"
-
-          staged_files=$(git diff --cached --name-only)
-          printf '%s\n' "$staged_files"
-          unexpected_staged=$(printf '%s\n' "$staged_files" | grep -Ev "^(${CANDIDATE_FILE}|${REPORT_DIR}/verification\.(json|md))$" || true)
-          if [ -n "$unexpected_staged" ]; then
-            fail_pr_publish "Unexpected files staged for draft PR: ${unexpected_staged}"
-          fi
-
-          if git diff --cached --quiet; then
-            fail_pr_publish "No verified candidate changes to commit after staging allowed files."
-          fi
-
-          git commit -m "Add generated people image candidates"
-          if ! git push --set-upstream origin HEAD; then
-            fail_pr_publish "Could not push automation branch. Confirm contents:write is allowed for GITHUB_TOKEN and branch protections do not block automation branches."
-          fi
-
-          processed=$(node -e "const s=require('./$REPORT_DIR/verification.json'); console.log(s.processedPeople)")
-          candidates=$(node -e "const s=require('./$REPORT_DIR/verification.json'); console.log(s.candidates)")
-          lookup_errors=$(node -e "const s=require('./$REPORT_DIR/verification.json'); console.log(s.lookupErrors)")
-          licenses=$(node -e "const s=require('./$REPORT_DIR/verification.json'); console.log((s.licenses || []).join(', ') || '(none)')")
-
-          cat > "$REPORT_DIR/pr-body.md" <<BODY
-          Workflow run ID: ${{ github.run_id }}
-
-          Selected people IDs: ${PEOPLE_IDS}
-
-          Summary:
-          - Processed people: ${processed}
-          - Candidates: ${candidates}
-          - Lookup errors: ${lookup_errors}
-          - Licenses: ${licenses}
-
-          No candidates have been approved.
-          No images or people data have been published by this workflow.
-          All generated candidates still have approved: false.
-          Manual identity and license review is required before any apply step is run.
-          BODY
-
-          if ! gh pr create \
-            --draft \
-            --base main \
-            --head "$branch" \
-            --title "People images: generated candidate batch" \
-            --body-file "$REPORT_DIR/pr-body.md"; then
-            fail_pr_publish "gh pr create failed. If GitHub reports that Actions is not permitted to create pull requests, enable Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests, and confirm the workflow has pull-requests: write plus GH_TOKEN set to github.token."
-          fi
