@@ -355,10 +355,13 @@
     const homeLabel = getHomeLabel();
     const focusLabel = getFocusLabel(focusInboxItems);
 
+    const lookingAgain = !active && (statusLabel === "Avsluttet" || state?.career_outcome_state?.status === "FIRED");
     const roleTitle = active?.title ? String(active.title) : "Ingen aktiv rolle";
     const roleField = active
       ? String(active.career_name || active.career_id || "Ukjent felt")
-      : "Ta quiz og åpne jobbtilbud for å starte et livsløp.";
+      : lookingAgain
+        ? "Du står uten jobb nå. Under «Neste steg» ser du hva du kan gjøre videre."
+        : "Ta quiz og åpne jobbtilbud for å starte et livsløp.";
 
     setText("civiDashRole", roleTitle);
     setText("civiDashSummary", roleField);
@@ -368,7 +371,7 @@
       weeklyIncome === null ? "Ingen ukeinntekt" : `+${weeklyIncome} PC / uke`
     );
     setText("civiDashStatus", statusLabel);
-    setText("civiDashStatusMeta", active ? "Aktiv situasjon" : "Startfase");
+    setText("civiDashStatusMeta", active ? "Aktiv situasjon" : lookingAgain ? "Mellom jobber" : "Startfase");
     setText("civiDashInbox", String(inboxCount));
     setText("civiDashInboxMeta", inboxCount === 1 ? "åpen melding" : "åpne meldinger");
     setText("civiDashHome", homeLabel);

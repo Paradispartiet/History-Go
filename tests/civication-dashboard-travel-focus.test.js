@@ -219,6 +219,51 @@ assert.strictEqual(
   "travel state update event re-renders dashboard from the current TravelState destination"
 );
 
+// Career guidance should not replay first-job onboarding after a real job loss.
+let job = null;
+let careerState = {};
+let pendingOffer = null;
+global.CivicationState.getState = () => careerState;
+global.CivicationState.getActivePosition = () => job;
+global.CivicationJobs = { getLatestPendingOffer: () => pendingOffer };
+global.HGOnboarding = {
+  getState: () => ({ current_step: "first_role" }),
+  getCurrentStepMeta: () => ({ title: "Første rolle valgt", nextText: "Se den første arbeidsdagen." })
+};
+vm.runInThisContext(read("js/Civication/systems/civicationJobEligibilityRuntime.js"));
+vm.runInThisContext(read("js/Civication/ui/CivicationOnboardingUI.js"));
+const advice = () => global.document.getElementById("civiOnboardingPanel").innerHTML;
+const dashSummary = () => global.document.getElementById("civiDashSummary").textContent;
+
+window.dispatchEvent(new Event("updateProfile"));
+assert.match(advice(), /Første rolle valgt/, "the first-time path is unchanged");
+assert.match(dashSummary(), /starte et livsløp/);
+
+careerState = { stability: "FIRED", career_reentry_locks: { naeringsliv: { status: "locked" } } };
+window.dispatchEvent(new Event("civi:booted"));
+assert.match(advice(), /Prøv et annet fagfelt i History Go/);
+assert.match(advice(), /oppgave som teller i arbeidsplanen/);
+assert.doesNotMatch(advice(), /Første rolle valgt/);
+assert.match(dashSummary(), /Du står uten jobb nå/);
+assert.strictEqual(global.document.getElementById("civiDashStatusMeta").textContent, "Mellom jobber");
+
+pendingOffer = { career_id: "kunst", status: "pending" };
+window.dispatchEvent(new Event("updateProfile"));
+assert.match(advice(), /Du har et jobbtilbud/);
+assert.doesNotMatch(advice(), /Prøv et annet fagfelt/);
+assert.strictEqual(global.CivicationState.getActivePosition(), null, "an offer is not a hire");
+
+pendingOffer = null;
+careerState.career_reentry_locks.naeringsliv.status = "cleared";
+window.dispatchEvent(new Event("updateProfile"));
+assert.doesNotMatch(advice(), /Prøv et annet fagfelt/, "a cleared category is not portrayed as locked");
+assert.match(advice(), /Se etter tilbud/);
+
+job = { career_id: "kunst", title: "Vertskap (museum/galleri)" };
+window.dispatchEvent(new Event("updateProfile"));
+assert.doesNotMatch(advice(), /På jobbjakt igjen/);
+assert.strictEqual(global.document.getElementById("civiDashRole").textContent, job.title);
+
 assert.deepStrictEqual(localStorage.writes, [], "dashboard travel focus test does not write storage keys");
 
 console.log("PASS: Civication dashboard travel focus test completed.");
