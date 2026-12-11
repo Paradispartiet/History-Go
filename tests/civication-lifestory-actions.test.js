@@ -104,6 +104,27 @@ for (const type of ["velg_bosted", "aapne_butikk", "gaa_til_quiz", "gaa_til_byen
   assert.deepEqual(Actions.perform(first.handling), { utfoert:false, type:"aapne_naermiljo" });
 }
 
+// A wish to make contact opens fictional contacts, but records no send.
+{
+  const find = id => content.scenes.find(s => s.id === id);
+  const start = find("wave_e_life21_d8_foerste_spor").valg.find(v => v.id === "relasjoner");
+  const follow = find("wave_e_life21_d9_meldingen");
+  const later = find("wave_e_life21_d13_samtalen").valg.find(v => v.id === "inviter");
+  let opened = 0;
+  globalThis.CivicationCityLayer = { openFriendDirectory() { opened++; return true; } };
+  try {
+    for (const choice of [start, later]) {
+      assert.deepEqual(choice.handling, { type:"aapne_spillvenner" });
+      assert.deepEqual(Actions.perform(choice.handling), { utfoert:true,type:"aapne_spillvenner" });
+      assert.equal(choice.effekter.meters, undefined, "opening a list does not earn a relationship effect");
+    }
+    assert.equal(opened,2);
+    assert.doesNotMatch(start.konsekvensTekst, /Du sender|Du har tatt kontakt/);
+    assert.doesNotMatch(follow.tekst, /du sendte i går/i);
+  } finally { delete globalThis.CivicationCityLayer; }
+  assert.deepEqual(Actions.perform(start.handling), { utfoert:false,type:"aapne_spillvenner" });
+}
+
 // --- 2b. Debatt-handlinger peker på EKTE debatter (id-sync mot data/debates) ---
 {
   const debateIds = new Set();

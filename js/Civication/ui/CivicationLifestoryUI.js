@@ -329,6 +329,7 @@
   const LILLEBORG_SCHEDULED_STORY_PHASES = new Map([
     ["wave_e_life21_d9_utkastet", "afternoon"],
     ["wave_e_life21_d9_runden", "afternoon"],
+    ["wave_e_life21_d9_meldingen", "afternoon"],
     ["ren_u2_d11_soel", "forenoon"],
     ["ren_u2_d11_rengjor", "workday"], ["ren_u2_d11_avklaring", "workday"],
     ["ren_u2_d12_metode", "forenoon"],

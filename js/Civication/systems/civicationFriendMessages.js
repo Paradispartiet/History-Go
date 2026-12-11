@@ -763,7 +763,18 @@
     else message = createPrivateMessageFromFriendAction(actionResult);
 
     if (ctx.friendId.startsWith("hg-sim:")) message.simulationDayIndex = simulationDayIndex;
-    const reg = registerPrivateMessage(message);
+    // Reopening an unsent draft is not another message. Keep the same
+    // private row and thread, even after a reload or a phase change.
+    const inbox = actionId === "message" ? window.CivicationMailEngine?.getInbox?.() : null;
+    const openDraft = Array.isArray(inbox) && inbox.find(item => {
+      const event = item?.event || item;
+      return !item?.archived && !item?.resolved && !["archived", "resolved"].includes(item?.status)
+        && event?.source === SOURCE && event?.actionId === "message" && event?.status === "draft"
+        && event?.friendId === ctx.friendId && event?.threadId === message.threadId;
+    });
+    const reg = openDraft
+      ? { registered: true, event: openDraft.event || openDraft }
+      : registerPrivateMessage(message);
 
     // Send melding åpner/forbereder tråden; Inviter/Henvend deg legges i innkommende.
     if (actionId === "message") {
@@ -773,7 +784,9 @@
     const first = firstName(ctx.friendName);
     let feedbackText;
     if (actionId === "message") {
-      feedbackText = "Personlig melding til " + first + " er klar i Innkommende.";
+      feedbackText = reg.registered
+        ? "Meldingsutkastet til " + first + " ligger i Innkommende. Ingen melding er sendt."
+        : "Meldingsutkastet kunne ikke lagres. Ingen melding er sendt.";
     } else if (actionId === "approach") {
       const place = ctx.locationLabel || ctx.locationId || "stedet";
       feedbackText = "Du henvender deg til " + first + " på " + place + " i " + phaseInWords(ctx.phase) + ". Henvendelsen er lagt i Personlige meldinger.";

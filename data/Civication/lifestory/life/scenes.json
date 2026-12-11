@@ -4523,15 +4523,15 @@
         },
         {
           "id": "relasjoner",
-          "tekst": "Skriv en ærlig melding til noen du faktisk kjenner",
-          "konsekvensTekst": "Du sender et spørsmål om hvordan vedkommende har det. Du har tatt kontakt; et svar er ikke garantert.",
+          "tekst": "Se hvem du kan ta kontakt med i spillet",
+          "konsekvensTekst": "Du åpner listen over spillvenner. Du velger selv hvem du vil åpne et kort for. Ingen melding er sendt.",
           "effekter": {
             "flagg": {
               "life21_initial_focus": "relasjoner"
-            },
-            "meters": {
-              "psyke": 1
             }
+          },
+          "handling": {
+            "type": "aapne_spillvenner"
           }
         },
         {
@@ -4663,7 +4663,7 @@
       "tilgjengelighet": "start",
       "prioritet": 3,
       "tittel": "En melding er ikke et vennskap på autopilot",
-      "tekst": "Det du sendte i går, står fortsatt i samtalen. Du kan ikke bestemme når noen svarer, men du kan velge hvordan du håndterer ventingen.",
+      "tekst": "I går vurderte du å ta kontakt. Et utkast er ikke en samtale, og du trenger ikke gjøre noe med det i dag hvis du ikke vil.",
       "conditions": {
         "flagg": {
           "life21_initial_focus": "relasjoner"
@@ -4672,8 +4672,8 @@
       "valg": [
         {
           "id": "rom",
-          "tekst": "La mottakeren få tid og gjør noe annet med dagen",
-          "konsekvensTekst": "Du lar meldingen stå uten å mase og retter oppmerksomheten mot en vanlig oppgave. Relasjonen er fortsatt åpen.",
+          "tekst": "La det ligge foreløpig og gjør noe annet",
+          "konsekvensTekst": "Du trenger ikke gjøre et ønske om kontakt til et gjøremål akkurat nå. Du vender tilbake til det du holdt på med.",
           "effekter": {
             "flagg": {
               "life21_first_followup": "rom"
@@ -5000,21 +5000,21 @@
       "valg": [
         {
           "id": "inviter",
-          "tekst": "Foreslå en kort samtale på et bestemt tidspunkt",
-          "konsekvensTekst": "Du sender en konkret invitasjon. Tiden blir ikke en avtale før den andre har svart.",
+          "tekst": "Se hvem du eventuelt vil invitere",
+          "konsekvensTekst": "Du kan se hvem du kjenner i spillet før du velger tid og sted. Ingen invitasjon eller avtale er laget her.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "inviter"
-            },
-            "meters": {
-              "psyke": 1
             }
+          },
+          "handling": {
+            "type": "aapne_spillvenner"
           }
         },
         {
           "id": "lytt",
-          "tekst": "Spør hvordan den andre har det, uten å styre samtalen",
-          "konsekvensTekst": "Du stiller et åpent spørsmål. Det du gjør er å åpne for kontakt, ikke å skrive den andres svar.",
+          "tekst": "Tenk på ett åpent spørsmål du kan stille",
+          "konsekvensTekst": "Du finner en enkel måte å begynne på hvis dere får snakket sammen. Du lar svaret være opp til den andre.",
           "effekter": {
             "flagg": {
               "life21_day13_action": "lytt"

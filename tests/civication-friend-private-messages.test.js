@@ -154,6 +154,22 @@ check("Send melding åpner/forbereder tråden (civi:openPrivateMessage)", () => 
   assert.strictEqual(detail.channel, "private");
 });
 
+check("Et eksisterende usendt meldingsutkast åpnes uten en ny rad", () => {
+  const res = engine.handleFriendAction("message", "friend_demo_01", { phase: "morning", ...opts });
+  const first = bridge.handleCivicationFriendMessageAction(res);
+  const mock = window.CivicationMailEngine;
+  const previous = mock.getInbox;
+  mock.getInbox = () => [{ event: first.mailEvent, status: "pending" }];
+  try {
+    const later = engine.handleFriendAction("message", "friend_demo_01", { phase: "leisure", ...opts });
+    const again = bridge.handleCivicationFriendMessageAction(later);
+    assert.strictEqual(sentMails.length,1);
+    assert.strictEqual(again.mailEvent.id,first.mailEvent.id);
+    assert.strictEqual(again.mailEvent.status,"draft");
+    assert.strictEqual(openEvents.length,2,"the same private thread is still opened");
+  } finally { mock.getInbox = previous; }
+});
+
 check("Inviter lager personlig invitasjon med locationId (privat, ikke jobb)", () => {
   const res = engine.handleFriendAction("invite", "friend_demo_01", { phase: "leisure", ...opts });
   const bridged = bridge.handleCivicationFriendMessageAction(res);
@@ -184,7 +200,7 @@ check("feedback-tekstene matcher UI-kravet", () => {
   const inv = engine.handleFriendAction("invite", "friend_demo_01", { phase: "leisure", ...opts });
   assert.strictEqual(
     bridge.handleCivicationFriendMessageAction(msg).feedbackText,
-    "Personlig melding til Mariam er klar i Innkommende."
+    "Meldingsutkastet til Mariam ligger i Innkommende. Ingen melding er sendt."
   );
   assert.strictEqual(
     bridge.handleCivicationFriendMessageAction(inv).feedbackText,

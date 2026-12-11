@@ -9,6 +9,7 @@
 //   aapne_matplan -> åpner mat og handel uten å forlate Min dag
 //   aapne_karriere -> åpner Karriere-panelet (jobbtilbudene)
 //   aapne_naermiljo -> åpner steder og arrangementer i Min dag, uten å reise
+//   aapne_spillvenner -> åpner fiktive kontakter på Civication-kartet
 //   gaa_til_quiz   -> navigerer til History GO (index.html#/map) — byen er
 //                     spillbrettet, quizzene tas på stedene
 //
@@ -34,6 +35,7 @@
     aapne_karriere: "åpner karrierepanelet",
     aapne_livsposisjoner: "åpner livsposisjonene",
     aapne_naermiljo: "åpner steder og arrangementer i Min dag",
+    aapne_spillvenner: "åpner spillvenner på kartet",
     gaa_til_quiz: "går til History GO",
     gaa_til_byen: "går ut i byen (History GO)",
     gaa_til_debatt: "går til debatten i History GO"
@@ -80,6 +82,11 @@
     if (type === "aapne_naermiljo") {
       const city = /** @type {any} */ (globalScope).CivicationSpatialDayBridge;
       return { utfoert: city?.showLeisureDiscovery?.() === true, type };
+    }
+
+    if (type === "aapne_spillvenner") {
+      const city = /** @type {any} */ (globalScope).CivicationCityLayer;
+      return { utfoert: city?.openFriendDirectory?.() === true, type };
     }
 
     if (type === "aapne_livsposisjoner") {
