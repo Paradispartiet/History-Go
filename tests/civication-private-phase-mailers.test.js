@@ -150,6 +150,20 @@ async function run() {
     }
   }
 
+  // The family dinner fallback used to put the player at a shared dinner
+  // table even when the actual map location was the library.
+  let dinnerPlan = null;
+  for (let day = 1; day <= 14 && !dinnerPlan; day += 1) {
+    const date = `2026-12-${String(day).padStart(2, '0')}`;
+    const event = await privateBuilder.buildPhaseMail('dinner', active, { date, signals: { profileTags: [] } });
+    if (event?.source_mail_id === 'private_dinner_familie_002') dinnerPlan = event;
+  }
+  assert(dinnerPlan, 'family dinner planning remains in the normal dinner rotation');
+  assert(!dinnerPlan.spatial_appointment, 'thinking of a suggestion does not book a meeting');
+  assert.deepStrictEqual(dinnerPlan.choices.map(({ id, duration_minutes }) => [id, duration_minutes ?? 0]), [['A', 5], ['B', 0]]);
+  assert.match(dinnerPlan.choices[0].feedback, /Ingenting er avtalt/);
+  assert.doesNotMatch([dinnerPlan.summary, ...dinnerPlan.situation].join(' '), /samlet rundt bordet|mens du spiser/i);
+
   // ============================================================
   // B) CivicationWorkdayMailBuilder — kun forenoon/workday
   // ============================================================

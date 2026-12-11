@@ -48,31 +48,29 @@
     {
       "id": "private_dinner_familie_002",
       "topic": "familie",
-      "subject": "Middag med folkene dine",
-      "summary": "Rundt middagsbordet er det plass til å være sammen. Du velger hvor mye du er til stede.",
+      "subject": "Hvem har du ikke hørt fra på en stund?",
+      "summary": "Du kommer på en du gjerne skulle sett igjen. Kanskje dere kunne spise sammen en dag.",
       "situation": [
-        "Dere er samlet rundt bordet, eller du snakker med noen mens du spiser.",
-        "Det er en av de enkle stundene der man kan høre hvordan dagen har vært.",
-        "Nærvær ved bordet koster ingenting, men betyr ofte mye."
+        "Du kommer på en du ikke har sett på en stund. Sist dere skiltes, sa dere begge at det ikke skulle bli så lenge til neste gang.",
+        "Du kan tenke ut hva du vil foreslå neste gang dere snakkes, eller la det ligge."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Legg bort telefonen og vær til stede · 30 spillmin",
-          "duration_minutes": 30,
-          "reply": "Jeg legger bort skjermen og spør hvordan dagen har vært.",
+          "label": "Tenk ut et forslag til en middag · 5 spillmin",
+          "duration_minutes": 5,
+          "reply": "Jeg tenker ut en dag jeg kan foreslå.",
           "effect": 1,
           "tags": ["familie", "sosialt liv", "psyke"],
-          "feedback": "En helt vanlig middag blir litt varmere fordi du var der."
+          "feedback": "Nå har du et forslag til neste gang dere snakkes. Ingenting er avtalt."
         },
         {
           "id": "B",
-          "label": "Spis mens du sjekker telefonen · 20 spillmin",
-          "duration_minutes": 20,
-          "reply": "Jeg spiser mens jeg tar unna litt på telefonen.",
+          "label": "La det vente til en annen dag",
+          "reply": "Jeg tar det en annen dag.",
           "effect": 0,
-          "tags": ["tempo"],
-          "feedback": "Du fikk spist, men stunden gled litt forbi."
+          "tags": ["tempo", "mat"],
+          "feedback": "Kvelden er fortsatt åpen."
         }
       ]
     },
