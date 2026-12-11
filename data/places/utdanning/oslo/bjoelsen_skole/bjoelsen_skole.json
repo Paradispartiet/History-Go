@@ -86,5 +86,81 @@
       "url": "https://ws.geonorge.no/adresser/v1/sok?kommunenummer=0301&adressenavn=Maridalsveien&nummer=172",
       "lang": "nb"
     }
-  ]
+  ],
+  "fagverk": {
+    "schema": "history_go_place_fagverk_v2",
+    "level": "standard",
+    "status": "in_production",
+    "intro": "Bjølsen skole gir en lokal inngang til utdanningshistorie: kjønnsdeling, elevtall, undervisning i skift og skolegang i alternative lokaler. Undersøk forholdet mellom skolebygning og undervisningens organisering.",
+    "article": [
+      "Ove Ekmans skolebygning ble innviet i 1886. Den opprinnelige delingen av skolegård og trapper mellom jenter og gutter gir et fysisk eksempel på historisk organisering. Elevtallet på over 2000 i 1921 kan leses sammen med opplysningene om formiddags- og ettermiddagsskift. Kildene forteller hvordan undervisningen ble organisert, men ikke nødvendigvis hvordan den enkelte elev opplevde ordningen.",
+      "Under okkupasjonen brukte tyske styrker skolebygningen, mens undervisning foregikk blant annet i private hjem og hos Frelsesarmeen. I november 1945 ble skolebygningen igjen tatt i bruk til undervisning. En ny anledning til sammenligning er renoveringen i 2015–2017, da elever på mellomtrinnet brukte lokaler på Engebråten. Årsakene til de to flyttingene var forskjellige, selv om begge innebar undervisning utenfor den vanlige bygningen."
+    ],
+    "subject_ids": [
+      "utdanning"
+    ],
+    "emne_ids": [
+      "em_utdanning_utdanningshistorie",
+      "em_utdanning_skoleledelse_organisasjon",
+      "em_utdanning_grunnskole"
+    ],
+    "chapter_ids": [
+      "grunnskole-fag-progresjon-fellesskap-og-institusjon",
+      "utdanningshistorie-fellesskole-reformer-og-historisk-dommekraft",
+      "skoleledelse-organisasjon-ansvar-profesjonsfellesskap-og-utvikling"
+    ],
+    "lenses": [
+      {
+        "id": "bjoelsen_skole_linse_1",
+        "title": "Historisk kjønnsdeling",
+        "prompt": "Hvordan var trapper og skolegård organisert for jenter og gutter i den eldste bygningen?",
+        "subject_id": "utdanning",
+        "emne_id": "em_utdanning_utdanningshistorie",
+        "evidence": "Ove Ekman tegnet den eldste bygningen i nyrenessansestil. Skolegården og trappeløpene var opprinnelig delt mellom jenter og gutter."
+      },
+      {
+        "id": "bjoelsen_skole_linse_2",
+        "title": "Kapasitet og skift",
+        "prompt": "Hvordan kan to undervisningsskift sammenholdes med elevtallet på over 2000 i 1921?",
+        "subject_id": "utdanning",
+        "emne_id": "em_utdanning_skoleledelse_organisasjon",
+        "evidence": "I 1921 hadde skolen over 2000 elever. Undervisningen ble delt i formiddags- og ettermiddagsskift."
+      },
+      {
+        "id": "bjoelsen_skole_linse_3",
+        "title": "Undervisning andre steder",
+        "prompt": "Hva skiller de alternative undervisningslokalene under okkupasjonen fra flyttingen under renoveringen?",
+        "subject_id": "utdanning",
+        "emne_id": "em_utdanning_grunnskole",
+        "evidence": "Tyske styrker brukte skolen under okkupasjonen. Elevene fikk undervisning hos Frelsesarmeen og i private hjem. Innvendig renovering og ventilasjonsoppgradering foregikk i 2015–2017. Elevene på 4.–7. trinn hadde midlertidige lokaler ved Engebråten skole under renoveringen."
+      }
+    ],
+    "guiding_questions": [
+      "Hva kan arkitekturen fortelle om skolens ulike byggeperioder?",
+      "Hvordan påvirker to skift samtidig bruk av undervisningsrom?",
+      "Hvilke kilder ville du oppsøkt for å undersøke elevenes opplevelser?",
+      "Hva er forskjellen mellom skoleinstitusjonens drift og bruk av selve bygningen?"
+    ],
+    "concepts": [
+      "undervisningsskift",
+      "skoleinstitusjon",
+      "kjønnsdeling",
+      "skolekapasitet"
+    ],
+    "observable_traces": [
+      {
+        "title": "Byggefasenes fasader",
+        "observation": "Sammenlign de eldre og nyere fasadene fra offentlig gateareal.",
+        "interpretation_boundary": "Historisk kjønnsdeling og elevtall må dokumenteres med kilder, ikke utledes av dagens skolegård.",
+        "source_urls": [
+          "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole"
+        ]
+      }
+    ],
+    "source_urls": [
+      "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+      "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole"
+    ],
+    "verified_at": "2026-12-10"
+  }
 }
