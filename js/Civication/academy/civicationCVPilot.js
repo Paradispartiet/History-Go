@@ -432,6 +432,194 @@ function createCV(root){
       return gate?.ok===true&&gate.policy==="direct";
     }catch{return false;}
   }
+
+  // Local simulated practice; time and evidence share the existing calendar write.
+  const practiceExercises={
+  "retail_assistant_tariff_1": [
+    [
+      "Varemottak",
+      "Du har en liste på 12 varer. To av varene er skadet. Hvordan avslutter du mottaket?",
+      [
+        "Registrerer 12 salgbare varer",
+        "Registrerer 10 salgbare og to avvik, og følger opp skadene",
+        "Avslutter uten å registrere"
+      ],
+      1,
+      "Registrer faktisk antall og avvik."
+    ],
+    [
+      "Kundebehandling",
+      "En kunde har et spørsmål om et produkt og en annen venter ved kassen. Velg arbeidsrekkefølge.",
+      [
+        "Avklarer behov, sikrer kassebetjening og finner bekreftet produktinformasjon",
+        "Gjetter produktinformasjonen",
+        "Forlater begge uten beskjed"
+      ],
+      0,
+      "Avklar behov og bruk korrekt informasjon."
+    ],
+    [
+      "Vaktoverlevering",
+      "Du skal overlevere to uavklarte bestillinger til neste vakt.",
+      [
+        "Merker dem som ferdige",
+        "Overlater en muntlig beskjed uten status",
+        "Lager en presis oversikt over status, ansvar og neste handling"
+      ],
+      2,
+      "Overlevering må være etterprøvbar."
+    ]
+  ],
+  "cleaner_day_virke_2026": [
+    [
+      "Arbeidsplan",
+      "To rom skal rengjøres, ett med vått gulv og ferdsel. Hva gjør du?",
+      [
+        "Sikrer ferdsel, følger riktig metode og dokumenterer oppgavene",
+        "Begynner uten å sikre området",
+        "Krysser av begge som ferdige"
+      ],
+      0,
+      "Sikkerhet og faktisk utførelse først."
+    ],
+    [
+      "Utstyrsvalg",
+      "Du får et rom med ukjent overflate og et rengjøringsmiddel uten avklart bruksområde.",
+      [
+        "Blander det med et annet middel",
+        "Tester tilfeldig på hele overflaten",
+        "Kontrollerer instrukser og avklarer godkjent metode"
+      ],
+      2,
+      "Følg godkjente instrukser."
+    ],
+    [
+      "Sluttkontroll",
+      "En oppgave gjenstår ved slutten av økten.",
+      [
+        "Registrerer alt som fullført",
+        "Kontrollerer ferdig arbeid og melder tydelig fra om restoppgaven",
+        "Skjuler restoppgaven"
+      ],
+      1,
+      "En sluttkontroll skal vise hva som faktisk er utført."
+    ]
+  ],
+  "warehouse_virke_2026": [
+    [
+      "Mottak",
+      "Følgeseddelen sier 20 kolli, men du teller 19.",
+      [
+        "Godkjenner 20",
+        "Registrerer 19 og avklarer avvik før godkjenning",
+        "Endrer bestillingen selv"
+      ],
+      1,
+      "Registrer faktisk mottak."
+    ],
+    [
+      "Plukkoppdrag",
+      "En plukkordre inneholder to like produkter med forskjellige varenummer.",
+      [
+        "Velger det som ligger nærmest",
+        "Plukker uten å sjekke nummer",
+        "Kontrollerer varenummer og antall mot ordren"
+      ],
+      2,
+      "Identitet og antall må stemme."
+    ],
+    [
+      "Utlevering",
+      "En ferdig ordre mangler bekreftet merking.",
+      [
+        "Stopper utlevering og avklarer merking og status",
+        "Sender ordren uten merking",
+        "Registrerer den levert uten kontroll"
+      ],
+      0,
+      "Bekreft merking før utlevering."
+    ]
+  ]
+};
+  const practiceEnabled=()=>enabled()&&new URLSearchParams(root.location?.search||"").get("civicationPracticePilot")==="1";
+  const PRACTICE_MINUTES=30, PRACTICE_LIMIT=90;
+  const practiceKey="cv_practice_receipts_v1";
+  function practiceRecords(clock){
+    const raw=clock?.[practiceKey];
+    if(raw===undefined)return [];
+    if(!Array.isArray(raw)||raw.length>PRACTICE_LIMIT)return null;
+    const ids=new Set(),days=new Set(),stages=new Map();
+    for(const r of raw){
+      const ex=practiceExercises[r?.jobId];
+      if(!r||r.version!=="cv-practice-v1"||!validAttemptId(r.id)||ids.has(r.id)||!Array.isArray(ex)
+        ||!Number.isSafeInteger(r.dayIndex)||r.dayIndex<1||r.dayIndex>clock.dayIndex||days.has(r.dayIndex)
+        ||!gameDay(r)||!Number.isInteger(r.start)||r.start<0||r.end!==r.start+PRACTICE_MINUTES||r.end>=1440
+        ||!["lunch","afternoon","evening"].includes(r.phase)||!Number.isInteger(r.stage)
+        ||r.stage!==(stages.get(r.jobId)||0)||r.stage>=ex.length||!["A","B","C"].includes(r.answer))return null;
+      if(root.CivicationCalendar?.getGameDate?.(r.dayIndex)!==r.dateISO)return null;
+      if(r.dayIndex===clock.dayIndex&&r.end>clock.currentMinutes)return null;
+      ids.add(r.id);days.add(r.dayIndex);
+      if(r.answer==="ABC"[ex[r.stage][3]])stages.set(r.jobId,r.stage+1);
+    }
+    return raw;
+  }
+  function practiceProgress(jobId){
+    const ex=practiceExercises[jobId],clock=root.CivicationCalendar?.getClock?.();
+    if(!Array.isArray(ex)||!clock)return {ok:false,reason:"PRACTICE_NOT_READY"};
+    const rows=practiceRecords(clock);
+    if(!rows)return {ok:false,reason:"PRACTICE_HISTORY_INVALID"};
+    const attempts=rows.filter(r=>r.jobId===jobId),passed=attempts.filter(r=>r.answer==="ABC"[ex[r.stage][3]]);
+    const stage=passed.length,completed=stage===ex.length;
+    return {ok:true,stage,total:ex.length,completed,attempts:attempts.length,minutes:attempts.length*PRACTICE_MINUTES,
+      passedDays:passed.map(r=>r.dateISO),todayUsed:rows.some(r=>r.dayIndex===clock.dayIndex),
+      question:completed?null:{title:ex[stage][0],prompt:ex[stage][1],options:[...ex[stage][2]]}};
+  }
+  function practiceQuote(jobId){
+    const fail=reason=>({ok:false,reason});
+    if(!practiceEnabled())return fail("PRACTICE_DISABLED");
+    const host=root.CivicationState,cal=root.CivicationCalendar;
+    if(typeof host?.getState!=="function"||typeof host?.getActivePosition!=="function"
+      ||typeof cal?.setClock!=="function"||typeof cal?.getCurrentGameDayAnchor!=="function")return fail("PRACTICE_NOT_READY");
+    try{
+      if(host.getActivePosition()||host.getState().career?.activeJob)return fail("ACTIVE_JOB");
+      const p=practiceProgress(jobId);
+      if(!p.ok)return p;
+      if(p.completed)return fail("PRACTICE_COMPLETE");
+      if(p.todayUsed)return fail("PRACTICE_DAY_USED");
+      const clock=cal.getClock();
+      if(practiceRecords(clock).length>=PRACTICE_LIMIT)return fail("PRACTICE_LIMIT");
+      const anchor=cal.getCurrentGameDayAnchor();
+      const q=root.CivicationSpatialDayBridge?.previewPrivateStoryTime?.(PRACTICE_MINUTES);
+      if(!q?.ok)return fail(q?.reason||"PRACTICE_NOT_READY");
+      if(!anchor||q.day!==anchor.dayIndex||q.start!==clock.currentMinutes||q.end!==q.start+PRACTICE_MINUTES
+        ||q.end>=1440||q.phase!==clock.phase||!["lunch","afternoon","evening"].includes(q.phase))return fail("PRACTICE_TIME_INVALID");
+      return {ok:true,jobId,stage:p.stage,dayIndex:q.day,dateISO:anchor.dateISO,start:q.start,end:q.end,phase:q.phase};
+    }catch{return fail("PRACTICE_NOT_READY");}
+  }
+  function submitPractice(quote,id,answer){
+    const fail=reason=>({ok:false,reason});
+    if(!practiceEnabled()||!validAttemptId(id)||!["A","B","C"].includes(answer)||!quote?.ok)return fail("PRACTICE_INVALID");
+    const cal=root.CivicationCalendar;
+    try{
+      const clock=cal.getClock(),rows=practiceRecords(clock);
+      if(!rows)return fail("PRACTICE_HISTORY_INVALID");
+      const fields=["jobId","stage","dayIndex","dateISO","start","end","phase"];
+      const old=rows.find(r=>r.id===id);
+      const result=r=>({ok:true,passed:r.answer==="ABC"[practiceExercises[r.jobId][r.stage][3]],explanation:practiceExercises[r.jobId][r.stage][4]});
+      if(old)return fields.every(k=>old[k]===quote[k])&&old.answer===answer?{...result(old),replayed:true}:fail("PRACTICE_ATTEMPT_CONFLICT");
+      const q=practiceQuote(quote.jobId);
+      if(!q.ok||!fields.every(k=>q[k]===quote[k]))return fail(q.ok?"PRACTICE_STALE":q.reason);
+      const receipt={version:"cv-practice-v1",id,answer,...Object.fromEntries(fields.map(k=>[k,q[k]]))};
+      cal.setClock({currentMinutes:q.end,lastAdvancedAt:Date.now(),[practiceKey]:[...rows,receipt]});
+      const saved=cal.getClock(),confirmed=practiceRecords(saved);
+      if(saved.currentMinutes!==q.end||!confirmed?.some(r=>r.id===id&&fields.every(k=>r[k]===q[k])&&r.answer===answer))return fail("PRACTICE_SAVE_UNCONFIRMED");
+      try{root.dispatchEvent(new Event("updateProfile"));}catch{}
+      return {...result(receipt),replayed:false};
+    }catch{return fail("PRACTICE_STORAGE_UNAVAILABLE");}
+  }
+  function allowsPractice(state,offer){
+    return practiceEnabled()&&explicitDirectPolicy(offer)&&practiceProgress(offer.nok_job_id).completed===true;
+  }
   function allowsExperience(state,offer){return experienceRoute(state,offer)&&explicitDirectPolicy(offer);}
   function allowsWorkSample(state,offer){return samplesEnabled()&&explicitDirectPolicy(offer)&&workSampleProgress(state,offer.nok_job_id)?.completed===true;}
   function getView(){
@@ -455,15 +643,15 @@ function createCV(root){
       const routeViews=routes.map(r=>{
         const job=available.find(j=>j.id===r.jobId&&j.roleTitle===r.title&&j.careerId==="naeringsliv"&&j.minimumOfferThreshold===r.threshold);
         const offer={career_id:"naeringsliv",title:r.title,threshold:r.threshold,nok_job_id:r.jobId,nok_application_id:"cv-preview"};
-        const exp=experienceRoute(state,offer),experienceAllowed=allowsExperience(state,offer),sampleAllowed=allowsWorkSample(state,offer),allowed=experienceAllowed||sampleAllowed;
+        const exp=experienceRoute(state,offer),experienceAllowed=allowsExperience(state,offer),sampleAllowed=allowsWorkSample(state,offer),practiceAllowed=allowsPractice(state,offer),allowed=experienceAllowed||sampleAllowed||practiceAllowed;
         let gate=null;try{gate=root.CivicationJobEligibilityRuntime?.getJobOfferEligibility?.(state,offer,{active:null});}catch{}
         const points=merits.naeringsliv?.points;
-        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:experienceAllowed,workSamplePolicy:sampleAllowed,workSample:samplesEnabled()?workSampleProgress(state,r.jobId):null,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
+        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:experienceAllowed,workSamplePolicy:sampleAllowed,practicePolicy:practiceAllowed,practice:practiceEnabled()?practiceProgress(r.jobId):null,practiceQuote:practiceEnabled()?practiceQuote(r.jobId):null,workSample:samplesEnabled()?workSampleProgress(state,r.jobId):null,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
       });
       return {ok:true,jobs,knowledge,skills:Array.isArray(skills?.skills)?skills.skills.filter(s=>s.measured===true&&typeof s.score==="number"&&Number.isFinite(s.score)).map(s=>({id:str(s.id),label:str(s.label),score:s.score})):[],learning:progress,transferable:Array.isArray(learning?.unlockedSkills)?learning.unlockedSkills.map(str).filter(Boolean):[],academy,routes:routeViews};
     }catch{return {ok:false,reason:"state_unavailable"};}
   }
-  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,interviewsEnabled,workSampleProgress,submitWorkSample,allowsWorkSample};
+  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,interviewsEnabled,workSampleProgress,submitWorkSample,allowsWorkSample,practiceEnabled,practiceProgress,practiceQuote,submitPractice,allowsPractice};
 }
 function install(root,api){
   if(!api.enabled())return;
@@ -537,9 +725,41 @@ function install(root,api){
         }
         block.append(group);
       }
-      if((r.experience||r.workSample?.completed)&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
+      if(r.practice){
+        const p=r.practice,group=el("section");
+        group.append(el("h6","Simulert praksis før ansettelse"),el("p","Tre økter på ulike spilldager, 30 minutter per forsøk. Ingen virkelig arbeidsplass, lønn eller formell attest."));
+        if(!p.ok)group.append(el("p","Praksishistorikken er ikke tilgjengelig."));
+        else{
+          group.append(el("p",p.stage+"/"+p.total+" beståtte økter · "+p.minutes+" minutter simulert praksis"));
+          if(p.completed)group.append(el("p","Praksisløpet er bestått. Du kan søke hvis øvrige vilkår er oppfylt."));
+          else if(p.todayUsed)group.append(el("p","Dagens praksisøkt er brukt. Fortsett en annen spilldag."));
+          else if(!r.practiceQuote?.ok)group.append(el("p","Ingen tilgjengelig praksistid nå. Prøv i en ledig fase."));
+          else{
+            const form=el("form"),field=el("fieldset");
+            field.append(el("legend",p.question.title+": "+p.question.prompt));
+            p.question.options.forEach((option,k)=>{
+              const label=el("label"),radio=el("input");radio.type="radio";radio.name="practice-"+r.id;radio.value="ABC"[k];radio.required=true;
+              label.append(radio,d.createTextNode(" "+option));field.append(label,el("br"));
+            });
+            const send=el("button","Gjennomfør økt – 30 min");send.type="submit";send.className="civi-btn";form.append(field,send);
+            let id=null;
+            form.addEventListener("submit",event=>{
+              event.preventDefault();if(submitting)return;
+              const answer=form.querySelector('input[name="practice-'+r.id+'"]:checked')?.value;if(!answer)return;
+              try{id=id||root.crypto?.randomUUID?.();}catch{}
+              if(!id){status.textContent="Forsøks-ID mangler.";return;}
+              submitting=true;send.disabled=true;
+              try{const result=api.submitPractice(r.practiceQuote,id,answer);status.textContent=result.ok?(result.passed?"Økt bestått. ":"Økt gjennomført. Øv videre neste spilldag. ")+result.explanation:"Økten kunne ikke bekreftes: "+result.reason;}
+              finally{submitting=false;render();}
+            });
+            group.append(form);
+          }
+        }
+        block.append(group);
+      }
+      if((r.experience||r.workSample?.completed||r.practice?.completed)&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
       if(r.canApply)for(const percent of r.percents){
-        const button=el("button",(r.experiencePolicy?"Søk med arbeidserfaring":api.interviewsEnabled()?"Søk med bestått prøve og intervju":"Søk med bestått arbeidsprøve")+" – "+percent+" %");button.type="button";button.className="civi-btn";
+        const button=el("button",(r.experiencePolicy?"Søk med arbeidserfaring":r.practicePolicy?"Søk med bestått simulert praksis":api.interviewsEnabled()?"Søk med bestått prøve og intervju":"Søk med bestått arbeidsprøve")+" – "+percent+" %");button.type="button";button.className="civi-btn";
         button.addEventListener("click",()=>{
           if(submitting)return;
           const jobs=root.CivicationJobs;let id;

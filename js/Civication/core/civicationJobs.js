@@ -963,7 +963,8 @@
       try {
         const state = window.CivicationState.getState();
         alternativePassed = window.CivicationCVPilot?.allowsExperience?.(state, offer) === true
-          || window.CivicationCVPilot?.allowsWorkSample?.(state, offer) === true;
+          || window.CivicationCVPilot?.allowsWorkSample?.(state, offer) === true
+          || window.CivicationCVPilot?.allowsPractice?.(state, offer) === true;
       } catch {}
     }
     if (!meritPassed && !alternativePassed)
