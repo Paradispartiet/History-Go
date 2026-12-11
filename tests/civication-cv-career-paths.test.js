@@ -142,6 +142,28 @@ function runSuite(read,Query){
   test("formal qualification gate remains",()=>{const f=practiceFixture();passPractice(f,retail);const tier=f.window.BADGES[0].tiers.find(t=>t.label==="Ekspeditør / butikkmedarbeider");tier.career_offer={...tier.career_offer,policy:"qualification_required",qualification_ids:["required"]};assert(!f.jobs.applyForNokJob(retail,100,"job").ok,"formal");});
   test("calendar silent write failure not successful",()=>{const f=practiceFixture(),q=f.cv.practiceQuote(retail);f.cal.setClock=()=>{};assert(f.cv.submitPractice(q,"p","B").reason==="PRACTICE_SAVE_UNCONFIRMED","write");});
   test("calendar rollover preserves receipt",()=>{const f=practiceFixture();f.cv.submitPractice(f.cv.practiceQuote(retail),"p","B");nextPracticeDay(f);assert(f.cv.practiceProgress(retail).stage===1&&!f.cv.practiceProgress(retail).todayUsed,"rollover");});
+
+  function realPracticeBridge(){
+    const f=practiceFixture(),cal=f.cal,clock=f.cal.getClock();
+    const model={runtime:{calendar_day:clock.dayIndex,items:[]},phaseEnd:1000,work:false,trip:false,meet:false};
+    Object.assign(f.window,{
+      CivicationDailyMailBuilder:{inspect:()=>({runtime:model.runtime})},
+      CivicationWorkdayRuntime:{getRuntime:()=>({active:model.work})},
+      CivicationTravelState:{getActiveMapTrip:()=>model.trip,getCurrentLocation:()=>({placeId:"home"}),estimateMapTravelMinutes:()=>0},
+      CivicationPlayerMeetForecast:{leisureArrivalWarning:()=>model.meet?{startMinute:920}:null}
+    });
+    cal.getCurrentPhaseEndMinute=()=>model.phaseEnd;
+    new Function("window",read("js/Civication/systems/civicationSpatialDayBridge.js"))(f.window);
+    return {...f,model};
+  }
+  test("actual bridge permits free practice window",()=>{const f=realPracticeBridge();assert(f.cv.practiceQuote(retail).ok,"window");});
+  test("actual bridge blocks stale day queue",()=>{const f=realPracticeBridge();f.model.runtime.calendar_day=2;assert(f.cv.practiceQuote(retail).reason==="loading","queue");});
+  test("actual bridge blocks active work",()=>{const f=realPracticeBridge();f.model.work=true;assert(f.cv.practiceQuote(retail).reason==="busy","work");});
+  test("actual bridge blocks active trip",()=>{const f=realPracticeBridge();f.model.trip=true;assert(f.cv.practiceQuote(retail).reason==="busy","trip");});
+  test("actual bridge blocks phase boundary",()=>{const f=realPracticeBridge();f.model.phaseEnd=920;assert(f.cv.practiceQuote(retail).reason==="phase","phase");});
+  test("actual bridge blocks player appointment",()=>{const f=realPracticeBridge();f.model.meet=true;assert(f.cv.practiceQuote(retail).reason==="commitment","meet");});
+  test("actual bridge blocks ongoing culture",()=>{const f=realPracticeBridge();f.cal.setClock({cultureEventProgress:{dayIndex:1}});assert(f.cv.practiceQuote(retail).reason==="busy","culture");});
+  test("actual bridge practice quote through confirmed receipt",()=>{const f=realPracticeBridge(),q=f.cv.practiceQuote(retail);assert(q.ok&&f.cv.submitPractice(q,"actual-bridge","B").ok&&f.cal.getClock().currentMinutes===930&&f.cv.practiceProgress(retail).stage===1,"receipt");});
   return log;
 }
 const results=runSuite(p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8'),URLSearchParams); for(const r of results)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' '+r.error:'')); if(results.some(r=>!r.ok))process.exitCode=1;
