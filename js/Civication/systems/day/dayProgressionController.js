@@ -88,6 +88,7 @@
     // Dagsruntimen eier sannheten for dagens saker: er runtime-raden besvart,
     // skal en hengende innbokskopi ikke blokkere faseavansering.
     if (isPreviouslyAnsweredInboxItem(item, answeredRuntimeIds)) return false;
+    if (isOutsidePrivateInboxDay(item)) return false;
     return Array.isArray(ev?.choices) && ev.choices.length > 0;
   }
 
@@ -146,6 +147,18 @@
     if (ev?.repeatable === true && norm(ev?.cycle_policy) !== "once") return false;
     const id = norm(ev?.id || item?.id);
     return !!id && answeredIds.has(id);
+  }
+
+  function isOutsidePrivateInboxDay(item) {
+    const ev = inboxEventOf(item);
+    if (norm(ev?.source_type) !== "daily_private_phase") return false;
+    // Jobless private mail IDs carry the in-game day, not the local date.
+    // A copy delivered during rollover may still sit in the inbox after the
+    // new day's queue takes over. Leave it in history, not in today's actions.
+    const instanceDay = norm(ev?.id || item?.id).match(/__calendar_day_([0-9]+)$/);
+    const currentDay = getCalendar()?.getClock?.()?.dayIndex;
+    return !!instanceDay && Number.isInteger(currentDay) && currentDay > 0
+      && Number(instanceDay[1]) !== currentDay;
   }
 
   function getOpenInboxActionItems(phase) {
@@ -557,6 +570,7 @@
     getAnsweredItemsForPhase: (phase) => getAnsweredItemsForPhase(phase).map(summarizeRow),
     getPhaseCompletion,
     getDayEndSummary,
-    isPreviouslyAnsweredInboxItem
+    isPreviouslyAnsweredInboxItem,
+    isOutsidePrivateInboxDay
   };
 })();

@@ -1119,9 +1119,12 @@
     const action = getCurrentAction();
     const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
     const appointment = spatial?.getAppointmentForAction?.(mailId);
+    const mailEvent = window.CivicationMailEngine?.getMail?.(mailId)?.event;
+    const joblessDay = window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
     const isStandaloneLifeReply = action?.source === "inbox"
-      && window.CivicationMailEngine?.getMail?.(mailId)?.event?.source_type === "life"
-      && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
+      && mailEvent?.source_type === "life" && joblessDay;
+    const isJoblessMorningReply = joblessDay && mailEvent?.source_type === "daily_private_phase"
+      && action?.slot === "private_morning" && window.CivicationCalendar?.getPhase?.() === "morning";
     answerDebugContext = {
       mailId,
       choiceId,
@@ -1210,7 +1213,9 @@
         dispatchNextActionUpdates();
         // Reading a dismissal or sending a standalone reply is not a phase
         // choice. Return to Min dag with the rest of that time still available.
-        if (answerResult?.careerOutcomeStatus === "FIRED" || isStandaloneLifeReply) {
+        // Finishing a short morning routine likewise leaves a usable morning
+        // for the rest of the world, rather than automatically skipping to lunch.
+        if (answerResult?.careerOutcomeStatus === "FIRED" || isStandaloneLifeReply || isJoblessMorningReply) {
           close();
           return answerResult;
         }

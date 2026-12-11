@@ -296,22 +296,21 @@
       "topic": "læring",
       "requiresAnyProfileTags": ["learning"],
       "weightFrom": ["privatePhaseWeights.learning"],
-      "subject": "Kunnskapen din vil videre",
-      "summary": "Kvelden har plass til en liten læringsøkt bygget på det du allerede kan.",
+      "subject": "Et spørsmål å ta med videre",
+      "summary": "Du kan bruke litt av kvelden på å se nærmere på noe du har støtt på.",
       "situation": [
-        "Du har samlet mye kunnskap gjennom byen, og i kveld er hodet klart nok til å bygge videre.",
-        "En bok, et tema, eller å teste deg selv på det du allerede kan.",
-        "Læring på egne premisser er blitt en del av kveldene dine."
+        "Det er noe fra en bok, et sted eller en samtale i byen du har blitt gående og tenke på.",
+        "Hva husker du, og hva lurer du egentlig på? Du kan formulere ett spørsmål du vil undersøke en annen dag."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Ta en liten læringsøkt · 20 spillmin",
+          "label": "Tenk ut et spørsmål du vil undersøke · 20 spillmin",
           "duration_minutes": 20,
-          "reply": "Jeg bruker en time på å lære noe mer.",
+          "reply": "Jeg prøver å sette ord på det jeg ikke har forstått ennå.",
           "effect": 1,
           "tags": ["læring", "fritid", "psyke"],
-          "feedback": "Enda en bit på plass i samlingen din."
+          "feedback": "Du har et tydeligere spørsmål å begynne med neste gang."
         },
         {
           "id": "B",
@@ -319,7 +318,7 @@
           "reply": "Jeg lar hodet hvile i kveld.",
           "effect": 0,
           "tags": ["hvile"],
-          "feedback": "Kunnskapen setter seg også når du hviler."
+          "feedback": "Det får ligge til en kveld du har mer lyst."
         }
       ]
     },

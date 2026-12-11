@@ -120,6 +120,9 @@ async function run() {
   assert.strictEqual(privateReads.get(morningPath), 1, 'concurrent private and shared consumers fetch the source once');
   assert(simultaneous[0] && simultaneous.every(value => value === simultaneous[0]), 'all consumers share the actual loaded source');
   assert.strictEqual(global.CivicationJsonStore.getCached(morningPath), simultaneous[0]);
+  const calmStart = simultaneous[0].mails.find(mail => mail.id === 'private_morning_rutine_001').choices[0];
+  assert.strictEqual(calmStart.duration_minutes, 15);
+  assert.doesNotMatch(calmStart.reply, /ti rolige minutter/i);
 
   const privateItems = await privateBuilder.buildPrivatePhaseItems(active, { date: '2026-06-22' });
   // Maks 1 aktiv mail per private fase.
@@ -129,6 +132,12 @@ async function run() {
   }
   for (const phase of PRIVATE_PHASES) assert.strictEqual(privateReads.get(`data/Civication/privatePhaseMailFamilies/${phase}.json`), 1, 'each private source is fetched once');
   assert(privateItems.length >= 5, `private builder skal produsere mailer for de private fasene (fant ${privateItems.length})`);
+  const eveningReflection = (await privateBuilder.loadPhaseFamily('evening')).mails
+    .find(mail => mail.id === 'private_evening_laering_profile_006').choices[0];
+  assert.strictEqual(eveningReflection.duration_minutes, 20);
+  assert.match(eveningReflection.label, /spørsmål/);
+  assert.doesNotMatch(eveningReflection.reply, /en time/i);
+  assert.doesNotMatch(eveningReflection.feedback, /samlingen/i);
 
   for (const row of privateItems) {
     const ev = row.event;
