@@ -542,6 +542,28 @@ function createCV(root){
   ]
 };
   const practiceEnabled=()=>enabled()&&new URLSearchParams(root.location?.search||"").get("civicationPracticePilot")==="1";
+  const workplaceEnabled=()=>practiceEnabled()&&new URLSearchParams(root.location?.search||"").get("civicationWorkplacePilot")==="1";
+  const RETAIL_PRACTICE_JOB="retail_assistant_tariff_1";
+  const validWorkplace=x=>x&&[x.brandId,x.placeId,x.brandName].every(v=>typeof v==="string"&&v.trim()===v&&v.length>0&&v.length<=240);
+  const workplaceKey=x=>x?JSON.stringify([x.brandId,x.placeId]):"";
+  const courseKey=(jobId,workplace)=>JSON.stringify([jobId,workplaceKey(workplace)]);
+  function workplaceOptions(){
+    if(!workplaceEnabled())return [];
+    try{
+      const items=root.CivicationBrandAccess?.getUnlockedBrandEmployers?.({career_id:"naeringsliv",role_scope:"ekspeditor"});
+      if(!Array.isArray(items))return [];
+      const seen=new Set();
+      return items.map(x=>({brandId:x?.brand_id,brandName:x?.brand_name,placeId:x?.place_id}))
+        .filter(x=>validWorkplace(x)&&!seen.has(workplaceKey(x))&&seen.add(workplaceKey(x)));
+    }catch{return [];}
+  }
+  function arrivedWorkplace(w,clock){
+    if(!validWorkplace(w)||!clock)return false;
+    const location=root.CivicationTravelState?.getCurrentLocation?.();
+    return location?.status==="arrived"&&location.placeId===w.placeId&&location.dayIndex===clock.dayIndex
+      &&Number.isInteger(location.calendarMinute)&&location.calendarMinute>=0&&location.calendarMinute<=clock.currentMinutes
+      &&!root.CivicationTravelState?.getActiveMapTrip?.();
+  }
   const PRACTICE_MINUTES=30, PRACTICE_LIMIT=90;
   const practiceKey="cv_practice_receipts_v1";
   function practiceRecords(clock){
@@ -551,30 +573,32 @@ function createCV(root){
     const ids=new Set(),days=new Set(),stages=new Map();
     for(const r of raw){
       const ex=practiceExercises[r?.jobId];
-      if(!r||r.version!=="cv-practice-v1"||!validAttemptId(r.id)||ids.has(r.id)||!Array.isArray(ex)
+      if(!r||!["cv-practice-v1","cv-workplace-practice-v1"].includes(r.version)
+        ||(r.version==="cv-workplace-practice-v1"?(r.jobId!==RETAIL_PRACTICE_JOB||!validWorkplace(r.workplace)):r.workplace!==undefined)
+        ||!validAttemptId(r.id)||ids.has(r.id)||!Array.isArray(ex)
         ||!Number.isSafeInteger(r.dayIndex)||r.dayIndex<1||r.dayIndex>clock.dayIndex||days.has(r.dayIndex)
         ||!gameDay(r)||!Number.isInteger(r.start)||r.start<0||r.end!==r.start+PRACTICE_MINUTES||r.end>=1440
         ||!["lunch","afternoon","evening"].includes(r.phase)||!Number.isInteger(r.stage)
-        ||r.stage!==(stages.get(r.jobId)||0)||r.stage>=ex.length||!["A","B","C"].includes(r.answer))return null;
+        ||r.stage!==(stages.get(courseKey(r.jobId,r.workplace))||0)||r.stage>=ex.length||!["A","B","C"].includes(r.answer))return null;
       if(root.CivicationCalendar?.getGameDate?.(r.dayIndex)!==r.dateISO)return null;
       if(r.dayIndex===clock.dayIndex&&r.end>clock.currentMinutes)return null;
       ids.add(r.id);days.add(r.dayIndex);
-      if(r.answer==="ABC"[ex[r.stage][3]])stages.set(r.jobId,r.stage+1);
+      if(r.answer==="ABC"[ex[r.stage][3]])stages.set(courseKey(r.jobId,r.workplace),r.stage+1);
     }
     return raw;
   }
-  function practiceProgress(jobId){
+  function practiceProgress(jobId,workplace=null){
     const ex=practiceExercises[jobId],clock=root.CivicationCalendar?.getClock?.();
-    if(!Array.isArray(ex)||!clock)return {ok:false,reason:"PRACTICE_NOT_READY"};
+    if(!Array.isArray(ex)||!clock||(workplace&&(jobId!==RETAIL_PRACTICE_JOB||!validWorkplace(workplace))))return {ok:false,reason:"PRACTICE_NOT_READY"};
     const rows=practiceRecords(clock);
     if(!rows)return {ok:false,reason:"PRACTICE_HISTORY_INVALID"};
-    const attempts=rows.filter(r=>r.jobId===jobId),passed=attempts.filter(r=>r.answer==="ABC"[ex[r.stage][3]]);
+    const attempts=rows.filter(r=>r.jobId===jobId&&workplaceKey(r.workplace)===workplaceKey(workplace)),passed=attempts.filter(r=>r.answer==="ABC"[ex[r.stage][3]]);
     const stage=passed.length,completed=stage===ex.length;
     return {ok:true,stage,total:ex.length,completed,attempts:attempts.length,minutes:attempts.length*PRACTICE_MINUTES,
       passedDays:passed.map(r=>r.dateISO),todayUsed:rows.some(r=>r.dayIndex===clock.dayIndex),
       question:completed?null:{title:ex[stage][0],prompt:ex[stage][1],options:[...ex[stage][2]]}};
   }
-  function practiceQuote(jobId){
+  function practiceQuote(jobId,workplace=null){
     const fail=reason=>({ok:false,reason});
     if(!practiceEnabled())return fail("PRACTICE_DISABLED");
     const host=root.CivicationState,cal=root.CivicationCalendar;
@@ -582,18 +606,25 @@ function createCV(root){
       ||typeof cal?.setClock!=="function"||typeof cal?.getCurrentGameDayAnchor!=="function")return fail("PRACTICE_NOT_READY");
     try{
       if(host.getActivePosition()||host.getState().career?.activeJob)return fail("ACTIVE_JOB");
-      const p=practiceProgress(jobId);
+      const clock=cal.getClock();
+      let selected=null;
+      if(workplace){
+        if(!workplaceEnabled()||jobId!==RETAIL_PRACTICE_JOB||!validWorkplace(workplace))return fail("WORKPLACE_DISABLED");
+        selected=workplaceOptions().find(w=>workplaceKey(w)===workplaceKey(workplace));
+        if(!selected)return fail("WORKPLACE_NOT_UNLOCKED");
+        if(!arrivedWorkplace(selected,clock))return fail("WORKPLACE_NOT_ARRIVED");
+      }
+      const p=practiceProgress(jobId,selected);
       if(!p.ok)return p;
       if(p.completed)return fail("PRACTICE_COMPLETE");
       if(p.todayUsed)return fail("PRACTICE_DAY_USED");
-      const clock=cal.getClock();
       if(practiceRecords(clock).length>=PRACTICE_LIMIT)return fail("PRACTICE_LIMIT");
       const anchor=cal.getCurrentGameDayAnchor();
       const q=root.CivicationSpatialDayBridge?.previewPrivateStoryTime?.(PRACTICE_MINUTES);
       if(!q?.ok)return fail(q?.reason||"PRACTICE_NOT_READY");
       if(!anchor||q.day!==anchor.dayIndex||q.start!==clock.currentMinutes||q.end!==q.start+PRACTICE_MINUTES
         ||q.end>=1440||q.phase!==clock.phase||!["lunch","afternoon","evening"].includes(q.phase))return fail("PRACTICE_TIME_INVALID");
-      return {ok:true,jobId,stage:p.stage,dayIndex:q.day,dateISO:anchor.dateISO,start:q.start,end:q.end,phase:q.phase};
+      return {ok:true,jobId,stage:p.stage,dayIndex:q.day,dateISO:anchor.dateISO,start:q.start,end:q.end,phase:q.phase,...(selected?{workplace:selected}:{})};
     }catch{return fail("PRACTICE_NOT_READY");}
   }
   function submitPractice(quote,id,answer){
@@ -606,19 +637,43 @@ function createCV(root){
       const fields=["jobId","stage","dayIndex","dateISO","start","end","phase"];
       const old=rows.find(r=>r.id===id);
       const result=r=>({ok:true,passed:r.answer==="ABC"[practiceExercises[r.jobId][r.stage][3]],explanation:practiceExercises[r.jobId][r.stage][4]});
-      if(old)return fields.every(k=>old[k]===quote[k])&&old.answer===answer?{...result(old),replayed:true}:fail("PRACTICE_ATTEMPT_CONFLICT");
-      const q=practiceQuote(quote.jobId);
-      if(!q.ok||!fields.every(k=>q[k]===quote[k]))return fail(q.ok?"PRACTICE_STALE":q.reason);
-      const receipt={version:"cv-practice-v1",id,answer,...Object.fromEntries(fields.map(k=>[k,q[k]]))};
+      const same=(a,b)=>fields.every(k=>a[k]===b[k])&&workplaceKey(a.workplace)===workplaceKey(b.workplace)
+        &&(a.workplace?.brandName??null)===(b.workplace?.brandName??null);
+      if(old)return same(old,quote)&&old.answer===answer?{...result(old),replayed:true}:fail("PRACTICE_ATTEMPT_CONFLICT");
+      const q=practiceQuote(quote.jobId,quote.workplace||null);
+      if(!q.ok||!same(q,quote))return fail(q.ok?"PRACTICE_STALE":q.reason);
+      const receipt={version:q.workplace?"cv-workplace-practice-v1":"cv-practice-v1",id,answer,...Object.fromEntries(fields.map(k=>[k,q[k]])),...(q.workplace?{workplace:{...q.workplace}}:{})};
       cal.setClock({currentMinutes:q.end,lastAdvancedAt:Date.now(),[practiceKey]:[...rows,receipt]});
       const saved=cal.getClock(),confirmed=practiceRecords(saved);
-      if(saved.currentMinutes!==q.end||!confirmed?.some(r=>r.id===id&&fields.every(k=>r[k]===q[k])&&r.answer===answer))return fail("PRACTICE_SAVE_UNCONFIRMED");
+      if(saved.currentMinutes!==q.end||!confirmed?.some(r=>r.id===id&&same(r,q)&&r.answer===answer))return fail("PRACTICE_SAVE_UNCONFIRMED");
       try{root.dispatchEvent(new Event("updateProfile"));}catch{}
       return {...result(receipt),replayed:false};
     }catch{return fail("PRACTICE_STORAGE_UNAVAILABLE");}
   }
+  function workplaceHistory(){
+    const clock=root.CivicationCalendar?.getClock?.();
+    if(!clock)return [];
+    const rows=practiceRecords(clock);
+    if(!rows)return [];
+    const options=new Map();
+    for(const r of rows)if(r.workplace)options.set(workplaceKey(r.workplace),r.workplace);
+    return [...options.values()].map(w=>({...w,progress:practiceProgress(RETAIL_PRACTICE_JOB,w)}));
+  }
+  function workplaceViews(){
+    if(!workplaceEnabled())return [];
+    const historical=workplaceHistory(),options=workplaceOptions(),clock=root.CivicationCalendar?.getClock?.();
+    const map=new Map(historical.map(w=>[workplaceKey(w),{...w,unlocked:false}]));
+    for(const w of options)map.set(workplaceKey(w),{...w,unlocked:true,progress:practiceProgress(RETAIL_PRACTICE_JOB,w)});
+    return [...map.values()].map(w=>({...w,arrived:w.unlocked&&arrivedWorkplace(w,clock),quote:w.unlocked?practiceQuote(RETAIL_PRACTICE_JOB,w):null}))
+      .sort((a,b)=>Number(b.arrived)-Number(a.arrived)||Number(b.progress?.attempts>0)-Number(a.progress?.attempts>0)||a.brandName.localeCompare(b.brandName));
+  }
+  function openWorkplace(w){
+    if(!workplaceOptions().some(x=>workplaceKey(x)===workplaceKey(w)))return false;
+    return root.CivicationSpatialDayBridge?.openPlannedPlace?.({place_id:w.placeId,place_name:w.brandName})===true;
+  }
   function allowsPractice(state,offer){
-    return practiceEnabled()&&explicitDirectPolicy(offer)&&practiceProgress(offer.nok_job_id).completed===true;
+    return practiceEnabled()&&explicitDirectPolicy(offer)&&(practiceProgress(offer.nok_job_id).completed===true
+      ||(workplaceEnabled()&&offer.nok_job_id===RETAIL_PRACTICE_JOB&&workplaceOptions().some(w=>practiceProgress(RETAIL_PRACTICE_JOB,w).completed===true)));
   }
   function allowsReference(state,offer){return explicitDirectPolicy(offer)&&root.CivicationWorkPortfolio?.referenceRoute?.(state,offer)===true;}
   function allowsExperience(state,offer){return experienceRoute(state,offer)&&explicitDirectPolicy(offer);}
@@ -647,12 +702,12 @@ function createCV(root){
         const exp=experienceRoute(state,offer),experienceAllowed=allowsExperience(state,offer),sampleAllowed=allowsWorkSample(state,offer),practiceAllowed=allowsPractice(state,offer),referenceAllowed=allowsReference(state,offer),allowed=experienceAllowed||sampleAllowed||practiceAllowed||referenceAllowed;
         let gate=null;try{gate=root.CivicationJobEligibilityRuntime?.getJobOfferEligibility?.(state,offer,{active:null});}catch{}
         const points=merits.naeringsliv?.points;
-        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:experienceAllowed,workSamplePolicy:sampleAllowed,practicePolicy:practiceAllowed,referencePolicy:referenceAllowed,practice:practiceEnabled()?practiceProgress(r.jobId):null,practiceQuote:practiceEnabled()?practiceQuote(r.jobId):null,workSample:samplesEnabled()?workSampleProgress(state,r.jobId):null,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
+        return {id:r.jobId,title:r.title,threshold:r.threshold,experience:exp,experiencePolicy:experienceAllowed,workSamplePolicy:sampleAllowed,practicePolicy:practiceAllowed,referencePolicy:referenceAllowed,practice:practiceEnabled()?practiceProgress(r.jobId):null,practiceQuote:practiceEnabled()?practiceQuote(r.jobId):null,workplaces:r.jobId===RETAIL_PRACTICE_JOB?workplaceViews():[],workSample:samplesEnabled()?workSampleProgress(state,r.jobId):null,quizReady:typeof points==="number"&&Number.isFinite(points)&&points>=r.threshold,canApply:!!job&&!active&&!state.career?.activeJob&&allowed&&gate?.eligible===true,percents:job?(job.offerEmploymentPercents||[job.offerEmploymentPercent]).filter(x=>typeof x==="number"&&x>0&&x<=100):[]};
       });
       return {ok:true,jobs,knowledge,portfolio:root.CivicationWorkPortfolio?.view?.(state,active)||null,skills:Array.isArray(skills?.skills)?skills.skills.filter(s=>s.measured===true&&typeof s.score==="number"&&Number.isFinite(s.score)).map(s=>({id:str(s.id),label:str(s.label),score:s.score})):[],learning:progress,transferable:Array.isArray(learning?.unlockedSkills)?learning.unlockedSkills.map(str).filter(Boolean):[],academy,routes:routeViews};
     }catch{return {ok:false,reason:"state_unavailable"};}
   }
-  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,interviewsEnabled,workSampleProgress,submitWorkSample,allowsWorkSample,practiceEnabled,practiceProgress,practiceQuote,submitPractice,allowsPractice,allowsReference};
+  return {enabled,getView,allowsExperience,experienceRoute,samplesEnabled,interviewsEnabled,workSampleProgress,submitWorkSample,allowsWorkSample,practiceEnabled,practiceProgress,practiceQuote,submitPractice,allowsPractice,allowsReference,workplaceEnabled,workplaceOptions,workplaceHistory,openWorkplace};
 }
 function install(root,api){
   if(!api.enabled())return;
@@ -727,15 +782,19 @@ function install(root,api){
         }
         block.append(group);
       }
-      if(r.practice){
-        const p=r.practice,group=el("section");
-        group.append(el("h6","Simulert praksis før ansettelse"),el("p","Tre økter på ulike spilldager, 30 minutter per forsøk. Ingen virkelig arbeidsplass, lønn eller formell attest."));
+      for(const entry of [...(r.practice?[{progress:r.practice,quote:r.practiceQuote}]:[]),...(r.workplaces||[])]){
+        const p=entry.progress,group=el("section"),atWorkplace=!!entry.brandId;
+        group.append(el("h6",atWorkplace?"Stedbundet spillpraksis – "+entry.brandName:"Simulert praksis før ansettelse"),el("p",atWorkplace?"Tre simulerte økter på dette History Go-stedet. Oppmøte i spillet kreves. Veiledning er systemgenerert, ikke en ekte ansatt eller praksisavtale.":"Tre økter på ulike spilldager, 30 minutter per forsøk. Ingen virkelig arbeidsplass, lønn eller formell attest."));
+        if(atWorkplace&&entry.unlocked&&!entry.arrived&&!p.completed){
+          const mapButton=el("button","Åpne arbeidsstedet på kartet");mapButton.type="button";mapButton.className="civi-btn";
+          mapButton.addEventListener("click",()=>api.openWorkplace(entry));group.append(mapButton);
+        }
         if(!p.ok)group.append(el("p","Praksishistorikken er ikke tilgjengelig."));
         else{
           group.append(el("p",p.stage+"/"+p.total+" beståtte økter · "+p.minutes+" minutter simulert praksis"));
           if(p.completed)group.append(el("p","Praksisløpet er bestått. Du kan søke hvis øvrige vilkår er oppfylt."));
           else if(p.todayUsed)group.append(el("p","Dagens praksisøkt er brukt. Fortsett en annen spilldag."));
-          else if(!r.practiceQuote?.ok)group.append(el("p","Ingen tilgjengelig praksistid nå. Prøv i en ledig fase."));
+          else if(!entry.quote?.ok)group.append(el("p",atWorkplace&&!entry.arrived?"Reis til arbeidsstedet i spillet først.":"Ingen tilgjengelig praksistid nå. Prøv i en ledig fase."));
           else{
             const form=el("form"),field=el("fieldset");
             field.append(el("legend",p.question.title+": "+p.question.prompt));
@@ -751,7 +810,7 @@ function install(root,api){
               try{id=id||root.crypto?.randomUUID?.();}catch{}
               if(!id){status.textContent="Forsøks-ID mangler.";return;}
               submitting=true;send.disabled=true;
-              try{const result=api.submitPractice(r.practiceQuote,id,answer);status.textContent=result.ok?(result.passed?"Økt bestått. ":"Økt gjennomført. Øv videre neste spilldag. ")+result.explanation:"Økten kunne ikke bekreftes: "+result.reason;}
+              try{const result=api.submitPractice(entry.quote,id,answer);status.textContent=result.ok?(atWorkplace?"Simulert veiledertilbakemelding: ":"")+(result.passed?"Økt bestått. ":"Økt gjennomført. Øv videre neste spilldag. ")+result.explanation:"Økten kunne ikke bekreftes: "+result.reason;}
               finally{submitting=false;render();}
             });
             group.append(form);
@@ -760,9 +819,9 @@ function install(root,api){
         block.append(group);
       }
       block.append(el("p","Arbeidsforholdsvei: "+(r.referencePolicy?"Dokumentert tidligere arbeidsforhold":"Relevant bevis mangler")+"."));
-      if((r.experience||r.workSample?.completed||r.practice?.completed||r.referencePolicy)&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
+      if((r.experience||r.workSample?.completed||r.practice?.completed||r.workplaces?.some(w=>w.progress.completed)||r.referencePolicy)&&!r.canApply)block.append(el("p","Søknad ikke tilgjengelig nå: kontroller jobbstatus, kroneøkonomi og øvrige jobbvilkår."));
       if(r.canApply)for(const percent of r.percents){
-        const button=el("button",(r.experiencePolicy?"Søk med arbeidserfaring":r.referencePolicy?"Søk med arbeidsforholdsbevis":r.practicePolicy?"Søk med bestått simulert praksis":api.interviewsEnabled()?"Søk med bestått prøve og intervju":"Søk med bestått arbeidsprøve")+" – "+percent+" %");button.type="button";button.className="civi-btn";
+        const button=el("button",(r.experiencePolicy?"Søk med arbeidserfaring":r.referencePolicy?"Søk med arbeidsforholdsbevis":r.practicePolicy?"Søk med bestått praksis":api.interviewsEnabled()?"Søk med bestått prøve og intervju":"Søk med bestått arbeidsprøve")+" – "+percent+" %");button.type="button";button.className="civi-btn";
         button.addEventListener("click",()=>{
           if(submitting)return;
           const jobs=root.CivicationJobs;let id;
