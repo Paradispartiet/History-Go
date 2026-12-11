@@ -1,0 +1,47 @@
+{
+  "status": "inactive_canonical_path_language_files_and_visual_review",
+  "baseline": "b630602a25b65f2069433420cb25474042ce0500",
+  "classification": "K1 data and evidence; no manifest changes",
+  "language": {
+    "files": [
+      "data/leksikon/sprak/places/europe/norway/oslo/bentsebrua.json",
+      "data/leksikon/sprak/places/europe/norway/oslo/grunerbrua.json",
+      "data/leksikon/sprak/places/europe/norway/oslo/voyenbrua.json",
+      "data/leksikon/sprak/places/europe/norway/oslo/sagene_brannstasjon.json",
+      "data/leksikon/sprak/places/europe/norway/oslo/bjoelsen_skole.json",
+      "data/leksikon/sprak/places/europe/norway/oslo/sagene_folkebad.json",
+      "data/leksikon/sprak/places/europe/norway/oslo/sagene_kirke.json"
+    ],
+    "entries": 14,
+    "validation": "Schema-keyword validation of actual payloads (required, type, pattern, enum, minLength, uniqueItems, oneOf, $ref and nested fields); no repository Node/CI execution in this pass.",
+    "manifestChanged": false,
+    "sourceReview": "V17 source mapping retained unchanged; eight lexical source pages reopened on this pass, not full independent verification of all local history links.",
+    "activationBlocker": "Places themselves not in place manifest; keep language manifest unchanged until coordinated canonical activation. Full global ID audit and Knowledge runtime test pending."
+  },
+  "media": {
+    "visualReviewed": [
+      {
+        "id": "sagene_kirke_hollenbach_orgel",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sagene_kirke_orgel.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Sagene_kirke_orgel.jpg",
+        "creator": "Anne-Sophie Ofrim",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "review": "Actual source image displays the pipe organ and its gallery, with the interior visible. Retain whole original; preview crop may center pipe facade if needed."
+      },
+      {
+        "id": "sagene_kirke_alterbilde",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sagene_kirke_alter.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Sagene_kirke_alter.jpg",
+        "creator": "Anne-Sophie Ofrim",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "review": "Actual source image displays the full altarpiece with painting in its architectural frame. Keep painting and frame visible; no claim of image download."
+      }
+    ],
+    "localImagesImported": 0,
+    "blocker": "Container DNS failed to resolve Commons; separate download attempts also failed. No available authenticated GitHub workflow dispatch or binary transfer path in this session. No false local image paths or manifest registrations.",
+    "objectsOwner": "data/places/religion/oslo/sagene_kirke/sagene_kirke.json place.objects per docs/DATA_PRODUCTION_CONTRACT.md; do not add active objects before local media and data validation."
+  },
+  "preservation": "All previous files and manifests unchanged. New files only. No canonical production completion claimed."
+}
