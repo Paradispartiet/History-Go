@@ -457,9 +457,11 @@
     const phases = window.CivicationCalendar?.DAY_PHASES || [];
     const from = phases.indexOf(inspection?.phase);
     const to = phases.indexOf(phase);
+    const ownsWait = ownsCalendarWait();
+    const freeDay = usesJoblessPrivateFallback();
     // The next story is later, but the ordinary day still stops at an open
     // phase in between. Describe that stop, without altering progression.
-    const intervening = (attr === "museum-private" || usesJoblessPrivateFallback()) && !advice && from >= 0 && to > from
+    const intervening = (attr === "museum-private" || freeDay) && !advice && from >= 0 && to > from
       ? phases.slice(from + 1, to).find(step => progression?.getOpenItemsForPhase?.(step)?.length)
       : null;
     const displayPhase = advice?.phase || intervening || phase;
@@ -469,15 +471,25 @@
     const planNote = advice ? '<p>' + escapeHtml(advice.warning
       ? "Går du videre nå, rekker du ikke " + advice.title + "."
       : "Dagen stopper før avreise til " + advice.title + ".") + '</p>' : "";
-    const currentPhaseTitle = usesJoblessPrivateFallback() && !advice && (!ready || !ownsCalendarWait())
+    const currentPhaseTitle = freeDay && !advice && (!ready || !ownsWait)
       ? { morning: "Morgen", forenoon: "Formiddag", workday: "Arbeidsdag", lunch: "Lunsj",
           afternoon: "Ettermiddag", dinner: "Middag", evening: "Kveld" }[inspection?.phase || window.CivicationCalendar?.getPhase?.()]
       : null;
-    const heading = currentPhaseTitle || (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target);
+    const cal = window.CivicationCalendar;
+    const now = cal?.getClock?.()?.currentMinutes;
+    const lunchAt = cal?.getPhaseEndMinute?.(phases[phases.indexOf("lunch") - 1]);
+    const freeMorning = freeDay && ownsWait && ready && !advice && inspection?.phase === "morning"
+      && displayPhase === "lunch" && Number.isInteger(now) && Number.isInteger(lunchAt) && now < lunchAt;
+    const time = minute => String(Math.floor(minute / 60)).padStart(2, "0") + "." + String(minute % 60).padStart(2, "0");
+    const morningNote = freeMorning
+      ? '<p>Kl. ' + time(now) + '. Lunsjen begynner kl. ' + time(lunchAt)
+        + '. Du kan bruke kartet eller bli der du er før du går videre.</p>' : "";
+    const heading = freeMorning ? "Du har morgenen fri"
+      : currentPhaseTitle || (displayPhase === "day_end" && !advice ? "Kvelden er ferdig" : "Neste: " + target);
     return '<section class="civi-lifestory-scene" data-' + attr + '-wait="' + phase + '">'
       + '<h3>' + heading + '</h3>'
-      + planNote
-      + (!ownsCalendarWait()
+      + planNote + morningNote
+      + (!ownsWait
         ? '<p role="status">Henter dagens hendelser …</p>'
         : !ready && window.CivicationNextActionUI?.open
           ? '<p>Se om det er en melding eller oppgave å følge opp før du går videre.</p><button class="civi-btn primary" type="button" data-lifestory-next-action>Se hva som gjenstår</button>'

@@ -162,7 +162,7 @@ test("if a chapter still ends in summary, give summary a focus landing point", a
 
 function mappedEvening({ source = "museum_commute_pilot", finished = true, holds = false,
   eveningMail = false, morningMail = false, joblessFallback = false,
-  activeCulture = false, calendarDay = 28, startPhase = "dinner" } = {}) {
+  activeCulture = false, calendarDay = 28, startPhase = "dinner", minute = null, lunchAt = null, lunchMail = false } = {}) {
   // Exercise the same phase renderer and click handler used by Min dag.
   const controls = sourceText("  function calendarWaitKind(", "  function isRetailRhythmPilot(");
   const mapped = sourceText("  function mappedStoryRhythmKind(", "  function hasMappedCleaningPosition(");
@@ -171,7 +171,8 @@ function mappedEvening({ source = "museum_commute_pilot", finished = true, holds
   const scope = {
     window: {
       CivicationState: { getActivePosition: () => ({ employer_context: { source, place_id: "lilleborg_fabrikker" } }) },
-      CivicationCalendar: { DAY_PHASES: phases, getPhase: () => phase },
+      CivicationCalendar: { DAY_PHASES: phases, getPhase: () => phase,
+        getClock: () => ({ currentMinutes: minute }), getPhaseEndMinute: phase => phase === "workday" ? lunchAt : null },
       CivicationLifestoryRunner: { selectNextScene: () => null, getView: () => ({ dagFerdig: finished }) },
       CivicationSpatialDayBridge: {
         activeCultureWindow: () => activeCulture,
@@ -180,6 +181,7 @@ function mappedEvening({ source = "museum_commute_pilot", finished = true, holds
       },
       CivicationDayProgression: {
         inspect: () => ({ phase, canAdvance: !(phase === "evening" && eveningMail) && !(phase === "morning" && morningMail) }),
+        getOpenItemsForPhase: phase => phase === "lunch" && lunchMail ? [{ id: "lunch" }] : [],
         advancePhaseIfReady: async () => { advances++; phase = phases[phases.indexOf(phase) + 1]; return { advanced: true }; }
       },
       CivicationNextActionUI: { open() {} }
@@ -242,4 +244,15 @@ test("a private jobless morning is shown as morning, without skipping its mail",
   assert.doesNotMatch(menu, /Avslutt dagen|Kvelden er ferdig/);
   await day.advanceCalendarTo("day_end", null, false, null, null);
   assert.equal(day.advances(), 0);
+});
+
+test("a free morning shows the live clock and the next stop without advancing", () => {
+  for (const minute of [490, 510]) {
+    const day = mappedEvening({ startPhase: "morning", joblessFallback: true, lunchMail: true, minute, lunchAt: 720 });
+    const menu = day.renderCalendarWait("day_end");
+    assert.match(menu, /Du har morgenen fri/);
+    assert.ok(menu.includes(`Kl. 08.${minute - 480}. Lunsjen begynner kl. 12.00.`));
+    assert.match(menu, /Fortsett til lunsjen/);
+    assert.equal(day.advances(), 0);
+  }
 });
