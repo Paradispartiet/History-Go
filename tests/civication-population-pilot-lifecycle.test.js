@@ -2,7 +2,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path");
 function exercise(read,check){
-const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json",library:"data/places/by/oslo/places/deichman_bjorvika.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
+const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json",library:"data/places/by/oslo/places/deichman_bjorvika.json",games:"data/places/subkultur/oslo/house_of_nerds.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
 const scripts=["js/Civication/core/civicationCalendar.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/civicationPopulationSchedule.js","js/Civication/systems/civicationPopulationTimeline.js","js/Civication/systems/civicationPopulationEncounters.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/ui/CivicationPopulationCharacterCard.js","js/Civication/ui/CivicationPopulationDirectory.js","js/Civication/systems/civicationPopulationRuntimeAdapter.js"];
 const storage=new Map();let fail=false;
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(fail)throw Error("fixture storage failure");storage.set(k,String(v));},removeItem:k=>storage.delete(k)};
@@ -18,7 +18,7 @@ let w=boot();const setup=(day,minute,place="st_hanshaugen_park",phase="forenoon"
 };
 const ops=()=>w.CivicationPopulationRuntimeAdapter.getEncounterOpportunities();
 const dir=()=>w.CivicationPopulationDirectory.list(w.CivicationPopulationDirectory.liveContext(w));
-check("forty-seven authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===47);
+check("fifty-four authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===54);
 check("no encounters without arrival",ops().length===0);
 const met=new Set();
 for(const [d,m,phase] of [[2,1080,"evening"],[5,1050,"afternoon"],[6,600,"forenoon"],[6,660,"forenoon"],[6,720,"lunch"],[6,840,"afternoon"],[7,690,"forenoon"],[7,720,"lunch"]]){
@@ -64,7 +64,20 @@ for(const [d,m,name] of libraryCases){
  setup(d,m+10,"deichman_bjorvika",phase);check(name+" library absent after window",ops().every(o=>o.name!==name));
  setup(d,m,"wrong_library",phase);check(name+" library absent at wrong venue",ops().every(o=>o.name!==name));
 }
-check("all forty-seven reachable across venues",met.size===47);
+check("original forty-seven reachable across venues",met.size===47);
+const gamesCases=[[6,840,"Mikkel Okafor"],[5,1140,"Sander Petrov"],[2,1080,"Hanna Iversen"],[5,1110,"Fatima Vik"],[3,1050,"Joakim Nguyen"],[7,840,"Thomas Varela"],[2,1140,"Noah Berglund"],[4,1140,"Nabil Ødegård"],[2,1080,"Felix Nilsen"]];
+for(const [d,m,name] of gamesCases){
+ const phase=m>=1080?"evening":"afternoon";
+ setup(d,m-1,"house_of_nerds",phase);check(name+" games absent before start",ops().every(o=>o.name!==name));
+ setup(d,m,"house_of_nerds",phase);const o=ops().find(o=>o.name===name);check(name+" games available at start",!!o&&o.activityId.startsWith("simulated_games_arrival:"));if(o)met.add(o.candidateId);
+ setup(d,m+9,"house_of_nerds",phase);check(name+" games available at minute nine",ops().some(o=>o.name===name));
+ setup(d,m+10,"house_of_nerds",phase);check(name+" games absent after window",ops().every(o=>o.name!==name));
+ setup(d,m,"deichman_bjorvika",phase);check(name+" games absent at wrong venue",ops().every(o=>o.name!==name));
+}
+check("all fifty-four reachable across venues",met.size===54);
+for(const [d,m,name] of [[5,840,"Daniel Hauge"],[7,720,"Rakel Eide"],[6,600,"Rafael Hovland"],[7,750,"Ingeborg Dias"]]){
+ setup(d,m,"house_of_nerds","afternoon");check(name+" excluded before conservative opening",ops().every(o=>o.name!==name));
+}
 setup(4,1080,"botanisk_hage","evening");check("winter garden closed to Kari",ops().every(o=>o.name!=="Kari Dervishi"));
 setup(3,1110,"botanisk_hage","evening");check("winter garden closed to Dina",ops().every(o=>o.name!=="Dina Mikkelsen"));
 setup(14,660,"botanisk_hage");check("Elena family weekend",ops().every(o=>o.name!=="Elena Stokke"));
