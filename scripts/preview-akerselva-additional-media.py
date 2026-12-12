@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode, quote
 import time
+import sys
 from html import unescape
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("media",ROOT/"scripts/preview-akerselva-media.py")
@@ -57,12 +58,17 @@ def download(row,out,old_hashes):
     return {**row,"status":"downloaded_pending_review","originalUrl":info["url"],"originalSha256":sha,"bytes":len(data),"width":w,"height":h,"nativePortrait":h>w,"creator":creator,"license":license,"licenseUrl":deed,"providerMetadata":meta,"approved":False}
 def main():
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("AKERSELVA_MEDIA_PREVIEW")!="1":raise SystemExit("CI preview only")
-    out=Path(os.environ["RUNNER_TEMP"]).resolve()/"akerselva-additional-media-preview"
+    phase=sys.argv[1] if len(sys.argv)>1 else "v38"
+    if phase not in {"v38","v40"}:raise ValueError("unsupported phase")
+    out=Path(os.environ["RUNNER_TEMP"]).resolve()/("akerselva-additional-media-preview" if phase=="v38" else "akerselva-v40-media-preview")
     if ROOT==out or ROOT in out.parents:raise SystemExit("outside checkout required")
     out.mkdir(parents=True,exist_ok=True)
-    plan=json.loads((R/"place-media-candidates-v38.json").read_text())
+    plan=json.loads((R/("place-media-candidates-"+phase+".json")).read_text())
     old=json.loads((R/"place-media-review-v36.json").read_text())
     hashes={x["sha256"] for x in old["candidates"]}
+    if phase=="v40":
+        prior=json.loads((R/"place-media-materialization-v39.json").read_text())
+        hashes.update(x["originalSha256"] for x in prior["entries"])
     items=plan["candidates"][:]
     discoveries=[]
     for row in plan["categoryDiscovery"]:

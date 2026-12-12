@@ -1,0 +1,84 @@
+{
+  "status": "two_objects_materialized_in_inactive_place",
+  "baseline": "cecfcb81753687ee537db0b55b0958231741768e",
+  "placeId": "sagene_kirke",
+  "priorWork": {
+    "main": "94da829b2789f889d9f16f6ccc00ef332a5571b9",
+    "searches": [
+      "PR: Sagene kirke objects",
+      "PR: Hollenbach",
+      "commits: sagene_kirke",
+      "commits: Hollenbach",
+      "religion/oslo canonical folder and generated place index",
+      "existing place.objects on PR head"
+    ],
+    "results": [
+      "No earlier object-specific PR or Hollenbach commit returned.",
+      "Only the two distinct book kiosks match Sagene kirke in main index; earlier map-logo merges #7819 and #7822 are preserved.",
+      "No main Sagene kirke child folder in religion/oslo; PR source has no objects before this commit."
+    ],
+    "decision": "REELT NYTT ARBEID",
+    "limit": "Search result not exhaustive of all possible aliases across unindexed files; final global duplicate and runtime audit pending."
+  },
+  "mainFunction": "Gudstjeneste og menighetens liturgiske rom",
+  "families": [
+    "kirkeinstrumenter",
+    "liturgisk inventar"
+  ],
+  "accepted": [
+    {
+      "id": "sagene_kirke_hollenbach_orgel",
+      "source_urls": [
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/hollenbach/",
+        "https://lokalhistoriewiki.no/wiki/Sagene_kirke",
+        "https://commons.wikimedia.org/wiki/File:Sagene_kirke_orgel.jpg"
+      ],
+      "image": "bilder/objects/oslo-akerselva-20261212/sagene_kirke_hollenbach_orgel_object_candidate.webp",
+      "claimIds": [
+        "claim_sagene_kirke_09",
+        "claim_sagene_kirke_10",
+        "claim_sagene_kirke_17"
+      ],
+      "ownerBoundary": "Fysisk instrument, ikke musikalsk verk eller bygningsdel.",
+      "gitBlob": "04a904f4c901e14c274f064a74fa02972114ae3e"
+    },
+    {
+      "id": "sagene_kirke_alterbilde",
+      "source_urls": [
+        "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+        "https://snl.no/Sagene_kirke",
+        "https://oslobyleksikon.no/side/Sagene_kirke",
+        "https://commons.wikimedia.org/wiki/File:Sagene_kirke_alter.jpg"
+      ],
+      "image": "bilder/objects/oslo-akerselva-20261212/sagene_kirke_alterbilde_object_candidate.webp",
+      "claimIds": [
+        "claim_sagene_kirke_07",
+        "claim_sagene_kirke_08"
+      ],
+      "ownerBoundary": "Det fysiske alterbildet som liturgisk inventar; ikke opprett et duplikat av det abstrakte verket.",
+      "gitBlob": "30118750cebade5e06b2a01055eb8927c8d95ca5"
+    }
+  ],
+  "held": [
+    {
+      "candidate": "Det mindre kororgelet",
+      "reason": "Separate physical organ confirmed by congregation; own photo and object record not reviewed."
+    },
+    {
+      "candidate": "Glassmalerier og klokker",
+      "reason": "Own physical identity, individual image and object-owner review not completed."
+    }
+  ],
+  "owner": "place.objects; not People, Productions, Structures or Brands",
+  "collectionStatus": "MATERIALIZED_PENDING_RUNTIME_QA",
+  "otherCollections": {
+    "people": "BLOCKED: three existing profiles lack image; four provisional IDs need alias audit",
+    "brands": "pending documented identity review",
+    "productions": "pending ritual-specific evidence and media"
+  },
+  "limits": [
+    "Non-purchasable pending separate economy decision, no invented prices.",
+    "No overall place_card_profile, manifest, generated runtime, or publication approval."
+  ]
+}

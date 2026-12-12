@@ -6,6 +6,7 @@ on:
       - 'scripts/preview-akerselva-media.py'
       - 'scripts/preview-akerselva-additional-media.py'
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v38.json'
+      - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v40.json'
       - '.github/workflows/akerselva-media-original-preview.yml'
 permissions:
   contents: read
@@ -42,5 +43,16 @@ jobs:
         with:
           name: akerselva-additional-media-unapproved
           path: ${{ runner.temp }}/akerselva-additional-media-preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Fetch portrait and bridge identity review candidates
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: python3 scripts/preview-akerselva-additional-media.py v40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-v40-media-unapproved
+          path: ${{ runner.temp }}/akerselva-v40-media-preview/
           if-no-files-found: warn
           retention-days: 7
