@@ -228,15 +228,34 @@ async function wikidataEntity(qid: string, fetcher: Fetcher): Promise<any> {
   const j: any = await fetchJsonWithRetry(url, fetcher);
   return j.entities?.[qid];
 }
+export function assessWikidataIdentity(person: Person, entity: any, explicitQid: string): { status: 'strong' | 'review'; evidence: string[] } | null {
+  if (!wikidataIsHuman(entity)) return null;
+  const birth = String(person.birth_date ?? '').match(/^(\d{4})(?:-(\d{2})-(\d{2}))?$/);
+  const canonicalYear = birth?.[1] || String(person.birth_year ?? '').match(/^\d{4}$/)?.[0] || '';
+  const claim = wikidataClaimValue(entity, 'P569') as { time?: string; precision?: number } | undefined;
+  const date = String(claim?.time ?? '').match(/^\+(\d{4})-(\d{2})-(\d{2})T/);
+  const comparableYear = date && Number(claim?.precision) >= 9;
+  if (canonicalYear && comparableYear && canonicalYear !== date[1]) return null;
+  const exactBirth = !!(birth?.[2] && birth?.[3] && date && Number(claim?.precision) >= 11);
+  if (exactBirth && (birth![2] !== date![2] || birth![3] !== date![3])) return null;
+  const normalize = (value: unknown) => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const names = [...Object.values(entity?.labels || {}), ...Object.values(entity?.aliases || {}).flat()] as { value?: string }[];
+  const name = normalize(person.name);
+  const nameMatches = !!name && names.some(n => normalize(n?.value) === name);
+  if (explicitQid) return { status: 'strong', evidence: ['Canonical profile explicitly specifies Wikidata ID', 'Wikidata P31 identifies a human'] };
+  if (exactBirth && nameMatches) return { status: 'strong', evidence: ['Canonical birth date matches Wikidata P569', 'Canonical name matches Wikidata label or alias'] };
+  return { status: 'review', evidence: ['Search-derived Wikidata ID is not independently established; manual biographical identity review required'] };
+}
 async function wikidataImageCandidate(e: Entry, fetcher: Fetcher): Promise<WikidataCandidate | null> {
   const explicitQid = reqStr(e.person.wikidataId);
   const qids = explicitQid ? [explicitQid] : await wikidataSearchIds(reqStr(e.person.name), fetcher);
   for (const qid of qids) {
     const entity = await wikidataEntity(qid, fetcher);
-    if (!entity || (!explicitQid && !wikidataIsHuman(entity))) continue;
+    const identity = assessWikidataIdentity(e.person, entity, explicitQid);
+    if (!identity) continue;
     const p18 = reqStr(wikidataClaimValue(entity, 'P18'));
     if (p18) {
-      const files: WikidataCandidate['files'] = [{ file: p18, sourceScore: 40, identity: { status: 'strong' as const, source: 'wikidata_p18', wikidataId: qid, evidence: ['Wikidata P18 references this Commons file'] } }];
+      const files: WikidataCandidate['files'] = [{ file: p18, sourceScore: 40, identity: { status: identity.status, source: 'wikidata_p18', wikidataId: qid, evidence: [...identity.evidence, 'Wikidata P18 references this Commons file'] } }];
       for (const file of await commonsFileSearch(reqStr(e.person.name), fetcher).catch(() => [])) files.push({ file, sourceScore: 0, identity: { status: 'review' as const, source: 'commons_name_search', wikidataId: qid, evidence: ['Conservative Commons filename search matched the person name; requires explicit manual confirmation'] } });
       return { qid, p18, files };
     }
