@@ -1,0 +1,170 @@
+{
+  "schema": "fish-taxonomy-followup-v1",
+  "status": "staged_not_active",
+  "date": "2026-12-13",
+  "records": [
+    {
+      "card": {
+        "id": "emne_fauna_karuss",
+        "title": "Karuss",
+        "latin": "Carassius carassius",
+        "taxonomy": {
+          "norsk_navn": "Karuss",
+          "latin_navn": "Carassius carassius",
+          "klasse": "Actinopterygii",
+          "orden": "Cypriniformes",
+          "familie": "Cyprinidae",
+          "artskart_taxon_id": 26113
+        },
+        "kjennetegn": [
+          "avrundet, sideflat kropp",
+          "brunlige eller gyldne farger",
+          "lang ryggfinne",
+          "ingen skjeggtråder i munnvikene"
+        ],
+        "habitat": {
+          "biotop": [
+            "dammer",
+            "tjern",
+            "innsjøer",
+            "sakteflytende elver"
+          ],
+          "fukt": [
+            "ferskvann"
+          ]
+        },
+        "fenologi": {
+          "aktiv": [
+            "hele året"
+          ],
+          "strategi": "Gyter i vegetasjonsbeltet om sommeren; tåler langvarige perioder med lite eller intet oksygen."
+        },
+        "økologi": {
+          "rolle": [
+            "alteter"
+          ],
+          "samspill": [
+            "krepsdyr",
+            "insektlarver",
+            "plantemateriale"
+          ]
+        },
+        "bykontekst": {
+          "typiske_steder": [
+            "Øvresetertjern"
+          ],
+          "oslo_observert_typisk": "OFA oppgir karuss i Øvresetertjern."
+        },
+        "observasjonstips": [
+          "Se etter fisk i rolig vann uten å forstyrre vegetasjon eller flytte fisk mellom vann."
+        ],
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/26113/beskrivelse",
+          "https://www.ofa.no/sak/utlan-av-utstyr-til-isfiske/"
+        ]
+      },
+      "quiz": {
+        "proposed_id": "quiz_fauna_karuss",
+        "art_id": "emne_fauna_karuss",
+        "question": "Hvordan kan karuss klare seg i oksygenfrie perioder?",
+        "options": [
+          "Den tar opp oksygen fra stein",
+          "Den danner etanol som del av stoffskiftet",
+          "Den utvikler fjær"
+        ],
+        "correct_index": 1,
+        "source_url": "https://artsdatabanken.no/arter/takson/26113/beskrivelse"
+      },
+      "location_evidence": {
+        "place_id": null,
+        "location": "Øvresetertjern",
+        "source_url": "https://www.ofa.no/sak/utlan-av-utstyr-til-isfiske/",
+        "activation_status": "pending_canonical_place_id"
+      }
+    },
+    {
+      "card": {
+        "id": "emne_fauna_solvtorsk",
+        "title": "Sølvtorsk",
+        "latin": "Gadiculus argenteus",
+        "taxonomy": {
+          "norsk_navn": "Sølvtorsk",
+          "latin_navn": "Gadiculus argenteus",
+          "klasse": "Actinopterygii",
+          "orden": "Gadiformes",
+          "familie": "Gadidae",
+          "artskart_taxon_id": 26273,
+          "taxon_concept": "Artsdatabanken Norwegian catalogue; not a narrow-sense determination of Gadiculus argenteus versus Gadiculus thori"
+        },
+        "kjennetegn": [
+          "småvokst torskefisk",
+          "store øyne",
+          "oppoverrettet munn",
+          "sølvfarget kropp"
+        ],
+        "habitat": {
+          "biotop": [
+            "marine vannmasser"
+          ],
+          "fukt": [
+            "saltvann"
+          ]
+        },
+        "bykontekst": {
+          "typiske_steder": [
+            "Midtmeie, Vestfjorden"
+          ],
+          "oslo_observert_typisk": "Toktrapporten bruker navnet sølvtorsk; fangsten er ikke her bestemt til en snevrere taksonomisk enhet."
+        },
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/26273",
+          "https://snl.no/s%C3%B8lvtorsk",
+          "https://indreoslofjord.no/nyhet/fiskesamfunn-indre-oslofjord-toktrapport-mai-2026/"
+        ]
+      },
+      "quiz": {
+        "proposed_id": "quiz_fauna_solvtorsk",
+        "art_id": "emne_fauna_solvtorsk",
+        "question": "Hvilket trekk kjennetegner sølvtorsk?",
+        "options": [
+          "To øyne på én side av en flat kropp",
+          "Skjeggtråder i begge munnviker",
+          "Store øyne og oppoverrettet munn"
+        ],
+        "correct_index": 2,
+        "source_url": "https://snl.no/s%C3%B8lvtorsk"
+      },
+      "location_evidence": {
+        "place_id": null,
+        "location": "Midtmeie, Vestfjorden",
+        "source_url": "https://indreoslofjord.no/nyhet/fiskesamfunn-indre-oslofjord-toktrapport-mai-2026/",
+        "reported_name": "sølvtorsk",
+        "date": "2026-05-04",
+        "activation_status": "hold_narrow_taxon_and_place"
+      }
+    }
+  ],
+  "verified_freshwater_taxon_ids": {
+    "Perca fluviatilis": 26439,
+    "Esox lucius": 26181,
+    "Rutilus rutilus": 26134,
+    "Tinca tinca": 26120,
+    "Scardinius erythrophthalmus": 26136,
+    "Carassius carassius": 26113
+  },
+  "canonical_scan": {
+    "carassius_files_checked_across_turns": 28,
+    "exact_matches": 0
+  },
+  "requirements": [
+    "Keep silver pout location evidence at the reported taxonomic resolution; do not create a second art ID without evidence.",
+    "Verify latest main and parallel branches before registering IDs.",
+    "Convert proposed quiz IDs to actual quiz contract and build runtime before merge."
+  ],
+  "counts": {
+    "card_drafts": 2,
+    "quiz_drafts": 2,
+    "activated": 0,
+    "taxon_hold": 1
+  }
+}
