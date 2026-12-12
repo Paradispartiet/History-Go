@@ -4,13 +4,16 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 
 const out = 'tmp/people-batch-002-review';
+const retryIds = new Set(["albert_nordengen","antonio_zambujo","carlos_mardel","colin_archer","gago_coutinho","gjest_baardsen","hans_nielsen_hauge","herman_wildenvey","johan_sverdrup","katie_paterson","marcelo_caetano","ole_paus","paal_berg","sophia_de_mello_breyner_andresen","ase_gruda_skard"]);
 const registry = JSON.parse(await fs.readFile('data/people/people_image_candidates.json','utf8'));
 const report = JSON.parse(await fs.readFile('reports/people-image-quality-ranking/verification.json','utf8'));
 const ids = new Set(report.selectedPeople);
-const top = registry.filter(c => ids.has(c.personId) && c.rank === 1)
+const allTop = registry.filter(c => ids.has(c.personId) && c.rank === 1)
   .sort((a,b) => a.personName.localeCompare(b.personName,'nb'));
-if (ids.size !== 100 || top.length !== 75 || new Set(top.map(c=>c.personId)).size !== 75)
+if (ids.size !== 100 || allTop.length !== 75 || new Set(allTop.map(c=>c.personId)).size !== 75)
   throw new Error('Unexpected batch 002 scope');
+const top = allTop.filter(c => retryIds.has(c.personId));
+if(top.length!==15) throw new Error('Unexpected retry scope');
 if (top.some(c => c.approved !== false)) throw new Error('Unexpected approval state');
 await fs.mkdir(path.join(out,'webp'), {recursive:true});
 const results = [];
@@ -28,6 +31,15 @@ async function download(input) {
       const url = safeUrl(input);
       const response = await fetch(url,{redirect:'error',signal:AbortSignal.timeout(30000),
         headers:{'User-Agent':'HistoryGoPortraitReview/1.0 (https://github.com/Paradispartiet/History-Go)'}});
+      if(response.status===429 || response.status===503){
+        const retry=response.headers.get('retry-after');
+        const seconds=retry && /^\d+$/.test(retry) ? Number(retry) : retry ? Math.max(0,(Date.parse(retry)-Date.now())/1000) : 60;
+        const wait=Math.max(60,Number.isFinite(seconds)?seconds:60);
+        if(wait>300) { const e=new Error('Server requested longer cooldown; defer this image');e.defer=true;throw e; }
+        console.log('Rate limited; respecting cooldown of '+wait+' seconds');
+        await delay(wait*1000);
+        throw new Error('HTTP '+response.status);
+      }
       if(!response.ok) throw new Error('HTTP '+response.status);
       const max=40*1024*1024;
       if(Number(response.headers.get('content-length'))>max) throw new Error('Image exceeds byte limit');
@@ -35,7 +47,7 @@ async function download(input) {
       for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;
         if(size>max){await reader.cancel();throw new Error('Image exceeds byte limit');}chunks.push(Buffer.from(value));}
       return Buffer.concat(chunks);
-    } catch(e){last=e;await delay(1500*(attempt+1));}
+    } catch(e){if(e.defer)throw e;last=e;await delay(5000*(attempt+1));}
   }
   throw last;
 }
@@ -61,7 +73,7 @@ for(const c of top) {
   } catch(e){row.status='failed';row.error=String(e.message||e);}
   results.push(row);
   console.log(row.personId,row.status,row.error||'');
-  await delay(250);
+  await delay(5000);
 }
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const cols=5,perSheet=15,w=230,h=310;
@@ -81,7 +93,7 @@ for(let offset=0;offset<results.length;offset+=perSheet){
   await sharp({create:{width:cols*w,height,channels:3,background:'#ffffff'}}).composite(composite).png().toFile(path.join(out,'review-sheet-'+String(offset/perSheet+1).padStart(2,'0')+'.png'));
 }
 const summary={requested:100,selected:top.length,ready:results.filter(r=>r.file).length,failed:results.filter(r=>!r.file).length,
-  peopleWithoutCandidate:report.selectedPeople.filter(id=>!top.some(c=>c.personId===id)),
+  peopleWithoutCandidate:report.selectedPeople.filter(id=>!allTop.some(c=>c.personId===id)),
   allUnapproved:results.every(r=>!r.visuallyApproved&&!r.rightsApproved&&!r.runtimeRegistered),results};
 await fs.writeFile(path.join(out,'review.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(JSON.stringify({...summary,results:undefined}));
