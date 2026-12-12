@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===34,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===47,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -73,6 +73,17 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await arrive(91,540,"ostensjovannet_fugletarn");await rania.click();
   await section.getByRole("button",{name:"Rania Vik",exact:true}).waitFor();
   assert.equal(await rania.count(),0,"quiet greeting cannot repeat");
+  const nora=section.getByRole("button",{name:"Hils på Nora Bakke",exact:true});
+  await arrive(93,1080,"st_hanshaugen_park","evening");assert.equal(await nora.count(),0);
+  await arrive(93,1079,"deichman_bjorvika","evening");assert.equal(await nora.count(),0);
+  await arrive(93,1080,"deichman_bjorvika","evening");await nora.waitFor();
+  await arrive(93,1090,"deichman_bjorvika","evening");assert.equal(await nora.count(),0);
+  await arrive(100,1080,"deichman_bjorvika","evening");await nora.click();
+  await section.getByRole("button",{name:"Nora Bakke",exact:true}).waitFor();
+  assert.equal(await nora.count(),0,"library greeting cannot repeat");
+  // Anita is the same NPC in park and library, not a new identity.
+  await arrive(106,1140,"deichman_bjorvika","evening");await greet.click();
+  assert.equal((await relation()).relationshipLevel,3,"same relation across venues");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
