@@ -1,0 +1,2360 @@
+{
+  "schema": "civication_population_place_proposals_v1",
+  "status": "staging_proposals_not_confirmed",
+  "source_blob_sha": "4ea37a61cb574bf2c5c2d3f755b959e7e849ee47",
+  "manifest_blob_sha": "66017df472d03f72beb4793e2b6bd17b141e23b8",
+  "note": "Forslag til fiktive aktiviteter ved eksisterende History Go-steder. Ingen påstand om faktisk arrangement, åpningstid, pris, fysisk tilstedeværelse eller NPC-aktivering. Konkrete forekomster krever separat verifisering.",
+  "counts": {
+    "routines": 216,
+    "with_place_proposals": 95,
+    "unresolved": 121,
+    "distinct_places": 12,
+    "characters_with_proposals": 77,
+    "confirmed_occurrences": 0
+  },
+  "checks": {
+    "all_216": true,
+    "unique_routines": true,
+    "unique_places": true,
+    "all_in_manifest": true,
+    "verified_coordinates": true,
+    "valid_references": true,
+    "no_invented_occurrences": true,
+    "partition": true
+  },
+  "places": [
+    {
+      "place": "st_hanshaugen_park",
+      "category": "park",
+      "activities": [
+        "løpetur",
+        "intervalløkt",
+        "gåtur",
+        "rolig løpetur",
+        "løping",
+        "rolig gåtur",
+        "rolig spasertur",
+        "lett trening",
+        "spasertur",
+        "ettermiddagstur",
+        "kveldstur",
+        "rolig utholdenhetsøkt",
+        "felles utholdenhetstrening"
+      ],
+      "reason": "Parkstier og dokumentert lavterskel trening; treningsintensitet og føre må avklares.",
+      "name": "St. Hanshaugen park",
+      "source_path": "data/places/by/oslo/places/st_hanshaugen_park.json",
+      "source_blob_sha": "961152b62957c183f191cb3b0c0b03ed112a153d",
+      "coordinate_status": "verified_geometry"
+    },
+    {
+      "place": "akerselva",
+      "category": "park",
+      "activities": [
+        "fototur",
+        "fotografi",
+        "fotografering",
+        "byvandring",
+        "historievandring",
+        "langtur",
+        "naturvandring",
+        "naturtur"
+      ],
+      "reason": "Dokumentert tur- og elverute; konkret delstrekning og tilgjengelighet må avklares.",
+      "name": "Akerselva",
+      "source_path": "data/places/by/oslo/places/akerselva.json",
+      "source_blob_sha": "8de29c9e7fd4bc140c62351a9019ee28e70c9bda",
+      "coordinate_status": "verified_geometry"
+    },
+    {
+      "place": "botanisk_hage",
+      "category": "park",
+      "activities": [
+        "hagetur",
+        "hageprat og tur",
+        "hagevandring"
+      ],
+      "reason": "Levende botanisk samling; åpningstid og adgang må avklares.",
+      "name": "Botanisk hage",
+      "source_path": "data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",
+      "source_blob_sha": "3e2fca251b0af9fd1af8d5960454a3208780a20d",
+      "coordinate_status": "verified_geometry"
+    },
+    {
+      "place": "vigelandsparken",
+      "category": "park",
+      "activities": [
+        "skissetur",
+        "utendørstur"
+      ],
+      "reason": "Offentlig skulpturpark med etablerte ganglinjer; konkrete oppholdssoner må avklares.",
+      "name": "Vigelandsparken",
+      "source_path": "data/places/by/oslo/places/vigelandsparken.json",
+      "source_blob_sha": "fcd3ac85b248f15b805f52ad6b900b0efe387985",
+      "coordinate_status": "verified_geometry"
+    },
+    {
+      "place": "deichman_bjorvika",
+      "category": "culture",
+      "activities": [
+        "lesesirkel",
+        "historiske romaner",
+        "poesikveld",
+        "lyrikkveld",
+        "poesi",
+        "forfattersamtale",
+        "historieforedrag",
+        "historisk foredrag",
+        "vitenskapsforedrag",
+        "kartforedrag"
+      ],
+      "reason": "Bibliotek og formidlingsarena; ingen konkrete arrangementer eller gruppetilbud er bekreftet.",
+      "name": "Deichman Bjørvika",
+      "source_path": "data/places/by/oslo/places/deichman_bjorvika.json",
+      "source_blob_sha": "4dda1ea9d095e098c83d15c181a81a3fae2b18cc",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "nasjonalmuseet",
+      "category": "culture",
+      "activities": [
+        "museumstur",
+        "galleribesøk",
+        "utstillingsbesøk"
+      ],
+      "reason": "Kunstsamlinger og utstillinger; billett og åpningstid må avklares.",
+      "name": "Nasjonalmuseet",
+      "source_path": "data/places/kunst/oslo/places_kunst/nasjonalmuseet.json",
+      "source_blob_sha": "1b179840b2b0244301129aa63cb55679190de847",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "munch_museet",
+      "category": "culture",
+      "activities": [
+        "museumstur",
+        "utstillingsbesøk"
+      ],
+      "reason": "Kunstmuseum; billett, åpningstid og konkret utstilling må avklares.",
+      "name": "MUNCH",
+      "source_path": "data/places/kunst/oslo/places_kunst/munch_museet.json",
+      "source_blob_sha": "3e691369fc9f33fd67e779299016daf401e295f3",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "vika_kino",
+      "category": "culture",
+      "activities": [
+        "filmkveld",
+        "film",
+        "dokumentarfilm",
+        "filmvisning"
+      ],
+      "reason": "Kino; aktuell visning og billett må bekreftes.",
+      "name": "Vika kino",
+      "source_path": "data/places/film/oslo/places/vika_kino.json",
+      "source_blob_sha": "9d8a60401067fb21c7ffa0dcc91f8329deea9d10",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "oslo_nye_teater_hovedscenen",
+      "category": "culture",
+      "activities": [
+        "teaterbesøk",
+        "teater"
+      ],
+      "reason": "Teaterscene; forestilling og billett må bekreftes.",
+      "name": "Oslo Nye Teater – Hovedscenen",
+      "source_path": "data/places/scenekunst/oslo/places_scenekunst/oslo_nye_teater_hovedscenen.json",
+      "source_blob_sha": "05f0719ce856acc7e566d793ccb4b3409e3a5958",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "dansens_hus_oslo",
+      "category": "culture",
+      "activities": [
+        "danseforestilling"
+      ],
+      "reason": "Dansescene; forestilling og billett må bekreftes.",
+      "name": "Dansens Hus",
+      "source_path": "data/places/scenekunst/oslo/places_scenekunst/dansens_hus_oslo.json",
+      "source_blob_sha": "1a529cb1aa2bb6ddf90992958999b03b8ea5e6a3",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "blaa",
+      "category": "culture",
+      "activities": [
+        "jazzkveld",
+        "jazz",
+        "konsert",
+        "konsertbesøk"
+      ],
+      "reason": "Konsertsted; sjanger, program, adgang og billett må bekreftes.",
+      "name": "Blå",
+      "source_path": "data/places/musikk/oslo/places_musikk/blaa.json",
+      "source_blob_sha": "ac8c636ea177b951cd41c56d6d6ce5071d143cf5",
+      "coordinate_status": "verified_geometry"
+    },
+    {
+      "place": "cafe_engebret",
+      "category": "cafe",
+      "activities": [
+        "kaffetreff",
+        "kaffesamtale",
+        "kaffe og samtale",
+        "kaffe med venner",
+        "lunsj med en venn",
+        "lunsjpause",
+        "kaffe og matprat",
+        "kaffe og aviser",
+        "kaffe og litteratur"
+      ],
+      "reason": "Restaurant og historisk møtested; servering, åpningstid, pris og egnethet må avklares.",
+      "name": "Café Engebret",
+      "source_path": "data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json",
+      "source_blob_sha": "2d6686584ae825991211be239257027e0667f4d7",
+      "coordinate_status": "verified"
+    }
+  ],
+  "rows": [
+    {
+      "candidate_id": "candidate_private_b02_001",
+      "routine_id": "candidate_private_b02_001:0",
+      "activity": "lesesirkel",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_001",
+      "routine_id": "candidate_private_b02_001:1",
+      "activity": "svømmetrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_002",
+      "routine_id": "candidate_private_b02_002:0",
+      "activity": "fotballtrening",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_002",
+      "routine_id": "candidate_private_b02_002:1",
+      "activity": "kaffe og matprat",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_003",
+      "routine_id": "candidate_private_b02_003:0",
+      "activity": "jazzkveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_003",
+      "routine_id": "candidate_private_b02_003:1",
+      "activity": "hagetur",
+      "location_category_id": "park",
+      "place_options": [
+        "botanisk_hage"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_004",
+      "routine_id": "candidate_private_b02_004:0",
+      "activity": "filmkveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_004",
+      "routine_id": "candidate_private_b02_004:1",
+      "activity": "klatring",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_005",
+      "routine_id": "candidate_private_b02_005:0",
+      "activity": "museumstur",
+      "location_category_id": "culture",
+      "place_options": [
+        "nasjonalmuseet",
+        "munch_museet"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_005",
+      "routine_id": "candidate_private_b02_005:1",
+      "activity": "løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_006",
+      "routine_id": "candidate_private_b02_006:0",
+      "activity": "skissetur",
+      "location_category_id": "park",
+      "place_options": [
+        "vigelandsparken"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_006",
+      "routine_id": "candidate_private_b02_006:1",
+      "activity": "sjakkparti",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_007",
+      "routine_id": "candidate_private_b02_007:0",
+      "activity": "samtalegruppe",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_007",
+      "routine_id": "candidate_private_b02_007:1",
+      "activity": "korøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_008",
+      "routine_id": "candidate_private_b02_008:0",
+      "activity": "intervalløkt",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_008",
+      "routine_id": "candidate_private_b02_008:1",
+      "activity": "brettspillkveld",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_009",
+      "routine_id": "candidate_private_b02_009:0",
+      "activity": "byvandring",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_009",
+      "routine_id": "candidate_private_b02_009:1",
+      "activity": "fotoutstilling",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_010",
+      "routine_id": "candidate_private_b02_010:0",
+      "activity": "musikkøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_010",
+      "routine_id": "candidate_private_b02_010:1",
+      "activity": "fotballkamp",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_011",
+      "routine_id": "candidate_private_b02_011:0",
+      "activity": "dansetrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_011",
+      "routine_id": "candidate_private_b02_011:1",
+      "activity": "tegneserieutstilling",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_012",
+      "routine_id": "candidate_private_b02_012:0",
+      "activity": "sykkeltur",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_012",
+      "routine_id": "candidate_private_b02_012:1",
+      "activity": "konsert",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_013",
+      "routine_id": "candidate_private_b02_013:0",
+      "activity": "teaterbesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "oslo_nye_teater_hovedscenen"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_013",
+      "routine_id": "candidate_private_b02_013:1",
+      "activity": "svømming",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_014",
+      "routine_id": "candidate_private_b02_014:0",
+      "activity": "keramikkverksted",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_014",
+      "routine_id": "candidate_private_b02_014:1",
+      "activity": "naturtur",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_015",
+      "routine_id": "candidate_private_b02_015:0",
+      "activity": "poesikveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_015",
+      "routine_id": "candidate_private_b02_015:1",
+      "activity": "styrkeøkt",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_016",
+      "routine_id": "candidate_private_b02_016:0",
+      "activity": "reparasjonsprat",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_016",
+      "routine_id": "candidate_private_b02_016:1",
+      "activity": "museumstur",
+      "location_category_id": "culture",
+      "place_options": [
+        "nasjonalmuseet",
+        "munch_museet"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_017",
+      "routine_id": "candidate_private_b02_017:0",
+      "activity": "fugletur",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_017",
+      "routine_id": "candidate_private_b02_017:1",
+      "activity": "filmkveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_018",
+      "routine_id": "candidate_private_b02_018:0",
+      "activity": "lytteklubb",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_018",
+      "routine_id": "candidate_private_b02_018:1",
+      "activity": "basketballtrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_019",
+      "routine_id": "candidate_private_b02_019:0",
+      "activity": "dansegruppe",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_019",
+      "routine_id": "candidate_private_b02_019:1",
+      "activity": "gåtur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_020",
+      "routine_id": "candidate_private_b02_020:0",
+      "activity": "modellverksted",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_020",
+      "routine_id": "candidate_private_b02_020:1",
+      "activity": "sjakkparti",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_021",
+      "routine_id": "candidate_private_b02_021:0",
+      "activity": "fotballtrening",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_021",
+      "routine_id": "candidate_private_b02_021:1",
+      "activity": "lesekafé",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_022",
+      "routine_id": "candidate_private_b02_022:0",
+      "activity": "matprat",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_022",
+      "routine_id": "candidate_private_b02_022:1",
+      "activity": "arkitekturvandring",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_023",
+      "routine_id": "candidate_private_b02_023:0",
+      "activity": "vitenskapsforedrag",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_023",
+      "routine_id": "candidate_private_b02_023:1",
+      "activity": "kaffesamtale",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_024",
+      "routine_id": "candidate_private_b02_024:0",
+      "activity": "galleribesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "nasjonalmuseet"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_private_b02_024",
+      "routine_id": "candidate_private_b02_024:1",
+      "activity": "badmintontrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_001",
+      "routine_id": "candidate_academic_b03_001:0",
+      "activity": "sjakk",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_001",
+      "routine_id": "candidate_academic_b03_001:1",
+      "activity": "korøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_002",
+      "routine_id": "candidate_academic_b03_002:0",
+      "activity": "sykkeltur",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_002",
+      "routine_id": "candidate_academic_b03_002:1",
+      "activity": "keramikkverksted",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_003",
+      "routine_id": "candidate_academic_b03_003:0",
+      "activity": "filmkveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_003",
+      "routine_id": "candidate_academic_b03_003:1",
+      "activity": "løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_004",
+      "routine_id": "candidate_academic_b03_004:0",
+      "activity": "bakeprat",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_004",
+      "routine_id": "candidate_academic_b03_004:1",
+      "activity": "gitarøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_005",
+      "routine_id": "candidate_academic_b03_005:0",
+      "activity": "hagetur",
+      "location_category_id": "park",
+      "place_options": [
+        "botanisk_hage"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_005",
+      "routine_id": "candidate_academic_b03_005:1",
+      "activity": "jazzkveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_006",
+      "routine_id": "candidate_academic_b03_006:0",
+      "activity": "badminton",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_006",
+      "routine_id": "candidate_academic_b03_006:1",
+      "activity": "skissetur",
+      "location_category_id": "park",
+      "place_options": [
+        "vigelandsparken"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_007",
+      "routine_id": "candidate_academic_b03_007:0",
+      "activity": "teater",
+      "location_category_id": "culture",
+      "place_options": [
+        "oslo_nye_teater_hovedscenen"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_007",
+      "routine_id": "candidate_academic_b03_007:1",
+      "activity": "utendørstur",
+      "location_category_id": "park",
+      "place_options": [
+        "vigelandsparken"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_008",
+      "routine_id": "candidate_academic_b03_008:0",
+      "activity": "fototur",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_008",
+      "routine_id": "candidate_academic_b03_008:1",
+      "activity": "matprat",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_009",
+      "routine_id": "candidate_academic_b03_009:0",
+      "activity": "dans",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_009",
+      "routine_id": "candidate_academic_b03_009:1",
+      "activity": "brettspill",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_010",
+      "routine_id": "candidate_academic_b03_010:0",
+      "activity": "løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_010",
+      "routine_id": "candidate_academic_b03_010:1",
+      "activity": "lyrikkveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_011",
+      "routine_id": "candidate_academic_b03_011:0",
+      "activity": "kor",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_011",
+      "routine_id": "candidate_academic_b03_011:1",
+      "activity": "fuglekikking",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_012",
+      "routine_id": "candidate_academic_b03_012:0",
+      "activity": "fotball",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_012",
+      "routine_id": "candidate_academic_b03_012:1",
+      "activity": "kaffe og matprat",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_013",
+      "routine_id": "candidate_academic_b03_013:0",
+      "activity": "styrketrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_013",
+      "routine_id": "candidate_academic_b03_013:1",
+      "activity": "konsert",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_014",
+      "routine_id": "candidate_academic_b03_014:0",
+      "activity": "sjakk",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_014",
+      "routine_id": "candidate_academic_b03_014:1",
+      "activity": "byvandring",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_015",
+      "routine_id": "candidate_academic_b03_015:0",
+      "activity": "svømmetrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_015",
+      "routine_id": "candidate_academic_b03_015:1",
+      "activity": "keramikk",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_016",
+      "routine_id": "candidate_academic_b03_016:0",
+      "activity": "film",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_016",
+      "routine_id": "candidate_academic_b03_016:1",
+      "activity": "hagetur",
+      "location_category_id": "park",
+      "place_options": [
+        "botanisk_hage"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_017",
+      "routine_id": "candidate_academic_b03_017:0",
+      "activity": "løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_017",
+      "routine_id": "candidate_academic_b03_017:1",
+      "activity": "jazz",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_018",
+      "routine_id": "candidate_academic_b03_018:0",
+      "activity": "kammermusikk",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_academic_b03_018",
+      "routine_id": "candidate_academic_b03_018:1",
+      "activity": "historievandring",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_001",
+      "routine_id": "candidate_health_b04_001:0",
+      "activity": "tegnegruppe",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_001",
+      "routine_id": "candidate_health_b04_001:1",
+      "activity": "svømming",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_002",
+      "routine_id": "candidate_health_b04_002:0",
+      "activity": "sykkeltur",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_002",
+      "routine_id": "candidate_health_b04_002:1",
+      "activity": "kortspill",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_003",
+      "routine_id": "candidate_health_b04_003:0",
+      "activity": "keramikkverksted",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_003",
+      "routine_id": "candidate_health_b04_003:1",
+      "activity": "rolig løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_004",
+      "routine_id": "candidate_health_b04_004:0",
+      "activity": "fototur",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_004",
+      "routine_id": "candidate_health_b04_004:1",
+      "activity": "kammermusikk",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_005",
+      "routine_id": "candidate_health_b04_005:0",
+      "activity": "sjakk",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_005",
+      "routine_id": "candidate_health_b04_005:1",
+      "activity": "styrketrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_006",
+      "routine_id": "candidate_health_b04_006:0",
+      "activity": "filmklubb",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_006",
+      "routine_id": "candidate_health_b04_006:1",
+      "activity": "dansetrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_007",
+      "routine_id": "candidate_health_b04_007:0",
+      "activity": "fuglekikking",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_007",
+      "routine_id": "candidate_health_b04_007:1",
+      "activity": "gitarøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_008",
+      "routine_id": "candidate_health_b04_008:0",
+      "activity": "poesikveld",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_008",
+      "routine_id": "candidate_health_b04_008:1",
+      "activity": "mosjonsfotball",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_009",
+      "routine_id": "candidate_health_b04_009:0",
+      "activity": "historieforedrag",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_009",
+      "routine_id": "candidate_health_b04_009:1",
+      "activity": "kaffe og oppskriftsutveksling",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_010",
+      "routine_id": "candidate_health_b04_010:0",
+      "activity": "gåtur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_010",
+      "routine_id": "candidate_health_b04_010:1",
+      "activity": "lesesirkel",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_011",
+      "routine_id": "candidate_health_b04_011:0",
+      "activity": "balltrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_011",
+      "routine_id": "candidate_health_b04_011:1",
+      "activity": "spillmusikkveld",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_012",
+      "routine_id": "candidate_health_b04_012:0",
+      "activity": "løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_012",
+      "routine_id": "candidate_health_b04_012:1",
+      "activity": "håndarbeidsgruppe",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_013",
+      "routine_id": "candidate_health_b04_013:0",
+      "activity": "korøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_013",
+      "routine_id": "candidate_health_b04_013:1",
+      "activity": "hageprat og tur",
+      "location_category_id": "park",
+      "place_options": [
+        "botanisk_hage"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_014",
+      "routine_id": "candidate_health_b04_014:0",
+      "activity": "klatring",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_014",
+      "routine_id": "candidate_health_b04_014:1",
+      "activity": "dokumentarfilm",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_015",
+      "routine_id": "candidate_health_b04_015:0",
+      "activity": "pianoøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_015",
+      "routine_id": "candidate_health_b04_015:1",
+      "activity": "søndagstur",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_016",
+      "routine_id": "candidate_health_b04_016:0",
+      "activity": "akvarellgruppe",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_016",
+      "routine_id": "candidate_health_b04_016:1",
+      "activity": "svømming",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_017",
+      "routine_id": "candidate_health_b04_017:0",
+      "activity": "kartforedrag",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_017",
+      "routine_id": "candidate_health_b04_017:1",
+      "activity": "bordtennis",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_018",
+      "routine_id": "candidate_health_b04_018:0",
+      "activity": "teaterbesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "oslo_nye_teater_hovedscenen"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_health_b04_018",
+      "routine_id": "candidate_health_b04_018:1",
+      "activity": "sykkeltur",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_001",
+      "routine_id": "candidate_public_b05_001:0",
+      "activity": "keramikk",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_001",
+      "routine_id": "candidate_public_b05_001:1",
+      "activity": "gåtur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_002",
+      "routine_id": "candidate_public_b05_002:0",
+      "activity": "sjakk",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_002",
+      "routine_id": "candidate_public_b05_002:1",
+      "activity": "fotball",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_003",
+      "routine_id": "candidate_public_b05_003:0",
+      "activity": "tegning",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_003",
+      "routine_id": "candidate_public_b05_003:1",
+      "activity": "kaffetreff",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_004",
+      "routine_id": "candidate_public_b05_004:0",
+      "activity": "kor",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_004",
+      "routine_id": "candidate_public_b05_004:1",
+      "activity": "løping",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_005",
+      "routine_id": "candidate_public_b05_005:0",
+      "activity": "kammermusikk",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_005",
+      "routine_id": "candidate_public_b05_005:1",
+      "activity": "styrketrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_006",
+      "routine_id": "candidate_public_b05_006:0",
+      "activity": "brettspill",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_006",
+      "routine_id": "candidate_public_b05_006:1",
+      "activity": "basketball",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_007",
+      "routine_id": "candidate_public_b05_007:0",
+      "activity": "hagevandring",
+      "location_category_id": "park",
+      "place_options": [
+        "botanisk_hage"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_007",
+      "routine_id": "candidate_public_b05_007:1",
+      "activity": "film",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_008",
+      "routine_id": "candidate_public_b05_008:0",
+      "activity": "fotball",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_008",
+      "routine_id": "candidate_public_b05_008:1",
+      "activity": "matlagingstreff",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_009",
+      "routine_id": "candidate_public_b05_009:0",
+      "activity": "poesi",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_009",
+      "routine_id": "candidate_public_b05_009:1",
+      "activity": "sykling",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_010",
+      "routine_id": "candidate_public_b05_010:0",
+      "activity": "jazz",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_010",
+      "routine_id": "candidate_public_b05_010:1",
+      "activity": "gåtur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_011",
+      "routine_id": "candidate_public_b05_011:0",
+      "activity": "badminton",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_011",
+      "routine_id": "candidate_public_b05_011:1",
+      "activity": "lesesirkel",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_012",
+      "routine_id": "candidate_public_b05_012:0",
+      "activity": "fotografi",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_012",
+      "routine_id": "candidate_public_b05_012:1",
+      "activity": "klassisk musikk",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_013",
+      "routine_id": "candidate_public_b05_013:0",
+      "activity": "teater",
+      "location_category_id": "culture",
+      "place_options": [
+        "oslo_nye_teater_hovedscenen"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_013",
+      "routine_id": "candidate_public_b05_013:1",
+      "activity": "sjakk",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_014",
+      "routine_id": "candidate_public_b05_014:0",
+      "activity": "løping",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_014",
+      "routine_id": "candidate_public_b05_014:1",
+      "activity": "kor",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_015",
+      "routine_id": "candidate_public_b05_015:0",
+      "activity": "strikking",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_015",
+      "routine_id": "candidate_public_b05_015:1",
+      "activity": "svømming",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_016",
+      "routine_id": "candidate_public_b05_016:0",
+      "activity": "klatring",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_016",
+      "routine_id": "candidate_public_b05_016:1",
+      "activity": "dokumentarfilm",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_017",
+      "routine_id": "candidate_public_b05_017:0",
+      "activity": "piano",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_017",
+      "routine_id": "candidate_public_b05_017:1",
+      "activity": "naturvandring",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_018",
+      "routine_id": "candidate_public_b05_018:0",
+      "activity": "historiske romaner",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_public_b05_018",
+      "routine_id": "candidate_public_b05_018:1",
+      "activity": "kaffe med venner",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_001",
+      "routine_id": "candidate_culture_b06_001:0",
+      "activity": "åpent grafikkverksted",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_001",
+      "routine_id": "candidate_culture_b06_001:1",
+      "activity": "skissetur",
+      "location_category_id": "park",
+      "place_options": [
+        "vigelandsparken"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_002",
+      "routine_id": "candidate_culture_b06_002:0",
+      "activity": "styrketrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_002",
+      "routine_id": "candidate_culture_b06_002:1",
+      "activity": "utstillingsbesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "nasjonalmuseet",
+        "munch_museet"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_003",
+      "routine_id": "candidate_culture_b06_003:0",
+      "activity": "korøvelse",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_003",
+      "routine_id": "candidate_culture_b06_003:1",
+      "activity": "fugletitting",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_004",
+      "routine_id": "candidate_culture_b06_004:0",
+      "activity": "fotoutstilling",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_004",
+      "routine_id": "candidate_culture_b06_004:1",
+      "activity": "sjakk",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_005",
+      "routine_id": "candidate_culture_b06_005:0",
+      "activity": "kammerkonsert",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_005",
+      "routine_id": "candidate_culture_b06_005:1",
+      "activity": "kaffe og aviser",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_006",
+      "routine_id": "candidate_culture_b06_006:0",
+      "activity": "rolig gåtur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_006",
+      "routine_id": "candidate_culture_b06_006:1",
+      "activity": "dokumentarfilm",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_007",
+      "routine_id": "candidate_culture_b06_007:0",
+      "activity": "vennefotball",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_007",
+      "routine_id": "candidate_culture_b06_007:1",
+      "activity": "konsertbesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_008",
+      "routine_id": "candidate_culture_b06_008:0",
+      "activity": "sirkeltrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_008",
+      "routine_id": "candidate_culture_b06_008:1",
+      "activity": "brettspill",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_009",
+      "routine_id": "candidate_culture_b06_009:0",
+      "activity": "jamkveld",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_009",
+      "routine_id": "candidate_culture_b06_009:1",
+      "activity": "løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_010",
+      "routine_id": "candidate_culture_b06_010:0",
+      "activity": "konsert",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_010",
+      "routine_id": "candidate_culture_b06_010:1",
+      "activity": "langtur",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_011",
+      "routine_id": "candidate_culture_b06_011:0",
+      "activity": "lesesirkel",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_011",
+      "routine_id": "candidate_culture_b06_011:1",
+      "activity": "byvandring",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_012",
+      "routine_id": "candidate_culture_b06_012:0",
+      "activity": "forfattersamtale",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_012",
+      "routine_id": "candidate_culture_b06_012:1",
+      "activity": "vennefotball",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_013",
+      "routine_id": "candidate_culture_b06_013:0",
+      "activity": "filmklubb",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_013",
+      "routine_id": "candidate_culture_b06_013:1",
+      "activity": "kaffe og litteratur",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_014",
+      "routine_id": "candidate_culture_b06_014:0",
+      "activity": "mobilitetstrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_014",
+      "routine_id": "candidate_culture_b06_014:1",
+      "activity": "teaterbesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "oslo_nye_teater_hovedscenen"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_015",
+      "routine_id": "candidate_culture_b06_015:0",
+      "activity": "lesedrama",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_015",
+      "routine_id": "candidate_culture_b06_015:1",
+      "activity": "fotografering",
+      "location_category_id": "park",
+      "place_options": [
+        "akerselva"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_016",
+      "routine_id": "candidate_culture_b06_016:0",
+      "activity": "danseforestilling",
+      "location_category_id": "culture",
+      "place_options": [
+        "dansens_hus_oslo"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_016",
+      "routine_id": "candidate_culture_b06_016:1",
+      "activity": "kryssord og kaffe",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_017",
+      "routine_id": "candidate_culture_b06_017:0",
+      "activity": "filmvisning",
+      "location_category_id": "culture",
+      "place_options": [
+        "vika_kino"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_017",
+      "routine_id": "candidate_culture_b06_017:1",
+      "activity": "tegning",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_018",
+      "routine_id": "candidate_culture_b06_018:0",
+      "activity": "filmklubb",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_culture_b06_018",
+      "routine_id": "candidate_culture_b06_018:1",
+      "activity": "sykkeltur",
+      "location_category_id": "park",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_001",
+      "routine_id": "candidate_sport_b07_001:0",
+      "activity": "rolig løpetur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_001",
+      "routine_id": "candidate_sport_b07_001:1",
+      "activity": "kaffe med løpegruppen",
+      "location_category_id": "cafe",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_002",
+      "routine_id": "candidate_sport_b07_002:0",
+      "activity": "klubbtrening",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_002",
+      "routine_id": "candidate_sport_b07_002:1",
+      "activity": "filmklubb",
+      "location_category_id": "culture",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_003",
+      "routine_id": "candidate_sport_b07_003:0",
+      "activity": "styrke og bevegelighet",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_003",
+      "routine_id": "candidate_sport_b07_003:1",
+      "activity": "rolig spasertur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_004",
+      "routine_id": "candidate_sport_b07_004:0",
+      "activity": "lagtrening",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_004",
+      "routine_id": "candidate_sport_b07_004:1",
+      "activity": "lunsj med en venn",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_005",
+      "routine_id": "candidate_sport_b07_005:0",
+      "activity": "rolig utholdenhetsøkt",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_005",
+      "routine_id": "candidate_sport_b07_005:1",
+      "activity": "konsertbesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "blaa"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_006",
+      "routine_id": "candidate_sport_b07_006:0",
+      "activity": "skadeforebyggende styrke",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_006",
+      "routine_id": "candidate_sport_b07_006:1",
+      "activity": "ettermiddagstur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_007",
+      "routine_id": "candidate_sport_b07_007:0",
+      "activity": "lagtrening",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_007",
+      "routine_id": "candidate_sport_b07_007:1",
+      "activity": "kaffe og samtale",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_008",
+      "routine_id": "candidate_sport_b07_008:0",
+      "activity": "felles utholdenhetstrening",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_008",
+      "routine_id": "candidate_sport_b07_008:1",
+      "activity": "historisk foredrag",
+      "location_category_id": "culture",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_009",
+      "routine_id": "candidate_sport_b07_009:0",
+      "activity": "treningsledelse",
+      "location_category_id": "football",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_009",
+      "routine_id": "candidate_sport_b07_009:1",
+      "activity": "kveldstur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_010",
+      "routine_id": "candidate_sport_b07_010:0",
+      "activity": "styrketrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_010",
+      "routine_id": "candidate_sport_b07_010:1",
+      "activity": "lunsjpause",
+      "location_category_id": "cafe",
+      "place_options": [
+        "cafe_engebret"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_011",
+      "routine_id": "candidate_sport_b07_011:0",
+      "activity": "lett trening",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_011",
+      "routine_id": "candidate_sport_b07_011:1",
+      "activity": "utstillingsbesøk",
+      "location_category_id": "culture",
+      "place_options": [
+        "nasjonalmuseet",
+        "munch_museet"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_012",
+      "routine_id": "candidate_sport_b07_012:0",
+      "activity": "lett styrketrening",
+      "location_category_id": "gym",
+      "place_options": [],
+      "status": "unresolved",
+      "confirmed_occurrences": []
+    },
+    {
+      "candidate_id": "candidate_sport_b07_012",
+      "routine_id": "candidate_sport_b07_012:1",
+      "activity": "spasertur",
+      "location_category_id": "park",
+      "place_options": [
+        "st_hanshaugen_park"
+      ],
+      "status": "place_proposed",
+      "confirmed_occurrences": []
+    }
+  ]
+}
