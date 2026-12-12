@@ -2,6 +2,181 @@
   "use strict";
 
   const portraits = {
+    "alexander_lange_kielland": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Portrett_av_Alexander_Kielland_%286943431657%29.jpg",
+      "credit": "E. Hohlenberg / Nasjonalbiblioteket",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "alf_rolfsen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Alf_Rolfsen_IKL.jpg",
+      "credit": "Ukjent fotograf / Illustrert norsk kunstnerleksikon",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "anton_ronneberg": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Anton_R%C3%B8nneberg_OB.%C3%9849_1149.jpg",
+      "credit": "Leif Ørnelund / Oslo Museum, OB.Ø49/1149",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "august_oddvar": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:August_Oddvar_%281933%29.jpg",
+      "credit": "Ernest Rude / Oslo Museum, OB.RP18269b",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "axel_otto_normann": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:AxelOttoNormann.jpg",
+      "credit": "Leif Ørnelund / Oslo Museum, OB.Ø49/1087",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "bjarte_hjelmeland": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bjarte_Hjelmeland%2C_Nordiske_mediedager_2010.jpg",
+      "credit": "Eirik Helland Urke / Nordiske Mediedager",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "david_knudsen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:David_Knudsen_1922.jpg",
+      "credit": "Anders Beer Wilse / Norsk Folkemuseum",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "edith_roger": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:EdithRoger-OB.%C3%98590959e.jpg",
+      "credit": "Leif Ørnelund / Oslo Museum, OB.Ø59/0959e",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "egil_eide": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Skuespilleren_Egil_Eide_fotografert_av_Ernest_Rude%2C_1900_Oslo_Museum_TM.T01622.jpg",
+      "credit": "Ernest Rude / Oslo Museum, TM.T01622",
+      "license": "CC BY-SA 3.0 NO",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/no/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "ellen_horn": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ellen_Horn_Oslo_Jazzfestival_2017_%28180354%29.jpg",
+      "credit": "Tore Sætre / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "froydis_armand": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Teknisk_museum_-_DEX_FS_000004_Fr%C3%B8ydis_Armand.jpg",
+      "credit": "Frits Solvang / Norsk Teknisk Museum, DEX FS 000004",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "gerda_ring": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gerda_Ring.jpeg",
+      "credit": "Ernest Rude / Oslo Museum, OB.RP13875",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "halvdan_eyvind_stokke": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Halvdan_Eyvind_Stokke_foto_1947.jpg",
+      "credit": "Leif Ørnelund / Lokalhistoriewiki",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "johan_henrik_wiers_jenssen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Johan_Henrik_Wiers-Jenssen.jpg",
+      "credit": "Ernest Rude / Oslo Museum, OB.RP19077b",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "kari_simonsen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kari_Simonsen.jpg",
+      "credit": "Henrik Ørsted / Oslo Museum, OB.A11652",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "knut_wigert": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Knut_Wigert_as_John_Gabriel_Borkman_in_1979.jpg",
+      "credit": "Frits Solvang / DEXTRA Photo / Oslobilder",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "lars_nordrum": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Maj-Britt_Nilsson_och_Lars_Nordrum%2C_Foto_-_Louis_Huch_1945.jpg",
+      "credit": "Louis Huch / Svensk Filmindustri / Svenska Filminstitutet",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "liv_dommersnes": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Liv_Dommersnes_som_Jeanne_d%27Arc_%281954%29.jpg",
+      "credit": "Fred Monclair / Oslo Museum, TM.T03245",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "ludvig_holberg": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ludvig_Holberg_engraved_portrait.jpg",
+      "credit": "Kranxoy / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "marc_connelly": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Marc_Connelly_in_The_Green_Pastures_%28film%29_trailer.jpg",
+      "credit": "Warner Bros. / The Green Pastures, filmtrailer",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "olaf_bull": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Olaf_Bull_1919_%28cropped%29.jpeg",
+      "credit": "Anders Beer Wilse / Galleri Nor",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "olafr_havrevold": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:OlafrHavrevold.jpg",
+      "credit": "Ukjent fotograf / Studentersamfundet i Trondhjem gjennem 25 år",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "otto_sverdrup": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Otto_Sverdrup.jpg",
+      "credit": "L. Szacinski / Nasjonalbiblioteket",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "rolf_stranger": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rolf_Stranger%2C_1930.jpg",
+      "credit": "Selmer Malvin Norland / Trondheim byarkiv",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
+    "thorbjorn_harr": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Thorbj%C3%B8rn_Harr.jpg",
+      "credit": "Birgit Fostervold / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Tilpasset visningsstørrelse uten oppskalering og konvertert til WebP."
+    },
     "albert_nordengen": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Albert_J%C3%B8rn_utsnitt.jpg",
       "credit": "Ola Marstein",
