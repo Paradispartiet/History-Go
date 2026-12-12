@@ -339,6 +339,14 @@
 
   function sourceEntries(person) {
     const entries = [];
+    const portrait = person?.imageMeta;
+    if (portrait?.credit && portrait?.sourcePage) {
+      const credit = [portrait.credit, portrait.modification].filter(Boolean).join(" · ");
+      entries.push({ label: `Bilde: ${credit}`, url: portrait.sourcePage });
+      if (portrait.license && portrait.licenseUrl) {
+        entries.push({ label: portrait.license, url: portrait.licenseUrl });
+      }
+    }
     list(person?.externalLinks).forEach(item => {
       if (typeof item === "string") {
         entries.push({ label: item, url: item });
@@ -513,7 +521,7 @@
 
   function showPersonPopupV2(inputPerson) {
     if (!inputPerson) return;
-    const person = localizePerson(inputPerson);
+    const person = localizePerson(global.HGPeoplePortraits?.apply(inputPerson) ?? inputPerson);
     const makePopup = helper("makePopup");
     if (!makePopup) return;
 
