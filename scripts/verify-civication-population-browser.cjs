@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===21,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===25,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -57,6 +57,13 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await arrive(23,660,"myralokka");await isak.click();
   await section.getByRole("button",{name:"Isak Farah",exact:true}).waitFor();
   assert.equal(await isak.count(),0,"river greeting cannot repeat");
+  const mikkel=section.getByRole("button",{name:"Hils på Mikkel Okafor",exact:true});
+  await arrive(24,989,"vigelandsparken","afternoon");assert.equal(await mikkel.count(),0);
+  await arrive(24,990,"vigelandsparken","afternoon");await mikkel.waitFor();
+  await arrive(24,1000,"vigelandsparken","afternoon");assert.equal(await mikkel.count(),0);
+  await arrive(31,990,"vigelandsparken","afternoon");await mikkel.click();
+  await section.getByRole("button",{name:"Mikkel Okafor",exact:true}).waitFor();
+  assert.equal(await mikkel.count(),0,"Vigeland greeting cannot repeat");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
