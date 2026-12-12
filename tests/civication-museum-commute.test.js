@@ -336,6 +336,24 @@ function afterShiftSchedule() {
   return { ...s, bridge, nearby, estimates, theatre, eventId:"oslonye_snofall_20261209" };
 }
 
+test("reloading at the library requests the catalog for optional afternoon activities",()=>{
+  const s=afterShiftSchedule();
+  s.clock.phase="afternoon";
+  s.setAction({slot:"private_afternoon"});
+  const catalog=s.w.CivicationHistoryGoPlaceLayer;
+  const places=catalog.getPlaces();
+  let loaded=null, requested=false;
+  catalog.getPlaces=()=>loaded;
+  catalog.ensureLoaded=()=>{requested=true;};
+  s.w.DataHub={loadPlacesBase:async()=>places};
+  assert.equal(s.bridge.nearbyLeisurePlaces().length,0);
+  assert.equal(requested,true);
+  loaded=places;
+  const pause=s.bridge.outdoorActivityQuote(s.nearby,"outdoor");
+  assert.equal(pause.duration,15);
+  assert.equal(s.bridge.getLeisureHistory().length,0);
+});
+
 test("reading fits at the exact departure deadline, but not a minute later",()=>{
   for (const late of [0,1]) {
     const s=afterShiftSchedule();
