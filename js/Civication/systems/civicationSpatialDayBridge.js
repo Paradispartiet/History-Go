@@ -2272,6 +2272,12 @@
     ).finally(scheduleRender);
   }
 
+  function futureAcceptedParkWalks() {
+    const today = W.CivicationCalendar?.getClock?.()?.dayIndex;
+    return (W.CivicationMailEngine?.getStarterWalkInvitations?.() || [])
+      .filter(p => p.status === "accepted" && p.dayIndex > today);
+  }
+
   function decorateSocialWalks() {
     const panel = document.getElementById("civiDayPlaces") || document.getElementById("civiLifestoryPanel");
     if (!panel) return false;
@@ -2279,8 +2285,7 @@
     const clock = W.CivicationCalendar?.getClock?.();
     const invites = (W.CivicationMailEngine?.getWalkInvitations?.(clock?.dayIndex) || []).filter(p=>p.direction!=="incoming"||p.status!=="proposed");
     const walks = acceptedSocialWalks();
-    const later = (W.CivicationMailEngine?.getStarterWalkInvitations?.()||[])
-      .filter(p=>p.status==="accepted"&&p.dayIndex>clock?.dayIndex);
+    const later = futureAcceptedParkWalks();
     if (!invites.length && !walks.length && !later.length) { old?.remove(); return false; }
     const timeLabel = minute => String(Math.floor(minute / 60)).padStart(2, "0")
       + "." + String(minute % 60).padStart(2, "0");
@@ -2302,7 +2307,7 @@
     const html = '<h4>Felles aktiviteter</h4><p class="muted">Fiktive personers svar i simuleringen. Ikke sanntidskontakt.</p><ul>'
       + later.map(p=>'<li><strong>'+escapeHtml("Gåtur med "+socialActorName(p))+'</strong><small>'
         +escapeHtml("Spilldag "+p.dayIndex+" · kl. "+timeLabel(p.startMinute)+" · "+p.placeName)
-        +'</small><small>Bekreftet avtale · gratis</small></li>').join("")
+        +'</small><small>Bekreftet avtale · gratis</small>'+button(p.id,"map","Se møtested")+'</li>').join("")
       + invites.filter(p=>p.status!=="accepted").map(p=>{
         const controls = p.status==="proposed" ? button(p.id,"reply","Sjekk simulert svar")
           : p.status==="counterproposed" ? '<small>Nytt forslag kl. '+escapeHtml(timeLabel(p.counterStartMinute))
@@ -2546,7 +2551,7 @@
       const id = walkBtn.getAttribute("data-civi-walk-id");
       const act = walkBtn.getAttribute("data-civi-walk-action");
       if (act==="map") {
-        const p = acceptedSocialWalks().find(w=>w.id===id);
+        const p = acceptedSocialWalks().find(w=>w.id===id) || futureAcceptedParkWalks().find(w=>w.id===id);
         if (p) openPlannedPlace({place_id:p.placeId,label:p.placeName,purpose:"meeting"});
         return;
       }

@@ -520,6 +520,25 @@ test("a confirmed shared reading gets a walking deadline without moving the play
   assert.equal(JSON.stringify(s.travel.getState()),state,"estimates never book or move the player");
 });
 
+test("an accepted future park walk shows a map preview and no same-day actions",t=>{
+  const s=scenario();
+  const walk={id:"jonas-park",dayIndex:20,kind:"park_walk",status:"accepted",placeName:"St. Hanshaugen park",
+    friendName:"Jonas Eide",startMinute:960,placeId:"st_hanshaugen_park"};
+  s.w.CivicationMailEngine={getStarterWalkInvitations:()=>[walk]};
+  const { JSDOM }=require("jsdom");
+  const dom=new JSDOM('<main id="civiDayPlaces"></main>');
+  t.after(()=>dom.window.close());
+  const doc=dom.window.document,bridge=s.loadBridge(doc);
+  assert.equal(bridge.decorateSocialWalks(),true);
+  const row=doc.querySelector("#civiSpatialSocialWalks li");
+  assert.match(row.textContent,/Spilldag 20 · kl. 16.00 · St. Hanshaugen park/);
+  assert.deepEqual([...row.querySelectorAll("button")].map(b=>b.dataset.civiWalkAction),["map"]);
+  assert.equal(row.querySelector("button").dataset.civiWalkId,walk.id);
+  walk.status="declined";
+  bridge.decorateSocialWalks();
+  assert.equal(doc.querySelector("#civiSpatialSocialWalks"),null);
+});
+
 test("shared reading warns about an independent player arrival without blocking or changing either plan",t=>{
   const s=scenario(), placeId="deichman_bjorvika";
   const dest=JSON.parse(read(`data/places/by/oslo/places/${placeId}.json`));
