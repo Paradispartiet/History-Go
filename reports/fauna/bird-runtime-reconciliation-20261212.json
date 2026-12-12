@@ -1,0 +1,163 @@
+{
+  "schema": "fauna-bird-runtime-reconciliation-v1",
+  "date": "2026-12-12",
+  "controlLevel": "K0 documentation only",
+  "main": "551008dd4c7096ee96091cdedead4b5bf6b0048c",
+  "historicalMerge": "00a2f119e2fbede4c475206494c7d10c8dc70c2f",
+  "manifest": {
+    "path": "data/runtime/nature-all.json",
+    "sha": "9aa7f1adc0121091726941b9c1bf3d08cd357924",
+    "sameAtBothRefs": true
+  },
+  "shards": [
+    {
+      "path": "data/runtime/nature-all/fauna-001.json",
+      "sha": "83c05953e71b8d96b8f3f0729ecdaf4af6e91719",
+      "count": 156,
+      "sameAtBothRefs": true
+    },
+    {
+      "path": "data/runtime/nature-all/fauna-002.json",
+      "sha": "64b98f44d3e1409f9eb351241a6bf9050d4dbc45",
+      "count": 144,
+      "sameAtBothRefs": true
+    },
+    {
+      "path": "data/runtime/nature-all/fauna-003.json",
+      "sha": "fd0ebcb3983b15f34a7ad2ddfa69e9494d8c18ae",
+      "count": 72,
+      "sameAtBothRefs": true
+    }
+  ],
+  "runtime": {
+    "currentUnique": 372,
+    "historicalUnique": 372,
+    "removedIds": 0,
+    "addedIds": 0,
+    "earlierReportedCount": 446,
+    "discrepancy": 74,
+    "interpretation": "Not a demonstrated deletion between the two inspected refs; canonical source inventory and earlier report methodology remain unresolved."
+  },
+  "approvedRegister": {
+    "path": "js/ui/nature-fauna-approved.js",
+    "sha": "caa4b0e3c147303094c70619b2d17fa1a7c6e037",
+    "count": 82,
+    "missingRuntimeIds": 0
+  },
+  "candidates": {
+    "heads": [
+      {
+        "pr": 7855,
+        "head": "cbbeecd331e558ddeffa809ace35cd21fb46aed9"
+      },
+      {
+        "pr": 7860,
+        "head": "541e0a456a370e458c7b8f9e337de272f5fa0533"
+      },
+      {
+        "pr": 7866,
+        "head": "2eb50dad63d335abe66d8eb5a0e5c39bd6d8b5aa"
+      }
+    ],
+    "method": "Exact normalized ID, related ID, latin and taxonomy.latin_navn; Gulosus/Phalacrocorax aristotelis synonym also checked. No inference of canonical absence from runtime alone.",
+    "existing": [
+      {
+        "id": "emne_fauna_storlom",
+        "latin": "Gavia arctica",
+        "quizIdsAtRuntime": [],
+        "approvedImage": false
+      },
+      {
+        "id": "emne_fauna_laksand",
+        "latin": "Mergus merganser",
+        "quizIdsAtRuntime": [],
+        "approvedImage": false
+      },
+      {
+        "id": "emne_fauna_siland",
+        "latin": "Mergus serrator",
+        "quizIdsAtRuntime": [],
+        "approvedImage": false
+      },
+      {
+        "id": "emne_fauna_svartbak",
+        "latin": "Larus marinus",
+        "quizIdsAtRuntime": [],
+        "approvedImage": false
+      },
+      {
+        "id": "emne_fauna_makrellterne",
+        "latin": "Sterna hirundo",
+        "quizIdsAtRuntime": [],
+        "approvedImage": false
+      },
+      {
+        "id": "emne_fauna_svartand",
+        "latin": "Melanitta nigra",
+        "quizIdsAtRuntime": [],
+        "approvedImage": false
+      }
+    ],
+    "unmatched": [
+      {
+        "proposedId": "emne_fauna_toppskarv",
+        "latin": "Gulosus aristotelis",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_havsule",
+        "latin": "Morus bassanus",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_lomvi",
+        "latin": "Uria aalge",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_alke",
+        "latin": "Alca torda",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_lunde",
+        "latin": "Fratercula arctica",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_teist",
+        "latin": "Cepphus grylle",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_alkekonge",
+        "latin": "Alle alle",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_havhest",
+        "latin": "Fulmarus glacialis",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      },
+      {
+        "proposedId": "emne_fauna_krykkje",
+        "latin": "Rissa tridactyla",
+        "canonicalIdentity": "unresolved",
+        "approvedImage": false
+      }
+    ]
+  },
+  "limits": [
+    "No canonical full inventory yet.",
+    "No anatomy approval, numbering, runtime edit, merge or deployment.",
+    "No new CI reruns; repository hygiene queued on prior candidate head."
+  ]
+}
