@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-12",
+  "status": "supplemental_claim_review_not_integrated",
+  "baseline_report": "reports/stories-oslo-source-audit-consolidated-20261210.json",
+  "scope": "Nine explicitly identified candidate claims; not an assertion of current migration coverage or final approval.",
+  "records": [
+    {
+      "id": "st_folketeateret_folkets_scene",
+      "status": "supported",
+      "resolution": "Teateret åpnet 24. november 1952 med Gunnar Heibergs Tante Ulrikke.",
+      "sources": [
+        "https://oslobyleksikon.no/side/Folketeatret",
+        "https://sceneweb.no/en/production/22132/Tante_Ulrikke"
+      ]
+    },
+    {
+      "id": "st_observatoriet_tid_sted_1833",
+      "status": "supported_with_scope",
+      "resolution": "Hansteen arbeidet med geografisk posisjonsbestemmelse og tidsmåling. Observatoriet formidlet tidssignaler til telegrafkontorer. Unngå presise sluttdatoer for observatorievirksomheten der kildene avviker.",
+      "sources": [
+        "https://snl.no/Christopher_Hansteen_-_norsk_fysiker_og_astronom",
+        "https://www.nb.no/historier-fra-samlingen/den-rode-ballen-pa-observatoriet/",
+        "https://www.naturfag.no/artikkel/vis.html?tid=2144627"
+      ]
+    },
+    {
+      "id": "st_jordal_amfi_kunstis_ol_1952",
+      "status": "supported",
+      "resolution": "Gamle Jordal Amfi åpnet 12. desember 1951; desember er også bekreftet i Aftenposten.",
+      "sources": [
+        "https://lokalhistoriewiki.no/wiki/Gamle_Jordal_Amfi_%281951%E2%80%932017%29",
+        "https://www.aftenposten.no/oslo/i/wBLq4/jordal-amfi-for-fall"
+      ]
+    },
+    {
+      "id": "st_ruth_maier_minne_dagbok_og_deportasjon",
+      "status": "supported",
+      "resolution": "Ruth Maier møtte Gunvor Hofmo høsten 1940 i den frivillige arbeidstjenesten på Biristrand.",
+      "sources": [
+        "https://www.nb.no/historier-fra-samlingen/gunvor-hofmo-og-ruth-maier/",
+        "https://skeivtarkiv.no/en/node/4019"
+      ]
+    },
+    {
+      "id": "st_oslo_ladegard_barokk_over_middelaldermurer",
+      "status": "conflicting",
+      "resolution": "SNL oppgir overdragelse i 1956, Oslo byleksikon overtakelse i 1958. Ikke påstå at dette var separate juridiske og praktiske hendelser uten dokumentasjon. Bruk eventuelt 'i 1950-årene' dersom presis datering ikke er narrativt avgjørende.",
+      "sources": [
+        "https://snl.no/Oslo_Ladeg%C3%A5rd",
+        "https://oslobyleksikon.no/side/Oslo_Ladeg%C3%A5rd"
+      ]
+    },
+    {
+      "id": "st_bla_elvekant_nattmusikk_1998",
+      "status": "supported_with_attribution",
+      "resolution": "Grunnlegger Martin Eia-Revheim skrev i 2016 at fortellingene om Club 7 inspirerte klubbens brede program. Behold attribusjon; ikke påstå at grunnleggerne selv hadde opplevd Club 7.",
+      "sources": [
+        "https://www.dagbladet.no/kultur/et-av-oslos-mest-kjente-utesteder-star-i-fare-a-bli-stengt---vi-var-lenge-alene-i-dumpa-na-koker-det-der/60854296",
+        "https://oslobyleksikon.no/side/Bl%C3%A5"
+      ]
+    },
+    {
+      "id": "st_skur13_havnelager_rulleflate_2016",
+      "status": "narrowing_required",
+      "resolution": "Oslo kommune dokumenterer ombygging fra havnelager til skatehall med ramper og rails, men ikke konkret fjerning av bestemte lagerinnredninger. Skriv om til dokumentert funksjonsendring.",
+      "sources": [
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/idrett/idrettsanlegg/skur-13/"
+      ]
+    },
+    {
+      "id": "st_frogner_stadion_skoytecentrum_1914",
+      "status": "supported",
+      "resolution": "I 1914 ble stadion flyttet om lag 100 meter nordover og orientert med langsidene parallelt med Middelthuns gate.",
+      "sources": [
+        "https://oslobyleksikon.no/side/Frognerparken",
+        "https://snl.no/Frognerparken"
+      ]
+    },
+    {
+      "id": "st_hovedoya_kloster_1532",
+      "status": "supported_with_scope",
+      "resolution": "Hans Andersen ble frigitt etter klage til erkebiskopen og ble prest i Hallvardskirken. Arrestasjonen og den senere brannen må ikke gis en felles eksakt dato.",
+      "sources": [
+        "https://snl.no/Hoved%C3%B8ya",
+        "https://lokalhistoriewiki.no/wiki/Sancta_Mariae_kloster"
+      ]
+    }
+  ],
+  "integrity": {
+    "story_objects_changed": 0,
+    "register_layers_changed": 0,
+    "tests_run": 0
+  },
+  "integration_gate": "Reconcile against current main and the active integration candidate register; preserve IDs and relationship fields; regenerate and verify all three register layers before approval."
+}
