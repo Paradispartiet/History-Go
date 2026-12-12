@@ -4,8 +4,8 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 
 const batch=process.argv[2];
-if(!['001','003','004','005','006'].includes(batch)) throw new Error('Explicit batch required');
-const expected={ '001':61, '003':29, '004':69, '005':41, '006':41 }[batch];
+if(!['001','003','004','005','006','007'].includes(batch)) throw new Error('Explicit batch required');
+const expected={ '001':61, '003':29, '004':69, '005':41, '006':41, '007':47 }[batch];
 const root='tmp/people-candidate-input/'+batch;
 const out='tmp/people-review-output/'+batch;
 const registry=JSON.parse(await fs.readFile(path.join(root,'data/people/people_image_candidates.json'),'utf8'));
