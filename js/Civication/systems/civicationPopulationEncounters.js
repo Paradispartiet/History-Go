@@ -31,6 +31,7 @@
       return [{eventId,friendId,candidateId:person.candidate_id,name:person.name,routineId:routine.routine_id,activityId:verified[0].activity_id,locationId:context.locationId,phase:context.phase,status:"encounter_available",automaticFriendship:false}];
     });
   }
+  /** @param {{schedule?: any, population?: any, context?: any, engine?: any, relationships?: any, eventId?: any, playerApproached?: any, npcResponse?: any}} [options] */
   function applyEncounter({schedule,population,context,engine,relationships={},eventId,playerApproached,npcResponse}={}){
     if(playerApproached!==true||!["reply","ignore","decline"].includes(npcResponse)||!text(eventId))return {ok:false,reason:"no_confirmed_interaction"};
     const event=opportunitiesAt(schedule,population,context,engine,relationships).find(x=>x.eventId===eventId);
