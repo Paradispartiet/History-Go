@@ -565,6 +565,19 @@
       catch{return {ok:false,reason:"storage"};}
       return {ok:true,appointment:{...appointment},persisted:true,charged:false};
     },
+    getPopulationUpcomingAppointments() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const clock=window.CivicationCalendar?.getClock?.(),api=window.CivicationPopulationAppointments;
+      const now=api?.absoluteMinute?.(clock);
+      if(!Number.isSafeInteger(now)||!clock?.startDateISO)return [];
+      const execution=window.CivicationPopulationActivityExecution;
+      return Object.values(migrateOldInboxIfNeeded().meta.populationAppointments||{})
+        .filter(a=>a.calendar_anchor===clock.startDateISO&&a.status==="confirmed"&&
+          Number.isSafeInteger(a.start_absolute_minute)&&a.start_absolute_minute>now&&
+          !execution?.completedReceipt?.(a,clock))
+        .map(a=>({...a}))
+        .sort((a,b)=>a.start_absolute_minute-b.start_absolute_minute||a.id.localeCompare(b.id));
+    },
     getPopulationAppointmentsForDay(dayIndex) {
       if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
       const clock=window.CivicationCalendar?.getClock?.(),api=window.CivicationPopulationAppointments;
