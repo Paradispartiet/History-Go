@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===54,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===55,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -91,6 +91,15 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   assert.equal(await hanna.count(),0,"games greeting cannot repeat");
   await arrive(111,600,"house_of_nerds","forenoon");
   assert.equal(await section.getByRole("button",{name:"Hils på Rafael Hovland",exact:true}).count(),0,"before opening");
+  const sander=section.getByRole("button",{name:"Hils på Sander Okafor",exact:true});
+  await arrive(117,749,"cafe_engebret","lunch");assert.equal(await sander.count(),0);
+  await arrive(117,750,"cafe_engebret","lunch");await sander.click();
+  await section.getByRole("button",{name:"Sander Okafor",exact:true}).waitFor();
+  assert.equal(await sander.count(),0,"restaurant greeting cannot repeat");
+  await arrive(119,720,"cafe_engebret","lunch");
+  assert.equal(await section.getByRole("button",{name:"Hils på Yusuf Lind",exact:true}).count(),0,"Sunday closed");
+  await arrive(118,720,"salt_oslo","lunch");
+  assert.equal(await section.getByRole("button",{name:"Hils på Markus Karimi",exact:true}).count(),0,"SALT suspended");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
