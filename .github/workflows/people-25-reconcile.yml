@@ -1,0 +1,63 @@
+name: Reconcile 25 reviewed People portraits
+on:
+  push:
+    branches: ['people/25-portraits-reconcile-runner-20261212']
+    paths: ['.github/workflows/people-25-reconcile.yml']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: people/25-portraits-reconciled-20261212
+          fetch-depth: 0
+      - name: Merge reviewed source on pinned main and verify exact scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=af2b29ce264e0eaba98dc402a1fe781a1832884c
+          source=e5d27fa46fd16bddcafb165354ba1715d3874e62
+          target=people/25-portraits-reconciled-20261212
+          test "$(git rev-parse HEAD)" = "$base"
+          git fetch origin main people/first-25-portraits
+          test "$(git rev-parse origin/main)" = "$base"
+          test "$(git rev-parse origin/people/first-25-portraits)" = "$source"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff --no-edit "$source"
+          printf '%s\n' 'bilder/kort/people/alexander_lange_kielland.webp' 'bilder/kort/people/alf_rolfsen.webp' 'bilder/kort/people/anton_ronneberg.webp' 'bilder/kort/people/august_oddvar.webp' 'bilder/kort/people/axel_otto_normann.webp' 'bilder/kort/people/bjarte_hjelmeland.webp' 'bilder/kort/people/david_knudsen.webp' 'bilder/kort/people/edith_roger.webp' 'bilder/kort/people/egil_eide.webp' 'bilder/kort/people/ellen_horn.webp' 'bilder/kort/people/froydis_armand.webp' 'bilder/kort/people/gerda_ring.webp' 'bilder/kort/people/halvdan_eyvind_stokke.webp' 'bilder/kort/people/johan_henrik_wiers_jenssen.webp' 'bilder/kort/people/kari_simonsen.webp' 'bilder/kort/people/knut_wigert.webp' 'bilder/kort/people/lars_nordrum.webp' 'bilder/kort/people/liv_dommersnes.webp' 'bilder/kort/people/ludvig_holberg.webp' 'bilder/kort/people/marc_connelly.webp' 'bilder/kort/people/olaf_bull.webp' 'bilder/kort/people/olafr_havrevold.webp' 'bilder/kort/people/otto_sverdrup.webp' 'bilder/kort/people/rolf_stranger.webp' 'bilder/kort/people/thorbjorn_harr.webp' 'data/Civication/historyPeople_index.json' 'data/people/historie/oslo/frammuseet/otto_sverdrup.json' 'data/people/kunst/oslo/people_kunst_oslo.json' 'data/people/litteratur/oslo/alexander_kiellands_plass/alexander_lange_kielland.json' 'data/people/litteratur/oslo/nationaltheatret/anton_ronneberg.json' 'data/people/litteratur/oslo/nationaltheatret/august_oddvar.json' 'data/people/litteratur/oslo/nationaltheatret/axel_otto_normann.json' 'data/people/litteratur/oslo/nationaltheatret/bjarte_hjelmeland.json' 'data/people/litteratur/oslo/nationaltheatret/david_knudsen.json' 'data/people/litteratur/oslo/nationaltheatret/edith_roger.json' 'data/people/litteratur/oslo/nationaltheatret/egil_eide.json' 'data/people/litteratur/oslo/nationaltheatret/ellen_horn.json' 'data/people/litteratur/oslo/nationaltheatret/froydis_armand.json' 'data/people/litteratur/oslo/nationaltheatret/gerda_ring.json' 'data/people/litteratur/oslo/nationaltheatret/johan_henrik_wiers_jenssen.json' 'data/people/litteratur/oslo/nationaltheatret/kari_simonsen.json' 'data/people/litteratur/oslo/nationaltheatret/knut_wigert.json' 'data/people/litteratur/oslo/nationaltheatret/lars_nordrum.json' 'data/people/litteratur/oslo/nationaltheatret/liv_dommersnes.json' 'data/people/litteratur/oslo/nationaltheatret/ludvig_holberg.json' 'data/people/litteratur/oslo/nationaltheatret/marc_connelly.json' 'data/people/litteratur/oslo/nationaltheatret/olafr_havrevold.json' 'data/people/litteratur/oslo/nationaltheatret/thorbjorn_harr.json' 'data/people/litteratur/oslo/people_litteratur_oslo_politics_places_batch_02.json' 'data/people/people_image_attributions.json' 'data/people/politikk/oslo/people_politikk_oslo_place_expansion_batch_03.json' 'data/runtime/people-all/part-001.json' 'data/runtime/people-all/part-002.json' 'data/runtime/people-all/part-003.json' 'data/runtime/people-all/part-004.json' 'data/runtime/people-all/part-006.json' 'data/runtime/people-all/part-007.json' 'data/runtime/place-open/alexander_kiellands_plass.json' 'data/runtime/place-open/arbeidersamfunnets_plass.json' 'data/runtime/place-open/chat_noir.json' 'data/runtime/place-open/frammuseet.json' 'data/runtime/place-open/nationaltheatret.json' 'data/runtime/place-open/norges_varemesse.json' 'data/runtime/place-open/oslo_radhus.json' 'data/runtime/place-open/radhusplassen.json' | LC_ALL=C sort > /tmp/expected
+          git diff --name-only "$base" HEAD | LC_ALL=C sort > /tmp/actual
+          diff -u /tmp/expected /tmp/actual
+          while IFS= read -r path; do
+            test "$(git rev-parse "$source:$path")" = "$(git rev-parse "HEAD:$path")"
+          done < /tmp/expected
+          git diff --check "$base" HEAD
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const read=(ref,p)=>JSON.parse(execFileSync('git',['show',ref+':'+p],{maxBuffer:64*1024*1024}).toString());
+          const prefix='data/runtime/people-all/part-';
+          const rows=ref=>Array.from({length:8},(_,i)=>read(ref,prefix+String(i+1).padStart(3,'0')+'.json')).flat();
+          const before=rows(process.env.BASE_SHA), after=rows('HEAD');
+          const a=new Map(before.map(r=>[r.id,r])), b=new Map(after.map(r=>[r.id,r]));
+          if(a.size!==before.length||b.size!==after.length||a.size!==b.size||[...a.keys()].some(id=>!b.has(id)))throw Error('Person IDs changed');
+          const at='data/people/people_image_attributions.json';
+          const old=read(process.env.BASE_SHA,at), current=read('HEAD',at);
+          const map=new Map(current.map(r=>[r.personId,r]));
+          if(map.size!==current.length||current.length-old.length!==25||old.some(r=>JSON.stringify(r)!==JSON.stringify(map.get(r.personId))))throw Error('Attribution integrity failed');
+          const additions=current.filter(r=>!old.some(o=>o.personId===r.personId));
+          for(const r of additions){
+            const p=b.get(r.personId);
+            if(!p?.image||!p?.cardImage||!r.creator||!r.license||!r.sourcePage||!r.credit||!fs.existsSync(r.file.replace(/^\\//,'')))throw Error('Missing image/credit fields '+r.personId);
+          }
+          const changed=after.filter(r=>JSON.stringify(r)!==JSON.stringify(a.get(r.id)));
+          if(changed.length!==25||changed.some(r=>!additions.some(x=>x.personId===r.id)))throw Error('Unexpected runtime changes '+changed.length);
+          console.log(JSON.stringify({before:before.length,after:after.length,changedPeople:changed.length,newAttributions:additions.length,existingAttributionsPreserved:old.length}));
+          JS
+          git push origin "HEAD:refs/heads/$target"
+          git rev-parse HEAD
+        env:
+          BASE_SHA: af2b29ce264e0eaba98dc402a1fe781a1832884c
