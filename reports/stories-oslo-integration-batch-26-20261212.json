@@ -1,0 +1,49 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "5367c1d69eb82da0649ecc9d74de8d5e35d1d6db",
+  "records": [
+    {
+      "id": "st_klingenberg_kino_premierekultur_i_sentrum",
+      "type": "historical_event",
+      "year": 1938,
+      "episode": "1938-10-06",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_klingenberg_kino.json",
+      "place_open_path": "data/runtime/place-open/klingenberg_kino.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 1,
+    "post_change_three_layer_parity": 1,
+    "relation_comparisons": 7,
+    "unmodified_global_records": 560,
+    "unique_global_ids": 561,
+    "episode_v1_before": 532,
+    "episode_v1_after": 533,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Concurrent Sagene integration preserved; Klingenberg added independently.",
+    "Criciúma five-record shared source and absent place-open files require separate integration."
+  ]
+}
