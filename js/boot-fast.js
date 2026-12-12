@@ -683,7 +683,7 @@
       const aggregateRows = aggregate?.schema === "history-go-runtime-shards-v1"
         ? (await Promise.all((aggregate.files || []).map(url => fetchJSON(url, { cache: "force-cache" })))).flatMap(data => normalizeRows(data, "people"))
         : normalizeRows(aggregate, "people");
-      const withPortrait = person => window.HGPeoplePortraits?.apply(person) ?? person;
+      const withPortrait = person => Reflect.get(window, "HGPeoplePortraits")?.apply(person) ?? person;
       if (aggregateRows.length) {
         window.PEOPLE = mergeRowsById(aggregateRows.map(withPortrait), Array.isArray(window.PEOPLE) ? window.PEOPLE : []);
         setPeopleDataState("ready", { count: window.PEOPLE.length, files: 1, aggregate: true });

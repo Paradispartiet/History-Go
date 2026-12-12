@@ -111,7 +111,7 @@
     const place = replacePlaceIn("PLACES", payload.place);
     replacePlaceIn("HGPlaces", place);
     replacePlaceIn("allPlaces", place);
-    const people = list(payload.people).map(person => global.HGPeoplePortraits?.apply(person) ?? person);
+    const people = list(payload.people).map(person => Reflect.get(global, "HGPeoplePortraits")?.apply(person) ?? person);
     global.PEOPLE = mergeById(global.PEOPLE, people);
     mergeRelations(payload.relations);
     mergeStories(placeId, list(payload.stories));

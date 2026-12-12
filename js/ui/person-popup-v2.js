@@ -521,7 +521,7 @@
 
   function showPersonPopupV2(inputPerson) {
     if (!inputPerson) return;
-    const person = localizePerson(global.HGPeoplePortraits?.apply(inputPerson) ?? inputPerson);
+    const person = localizePerson(Reflect.get(global, "HGPeoplePortraits")?.apply(inputPerson) ?? inputPerson);
     const makePopup = helper("makePopup");
     if (!makePopup) return;
 

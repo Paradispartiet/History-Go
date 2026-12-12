@@ -28,7 +28,7 @@
   function apply(person) {
     if (!person || person.image || person.cardImage || person.imageCard
       || person.portrait || person.portraitImage || person.photo || person.frontImage
-      || !Object.hasOwn(portraits, person.id)) return person;
+      || !Object.prototype.hasOwnProperty.call(portraits, person.id)) return person;
 
     const file = `bilder/kort/people/${person.id}.webp`;
     return {
@@ -39,5 +39,5 @@
     };
   }
 
-  global.HGPeoplePortraits = { apply };
+  Reflect.set(global, "HGPeoplePortraits", { apply });
 })(window);
