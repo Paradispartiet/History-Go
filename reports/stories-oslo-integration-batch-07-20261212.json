@@ -1,0 +1,127 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "d13c29d8d6dc2e69de1a52b935839531cb23e380",
+  "records": [
+    {
+      "id": "st_vigeland_kontrakten_1921",
+      "type": "cultural",
+      "year": 1921,
+      "episode": "1921-02",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_vigelandsparken.json",
+      "place_open_path": "data/runtime/place-open/vigelandsparken.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_colosseum_kino_brannen_1963",
+      "type": "historical_event",
+      "year": 1963,
+      "episode": "1963-02-15",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_colosseum_kino.json",
+      "place_open_path": "data/runtime/place-open/colosseum_kino.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_gamlebyen_skole_middelaldergrunn_og_folkeskole_1881",
+      "type": "historical_event",
+      "year": 1881,
+      "episode": "1881-11-01",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_gamlebyen_skole.json",
+      "place_open_path": "data/runtime/place-open/gamlebyen_skole.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_jernbaneverkstedet_lodalen_driftens_bakrom_1989",
+      "type": "historical_event",
+      "year": 1989,
+      "episode": "1989",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_jernbaneverkstedet_lodalen.json",
+      "place_open_path": "data/runtime/place-open/jernbaneverkstedet_lodalen.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 4,
+    "post_change_three_layer_parity": 4,
+    "relation_comparisons": 28,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Vigeland: distinguish move into apartment in 1924 from atelier construction.",
+    "Gamlebyen school: avoid exact renaming year because the school timeline gives 1924 and local history gives 1925; classroom count omitted.",
+    "Lodalen: distinguish completion 1988 per architect from commissioning 1989 per Oslo byleksikon."
+  ]
+}
