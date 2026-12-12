@@ -1,0 +1,162 @@
+{
+  "kind": "civication_population_cafe_availability_review",
+  "checked_on": "2026-12-13",
+  "status": "editorial_review_not_runtime_schedule",
+  "sources": {
+    "engebret": "https://www.engebret-cafe.no/",
+    "salt": "https://www.salted.no/"
+  },
+  "policy": {
+    "engebret": "Conservative weekday lunch 11:30–14:30; no weekend lunch. Source explicitly closed Sundays and Saturday opens 17:00 ordinarily; Nov–Dec lunch Mon–Fri only.",
+    "salt": "Temporary closure reported on official site. No runtime activation until reopening verified."
+  },
+  "activated": [
+    {
+      "routine_id": "candidate_sport_b07_004:1",
+      "name": "Sander Okafor",
+      "place": "cafe_engebret",
+      "weekday": "friday",
+      "start": "12:30",
+      "duration_minutes": 45,
+      "mode": "simulated_arrival_greeting_only"
+    }
+  ],
+  "deferred": [
+    {
+      "routine_id": "candidate_private_b02_002:1",
+      "name": "Yusuf Lind",
+      "place": "cafe_engebret",
+      "weekday": "sunday",
+      "start": "12:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_private_b02_023:1",
+      "name": "Eva Solheim",
+      "place": "cafe_engebret",
+      "weekday": "monday",
+      "start": "11:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_academic_b03_012:1",
+      "name": "Martin El-Sayed",
+      "place": "cafe_engebret",
+      "weekday": "sunday",
+      "start": "13:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_public_b05_003:1",
+      "name": "Malin Duarte",
+      "place": "cafe_engebret",
+      "weekday": "sunday",
+      "start": "10:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_public_b05_018:1",
+      "name": "Erik Sørensen",
+      "place": "cafe_engebret",
+      "weekday": "saturday",
+      "start": "10:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_culture_b06_005:1",
+      "name": "Sølvi Yilmaz",
+      "place": "cafe_engebret",
+      "weekday": "sunday",
+      "start": "12:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_culture_b06_013:1",
+      "name": "Marit Adeyemi",
+      "place": "cafe_engebret",
+      "weekday": "saturday",
+      "start": "12:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_sport_b07_007:1",
+      "name": "Hedda Rahimi",
+      "place": "cafe_engebret",
+      "weekday": "saturday",
+      "start": "11:30",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_sport_b07_010:1",
+      "name": "Kristoffer Duarte",
+      "place": "cafe_engebret",
+      "weekday": "saturday",
+      "start": "13:00",
+      "reason": "outside_verified_lunch_hours",
+      "next_action": "reconcile_alternative_venue_or_time_with_full_week_plan"
+    },
+    {
+      "routine_id": "candidate_private_b02_022:0",
+      "name": "Markus Karimi",
+      "place": "salt_oslo",
+      "weekday": "saturday",
+      "start": "12:00",
+      "reason": "temporary_closure",
+      "next_action": "verify_reopening_or_editorially_reconcile_alternative"
+    },
+    {
+      "routine_id": "candidate_academic_b03_004:0",
+      "name": "Isak Mensah",
+      "place": "salt_oslo",
+      "weekday": "tuesday",
+      "start": "17:00",
+      "reason": "temporary_closure",
+      "next_action": "verify_reopening_or_editorially_reconcile_alternative"
+    },
+    {
+      "routine_id": "candidate_academic_b03_008:1",
+      "name": "Ragnhild Costa",
+      "place": "salt_oslo",
+      "weekday": "saturday",
+      "start": "12:00",
+      "reason": "temporary_closure",
+      "next_action": "verify_reopening_or_editorially_reconcile_alternative"
+    },
+    {
+      "routine_id": "candidate_health_b04_009:1",
+      "name": "Bjørn Choudhury",
+      "place": "salt_oslo",
+      "weekday": "sunday",
+      "start": "15:30",
+      "reason": "temporary_closure",
+      "next_action": "verify_reopening_or_editorially_reconcile_alternative"
+    },
+    {
+      "routine_id": "candidate_culture_b06_016:1",
+      "name": "Henrik Yamamoto",
+      "place": "salt_oslo",
+      "weekday": "sunday",
+      "start": "11:00",
+      "reason": "temporary_closure",
+      "next_action": "verify_reopening_or_editorially_reconcile_alternative"
+    },
+    {
+      "routine_id": "candidate_sport_b07_001:1",
+      "name": "Tiril Haddadi",
+      "place": "salt_oslo",
+      "weekday": "saturday",
+      "start": "10:00",
+      "reason": "temporary_closure",
+      "next_action": "verify_reopening_or_editorially_reconcile_alternative"
+    }
+  ],
+  "source_preservation": "Original candidate register and routines unchanged. No automatic relocation, payment, reservation or invitation."
+}
