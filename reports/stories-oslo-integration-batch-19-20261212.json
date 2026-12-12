@@ -1,0 +1,159 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "424b2dbfc70dcd2ff41c894555cc5797b40aa8b8",
+  "records": [
+    {
+      "id": "st_karl_johan_hovedstaden_som_scene",
+      "type": "historical_event",
+      "year": 1852,
+      "episode": "1852",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_karl_johan.json",
+      "place_open_path": "data/runtime/place-open/karl_johan.json",
+      "runtime_path": "data/runtime/stories-all/part-004.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_st_hanshaugen_maerrahaugen_til_st_hans",
+      "type": "historical_event",
+      "year": 1817,
+      "episode": "1817",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 4,
+        "play_value": 3,
+        "originality": 3,
+        "total": 15
+      },
+      "source_path": "data/stories/stories_st_hanshaugen_park.json",
+      "place_open_path": "data/runtime/place-open/st_hanshaugen_park.json",
+      "runtime_path": "data/runtime/stories-all/part-004.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_st_hanshaugen_vann_og_vaer",
+      "type": "historical_event",
+      "year": 1875,
+      "episode": "1875",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 4,
+        "play_value": 3,
+        "originality": 3,
+        "total": 15
+      },
+      "source_path": "data/stories/stories_st_hanshaugen_park.json",
+      "place_open_path": "data/runtime/place-open/st_hanshaugen_park.json",
+      "runtime_path": "data/runtime/stories-all/part-004.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_st_hanshaugen_hasselbakken",
+      "type": "turning_point",
+      "year": 1936,
+      "episode": "1936",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 4,
+        "play_value": 3,
+        "originality": 3,
+        "total": 15
+      },
+      "source_path": "data/stories/stories_st_hanshaugen_park.json",
+      "place_open_path": "data/runtime/place-open/st_hanshaugen_park.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_nonneseter_kloster_kvinnelig_klosterliv_i_middelalderbyen",
+      "type": "historical_event",
+      "year": 1161,
+      "episode": "1161",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_nonneseter_kloster.json",
+      "place_open_path": "data/runtime/place-open/nonneseter_kloster.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "unmodified_global_records": 556,
+    "unique_global_ids": 561,
+    "episode_v1_before": 499,
+    "episode_v1_after": 504,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Karl Johan: distinguish western naming 1852 from eastern renaming in the 1860s.",
+    "St. Hanshaugen: 1817 relocation of celebrations, 1875 completion of tower building, 1936 restaurant fire.",
+    "Nonneseter: 1161 first known mention, not founding date.",
+    "Preserve all IDs and relationships."
+  ]
+}
