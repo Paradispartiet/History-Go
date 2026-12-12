@@ -1,0 +1,39 @@
+name: Reconcile eight reviewed People portraits
+on:
+  push:
+    branches: ['people/eight-portraits-reconcile-runner-20261212']
+    paths: ['.github/workflows/people-eight-reconcile.yml']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: people/eight-portraits-reconciled-20261212
+          fetch-depth: 0
+      - name: Merge exact reviewed source into pinned main snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=af2b29ce264e0eaba98dc402a1fe781a1832884c
+          source=66886fbff703a2d8cafb5dfccdb7deb3b6ce99ca
+          target=people/eight-portraits-reconciled-20261212
+          test "$(git rev-parse HEAD)" = "$base"
+          git fetch origin main people/staged-eight-portraits-20261210
+          test "$(git rev-parse origin/main)" = "$base"
+          test "$(git rev-parse origin/people/staged-eight-portraits-20261210)" = "$source"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff --no-edit "$source"
+          printf '%s\n' 'bilder/kort/people/arvid_nilssen.webp' 'bilder/kort/people/dan_fosse.webp' 'bilder/kort/people/ernst_diesen.webp' 'bilder/kort/people/lalla_carlsen.webp' 'bilder/kort/people/leif_juster.webp' 'bilder/kort/people/per_kvist.webp' 'bilder/kort/people/rolv_wesenlund.webp' 'bilder/kort/people/willie_hoel.webp' 'data/Civication/historyPeople_index.json' 'data/people/litteratur/oslo/edderkoppen_scene/per_kvist.json' 'data/people/people_image_attributions.json' 'data/people/scenekunst/oslo/edderkoppen_scene/arvid_nilssen.json' 'data/people/scenekunst/oslo/edderkoppen_scene/dan_fosse.json' 'data/people/scenekunst/oslo/edderkoppen_scene/ernst_diesen.json' 'data/people/scenekunst/oslo/edderkoppen_scene/lalla_carlsen.json' 'data/people/scenekunst/oslo/edderkoppen_scene/leif_juster.json' 'data/people/scenekunst/oslo/edderkoppen_scene/rolv_wesenlund.json' 'data/people/scenekunst/oslo/edderkoppen_scene/willie_hoel.json' 'data/runtime/people-all/part-007.json' 'data/runtime/people-all/part-008.json' 'data/runtime/place-open/chat_noir.json' 'data/runtime/place-open/edderkoppen_scene.json' 'data/runtime/place-open/nrk_huset_marienlyst.json' | LC_ALL=C sort > /tmp/expected
+          git diff --name-only "$base" HEAD | LC_ALL=C sort > /tmp/actual
+          diff -u /tmp/expected /tmp/actual
+          while IFS= read -r path; do
+            test "$(git rev-parse "$source:$path")" = "$(git rev-parse "HEAD:$path")"
+          done < /tmp/expected
+          git diff --check "$base" HEAD
+          git push origin "HEAD:refs/heads/$target"
+          git rev-parse HEAD
