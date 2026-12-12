@@ -1,0 +1,134 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "34b84e41dd81ef6163ad0023d9e8581fed2bcb58",
+  "records": [
+    {
+      "id": "st_fossveien_elvestrekning_elva_mellom_byggene",
+      "type": "turning_point",
+      "year": 1990,
+      "episode": "1990-11-28",
+      "score": {
+        "narrative": 4,
+        "historical": 4,
+        "source": 5,
+        "play_value": 3,
+        "originality": 4,
+        "total": 20
+      },
+      "source_path": "data/stories/stories_fossveien_elvestrekning.json",
+      "place_open_path": "data/runtime/place-open/fossveien_elvestrekning.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_elvestrekning_bla_brenneriveien_natur_ved_nattlivets_kant",
+      "type": "historical_event",
+      "year": 1913,
+      "episode": "1913",
+      "score": {
+        "narrative": 3,
+        "historical": 4,
+        "source": 5,
+        "play_value": 3,
+        "originality": 4,
+        "total": 19
+      },
+      "source_path": "data/stories/stories_elvestrekning_bla_brenneriveien.json",
+      "place_open_path": "data/runtime/place-open/elvestrekning_bla_brenneriveien.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_kuba_parken_gassklokken_som_ble_parkspor",
+      "type": "turning_point",
+      "year": 1973,
+      "episode": "1973",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_kuba_parken.json",
+      "place_open_path": "data/runtime/place-open/kuba_parken.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bjoelsenfossen_fossen_som_malte_byens_brod",
+      "type": "historical_event",
+      "year": 1899,
+      "episode": "1899",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_bjoelsenfossen.json",
+      "place_open_path": "data/runtime/place-open/bjoelsenfossen.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 4,
+    "post_change_three_layer_parity": 4,
+    "relation_comparisons": 28,
+    "unmodified_global_records": 557,
+    "unique_global_ids": 561,
+    "episode_v1_before": 524,
+    "episode_v1_after": 528,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Stilla deferred: modern cartographic correction is not a historical episode at the registered place.",
+    "Fossveien: 1990 plan decision, not a claimed opening date of a specific path.",
+    "Brenneriveien: 1913 factory reconstruction, distinct from the existing 1998 Blå episode; applies to adjacent factory, not the watercourse.",
+    "Kuba: 1973 removal rather than 1928 park establishment.",
+    "Bjølsenfossen: 1899 acquisition distinct from the existing 1884 founding episode.",
+    "Good Game remains deferred."
+  ]
+}
