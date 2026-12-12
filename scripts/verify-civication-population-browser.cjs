@@ -13,14 +13,14 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===8,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===10,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
- const arrive=async(day)=>page.evaluate(d=>{
-  window.CivicationCalendar.setClock({startDateISO:"2026-01-05",dayIndex:d,currentMinutes:600,phase:"forenoon",isLoggedIn:false});
-  window.CivicationTravelState.setState({currentLocation:{placeId:"st_hanshaugen_park",status:"arrived",dayIndex:d,calendarMinute:595}});
+ const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
+  window.CivicationCalendar.setClock({startDateISO:"2026-01-05",dayIndex:d,currentMinutes:minute,phase,isLoggedIn:false});
+  window.CivicationTravelState.setState({currentLocation:{placeId:place,status:"arrived",dayIndex:d,calendarMinute:minute-5}});
   window.CivicationPopulationPilotUI.refresh();
- },day);
+ },{d:day,minute,place,phase});
  const section=page.locator("#civiPopulationPilot");
  const greet=section.getByRole("button",{name:"Hils på Anita Novak",exact:true});
  try{
@@ -42,6 +42,10 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await section.getByRole("heading",{name:"Anita Novak",exact:true}).waitFor();
   assert.match(await section.innerText(),/langrenn/i);
   await page.screenshot({path:output+"/acquaintance.png",fullPage:true});
+  await section.getByRole("button",{name:"Tilbake til bekjentskaper",exact:true}).click();
+  await arrive(14,630,"sognsvann");
+  await section.getByRole("button",{name:"Hils på Janne Okoye",exact:true}).click();
+  await section.getByRole("button",{name:"Janne Okoye",exact:true}).waitFor();
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
