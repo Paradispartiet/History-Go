@@ -1,0 +1,193 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "5b58fd7fe2c6e7e455b83fc6701b30210deab8bc",
+  "records": [
+    {
+      "id": "st_kvaernerbyen_alna_fra_turbiner_til_vannspeil",
+      "operation": "migration",
+      "type": "turning_point",
+      "year": 2009,
+      "episode": "2009",
+      "score": {
+        "narrative": 3,
+        "historical": 5,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 19
+      },
+      "source_path": "data/stories/stories_kvaernerbyen_alna.json",
+      "place_open_path": "data/runtime/place-open/kvaernerbyen_alna.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_alna_utlop_bjorvika_elva_som_grunnla_byen_og_forsvant",
+      "operation": "migration",
+      "type": "turning_point",
+      "year": 1922,
+      "episode": "1922",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_alna_utlop_bjorvika.json",
+      "place_open_path": "data/runtime/place-open/alna_utlop_bjorvika.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_vikedalsvassdraget_fra_vern_til_tidsserie",
+      "operation": "migration",
+      "type": "historical_event",
+      "year": 1986,
+      "episode": "1986",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_vikedalsvassdraget_bjonndalen.json",
+      "place_open_path": "data/runtime/place-open/vikedalsvassdraget_bjonndalen.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bispelokket_bilbyen_ble_revet",
+      "operation": "migration",
+      "type": "turning_point",
+      "year": 2011,
+      "episode": "2011-11",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_bispelokket.json",
+      "place_open_path": "data/runtime/place-open/bispelokket.json",
+      "runtime_path": "data/runtime/stories-all/part-004.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_gronland_basarene_handel_gjor_mangfold_synlig",
+      "operation": "migration",
+      "type": "historical_event",
+      "year": 2006,
+      "episode": "2006-02-16",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_gronland_basarene.json",
+      "place_open_path": "data/runtime/place-open/gronland_basarene.json",
+      "runtime_path": "data/runtime/stories-all/part-004.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_alnaelva_skjult_lesbar_byelv_2005",
+      "operation": "correction",
+      "type": "turning_point",
+      "year": 2004,
+      "episode": "2004",
+      "score": {
+        "narrative": 3,
+        "historical": 4,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 18
+      },
+      "source_path": "data/stories/stories_alnaelva.json",
+      "place_open_path": "data/runtime/place-open/alnaelva.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 6,
+    "post_change_three_layer_parity": 6,
+    "relation_comparisons": 42,
+    "unmodified_global_records": 555,
+    "unique_global_ids": 561,
+    "episode_v1_before": 494,
+    "episode_v1_after": 499,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Grønland Basar corrected from 1901 to 2006; separate place.year legacy value remains flagged for separate place-data reconciliation.",
+    "Bispelokket: demolition began in November 2011, continued in 2012.",
+    "Alna: 2004 Hølaløkka water park distinct from later Leirfossen restoration; sources conflict on later date, do not resolve without more evidence.",
+    "Vikedalsvassdraget is part of global register, not Oslo-only; preserve Bjønndalen place anchor.",
+    "No quiz, place metadata or knowledge register edits."
+  ]
+}
