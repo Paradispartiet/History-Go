@@ -775,6 +775,55 @@
     return { ...rec, socialHistory: Array.isArray(rec.socialHistory) ? rec.socialHistory.slice() : [] };
   }
 
+  // Population receipts are validated against the canonical appointment and
+  // calendar ledger by the mail engine. Use the existing relationship store.
+  function reconcilePopulationActivityRelationship(receiptId) {
+    if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return {ok:false,reason:"not_enabled"};
+    const receipts=window.CivicationMailEngine?.getPopulationActivityReceipts?.();
+    const receipt=Array.isArray(receipts)?receipts.find(r=>r.id===receiptId):null;
+    if(!receipt||!["shared_walk","shared_training","shared_reading"].includes(receipt.kind)||
+      !String(receipt.friendId||"").startsWith("npc:candidate_")||
+      receipt.endMinute-receipt.startMinute!==(receipt.kind==="shared_reading"?45:30))
+      return {ok:false,reason:"no_verified_receipt"};
+    const engine=window.CivicationRelationshipEngine;
+    if(!engine?.applyRelationshipDelta)return {ok:false,reason:"engine_unavailable"};
+    const store=loadRelationshipStore(),prior=store[receipt.friendId];
+    // Never create a friendship from an appointment. A real prior record
+    // from the fictional encounter flow is required.
+    if(!prior||prior.friendId!==receipt.friendId||!Array.isArray(prior.socialHistory))
+      return {ok:false,reason:"missing_relationship"};
+    const messageId="shared_walk:"+receipt.mailId;
+    if(prior.socialHistory.some(h=>h.messageId===messageId))
+      return {ok:true,alreadyApplied:true};
+    if(prior.relationshipLevel<2||new Set(prior.socialHistory.filter(h=>h.responseId==="reply"&&h.messageId).map(h=>h.messageId)).size<2)
+      return {ok:false,reason:"not_acquainted"};
+    if(["distant","cooler"].includes(engine.getAvailabilityModifierFromRelationship(prior)))
+      return {ok:false,reason:"relationship_unavailable"};
+    // Match the existing shared-activity progression: familiarity +1,
+    // every third completed meeting +1 stage, no automatic trust increase.
+    const sharedKinds=["shared_walk","shared_training","shared_art","shared_dining","shared_home_visit","shared_reading","shared_study","shared_cinema","shared_culture"];
+    const previous=prior.socialHistory.filter(h=>sharedKinds.includes(h.actionId)).length;
+    const delta=engine.applyRelationshipDelta(prior,{relationshipDelta:(previous+1)%3===0?1:0,
+      trustDelta:0,familiarityDelta:1,availabilityModifier:"unchanged"});
+    const next={...prior,...delta,lastInteractionPhase:receipt.phase,lastInteractionLocationId:receipt.placeId,
+      socialHistory:[...prior.socialHistory,{messageId,actionId:receipt.kind,phase:receipt.phase,
+        locationId:receipt.placeId,dayIndex:receipt.dayIndex,calendarAnchor:receipt.calendarAnchor,
+        occurrenceId:receipt.occurrenceId,populationAppointmentId:receipt.populationAppointmentId,
+        relationshipDelta:delta.relationshipLevel-prior.relationshipLevel,trustDelta:0,
+        familiarityDelta:delta.familiarity-(Number(prior.familiarity)||0)}]};
+    const updated={...store,[receipt.friendId]:next};
+    try{window.localStorage.setItem(RELATIONSHIP_STORE_KEY,JSON.stringify(updated));}
+    catch{return {ok:false,reason:"storage"};}
+    _relationshipStore=updated;
+    return {ok:true,relationship:{...next,socialHistory:next.socialHistory.slice()}};
+  }
+
+  function getPopulationSharedMemories(friendId) {
+    if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true||!String(friendId||"").startsWith("npc:candidate_"))return [];
+    const prior=getSocialRelationship(friendId);
+    return (prior?.socialHistory||[]).filter(h=>h.populationAppointmentId&&h.occurrenceId).map(h=>({...h}));
+  }
+
   // Brukervendt relasjonssammendrag via relasjonsmotoren. Returnerer null når
   // motoren ikke er lastet eller relasjonen mangler – trygt for kallsteder.
   function buildRelationshipSummary(relationship) {
@@ -1009,6 +1058,8 @@
     applySocialRelationshipDelta: applySocialRelationshipDelta,
     getSocialRelationship: getSocialRelationship,
     saveSocialRelationship: saveSocialRelationship,
+    reconcilePopulationActivityRelationship,
+    getPopulationSharedMemories,
     buildRelationshipSummary: buildRelationshipSummary,
     getRelationshipSummaryForFriend: getRelationshipSummaryForFriend,
     getSocialResponseRecord: getSocialResponseRecord,
