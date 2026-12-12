@@ -4,6 +4,8 @@
 const PLACE="st_hanshaugen_park",ACTIVITIES=new Set(["gåtur","rolig gåtur","spasertur","rolig spasertur","ettermiddagstur"]);
 const norm=s=>String(s??"").normalize("NFKC").trim().toLocaleLowerCase("nb-NO");
 const weekdays=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+/** @param {any} w
+ * @param {{source?: any, locations?: any, proposals?: any, historyPeople?: any, friends?: any, place?: any}} [options] */
 function create(w,{source,locations,proposals,historyPeople,friends,place}={}){
  const schedule=w.CivicationPopulationSchedule,encounters=w.CivicationPopulationEncounters,engine=w.CivicationRelationshipEngine;
  if(!schedule||!encounters||!engine||!Array.isArray(friends?.friends)||!historyPeople?.categories||!Array.isArray(proposals?.rows)||place?.id!==PLACE||!Number.isFinite(place.lat)||!Number.isFinite(place.lon))throw Error("Pilot data incomplete");
