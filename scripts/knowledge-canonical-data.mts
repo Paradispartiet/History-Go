@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { mergePreservedKnowledgeUnits } from './preserved-knowledge-units.mjs';
+import { mergePreservedKnowledgeUnits } from './preserved-knowledge-units.mts';
 
 type JsonObject = Record<string, any>;
 type QuestionRow = {
