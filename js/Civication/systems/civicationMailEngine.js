@@ -603,9 +603,18 @@
       // The parallel day-rhythm branch owns the relationship effect and its
       // idempotency marker. Never fabricate a second relationship writer.
       let relationshipApplied=false;
-      try{relationshipApplied=window.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(receipt.id)?.ok===true;}catch{}
+      try{relationshipApplied=window.CivicationFriendMessages?.reconcilePopulationActivityRelationship?.(receipt.id)?.ok===true;}catch{}
       try{window.dispatchEvent(new Event("civi:inboxChanged"));}catch{}
       return {ok:true,completed:true,minutes:a.durationMinutes,receiptId:receipt.id,charged:false,relationshipApplied,relationshipPending:!relationshipApplied};
+    },
+    reconcilePopulationActivityRelationships() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const reconcile=window.CivicationFriendMessages?.reconcilePopulationActivityRelationship;
+      if(typeof reconcile!=="function")return [];
+      return this.getPopulationActivityReceipts().map(receipt=>{
+        try{return {receiptId:receipt.id,...reconcile(receipt.id)};}
+        catch{return {receiptId:receipt.id,ok:false,reason:"relationship_unavailable"};}
+      });
     },
     getPopulationActivityReceipts() {
       if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
