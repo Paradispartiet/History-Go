@@ -38,12 +38,12 @@ function create(w,{source,locations,proposals,historyPeople,friends,place}={}){
  // response from an actual person. Distant relations remain filtered out.
  function greet(eventId){
   const x=context(),bridge=w.CivicationFriendMessages;
-  if(!x||typeof bridge?.saveSocialRelationship!=="function")return {ok:false,reason:"not_ready"};
+  if(!x||typeof bridge?.savePopulationEncounterRelationship!=="function")return {ok:false,reason:"not_ready"};
   const r=encounters.applyEncounter({schedule,population:pilot,context:x.context,engine,relationships:x.relationships,eventId,playerApproached:true,npcResponse:"reply"});
   if(!r.ok)return r;
-  const saved=bridge.saveSocialRelationship(r.relationship);
-  if(saved?.friendId!==r.relationship.friendId)return {ok:false,reason:"relationship_storage_unavailable"};
-  return {ok:true,relationship:saved,summary:r.summary,persisted:false,storedByExistingBridge:true};
+  const saved=bridge.savePopulationEncounterRelationship(r.relationship);
+  if(saved?.ok!==true||saved.relationship?.friendId!==r.relationship.friendId)return {ok:false,reason:saved?.reason||"relationship_storage_unavailable"};
+  return {ok:true,relationship:saved.relationship,summary:r.summary,persisted:true,storedByExistingBridge:true};
  }
  return Object.freeze({getCharacterDirectoryData,getAbsoluteMinute,getEncounterOpportunities,greet,getPilotStatus:()=>({candidates:pilot.length,routines:bindings.length,kind:"fictional_public_park_encounters",enabled:enabled(),invitationExecution:false})});
 }
