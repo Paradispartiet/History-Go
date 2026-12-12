@@ -7,23 +7,23 @@
   "sources": {
     "src_sagene_brannstasjon_01": {
       "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Oslo byleksikon: address, architect, original function and service apartment. Source page reopened; package remains provisional."
     },
     "src_sagene_brannstasjon_02": {
       "url": "https://brannmuseet.no/brannstasjoner/",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Brannmuseet: formation, earlier addresses, move in 1914 and 2010 renovation. Source page reopened; package remains provisional."
     },
     "src_sagene_brannstasjon_03": {
       "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Brann & Redning: 2014 retrospective, horse facilities, service apartment, cinema and 1912 appropriation / final building cost. Source page reopened; package remains provisional."
     },
     "src_sagene_brannstasjon_04": {
       "url": "https://www.opak.no/prosjekter/sagene-brannstasjon",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "OPAK: project description, Yellow List, temporary premises, exterior restoration and internal upgrades; project interval differs from 2010 completion. Source page reopened; package remains provisional."
     }
   },
   "selectedCurriculumCandidate": {
@@ -383,24 +383,24 @@
       "claim_id": "draft_claim_sagene_brannstasjon_16",
       "order": 16,
       "planned_phase": "final",
-      "family": "fact",
-      "statement": "Ifølge fagbladet ble filmer hentet hos distributørene på fredager.",
+      "family": "context",
+      "statement": "Bevilgningen i 1912 var 102 000 kroner; sluttkostnaden var 127 677 kroner, omtrent 25 prosent over bevilgningen.",
       "source_ids": [
         "src_sagene_brannstasjon_03"
       ],
       "source_origin": "external",
-      "emne_id": "em_by_historiske_lag_i_hverdagsrom",
+      "emne_id": "em_by_risiko_beredskap_robusthet",
       "evidence": [
         {
-          "claimId": "candidate_claim_sagene_brannstasjon_v22_06",
-          "claim": "Ifølge fagbladet ble filmer hentet hos distributørene på fredager.",
           "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
-          "location": "Avsnitt om filmvisning",
-          "reviewedAt": "2026-12-12",
-          "status": "source_read_candidate_not_production_claim"
+          "claim": "Bevilgningen i 1912 var 102 000 kroner; sluttkostnaden var 127 677 kroner, omtrent 25 prosent over bevilgningen.",
+          "location": "Avsluttende avsnitt om bevilgning og byggeutgifter",
+          "reviewedAt": "2026-12-12"
         }
       ],
-      "previousCandidateId": "sagene_brannstasjon_v22_06"
+      "previousCandidateId": "sagene_brannstasjon_v22_06",
+      "rewritten": true,
+      "revisionReason": "V26 independent learning goal; prior candidate retained in V22 bank"
     },
     {
       "claim_id": "draft_claim_sagene_brannstasjon_17",
@@ -430,23 +430,23 @@
       "order": 18,
       "planned_phase": "final",
       "family": "fact",
-      "statement": "Brannbilene ga midlertidig plass til festbord under jubileet.",
+      "statement": "OPAK beskriver bygningen som verneverdig og oppført på Byantikvarens gule liste.",
       "source_ids": [
-        "src_sagene_brannstasjon_03"
+        "src_sagene_brannstasjon_04"
       ],
       "source_origin": "external",
       "emne_id": "em_by_historiske_lag_i_hverdagsrom",
       "evidence": [
         {
-          "claimId": "candidate_claim_sagene_brannstasjon_v22_08",
-          "claim": "Brannbilene ga midlertidig plass til festbord under jubileet.",
-          "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
-          "location": "Innledning om jubileet",
-          "reviewedAt": "2026-12-12",
-          "status": "source_read_candidate_not_production_claim"
+          "url": "https://www.opak.no/prosjekter/sagene-brannstasjon",
+          "claim": "OPAK beskriver bygningen som verneverdig og oppført på Byantikvarens gule liste.",
+          "location": "Prosjektbeskrivelse, avsnitt om vernestatus",
+          "reviewedAt": "2026-12-12"
         }
       ],
-      "previousCandidateId": "sagene_brannstasjon_v22_08"
+      "previousCandidateId": "sagene_brannstasjon_v22_08",
+      "rewritten": true,
+      "revisionReason": "V26 independent learning goal; prior candidate retained in V22 bank"
     },
     {
       "claim_id": "draft_claim_sagene_brannstasjon_19",
@@ -519,5 +519,10 @@
     "activeManifestMatches": "none in V21; fresh main check required",
     "archiveAndKnowledgeAudit": "pending"
   },
-  "profileDecision": "not_locked"
+  "profileDecision": "not_locked",
+  "notes": [
+    "V26: All four sources opened 2026-12-12. 1914 is the documented commissioning year in museum, byleksikon and trade journal; OPAK mentions 1915 for construction, not used to establish opening. OPAK's project interval 2008–2012 must not be equated with the 2010 completion of the station refurbishment described by the other sources.",
+    "V26: Replace two low-value repeated or incidental entertainment questions with municipal building economy and heritage status. Original candidates remain in V22.",
+    "All listed pages reopened; final independent source, semantic, curriculum/profile and activation gates still pending."
+  ]
 }
