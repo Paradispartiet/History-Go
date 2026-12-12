@@ -1,0 +1,162 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "15d597af0cd06d98641f2b0f177236af808f0412",
+  "records": [
+    {
+      "id": "st_bla_skilt_hornsrud_fra_hjem_til_statsministerhistorie",
+      "type": "political",
+      "year": 1928,
+      "episode": "1928-01-28",
+      "score": {
+        "narrative": 3,
+        "historical": 5,
+        "source": 5,
+        "play_value": 3,
+        "originality": 4,
+        "total": 20
+      },
+      "source_path": "data/stories/stories_oslo_bla_skilt_2026_rounds_batch1.json",
+      "place_open_path": "data/runtime/place-open/bla_skilt_christopher_hornsrud_mogens_thorsens_gate_5.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bla_skilt_helverschous_fra_lokke_til_minneskilt",
+      "type": "turning_point",
+      "year": 1896,
+      "episode": "1896",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_oslo_bla_skilt_2026_rounds_batch1.json",
+      "place_open_path": "data/runtime/place-open/bla_skilt_helverschous_lokke_munkedamsveien_35.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bla_skilt_enerhaugen_samfund_fra_bedehus_til_sanert_by",
+      "type": "historical_event",
+      "year": 1850,
+      "episode": "1850",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_oslo_bla_skilt_2026_rounds_batch1.json",
+      "place_open_path": "data/runtime/place-open/bla_skilt_enerhaugen_samfund_smedgata_34.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_groruddammen_fra_belastet_elverom_til_blaagronn_park",
+      "type": "turning_point",
+      "year": 2013,
+      "episode": "2013-09-26",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "source_path": "data/stories/stories_groruddammen.json",
+      "place_open_path": "data/runtime/place-open/groruddammen.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_alna_smalvoll_korridoren_som_overlevde_mellom_byflatene",
+      "type": "turning_point",
+      "year": 1992,
+      "episode": "1992",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "source_path": "data/stories/stories_alna_smalvoll.json",
+      "place_open_path": "data/runtime/place-open/alna_smalvoll.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "unmodified_global_records": 556,
+    "unique_global_ids": 561,
+    "episode_v1_before": 489,
+    "episode_v1_after": 494,
+    "duplicate_manifest_paths": 0,
+    "blue_plaque_file_strict_ready": 5,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Hornsrud: distinguish government accession in 1928 from plaque in May 2026.",
+    "Helverschous: demolition in 1896, plaque in April 2026; no claim of preserved building.",
+    "Enerhaugen: distinguish founding 1850, inauguration 1851, demolition and plaque 2026.",
+    "Groruddammen: park opening 2013-09-26.",
+    "Smalvoll: 1992 project start, not date of local path opening.",
+    "Complete mixed blue plaque file and add strict manifest entry."
+  ]
+}
