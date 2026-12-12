@@ -7,6 +7,9 @@ on:
       - '.github/workflows/akerselva-media-original-preview.yml'
 permissions:
   contents: read
+concurrency:
+  group: akerselva-media-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   preview:
     if: github.event.pull_request.number == 7847 && github.event.pull_request.head.repo.full_name == github.repository
