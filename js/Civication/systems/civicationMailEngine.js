@@ -409,6 +409,67 @@
   }
 
   const api = {
+
+    // Opt-in staging integration. The population runtime adapter must supply
+    // authoritative offers and fresh validation; never use caller-authored
+    // activity data as a booking or as a general EventEngine choice.
+    registerPopulationInvitationReview(offerId) {
+      const adapter = window.CivicationPopulationRuntimeAdapter;
+      const review = window.CivicationPopulationInvitationReview;
+      if (window.CIVICATION_POPULATION_INVITATIONS_ENABLED !== true ||
+          !adapter?.getReviewOffer || !review?.view) return {ok:false,reason:"not_enabled"};
+      const now = adapter.getAbsoluteMinute?.();
+      const offer = adapter.getReviewOffer(offerId);
+      if (offer?.offer_id !== offerId) return {ok:false,reason:"unknown_offer"};
+      const card = review.view([offer],now)[0];
+      if (card?.status !== "preview_only") return {ok:false,reason:"invalid_or_expired_offer"};
+      const store = migrateOldInboxIfNeeded();
+      ensureMeta(store);
+      const key = "population_review:" + offerId;
+      if (store.meta.delivery.byKey[key] || store.items.some(row => row.key === key)) return {ok:false,reason:"duplicate_key"};
+      if (store.items.length >= MAX_INBOX) return {ok:false,reason:"inbox_capacity"};
+      // Use the existing envelope and delivery history. A review has no
+      // activityProposal: the appointment engine must not interpret it as one.
+      const event = {id:key,mail_key:key,thread_key:"population_review:"+offer.friendId,
+        mail_type:"private_message",mail_class:"private_message",channel:"private",
+        source:"civication_population_invitation_review",source_type:"civication_population_invitation_review",
+        friendId:offer.friendId,friendName:offer.name,from:offer.name,subject:card.title,
+        summary:card.body,populationReview:{offerId,occurrenceId:offer.occurrence_id,status:"pending_review",
+          activity:card.activity,placeId:card.placeId,dayIndex:card.dayIndex,startLabel:card.startLabel,
+          endLabel:card.endLabel,durationMinutes:card.durationMinutes,priceStatus:"unverified"}};
+      return this.sendMail(event);
+    },
+    respondToPopulationInvitationReview(mailId, choice, proposedStart) {
+      const adapter = window.CivicationPopulationRuntimeAdapter;
+      const review = window.CivicationPopulationInvitationReview;
+      if (window.CIVICATION_POPULATION_INVITATIONS_ENABLED !== true ||
+          !adapter?.getReviewOffer || !review?.reviewResponse) return {ok:false,reason:"not_enabled"};
+      const store = migrateOldInboxIfNeeded();
+      const row = store.items.find(m => m.id === mailId && m.event?.id === mailId);
+      const p = row?.event?.populationReview;
+      if (!row || row.deleted || row.archived || row.resolved ||
+          row.event.source_type !== "civication_population_invitation_review" ||
+          p?.status !== "pending_review") return {ok:false,reason:"not_pending"};
+      const now = adapter.getAbsoluteMinute?.();
+      const offer = adapter.getReviewOffer(p.offerId);
+      if (offer?.offer_id !== p.offerId || offer.occurrence_id !== p.occurrenceId ||
+          offer.friendId !== row.event.friendId || offer.place_id !== p.placeId ||
+          offer.activity !== p.activity || offer.duration_minutes !== p.durationMinutes)
+        return {ok:false,reason:"offer_changed"};
+      const validation = choice === "decline" ? null :
+        adapter.validateReviewResponse?.(p.offerId,choice,proposedStart);
+      const result = review.reviewResponse({offer,now,choice,proposedStart,history:[],validation});
+      if (!result?.ok) return result || {ok:false,reason:"invalid_response"};
+      // Only the intent is stored. No calendar entry, cost, relationship
+      // change, or activity receipt is created by this operation.
+      const next = {...row,read:true,resolved:true,status:"resolved",
+        resolvedAt:new Date().toISOString(),event:{...row.event,populationReview:{...p,
+          status:result.status,choice:result.choice,startAbsoluteMinute:result.start_absolute_minute,
+          endAbsoluteMinute:result.end_absolute_minute,respondedAbsoluteMinute:now}}};
+      try { saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)}); }
+      catch { return {ok:false,reason:"storage"}; }
+      return {ok:true,status:result.status,persisted:true,appointment_created:false,charged:false};
+    },
     getInbox() {
       const store = migrateOldInboxIfNeeded();
       return dedupeActiveInboxItems((store.items || []).filter((m) => !m.deleted && !m.archived))
@@ -535,6 +596,9 @@
     async answerMail(mailId, choiceId) {
       const mail = this.getMail(mailId);
       const eventId = mail?.event?.id || mailId;
+      if (mail?.event?.source_type === "civication_population_invitation_review") {
+        return {ok:false,reason:"population_review_response_required"};
+      }
       // Wave-A is one Life Story scene with two presentation surfaces.
       // Do not send its choice through EventEngine's unrelated numeric
       // scoring logic; the canonical Life Story runner is the sole writer.
