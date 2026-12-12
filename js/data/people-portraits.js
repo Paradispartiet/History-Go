@@ -2,12 +2,272 @@
   "use strict";
 
   const portraits = {
+    "albert_nordengen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Albert_J%C3%B8rn_utsnitt.jpg",
+      "credit": "Ola Marstein",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "alfredo_bensaude": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Alfredo_Bensa%C3%BAde_IST.jpg",
+      "credit": "Hipersyl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "almeida_garrett": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Almeida_Garrett_por_Guglielmi.jpg",
+      "credit": "Pedro Augusto Guglielmi (fl. ca 1837-1852)",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "ana_moura": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ana_Moura_in_June_2010_(2).jpg",
+      "credit": "hugo esteves from Vila Real de Santo Antonio, Portugal",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "anne_krigsvoll": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Anne_Krigsvoll_actress.jpg",
+      "credit": "Trond Rømo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "anneke_von_der_lippe": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Faroe_stamp_317_film_barbara.jpg",
+      "credit": "Postverk Føroya · Anneke von der Lippe som Barbara",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "assetKind": "illustration",
+      "modification": "Frimerkemotiv fra filmen Barbara, konvertert til WebP"
+    },
+    "antonio_de_oliveira_salazar": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_de_Oliveira_Salazar_portrait_(by_Manuel_Alves_San_Payo)_%E2%80%93_Lisboa.jpg",
+      "credit": "Manuel Alves de San Payo",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "antonio_pedro_vasconcelos": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Antonio-Pedro_Vasconcelos_2019.jpg",
+      "credit": "JACK BACK PACK",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "antonio_zambujo": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_Zambujo.JPG",
+      "credit": "Joseolgon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "arne_durban": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:4778_Arne_Durban.jpg",
+      "credit": "Heiberg, Sverre / Oslo Museum",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "ase_gruda_skard": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%C3%85se_Gruda_Skard%2C_1941_(cropped).jpg",
+      "credit": "Nasjonalbiblioteket",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "camane": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:FADO_CAMANE_a_film_by_Bruno_de_Almeida_4_crop.jpg",
+      "credit": "Bruno de Almeida",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "carlos_mardel": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carlos_Mardel.jpg",
+      "credit": "Unidentified painter",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "carminho": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carminho.jpg",
+      "credit": "akaTolan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "carsten_smith": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carsten_Smith_Sametingets_25-%C3%A5rsjubileum_(cropped).jpg",
+      "credit": "Mika Saijets, Sámediggi",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "christian_skredsvig": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Christian_Skredsvig_(1910).jpg",
+      "credit": "Ukjent fotograf / Oslo Museum, OB.F06428a",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "christopher_hornsrud": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hornsrud.jpg",
+      "credit": "Ukjent fotograf / Dagbladet",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "colin_archer": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Portrett_av_Colin_Archer.jpg",
+      "credit": "Nasjonalbiblioteket",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "dronning_maud": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dronning_Maud.jpg",
+      "credit": "Mittet & Co.",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
     "eca_de_queiros": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:E%C3%A7a_de_Queir%C3%B3s_c._1882.jpg",
       "credit": "Photographia Contemporanea / O Contemporâneo, no. 108, 1882",
       "license": "Public domain",
       "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
       "modification": "Størrelsestilpasset uten beskjæring og konvertert til WebP"
+    },
+    "einar_skavlan": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Einar_Skavlan_OB.%C3%9849_1150.jpg",
+      "credit": "Leif Ørnelund",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "eirik_stubo": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Eirik_Stub%C3%B8.jpg",
+      "credit": "Frankie Fouganthin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "erna_solberg": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Erna_Solberg%2C_EPP_Congress_2025_Valencia_Day_1_(54484743746%2C_cropped).jpg",
+      "credit": "European People's Party",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "fernando_pessoa": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:216_2310-Fernando-Pessoa.jpg",
+      "credit": "S.A. e Maria José de Lencastre",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "fritz_heinrich_frolich": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carl_Peter_Lehmann_-_Fritz_Heinrich_Fr%C3%B8lich_-_OK-10491B_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+      "credit": "Carl Peter Lehmann",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "gago_coutinho": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gago_Coutinho_e_Sacadura_Cabral.jpg",
+      "credit": "Ukjent fotograf",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Beskåret rundt Gago Coutinho, til høyre i originalbildet, og konvertert til WebP"
+    },
+    "gard_b_eidsvold": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gard_Eidsvold.jpg",
+      "credit": "nrkbeta",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "gerd_grieg": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:GerdEgede-Nissen-TM.T03077.jpg",
+      "credit": "Aage Rasmussen",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "gerd_liv_valla": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gerd-Liv_Valla_(2009).jpg",
+      "credit": "Jarvin",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "gunnar_heiberg": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gunnar_Heiberg_1928.png",
+      "credit": "Ukjent opphavsperson",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "hagbarth_schytte_berg": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hagbarth_Schytte-Berg_MR-05718_(cropped).jpg",
+      "credit": "Mathias Røstad / NTNU UB",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "halvdan_koht": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Halvdan_Koht_-_Oslo_Museum.jpg",
+      "credit": "Ukjent fotograf / DigitaltMuseum",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "hans_nielsen_hauge": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hans_Nielsen_Hauge.jpg",
+      "credit": "Ukjent kunstner",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "harald_aars": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Harald_Aars.jpg",
+      "credit": "Ukjent fotograf / Nasjonalbiblioteket",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "harald_schjelderup": {
+      "source": "snl",
+      "sourcePage": "https://snl.no/Harald_Krabbe_Schjelderup",
+      "credit": "Ukjent fotograf · portrett av Harald Krabbe Schjelderup, 1934",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten beskjæring og konvertert til WebP"
+    },
+    "henrik_sorensen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Henrik_S%C3%B8rensen_OB.F06440.jpg",
+      "credit": "Ukjent fotograf / Oslo Museum, OB.F06440",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "herman_wildenvey": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:35._Herman_Wildenwey_sic_-_no-nb_digifoto_20160309_00143_blds_02079.jpg",
+      "credit": "Ernest Rude",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
     },
     "ivar_aasen": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Ivar_Aasen%2C_1871_IAAM-F-00001.jpg",
@@ -16,12 +276,266 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "modification": "Størrelsestilpasset uten beskjæring og konvertert til WebP"
     },
+    "jan_gehl": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jan_Gehl_2006.jpg",
+      "credit": "Gene Driskell,  Atlanta, GA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "jo_visdal": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Menga_Schjelderup-Ebbe_bust_of_Jo_Visdal_3.jpg",
+      "credit": "photo/copyright: Linda Visdal Berglund. Sculpture: Menga Schjelderup-Ebbe",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "joao_botelho": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:JoaoBotelho.png",
+      "credit": "Academia Portuguesa de Cinema",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "johan_sverdrup": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Johan_Sverdrup_portr%C3%A4tt.jpg",
+      "credit": "Ukjent fotograf / Oscar II, Mina memoarer II",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "johannes_flintoe": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Adolph_Tidemand_-_Johannes_Flintoe_-_Norsk_portrettarkiv_-_Riksantikvaren_-_F000413.jpg",
+      "credit": "Adolph Tidemand",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "jorgen_lovland": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:J._L%C3%B8vland_-_no-nb_digifoto_20160420_00234_NB_NS_NM_10313_(cropped).jpg",
+      "credit": "Narve Skarpmoen",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "jose_luis_monteiro": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Lu%C3%ADs_Monteiro_(Exposition_Universelle_Internationale._Paris%2C_1900._Section_portugaise).png",
+      "credit": "Ukjent fotograf / Bibliothèque nationale de France",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "jose_saramago": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:JSJoseSaramago.jpg",
+      "credit": "Ukjent fotograf / Presidencia de la Nación Argentina",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "katie_paterson": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Katie_Paterson_(17055627890).jpg",
+      "credit": "ESA_events",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "kjetil_traedal_thorsen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kjetil_Thorsen_showing_Sn%C3%B8hetta.jpg",
+      "credit": "Fawaz.tairou",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Beskåret rundt Kjetil Trædal Thorsen og konvertert til WebP"
+    },
+    "lars_haetta": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:LarsJacobsenHaetta.jpg",
+      "credit": "Sophus Tromholt",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "lars_utne": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Christian_Krohg_-_Lars_Utne_-_Norsk_portrettarkiv_-_Riksantikvaren_-_U000051_(cropped).jpg",
+      "credit": "Christian Krohg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "mads_ousdal": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mads_Ousdal_som_Peer_Gynt_2014.jpg",
+      "credit": "Peer-gynt",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "manuel_da_maia": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Manuel_da_Maia.png",
+      "credit": "Ukjent kunstner / Rádio e Televisão de Portugal",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "marcelo_caetano": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Marcello_caetano.jpg",
+      "credit": "http://www.uned.es",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "mario_soares": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:M%C3%A1rio_Soares_(2003)_portrait.jpg",
+      "credit": "I (Velho) changed the shape of the picture",
+      "license": "CC BY 3.0 br",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "mariza": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mariza_ZMF_2015_jm41832.jpg",
+      "credit": "joergens.mi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "nic_waal": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Nic._Waal.jpg",
+      "credit": "Ukjent fotograf / Oslo Museum, OB.F06057a",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "nikolai_astrup": {
+      "source": "nasjonalmuseet",
+      "sourcePage": "https://www.nasjonalmuseet.no/samlingen/objekt/NG.K_H.1968.0099",
+      "credit": "Nikolai Astrup / Nasjonalmuseet · foto Dag Andre Ivarsøy",
+      "assetKind": "illustration",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten beskjæring og konvertert til WebP"
+    },
+    "ole_paus": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ole_Paus_Kongshaugfestivalen_2019_(222958).jpg",
+      "credit": "Tore Sætre",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "oscar_ii": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Portr%C3%A4tt_av_Oscar_II_i_amiralsuniform._1900-1907._Foto_Lars_Larsson.jpg",
+      "credit": "Lars Larsson",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "oscar_wergeland": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Oscar_Wergeland_selvportrett.jpg",
+      "credit": "Oscar Wergeland",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "paal_berg": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Paal_Berg_OB.Z07063.jpg",
+      "credit": "Thorleif Wardenær",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "peter_andreas_blix": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Peter_Andreas_Blix.jpg",
+      "credit": "Ukjent opphavsperson",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "raoul_mesnier_du_ponsard": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:RAUL_MESNIER.png",
+      "credit": "Ukjent opphavsperson",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "rolf_nesch": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:72334_Rolf_Nesch.jpg",
+      "credit": "Ukjent fotograf / Oslo Museum, OB.F06444c",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "rolf_soder": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:55052_Rolf_S%C3%B8der.jpg",
+      "credit": "Leif Ørnelund",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "sacadura_cabral": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ArturDeSacaduraFreireCabral1.jpg",
+      "credit": "Ukjent opphavsperson",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
     "salgueiro_maia": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Fernando_Jos%C3%A9_Salgueiro_Maia.jpg",
       "credit": "Natércia Maia",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "modification": "Størrelsestilpasset uten beskjæring og konvertert til WebP"
+    },
+    "sophia_de_mello_breyner_andresen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sophia_Mello_Breyner_Andersen.png",
+      "credit": "Bottelho",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "teresa_villaverde": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Teresa_Villaverde.jpg",
+      "credit": "Paul Katzenberger",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "theodor_kittelsen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Self-Portrait_-_Google_Art_Project.jpg",
+      "credit": "Theodor Kittelsen",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP",
+      "assetKind": "illustration"
+    },
+    "thor_heyerdahl": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ThorHeyerdahl.jpg",
+      "credit": "uncredited",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "vebjorn_sand": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Vebj%C3%B8rn_Sand%2C_Roseslottet%2C_Oslo%2C_2020.jpg",
+      "credit": "Haakon Sand",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "waldemar_christopher_brogger": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Waldemar_Christofer_Br%C3%B8gger2.jpg",
+      "credit": "Anders Beer Wilse",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
+    },
+    "yngve_hagensen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yngve_Hagensen.jpg",
+      "credit": "GAD",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring og komprimert som WebP"
     }
   };
 
