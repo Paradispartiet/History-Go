@@ -339,14 +339,6 @@
 
   function sourceEntries(person) {
     const entries = [];
-    const portrait = person?.imageMeta;
-    if (portrait?.credit && portrait?.sourcePage) {
-      const credit = [portrait.credit, portrait.modification].filter(Boolean).join(" · ");
-      entries.push({ label: `Bilde: ${credit}`, url: portrait.sourcePage });
-      if (portrait.license && portrait.licenseUrl) {
-        entries.push({ label: portrait.license, url: portrait.licenseUrl });
-      }
-    }
     list(person?.externalLinks).forEach(item => {
       if (typeof item === "string") {
         entries.push({ label: item, url: item });
@@ -366,6 +358,15 @@
       }
     });
     list(person?.source_urls).forEach(url => entries.push({ label: text(url), url: text(url) }));
+
+    const portrait = person?.imageMeta;
+    if (portrait?.credit && portrait?.sourcePage) {
+      const credit = [portrait.credit, portrait.modification].filter(Boolean).join(" · ");
+      entries.push({ label: `Bilde: ${credit}`, url: portrait.sourcePage });
+      if (portrait.license && portrait.licenseUrl) {
+        entries.push({ label: portrait.license, url: portrait.licenseUrl });
+      }
+    }
 
     const seenUrls = new Set();
     const seenLabels = new Set();
