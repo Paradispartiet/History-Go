@@ -1,0 +1,54 @@
+{
+  "schema": "history-go-fauna-candidate-review-v1",
+  "date": "2026-12-08",
+  "status": "candidate_not_activated",
+  "approvedForPublication": false,
+  "name": "Skog- og enghvitvinge (artspar)",
+  "catalogId": "emne_fauna_sommerfugl_enghvitvinge",
+  "scientificName": "Leptidea sinapis / Leptidea juvernica",
+  "existingQuizIds": [
+    "quiz_fauna_lepidoptera_enghvitvinge"
+  ],
+  "src": "bilder/natur/fauna/kandidater/leptidea_artspar_v2.webp",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "sizeBytes": 580722,
+  "sha256": "e5a8fc45578fe121dc1b98639784aa1cc2bba9db73753ebbb738399ab183395e",
+  "sourcePngSha256": "a1f65671f865c630bdbba47bad07eeba4088916566bef543679a35ff99f8156f",
+  "gitBlobSha": "92a9b40e1e489b19e9425011eebb3343d376bc91",
+  "encoding": "Lossless WebP; decoded RGB identical to generated PNG; no resizing or cropping.",
+  "sourceReferences": [
+    "https://artsdatabanken.no/arter/takson/29763/beskrivelse",
+    "https://artsdatabanken.no/arter/takson/84562/beskrivelse"
+  ],
+  "visualObservations": "One white butterfly with grey forewing apices, elongated forewings, narrower oval hindwings, slender body, two clubbed antennae and visible small legs, on black background. Full outline retained. The revision reduces broad Pieris-like proportions of the first candidate.",
+  "limitations": [
+    "AI-generated illustration, not a photograph or identification key.",
+    "Wing markings alone normally do not distinguish the two species reliably.",
+    "Fine venation, leg anatomy and species-specific proportions have not been certified.",
+    "No active registry, manifest, runtime or quiz content changed."
+  ],
+  "requiredBeforeActivation": [
+    "Confirm species-pair treatment against fauna runtime model; preserve original IDs and quiz references.",
+    "Complete anatomy/proportion review and correct any remaining visual defects.",
+    "Verify actual card/dialog at 390 and 1440 px with fallback.",
+    "Pass final-head CI, merge and post-merge integrity; verify deployment separately."
+  ],
+  "qualityReview": {
+    "correctness": 4,
+    "coverage": 2,
+    "visual": 3,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 23,
+    "gatePassed": false,
+    "evidence": "Full image visually inspected. Decoded lossless RGB equality asserted. App integration and diagnostic morphology not approved."
+  },
+  "baselineHead": "8322be7485c87f2ad28699e681eb17867ce51924",
+  "relatedSourceCorrectionPR": 7773,
+  "proposedExampleLabel": "Illustrasjon av skog- og enghvitvinge (artspar). Artene kan normalt ikke skilles sikkert på vingetegning alene.",
+  "generationPrompt": "Edit prior white butterfly candidate: narrower elongated teardrop forewings and smaller oval hindwings, much slenderer body, white wings with grey apical patches, one complete adult dorsal view, two clubbed antennae and natural small legs, pure black background, watercolor/pencil natural-history illustration, landscape with margins, no text/plants/extra objects. Illustrative species pair, not diagnostic identification."
+}

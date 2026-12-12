@@ -16,7 +16,7 @@ const grid=document.getElementById("natureGrid"),stats=document.getElementById("
 let all=[],activeFilter="all",limit=36;
 const node=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=String(txt);return x;};
 const list=(v)=>Array.isArray(v)?v.filter(Boolean).map(String):v?[String(v)]:[];
-const name=(a)=>String(a.taxonomy?.norsk_navn || a.title || a.name || a.id || "Ukjent art");
+const name=(a)=>String(typeof a.title==="string"&&a.title.endsWith("(artspar)")?a.title:(a.taxonomy?.norsk_navn || a.title || a.name || a.id || "Ukjent art"));
 const latin=(a)=>String(a.latin || a.taxonomy?.latin_navn || "");
 function collected(){
  try{const db=JSON.parse(localStorage.getItem("hg_nature_unlocks_v2")||"{}");return new Set(list(db?.collected?.[kind]));}
@@ -85,9 +85,9 @@ function openArt(a){
  section("Økologisk rolle",a.økologi?.rolle);
  section("I Oslo",a.bykontekst?.typiske_steder);
  section("Familie",a.taxonomy?.familie);
- const source=list(a.source_urls).find(v=>v.startsWith("https://"));
- if(source){const s=node("section","ne-detail-section");s.appendChild(node("h3","","Kilde"));
-  const aLink=node("a","","Se artskilde ↗");aLink.href=source;aLink.target="_blank";aLink.rel="noopener noreferrer";s.appendChild(aLink);details.appendChild(s);}
+ const sources=[...new Set(list(a.source_urls).filter(v=>v.startsWith("https://")))];
+ if(sources.length){const s=node("section","ne-detail-section");s.appendChild(node("h3","",sources.length===1?"Kilde":"Kilder"));
+  sources.forEach((source,index)=>{const aLink=node("a","",sources.length===1?"Se artskilde ↗":"Se artskilde "+(index+1)+" ↗");aLink.href=source;aLink.target="_blank";aLink.rel="noopener noreferrer";if(index)s.appendChild(node("div",""));s.appendChild(aLink);});details.appendChild(s);}
  if(typeof dialog.showModal==="function")dialog.showModal();
  else dialog.setAttribute("open","");
 }
