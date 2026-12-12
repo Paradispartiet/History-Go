@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {validate} from "../scripts/simulate-bentsebrua-quiz-knowledge.mjs";
+const read=p=>fs.readFile(new URL("../"+p,import.meta.url),"utf8").then(JSON.parse);
+const [d,b,m]=await Promise.all([read("docs/research/akerselva-nine-sites-20261210/quiz-v24/bentsebrua-sets-draft.json"),read("data/quiz/production_briefs/by/bentsebrua.json"),read("data/quiz/manifest.json")]);
+test("21 questions without mutation",()=>{const before=JSON.stringify([d,b,m]);assert.equal(validate(d,b,m),21);assert.equal(JSON.stringify([d,b,m]),before)});
+test("active target refused",()=>{let x=structuredClone(m);x.sets.push({targetId:"bentsebrua"});assert.throws(()=>validate(d,b,x),/active target/)});
+test("bad answer refused",()=>{let x=structuredClone(d);x.sets[0].questions[0].answer="not an option";assert.throws(()=>validate(x,b,m),/bad answer/)});
+test("unreviewed source refused",()=>{let x=structuredClone(b);x.sources[d.sets[0].questions[0].source[0]].review_status="partial";assert.throws(()=>validate(d,x,m),/unreviewed source/)});
+test("opening binding refused",()=>{let x=structuredClone(d);x.sets[0].questions[0].method_id="met_feltobservasjon";assert.throws(()=>validate(x,b,m),/opening binding/)});
+test("claim mismatch refused",()=>{let x=structuredClone(b);x.claims[0].statement+=" changed";assert.throws(()=>validate(d,x,m),/claim mismatch/)});

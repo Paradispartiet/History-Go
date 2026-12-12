@@ -1,0 +1,43 @@
+name: Bentsebrua quiz Knowledge disposable preview
+on:
+  pull_request:
+    paths:
+      - 'data/quiz/production_briefs/by/bentsebrua.json'
+      - 'docs/research/akerselva-nine-sites-20261210/quiz-v24/bentsebrua-sets-draft.json'
+      - 'scripts/simulate-bentsebrua-quiz-knowledge.mjs'
+      - 'tests/bentsebrua-quiz-knowledge-preflight.test.mjs'
+      - '.github/workflows/bentsebrua-quiz-knowledge-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: bentsebrua-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.event.pull_request.number == 7847 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --test tests/bentsebrua-quiz-knowledge-preflight.test.mjs
+      - run: npm run build:scripts
+      - name: Run disposable canonical context and Knowledge probe
+        env:
+          BENTSEBRUA_DISPOSABLE_PREVIEW: '1'
+        run: node scripts/simulate-bentsebrua-quiz-knowledge.mjs
+      - name: Retain diagnostic JSON only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bentsebrua-quiz-knowledge-preview
+          path: ${{ runner.temp }}/bentsebrua-preview/result.json
+          if-no-files-found: warn
+          retention-days: 7
