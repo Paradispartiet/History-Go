@@ -217,7 +217,6 @@ jobs:
             2>&1 | tee "$REPORT_DIR/candidates.txt"
 
       - name: Quarantine unusable new candidates
-        if: ${{ env.PEOPLE_FACTORY_REQUEST != '' }}
         shell: bash
         env:
           PEOPLE_IDS: ${{ steps.validate_inputs.outputs.people_ids }}
