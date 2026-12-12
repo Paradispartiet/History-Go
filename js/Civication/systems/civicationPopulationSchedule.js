@@ -35,6 +35,7 @@
     const now=weekday(day)*1440+minutes(time);
     return Object.freeze(population.flatMap(person=>person.routines.filter(r=>((now-r.start_minute+WEEK)%WEEK)<r.duration_minutes).map(r=>Object.freeze({candidate_id:person.candidate_id,routine_id:r.routine_id,location_category_id:r.location_category_id,activity:r.activity,status:"planned_not_confirmed",visible_on_map:false}))));
   }
+  /** @param {{person?: any, routine?: any, context?: any}} [options] */
   function assessInvitation({person,routine,context}={}){
     const reasons=[];
     if(!person||!routine||!person.routines?.some(r=>r===routine))reasons.push("unknown_routine");
