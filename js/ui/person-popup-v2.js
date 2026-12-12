@@ -362,7 +362,10 @@
     const portrait = person?.imageMeta;
     if (portrait?.credit && portrait?.sourcePage) {
       const credit = [portrait.credit, portrait.modification].filter(Boolean).join(" · ");
-      entries.push({ label: `Bilde: ${credit}`, url: portrait.sourcePage });
+      const label = `Bilde: ${credit}`;
+      const existing = entries.find(entry => safeHttpUrl(entry.url) === safeHttpUrl(portrait.sourcePage));
+      if (!existing) entries.push({ label, url: portrait.sourcePage });
+      else if (text(existing.label) === text(existing.url)) existing.label = label;
       if (portrait.license && portrait.licenseUrl) {
         entries.push({ label: portrait.license, url: portrait.licenseUrl });
       }
