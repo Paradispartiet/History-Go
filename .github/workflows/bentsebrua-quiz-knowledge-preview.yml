@@ -7,6 +7,8 @@ on:
       - 'docs/research/akerselva-nine-sites-20261210/quiz-v*/**'
       - 'scripts/simulate-bentsebrua-quiz-knowledge.mjs'
       - 'scripts/simulate-akerselva-quiz-knowledge.mjs'
+      - 'scripts/simulate-akerselva-place-preview.mjs'
+      - 'tests/akerselva-place-preview.test.mjs'
       - 'scripts/akerselva-quizcard-candidates.mjs'
       - 'scripts/verify-akerselva-quizcard-candidate-dom.mjs'
       - 'tests/place-quizcards-category-manifests.test.mjs'
@@ -26,7 +28,7 @@ jobs:
   preview:
     if: github.event.pull_request.number == 7847 && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,4 +62,18 @@ jobs:
           name: akerselva-quiz-knowledge-candidate
           path: ${{ runner.temp }}/akerselva-preview/candidate/
           if-no-files-found: error
+          retention-days: 7
+      - name: Verify temporary place index and place-open materialization
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        run: |
+          node --test tests/akerselva-place-preview.test.mjs
+          node scripts/simulate-akerselva-place-preview.mjs
+      - name: Retain place materialization diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: akerselva-place-materialization-preview
+          path: ${{ runner.temp }}/akerselva-place-preview/result.json
+          if-no-files-found: warn
           retention-days: 7
