@@ -29,6 +29,7 @@ export function validateDraft(d,b,m,n,globalIds=new Set(),globalRefs=new Set()){
  ensure(q.targetId===n.id&&q.placeId===n.id&&q.categoryId===n.cat&&q.id&&q.quiz_id&&!globalIds.has(q.id)&&!globalRefs.has(q.quiz_id)&&!localIds.has(q.id)&&!localRefs.has(q.quiz_id),"duplicate or invalid identity "+q.id);
  ensure(q.options.length===4&&new Set(q.options).size===4&&q.options[q.answerIndex]===q.answer,"bad answer "+q.id);
  ensure(q.source.length&&q.source.every(id=>/^https:\/\//.test(b.sources[id]?.url||"")),"source reference "+q.id);
+ ensure(arr(q.concepts).length,"missing editorial concepts "+q.id);
  for(const id of q.source)if(b.sources[id].review_status!=="reviewed")unreviewed.add(id);
  if(i<2)ensure(!q.method_id&&!q.topic_hook_id&&!q.theory_ref&&!q.thinker_id&&q.question_type!=="concept","opening binding "+q.id);
  if(q.method_id)ensure(arr(q.guidance_basis).length,"missing guidance "+q.id);
@@ -42,7 +43,7 @@ export function validateDraft(d,b,m,n,globalIds=new Set(),globalRefs=new Set()){
 // Adapt draft key spelling only; missing review metadata remains missing and fails canonical audit.
 // The temporary profile is an explicit probe input, never an editorial sign-off.
 export function temporaryBrief(b,n){
- if(n.id==="bentsebrua")return b;
+ if(b.selected_curriculum&&b.profile_decision)return b;
  const {selectedCurriculumCandidate,profileDecision,existingQuizAudit,heldBackCandidates,...rest}=b;
  return {...rest,status:"partial",selected_curriculum:rest.selected_curriculum||selectedCurriculumCandidate||{},profile_decision:{profile:"narrow",set_count:3,questions_per_set:7,justification:"Disposable probe of the proposed 3x7 draft; editorial profile not approved."},existing_quiz_audit:{searched_paths:["data/quiz/manifest.json (checkout preflight only)"],active_before:{sets:0,questions:0},decisions:[],knowledge_migration:{status:"pending full archive/Knowledge audit",prior_draft:existingQuizAudit||null}},held_back_candidates:heldBackCandidates||rest.held_back_candidates||[],preview_only:true};
 }
@@ -56,20 +57,33 @@ function quizFrom(d,b,n,ctx){
  const s=ctx?.selected_curriculum;
  return {targetId:n.id,categoryId:n.cat,sources:Object.fromEntries(Object.entries(b.sources).map(([id,x])=>[id,x.url])),...(ctx?{production_context:{manifest_category:n.cat,profile:ctx.profile,standard_version:"3.4",source_brief:n.brief,context_artifact:n.context,resolved_files:Object.fromEntries(Object.entries(ctx.resolved_files).map(([k,v])=>[k,v.path])),required_inputs_loaded:ctx.required_inputs_loaded,pensum_module_ids:s.module_ids,emne_ids:s.emne_ids,topic_hook_ids:s.topic_hook_ids,method_ids:s.method_ids,thinker_ids:s.thinker_ids,works:s.works,source_review_status:ctx.source_review_status,existing_quiz_audit:ctx.existing_quiz_audit,profile_decision:ctx.profile_decision,held_back_candidates:ctx.held_back_candidates,theory_start_phase:"final",method_start_phase:"final"}}:{}),sets:d.sets.map(({learningJob,...v})=>({...v,title:learningJob||v.set_id,questions:v.questions.map(q=>({...q,sources:q.source.map(id=>({...b.sources[id],source_id:id}))}))}))};
 }
+async function applyEducationOverlay(f){
+ const o=await read(R+"/bjoelsen-skole-profile-overlay-v29.json");
+ for(const [p,expected] of Object.entries(o.expectedSourceBlobs)){
+  const r=spawnSync("git",["hash-object",p],{cwd:ROOT,encoding:"utf8"});
+  ensure(r.status===0&&r.stdout.trim()===expected,"education overlay baseline drift: "+p);
+ }
+ const sp="data/fag/"+f.utdanning.supersetQuizMal,fp="data/fag/"+f.utdanning.fagkart;
+ const s=await read(sp),k=await read(fp),c=k.categories.find(x=>x.id===o.fagkartOverlay.category_id);
+ ensure(c&&!arr(c.topic_hooks).some(x=>x.id===o.fagkartOverlay.append_topic_hook.id),"education hook collision");
+ Object.assign(s,o.supersetOverlay);c.topic_hooks=[...arr(c.topic_hooks),o.fagkartOverlay.append_topic_hook];
+ Object.assign(f.utdanning,o.manifestOverlay);
+ await write(sp,s);await write(fp,k);
+}
 async function main(){
  ensure(process.env.GITHUB_ACTIONS==="true"&&process.env.AKERSELVA_DISPOSABLE_PREVIEW==="1"&&process.env.RUNNER_TEMP,"disposable CI only");
  const out=path.resolve(process.env.RUNNER_TEMP,"akerselva-preview");ensure(!out.startsWith(ROOT+path.sep),"outside checkout");await fs.mkdir(out,{recursive:true});
- const report={status:"NOT_ACTIVATED",publication_allowed:false,head:process.env.GITHUB_SHA,targets:{},stages:{},limitations:["Partial source review remains a publication blocker.","Utdanning has no registered quizProduction profile. Knowledge-only probe, not canonical profile approval.","No PlaceCard, map activation or runtime deployment."]};
+ const report={status:"NOT_ACTIVATED",publication_allowed:false,head:process.env.GITHUB_SHA,targets:{},stages:{},limitations:["Partial source review remains a publication blocker.","Utdanning profile overlay is disposable and provisional; no canonical category promotion.","No PlaceCard, map activation or runtime deployment."]};
  try{
  const [f,m]=await Promise.all([read(F),read(M)]),before=await registry(),ids=new Set(),refs=new Set(),items=[];
  report.stages.baseline=knowledge("--check");ensure(report.stages.baseline.status===0,"baseline Knowledge check failed");
+ try{await applyEducationOverlay(f);report.stages.educationOverlay="applied_disposable_only"}catch(e){report.stages.educationOverlay={status:"blocked",message:e.message};delete f.utdanning.quizProduction}
  for(const spec of SPECS){
  const n=names(spec),t=report.targets[n.id]={category:n.cat};
  try{
- const [d,raw]=await Promise.all([read(n.draft),read(n.id==="bentsebrua"?n.brief:n.research)]);
+ const [d,raw]=await Promise.all([read(n.draft),read(n.brief)]);
  t.draft=validateDraft(d,raw,m,n,ids,refs);await absent(n.quiz);await absent(n.context);
- if(n.id!=="bentsebrua")await absent(n.brief);
- ensure(!f[n.cat]?.quizProduction?.targets?.[n.id],"existing registered target");
+ ensure(n.cat==="utdanning"||!f[n.cat]?.quizProduction?.targets?.[n.id],"existing registered target");
  const b=temporaryBrief(raw,n),canonical=Boolean(f[n.cat]?.quizProduction);
  if(!canonical)t.context={status:"blocked_no_registered_profile"};
  items.push({n,d,b,t,canonical});
@@ -78,7 +92,7 @@ async function main(){
  // Scope canonical audits to candidate targets without changing quiz manifest baseline.
  for(const entry of Object.values(f))if(entry.quizProduction)entry.quizProduction.targets={};
  for(const {n,b,canonical} of items){if(!canonical)continue;
- if(n.id!=="bentsebrua")await write(n.brief,b);
+ // Canonical-shaped partial source briefs already present; never overwrite.
  f[n.cat].quizProduction.targets[n.id]={source_brief:"../quiz/production_briefs/"+n.cat+"/"+n.id+".json",context_artifact:"../quiz/production_context/"+n.cat+"/"+n.id+".json",quiz_file:"../quiz/"+n.cat+"/"+n.id+"_sets.json"};
  }
  await write(F,f);
@@ -88,7 +102,7 @@ async function main(){
  let ctx=null;
  if(canonical){try{
  ctx=await buildQuizProductionContext({root:ROOT,categoryId:n.cat,targetId:n.id});
- ensure(ctx.profile==="narrow_3x7"&&ctx.claim_bank.length===21&&ctx.set_plan.every((v,i)=>v.set_id===d.sets[i].set_id&&same(v.claim_ids,d.sets[i].questions.map(q=>q.claim_id))),"context plan mismatch");
+ ensure(ctx.profile==="narrow_3x7"&&ctx.claim_bank.length===21&&ctx.required_inputs_loaded.length===7&&ctx.set_plan.every((v,i)=>v.set_id===d.sets[i].set_id&&same(v.claim_ids,d.sets[i].questions.map(q=>q.claim_id))),"context plan mismatch");
  await write(n.context,ctx);t.context={status:"built",profile:ctx.profile,source_review_status:ctx.source_review_status,target_index_resolved:Boolean(ctx.source_files.target_index)};
  }catch(e){ctx=null;t.context={status:"failed",message:e.message};delete f[n.cat].quizProduction.targets[n.id];}}
  const quiz=quizFrom(d,b,n,ctx);await write(n.quiz,quiz);
@@ -106,12 +120,14 @@ async function main(){
  if(report.stages.knowledgeWrite.status===0){
  const after=await registry(),missing=[...before.keys()].filter(id=>!after.has(id)),changed=[...before].filter(([id,u])=>after.has(id)&&(after.get(id).canonical_claim!==u.canonical_claim||arr(u.quiz_refs).some(r=>!arr(after.get(id).quiz_refs).includes(r)))).map(([id])=>id);
  report.stages.registry={priorUnits:before.size,currentUnits:after.size,missingOldIds:missing,changedOldClaimsOrRefs:changed};
- for(const {n,t} of staged){const rows=(await read(n.quiz)).sets.flatMap(s=>s.questions);t.knowledge={questions:rows.length,linked:rows.filter(q=>q.knowledge_link_status==="linked"&&arr(q.knowledge_unit_ids).includes(q.primary_knowledge_unit_id)&&q.knowledge_unit_ids.every(id=>after.has(id))).length};}
+ for(const {n,t} of staged){const rows=(await read(n.quiz)).sets.flatMap(s=>s.questions);t.knowledge={questions:rows.length,linked:rows.filter(q=>q.knowledge_link_status==="linked"&&arr(q.knowledge_unit_ids).includes(q.primary_knowledge_unit_id)&&q.knowledge_unit_ids.every(id=>after.has(id))).length,concepts:rows.filter(q=>arr(q.concept_ids).length).length};}
  report.stages.knowledgeAudit=knowledge("--audit-only");report.stages.knowledgeCheck=knowledge("--check");
+ const audit=await read("reports/knowledge-contract-audit.json");report.stages.globalKnowledgeSummary=audit.summary;
+ for(const {n,t} of staged){t.knowledge.warnings=arr(audit.warnings).filter(x=>x.target_id===n.id);t.knowledge.errors=arr(audit.failures).filter(x=>x.target_id===n.id);}
  }
  report.status="PROBE_COMPLETED_NOT_ACTIVATED";
- report.knowledge_pass=staged.length===7&&staged.every(({t})=>t.knowledge?.linked===21)&&["baseline","knowledgeWrite","knowledgeAudit","knowledgeCheck"].every(k=>report.stages[k]?.status===0)&&report.stages.registry?.missingOldIds.length===0&&report.stages.registry?.changedOldClaimsOrRefs.length===0;
- report.canonical_pass=items.filter(x=>x.canonical).length===6&&items.filter(x=>x.canonical).every(x=>x.t.context?.status==="built"&&x.t.content?.status==="passed")&&["productionContext","progression","theory"].every(k=>report.stages[k]?.status==="passed");
+ report.knowledge_pass=staged.length===7&&staged.every(({t})=>t.knowledge?.linked===21&&t.knowledge?.concepts===21&&t.knowledge?.warnings.length===0&&t.knowledge?.errors.length===0)&&["baseline","knowledgeWrite","knowledgeAudit","knowledgeCheck"].every(k=>report.stages[k]?.status===0)&&report.stages.registry?.missingOldIds.length===0&&report.stages.registry?.changedOldClaimsOrRefs.length===0;
+ report.canonical_pass=items.filter(x=>x.canonical).length===7&&items.filter(x=>x.canonical).every(x=>x.t.context?.status==="built"&&x.t.content?.status==="passed")&&["productionContext","progression","theory"].every(k=>report.stages[k]?.status==="passed");
  report.technical_pass=report.knowledge_pass&&report.canonical_pass;
  if(!report.technical_pass)process.exitCode=1;
  }catch(e){report.status="PROBE_BLOCKED_NOT_ACTIVATED";report.error=e.stack||e.message;process.exitCode=1}

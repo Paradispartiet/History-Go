@@ -58,9 +58,13 @@ async function main(){
  m.sets.push({targetId,categoryId,file:Q});await write(M,m);report.stages.knowledgeWrite=knowledge("--write");
  if(report.stages.knowledgeWrite.status===0){const after=await registry(),rows=(await read(Q)).sets.flatMap(s=>s.questions),missing=[...before.keys()].filter(id=>!after.has(id)),changed=[...before].filter(([id,u])=>after.has(id)&&(after.get(id).canonical_claim!==u.canonical_claim||arr(u.quiz_refs).some(r=>!arr(after.get(id).quiz_refs).includes(r)))).map(([id])=>id);
  report.stages.links={questions:rows.length,linked:rows.filter(q=>q.knowledge_link_status==="linked"&&arr(q.knowledge_unit_ids).includes(q.primary_knowledge_unit_id)&&q.knowledge_unit_ids.every(id=>after.has(id))).length,priorUnits:before.size,currentUnits:after.size,missingOldIds:missing,changedOldClaimsOrRefs:changed};
- report.stages.knowledgeAudit=knowledge("--audit-only");report.stages.knowledgeCheck=knowledge("--check")}
+ report.stages.knowledgeAudit=knowledge("--audit-only");report.stages.knowledgeCheck=knowledge("--check");
+ const audit=await read("reports/knowledge-contract-audit.json");
+ const targetWarnings=arr(audit.warnings).filter(w=>w.target_id===targetId);
+ report.stages.targetKnowledgeWarnings={questionCount:targetWarnings.length,warnings:targetWarnings.map(w=>({question_id:w.question_id,warnings:w.warnings})),globalSummary:audit.summary};
+ }
  report.status="PROBE_COMPLETED_NOT_ACTIVATED";
- report.technical_pass=["baseline","knowledgeWrite","knowledgeAudit","knowledgeCheck"].every(k=>report.stages[k]?.status===0)&&["content","productionContext","progression","theory"].every(k=>report.stages[k]?.status==="passed")&&report.stages.links?.linked===21&&report.stages.links?.missingOldIds.length===0&&report.stages.links?.changedOldClaimsOrRefs.length===0;if(!report.technical_pass)process.exitCode=1;
+ report.technical_pass=["baseline","knowledgeWrite","knowledgeAudit","knowledgeCheck"].every(k=>report.stages[k]?.status===0)&&["content","productionContext","progression","theory"].every(k=>report.stages[k]?.status==="passed")&&report.stages.links?.linked===21&&report.stages.links?.missingOldIds.length===0&&report.stages.links?.changedOldClaimsOrRefs.length===0&&report.stages.targetKnowledgeWarnings?.questionCount===0;if(!report.technical_pass)process.exitCode=1;
  }catch(e){report.status="PROBE_BLOCKED_NOT_ACTIVATED";report.error=e.stack||e.message;process.exitCode=1}
  finally{await fs.writeFile(path.join(out,"result.json"),JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report,null,2))}
 }

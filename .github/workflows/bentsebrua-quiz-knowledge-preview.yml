@@ -2,7 +2,8 @@ name: Bentsebrua quiz Knowledge disposable preview
 on:
   pull_request:
     paths:
-      - 'data/quiz/production_briefs/by/bentsebrua.json'
+      - 'data/quiz/production_briefs/**'
+      - 'docs/research/akerselva-nine-sites-20261210/bjoelsen-skole-profile-overlay-v29.json'
       - 'docs/research/akerselva-nine-sites-20261210/quiz-v*/**'
       - 'scripts/simulate-bentsebrua-quiz-knowledge.mjs'
       - 'scripts/simulate-akerselva-quiz-knowledge.mjs'

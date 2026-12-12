@@ -14,6 +14,11 @@
       "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
       "review_status": "reviewed",
       "review_note": "Oslo byleksikon, paragraphs on buildings, occupation, gardens and school bands, opened 2026-12-12. Source page reopened; package remains provisional."
+    },
+    "src_bjoelsen_skole_03": {
+      "url": "https://journals.sagepub.com/doi/10.3102/00028312031003453",
+      "review_status": "partial",
+      "review_note": "Publisher abstract and corroborating academic discussion reviewed 2026-12-12. Full article not read. Theory application is a proposed interpretive exercise; not evidence of local historical influence."
     }
   },
   "selectedCurriculumCandidate": {
@@ -24,11 +29,17 @@
     ],
     "method_ids": [
       "met_utdanning_institusjonsanalyse",
-      "met_utdanning_historisk_kildeanalyse"
+      "met_utdanning_dokument_lareplananalyse"
     ],
-    "topic_hook_ids": [],
-    "thinker_ids": [],
-    "works": [],
+    "topic_hook_ids": [
+      "utdanning_skolens_organisatoriske_grammatikk"
+    ],
+    "thinker_ids": [
+      "david_tyack"
+    ],
+    "works": [
+      "The “Grammar” of Schooling: Why Has it Been so Hard to Change?"
+    ],
     "moduleOrDomainIds": [
       "utdanningshistorie",
       "skoleledelse_organisasjon",
@@ -390,7 +401,11 @@
       ],
       "previousCandidateId": "bjoelsen_skole-draft-09",
       "rewritten": true,
-      "method_id": "met_utdanning_institusjonsanalyse"
+      "method_id": "met_utdanning_institusjonsanalyse",
+      "guidance_basis": [
+        "data/fag/utdanning/methods_utdanning_canonical_v1.json",
+        "data/fag/utdanning/emner_utdanning_canonical_v1.json"
+      ]
     },
     {
       "claim_id": "draft_claim_bjoelsen_skole_16",
@@ -402,7 +417,7 @@
         "src_bjoelsen_skole_01"
       ],
       "source_origin": "external",
-      "emne_id": "em_utdanning_skoleledelse_organisasjon",
+      "emne_id": "em_utdanning_utdanningshistorie",
       "evidence": [
         {
           "claimId": "claim_bjoelsen_skole_v12_13",
@@ -418,19 +433,23 @@
       ],
       "previousCandidateId": "bjoelsen_skole-draft-10",
       "rewritten": true,
-      "method_id": "met_utdanning_historisk_kildeanalyse"
+      "method_id": "met_utdanning_dokument_lareplananalyse",
+      "guidance_basis": [
+        "data/fag/utdanning/methods_utdanning_canonical_v1.json",
+        "data/fag/utdanning/emner_utdanning_canonical_v1.json"
+      ]
     },
     {
       "claim_id": "draft_claim_bjoelsen_skole_17",
       "order": 17,
       "planned_phase": "final",
-      "family": "fact",
+      "family": "concept_theory",
       "statement": "Den tidlige skolehagen lå nord for skolegården langs Bjølsengata, atskilt med mur og uværsskur.",
       "source_ids": [
         "src_bjoelsen_skole_02"
       ],
       "source_origin": "external",
-      "emne_id": "em_utdanning_grunnskole",
+      "emne_id": "em_utdanning_utdanningshistorie",
       "evidence": [
         {
           "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
@@ -440,30 +459,43 @@
         }
       ],
       "previousCandidateId": "bjoelsen_skole_v22_06",
-      "rewritten": false
+      "rewritten": false,
+      "method_id": "met_utdanning_dokument_lareplananalyse",
+      "guidance_basis": [
+        "data/fag/utdanning/methods_utdanning_canonical_v1.json",
+        "data/fag/utdanning/emner_utdanning_canonical_v1.json"
+      ]
     },
     {
       "claim_id": "draft_claim_bjoelsen_skole_18",
       "order": 18,
       "planned_phase": "final",
-      "family": "context",
-      "statement": "Skolebygningen ble igjen tatt i bruk til undervisning i november 1945 etter Røde Kors' mottaksarbeid.",
+      "family": "concept_theory",
+      "statement": "Skolens historikk dokumenterer undervisningsskift i 1921 og midlertidige lokaler for 4.–7. trinn i 2015–2017. Tyack og Tobin undersøker hvorfor etablerte organisatoriske former i skolen er vedvarende. Koblingen er en faglig sammenligning, ikke en lokal årsakspåstand.",
       "source_ids": [
-        "src_bjoelsen_skole_02"
+        "src_bjoelsen_skole_01",
+        "src_bjoelsen_skole_03"
       ],
       "source_origin": "external",
       "emne_id": "em_utdanning_skoleledelse_organisasjon",
       "evidence": [
         {
-          "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
-          "claim": "Skolebygningen ble igjen tatt i bruk til undervisning i november 1945 etter Røde Kors' mottaksarbeid.",
-          "location": "Avsnitt om etterkrigstiden",
-          "reviewedAt": "2026-12-12"
+          "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+          "claim": "Undervisningsskift 1921 og midlertidige lokaler 2015–2017.",
+          "location": "Avsnitt om elevtall og renovering"
+        },
+        {
+          "url": "https://journals.sagepub.com/doi/10.3102/00028312031003453",
+          "claim": "Studie av vedvarende organisatoriske former i skolen.",
+          "location": "Publisher abstract; full text review pending"
         }
       ],
       "previousCandidateId": "bjoelsen_skole_v22_08",
       "rewritten": true,
-      "revisionReason": "V26 independent learning goal; prior candidate retained in V22 bank"
+      "revisionReason": "V26 independent learning goal; prior candidate retained in V22 bank",
+      "topic_hook_id": "utdanning_skolens_organisatoriske_grammatikk",
+      "thinker_id": "david_tyack",
+      "work": "The “Grammar” of Schooling: Why Has it Been so Hard to Change?"
     },
     {
       "claim_id": "draft_claim_bjoelsen_skole_19",
@@ -548,6 +580,7 @@
     "New theory evidence checked against the cited academic sources; the entire older bank has not been independently reverified. Do not set source_review_status=reviewed.",
     "V26: Both sources cover the 2008–2010 exterior work and 2015–2017 interior renovation; the school history explicitly mentions ventilation. School history says 1911 for the later wing, Oslo byleksikon 1913; exact year excluded. Architect and style are supported by Oslo byleksikon, not the school history.",
     "All listed pages reopened; final independent source, semantic, curriculum/profile and activation gates still pending.",
-    "V28: question/claim family, source parity and method registry checked; full canonical audit not executed. Utdanning profile absent, no invented profile."
+    "V28: question/claim family, source parity and method registry checked; full canonical audit not executed. Utdanning profile absent, no invented profile.",
+    "V29: proposed theory hook is not registered in canonical fagkart. Full article review pending. Previous question and claim snapshots preserved in V29 report. No promotion of editorial status."
   ]
 }
