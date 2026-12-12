@@ -570,7 +570,48 @@
       const clock=window.CivicationCalendar?.getClock?.(),api=window.CivicationPopulationAppointments;
       if(!clock||!api?.project||!Number.isSafeInteger(dayIndex)||dayIndex!==clock.dayIndex)return [];
       const store=migrateOldInboxIfNeeded();
-      return api.project(Object.values(store.meta.populationAppointments||{}),clock);
+      const execution=window.CivicationPopulationActivityExecution;
+      return api.project(Object.values(store.meta.populationAppointments||{}),clock).map(a=>{
+        const receipt=execution?.completedReceipt?.(a,clock);
+        return receipt?{...a,status:"completed",timeState:"completed",receiptId:receipt.id}:a;
+      });
+    },
+    // Complete only an explicitly selected free activity. The calendar is the
+    // single writer of both elapsed time and the canonical leisure receipt.
+    completePopulationAppointment(appointmentId) {
+      const execution=window.CivicationPopulationActivityExecution,adapter=window.CivicationPopulationRuntimeAdapter;
+      const calendar=window.CivicationCalendar;
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true||
+        !execution?.completionPatch||!adapter?.confirmAppointmentExecution||!calendar?.getClock||!calendar?.setClock)
+        return {ok:false,reason:"not_enabled"};
+      const store=migrateOldInboxIfNeeded(),a=store.meta.populationAppointments?.[appointmentId];
+      if(!a||a.id!==appointmentId)return {ok:false,reason:"unknown_appointment"};
+      const clock=calendar.getClock();
+      if(execution.completedReceipt(a,clock))return {ok:false,reason:"already_completed"};
+      const confirmation=adapter.confirmAppointmentExecution(appointmentId);
+      const current=calendar.getClock();
+      if(JSON.stringify(current)!==JSON.stringify(clock))return {ok:false,reason:"clock_changed"};
+      const currentAppointment=migrateOldInboxIfNeeded().meta.populationAppointments?.[appointmentId];
+      if(JSON.stringify(currentAppointment)!==JSON.stringify(a))return {ok:false,reason:"appointment_changed"};
+      const q=execution.completionPatch({appointment:a,clock,confirmation});
+      if(!q.ok)return q;
+      try{calendar.setClock({...q.patch,lastAdvancedAt:Date.now()});}
+      catch{return {ok:false,reason:"storage"};}
+      const saved=calendar.getClock(),receipt=execution.completedReceipt(a,saved);
+      if(!receipt||saved.currentMinutes!==a.endMinute||saved.dayIndex!==a.dayIndex)
+        return {ok:false,reason:"calendar_verification_failed"};
+      // The parallel day-rhythm branch owns the relationship effect and its
+      // idempotency marker. Never fabricate a second relationship writer.
+      let relationshipApplied=false;
+      try{relationshipApplied=window.CivicationFriendMessages?.reconcileSharedWalkRelationship?.(receipt.id)?.ok===true;}catch{}
+      try{window.dispatchEvent(new Event("civi:inboxChanged"));}catch{}
+      return {ok:true,completed:true,minutes:a.durationMinutes,receiptId:receipt.id,charged:false,relationshipApplied,relationshipPending:!relationshipApplied};
+    },
+    getPopulationActivityReceipts() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const execution=window.CivicationPopulationActivityExecution,clock=window.CivicationCalendar?.getClock?.();
+      if(!execution?.completedReceipt||!clock)return [];
+      return Object.values(migrateOldInboxIfNeeded().meta.populationAppointments||{}).map(a=>execution.completedReceipt(a,clock)).filter(Boolean).map(r=>({...r}));
     },
     getInbox() {
       const store = migrateOldInboxIfNeeded();
