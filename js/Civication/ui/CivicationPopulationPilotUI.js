@@ -2,11 +2,11 @@
 (function(w){
 "use strict";
 if(w.CivicationPopulationPilotUI)return;
-let selected=null,feedback="";
+let selected=null,feedback="",started=false;
 function refresh(){
  if(w.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return false;
  const adapter=w.CivicationPopulationRuntimeAdapter,dir=w.CivicationPopulationDirectory,doc=w.document;
- const panel=doc?.getElementById("civiDayPlaces")||doc?.getElementById("civiLifestoryPanel");
+ const panel=doc?.getElementById("civiLifestorySection");
  if(!adapter||!dir||!panel)return false;
  const context=dir.liveContext(w);if(!context)return false;
  let section=doc.getElementById("civiPopulationPilot");
@@ -26,6 +26,6 @@ function refresh(){
  else body.querySelectorAll("[data-civi-population-friend]").forEach(b=>b.addEventListener("click",()=>{selected=b.getAttribute("data-civi-population-friend");refresh();}));
  return true;
 }
-function start(){if(w.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return false;for(const ev of ["civi:dayPhaseChanged","civi:travelStateUpdated","civi:inboxChanged","updateProfile"])w.addEventListener(ev,refresh);return refresh();}
+function start(){if(w.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return false;if(started)return refresh();started=true;for(const ev of ["civi:dayPhaseChanged","civi:travelStateUpdated","civi:inboxChanged","updateProfile"])w.addEventListener(ev,refresh);return refresh();}
 w.CivicationPopulationPilotUI={start,refresh};
 })(window);
