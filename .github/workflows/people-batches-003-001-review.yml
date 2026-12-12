@@ -1,0 +1,64 @@
+name: People batches 003 and 001 review production
+on:
+  push:
+    branches: ['people/batch-003-and-001-review']
+    paths:
+      - '.github/workflows/people-batches-003-001-review.yml'
+      - 'scripts/prepare-people-validated-review-batch.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: people-batches-003-001-review
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Download verified batch 003
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48891259809
+          name: people-image-candidates-48891259809
+          path: tmp/people-candidate-input/003
+      - name: Download verified batch 001 recheck
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48945850972
+          name: people-image-candidates-48945850972
+          path: tmp/people-candidate-input/001
+      - run: node --check scripts/prepare-people-validated-review-batch.mjs
+      - name: Produce 29 new review portraits from batch 003
+        id: batch003
+        run: node scripts/prepare-people-validated-review-batch.mjs 003
+      - name: Produce 61 rechecked review portraits from batch 001
+        if: ${{ !cancelled() && steps.batch003.outcome != 'skipped' }}
+        run: node scripts/prepare-people-validated-review-batch.mjs 001
+      - name: Verify no tracked files changed
+        if: always()
+        run: git diff --exit-code HEAD --
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: people-003-portrait-review
+          path: tmp/people-review-output/003/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: people-001-rechecked-portrait-review
+          path: tmp/people-review-output/001/
+          if-no-files-found: warn
+          retention-days: 30
