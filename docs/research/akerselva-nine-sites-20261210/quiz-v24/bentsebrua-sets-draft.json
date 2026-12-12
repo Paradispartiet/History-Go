@@ -99,18 +99,18 @@
           "targetId": "bentsebrua",
           "placeId": "bentsebrua",
           "question_scope": "place",
-          "question": "Hvilke to strøk forbinder Bentsebrua på vestsiden med Torshov?",
+          "question": "Hva gjorde Bentsebrua mulig for ferdselen mellom Sagene, Bjølsen og Torshov?",
           "options": [
-            "Grünerløkka og Ila",
-            "Nydalen og Storo",
-            "Tøyen og Kampen",
-            "Sagene og Bjølsen"
+            "Ferdsel langs bare østre elvebredd",
+            "Ferdsel uten forbindelse til gatenettet",
+            "Ferdsel bare innenfor samme strøk",
+            "Direkte forbindelse på tvers av elva"
           ],
-          "answer": "Sagene og Bjølsen",
+          "answer": "Direkte forbindelse på tvers av elva",
           "answerIndex": 3,
-          "knowledge": "Broen knytter Sagene og Bjølsen på vestbredden til Torshov på østbredden. Slik forbinder den flere bydelsområder på tvers av elva.",
+          "knowledge": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden, slik at ferdsel kan krysse elva.",
           "difficulty": 1,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_by_barrierer_forbindelser",
           "source": [
             "src_bentsebrua_01"
@@ -405,18 +405,18 @@
           "targetId": "bentsebrua",
           "placeId": "bentsebrua",
           "question_scope": "place",
-          "question": "Hvilket navn fikk gata samtidig med åpningen av broen?",
+          "question": "Hvorfor fikk Bentsebrugata sitt navn samme år som broen åpnet?",
           "options": [
-            "Sandakerveien",
-            "Bentsebrugata",
-            "Arendalsgata",
-            "Maridalsveien"
+            "Gaten ble oppkalt etter en ny trikkelinje",
+            "Gaten fikk navn etter den nye broen",
+            "Gaten ble oppkalt etter en arkitekt",
+            "Gaten fikk navn etter et kommunalt vedtak om folkebad"
           ],
-          "answer": "Bentsebrugata",
+          "answer": "Gaten fikk navn etter den nye broen",
           "answerIndex": 1,
-          "knowledge": "Gaten fikk navn etter broen i 1901.",
+          "knowledge": "Gaten fikk navn etter broen i 1901. Navnet knytter gateforbindelsen til broen.",
           "difficulty": 2,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_by_barrierer_forbindelser",
           "source": [
             "src_bentsebrua_01"
@@ -441,25 +441,30 @@
           "targetId": "bentsebrua",
           "placeId": "bentsebrua",
           "question_scope": "place",
-          "question": "Hvordan bæres det mindre spennet over gang- og sykkelveien?",
+          "question": "Hva bør du sammenligne fra gangveien for å skille broens to bæresystemer?",
           "options": [
-            "Av murte hvelv",
-            "Av trekabler",
-            "Av steinbuer",
-            "Av jernbjelker"
+            "Fargen på skiltene ved hvert spenn",
+            "Bredden på fortauene ved brohodene",
+            "Gatenavnene på de to elvebreddene",
+            "Stavene i fagverket og bjelkenes form"
           ],
-          "answer": "Av jernbjelker",
+          "answer": "Stavene i fagverket og bjelkenes form",
           "answerIndex": 3,
-          "knowledge": "Det mindre, vestlige spennet har jernbjelker.",
+          "knowledge": "Hovedspennet er et jernfagverk; vestspennet bæres av jernbjelker. Sammenlign de synlige konstruksjonsdelene fra offentlig gangareal, uten å gå inn under avstengte deler eller anslå skjulte bæreegenskaper.",
           "difficulty": 3,
-          "question_type": "fact",
+          "question_type": "method",
           "emne_id": "em_by_materialitet_og_sanseerfaring",
           "source": [
             "src_bentsebrua_01"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_bentsebrua_15",
-          "claim_basis": "Det mindre, vestlige spennet har jernbjelker."
+          "claim_basis": "Hovedspennet har jernfagverk, mens det mindre vestspennet har jernbjelker.",
+          "method_id": "met_feltobservasjon",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "bentsebrua_q_16",
@@ -495,25 +500,30 @@
           "targetId": "bentsebrua",
           "placeId": "bentsebrua",
           "question_scope": "place",
-          "question": "Hva bør undersøkes før man fastslår når byggingen av Bentsebrua begynte?",
+          "question": "Hvilke kilder bør sammenholdes for å undersøke når fundamentarbeidet begynte?",
           "options": [
-            "Daterte byggedokumenter sammenholdt med fotoet av fundamentarbeidet",
-            "Bare gatekart fra etter åpningen",
-            "Bare et bilde av den ferdige broen",
-            "Bare et skilt med dagens gatenavn"
+            "Daterte byggedokumenter og fotoet fra 1896",
+            "Gatenavn og rutekart fra etter åpningen",
+            "Ferdigfoto og et moderne kart over broen",
+            "Rekkverkets farge og dagens trafikktelling"
           ],
-          "answer": "Daterte byggedokumenter sammenholdt med fotoet av fundamentarbeidet",
+          "answer": "Daterte byggedokumenter og fotoet fra 1896",
           "answerIndex": 0,
-          "knowledge": "Fotoet fra 1896 dokumenterer tidlig fundamentarbeid, mens vanlig oppgitt byggeperiode er 1898–1901. Byggefasene må undersøkes før en presis startdato fastsettes.",
+          "knowledge": "Fotoet fra 1896 viser tidlig fundamentarbeid, mens den oppgitte byggeperioden er 1898–1901. Daterte byggedokumenter og fotografiets proveniens må sammenholdes før en eksakt startdato fastsettes.",
           "difficulty": 3,
-          "question_type": "analysis",
+          "question_type": "method",
           "emne_id": "em_by_materialitet_og_sanseerfaring",
           "source": [
             "src_bentsebrua_01"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_bentsebrua_17",
-          "claim_basis": "Fotoet fra 1896 dokumenterer tidlig fundamentarbeid, mens vanlig oppgitt byggeperiode er 1898–1901. Byggefasene må undersøkes før en presis startdato fastsettes."
+          "claim_basis": "Fotoet fra 1896 dokumenterer tidlig fundamentarbeid, mens vanlig oppgitt byggeperiode er 1898–1901. Byggefasene må undersøkes før en presis startdato fastsettes.",
+          "method_id": "met_arkiv_minne_spor",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "bentsebrua_q_18",
@@ -560,7 +570,7 @@
           "answerIndex": 1,
           "knowledge": "Gang- og sykkelveien ligger under det mindre vestspennet. Det kan undersøkes fra veien langs elva, uten å anta noe om trafikkmengden eller eiendomsforholdene.",
           "difficulty": 3,
-          "question_type": "observation",
+          "question_type": "method",
           "emne_id": "em_by_barrierer_forbindelser",
           "source": [
             "src_bentsebrua_01"
@@ -568,7 +578,11 @@
           "source_origin": "external",
           "claim_id": "draft_claim_bentsebrua_19",
           "claim_basis": "Det mindre vestlige spennet går over gang- og sykkelveien.",
-          "method_id": "met_feltobservasjon"
+          "method_id": "met_feltobservasjon",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "bentsebrua_q_20",
@@ -652,6 +666,7 @@
   "notes": [
     "Draft, not approved production. All V22 candidates retained. Some direct facts and analytical prompts share underlying evidence; independent learning goal audit pending.",
     "No activation, no Knowledge units, no canonical production_context. By-fag final theory binding still missing for brannstasjon; do not invent one.",
-    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required."
+    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
+    "V27: substantive question edits respond to real preview failure; no gates relaxed. Source brief and research mirror kept in parity."
   ]
 }
