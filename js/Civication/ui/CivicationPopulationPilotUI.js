@@ -15,7 +15,7 @@ function refresh(){
  const ops=adapter.getEncounterOpportunities();
  section.replaceChildren();
  const heading=doc.createElement("h3");heading.textContent="Bekjentskaper – testpilot";section.appendChild(heading);
- const note=doc.createElement("p");note.textContent="Fiktive karakterer. Du kan møte dem i St. Hanshaugen park og ved Sognsvann når ukeplanen og spillklokken stemmer.";section.appendChild(note);
+ const note=doc.createElement("p");note.textContent="Fiktive karakterer. Du kan møte dem i St. Hanshaugen park, ved Sognsvann og langs Akerselva når ukeplanen og spillklokken stemmer.";section.appendChild(note);
  if(feedback){const msg=doc.createElement("p");msg.setAttribute("role","status");msg.textContent=feedback;section.appendChild(msg);}
  for(const op of ops){
   const button=doc.createElement("button");button.type="button";button.className="civi-btn secondary";button.textContent="Hils på "+op.name;
