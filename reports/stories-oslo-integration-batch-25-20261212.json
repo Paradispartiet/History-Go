@@ -1,0 +1,131 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "b924238f9bf7a2ad7527bc7fe6da62a72e5a84a3",
+  "records": [
+    {
+      "id": "st_glads_molle_fra_filler_til_papir",
+      "type": "historical_event",
+      "year": 1736,
+      "episode": "1736",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_glads_molle.json",
+      "place_open_path": "data/runtime/place-open/glads_molle.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_voienfossen_tre_fall_som_spant_industribyen",
+      "type": "historical_event",
+      "year": 1846,
+      "episode": "1846",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 3,
+        "total": 21
+      },
+      "source_path": "data/stories/stories_voienfossen.json",
+      "place_open_path": "data/runtime/place-open/voienfossen.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_voienvolden_lokken_som_byen_vokste_rundt",
+      "type": "turning_point",
+      "year": 1954,
+      "episode": "1954",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_voien_gard_voienvolden.json",
+      "place_open_path": "data/runtime/place-open/voien_gard_voienvolden.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_myralokka_pipa_under_haugen",
+      "type": "turning_point",
+      "year": 1900,
+      "episode": "1900",
+      "score": {
+        "narrative": 4,
+        "historical": 4,
+        "source": 4,
+        "play_value": 4,
+        "originality": 4,
+        "total": 20
+      },
+      "source_path": "data/stories/stories_myralokka.json",
+      "place_open_path": "data/runtime/place-open/myralokka.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 4,
+    "post_change_three_layer_parity": 4,
+    "relation_comparisons": 28,
+    "unmodified_records_in_runtime_shard": 100,
+    "episode_v1_before_reported": 528,
+    "episode_v1_after_expected": 532,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Glads mølle: 1736 establishment distinct from 1880 conversion.",
+    "Vøyenfallene: 1846 production start distinct from 1844 acquisition.",
+    "Vøienvolden: 1954 transfer to heritage association.",
+    "Myraløkka: circa 1900 closure; date of chimney burial not asserted."
+  ]
+}
