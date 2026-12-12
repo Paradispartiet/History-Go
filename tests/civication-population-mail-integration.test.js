@@ -58,3 +58,41 @@ test("expired offers cannot be registered or answered",()=>{
  assert.equal(s.mail().respondToPopulationInvitationReview(id,"decline").reason,"expired");
  assert.equal(s.mail().getMail(id).resolved,false);
 });
+
+test("canonical mailbox preserves immutable offer and response history across reload",()=>{
+ const s=setup();s.enable();const mail=s.mail();
+ const id=mail.registerPopulationInvitationReview(s.offer.offer_id).mail.id;
+ const snapshot=mail.getPopulationInvitationSnapshot(s.offer.offer_id);
+ assert.equal(snapshot.activity_id,s.offer.activity_id);
+ snapshot.message="modified";
+ assert.notEqual(mail.getPopulationInvitationSnapshot(s.offer.offer_id).message,"modified");
+ assert.equal(mail.getPopulationInvitationHistory()[0].status,"pending");
+ s.offer.activity_id="changed";
+ assert.equal(mail.respondToPopulationInvitationReview(id,"accept").reason,"offer_changed");
+ s.offer.activity_id="fixture-act";
+ assert.equal(mail.respondToPopulationInvitationReview(id,"counter",2535).ok,true);
+ s.reload();
+ assert.equal(s.mail().getPopulationInvitationHistory()[0].status,"counter_review_requested");
+ assert.equal(s.mail().getMail(id).event.activityProposal,undefined);
+});
+test("expiry resolves an envelope exactly once, including after reopening",()=>{
+ const s=setup();s.enable();
+ const id=s.mail().registerPopulationInvitationReview(s.offer.offer_id).mail.id;
+ s.setNow(2520);
+ assert.equal(s.mail().expirePopulationInvitationReviews(),1);
+ assert.equal(s.mail().expirePopulationInvitationReviews(),0);
+ s.reload();
+ assert.equal(s.mail().getMail(id).event.populationReview.status,"expired");
+ assert.equal(s.mail().getPopulationInvitationHistory()[0].status,"expired");
+ assert.equal(s.mail().respondToPopulationInvitationReview(id,"decline").reason,"not_pending");
+});
+test("new occurrences from the same character respect the canonical cooldown",()=>{
+ const s=setup();s.enable();const mail=s.mail();
+ const id=mail.registerPopulationInvitationReview(s.offer.offer_id).mail.id;
+ assert.equal(mail.respondToPopulationInvitationReview(id,"decline").ok,true);
+ Object.assign(s.offer,{offer_id:"population-offer:second",occurrence_id:"second",offered_absolute_minute:800,earliest_start_absolute_minute:2600,latest_start_absolute_minute:2615,expires_absolute_minute:2600});
+ assert.equal(mail.registerPopulationInvitationReview(s.offer.offer_id).reason,"candidate_cooldown");
+ s.setNow(11000);
+ Object.assign(s.offer,{offered_absolute_minute:11000,earliest_start_absolute_minute:12000,latest_start_absolute_minute:12015,expires_absolute_minute:12000});
+ assert.equal(mail.registerPopulationInvitationReview(s.offer.offer_id).ok,true);
+});
