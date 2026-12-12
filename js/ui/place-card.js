@@ -896,7 +896,9 @@ const PLACE_CARD_QUIZ_CARD_MANIFEST_PATHS = Object.freeze([
   "data/quizcards/subkultur/manifest.json",
   "data/quizcards/naeringsliv/manifest.json",
   "data/quizcards/politikk/manifest.json",
-  "data/quizcards/sport/manifest.json"
+  "data/quizcards/sport/manifest.json",
+  "data/quizcards/religion/manifest.json",
+  "data/quizcards/utdanning/manifest.json"
 ]);
 const PLACE_CARD_QUIZ_CARD_FALLBACK_COLLECTIONS = Object.freeze([
   "by/topp10_by_kort_batch1.json",
@@ -910,9 +912,13 @@ let placeCardQuizCollectionsPromise = null;
 async function loadPlaceCardQuizCollectionPaths() {
   try {
     const manifests = await Promise.all(PLACE_CARD_QUIZ_CARD_MANIFEST_PATHS.map(async path => {
-      const response = await fetch(path, { cache: "default" });
-      if (!response.ok) throw new Error(`Kunne ikke laste quizkort-manifest (${response.status})`);
-      return { path, manifest: await response.json() };
+      try {
+        const response = await fetch(path, { cache: "default" });
+        if (!response.ok) return { path, manifest: null };
+        return { path, manifest: await response.json() };
+      } catch {
+        return { path, manifest: null };
+      }
     }));
 
     const files = manifests.flatMap(({ path, manifest }) => {

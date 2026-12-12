@@ -184,7 +184,9 @@
     "naeringsliv/manifest.json",
     "natur/manifest.json",
     "politikk/manifest.json",
-    "sport/manifest.json"
+    "sport/manifest.json",
+    "religion/manifest.json",
+    "utdanning/manifest.json"
   ]);
   var FALLBACK_COLLECTIONS = Object.freeze([
     "by/topp10_by_kort_batch1.json",

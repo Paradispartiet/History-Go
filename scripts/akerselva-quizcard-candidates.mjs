@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
+import {verifyCandidateRuntime} from "./verify-akerselva-quizcard-candidate-dom.mjs";
 const selections={
  bentsebrua:[1,2,4,5,6,7,8,10,11,12],
  grunerbrua:[1,3,5,6,7,8,9,10,12,14],
@@ -13,7 +14,7 @@ const selections={
  bjoelsen_skole:[1,2,3,4,6,10,11,12,13,14]
 };
 const names={bentsebrua:"Bentsebrua",grunerbrua:"Grünerbrua",sagene_brannstasjon:"Sagene brannstasjon",voyenbrua:"Vøyenbrua",sagene_kirke:"Sagene kirke",sagene_folkebad:"Sagene folkebad",bjoelsen_skole:"Bjølsen skole"};
-const fields=["question","options","answer","answerIndex","knowledge","difficulty","claim_id","emne_id","knowledge_link_status","primary_knowledge_unit_id","knowledge_unit_ids","concept_ids","term_ids","knowledge_contract_version"];
+const fields=["id","quiz_id","question","options","answer","answerIndex","knowledge","difficulty","claim_id","emne_id","knowledge_link_status","primary_knowledge_unit_id","knowledge_unit_ids","concept_ids","term_ids","knowledge_contract_version"];
 const ensure=(x,m)=>{if(!x)throw Error(m)},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const hash=b=>createHash("sha256").update(b).digest("hex");
 export const generatedPaths=["data/knowledge/knowledge_units.generated.json","data/knowledge/concepts.generated.json"];
@@ -36,7 +37,7 @@ export function makeCandidateCard(n,quiz,brief,registry){
 }
 export async function exportCandidates({root,out,staged,registry,baseline,report}){
  ensure(report.technical_pass===true&&staged.length===7,"all seven canonical and Knowledge probes must pass");
- const temp=path.join(out,"candidate-incomplete"),dest=path.join(out,"candidate"),files=[];
+ const temp=path.join(out,"candidate-incomplete"),dest=path.join(out,"candidate"),files=[],cards=[];
  const read=async p=>JSON.parse(await fs.readFile(path.join(root,p),"utf8"));
  async function put(relative,bytes){
   const target=path.join(temp,relative);await fs.mkdir(path.dirname(target),{recursive:true});await fs.writeFile(target,bytes);
@@ -48,10 +49,12 @@ export async function exportCandidates({root,out,staged,registry,baseline,report
   try{await fs.access(path.join(root,cardPath));throw Error("existing card "+cardPath)}catch(e){if(e.code!=="ENOENT")throw e}
   await put(n.quiz,await fs.readFile(path.join(root,n.quiz)));await put(n.context,await fs.readFile(path.join(root,n.context)));
   await put(cardPath,JSON.stringify(card,null,2)+"\n");
+  cards.push({n,cardPath,card});
   t.quizCard={questions:10,parity:"passed",candidatePath:cardPath,manifestRegistered:false};
  }
+ const domChecks=await verifyCandidateRuntime(root,cards);
  for(const p of generatedPaths)await put(p,await fs.readFile(path.join(root,p)));
- await fs.writeFile(path.join(temp,"CANDIDATE_ONLY.json"),JSON.stringify({status:"REVIEW_CANDIDATE_NOT_ACTIVATED",publication_allowed:false,checkoutHead:execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim(),eventHead:report.head,baselineHashes:baseline,files,questions:147,quizcards:7,cardQuestions:70,limitations:["Disposable context with temporary curriculum/manifest hashes. Do not apply wholesale. Regenerate against final approved manifests and exact current base.","No active manifests included. Education category card registry absent. Final editorial review, images, place and Fagverk activation, and browser QA remain open."]},null,2)+"\n");
+ await fs.writeFile(path.join(temp,"CANDIDATE_ONLY.json"),JSON.stringify({status:"REVIEW_CANDIDATE_NOT_ACTIVATED",publication_allowed:false,checkoutHead:execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim(),eventHead:report.head,baselineHashes:baseline,files,domChecks,questions:147,quizcards:7,cardQuestions:70,limitations:["Disposable context with temporary curriculum/manifest hashes. Do not apply wholesale. Regenerate against final approved manifests and exact current base.","No active manifests included. Education category card registry absent. Final editorial review, images, place and Fagverk activation, and browser QA remain open."]},null,2)+"\n");
  await fs.rename(temp,dest);
- return {files:files.length,quizFiles:7,contexts:7,quizCards:7,cardQuestions:70,generatedKnowledgeFiles:2,status:"candidate_exported_not_activated"};
+ return {files:files.length,quizFiles:7,contexts:7,quizCards:7,cardQuestions:70,generatedKnowledgeFiles:2,domRenderedCards:domChecks.length,status:"candidate_exported_not_activated"};
 }

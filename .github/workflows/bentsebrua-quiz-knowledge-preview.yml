@@ -8,6 +8,12 @@ on:
       - 'scripts/simulate-bentsebrua-quiz-knowledge.mjs'
       - 'scripts/simulate-akerselva-quiz-knowledge.mjs'
       - 'scripts/akerselva-quizcard-candidates.mjs'
+      - 'scripts/verify-akerselva-quizcard-candidate-dom.mjs'
+      - 'tests/place-quizcards-category-manifests.test.mjs'
+      - 'js/ui/placeQuizCards.ts'
+      - 'js/ui/place-card-quizcards-patch.js'
+      - 'js/ui/place-card.js'
+      - 'data/quizcards/utdanning/manifest.json'
       - 'tests/bentsebrua-quiz-knowledge-preflight.test.mjs'
       - 'tests/akerselva-quiz-knowledge-preflight.test.mjs'
       - '.github/workflows/bentsebrua-quiz-knowledge-preview.yml'
@@ -31,7 +37,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: node --test tests/bentsebrua-quiz-knowledge-preflight.test.mjs tests/akerselva-quiz-knowledge-preflight.test.mjs
+      - run: npm run build:web
+      - run: git diff --exit-code -- js/ui/place-card-quizcards-patch.js dist/web/place-card-quizcards-patch.js
+      - run: node --test tests/bentsebrua-quiz-knowledge-preflight.test.mjs tests/akerselva-quiz-knowledge-preflight.test.mjs tests/place-quizcards-category-manifests.test.mjs
       - run: npm run build:scripts
       - name: Run disposable seven-target canonical context and Knowledge probe
         env:

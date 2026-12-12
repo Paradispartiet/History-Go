@@ -58,7 +58,9 @@ const QUIZ_CARD_MANIFESTS = Object.freeze([
   "naeringsliv/manifest.json",
   "natur/manifest.json",
   "politikk/manifest.json",
-  "sport/manifest.json"
+  "sport/manifest.json",
+  "religion/manifest.json",
+  "utdanning/manifest.json"
 ]);
 
 const FALLBACK_COLLECTIONS = Object.freeze([
