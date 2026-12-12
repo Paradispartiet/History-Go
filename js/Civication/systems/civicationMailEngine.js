@@ -174,9 +174,33 @@
     return normalizeStoreShape({ version: 1, items: [] });
   }
 
+  // Preserve population delivery history inside the canonical mail store,
+  // including envelopes removed by inbox capacity or archived by the player.
+  function syncPopulationHistory(store) {
+    const rows=(store.items||[]).filter(m=>m.event?.source_type==="civication_population_invitation_review");
+    if(!rows.length&&!store.meta.populationInvitationHistory)return;
+    const ledger={...(store.meta.populationInvitationHistory||{})};
+    for(const row of rows){
+      const p=row.event.populationReview,o=p?.offerSnapshot;
+      if(!o||o.offer_id!==p.offerId||o.occurrence_id!==p.occurrenceId||o.friendId!==row.event.friendId)continue;
+      ledger[o.offer_id]={offer_id:o.offer_id,occurrence_id:o.occurrence_id,candidate_id:o.candidate_id,
+        offered_absolute_minute:o.offered_absolute_minute,expires_absolute_minute:o.expires_absolute_minute,
+        status:p.status==="pending_review"?(row.archived||row.deleted||row.resolved?"dismissed":"pending"):p.status};
+    }
+    store.meta.populationInvitationHistory=ledger;
+  }
+
+  function populationHistory(store,now) {
+    ensureMeta(store);
+    syncPopulationHistory(store);
+    return Object.values(store.meta.populationInvitationHistory||{}).map(h=>({...h,
+      status:h.status==="pending"&&Number.isSafeInteger(now)&&now>=h.expires_absolute_minute?"expired":h.status}));
+  }
+
   function saveStore(store, options) {
     const opts = options && typeof options === "object" ? options : {};
     ensureMeta(store);
+    syncPopulationHistory(store);
     const serialized = JSON.stringify(store);
     localStorage.setItem(LS_MAIL, serialized);
     // Prim cachen med det vi skrev, så neste lesning slipper re-parse.
@@ -427,6 +451,11 @@
       ensureMeta(store);
       const key = "population_review:" + offerId;
       if (store.meta.delivery.byKey[key] || store.items.some(row => row.key === key)) return {ok:false,reason:"duplicate_key"};
+      if (populationHistory(store,now).some(h=>h.occurrence_id===offer.occurrence_id))
+        return {ok:false,reason:"duplicate_occurrence"};
+      if (populationHistory(store,now).some(h=>h.candidate_id===offer.candidate_id &&
+          (h.status==="pending"||!Number.isSafeInteger(h.offered_absolute_minute)||now-h.offered_absolute_minute<10080)))
+        return {ok:false,reason:"candidate_cooldown"};
       if (store.items.length >= MAX_INBOX) return {ok:false,reason:"inbox_capacity"};
       // Use the existing envelope and delivery history. A review has no
       // activityProposal: the appointment engine must not interpret it as one.
@@ -436,8 +465,35 @@
         friendId:offer.friendId,friendName:offer.name,from:offer.name,subject:card.title,
         summary:card.body,populationReview:{offerId,occurrenceId:offer.occurrence_id,status:"pending_review",
           activity:card.activity,placeId:card.placeId,dayIndex:card.dayIndex,startLabel:card.startLabel,
-          endLabel:card.endLabel,durationMinutes:card.durationMinutes,priceStatus:"unverified"}};
+          endLabel:card.endLabel,durationMinutes:card.durationMinutes,priceStatus:"unverified",
+          offerSnapshot:JSON.parse(JSON.stringify(offer))}};
       return this.sendMail(event);
+    },
+    getPopulationInvitationHistory() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      return populationHistory(migrateOldInboxIfNeeded(),window.CivicationPopulationRuntimeAdapter?.getAbsoluteMinute?.());
+    },
+    getPopulationInvitationSnapshot(offerId) {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return null;
+      const row=migrateOldInboxIfNeeded().items.find(m=>m.event?.source_type==="civication_population_invitation_review"&&m.event?.populationReview?.offerId===offerId);
+      const o=row?.event?.populationReview?.offerSnapshot;
+      return o&&o.offer_id===offerId?JSON.parse(JSON.stringify(o)):null;
+    },
+    expirePopulationInvitationReviews() {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return 0;
+      const now=window.CivicationPopulationRuntimeAdapter?.getAbsoluteMinute?.();
+      if(!Number.isSafeInteger(now)||now<0)return 0;
+      const store=migrateOldInboxIfNeeded();let count=0;
+      const items=store.items.map(row=>{
+        const p=row.event?.populationReview,o=p?.offerSnapshot;
+        if(row.event?.source_type!=="civication_population_invitation_review"||row.resolved||row.deleted||row.archived||
+          p?.status!=="pending_review"||!Number.isSafeInteger(o?.expires_absolute_minute)||now<o.expires_absolute_minute)return row;
+        count++;
+        return {...row,read:true,resolved:true,status:"resolved",resolvedAt:new Date().toISOString(),
+          event:{...row.event,populationReview:{...p,status:"expired",respondedAbsoluteMinute:now}}};
+      });
+      if(count)saveStore({...store,items});
+      return count;
     },
     respondToPopulationInvitationReview(mailId, choice, proposedStart) {
       const adapter = window.CivicationPopulationRuntimeAdapter;
@@ -451,11 +507,17 @@
           row.event.source_type !== "civication_population_invitation_review" ||
           p?.status !== "pending_review") return {ok:false,reason:"not_pending"};
       const now = adapter.getAbsoluteMinute?.();
-      const offer = adapter.getReviewOffer(p.offerId);
+      // The displayed terms are immutable. An adapter must revalidate those
+      // exact terms, not silently replace the offer with a newly generated one.
+      const offer = p.offerSnapshot || adapter.getReviewOffer(p.offerId);
       if (offer?.offer_id !== p.offerId || offer.occurrence_id !== p.occurrenceId ||
           offer.friendId !== row.event.friendId || offer.place_id !== p.placeId ||
           offer.activity !== p.activity || offer.duration_minutes !== p.durationMinutes)
         return {ok:false,reason:"offer_changed"};
+      const current=choice==="decline"?null:adapter.getReviewOffer(p.offerId);
+      if(choice!=="decline"&&(!current||["offer_id","occurrence_id","candidate_id","friendId","activity_id","place_id","kind",
+          "earliest_start_absolute_minute","latest_start_absolute_minute","duration_minutes","npc_duration_minutes"]
+          .some(k=>current[k]!==offer[k])))return {ok:false,reason:"offer_changed"};
       const validation = choice === "decline" ? null :
         adapter.validateReviewResponse?.(p.offerId,choice,proposedStart);
       const result = review.reviewResponse({offer,now,choice,proposedStart,history:[],validation});
