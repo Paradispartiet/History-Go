@@ -1,4 +1,4 @@
-// Opt-in simulation pilot: authored public park encounters only. No real event, geolocation, payment or automatic invitation.
+// Opt-in simulation pilot: authored public-area and library arrival encounters only. No real event, geolocation, payment or automatic invitation.
 (function(scope,factory){const api=factory();if(typeof module!=="undefined"&&module.exports)module.exports=api;if(scope)scope.CivicationPopulationRuntimeAdapterFactory=api;})(typeof window!=="undefined"?window:null,function factory(){
 "use strict";
 const PLACE="st_hanshaugen_park",SECOND="sognsvann",ACTIVITIES=new Set(["gåtur","rolig gåtur","spasertur","rolig spasertur","ettermiddagstur","kveldstur","søndagstur"]);
@@ -18,12 +18,13 @@ const RIVER_MEETINGS=Object.freeze({
 const VIGELAND_MEETINGS=Object.freeze({"candidate_private_b02_006:0":"skissetur","candidate_academic_b03_006:1":"skissetur","candidate_academic_b03_007:1":"utendørstur","candidate_culture_b06_001:1":"skissetur"});
 const GARDEN_MEETINGS=Object.freeze({"candidate_private_b02_003:1":"hagetur","candidate_academic_b03_005:0":"hagetur","candidate_academic_b03_016:1":"hagetur","candidate_health_b04_013:1":"hageprat og tur","candidate_public_b05_007:0":"hagevandring"});
 const BIRD_MEETINGS=Object.freeze({"candidate_private_b02_017:0":"fugletur","candidate_academic_b03_011:1":"fuglekikking","candidate_health_b04_007:0":"fuglekikking","candidate_culture_b06_003:1":"fugletitting"});
+const LIBRARY_MEETINGS=Object.freeze({"candidate_private_b02_001:0":"lesesirkel","candidate_private_b02_015:0":"poesikveld","candidate_private_b02_020:0":"modellverksted","candidate_private_b02_023:0":"vitenskapsforedrag","candidate_academic_b03_010:1":"lyrikkveld","candidate_health_b04_008:0":"poesikveld","candidate_health_b04_009:0":"historieforedrag","candidate_health_b04_010:1":"lesesirkel","candidate_health_b04_017:0":"kartforedrag","candidate_public_b05_009:0":"poesi","candidate_public_b05_011:1":"lesesirkel","candidate_public_b05_018:0":"historiske romaner","candidate_culture_b06_012:0":"forfattersamtale","candidate_sport_b07_008:1":"historisk foredrag"});
 const RIVER_ACTIVITIES=new Set(["byvandring","naturtur","fototur","historievandring","fotografi","naturvandring","langtur","fotografering"]);
 const norm=s=>String(s??"").normalize("NFKC").trim().toLocaleLowerCase("nb-NO");
 const weekdays=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
 /** @param {any} w
- * @param {{source?: any, locations?: any, proposals?: any, historyPeople?: any, friends?: any, place?: any, secondPlace?: any, myralokka?: any, kuba?: any, vigeland?: any, garden?: any, birdHide?: any}} [options] */
-function create(w,{source,locations,proposals,historyPeople,friends,place,secondPlace,myralokka,kuba,vigeland,garden,birdHide}={}){
+ * @param {{source?: any, locations?: any, proposals?: any, historyPeople?: any, friends?: any, place?: any, secondPlace?: any, myralokka?: any, kuba?: any, vigeland?: any, garden?: any, birdHide?: any, library?: any}} [options] */
+function create(w,{source,locations,proposals,historyPeople,friends,place,secondPlace,myralokka,kuba,vigeland,garden,birdHide,library}={}){
  const schedule=w.CivicationPopulationSchedule,encounters=w.CivicationPopulationEncounters,engine=w.CivicationRelationshipEngine;
  if(!schedule||!encounters||!engine||!Array.isArray(friends?.friends)||!historyPeople?.categories||!Array.isArray(proposals?.rows)||place?.id!==PLACE||!Number.isFinite(place.lat)||!Number.isFinite(place.lon))throw Error("Pilot data incomplete");
  if(secondPlace?.id!==SECOND||!Number.isFinite(secondPlace.lat)||!Number.isFinite(secondPlace.lon))throw Error("Second pilot place incomplete");
@@ -31,18 +32,19 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
  if(vigeland?.id!=="vigelandsparken"||vigeland.coordType!=="park_anchor"||vigeland.coordStatus!=="verified_geometry"||!Number.isFinite(vigeland.lat)||!Number.isFinite(vigeland.lon))throw Error("Vigeland meeting area incomplete");
  if(garden?.id!=="botanisk_hage"||garden.coordType!=="area_center"||garden.coordStatus!=="verified_geometry"||!Number.isFinite(garden.lat)||!Number.isFinite(garden.lon))throw Error("Garden meeting area incomplete");
  if(birdHide?.id!=="ostensjovannet_fugletarn"||birdHide.coordType!=="bird_hide_building_center"||birdHide.coordStatus!=="verified_geometry"||!Number.isFinite(birdHide.lat)||!Number.isFinite(birdHide.lon))throw Error("Bird hide meeting area incomplete");
- const placeNames={[PLACE]:place.name,[SECOND]:secondPlace.name,myralokka:myralokka.name,kuba_parken:kuba.name,vigelandsparken:vigeland.name,botanisk_hage:garden.name,ostensjovannet_fugletarn:birdHide.name};
+ if(library?.id!=="deichman_bjorvika"||library.coordType!=="address_point"||library.coordStatus!=="verified"||!Number.isFinite(library.lat)||!Number.isFinite(library.lon))throw Error("Library meeting venue incomplete");
+ const placeNames={[PLACE]:place.name,[SECOND]:secondPlace.name,myralokka:myralokka.name,kuba_parken:kuba.name,vigelandsparken:vigeland.name,botanisk_hage:garden.name,ostensjovannet_fugletarn:birdHide.name,deichman_bjorvika:library.name};
  const population=schedule.buildPopulation(source,locations);
  const historical=Object.values(historyPeople.categories).flat();
  if(historical.length!==historyPeople.person_count)throw Error("Historical identity catalog incomplete");
  const names=new Set([...historical,...friends.friends].map(p=>norm(p.name))),ids=new Set([...historical,...friends.friends].map(p=>norm(p.id)));
  const profileNames=new Map();
  for(const p of population)profileNames.set(norm(p.name),(profileNames.get(norm(p.name))||0)+1);
- const bindings=proposals.rows.filter(r=>r.status==="place_proposed"&&r.location_category_id==="park"&&r.place_options?.length===1&&((ACTIVITIES.has(r.activity)&&(r.place_options[0]===PLACE&&r.activity!=="søndagstur"||r.place_options[0]===SECOND&&r.activity==="søndagstur"))||(r.place_options[0]==="akerselva"&&RIVER_ACTIVITIES.has(r.activity)&&Object.prototype.hasOwnProperty.call(RIVER_MEETINGS,r.routine_id))||(r.place_options[0]==="vigelandsparken"&&Object.prototype.hasOwnProperty.call(VIGELAND_MEETINGS,r.routine_id)&&VIGELAND_MEETINGS[r.routine_id]===r.activity)||(r.place_options[0]==="botanisk_hage"&&Object.prototype.hasOwnProperty.call(GARDEN_MEETINGS,r.routine_id)&&GARDEN_MEETINGS[r.routine_id]===r.activity)||(r.place_options[0]==="ostensjovannet"&&Object.prototype.hasOwnProperty.call(BIRD_MEETINGS,r.routine_id)&&BIRD_MEETINGS[r.routine_id]===r.activity))).filter(r=>{
+ const bindings=proposals.rows.filter(r=>r.status==="place_proposed"&&r.place_options?.length===1&&((r.location_category_id==="park"&&((ACTIVITIES.has(r.activity)&&(r.place_options[0]===PLACE&&r.activity!=="søndagstur"||r.place_options[0]===SECOND&&r.activity==="søndagstur"))||(r.place_options[0]==="akerselva"&&RIVER_ACTIVITIES.has(r.activity)&&Object.prototype.hasOwnProperty.call(RIVER_MEETINGS,r.routine_id))||(r.place_options[0]==="vigelandsparken"&&Object.prototype.hasOwnProperty.call(VIGELAND_MEETINGS,r.routine_id)&&VIGELAND_MEETINGS[r.routine_id]===r.activity)||(r.place_options[0]==="botanisk_hage"&&Object.prototype.hasOwnProperty.call(GARDEN_MEETINGS,r.routine_id)&&GARDEN_MEETINGS[r.routine_id]===r.activity)||(r.place_options[0]==="ostensjovannet"&&Object.prototype.hasOwnProperty.call(BIRD_MEETINGS,r.routine_id)&&BIRD_MEETINGS[r.routine_id]===r.activity)))||(r.location_category_id==="culture"&&r.place_options[0]==="deichman_bjorvika"&&Object.prototype.hasOwnProperty.call(LIBRARY_MEETINGS,r.routine_id)&&LIBRARY_MEETINGS[r.routine_id]===r.activity))).filter(r=>{
   const p=population.find(p=>p.candidate_id===r.candidate_id),q=p?.routines.find(q=>q.routine_id===r.routine_id);
-  return !!q&&q.activity===r.activity&&q.location_category_id==="park"&&!names.has(norm(p.name))&&!ids.has(norm(p.candidate_id))&&!ids.has(norm("npc:"+p.candidate_id))&&profileNames.get(norm(p.name))===1;
+  return !!q&&q.activity===r.activity&&q.location_category_id===r.location_category_id&&!names.has(norm(p.name))&&!ids.has(norm(p.candidate_id))&&!ids.has(norm("npc:"+p.candidate_id))&&profileNames.get(norm(p.name))===1;
  });
- const meetingBindings=bindings.map(r=>({...r,meetingPlace:r.place_options[0]==="akerselva"?RIVER_MEETINGS[r.routine_id]:r.place_options[0]==="ostensjovannet"?"ostensjovannet_fugletarn":r.place_options[0],river:r.place_options[0]==="akerselva",departure:["akerselva","vigelandsparken","botanisk_hage","ostensjovannet"].includes(r.place_options[0])}));
+ const meetingBindings=bindings.map(r=>({...r,meetingPlace:r.place_options[0]==="akerselva"?RIVER_MEETINGS[r.routine_id]:r.place_options[0]==="ostensjovannet"?"ostensjovannet_fugletarn":r.place_options[0],river:r.place_options[0]==="akerselva",departure:["akerselva","vigelandsparken","botanisk_hage","ostensjovannet","deichman_bjorvika"].includes(r.place_options[0])}));
  const reconciledIds=[...new Set(bindings.map(r=>r.candidate_id))],pilot=population.filter(p=>reconciledIds.includes(p.candidate_id));
  const enabled=()=>w.CIVICATION_POPULATION_INVITATIONS_ENABLED===true;
  function getCharacterDirectoryData(){return enabled()?{source,population:pilot,reconciledIds:reconciledIds.slice(),placeNames:{...placeNames}}:null;}
@@ -69,14 +71,19 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
     // Authored alternating family weekends: first simulation week available.
     if(a.candidate_id==="candidate_private_b02_003"&&Math.floor((c.dayIndex-1)/7)%2===1)return false;
    }
+   // Simulated public lobby arrival, not a confirmed real event or ticket.
+   if(b.meetingPlace==="deichman_bjorvika"){
+    const weekend=weekday==="saturday"||weekday==="sunday",open=weekend?600:480,close=weekend?1080:1320;
+    if(start<open||start+routine.duration_minutes>close)return false;
+   }
    return c.currentMinutes>=start&&c.currentMinutes<start+Math.min(10,routine.duration_minutes);
-  })).map(a=>({routine_id:a.routine_id,occurrence_day_index:c.dayIndex,status:"confirmed",contact_allowed:true,activity_id:(meetingBindings.some(b=>b.routine_id===a.routine_id&&b.river)?"simulated_river_departure:":here.placeId==="vigelandsparken"?"simulated_vigeland_departure:":here.placeId==="botanisk_hage"?"simulated_garden_departure:":here.placeId==="ostensjovannet_fugletarn"?"simulated_quiet_bird_hide:":"simulated_park_walk:")+a.routine_id,location_id:"place:"+here.placeId,location_category_id:"park"}));
+  })).map(a=>({routine_id:a.routine_id,occurrence_day_index:c.dayIndex,status:"confirmed",contact_allowed:true,activity_id:(meetingBindings.some(b=>b.routine_id===a.routine_id&&b.river)?"simulated_river_departure:":here.placeId==="vigelandsparken"?"simulated_vigeland_departure:":here.placeId==="botanisk_hage"?"simulated_garden_departure:":here.placeId==="ostensjovannet_fugletarn"?"simulated_quiet_bird_hide:":here.placeId==="deichman_bjorvika"?"simulated_library_arrival:":"simulated_park_walk:")+a.routine_id,location_id:"place:"+here.placeId,location_category_id:here.placeId==="deichman_bjorvika"?"culture":"park"}));
   const relationships={};for(const id of reconciledIds){const fid="npc:"+id,r=w.CivicationFriendMessages?.getSocialRelationship?.(fid);if(r)relationships[fid]=r;}
   return {context:{dayIndex:c.dayIndex,weekday,time,phase,locationId:"place:"+here.placeId,playerPresent:true,locationVerified:true,verifiedBindings,reconciledIds},relationships};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
- // simulated public park. Reply is an authored simulation policy, never a
+ // simulated public meeting area. Reply is an authored simulation policy, never a
  // response from an actual person. Distant relations remain filtered out.
  function greet(eventId){
   const x=context(),bridge=w.CivicationFriendMessages;
