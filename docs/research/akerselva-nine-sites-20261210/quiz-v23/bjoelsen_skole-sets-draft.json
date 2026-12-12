@@ -7,13 +7,13 @@
   "sources": {
     "src_bjoelsen_skole_01": {
       "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "School's own history, paragraphs on early years, occupation and renovation, opened 2026-12-12. Source page reopened; package remains provisional."
     },
     "src_bjoelsen_skole_02": {
       "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Oslo byleksikon, paragraphs on buildings, occupation, gardens and school bands, opened 2026-12-12. Source page reopened; package remains provisional."
     }
   },
   "sets": [
@@ -45,7 +45,6 @@
           "question_type": "fact",
           "emne_id": "em_utdanning_utdanningshistorie",
           "source": [
-            "src_bjoelsen_skole_01",
             "src_bjoelsen_skole_02"
           ],
           "source_origin": "external",
@@ -73,7 +72,6 @@
           "question_type": "fact",
           "emne_id": "em_utdanning_utdanningshistorie",
           "source": [
-            "src_bjoelsen_skole_01",
             "src_bjoelsen_skole_02"
           ],
           "source_origin": "external",
@@ -503,7 +501,7 @@
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_bjoelsen_skole_17",
-          "claim_basis": "Den lille hagen var avskilt fra skolegården."
+          "claim_basis": "Den tidlige skolehagen lå nord for skolegården langs Bjølsengata, atskilt med mur og uværsskur."
         },
         {
           "id": "bjoelsen_skole_q_18",
@@ -512,25 +510,25 @@
           "targetId": "bjoelsen_skole",
           "placeId": "bjoelsen_skole",
           "question_scope": "place",
-          "question": "Hva forteller opplysningen om 4.–7. trinn ved Engebråten om organiseringen av rehabiliteringen?",
+          "question": "Hva skjedde med skolebygningen etter at Røde Kors hadde brukt den til mottaksarbeid?",
           "options": [
-            "Skolekretsen ble permanent flyttet",
-            "Samtlige elever var flyttet til samme sted",
-            "Midlertidige lokaler ble brukt for en avgrenset del av skolen",
-            "Bygningen ble tatt ut av skolebruk for godt"
+            "Den ble permanent omgjort til sykehus",
+            "Den ble tatt i bruk som brannstasjon",
+            "Den ble igjen tatt i bruk til undervisning",
+            "Den ble erstattet av et nytt skolebygg"
           ],
-          "answer": "Midlertidige lokaler ble brukt for en avgrenset del av skolen",
+          "answer": "Den ble igjen tatt i bruk til undervisning",
           "answerIndex": 2,
-          "knowledge": "Det er dokumentert hvilke klassetrinn som brukte Engebråten. Opplysningen gir ikke alene grunnlag for å beskrive alle de andre klassetrinnenes lokaler.",
+          "knowledge": "Oslo byleksikon oppgir at skolen igjen kunne brukes til undervisning i november 1945, etter perioden med mottak av flyktninger og frigitte fanger.",
           "difficulty": 3,
-          "question_type": "analysis",
+          "question_type": "context",
           "emne_id": "em_utdanning_skoleledelse_organisasjon",
           "source": [
-            "src_bjoelsen_skole_01"
+            "src_bjoelsen_skole_02"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_bjoelsen_skole_18",
-          "claim_basis": "Mellomtrinnets midlertidige lokaler var en del av organiseringen under arbeidet."
+          "claim_basis": "Skolebygningen ble igjen tatt i bruk til undervisning i november 1945 etter Røde Kors' mottaksarbeid."
         },
         {
           "id": "bjoelsen_skole_q_19",
@@ -632,6 +630,7 @@
     "Utdanning har aktiv faglig grunnstruktur, men ingen quizProduction-mål eller adaptive profiler i det undersøkte supersetet. Ingen teoretiker eller hook er oppdiktet.",
     "Question field shape checked; no canonical ID registry audit or source brief builder execution. Stored quiz IDs are proposed, not activated. Knowledge explanations included, but canonical Knowledge units and QuizCard not created.",
     "Existing V22 candidates preserved; rewrites are mapped to the old candidate IDs in the source-brief draft. Exact category profile and source review gates remain pending.",
-    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required."
+    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
+    "V26: Both sources cover the 2008–2010 exterior work and 2015–2017 interior renovation; the school history explicitly mentions ventilation. School history says 1911 for the later wing, Oslo byleksikon 1913; exact year excluded. Architect and style are supported by Oslo byleksikon, not the school history."
   ]
 }
