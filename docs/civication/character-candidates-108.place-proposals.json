@@ -6,25 +6,24 @@
   "note": "Forslag til fiktive aktiviteter ved eksisterende History Go-steder. Ingen påstand om faktisk arrangement, åpningstid, pris, fysisk tilstedeværelse eller NPC-aktivering. Konkrete forekomster krever separat verifisering.",
   "counts": {
     "routines": 216,
-    "with_place_proposals": 181,
-    "unresolved": 35,
+    "with_place_proposals": 188,
+    "unresolved": 28,
     "distinct_places": 32,
-    "characters_with_proposals": 106,
+    "characters_with_proposals": 107,
     "confirmed_occurrences": 0
   },
   "checks": {
-    "all_216": true,
-    "unique_routines": true,
-    "unique_places": true,
-    "all_in_manifest": true,
-    "verified_coordinates": true,
-    "valid_references": true,
-    "no_invented_occurrences": true,
-    "partition": true,
-    "prior_links_preserved": true,
-    "prior_place_records_preserved": true,
-    "all_routines_preserved": true,
-    "delta_matches": true
+    "all216": true,
+    "uniqueRoutines": true,
+    "uniquePlaces": true,
+    "previousLinksPreserved": true,
+    "priorPlaceFieldsPreserved": true,
+    "unchangedRoutines": true,
+    "validRefs": true,
+    "noConfirmed": true,
+    "delta": true,
+    "adrian": true,
+    "sourceEvidence": true
   },
   "places": [
     {
@@ -110,13 +109,24 @@
         "historieforedrag",
         "historisk foredrag",
         "vitenskapsforedrag",
-        "kartforedrag"
+        "kartforedrag",
+        "modellverksted"
       ],
       "reason": "Bibliotek og formidlingsarena; ingen konkrete arrangementer eller gruppetilbud er bekreftet.",
       "name": "Deichman Bjørvika",
       "source_path": "data/places/by/oslo/places/deichman_bjorvika.json",
       "source_blob_sha": "4dda1ea9d095e098c83d15c181a81a3fae2b18cc",
-      "coordinate_status": "verified"
+      "coordinate_status": "verified",
+      "additional_activity_evidence": [
+        {
+          "place": "deichman_bjorvika",
+          "activities": [
+            "modellverksted"
+          ],
+          "source": "https://doga.no/forbilder-og-eksempler/deichman-bjorvika",
+          "caveat": "Verksted og 3D-utskrift er dokumentert. Det konkrete modellprosjektet, opplæring, utstyr og bestilling må avklares."
+        }
+      ]
     },
     {
       "place": "nasjonalmuseet",
@@ -308,13 +318,27 @@
       "place": "sognsvann",
       "category": "park",
       "activities": [
-        "søndagstur"
+        "søndagstur",
+        "sykkeltur",
+        "sykling"
       ],
       "reason": "Tilgjengelig turvei; føre og tilgjengelighet må avklares.",
       "name": "Sognsvann",
       "source_path": "data/places/natur/oslo/sognsvann.json",
       "source_blob_sha": "6994ea21bd9ef2a8925a22f1c256a97d393913a1",
-      "coordinate_status": "verified_geometry"
+      "coordinate_status": "verified_geometry",
+      "additional_activity_evidence": [
+        {
+          "place": "sognsvann",
+          "activities": [
+            "sykkeltur",
+            "sykling"
+          ],
+          "source": "https://www.skiforeningen.no/utimarka/omrader/nordmarka-syd/sykkelruter/sognsvann-hammeren/",
+          "caveat": "Sognsvann er startpunkt for Ankerveien mot Hammeren, ikke sykkelrunden rundt vannet. Føre og fremkommelighet må avklares; Oslo kommune fraråder sykling på grusstien rundt vannet.",
+          "extra_source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/sognsvann/"
+        }
+      ]
     },
     {
       "place": "cinemateket_oslo",
@@ -744,8 +768,10 @@
       "routine_id": "candidate_private_b02_012:0",
       "activity": "sykkeltur",
       "location_category_id": "park",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "sognsvann"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -913,8 +939,10 @@
       "routine_id": "candidate_private_b02_020:0",
       "activity": "modellverksted",
       "location_category_id": "culture",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "deichman_bjorvika"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1041,8 +1069,10 @@
       "routine_id": "candidate_academic_b03_002:0",
       "activity": "sykkeltur",
       "location_category_id": "park",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "sognsvann"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1427,8 +1457,10 @@
       "routine_id": "candidate_health_b04_002:0",
       "activity": "sykkeltur",
       "location_category_id": "park",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "sognsvann"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1776,8 +1808,10 @@
       "routine_id": "candidate_health_b04_018:1",
       "activity": "sykkeltur",
       "location_category_id": "park",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "sognsvann"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1966,8 +2000,10 @@
       "routine_id": "candidate_public_b05_009:1",
       "activity": "sykling",
       "location_category_id": "park",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "sognsvann"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2548,8 +2584,10 @@
       "routine_id": "candidate_culture_b06_018:1",
       "activity": "sykkeltur",
       "location_category_id": "park",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "sognsvann"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
