@@ -4,9 +4,10 @@
 const kinds={park_walk:"shared_walk",park_training:"shared_training",library_shared_read:"shared_reading"};
 const durations={park_walk:30,park_training:30,library_shared_read:45};
 function receiptId(a){return "population-completed:"+a.id;}
+/** @param {{appointment?: any, clock?: any, confirmation?: any}} [options] */
 function completionPatch({appointment:a,clock,confirmation:c}={}){
  const fail=reason=>({ok:false,reason});
- if(!a||a.status!=="confirmed"||!Object.hasOwn(kinds,a.kind)||a.costMinor!==0||a.currency!=="NOK"||a.durationMinutes!==durations[a.kind]||a.endMinute-a.startMinute!==a.durationMinutes||a.start_absolute_minute!==(a.dayIndex-1)*1440+a.startMinute||a.end_absolute_minute!==(a.dayIndex-1)*1440+a.endMinute||a.startMinute<0||a.endMinute>=1440||a.id!=="population-appointment:"+a.occurrence_id)return fail("unsupported_appointment");
+ if(!a||a.status!=="confirmed"||!Object.prototype.hasOwnProperty.call(kinds,a.kind)||a.costMinor!==0||a.currency!=="NOK"||a.durationMinutes!==durations[a.kind]||a.endMinute-a.startMinute!==a.durationMinutes||a.start_absolute_minute!==(a.dayIndex-1)*1440+a.startMinute||a.end_absolute_minute!==(a.dayIndex-1)*1440+a.endMinute||a.startMinute<0||a.endMinute>=1440||a.id!=="population-appointment:"+a.occurrence_id)return fail("unsupported_appointment");
  if(!clock||clock.startDateISO!==a.calendar_anchor||clock.dayIndex!==a.dayIndex)return fail("wrong_day");
  const history=clock.leisureHistory??[];
  if(!Array.isArray(history))return fail("history_unavailable");
