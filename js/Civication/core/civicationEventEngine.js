@@ -1902,7 +1902,9 @@ if (Array.isArray(ev.choices) && ev.choices.length) {
     }
 
     else if (window.CivicationState.getActivePosition()) {
-      const suppressImmediateFollowup = this.__civiSuppressImmediateFollowup === true || isDailyWorkdayEvent(ev);
+      const suppressImmediateFollowup = this.__civiSuppressImmediateFollowup === true ||
+        isDailyWorkdayEvent(ev) ||
+        window.CivicationWorkdayRuntime?.isWorkdayActive?.() === true;
       if (window.DEBUG) {
         console.debug("[CivicationEventEngine] answer followup decision", {
           mailId: ev.id || eventId,

@@ -64,6 +64,15 @@ async function run() {
   assert.strictEqual(result.legacyImmediateFollowupEnqueued, false, 'suppressed daily mail should not report enqueue');
   assert.strictEqual(called, false, 'suppressed daily mail should not call enqueueImmediateFollowupEvent');
 
+  global.CivicationWorkdayRuntime = { isWorkdayActive: () => true };
+  engine = makeEngine(event('shift_intro'));
+  called = false;
+  engine.enqueueImmediateFollowupEvent = async () => { called = true; return true; };
+  result = await engine.answer('shift_intro', 'A');
+  assert.strictEqual(result.ok, true);
+  assert.strictEqual(called, false, 'the shift already supplies the next work assignment');
+  delete global.CivicationWorkdayRuntime;
+
   global.weekKey = () => '2026-W50';
   global.CivicationState.setActivePosition(null);
   global.CivicationState.setState({ stability: 'FIRED' });
