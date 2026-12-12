@@ -1,0 +1,155 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "c0e2d8370077da1e53d23108cee183e28edef62c",
+  "records": [
+    {
+      "id": "st_operahuset_apning_2008",
+      "type": "cultural",
+      "year": 2008,
+      "episode": "2008-04-12",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_operahuset.json",
+      "place_open_path": "data/runtime/place-open/operahuset.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_det_norske_teatret_teaterstriden_1913",
+      "type": "cultural",
+      "year": 1913,
+      "episode": "1913-10-13",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_det_norske_teatret.json",
+      "place_open_path": "data/runtime/place-open/det_norske_teatret.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_litteraturhuset_apner_2007",
+      "type": "cultural",
+      "year": 2007,
+      "episode": "2007-10-05",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_litteraturhuset.json",
+      "place_open_path": "data/runtime/place-open/litteraturhuset.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_rikshospitalet_universitetssykehus_1826",
+      "type": "historical_event",
+      "year": 1826,
+      "episode": "1826-10-16",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_rikshospitalet.json",
+      "place_open_path": "data/runtime/place-open/rikshospitalet.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_universitetets_gamle_hovedbygning_kunnskapsstat_1852",
+      "type": "historical_event",
+      "year": 1852,
+      "episode": "1852",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_universitetets_gamle_hovedbygning.json",
+      "place_open_path": "data/runtime/place-open/universitetets_gamle_hovedbygning.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "University: anchor episode in documented completion year 1852, correct Wergmann name.",
+    "Rikshospitalet: distinguish plans of 1820 and 1825.",
+    "Det Norske Teatret: distinguish opening night 6 October from protests 13 October and opposing sides.",
+    "Litteraturhuset: specify public opening."
+  ]
+}
