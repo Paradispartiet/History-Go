@@ -1,0 +1,162 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "9ff6be18676005573f9fbf7ae90f42620290c035",
+  "records": [
+    {
+      "id": "st_barcode_debate",
+      "type": "political",
+      "year": 2007,
+      "episode": "2007-02",
+      "score": {
+        "narrative": 4,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_barcode.json",
+      "place_open_path": "data/runtime/place-open/barcode.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_barcode_transform",
+      "type": "turning_point",
+      "year": 2007,
+      "episode": "2007",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_barcode.json",
+      "place_open_path": "data/runtime/place-open/barcode.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_munch_ekely_night_ride",
+      "type": "personal",
+      "year": 1916,
+      "episode": "1916",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [
+        "Munch-biografier",
+        "Formidlingsstoff fra Munchmuseet"
+      ],
+      "source_path": "data/stories/stories_edvard_munch.json",
+      "place_open_path": "data/runtime/place-open/munch_museet.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_munch_tyveriet_2004",
+      "type": "crime",
+      "year": 2004,
+      "episode": "2004-08-22",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [
+        {
+          "title": "Arkiv: Dagsavisen 22.08.2004"
+        }
+      ],
+      "source_path": "data/stories/stories_munch_museet.json",
+      "place_open_path": "data/runtime/place-open/munch_museet.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_vg_huset_tabloid_digital_dognrytme_1994",
+      "type": "publishing",
+      "year": 1995,
+      "episode": "1995-10-10",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_vg_huset.json",
+      "place_open_path": "data/runtime/place-open/vg_huset.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Barcode: 2007 building completion per developer and contractor, retain different political and construction episodes.",
+    "Ekely: retain existing place_id and legacy ID, no geography reassignment; cite original testament.",
+    "Munch theft: remove unverified security changes.",
+    "VG: avoid unsupported succession of occupants in Akersgata 34."
+  ]
+}
