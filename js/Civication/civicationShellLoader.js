@@ -428,6 +428,35 @@
     doc.dispatchEvent(new Event("DOMContentLoaded", { bubbles: true }));
   }
 
+  async function startPopulationPilot() {
+    const w=/** @type {any} */ (globalScope);
+    if(new URLSearchParams(w.location?.search||"").get("populationPilot")!=="1")return false;
+    // The flag is enabled only after all pilot data and scripts load.
+    try{
+      await loadScripts([
+        "js/Civication/systems/civicationPopulationSchedule.js",
+        "js/Civication/systems/civicationPopulationTimeline.js",
+        "js/Civication/systems/civicationPopulationEncounters.js",
+        "js/Civication/ui/CivicationPopulationCharacterCard.js",
+        "js/Civication/ui/CivicationPopulationDirectory.js",
+        "js/Civication/systems/civicationPopulationRuntimeAdapter.js",
+        "js/Civication/ui/CivicationPopulationPilotUI.js"
+      ]);
+      const entries={source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json"};
+      const data=Object.fromEntries(await Promise.all(Object.entries(entries).map(async ([key,url])=>{
+        const response=await w.fetch(url);if(!response.ok)throw Error("Pilot data: "+key);return [key,await response.json()];
+      })));
+      w.CivicationPopulationRuntimeAdapter=w.CivicationPopulationRuntimeAdapterFactory.create(w,data);
+      w.CIVICATION_POPULATION_INVITATIONS_ENABLED=true;
+      w.CivicationPopulationPilotUI.start();
+      return true;
+    }catch(error){
+      w.CIVICATION_POPULATION_INVITATIONS_ENABLED=false;
+      console.warn("[CivicationShellLoader] population pilot disabled",error);
+      return false;
+    }
+  }
+
   async function startDayLayer() {
     try {
       await loadScripts(DAY_SCRIPTS);
@@ -466,6 +495,7 @@
     }
 
     await startDayLayer();
+    await startPopulationPilot();
     return true;
   }
 
