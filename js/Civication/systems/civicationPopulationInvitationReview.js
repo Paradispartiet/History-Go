@@ -18,6 +18,7 @@ function view(offers,now,placeNames={}){
   return {id:o.offer_id,friendId:o.friendId,friendName:o.name,title:o.name+" inviterer deg",body:o.message,activity:o.activity,placeId:o.place_id,placeName:isText(placeNames[o.place_id])?placeNames[o.place_id]:null,dayIndex:Math.floor(o.earliest_start_absolute_minute/DAY)+1,startLabel:fmt(o.earliest_start_absolute_minute),endLabel:fmt(o.earliest_start_absolute_minute+o.duration_minutes),durationMinutes:o.duration_minutes,priceStatus:"unverified",status:expired?"expired_preview":"preview_only",options,interactive:false,productionMessage:false};
  }).sort((a,b)=>a.dayIndex-b.dayIndex||a.startLabel.localeCompare(b.startLabel)||a.id.localeCompare(b.id));
 }
+/** @param {{offer?: any, now?: any, choice?: any, proposedStart?: any, history?: any, validation?: any}} [options] */
 function reviewResponse({offer,now,choice,proposedStart,history,validation}={}){
  const reject=reason=>({ok:false,reason,persisted:false,charged:false});
  if(!valid(offer)||!isMinute(now)||now<offer.offered_absolute_minute||!Array.isArray(history))return reject("invalid_offer");
