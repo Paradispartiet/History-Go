@@ -1,0 +1,202 @@
+{
+  "placeId": "fossveien_elvestrekning",
+  "status": "candidate_fauna_mapping_materialized_pending_visual_and_runtime_review",
+  "checkedAt": "2026-12-06",
+  "canonicalLocator": {
+    "lat": 59.9232309947939,
+    "lon": 10.753360734775319,
+    "radius": 150,
+    "scope": {
+      "method": "clipped_river_geometry_matching_documented_street_extent",
+      "streetIdentity": {
+        "name": "Fossveien",
+        "sourceProvider": "manual_research",
+        "sourceUrl": "https://oslobyleksikon.no/side/Fossveien",
+        "documentedExtent": "fra Nordre gate til Seilduksgata",
+        "osmWayId": 3235603,
+        "northEndpointNodeId": 12534281,
+        "seilduksgataWayId": 3235625
+      },
+      "riverWayId": 80915045,
+      "southBoundary": {
+        "name": "Grünerbrua / Nordre gate",
+        "crossingWayId": 4826556,
+        "lat": 59.921142237224046,
+        "lon": 10.7539976558539
+      },
+      "internalCrossings": [
+        {
+          "crossingWayId": 457755404,
+          "lat": 59.92247257693518,
+          "lon": 10.752662749501532
+        },
+        {
+          "crossingWayId": 4826557,
+          "lat": 59.924084784555404,
+          "lon": 10.753001550289818
+        }
+      ],
+      "northBoundary": {
+        "name": "Bro ved Kunsthøgskolen / Seilduksgata-scope",
+        "crossingWayId": 3236542,
+        "lat": 59.92537617029916,
+        "lon": 10.75322552870322,
+        "endpointToBridgePathLengthM": 80.4,
+        "endpointToBridgeWaySequence": [
+          {
+            "wayId": 941452472,
+            "wayName": null,
+            "highway": "service"
+          },
+          {
+            "wayId": 941452473,
+            "wayName": null,
+            "highway": "service"
+          },
+          {
+            "wayId": 72141365,
+            "wayName": null,
+            "highway": "footway"
+          },
+          {
+            "wayId": 72141363,
+            "wayName": null,
+            "highway": "steps"
+          },
+          {
+            "wayId": 457755401,
+            "wayName": null,
+            "highway": "cycleway"
+          }
+        ]
+      },
+      "clippedLengthM": 584.8
+    }
+  },
+  "rejectedLegacyQuery": {
+    "lat": 59.9218,
+    "lon": 10.7391,
+    "radius": 130,
+    "centerDistanceMetres": 810,
+    "sourceFile": "data/natur/nature_place_map_candidates.json",
+    "reason": "Wrong geographic query centre; examples explicitly name Hammersborg/Stensberggata. All three candidate taxa rejected for this place.",
+    "rejectedSpecies": [
+      {
+        "id": "emne_flora_villkarse",
+        "name": "Villkarse",
+        "confidence": "low",
+        "examples": [
+          {
+            "year": 2007,
+            "precision": 7,
+            "locality": "Hammersborg, vis-a-vis Stenbergg 15A. Ugress i barlind-bed.",
+            "source": "Naturhistorisk Museum - UiO"
+          }
+        ]
+      },
+      {
+        "id": "emne_fauna_taarnseiler",
+        "name": "Tårnseiler",
+        "confidence": "low",
+        "examples": [
+          {
+            "year": 2024,
+            "precision": 25,
+            "locality": "Stensberggata, St. Hanshaugen, Oslo, Os",
+            "source": "Birdlife Norge"
+          }
+        ]
+      },
+      {
+        "id": 32575,
+        "name": "blåpraktvannymfe",
+        "confidence": "low",
+        "examples": [
+          {
+            "year": 2022,
+            "precision": 10,
+            "locality": "Stenberggata 15 / 17, Oslo, Os",
+            "source": "Norsk entomologisk forening"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "source": "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6",
+    "title": "Fisketrapp i Akerselva ved Nedre Foss. Tetthet av ungfisk og gytegroper før og etter trappeåpning",
+    "publicationYear": 2016,
+    "observationYear": 2015,
+    "method": "Snorkling og elektrofiske",
+    "geographicScope": "Delstrekning 2: Nedre Foss–Seilduksfossen i rapportens navnebruk.",
+    "mapPage": 13,
+    "gytefiskPage": 23,
+    "juvenileTablePage": 24,
+    "stationNumbers": [
+      4,
+      5,
+      6
+    ],
+    "scopeNote": "Figure 1 places stations 4–6 between the two waterfalls. This is reach-level historical evidence, not a precise GPS observation or a current abundance estimate.",
+    "pdf": "https://kudos.dfo.no/dokument/67abfab5-3ce8-4d06-94e4-edde7773c0d6/filer/493dd956-2776-4788-92eb-55092d62da2d.pdf"
+  },
+  "species": [
+    {
+      "id": "emne_fauna_laks",
+      "name": "Laks",
+      "latin": "Salmo salar",
+      "evidence": "101 laksunger fanget på delstrekning 2 i oktober 2015; gytefisk observert ved snorkling.",
+      "stationCounts": [
+        50,
+        28,
+        23
+      ],
+      "limitation": "Rapporten vurderer naturlig rekruttering som sannsynlig for årsungene, men utsettinger gjør opphavet til eldre fisk usikkert."
+    },
+    {
+      "id": "emne_fauna_orret",
+      "name": "Ørret",
+      "latin": "Salmo trutta",
+      "evidence": "Sjøørret observert ved snorkling på delstrekning 2 i 2015.",
+      "limitation": "Sjøørret og stasjonær ørret er samme art. Undersøkelsen kan ikke sikkert skille opphavet til ungfisk."
+    }
+  ],
+  "registry": {
+    "file": "data/natur/fauna/fisk_etne.json",
+    "canonicalIds": [
+      "emne_fauna_laks",
+      "emne_fauna_orret"
+    ],
+    "conflict": "Existing species cards are Etne-specific, including explicit statements that the Oslo observation is not documented by that card. Reuse canonical taxon IDs, do not duplicate or present Etne observations as Oslo observations.",
+    "reusedIds": [
+      "emne_fauna_laks",
+      "emne_fauna_orret"
+    ],
+    "etneEvidencePreserved": true,
+    "assetReview": "Both originals downloaded and validated; uncropped WebP derivatives committed by run 47630024772. Candidate registry binds reference images with disclosure and credit. Visual browser review pending."
+  },
+  "newerReport": {
+    "url": "https://www.nhm.uio.no/forskning/ressurser/publikasjoner/nhm-rapporter/nhm-rapport-108-2022.pdf",
+    "pages": [
+      9,
+      12,
+      17
+    ],
+    "limit": "2021 fixed-station survey uses a different sampling network and does not establish contemporary abundance on the exact 2015 reach. Names Seilduksfossen and Øvre Foss differ between sources; use explicit research reach."
+  },
+  "remaining": [
+    "Verify exact research station map against canonical geometry before release (PDF not accessible in current web retrieval; previously reviewed report evidence retained).",
+    "Regenerate runtime, check actual app and transfer only after core workflow completes.",
+    "Review rendered fauna cards and ensure source disclosure visible on all surfaces."
+  ],
+  "candidateMapping": {
+    "placeFile": "data/places/natur/oslo/places_oslo_natur_akerselvarute/fossveien_elvestrekning.json",
+    "mapFile": "data/natur/nature_oslo_expansion_place_map.json",
+    "ids": [
+      "emne_fauna_laks",
+      "emne_fauna_orret"
+    ],
+    "flora": [],
+    "activeInProduction": false
+  }
+}

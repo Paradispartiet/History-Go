@@ -1,0 +1,175 @@
+# Nature modal stacking and stable deterministic output; no metadata-only bot commit.
+name: Fossveien isolated canonical regeneration
+on:
+  push:
+    branches: [work/fossveien-isolated-20261209]
+    paths: ['.github/workflows/fossveien-isolated-regeneration-20261209.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fossveien-isolated-regeneration-20261209
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      tested_sha: ${{ steps.generated.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Verify candidate before generation
+        run: |
+          node --check js/stories/stories_loader.js
+          node --check js/ui/place-card.js
+          node --experimental-strip-types --test tests/story-illustration-renderer.test.mjs tests/fossveien-quiz-migration.test.mjs
+          cp data/knowledge/knowledge_units.generated.json /tmp/fossveien-previous-knowledge.json
+      - name: Regenerate canonical data on the isolated branch
+        run: |
+          npm run knowledge:canonical:write
+          HG_FOSSVEIEN_VERIFY_KNOWLEDGE=1 node --test tests/fossveien-quiz-migration.test.mjs
+          npm run knowledge:canonical:check
+          npm run places:index:build
+          npm run places:index:check
+          npm run civication:history-people:build
+          npm run civication:history-people:check
+          npm run place-open:build
+          npm run place-open:check
+          node scripts/materialize-natur-final-registry.mjs
+          node --test tests/fagverk-release-manifest.test.mjs
+          node scripts/build-fagverk-release-manifest.mjs
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts --check
+          npm run epoker:places:build
+          npm run epoker:places:check
+          node scripts/audit-place-images.mjs --mode=all --report=/tmp/fossveien-image-audit.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const path='data/places/place_image_backlog_summary.json';
+          const old=JSON.parse(fs.readFileSync(path,'utf8'));
+          const a=JSON.parse(fs.readFileSync('/tmp/fossveien-image-audit.json','utf8'));
+          const previous=JSON.stringify([old.totalPlaces,old.summary,old.byCategory]);
+          old.totalPlaces=a.totalPlaces;
+          old.summary={validLocal:a.summary.local,validRemote:a.summary.remote,optionalMissing:a.summary.optional,missing:a.summary.missing,invalidLocalPath:a.summary.invalid,remaining:a.summary.missing+a.summary.invalid};
+          old.byCategory=Object.fromEntries(Object.entries(a.byCategory).map(([k,v])=>[k,{total:v.total,valid:v.local+v.remote,optional:v.optional,missing:v.missing,invalid:v.invalid}]));
+          if(previous!==JSON.stringify([old.totalPlaces,old.summary,old.byCategory])){
+            old.generatedAt='2026-12-10';
+            old.generatedFromCommit=process.env.GITHUB_SHA;
+            old.note='Avstemt mot full bildeaudit etter Fossveien-integrering.';
+            fs.writeFileSync(path,JSON.stringify(old,null,2)+'\n');
+          }
+          JS
+          node scripts/audit-place-images.mjs --mode=all --verify-summary=data/places/place_image_backlog_summary.json
+          node --input-type=module <<'JS'
+          import { buildQuizProductionContext, writeJson } from './scripts/quiz-production-lib.mjs';
+          const root=process.cwd();
+          const artifact=await buildQuizProductionContext({root,categoryId:'politikk',targetId:'regjeringskvartalet'});
+          await writeJson(root,'data/quiz/production_context/politikk/regjeringskvartalet.json',artifact);
+          JS
+          npm run audit:quiz-production-context
+          npm run audit:quiz-progression
+          npm run audit:quiz-theory-binding
+      - name: Guard existing Knowledge and Fossveien runtime references
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+          const previous=read('/tmp/fossveien-previous-knowledge.json').units;
+          const current=read('data/knowledge/knowledge_units.generated.json').units;
+          const byId=new Map(current.map(u=>[u.knowledge_unit_id,u]));
+          for(const u of previous){
+            const next=byId.get(u.knowledge_unit_id);
+            assert.ok(next,'Missing existing Knowledge ID: '+u.knowledge_unit_id);
+            for(const q of u.quiz_refs||[]) assert.ok(next.quiz_refs.includes(q),'Lost quiz reference: '+q);
+          }
+          const runtime=read('data/runtime/place-open/fossveien_elvestrekning.json');
+          assert.equal(runtime.place.id,'fossveien_elvestrekning');
+          assert.equal(runtime.place.fagverk.status,'curated');
+          assert.ok(runtime.people.some(p=>p.id==='anne_bolette_holsen'));
+          assert.ok(runtime.fauna.some(p=>p.id==='emne_fauna_laks'));
+          assert.ok(runtime.fauna.some(p=>p.id==='emne_fauna_orret'));
+          assert.ok(runtime.stories.some(s=>s.id==='st_fossveien_elvestrekning_elva_mellom_byggene'&&s.title==='Fra seilduk til arbeiderboliger'));
+          assert.equal(runtime.leksikon[0].facts.length,6);
+          assert.equal(runtime.leksikon[0].chronology.length,9);
+          assert.ok(runtime.place.popupDesc.includes('produksjonen flyttet ut av lokalene ved Akerselva'));
+          assert.ok(runtime.place.popupDesc.includes('fra 2010 var kunstutdanningene samlet i anlegget'));
+          assert.ok(!runtime.place.popupDesc.includes('1976'));
+          console.log('Preserved existing Knowledge IDs and quiz references:',previous.length,'; verified Fossveien runtime.');
+          JS
+      - name: Build deploy-critical Place Sheet bundle
+        run: npm run build:web
+      - name: Commit only expected generated outputs
+        id: generated
+        env:
+          TARGET_BRANCH: work/fossveien-isolated-20261209
+        run: |
+          python3 - <<'PY'
+          import subprocess, re, sys
+          changed=subprocess.check_output(['git','status','--porcelain','-z','--untracked-files=all']).decode().split('\0')
+          allowed=re.compile(r'^(data/knowledge/[^/]+\.generated\.json|reports/knowledge-(?:id-backfill|contract-audit|universe-readers)\.json|data/places/places_index\.json|data/Civication/historyPeople_index\.json|data/runtime/.+\.json|data/fagverk/fagverk_release\.json|data/Civication/scenarioPeople/generated/politikk\.json|data/Civication/scenarioPeople_index\.json|data/epoker/epoke-place-index\.json|data/places/place_image_backlog_summary\.json|data/quiz/production_context/politikk/regjeringskvartalet\.json|dist/web/place-unified-surface\.js(?:\.map)?)$')
+          files=[]
+          for entry in filter(None,changed):
+              state,path=entry[:2],entry[3:]
+              if 'D' in state or 'R' in state or 'C' in state or not allowed.fullmatch(path):
+                  sys.exit('Unexpected generated change: '+repr(entry))
+              files.append(path)
+          if not files: print('All generated files already current')
+          if files: subprocess.run(['git','add','--',*files],check=True)
+          print('Validated output scope:',len(files),'files')
+          PY
+          git diff --cached --check
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Regenerate Fossveien Knowledge and runtime with preservation checks'
+            git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          fi
+
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  browser:
+    needs: regenerate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: phone-390
+            engine: chromium
+          - mode: ipad-webkit-834
+            engine: webkit
+          - mode: desktop-1440
+            engine: chromium
+    env:
+      HG_FOSSVEIEN_BROWSER_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.regenerate.outputs.tested_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install only the required browser
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Build and exercise the real app
+        run: |
+          npm run build:web
+          node tests/fossveien-real-app-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fossveien-qa-${{ matrix.mode }}
+          path: artifacts/fossveien_elvestrekning-real-app/
+          if-no-files-found: warn
