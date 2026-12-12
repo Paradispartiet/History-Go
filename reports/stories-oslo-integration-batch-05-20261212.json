@@ -1,0 +1,160 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "1a4a8e94d5eeaea90c98c8b25ac2338f2874441a",
+  "records": [
+    {
+      "id": "st_alna_bryn_fossen_som_formet_industrien_og_korridoren",
+      "type": "historical_event",
+      "year": 1889,
+      "episode": "1889",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_references_preserved_in_report": [
+        {
+          "title": "History Go: aktivt naturkart",
+          "url": "data/natur/nature_place_map.json"
+        },
+        {
+          "title": "History Go: fuglekart",
+          "url": "data/natur/nature_bird_place_map.json"
+        },
+        {
+          "title": "History Go: fremmedarter",
+          "url": "data/natur/flora/fremmedarter.json"
+        },
+        {
+          "title": "History Go: byfugler",
+          "url": "data/natur/fauna/fugler_by.json"
+        },
+        {
+          "title": "History Go: våtmarks- og skogsfugler",
+          "url": "data/natur/fauna/fugler_vatmark_og_skog.json"
+        },
+        {
+          "title": "NIVA: Naturrestaurering er løsningen for Alnaelva",
+          "url": "https://www.niva.no/nyheter/naturrestaurering-er-losningen-for-oslos-mest-forurensede-elv"
+        },
+        {
+          "title": "Oslo kommune: innsjøer og elver",
+          "url": "https://www.oslo.kommune.no/english/welcome-to-oslo/daily-life-in-oslo/enjoying-the-outdoors/explore-oslo-s-lakes-rivers/"
+        },
+        {
+          "title": "Artsdatabanken: Kjempebjørnekjeks",
+          "url": "https://lister.artsdatabanken.no/fremmedartslista/2023/300"
+        }
+      ],
+      "source_path": "data/stories/stories_alna_bryn.json",
+      "place_open_path": "data/runtime/place-open/alna_bryn.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_torggata_blad_alternativ_offentlighet_2007",
+      "type": "cultural",
+      "year": 2007,
+      "episode": "2007",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_references_preserved_in_report": [],
+      "source_path": "data/stories/stories_torggata_blad.json",
+      "place_open_path": "data/runtime/place-open/torggata_blad.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_middelalder_oslo_ruinene_der_oslo_begynte",
+      "type": "historical_event",
+      "year": 1970,
+      "episode": "1970–1971",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_references_preserved_in_report": [],
+      "source_path": "data/stories/stories_middelalder_oslo.json",
+      "place_open_path": "data/runtime/place-open/middelalder_oslo.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_ruth_maier_minne_dagbok_og_deportasjon",
+      "type": "tragedy",
+      "year": 1942,
+      "episode": "1942-11-26",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_references_preserved_in_report": [],
+      "source_path": "data/stories/stories_ruth_maier_minne.json",
+      "place_open_path": "data/runtime/place-open/ruth_maier_minne.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 4,
+    "post_change_three_layer_parity": 4,
+    "relation_comparisons": 28,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Bryn: use second half of 1920s because sources differ on 1926/1928.",
+    "Clemenskirken: year 1970 matches archaeological main episode; date of medieval stone church cautiously expressed.",
+    "Torggata Blad and Ruth Maier: align main episode with historical anchor year, preserving subsequent publication history."
+  ]
+}
