@@ -1,0 +1,54 @@
+name: Sync reviewed portrait branches with latest main
+on:
+  push:
+    branches: ['people/integration-sync-runner-20261212']
+    paths: ['.github/workflows/people-integration-sync.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: people/eight-portraits-reconciled-20261212
+            source: f8dd2c01e9ee8d357a368c83cb323295186291f0
+            files: 23
+          - target: people/25-portraits-reconciled-20261212
+            source: cabe9a16349cf50d59f2bf5df0b92976ac334784
+            files: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.target }}
+          fetch-depth: 0
+      - name: Preserve exact reviewed files and latest main
+        env:
+          TARGET: ${{ matrix.target }}
+          SOURCE: ${{ matrix.source }}
+          EXPECTED_COUNT: ${{ matrix.files }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          oldbase=af2b29ce264e0eaba98dc402a1fe781a1832884c
+          newbase=64345d83ebba12c0629d8399657fdba2cc815d1b
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$newbase"
+          git diff --name-only "$oldbase" "$SOURCE" | LC_ALL=C sort > /tmp/expected
+          test "$(wc -l < /tmp/expected)" -eq "$EXPECTED_COUNT"
+          git diff --name-only "$oldbase" "$newbase" | LC_ALL=C sort > /tmp/mainchanges
+          test -z "$(comm -12 /tmp/expected /tmp/mainchanges)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff --no-edit "$newbase"
+          git diff --name-only "$newbase" HEAD | LC_ALL=C sort > /tmp/actual
+          diff -u /tmp/expected /tmp/actual
+          while IFS= read -r path; do
+            test "$(git rev-parse "$SOURCE:$path")" = "$(git rev-parse "HEAD:$path")"
+          done < /tmp/expected
+          git diff --check "$newbase" HEAD
+          git push origin "HEAD:refs/heads/$TARGET"
+          git rev-parse HEAD
