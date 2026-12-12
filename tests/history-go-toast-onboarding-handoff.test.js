@@ -483,15 +483,18 @@ test("Only an ordinary entry offers the generic welcome, without silencing Civic
   civi.context.CivicationCalendar = {getClock:()=>({currentMinutes:1070})};
   const visit=()=>civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("jordal_amfi");
   const departure="Snart tid for avreise til Vålerenga – Lillehammer.";
-  const options={key:"civication:departure:28:jordal_vif_lillehammer_20261217"};
+  let shown=0;
+  const options={key:"civication:departure:28:jordal_vif_lillehammer_20261217",onShown(){shown++;}};
   civi.context.showToast("Privat melding fra en venn");
   civi.context.showToast(departure,options);
   civi.tick(260);
   visit();
+  assert.equal(shown,0,"a queued reminder has not been displayed");
   assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"queued notice is not carried");
   civi.toast.children[0].on_click();
   civi.tick(120);
   assert.equal(civi.toastText(),departure);
+  assert.equal(shown,1);
   visit();
   assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,departure);
 

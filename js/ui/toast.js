@@ -125,6 +125,7 @@ function showToastNow(msg, ms = null, options = {}) {
     compact: options.compact === true || (options.compact !== false && compactByDuration)
   });
   t.style.display = "block";
+  try { options.onShown?.(); } catch (error) { console.warn("[HGToastRuntime]", error); }
 
   const duration = Number.isFinite(ms) ? Number(ms) : getToastDuration(msg);
   if (duration > 0) t._hide = setTimeout(finishToast, duration);

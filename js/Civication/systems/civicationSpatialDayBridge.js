@@ -1177,7 +1177,7 @@
     }).join("")+'</ul>';
   }
   // Toast only while the game is open; the inline agenda remains visible
-  // on every render. A new runtime may announce an imminent departure again.
+  // on every render. Only a displayed reminder is remembered across reloads.
   const cultureDepartureNotices=new Set();
   const cultureDepartureToastKey=(dayIndex,id)=>"civication:departure:"+dayIndex+":"+id;
   /** @param {Array<{id:string,dayIndex:number,title:string,agendaStatus:string}>} [rows] */
@@ -1187,11 +1187,19 @@
     for(const q of rows){
       if(!["depart_soon","depart_now","late"].includes(q.agendaStatus))continue;
       const key=q.dayIndex+":"+q.id+":"+q.agendaStatus;
-      if(cultureDepartureNotices.has(key))continue;
+      const calendar=W.CivicationCalendar;
+      const flag="departure_notice:"+key;
+      if(cultureDepartureNotices.has(key)||calendar?.hasDailyFlag?.(flag))continue;
       const message=q.agendaStatus==="late"?"Du rekker ikke "+q.title+" til fots etter dagens anslag."
         :q.agendaStatus==="depart_now"?"Dra nå til "+q.title+" (gangtidsanslag)."
         :"Snart tid for avreise til "+q.title+".";
-      try{W.showToast(message,null,{key:cultureDepartureToastKey(q.dayIndex,q.id)});cultureDepartureNotices.add(key);count++;}catch{}
+      try {
+        W.showToast(message,null,{key:cultureDepartureToastKey(q.dayIndex,q.id),onShown(){
+          if(calendar?.getClock?.()?.dayIndex===q.dayIndex)calendar.markDailyFlag?.(flag);
+        }});
+        cultureDepartureNotices.add(key);
+        count++;
+      } catch {}
     }
     return count;
   }

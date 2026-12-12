@@ -402,7 +402,7 @@
               if (a.homeVisitId) {
                 if (current.appointment.homeVisitId !== a.homeVisitId) return;
                 const departure = doc.querySelector('[data-civi-walk-action="visit_travel"][data-civi-walk-id="' + CSS.escape(a.homeVisitId) + '"]');
-                departure?.focus();
+                if (departure instanceof HTMLButtonElement) departure.focus();
                 return;
               }
               map.openPlannedPlace({ place_id: a.placeId, label: a.placeName, purpose: "activity" });

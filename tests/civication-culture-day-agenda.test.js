@@ -65,7 +65,8 @@ async function cross(id,from,to,first,second){
 async function main(){
   const match="intility_vif_rosenborg_20261205",show19="teknisk_vitenshow_20261219";
   const agenda=()=>bridge.cultureDayAgenda(),entry=()=>agenda()[0],notices=[];
-  window.showToast=message=>notices.push(message);
+  let shown;
+  window.showToast=(message,ms,options)=>{notices.push(message);shown=options.onShown;};
   state.updateWallet({balance:1000,nok_v1:{active:true,version:1,restaurantPurchases:[]}});
   day(1,"afternoon",900);
   assert.equal(agenda().length,0);
@@ -85,6 +86,12 @@ async function main(){
   assert.equal(bridge.notifyCultureDepartures(),1);
   assert.equal(bridge.notifyCultureDepartures(),0);
   assert.equal(notices.length,1);
+  assert.equal(cal.hasDailyFlag("departure_notice:1:"+match+":depart_soon"),false);
+  shown();
+  vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),context);
+  bridge=window.CivicationSpatialDayBridge;
+  assert.equal(bridge.notifyCultureDepartures(),0,"a displayed departure reminder stays quiet after reload");
+  assert.equal(entry().agendaStatus,"depart_soon","the agenda still offers the appointment");
   cal.setClock({currentMinutes:recommended});
   assert.equal(entry().agendaStatus,"depart_now");
   assert.equal(entry().minutesToDeparture,45);
