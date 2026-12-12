@@ -532,6 +532,46 @@
       catch { return {ok:false,reason:"storage"}; }
       return {ok:true,status:result.status,persisted:true,appointment_created:false,charged:false};
     },
+    // Calendar appointments remain in the canonical mailbox store, rather
+    // than being duplicated in a separate calendar database. Execution,
+    // payment and UI activation are deliberately not part of this pilot.
+    confirmPopulationAppointment(mailId) {
+      const adapter=window.CivicationPopulationRuntimeAdapter, api=window.CivicationPopulationAppointments;
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true||
+        !api?.appointmentForReview||!adapter?.confirmReviewedAppointment||!adapter?.getCalendarCommitments)
+        return {ok:false,reason:"not_enabled"};
+      const clock=window.CivicationCalendar?.getClock?.();
+      const store=migrateOldInboxIfNeeded();
+      const row=store.items.find(m=>m.id===mailId&&m.event?.id===mailId);
+      const p=row?.event?.populationReview;
+      if(!p||!["accept_review_requested","counter_review_requested"].includes(p.status))
+        return {ok:false,reason:"not_reviewed"};
+      const existing=Object.values(store.meta.populationAppointments||{});
+      if(existing.some(a=>a.occurrence_id===p.occurrenceId))return {ok:false,reason:"duplicate_appointment"};
+      const commitments=adapter.getCalendarCommitments(clock?.startDateISO);
+      if(!Array.isArray(commitments))return {ok:false,reason:"commitments_unavailable"};
+      const confirmation=adapter.confirmReviewedAppointment(p.offerId,p.startAbsoluteMinute,p.endAbsoluteMinute);
+      const current=window.CivicationCalendar?.getClock?.();
+      if(!clock||current?.startDateISO!==clock.startDateISO||api.absoluteMinute(current)!==api.absoluteMinute(clock))
+        return {ok:false,reason:"clock_changed"};
+      const result=api.appointmentForReview({row,clock,confirmation,commitments:[
+        ...commitments,...existing.filter(a=>a.calendar_anchor===clock.startDateISO&&a.status==="confirmed")
+      ]});
+      if(!result.ok)return result;
+      const appointment=result.appointment;
+      const next={...row,event:{...row.event,populationReview:{...p,status:"appointment_confirmed",appointmentId:appointment.id}}};
+      const ledger={...(store.meta.populationAppointments||{}),[appointment.id]:appointment};
+      try{saveStore({...store,meta:{...store.meta,populationAppointments:ledger},items:store.items.map(m=>m.id===mailId?next:m)});}
+      catch{return {ok:false,reason:"storage"};}
+      return {ok:true,appointment:{...appointment},persisted:true,charged:false};
+    },
+    getPopulationAppointmentsForDay(dayIndex) {
+      if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return [];
+      const clock=window.CivicationCalendar?.getClock?.(),api=window.CivicationPopulationAppointments;
+      if(!clock||!api?.project||!Number.isSafeInteger(dayIndex)||dayIndex!==clock.dayIndex)return [];
+      const store=migrateOldInboxIfNeeded();
+      return api.project(Object.values(store.meta.populationAppointments||{}),clock);
+    },
     getInbox() {
       const store = migrateOldInboxIfNeeded();
       return dedupeActiveInboxItems((store.items || []).filter((m) => !m.deleted && !m.archived))
