@@ -4,8 +4,8 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 
 const batch=process.argv[2];
-if(!['001','003','004','005','006','007'].includes(batch)) throw new Error('Explicit batch required');
-const expected={ '001':61, '003':29, '004':69, '005':41, '006':41, '007':47 }[batch];
+if(!['001','003','004','005','006','007','008'].includes(batch)) throw new Error('Explicit batch required');
+const expected={ '001':61, '003':29, '004':69, '005':41, '006':41, '007':47, '008':12 }[batch];
 const root='tmp/people-candidate-input/'+batch;
 const out='tmp/people-review-output/'+batch;
 const registry=JSON.parse(await fs.readFile(path.join(root,'data/people/people_image_candidates.json'),'utf8'));
@@ -15,7 +15,7 @@ const ranked=registry.filter(c=>ids.has(c.personId)&&c.approved===false&&c.quali
 const first=new Map();
 for(const c of ranked)if(!first.has(c.personId))first.set(c.personId,c);
 const top=[...first.values()].sort((a,b)=>a.personName.localeCompare(b.personName,'nb'));
-if(ids.size!==100||top.length!==expected||new Set(top.map(c=>c.personId)).size!==expected)throw new Error('Unexpected candidate scope');
+if(ids.size!==(batch==='008'?36:100)||top.length!==expected||new Set(top.map(c=>c.personId)).size!==expected)throw new Error('Unexpected candidate scope');
 if(top.some(c=>c.approved!==false||c.quality?.analysisStatus!=='complete'))throw new Error('Unexpected approval or analysis state');
 await fs.mkdir(path.join(out,'webp'), {recursive:true});
 const results = [];
@@ -93,7 +93,7 @@ for(let offset=0;offset<results.length;offset+=perSheet){
   }
   await sharp({create:{width:cols*w,height,channels:3,background:'#ffffff'}}).composite(composite).png().toFile(path.join(out,'review-sheet-'+String(offset/perSheet+1).padStart(2,'0')+'.png'));
 }
-const summary={batch,requested:100,selected:top.length,ready:results.filter(r=>r.file).length,failed:results.filter(r=>!r.file).length,
+const summary={batch,requested:ids.size,selected:top.length,ready:results.filter(r=>r.file).length,failed:results.filter(r=>!r.file).length,
   peopleWithoutCandidate:report.selectedPeople.filter(id=>!top.some(c=>c.personId===id)),
   allUnapproved:results.every(r=>!r.visuallyApproved&&!r.rightsApproved&&!r.runtimeRegistered),results};
 await fs.writeFile(path.join(out,'review.json'),JSON.stringify(summary,null,2)+'\n');
