@@ -51,7 +51,7 @@ jobs:
           const additions=current.filter(r=>!old.some(o=>o.personId===r.personId));
           for(const r of additions){
             const p=b.get(r.personId);
-            if(!p?.image||!p?.cardImage||!r.creator||!r.license||!r.sourcePage||!r.credit||!fs.existsSync(r.file.replace(/^\\//,'')))throw Error('Missing image/credit fields '+r.personId);
+            if(!p?.image||!p?.cardImage||!r.creator||!r.license||!r.sourcePage||!r.credit||typeof r.file!=='string'||!fs.existsSync(r.file.startsWith('/')?r.file.slice(1):r.file))throw Error('Missing image/credit fields '+r.personId);
           }
           const changed=after.filter(r=>JSON.stringify(r)!==JSON.stringify(a.get(r.id)));
           if(changed.length!==25||changed.some(r=>!additions.some(x=>x.personId===r.id)))throw Error('Unexpected runtime changes '+changed.length);
