@@ -113,7 +113,7 @@ for (const [index,step] of plan.sequence.entries()) {
 }
 for (const key of ['promoted','fired','stagnated']) assert.ok(plan.outcome_rules[key]);
 
-const expectedCounts = {job:4,people:4,conflict:1,story:1,event:1,micro:1,followup:1,knowledge:1,consequence:1};
+const expectedCounts = {job:5,people:4,conflict:1,story:1,event:1,micro:1,followup:1,knowledge:1,consequence:1};
 let total = 0;
 for (const type of TYPES) {
   const rel = `data/Civication/mailFamilies/kunst/${type}/${ROLE}_${type}.json`;
@@ -128,17 +128,31 @@ for (const type of TYPES) {
   for (const mail of mails) {
     assert.equal(mail.mail_type,type);
     assert.equal(mail.role_scope,ROLE);
-    assert.ok(mail.summary.length >= 650,`${mail.id}: summary ${mail.summary.length}`);
+    const isFinal = mail.id === 'publikum_formidling_job_neste_vakt_005';
+    if (isFinal) assert.equal(mail.planned_only,true);
+    assert.ok(mail.summary.length >= (isFinal ? 160 : 650),`${mail.id}: summary ${mail.summary.length}`);
     assert.equal(mail.situation.length,3);
     assert.equal(mail.choices.length,2);
     for (const choice of mail.choices) {
-      assert.ok(choice.reply.length >= 330,`${mail.id}/${choice.id}: reply ${choice.reply.length}`);
-      assert.ok(choice.feedback.length >= 390,`${mail.id}/${choice.id}: feedback ${choice.feedback.length}`);
+      assert.ok(choice.reply.length >= (isFinal ? 130 : 330),`${mail.id}/${choice.id}: reply ${choice.reply.length}`);
+      assert.ok(choice.feedback.length >= (isFinal ? 150 : 390),`${mail.id}/${choice.id}: feedback ${choice.feedback.length}`);
       assert.ok(Object.keys(choice.effects.stats).length >= 4);
     }
   }
 }
-assert.equal(total,15);
+assert.equal(total,16);
+const plannedJobs = plan.sequence.filter(step => step.type === 'job');
+const jobFamilies = read(`data/Civication/mailFamilies/kunst/job/${ROLE}_job.json`).families;
+const claimed = new Set();
+for (const step of plannedJobs) {
+  const available = jobFamilies.filter(family => step.allowed_families.includes(family.id))
+    .flatMap(family => family.mails).find(mail => !claimed.has(mail.id));
+  assert.ok(available, `museum work step ${step.step} must have its own case`);
+  claimed.add(available.id);
+}
+assert.equal([...claimed].at(-1),'publikum_formidling_job_neste_vakt_005');
+assert.ok(plannedJobs.slice(0,-1).every(step => !step.allowed_families.includes(plannedJobs.at(-1).allowed_families[0])));
+
 
 const manifest = read('data/Civication/roleModels/manifest.json');
 assert.equal(manifest.files.filter((rel) => rel === MODEL).length,1);

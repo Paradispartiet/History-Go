@@ -51,7 +51,7 @@
    * bor. Utføres av CivicationLifestoryActions (UI-laget). Ukjent type =>
    * FAIL FAST.
    */
-  const HANDLING_TYPES = ["velg_bosted", "aapne_butikk", "gaa_til_quiz", "aapne_karriere", "aapne_livsposisjoner", "gaa_til_byen", "gaa_til_debatt"];
+  const HANDLING_TYPES = ["velg_bosted", "aapne_butikk", "aapne_matplan", "gaa_til_quiz", "aapne_karriere", "aapne_livsposisjoner", "aapne_naermiljo", "aapne_spillvenner", "gaa_til_byen", "gaa_til_debatt"];
 
   /**
    * Gyldige livsstilstags på valg (valg.livsstil). Vokabularet er unionen av

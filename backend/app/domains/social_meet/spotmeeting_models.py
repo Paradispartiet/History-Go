@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from enum import StrEnum
 from uuid import UUID
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 
 from app.domains.social_meet.models import ApiModel
 
@@ -20,6 +21,7 @@ class SpotmeetingContextType(StrEnum):
     OBSERVATION = "observation"
     TOPIC = "topic"
     CIRCLE = "circle"
+    CIVICATION = "civication"
 
 
 class SpotmeetingInviteState(StrEnum):
@@ -85,12 +87,37 @@ class SpotmeetingContext(ApiModel):
             return value
         return value.strip()
 
+    @model_validator(mode="after")
+    def validate_civication_slot(self) -> SpotmeetingContext:
+        if self.context_type is not SpotmeetingContextType.CIVICATION:
+            return self
+        slot = re.fullmatch(r"st_hanshaugen_park:(\d{4}-\d{2}-\d{2}):([0-9]{4})", self.context_id)
+        if slot is None or not 900 <= int(slot[2]) <= 989:
+            raise ValueError("invalid Civication park slot")
+        date.fromisoformat(slot[1])
+        if (
+            self.source_surface != "civicationMinDag"
+            or self.title != "Civication · St. Hanshaugen park"
+            or self.reason != "Avtale på spillklokka, ikke et fysisk møte."
+        ):
+            raise ValueError("invalid Civication invitation text")
+        return self
+
 
 class CreateSpotmeetingInviteRequest(ApiModel):
     recipient_profile_id: UUID
     context: SpotmeetingContext
     preset_message_id: SpotmeetingPresetId
     idempotency_key: str = Field(min_length=8, max_length=180)
+
+    @model_validator(mode="after")
+    def validate_civication_preset(self) -> CreateSpotmeetingInviteRequest:
+        if (
+            self.context.context_type is SpotmeetingContextType.CIVICATION
+            and self.preset_message_id is not SpotmeetingPresetId.ROUTE_ONE_DAY
+        ):
+            raise ValueError("invalid Civication invitation preset")
+        return self
 
     @field_validator("idempotency_key", mode="before")
     @classmethod

@@ -121,6 +121,51 @@ check("buildFriendHomeModel håndterer manglende/feil homeId trygt", () => {
   assert.strictEqual(m2.found, false);
 });
 
+check("rute til simulert hjem bruker et offentlig nabolagspunkt uten å gjøre det til besøkssted", () => {
+  const landmarks = [
+    readJSON("data/places/by/oslo/places/birkelunden.json"),
+    readJSON("data/places/by/oslo/places/frogner_kirke.json")
+  ];
+  const getPublicPlace = id => landmarks.find(place => place.id === id);
+  const context = { friends, locations, getPublicPlace };
+  for (const [friendId, homeId, placeId, zone] of [
+    ["friend_demo_01", "friend_home_demo_01", "birkelunden", "grunerlokka"],
+    ["friend_demo_03", "friend_home_demo_03", "frogner_kirke", "frogner"]
+  ]) {
+    const target = eng.getFriendHomeTravelTarget(friendId, context);
+    const place = getPublicPlace(placeId);
+    assert.strictEqual(target.id, homeId);
+    assert.notStrictEqual(target.id, place.id);
+    assert.strictEqual(target.friendId, friendId);
+    assert.strictEqual(target.mapZone, zone);
+    assert.strictEqual(target.walkingAnchorPlaceId, place.id);
+    assert.strictEqual(target.lat, place.lat);
+    assert.strictEqual(target.lon, place.lon);
+    assert.strictEqual(target.approximate, true);
+    assert.strictEqual(target.visibility, "game_only");
+    assert.strictEqual(target.isPrivateRealAddress, false);
+    assert.ok(!("address" in target));
+  }
+  const oda = eng.getFriendHomeTravelTarget("friend_demo_04", context);
+  assert.strictEqual(oda.id, "friend_home_demo_01", "same simulated household");
+  assert.strictEqual(oda.friendId, "friend_demo_04", "an identity is not shared with the home");
+});
+
+check("manglende eller feil rutegrunnlag gir ikke et gjettet besøkspunkt", () => {
+  const getPublicPlace = id => ({ id, lat: 60.39, lon: 5.32, address: "not read" });
+  const context = { friends, locations, getPublicPlace };
+  for (const id of ["friend_demo_01", "friend_demo_02", "hg-sim:munch", "unregistered"]) {
+    assert.strictEqual(eng.getFriendHomeTravelTarget(id, context), null);
+  }
+  assert.strictEqual(eng.getFriendHomeTravelTarget("friend_demo_01", {
+    ...context, getPublicPlace: () => ({ id: "sofienbergparken", lat: 59.92, lon: 10.76 })
+  }), null);
+  assert.strictEqual(eng.getFriendHomeTravelTarget("friend_demo_01", {
+    ...context, getPublicPlace: () => null
+  }), null);
+  assert.strictEqual(eng.getFriendHomeTravelTarget("friend_demo_01"), null, "cold cache");
+});
+
 console.log("Civication – kartankere for alle phaseLocations (Del E)");
 
 check("hver phaseLocation kan løses til et kartanker (position eller mapZone-senter)", () => {

@@ -81,14 +81,17 @@ function check(name, fn) {
   }
 }
 
-const locations = readJSON("data/Civication/map/phaseLocations.json").phaseLocations;
+const park = readJSON("data/Civication/map/historyGoPlaceMapping.by.json").mappings.map_vigelandsparken;
+const locations = readJSON("data/Civication/map/phaseLocations.json").phaseLocations.concat([
+  { id: "place:" + park.historyGoPlaceId, label: park.name }
+]);
 const friends = readJSON("data/Civication/map/friends.json").friends;
 const snapshots = readJSON("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
 
 const { eng, layer, rel } = loadModules();
 
-function buildCard(friend, phase, relationship) {
-  const presence = eng.resolveFriendMapPresence(friend, phase, snapshots, 1);
+function buildCard(friend, phase, relationship, phaseSnapshots = snapshots) {
+  const presence = eng.resolveFriendMapPresence(friend, phase, phaseSnapshots, 1);
   const model = {
     locations,
     snapshotPhase: eng.normalizeSnapshotPhase(phase),
@@ -106,6 +109,7 @@ console.log("Vennens profilkort – struktur og innhold");
 check("kortet har de fem seksjonene (header/livstegn/figur/relasjon/handlinger)", () => {
   const html = buildCard(mariam, "morning");
   assert.ok(html.includes("Mariam Holt"), "navn mangler");
+  assert.ok(html.includes("Fiktiv spillfigur"), "kortet skiller simulering fra andre spillere");
   assert.ok(html.includes("Barista"), "rolle mangler");
   assert.ok(html.includes("Livstegn"), "Livstegn-seksjon mangler");
   assert.ok(html.includes("Figur"), "Figur-seksjon mangler");
@@ -114,10 +118,10 @@ check("kortet har de fem seksjonene (header/livstegn/figur/relasjon/handlinger)"
 });
 
 check("kortet bruker snapshot for den aktive fasen", () => {
-  // Mariams fritids-snapshot: park + 'tar en gåtur i parken etter vakt' + avslappet.
+  // Bruk det konkrete, kuraterte møtestedet i dagens faseplan.
   const html = buildCard(mariam, "leisure");
-  assert.ok(html.includes("Park"), "skal vise snapshot-stedet (Park)");
-  assert.ok(html.includes("tar en gåtur i parken etter vakt"), "skal vise snapshot-aktiviteten");
+  assert.ok(html.includes(park.name), "skal vise det kanoniske snapshot-stedet");
+  assert.ok(html.includes("går en tur blant skulpturene etter vakt"), "skal vise snapshot-aktiviteten");
   assert.ok(html.includes("avslappet"), "skal vise snapshot-stemningen");
   assert.ok(html.includes("Siste fritidsfase"), "skal vise siste-fase-status");
 });
@@ -168,8 +172,8 @@ check("'Fra faseplan'-linjen vises ikke uten resolvedFromLocationId", () => {
 });
 
 check("fallback til presence vises trygt når snapshot mangler", () => {
-  // Jonas har ingen leisure-snapshot -> faller tilbake til afternoon-presence.
-  const html = buildCard(jonas, "leisure");
+  // Test den bevisst manglende snapshoten, selv når dagens data har fått en.
+  const html = buildCard(jonas, "leisure", undefined, []);
   assert.ok(html.includes("Arbeidsplass"), "fallback-sted (Arbeidsplass) mangler");
   assert.ok(html.includes("rydder etter dagens leveranser"), "fallback-aktivitet mangler");
   assert.ok(/ikke live-posisjon/i.test(html), "disclosure skal også vises ved fallback");

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -89,12 +90,8 @@ class FakeInviteRepository:
         self.last_transition = (current_state, next_state)
         if self.transition_returns_none:
             return None
-        self.record = _record(
-            sender_auth_user_id=self.record.sender_auth_user_id,
-            recipient_auth_user_id=self.record.recipient_auth_user_id,
-            sender_profile_id=self.record.sender_profile_id,
-            recipient_profile_id=self.record.recipient_profile_id,
-            invite_id=self.record.invite_id,
+        self.record = replace(
+            self.record,
             state=next_state,
             version=self.record.version + 1,
             sync_version=self.record.sync_version + 1,
@@ -222,6 +219,36 @@ def test_recipient_accepts_pending_invite_and_interaction_is_revalidated() -> No
         SpotmeetingInviteState.ACCEPTED,
     )
     assert len(guard.calls) == 1
+
+
+def test_civication_sender_cannot_accept_and_agreement_is_not_attendance() -> None:
+    service, repository, _, guard, sender, recipient = _service()
+    repository.record = replace(
+        repository.record,
+        context_type=SpotmeetingContextType.CIVICATION,
+        context_id="st_hanshaugen_park:2026-12-09:0980",
+        context_title="Civication · St. Hanshaugen park",
+        context_reason="Avtale på spillklokka, ikke et fysisk møte.",
+        source_surface="civicationMinDag",
+        preset_message_id=SpotmeetingPresetId.ROUTE_ONE_DAY,
+    )
+    ref = repository.record.invite_id
+    with pytest.raises(SocialMeetDomainError):
+        service.accept_invite(sender.auth_user_id, ref, now=NOW)
+    guard.error = SocialMeetDomainError(code="interaction_blocked", detail="Blocked")
+    with pytest.raises(SocialMeetDomainError):
+        service.accept_invite(recipient.auth_user_id, ref, now=NOW)
+    assert repository.record.state is SpotmeetingInviteState.PENDING
+    guard.error = None
+    accepted = service.accept_invite(recipient.auth_user_id, ref, expected_version=1, now=NOW)
+    assert accepted.state is SpotmeetingInviteState.ACCEPTED
+    assert accepted.actor_can_act.can_complete is False
+    assert accepted.context.context_type is SpotmeetingContextType.CIVICATION
+    assert service.list_inbox(sender.auth_user_id, now=NOW).invites[0].context == accepted.context
+    with pytest.raises(SocialMeetDomainError):
+        service.complete_invite(sender.auth_user_id, ref, now=NOW)
+    cancelled = service.cancel_invite(sender.auth_user_id, ref, expected_version=2, now=NOW)
+    assert cancelled.state is SpotmeetingInviteState.CANCELLED
 
 
 def test_sender_cannot_accept_or_decline_pending_invite() -> None:

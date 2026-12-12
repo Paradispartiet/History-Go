@@ -192,11 +192,248 @@
       "step": 16,
       "type": "job",
       "phase": "mastery",
-      "step_goal": "Før publikumsmøteloggen gjennom job med synlig behov, faglig grunnlag, tilgjengelighet, sikkerhetsgrense, ventepunkt, eskalering og neste eier.",
+      "step_goal": "Bruk erfaringene fra en tidligere omvisning til å utbedre neste og gi verten som overtar en konkret beskjed.",
       "allowed_families": [
-        "publikum_formidling_job"
+        "publikum_formidling_neste_vakt"
       ],
       "fallback_types": []
     }
-  ]
+  ],
+  "planned_shift_followup": {
+    "mail_id": "publikum_formidling_people_seniorformidler_001",
+    "step_index": 1,
+    "previous_mail_id": "publikum_formidling_job_ukjent_proveniens_001",
+    "subject": "Hva sier vi til den neste gruppa?",
+    "summary": "Før neste omvisning ber Sara deg om å prøve én setning ved bildet.",
+    "situation": [
+      "Sara venter ved bildet før den første gruppa kommer. Hun ber deg prøve det du vil si når noen spør hvordan bildet kom hit.",
+      "Kortet gir dere året museet overtok bildet. Det står fremdeles ikke hvem som hadde det før. Dere kan øve på å si begge deler eller la spørsmålet ligge i denne omvisningen."
+    ],
+    "opening_by_choice": {
+      "A": "Sara har sett spørsmålet du noterte om bildet på forrige vakt. «Bra at du lot det stå åpent. Hva sier vi hvis den neste gruppa spør om det samme?»",
+      "B": "Sara spør hva den forrige gruppa fikk høre om bildet. Du fortalte det du trodde var mest sannsynlig. Nå vil hun at dere prøver ut en setning de neste vertene også kan stå inne for."
+    },
+    "choice_copy": {
+      "A": {
+        "label": "Si hva kortet bekrefter, og la resten stå åpent",
+        "reply": "«Her står det når museet overtok bildet. Hvem som hadde det før, vet jeg ikke.»",
+        "feedback": "Sara ber deg beholde akkurat det skillet i omvisningen. Spørsmålet om de tidligere eierne kan fortsatt undersøkes."
+      },
+      "B": {
+        "label": "Hold deg til det dere kan se i bildet",
+        "reply": "«Jeg lar eierhistorien ligge i dag. Vi kan begynne med det alle kan se her.»",
+        "feedback": "Sara går med på å begynne med bildet. Hun minner deg om at dere fortsatt trenger et svar hvis noen spør direkte."
+      }
+    }
+  },
+  "after_plan_work": {
+    "requires_answered_mail_id": "publikum_formidling_job_neste_vakt_005",
+    "first_shift": {
+      "id": "publikum_formidling_vakt_forste_gruppe",
+      "mail_type": "job",
+      "mail_family": "publikum_formidling_vanlige_vakter",
+      "from": "Jon",
+      "place_id": "tilgjengelighet_og_gruppetilpasningsbord",
+      "subject": "Prøv det før vi gjør det fast",
+      "situation": [
+        "Jon står med ei ny gruppe ved skranken. Han har lest beskjeden din, men vet ikke om løsningen passer like godt for dem som kommer i dag.",
+        "I stedet for å gjøre gårsdagens løsning til fast regel kan dere prøve den én gang til. Det er nok å spørre hvor folk vil stå eller sitte, og om de både ser og hører. Ingen trenger å forklare hvorfor.",
+        "Du har ansvar for å ta imot neste gruppe. Jon kan gjennomføre prøven eller overta ved skranken mens du går inn i salen."
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "label": "La Jon prøve og be ham notere hva som fungerte",
+          "feedback": "Jon prøver opplegget og noterer at de bakerste ba om en pause før de gikk videre. Du beholder løsningen som et forslag, med plass til å justere tempoet.",
+          "effect": 1,
+          "effects": {
+            "stats": {
+              "quality": 2,
+              "trust": 1,
+              "energy": 0
+            }
+          }
+        },
+        {
+          "id": "B",
+          "label": "Bli med gruppa selv og la Jon ta imot den neste",
+          "feedback": "Du får sett hvordan gruppa stiller seg når du slutter å peke og begynner å snakke. Jon holder inngangen i gang, men dere må ta gjennomgangen sammen senere.",
+          "effect": 1,
+          "effects": {
+            "stats": {
+              "quality": 2,
+              "trust": 2,
+              "energy": -1
+            }
+          }
+        }
+      ],
+      "opening_by_choice": {
+        "A": "Jon bretter ut skissa av den nye plasseringen ved bildet. «Denne gir mening. Men vil den fungere for en større gruppe også?»",
+        "B": "«Jeg har sjekket det rolige rommet», sier Jon. «Vi kan starte der igjen. Spørsmålet er hvor mye tid vi rekker å få foran bildet etterpå.»"
+      },
+      "handoff_by_choice": {
+        "A": "Jon har lagt en lapp på skranken. «De bakerste ba om en pause før vi skiftet rom. Jeg har lagt inn et stopp i opplegget for neste gruppe. Vent med å gå videre til du ser at alle er med.»",
+        "B": "Jon har lagt en lapp på skranken. «Jeg ba Amal ta inngangen mens vi går gjennom det du så i går. Kan du vise meg hvor du sluttet å peke og begynte å snakke? Jeg har lyst til å prøve det selv.»"
+      }
+    },
+    "rotation": [
+      {
+        "id": "publikum_formidling_vakt_stille_start",
+        "mail_type": "job",
+        "mail_family": "publikum_formidling_vanlige_vakter",
+        "from": "Amal",
+        "place_id": "omvisning_og_formidlingsflate",
+        "subject": "En benk og et spørsmål",
+        "situation": [
+          "En besøkende blir sittende på benken lenge etter at de andre har gått. Hun spør om det er lov å bare bli der litt til.",
+          "Om ti minutter kommer neste omvisning. Det er god plass nå, men rommet fylles fort når en gruppe stopper. Amal spør om dere bør flytte omvisningens første stopp."
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "La henne sitte og flytt første stopp",
+            "feedback": "Hun blir sittende. Du møter gruppa i neste rom, der det er plass til alle, men må forklare sammenhengen med bildet dere gikk forbi.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "trust": 2,
+                "energy": -1,
+                "quality": 1
+              }
+            }
+          },
+          {
+            "id": "B",
+            "label": "Behold stoppet og avklar hvor gruppa kan stå",
+            "feedback": "Du forteller når gruppa kommer, og lar henne velge om hun vil bli. Hun sitter videre. Du må bruke litt tid på å samle gruppa på den andre siden av benken.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "trust": 1,
+                "energy": 0,
+                "quality": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "publikum_formidling_vakt_to_grupper",
+        "mail_type": "job",
+        "mail_family": "publikum_formidling_vanlige_vakter",
+        "from": "Jon",
+        "place_id": "publikumsinngang_og_vertskapspunkt",
+        "subject": "To grupper, én dør",
+        "situation": [
+          "En gruppe har kommet for tidlig, den andre har allerede lagt jakkene i garderoben. Begge venter på beskjed fra deg.",
+          "Jon har plass til den ene ved skranken. Den andre kan starte med å se på inngangsbildet, så lenge ingen blir stående i veien for dem som skal ut."
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Hold avtalte tider og gi den tidlige gruppa en kort oppstart",
+            "feedback": "Folk får noe å se på mens de venter. Du må passe klokka, men gruppa som hadde avtalt tid kommer inn som lovet.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "quality": 2,
+                "trust": 1,
+                "energy": -1
+              }
+            }
+          },
+          {
+            "id": "B",
+            "label": "Bytt rekkefølge hvis begge gruppelederne er enige",
+            "feedback": "Den tidlige gruppa kommer raskere inn. Den andre får litt lenger pause, men begge lederne vet nå når de skal videre.",
+            "effect": 1,
+            "effects": {
+              "stats": {
+                "quality": 1,
+                "trust": 2,
+                "energy": -1
+              }
+            }
+          }
+        ],
+        "handoff_by_choice": {
+          "A": "Jon har lagt om velkomsten for grupper som kommer tidlig. «Hvis jeg har ledig tid, tar jeg dem med bort til inngangsbildet mens de venter. Da får den andre gruppa gå inn når vi har lovet.»",
+          "B": "Jon har skrevet opp tidene til begge gruppene på samme ark. «Det fungerte å bytte i går fordi begge lederne visste hva de sa ja til. Neste gang avklarer vi med begge før vi gir noen en ny tid.»"
+        },
+        "next_shift_by_choice": {
+          "A": {
+            "case_id": "publikum_formidling_vakt_stille_start",
+            "situation": [
+              "En besøkende blir sittende på benken etter at de andre har gått. Hun spør om hun kan bli litt til.",
+              "Jon har allerede tatt den neste gruppa med bort til inngangsbildet. Dere kan bruke velkomsten der som første stopp, eller la gruppa komme inn når du har funnet en plass som ikke stenger rundt benken."
+            ],
+            "choices": [
+              {
+                "id": "A",
+                "label": "La Jon ta første stopp ved inngangsbildet",
+                "feedback": "Hun får sitte i ro. Du møter gruppa ved inngangsbildet og tar den videre derfra. Bildet ved benken får dere komme tilbake til hvis det blir plass.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 2,
+                    "energy": -1,
+                    "quality": 1
+                  }
+                }
+              },
+              {
+                "id": "B",
+                "label": "Klargjør plass i salen mens Jon tar velkomsten",
+                "feedback": "Du spør om hun vil bli sittende når gruppa kommer. Hun vil det. Med Jon i inngangen rekker du å finne en plass til gruppa på motsatt side før dere begynner.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 1,
+                    "energy": 0,
+                    "quality": 1
+                  }
+                }
+              }
+            ]
+          },
+          "B": {
+            "case_id": "publikum_formidling_vakt_stille_start",
+            "situation": [
+              "En besøkende sitter igjen på benken. «Kan jeg bare bli her litt til?» spør hun.",
+              "Jon peker på arket med tidene. Gruppa har fått beskjed om å møte utenfor denne salen. Han kan ta imot der som avtalt, men dere må velge hvor første stopp skal være før gruppa kommer."
+            ],
+            "choices": [
+              {
+                "id": "A",
+                "label": "Ta imot som avtalt, men legg første stopp til neste rom",
+                "feedback": "Gruppa slipper å lete etter verten. Du forklarer hvorfor dere går videre før dere stopper, og lar den besøkende sitte i fred.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 2,
+                    "energy": -1,
+                    "quality": 1
+                  }
+                }
+              },
+              {
+                "id": "B",
+                "label": "Behold møtestedet og finn plass på den andre siden av benken",
+                "feedback": "Gruppa møter til avtalt tid. Du viser dem hvor de kan stå uten å stenge rundt benken, og sier til den besøkende at hun gjerne kan bli sittende.",
+                "effect": 1,
+                "effects": {
+                  "stats": {
+                    "trust": 1,
+                    "energy": 0,
+                    "quality": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
 }

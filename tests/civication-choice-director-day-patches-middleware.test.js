@@ -118,7 +118,7 @@ function makeEngine() {
   inbox = [{ status: "pending", event: pendingEvent }];
   active = null;
   phaseMutations = 0;
-  windowObject.CivicationLifestoryUI = { isJoblessRhythmPilot: () => true };
+  windowObject.CivicationLifestoryUI = { usesJoblessPrivateFallback: () => true };
   const privateAnswer = await entries[0].fn(
     { engine: makeEngine(), eventId: pendingEvent.id, choiceId: "B" },
     async () => ({ ok: true, feedback: "fixture", effect: 1 })

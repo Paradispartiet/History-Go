@@ -109,31 +109,29 @@
     {
       "id": "private_afternoon_venn_004",
       "topic": "venner",
-      "subject": "En venn vil finne på noe",
-      "summary": "En venn foreslår å møtes. Du velger om ettermiddagen får plass til det.",
+      "subject": "En liten tur med selskap?",
+      "summary": "Du har lyst på selskap en ettermiddag. Det kan begynne med en enkel idé.",
       "situation": [
-        "En venn spør om dere skal ta en kaffe eller en tur senere.",
-        "Det er ikke noe stort, bare et ønske om litt tid sammen.",
-        "Sosial tid koster litt overskudd, men gir ofte mer tilbake."
+        "Du kommer på hvor godt det er å gå med noen som ikke har det travelt.",
+        "Du får lyst på en sånn tur selv. Ikke en hel kveld å få til, bare et sted å gå og noen å gå med."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Si ja og avtal noe konkret · 5 spillmin",
+          "label": "Tenk ut en kort tur du kan foreslå · 5 spillmin",
           "duration_minutes": 5,
-          "reply": "Jeg sier ja og foreslår et tidspunkt.",
+          "reply": "Jeg tenker ut en kort runde som ikke krever mye planlegging.",
           "effect": 1,
           "tags": ["venner", "sosialt liv", "psyke"],
-          "feedback": "Du har noe å se frem til. Det løfter dagen litt."
+          "feedback": "Du vet hva du vil foreslå. Ingen avtale er lagt inn."
         },
         {
           "id": "B",
-          "label": "Foreslå heller en annen dag · 2 spillmin",
-          "duration_minutes": 2,
-          "reply": "Jeg tar det gjerne, men litt senere i uka.",
+          "label": "La ettermiddagen stå åpen",
+          "reply": "Jeg trenger ikke fylle resten av ettermiddagen.",
           "effect": 0,
           "tags": ["venner", "personlig kalender"],
-          "feedback": "Du holder døra åpen uten å strekke deg for langt i dag."
+          "feedback": "Du kan fortsatt ta et initiativ en annen dag."
         }
       ]
     },
@@ -173,29 +171,30 @@
       "topic": "kultur",
       "requiresAnyProfileTags": ["culture", "kunst", "litteratur"],
       "weightFrom": ["privatePhaseWeights.culture", "capital.cultural"],
-      "subject": "En liten kulturell omvei",
-      "summary": "Ruta hjem kan legges forbi et sted som pleier å gi deg noe.",
+      "subject": "Steder du vil tilbake til",
+      "summary": "Du vurderer å bruke en liten pause på et sted du har lagret i History Go.",
       "situation": [
-        "På vei gjennom byen passerer du strøket der du har samlet flere av stedene dine.",
-        "En bokhandel, et galleri eller et vindu du liker å se inn i ligger noen minutter unna.",
-        "Små kulturelle omveier er blitt en del av hvem du er."
+        "Du blar tilbake til stedene du har lagret i History Go.",
+        "Noen har du besøkt. Andre husker du bare fra et bilde eller en setning du leste.",
+        "Du kan lese litt mer om ett av dem hvis du har tid."
       ],
       "choices": [
         {
           "id": "A",
-          "label": "Ta omveien innom",
-          "reply": "Jeg tar den lille omveien og ser innom.",
+          "label": "Les om et lagret sted · 10 spillmin",
+          "duration_minutes": 10,
+          "reply": "Jeg bruker ti minutter på å lese om et av stedene.",
           "effect": 1,
           "tags": ["kultur", "fritid", "psyke"],
-          "feedback": "Ti minutter der inne, og du går ut litt rikere."
+          "feedback": "Nå vet du hva du vil se etter neste gang du er der."
         },
         {
           "id": "B",
-          "label": "Gå rett hjem i dag",
-          "reply": "Jeg går rett hjem i dag.",
+          "label": "La det ligge i dag",
+          "reply": "Jeg tar det en annen gang.",
           "effect": 0,
           "tags": ["tempo"],
-          "feedback": "Stedet står der fortsatt neste gang du går forbi."
+          "feedback": "Stedet ligger fortsatt i samlingen din."
         }
       ]
     },

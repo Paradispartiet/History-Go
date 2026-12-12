@@ -23,7 +23,7 @@ test("canonical Note, Observation and Routes APIs load before place selection", 
   assert.ok(routes > placeCard && routes < routerStart, "Routes available before the first routed place");
   assert.equal((app.match(/loadScriptOnce\("js\/routes\.js/g) || []).length, 1, "one route-runtime load");
   assert.match(card, /function bindFooterActionsOnce\(\)/);
-  assert.match(card, /function getFooterActionPlace\(\)/);
+  assert.match(card, /function getFooterActionPlace\(allowPendingPlaceRoute = false\)/);
   assert.match(card, /document\.addEventListener\("click", \(e\) => \{/);
   assert.doesNotMatch(card, /btn(?:Quiz|Route|Note|Obs)\.onclick\s*=/);
   assert.match(card, /window\.handlePlaceNote\(place\)/);
@@ -172,6 +172,37 @@ test("all four always-present footer actions respond before and after selection,
     press("pcRoute");
     w.document.querySelector('[data-route-action="go"]').click();
     assert.equal(calls.route.at(-1), "stortorget");
+
+    // On a direct-link reload the map can reset the visible card between
+    // two pointer events. Routes belongs to the explicit, known route.
+    w.document.getElementById("placeCard").dataset.currentPlaceId = "";
+    w.HGAppRouter.parseHash = () => ({name:"place",params:["torggata"]});
+    press("pcRoute");
+    assert.ok(w.document.querySelector("#pcRouteMenu"));
+    w.document.querySelector('[data-route-action="go"]').click();
+    assert.equal(calls.route.at(-1), "torggata");
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "a plain History Go quiz must use the active card");
+    w.HGCivicationMode = { hasOwnedMapReturn: () => false, isMapArrivalRoute: () => true };
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "another tab cannot use the detour fallback");
+    w.HGCivicationMode = { hasOwnedMapReturn: () => true, isMapArrivalRoute: () => false };
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/stortorget", "another route cannot use the detour fallback");
+    w.HGCivicationMode.isMapArrivalRoute = () => true;
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/torggata", "the detour opens its own place even while its card is reloading");
+
+    // Neither the plain map nor an unknown place may inherit the last place.
+    const drawerBefore = calls.drawer;
+    w.HGAppRouter.parseHash = () => ({name:"map",params:[]});
+    press("pcRoute");
+    w.HGAppRouter.parseHash = () => ({name:"place",params:["missing"]});
+    press("pcRoute");
+    press("pcQuiz");
+    assert.equal(calls.quiz.at(-1), "#/quiz/torggata", "an unknown place stays unresolved even in a detour");
+    assert.equal(calls.drawer, drawerBefore + 2);
+    assert.equal(w.document.querySelector("#pcRouteMenu"), null);
     assert.equal(w.__HG_FOOTER_ACTIONS_BOUND__, true);
   } finally {
     dom.window.close();
@@ -227,7 +258,10 @@ test("collapsed PlaceCard thumbnail reopens the selected card through its real c
     const start = card.indexOf("function setPlaceCardMiniVisible(on)");
     const end = card.indexOf('window.addEventListener("hg:langchange"', start);
     assert.ok(start !== -1 && end > start, "actual PlaceCard collapse controller found");
-    w.eval(card.slice(start, end));
+    const dismissStart = card.indexOf("function hidePlaceCardUntilReady()");
+    const dismissEnd = card.indexOf("function forcePlaceCardOpenState(", dismissStart);
+    assert.ok(dismissStart !== -1 && dismissEnd > dismissStart, "actual PlaceCard dismissal found");
+    w.eval(card.slice(dismissStart, dismissEnd) + card.slice(start, end));
     w.initPlaceCardCollapse();
     w.collapsePlaceCard();
     const mini = w.document.getElementById("pcMini");
@@ -239,6 +273,17 @@ test("collapsed PlaceCard thumbnail reopens the selected card through its real c
     assert.equal(mini.style.display, "none");
     assert.equal(mini.getAttribute("aria-hidden"), "true");
     assert.deepEqual(transitions.slice(-2), ["hide", "open"]);
+    w.collapsePlaceCard();
+    const preference = w.localStorage.getItem("hg_placecard_collapsed_v1");
+    w.dismissPlaceCard();
+    assert.equal(w.document.getElementById("placeCard").dataset.currentPlaceId, "");
+    assert.equal(mini.style.display, "none", "route dismissal leaves no thumbnail");
+    assert.equal(mini.getAttribute("aria-hidden"), "true");
+    assert.equal(w.localStorage.getItem("hg_placecard_collapsed_v1"), preference,
+      "route dismissal does not rewrite the user's minimize choice");
+    const dismissed = transitions.length;
+    mini.click();
+    assert.equal(transitions.length, dismissed, "no place can be reopened after dismissal");
   } finally {
     dom.window.close();
   }

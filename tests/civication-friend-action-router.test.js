@@ -18,6 +18,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const assert = require("assert");
+const { loadSocialLocations } = require("./fixtures/civication-social-locations.cjs");
 
 const repoRoot = path.resolve(__dirname, "..");
 
@@ -61,11 +62,11 @@ function check(name, fn) {
   }
 }
 
-const locations = readJSON("data/Civication/map/phaseLocations.json").phaseLocations;
+const eng = loadEngine();
+const locations = loadSocialLocations(eng, readJSON("data/Civication/map/phaseLocations.json").phaseLocations);
 const friends = readJSON("data/Civication/map/friends.json").friends;
 const snapshots = readJSON("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
 
-const eng = loadEngine();
 
 const opts = { friends, snapshots, locations, dayIndex: 1 };
 
@@ -123,8 +124,8 @@ check("routeren bruker snapshot for aktiv fase", () => {
   const res = eng.handleFriendAction("visit", "friend_demo_01", { phase: "leisure", ...opts });
   assert.strictEqual(res.ok, true);
   assert.strictEqual(res.phase, "leisure");
-  assert.strictEqual(res.model.locationId, "park");
-  assert.strictEqual(res.model.locationLabel, "Park");
+  assert.strictEqual(res.model.locationId, "place:vigelandsparken");
+  assert.strictEqual(res.model.locationLabel, "Vigelandsparken");
 });
 
 check("Besøk returnerer riktig locationId fra snapshot", () => {
@@ -142,7 +143,7 @@ check("Inviter lager fasebasert invitasjon med riktig form", () => {
   // Form som spesifisert i oppgaven (lokal spillhandling, drafted).
   assert.strictEqual(m.friendId, "friend_demo_01");
   assert.strictEqual(m.phase, "leisure");
-  assert.strictEqual(m.locationId, "park");
+  assert.strictEqual(m.locationId, "place:vigelandsparken");
   assert.strictEqual(m.intent, "invite");
   assert.strictEqual(m.label, "Inviter til park");
   assert.strictEqual(m.status, "drafted");
@@ -169,8 +170,8 @@ check("Se profil returnerer en samlet profilmodell", () => {
   assert.strictEqual(m.home, "Mariams hjem");
   assert.strictEqual(m.phaseLabel, "Fritidsfase");
   // Siste snapshot for aktiv fase.
-  assert.strictEqual(m.lastSnapshot.locationLabel, "Park");
-  assert.ok(m.lastSnapshot.activity.includes("gåtur"), "siste snapshot-aktivitet mangler");
+  assert.strictEqual(m.lastSnapshot.locationLabel, "Vigelandsparken");
+  assert.ok(m.lastSnapshot.activity.includes("tur"), "siste snapshot-aktivitet mangler");
   assert.strictEqual(m.hasHistory, true);
   assert.ok(/ikke live-posisjon/i.test(m.disclosure), "profil-disclosure må avkrefte live-posisjon");
 });
@@ -178,9 +179,8 @@ check("Se profil returnerer en samlet profilmodell", () => {
 console.log("Vennehandlinger – fallback og trygghet");
 
 check("fallback til presenceByPhase fungerer når snapshot mangler", () => {
-  // Jonas har ingen leisure-snapshot -> faller tilbake til afternoon-presence
-  // (workplace), ikke null.
-  const res = eng.handleFriendAction("visit", "friend_demo_02", { phase: "leisure", ...opts });
+  // Uten Jonas’ snapshots skal afternoon-presence fortsatt virke.
+  const res = eng.handleFriendAction("visit", "friend_demo_02", { phase: "leisure", ...opts, snapshots: snapshots.filter(r => r.friendId !== "friend_demo_02") });
   assert.strictEqual(res.ok, true);
   assert.strictEqual(res.model.locationId, "workplace");
   assert.strictEqual(res.model.locationLabel, "Arbeidsplass");
@@ -239,8 +239,8 @@ check("resolveFriendActionContext resolver venn, snapshot, fase og målsted", ()
   assert.strictEqual(ctx.found, true);
   assert.strictEqual(ctx.phase, "leisure");
   assert.strictEqual(ctx.friend.id, "friend_demo_01");
-  assert.strictEqual(ctx.snapshot.locationId, "park");
-  assert.strictEqual(ctx.target.locationId, "park");
+  assert.strictEqual(ctx.snapshot.locationId, "place:vigelandsparken");
+  assert.strictEqual(ctx.target.locationId, "place:vigelandsparken");
   assert.strictEqual(ctx.target.type, "park");
 });
 

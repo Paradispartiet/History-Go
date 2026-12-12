@@ -1805,9 +1805,15 @@ if (Array.isArray(ev.choices) && ev.choices.length) {
     console.warn("Task/calendar completion failed", e);
   }
     
-    if (stability === "FIRED") {
-      /** @type {CiviEventEngineRecord|null} */
-      const prev = window.CivicationState.getActivePosition();
+    // CareerOutcomeRuntime commits its explicit assessment after the choice.
+    // The legacy firing path owns only outcomes produced by ordinary choices.
+    const explicitDismissal = (ev.source_type === "role_outcome" || ev.mail_class === "career_outcome")
+      && ev.career_outcome_meta?.status === "FIRED";
+    const employmentToEnd = stability === "FIRED" && !explicitDismissal
+      ? window.CivicationState.getActivePosition() : null;
+    if (employmentToEnd) {
+      /** @type {CiviEventEngineRecord} */
+      const prev = employmentToEnd;
       const currentState = this.getState();
       /** @type {CiviEventEngineRecord} */
       const currentCareerState =

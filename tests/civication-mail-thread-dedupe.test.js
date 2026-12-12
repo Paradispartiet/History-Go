@@ -199,6 +199,24 @@ async function run() {
   const sweptOriginal = swept.runtime.items[staleCaseIndex];
   assert.notStrictEqual(sweptOriginal.suppressed_duplicate, true, 'the first (oldest) row of the thread should stay active');
 
+  // A legacy sync may arrive with a full 80-row snapshot taken before the
+  // real daily action was inserted. Do not silently evict the open action.
+  global.localStorage.clear();
+  const history = Array.from({ length: 80 }, (_, i) => ({
+    status: 'resolved',
+    event: { id: 'history-' + i, subject: 'Historikk' }
+  }));
+  engine.replaceInbox(history);
+  const open = { id: 'day-7-conflict', subject: 'Dagens arbeidsvalg',
+    source_type: 'daily_extra', choices: [{ id: 'A', label: 'Svar' }] };
+  assert.equal(engine.sendMail(open).ok, true);
+  engine.replaceInbox(history);
+  assert.equal(engine.getMail(open.id)?.status, 'pending',
+    'a full compatibility snapshot must keep a current actionable mail');
+  assert.equal(engine.getInbox().length, 80);
+  assert.equal(engine.getMail('history-0')?.status, 'resolved',
+    'recent history remains resolved and readable');
+
   console.log('civication-mail-thread-dedupe.test.js passed');
 }
 

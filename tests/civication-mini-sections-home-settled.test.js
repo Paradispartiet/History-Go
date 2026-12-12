@@ -243,6 +243,20 @@ run();
   }
   const tabStateKey = "civicationMapReturnEntry";
   const token = "entry-token-deichman";
+  for (const owned of [false, true]) {
+    const explicit = make("Civication.html?civiReturnPlace=jernbanetorget",
+      "<body class=civi-app><div id=civiMapWorld></div><button id=btnCiviMap>Kart</button></body>");
+    const ew = explicit.window;
+    const ticket = JSON.stringify({ ...snapshot, returning: true, entry_token: token });
+    ew.localStorage.setItem(key, ticket);
+    if (owned) ew.sessionStorage.setItem("hg_civi_map_return_tab_v1", token);
+    ew.eval(layer);
+    ew.dispatchEvent(new ew.Event("civi:booted"));
+    assert.equal(!!ew.document.querySelector(".civi-hg-place-menu:not([hidden])"), owned);
+    assert.equal(ew.localStorage.getItem(key), owned ? null : ticket,
+      "only the owning tab consumes an explicit return ticket");
+    explicit.window.close();
+  }
   for (const [label, navigation, marker, ticket, shouldRestore] of [
     ["ordinary Back", "back_forward", token, { entry_token: token }, true],
     ["opening another tab", "navigate", null, { entry_token: token }, false],
@@ -362,12 +376,24 @@ run();
   assert.ok(!w.document.body.classList.contains("civi-mapmode"));
   assert.match($("#civiDayArrival").textContent,/Jernbanetorget kl\. 08:50/);
   assert.equal($("#civiDayArrival").hidden,false);
+  const reopen = $("#civiDayArrival [data-civi-arrival-place]");
+  assert.equal(reopen.textContent,"Vis stedet på kartet");
+  reopen.click();
+  assert.equal($("#civiHgPlaceMenuTitle").textContent,"Jernbanetorget");
+  assert.equal(w.CivicationCalendar.getClock().currentMinutes,530);
+  assert.equal(w.CivicationTravelState.getState().travelLog.length,1,"reopening is not travel");
+  $('[data-place-action="day"]').click();
   assert.equal(w.localStorage.getItem("visited_places"),null);
   assert.equal(w.CivicationNextActionSelector.getCurrent().id,"planned-meeting",
     "arriving does not consume or finish the pending activity");
+  const arrivalLog = JSON.stringify(w.CivicationTravelState.getState().travelLog);
   w.CivicationCalendar.setClock({dayIndex:2,currentMinutes:480});
   w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
-  assert.equal($("#civiDayArrival").hidden,true);
+  assert.match($("#civiDayArrival").textContent,/Hjemme på Sagene · Nå kl\. 08:00/);
+  assert.doesNotMatch($("#civiDayArrival").textContent,/fortsatt ved Jernbanetorget/);
+  assert.equal(w.CivicationTravelState.getCurrentLocation().placeId,"civi_home_sagene");
+  assert.equal(w.CivicationTravelState.getState().currentLocation.placeId,"jernbanetorget","last actual arrival is still recorded");
+  assert.equal(JSON.stringify(w.CivicationTravelState.getState().travelLog),arrivalLog,"morning at home does not invent another walk");
   dom.window.close();
   console.log("PASS: confirmed map action advances the same clock and reaches Min dag.");
 })();
@@ -545,6 +571,8 @@ run();
     assert.ok(outcomes.some(text => /god prat/.test(text)));
     assert.equal(clock.getClock().currentMinutes, 770, "only the stated 20 minutes are charged for lunch");
 
+    const home = w.CivicationTravelState.getMapHome();
+    assert.equal(w.CivicationTravelState.takeMapTravel(home,w.CivicationTravelState.previewMapTravel(home)).ok,true);
     clock.setClock({ dayIndex: 2, phase: "lunch", currentMinutes: 720 });
     assert.equal(board.describeAppointment(source).state, "unavailable", "yesterday's appointment cannot reopen");
     const late = await w.CivicationPrivatePhaseMailBuilder.buildPhaseMail("lunch", null, {
@@ -552,7 +580,7 @@ run();
       signals: { profileTags: ["social"], privatePhaseWeights: { social: 1 } }
     });
     engine.enqueueEvent(late);
-    assert.equal(board.getAppointmentForAction(late.id).state, "travel", "yesterday's place is not today's arrival");
+    assert.equal(board.getAppointmentForAction(late.id).state, "travel", "the new lunch requires travel because we went home yesterday");
     w.CivicationHistoryGoPlaceLayer.openPlaceMenu(deichman);
     assert.match($("[data-place-travel-hint]").textContent, /Sagene.*12:55.*12\.30.*rekker du ikke/);
     clock.setClock({ phase: "workday", currentMinutes: 660 });
@@ -593,3 +621,82 @@ run();
     dom.window.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+// The culture agenda must be useful on Min dag before the rich map has
+// caused its first catalog load. Both layers use the real app DOM.
+async function checkColdCultureAgenda(mode = "today") {
+  const read = rel => fs.readFileSync(path.join(repoRoot, rel), "utf8");
+  const dom = new JSDOM(read("Civication.html"), {
+    runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.test/Civication.html"
+  });
+  const w = dom.window;
+  try {
+    let calls = 0;
+    w.setTimeout = require("node:timers").setTimeout;
+    let finishCatalog;
+    const load = new Promise(resolve => { finishCatalog = resolve; });
+    w.CIVICATION_CANVAS_MAP_ENABLED = true;
+    w.DataHub = { loadPlacesBase: () => { calls++; return load; } };
+    [
+      "core/CivicationStorageAdapter.js", "core/civicationState.js", "core/civicationCalendar.js",
+      "systems/day/dayCalendarBridge.js", "core/CivicationTravelState.js",
+      "ui/CivicationHistoryGoPlaceLayer.js", "systems/civicationSpatialDayBridge.js"
+    ].forEach(name => w.eval(read("js/Civication/" + name)));
+    w.CivicationCalendar.setClock({ startDateISO: "2026-12-05", dayIndex: mode === "today" ? 5 : 4, phase: "lunch", currentMinutes: 720 });
+    const agenda = () => w.document.getElementById("civiCultureDayAgenda");
+    const $ = query => w.document.querySelector(query);
+    const tickUntil = async check => {
+      for (let i = 0; i < 30 && !check(); i++) await new Promise(resolve => require("node:timers").setTimeout(resolve, 20));
+      assert.ok(check(), "the day panel should load the real place on demand");
+    };
+    const raw = JSON.parse(read("data/places/scenekunst/oslo/places_scenekunst/oslo_nye_teater_hovedscenen.json"));
+    const places = Array.isArray(raw) ? raw : raw.places || [raw];
+    if (mode === "initiative") {
+      let retries = 0;
+      w.CivicationFriendMessages = { async refreshFriendInitiatives() {
+        retries++;
+        return w.CivicationHistoryGoPlaceLayer.getPlaces() === null
+          ? { ok: false, reason: "catalogue_not_ready", created: 0 }
+          : { ok: true, created: 0 };
+      } };
+      w.CivicationSpatialDayBridge.scheduleRender();
+      await tickUntil(() => retries >= 1 && calls === 1);
+      finishCatalog(places);
+      await tickUntil(() => retries >= 2);
+      assert.equal(calls, 1, "friend initiatives use the one shared catalog load");
+      assert.equal(w.document.body.classList.contains("civi-mapmode"), false);
+      assert.equal(w.CivicationCalendar.getClock().currentMinutes, 720);
+      console.log("PASS: a friend's initiative retries after loading places without requiring the map.");
+      return;
+    }
+    if (mode === "future") {
+      const forward = '[data-civi-culture-future-map="oslonye_snofall_20261209"]';
+      await tickUntil(() => !!$(forward));
+      assert.equal(calls, 0, "just viewing the upcoming programme does not pre-load the map");
+      $(forward).click();
+      assert.equal(calls, 1);
+      assert.equal($("#civiHgPlaceMenuTitle"), null, "no invented place card while the source is loading");
+      finishCatalog(places);
+      await tickUntil(() => /Oslo Nye/.test($("#civiHgPlaceMenuTitle")?.textContent || ""));
+      assert.ok(!$(".civi-hg-place-menu").hidden);
+      assert.equal(w.CivicationCalendar.getClock().currentMinutes, 720);
+      console.log("PASS: future invitation opens the real venue from Min dag on a cold map.");
+      return;
+    }
+    assert.equal(w.CivicationSpatialDayBridge.setCulturePlan("oslonye_snofall_20261209", true).ok, true);
+    await tickUntil(() => !!agenda() && calls === 1);
+    assert.match(agenda().textContent, /Beregner gangtid/);
+    finishCatalog(places);
+    await tickUntil(() => /Anbefalt avreise kl\./.test(agenda()?.textContent || ""));
+    assert.match(agenda().textContent, /Anbefalt avreise kl\. 17\.15 \(gangtidsanslag\)/);
+    assert.ok(agenda().querySelector("[data-civi-culture-agenda-map]"));
+    assert.equal(calls, 1);
+    assert.equal(w.CivicationCalendar.getClock().currentMinutes, 720);
+    assert.equal(w.document.body.classList.contains("civi-mapmode"), false);
+    console.log("PASS: Min dag loads the venue catalog for an agenda without opening the map.");
+  } finally {
+    dom.window.close();
+  }
+}
+Promise.all([checkColdCultureAgenda(), checkColdCultureAgenda("future"), checkColdCultureAgenda("initiative")])
+  .catch(error => { console.error(error); process.exitCode = 1; });

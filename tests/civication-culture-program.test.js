@@ -81,6 +81,7 @@ cal.resetForNewDay();
 assert.equal(bridge.cultureEventsToday().length,0);
 assert.equal(bridge.getLeisureHistory().length,1);
 // Lecture starts at the dinner-phase anchor; no artificial 15-minute shift.
+travel.setState({...travel.getState(),currentLocation:null}); // Independent lecture starts from Sagene.
 set("2026-11-30",2,"lunch",780);
 assert.equal(cal.getGameDate(2),"2026-12-01");
 assert.equal(q(lecture).state,"phase_boundary");
@@ -94,6 +95,7 @@ assert.equal(bridge.getLeisureHistory().length,2);
 assert.equal(q(lecture).state,"completed");
 assert.equal(state.getWallet().balance,240);
 // One dinner-to-evening transition through the real progression controller.
+travel.setState({...travel.getState(),currentLocation:null}); // Independent opening-night route.
 set("2026-12-06",3,"dinner",1080);
 assert.equal(q(nrk).duration,120);
 assert.equal(q(nrk).endMinute,1200);
@@ -116,6 +118,31 @@ assert.equal(q(nrk).state,"blocked");
 delete window.CivicationLifestoryUI;
 const checkpoint=new Map(storage);
 const resetFixture=()=>{storage.clear();for(const [k,v] of checkpoint)storage.set(k,v);rows=[];appointments=[];delete window.CivicationDailyMailBuilder.enqueueNext;};
+assert.equal(bridge.setCulturePlan(nrk,true).ok,true);
+assert.equal(bridge.pendingCultureDeparture().id,nrk);
+assert.equal((await progression.advancePhaseIfReady({holdForCulture:true})).reason,"culture_reserved_time");
+assert.equal(cal.getClock().currentMinutes,1080);
+// A real untimed private mail can wait until the film ends. A hard gate
+// or a choice that would run out of evening time still blocks.
+const ordinary={status:"queued",event:{...queued.event,id:"ordinary_evening",
+  source_type:"daily_private_phase",choices:[{id:"A",duration_minutes:15}]}};
+rows=[{...ordinary,event:{...ordinary.event,choices:[{id:"A",duration_minutes:180}]}}];
+assert.equal(q(nrk).state,"blocked");
+rows=[ordinary];
+assert.equal(q(nrk).state,"ready");
+let delivered=0;
+window.CivicationDailyMailBuilder.enqueueNext=()=>{throw Error("ordinary evening mail released during film");};
+window.CivicationDailyMailBuilder.enqueuePhaseBundle=()=>{delivered++;return Promise.resolve();};
+assert.equal(bridge.performCultureEvent(q(nrk),"complete").inProgress,true);
+assert.equal((await bridge.advanceCultureEventPhase(q(nrk))).ok,true);
+assert.equal(delivered,0);
+assert.equal(q(nrk).state,"resume");
+assert.equal(bridge.performCultureEvent(q(nrk),"complete").ok,true);
+assert.equal(delivered,1);
+assert.equal(cal.getClock().currentMinutes,1200);
+assert.equal(bridge.getLeisureHistory().filter(r=>r.eventId===nrk).length,1);
+delete window.CivicationDailyMailBuilder.enqueuePhaseBundle;
+resetFixture();
 const start=q(nrk);
 const first=bridge.performCultureEvent(start,"complete");
 assert.equal(first.ok,true);
@@ -179,13 +206,38 @@ assert.equal(bridge.getLeisureHistory().length,3);
 // Alternative test branches restore the pre-start fixture, not the player's clock.
 resetFixture();
 assert.equal(bridge.performCultureEvent(q(nrk),"complete").ok,true);
-assert.equal(bridge.performCultureEvent(q(nrk),"cancel").cancelled,true);
+rows=[queued];
+assert.equal(q(nrk).state,"paused");
+const cancelledFrom={...q(nrk)};
+rows=[];
+assert.equal(q(nrk).state,"phase_transition");
+let click;
+vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),{
+  ...context,document:{readyState:"complete",addEventListener(type,handler){if(type==="click")click=handler;}}
+});
+bridge=window.CivicationSpatialDayBridge;
+const renderedButton=action=>{
+  const attrs={"event":nrk,state:cancelledFrom.state,day:String(cancelledFrom.dayIndex),
+    minute:String(cancelledFrom.currentMinute),phase:cancelledFrom.phase,action};
+  return {closest(sel){return sel==="[data-civi-culture-event]"?this:null;},
+    getAttribute(name){return attrs[name.slice("data-civi-culture-".length)];}};
+};
+click({target:renderedButton("complete"),preventDefault(){}});
+assert.equal(cal.getClock().cultureEventProgress.id,nrk,"the stale Complete button must be rejected");
+click({target:renderedButton("cancel"),preventDefault(){}});
+assert.equal(cal.getClock().cultureEventProgress,null,"the same ongoing event can be left after a readiness refresh");
 assert.equal(cal.getClock().currentMinutes,1140);
-assert.equal(q(nrk).state,"missed");
-assert.equal(bridge.getLeisureHistory().length,2);
+assert.equal(q(nrk).state,"interrupted","leaving is not the same as never arriving");
+assert.equal(q(nrk).inProgress,undefined,"the player is free to continue the evening");
+assert.equal(bridge.getLeisureHistory().length,2,"leaving does not grant an attendance receipt");
+vm.runInNewContext(read("js/Civication/systems/civicationSpatialDayBridge.js"),{...context});
+bridge=window.CivicationSpatialDayBridge;
+assert.equal(q(nrk).state,"interrupted","reload keeps the outcome distinct from a no-show");
+assert.equal(bridge.performCultureEvent(q(nrk),"complete").ok,false,"an interrupted activity cannot be completed later");
 resetFixture();
 assert.equal(bridge.performCultureEvent(q(nrk),"complete").ok,true);
-assert.equal((await progression.advancePhaseIfReady()).advanced,true);
+assert.equal((await progression.advancePhaseIfReady()).reason,"culture_reserved_time");
+assert.equal((await bridge.advanceCultureEventPhase(q(nrk))).ok,true);
 assert.equal(q(nrk).state,"resume");
 cal.setClock({currentMinutes:1145});
 assert.equal(q(nrk).state,"interrupted");

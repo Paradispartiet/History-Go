@@ -47,6 +47,10 @@
   // Denne separasjonen er hovedløsningen; tråd-dedupe er bare et sikkerhetsnett.
   const PRIVATE_PHASES = new Set(["morning", "lunch", "afternoon", "dinner", "evening", "day_end"]);
   const WORK_PHASES = new Set(["forenoon", "workday"]);
+  // Let the first museum shift breathe: one documented visitor question,
+  // then group work and one practical task. Keep authored narrative inserts;
+  // don't make unrelated catalogue/placeholder slots compulsory on this shift.
+  const MUSEUM_INTRO_WORK_SLOTS = new Set(["primary_work_mail", "main_delivery", "task_gate"]);
   // Narrativ-strømtyper som er jobb/rolleinnhold og derfor ikke hører hjemme i
   // private faser. «leisure» og øvrige personlige strømmer er tillatt privat.
   const WORK_STREAM_TYPES = new Set(["work", "class_case", "class_cases", "conflict"]);
@@ -143,6 +147,15 @@
 
   function todayKey() {
     return new Date().toISOString().slice(0, 10);
+  }
+
+  // A saved queue belongs to the played day, not to a new UTC date
+  // on the device. Keep its building date (and the generated mail IDs)
+  // until the game rolls the day or a caller explicitly requests a date.
+  function getRuntimeDate(requestedDate, runtime = getRuntime()) {
+    const day = calendarDay();
+    return norm(requestedDate) || (day !== null && runtime?.calendar_day === day && norm(runtime.date))
+      || todayKey();
   }
 
   // Stabil dedupe-nøkkel per melding/tråd. Eksplisitt thread_key i data vinner;
@@ -274,6 +287,9 @@
     const eventObj = eventOfInboxItem(item) || {};
     const status = norm(item.status || eventObj.status || "pending").toLowerCase();
     if (status !== "pending" && status !== "open") return false;
+    // The selector and phase gate already exclude these dated copies.
+    // Leaving them visible in history must not block building today's queue.
+    if (window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item)) return false;
 
     const choices = Array.isArray(eventObj.choices) ? eventObj.choices : [];
     if (choices.length > 0) return true;
@@ -497,7 +513,9 @@
     const byPlan = planId && progress[planId] && typeof progress[planId] === "object"
       ? progress[planId]
       : null;
-    const candidates = [byPlan?.step_index, progress.step_index, progress.current_step_index];
+    const priorPlanId = norm(progress.role_plan_id);
+    const candidates = [byPlan?.step_index, ...(!priorPlanId || !planId || priorPlanId === planId
+      ? [progress.step_index, progress.current_step_index] : [])];
     for (const value of candidates) {
       const n = Number(value);
       if (Number.isFinite(n) && n >= 0) return Math.floor(n);
@@ -1486,9 +1504,116 @@
     }
   }
 
+  function toDailyOutcomeMail(active, outcome, phase, slot, afterPlanWork) {
+    const event = toDailyPlannedMail(active, outcome, phase, slot);
+    const narration = afterPlanWork && resolveRoleScope(active) === "kunst_publikum_og_formidling"
+      && outcome.career_outcome_meta?.status === "STAGNATED" ? {
+      subject: "En prat etter prøveperioden",
+      situation: [
+        "Sara ber deg komme innom før gruppene kommer. Hun vil at du fortsetter som vert, men har ikke en ny rolle å tilby nå.",
+        "«Du kjenner huset godt nok til å fange opp det som skjer i salen», sier hun. «Bruk litt tid med Jon i dag og se hva vi faktisk kan beholde fra det dere prøvde.»"
+      ]
+    } : {};
+    // A career decision is not a new role-plan assignment. The outcome
+    // middleware needs its original envelope to apply it exactly once.
+    return { ...event, ...narration, source_type: outcome.source_type, mail_class: outcome.mail_class,
+      daily_mail_meta: { ...event.daily_mail_meta, advances_role_plan: false } };
+  }
+
+  function selectAfterPlanWork(plan, state, day = calendarDay()) {
+    const config = plan?.after_plan_work;
+    const progress = state?.mail_runtime_v1;
+    const role = norm(plan?.role_scope);
+    const finalAnswer = config?.requires_final_planned_answer === true && Array.isArray(progress?.history)
+      ? progress.history.findLast(row => row?.source_type === "planned" && row?.plan_id === plan.id
+        && row?.step_index === plan.sequence?.length - 1 && norm(row?.choice_id))
+      : null;
+    const finishedMail = norm(config?.requires_answered_mail_id || finalAnswer?.id);
+    if (!config || !role || !finishedMail || !Number.isInteger(day) || day < 1
+      || !Array.isArray(plan?.sequence) || !plan.sequence.length
+      || progress?.role_scope !== role || progress?.role_plan_id !== plan.id
+      || !Number.isInteger(progress?.step_index) || progress.step_index < plan.sequence.length
+      || !Array.isArray(progress?.consumed_ids) || !progress.consumed_ids.includes(finishedMail)) return null;
+    const previous = state?.[DAY_RUNTIME_KEY];
+    const yesterday = previous?.role_scope === role && previous.calendar_day === day - 1
+      && Array.isArray(previous.items) ? previous.items.filter(row =>
+        row?.status === "answered" && !row.suppressed_duplicate) : [];
+    const previousAnswer = yesterday.find(row => row.event?.id === finishedMail);
+    const rotation = Array.isArray(config.rotation) ? config.rotation : [];
+    const mail = previousAnswer ? config.first_shift : rotation[day % rotation.length];
+    if (!norm(mail?.id) || !norm(mail?.subject) || !Array.isArray(mail?.situation)
+      || mail.situation.length === 0 || normalizeChoices(mail.choices).length < 2) return null;
+    const opening = previousAnswer ? norm(mail.opening_by_choice?.[norm(previousAnswer.choice_id)]) : "";
+    const { opening_by_choice, handoff_by_choice, next_shift_by_choice, ...source } = mail;
+    // Only the previous day's answered instance can carry an authored note.
+    // Resolve the note from the plan, so older saves need no migration.
+    let note = "";
+    let changedShift = null;
+    if (!previousAnswer) {
+      for (const template of [config.first_shift, ...rotation]) {
+        const id = norm(template?.id);
+        if (!id || !template?.handoff_by_choice) continue;
+        const prior = yesterday.find(row =>
+          row.event?.source_type === "daily_extra" && row.event.role_scope === role
+            && row.event.source_mail_id === `${id}_dag_${day - 1}`);
+        if (!prior) continue;
+        const choiceId = norm(prior.choice_id);
+        note = norm(template.handoff_by_choice[choiceId]);
+        const next = template.next_shift_by_choice?.[choiceId];
+        if (next?.case_id === source.id && Array.isArray(next.situation) && next.situation.length > 0
+            && normalizeChoices(next.choices).length >= 2) changedShift = next;
+        if (note || changedShift) break;
+      }
+    }
+    const story = changedShift?.situation || source.situation;
+    const situation = opening ? [opening, ...story.slice(1)]
+      : note ? [note, ...story] : story;
+    return { ...source, role_scope: role, id: `${source.id}_dag_${day}`,
+      choices: changedShift?.choices || source.choices, situation };
+  }
+
+  function projectPlannedShiftFollowup(plan, mail, state, roleScope) {
+    const followup = plan?.planned_shift_followup;
+    const meta = mail?.mail_plan_meta;
+    if (!followup || !roleScope || plan.role_scope !== roleScope || mail?.source_type !== "planned"
+      || meta?.plan_id !== plan.id || meta?.step_index !== followup.step_index
+      || mail.id !== followup.mail_id || !Array.isArray(followup.situation) || !followup.situation.length) return null;
+    const progress = state?.mail_runtime_v1;
+    const history = progress?.role_scope === roleScope && progress.role_plan_id === plan.id
+      && Array.isArray(progress.history) ? progress.history : [];
+    const previous = history.findLast(row => row?.source_type === "planned" && row.plan_id === plan.id
+      && row.step_index === meta.step_index - 1 && row.id === followup.previous_mail_id);
+    const opening = previous ? norm(followup.opening_by_choice?.[norm(previous.choice_id)]) : "";
+    return {
+      ...mail,
+      subject: followup.subject,
+      summary: followup.summary,
+      situation: opening ? [opening, ...followup.situation.slice(1)] : followup.situation,
+      choices: normalizeChoices(mail.choices).map(choice => {
+        const copy = followup.choice_copy?.[choice.id];
+        return copy ? { ...choice, label: copy.label, reply: copy.reply, feedback: copy.feedback } : choice;
+      })
+    };
+  }
+
   async function buildQueue(active, options = {}) {
     const state = getState();
     const date = norm(options.date || todayKey());
+    const gameDay = calendarDay();
+    const previous = getRuntime();
+    const previousPrivateByPhase = new Map();
+    if (gameDay !== null && previous?.calendar_day === gameDay - 1 && !previous.role_scope
+      && Array.isArray(previous.items)) {
+      for (const row of previous.items) {
+        if (["answered", "delivered"].includes(row?.status)
+          && row?.event?.source_type === "daily_private_phase" && row.event.source_mail_id) {
+          previousPrivateByPhase.set(row.phase, row.event.source_mail_id);
+        }
+      }
+    }
+    // Rebuilding the same played day keeps its selection. A player can play
+    // several days on the same real date, so the wall clock cannot rotate work.
+    const selectionDay = gameDay !== null ? `calendar-day:${gameDay}` : date;
     const runtimeInstanceKey = options.forceNew === true
       ? `__run_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`
       : "";
@@ -1512,7 +1637,20 @@
       updated_at: new Date().toISOString()
     };
     setState({ [NARRATIVE_KEY]: nextNarrativeState });
-    const plannedPrimary = hasActiveJob ? await getPlannedPrimary(active, state) : null;
+    const afterPlanWork = roleScope === plan?.role_scope ? selectAfterPlanWork(plan, state) : null;
+    const candidate = hasActiveJob ? await getPlannedPrimary(active, state) : null;
+    const outcome = candidate?.source_type === "role_outcome" ? candidate : null;
+    const plannedShiftFollowup = !afterPlanWork && !outcome
+      ? projectPlannedShiftFollowup(plan, candidate, state, roleScope) : null;
+    const plannedPrimary = afterPlanWork ? outcome : plannedShiftFollowup || candidate;
+    const outcomeStatus = norm(outcome?.career_outcome_meta?.status || state?.career_outcome_state?.status);
+    const isMuseumIntroShift = roleScope === "kunst_publikum_og_formidling"
+      && !outcome && !afterPlanWork
+      && plannedPrimary?.source_type === "planned"
+      && plannedPrimary?.mail_plan_meta?.plan_id === "kunst_publikum_og_formidling_foundation_v1"
+      && plannedPrimary?.mail_plan_meta?.step_index === 0;
+    const routinePhase = plan?.after_plan_work?.shift_phase === "workday" ? "workday" : "forenoon";
+    const routineSlot = routinePhase === "workday" ? "main_delivery" : outcome ? "operational_mail" : "primary_work_mail";
     const usedSourceIds = consumedSet(state);
     // Dagens planmail eier sin tråd: er den en case-variant, skal ingen annen
     // variant av samme case kunne plukkes fra katalogen samme dag.
@@ -1578,13 +1716,20 @@
       const slots = Array.isArray(phase?.mail_slots) ? phase.mail_slots : [];
       if (!hasActiveJob && !privatePhase) continue;
 
-      // Without a job this queue carries only ongoing NPC correspondence. The
-      // existing unemployed life-mail loop remains responsible for other content.
+      // Let authored Life Story days lead. On a day with no authored choices,
+      // reuse the ordinary private renderer; NPC correspondence still wins.
       if (!hasActiveJob) {
-        const event = await narrativeForSlot(phase, { slot: "private_npc" }, true);
+        const npc = await narrativeForSlot(phase, { slot: "private_npc" }, true);
+        const fallback = !npc && usePrivateSourceAdapter && window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true
+          ? await sceneCatalog.getSourceScenes("private", { phaseId, active, date,
+              runtimeInstanceKey: runtimeInstanceKey || (gameDay === null ? "" : `__calendar_day_${gameDay}`),
+              rotation: selectionDay, previousPrivateSourceId: previousPrivateByPhase.get(phaseId),
+              consumer: "daily_mail_builder_private_phase" }) : null;
+        const event = npc || (Array.isArray(fallback) ? fallback[0] : null);
         if (event) {
           ordinal += 1;
-          items.push({ status: "queued", phase: phaseId, slot: "private_npc", event });
+          items.push({ status: "queued", phase: phaseId, slot: npc ? "private_npc" : `private_${phaseId}`,
+            ...(phaseId === "day_end" && !npc ? { optional: true } : {}), event });
         }
         continue;
       }
@@ -1650,7 +1795,7 @@
 
         for (let i = 0; i < count; i += 1) {
           ordinal += 1;
-          const seed = `${date}:${roleScope}:${phase?.id}:${slot?.slot}:${i}:${ordinal}`;
+          const seed = `${selectionDay}:${roleScope}:${phase?.id}:${slot?.slot}:${i}:${ordinal}`;
 
           // Planlagt rollemail (jobbprogresjon) hører KUN til arbeidsfasene.
           if (!privatePhase && !homePrimary && !plannedUsed && (slotType === "job" || slotType === "primary_work_mail") && plannedPrimary) {
@@ -1660,8 +1805,19 @@
               status: "queued",
               phase: phaseId,
               slot: norm(slot?.slot || slot?.type),
-              event: toDailyPlannedMail(active, plannedPrimary, phase, slot)
+              event: outcome
+                ? toDailyOutcomeMail(active, outcome, phase, slot, afterPlanWork)
+                : toDailyPlannedMail(active, plannedPrimary, phase, slot)
             });
+            continue;
+          }
+
+          // After the role plan is finished, one real shift brief takes
+          // the main slot. Other authored work and narrative are still eligible.
+          if (afterPlanWork && outcomeStatus !== "FIRED" && phaseId === routinePhase
+              && norm(slot?.slot) === routineSlot && i === 0) {
+            items.push({ status: "queued", phase: phaseId, slot: routineSlot,
+              event: toDailyExtraMail(active, afterPlanWork, phase, slot, ordinal, runtimeInstanceKey) });
             continue;
           }
 
@@ -1670,6 +1826,9 @@
             items.push({ status: "queued", phase: phaseId, slot: norm(slot?.slot || slot?.type), event: narrativeEvent });
             continue;
           }
+
+          if (WORK_PHASES.has(phaseId) && (plannedShiftFollowup
+            || (isMuseumIntroShift && !MUSEUM_INTRO_WORK_SLOTS.has(norm(slot?.slot))))) continue;
 
           // Rollekatalogen (dayPool) ER jobbverdenen til den aktive rollen. Den
           // fyller kun arbeidsfasene. Private faser får personlige narrativer og
@@ -1686,6 +1845,8 @@
             });
             continue;
           }
+
+          if (afterPlanWork && ["forenoon", "workday"].includes(phaseId)) continue;
 
           const generatorKind = phaseGeneratorKind(phase, slot);
           items.push({
@@ -1704,7 +1865,7 @@
     return compactDayEndSummaries({
       version: 1,
       date,
-      calendar_day: calendarDay(),
+      calendar_day: gameDay,
       role_scope: roleScope,
       role_id: norm(active?.role_id),
       career_id: norm(active?.career_id),
@@ -1768,8 +1929,10 @@
     if (!active) return false;
     const rt = getRuntime();
     if (!rt || !Array.isArray(rt.items) || !rt.items.length) return false;
-    const date = norm(options.date || todayKey());
-    return norm(rt.date) === date && norm(rt.role_scope) === resolveRoleScope(active);
+    const date = getRuntimeDate(options.date, rt);
+    const day = calendarDay();
+    return norm(rt.date) === date && norm(rt.role_scope) === resolveRoleScope(active)
+      && (day === null || rt.calendar_day == null || rt.calendar_day === day);
   }
 
   // Migrering/opprydding for eksisterende saves: en gjenbrukt dagskø kan være
@@ -1827,8 +1990,8 @@
 
   async function ensureRuntime(active, options = {}) {
     const roleScope = resolveRoleScope(active);
-    const date = norm(options.date || todayKey());
     const existing = getRuntime();
+    const date = getRuntimeDate(options.date, existing);
 
     const reusable = existing &&
       existing.date === date &&
@@ -1849,8 +2012,9 @@
     }
 
     const next = await buildQueue(active, { date, forceNew: options.forceNew === true });
-    setState({ [DAY_RUNTIME_KEY]: next });
-    return next;
+    // CivicationState merges object properties; omission would retain the
+    // last dismissal in a new job's queue and suppress all later completions.
+    return setRuntime(active && roleScope ? { ...next, terminated_role_scope: null } : next);
   }
 
   function setRuntime(runtime) {
@@ -1858,14 +2022,64 @@
     return runtime;
   }
 
+  // Choice-triggered work threads can live only in the inbox, not in that
+  // day's queue. Archive their unanswered choices with the job, preserving
+  // their content and all private correspondence and settled answers.
+  function archiveTerminatedWorkThreads(role, ids = []) {
+    const mail = window.CivicationMailEngine;
+    if (!role || typeof mail?.setArchived !== "function") return;
+    const targets = new Set(ids.filter(Boolean));
+    for (const item of getInbox(null)) {
+      const event = eventOfInboxItem(item);
+      if (!isActionablePendingInboxItem(item) || norm(event?.role_scope) !== role ||
+          norm(event?.source_type) === "role_outcome" || !isWorkContentEvent(event)) continue;
+      const channel = norm(event.channel || event.messageChannel);
+      if (channel === "job" || (!channel && norm(event.mail_class) === WORK_MAIL_CLASS)) {
+        const id = norm(item.id || event.id);
+        if (id) targets.add(id);
+      }
+    }
+    for (const id of targets) mail.setArchived(id, true);
+  }
+
+  function repairTerminatedRoleInbox(active) {
+    if (active) return;
+    const outcome = getState()?.career_outcome_state;
+    const role = norm(outcome?.role_scope);
+    if (outcome?.status === "FIRED" && role === norm(getRuntime()?.terminated_role_scope)) {
+      archiveTerminatedWorkThreads(role);
+    }
+  }
+
+  function retireWorkAfterTermination(previousRole) {
+    const runtime = getRuntime();
+    const role = norm(previousRole);
+    if (!role || runtime?.role_scope !== role || !Array.isArray(runtime.items)) return false;
+    const day = calendarDay();
+    if (day !== null && Number(runtime.calendar_day) !== day) return false;
+    const statuses = new Set(["queued", "delivered", "pending", "open"]);
+    const cancelled = [];
+    const items = runtime.items.map(row => {
+      if (!statuses.has(norm(row?.status)) || !isWorkContentEvent(row?.event)) return row;
+      if (row.status !== "queued") cancelled.push(norm(row.event?.id));
+      // Historical answers remain answers. An interrupted shift cannot earn
+      // completion simply because there is no more work left in the queue.
+      return { ...row, status: "cancelled", optional: true };
+    });
+    setRuntime({ ...runtime, role_scope: resolveRoleScope(getActive()),
+      terminated_role_scope: role, items, updated_at: new Date().toISOString() });
+    archiveTerminatedWorkThreads(role, cancelled);
+    return true;
+  }
+
   function findNextIndex(runtime) {
     const items = Array.isArray(runtime?.items) ? runtime.items : [];
     const start = Math.max(0, Number(runtime?.current_index || 0));
     for (let i = start; i < items.length; i += 1) {
-      if (items[i]?.status !== "answered") return i;
+      if (!["answered", "cancelled"].includes(items[i]?.status)) return i;
     }
     for (let i = 0; i < items.length; i += 1) {
-      if (items[i]?.status !== "answered") return i;
+      if (!["answered", "cancelled"].includes(items[i]?.status)) return i;
     }
     return -1;
   }
@@ -2044,8 +2258,20 @@
     const items = Array.isArray(runtime?.items) ? runtime.items : [];
     const workRows = items.filter(row =>
       WORK_PHASES.has(norm(row?.phase || row?.event?.phase_tag)) && row?.optional !== true);
-    if (!workRows.length) return false;
-    return workRows.every(row => norm(row?.status) === "answered" || row?.suppressed_duplicate === true);
+    const answered = row => norm(row?.status) === "answered" && row?.suppressed_duplicate !== true;
+    // A once-only planned case can be encountered again when its plan cursor
+    // has not caught up. The phase controller already ignores that exact
+    // resolved inbox copy. Treat it as retired, not as today's work done.
+    const retiredPlannedRow = row => {
+      const event = row?.event;
+      if (row?.status !== "queued" || event?.source_type !== "planned" || event?.repeatable === true) return false;
+      const id = norm(event?.id);
+      if (!id) return false;
+      const mail = window.CivicationMailEngine?.getMail?.(id);
+      return mail?.resolved === true || norm(mail?.status).toLowerCase() === "resolved";
+    };
+    return workRows.some(answered)
+      && workRows.every(row => answered(row) || row?.suppressed_duplicate === true || retiredPlannedRow(row));
   }
 
   // Øk arbeidsdag-telleren når (og bare når) arbeidsdagen faktisk fullføres.
@@ -2053,8 +2279,18 @@
   function maybeCompleteWorkday(runtime) {
     const wr = window.CivicationWorkdayRuntime;
     if (!wr?.completeWorkday) return;
+    const retiredScope = norm(runtime?.terminated_role_scope);
+    const queueScope = norm(runtime?.role_scope);
+    // Older saves may already carry another role's dismissal in today's
+    // live queue. Only ignore it if the queue belongs to the actual new job.
+    if (retiredScope && (!queueScope || retiredScope === queueScope || queueScope !== resolveRoleScope(getActive()))) return;
     try {
-      const date = norm(runtime?.date) || todayKey();
+      const day = calendarDay();
+      const queueDay = Number(runtime?.calendar_day);
+      // The queue's date labels mail by UTC date, which stays the same across
+      // multiple simulated shifts. Match WorkdayRuntime's game-day start key.
+      if (day !== null && Number.isInteger(queueDay) && queueDay > 0 && queueDay !== day) return;
+      const date = day === null ? norm(runtime?.date) || todayKey() : `calendar-day:${day}`;
       if (wr.isWorkdayCompletedToday?.(date) === true) return;
       if (!workPhaseRequiredComplete(runtime)) return;
       wr.completeWorkday({ date });
@@ -2082,6 +2318,8 @@
   }
 
   async function enqueuePhaseBundle(engine, options = {}) {
+    const culture = /** @type {any} */ (window.CivicationSpatialDayBridge);
+    if (culture?.activeCultureWindow?.()) return { enqueued: false, reason: "culture_in_progress" };
     const active = options.active || getActive();
     const runtime = await ensureRuntime(active, options);
     const phase = norm(options.phase || window.CivicationCalendar?.getPhase?.() || "morning");
@@ -2118,8 +2356,20 @@
     return { enqueued: true, count: delivered.length, events: delivered, runtime: nextRuntime, phase };
   }
 
+  function hasAnsweredMuseumLunch(runtime = getRuntime(), active = getActive()) {
+    const clock = window.CivicationCalendar?.getClock?.();
+    if (clock?.phase !== "lunch" || !Number.isInteger(clock.dayIndex)
+        || active?.employer_context?.source !== "museum_commute_pilot"
+        || window.CivicationWorkdayRuntime?.isWorkdayCompletedToday?.() !== true) return false;
+    return runtime?.calendar_day === clock.dayIndex && Array.isArray(runtime.items)
+      && runtime.items.some(row => row.phase === "lunch" && row.slot === "private_lunch"
+        && row.status === "answered" && !row.suppressed_duplicate
+        && row.event?.source_type === "daily_private_phase");
+  }
+
   async function enqueueNext(engine, options = {}) {
     const active = options.active || getActive();
+    repairTerminatedRoleInbox(active);
     if (!options.ignorePending && hasPending(engine)) return { enqueued: false, reason: "pending_exists" };
 
     const runtime = await ensureRuntime(active, options);
@@ -2157,9 +2407,13 @@
     }
     // Automatic refill also runs after answering mail. On clock-owned
     // days only the phase controller may take the player to a future row.
-    const stayInPhase = options.samePhaseOnly === true
+    const culture = /** @type {any} */ (window.CivicationSpatialDayBridge);
+    if (culture?.activeCultureWindow?.()) return { enqueued: false, reason: "culture_in_progress", runtime: runtimeWithBlock };
+    const stayInPhase = options.samePhaseOnly === true || hasAnsweredMuseumLunch(runtimeWithBlock, active)
+      || !!culture?.pendingCultureDeparture?.()
       || window.CivicationLifestoryUI?.hasRetailCalendarRhythm?.() === true
-      || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true;
+      || window.CivicationLifestoryUI?.isJoblessRhythmPilot?.() === true
+      || window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
     const idx = requestedId ? targetIndex : stayInPhase
       ? runtimeWithBlock.items.findIndex(row => norm(row?.status) === "queued"
         && norm(row?.phase || row?.event?.phase_tag) === phaseNow)
@@ -2257,6 +2511,7 @@
     // threadKey ut av dagskøen, slik at samme case ikke dukker opp igjen i en
     // senere fase. Besvarte rader røres ikke (historikk bevares).
     const answeredEvent = runtime.items?.[foundIndex]?.event || {};
+    if (answeredEvent.go_to_work === true && window.CivicationDayFlow?.workplaceArrivalPending?.(getActive())) return null;
     const answeredThreadKey = norm(answeredEvent.thread_key) || threadKeyForMail(answeredEvent);
     if (answeredThreadKey) {
       for (let i = 0; i < items.length; i += 1) {
@@ -2374,8 +2629,11 @@
     const kind = eventObj?.go_to_work === true ? "commute"
       : window.CivicationSharedPriceCase?.isLinked?.(eventObj) ? "price" : null;
     // Refuse stale buttons and direct inbox answers before any queue or clock write.
-    if (kind && window.CivicationLifestoryUI?.retailCheckpoint?.(kind)) {
+    if (kind && (window.CivicationLifestoryUI?.workStoryCheckpoint?.(kind) || window.CivicationLifestoryUI?.retailCheckpoint?.(kind))) {
       return { ok: false, reason: "story_checkpoint_pending" };
+    }
+    if (kind === "commute" && window.CivicationDayFlow?.workplaceArrivalPending?.(getActive())) {
+      return { ok: false, reason: "workplace_arrival_required" };
     }
     // Story flags are written by markAnswered before the inner answer. Keep
     // their original value so a rejected answer cannot unlock the next story.
@@ -2477,6 +2735,17 @@
 
     registerAnswerMiddleware();
     return true;
+  }
+
+  // Startup wrappers can return early for a pending inbox item. Heal old
+  // role loss before that check, then feature only mail for the active phase.
+  async function prepareJoblessDay(engine) {
+    const active = getActive();
+    if (active) return;
+    repairTerminatedRoleInbox(active);
+    if (window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true) {
+      await enqueueNext(engine, { samePhaseOnly: true });
+    }
   }
 
   async function startToday(options = {}) {
@@ -2609,6 +2878,7 @@
 
   window.CivicationDailyMailBuilder = {
     DAY_RUNTIME_KEY,
+    getRuntimeDate,
     boot,
     prewarm,
     inspect,
@@ -2617,6 +2887,9 @@
     resetToday,
     startToday,
     buildQueue,
+    selectAfterPlanWork,
+    retireWorkAfterTermination,
+    prepareJoblessDay,
     enqueueNext,
     enqueuePhaseBundle,
     getCurrentPhaseBundle: () => getPhaseBundle(),
@@ -2643,9 +2916,18 @@
     isActionablePendingInboxItem,
     hasBlockingPendingAction: hasPending,
     hasBuiltDayForActiveRole,
+    hasAnsweredMuseumLunch,
     loadJson,
     getFamilyPaths
   };
+
+  // A saved queue is readable as soon as this API exists. The rest of
+  // DayBoot may still be loading unrelated job or inbox data.
+  const restored = getRuntime();
+  const restoredDay = calendarDay();
+  if (restoredDay !== null && restored?.calendar_day === restoredDay && Array.isArray(restored.items)) {
+    window.dispatchEvent(new Event("civi:dayQueueRestored"));
+  }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot, { once: true });

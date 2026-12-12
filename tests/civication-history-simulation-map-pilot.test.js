@@ -9,7 +9,8 @@ const friends = JSON.parse(fs.readFileSync(path.join(root, "data/Civication/map/
 const index = { categories: { kunst: [{ id: "gustav_vigeland", name: "Gustav Vigeland", placeId: "vigelandsparken" }, { id: "other", name: "Other" }] } };
 async function boot(collected, withBridge = true, data = friends) {
   const window = {};
-  const localStorage = { getItem: () => JSON.stringify(collected), setItem: () => { throw Error("unexpected write"); } };
+  let collection = collected;
+  const localStorage = { getItem: () => JSON.stringify(collection), setItem: () => { throw Error("unexpected write"); } };
   let reads = 0;
   const fetch = async p => ({ ok: true, json: async () => {
     if (p.endsWith("historyPeople_index.json")) return index;
@@ -17,17 +18,19 @@ async function boot(collected, withBridge = true, data = friends) {
     throw Error("unexpected fetch " + p);
   } });
   const ctx = { window, localStorage, fetch, console };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "js/Civication/systems/civicationActorRoleContract.js"), "utf8"), ctx);
   if (withBridge) vm.runInNewContext(bridge, ctx);
   vm.runInNewContext(engine, ctx);
   const e = window.CivicationFriendsEngine;
   const [a, b] = await Promise.all([e.loadFriends(), e.loadFriends()]);
   assert.strictEqual(a, b);
   assert.strictEqual(reads, 1);
-  return { e, a };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "js/Civication/systems/civicationHistoryFigures.js"), "utf8"), ctx);
+  return { e, a, figures: window.CivicationHistoryFigures, setCollected(next) { collection = next; }, friendReads: () => reads };
 }
 async function run() {
   const original = JSON.stringify(friends);
-  const { e, a } = await boot({ gustav_vigeland: true, other: true });
+  const { e, a, figures, setCollected, friendReads } = await boot({ gustav_vigeland: true, other: true });
   assert.strictEqual(a.length, friends.friends.length + 1);
   const pilot = a.find(p => p.id === "hg-sim:gustav_vigeland");
   assert.ok(pilot);
@@ -37,8 +40,15 @@ async function run() {
   assert.strictEqual(pilot.avatar.homeId, undefined);
   assert.strictEqual(pilot.socialActivityPreferences, undefined);
   assert.strictEqual(JSON.stringify(a.slice(0, -1)), JSON.stringify(friends.friends));
-  const locations = [{ id: "place:vigelandsparken", label: "Vigelandsparken" }];
+  const locations = [{ id: "place:vigelandsparken", sourcePlaceId: "vigelandsparken", type: "park", label: "Vigelandsparken" }];
   const context = { locations };
+  const model = { snapshotPhase:"leisure",dayIndex:1,locations };
+  assert.ok((await figures.getFiguresForRender(model)).some(x=>x.actor.actor_id===pilot.id));
+  for (const phase of ["leisure","evening"]) {
+    const generic = await figures.getFiguresForRender({...model,snapshotPhase:phase,friends:[{friend:pilot}]});
+    assert.ok(generic.some(x=>x.actor.actor_id==="hg-sim:other"),"the read model still renders other figures");
+    assert.ok(!generic.some(x=>x.actor.actor_id===pilot.id),"curated map presence owns this identity in all phases");
+  }
   const presence = e.resolveFriendMapPresence(pilot, "leisure", [], 1, context);
   assert.strictEqual(presence.visibleOnMap, true);
   assert.strictEqual(presence.locationId, locations[0].id);
@@ -54,6 +64,11 @@ async function run() {
   assert.strictEqual((await boot({gustav_vigeland:true},false)).a.length, friends.friends.length);
   assert.strictEqual((await boot({gustav_vigeland:true},true,{...friends,historySimulationPilots:[...friends.historySimulationPilots,...friends.historySimulationPilots]})).a.length, friends.friends.length+1);
   assert.strictEqual((await boot({gustav_vigeland:true},true,{...friends,historySimulationPilots:[{...friends.historySimulationPilots[0],locationId:"unknown"}]})).a.length,friends.friends.length);
+  setCollected({other:true});
+  assert.strictEqual((await e.loadFriends()).length,friends.friends.length);
+  setCollected({gustav_vigeland:true});
+  assert.strictEqual((await e.loadFriends()).filter(row => row.id===pilot.id).length,1);
+  assert.strictEqual(friendReads(),1);
   assert.strictEqual(JSON.stringify(friends), original);
   console.log("History Go simulation map pilot: OK");
 }

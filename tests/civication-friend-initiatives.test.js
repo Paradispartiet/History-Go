@@ -15,6 +15,7 @@ for(const p of scripts)vm.runInNewContext(read(p),{...context,document:p.endsWit
 const cal=window.CivicationCalendar,travel=window.CivicationTravelState,state=window.CivicationState;
 const engine=window.CivicationFriendsEngine,messages=window.CivicationFriendMessages,mail=window.CivicationMailEngine,bridge=window.CivicationSpatialDayBridge;
 const json=p=>JSON.parse(read(p)),unwrap=j=>Array.isArray(j)?j[0]:j.places?.[0]||j;
+const park=unwrap(json("data/places/by/oslo/places/st_hanshaugen_park.json"));
 const places=[unwrap(json("data/places/scenekunst/oslo/places_scenekunst/oslo_nye_teater_hovedscenen.json")),unwrap(json("data/places/scenekunst/oslo/places_scenekunst/operahuset.json")),unwrap(json("data/places/film_tv/oslo/cinemateket_oslo.json")),unwrap(json("data/places/kunst/oslo/places_kunst/munch_museet.json")),unwrap(json("data/places/sport/europa/norway/oslo_sport/jordal_amfi.json"))];
 const resolver=window.CivicationSocialPlaceResolver,socialPlaces=places.map(p=>resolver.buildSocialPlaceFromPlace(p));
 assert.equal(socialPlaces.length,5);
@@ -37,6 +38,79 @@ const clock=()=>cal.getClock(),wallet=()=>state.getWallet(),q=id=>bridge.culture
 const day=(dayIndex,phase,currentMinutes)=>cal.setClock({startDateISO:"2026-12-06",dayIndex,phase,currentMinutes,shiftStartMinutes:480,dailyFlags:{},cultureEventProgress:null});
 const ticketCount=()=>wallet().nok_v1.cultureTicketPurchases?.length||0;
 engine.loadFriends=async()=>friends;
+async function starterWalk(){
+ cal.setClock({startDateISO:"2026-01-01",dayIndex:1,phase:"morning",currentMinutes:480});
+ const initialWallet=wallet()?.balance;
+ const catalogBefore=window.CivicationHistoryGoPlaceLayer.getPlaces;
+ window.CivicationHistoryGoPlaceLayer.getPlaces=()=>null;
+ window.CivicationCityMap={get:id=>id===park.id?{...park,mapFunction:"urban_nature_place",buildingTypeId:"building_urban_hill_park"}:null};
+ const previous=window.CivicationDailyMailBuilder.inspect;
+ window.CivicationDailyMailBuilder.inspect=()=>({runtime:null});
+ engine.loadSnapshots=async()=>snapshots;
+ const result=await messages.refreshFriendInitiatives();
+ assert.equal(result.created,1,JSON.stringify(result));
+ const id=result.id,p=mail.getMail(id).event.activityProposal;
+ assert.equal(p.gameDate,"2026-01-03");
+ assert.equal(p.kind,"park_walk");
+ assert.equal(p.costNok,0);
+ assert.equal(p.friendId,jonas.id);
+ assert.equal(bridge.friendInitiatives().length,1);
+ assert.match(bridge.friendInitiativesHtml(),/Gratis · ingen billett/);
+ assert.match(bridge.friendInitiativesHtml(),/Spilldag 3 · kl. 16.00–16.30 · St. Hanshaugen park/);
+ assert.doesNotMatch(bridge.friendInitiativesHtml(),/2026-01-03/,"the simulated walk is described by game day");
+ assert.equal(mail.getAcceptedWalkAppointments(3).length,0);
+ assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ assert.equal(mail.recordWalkInvitationResponse(id,{kind:"accepted"}).ok,false);
+ assert.equal(bridge.canAcceptStarterWalk({...p,startMinute:p.startMinute+1}),false);
+ assert.equal(messages.respondToFriendInitiative(id,true).ok,true);
+ assert.equal(mail.getStarterWalkInvitations().length,1);
+ assert.equal(mail.getAcceptedWalkAppointments(3).length,1);
+ assert.equal(clock().currentMinutes,480);
+ assert.equal(wallet()?.balance,initialWallet);
+ assert.equal(messages.respondToFriendInitiative(id,true).ok,false);
+ window.CivicationDailyMailBuilder.inspect=previous;
+ window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[park,...places];
+ cal.setClock({dayIndex:3,phase:"lunch",currentMinutes:780,dailyFlags:{}});
+ const advice=bridge.culturePhaseAdvanceAdvice("evening");
+ assert.equal(advice?.phase,"afternoon",JSON.stringify(advice));
+ assert.equal(advice?.warning,false);
+ cal.setClock({phase:"afternoon",currentMinutes:900});
+ const quote=travel.previewMapTravel(park);
+ assert.equal(travel.takeMapTravel(park,quote).ok,true);
+ const arrived=clock().currentMinutes;
+ const walk=bridge.acceptedSocialWalks().find(p=>p.id===id);
+ window.CivicationDailyMailBuilder.inspect=()=>({runtime:null});
+ assert.equal(bridge.socialWalkReadiness(walk),"loading");
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,false);
+ assert.equal(clock().currentMinutes,arrived);
+ window.CivicationDailyMailBuilder.inspect=previous;
+ const city=window.CivicationCityMap;
+ window.CivicationCityMap={isLoaded:()=>false,get:()=>null};
+ assert.equal(bridge.socialWalkReadiness(walk),"loading");
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,false);
+ assert.equal(clock().currentMinutes,arrived);
+ window.CivicationCityMap=city;
+ // A restored, confirmed arrival must not require a new trip or a nearby
+ // suggestion. The canonical CityMap and the saved itinerary suffice.
+ window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[];
+ window.CivicationNextActionSelector.getCurrent=()=>({isTaskGate:true});
+ assert.equal(bridge.socialWalkReadiness(walk),"day_action");
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,false);
+ assert.equal(clock().currentMinutes,arrived);
+ window.CivicationNextActionSelector.getCurrent=()=>null;
+ assert.equal(bridge.socialWalkReadiness(walk),"ready");
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,true);
+ assert.equal(clock().currentMinutes,960);
+ assert.equal(bridge.socialWalkAction(id,"complete").ok,true);
+ assert.equal(clock().currentMinutes,990);
+ assert.equal(wallet()?.balance,initialWallet);
+ assert.equal(bridge.getLeisureHistory().filter(r=>r.mailId===id).length,1);
+ assert.equal(messages.getSocialRelationship(jonas.id).familiarity,1);
+ assert.equal(bridge.socialWalkAction(id,"complete").ok,false);
+ window.CivicationHistoryGoPlaceLayer.getPlaces=catalogBefore;
+ console.log("PASS: early free walk uses ordinary invitation, distance, shared clock and one receipt");
+}
+
 async function main(){
  const sn="oslonye_snofall_20261209",theatre=places[0];
  state.updateWallet({balance:1000,nok_v1:{active:true,version:1,restaurantPurchases:[]}});
@@ -47,8 +121,11 @@ async function main(){
  window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[];
  assert.equal((await messages.refreshFriendInitiatives()).reason,"catalogue_not_ready");
  window.CivicationHistoryGoPlaceLayer.getPlaces=loaded;
+ const inspectQueue=window.CivicationDailyMailBuilder.inspect;
+ window.CivicationDailyMailBuilder.inspect=()=>({runtime:null});
  const r=await messages.refreshFriendInitiatives();
- assert.equal(r.ok,true);assert.equal(r.created,1);
+ window.CivicationDailyMailBuilder.inspect=inspectQueue;
+ assert.equal(r.ok,true,"future invitations do not depend on a work queue");assert.equal(r.created,1);
  const sid=r.id,p=mail.getMail(sid).event.activityProposal;
  assert.equal(p.direction,"incoming");
  assert.equal(p.initiatedAtDayIndex,2);
@@ -59,8 +136,27 @@ async function main(){
  assert.equal(mail.getMail(sid).event.from,sara.name);
  assert.equal(mail.getMail(sid).read,false);
  assert.equal(bridge.friendInitiatives().length,1);
+ assert.equal(window.CivicationDayProgression.inspect().canAdvance,true,"an unanswered invitation is optional");
  assert.equal(bridge.friendInitiativesHtml().includes("Takk ja"),true);
  assert.equal(bridge.friendInitiativesHtml().includes("Takk nei"),true);
+ const quoteWallet=wallet();
+ assert.match(bridge.friendInitiativesHtml(),/Du kjøper billetten selv på arrangementsdagen/);
+ assert.match(bridge.friendInitiativesHtml(),/2026-12-09 · /,"public programme entries still show their actual date");
+ assert.doesNotMatch(bridge.friendInitiativesHtml(),/ikke nok spillpenger|Du trenger kroneøkonomi/);
+ state.updateWallet({...quoteWallet,balance:6,nok_v1:{...quoteWallet.nok_v1,active:false}});
+ assert.match(bridge.friendInitiativesHtml(),/Du trenger kroneøkonomi. Se Min økonomi/);
+ window.CivicationEconomyUI={nokActivationBlocker:()=>"UNSETTLED_LEGACY_PAYROLL"};
+ assert.match(bridge.friendInitiativesHtml(),/Å takke ja reserverer ingen billett.*Tidligere lønn må gjøres opp/);
+ window.CivicationEconomyUI.nokActivationBlocker=()=>"ACTIVE_JOB_NOT_MAPPED";
+ assert.match(bridge.friendInitiativesHtml(),/Jobben din har ikke lønnsvilkår i kroner/);
+ assert.doesNotMatch(bridge.friendInitiativesHtml(),/Se Min økonomi/);
+ assert.match(bridge.friendInitiativesHtml(),/Takk ja/);
+ delete window.CivicationEconomyUI;
+ assert.equal(wallet().balance,6,"reading the invitation cannot change funds");
+ state.updateWallet({...quoteWallet,balance:6});
+ assert.match(bridge.friendInitiativesHtml(),/Du har ikke nok spillpenger nå/);
+ assert.match(bridge.friendInitiativesHtml(),/Takk ja/,"current funds must not block planning");
+ state.updateWallet(quoteWallet);
  assert.equal(mail.getAcceptedWalkAppointments(4).length,0);
  assert.equal(bridge.cultureDayAgenda().length,0);
  assert.equal((await messages.refreshFriendInitiatives()).created,0);
@@ -130,4 +226,256 @@ async function main(){
  assert.equal(bridge.getLeisureHistory().length,1);
  console.log("PASS: authored incoming invitations, player-only answers, no duplicates, no advance payment and completed social receipt");
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+async function historyWalk(outcome){
+ const start="2026-01-01",personId="edvard_munch",actorId="hg-sim:"+personId;
+ const collection=JSON.stringify({[personId]:true,gustav_vigeland:true});
+ const original=json("data/Civication/historyPeople_index.json");
+ const previous=JSON.stringify(original);
+ const dataPath="data/Civication/social/routines.json",routines=json(dataPath);
+ const routine=routines.routines.routine_unemployed_creative_irregular;
+ let routineReads=0;
+ const fetch=async p=>({ok:true,json:async()=>{
+   if(p===dataPath){routineReads++;return routines;}
+   if(p==="data/Civication/map/friends.json")return json(p);
+   assert.equal(p,"data/Civication/historyPeople_index.json");return original;
+ }});
+ const extraContext={...context,fetch};
+ for(const p of ["civicationActorRoleContract","civicationHistoryPeopleBridge","civicationHistoryFigures","civicationFriendsEngine"])
+   { if(p==="civicationFriendsEngine")delete window.CivicationFriendsEngine;
+     vm.runInNewContext(read("js/Civication/systems/"+p+".js"),extraContext); }
+ const live=window.CivicationFriendsEngine;
+ window.CivicationCityMap={get:id=>id===park.id?{...park,mapFunction:"urban_nature_place",buildingTypeId:"building_urban_hill_park"}:null};
+ window.CivicationHistoryGoPlaceLayer.getPlaces=()=>[park,...places];
+ cal.setClock({startDateISO:start,dayIndex:3,phase:"morning",currentMinutes:480});
+ assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ assert.equal(routineReads,0,"skip all new loading without eligible collection");
+ localStorage.setItem("people_collected",collection);
+ assert.equal(await live.historyWalkPresence(3),null,"Saturday has no walk");
+ const authored=routine.segments.find(s=>s.activity==="looping_walk").time.split(":").map(Number);
+ const routineStart=authored[0]*60+authored[1],slot=await live.historyWalkPresence(4);
+ assert.equal(slot.startMinute,routineStart);
+ assert.equal(slot.actor.actor_id,actorId);
+ assert.equal(slot.person.id,personId);
+ const mapVigeland=(await live.loadFriends()).filter(friend=>friend.id==="hg-sim:gustav_vigeland");
+ assert.equal(mapVigeland.length,1);
+ assert.equal(mapVigeland[0].id,window.CivicationHistoryPeopleBridge.projectCollectedActor("gustav_vigeland").actor_id);
+ assert.notEqual(mapVigeland[0].id,actorId);
+ assert.equal((await live.loadFriends()).some(friend=>friend.id===actorId),false,"Munch is not a speculative second map friend");
+ const r=await messages.refreshFriendInitiatives();
+ assert.equal(r.created,1,JSON.stringify(r));
+ const id=r.id,row=mail.getMail(id),p=row.event.activityProposal;
+ assert.equal(row.event.friendId,actorId);
+ assert.equal(row.event.channel,"private");
+ assert.match(row.event.summary,/ikke biografi/);
+ assert.match(bridge.friendInitiativesHtml(),/simulert History Go-person/);
+ assert.equal(p.startMinute,routineStart);
+ assert.equal(p.gameDate,"2026-01-04");
+ assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ assert.equal(mail.getAcceptedWalkAppointments(4).length,0);
+ assert.equal(bridge.isHistoryRoutineWalk({...p,friendId:jonas.id}),false);
+ assert.equal(bridge.isHistoryRoutineWalk({...p,gameDate:"2026-01-05"}),false);
+ assert.equal(mail.recordWalkInvitationResponse(id,{kind:"accepted"}).ok,false);
+ assert.equal(JSON.stringify(original),previous);
+ assert.equal(localStorage.getItem("people_collected"),collection);
+ const location=resolver.buildSocialPlaceFromPlace(park);
+ const colocatedCafe={id:"brand_place:st_hanshaugen_park:java_kaffebar",sourcePlaceId:park.id,
+   type:"cafe",socialPlaceType:"coffee",label:"Java Kaffebar"};
+ const figureModel={dayIndex:4,snapshotPhase:"leisure",locations:[...locations,colocatedCafe,location]};
+ const readMunch=async()=> (await window.CivicationHistoryFigures.getFiguresForRender(figureModel)).filter(x=>x.actor.actor_id===actorId);
+ if(outcome==="decline"){
+   assert.equal(messages.respondToFriendInitiative(id,false).ok,true);
+   assert.equal(mail.getAcceptedWalkAppointments(4).length,0);
+   mail.deleteMail(id);
+   cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:routineStart});
+   assert.equal((await messages.refreshFriendInitiatives()).created,0);
+   assert.equal((await readMunch())[0]?.presence.locationId,location.id,"Munch walks without a player agreement");
+   const withCafeOnly=await window.CivicationHistoryFigures.getFiguresForRender({...figureModel,locations:[colocatedCafe]});
+   assert.equal(withCafeOnly.some(row=>row.actor.actor_id===actorId),false,"A venue with the same source ID is not the park");
+   cal.setClock({currentMinutes:routineStart+30});
+   assert.equal((await readMunch()).length,0,"No generic Munch marker after the walk");
+ }else if(outcome==="expire"){
+   cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:routineStart});
+   assert.equal(messages.expireFriendInitiatives(),1);
+   assert.equal(messages.respondToFriendInitiative(id,true).ok,false);
+ }else{
+   assert.equal(messages.respondToFriendInitiative(id,true).ok,true);
+   assert.equal(clock().currentMinutes,480);
+   const beforeWallet=wallet()?.balance;
+   // Restore the mail module from saved storage. A later routine edit cannot
+   // retime the accepted appointment or misplace the figure in its time slot.
+   delete window.CivicationMailEngine;
+   vm.runInNewContext(read("js/Civication/systems/civicationMailEngine.js"),extraContext);
+   const restored=window.CivicationMailEngine;
+   assert.equal(restored.getAcceptedWalkAppointments(4)[0].startMinute,routineStart);
+   routine.segments.find(s=>s.activity==="looping_walk").time="17:30";
+   cal.setClock({dayIndex:4,phase:"afternoon",currentMinutes:900,dailyFlags:{}});
+   assert.equal((await readMunch()).length,0,"No generic Munch marker before the walk");
+   const quote=travel.previewMapTravel(park);
+   assert.ok(travel.estimateMapTravelMinutes(park.id)>0);
+   assert.equal(travel.takeMapTravel(park,quote).ok,true);
+   assert.equal(bridge.socialWalkAction(id,"wait").ok,true);
+   assert.equal(clock().currentMinutes,routineStart);
+   const figs=await window.CivicationHistoryFigures.getFiguresForRender(figureModel);
+   assert.equal(figs.filter(x=>x.actor.actor_id===actorId).length,1);
+   assert.equal(figs.find(x=>x.actor.actor_id===actorId).presence.locationId,location.id);
+   assert.equal(bridge.socialWalkAction(id,"complete").ok,true);
+   assert.equal(clock().currentMinutes,routineStart+30);
+   assert.equal((await readMunch()).length,0);
+   assert.equal(bridge.getLeisureHistory().filter(r=>r.mailId===id).length,1);
+   assert.equal(messages.getSocialRelationship(actorId).familiarity,1);
+   assert.equal(messages.getSocialRelationship(jonas.id),null);
+   assert.equal(bridge.socialWalkAction(id,"complete").ok,false);
+   assert.equal(wallet()?.balance,beforeWallet);
+ }
+ console.log("PASS: historical routine → private invitation → "+outcome);
+}
+async function saraHomeVisit(outcome){
+ const home="friend_home_demo_03", museum=places[3];
+ const landmark=json("data/places/by/oslo/places/frogner_kirke.json");
+ const homes=json("data/Civication/map/phaseLocations.json").phaseLocations;
+ const getPublicPlace=id=>id===landmark.id?landmark:places.find(p=>p.id===id);
+ window.CivicationHistoryGoPlaceLayer.getCatalogPlace=getPublicPlace;
+ engine.loadLocations=async()=>homes;
+ const resolve=engine.getFriendHomeTravelTarget;
+ engine.getFriendHomeTravelTarget=id=>resolve(id,{friends,locations:homes,getPublicPlace});
+ state.updateWallet({balance:1000});
+ day(51,"lunch",720);
+ assert.equal(bridge.saraHomeVisitOffer(),null);
+ const reading={id:"read-together",kind:"shared_reading",friendId:sara.id,dayIndex:50,
+   placeId:"deichman_bjorvika",startMinute:960,endMinute:1005};
+ cal.setClock({leisureHistory:[reading]});
+ const created=await messages.refreshFriendInitiatives();
+ assert.equal(created.created,1,JSON.stringify(created));
+ const id=created.id;
+ assert.match(bridge.friendInitiativesHtml(),/hjem på te/);
+ assert.equal((await messages.refreshFriendInitiatives()).created,0);
+ assert.equal(mail.getAcceptedWalkAppointments(51).length,0);
+ assert.equal(bridge.acceptedHomeVisitTarget(home),null);
+ assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false);
+ assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+ assert.equal(mail.recordWalkInvitationResponse(id,{kind:"accepted"}).ok,false,"explicit player response");
+ if(outcome==="decline"){
+   assert.equal(messages.respondToFriendInitiative(id,false).ok,true);
+   assert.equal((await messages.refreshFriendInitiatives()).created,0);
+   assert.equal(bridge.acceptedHomeVisitTarget(home),null);
+   assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+   assert.equal(travel.getState().travelLog.length,0);
+   return;
+ }
+ assert.equal(messages.respondToFriendInitiative(id,true).ok,true);
+ assert.equal(clock().currentMinutes,720);
+ assert.equal(bridge.acceptedHomeVisitTarget(landmark.id),null,"the public landmark is not her home");
+ const guest=bridge.acceptedHomeVisitTarget(home);
+ assert.equal(guest.id,home);
+ assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+ assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false,"only once dinner starts");
+ if(outcome==="route"){
+   const library=json("data/places/by/oslo/places/deichman_bjorvika.json");
+   window.CivicationHistoryGoPlaceLayer.getCatalogPlace=id=>id===library.id?library:getPublicPlace(id);
+   cal.setClock({phase:"dinner",currentMinutes:1020});
+   assert.ok(travel.takeMapTravel(museum,travel.previewMapTravel(museum)).ok);
+   window.CivicationDayFlow={afterShift:()=>({destination:{id:library.id,activity:"library_read"},
+     minutes:travel.estimateMapTravelMinutes(library.id)})};
+   const initial=bridge.afterShiftRoutePlan();
+   assert.ok(initial.detour.ok);
+   assert.equal(initial.detour.onwardMinutes,46);
+   assert.equal(initial.appointment.homeVisitId,id);
+   assert.equal(getPublicPlace(home),undefined);
+   const trips=travel.getState().travelLog.length;
+   cal.setClock({phase:"evening",currentMinutes:1150});
+   const exact=bridge.afterShiftRoutePlan();
+   assert.equal(exact.appointment.latestDeparture,1150);
+   assert.equal(exact.direct.arrivalMinute,1200);
+   assert.equal(exact.direct.ok,true);
+   assert.equal(exact.detour.ok,false);
+   cal.setClock({currentMinutes:1151});
+   assert.equal(bridge.afterShiftRoutePlan().direct.ok,false);
+   assert.equal(bridge.socialWalkAction(id,"visit_travel").ok,false);
+   assert.equal(travel.getState().travelLog.length,trips);
+   assert.equal(wallet().balance,1000);
+   return;
+ }
+ if(outcome==="missed"){
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"do not skip an earlier phase");
+   cal.setClock({phase:"evening",currentMinutes:1140});
+   let advanceCalls=0;
+   const controller=window.CivicationDayProgression;
+   const advance=controller.advancePhaseIfReady;
+   const inspect=controller.inspect;
+   controller.advancePhaseIfReady=async()=>{
+     advanceCalls++;
+     cal.setPhase("day_end");
+     return {advanced:true};
+   };
+   controller.inspect=()=>({canAdvance:false});
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"required choices still block");
+   controller.inspect=()=>({canAdvance:true});
+   window.CivicationPlayerMeetForecast={availableDeparture:()=>({id:"other-accepted-meet"})};
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"no skipping a second appointment");
+   delete window.CivicationPlayerMeetForecast;
+   assert.equal(advanceCalls,0);
+   assert.equal((await bridge.socialWalkAction(id,"finish_without_visit")).ok,true);
+   assert.equal(cal.getPhase(),"day_end");
+   assert.equal(bridge.socialWalkAction(id,"finish_without_visit").ok,false,"stale button cannot advance days");
+   assert.equal(advanceCalls,1);
+   controller.advancePhaseIfReady=advance;
+   controller.inspect=inspect;
+   assert.equal(bridge.acceptedSocialWalks().find(p=>p.id===id).timeState,"elapsed");
+   assert.equal(bridge.getLeisureHistory().length,1);
+   assert.equal(messages.getSocialRelationship(sara.id),null);
+   assert.equal(travel.getState().travelLog.length,0);
+   assert.equal(wallet().balance,1000);
+   console.log("PASS: deliberately skipping a visit releases the evening without awards or travel");
+   return;
+ }
+ cal.setClock({phase:"dinner",currentMinutes:1020});
+ const outbound=travel.previewMapTravel(guest);
+ assert.ok(outbound.durationMinutes>30);
+ assert.ok((await bridge.socialWalkAction(id,"visit_travel")).ok);
+ assert.equal(travel.getCurrentLocation().origin,"simulated_friend_home");
+ assert.equal(travel.getCurrentLocation().calendarMinute,1020+outbound.durationMinutes);
+ assert.equal(travel.getState().travelLog.length,1);
+ assert.equal(bridge.socialWalkAction(id,"stay").ok,false,"arrival by itself is not a stay");
+ cal.setClock({phase:"evening",currentMinutes:1140});
+ assert.equal(bridge.socialWalkAction(id,"wait").ok,true);
+ assert.equal(clock().currentMinutes,1200);
+ assert.equal(bridge.socialWalkAction(id,"complete").ok,true);
+ assert.equal(clock().currentMinutes,1230);
+ assert.equal(bridge.socialWalkAction(id,"complete").ok,false);
+ const receipts=bridge.getLeisureHistory().filter(r=>r.mailId===id);
+ assert.equal(receipts.length,1);
+ assert.equal(receipts[0].costNok,0);
+ assert.equal(messages.getSocialRelationship(sara.id).socialHistory.length,1);
+ if(outcome==="stay"||outcome==="leave"){
+   assert.equal(bridge.socialWalkAction(id,"stay").ok,true);
+   assert.equal(bridge.socialWalkAction(id,"stay").ok,false);
+ }
+ if(outcome==="leave"){
+   const homeQuote=travel.previewMapTravel(travel.getMapHome());
+   assert.ok(travel.takeMapTravel(travel.getMapHome(),homeQuote).ok);
+ }
+ const trips=travel.getState().travelLog.length;
+ cal.resetForNewDay();
+ const location=travel.getCurrentLocation();
+ assert.equal(location.placeId,outcome==="stay"?home:travel.getMapHome().id);
+ assert.equal(clock().currentMinutes,480);
+ assert.equal(wallet().balance,1000);
+ assert.equal(travel.getState().travelLog.length,trips,"overnight is not another trip");
+ if(outcome==="stay"){
+   const fromSara=travel.previewMapTravel(museum);
+   assert.equal(fromSara.fromId,home);
+   assert.equal(fromSara.durationMinutes,50);
+ }
+ cal.resetForNewDay();
+ assert.equal(travel.getCurrentLocation().placeId,travel.getMapHome().id,"overnight never sticks for subsequent days");
+ console.log("PASS: Sara home visit, exact attendance and morning choice: "+outcome);
+}
+const { spawnSync } = require("node:child_process");
+const mode=process.argv[2];
+if(!mode){
+ for(const choice of ["--starter","accept","decline","expire","home-decline","home-stay","home-default","home-leave","home-missed","home-route"]){
+   const isolated=spawnSync(process.execPath,[__filename,choice],{stdio:"inherit"});
+   assert.equal(isolated.status,0,choice+" uses a clean calendar and inbox");
+ }
+}
+(mode==="--starter"?starterWalk():mode?.startsWith("home-")?saraHomeVisit(mode.slice(5)):mode?historyWalk(mode):main()).catch(e=>{console.error(e);process.exitCode=1;});

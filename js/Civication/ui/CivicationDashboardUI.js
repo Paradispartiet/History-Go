@@ -141,24 +141,31 @@
     /** @type {CiviHeaderChip[]} */
     const chips = [];
 
+    // The career-specific story day can reset after a role switch. In the
+    // actual shell, the canonical calendar owns the player's displayed day.
+    const clock = window.CivicationCalendar?.getClock?.();
+    const clockDay = asNumber(clock?.dayIndex, NaN);
+    const calendarDay = Number.isInteger(clockDay) && clockDay >= 1
+      ? clockDay : asNumber(lifeState.dag, 1);
+    const shellPhase = String(window.CivicationCalendar?.getPhase?.() || clock?.phase || "").trim();
+    const shellPhaseLabel = shellPhase
+      ? String(window.CivicationCalendar?.getPhaseLabel?.(shellPhase) || shellPhase)
+      : "";
+    chips.push({ kind: "day", label: "Dag " + calendarDay });
+    const minute = clock?.currentMinutes;
+    const minutesKnown = Number.isInteger(minute) && minute >= 0 && minute < 1440;
+    const time = minutesKnown
+      ? String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0") : "";
+    chips.push({ kind: "phase", label: shellPhaseLabel
+      ? shellPhaseLabel + (time ? " · " + time : "")
+      : (view.dagFerdig ? "Dagen er over" : String(view.fase?.navn || lifeState.fase || "Morgen")) });
+    // On a narrow HUD the day and time should never disappear behind the role.
     if (activeRoleTitle) {
       chips.push({ kind: "role", label: activeRoleTitle });
     } else if (opts.includeEmptyRole !== false) {
       chips.push({ kind: "role is-empty", label: "Ingen aktiv rolle" });
     }
 
-    // The career-specific story day can reset after a role switch. In the
-    // actual shell, the canonical calendar owns the player's displayed day.
-    const clockDay = asNumber(window.CivicationCalendar?.getClock?.()?.dayIndex, NaN);
-    const calendarDay = Number.isInteger(clockDay) && clockDay >= 1
-      ? clockDay : asNumber(lifeState.dag, 1);
-    const shellPhase = String(window.CivicationCalendar?.getPhase?.() || "").trim();
-    const shellPhaseLabel = shellPhase
-      ? String(window.CivicationCalendar?.getPhaseLabel?.(shellPhase) || shellPhase)
-      : "";
-    chips.push({ kind: "day", label: "Dag " + calendarDay });
-    chips.push({ kind: "phase", label: shellPhaseLabel ||
-      (view.dagFerdig ? "Dagen er over" : String(view.fase?.navn || lifeState.fase || "Morgen")) });
     // Vital meters and narrative money come from the same saved Life Story as
     // the status dialog; currency is never counted towards the 0–100 score.
     const meters = lifeState.meters || {};
@@ -270,7 +277,8 @@
   }
 
   function isOpenInboxItem(item) {
-    if (!item || typeof item !== "object") return false;
+    if (!item || typeof item !== "object"
+        || window.CivicationDayProgression?.isOutsidePrivateInboxDay?.(item)) return false;
 
     const wrapperStatus = String(item.status || "").toLowerCase();
     const wrapperResolved = item.resolved === true;
@@ -295,7 +303,7 @@
   function getPendingLabel(inbox) {
     const pending = /** @type {any} */ (window.HG_CiviEngine?.getPendingEvent?.());
     const fallbackItem = Array.isArray(inbox) ? inbox.find(isOpenInboxItem) : null;
-    const event = pending?.event || fallbackItem?.event || fallbackItem || null;
+    const event = (isOpenInboxItem(pending) ? pending.event : null) || fallbackItem?.event || fallbackItem || null;
 
     if (!event) return NO_FOCUS_LABEL;
 
@@ -347,10 +355,13 @@
     const homeLabel = getHomeLabel();
     const focusLabel = getFocusLabel(focusInboxItems);
 
+    const lookingAgain = !active && (statusLabel === "Avsluttet" || state?.career_outcome_state?.status === "FIRED");
     const roleTitle = active?.title ? String(active.title) : "Ingen aktiv rolle";
     const roleField = active
       ? String(active.career_name || active.career_id || "Ukjent felt")
-      : "Ta quiz og åpne jobbtilbud for å starte et livsløp.";
+      : lookingAgain
+        ? "Du står uten jobb nå. Under «Neste steg» ser du hva du kan gjøre videre."
+        : "Ta quiz og åpne jobbtilbud for å starte et livsløp.";
 
     setText("civiDashRole", roleTitle);
     setText("civiDashSummary", roleField);
@@ -360,7 +371,7 @@
       weeklyIncome === null ? "Ingen ukeinntekt" : `+${weeklyIncome} PC / uke`
     );
     setText("civiDashStatus", statusLabel);
-    setText("civiDashStatusMeta", active ? "Aktiv situasjon" : "Startfase");
+    setText("civiDashStatusMeta", active ? "Aktiv situasjon" : lookingAgain ? "Mellom jobber" : "Startfase");
     setText("civiDashInbox", String(inboxCount));
     setText("civiDashInboxMeta", inboxCount === 1 ? "åpen melding" : "åpne meldinger");
     setText("civiDashHome", homeLabel);
@@ -386,10 +397,16 @@
   window.CivicationDashboardUI = { render, renderCivicationHeaderStatus, updateHeaderStatus, getCanonicalActiveRoleTitle };
 
   document.addEventListener("DOMContentLoaded", scheduleRender);
+  // The layered shell may restore the story before it has its calendar.
+  // Refresh only the header when that calendar catches up or moves.
+  ["civi:dayCalendarReady", "civi:dayPhaseChanged", "civi:leisureActivityChanged", "pageshow"]
+    .forEach(name => window.addEventListener(name, () => updateHeaderStatus()));
 
   [
     "civi:dataReady",
     "civi:booted",
+    // The inbox/calendar rules load after the lightweight dashboard.
+    "civi:dayReady",
     "updateProfile",
     "civi:inboxChanged",
     "civi:homeChanged",

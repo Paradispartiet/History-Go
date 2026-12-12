@@ -270,10 +270,32 @@ function resetFor(event) {
     "outcome_post"
   ]);
 
+  // A current shift may deliver a new plan's first case before its runtime
+  // cursor replaces the previous job's. Keep both jobs' receipt history.
+  const newCase = plannedEvent("new_job_first_case");
+  resetFor(newCase);
+  state.mail_runtime_v1.role_plan_id = "former_job_plan";
+  state.mail_runtime_v1.step_index = 26;
+  state.mail_runtime_v1.consumed_ids = ["former_case"];
+  state.mail_runtime_v1.history = [{ id: "former_case", plan_id: "former_job_plan", step_index: 25 }];
+  state.mail_system.consumed_mail_ids = ["former_case"];
+  state.consumed.former_case = true;
+  failAnswer = false;
+  const rehire = await engine.answer(newCase.id, "A");
+  assert.equal(rehire.ok, true);
+  assert.equal(state.mail_runtime_v1.role_plan_id, "fixture_plan");
+  assert.equal(state.mail_runtime_v1.step_index, 1, "the previous job cannot advance the new plan");
+  assert.equal(state.mail_plan_progress.step_index, 1);
+  assert.equal(state.mail_system.step_index, 1);
+  assert.deepEqual(Array.from(state.mail_runtime_v1.history, row => [row.id, row.plan_id, row.step_index]),
+    [["former_case", "former_job_plan", 25], [newCase.id, "fixture_plan", 0]]);
+  assert.equal(state.consumed.former_case, true);
+
   const home = { ...plannedEvent("private_home_plan"), channel: "private", mail_class: "daily_private", phase_tag: "evening" };
   windowObject.CivicationDailyMailBuilder = { isHomePlanMail: event => event === home };
   resetFor(home);
   inbox.push({ status: "pending", event: { id: "unrelated" } });
+  failAnswer = true;
   const failedHome = await engine.answer(home.id, "A");
   assert.equal(failedHome.ok, false);
   assert.equal(state.mail_runtime_v1.step_index, 0, "failed private answer consumes no plan step");

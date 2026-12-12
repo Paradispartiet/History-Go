@@ -26,6 +26,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const assert = require("assert");
+const { loadSocialLocations } = require("./fixtures/civication-social-locations.cjs");
 
 const repoRoot = path.resolve(__dirname, "..");
 
@@ -84,7 +85,7 @@ assert.ok(eng, "CivicationFriendsEngine skal være lastet");
 assert.ok(bridge, "CivicationFriendMessages skal være lastet");
 assert.ok(layer, "CivicationCityLayer skal være lastet");
 
-const locations = readJSON("data/Civication/map/phaseLocations.json").phaseLocations;
+const locations = loadSocialLocations(eng, readJSON("data/Civication/map/phaseLocations.json").phaseLocations);
 const friends = readJSON("data/Civication/map/friends.json").friends;
 const snapshots = readJSON("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
 const opts = { friends, snapshots, locations, dayIndex: 1 };
@@ -138,11 +139,11 @@ console.log("Finn folk på samme sted i samme fase (Mål 2)");
 
 check("getSocialEncountersForLocation finner venn med samme phase + locationId", () => {
   // Mariam (Barista) har leisure-snapshot på park, open_to_contact.
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts);
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts);
   assert.strictEqual(enc.length, 1);
   assert.strictEqual(enc[0].friendId, "friend_demo_01");
   assert.strictEqual(enc[0].friendName, "Mariam Holt");
-  assert.strictEqual(enc[0].locationId, "park");
+  assert.strictEqual(enc[0].locationId, "place:vigelandsparken");
   assert.strictEqual(enc[0].phase, "leisure");
   assert.strictEqual(enc[0].socialAvailability, "open_to_contact");
   assert.strictEqual(enc[0].action, "approach");
@@ -152,13 +153,13 @@ check("getSocialEncountersForLocation finner venn med samme phase + locationId",
 
 check("venner med ANNEN phase vises ikke på stedet", () => {
   // I morgenfasen er ingen venn på park.
-  assert.strictEqual(eng.getSocialEncountersForLocation("morning", "park", opts).length, 0);
+  assert.strictEqual(eng.getSocialEncountersForLocation("morning", "place:vigelandsparken", opts).length, 0);
 });
 
 check("venner med ANNET locationId vises ikke", () => {
-  // I fritidsfasen er Sara på football, ikke park; cafe er tomt i leisure.
-  const park = eng.getSocialEncountersForLocation("leisure", "park", opts).map((e) => e.friendId);
-  assert.ok(!park.includes("friend_demo_03"), "Sara (football) skal ikke vises på park");
+  // I fritidsfasen er Sara på Deichman Bjørvika, ikke park; cafe er tomt i leisure.
+  const park = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts).map((e) => e.friendId);
+  assert.ok(!park.includes("friend_demo_03"), "Sara (Deichman Bjørvika) skal ikke vises på park");
   assert.strictEqual(eng.getSocialEncountersForLocation("leisure", "cafe", opts).length, 0);
 });
 
@@ -187,7 +188,7 @@ check("eksplisitt blanding på samme sted: kun open_to_contact vises", () => {
       mood: "stresset", visibleOnMap: true, socialAvailability: "busy" } } }
   ];
   const enc = eng.getSocialEncountersForLocation("leisure", "cafe", {
-    friends: localFriends, snapshots: localSnaps, locations, dayIndex: 1
+    friends: localFriends, snapshots: localSnaps, locations: locations.filter(loc => loc.id === "cafe"), dayIndex: 1
   });
   assert.strictEqual(enc.length, 1);
   assert.strictEqual(enc[0].friendId, "f_open");
@@ -195,9 +196,8 @@ check("eksplisitt blanding på samme sted: kun open_to_contact vises", () => {
 });
 
 check("manglende snapshot: kun presence-fallback vises ALDRI som møte", () => {
-  // Jonas har ingen leisure-snapshot -> faller tilbake til afternoon-presence
-  // (workplace). Den skal ikke telle som sosialt møte på workplace.
-  const enc = eng.getSocialEncountersForLocation("leisure", "workplace", opts);
+  // Fjern Jonas’ snapshot eksplisitt. Tilstedeværelse uten snapshot er ikke et møte.
+  const enc = eng.getSocialEncountersForLocation("leisure", "workplace", { ...opts, snapshots: snapshots.filter(r => r.friendId !== "friend_demo_02") });
   assert.ok(!enc.some((e) => e.friendId === "friend_demo_02"), "fallback skal ikke vises som møte");
 });
 
@@ -213,15 +213,15 @@ check("venn helt uten snapshot/presence håndteres trygt (ingen kast, ikke vist)
 });
 
 check("canApproachFriendAtLocation er presist pr. venn/sted/fase", () => {
-  assert.strictEqual(eng.canApproachFriendAtLocation("friend_demo_01", "leisure", "park", opts), true);
-  assert.strictEqual(eng.canApproachFriendAtLocation("friend_demo_01", "morning", "park", opts), false);
+  assert.strictEqual(eng.canApproachFriendAtLocation("friend_demo_01", "leisure", "place:vigelandsparken", opts), true);
+  assert.strictEqual(eng.canApproachFriendAtLocation("friend_demo_01", "morning", "place:vigelandsparken", opts), false);
   assert.strictEqual(eng.canApproachFriendAtLocation("friend_demo_02", "work", "workplace", opts), false);
-  assert.strictEqual(eng.canApproachFriendAtLocation("", "leisure", "park", opts), false);
+  assert.strictEqual(eng.canApproachFriendAtLocation("", "leisure", "place:vigelandsparken", opts), false);
 });
 
 check("buildSocialEncounterModel + getSocialEncountersForLocation er deterministisk", () => {
-  const a = eng.getSocialEncountersForLocation("leisure", "football", opts);
-  const b = eng.getSocialEncountersForLocation("leisure", "football", opts);
+  const a = eng.getSocialEncountersForLocation("leisure", "place:deichman_bjorvika", opts);
+  const b = eng.getSocialEncountersForLocation("leisure", "place:deichman_bjorvika", opts);
   assert.deepStrictEqual(a, b);
   assert.strictEqual(a[0].friendId, "friend_demo_03");
   assert.ok(/Sara/.test(a[0].encounterText), "møte-tekst skal nevne personen");
@@ -230,7 +230,7 @@ check("buildSocialEncounterModel + getSocialEncountersForLocation er determinist
 console.log("Henvend deg lager personlig melding (Mål 4/5)");
 
 check("approach lager personlig melding med actionId approach (privat, ikke jobb)", () => {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   const bridged = bridge.handleCivicationFriendMessageAction({ ok: true, action: "approach", model: enc });
   assert.strictEqual(bridged.ok, true);
   assert.strictEqual(bridged.channel, "private");
@@ -241,7 +241,7 @@ check("approach lager personlig melding med actionId approach (privat, ikke jobb
   assert.strictEqual(m.actionId, "approach");
   assert.strictEqual(m.friendId, "friend_demo_01");
   assert.strictEqual(m.phase, "leisure");
-  assert.strictEqual(m.locationId, "park");
+  assert.strictEqual(m.locationId, "place:vigelandsparken");
   assert.strictEqual(m.threadId, "friend_friend_demo_01");
   assert.strictEqual(m.status, "pending_response");
   assert.ok(/Henvendelse til Mariam/.test(m.title), "tittel skal være en henvendelse");
@@ -254,7 +254,7 @@ check("approach lager personlig melding med actionId approach (privat, ikke jobb
 });
 
 check("henvendelsen havner under PERSONLIGE meldinger, aldri jobbmail", () => {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   bridge.handleCivicationFriendMessageAction({ ok: true, action: "approach", model: enc });
   assert.strictEqual(sentMails.length, 1, "skal registreres i innkommende");
   const ev = sentMails[0];
@@ -267,7 +267,7 @@ check("henvendelsen havner under PERSONLIGE meldinger, aldri jobbmail", () => {
 });
 
 check("responseOptions inneholder reply/ignore/decline + responseModel labels", () => {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   const bridged = bridge.handleCivicationFriendMessageAction({ ok: true, action: "approach", model: enc });
   assert.deepStrictEqual(bridged.message.responseOptions, ["reply", "ignore", "decline"]);
   assert.deepStrictEqual(sentMails[0].responseOptions, ["reply", "ignore", "decline"]);
@@ -281,13 +281,13 @@ check("responseOptions inneholder reply/ignore/decline + responseModel labels", 
 });
 
 check("feedback-tekst for henvendelse matcher UI-kravet", () => {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   const bridged = bridge.handleCivicationFriendMessageAction({ ok: true, action: "approach", model: enc });
-  assert.strictEqual(bridged.feedbackText, "Du henvender deg til Mariam på Park i fritidsfasen. Henvendelsen er lagt i Personlige meldinger.");
+  assert.strictEqual(bridged.feedbackText, "Du henvender deg til Mariam på Vigelandsparken i fritidsfasen. Henvendelsen er lagt i Personlige meldinger.");
 });
 
 check("createApproachMessageFromEncounter kan ta en rå møte-modell direkte", () => {
-  const enc = eng.getSocialEncountersForLocation("leisure", "football", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:deichman_bjorvika", opts)[0];
   const msg = bridge.createApproachMessageFromEncounter(enc);
   assert.strictEqual(msg.actionId, "approach");
   assert.strictEqual(msg.friendId, "friend_demo_03");
@@ -392,14 +392,14 @@ check("player-snapshot beholder friend-snapshot-formatet + ingen GPS-felt", () =
 console.log("Stedskortets møte-seksjon rendres stabilt (Mål 3)");
 
 check("buildPlaceEncountersHtml viser møtepersoner + Henvend deg-knapp", () => {
-  const park = locations.find((l) => l.id === "park");
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts);
+  const park = locations.find((l) => l.id === "place:vigelandsparken");
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts);
   const html = layer.buildPlaceEncountersHtml(park, "leisure", enc);
-  assert.ok(/Folk som også valgte Park i siste fritidsfase/.test(html), "overskrift mangler");
+  assert.ok(/Folk som også valgte Vigelandsparken i siste fritidsfase/.test(html), "overskrift mangler");
   assert.ok(html.includes("Mariam Holt"), "møteperson mangler");
   assert.ok(html.includes('data-civi-social-action="approach"'), "approach-action mangler");
   assert.ok(html.includes('data-friend-id="friend_demo_01"'), "friend-id mangler");
-  assert.ok(html.includes('data-location-id="park"'), "location-id mangler");
+  assert.ok(html.includes('data-location-id="place:vigelandsparken"'), "location-id mangler");
   assert.ok(html.includes('data-friend-phase="leisure"'), "phase mangler");
   assert.ok(html.includes(">Henvend deg<"), "Henvend deg-knapp mangler");
 });
@@ -413,8 +413,8 @@ check("buildPlaceEncountersHtml viser trygg tom-tilstand uten åpne personer", (
 });
 
 check("buildPlaceEncountersHtml er deterministisk", () => {
-  const park = locations.find((l) => l.id === "park");
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts);
+  const park = locations.find((l) => l.id === "place:vigelandsparken");
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts);
   assert.strictEqual(
     layer.buildPlaceEncountersHtml(park, "leisure", enc),
     layer.buildPlaceEncountersHtml(park, "leisure", enc)
@@ -512,9 +512,9 @@ console.log("Eksisterende action-id-er er fortsatt stabile");
 
 check("action-id approach finnes og rendres stabilt", () => {
   assert.strictEqual(eng.SOCIAL_ENCOUNTER_ACTION, "approach");
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   assert.strictEqual(enc.action, "approach");
-  const html = layer.buildPlaceEncountersHtml(locations.find((l) => l.id === "park"), "leisure", [enc]);
+  const html = layer.buildPlaceEncountersHtml(locations.find((l) => l.id === "place:vigelandsparken"), "leisure", [enc]);
   assert.ok(html.includes('data-civi-social-action="approach"'));
 });
 

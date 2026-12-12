@@ -1909,6 +1909,7 @@ window.showRewardPerson = function(person) {
   const triviaList =
     categoryId ? getInlineTriviaFor(categoryId, person.id) : [];
 
+  const hasMapReturn = person.id === "edvard_munch" && window.HGCivicationMode?.hasOwnedMapReturn?.();
   makePopup(
     `
       <div class="reward-center">
@@ -1916,6 +1917,12 @@ window.showRewardPerson = function(person) {
         <p class="reward-sub">Du har samlet kortet</p>
 
         <img id="rewardCardImg" src="${card}" class="reward-card-img">
+
+        ${person.id === "edvard_munch" ? `
+          <p class="hg-section" data-civication-person-next>
+            I Civication kan en simulert Munch invitere deg på tur.
+            <a href="Civication.html">${hasMapReturn ? "Tilbake til Civication" : "Åpne Civication"}</a>
+          </p>` : ""}
 
         ${
           knowledgeBlocks || triviaList.length
@@ -1958,6 +1965,13 @@ window.showRewardPerson = function(person) {
       }
     }
   );
+
+  if (hasMapReturn) {
+    currentPopup?.querySelector("[data-civication-person-next] a")?.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (window.HGCivicationMode?.returnFromOwnedMap?.()) event.preventDefault();
+    });
+  }
 
   launchConfetti();
 

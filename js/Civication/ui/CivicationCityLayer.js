@@ -471,7 +471,7 @@
     btn.type = "button";
     btn.className = "civi-city-friend is-" + esc(presence.state || "at_home");
     btn.setAttribute("data-friend-id", String(friend.id || ""));
-    btn.setAttribute("aria-label", String(friend.name || "Person"));
+    btn.setAttribute("aria-label", String(friend.name || "Person") + " (fiktiv spillfigur)");
     btn.innerHTML =
       '<span class="civi-city-friend-figure" aria-hidden="true" style="--friend-color:' + esc(color) + '">' + esc(initial) + "</span>";
     btn.addEventListener("click", function (e) {
@@ -490,7 +490,7 @@
     btn.type = "button";
     btn.className = "civi-city-friend civi-city-figure is-" + esc(row.presence?.state || "in_event");
     btn.setAttribute("data-figure-id", String(figure.id || ""));
-    btn.setAttribute("aria-label", String(figure.name || "Skikkelse") + " (byens skikkelse)");
+    btn.setAttribute("aria-label", String(figure.name || "Skikkelse") + " (simulert History Go-person)");
     btn.innerHTML =
       '<span class="civi-city-friend-figure civi-city-figure-avatar" aria-hidden="true">' + esc(initial) + "</span>";
     btn.addEventListener("click", function (e) {
@@ -525,11 +525,11 @@
       (yearText ? row2("År", yearText) : "");
 
     return (
-      '<div class="civi-city-detail-kicker">✨ Byens skikkelse · Fra History Go-samlingen din</div>' +
+      '<div class="civi-city-detail-kicker">✨ Byens skikkelse · Simulert History Go-person</div>' +
       "<h3>" + esc(figure.name || "Skikkelse") + "</h3>" +
       (figure.desc ? '<p class="civi-city-detail-list">' + esc(figure.desc) + "</p>" : "") +
       factRows +
-      '<p class="civi-city-detail-list muted">Skikkelsene er kulturelt nærvær fra kunnskapssamlingen din — de bor ikke i byen og svarer ikke på meldinger.</p>'
+      '<p class="civi-city-detail-list muted">Figuren er iscenesatt i spillet. Nærværet er ikke en biografisk opplysning. Du kan ikke sende figuren frie meldinger.</p>'
     );
   }
 
@@ -950,6 +950,40 @@
       '<ul class="civi-city-detail-list">' + items + "</ul></div>";
   }
 
+  function openFriendDirectory() {
+    const eng = engine();
+    const map = document.getElementById("btnCiviMap");
+    if (!eng?.getCityModel || !map) return false;
+    if (!document.body.classList.contains("civi-mapmode")) map.click();
+    if (!document.body.classList.contains("civi-mapmode") || !detailEl()) return false;
+    const heading = '<h3 tabindex="-1" data-civi-friend-directory-title>Spillvenner</h3>';
+    showDetail('<section data-civi-friend-directory>' + heading + '<p role="status">Henter spillvenner …</p></section>');
+    const loading = detailEl().querySelector("[data-civi-friend-directory]");
+    loading.querySelector("h3").focus({ preventScroll: true });
+    const stillOpen = () => loading.isConnected && !detailEl()?.hasAttribute("hidden")
+      && document.body.classList.contains("civi-mapmode");
+    void eng.getCityModel().then(model => {
+      if (!stillOpen()) return;
+      // The city model owns fictional friends. Real players and historical
+      // figures are not recipients in this local draft flow.
+      const contacts = (model.friends || []).map(row => row.friend).filter(friend =>
+        friend?.id && friend.name && friend.actor_type !== "history_go_simulation_pilot"
+        && !String(friend.id).startsWith("hg-sim:"));
+      const rows = contacts.map(friend => '<li><button type="button" class="civi-btn" data-civi-friend-directory-id="'
+        + esc(friend.id) + '">' + esc(friend.name) + '</button></li>').join("");
+      const focused = loading.contains(document.activeElement);
+      _model = model;
+      showDetail('<section data-civi-friend-directory>' + heading
+        + '<p>Velg en fiktiv spillfigur. Å åpne et kort sender ingen melding.</p>'
+        + (rows ? '<ul class="civi-city-detail-list">' + rows + '</ul>'
+          : '<p>Ingen spillvenner å vise akkurat nå.</p>') + '</section>');
+      if (focused) (/** @type {HTMLElement|null} */ (detailEl()?.querySelector("[data-civi-friend-directory-title]")))?.focus({ preventScroll: true });
+    }).catch(() => {
+      if (stillOpen()) loading.querySelector("[role=status]").textContent = "Spillvennene kunne ikke lastes. Åpne listen på nytt for å prøve igjen.";
+    });
+    return true;
+  }
+
   function openFriendDetail(friendId) {
     const eng = engine();
     if (!eng || !_model) return;
@@ -983,6 +1017,7 @@
     const friend = (row && row.friend) || {};
     const presence = (row && row.presence) || {};
     const avatar = friend.avatar || {};
+    const sim = friend.actor_type === "history_go_simulation_pilot";
     const locations = (model && model.locations) || [];
 
     const homeLoc = eng ? eng.locationById(locations, avatar.homeId) : null;
@@ -1038,7 +1073,7 @@
     const relLiveHtml = liveRel ? buildLiveRelationshipHtml(liveRel, snapshotPhase) : "";
 
     // Disclosure: skiller fase-minne fra live-sporing.
-    const disclosure = hasHistory
+    const disclosure = sim ? "Dette er en fiktiv spillaktivitet, ikke en historisk hendelse." : hasHistory
       ? friendDisclosure(firstName, snapshotPhase)
       : esc(firstName) + " har ingen lagret " +
         esc((phaseLbl || "fase").toLowerCase()) + " i Civication ennå.";
@@ -1054,7 +1089,7 @@
 
     return (
       // 1) Header
-      '<div class="civi-city-detail-kicker">👤 Venn</div>' +
+      '<div class="civi-city-detail-kicker">' + (sim ? "Simulert History Go-person" : "👤 Fiktiv spillfigur") + '</div>' +
       "<h3>" + esc(friend.name || "") + (friend.role ? " — " + esc(friend.role) : "") + "</h3>" +
       '<div class="civi-city-detail-status' + (hasHistory && presence.visibleOnMap ? " is-active" : "") + '">' +
         esc(headerStatus) + "</div>" +
@@ -1062,8 +1097,8 @@
       '<div class="civi-city-detail-section"><h4>Livstegn</h4>' +
         '<div class="civi-city-detail-grid">' + lifeRows + "</div></div>" +
       // 3) Figur
-      '<div class="civi-city-detail-section"><h4>Figur</h4>' +
-        '<div class="civi-city-detail-grid">' + figureRows + "</div></div>" +
+      (sim ? "" : '<div class="civi-city-detail-section"><h4>Figur</h4>' +
+        '<div class="civi-city-detail-grid">' + figureRows + "</div></div>") +
       // 4) Relasjon
       '<div class="civi-city-detail-section civi-friend-relation"><h4>Relasjon</h4>' +
         '<div class="civi-city-detail-status">' + esc(relText) + "</div>" +
@@ -1075,12 +1110,13 @@
       // 5) Handlinger – stabile data-attributter/event hooks. Sosial kontakt går
       //    via Send melding / Henvend deg / Inviter / Se profil (ikke direkte
       //    "Besøk"). "Henvend deg" (approach) lager en personlig henvendelse.
+      (sim ? '<p class="civi-city-detail-hint">Gå til parken i spillet og åpne «Se hvem som er der» for å henvende deg.</p>' :
       '<div class="civi-city-detail-actions">' +
-        actionBtn("message", "Send melding") +
+        actionBtn("message", "Klargjør meldingsutkast") +
         actionBtn("approach", "Henvend deg") +
         actionBtn("invite", "Inviter") +
         actionBtn("profile", "Se profil", ' data-civi-goto-section="civiPeopleSection"') +
-      "</div>" +
+      "</div>") +
       '<p class="civi-city-detail-feedback" data-friend-feedback hidden></p>'
     );
   }
@@ -1164,6 +1200,18 @@
   // Detalj-handlinger
   // ---------------------------------------------------------------------------
   function bindDetailActions(detail) {
+    detail.querySelectorAll("[data-civi-friend-directory-id]").forEach(button => {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!document.body.classList.contains("civi-mapmode")) return;
+        openFriendDetail(button.getAttribute("data-civi-friend-directory-id"));
+        const title = /** @type {HTMLElement|null} */ (detail.querySelector(".civi-city-detail-body > h3"));
+        title?.setAttribute("tabindex", "-1");
+        title?.focus({ preventScroll: true });
+      });
+    });
+
     detail.querySelectorAll("[data-civi-goto-section]").forEach((btn) => {
       btn.addEventListener("click", function (e) {
         e.preventDefault();
@@ -1489,6 +1537,7 @@
     scheduleRender,
     openPlaceDetail,
     openFriendDetail,
+    openFriendDirectory,
     buildFriendDetailHtml,
     buildLiveRelationshipHtml,
     buildPlaceEncountersHtml,

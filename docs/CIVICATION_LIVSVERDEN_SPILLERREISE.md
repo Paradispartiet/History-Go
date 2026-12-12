@@ -18,9 +18,9 @@ Du våkner et sted. Du har noe du må gjøre, noe du kan gjøre, og tid til å o
 | Ankomst → avtale eller gjøremål | Hvis et konkret ærend venter her, vis riktig ærend, ikke bare «framme». Å ankomme åpner muligheten, ikke gjennomfører den. Har du kommet for sent, må spillet si om du kan møte likevel, gi beskjed eller gå videre. Ikke lås hele dagen. | Bruk original hendelse/oppgave og kun eksplisitt sted og tidsvindu. Der kilden bare har en fase, vis fasen og ikke finn på et klokkeslett. Spilleren velger eller svarer i eksisterende dialog; ankomst og åpning gir ingen belønning. |
 | Jobb, utdanning eller fri formiddag | Et skift har riktig start og slutt; arbeidet gir utslag ved faktisk gjennomføring. Uten jobb er søknad/utdanning, omsorg, hjem, møte eller fritid muligheter, ikke en stengt dag. Et reelt jobbtilbud kan aksepteres eller avslås. | WorkdayRuntime, jobb- og tilbudssystem, kvalifikasjonskrav, økonomi og Life Story. Test med og uten stilling. Arbeid gir ikke ekstra betaling fra kart, innboks eller History Go. |
 | Mat, ruter og penger | Mellom to ting kan du spise, handle eller la være. Pris, sted og eventuell tidsbruk er synlig før valg. Mangel på pris er ikke gratis mat. Måltid, handleliste og restaurant er ulike valg i samme budsjett. | Bruk måltidsplan, ruteforslag, butikk og Fysen der det er relevant. Skill fortellingspenger, PC og valgbar NOK. Ingen trekk på lesing, dobbeltkjøp, utilsiktet uketrekk eller villedende valutablanding. |
-| Civication → History Go → samme dag | Spilleren kan ta en frivillig avstikker for å lese om det faktiske stedet. Ingen quiz er påkrevd. Skille å lese stedskort fra å gjennomføre et uttrykkelig History Go-oppdrag. Avstikkeren viser en vedvarende retur. | Bruk eksisterende stedsside og returstripe. Vanlig retur tar ingen spilltid og må ikke overstyre et ekte oppdrag. Simulert ankomst teller aldri som fysisk besøk. Samlingsobjekter, quiz, meritter og ferdighet går gjennom eksisterende, særskilte evidenskrav. |
+| Civication → History Go → samme dag | Spilleren kan ta en frivillig avstikker for å lese om det faktiske stedet. Ingen quiz er påkrevd. Skille å lese stedskort fra å gjennomføre et uttrykkelig History Go-oppdrag. Avstikkeren viser en vedvarende retur. | Bruk eksisterende stedsside og returstripe. Vanlig retur tar ingen spilltid og må ikke overstyre et ekte oppdrag. Når begge er aktive i fanen som åpnet avstikkeren, kan spilleren velge retur til stedet på Civication-kartet uten å avslutte eller endre oppdraget. Simulert ankomst teller aldri som fysisk besøk. Samlingsobjekter, quiz, meritter og ferdighet går gjennom eksisterende, særskilte evidenskrav. |
 | Min dag → Psykologirommet → samme dag | Åpne fra en relevant pause eller frivillig avslutning. Les fritt; bruk bare spilltid på et uttrykkelig, tidsatt valg i Civication. Etter retur venter den samme avtalen. Ingen straff for å hoppe over. | Gjenbruk det eksisterende rommet. Skill privat refleksjon fra fiktiv rolle og faglig progresjon. Ikke les, send eller belønn innhold i private øvelser via Civications retur, dagslogg eller toast. Gjør dette før bredere integrasjon. |
-| Ettermiddag → mennesker, fritid og samfunn | Fra mennesker og steder: åpne en relevant samtale eller aktivitet, ikke en tom katalog. Vis hva du har tid til. Identitet, kapital, Skills, anseelse, offentlig liv og debatt ligger i bakgrunnen til de får betydning for et faktisk valg. | Gjenbruk People-/relasjonssystem, scenevalg, offentlig liv, kataloger og eksisterende meritter. Et konkret sosialt svar kan gi et senere etterspill; en visning eller måler gir det ikke. |
+| Ettermiddag → mennesker, fritid og samfunn | Fra mennesker og steder: åpne en relevant samtale eller aktivitet, ikke en tom katalog. Vis hva du har tid til. Identitet, kapital, Skills, anseelse, offentlig liv og debatt ligger i bakgrunnen til de får betydning for et faktisk valg. | Gjenbruk People-/relasjonssystem, scenevalg, offentlig liv, kataloger og eksisterende meritter. Et konkret sosialt svar kan gi et senere etterspill; en visning eller måler gir det ikke. Å svare på en annen melding skal ikke hoppe over en bekreftet, fortsatt mulig avtale. Et forslag som venter på svar stanser ikke dagen. |
 | Kveld → dagslutt → neste morgen | Kort oppsummering av det som faktisk ble gjort: reise, valgte handlinger, relevante penger og uavklarte ting. «Start ny dag» er et synlig valg, ikke automatisk ved retur eller innlogging. Morgenen viser minst én forståelig følge av dagen før. | DayProgression og eksisterende dagsoppsummering; carryover/enkel restitusjon én gang. Videre kontinuitet i relasjoner og økonomi. Ukeoppgjør bare på riktig spilldag; ukevalg og valg på tvers av enheter skal ikke produsere ny transaksjon. |
 | Alle steg: navigasjon, varsler og lagring | Tilbake, lukk og refresh må føre til en forståelig posisjon. En kvittering kan forsvinne, men et ventende ærend eller en feil spilleren må løse skal fortsatt være synlig. | Toast for kort bekreftelse, feltmelding der feilen løses, vedvarende retur/oppgavestatus i riktig visning. Samme konto gjenoppretter spilldag, valg og faktisk sted, men ikke en midlertidig returbillett fra en annen nettleser. Fokushåndtering, trykkflater, tastatur, safe areas og redusert bevegelse på mobil og desktop. |
 
@@ -28,6 +28,7 @@ Du våkner et sted. Du har noe du må gjøre, noe du kan gjøre, og tid til å o
 
 - **Tid:** Kalenderen gir synlig spillklokke; eksisterende dagskontroll avgjør fase/dagskifte. Spillerhandling kan be om tid, men lukking og lesing ber aldri om tid. En tidsbruk som berører neste fase må håndteres av den eksisterende dagskontrollen, aldri ved å spole tilbake. Avklar spilldag kontra datokalender før avtaler brukes i første pilot: dagens DayPlan bruker allerede spilldag for gjentatt fullføring, men bruker JS-dato for datofilter og ukedag. Ikke legg et tredje system oppå dette.
 - **Sted:** Reiseregisteret avgjør hvor spilleren sist kom fram. Kartutsnitt, markør, ønsket mål og historisk stedskort er ikke bevis på ankomst. Bolig, arbeidssted og avtalested kan være forskjellige. Hvis gjeldende sted ikke er kjent, vis det eller bruk hjem bare når dagslogikken faktisk plasserer spilleren der.
+- **Overnatting:** En vanlig kveld slutter med at spilleren våkner hjemme. Det siste offentlige stoppet er aldri et sovested. En overnatting hos en venn er et eget valg som hører til et konkret besøk og avtalt vertskap, ikke en følge av hvor markøren står. En valgt hjemtur bruker gangtid og kan fortsette etter omlasting, men har ikke «Avbryt»-knapp. Vanlig dagsavslutning tvinger ikke spilleren til å gå hjem på kartet og fører ikke en oppdiktet tur i reiseloggen.
 - **Neste handling:** Min dag, kart og innboks leser samme ventende handling. De kan peke til den, men ikke svare på den. Bruk faktisk sted-ID før du legger inn ankomstkrav. Avtalt tid og sen ankomst må være eksplisitt for akkurat denne handlingen. En fasehandling uten sted blokkeres ikke av kartet.
 - **Konsekvens:** Original handling eier forhold, ferdighet, penger og sceneutfall; åpning, gjentatte trykk og refresh må ikke utløse dem. Det skal alltid være forskjell på «dro dit», «svarte» og «fullførte». Skille på spilltid og eventuell klokkedato, og på fiktive personer og virkelige History Go-personer.
 - **Retur:** En avstikker kan ta med minimum for å finne tilbake: visning, katalogsted og eventuelt referanse til ventende handling. Aldri private romdata, ferdige svar eller meritter. Avstikkere har rolig fallback til Min dag hvis målet ikke lenger finnes. Bruk kampanjebilde/markør som dekor, ikke som eneste vei videre.
@@ -199,3 +200,123 @@ Avgrenset kvalitetsvurdering: korrekthet 5 (bekreftelse før avreise og kontroll
 Den gamle nettleserforprøven stoppet etter tre morgenvalg fordi den bare trykket historiealternativer. Spillet viste faktisk «Fortsett til formiddagen». Testen bruker nå de synlige faseknappene, også «Avslutt dagen», og kontrollerer at hver overgang skjer én gang, uten å skru klokka tilbake eller starte en ny dag i skjul. Den sjekker at en åpen morgenoppgave bytter faseknappen ut med «Se hva som gjenstår», at innboksen ikke bruker tid, og at uferdig post også sperrer dagslutt. Arbeidsdagens oppgjør testes fortsatt uten å hoppe over historiedagen.
 
 Hele den raske Min dag-forprøven i browser-workflowen bestod lokalt: valg- og fokusprøvene, dagsynk, åtte lagrede fortsettelser med 55 bevarte valg, og popup-fokus. I lokal Chromium 390 × 844 ble en ny jobbløs spilldag spilt via det ordinære grensesnittet og en faktisk åpen spillmelding. Etter innboksen kom formiddagen kl. 09:00, lunsj kl. 12:00, ettermiddag kl. 15:00, kveld kl. 19:00 og dagslutt kl. 23:00. Neste morgen åpent kl. 08:00. Ingen spillkode eller tekster endret; ikke innlogget produksjon, og den fulle CI-kjøringen er en egen kontroll.
+
+### En bekreftet avtale skal kunne forme dagen
+
+I den lokale desemberprøven (arbeidsledig, spillstart 6. desember og 1 000
+spillkroner) takker spilleren ja til Saras teaterinvitasjon på dag 2. På dag 4
+var «Fortsett til kvelden» en snarvei fra 15.00 til 19.00. Da forsvant
+muligheten til å rekke forestillingen kl. 18.00 uten at spilleren bevisst
+valgte den bort.
+
+Den ordinære faseknappen lander nå før siste mulige avreise når en mellomfase
+gir rom for det. I prøven er det middagstid kl. 17.00, med et gangtidsanslag
+på 45 minutter fra det simulerte hjemstedet. Min dag viser avreisetiden uten
+kartbesøk og varsler at det snart er på tide å dra. Spilleren kan fremdeles
+velge å fortsette til kvelden; knappen sier fra når valget gjør at avtalen
+ikke kan nås. Ingen ny kalender, ingen automatisk avreise eller kjøp.
+
+Ved omlasting under et arrangement forblir lagret billett, sted og
+gjennomføring intakt. Min dag henter stedskatalogen dersom den ikke er klar,
+og viser at stedet lastes i stedet for å kalle besøket avbrutt. Gyldig
+sted, fase og dagsoppgaver må fortsatt kontrolleres før forestillingen
+kan fortsette.
+
+Avgrensing: Dato og startsaldo settes kun i prøveoppsettet. En vanlig ny
+spillstart er fremdeles 1. januar 2026, og desemberprogrammet vises ikke der
+i de første spilldagene. Gangtiden er et avstandsbasert spillanslag, ikke
+en verifisert rute fra en virkelig bolig.
+
+Jonas' private kveldsmelding dukker ikke opp midt i forestillingen.
+Det samme uavklarte valget vises etterpå, både i Min dag og i innboksen.
+Dette gjelder private vennemeldinger i den nye fasen, ikke jobb eller
+tidsbundne oppgaver. Scenetekster og konsekvenser er uendret.
+
+### Første venneavtale fra vanlig spillstart
+
+Desemberprogrammet skal fortsatt følge de publiserte datoene. For en vanlig
+januarstart foreslår Jonas i stedet en gratis gåtur i St. Hanshaugen park
+på spilldag 3 kl. 16.00–16.30. Meldingen kommer tidlig på spilldag 1, uten
+jobb, kartbesøk eller justert startsaldo. Forslaget bruker parkens eksisterende
+kartoppføring og Jonas' vanlige fritidsrunde; det er ikke et offentlig
+arrangement eller en ekte melding.
+
+Et ja legger den daterte avtalen under Felles aktiviteter. På turdagen
+brukes den aktuelle spillposisjonen for å vise siste avreise. Min dag varsler
+hvis et fasehopp vil gjøre at spilleren ikke kan rekke turen; valget er
+fortsatt frivillig. Den ordinære gåturen registrerer 30 minutter og én
+relasjonsendring først ved gjennomføring. Svar, omlasting, uteblivelse og
+venting gir verken betaling eller en fullført tur.
+
+### Hel lokal spillerreise med parkavtale og kald omlasting (8. desember)
+
+Fra ny lokal lagring i mobil Chromium (390 × 844): Jonas Eide inviterte på
+dag 1. Ja-svaret brukte ingen spilltid. På dag 3 ledet «Se møtested» fra
+Min dag til St. Hanshaugen. History Go viste toast med kl. 15:00; vanlig
+Tilbake gjenåpnet samme kort med uendret klokke, posisjon, valg og avtale.
+22 spillminutters gange fra startpunktet ga ankomst 15:22. Avstikkeren
+til Psykologrommet beholdt klokka og stedet, og «Til Min dag» ga fokus
+tilbake til åpneknappen.
+
+Før rettelsen kunne «Vent til kl. 16.00» vises uten å virke etter
+omlasting. En bekreftet tur trenger den eksisterende dagskøen og
+parkens kuraterte kartoppføring, men skal ikke avhenge av om parken
+er på den korte anbefalingslisten. Min dag laster kartoppføringen ved
+behov, viser ventestatus under lasting og bruker samme vilkår som
+handlingen. En åpen oppgave, en annen park eller et feil tidspunkt
+kan fortsatt avvise handlingen.
+
+Etter rettelsen fortsatte samme nyspilte rute fra 15:22 etter omlasting.
+Spilleren ventet til 16:00, gikk med Jonas til 16:30 og fikk én
+aktivitetskvittering og én relasjonsendring, uten trekk i spillpenger.
+Dag 4 åpnet kl. 08:00 med én bevart kvittering. 15 målrettede
+Civication-testfiler og den separate History Go-returtesten bestod lokalt.
+Testen brukte standardappen med lokal MapLibre-distribusjon og blank
+kartstil, ingen innlogget produksjonskonto eller fysisk iPhone. I en
+egen negativ prøve der kartbiblioteket var blokkert, kom returstripen
+men ikke den ordinære toasten, fordi History Go ikke ble klar.
+
+Avgrenset vurdering: korrekthet 5, dekning 4 (én hel rute, ikke alle
+roller), design 4 (viser klargjøring i stedet for død knapp), teknisk
+integritet 5 (før/etter i Chromium og regresjonstester), ansvarlighet 5
+(ingen ekte innsjekking eller betaling), vedlikehold 4 (deler vilkår
+mellom visning og handling). 27/30, ikke publiseringsgodkjenning.
+
+### Arbeidsreise: simulert museumsvert
+
+Museumsvert uten konkret arbeidssted kan velge MUNCH eller
+Nasjonalmuseet i Min dag. Det er et valg i spillet, ikke et jobbtilbud
+fra en institusjon. Valget bruker det eksisterende jobbobjektet og
+History Go-stedet; merket tilordner ikke arbeidsgiver. Gamle lagringer
+uten valgt arbeidssted og jobber utenfor piloten beholder dagens flyt.
+
+Kartet viser turanslag fra spillposisjonen. Å åpne kartet endrer ikke
+klokka. Ved bekreftet reise lagres både tiden og ankomsten i den
+eksisterende reisemotoren. Den pågående arbeidsreisen kan nå
+formiddagsgrensen uten at «Gå til jobb»-meldingen besvares underveis.
+Vakta starter først når spilleren er framme ved det valgte stedet
+på samme spilldag og bekrefter vaktstart. Ved tidlig ankomst oppgir
+knappen den faktiske tiden spilleren venter til. Ingen automatisk
+jobbstart, ekstra reise, fysisk innsjekking eller lønnsendring.
+
+#### Etter vakta
+
+Når dagens museumsøkt er ferdig og spilleren ennå er ved arbeidsstedet,
+viser Min dag en valgfri tur til et offentlig byrom i nærheten.
+Fra MUNCH er forslaget Deichman Bjørvika; fra Nasjonalmuseet er det
+Rådhusplassen. Forslaget er en gåtur til stedet, ikke et løfte om at
+bygningen er åpen eller at en aktivitet er bestilt.
+
+Tiden vises som samme ganganslag som på stedskortet. Å åpne turen
+registrerer ingenting. Bare «Gå dit» bruker spilltid og registrerer
+ankomst. Forslaget tar ikke plassen til dagens avtaler og vises ikke
+etter at spilleren har forlatt museet eller påbegynt en annen reise.
+
+På stedskortet blir ankomsten et valg, ikke slutten på turen:
+spilleren kan bruke 30 minutter på eget lesestoff ved Deichman eller
+ta et 15 minutters avbrekk ute på Rådhusplassen. Aktiviteten er gratis
+i spillet og åpnes etter registrert ankomst og ferdig vakt samme spilldag.
+En pågående forestilling, en oppgave eller en avtale kan sperre valget.
+Det bruker eksisterende aktivitetskvittering og spillklokke, ikke et nytt
+oppdrag eller separat lager. Middagsfasen og den ordinære innboksen
+fortsetter der spilleren var. Ingen fysisk adgang eller billett bekreftes.

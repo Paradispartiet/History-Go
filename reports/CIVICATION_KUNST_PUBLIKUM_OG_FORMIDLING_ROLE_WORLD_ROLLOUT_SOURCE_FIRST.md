@@ -1,5 +1,9 @@
 # Kunst / Publikum og formidling — Role World rollout source-first
 
+## After the final work-plan step
+
+Finishing «Før neste gruppe kommer» does not end the job. The next shift picks up the actual A/B choice in Jon’s briefing; subsequent days rotate between ordinary visitor situations. The career assessment is delivered first; a termination does not schedule new visitor work. The existing daily mail queue owns the choices and day-specific identity. These work briefs do not advance the finished plan or replay an assessment, and the unfilled generic work slots no longer stand in for an ordinary museum shift. Work travel, recurring private phases and the day-end process are unchanged. Jon’s note appears at the start of the following shift only, based on the actual answer saved in the daily queue, including saves made before the note was added. The door case uses the same rule: keeping the schedule and swapping by mutual agreement leave different notes. Only shifts with an authored note offer a handoff.
+
 ## Scope lock
 
 - Canonical role: `kunst/kunst_publikum_og_formidling`.
@@ -14,7 +18,7 @@
 - Persistent editorial object: `publikumsmote_formidling_tilgjengelighet_hendelses_og_eskaleringslogg`.
 - Work loops preserved exactly: `forbered -> motta -> avklare behov -> formidle -> observer -> dokumenter` and `hendelse -> sikre situasjon -> eskaler -> informer -> dokumenter -> lær`.
 - Authority boundary preserved exactly.
-- All 15 canonical prerequisite mails remain source refs and each is reused at least three times in the 56-beat season.
+- All 15 canonical prerequisite mails remain source refs and each is reused at least three times in the 56-beat season. The sixteenth source, «Før neste gruppe kommer», is reserved for the final playable work-plan step and is not inserted into the season beats.
 
 ## Situated standing
 
