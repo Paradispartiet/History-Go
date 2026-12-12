@@ -1,0 +1,51 @@
+{
+  "schema": "fauna-runtime-pack-expansion-proof-v1",
+  "date": "2026-12-12",
+  "baseline": "551008dd4c7096ee96091cdedead4b5bf6b0048c",
+  "generator": "scripts/build-place-open-payloads.mjs",
+  "cause": "loadNature calls rows(), which returns top-level array values without expanding emne_pack.items; uniqById treats each wrapper ID as a record.",
+  "source": {
+    "path": "data/natur/fauna/insekter_resten.json",
+    "sha": "8763a46e4d44d4908c1950ca235b6d6bfd41a0af",
+    "packs": [
+      {
+        "id": "emner_fauna_diptera_blomsterfluer_oslo",
+        "count": 55,
+        "sourceRuntimeDeepEqual": true
+      },
+      {
+        "id": "emner_fauna_odonata_oyenstikkere_oslo",
+        "count": 13,
+        "sourceRuntimeDeepEqual": true
+      },
+      {
+        "id": "emner_fauna_insekter_vannflate_oslo",
+        "count": 8,
+        "sourceRuntimeDeepEqual": true
+      },
+      {
+        "id": "emner_fauna_insekter_zygentoma_oslo",
+        "count": 2,
+        "sourceRuntimeDeepEqual": true
+      }
+    ]
+  },
+  "simulation": {
+    "beforeRows": 372,
+    "retainedExact": 368,
+    "removedFromTopLevelOnly": 4,
+    "restoredChildren": 78,
+    "restoredChildrenExact": 78,
+    "childQuizReferences": 78,
+    "uniqueChildQuizReferences": 78,
+    "afterUniqueRows": 446,
+    "invalidCoreFields": 0
+  },
+  "verification": "Directly executed replacement of the four wrappers by original source children against fetched pinned runtime arrays, with sorted-key deep equality.",
+  "auditScript": "scripts/audit-fauna-runtime-parity.mjs",
+  "limitations": [
+    "New standalone script has not been executed through Node on a full repository checkout; simulated expansion logic was executed in the connector orchestration environment.",
+    "No changes to generator, runtime, quizzes, images, or publishing. Full place-open dependency rebuild and checks are required before activation.",
+    "Wrapper IDs remain in canonical data; inspect existing progress and place references before removing top-level wrappers. Verify quiz targets separately."
+  ]
+}
