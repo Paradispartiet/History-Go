@@ -1,0 +1,134 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "42e3f2cf80a781485ab4fda29883c5733a65cf35",
+  "records": [
+    {
+      "id": "st_nedre_foss_fra_klosterkvern_til_bypark",
+      "type": "turning_point",
+      "year": 2003,
+      "episode": "2003",
+      "score": {
+        "narrative": 4,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_nedre_foss.json",
+      "place_open_path": "data/runtime/place-open/nedre_foss.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_vulkan_fra_stalbroer_til_bybro",
+      "type": "historical_event",
+      "year": 1886,
+      "episode": "1886",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_vulkan_industriomrade.json",
+      "place_open_path": "data/runtime/place-open/vulkan_industriomrade.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_prindsen_arbeid_tvang_asyl_1809",
+      "type": "historical_event",
+      "year": 1819,
+      "episode": "1819",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_prinds_christian_augusts_minde.json",
+      "place_open_path": "data/runtime/place-open/prinds_christian_augusts_minde.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_grunnlovsbygget_bankplassen_kapitalens_plass_1828",
+      "type": "historical_event",
+      "year": 1828,
+      "episode": "1828",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_grunnlovsbygget_bankplassen.json",
+      "place_open_path": "data/runtime/place-open/grunnlovsbygget_bankplassen.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "held": [
+    {
+      "id": "st_nybrua_broen_som_aapnet_oestover",
+      "reason": "canonical source path not yet located; do not change runtime alone"
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 4,
+    "post_change_three_layer_parity": 4,
+    "relation_comparisons": 28,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Nedre Foss: omit unverified building ban year and silo conversion year.",
+    "Vulkan: correct Vibe ownership chronology and distinguish closure of foundry from relocation of remaining activity.",
+    "Prindsen: describe asylum transfer as 1905–1908.",
+    "Bankplassen: omit unverified exact opening day in 1906."
+  ]
+}
