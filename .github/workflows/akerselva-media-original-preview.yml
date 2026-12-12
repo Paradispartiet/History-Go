@@ -4,6 +4,8 @@ on:
     paths:
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v35.json'
       - 'scripts/preview-akerselva-media.py'
+      - 'scripts/audit-akerselva-people-identity.py'
+      - 'docs/research/akerselva-nine-sites-20261210/people-portrait-materialization-v42.json'
       - 'scripts/preview-akerselva-additional-media.py'
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v38.json'
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v40.json'
@@ -54,5 +56,14 @@ jobs:
         with:
           name: akerselva-v40-media-unapproved
           path: ${{ runner.temp }}/akerselva-v40-media-preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Audit full manifest for existing people identities
+        run: python3 scripts/audit-akerselva-people-identity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-people-identity-v42
+          path: ${{ runner.temp }}/akerselva-people-identity-v42.json
           if-no-files-found: warn
           retention-days: 7
