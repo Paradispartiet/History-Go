@@ -38,6 +38,7 @@
           <span class="nature-card-icon" aria-hidden="true"></span>
         </div>
         <div class="nature-card-body">
+          <p class="nature-card-image-credit" hidden></p>
           <header class="nature-card-head">
             <h2 class="nature-card-title"></h2>
             <p class="nature-card-latin"></p>
@@ -121,7 +122,29 @@
 
     const img = /** @type {HTMLImageElement} */ (modal.querySelector(".nature-card-image"));
     const iconEl = modal.querySelector(".nature-card-icon");
-    const imgSrc = (typeof window.resolveNatureImage === "function") ? window.resolveNatureImage(obj, kind) : "";
+    // Prefer a documented local species asset; never credit a fallback image
+    // as though it were the documented photograph or illustration.
+    const meta = obj.imageMeta;
+    const documented = typeof obj.image === "string" && /^bilder\/natur\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(obj.image)
+      && meta && typeof meta.credit === "string" && meta.credit.trim();
+    const imgSrc = documented ? obj.image : (typeof window.resolveNatureImage === "function" ? window.resolveNatureImage(obj, kind) : "");
+    const credit = modal.querySelector(".nature-card-image-credit");
+    credit.replaceChildren();
+    credit.hidden = true;
+    if (documented && imgSrc === obj.image) {
+      const parts = [meta.disclosure, meta.credit, meta.license].filter(value => typeof value === "string" && value.trim());
+      credit.textContent = parts.join(" · ");
+      if (typeof meta.sourcePage === "string" && /^https:\/\/[^\s]+$/i.test(meta.sourcePage)) {
+        const source = document.createElement("a");
+        source.href = meta.sourcePage;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "Bildekilde";
+        credit.append(" · ", source);
+      }
+      credit.hidden = false;
+    }
+    root.dataset.documentedImage = documented ? "true" : "false";
     if (imgSrc) {
       img.src = imgSrc;
       img.style.display = "";
@@ -129,6 +152,7 @@
       img.onerror = () => {
         img.onerror = null;
         img.style.display = "none";
+        credit.hidden = true;
         iconEl.textContent = kind === "fauna" ? "🐞" : "🌿";
       };
     } else {

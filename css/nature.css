@@ -7,7 +7,9 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
-  z-index: 2000;
+  /* Nature detail is a child interaction of the collection popup (10000).
+     Keep it above that popup but below reward popups (10060). */
+  z-index: 10050;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -65,6 +67,27 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.nature-card-inner[data-documented-image="true"] .nature-card-image {
+  object-fit: contain;
+}
+
+.nature-card-image-credit {
+  margin: 0 0 12px;
+  color: #454545;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nature-card-image-credit[hidden] {
+  display: none;
+}
+
+.nature-card-image-credit a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .nature-card-icon {

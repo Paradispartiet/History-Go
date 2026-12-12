@@ -323,6 +323,7 @@
     event.stopPropagation();
     const bio = await ensureNatureLoaded();
     const item = kind === "fauna" ? bio.faunaById[id] : bio.floraById[id];
+    if (!item || !target.isConnected) return;
     showNatureItemPopup(item, kind);
   }, true);
 

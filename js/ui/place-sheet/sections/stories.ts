@@ -11,7 +11,7 @@ type PlaceSheetStoriesApi = {
 type PlaceSheetStoriesRuntime = Window & typeof globalThis & {
   PEOPLE?: PlaceLike[];
   PLACES?: PlaceLike[];
-  HGStories?: { getByPlace?: (placeId: string) => StoryLike[] | null | undefined };
+  HGStories?: { getByPlace?: (placeId: string) => StoryLike[] | null | undefined; renderIllustration?: (story: StoryLike) => string };
   HGPlaceSheetSections?: Record<string, unknown> & { stories?: PlaceSheetStoriesApi };
   showPersonPopup?: (person: PlaceLike) => unknown;
   showPlacePopup?: (place: PlaceLike) => unknown;
@@ -110,6 +110,7 @@ export function renderCanonicalStoriesHtml(stories: StoryLike[]): string {
           <h4 class="pc-story-title">${escapeHtml(story?.title)}</h4>
         </header>
         ${hasBoth ? `<p class="pc-story-lede">${escapeHtml(summary)}</p>` : ""}
+        ${runtime.HGStories?.renderIllustration?.(story) || ""}
         <div class="pc-story-body">${escapeHtml(bodyText)}</div>
         ${related.length ? `<div class="pc-story-related">${related.join("")}</div>` : ""}
         ${tags.length ? `<div class="pc-story-tags">${tags.map(tag => `<span class="pc-story-tag">#${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
