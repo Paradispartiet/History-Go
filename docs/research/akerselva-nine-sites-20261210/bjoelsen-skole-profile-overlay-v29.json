@@ -1,0 +1,108 @@
+{
+  "status": "inactive_disposable_overlay_candidate",
+  "categoryId": "utdanning",
+  "targetId": "bjoelsen_skole",
+  "baseline": "f98c13cbf9bc3b184d99494171257b20ffa98d8e",
+  "expectedSourceBlobs": {
+    "data/fag/fag_manifest.json": "ae0eaf9c534d38f3c94a3a178295c5604e881aae",
+    "data/fag/utdanning/supersetQUIZMAL_utdanning.json": "7cb4f374d877fc5e1a69c9b1fffddd2d71f615a0",
+    "data/fag/utdanning/fagkart_utdanning_canonical_v1.json": "f07471cf1bd39f1623ca2b2b84264dcfbb0ed067",
+    "data/fag/utdanning/methods_utdanning_canonical_v1.json": "629f65f87ff0779f57815a9fb955e66cbd70a2be"
+  },
+  "manifestOverlay": {
+    "quizPackageSchema": "../quiz/regler/QUIZ_PACKAGE_SCHEMA_V1.json",
+    "quizProduction": {
+      "status": "pilot",
+      "required_inputs": [
+        "pensum",
+        "emner",
+        "fagkart",
+        "methods",
+        "supersetQuizMal",
+        "quizStandard",
+        "quizQuestionSchema"
+      ],
+      "context_builder": "scripts/build-quiz-production-context.mjs",
+      "profile_system": "adaptive_relative_superset",
+      "package_schema": "quizPackageSchema",
+      "context_artifact_root": "data/quiz/production_context",
+      "targets": {
+        "bjoelsen_skole": {
+          "source_brief": "../quiz/production_briefs/utdanning/bjoelsen_skole.json",
+          "context_artifact": "../quiz/production_context/utdanning/bjoelsen_skole.json",
+          "quiz_file": "../quiz/utdanning/bjoelsen_skole_sets.json"
+        }
+      }
+    }
+  },
+  "supersetOverlay": {
+    "adaptive_profiles": {
+      "narrow": {
+        "sets": 3,
+        "questions_per_set": 7,
+        "use_when": "Avgrenset lokal institusjon med 21 uavhengige, kildebelagte læringsmål. Ikke en endelig profilbeslutning."
+      }
+    },
+    "relative_progression": {
+      "phase_sequences": {
+        "3": [
+          "opening",
+          "bridge",
+          "final"
+        ]
+      },
+      "phase_requirements": {
+        "opening": {
+          "minimum_fact_share": 0.5
+        },
+        "bridge": {
+          "focus": [
+            "lokalhistorie",
+            "dokumenterte sammenhenger"
+          ]
+        },
+        "final": {
+          "requires_theory_binding": true
+        }
+      },
+      "absolute_theory_set_numbers_forbidden": true
+    }
+  },
+  "fagkartOverlay": {
+    "category_id": "skoleledelse_organisasjon",
+    "append_topic_hook": {
+      "id": "utdanning_skolens_organisatoriske_grammatikk",
+      "title": "Skolens organisatoriske grammatikk",
+      "emne_ids": [
+        "em_utdanning_skoleledelse_organisasjon",
+        "em_utdanning_utdanningshistorie"
+      ],
+      "recommended_method_ids": [
+        "met_utdanning_institusjonsanalyse",
+        "met_utdanning_dokument_lareplananalyse"
+      ],
+      "canon": {
+        "thinkers": [
+          {
+            "id": "david_tyack",
+            "name": "David Tyack",
+            "works": [
+              "The “Grammar” of Schooling: Why Has it Been so Hard to Change?"
+            ]
+          }
+        ]
+      },
+      "source_urls": [
+        "https://journals.sagepub.com/doi/10.3102/00028312031003453",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7424234/"
+      ],
+      "status": "proposed_not_canonical",
+      "coauthor": "William Tobin",
+      "limitations": "US-focused historical theory; local application is comparative, not causal. Full article review required."
+    }
+  },
+  "constraints": [
+    "Overlay only in disposable checkout, not canonical category promotion.",
+    "No source_review_status upgrade, no claim of complete category profiles. Global rules remain unchanged. Review full article and verify unique learning goals before registration."
+  ]
+}
