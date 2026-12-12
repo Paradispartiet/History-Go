@@ -7,6 +7,7 @@ on:
       - 'docs/research/akerselva-nine-sites-20261210/quiz-v*/**'
       - 'scripts/simulate-bentsebrua-quiz-knowledge.mjs'
       - 'scripts/simulate-akerselva-quiz-knowledge.mjs'
+      - 'scripts/akerselva-quizcard-candidates.mjs'
       - 'tests/bentsebrua-quiz-knowledge-preflight.test.mjs'
       - 'tests/akerselva-quiz-knowledge-preflight.test.mjs'
       - '.github/workflows/bentsebrua-quiz-knowledge-preview.yml'
@@ -43,4 +44,12 @@ jobs:
           name: akerselva-quiz-knowledge-preview
           path: ${{ runner.temp }}/akerselva-preview/result.json
           if-no-files-found: warn
+          retention-days: 7
+      - name: Retain generated review candidate only after all checks pass
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: akerselva-quiz-knowledge-candidate
+          path: ${{ runner.temp }}/akerselva-preview/candidate/
+          if-no-files-found: error
           retention-days: 7

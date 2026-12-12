@@ -9,6 +9,7 @@ import {auditQuizProductionContext} from "./audit-quiz-production-context.mjs";
 import {auditQuizProgression} from "./audit-quiz-progression.mjs";
 import {auditQuizTheoryBinding} from "./audit-quiz-theory-binding.mjs";
 import {auditQuizContent} from "./audit-quiz-content-quality.mjs";
+import {baselineHashes,exportCandidates} from "./akerselva-quizcard-candidates.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const R="docs/research/akerselva-nine-sites-20261210",F="data/fag/fag_manifest.json",M="data/quiz/manifest.json",K="data/knowledge/";
 const arr=x=>Array.isArray(x)?x:[],same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ensure=(x,m)=>{if(!x)throw Error(m)};
@@ -77,6 +78,7 @@ async function main(){
  try{
  const [f,m]=await Promise.all([read(F),read(M)]),before=await registry(),ids=new Set(),refs=new Set(),items=[];
  report.stages.baseline=knowledge("--check");ensure(report.stages.baseline.status===0,"baseline Knowledge check failed");
+ const baseline=await baselineHashes(ROOT);
  try{await applyEducationOverlay(f);report.stages.educationOverlay="applied_disposable_only"}catch(e){report.stages.educationOverlay={status:"blocked",message:e.message};delete f.utdanning.quizProduction}
  for(const spec of SPECS){
  const n=names(spec),t=report.targets[n.id]={category:n.cat};
@@ -129,6 +131,7 @@ async function main(){
  report.knowledge_pass=staged.length===7&&staged.every(({t})=>t.knowledge?.linked===21&&t.knowledge?.concepts===21&&t.knowledge?.warnings.length===0&&t.knowledge?.errors.length===0)&&["baseline","knowledgeWrite","knowledgeAudit","knowledgeCheck"].every(k=>report.stages[k]?.status===0)&&report.stages.registry?.missingOldIds.length===0&&report.stages.registry?.changedOldClaimsOrRefs.length===0;
  report.canonical_pass=items.filter(x=>x.canonical).length===7&&items.filter(x=>x.canonical).every(x=>x.t.context?.status==="built"&&x.t.content?.status==="passed")&&["productionContext","progression","theory"].every(k=>report.stages[k]?.status==="passed");
  report.technical_pass=report.knowledge_pass&&report.canonical_pass;
+ if(report.technical_pass){try{report.stages.candidateExport=await exportCandidates({root:ROOT,out,staged,registry:await registry(),baseline,report})}catch(e){report.stages.candidateExport={status:"failed",message:e.message};report.technical_pass=false;}}
  if(!report.technical_pass)process.exitCode=1;
  }catch(e){report.status="PROBE_BLOCKED_NOT_ACTIVATED";report.error=e.stack||e.message;process.exitCode=1}
  finally{await fs.writeFile(path.join(out,"result.json"),JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report,null,2))}

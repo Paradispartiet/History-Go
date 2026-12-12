@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import {makeCandidateCard} from "../scripts/akerselva-quizcard-candidates.mjs";
 import {SPECS,validateDraft,temporaryBrief} from "../scripts/simulate-akerselva-quiz-knowledge.mjs";
 const read=p=>fs.readFile(new URL("../"+p,import.meta.url),"utf8").then(JSON.parse);
 const root="docs/research/akerselva-nine-sites-20261210";
@@ -32,3 +33,19 @@ test("refuses ungrounded binding in opening",()=>{const {d,b,n}=rows[0],x=struct
 test("refuses missing method guidance",()=>{const {d,b,n}=rows[0],x=structuredClone(d);delete x.sets[2].questions.find(q=>q.method_id).guidance_basis;assert.throws(()=>validateDraft(x,b,m,n),/missing guidance/)});
 
 test("refuses missing concept metadata",()=>{const {d,b,n}=rows[0],x=structuredClone(d);delete x.sets[0].questions[0].concepts;assert.throws(()=>validateDraft(x,b,m,n),/missing editorial concepts/)});
+
+test("seven candidate QuizCards: 70 fact selections with exact parity",()=>{
+ for(const {n,d,b} of rows){
+  const q=structuredClone(d),registry=new Map(),questions=q.sets.flatMap(s=>s.questions);
+  // Synthetic identifiers are fixtures ONLY. Real export uses generated IDs.
+  for(const x of questions){const id="fixture_"+x.id;registry.set(id,{});Object.assign(x,{knowledge_link_status:"linked",primary_knowledge_unit_id:id,knowledge_unit_ids:[id],concept_ids:["fixture_concept"]})}
+  const before=JSON.stringify(q),card=makeCandidateCard(n,q,b,registry).cards[0];
+  assert.equal(card.questions.length,10);
+  assert.equal(new Set(card.questions.map(x=>x.sourceQuestionId)).size,10);
+  for(const x of card.questions){const src=questions.find(y=>y.id===x.sourceQuestionId);for(const key of ["question","options","answer","answerIndex","knowledge","knowledge_unit_ids","concept_ids"])assert.deepEqual(x[key],src[key]);assert.equal(x.sourceQuizId,src.quiz_id)}
+  assert.equal(JSON.stringify(q),before);
+  const bad=structuredClone(b);bad.sources[questions.find(y=>y.id===card.questions[0].sourceQuestionId).source[0]].review_status="partial";
+  assert.throws(()=>makeCandidateCard(n,q,bad,registry),/source review/);
+  assert.throws(()=>makeCandidateCard(n,q,b,new Map()),/Knowledge missing/);
+ }
+});
