@@ -1,0 +1,570 @@
+{
+  "status": "research_reconstruction_not_runtime",
+  "baseline": "ec9eec298192b6ff5a784c8190ab2834a3459d3f",
+  "scope": "V15 recovery: newly reconstructed research candidates, not the original lost bytes. K1 content; no canonical files, registries or manifests changed.",
+  "count": {
+    "sites": 7,
+    "language": 14,
+    "chronology": 22
+  },
+  "notes": [
+    "Prior V6 claim packets used for existing claims; V14 uses separate v13 claim IDs and is not overwritten.",
+    "Salmaker and stikkledning have located external place evidence but require new claim IDs before canonical use.",
+    "Definition candidates with no lexicalSourceUrl are place-specific historical names or contextual paraphrases; independent lexical review where applicable remains pending.",
+    "Chronology distinguishes current structure, institutional predecessors, earlier crossing and neighboring context. No canonical epoch IDs assigned; date precision preserved.",
+    "Existing terms and events in earlier research are retained. IDs here are research-only; deduplicate and resolve canonical IDs before activation.",
+    "Static count, claim ID resolution and source pointer checks performed in memory. Runtime, full source review, READ-FIRST preflight, canonical schema and CI not claimed."
+  ],
+  "sites": [
+    {
+      "placeId": "bentsebrua",
+      "placeFile": "data/places/by/oslo/bentsebrua/bentsebrua.json",
+      "claimFile": "docs/research/akerselva-nine-sites-20261210/claims/bentsebrua.json",
+      "claimBlob": "928cdb756b894f5369b7c5677ba49d6f8497a576",
+      "language": [
+        {
+          "id": "bentsebrua_v15_term_1",
+          "term": "Bentsebrua",
+          "definition": "Navn på broforbindelsen mellom Sagene/Bjølsen og Torshov; navnet viser til Bentse Brug.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bentsebrua_03",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bentsebrua"
+            }
+          ],
+          "status": "research_candidate"
+        },
+        {
+          "id": "bentsebrua_v15_term_2",
+          "term": "spenn",
+          "definition": "Avstand mellom to påfølgende opplagringspunkter i en konstruksjon. Bentsebrua har to spenn.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bentsebrua_04",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bentsebrua"
+            },
+            {
+              "claimId": "claim_bentsebrua_07",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/Bentsebrua"
+            }
+          ],
+          "lexicalSourceUrl": "https://snl.no/spenn",
+          "status": "research_candidate"
+        }
+      ],
+      "chronology": [
+        {
+          "id": "bentsebrua_v15_event_1",
+          "date": "1901",
+          "precision": "year",
+          "event": "Bentsebrua åpner.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bentsebrua_01",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/Bentsebrua"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "placeId": "grunerbrua",
+      "placeFile": "data/places/by/oslo/grunerbrua/grunerbrua.json",
+      "claimFile": "docs/research/akerselva-nine-sites-20261210/claims/grunerbrua.json",
+      "claimBlob": "7a898ed24fd6d27d4552029ca48f09351c40ce41",
+      "language": [
+        {
+          "id": "grunerbrua_v15_term_1",
+          "term": "Akers Bro",
+          "definition": "Historisk navn på forbindelsen over elva ved Nedre Foss.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_grunerbrua_03",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua"
+            }
+          ],
+          "status": "research_candidate"
+        },
+        {
+          "id": "grunerbrua_v15_term_2",
+          "term": "Møllebroen",
+          "definition": "Historisk navn på broforbindelsen som ga adgang til Kongens Mølle.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_grunerbrua_03",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua"
+            },
+            {
+              "claimId": "claim_grunerbrua_04",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua"
+            }
+          ],
+          "status": "research_candidate"
+        }
+      ],
+      "chronology": [
+        {
+          "id": "grunerbrua_v15_event_1",
+          "date": "1200-tallet",
+          "precision": "century",
+          "event": "Brostedet ved Nedre Foss er kjent fra middelalderen.",
+          "scope": "predecessor",
+          "placeEvidence": [
+            {
+              "claimId": "claim_grunerbrua_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua"
+            }
+          ]
+        },
+        {
+          "id": "grunerbrua_v15_event_2",
+          "date": "1716",
+          "precision": "year",
+          "event": "Den tidligere trebroen brennes under Karl XIIs felttog.",
+          "scope": "predecessor",
+          "placeEvidence": [
+            {
+              "claimId": "claim_grunerbrua_05",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua"
+            }
+          ]
+        },
+        {
+          "id": "grunerbrua_v15_event_3",
+          "date": "1865",
+          "precision": "year",
+          "event": "Byen overtar broforbindelsen.",
+          "scope": "predecessor",
+          "placeEvidence": [
+            {
+              "claimId": "claim_grunerbrua_07",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua"
+            }
+          ]
+        },
+        {
+          "id": "grunerbrua_v15_event_4",
+          "date": "1953",
+          "precision": "year",
+          "event": "Trebroen erstattes av dagens bro.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_grunerbrua_09",
+              "sourceUrl": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "placeId": "voyenbrua",
+      "placeFile": "data/places/by/oslo/voyenbrua/voyenbrua.json",
+      "claimFile": "docs/research/akerselva-nine-sites-20261210/claims/voyenbrua.json",
+      "claimBlob": "a7b06a735ab0341492b4a515aa9e0570be2a1dac",
+      "language": [
+        {
+          "id": "voyenbrua_v15_term_1",
+          "term": "Vøyenbrua",
+          "definition": "Navn på Ring 2-broen over Akerselva, oppkalt etter Vøyen.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_voyenbrua_01",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua"
+            },
+            {
+              "claimId": "claim_voyenbrua_03",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua"
+            }
+          ],
+          "status": "research_candidate"
+        },
+        {
+          "id": "voyenbrua_v15_term_2",
+          "term": "stikkledning",
+          "definition": "En ledning som forbinder hovednettet med et enkelt tilknytningssted. Ved det historiske vannverket kunne gårdsplasser få en slik tilkobling mot betaling.",
+          "placeEvidence": [],
+          "lexicalSourceUrl": "https://www.oslo.kommune.no/vann-og-avlop/arbeider-pa-vann-og-avlopsnettet/lekkasje-pa-drikkevannsledning/",
+          "extraPlaceSourceUrl": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua",
+          "extraPlaceSourceStatus": "direct source located; new canonical claim pending",
+          "status": "research_candidate"
+        }
+      ],
+      "chronology": [
+        {
+          "id": "voyenbrua_v15_event_1",
+          "date": "1867",
+          "precision": "year",
+          "event": "Vanninntaket flyttes til Maridalsvannet.",
+          "scope": "neighbor_context",
+          "placeEvidence": [
+            {
+              "claimId": "claim_voyenbrua_08",
+              "sourceUrl": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua"
+            }
+          ]
+        },
+        {
+          "id": "voyenbrua_v15_event_2",
+          "date": "1879",
+          "precision": "year",
+          "event": "Det tidligere vanninntaket legges ned.",
+          "scope": "neighbor_context",
+          "placeEvidence": [
+            {
+              "claimId": "claim_voyenbrua_09",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua"
+            }
+          ]
+        },
+        {
+          "id": "voyenbrua_v15_event_3",
+          "date": "1949–1950",
+          "precision": "year_range",
+          "event": "Vøyenbrua bygges.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_voyenbrua_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua"
+            }
+          ]
+        },
+        {
+          "id": "voyenbrua_v15_event_4",
+          "date": "2015",
+          "precision": "year",
+          "event": "Vannhistorien markeres med skulpturen Memini Aqua.",
+          "scope": "neighbor_context",
+          "placeEvidence": [
+            {
+              "claimId": "claim_voyenbrua_10",
+              "sourceUrl": "https://oslobyleksikon.no/side/V%C3%B8yenbrua"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "placeFile": "data/places/by/oslo/sagene_brannstasjon/sagene_brannstasjon.json",
+      "claimFile": "docs/research/akerselva-nine-sites-20261210/claims/sagene_brannstasjon.json",
+      "claimBlob": "7463864c97558af4bb46237d1f2736f51031021a",
+      "language": [
+        {
+          "id": "sagene_brannstasjon_v15_term_1",
+          "term": "salmaker",
+          "definition": "Håndverker som lager og reparerer blant annet saler og seletøy. Et salmakerverksted inngikk i stasjonens opprinnelige innretning.",
+          "placeEvidence": [],
+          "lexicalSourceUrl": "https://ordbokene.no/bm/salmaker",
+          "extraPlaceSourceUrl": "https://brannredning.no/100-ar-operativ-tjeneste/",
+          "extraPlaceSourceStatus": "direct source located; new canonical claim pending",
+          "status": "research_candidate"
+        },
+        {
+          "id": "sagene_brannstasjon_v15_term_2",
+          "term": "tjenestebolig",
+          "definition": "Bolig som følger med en bestemt stilling. Brannformannens familie bodde i stasjonsbygningen.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_08",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon"
+            },
+            {
+              "claimId": "claim_sagene_brannstasjon_09",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon"
+            }
+          ],
+          "lexicalSourceUrl": "https://ordbokene.no/bm/61192",
+          "status": "research_candidate"
+        }
+      ],
+      "chronology": [
+        {
+          "id": "sagene_brannstasjon_v15_event_1",
+          "date": "1860-årene",
+          "precision": "decade",
+          "event": "Brannstasjonen holder til i Maridalsveien 86.",
+          "scope": "institution_predecessor",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_01",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon"
+            }
+          ]
+        },
+        {
+          "id": "sagene_brannstasjon_v15_event_2",
+          "date": "1872",
+          "precision": "year",
+          "event": "Stasjonen flytter til Sagveien 23.",
+          "scope": "institution_predecessor",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon"
+            }
+          ]
+        },
+        {
+          "id": "sagene_brannstasjon_v15_event_3",
+          "date": "1914",
+          "precision": "year",
+          "event": "Stasjonsbygningen i Sandakerveien tas i bruk.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_03",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon"
+            },
+            {
+              "claimId": "claim_sagene_brannstasjon_04",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_brannstasjon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "placeFile": "data/places/utdanning/oslo/bjoelsen_skole/bjoelsen_skole.json",
+      "claimFile": "docs/research/akerselva-nine-sites-20261210/claims/bjoelsen_skole.json",
+      "claimBlob": "5ac28c017718a63492c8310fd00348b6def7922e",
+      "language": [
+        {
+          "id": "bjoelsen_skole_v15_term_1",
+          "term": "nyrenessanse",
+          "definition": "Historiserende arkitekturstil med forbilder i renessansens formspråk. Den eldste skolebygningen er tegnet i denne stilen.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole"
+            }
+          ],
+          "lexicalSourceUrl": "https://snl.no/nyrenessanse",
+          "status": "research_candidate"
+        },
+        {
+          "id": "bjoelsen_skole_v15_term_2",
+          "term": "undervisningsskift",
+          "definition": "Organisering der elevgrupper får undervisning på forskjellige tider av dagen. På Bjølsen ble undervisningen delt i formiddags- og ettermiddagsskift.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_06",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/"
+            }
+          ],
+          "status": "research_candidate"
+        }
+      ],
+      "chronology": [
+        {
+          "id": "bjoelsen_skole_v15_event_1",
+          "date": "1872",
+          "precision": "year",
+          "event": "Undervisning i andre bygninger i bydelen.",
+          "scope": "institution_predecessor",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_01",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/"
+            }
+          ]
+        },
+        {
+          "id": "bjoelsen_skole_v15_event_2",
+          "date": "1886",
+          "precision": "year",
+          "event": "Ove Ekmans skolebygning åpner.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_02",
+              "sourceUrl": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole"
+            }
+          ]
+        },
+        {
+          "id": "bjoelsen_skole_v15_event_3",
+          "date": "1909",
+          "precision": "year",
+          "event": "Skolekorpset stiftes.",
+          "scope": "institution",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_07",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/"
+            }
+          ]
+        },
+        {
+          "id": "bjoelsen_skole_v15_event_4",
+          "date": "1921",
+          "precision": "year",
+          "event": "Skolen har over 2000 elever.",
+          "scope": "institution",
+          "placeEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_05",
+              "sourceUrl": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "placeFile": "data/places/historie/oslo/sagene_folkebad/sagene_folkebad.json",
+      "claimFile": "docs/research/akerselva-nine-sites-20261210/claims/sagene_folkebad.json",
+      "claimBlob": "7b2aa5b594b620761310bab2438577ce49a7d121",
+      "language": [
+        {
+          "id": "sagene_folkebad_v15_term_1",
+          "term": "folkebad",
+          "definition": "Offentlig badeanlegg; på Sagene ble det opprettet for arbeidere uten vann i boligen.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_01",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad"
+            },
+            {
+              "claimId": "claim_sagene_folkebad_03",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad"
+            }
+          ],
+          "status": "research_candidate"
+        },
+        {
+          "id": "sagene_folkebad_v15_term_2",
+          "term": "legat",
+          "definition": "Midler som er satt av til et bestemt formål. Kristiania Brændevinssamlags legat bidro til finansieringen av badet.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_04",
+              "sourceUrl": "https://oslobyleksikon.no/side/Sagene_bad"
+            }
+          ],
+          "lexicalSourceUrl": "https://ordbokene.no/nob/bm/Legat",
+          "status": "research_candidate"
+        }
+      ],
+      "chronology": [
+        {
+          "id": "sagene_folkebad_v15_event_1",
+          "date": "1900",
+          "precision": "year",
+          "event": "Folkebadet åpner.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_05",
+              "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/"
+            }
+          ]
+        },
+        {
+          "id": "sagene_folkebad_v15_event_2",
+          "date": "1926",
+          "precision": "year",
+          "event": "Svømmehallen får den dokumenterte historiske utformingen.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_08",
+              "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/"
+            }
+          ]
+        },
+        {
+          "id": "sagene_folkebad_v15_event_3",
+          "date": "1996",
+          "precision": "year",
+          "event": "Fredningen omfatter fasader, hovedkonstruksjoner og enkelte interiører.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_09",
+              "sourceUrl": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_kirke",
+      "placeFile": "data/places/religion/oslo/sagene_kirke/sagene_kirke.json",
+      "claimFile": "docs/research/akerselva-nine-sites-20261210/claims/sagene_kirke.json",
+      "claimBlob": "60e7ad1d28627aee68a15e2e63dcad2511337553",
+      "language": [
+        {
+          "id": "sagene_kirke_v15_term_1",
+          "term": "rosevindu",
+          "definition": "Stort sirkelformet vindu, ofte med dekorativt steinverk, særlig kjent fra gotiske kirker. Sagene kirke har et rosevindu i hovedfasaden.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_05",
+              "sourceUrl": "https://snl.no/Sagene_kirke"
+            }
+          ],
+          "lexicalSourceUrl": "https://snl.no/rosevindu",
+          "status": "research_candidate"
+        },
+        {
+          "id": "sagene_kirke_v15_term_2",
+          "term": "ryggpositiv",
+          "definition": "Et orgelverk som står bak organisten, i et eget orgelhus. Sagene kirkes orgel er senere utvidet med et slikt verk.",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_10",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/"
+            }
+          ],
+          "lexicalSourceUrl": "https://snl.no/positiv_-_musikk",
+          "status": "research_candidate"
+        }
+      ],
+      "chronology": [
+        {
+          "id": "sagene_kirke_v15_event_1",
+          "date": "1880",
+          "precision": "year",
+          "event": "Sagene får eget sogn.",
+          "scope": "institution_predecessor",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_01",
+              "sourceUrl": "https://snl.no/Sagene_kirke"
+            }
+          ]
+        },
+        {
+          "id": "sagene_kirke_v15_event_2",
+          "date": "1891",
+          "precision": "year",
+          "event": "Kirken innvies.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_02",
+              "sourceUrl": "https://snl.no/Sagene_kirke"
+            }
+          ]
+        },
+        {
+          "id": "sagene_kirke_v15_event_3",
+          "date": "2005–2010",
+          "precision": "year_range",
+          "event": "Kirken er stengt under omfattende arbeid mot hussopp.",
+          "scope": "place",
+          "placeEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_11",
+              "sourceUrl": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

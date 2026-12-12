@@ -1,0 +1,2274 @@
+{
+  "status": "inactive_lexicon_files_and_quiz_rebinding_not_full_quiz",
+  "baseline": "8dbc80e3dbdccf2652028aecd62acdb1b2935944",
+  "counts": {
+    "sites": 7,
+    "questions": 70,
+    "replacedQuestions": 9,
+    "scopeHoldbacks": 5,
+    "exactChronologyRows": 15,
+    "lexiconSources": 23
+  },
+  "notes": [
+    "Seven inactive leksikon source files; no manifests or generated epoke index modified. Chronology uses only exact own-place candidates from V16 plus two separately source-reviewed Sagene bad milestones from Oslo byleksikon (1996, 2019). Those two await current production claim packet reconciliation; do not claim full source packet parity.",
+    "Question candidates retain IDs, remap older claims to current production claims, rotate stored answer positions and preserve explanations; nine replacements reduce unsupported questions. Source URLs and claim existence verified against current packets; no full independent external review of all claims or distractors. Vøyenbrua's five water-supply questions retained as scope holdbacks, not own-place quiz.",
+    "No quiz sets, QuizCard, Knowledge links, production_context or profile asserted. Full quiz requires canonical manifest-resolved inputs, audit of legacy and active targets, exact set plan, and tests; 10-question runtime profile not confirmed. No fabricated knowledge unit IDs.",
+    "Narrative leksikon files are inactive source-backed editorial drafts; field-level final leksikon review, manifest activation and runtime verification pending."
+  ],
+  "sites": [
+    {
+      "placeId": "bentsebrua",
+      "leksikonFile": "data/leksikon/places/oslo/by/leksikon_oslo_by_bentsebrua.json",
+      "exactYears": [
+        1901
+      ],
+      "heldChronology": [
+        {
+          "from": 1898,
+          "to": 1898,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "claimIds": [
+            "claim_bentsebrua_v13_11"
+          ]
+        },
+        {
+          "from": 1898,
+          "to": 1901,
+          "scope": "construction_range",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_bentsebrua_v13_02"
+          ]
+        },
+        {
+          "from": 1920,
+          "to": 1929,
+          "scope": "decade",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_bentsebrua_v13_09"
+          ]
+        }
+      ],
+      "claimPacketBlob": "37a53ea008f9b12d5be9899fb063ad7cef31673c",
+      "questions": [
+        {
+          "candidateId": "bentsebrua-draft-01",
+          "placeId": "bentsebrua",
+          "question": "Hvilket strøk møter Bentsebrua på østsiden?",
+          "options": [
+            "Torshov",
+            "Bjølsen",
+            "Sagene",
+            "Nydalen"
+          ],
+          "answer": "Torshov",
+          "answerIndex": 0,
+          "knowledgeDraft": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov i øst.",
+          "claimIds": [
+            "claim_bentsebrua_v13_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_05",
+              "claim": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
+              "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "location": "Innledningen og konstruksjonsavsnittet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-02",
+          "placeId": "bentsebrua",
+          "question": "Hvilket industrielt anlegg ga broen navn?",
+          "options": [
+            "Hjula Væverier",
+            "Bentse Brug",
+            "Myrens Verksted",
+            "Lilleborg Fabrikker"
+          ],
+          "answer": "Bentse Brug",
+          "answerIndex": 1,
+          "knowledgeDraft": "Navnet viser til Bentse Brug.",
+          "claimIds": [
+            "claim_bentsebrua_v13_04"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_04",
+              "claim": "Broen har navn etter Bentse Brug.",
+              "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "location": "Innledningen og konstruksjonsavsnittet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-03",
+          "placeId": "bentsebrua",
+          "question": "Hva er broens hovedmateriale i bærekonstruksjonen?",
+          "options": [
+            "Tre",
+            "Armert betong",
+            "Jern",
+            "Tegl"
+          ],
+          "answer": "Jern",
+          "answerIndex": 2,
+          "knowledgeDraft": "Bærekonstruksjonen er av jern og har to spenn.",
+          "claimIds": [
+            "claim_bentsebrua_v13_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_06",
+              "claim": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+              "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "location": "Innledningen og konstruksjonsavsnittet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-04",
+          "placeId": "bentsebrua",
+          "question": "Hvor mange spenn har broen?",
+          "options": [
+            "Ett",
+            "Tre",
+            "Fire",
+            "To"
+          ],
+          "answer": "To",
+          "answerIndex": 3,
+          "knowledgeDraft": "Bærekonstruksjonen er av jern og har to spenn.",
+          "claimIds": [
+            "claim_bentsebrua_v13_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_06",
+              "claim": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+              "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "location": "Innledningen og konstruksjonsavsnittet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-05",
+          "placeId": "bentsebrua",
+          "question": "Hvilken steinsort er de store fundamentene av?",
+          "options": [
+            "Granitt",
+            "Skifer",
+            "Sandstein",
+            "Kalkstein"
+          ],
+          "answer": "Granitt",
+          "answerIndex": 0,
+          "knowledgeDraft": "Fundamentene er bygd av granitt.",
+          "claimIds": [
+            "claim_bentsebrua_v13_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_06",
+              "claim": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+              "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "location": "Innledningen og konstruksjonsavsnittet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-06",
+          "placeId": "bentsebrua",
+          "question": "Hvem fotograferte en trikk på Bentsebrua på 1920-tallet?",
+          "options": [
+            "Anders Beer Wilse",
+            "Inger Munch",
+            "Elisabeth Meyer",
+            "Ruth Raabe"
+          ],
+          "answer": "Inger Munch",
+          "answerIndex": 1,
+          "knowledgeDraft": "Et fotografi av Inger Munch dokumenterer trikk på broen på 1920-tallet.",
+          "claimIds": [
+            "claim_bentsebrua_v13_09"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_09",
+              "claim": "Inger Munch fotograferte trikk på Bentsebrua på 1920-tallet.",
+              "url": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
+              "location": "Summary, Oslo Museum OB.Z01007, Inger Munch, 1920s; arkivfoto gjengitt på Commons"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-07",
+          "placeId": "bentsebrua",
+          "question": "Hva går under det mindre vestlige spennet?",
+          "options": [
+            "En jernbanetrasé",
+            "Et fabrikkspor",
+            "Gang- og sykkelveien",
+            "En bilvei"
+          ],
+          "answer": "Gang- og sykkelveien",
+          "answerIndex": 2,
+          "knowledgeDraft": "Jernbjelker bærer det mindre spennet over gang- og sykkelveien på vestsiden.",
+          "claimIds": [
+            "claim_bentsebrua_v13_07"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_07",
+              "claim": "Det mindre spennet over gang- og sykkelveien vest for elva bæres av jernbjelker.",
+              "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "location": "Innledningen og konstruksjonsavsnittet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-08",
+          "placeId": "bentsebrua",
+          "question": "Hvilken trikkelinje gikk tidligere over broen?",
+          "options": [
+            "Briskebylinjen",
+            "Ekebergbanen",
+            "Lilleakerbanen",
+            "Sagene Ring"
+          ],
+          "answer": "Sagene Ring",
+          "answerIndex": 3,
+          "knowledgeDraft": "Tidligere gikk trikkelinjen Sagene Ring over broen.",
+          "claimIds": [
+            "claim_bentsebrua_v13_08"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_08",
+              "claim": "Trikkelinjen Sagene Ring gikk tidligere over broen.",
+              "url": "https://oslobyleksikon.no/side/Bentsebrua",
+              "location": "Innledningen og avsnitt om Bentsebakken"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-09",
+          "placeId": "bentsebrua",
+          "question": "Hva het industriområdet sør for broen på vestbredden?",
+          "options": [
+            "Bentsebakken",
+            "Fabrikkjentenes plass",
+            "Schultzehaugen",
+            "Vulkan"
+          ],
+          "answer": "Bentsebakken",
+          "answerIndex": 0,
+          "knowledgeDraft": "Industriområdet sør for broen på vestbredden ble kalt Bentsebakken.",
+          "claimIds": [
+            "claim_bentsebrua_v13_12"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_12",
+              "claim": "Industriområdet sør for broen på vestbredden het Bentsebakken.",
+              "url": "https://oslobyleksikon.no/side/Bentsebrua",
+              "location": "Innledningen og avsnitt om Bentsebakken"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bentsebrua-draft-10",
+          "placeId": "bentsebrua",
+          "question": "Hvilket år åpnet Bentsebrua?",
+          "options": [
+            "1851",
+            "1901",
+            "1886",
+            "1925"
+          ],
+          "answer": "1901",
+          "answerIndex": 1,
+          "knowledgeDraft": "Bentsebrua åpnet i 1901.",
+          "claimIds": [
+            "claim_bentsebrua_v13_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bentsebrua_v13_03",
+              "claim": "Broen åpnet i 1901, og Bentsebrugata fikk navn etter broen samme år.",
+              "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+              "location": "Innledningen og konstruksjonsavsnittet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        }
+      ]
+    },
+    {
+      "placeId": "grunerbrua",
+      "leksikonFile": "data/leksikon/places/oslo/by/leksikon_oslo_by_grunerbrua.json",
+      "exactYears": [
+        1953
+      ],
+      "heldChronology": [
+        {
+          "from": 1200,
+          "to": 1299,
+          "scope": "century_predecessor",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_grunerbrua_v13_02"
+          ]
+        },
+        {
+          "from": 1716,
+          "to": 1716,
+          "scope": "predecessor",
+          "precision": "year",
+          "claimIds": [
+            "claim_grunerbrua_v13_05"
+          ]
+        },
+        {
+          "from": 1865,
+          "to": 1865,
+          "scope": "predecessor",
+          "precision": "year",
+          "claimIds": [
+            "claim_grunerbrua_v13_07"
+          ]
+        }
+      ],
+      "claimPacketBlob": "515d20e61b4c5e717d9417ff868e524f27550f3e",
+      "questions": [
+        {
+          "candidateId": "grunerbrua-draft-01",
+          "placeId": "grunerbrua",
+          "question": "Hvilken foss ligger Grünerbrua ved?",
+          "options": [
+            "Vøyenfallene",
+            "Nedre Foss",
+            "Bjølsenfossen",
+            "Hjulafossen"
+          ],
+          "answer": "Nedre Foss",
+          "answerIndex": 1,
+          "knowledgeDraft": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+          "claimIds": [
+            "claim_grunerbrua_v13_01"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_01",
+              "claim": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-02",
+          "placeId": "grunerbrua",
+          "question": "Hvilken gate møter broen på vestsiden?",
+          "options": [
+            "Akersbakken",
+            "Maridalsveien",
+            "Møllerveien",
+            "Griffenfeldts gate"
+          ],
+          "answer": "Møllerveien",
+          "answerIndex": 2,
+          "knowledgeDraft": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+          "claimIds": [
+            "claim_grunerbrua_v13_01"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_01",
+              "claim": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-03",
+          "placeId": "grunerbrua",
+          "question": "Hvilken gate møter broen på østsiden?",
+          "options": [
+            "Markveien",
+            "Biermanns gate",
+            "Sannergata",
+            "Nordre gate"
+          ],
+          "answer": "Nordre gate",
+          "answerIndex": 3,
+          "knowledgeDraft": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+          "claimIds": [
+            "claim_grunerbrua_v13_01"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_01",
+              "claim": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-04",
+          "placeId": "grunerbrua",
+          "question": "Hva het forbindelsen før den fikk navnet Grünerbrua, da den var knyttet til mølledrift?",
+          "options": [
+            "Møllebroen",
+            "Sannerbrua",
+            "Vøyenbrua",
+            "Ankerbrua"
+          ],
+          "answer": "Møllebroen",
+          "answerIndex": 0,
+          "knowledgeDraft": "Møllebroen og Akers Bro er dokumenterte tidligere navn på forbindelsen.",
+          "claimIds": [
+            "claim_grunerbrua_v13_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_03",
+              "claim": "Tidligere navn omfatter Frysja bru, Akers Bro og Møllebroen.",
+              "url": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "location": "Oslo kommune, Bymiljøetaten, Turguide Akerselva 2015, s. 37, nr. 46 Grünerbrua"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-05",
+          "placeId": "grunerbrua",
+          "question": "Hvilken mølle førte den private broen til?",
+          "options": [
+            "Bjølsen Valsemølle",
+            "Kongens Mølle",
+            "Glads Mølle",
+            "Nydalens Compagnie"
+          ],
+          "answer": "Kongens Mølle",
+          "answerIndex": 1,
+          "knowledgeDraft": "Den private broen førte til Kongens Mølle.",
+          "claimIds": [
+            "claim_grunerbrua_v13_04"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_04",
+              "claim": "Den private broen førte til Kongens Mølle.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-06",
+          "placeId": "grunerbrua",
+          "question": "Hva var den gamle broen bygget av?",
+          "options": [
+            "Granitt",
+            "Støpejern",
+            "Tre",
+            "Betong"
+          ],
+          "answer": "Tre",
+          "answerIndex": 2,
+          "knowledgeDraft": "I 1953 erstattet dagens bro den gamle trebroen.",
+          "claimIds": [
+            "claim_grunerbrua_v13_09"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_09",
+              "claim": "Dagens bro erstattet trebroen i 1953.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-07",
+          "placeId": "grunerbrua",
+          "question": "Hvem lot broen brenne under felttoget i 1716?",
+          "options": [
+            "Christian IV",
+            "Gustav III",
+            "Fredrik III",
+            "Karl XII"
+          ],
+          "answer": "Karl XII",
+          "answerIndex": 3,
+          "knowledgeDraft": "Under felttoget i 1716 brente Karl XII ned trebroen.",
+          "claimIds": [
+            "claim_grunerbrua_v13_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_05",
+              "claim": "Trebroen ble brent ned av Karl XII under felttoget i 1716.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-08",
+          "placeId": "grunerbrua",
+          "question": "Hvem overtok broen fra privat eie i 1865?",
+          "options": [
+            "Byen/kommunen",
+            "Kirken",
+            "Grüner-slekten",
+            "Hæren"
+          ],
+          "answer": "Byen/kommunen",
+          "answerIndex": 0,
+          "knowledgeDraft": "Byen overtok broen i 1865.",
+          "claimIds": [
+            "claim_grunerbrua_v13_07"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_07",
+              "claim": "Kommunen overtok broen i 1865.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-09",
+          "placeId": "grunerbrua",
+          "question": "Hvilken slekt har dagens bro navn etter?",
+          "options": [
+            "Anker",
+            "Grüner",
+            "Collett",
+            "Schou"
+          ],
+          "answer": "Grüner",
+          "answerIndex": 1,
+          "knowledgeDraft": "Grüner-slekten ga navn til broen.",
+          "claimIds": [
+            "claim_grunerbrua_v13_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_06",
+              "claim": "Grünerfamilien eide gården og broen, og har gitt broen navn.",
+              "url": "https://lokalhistoriewiki.no/wiki/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–3"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "grunerbrua-draft-10",
+          "placeId": "grunerbrua",
+          "question": "Når erstattet dagens bro trebroen?",
+          "options": [
+            "1933",
+            "1945",
+            "1953",
+            "1972"
+          ],
+          "answer": "1953",
+          "answerIndex": 2,
+          "knowledgeDraft": "I 1953 erstattet dagens bro den gamle trebroen.",
+          "claimIds": [
+            "claim_grunerbrua_v13_09"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_grunerbrua_v13_09",
+              "claim": "Dagens bro erstattet trebroen i 1953.",
+              "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+              "location": "Historikk, avsnitt 1–2"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        }
+      ]
+    },
+    {
+      "placeId": "voyenbrua",
+      "leksikonFile": "data/leksikon/places/oslo/by/leksikon_oslo_by_voyenbrua.json",
+      "exactYears": [],
+      "heldChronology": [
+        {
+          "from": null,
+          "to": null,
+          "scope": "early_century_neighbor_context",
+          "precision": "approximate_not_exact",
+          "claimIds": [
+            "claim_voyenbrua_v13_04"
+          ],
+          "note": "Before 1624 per V17 review; no numeric lower bound."
+        },
+        {
+          "from": 1867,
+          "to": 1867,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "claimIds": [
+            "claim_voyenbrua_v13_08"
+          ]
+        },
+        {
+          "from": 1879,
+          "to": 1879,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "claimIds": [
+            "claim_voyenbrua_v13_09"
+          ]
+        },
+        {
+          "from": 1949,
+          "to": 1950,
+          "scope": "construction_range",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_voyenbrua_v13_02"
+          ]
+        },
+        {
+          "from": 2015,
+          "to": 2015,
+          "scope": "neighbor_context",
+          "precision": "year",
+          "claimIds": [
+            "claim_voyenbrua_v13_10"
+          ]
+        }
+      ],
+      "claimPacketBlob": "0c5b9610f90bafd911cbbb1a0828af1df0717865",
+      "questions": [
+        {
+          "candidateId": "voyenbrua-draft-01",
+          "placeId": "voyenbrua",
+          "question": "Hvilken ringvei går over Vøyenbrua?",
+          "options": [
+            "Ring 1",
+            "Ring 3",
+            "Ring 2",
+            "E18"
+          ],
+          "answer": "Ring 2",
+          "answerIndex": 2,
+          "knowledgeDraft": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate i vest og Marcus Thranes gate i øst.",
+          "claimIds": [
+            "claim_voyenbrua_v13_01"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_01",
+              "claim": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate og Marcus Thranes gate.",
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "location": "Innledningen, vanninntak og skulpturavsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "voyenbrua-draft-02",
+          "placeId": "voyenbrua",
+          "question": "Hvilken gate møter broen på vestsiden?",
+          "options": [
+            "Nordre gate",
+            "Sannergata",
+            "Møllerveien",
+            "Griffenfeldts gate"
+          ],
+          "answer": "Griffenfeldts gate",
+          "answerIndex": 3,
+          "knowledgeDraft": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate i vest og Marcus Thranes gate i øst.",
+          "claimIds": [
+            "claim_voyenbrua_v13_01"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_01",
+              "claim": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate og Marcus Thranes gate.",
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "location": "Innledningen, vanninntak og skulpturavsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "voyenbrua-draft-03",
+          "placeId": "voyenbrua",
+          "question": "Hvilken gate møter broen på østsiden?",
+          "options": [
+            "Marcus Thranes gate",
+            "Biermanns gate",
+            "Bentsebrugata",
+            "Thorvald Meyers gate"
+          ],
+          "answer": "Marcus Thranes gate",
+          "answerIndex": 0,
+          "knowledgeDraft": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate i vest og Marcus Thranes gate i øst.",
+          "claimIds": [
+            "claim_voyenbrua_v13_01"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_01",
+              "claim": "Vøyenbrua fører Ring 2 over Akerselva mellom Griffenfeldts gate og Marcus Thranes gate.",
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "location": "Innledningen, vanninntak og skulpturavsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "voyenbrua-draft-04",
+          "placeId": "voyenbrua",
+          "question": "Hva har broen fått navn etter?",
+          "options": [
+            "Sagene kirke",
+            "Vøyen",
+            "Hjula",
+            "Bentse Brug"
+          ],
+          "answer": "Vøyen",
+          "answerIndex": 1,
+          "knowledgeDraft": "Navnet viser til Vøyen.",
+          "claimIds": [
+            "claim_voyenbrua_v13_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_03",
+              "claim": "Broen er oppkalt etter Vøyen.",
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "location": "Innledningen, vanninntak og skulpturavsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "voyenbrua-draft-05",
+          "placeId": "voyenbrua",
+          "question": "I hvilken periode ble dagens Vøyenbrua oppført?",
+          "options": [
+            "1898–1901",
+            "1912–1914",
+            "1949–1950",
+            "1968–1970"
+          ],
+          "answer": "1949–1950",
+          "answerIndex": 2,
+          "knowledgeDraft": "Dagens bro ble oppført i 1949–1950. Kildene spriker om navnevedtakets år; spørsmålet gjelder byggeperioden.",
+          "claimIds": [
+            "claim_voyenbrua_v13_02"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_02",
+              "claim": "Broen ble oppført 1949–1950.",
+              "url": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+              "location": "Innledningen, vanninntak og skulpturavsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "voyenbrua-draft-06",
+          "placeId": "voyenbrua",
+          "question": "Hvilket festningsanlegg fikk vann gjennom en tidlig ledning herfra?",
+          "options": [
+            "Oscarshall",
+            "Oslo rådhus",
+            "Gamle Aker kirke",
+            "Akershus festning"
+          ],
+          "answer": "Akershus festning",
+          "answerIndex": 3,
+          "knowledgeDraft": "En tidlig vannledning førte vann til Akershus festning.",
+          "claimIds": [
+            "claim_voyenbrua_v13_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_05",
+              "claim": "Vann ble ført gjennom uthulte trestokker til Akershus festning og vannposter i byen.",
+              "url": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "location": "Oslo kommune, Bymiljøetaten, Turguide Akerselva 2015, s. 24, nr. 26 Vøyenbrua"
+            }
+          ],
+          "scope": "neighbor_context_requires_owner_review",
+          "status": "holdback_scope"
+        },
+        {
+          "candidateId": "voyenbrua-draft-07",
+          "placeId": "voyenbrua",
+          "question": "Hva ble de tidlige vannrørene laget av?",
+          "options": [
+            "Uthulte trestokker",
+            "Støpejern",
+            "Kobber",
+            "Keramikk"
+          ],
+          "answer": "Uthulte trestokker",
+          "answerIndex": 0,
+          "knowledgeDraft": "Ledningene ble laget av uthulte trestokker.",
+          "claimIds": [
+            "claim_voyenbrua_v13_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_05",
+              "claim": "Vann ble ført gjennom uthulte trestokker til Akershus festning og vannposter i byen.",
+              "url": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "location": "Oslo kommune, Bymiljøetaten, Turguide Akerselva 2015, s. 24, nr. 26 Vøyenbrua"
+            }
+          ],
+          "scope": "neighbor_context_requires_owner_review",
+          "status": "holdback_scope"
+        },
+        {
+          "candidateId": "voyenbrua-draft-08",
+          "placeId": "voyenbrua",
+          "question": "Hva fra sagbrukene forurenset vannet?",
+          "options": [
+            "Kullstøv",
+            "Sagmugg",
+            "Kalkslam",
+            "Jernspon"
+          ],
+          "answer": "Sagmugg",
+          "answerIndex": 1,
+          "knowledgeDraft": "Sagmugg fra sagbrukene og kjemikalier fra industrien forurenset vannet.",
+          "claimIds": [
+            "claim_voyenbrua_v13_07"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_07",
+              "claim": "Vannet var forurenset av sagmugg og senere også av kjemikalier fra industri.",
+              "url": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua",
+              "location": "Innledning og avsnitt om vannforsyning"
+            }
+          ],
+          "scope": "neighbor_context_requires_owner_review",
+          "status": "holdback_scope"
+        },
+        {
+          "candidateId": "voyenbrua-draft-09",
+          "placeId": "voyenbrua",
+          "question": "Hvor ble vanninntaket lagt i 1867?",
+          "options": [
+            "Bogstadvannet",
+            "Sognsvann",
+            "Maridalsvannet",
+            "Østensjøvannet"
+          ],
+          "answer": "Maridalsvannet",
+          "answerIndex": 2,
+          "knowledgeDraft": "I 1867 ble vanninntaket flyttet til Maridalsvannet.",
+          "claimIds": [
+            "claim_voyenbrua_v13_08"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_08",
+              "claim": "Vanninntaket ble flyttet til Maridalsvannet i 1867.",
+              "url": "https://lokalhistoriewiki.no/wiki/V%C3%B8yenbrua",
+              "location": "Innledning og avsnitt om vannforsyning"
+            }
+          ],
+          "scope": "neighbor_context_requires_owner_review",
+          "status": "holdback_scope"
+        },
+        {
+          "candidateId": "voyenbrua-draft-10",
+          "placeId": "voyenbrua",
+          "question": "Hva kunne borgere tidligere betale for å få ved det gamle vanninntaket nær brostedet?",
+          "options": [
+            "En egen mølle ved elva",
+            "En privat gangbro",
+            "En egen brannstasjon",
+            "En stikkledning til egen gårdsplass"
+          ],
+          "answer": "En stikkledning til egen gårdsplass",
+          "answerIndex": 3,
+          "knowledgeDraft": "Borgere kunne mot avgift få en stikkledning inn på egen gårdsplass. Dette gjelder den tidligere vannforsyningen, ikke dagens bro.",
+          "claimIds": [
+            "claim_voyenbrua_v13_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_voyenbrua_v13_06",
+              "claim": "Borgere kunne mot en avgift få lagt stikkledning inn på egen gårdsplass.",
+              "url": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
+              "location": "Oslo kommune, Bymiljøetaten, Turguide Akerselva 2015, s. 24, nr. 26 Vøyenbrua"
+            }
+          ],
+          "scope": "neighbor_context_requires_owner_review",
+          "status": "holdback_scope"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "leksikonFile": "data/leksikon/places/oslo/by/leksikon_oslo_by_sagene_brannstasjon.json",
+      "exactYears": [
+        1914,
+        2010
+      ],
+      "heldChronology": [
+        {
+          "from": 1861,
+          "to": 1861,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_01"
+          ]
+        },
+        {
+          "from": 1872,
+          "to": 1872,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_03"
+          ]
+        }
+      ],
+      "claimPacketBlob": "2bb73785bc8ca4fad1e3f510c1d148077d084e75",
+      "questions": [
+        {
+          "candidateId": "sagene_brannstasjon-draft-01",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hvem tegnet stasjonsbygningen?",
+          "options": [
+            "Christian Fürst",
+            "Ove Ekman",
+            "Hagbart Schytte-Berg",
+            "Balthazar Lange"
+          ],
+          "answer": "Balthazar Lange",
+          "answerIndex": 3,
+          "knowledgeDraft": "Balthazar Lange tegnet den senere stasjonen i Sandakerveien 58A.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_04"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_04",
+              "claim": "Balthazar Lange tegnet bygningen i Sandakerveien 58A.",
+              "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "location": "Historikk, første og andre avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-02",
+          "placeId": "sagene_brannstasjon",
+          "question": "I hvilken gate ligger den historiske stasjonsbygningen?",
+          "options": [
+            "Sandakerveien",
+            "Maridalsveien",
+            "Biermanns gate",
+            "Sannergata"
+          ],
+          "answer": "Sandakerveien",
+          "answerIndex": 0,
+          "knowledgeDraft": "Balthazar Lange tegnet den senere stasjonen i Sandakerveien 58A.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_04"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_04",
+              "claim": "Balthazar Lange tegnet bygningen i Sandakerveien 58A.",
+              "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "location": "Historikk, første og andre avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-03",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hva var adressen i Maridalsveien til den tidligere stasjonen?",
+          "options": [
+            "Maridalsveien 172",
+            "Maridalsveien 86",
+            "Maridalsveien 86B",
+            "Maridalsveien 234"
+          ],
+          "answer": "Maridalsveien 86",
+          "answerIndex": 1,
+          "knowledgeDraft": "De tidlige lokalene lå i Maridalsveien 86.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_02"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_02",
+              "claim": "De tidlige lokalene lå i Maridalsveien 86.",
+              "url": "https://brannmuseet.no/brannstasjoner/",
+              "location": "Sagene brannstasjon, begge avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-04",
+          "placeId": "sagene_brannstasjon",
+          "question": "I hvilken gate holdt brannstasjonen til fra 1872?",
+          "options": [
+            "Sandakerveien",
+            "Nordre gate",
+            "Sagveien",
+            "Akersbakken"
+          ],
+          "answer": "Sagveien",
+          "answerIndex": 2,
+          "knowledgeDraft": "I 1872 flyttet stasjonen til Sagveien 23.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_03",
+              "claim": "Stasjonen flyttet til Sagveien 23 i 1872.",
+              "url": "https://brannmuseet.no/brannstasjoner/",
+              "location": "Sagene brannstasjon, begge avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-05",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hvor mange hester var den nye stasjonsbygningen innrettet for?",
+          "options": [
+            "To",
+            "Seks",
+            "Åtte",
+            "Fire"
+          ],
+          "answer": "Fire",
+          "answerIndex": 3,
+          "knowledgeDraft": "Bygningen var opprinnelig innrettet for fire hester.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_06",
+              "claim": "Bygningen var opprinnelig innrettet for fire hester.",
+              "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
+              "location": "Jubileumsartikkelen, hester, rehabilitering og Juster"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-06",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hvilken norsk skuespiller hadde barndomshjem her?",
+          "options": [
+            "Leif Juster",
+            "Einar Rose",
+            "Ernst Diesen",
+            "Rolf Just Nilsen"
+          ],
+          "answer": "Leif Juster",
+          "answerIndex": 0,
+          "knowledgeDraft": "Leif Juster flyttet med familien til den nye brannstasjonen i 1914; familien bodde i tjenesteleiligheten.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_08",
+            "claim_sagene_brannstasjon_v12_10"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_08",
+              "claim": "Leif Juster flyttet med familien til den nye stasjonen i 1914.",
+              "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
+              "location": "Jubileumsartikkelen, hester, rehabilitering og Juster"
+            },
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_10",
+              "claim": "Familien bodde i tjenesteleiligheten i andre etasje.",
+              "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "location": "Historikk, første og andre avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-07",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hvilken stilling hadde Leif Justers far?",
+          "options": [
+            "Overlærer",
+            "Brannformann",
+            "Byarkitekt",
+            "Politibetjent"
+          ],
+          "answer": "Brannformann",
+          "answerIndex": 1,
+          "knowledgeDraft": "Faren Just Nikolai Nilsen var brannformann.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_08",
+            "claim_sagene_brannstasjon_v12_09"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_08",
+              "claim": "Leif Juster flyttet med familien til den nye stasjonen i 1914.",
+              "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
+              "location": "Jubileumsartikkelen, hester, rehabilitering og Juster"
+            },
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_09",
+              "claim": "Just Nikolai Nilsen var brannformann.",
+              "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "location": "Historikk, første og andre avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-08",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hvor i bygningen lå familiens tjenesteleilighet?",
+          "options": [
+            "Første etasje",
+            "Kjelleren",
+            "Andre etasje",
+            "Loftet"
+          ],
+          "answer": "Andre etasje",
+          "answerIndex": 2,
+          "knowledgeDraft": "Familien bodde i tjenesteleiligheten i andre etasje.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_10"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_10",
+              "claim": "Familien bodde i tjenesteleiligheten i andre etasje.",
+              "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+              "location": "Historikk, første og andre avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-09",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hvilket år ble dagens historiske stasjonsbygning tatt i bruk?",
+          "options": [
+            "1861",
+            "1872",
+            "1931",
+            "1914"
+          ],
+          "answer": "1914",
+          "answerIndex": 3,
+          "knowledgeDraft": "Stasjonsbygningen ble tatt i bruk i 1914.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_05",
+              "claim": "Stasjonen flyttet til Sandaker i 1914.",
+              "url": "https://brannmuseet.no/brannstasjoner/",
+              "location": "Sagene brannstasjon, begge avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_brannstasjon-draft-10",
+          "placeId": "sagene_brannstasjon",
+          "question": "Hva ble ferdigstilt ved brannstasjonen i 2010?",
+          "options": [
+            "En omfattende rehabilitering",
+            "En flytting til Sagveien",
+            "En utvidelse med en ny stall",
+            "En riving av stasjonsbygningen"
+          ],
+          "answer": "En omfattende rehabilitering",
+          "answerIndex": 0,
+          "knowledgeDraft": "En omfattende rehabilitering ble ferdig i 2010.",
+          "claimIds": [
+            "claim_sagene_brannstasjon_v12_11"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_brannstasjon_v12_11",
+              "claim": "En omfattende rehabilitering ble ferdig i 2010.",
+              "url": "https://brannmuseet.no/brannstasjoner/",
+              "location": "Sagene brannstasjon, begge avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        }
+      ]
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "leksikonFile": "data/leksikon/places/oslo/utdanning/leksikon_oslo_utdanning_bjoelsen_skole.json",
+      "exactYears": [
+        1886,
+        1945
+      ],
+      "heldChronology": [
+        {
+          "from": 1872,
+          "to": 1872,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_01"
+          ]
+        },
+        {
+          "from": 1909,
+          "to": 1909,
+          "scope": "institution",
+          "precision": "year",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_08"
+          ]
+        },
+        {
+          "from": 1921,
+          "to": 1921,
+          "scope": "institution",
+          "precision": "year",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_06"
+          ]
+        },
+        {
+          "from": 1976,
+          "to": 1976,
+          "scope": "institution",
+          "precision": "year",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_16"
+          ]
+        },
+        {
+          "from": 2008,
+          "to": 2010,
+          "scope": "range",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_13"
+          ]
+        },
+        {
+          "from": 2015,
+          "to": 2017,
+          "scope": "range",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_14"
+          ]
+        }
+      ],
+      "claimPacketBlob": "105ba22d4275f223f0b3104a1fc21f64c8659aa8",
+      "questions": [
+        {
+          "candidateId": "bjoelsen_skole-draft-01",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvem tegnet skolebygningen som åpnet i 1886?",
+          "options": [
+            "Ove Ekman",
+            "Henrik Nissen",
+            "Balthazar Lange",
+            "Harald Aars"
+          ],
+          "answer": "Ove Ekman",
+          "answerIndex": 0,
+          "knowledgeDraft": "I 1886 åpnet skolebygningen som Ove Ekman tegnet i nyrenessansestil.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_02",
+            "claim_bjoelsen_skole_v12_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_02",
+              "claim": "Skolebygningen ved Advokat Dehlis plass ble innviet i 1886.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            },
+            {
+              "claimId": "claim_bjoelsen_skole_v12_03",
+              "claim": "Ove Ekman tegnet den eldste bygningen i nyrenessansestil.",
+              "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "location": "Historikk og arkitektur, avsnitt 1–8"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-02",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvilken stil har skolebygningen som åpnet i 1886?",
+          "options": [
+            "Jugendstil",
+            "Nyrenessanse",
+            "Funksjonalisme",
+            "Nygotikk"
+          ],
+          "answer": "Nyrenessanse",
+          "answerIndex": 1,
+          "knowledgeDraft": "I 1886 åpnet skolebygningen som Ove Ekman tegnet i nyrenessansestil.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_02",
+            "claim_bjoelsen_skole_v12_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_02",
+              "claim": "Skolebygningen ved Advokat Dehlis plass ble innviet i 1886.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            },
+            {
+              "claimId": "claim_bjoelsen_skole_v12_03",
+              "claim": "Ove Ekman tegnet den eldste bygningen i nyrenessansestil.",
+              "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "location": "Historikk og arkitektur, avsnitt 1–8"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-03",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvordan var skolegården opprinnelig delt?",
+          "options": [
+            "Mellom elever og lærere",
+            "Mellom skole og bibliotek",
+            "Mellom jenter og gutter",
+            "Mellom undervisning og administrasjon"
+          ],
+          "answer": "Mellom jenter og gutter",
+          "answerIndex": 2,
+          "knowledgeDraft": "Skolegården og trappene ble opprinnelig delt mellom jenter og gutter.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_04"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_04",
+              "claim": "Skolegården og trappeløpene var opprinnelig delt mellom jenter og gutter.",
+              "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "location": "Historikk og arkitektur, avsnitt 1–8"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-04",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvilke to stilretninger preger den senere vestbygningen?",
+          "options": [
+            "Nygotikk og nyrenessanse",
+            "Funksjonalisme og modernisme",
+            "Klassisisme og sveitserstil",
+            "Nybarokk og jugend"
+          ],
+          "answer": "Nybarokk og jugend",
+          "answerIndex": 3,
+          "knowledgeDraft": "Den senere skolebygningen på vestsiden av gården har trekk fra nybarokken og jugendstilen.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_05",
+              "claim": "Vestbygningen har nybarokke og jugendpregede trekk.",
+              "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "location": "Historikk og arkitektur, avsnitt 1–8"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-05",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvordan ble undervisningen organisert da elevtallet var over 2000?",
+          "options": [
+            "Delte undervisningen i to skift",
+            "Bygde en ny skole i sentrum",
+            "Innførte bare kveldsundervisning",
+            "Sluttet å ta inn nye elever"
+          ],
+          "answer": "Delte undervisningen i to skift",
+          "answerIndex": 0,
+          "knowledgeDraft": "Undervisningen ble delt mellom et formiddags- og et ettermiddagsskift.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_06",
+            "claim_bjoelsen_skole_v12_07"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_06",
+              "claim": "I 1921 hadde skolen over 2000 elever.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            },
+            {
+              "claimId": "claim_bjoelsen_skole_v12_07",
+              "claim": "Undervisningen ble delt i formiddags- og ettermiddagsskift.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-06",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvilken fritidsaktivitet fikk en egen organisasjon i 1909?",
+          "options": [
+            "Skoleteater",
+            "Skolekorps",
+            "Skihoppklubb",
+            "Sjakklubb"
+          ],
+          "answer": "Skolekorps",
+          "answerIndex": 1,
+          "knowledgeDraft": "Skolekorpset ble stiftet i 1909.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_08"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_08",
+              "claim": "Skolekorpset ble stiftet i 1909.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-07",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvorfor måtte undervisningen flyttes under krigen?",
+          "options": [
+            "Skolebygningen skulle rives",
+            "Skolen manglet oppvarming",
+            "Skolen var okkupert av tyske styrker",
+            "Skolen ble brukt som vanlig sykehus"
+          ],
+          "answer": "Skolen var okkupert av tyske styrker",
+          "answerIndex": 2,
+          "knowledgeDraft": "Under okkupasjonen ble skolen brukt av tyske styrker.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_09"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_09",
+              "claim": "Tyske styrker brukte skolen under okkupasjonen.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-08",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvilken organisasjon tok imot flyktninger og frigitte fanger i skolebygningen etter krigen?",
+          "options": [
+            "Norsk Folkehjelp",
+            "Frelsesarmeen",
+            "Norske Kvinners Sanitetsforening",
+            "Røde Kors"
+          ],
+          "answer": "Røde Kors",
+          "answerIndex": 3,
+          "knowledgeDraft": "Etter krigen brukte Røde Kors bygningen til mottak av flyktninger og frigitte fanger.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_11"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_11",
+              "claim": "Røde Kors brukte skolen for flyktninger og frigitte fanger etter krigen.",
+              "url": "https://oslobyleksikon.no/side/Bj%C3%B8lsen_skole",
+              "location": "Historikk og arkitektur, avsnitt 1–8"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-09",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvilken skole brukte noen elever midlertidig under renoveringen 2015–2017?",
+          "options": [
+            "Engebråten skole",
+            "Sagene skole",
+            "Kjelsås skole",
+            "Ila skole"
+          ],
+          "answer": "Engebråten skole",
+          "answerIndex": 0,
+          "knowledgeDraft": "Ved den innvendige renoveringen i 2015–2017 fikk elever på mellomtrinnet midlertidige lokaler på Engebråten skole.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_14",
+            "claim_bjoelsen_skole_v12_15"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_14",
+              "claim": "Innvendig renovering og ventilasjonsoppgradering foregikk i 2015–2017.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            },
+            {
+              "claimId": "claim_bjoelsen_skole_v12_15",
+              "claim": "Elevene på 4.–7. trinn hadde midlertidige lokaler ved Engebråten skole under renoveringen.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "bjoelsen_skole-draft-10",
+          "placeId": "bjoelsen_skole",
+          "question": "Hvilken del av skoleanlegget fikk omfattende oppgradering 2008–2010?",
+          "options": [
+            "Skolebiblioteket",
+            "Eksteriøret",
+            "Gymsalen innvendig",
+            "Musikkrommet"
+          ],
+          "answer": "Eksteriøret",
+          "answerIndex": 1,
+          "knowledgeDraft": "Utvendige arbeider ble gjennomført i 2008–2010.",
+          "claimIds": [
+            "claim_bjoelsen_skole_v12_13"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_bjoelsen_skole_v12_13",
+              "claim": "Utvendige arbeider ble gjort i 2008–2010.",
+              "url": "https://bjolsen.osloskolen.no/om-skolen/om-oss/skolens-historie/",
+              "location": "Skolens historie, avsnitt før og etter Bjølsen skole i dag"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "leksikonFile": "data/leksikon/places/oslo/historie/leksikon_oslo_historie_sagene_folkebad.json",
+      "exactYears": [
+        1900,
+        1996,
+        2000,
+        2019,
+        2025
+      ],
+      "heldChronology": [
+        {
+          "from": 1920,
+          "to": 1929,
+          "scope": "decade",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_06"
+          ]
+        },
+        {
+          "from": 1926,
+          "to": 1926,
+          "scope": "design_reference_not_restoration_date",
+          "precision": "year",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_09"
+          ]
+        }
+      ],
+      "claimPacketBlob": "c51bdb4250b148e48dde7b2a21bf72327af110b9",
+      "questions": [
+        {
+          "candidateId": "sagene_folkebad-draft-01",
+          "placeId": "sagene_folkebad",
+          "question": "Hvilket hverdagsproblem skulle folkebadet avhjelpe?",
+          "options": [
+            "Manglende skoleplasser",
+            "Manglende vaskemuligheter hjemme",
+            "Mangel på fabrikkarbeid",
+            "Mangel på kollektivtransport"
+          ],
+          "answer": "Manglende vaskemuligheter hjemme",
+          "answerIndex": 1,
+          "knowledgeDraft": "Sagene folkebad ble anlagt for arbeidere i boliger uten innlagt vann.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_03",
+              "claim": "Badet ble anlagt for arbeidere uten innlagt vann i boligen.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-02",
+          "placeId": "sagene_folkebad",
+          "question": "Hvem tegnet det opprinnelige badet?",
+          "options": [
+            "Balthazar Lange",
+            "Christian Fürst",
+            "Hagbarth Schytte-Berg",
+            "Ove Ekman"
+          ],
+          "answer": "Hagbarth Schytte-Berg",
+          "answerIndex": 2,
+          "knowledgeDraft": "Hagbarth Schytte-Berg (også skrevet Hagbart) tegnet badet.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_01"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_01",
+              "claim": "Badet ble tegnet av Hagbart Schytte-Berg.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-03",
+          "placeId": "sagene_folkebad",
+          "question": "Hvilke badetilbud fantes før svømmehallen kom?",
+          "options": [
+            "Bare svømmebasseng",
+            "Kun badstuer",
+            "Kun karbad",
+            "Dusj-, kar- og fotbad"
+          ],
+          "answer": "Dusj-, kar- og fotbad",
+          "answerIndex": 3,
+          "knowledgeDraft": "Badet tilbød dusjer, karbad og fotbad.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_04"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_04",
+              "claim": "Anlegget hadde dusj, karbad og fotbad.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-04",
+          "placeId": "sagene_folkebad",
+          "question": "Hvem stilte tomten til rådighet?",
+          "options": [
+            "Kommunen",
+            "En privat skole",
+            "Kirken",
+            "En fagforening"
+          ],
+          "answer": "Kommunen",
+          "answerIndex": 0,
+          "knowledgeDraft": "Kommunen ga tomten, mens et legat fra Kristiania Brændevinssamlag finansierte badet.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_05",
+              "claim": "Kommunen avga tomten; Kristiania Brændevinssamlags legat finansierte badet.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-05",
+          "placeId": "sagene_folkebad",
+          "question": "Hvilken skole ble knyttet til svømmehallen?",
+          "options": [
+            "Bjølsen skole",
+            "Sagene skole",
+            "Ila skole",
+            "Grünerløkka skole"
+          ],
+          "answer": "Sagene skole",
+          "answerIndex": 1,
+          "knowledgeDraft": "På 1920-tallet ble badet utvidet med svømmebasseng i tilknytning til Sagene skole.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_06",
+            "claim_sagene_folkebad_v12_07"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_06",
+              "claim": "På 1920-tallet fikk anlegget et basseng på 12,5 meter.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            },
+            {
+              "claimId": "claim_sagene_folkebad_v12_07",
+              "claim": "Bassenget ble knyttet til Sagene skole.",
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "location": "Dette var arbeidernes badeværelse; historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-06",
+          "placeId": "sagene_folkebad",
+          "question": "Hvilken type finansiering bidro til oppføringen av folkebadet?",
+          "options": [
+            "Et lån fra Sagene skole",
+            "En avgift på trikkebilletter",
+            "Et legat fra Kristiania Brændevinssamlag",
+            "En gave fra Grünerfamilien"
+          ],
+          "answer": "Et legat fra Kristiania Brændevinssamlag",
+          "answerIndex": 2,
+          "knowledgeDraft": "Kommunen stilte tomten til rådighet, mens et legat fra Kristiania Brændevinssamlag finansierte badet.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_05",
+              "claim": "Kommunen avga tomten; Kristiania Brændevinssamlags legat finansierte badet.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-07",
+          "placeId": "sagene_folkebad",
+          "question": "Hva ble tilført badeanlegget på 1920-tallet?",
+          "options": [
+            "Et 25 meter langt svømmebasseng",
+            "Et 50 meter langt svømmebasseng",
+            "Et 75 meter langt svømmebasseng",
+            "Et 12,5 meter langt svømmebasseng"
+          ],
+          "answer": "Et 12,5 meter langt svømmebasseng",
+          "answerIndex": 3,
+          "knowledgeDraft": "På 1920-tallet fikk anlegget et basseng på 12,5 meter.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_06",
+              "claim": "På 1920-tallet fikk anlegget et basseng på 12,5 meter.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-08",
+          "placeId": "sagene_folkebad",
+          "question": "Hvilken utforming tok restaureringen av folkebadet utgangspunkt i?",
+          "options": [
+            "Utformingen fra 1926",
+            "Utformingen fra 1900",
+            "Utformingen fra 1956",
+            "Utformingen fra 1975"
+          ],
+          "answer": "Utformingen fra 1926",
+          "answerIndex": 0,
+          "knowledgeDraft": "Restaureringen tok utgangspunkt i utformingen fra 1926; det er ikke året for den moderne restaureringen.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_09"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_09",
+              "claim": "Restaureringen tok utgangspunkt i utformingen fra 1926.",
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "location": "Dette var arbeidernes badeværelse; historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-09",
+          "placeId": "sagene_folkebad",
+          "question": "Hva brukte restauratørene som spor etter tidligere overflater?",
+          "options": [
+            "Gamle vannmålere",
+            "Gamle fliser og fargerester",
+            "Gamle skolebøker",
+            "Brannvernrapporter"
+          ],
+          "answer": "Gamle fliser og fargerester",
+          "answerIndex": 1,
+          "knowledgeDraft": "Under rehabiliteringen ble gamle fliser og fargerester brukt som dokumentasjon.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_10"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_10",
+              "claim": "Gamle fliser og rester av original farge ble funnet under restaureringen.",
+              "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+              "location": "Dette var arbeidernes badeværelse; historikk"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "sagene_folkebad-draft-10",
+          "placeId": "sagene_folkebad",
+          "question": "Hvem gjenåpnet folkebadet for allmennheten våren 2025?",
+          "options": [
+            "Oslo Idrettskrets",
+            "Oslo og Omland Friluftsråd",
+            "Oslo Badstuforening",
+            "Fortidsminneforeningen"
+          ],
+          "answer": "Oslo Badstuforening",
+          "answerIndex": 2,
+          "knowledgeDraft": "Badet stengte i 2000 og ble gjenåpnet for allmennheten av Oslo Badstuforening våren 2025.",
+          "claimIds": [
+            "claim_sagene_folkebad_v12_08",
+            "claim_sagene_folkebad_v12_11"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_folkebad_v12_08",
+              "claim": "Badet stengte i 2000.",
+              "url": "https://oslobyleksikon.no/side/Sagene_bad",
+              "location": "Innledning og historikk"
+            },
+            {
+              "claimId": "claim_sagene_folkebad_v12_11",
+              "claim": "Oslo Badstuforening gjenåpnet badet for allmennheten våren 2025.",
+              "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+              "location": "Beliggenhet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        }
+      ]
+    },
+    {
+      "placeId": "sagene_kirke",
+      "leksikonFile": "data/leksikon/places/oslo/religion/leksikon_oslo_religion_sagene_kirke.json",
+      "exactYears": [
+        1891,
+        1956,
+        1980,
+        2010
+      ],
+      "heldChronology": [
+        {
+          "from": 1880,
+          "to": 1880,
+          "scope": "institution_predecessor",
+          "precision": "year",
+          "claimIds": [
+            "claim_sagene_kirke_01"
+          ]
+        },
+        {
+          "from": 1906,
+          "to": 1906,
+          "scope": "order_not_installation",
+          "precision": "year",
+          "claimIds": [
+            "claim_sagene_kirke_15"
+          ]
+        },
+        {
+          "from": 2005,
+          "to": 2010,
+          "scope": "range",
+          "precision": "range_not_exact",
+          "claimIds": [
+            "claim_sagene_kirke_11"
+          ]
+        }
+      ],
+      "claimPacketBlob": "d7ebd563eac3de7ed690bc7ce3ef0fab6ea93140",
+      "questions": [
+        {
+          "candidateId": "SK01",
+          "placeId": "sagene_kirke",
+          "question": "Hvem tegnet Sagene kirke?",
+          "options": [
+            "Jacob Wilhelm Nordan",
+            "Christian H. Grosch",
+            "Christian Fürst",
+            "Balthazar Lange"
+          ],
+          "answer": "Christian Fürst",
+          "answerIndex": 2,
+          "knowledgeDraft": "Christian Fürst tegnet Sagene kirke, som ble innviet i 1891.",
+          "claimIds": [
+            "claim_sagene_kirke_02"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_02",
+              "claim": "Christian Fürst tegnet Sagene kirke, som ble innviet i 1891.",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "location": "Innledende historikk, første avsnitt; SNL innledning bekrefter innvielsen."
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK02",
+          "placeId": "sagene_kirke",
+          "question": "Hvilken stil kjennetegner kirken?",
+          "options": [
+            "Jugendstil",
+            "Nybarokk",
+            "Funksjonalisme",
+            "Nygotikk"
+          ],
+          "answer": "Nygotikk",
+          "answerIndex": 3,
+          "knowledgeDraft": "Kirken er oppført i nygotisk stil med rød tegl.",
+          "claimIds": [
+            "claim_sagene_kirke_03"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_03",
+              "claim": "Sagene kirke er oppført i nygotisk stil med rød tegl.",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "location": "Innledende historikk, første avsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK03",
+          "placeId": "sagene_kirke",
+          "question": "Hvor på bygningen står hovedtårnet?",
+          "options": [
+            "Over krysset mellom kirkeskip og tverrskip",
+            "Over hovedinngangen",
+            "Over sakristiet",
+            "Ved siden av koret"
+          ],
+          "answer": "Over krysset mellom kirkeskip og tverrskip",
+          "answerIndex": 0,
+          "knowledgeDraft": "Hovedtårnet står over krysset mellom kirkens hovedskip og tverrskip.",
+          "claimIds": [
+            "claim_sagene_kirke_04"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_04",
+              "claim": "Hovedtårnet står over krysset mellom hovedskipet og tverrskipet.",
+              "url": "https://snl.no/Sagene_kirke",
+              "location": "Arkitekturen og Kirkebygget"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK04",
+          "placeId": "sagene_kirke",
+          "question": "Hvilket vindu dominerer hovedfasaden?",
+          "options": [
+            "Et ovalt vindu",
+            "Rosevinduet",
+            "Et karnapp",
+            "Et smalt spissbuet vindu"
+          ],
+          "answer": "Rosevinduet",
+          "answerIndex": 1,
+          "knowledgeDraft": "Rosevinduet i hovedfasaden har mindre tårn på hver side.",
+          "claimIds": [
+            "claim_sagene_kirke_05"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_05",
+              "claim": "Hovedfasaden har et rosevindu flankert av mindre tårn.",
+              "url": "https://snl.no/Sagene_kirke",
+              "location": "Kirkebygget, avsnitt om hovedfasaden"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK05",
+          "placeId": "sagene_kirke",
+          "question": "Hva rommer de mindre tårnene på hovedfasaden?",
+          "options": [
+            "Sakristier",
+            "Presteboliger",
+            "Klokker, sideinnganger og trapper",
+            "Konfirmantsaler"
+          ],
+          "answer": "Klokker, sideinnganger og trapper",
+          "answerIndex": 2,
+          "knowledgeDraft": "De mindre tårnene rommer klokker, sideinnganger og trapper til orgelgalleriet.",
+          "claimIds": [
+            "claim_sagene_kirke_06"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_06",
+              "claim": "Tårnene ved hovedfasaden inneholder klokker, sideinnganger og trapper til orgelgalleriet.",
+              "url": "https://snl.no/Sagene_kirke",
+              "location": "Kirkebygget, avsnitt om hovedfasaden"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK06",
+          "placeId": "sagene_kirke",
+          "question": "Hvem malte kirkens alterbilde?",
+          "options": [
+            "Otto Sinding",
+            "Eilif Peterssen",
+            "Adolph Tidemand",
+            "Christen Brun"
+          ],
+          "answer": "Christen Brun",
+          "answerIndex": 3,
+          "knowledgeDraft": "Christen Brun malte alterbildet, som fremstiller Kristus tatt ned fra korset.",
+          "claimIds": [
+            "claim_sagene_kirke_07"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_07",
+              "claim": "Christen Brun malte alterbildet med motivet nedtakelsen fra korset.",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "location": "Avsnitt om altertavlen"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK07",
+          "placeId": "sagene_kirke",
+          "question": "Hvilken hendelse fremstiller alterbildet?",
+          "options": [
+            "Jesu nedtakelse fra korset",
+            "Jesu fødsel",
+            "Bergprekenen",
+            "Inntoget i Jerusalem"
+          ],
+          "answer": "Jesu nedtakelse fra korset",
+          "answerIndex": 0,
+          "knowledgeDraft": "Christen Brun malte alterbildet, som fremstiller Kristus tatt ned fra korset.",
+          "claimIds": [
+            "claim_sagene_kirke_07"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_07",
+              "claim": "Christen Brun malte alterbildet med motivet nedtakelsen fra korset.",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "location": "Avsnitt om altertavlen"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK08",
+          "placeId": "sagene_kirke",
+          "question": "Hvilken by ligger katedralen med forbildet til alterbildet i?",
+          "options": [
+            "Brugge",
+            "Antwerpen",
+            "Berlin",
+            "København"
+          ],
+          "answer": "Antwerpen",
+          "answerIndex": 1,
+          "knowledgeDraft": "Forbildet var altertavlen i katedralen i Antwerpen.",
+          "claimIds": [
+            "claim_sagene_kirke_08"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_08",
+              "claim": "Bruns alterbilde er basert på Rubens' maleri i katedralen i Antwerpen.",
+              "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+              "location": "Avsnitt om altertavle og glassmalerier"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK09",
+          "placeId": "sagene_kirke",
+          "question": "Hvilket historisk orgel forbindes med kirken?",
+          "options": [
+            "Olsen & Jørgensen-orgelet",
+            "Walcker-orgelet",
+            "Hollenbach-orgelet",
+            "Marcussen-orgelet"
+          ],
+          "answer": "Hollenbach-orgelet",
+          "answerIndex": 2,
+          "knowledgeDraft": "Hollenbach-orgelet har vært i kirken siden åpningen i 1891.",
+          "claimIds": [
+            "claim_sagene_kirke_09"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_09",
+              "claim": "Hollenbach-orgelet har vært i kirken siden innvielsen i 1891.",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "location": "Avsnitt om Hollenbach-orgelet"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        },
+        {
+          "candidateId": "SK10",
+          "placeId": "sagene_kirke",
+          "question": "Hva var årsaken til den fem år lange stengningen?",
+          "options": [
+            "Setningsskader",
+            "Lynnedslag",
+            "Frostsprengning",
+            "Hussopp"
+          ],
+          "answer": "Hussopp",
+          "answerIndex": 3,
+          "knowledgeDraft": "Kirken var stengt fra 2005 til 2010 for omfattende arbeid mot hussopp.",
+          "claimIds": [
+            "claim_sagene_kirke_11"
+          ],
+          "sourceEvidence": [
+            {
+              "claimId": "claim_sagene_kirke_11",
+              "claim": "Kirken var stengt fra 2005 til 2010 under omfattende arbeid mot hussopp.",
+              "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+              "location": "Andre historikkavsnitt"
+            }
+          ],
+          "scope": "own_place_or_documented_institution_context",
+          "status": "rebound_candidate_final_editorial_and_quiz_contract_review_pending"
+        }
+      ]
+    }
+  ]
+}
