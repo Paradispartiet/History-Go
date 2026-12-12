@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===47,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===54,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -84,6 +84,13 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   // Anita is the same NPC in park and library, not a new identity.
   await arrive(106,1140,"deichman_bjorvika","evening");await greet.click();
   assert.equal((await relation()).relationshipLevel,3,"same relation across venues");
+  const hanna=section.getByRole("button",{name:"Hils på Hanna Iversen",exact:true});
+  await arrive(107,1079,"house_of_nerds","evening");assert.equal(await hanna.count(),0);
+  await arrive(107,1080,"house_of_nerds","evening");await hanna.click();
+  await section.getByRole("button",{name:"Hanna Iversen",exact:true}).waitFor();
+  assert.equal(await hanna.count(),0,"games greeting cannot repeat");
+  await arrive(111,600,"house_of_nerds","forenoon");
+  assert.equal(await section.getByRole("button",{name:"Hils på Rafael Hovland",exact:true}).count(),0,"before opening");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
