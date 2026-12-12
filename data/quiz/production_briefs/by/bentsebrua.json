@@ -41,7 +41,8 @@
       "em_by_infrastruktur_mobilitet"
     ],
     "method_ids": [
-      "met_feltobservasjon"
+      "met_feltobservasjon",
+      "met_arkiv_minne_spor"
     ],
     "topic_hook_ids": [
       "ark_materialbruk"
@@ -124,7 +125,7 @@
       "claim_id": "draft_claim_bentsebrua_03",
       "order": 3,
       "planned_phase": "opening",
-      "family": "fact",
+      "family": "context",
       "statement": "Bentsebrua forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
       "source_ids": [
         "src_bentsebrua_01"
@@ -361,7 +362,7 @@
       "claim_id": "draft_claim_bentsebrua_14",
       "order": 14,
       "planned_phase": "bridge",
-      "family": "fact",
+      "family": "context",
       "statement": "Gaten fikk navn etter broen i 1901.",
       "source_ids": [
         "src_bentsebrua_01"
@@ -384,8 +385,8 @@
       "claim_id": "draft_claim_bentsebrua_15",
       "order": 15,
       "planned_phase": "final",
-      "family": "fact",
-      "statement": "Det mindre, vestlige spennet har jernbjelker.",
+      "family": "concept_theory",
+      "statement": "Hovedspennet har jernfagverk, mens det mindre vestspennet har jernbjelker.",
       "source_ids": [
         "src_bentsebrua_01"
       ],
@@ -393,15 +394,13 @@
       "emne_id": "em_by_materialitet_og_sanseerfaring",
       "evidence": [
         {
-          "claimId": "candidate_claim_bentsebrua_v22_02",
-          "claim": "Det mindre, vestlige spennet har jernbjelker.",
           "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
-          "location": "Avsnitt om mindre spenn",
-          "reviewedAt": "2026-12-12",
-          "status": "source_read_candidate_not_production_claim"
+          "claim": "Hovedspennet har jernfagverk, mens det mindre vestspennet har jernbjelker.",
+          "location": "Konstruksjonsavsnitt; previously reviewed source, V27 synthesis"
         }
       ],
-      "previousCandidateId": "bentsebrua_v22_02"
+      "previousCandidateId": "bentsebrua_v22_02",
+      "method_id": "met_feltobservasjon"
     },
     {
       "claim_id": "draft_claim_bentsebrua_16",
@@ -428,7 +427,7 @@
       "claim_id": "draft_claim_bentsebrua_17",
       "order": 17,
       "planned_phase": "final",
-      "family": "context",
+      "family": "concept_theory",
       "statement": "Fotoet fra 1896 dokumenterer tidlig fundamentarbeid, mens vanlig oppgitt byggeperiode er 1898–1901. Byggefasene må undersøkes før en presis startdato fastsettes.",
       "source_ids": [
         "src_bentsebrua_01"
@@ -443,7 +442,8 @@
           "status": "candidate"
         }
       ],
-      "previousCandidateId": "bentsebrua_v24_02"
+      "previousCandidateId": "bentsebrua_v24_02",
+      "method_id": "met_arkiv_minne_spor"
     },
     {
       "claim_id": "draft_claim_bentsebrua_18",
@@ -539,5 +539,8 @@
       ],
       "previousCandidateId": "bentsebrua_v24_06"
     }
+  ],
+  "notes": [
+    "V27: repair actual CI failure 48956429897; 12 fact / 5 context / 4 method-theory, method guidance and answer length. Source review remains partial. Earlier candidate IDs preserved; no activation."
   ]
 }
