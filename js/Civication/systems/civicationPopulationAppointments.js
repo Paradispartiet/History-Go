@@ -6,6 +6,7 @@ function absoluteMinute(clock){
  if(!Number.isSafeInteger(clock?.dayIndex)||clock.dayIndex<1||clock.dayIndex>365000||!Number.isInteger(clock.currentMinutes)||clock.currentMinutes<0||clock.currentMinutes>=DAY)return null;
  return (clock.dayIndex-1)*DAY+clock.currentMinutes;
 }
+/** @param {{row?: any, clock?: any, confirmation?: any, commitments?: any}} [options] */
 function appointmentForReview({row,clock,confirmation,commitments}={}){
  const fail=reason=>({ok:false,reason});
  const p=row?.event?.populationReview,o=p?.offerSnapshot,now=absoluteMinute(clock);
