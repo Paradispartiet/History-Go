@@ -1,0 +1,51 @@
+// Real browser boot and UI; only game calendar and arrival state are seeded.
+const assert=require("node:assert/strict");
+const {chromium}=require("playwright");
+const fs=require("node:fs");
+const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1024,height:768}});
+ const page=await context.newPage();
+ const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ const output="reports/civication-population-browser";
+ fs.mkdirSync(output,{recursive:true});
+ const url=origin+"/Civication.html?populationPilot=1";
+ const ready=async()=>{
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===8,{},{timeout:90000});
+  await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
+ };
+ const arrive=async(day)=>page.evaluate(d=>{
+  window.CivicationCalendar.setClock({startDateISO:"2026-01-05",dayIndex:d,currentMinutes:600,phase:"forenoon",isLoggedIn:false});
+  window.CivicationTravelState.setState({currentLocation:{placeId:"st_hanshaugen_park",status:"arrived",dayIndex:d,calendarMinute:595}});
+  window.CivicationPopulationPilotUI.refresh();
+ },day);
+ const section=page.locator("#civiPopulationPilot");
+ const greet=section.getByRole("button",{name:"Hils på Anita Novak",exact:true});
+ try{
+  await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>!!window.CivicationFriendMessages&&!!window.CivicationCalendar,{},{timeout:90000});
+  assert.equal(await page.locator("#civiPopulationPilot").count(),0,"default boot has no pilot UI");
+  await page.goto(url,{waitUntil:"domcontentloaded"});await ready();
+  await arrive(6);
+  await greet.click();
+  await section.getByRole("button",{name:"Anita Novak",exact:true}).waitFor();
+  assert.equal(await greet.count(),0,"duplicate greeting unavailable");
+  const relation=()=>page.evaluate(()=>window.CivicationFriendMessages.getSocialRelationship("npc:candidate_health_b04_010"));
+  assert.equal((await relation()).relationshipLevel,1);
+  await page.reload({waitUntil:"domcontentloaded"});await ready();
+  assert.equal((await relation()).relationshipLevel,1,"persisted after reload");
+  await arrive(6);assert.equal(await greet.count(),0);
+  await arrive(13);await greet.click();assert.equal((await relation()).relationshipLevel,2);
+  await section.getByRole("button",{name:"Anita Novak",exact:true}).click();
+  await section.getByRole("heading",{name:"Anita Novak",exact:true}).waitFor();
+  assert.match(await section.innerText(),/langrenn/i);
+  await page.screenshot({path:output+"/acquaintance.png",fullPage:true});
+  await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
+  assert.equal(await page.locator("#civiPopulationPilot").count(),0);
+  console.log("Population browser pilot passed: default off, first encounter, reload, duplicate guard, second encounter and character card.");
+ }catch(e){await page.screenshot({path:output+"/failure.png",fullPage:true}).catch(()=>{});throw e;}
+ finally{fs.writeFileSync(output+"/page-errors.json",JSON.stringify(errors,null,2));await context.close();await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
