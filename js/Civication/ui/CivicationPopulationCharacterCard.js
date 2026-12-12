@@ -5,6 +5,7 @@ const text=x=>typeof x==="string"?x.trim():"";
 const dayNames=["søndag","mandag","tirsdag","onsdag","torsdag","fredag","lørdag"];
 const fmt=n=>String(Math.floor(n%1440/60)).padStart(2,"0")+"."+String(n%60).padStart(2,"0");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/** @param {{candidateId?: any, source?: any, population?: any, timeline?: any, engine?: any, clock?: any, relationship?: any, receipts?: any, appointments?: any, placeNames?: any, reconciledIds?: any}} [options] */
 function build({candidateId,source,population,timeline,engine,clock,relationship,receipts=[],appointments=[],placeNames={},reconciledIds=[]}={}){
  if(!Array.isArray(source?.batches)||!Array.isArray(population)||!Array.isArray(reconciledIds)||!reconciledIds.includes(candidateId))return null;
  const profiles=source.batches.flatMap(b=>b.people).filter(p=>p.candidate_id===candidateId);
