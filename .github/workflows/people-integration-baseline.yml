@@ -1,0 +1,26 @@
+name: People integration Fagverk baseline diagnostic
+on:
+  push:
+    branches: ['people/integration-baseline-diagnostic-20261212']
+    paths: ['.github/workflows/people-integration-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: af2b29ce264e0eaba98dc402a1fe781a1832884c
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - run: node --test tests/oslo-next-six-quiz-parity.test.mjs
+      - name: Run identical Fagverk real-app test against unmodified baseline
+        run: node tests/oslo-next-five-real-app-browser-20261027.mjs
