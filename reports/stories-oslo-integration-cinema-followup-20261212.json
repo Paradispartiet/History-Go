@@ -1,0 +1,124 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "0ed15904a8432632f5e5ab6eda19862e31bd7184",
+  "records": [
+    {
+      "id": "st_saga_kino_storbykinoens_hverdagsritual",
+      "year": 1937,
+      "episode": "1937",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 5,
+        "total": 23
+      },
+      "source_path": "data/stories/stories_saga_kino.json",
+      "place_open_path": "data/runtime/place-open/saga_kino.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_gimle_kino_bydelskinoens_stille_kontinuitet",
+      "year": 1939,
+      "episode": "1939-08-23",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_gimle_kino.json",
+      "place_open_path": "data/runtime/place-open/gimle_kino.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_vika_kino_film_i_servicebyen",
+      "year": 1997,
+      "episode": "1997-12-12",
+      "score": {
+        "narrative": 3,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 3,
+        "total": 20
+      },
+      "source_path": "data/stories/stories_vika_kino.json",
+      "place_open_path": "data/runtime/place-open/vika_kino.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_house_of_nerds_fandom_blir_fysisk_rom",
+      "year": 2020,
+      "episode": "2020-01-24",
+      "score": {
+        "narrative": 4,
+        "historical": 4,
+        "source": 4,
+        "play_value": 4,
+        "originality": 4,
+        "total": 20
+      },
+      "source_path": "data/stories/stories_house_of_nerds.json",
+      "place_open_path": "data/runtime/place-open/house_of_nerds.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 4,
+    "post_change_three_layer_parity": 4,
+    "relation_comparisons": 28,
+    "unmodified_records_in_runtime_shard": 48,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Saga: 1937 protest rather than erroneous 1989.",
+    "Vika: 1981 replaced by documented 1997 opening.",
+    "House of Nerds: announced January 2020 opening distinguished from December 2019 company account."
+  ]
+}
