@@ -442,7 +442,7 @@
         "js/Civication/systems/civicationPopulationRuntimeAdapter.js",
         "js/Civication/ui/CivicationPopulationPilotUI.js"
       ]);
-      const entries={source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json"};
+      const entries={source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json"};
       const data=Object.fromEntries(await Promise.all(Object.entries(entries).map(async ([key,url])=>{
         const response=await w.fetch(url);if(!response.ok)throw Error("Pilot data: "+key);return [key,await response.json()];
       })));
