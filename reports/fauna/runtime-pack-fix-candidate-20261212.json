@@ -1,0 +1,38 @@
+{
+  "schema": "fauna-runtime-pack-fix-candidate-v1",
+  "baseline": "d6200234f0bbaa50939af025b78856fcdfcc1602",
+  "control": "draft; not ready for merge",
+  "baselineShardByteParity": 3,
+  "baselineRows": 372,
+  "candidateRows": 446,
+  "existingLeafRecordsUnchanged": 368,
+  "restoredRecords": 78,
+  "wrapperIdsExcludedFromRuntime": [
+    "emner_fauna_diptera_blomsterfluer_oslo",
+    "emner_fauna_odonata_oyenstikkere_oslo",
+    "emner_fauna_insekter_vannflate_oslo",
+    "emner_fauna_insekter_zygentoma_oslo"
+  ],
+  "canonicalWrappersUnchanged": true,
+  "newShardCounts": [
+    231,
+    144,
+    71
+  ],
+  "newShardBytes": [
+    239144,
+    239018,
+    112215
+  ],
+  "tests": {
+    "actualPinnedDataSimulation": "passed",
+    "nodeTests": "written not run",
+    "fullGenerator": "not run",
+    "placeOpen": "not regenerated; check wrapper references and child-linked place payloads; do not merge before rebuilding",
+    "publication": "not performed"
+  },
+  "limitations": [
+    "Uses byte-identical pinned runtime expansion, not full canonical checkout rebuild.",
+    "Full place-open output and external references must be verified before activation."
+  ]
+}
