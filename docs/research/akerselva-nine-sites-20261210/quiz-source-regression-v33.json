@@ -1,0 +1,70 @@
+{
+  "status": "test_fixture_repaired_pending_ci",
+  "baseline": "b12b6e5c3b57a546394c395e379d84205fa40bbd",
+  "failedRun": 48997941231,
+  "failure": "The test assumed actual Vøyenbrua always contained a partially reviewed source. Source review completed; assertion incorrectly failed. 12 tests passed, 1 failed; integration skipped.",
+  "repair": "Use a cloned source registry with explicit partial source fixture; assert exact registry-derived remaining source counts independently; preserve real source flags.",
+  "sourceReview": [
+    {
+      "id": "bentsebrua",
+      "status": "partial",
+      "claims": 21,
+      "sources": 4,
+      "unreviewed": [],
+      "unreviewedRefs": 0
+    },
+    {
+      "id": "grunerbrua",
+      "status": "partial",
+      "claims": 21,
+      "sources": 5,
+      "unreviewed": [],
+      "unreviewedRefs": 0
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "status": "partial",
+      "claims": 21,
+      "sources": 5,
+      "unreviewed": [],
+      "unreviewedRefs": 0
+    },
+    {
+      "id": "voyenbrua",
+      "status": "partial",
+      "claims": 21,
+      "sources": 11,
+      "unreviewed": [],
+      "unreviewedRefs": 0
+    },
+    {
+      "id": "sagene_folkebad",
+      "status": "partial",
+      "claims": 21,
+      "sources": 6,
+      "unreviewed": [],
+      "unreviewedRefs": 0
+    },
+    {
+      "id": "sagene_kirke",
+      "status": "partial",
+      "claims": 21,
+      "sources": 8,
+      "unreviewed": [],
+      "unreviewedRefs": 0
+    },
+    {
+      "id": "bjoelsen_skole",
+      "status": "partial",
+      "claims": 21,
+      "sources": 3,
+      "unreviewed": [],
+      "unreviewedRefs": 0
+    }
+  ],
+  "limits": [
+    "All overall briefs remain partial; no full editorial or publication sign-off.",
+    "Vøyenbrua visual inspection still pending; text-only claims reviewed by preceding work.",
+    "No runtime, source registry, or canonical audit changes."
+  ]
+}
