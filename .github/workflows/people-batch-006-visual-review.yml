@@ -1,0 +1,44 @@
+name: People batch 006 WebP production
+on:
+  push:
+    branches: ['people/batch-006-visual-review']
+    paths:
+      - '.github/workflows/people-batch-006-visual-review.yml'
+      - 'scripts/prepare-people-validated-review-batch.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: people-batch-006-visual-review
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48949173403
+          name: people-image-candidates-48949173403
+          path: tmp/people-candidate-input/006
+      - run: node --check scripts/prepare-people-validated-review-batch.mjs
+      - run: node scripts/prepare-people-validated-review-batch.mjs 006
+      - name: Verify tracked files unchanged
+        if: always()
+        run: git diff --exit-code HEAD --
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: people-006-portrait-review
+          path: tmp/people-review-output/006/
+          if-no-files-found: error
+          retention-days: 30
