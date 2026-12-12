@@ -2,7 +2,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path");
 function exercise(read,check){
-const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
+const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
 const scripts=["js/Civication/core/civicationCalendar.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/civicationPopulationSchedule.js","js/Civication/systems/civicationPopulationTimeline.js","js/Civication/systems/civicationPopulationEncounters.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/ui/CivicationPopulationCharacterCard.js","js/Civication/ui/CivicationPopulationDirectory.js","js/Civication/systems/civicationPopulationRuntimeAdapter.js"];
 const storage=new Map();let fail=false;
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(fail)throw Error("fixture storage failure");storage.set(k,String(v));},removeItem:k=>storage.delete(k)};
@@ -18,7 +18,7 @@ let w=boot();const setup=(day,minute,place="st_hanshaugen_park",phase="forenoon"
 };
 const ops=()=>w.CivicationPopulationRuntimeAdapter.getEncounterOpportunities();
 const dir=()=>w.CivicationPopulationDirectory.list(w.CivicationPopulationDirectory.liveContext(w));
-check("twenty-five authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===25);
+check("thirty-four authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===34);
 check("no encounters without arrival",ops().length===0);
 const met=new Set();
 for(const [d,m,phase] of [[2,1080,"evening"],[5,1050,"afternoon"],[6,600,"forenoon"],[6,660,"forenoon"],[6,720,"lunch"],[6,840,"afternoon"],[7,690,"forenoon"],[7,720,"lunch"]]){
@@ -44,7 +44,21 @@ for(const [d,m,name] of [[3,990,"Mikkel Okafor"],[7,720,"Linnea Sato"],[7,660,"O
  setup(d,m+10,"vigelandsparken","afternoon");check(name+" absent after window",ops().every(o=>o.name!==name));
  setup(d,m,"st_hanshaugen_park","afternoon");check(name+" absent at wrong park",ops().every(o=>o.name!==name));
 }
-check("all twenty-five reachable",met.size===25);
+check("original twenty-five reachable",met.size===25);
+const gardenBirdCases=[[7,660,"botanisk_hage","Elena Stokke"],[88,1080,"botanisk_hage","Kari Dervishi"],[7,630,"botanisk_hage","Dagny Karim"],[7,660,"botanisk_hage","Perin Johansen"],[87,1110,"botanisk_hage","Dina Mikkelsen"],[7,540,"ostensjovannet_fugletarn","Rania Vik"],[6,570,"ostensjovannet_fugletarn","Samira Nystad"],[6,570,"ostensjovannet_fugletarn","Eirik Salazar"],[7,840,"ostensjovannet_fugletarn","Ida Sokolov"]];
+for(const [d,m,place,name] of gardenBirdCases){
+ const phase=m>=1080?"evening":m>=720?"afternoon":"forenoon";
+ setup(d,m-1,place,phase);check(name+" absent before start",ops().every(o=>o.name!==name));
+ setup(d,m,place,phase);const o=ops().find(o=>o.name===name);check(name+" available at start",!!o);if(o)met.add(o.candidateId);
+ setup(d,m+9,place,phase);check(name+" available at minute nine",ops().some(o=>o.name===name));
+ setup(d,m+10,place,phase);check(name+" absent after window",ops().every(o=>o.name!==name));
+ setup(d,m,place==="botanisk_hage"?"ostensjovannet_fugletarn":"ostensjovannet",phase);check(name+" absent at wrong area",ops().every(o=>o.name!==name));
+}
+check("all thirty-four reachable across seasons",met.size===34);
+setup(4,1080,"botanisk_hage","evening");check("winter garden closed to Kari",ops().every(o=>o.name!=="Kari Dervishi"));
+setup(3,1110,"botanisk_hage","evening");check("winter garden closed to Dina",ops().every(o=>o.name!=="Dina Mikkelsen"));
+setup(14,660,"botanisk_hage");check("Elena family weekend",ops().every(o=>o.name!=="Elena Stokke"));
+setup(21,660,"botanisk_hage");check("Elena returns following week",ops().some(o=>o.name==="Elena Stokke"));
 setup(2,660,"akerselva");check("whole river does not count as meeting area",ops().length===0);
 setup(7,630,"st_hanshaugen_park");check("Janne not present at wrong park",ops().every(o=>o.name!=="Janne Okoye"));
 setup(4,1110,"sognsvann","evening");check("Nora not present at wrong park",ops().every(o=>o.name!=="Nora Adeyemi"));
