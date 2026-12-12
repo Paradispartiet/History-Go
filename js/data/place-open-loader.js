@@ -111,7 +111,8 @@
     const place = replacePlaceIn("PLACES", payload.place);
     replacePlaceIn("HGPlaces", place);
     replacePlaceIn("allPlaces", place);
-    global.PEOPLE = mergeById(global.PEOPLE, payload.people);
+    const people = list(payload.people).map(person => Reflect.get(global, "HGPeoplePortraits")?.apply(person) ?? person);
+    global.PEOPLE = mergeById(global.PEOPLE, people);
     mergeRelations(payload.relations);
     mergeStories(placeId, list(payload.stories));
     mergeLeksikon(placeId, list(payload.leksikon));
@@ -125,7 +126,7 @@
     mergeEvents(placeId, list(payload.events));
     mergeBrands(placeId, list(payload.brands));
 
-    payloads.set(placeId, { ...payload, place });
+    payloads.set(placeId, { ...payload, place, people });
     global.dispatchEvent?.(new CustomEvent("hg:place-open-ready", {
       detail: { placeId, place, people: list(payload.people).length }
     }));

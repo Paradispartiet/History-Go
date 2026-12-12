@@ -683,8 +683,9 @@
       const aggregateRows = aggregate?.schema === "history-go-runtime-shards-v1"
         ? (await Promise.all((aggregate.files || []).map(url => fetchJSON(url, { cache: "force-cache" })))).flatMap(data => normalizeRows(data, "people"))
         : normalizeRows(aggregate, "people");
+      const withPortrait = person => Reflect.get(window, "HGPeoplePortraits")?.apply(person) ?? person;
       if (aggregateRows.length) {
-        window.PEOPLE = mergeRowsById(aggregateRows, Array.isArray(window.PEOPLE) ? window.PEOPLE : []);
+        window.PEOPLE = mergeRowsById(aggregateRows.map(withPortrait), Array.isArray(window.PEOPLE) ? window.PEOPLE : []);
         setPeopleDataState("ready", { count: window.PEOPLE.length, files: 1, aggregate: true });
         return window.PEOPLE;
       }
@@ -763,7 +764,7 @@
           prioritizeOpenPlace
         )
         : { rows: [], failed: [] };
-      const loadedRows = [...firstPass.rows, ...retry.rows];
+      const loadedRows = [...firstPass.rows, ...retry.rows].map(withPortrait);
       const failedFiles = retry.failed;
       if (!loadedRows.length && failedFiles.length === peopleFiles.length) {
         throw new Error("Ingen People-filer kunne lastes");
