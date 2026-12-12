@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<style>html:not(.hg-auth-verified) body{visibility:hidden!important}</style>
+<script src="js/aha.js" onload="this.dataset.hgLoaded='1'"></script>
+<script src="js/auth/require-login.js?v=20261027-1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dikotomiatlaset – Språkleksikonet – History Go</title>
+<link rel="stylesheet" href="css/dikotomiatlas.css">
+<script type="module" src="js/leksikon/dikotomiatlas.mjs"></script>
+</head>
+<body>
+<header class="atlas-header"><a href="index.html" aria-label="Tilbake til History Go">←</a><a href="index.html" class="brand"><img src="bilder/logo_historygo.PNG" alt="History Go"></a><span>Språkleksikonet</span></header>
+<main id="atlas">
+<p class="eyebrow">Språkleksikonet / Motsetninger</p>
+<h1>Dikotomiatlaset</h1>
+<p class="lead">Hvordan skaper vi mening ved å sette ting opp mot hverandre?</p>
+<p>Undersøk språklige motsetninger, praktiske konflikter og måter å tenke i enten–eller. Et motsetningspar er ikke nødvendigvis en streng dikotomi: leddene kan overlappe, danne ytterpunkter på en skala eller forutsette hverandre.</p>
+<p class="notice">Redaksjonell forhåndsvisning. Artikler er utkast, og forskningskandidatene er ikke faglig godkjente dikotomier.</p>
+<section id="controls" hidden aria-label="Søk og filtrer">
+<label for="query">Søk på ett eller begge ledd</label><input type="search" id="query" placeholder="For eksempel frihet, kvalitet, tillit">
+<div class="filters"><div><label for="view">Materiale</label><select id="view"><option value="articles">Allmenne artikler, konflikter og meta-dikotomier</option><option value="patterns">Språklige mønstre</option><option value="research">16 kategorier – forskningsrekonstruksjon</option><option value="candidates">Uklassifiserte par</option><option value="multi">Flerleddede motsetninger</option></select></div><div><label for="subject">Fagområde</label><select id="subject"><option value="">Alle fagområder</option></select></div></div>
+</section>
+<button id="clearSelection" type="button" hidden>Vis alle oppføringer igjen</button>
+<p id="status" role="status" aria-live="polite">Laster atlaset …</p>
+<noscript>Dikotomiatlaset trenger JavaScript for å vise registeret.</noscript>
+<section id="results" aria-label="Søkeresultater"></section>
+<nav class="pager" aria-label="Sider i registeret"><button id="prev" type="button" disabled>Forrige</button><span id="pageLabel"></span><button id="next" type="button" disabled>Neste</button></nav>
+<section id="quiz" hidden><h2>Øving: motsetningstenkning</h2><p>Flervalgsspørsmål med forklaring. Øvingen gir ingen formell sertifisering.</p></section>
+</main>
+</body>
+</html>
