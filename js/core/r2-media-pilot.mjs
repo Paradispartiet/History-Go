@@ -16,6 +16,31 @@ export function resolvePilotImage(path, manifest, { enabled = false } = {}) {
   return { primary: TEST_ORIGIN + "/" + row.key, fallback: path };
 }
 
+// Staged PNG parent pilot: deliberately separate from the existing music resolver.
+// No production caller or manifest is added here. A future isolated pilot must
+// supply an actual verified-mirror manifest after the release gates pass.
+const PNG_PARENT_PATHS = new Set([
+  "bilder/merker/historie.PNG",
+  "bilder/merker/sport.PNG",
+  "bilder/merker/politikk.PNG",
+  "bilder/merker/Subkultur3.PNG"
+]);
+
+export function resolvePngPilotImage(path, manifest, { enabled = false } = {}) {
+  const local = { primary: path, fallback: null };
+  if (!enabled || !PNG_PARENT_PATHS.has(path)) return local;
+  if (manifest?.version !== 1 || manifest.scope !== "png-parent-pilot" ||
+      manifest.production_enabled !== false || manifest.test_origin !== TEST_ORIGIN ||
+      !manifest.images || !Object.hasOwn(manifest.images, path)) return local;
+  const row = manifest.images[path];
+  if (!row || typeof row.sha256 !== "string" || !HASH.test(row.sha256) ||
+      row.content_type !== "image/png" ||
+      !Number.isSafeInteger(row.bytes) || row.bytes <= 0 ||
+      row.key !== `media/v1/${row.sha256}/${path.split("/").pop()}` ||
+      row.verified_url !== TEST_ORIGIN + "/" + row.key) return local;
+  return { primary: row.verified_url, fallback: path };
+}
+
 // Reused UI elements need one owner per image request. In particular, the badge
 // modal reuses its image element when the selected badge changes.
 // The caller still has to opt in and provide an approved manifest; no global

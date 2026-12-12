@@ -122,7 +122,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     // rendres synkront når et sted åpnes, mens Fortellinger har egen async init.
     await safeRun("loadStories", () => loadScriptOnce("js/stories/stories_loader.js"));
     await safeRun("loadBrands", () => loadScriptOnce("js/brands/brands_loader.js"));
-    await safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js"));
+    await Promise.all([
+      safeRun("loadPeoplePortraits", () => loadScriptOnce("js/data/people-portraits.js")),
+      safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js"))
+    ]);
     await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js"));
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
