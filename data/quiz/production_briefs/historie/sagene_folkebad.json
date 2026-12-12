@@ -4,42 +4,42 @@
   "categoryId": "historie",
   "targetId": "sagene_folkebad",
   "reviewed_at": "2026-12-12",
-  "review_note": "Partial source review recorded in research brief; source-level statuses retained, not publication approval.",
+  "review_note": "V31: avgrenset dokumentetterkontroll av registrerte påstander; enkelte teorikilder fortsatt delvis. Full profil/arkiv/kildeaudit ikke signert. Se V31 rapport.",
   "sources": {
     "src_sagene_folkebad_01": {
       "url": "https://oslobyleksikon.no/side/Sagene_bad",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending.",
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
       "source_type": "reference_work"
     },
     "src_sagene_folkebad_02": {
       "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending.",
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
       "source_type": "institutional_source"
     },
     "src_sagene_folkebad_03": {
       "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending.",
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Oslo Badstuforening, Beliggenhet: uttrykkelig opplysning om gjenåpning våren 2025.",
       "source_type": "web_publication"
     },
     "src_sagene_folkebad_04": {
       "url": "https://sagenefolkebad.no/historie",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending.",
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Eierens historikk: kontrollert historisme, tilknytning til skolen, nytt terapibasseng og undervisningsstart høsten 2021.",
       "source_type": "institutional_source"
     },
     "src_sagene_folkebad_05": {
       "url": "https://www.tandfonline.com/doi/full/10.1080/13556207.2020.1738727",
       "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending.",
+      "review_note": "2026-12-12: Søkeresultatet fra artikkelen støtter Riegls verditypologi; fullteksten lot seg ikke åpne. Springer-artikkel om Riegl kontrollert som supplerende faglig kontekst, men full kontroll av den konkrete historisk verdi/bruksverdi-koblingen gjenstår.",
       "source_type": "academic_publication_or_publisher"
     },
     "src_sagene_folkebad_06": {
       "url": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending.",
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: VårtOslo, tittel, ingress og dato 21.03.2025: offentlig gjenåpning bekreftet. Brukes bare for gjenåpning, ikke for 2019-kontrakten.",
       "source_type": "web_publication"
     }
   },
@@ -589,26 +589,39 @@
       "order": 21,
       "planned_phase": "final",
       "family": "concept_theory",
-      "statement": "Skolebruk og offentlig adgang må skilles i tidslinjen. Avtale med Utdanningsetaten i 2019.",
+      "statement": "Skolebruk og offentlig adgang må skilles i tidslinjen: avtale med Utdanningsetaten i 2019 og offentlig gjenåpning i mars 2025.",
       "source_ids": [
         "src_sagene_folkebad_06",
-        "src_sagene_folkebad_02"
+        "src_sagene_folkebad_02",
+        "src_sagene_folkebad_04",
+        "src_sagene_folkebad_03"
       ],
       "source_origin": "external",
       "emne_id": "em_his_boligpolitikk_materiell_velferd",
       "evidence": [
         {
-          "claimId": "candidate_claim_sagene_folkebad_v22_11",
-          "claim": "Skolebruk og offentlig adgang må skilles i tidslinjen.",
-          "url": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503",
-          "location": "Avsnitt om utleie fra 2019",
-          "reviewedAt": "2026-12-12",
-          "status": "source_read_candidate_not_production_claim"
+          "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+          "location": "Tidslinje, 2019",
+          "claim": "Kontrakt med Utdanningsetaten.",
+          "reviewedAt": "2026-12-12"
         },
         {
-          "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
-          "claim": "Avtale med Utdanningsetaten i 2019.",
-          "location": "Tidslinjen"
+          "url": "https://sagenefolkebad.no/historie",
+          "location": "Siste avsnitt",
+          "claim": "Undervisningsstart høsten 2021 ifølge eier.",
+          "reviewedAt": "2026-12-12"
+        },
+        {
+          "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+          "location": "Beliggenhet",
+          "claim": "Offentlig gjenåpning våren 2025.",
+          "reviewedAt": "2026-12-12"
+        },
+        {
+          "url": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503",
+          "location": "Tittel og publiseringsdato",
+          "claim": "Offentlig gjenåpning 21. mars 2025.",
+          "reviewedAt": "2026-12-12"
         }
       ],
       "previousCandidateId": "sagene_folkebad_v22_11",

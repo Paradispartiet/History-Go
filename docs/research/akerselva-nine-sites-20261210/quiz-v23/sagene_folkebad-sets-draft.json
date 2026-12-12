@@ -7,33 +7,39 @@
   "sources": {
     "src_sagene_folkebad_01": {
       "url": "https://oslobyleksikon.no/side/Sagene_bad",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Oslo byleksikon, innledningen: kontrollert arkitekt, vaskebehov, badetyper, tomt/legat, basseng, brukstall, fredning, stenging og gjenåpning. Kildens 2019-åpningsopplysning må ikke blandes med eierens undervisningsstart 2021.",
+      "source_type": "reference_work"
     },
     "src_sagene_folkebad_02": {
       "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Fortidsminneforeningen, avsnittene om 1926-utforming, fredning, tekniske anlegg, materialfunn, restaureringsvalg og tidslinje: kontrollert skolefunksjon, 2019-kontrakt, fliser/fargespor, Byantikvaren og teknisk flytting.",
+      "source_type": "institutional_source"
     },
     "src_sagene_folkebad_03": {
       "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Oslo Badstuforening, Beliggenhet: uttrykkelig opplysning om gjenåpning våren 2025.",
+      "source_type": "web_publication"
     },
     "src_sagene_folkebad_04": {
       "url": "https://sagenefolkebad.no/historie",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: Eierens historikk: kontrollert historisme, tilknytning til skolen, nytt terapibasseng og undervisningsstart høsten 2021.",
+      "source_type": "institutional_source"
     },
     "src_sagene_folkebad_05": {
       "url": "https://www.tandfonline.com/doi/full/10.1080/13556207.2020.1738727",
       "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_note": "2026-12-12: Søkeresultatet fra artikkelen støtter Riegls verditypologi; fullteksten lot seg ikke åpne. Springer-artikkel om Riegl kontrollert som supplerende faglig kontekst, men full kontroll av den konkrete historisk verdi/bruksverdi-koblingen gjenstår.",
+      "source_type": "academic_publication_or_publisher"
     },
     "src_sagene_folkebad_06": {
       "url": "https://www.vartoslo.no/byantikvaren-bydel-sagene-marit-kristine-vea/fredag-apnet-sagene-folkebad-for-allmennheten-jeg-liker-det-nakenbadeinitiativet-det-er-det-deiligste-a-holde-pa-med/822503",
-      "review_status": "partial",
-      "review_note": "Existing place evidence or targeted V23 source check. Full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "2026-12-12: VårtOslo, tittel, ingress og dato 21.03.2025: offentlig gjenåpning bekreftet. Brukes bare for gjenåpning, ikke for 2019-kontrakten.",
+      "source_type": "web_publication"
     }
   },
   "sets": [
@@ -716,17 +722,19 @@
           ],
           "answer": "En avtale for skolebruk og adgang for allmennheten gjelder ulike brukergrupper og hendelser",
           "answerIndex": 1,
-          "knowledge": "Fortidsminneforeningen dokumenterer avtalen i 2019. Offentlig gjenåpning skjedde i 2025. Avtaledatoen må ikke brukes som automatisk bevis for første undervisningsdag.",
+          "knowledge": "Fortidsminneforeningen dokumenterer kontrakten med Utdanningsetaten i 2019. Badets eier oppgir undervisningsstart høsten 2021, og Oslo Badstuforening oppgir offentlig gjenåpning våren 2025. Dette er tre forskjellige hendelser.",
           "difficulty": 3,
           "question_type": "analysis",
           "emne_id": "em_his_boligpolitikk_materiell_velferd",
           "source": [
             "src_sagene_folkebad_06",
-            "src_sagene_folkebad_02"
+            "src_sagene_folkebad_02",
+            "src_sagene_folkebad_04",
+            "src_sagene_folkebad_03"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_folkebad_21",
-          "claim_basis": "Skolebruk og offentlig adgang må skilles i tidslinjen. Avtale med Utdanningsetaten i 2019.",
+          "claim_basis": "Skolebruk og offentlig adgang må skilles i tidslinjen: avtale med Utdanningsetaten i 2019 og offentlig gjenåpning i mars 2025.",
           "method_id": "met_velferdsordningsanalyse",
           "guidance_basis": [
             "data/fag/historie/fagkart_historie_canonical_v4_5.json",
@@ -758,6 +766,7 @@
     "Existing V22 candidates preserved; rewrites are mapped to the old candidate IDs in the source-brief draft. Exact category profile and source review gates remain pending.",
     "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
     "V28: revised actual questions and method guidance based on Bentsebrua CI failures; no source or publication approval. Previous candidates and IDs preserved in history.",
-    "V28: editorial concept labels assigned to the actual question content; canonical generator will resolve IDs. No IDs authored or existing source claims altered. Not activated."
+    "V28: editorial concept labels assigned to the actual question content; canonical generator will resolve IDs. No IDs authored or existing source claims altered. Not activated.",
+    "V31 source-level review synchronized to canonical-shaped brief; editorial approval and activation remain pending."
   ]
 }
