@@ -1,0 +1,168 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "09f3c6ecc6f489c857c18465ce161bc4ecc18fb9",
+  "records": [
+    {
+      "id": "st_observatoriet_tid_sted_1833",
+      "type": "historical_event",
+      "year": 1833,
+      "episode": "1833",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_observatoriet.json",
+      "place_open_path": "data/runtime/place-open/observatoriet.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bla_elvekant_nattmusikk_1998",
+      "type": "cultural",
+      "year": 1998,
+      "episode": "1998-02-28",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [
+        {
+          "title": "Blå – Om Blå",
+          "url": "https://www.blaaoslo.no/om-blaa"
+        },
+        {
+          "title": "Oslo byleksikon – Blå",
+          "url": "https://oslobyleksikon.no/side/Bl%C3%A5"
+        }
+      ],
+      "source_path": "data/stories/stories_bla.json",
+      "place_open_path": "data/runtime/place-open/blaa.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_skur13_havnelager_rulleflate_2016",
+      "type": "turning_point",
+      "year": 2016,
+      "episode": "2016-04-13",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [
+        {
+          "title": "Oslo kommune – Skur 13",
+          "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/idrett/idrettsanlegg/skur-13/"
+        }
+      ],
+      "source_path": "data/stories/stories_skur13.json",
+      "place_open_path": "data/runtime/place-open/skur13.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_hovedoya_kloster_1532",
+      "type": "conflict",
+      "year": 1532,
+      "episode": "1532",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_hovedoya_kloster.json",
+      "place_open_path": "data/runtime/place-open/hovedoya_kloster.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_oslo_ladegard_barokk_over_middelaldermurer",
+      "type": "historical_event",
+      "year": 1725,
+      "episode": "1725",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_oslo_ladegard.json",
+      "place_open_path": "data/runtime/place-open/oslo_ladegard.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Ladegården: use decade because sources conflict.",
+    "Blå: attribute inspiration explicitly.",
+    "Skur 13: omit unsubstantiated description of removed warehouse fittings."
+  ]
+}
