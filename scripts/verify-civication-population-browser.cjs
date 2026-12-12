@@ -46,6 +46,17 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await arrive(14,630,"sognsvann");
   await section.getByRole("button",{name:"Hils på Janne Okoye",exact:true}).click();
   await section.getByRole("button",{name:"Janne Okoye",exact:true}).waitFor();
+  // Tuesday in week three: verify the finite departure window at Myraløkka.
+  const isak=section.getByRole("button",{name:"Hils på Isak Farah",exact:true});
+  await arrive(16,660,"kuba_parken");assert.equal(await isak.count(),0,"wrong river area");
+  await arrive(16,659,"myralokka");assert.equal(await isak.count(),0,"before departure");
+  await arrive(16,660,"myralokka");await isak.waitFor();
+  await arrive(16,669,"myralokka");await isak.waitFor();
+  await arrive(16,670,"myralokka");assert.equal(await isak.count(),0,"departure window ended");
+  // Next weekly occurrence can be greeted normally and persists in the same register.
+  await arrive(23,660,"myralokka");await isak.click();
+  await section.getByRole("button",{name:"Isak Farah",exact:true}).waitFor();
+  assert.equal(await isak.count(),0,"river greeting cannot repeat");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
