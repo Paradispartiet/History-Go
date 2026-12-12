@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===25,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===34,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -64,6 +64,15 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await arrive(31,990,"vigelandsparken","afternoon");await mikkel.click();
   await section.getByRole("button",{name:"Mikkel Okafor",exact:true}).waitFor();
   assert.equal(await mikkel.count(),0,"Vigeland greeting cannot repeat");
+  const kari=section.getByRole("button",{name:"Hils på Kari Dervishi",exact:true});
+  await arrive(32,1080,"botanisk_hage","evening");assert.equal(await kari.count(),0,"winter closing");
+  await arrive(88,1080,"botanisk_hage","evening");await kari.click();
+  await section.getByRole("button",{name:"Kari Dervishi",exact:true}).waitFor();
+  const rania=section.getByRole("button",{name:"Hils på Rania Vik",exact:true});
+  await arrive(91,540,"ostensjovannet");assert.equal(await rania.count(),0,"whole wetland not meeting point");
+  await arrive(91,540,"ostensjovannet_fugletarn");await rania.click();
+  await section.getByRole("button",{name:"Rania Vik",exact:true}).waitFor();
+  assert.equal(await rania.count(),0,"quiet greeting cannot repeat");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
