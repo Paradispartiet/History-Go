@@ -775,6 +775,28 @@
     return { ...rec, socialHistory: Array.isArray(rec.socialHistory) ? rec.socialHistory.slice() : [] };
   }
 
+  // A pilot encounter must not report success when persistent storage fails.
+  // Keep the effect and its deduplication marker in the existing store.
+  function savePopulationEncounterRelationship(record) {
+    if(window.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return {ok:false,reason:"not_enabled"};
+    const fid=norm(record?.friendId);
+    if(!/^npc:candidate_[a-z0-9_]+$/.test(fid)||!Array.isArray(record?.socialHistory))
+      return {ok:false,reason:"invalid_relationship"};
+    const store=loadRelationshipStore();
+    const prior=store[fid];
+    const previous=Array.isArray(prior?.socialHistory)?prior.socialHistory:[];
+    const history=record.socialHistory;
+    if(history.length!==previous.length+1||
+      previous.some((h,i)=>JSON.stringify(h)!==JSON.stringify(history[i]))||
+      !String(history.at(-1)?.messageId||"").startsWith("population-encounter:"+fid.slice(4)+":"))
+      return {ok:false,reason:"stale_or_invalid_encounter"};
+    const next={...store,[fid]:record};
+    try{window.localStorage.setItem(RELATIONSHIP_STORE_KEY,JSON.stringify(next));}
+    catch{return {ok:false,reason:"storage"};}
+    _relationshipStore=next;
+    return {ok:true,relationship:{...record,socialHistory:history.slice()},persisted:true};
+  }
+
   // Population receipts are validated against the canonical appointment and
   // calendar ledger by the mail engine. Use the existing relationship store.
   function reconcilePopulationActivityRelationship(receiptId) {
@@ -1058,6 +1080,7 @@
     applySocialRelationshipDelta: applySocialRelationshipDelta,
     getSocialRelationship: getSocialRelationship,
     saveSocialRelationship: saveSocialRelationship,
+    savePopulationEncounterRelationship,
     reconcilePopulationActivityRelationship,
     getPopulationSharedMemories,
     buildRelationshipSummary: buildRelationshipSummary,
