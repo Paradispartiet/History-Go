@@ -1,8 +1,8 @@
-name: People batch 005 identity pilot (artifact only)
+name: People batch 006 identity pilot (artifact only)
 
 on:
   push:
-    branches: ['people/factory-batch-005-identity-pilot']
+    branches: ['people/factory-batch-006-identity-pilot']
     paths:
       - '.github/workflows/people-batch-003-identity-pilot.yml'
 
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: people-image-batch-005-identity-pilot
+  group: people-image-batch-006-identity-pilot
   cancel-in-progress: false
 
 env:
