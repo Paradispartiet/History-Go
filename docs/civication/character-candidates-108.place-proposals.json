@@ -6,10 +6,10 @@
   "note": "Forslag til fiktive aktiviteter ved eksisterende History Go-steder. Ingen påstand om faktisk arrangement, åpningstid, pris, fysisk tilstedeværelse eller NPC-aktivering. Konkrete forekomster krever separat verifisering.",
   "counts": {
     "routines": 216,
-    "with_place_proposals": 147,
-    "unresolved": 69,
-    "distinct_places": 27,
-    "characters_with_proposals": 99,
+    "with_place_proposals": 181,
+    "unresolved": 35,
+    "distinct_places": 32,
+    "characters_with_proposals": 106,
     "confirmed_occurrences": 0
   },
   "checks": {
@@ -420,6 +420,82 @@
       "source_path": "data/places/musikk/oslo/places_musikk/kulturkirken_jakob_litteratur.json",
       "source_blob_sha": "1177d5f44bdfe8abecb3a69abb93e3cb64d3da73",
       "coordinate_status": "verified"
+    },
+    {
+      "place": "furuset_aktivitetspark",
+      "category": "gym",
+      "activities": [
+        "styrkeøkt",
+        "styrketrening",
+        "sirkeltrening",
+        "mobilitetstrening",
+        "styrke og bevegelighet",
+        "lett styrketrening"
+      ],
+      "reason": "Utendørs alternativ til treningssenter, med dokumenterte treningsapparater. Bare aktuelt ved egnet utstyr, føre og personens aksept; ingen innendørs fasilitet eller rehabilitering forutsatt.",
+      "name": "Furuset Aktivitetspark",
+      "source_path": "data/places/sport/europa/norway/urban_movement/furuset_aktivitetspark/furuset_aktivitetspark.json",
+      "source_blob_sha": "d6111e4288e8bb45389c5f51214fb059af0866f8",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "house_of_nerds",
+      "category": "cafe",
+      "activities": [
+        "brettspillkveld",
+        "brettspill",
+        "sjakkparti",
+        "sjakk",
+        "kortspill"
+      ],
+      "reason": "Dokumentert sosial spillarena med bord og brettspillkvelder. Sjakk og kortspill er forslag til egenorganisert aktivitet, ikke bekreftede tilbud; regler, aldersgrense og eventuell betaling må avklares.",
+      "name": "House of Nerds",
+      "source_path": "data/places/subkultur/oslo/house_of_nerds.json",
+      "source_blob_sha": "a977daec136fefa9e24407fe234dd96cc5e39f4d",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "salt_oslo",
+      "category": "cafe",
+      "activities": [
+        "matprat",
+        "kaffe og oppskriftsutveksling",
+        "kaffe med løpegruppen",
+        "bakeprat",
+        "kryssord og kaffe"
+      ],
+      "reason": "Dokumentert serverings- og kulturarena. Forslag til uformell samtale ved bord; kaffe, matutvalg, adgang og pris må bekreftes.",
+      "name": "SALT",
+      "source_path": "data/places/scenekunst/oslo/places_scenekunst/salt_oslo.json",
+      "source_blob_sha": "3408460ff21917878365f4d7d6f1e4ab3c856124",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "grafill",
+      "category": "culture",
+      "activities": [
+        "åpent grafikkverksted",
+        "akvarellgruppe",
+        "tegning"
+      ],
+      "reason": "Dokumentert design- og illustrasjonsarena med workshops. Eksakt medium, åpent tilbud og tilgang til utstyr må bekreftes før aktivitet.",
+      "name": "Grafill",
+      "source_path": "data/places/kunst/oslo/places_kunst/grafill.json",
+      "source_blob_sha": "9a2921886f28a1350ebf40e5195f809cb3d84ea7",
+      "coordinate_status": "verified"
+    },
+    {
+      "place": "kafe_haerverk",
+      "category": "culture",
+      "activities": [
+        "lytteklubb",
+        "jamkveld"
+      ],
+      "reason": "Dokumentert musikkarena med platebutikk og klubb. Lytteklubb og jam er ikke bekreftet program.",
+      "name": "Kafé Hærverk",
+      "source_path": "data/places/subkultur/oslo/places_subkultur/kafe_haerverk.json",
+      "source_blob_sha": "ad7a8e10fe9a4fb6185a1414a132d8daefa53f17",
+      "coordinate_status": "verified"
     }
   ],
   "rows": [
@@ -550,8 +626,10 @@
       "routine_id": "candidate_private_b02_006:1",
       "activity": "sjakkparti",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -590,8 +668,10 @@
       "routine_id": "candidate_private_b02_008:1",
       "activity": "brettspillkveld",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -737,8 +817,10 @@
       "routine_id": "candidate_private_b02_015:1",
       "activity": "styrkeøkt",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -789,8 +871,10 @@
       "routine_id": "candidate_private_b02_018:0",
       "activity": "lytteklubb",
       "location_category_id": "culture",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "kafe_haerverk"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -838,8 +922,10 @@
       "routine_id": "candidate_private_b02_020:1",
       "activity": "sjakkparti",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -869,8 +955,10 @@
       "routine_id": "candidate_private_b02_022:0",
       "activity": "matprat",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "salt_oslo"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -931,8 +1019,10 @@
       "routine_id": "candidate_academic_b03_001:0",
       "activity": "sjakk",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -991,8 +1081,10 @@
       "routine_id": "candidate_academic_b03_004:0",
       "activity": "bakeprat",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "salt_oslo"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1086,8 +1178,10 @@
       "routine_id": "candidate_academic_b03_008:1",
       "activity": "matprat",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "salt_oslo"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1104,8 +1198,10 @@
       "routine_id": "candidate_academic_b03_009:1",
       "activity": "brettspill",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1179,8 +1275,10 @@
       "routine_id": "candidate_academic_b03_013:0",
       "activity": "styrketrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1199,8 +1297,10 @@
       "routine_id": "candidate_academic_b03_014:0",
       "activity": "sjakk",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1336,8 +1436,10 @@
       "routine_id": "candidate_health_b04_002:1",
       "activity": "kortspill",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1387,8 +1489,10 @@
       "routine_id": "candidate_health_b04_005:0",
       "activity": "sjakk",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1396,8 +1500,10 @@
       "routine_id": "candidate_health_b04_005:1",
       "activity": "styrketrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1480,8 +1586,10 @@
       "routine_id": "candidate_health_b04_009:1",
       "activity": "kaffe og oppskriftsutveksling",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "salt_oslo"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1615,8 +1723,10 @@
       "routine_id": "candidate_health_b04_016:0",
       "activity": "akvarellgruppe",
       "location_category_id": "culture",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "grafill"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1695,8 +1805,10 @@
       "routine_id": "candidate_public_b05_002:0",
       "activity": "sjakk",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1715,8 +1827,10 @@
       "routine_id": "candidate_public_b05_003:0",
       "activity": "tegning",
       "location_category_id": "culture",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "grafill"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1768,8 +1882,10 @@
       "routine_id": "candidate_public_b05_005:1",
       "activity": "styrketrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1777,8 +1893,10 @@
       "routine_id": "candidate_public_b05_006:0",
       "activity": "brettspill",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -1932,8 +2050,10 @@
       "routine_id": "candidate_public_b05_013:1",
       "activity": "sjakk",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2045,8 +2165,10 @@
       "routine_id": "candidate_culture_b06_001:0",
       "activity": "åpent grafikkverksted",
       "location_category_id": "culture",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "grafill"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2065,8 +2187,10 @@
       "routine_id": "candidate_culture_b06_002:0",
       "activity": "styrketrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2120,8 +2244,10 @@
       "routine_id": "candidate_culture_b06_004:1",
       "activity": "sjakk",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2195,8 +2321,10 @@
       "routine_id": "candidate_culture_b06_008:0",
       "activity": "sirkeltrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2204,8 +2332,10 @@
       "routine_id": "candidate_culture_b06_008:1",
       "activity": "brettspill",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "house_of_nerds"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2213,8 +2343,10 @@
       "routine_id": "candidate_culture_b06_009:0",
       "activity": "jamkveld",
       "location_category_id": "culture",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "kafe_haerverk"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2319,8 +2451,10 @@
       "routine_id": "candidate_culture_b06_014:0",
       "activity": "mobilitetstrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2372,8 +2506,10 @@
       "routine_id": "candidate_culture_b06_016:1",
       "activity": "kryssord og kaffe",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "salt_oslo"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2432,8 +2568,10 @@
       "routine_id": "candidate_sport_b07_001:1",
       "activity": "kaffe med løpegruppen",
       "location_category_id": "cafe",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "salt_oslo"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2464,8 +2602,10 @@
       "routine_id": "candidate_sport_b07_003:0",
       "activity": "styrke og bevegelighet",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2617,8 +2757,10 @@
       "routine_id": "candidate_sport_b07_010:0",
       "activity": "styrketrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
@@ -2660,8 +2802,10 @@
       "routine_id": "candidate_sport_b07_012:0",
       "activity": "lett styrketrening",
       "location_category_id": "gym",
-      "place_options": [],
-      "status": "unresolved",
+      "place_options": [
+        "furuset_aktivitetspark"
+      ],
+      "status": "place_proposed",
       "confirmed_occurrences": []
     },
     {
