@@ -169,7 +169,7 @@
           "targetId": "sagene_kirke",
           "placeId": "sagene_kirke",
           "question_scope": "place",
-          "question": "Hva rommer de mindre tårnene på hovedfasaden?",
+          "question": "Hvordan ble de mindre tårnene brukt i kirkens praktiske organisering?",
           "options": [
             "Klokker, sideinnganger og trapper",
             "Sakristier",
@@ -180,7 +180,7 @@
           "answerIndex": 0,
           "knowledge": "De mindre tårnene rommer klokker, sideinnganger og trapper til orgelgalleriet.",
           "difficulty": 1,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_religion_hellige_rom",
           "source": [
             "src_sagene_kirke_02"
@@ -313,7 +313,7 @@
           "targetId": "sagene_kirke",
           "placeId": "sagene_kirke",
           "question_scope": "place",
-          "question": "Hva var årsaken til den fem år lange stengningen?",
+          "question": "Hvorfor måtte kirken holde stengt i fem år?",
           "options": [
             "Hussopp",
             "Setningsskader",
@@ -324,7 +324,7 @@
           "answerIndex": 0,
           "knowledge": "Kirken var stengt fra 2005 til 2010 for omfattende arbeid mot hussopp.",
           "difficulty": 2,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_religion_religionshistorie_lokalt",
           "source": [
             "src_sagene_kirke_01"
@@ -340,18 +340,18 @@
           "targetId": "sagene_kirke",
           "placeId": "sagene_kirke",
           "question_scope": "place",
-          "question": "Hvor holdt menigheten til før kirkebygget sto ferdig?",
+          "question": "Hvordan kunne menigheten samles før Sagene kirke var ferdig?",
           "options": [
-            "I Sagene folkebad",
-            "I bedehuset Effata",
-            "I brannstasjonen",
-            "I Bjølsen skole"
+            "Ved å bruke en ny svømmehall",
+            "Ved å bruke bedehuset Effata",
+            "Ved å bruke et kommunalt brannhus",
+            "Ved å bruke en jernbanestasjon"
           ],
-          "answer": "I bedehuset Effata",
+          "answer": "Ved å bruke bedehuset Effata",
           "answerIndex": 1,
           "knowledge": "Menigheten brukte en sal i Effata før innvielsen.",
           "difficulty": 2,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_religion_religionshistorie_lokalt",
           "source": [
             "src_sagene_kirke_04"
@@ -487,24 +487,23 @@
           "question_scope": "place",
           "question": "Hva kan opplysningen om 16 relativt godt bevarte originalstemmer fortelle om hovedorgelet?",
           "options": [
-            "At deler av det historiske instrumentet er bevart selv om det er utvidet",
-            "At hele orgelet er uforandret siden 1891",
-            "At alle originalstemmer er erstattet",
-            "At det mindre kororgelet er identisk med hovedorgelet"
+            "Deler av originalorgelet er bevart",
+            "Alle senere utvidelser er fjernet",
+            "Hele orgelet er fra nyere tid",
+            "Ingen originalstemmer er bevart"
           ],
-          "answer": "At deler av det historiske instrumentet er bevart selv om det er utvidet",
+          "answer": "Deler av originalorgelet er bevart",
           "answerIndex": 0,
           "knowledge": "Menigheten beskriver 16 av 18 opprinnelige stemmer som relativt godt bevart. Orgelet er samtidig reparert og utvidet. Bevaring av deler er ikke det samme som at hele instrumentet er uendret.",
           "difficulty": 3,
-          "question_type": "analysis",
+          "question_type": "context",
           "emne_id": "em_religion_ritualer_praksis",
           "source": [
             "src_sagene_kirke_06"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_kirke_16",
-          "claim_basis": "Menighetens orgelhistorikk dokumenterer 16 relativt godt bevarte originalstemmer.",
-          "method_id": "met_religion_stedsobservasjon"
+          "claim_basis": "Menighetens orgelhistorikk dokumenterer 16 relativt godt bevarte originalstemmer."
         },
         {
           "id": "sagene_kirke_q_17",
@@ -569,7 +568,11 @@
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_kirke_18",
           "claim_basis": "Kororgelet er et annet instrument enn Hollenbach-hovedorgelet.",
-          "method_id": "met_religion_historisk_kildeanalyse"
+          "method_id": "met_religion_historisk_kildeanalyse",
+          "guidance_basis": [
+            "data/fag/religion/fagkart_religion_canonical_v1.json",
+            "data/fag/religion/methods_religion_canonical_v1.json"
+          ]
         },
         {
           "id": "sagene_kirke_q_19",
@@ -623,8 +626,7 @@
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_kirke_20",
-          "claim_basis": "Menighetens virksomhet fortsatte i et annet kapell mens bygget var utilgjengelig.",
-          "method_id": "met_religion_historisk_kildeanalyse"
+          "claim_basis": "Menighetens virksomhet fortsatte i et annet kapell mens bygget var utilgjengelig."
         },
         {
           "id": "sagene_kirke_q_21",
@@ -635,12 +637,12 @@
           "question_scope": "place",
           "question": "Hva er et ryggpositiv på kirkens hovedorgel?",
           "options": [
-            "En klokkestol i tårnet",
-            "Et eget piano i koret",
-            "Et orgelverk bak organisten ved gallerifronten",
-            "En pedal alene"
+            "Et register foran alteret",
+            "Et pedalverk under prekestolen",
+            "Et orgelverk bak organisten",
+            "En belg utenfor kirkerommet"
           ],
-          "answer": "Et orgelverk bak organisten ved gallerifronten",
+          "answer": "Et orgelverk bak organisten",
           "answerIndex": 2,
           "knowledge": "Ryggpositivet er plassert bak organisten og ble tilført ved en senere utvidelse.",
           "difficulty": 3,
@@ -672,6 +674,7 @@
     "Tre sett er foreløpig arbeidsform. Kirken har bred dokumentasjon; endelig profil må vurderes mot flere selvstendige læringsspor.",
     "Question field shape checked; no canonical ID registry audit or source brief builder execution. Stored quiz IDs are proposed, not activated. Knowledge explanations included, but canonical Knowledge units and QuizCard not created.",
     "Existing V22 candidates preserved; rewrites are mapped to the old candidate IDs in the source-brief draft. Exact category profile and source review gates remain pending.",
-    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required."
+    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
+    "V28: revised actual questions and method guidance based on Bentsebrua CI failures; no source or publication approval. Previous candidates and IDs preserved in history."
   ]
 }

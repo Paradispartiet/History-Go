@@ -446,7 +446,11 @@
           "source_origin": "external",
           "claim_id": "draft_claim_bjoelsen_skole_15",
           "claim_basis": "Innvendig renovering og ventilasjonsoppgradering foregikk i 2015–2017. Elevene på 4.–7. trinn hadde midlertidige lokaler ved Engebråten skole under renoveringen.",
-          "method_id": "met_utdanning_institusjonsanalyse"
+          "method_id": "met_utdanning_institusjonsanalyse",
+          "guidance_basis": [
+            "data/fag/utdanning/fagkart_utdanning_canonical_v1.json",
+            "data/fag/utdanning/methods_utdanning_canonical_v1.json"
+          ]
         },
         {
           "id": "bjoelsen_skole_q_16",
@@ -457,12 +461,12 @@
           "question_scope": "place",
           "question": "Hva bør en undersøke for å skille den utvendige rehabiliteringen fra den innvendige?",
           "options": [
-            "Bare skolekorpsets medlemslister",
-            "Bare et udatert bilde av skolegården",
-            "Arbeidsbeskrivelser og daterte kilder for de to byggeperiodene",
-            "Bare et kart over skolekretsen"
+            "Udaterte bilder av skolens gårdsplass",
+            "Medlemslister fra skolens musikkorps",
+            "Daterte beskrivelser av begge byggeperiodene",
+            "Kart over nåværende skolekrets"
           ],
-          "answer": "Arbeidsbeskrivelser og daterte kilder for de to byggeperiodene",
+          "answer": "Daterte beskrivelser av begge byggeperiodene",
           "answerIndex": 2,
           "knowledge": "Utvendige arbeider i 2008–2010 og innvendig arbeid i 2015–2017 er dokumentert separat. Daterte beskrivelser kan skille hva som faktisk ble gjort.",
           "difficulty": 3,
@@ -474,7 +478,11 @@
           "source_origin": "external",
           "claim_id": "draft_claim_bjoelsen_skole_16",
           "claim_basis": "Utvendige arbeider ble gjort i 2008–2010. Skolens historikk skiller utvendig og innvendig arbeid.",
-          "method_id": "met_utdanning_historisk_kildeanalyse"
+          "method_id": "met_utdanning_historisk_kildeanalyse",
+          "guidance_basis": [
+            "data/fag/utdanning/fagkart_utdanning_canonical_v1.json",
+            "data/fag/utdanning/methods_utdanning_canonical_v1.json"
+          ]
         },
         {
           "id": "bjoelsen_skole_q_17",
@@ -631,6 +639,7 @@
     "Question field shape checked; no canonical ID registry audit or source brief builder execution. Stored quiz IDs are proposed, not activated. Knowledge explanations included, but canonical Knowledge units and QuizCard not created.",
     "Existing V22 candidates preserved; rewrites are mapped to the old candidate IDs in the source-brief draft. Exact category profile and source review gates remain pending.",
     "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
-    "V26: Both sources cover the 2008–2010 exterior work and 2015–2017 interior renovation; the school history explicitly mentions ventilation. School history says 1911 for the later wing, Oslo byleksikon 1913; exact year excluded. Architect and style are supported by Oslo byleksikon, not the school history."
+    "V26: Both sources cover the 2008–2010 exterior work and 2015–2017 interior renovation; the school history explicitly mentions ventilation. School history says 1911 for the later wing, Oslo byleksikon 1913; exact year excluded. Architect and style are supported by Oslo byleksikon, not the school history.",
+    "V28: revised actual questions and method guidance based on Bentsebrua CI failures; no source or publication approval. Previous candidates and IDs preserved in history."
   ]
 }

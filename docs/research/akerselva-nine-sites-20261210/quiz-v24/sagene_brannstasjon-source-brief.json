@@ -24,20 +24,35 @@
       "url": "https://www.opak.no/prosjekter/sagene-brannstasjon",
       "review_status": "reviewed",
       "review_note": "OPAK: project description, Yellow List, temporary premises, exterior restoration and internal upgrades; project interval differs from 2010 completion. Source page reopened; package remains provisional."
+    },
+    "src_sagene_brannstasjon_05": {
+      "url": "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/",
+      "review_status": "partial",
+      "review_note": "Previously reviewed in Bentsebrua production brief; new application to this station remains subject to source review.",
+      "source_type": "academic_publisher_book_description"
     }
   },
   "selectedCurriculumCandidate": {
     "emne_ids": [
       "em_by_risiko_beredskap_robusthet",
       "em_by_infrastruktur_mobilitet",
-      "em_by_historiske_lag_i_hverdagsrom"
+      "em_by_historiske_lag_i_hverdagsrom",
+      "em_by_materialitet_og_sanseerfaring"
     ],
     "method_ids": [
-      "met_feltobservasjon"
+      "met_for_etter",
+      "met_policy_lesning",
+      "met_arkiv_minne_spor"
     ],
-    "topic_hook_ids": [],
-    "thinker_ids": [],
-    "works": []
+    "topic_hook_ids": [
+      "ark_materialbruk"
+    ],
+    "thinker_ids": [
+      "kenneth_frampton"
+    ],
+    "works": [
+      "Studies in Tectonic Culture"
+    ]
   },
   "claims": [
     {
@@ -128,8 +143,8 @@
       "claim_id": "draft_claim_sagene_brannstasjon_05",
       "order": 5,
       "planned_phase": "opening",
-      "family": "fact",
-      "statement": "Bygningen var opprinnelig innrettet for fire hester.",
+      "family": "context",
+      "statement": "Stasjonsbygningen var innrettet for fire utrykningshester.",
       "source_ids": [
         "src_sagene_brannstasjon_03"
       ],
@@ -137,10 +152,9 @@
       "emne_id": "em_by_infrastruktur_mobilitet",
       "evidence": [
         {
-          "claimId": "claim_sagene_brannstasjon_v12_06",
-          "claim": "Bygningen var opprinnelig innrettet for fire hester.",
           "url": "https://brannredning.no/100-ar-operativ-tjeneste/",
-          "location": "Jubileumsartikkelen, hester, rehabilitering og Juster"
+          "claim": "Stasjonsbygningen var innrettet for fire utrykningshester.",
+          "location": "Previously recorded source passage; V28 revised learning prompt, independent final review pending"
         }
       ],
       "previousCandidateId": "sagene_brannstasjon-draft-05"
@@ -291,7 +305,7 @@
       "claim_id": "draft_claim_sagene_brannstasjon_12",
       "order": 12,
       "planned_phase": "bridge",
-      "family": "fact",
+      "family": "context",
       "statement": "Høyloftet var knyttet til hesteholdet.",
       "source_ids": [
         "src_sagene_brannstasjon_03"
@@ -360,7 +374,7 @@
       "claim_id": "draft_claim_sagene_brannstasjon_15",
       "order": 15,
       "planned_phase": "final",
-      "family": "context",
+      "family": "concept_theory",
       "statement": "Ombyggingen gjorde den gamle bygningen egnet for moderne arbeidsforhold.",
       "source_ids": [
         "src_sagene_brannstasjon_03"
@@ -377,7 +391,8 @@
           "status": "source_read_candidate_not_production_claim"
         }
       ],
-      "previousCandidateId": "sagene_brannstasjon_v22_05"
+      "previousCandidateId": "sagene_brannstasjon_v22_05",
+      "method_id": "met_for_etter"
     },
     {
       "claim_id": "draft_claim_sagene_brannstasjon_16",
@@ -429,7 +444,7 @@
       "claim_id": "draft_claim_sagene_brannstasjon_18",
       "order": 18,
       "planned_phase": "final",
-      "family": "fact",
+      "family": "concept_theory",
       "statement": "OPAK beskriver bygningen som verneverdig og oppført på Byantikvarens gule liste.",
       "source_ids": [
         "src_sagene_brannstasjon_04"
@@ -446,13 +461,14 @@
       ],
       "previousCandidateId": "sagene_brannstasjon_v22_08",
       "rewritten": true,
-      "revisionReason": "V26 independent learning goal; prior candidate retained in V22 bank"
+      "revisionReason": "V26 independent learning goal; prior candidate retained in V22 bank",
+      "method_id": "met_policy_lesning"
     },
     {
       "claim_id": "draft_claim_sagene_brannstasjon_19",
       "order": 19,
       "planned_phase": "final",
-      "family": "context",
+      "family": "concept_theory",
       "statement": "Rom som var nødvendige for hestene fikk andre funksjoner etter motoriseringen.",
       "source_ids": [
         "src_sagene_brannstasjon_03"
@@ -469,7 +485,8 @@
           "status": "source_read_candidate_not_production_claim"
         }
       ],
-      "previousCandidateId": "sagene_brannstasjon_v22_09"
+      "previousCandidateId": "sagene_brannstasjon_v22_09",
+      "method_id": "met_arkiv_minne_spor"
     },
     {
       "claim_id": "draft_claim_sagene_brannstasjon_20",
@@ -497,22 +514,29 @@
       "order": 21,
       "planned_phase": "final",
       "family": "concept_theory",
-      "statement": "OPAK beskriver fasadearbeid, ny takoppbygging og omfattende teknisk oppgradering. Utvendig vern og operativ funksjon ble behandlet samtidig.",
+      "statement": "OPAK beskriver fasadearbeid og teknisk oppgradering. Framptons perspektiv på konstruksjon og materialuttrykk kan brukes til å skille synlig arkitektur fra tekniske endringer.",
       "source_ids": [
-        "src_sagene_brannstasjon_04"
+        "src_sagene_brannstasjon_04",
+        "src_sagene_brannstasjon_05"
       ],
       "source_origin": "external",
-      "emne_id": "em_by_risiko_beredskap_robusthet",
+      "emne_id": "em_by_materialitet_og_sanseerfaring",
       "evidence": [
         {
-          "claim": "OPAK beskriver fasadearbeid, ny takoppbygging og omfattende teknisk oppgradering. Utvendig vern og operativ funksjon ble behandlet samtidig.",
           "url": "https://www.opak.no/prosjekter/sagene-brannstasjon",
-          "location": "V24 source review",
-          "status": "candidate"
+          "claim": "OPAK beskriver fasadearbeid og teknisk oppgradering. Framptons perspektiv på konstruksjon og materialuttrykk kan brukes til å skille synlig arkitektur fra tekniske endringer.",
+          "location": "Previously recorded source passage; V28 revised learning prompt, independent final review pending"
+        },
+        {
+          "url": "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/",
+          "claim": "OPAK beskriver fasadearbeid og teknisk oppgradering. Framptons perspektiv på konstruksjon og materialuttrykk kan brukes til å skille synlig arkitektur fra tekniske endringer.",
+          "location": "Previously recorded source passage; V28 revised learning prompt, independent final review pending"
         }
       ],
       "previousCandidateId": "sagene_brannstasjon_v24_02",
-      "method_id": "met_feltobservasjon"
+      "topic_hook_id": "ark_materialbruk",
+      "thinker_id": "kenneth_frampton",
+      "work": "Studies in Tectonic Culture"
     }
   ],
   "existingQuizAudit": {
@@ -523,6 +547,7 @@
   "notes": [
     "V26: All four sources opened 2026-12-12. 1914 is the documented commissioning year in museum, byleksikon and trade journal; OPAK mentions 1915 for construction, not used to establish opening. OPAK's project interval 2008–2012 must not be equated with the 2010 completion of the station refurbishment described by the other sources.",
     "V26: Replace two low-value repeated or incidental entertainment questions with municipal building economy and heritage status. Original candidates remain in V22.",
-    "All listed pages reopened; final independent source, semantic, curriculum/profile and activation gates still pending."
+    "All listed pages reopened; final independent source, semantic, curriculum/profile and activation gates still pending.",
+    "V28: question/claim family, source parity and method registry checked; full canonical audit not executed. Utdanning profile absent, no invented profile."
   ]
 }

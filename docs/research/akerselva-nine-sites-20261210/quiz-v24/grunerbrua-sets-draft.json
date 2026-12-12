@@ -73,18 +73,18 @@
           "targetId": "grunerbrua",
           "placeId": "grunerbrua",
           "question_scope": "place",
-          "question": "Hvilken gate møter broen på vestsiden?",
+          "question": "Hvordan knytter Grünerbrua gatenettet på de to sidene av elva sammen?",
           "options": [
-            "Akersbakken",
-            "Maridalsveien",
-            "Griffenfeldts gate",
-            "Møllerveien"
+            "Møllerveien forbindes med Sandakerveien",
+            "Nordre gate forbindes med Kirkeveien",
+            "Nordre gate forbindes med Bentsebrugata",
+            "Møllerveien forbindes med Nordre gate"
           ],
-          "answer": "Møllerveien",
+          "answer": "Møllerveien forbindes med Nordre gate",
           "answerIndex": 3,
           "knowledge": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
           "difficulty": 1,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_by_barrierer_forbindelser",
           "source": [
             "src_grunerbrua_01"
@@ -127,25 +127,25 @@
           "targetId": "grunerbrua",
           "placeId": "grunerbrua",
           "question_scope": "place",
-          "question": "Hva het forbindelsen før den fikk navnet Grünerbrua, da den var knyttet til mølledrift?",
+          "question": "Hvorfor fikk den eldre forbindelsen navnet Møllebroen?",
           "options": [
-            "Sannerbrua",
-            "Vøyenbrua",
-            "Møllebroen",
-            "Ankerbrua"
+            "Den førte til et kommunalt folkebad",
+            "Den førte til en jernbanestasjon",
+            "Den førte til Kongens Mølle",
+            "Den førte til en brannstasjon"
           ],
-          "answer": "Møllebroen",
+          "answer": "Den førte til Kongens Mølle",
           "answerIndex": 2,
-          "knowledge": "Møllebroen og Akers Bro er dokumenterte tidligere navn på forbindelsen.",
+          "knowledge": "Den gamle forbindelsen var knyttet til Kongens Mølle. Navnet Møllebroen viser denne funksjonen.",
           "difficulty": 1,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_by_historiske_lag_i_hverdagsrom",
           "source": [
-            "src_grunerbrua_02"
+            "src_grunerbrua_01"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_grunerbrua_04",
-          "claim_basis": "Tidligere navn omfatter Frysja bru, Akers Bro og Møllebroen."
+          "claim_basis": "Den private broen førte til Kongens Mølle; forbindelsen ble kalt Møllebroen."
         },
         {
           "id": "grunerbrua_q_05",
@@ -381,12 +381,12 @@
           "question_scope": "place",
           "question": "Hva hang kommunens ombygging av broen sammen med?",
           "options": [
-            "Anleggelsen av Akershus festning",
-            "Utbyggingen av gatenettet på søndre Grünerløkka",
-            "Byggingen av Ring 3",
-            "Flyttingen av byens havn"
+            "Utvidelsen av jernbanen",
+            "Utbyggingen av gatenettet",
+            "Anlegget av et nytt folkebad",
+            "Byggingen av en ny brannstasjon"
           ],
-          "answer": "Utbyggingen av gatenettet på søndre Grünerløkka",
+          "answer": "Utbyggingen av gatenettet",
           "answerIndex": 1,
           "knowledge": "Ombyggingen etter kommunal overtakelse inngikk i utviklingen av det lokale gatenettet.",
           "difficulty": 2,
@@ -469,25 +469,30 @@
           "targetId": "grunerbrua",
           "placeId": "grunerbrua",
           "question_scope": "place",
-          "question": "Hva var særskilt ved broforbindelsen før Vaterlandsbrua kom?",
+          "question": "Hvilke kilder kan belyse påstanden om at Grünerbrua lenge var eneste broforbindelse over elva?",
           "options": [
-            "Den var byens eneste jernbanebro",
-            "Den førte Ring 2 over elva",
-            "Den var den eneste broen over Oslofjorden",
-            "Den var den eneste kjente broforbindelsen over Akerselva fram til 1654"
+            "Dagens ruteplan og et moderne gatefoto",
+            "Et udatert nærbilde av broens rekkverk",
+            "Dagens trafikktall og bruas bredde",
+            "Historiske kart og beskrivelser av broene"
           ],
-          "answer": "Den var den eneste kjente broforbindelsen over Akerselva fram til 1654",
+          "answer": "Historiske kart og beskrivelser av broene",
           "answerIndex": 3,
-          "knowledge": "Oslo byleksikon beskriver forbindelsen som den eneste over elva fram til 1654. Det gjelder det eldre krysningsstedet, ikke dagens bro.",
+          "knowledge": "Oslo byleksikon oppgir at forbindelsen var den eneste fram til 1654. Historiske kart og beskrivelser kan undersøkes sammen; manglende kartmerking er ikke alene bevis for fravær.",
           "difficulty": 3,
-          "question_type": "fact",
+          "question_type": "method",
           "emne_id": "em_by_historiske_lag_i_hverdagsrom",
           "source": [
             "src_grunerbrua_01"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_grunerbrua_16",
-          "claim_basis": "Oslo byleksikon beskriver forbindelsen som den eneste over elva fram til 1654. Det gjelder det eldre krysningsstedet, ikke dagens bro."
+          "claim_basis": "Oslo byleksikon beskriver forbindelsen som den eneste over elva fram til 1654. Det gjelder det eldre krysningsstedet, ikke dagens bro.",
+          "method_id": "met_arkiv_minne_spor",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "grunerbrua_q_17",
@@ -552,23 +557,28 @@
           "question_scope": "place",
           "question": "Hvordan kan gamle gatenavn og navnene på broen bidra til å undersøke områdets tidligere bruk?",
           "options": [
-            "Navnene alene fastslår broens nøyaktige alder",
-            "Navnene fastslår den historiske trafikkmengden",
-            "Navnene kan gi spor etter mølledrift og tidligere eiere, som må sjekkes mot kilder",
-            "Navnene viser hvilke materialer dagens bro har"
+            "Navnene gir sikker dato for hver byggefase",
+            "Navnene beviser dagens eiendomsgrenser",
+            "Navnene gir spor som kan prøves mot eldre kilder",
+            "Navnene fastslår dagens trafikkmengde"
           ],
-          "answer": "Navnene kan gi spor etter mølledrift og tidligere eiere, som må sjekkes mot kilder",
+          "answer": "Navnene gir spor som kan prøves mot eldre kilder",
           "answerIndex": 2,
           "knowledge": "Møllebroen og Grünerbrua viser til henholdsvis mølletilknytning og familien Grüner. Navnehistorie trenger støtte fra dokumenter.",
           "difficulty": 3,
-          "question_type": "analysis",
+          "question_type": "method",
           "emne_id": "em_by_historiske_lag_i_hverdagsrom",
           "source": [
             "src_grunerbrua_04"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_grunerbrua_19",
-          "claim_basis": "Møllebroen og Grünerbrua viser til henholdsvis mølletilknytning og familien Grüner. Navnehistorie trenger støtte fra dokumenter."
+          "claim_basis": "Møllebroen og Grünerbrua viser til henholdsvis mølletilknytning og familien Grüner. Navnehistorie trenger støtte fra dokumenter.",
+          "method_id": "met_arkiv_minne_spor",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "grunerbrua_q_20",
@@ -579,23 +589,28 @@
           "question_scope": "place",
           "question": "Hvilke kilder kan best undersøke hvordan den kommunale overtakelsen endret forbindelsen i gatenettet?",
           "options": [
-            "Kommunale vedtak og kart fra før og etter ombyggingen",
-            "Bare moderne fotografier av elva",
-            "Bare en liste over norske konger",
-            "Bare et udatert bilde av en annen bro"
+            "Kommunale vedtak og daterte før/etter-kart",
+            "Dagens skilt og en udatert gateplan",
+            "Et nyere reisebilde og dagens rutetabell",
+            "Dagens trafikkmåling og en navneliste"
           ],
-          "answer": "Kommunale vedtak og kart fra før og etter ombyggingen",
+          "answer": "Kommunale vedtak og daterte før/etter-kart",
           "answerIndex": 0,
           "knowledge": "Kart kan vise de fysiske endringene i gateforbindelser, mens vedtak kan dokumentere eierskap og beslutninger. Kilden opplyser at ombyggingen hang sammen med det nye gatenettet.",
           "difficulty": 3,
-          "question_type": "analysis",
+          "question_type": "method",
           "emne_id": "em_by_infrastruktur_mobilitet",
           "source": [
             "src_grunerbrua_01"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_grunerbrua_20",
-          "claim_basis": "Kart kan vise de fysiske endringene i gateforbindelser, mens vedtak kan dokumentere eierskap og beslutninger. Kilden opplyser at ombyggingen hang sammen med det nye gatenettet."
+          "claim_basis": "Kart kan vise de fysiske endringene i gateforbindelser, mens vedtak kan dokumentere eierskap og beslutninger. Kilden opplyser at ombyggingen hang sammen med det nye gatenettet.",
+          "method_id": "met_for_etter",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "grunerbrua_q_21",
@@ -604,14 +619,14 @@
           "targetId": "grunerbrua",
           "placeId": "grunerbrua",
           "question_scope": "place",
-          "question": "Hva gjør Grünerbrua relevant for Aldo Rossis idé om historisk kontinuitet i bystrukturen?",
+          "question": "Hvordan kan Grünerbruas historie belyse Aldo Rossis idé om kontinuitet i bystrukturen?",
           "options": [
-            "Alle broens materialer må ha overlevd uendret fra middelalderen",
-            "Krysningsstedet og forbindelsen kan bestå gjennom utskifting av selve broen",
-            "Broforbindelsen har ingen historisk sammenheng med gatenettet",
-            "Dagens bro ble prosjektert av Rossi"
+            "Alle materialer består uendret over tid",
+            "Forbindelsen består selv om broen skiftes ut",
+            "Eierskapet forblir privat etter overtakelsen",
+            "Gatenettet oppstår først etter 1953"
           ],
-          "answer": "Krysningsstedet og forbindelsen kan bestå gjennom utskifting av selve broen",
+          "answer": "Forbindelsen består selv om broen skiftes ut",
           "answerIndex": 1,
           "knowledge": "Rossis begrep om byens varige strukturer kan brukes til å skille vedvarende forbindelser fra utskiftbare konstruksjoner. Dette er et faglig perspektiv, ikke en påstand om Rossis arbeid i Oslo.",
           "difficulty": 3,
@@ -652,6 +667,7 @@
   "notes": [
     "Draft, not approved production. All V22 candidates retained. Some direct facts and analytical prompts share underlying evidence; independent learning goal audit pending.",
     "No activation, no Knowledge units, no canonical production_context. By-fag final theory binding still missing for brannstasjon; do not invent one.",
-    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required."
+    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
+    "V28: revised actual questions and method guidance based on Bentsebrua CI failures; no source or publication approval. Previous candidates and IDs preserved in history."
   ]
 }

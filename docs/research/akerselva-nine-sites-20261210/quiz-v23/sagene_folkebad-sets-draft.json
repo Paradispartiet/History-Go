@@ -51,7 +51,7 @@
           "targetId": "sagene_folkebad",
           "placeId": "sagene_folkebad",
           "question_scope": "place",
-          "question": "Hvilket hverdagsproblem skulle folkebadet avhjelpe?",
+          "question": "Hvorfor ble folkebadet anlagt i en arbeiderbydel?",
           "options": [
             "Manglende skoleplasser",
             "Manglende vaskemuligheter hjemme",
@@ -62,7 +62,7 @@
           "answerIndex": 1,
           "knowledge": "Sagene folkebad ble anlagt for arbeidere i boliger uten innlagt vann.",
           "difficulty": 1,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_his_boligpolitikk_materiell_velferd",
           "source": [
             "src_sagene_folkebad_01"
@@ -505,7 +505,11 @@
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_folkebad_16",
           "claim_basis": "Gamle fliser og rester av original farge ble funnet under restaureringen.",
-          "method_id": "met_sporlesning"
+          "method_id": "met_sporlesning",
+          "guidance_basis": [
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ]
         },
         {
           "id": "sagene_folkebad_q_17",
@@ -570,12 +574,12 @@
           "question_scope": "place",
           "question": "Hvor ble mye av det tekniske utstyret plassert etter rehabiliteringen?",
           "options": [
-            "I et nytt separat tårn",
-            "I skolegården",
-            "I andre etasje/loftet og under hovedbassenget",
-            "I inngangspartiet"
+            "I skolegården og ved hovedinngangen",
+            "I et nybygg på motsatt elvebredd",
+            "På loftet og under hovedbassenget",
+            "I den gamle svømmehallen alene"
           ],
-          "answer": "I andre etasje/loftet og under hovedbassenget",
+          "answer": "På loftet og under hovedbassenget",
           "answerIndex": 2,
           "knowledge": "Flyttingen frigjorde tidligere tekniske rom i underetasjen til badeanlegget.",
           "difficulty": 3,
@@ -595,25 +599,30 @@
           "targetId": "sagene_folkebad",
           "placeId": "sagene_folkebad",
           "question_scope": "place",
-          "question": "Hvilken arkitekturstil oppgir badets egen historikk?",
+          "question": "Hvordan kan badets historistiske arkitektur undersøkes uten å forveksle eldre og nyere bygningsdeler?",
           "options": [
-            "Historisme",
-            "Funksjonalisme",
-            "Brutalisme",
-            "Postmodernisme"
+            "Sammenligne daterte bilder og bygningsbeskrivelser",
+            "Bruke dagens åpningstider som byggebevis",
+            "Bruke bare navnet på badet som stilbevis",
+            "Anta at alt inventar stammer fra første byggetrinn"
           ],
-          "answer": "Historisme",
+          "answer": "Sammenligne daterte bilder og bygningsbeskrivelser",
           "answerIndex": 0,
-          "knowledge": "Badets historikk beskriver bygningen fra 1899 som historistisk.",
+          "knowledge": "Badets egen historikk omtaler den opprinnelige bygningen som historistisk. Daterte fotografier og beskrivelser kan brukes til å skille byggefaser.",
           "difficulty": 3,
-          "question_type": "fact",
+          "question_type": "method",
           "emne_id": "em_his_kulturminner_bevaring",
           "source": [
             "src_sagene_folkebad_04"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_folkebad_20",
-          "claim_basis": "Badets historikk beskriver bygningen fra 1899 som historistisk."
+          "claim_basis": "Badets historikk beskriver bygningen fra 1899 som historistisk.",
+          "method_id": "met_for_etter_historisk",
+          "guidance_basis": [
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ]
         },
         {
           "id": "sagene_folkebad_q_21",
@@ -642,7 +651,11 @@
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_folkebad_21",
           "claim_basis": "Skolebruk og offentlig adgang må skilles i tidslinjen. Avtale med Utdanningsetaten i 2019.",
-          "method_id": "met_velferdsordningsanalyse"
+          "method_id": "met_velferdsordningsanalyse",
+          "guidance_basis": [
+            "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+            "data/fag/historie/methods_historie_canonical_v4_5.json"
+          ]
         }
       ]
     }
@@ -663,6 +676,7 @@
     "Tre sett er en foreløpig arbeidsform, ikke endelig profilvalg. Flere perioder og kulturminnespor kan bære en bredere quiz.",
     "Question field shape checked; no canonical ID registry audit or source brief builder execution. Stored quiz IDs are proposed, not activated. Knowledge explanations included, but canonical Knowledge units and QuizCard not created.",
     "Existing V22 candidates preserved; rewrites are mapped to the old candidate IDs in the source-brief draft. Exact category profile and source review gates remain pending.",
-    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required."
+    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
+    "V28: revised actual questions and method guidance based on Bentsebrua CI failures; no source or publication approval. Previous candidates and IDs preserved in history."
   ]
 }

@@ -44,6 +44,7 @@
     ],
     "method_ids": [
       "met_sporlesning",
+      "met_for_etter_historisk",
       "met_velferdsordningsanalyse"
     ],
     "topic_hook_ids": [
@@ -63,7 +64,7 @@
       "claim_id": "draft_claim_sagene_folkebad_01",
       "order": 1,
       "planned_phase": "opening",
-      "family": "fact",
+      "family": "context",
       "statement": "Badet ble anlagt for arbeidere uten innlagt vann i boligen.",
       "source_ids": [
         "src_sagene_folkebad_01"
@@ -528,7 +529,7 @@
       "claim_id": "draft_claim_sagene_folkebad_20",
       "order": 20,
       "planned_phase": "final",
-      "family": "fact",
+      "family": "concept_theory",
       "statement": "Badets historikk beskriver bygningen fra 1899 som historistisk.",
       "source_ids": [
         "src_sagene_folkebad_04"
@@ -546,7 +547,8 @@
         }
       ],
       "previousCandidateId": "sagene_folkebad_v22_10",
-      "rewritten": false
+      "rewritten": false,
+      "method_id": "met_for_etter_historisk"
     },
     {
       "claim_id": "draft_claim_sagene_folkebad_21",
@@ -587,6 +589,7 @@
   "profileDecision": "not_locked",
   "notes": [
     "Tre sett er en foreløpig arbeidsform, ikke endelig profilvalg. Flere perioder og kulturminnespor kan bære en bredere quiz.",
-    "New theory evidence checked against the cited academic sources; the entire older bank has not been independently reverified. Do not set source_review_status=reviewed."
+    "New theory evidence checked against the cited academic sources; the entire older bank has not been independently reverified. Do not set source_review_status=reviewed.",
+    "V28: question/claim family, source parity and method registry checked; full canonical audit not executed. Utdanning profile absent, no invented profile."
   ]
 }

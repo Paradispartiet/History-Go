@@ -24,6 +24,12 @@
       "url": "https://www.opak.no/prosjekter/sagene-brannstasjon",
       "review_status": "reviewed",
       "review_note": "OPAK: project description, Yellow List, temporary premises, exterior restoration and internal upgrades; project interval differs from 2010 completion. Source page reopened; package remains provisional."
+    },
+    "src_sagene_brannstasjon_05": {
+      "url": "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/",
+      "review_status": "partial",
+      "review_note": "Previously reviewed in Bentsebrua production brief; new application to this station remains subject to source review.",
+      "source_type": "academic_publisher_book_description"
     }
   },
   "sets": [
@@ -149,25 +155,25 @@
           "targetId": "sagene_brannstasjon",
           "placeId": "sagene_brannstasjon",
           "question_scope": "place",
-          "question": "Hvor mange hester var den nye stasjonsbygningen innrettet for?",
+          "question": "Hvorfor var det plass til hester i den nye stasjonsbygningen?",
           "options": [
-            "Fire",
-            "To",
-            "Seks",
-            "Åtte"
+            "Utrykningsvognene ble trukket av hester",
+            "Hestene ble brukt til parkvedlikehold",
+            "Hestene fraktet elever til skolen",
+            "Stasjonen drev en offentlig rideskole"
           ],
-          "answer": "Fire",
+          "answer": "Utrykningsvognene ble trukket av hester",
           "answerIndex": 0,
-          "knowledge": "Bygningen var opprinnelig innrettet for fire hester.",
+          "knowledge": "Brannstasjonen var opprinnelig dimensjonert for fire hester til utrykning.",
           "difficulty": 1,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_by_infrastruktur_mobilitet",
           "source": [
             "src_sagene_brannstasjon_03"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_brannstasjon_05",
-          "claim_basis": "Bygningen var opprinnelig innrettet for fire hester."
+          "claim_basis": "Stasjonsbygningen var innrettet for fire utrykningshester."
         },
         {
           "id": "sagene_brannstasjon_q_06",
@@ -349,18 +355,18 @@
           "targetId": "sagene_brannstasjon",
           "placeId": "sagene_brannstasjon",
           "question_scope": "place",
-          "question": "Hva ble oppbevart på høyloftet?",
+          "question": "Hvorfor hadde brannstasjonen et eget høyloft?",
           "options": [
-            "Kull til fyrkjelen",
-            "Slanger til brannbilene",
-            "Høy til utrykningshestene",
-            "Uniformer til politiet"
+            "Brannbilene trengte reservehjul",
+            "Mannskapet trengte en kinosal",
+            "Hestene trengte fôr på stasjonen",
+            "Arkivet trengte plass til kart"
           ],
-          "answer": "Høy til utrykningshestene",
+          "answer": "Hestene trengte fôr på stasjonen",
           "answerIndex": 2,
           "knowledge": "Høyloftet var knyttet til hesteholdet.",
           "difficulty": 2,
-          "question_type": "fact",
+          "question_type": "context",
           "emne_id": "em_by_infrastruktur_mobilitet",
           "source": [
             "src_sagene_brannstasjon_03"
@@ -439,25 +445,30 @@
           "targetId": "sagene_brannstasjon",
           "placeId": "sagene_brannstasjon",
           "question_scope": "place",
-          "question": "Hva ble tidligere rom for hestene og tilhørende utstyr omgjort til?",
+          "question": "Hva kan gamle og nyere plantegninger bidra til å undersøke ved brannstasjonen?",
           "options": [
-            "Skoleklasserom",
-            "Kontorer og personalrom",
-            "Butikklokaler",
-            "Leiegårdsleiligheter"
+            "Hvor mange utrykninger som gikk hver dag",
+            "Hvordan hesterom fikk nye arbeidsfunksjoner",
+            "Hvor ofte mannskapene lånte spillefilmer",
+            "Hva hvert enkelt kjøretøy kostet i drift"
           ],
-          "answer": "Kontorer og personalrom",
+          "answer": "Hvordan hesterom fikk nye arbeidsfunksjoner",
           "answerIndex": 1,
-          "knowledge": "Ombyggingen gjorde den gamle bygningen egnet for moderne arbeidsforhold.",
+          "knowledge": "Fagbladet beskriver ombygging fra eldre hestefunksjoner til kontorer og personalrom. Daterte plantegninger kan undersøke romendringene; de dokumenterer ikke alene dagens beredskap.",
           "difficulty": 3,
-          "question_type": "context",
+          "question_type": "method",
           "emne_id": "em_by_risiko_beredskap_robusthet",
           "source": [
             "src_sagene_brannstasjon_03"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_brannstasjon_15",
-          "claim_basis": "Ombyggingen gjorde den gamle bygningen egnet for moderne arbeidsforhold."
+          "claim_basis": "Ombyggingen gjorde den gamle bygningen egnet for moderne arbeidsforhold.",
+          "method_id": "met_for_etter",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "sagene_brannstasjon_q_16",
@@ -520,25 +531,30 @@
           "targetId": "sagene_brannstasjon",
           "placeId": "sagene_brannstasjon",
           "question_scope": "place",
-          "question": "Hvilken vernestatus hadde stasjonsbygningen ifølge prosjektbeskrivelsen for rehabiliteringen?",
+          "question": "Hvilken dokumentasjon trengs for å avgjøre om listeføringen også innebærer formell fredning?",
           "options": [
-            "UNESCOs verdensarvliste",
-            "Byantikvarens gule liste",
-            "Et naturreservat etter naturmangfoldloven",
-            "Fredet skipsvrak"
+            "Et fotografi av den restaurerte fasaden",
+            "Et konkret vernevedtak eller rettslig hjemmel",
+            "En oversikt over brannbilene i garasjen",
+            "En liste over stasjonens historiske adresser"
           ],
-          "answer": "Byantikvarens gule liste",
+          "answer": "Et konkret vernevedtak eller rettslig hjemmel",
           "answerIndex": 1,
-          "knowledge": "OPAK oppgir at bygningen var verneverdig og registrert på Byantikvarens gule liste. Det er ikke i seg selv dokumentasjon på formell fredning.",
+          "knowledge": "OPAK oppgir at bygningen var verneverdig og på Byantikvarens gule liste. Det gir ikke alene belegg for formell fredning.",
           "difficulty": 3,
-          "question_type": "fact",
+          "question_type": "method",
           "emne_id": "em_by_historiske_lag_i_hverdagsrom",
           "source": [
             "src_sagene_brannstasjon_04"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_brannstasjon_18",
-          "claim_basis": "OPAK beskriver bygningen som verneverdig og oppført på Byantikvarens gule liste."
+          "claim_basis": "OPAK beskriver bygningen som verneverdig og oppført på Byantikvarens gule liste.",
+          "method_id": "met_policy_lesning",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "sagene_brannstasjon_q_19",
@@ -547,25 +563,30 @@
           "targetId": "sagene_brannstasjon",
           "placeId": "sagene_brannstasjon",
           "question_scope": "place",
-          "question": "Hvilken teknologisk endring forklarer at stasjonen ikke lenger trenger salmakerverksted og høyloft?",
+          "question": "Hvilke historiske spor kan dokumentere overgangen fra hestehold til motorisert utrykning?",
           "options": [
-            "Overgangen fra hestetrukne vogner til brannbiler",
-            "Overgangen fra tegl til betong",
-            "Avviklingen av brannvesenet",
-            "Overgangen fra vann til damp som vanlig slokkemiddel"
+            "Stallhistorikk og opplysninger om brannbilene",
+            "Navneskilt og liste over gatenavn",
+            "Jubileumsmenyer og kinoannonser alene",
+            "Dagens rutetabell og boligstatistikk"
           ],
-          "answer": "Overgangen fra hestetrukne vogner til brannbiler",
+          "answer": "Stallhistorikk og opplysninger om brannbilene",
           "answerIndex": 0,
           "knowledge": "Rom som var nødvendige for hestene fikk andre funksjoner etter motoriseringen.",
           "difficulty": 3,
-          "question_type": "context",
+          "question_type": "method",
           "emne_id": "em_by_risiko_beredskap_robusthet",
           "source": [
             "src_sagene_brannstasjon_03"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_brannstasjon_19",
-          "claim_basis": "Rom som var nødvendige for hestene fikk andre funksjoner etter motoriseringen."
+          "claim_basis": "Rom som var nødvendige for hestene fikk andre funksjoner etter motoriseringen.",
+          "method_id": "met_arkiv_minne_spor",
+          "guidance_basis": [
+            "data/fag/by/fagkart_by.json",
+            "data/fag/by/methods_by.json"
+          ]
         },
         {
           "id": "sagene_brannstasjon_q_20",
@@ -601,26 +622,35 @@
           "targetId": "sagene_brannstasjon",
           "placeId": "sagene_brannstasjon",
           "question_scope": "place",
-          "question": "Hvordan ble hensynet til det gamle bygget kombinert med moderne beredskap ved rehabiliteringen?",
+          "question": "Hvordan kan Kenneth Framptons syn på konstruksjon og materialuttrykk belyse rehabiliteringen?",
           "options": [
-            "Alle tekniske anlegg ble fjernet for å gjenskape hestestallen",
-            "Bygningen ble erstattet med en ny betonghall",
-            "Fasaden ble tilbakeført, mens tekniske anlegg og innvendige funksjoner ble oppgradert",
-            "Bare navneskiltet ble bevart og resten av huset revet"
+            "Fasadens uttrykk beviser at alt teknisk er gammelt",
+            "Nye installasjoner betyr at fasaden ble revet",
+            "Synlig fasade og teknisk oppgradering må skilles",
+            "Historisk utseende viser at romfunksjonene er uendret"
           ],
-          "answer": "Fasaden ble tilbakeført, mens tekniske anlegg og innvendige funksjoner ble oppgradert",
+          "answer": "Synlig fasade og teknisk oppgradering må skilles",
           "answerIndex": 2,
-          "knowledge": "OPAK beskriver fasadearbeid, ny takoppbygging og omfattende teknisk oppgradering. Utvendig vern og operativ funksjon ble behandlet samtidig.",
+          "knowledge": "Frampton undersøker konstruksjon og materialers betydning for arkitektonisk uttrykk. OPAKs prosjektbeskrivelse viser at fasade og tekniske funksjoner ble behandlet samtidig; dette er en anvendelse av perspektivet, ikke en historisk tilskrivning.",
           "difficulty": 3,
           "question_type": "analysis",
-          "emne_id": "em_by_risiko_beredskap_robusthet",
+          "emne_id": "em_by_materialitet_og_sanseerfaring",
           "source": [
-            "src_sagene_brannstasjon_04"
+            "src_sagene_brannstasjon_04",
+            "src_sagene_brannstasjon_05"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_sagene_brannstasjon_21",
-          "claim_basis": "OPAK beskriver fasadearbeid, ny takoppbygging og omfattende teknisk oppgradering. Utvendig vern og operativ funksjon ble behandlet samtidig.",
-          "method_id": "met_feltobservasjon"
+          "claim_basis": "OPAK beskriver fasadearbeid og teknisk oppgradering. Framptons perspektiv på konstruksjon og materialuttrykk kan brukes til å skille synlig arkitektur fra tekniske endringer.",
+          "topic_hook_id": "ark_materialbruk",
+          "thinker_id": "kenneth_frampton",
+          "work": "Studies in Tectonic Culture",
+          "theory_ref": {
+            "topic_hook_id": "ark_materialbruk",
+            "thinker_id": "kenneth_frampton",
+            "work": "Studies in Tectonic Culture",
+            "why_it_helps": "Skiller den synlige arkitekturens materialuttrykk fra den tekniske oppgraderingen."
+          }
         }
       ]
     }
@@ -642,6 +672,7 @@
     "No activation, no Knowledge units, no canonical production_context. By-fag final theory binding still missing for brannstasjon; do not invent one.",
     "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required.",
     "V26: All four sources opened 2026-12-12. 1914 is the documented commissioning year in museum, byleksikon and trade journal; OPAK mentions 1915 for construction, not used to establish opening. OPAK's project interval 2008–2012 must not be equated with the 2010 completion of the station refurbishment described by the other sources.",
-    "V26: Replace two low-value repeated or incidental entertainment questions with municipal building economy and heritage status. Original candidates remain in V22."
+    "V26: Replace two low-value repeated or incidental entertainment questions with municipal building economy and heritage status. Original candidates remain in V22.",
+    "V28: revised actual questions and method guidance based on Bentsebrua CI failures; no source or publication approval. Previous candidates and IDs preserved in history."
   ]
 }

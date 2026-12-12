@@ -37,7 +37,10 @@
       "em_by_barrierer_forbindelser",
       "em_by_infrastruktur_mobilitet"
     ],
-    "method_ids": [],
+    "method_ids": [
+      "met_arkiv_minne_spor",
+      "met_for_etter"
+    ],
     "topic_hook_ids": [
       "urb_historiske_visjoner"
     ],
@@ -74,7 +77,7 @@
       "claim_id": "draft_claim_grunerbrua_02",
       "order": 2,
       "planned_phase": "opening",
-      "family": "fact",
+      "family": "context",
       "statement": "Grünerbrua forbinder Møllerveien og Nordre gate ved Nedre Foss.",
       "source_ids": [
         "src_grunerbrua_01"
@@ -116,19 +119,18 @@
       "claim_id": "draft_claim_grunerbrua_04",
       "order": 4,
       "planned_phase": "opening",
-      "family": "fact",
-      "statement": "Tidligere navn omfatter Frysja bru, Akers Bro og Møllebroen.",
+      "family": "context",
+      "statement": "Den private broen førte til Kongens Mølle; forbindelsen ble kalt Møllebroen.",
       "source_ids": [
-        "src_grunerbrua_02"
+        "src_grunerbrua_01"
       ],
       "source_origin": "external",
       "emne_id": "em_by_historiske_lag_i_hverdagsrom",
       "evidence": [
         {
-          "claimId": "claim_grunerbrua_v13_03",
-          "claim": "Tidligere navn omfatter Frysja bru, Akers Bro og Møllebroen.",
-          "url": "https://www.nydalen.no/wp-content/uploads/Turguide-Akerselva.pdf",
-          "location": "Oslo kommune, Bymiljøetaten, Turguide Akerselva 2015, s. 37, nr. 46 Grünerbrua"
+          "url": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua",
+          "claim": "Den private broen førte til Kongens Mølle; forbindelsen ble kalt Møllebroen.",
+          "location": "Previously recorded source passage; V28 revised learning prompt, independent final review pending"
         }
       ],
       "previousCandidateId": "grunerbrua-draft-04"
@@ -378,7 +380,7 @@
       "claim_id": "draft_claim_grunerbrua_16",
       "order": 16,
       "planned_phase": "final",
-      "family": "fact",
+      "family": "concept_theory",
       "statement": "Oslo byleksikon beskriver forbindelsen som den eneste over elva fram til 1654. Det gjelder det eldre krysningsstedet, ikke dagens bro.",
       "source_ids": [
         "src_grunerbrua_01"
@@ -393,7 +395,8 @@
           "status": "candidate"
         }
       ],
-      "previousCandidateId": "grunerbrua_v24_01"
+      "previousCandidateId": "grunerbrua_v24_01",
+      "method_id": "met_arkiv_minne_spor"
     },
     {
       "claim_id": "draft_claim_grunerbrua_17",
@@ -441,7 +444,7 @@
       "claim_id": "draft_claim_grunerbrua_19",
       "order": 19,
       "planned_phase": "final",
-      "family": "context",
+      "family": "concept_theory",
       "statement": "Møllebroen og Grünerbrua viser til henholdsvis mølletilknytning og familien Grüner. Navnehistorie trenger støtte fra dokumenter.",
       "source_ids": [
         "src_grunerbrua_04"
@@ -456,13 +459,14 @@
           "status": "candidate"
         }
       ],
-      "previousCandidateId": "grunerbrua_v24_04"
+      "previousCandidateId": "grunerbrua_v24_04",
+      "method_id": "met_arkiv_minne_spor"
     },
     {
       "claim_id": "draft_claim_grunerbrua_20",
       "order": 20,
       "planned_phase": "final",
-      "family": "context",
+      "family": "concept_theory",
       "statement": "Kart kan vise de fysiske endringene i gateforbindelser, mens vedtak kan dokumentere eierskap og beslutninger. Kilden opplyser at ombyggingen hang sammen med det nye gatenettet.",
       "source_ids": [
         "src_grunerbrua_01"
@@ -477,7 +481,8 @@
           "status": "candidate"
         }
       ],
-      "previousCandidateId": "grunerbrua_v24_05"
+      "previousCandidateId": "grunerbrua_v24_05",
+      "method_id": "met_for_etter"
     },
     {
       "claim_id": "draft_claim_grunerbrua_21",
@@ -514,5 +519,8 @@
     "activeManifestMatches": "none in V21; fresh main check required",
     "archiveAndKnowledgeAudit": "pending"
   },
-  "profileDecision": "not_locked"
+  "profileDecision": "not_locked",
+  "notes": [
+    "V28: question/claim family, source parity and method registry checked; full canonical audit not executed. Utdanning profile absent, no invented profile."
+  ]
 }
