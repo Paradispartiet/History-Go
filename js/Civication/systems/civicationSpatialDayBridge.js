@@ -1635,7 +1635,9 @@
       const time = departure !== null
         ? String(Math.floor(Math.max(0, departure) / 60)).padStart(2, "0") + "." + String(Math.max(0, departure) % 60).padStart(2, "0")
         : "";
-      const guidance = departure === null ? "Se gangtid i Min dag."
+      const guidance = conflict.placeId === placeId && conflict.walking === 0
+        ? "Du er allerede på møtestedet. Avtalen begynner kl. " + time + "."
+        : departure === null ? "Se gangtid i Min dag."
         : departure < now ? "Ganganslaget sier at du allerede er sent ute. Se Min dag."
         : departure === now ? "Dra nå ifølge ganganslaget. Se Min dag."
         : "Dra senest kl. " + time + " til fots (anslag).";

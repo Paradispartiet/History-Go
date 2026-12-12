@@ -378,6 +378,15 @@ test("an already paid ticket is protected without a shortlist entry",()=>{
   assert.match(s.bridge.afterShiftActivityHtml(s.nearby),/Se gangtid i Min dag/);
 });
 
+test("a conflicting reading at the meeting place shows the start time",()=>{
+  const s=afterShiftSchedule();
+  const meeting={id:"reading",kind:"library_shared_read",placeId:s.nearby,placeName:"Deichman Bjørvika",
+    friendName:"Sara",status:"accepted",dayIndex:19,phase:"dinner",startMinute:1040,endMinute:1085};
+  s.w.CivicationMailEngine={getAcceptedWalkAppointments:()=>[meeting]};
+  assert.match(s.bridge.afterShiftActivityHtml(s.nearby),/allerede på møtestedet.*17\.20/);
+  assert.equal(s.bridge.outdoorActivityQuote(s.nearby,"library_read"),null);
+});
+
 test("a later accepted invitation can demand the earliest departure; cancellation frees the slot",()=>{
   const s=afterShiftSchedule();
   const walk={id:"a",kind:"park_walk",placeId:"park_a",placeName:"Park A",friendName:"Venn A",status:"accepted",
