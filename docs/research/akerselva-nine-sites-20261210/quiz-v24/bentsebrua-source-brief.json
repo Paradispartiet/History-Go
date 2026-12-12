@@ -7,23 +7,27 @@
   "sources": {
     "src_bentsebrua_01": {
       "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; opening, name, span types, granite, western path, historic photographs and municipal listing checked. Distinguish 1896 foundation photograph from 1898–1901 construction interval.",
+      "source_type": "local_history_reference"
     },
     "src_bentsebrua_02": {
       "url": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; Oslo Museum OB.Z01007, Inger Munch, dated 1920s; confirms tram subject, not continuity or passenger counts.",
+      "source_type": "museum_archive_photograph_metadata"
     },
     "src_bentsebrua_03": {
       "url": "https://oslobyleksikon.no/side/Bentsebrua",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; cross-river connection, former Sagene Ring line and Bentsebakken documented.",
+      "source_type": "local_reference"
     },
     "src_bentsebrua_04": {
       "url": "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; publisher describes Frampton's emphasis on structure and construction as architectural expression. Applying this framework to the bridge is editorial interpretation, not a historical attribution.",
+      "source_type": "academic_publisher_book_description"
     }
   },
   "selectedCurriculumCandidate": {
@@ -51,7 +55,7 @@
       "order": 1,
       "planned_phase": "opening",
       "family": "fact",
-      "statement": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
+      "statement": "Bentsebrua går over Akerselva i Bentsebrugata.",
       "source_ids": [
         "src_bentsebrua_01"
       ],
@@ -59,10 +63,10 @@
       "emne_id": "em_by_barrierer_forbindelser",
       "evidence": [
         {
-          "claimId": "claim_bentsebrua_v13_05",
-          "claim": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
           "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
-          "location": "Innledningen og konstruksjonsavsnittet"
+          "claim": "Bentsebrua går over Akerselva i Bentsebrugata.",
+          "location": "Innledningsavsnitt",
+          "reviewedAt": "2026-12-12"
         }
       ],
       "previousCandidateId": "bentsebrua-draft-01"
@@ -93,18 +97,18 @@
       "order": 3,
       "planned_phase": "opening",
       "family": "fact",
-      "statement": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
+      "statement": "Bentsebrua forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
       "source_ids": [
         "src_bentsebrua_01"
       ],
       "source_origin": "external",
-      "emne_id": "em_by_materialitet_og_sanseerfaring",
+      "emne_id": "em_by_barrierer_forbindelser",
       "evidence": [
         {
-          "claimId": "claim_bentsebrua_v13_06",
-          "claim": "Jernkonstruksjonen har to spenn og store granittfundamenter.",
           "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
-          "location": "Innledningen og konstruksjonsavsnittet"
+          "claim": "Bentsebrua forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden.",
+          "location": "Innledningsavsnitt",
+          "reviewedAt": "2026-12-12"
         }
       ],
       "previousCandidateId": "bentsebrua-draft-03"
@@ -438,8 +442,8 @@
       "claim_id": "draft_claim_bentsebrua_19",
       "order": 19,
       "planned_phase": "final",
-      "family": "context",
-      "statement": "Det smalere spennet fører over gang- og sykkelveien, slik at kryssing av elva og ferdsel langs elva kan foregå på forskjellige nivåer.",
+      "family": "concept_theory",
+      "statement": "Det mindre vestlige spennet går over gang- og sykkelveien.",
       "source_ids": [
         "src_bentsebrua_01"
       ],
@@ -447,13 +451,14 @@
       "emne_id": "em_by_barrierer_forbindelser",
       "evidence": [
         {
-          "claim": "Det smalere spennet fører over gang- og sykkelveien, slik at kryssing av elva og ferdsel langs elva kan foregå på forskjellige nivåer.",
           "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
-          "location": "V24 source review",
-          "status": "candidate"
+          "claim": "Det mindre vestlige spennet går over gang- og sykkelveien.",
+          "location": "Avsnitt om konstruksjon",
+          "reviewedAt": "2026-12-12"
         }
       ],
-      "previousCandidateId": "bentsebrua_v24_04"
+      "previousCandidateId": "bentsebrua_v24_04",
+      "method_id": "met_feltobservasjon"
     },
     {
       "claim_id": "draft_claim_bentsebrua_20",
@@ -501,12 +506,20 @@
           "location": "Theory source"
         }
       ],
-      "previousCandidateId": "bentsebrua_v24_06"
+      "previousCandidateId": "bentsebrua_v24_06",
+      "topic_hook_id": "ark_materialbruk",
+      "thinker_id": "kenneth_frampton",
+      "work": "Studies in Tectonic Culture"
     }
   ],
   "existingQuizAudit": {
     "activeManifestMatches": "none in V21; fresh main check required",
     "archiveAndKnowledgeAudit": "pending"
   },
-  "profileDecision": "not_locked"
+  "profileDecision": "not_locked",
+  "reviewed_at": "2026-12-12",
+  "notes": [
+    "All four linked source documents reopened; source passages checked for the relevant content. This is not approval of the complete quiz profile, legacy audit or generated production context.",
+    "Source-level review is complete for these four documents; final claim/option/semantic and canonical audit still pending."
+  ]
 }

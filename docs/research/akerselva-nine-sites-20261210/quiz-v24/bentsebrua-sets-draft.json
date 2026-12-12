@@ -7,23 +7,27 @@
   "sources": {
     "src_bentsebrua_01": {
       "url": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; opening, name, span types, granite, western path, historic photographs and municipal listing checked. Distinguish 1896 foundation photograph from 1898–1901 construction interval.",
+      "source_type": "local_history_reference"
     },
     "src_bentsebrua_02": {
       "url": "https://commons.wikimedia.org/wiki/File:Tram_Bentsebrugata.jpg",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; Oslo Museum OB.Z01007, Inger Munch, dated 1920s; confirms tram subject, not continuity or passenger counts.",
+      "source_type": "museum_archive_photograph_metadata"
     },
     "src_bentsebrua_03": {
       "url": "https://oslobyleksikon.no/side/Bentsebrua",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; cross-river connection, former Sagene Ring line and Bentsebakken documented.",
+      "source_type": "local_reference"
     },
     "src_bentsebrua_04": {
       "url": "https://mitpress.mit.edu/9780262561495/studies-in-tectonic-culture/",
-      "review_status": "partial",
-      "review_note": "V22 evidence or V24 source inspection; full source-brief review pending."
+      "review_status": "reviewed",
+      "review_note": "Reopened 2026-12-12; publisher describes Frampton's emphasis on structure and construction as architectural expression. Applying this framework to the bridge is editorial interpretation, not a historical attribution.",
+      "source_type": "academic_publisher_book_description"
     }
   },
   "sets": [
@@ -41,16 +45,16 @@
           "targetId": "bentsebrua",
           "placeId": "bentsebrua",
           "question_scope": "place",
-          "question": "Hvilket strøk møter Bentsebrua på østsiden?",
+          "question": "Hvilken elv går Bentsebrua over?",
           "options": [
-            "Torshov",
-            "Bjølsen",
-            "Sagene",
-            "Nydalen"
+            "Alnaelva",
+            "Hovinbekken",
+            "Akerselva",
+            "Lysakerelva"
           ],
-          "answer": "Torshov",
-          "answerIndex": 0,
-          "knowledge": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov i øst.",
+          "answer": "Akerselva",
+          "answerIndex": 2,
+          "knowledge": "Bentsebrua fører Bentsebrugata over Akerselva, mellom Sagene/Bjølsen og Torshov.",
           "difficulty": 1,
           "question_type": "fact",
           "emne_id": "em_by_barrierer_forbindelser",
@@ -59,7 +63,7 @@
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_bentsebrua_01",
-          "claim_basis": "Broen forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden."
+          "claim_basis": "Bentsebrua går over Akerselva i Bentsebrugata."
         },
         {
           "id": "bentsebrua_q_02",
@@ -70,13 +74,13 @@
           "question_scope": "place",
           "question": "Hvilket industrielt anlegg ga broen navn?",
           "options": [
-            "Hjula Væverier",
             "Bentse Brug",
+            "Hjula Væverier",
             "Myrens Verksted",
             "Lilleborg Fabrikker"
           ],
           "answer": "Bentse Brug",
-          "answerIndex": 1,
+          "answerIndex": 0,
           "knowledge": "Navnet viser til Bentse Brug.",
           "difficulty": 1,
           "question_type": "fact",
@@ -95,25 +99,25 @@
           "targetId": "bentsebrua",
           "placeId": "bentsebrua",
           "question_scope": "place",
-          "question": "Hva er broens hovedmateriale i bærekonstruksjonen?",
+          "question": "Hvilke to strøk forbinder Bentsebrua på vestsiden med Torshov?",
           "options": [
-            "Tre",
-            "Armert betong",
-            "Jern",
-            "Tegl"
+            "Grünerløkka og Ila",
+            "Nydalen og Storo",
+            "Tøyen og Kampen",
+            "Sagene og Bjølsen"
           ],
-          "answer": "Jern",
-          "answerIndex": 2,
-          "knowledge": "Bærekonstruksjonen er av jern og har to spenn.",
+          "answer": "Sagene og Bjølsen",
+          "answerIndex": 3,
+          "knowledge": "Broen knytter Sagene og Bjølsen på vestbredden til Torshov på østbredden. Slik forbinder den flere bydelsområder på tvers av elva.",
           "difficulty": 1,
           "question_type": "fact",
-          "emne_id": "em_by_materialitet_og_sanseerfaring",
+          "emne_id": "em_by_barrierer_forbindelser",
           "source": [
             "src_bentsebrua_01"
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_bentsebrua_03",
-          "claim_basis": "Jernkonstruksjonen har to spenn og store granittfundamenter."
+          "claim_basis": "Bentsebrua forbinder Sagene og Bjølsen på vestbredden med Torshov på østbredden."
         },
         {
           "id": "bentsebrua_q_04",
@@ -125,12 +129,12 @@
           "question": "Hvor mange spenn har broen?",
           "options": [
             "Ett",
+            "To",
             "Tre",
-            "Fire",
-            "To"
+            "Fire"
           ],
           "answer": "To",
-          "answerIndex": 3,
+          "answerIndex": 1,
           "knowledge": "Bærekonstruksjonen er av jern og har to spenn.",
           "difficulty": 1,
           "question_type": "fact",
@@ -151,13 +155,13 @@
           "question_scope": "place",
           "question": "Hvilken steinsort er de store fundamentene av?",
           "options": [
-            "Granitt",
             "Skifer",
+            "Granitt",
             "Sandstein",
             "Kalkstein"
           ],
           "answer": "Granitt",
-          "answerIndex": 0,
+          "answerIndex": 1,
           "knowledge": "Fundamentene er bygd av granitt.",
           "difficulty": 1,
           "question_type": "fact",
@@ -179,12 +183,12 @@
           "question": "Hvem fotograferte en trikk på Bentsebrua på 1920-tallet?",
           "options": [
             "Anders Beer Wilse",
-            "Inger Munch",
             "Elisabeth Meyer",
+            "Inger Munch",
             "Ruth Raabe"
           ],
           "answer": "Inger Munch",
-          "answerIndex": 1,
+          "answerIndex": 2,
           "knowledge": "Et fotografi av Inger Munch dokumenterer trikk på broen på 1920-tallet.",
           "difficulty": 1,
           "question_type": "fact",
@@ -205,13 +209,13 @@
           "question_scope": "place",
           "question": "Hva går under det mindre vestlige spennet?",
           "options": [
+            "Gang- og sykkelveien",
             "En jernbanetrasé",
             "Et fabrikkspor",
-            "Gang- og sykkelveien",
             "En bilvei"
           ],
           "answer": "Gang- og sykkelveien",
-          "answerIndex": 2,
+          "answerIndex": 0,
           "knowledge": "Jernbjelker bærer det mindre spennet over gang- og sykkelveien på vestsiden.",
           "difficulty": 1,
           "question_type": "fact",
@@ -296,12 +300,12 @@
           "question": "Hvilket år åpnet Bentsebrua?",
           "options": [
             "1851",
-            "1901",
             "1886",
+            "1901",
             "1925"
           ],
           "answer": "1901",
-          "answerIndex": 1,
+          "answerIndex": 2,
           "knowledge": "Bentsebrua åpnet i 1901.",
           "difficulty": 2,
           "question_type": "fact",
@@ -324,11 +328,11 @@
           "options": [
             "Hvelv av tegl",
             "Bue av granitt",
-            "Fagverk av jern",
-            "Plate av armert betong"
+            "Plate av armert betong",
+            "Fagverk av jern"
           ],
           "answer": "Fagverk av jern",
-          "answerIndex": 2,
+          "answerIndex": 3,
           "knowledge": "Hovedspennet har et fagverk av jern.",
           "difficulty": 2,
           "question_type": "fact",
@@ -350,12 +354,12 @@
           "question": "Hvilken bevaringsstatus fikk Bentsebrua i 2013?",
           "options": [
             "Vedtatt revet",
+            "Kommunalt listeført for bevaring",
             "Omregulert til industriområde",
-            "Flyttet til museum",
-            "Kommunalt listeført for bevaring"
+            "Flyttet til museum"
           ],
           "answer": "Kommunalt listeført for bevaring",
-          "answerIndex": 3,
+          "answerIndex": 1,
           "knowledge": "Kommunal listeføring for bevaring er dokumentert fra 2013; det er ikke det samme som statlig fredning.",
           "difficulty": 2,
           "question_type": "fact",
@@ -441,11 +445,11 @@
           "options": [
             "Av murte hvelv",
             "Av trekabler",
-            "Av jernbjelker",
-            "Av steinbuer"
+            "Av steinbuer",
+            "Av jernbjelker"
           ],
           "answer": "Av jernbjelker",
-          "answerIndex": 2,
+          "answerIndex": 3,
           "knowledge": "Det mindre, vestlige spennet har jernbjelker.",
           "difficulty": 3,
           "question_type": "fact",
@@ -468,11 +472,11 @@
           "options": [
             "De er to helt uavhengige broer fra forskjellige bydeler",
             "Begge er murhvelv med identisk form",
-            "Det vestlige spennet er et historisk fabrikklokale",
-            "De krysser ulike hindringer og har ulike bæresystemer"
+            "De krysser ulike hindringer og har ulike bæresystemer",
+            "Det vestlige spennet er et historisk fabrikklokale"
           ],
           "answer": "De krysser ulike hindringer og har ulike bæresystemer",
-          "answerIndex": 3,
+          "answerIndex": 2,
           "knowledge": "Hovedspennet går over elva, mens jernbjelkene i det mindre spennet gir passasje langs vestbredden. Forskjellen viser hvordan broen er tilpasset to ulike passasjer.",
           "difficulty": 3,
           "question_type": "context",
@@ -521,12 +525,12 @@
           "question": "Hva kan trikkefotografiet fra 1920-årene dokumentere som navnet Bentsebrua alene ikke kan?",
           "options": [
             "Nøyaktig hvor mange passasjerer som reiste daglig",
-            "At trikk faktisk brukte broen på fotograferingstidspunktet",
             "At papirfabrikken fortsatt var i drift",
+            "At trikk faktisk brukte broen på fotograferingstidspunktet",
             "At trikk gikk her uten avbrudd fra 1901 til i dag"
           ],
           "answer": "At trikk faktisk brukte broen på fotograferingstidspunktet",
-          "answerIndex": 1,
+          "answerIndex": 2,
           "knowledge": "Inger Munchs fotografi dokumenterer en bestemt brukssituasjon. Det dokumenterer ikke hele rutens driftshistorie eller fabrikkens virksomhet.",
           "difficulty": 3,
           "question_type": "analysis",
@@ -545,16 +549,16 @@
           "targetId": "bentsebrua",
           "placeId": "bentsebrua",
           "question_scope": "place",
-          "question": "Hvordan kan en gående undersøke om broen også bevarer en ferdselsåre langs elva?",
+          "question": "Hva kan man undersøke langs elva for å se om vestspennet skiller to ferdselsnivåer?",
           "options": [
-            "Undersøke bare kjørebanens bredde",
-            "Lese kun navnet på broen",
-            "Følge den offentlige gang- og sykkelveien under vestspennet",
-            "Telle vinduer i nabobebyggelsen"
+            "Om navneskiltet har samme farge som rekkverket",
+            "Om gang- og sykkelveien passerer under brospennet",
+            "Om gatenavnet er synlig fra motsatt bredd",
+            "Om broens navn finnes i et eldre kart"
           ],
-          "answer": "Følge den offentlige gang- og sykkelveien under vestspennet",
-          "answerIndex": 2,
-          "knowledge": "Det smalere spennet fører over gang- og sykkelveien, slik at kryssing av elva og ferdsel langs elva kan foregå på forskjellige nivåer.",
+          "answer": "Om gang- og sykkelveien passerer under brospennet",
+          "answerIndex": 1,
+          "knowledge": "Gang- og sykkelveien ligger under det mindre vestspennet. Det kan undersøkes fra veien langs elva, uten å anta noe om trafikkmengden eller eiendomsforholdene.",
           "difficulty": 3,
           "question_type": "observation",
           "emne_id": "em_by_barrierer_forbindelser",
@@ -563,7 +567,7 @@
           ],
           "source_origin": "external",
           "claim_id": "draft_claim_bentsebrua_19",
-          "claim_basis": "Det smalere spennet fører over gang- og sykkelveien, slik at kryssing av elva og ferdsel langs elva kan foregå på forskjellige nivåer.",
+          "claim_basis": "Det mindre vestlige spennet går over gang- og sykkelveien.",
           "method_id": "met_feltobservasjon"
         },
         {
@@ -647,6 +651,7 @@
   ],
   "notes": [
     "Draft, not approved production. All V22 candidates retained. Some direct facts and analytical prompts share underlying evidence; independent learning goal audit pending.",
-    "No activation, no Knowledge units, no canonical production_context. By-fag final theory binding still missing for brannstasjon; do not invent one."
+    "No activation, no Knowledge units, no canonical production_context. By-fag final theory binding still missing for brannstasjon; do not invent one.",
+    "V25: non-cyclic balanced source answer sequence; claim family and optional bindings aligned with canonical staging rules. Runtime shuffle still required."
   ]
 }
