@@ -128,7 +128,7 @@
     const documented = typeof obj.image === "string" && /^bilder\/natur\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:webp|avif|png|jpe?g)$/i.test(obj.image)
       && meta && typeof meta.credit === "string" && meta.credit.trim();
     const imgSrc = documented ? obj.image : (typeof window.resolveNatureImage === "function" ? window.resolveNatureImage(obj, kind) : "");
-    const credit = modal.querySelector(".nature-card-image-credit");
+    const credit = /** @type {HTMLParagraphElement} */ (modal.querySelector(".nature-card-image-credit"));
     credit.replaceChildren();
     credit.hidden = true;
     if (documented && imgSrc === obj.image) {
