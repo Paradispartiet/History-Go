@@ -3,6 +3,7 @@
 "use strict";
 const validText=x=>typeof x==="string"&&x.trim().length>0;
 const DAY=1440;
+/** @param {{source?: any, population?: any, schedule?: any, timeline?: any, engine?: any, crosswalk?: any, clock?: any, verifiedOccurrences?: any, relationships?: any, availability?: any, history?: any, reconciledIds?: any}} [options] */
 function buildOffers({source,population,schedule,timeline,engine,crosswalk,clock,verifiedOccurrences,relationships,availability,history,reconciledIds}={}){
   // These are explicitly supplied by a trusted simulation adapter, not inferred from a proposed venue or public event.
   if(!Array.isArray(source?.batches)||!Array.isArray(population)||!Array.isArray(verifiedOccurrences)||!Array.isArray(availability)||!Array.isArray(history)||!Array.isArray(reconciledIds)||!relationships||!Number.isSafeInteger(clock?.dayIndex)||clock.dayIndex<1||!Number.isInteger(clock.currentMinutes)||clock.currentMinutes<0||clock.currentMinutes>=DAY)return [];
