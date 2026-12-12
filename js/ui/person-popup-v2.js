@@ -359,6 +359,15 @@
     });
     list(person?.source_urls).forEach(url => entries.push({ label: text(url), url: text(url) }));
 
+    const portrait = person?.imageMeta;
+    if (portrait?.credit && portrait?.sourcePage) {
+      const credit = [portrait.credit, portrait.modification].filter(Boolean).join(" · ");
+      entries.push({ label: `Bilde: ${credit}`, url: portrait.sourcePage });
+      if (portrait.license && portrait.licenseUrl) {
+        entries.push({ label: portrait.license, url: portrait.licenseUrl });
+      }
+    }
+
     const seenUrls = new Set();
     const seenLabels = new Set();
     return entries.filter(entry => {
@@ -513,7 +522,7 @@
 
   function showPersonPopupV2(inputPerson) {
     if (!inputPerson) return;
-    const person = localizePerson(inputPerson);
+    const person = localizePerson(Reflect.get(global, "HGPeoplePortraits")?.apply(inputPerson) ?? inputPerson);
     const makePopup = helper("makePopup");
     if (!makePopup) return;
 
