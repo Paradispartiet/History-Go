@@ -1,0 +1,30 @@
+name: Akerselva media original preview
+on:
+  pull_request:
+    paths:
+      - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v35.json'
+      - 'scripts/preview-akerselva-media.py'
+      - '.github/workflows/akerselva-media-original-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.number == 7847 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Fetch and verify original images only
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: python3 scripts/preview-akerselva-media.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-media-originals-unapproved
+          path: ${{ runner.temp }}/akerselva-media-preview/
+          if-no-files-found: warn
+          retention-days: 7
