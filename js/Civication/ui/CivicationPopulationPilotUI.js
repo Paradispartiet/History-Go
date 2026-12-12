@@ -15,7 +15,7 @@ function refresh(){
  const ops=adapter.getEncounterOpportunities();
  section.replaceChildren();
  const heading=doc.createElement("h3");heading.textContent="Bekjentskaper – testpilot";section.appendChild(heading);
- const note=doc.createElement("p");note.textContent="Fiktive karakterer. Du kan møte dem i St. Hanshaugen park, ved Sognsvann, langs Akerselva, i Vigelandsparken, i Botanisk hage og ved fugleskjulet på Østensjøvannet (korte, rolige møter), og i fellesarealet på Deichman Bjørvika. Du kan også hilse på karakterer ved House of Nerds før spillaktiviteten starter. Ukeaktivitetene er fiktive, ikke faktiske arrangementer når ukeplanen og spillklokken stemmer.";section.appendChild(note);
+ const note=doc.createElement("p");note.textContent="Fiktive karakterer. Du kan møte dem i St. Hanshaugen park, ved Sognsvann, langs Akerselva, i Vigelandsparken, i Botanisk hage og ved fugleskjulet på Østensjøvannet (korte, rolige møter), og i fellesarealet på Deichman Bjørvika. Du kan også hilse på karakterer ved House of Nerds før spillaktiviteten starter. Engebret Café har også et kort møte ved lunsjankomst. Ukeaktivitetene er fiktive, ikke faktiske arrangementer eller reservasjoner når ukeplanen og spillklokken stemmer.";section.appendChild(note);
  if(feedback){const msg=doc.createElement("p");msg.setAttribute("role","status");msg.textContent=feedback;section.appendChild(msg);}
  for(const op of ops){
   const button=doc.createElement("button");button.type="button";button.className="civi-btn secondary";button.textContent="Hils på "+op.name;
