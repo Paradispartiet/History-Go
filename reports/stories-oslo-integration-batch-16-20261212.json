@@ -1,0 +1,160 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "0fa0bd3762dac47c7f3004b11450442ffa35dd3c",
+  "records": [
+    {
+      "id": "st_alnaelvstien_turvei_langs_skjult_byelv_2009",
+      "type": "turning_point",
+      "year": 2011,
+      "episode": "2011-05-16",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_alnaelvstien.json",
+      "place_open_path": "data/runtime/place-open/alnaelvstien.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_akerselva_utlop_bjorvika_elv_blir_fjord",
+      "type": "turning_point",
+      "year": 2014,
+      "episode": "2014",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "source_path": "data/stories/stories_akerselva_utlop_bjorvika.json",
+      "place_open_path": "data/runtime/place-open/akerselva_utlop_bjorvika.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_cinemateket_oslo_filmhistorie_i_salen_1984",
+      "type": "cultural",
+      "year": 1984,
+      "episode": "1984-09-27",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_cinemateket_oslo.json",
+      "place_open_path": "data/runtime/place-open/cinemateket_oslo.json",
+      "runtime_path": "data/runtime/stories-all/part-002.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bla_skilt_aud_schonemann_fra_hjem_til_minnested",
+      "type": "cultural",
+      "year": 2026,
+      "episode": "2026-05",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_oslo_bla_skilt_2026_rounds_batch1.json",
+      "place_open_path": "data/runtime/place-open/bla_skilt_aud_schonemann_vetlandsveien_69d.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bla_skilt_stein_mehren_et_forfatterliv_i_ullevalsveien",
+      "type": "cultural",
+      "year": 2026,
+      "episode": "2026-05",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_oslo_bla_skilt_2026_rounds_batch1.json",
+      "place_open_path": "data/runtime/place-open/bla_skilt_stein_mehren_ullevalsveien_60.json",
+      "runtime_path": "data/runtime/stories-all/part-003.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "unmodified_global_records": 556,
+    "unique_global_ids": 561,
+    "episode_v1_before": 484,
+    "episode_v1_after": 489,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Alnaelvstien: distinguish construction start 2009 from formal opening 2011-05-16; preserve legacy ID.",
+    "Akerselva: anchor 2014 Midgardsormen without claiming permanently clean water.",
+    "Cinemateket: distinguish 1984 opening from 1996 current address.",
+    "Blue plaques dated 2026-05 by Oslo Byes Vel; retain private residence boundary.",
+    "Mixed blue plaque source not added to strict file manifest until remaining three records migrated; validator applies strict contract per quality_profile."
+  ]
+}
