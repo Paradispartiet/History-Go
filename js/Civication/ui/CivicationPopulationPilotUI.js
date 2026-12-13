@@ -167,6 +167,16 @@ function refresh(){
     }
     const note=doc.createElement("p");note.textContent="Avgrensede fiktive ukeplaner og måltidspriser. Fritidsvinduer er egenaktiviteter, ikke bekreftet oppmøte. Ingen lønnsutbetaling eller reell belastning.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.householdReferences?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationHouseholdReferences";
+    const h=doc.createElement("h5");h.textContent="Husholdningenes månedlige kostnadsreferanser";section.appendChild(h);
+    for(const row of population.householdReferences.rows){
+     const p=doc.createElement("p");p.dataset.npcHousehold=row.candidate_id;
+     p.textContent=row.name+": Husleie "+row.monthly.rent_ore/100+" kr. Matreferanse "+row.monthly.food_reference_ore/100+" kr. Strøm "+row.monthly.electricity_ore/100+" kr. Transport "+row.monthly.transport_equivalent_ore/100+" kr. Delsum "+row.monthly.partial_total_ore/100+" kr. "+(row.monthly.net_salary_ore===null?"Lønnsreferanse mangler.":"Estimert nettolønn "+row.monthly.net_salary_ore/100+" kr.");section.appendChild(p);
+    }
+    const list=doc.createElement("p");list.textContent="Eksempler på ingrediensforbruk: "+population.householdReferences.rows[0].meals.map(m=>m.title+" "+(m.portion_cost_ore/100).toFixed(2)+" kr").join(" · ");section.appendChild(list);
+    const note=doc.createElement("p");note.textContent="Separate referanseberegninger, ikke betalinger, leiekontrakter eller komplett husholdningsbudsjett. Matreferansen legges ikke oppå ukens simulerte måltidsutgifter.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
