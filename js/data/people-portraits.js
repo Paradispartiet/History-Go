@@ -2,6 +2,48 @@
   "use strict";
 
   const portraits = {
+    "brit_pettersen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Brit_Pettersen_DEX_PR_014292.jpg",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "noriaki_kasai": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:20170105_VST_Bischofshofen_2734_(cropped).jpg",
+      "credit": "Ailura",
+      "license": "CC BY-SA 3.0 at",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "sara_takanashi": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sara_Takanashi_Hinterzarten2012.jpg",
+      "credit": "MartinPutz",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "stefan_kraft": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:20190302_FIS_NWSC_Seefeld_Medal_Ceremony_Stefan_Kraft_850_6737.jpg",
+      "credit": "Granada",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "anette_boe": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Anette_B%C3%B8e_(NOR)_2019.jpg",
+      "credit": "Ailura",
+      "license": "CC BY-SA 3.0 Austria",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "odd_bjorn_hjelmeset": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Odd-Bj%C3%B8rn_Hjelmeset_(NOR).jpg",
+      "credit": "Lennart Kjellman",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
     "arne_hoel": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Arne_Hoel_1948.jpg",
       "credit": "Ukjent fotograf / Norsk Bergverksmuseum",
