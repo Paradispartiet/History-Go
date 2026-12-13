@@ -4,12 +4,15 @@ const fs=require("node:fs"),path=require("node:path");
 function exercise(read,check){
 const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json",library:"data/places/by/oslo/places/deichman_bjorvika.json",games:"data/places/subkultur/oslo/house_of_nerds.json",engebret:"data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json",localLibrary:"data/places/litteratur/oslo/places_litteratur/deichman_grunerlokka.json",fitnessPark:"data/places/sport/europa/norway/urban_movement/furuset_aktivitetspark/furuset_aktivitetspark.json",pool:"data/places/sport/europa/norway/oslo_sport/toyenbadet.json",football:"data/places/sport/europa/norway/oslo_sport/daelenenga_idrettspark.json",museum:"data/places/kunst/oslo/places_kunst/nasjonalmuseet.json",opera:"data/places/scenekunst/oslo/places_scenekunst/operahuset.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
 const scripts=["js/Civication/core/civicationCalendar.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/civicationPopulationSchedule.js","js/Civication/systems/civicationPopulationTimeline.js","js/Civication/systems/civicationPopulationEncounters.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/ui/CivicationPopulationCharacterCard.js","js/Civication/ui/CivicationPopulationDirectory.js","js/Civication/systems/civicationPopulationRuntimeAdapter.js"];
+const cultureReview=JSON.parse(read("docs/civication/population-culture-event-review-20261213.json")),cultureManifest=JSON.parse(read("data/events/events_manifest.json"));
+const cultureReviewData={review:cultureReview,manifest:cultureManifest,observations:JSON.parse(read("docs/civication/population-culture-source-observations-20261213.json")),eventFiles:Object.fromEntries(cultureManifest.files.map(f=>[f.path,JSON.parse(read(f.path))]))};
+const cultureScripts=["Calendar","Flex","Choice","SharedIntentions"].map(n=>"js/Civication/systems/civicationPopulationCulture"+n+".js");
 const storage=new Map();let fail=false;
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(fail)throw Error("fixture storage failure");storage.set(k,String(v));},removeItem:k=>storage.delete(k)};
-function boot(){
+function boot(withCulture=true){
  const w={localStorage,dispatchEvent(){},addEventListener(){},CIVICATION_POPULATION_INVITATIONS_ENABLED:true};
- for(const p of scripts)new Function("window","localStorage","module","Event",read(p))(w,localStorage,undefined,class Event{});
- w.CivicationPopulationRuntimeAdapter=w.CivicationPopulationRuntimeAdapterFactory.create(w,data);
+ for(const p of [...scripts,...(withCulture?cultureScripts:[])])new Function("window","localStorage","module","Event",read(p))(w,localStorage,undefined,class Event{});
+ w.CivicationPopulationRuntimeAdapter=w.CivicationPopulationRuntimeAdapterFactory.create(w,{...data,cultureReviewData:withCulture?cultureReviewData:null});
  return w;
 }
 let w=boot();const setup=(day,minute,place="st_hanshaugen_park",phase="forenoon")=>{
@@ -20,6 +23,10 @@ const ops=()=>w.CivicationPopulationRuntimeAdapter.getEncounterOpportunities();
 const dir=()=>w.CivicationPopulationDirectory.list(w.CivicationPopulationDirectory.liveContext(w));
 check("seventy-two authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===72);
 check("no encounters without arrival",ops().length===0);
+const culture=w.CivicationPopulationRuntimeAdapter.getCultureReviewStatus();
+check("culture review loaded without activating any characters",culture.status==="review_only"&&culture.reviewedRoutines===65&&culture.sourceObservations===12&&culture.projectedCandidates===0&&culture.activeCharacters===0&&!culture.invitationExecution);
+check("optional culture review can be absent",boot(false).CivicationPopulationRuntimeAdapter.getCultureReviewStatus().status==="unavailable");
+check("culture does not modify existing pilot count",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===72);
 const met=new Set();
 for(const [d,m,phase] of [[2,1080,"evening"],[5,1050,"afternoon"],[6,600,"forenoon"],[6,660,"forenoon"],[6,720,"lunch"],[6,840,"afternoon"],[7,690,"forenoon"],[7,720,"lunch"]]){
  setup(d,m,"st_hanshaugen_park",phase);for(const o of ops())met.add(o.candidateId);
