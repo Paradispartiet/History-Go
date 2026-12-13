@@ -2,6 +2,27 @@
 (function (global) {
   "use strict";
   const area = { id: "oslo", name: "Oslo", eventPlaceIds: ["barcode", "olaf_ryes_plass"] };
+  const newspaper = "https://paradispartiet.github.io/Paradisavisa/";
+  const localNews = {
+    "artikler/2026-12-08-loekkeveien-fredsaveny-20261205.html": "Byutvikling",
+    "artikler/2026-11-05-fjernvarmelekkasje-gronland-oslo.html": "Lokalsamfunn",
+    "artikler/2026-11-10-nationaltheatret-gamle-munch-toyen.html": "Kultur",
+    "artikler/2025-10-23-arets-hage.html": "Natur og byliv"
+  };
+  function isOsloPlace(p) {
+    return typeof p?.sourceFile === "string" && /^places\/[^/]+\/oslo\//i.test(p.sourceFile);
+  }
+  function cityIds() {
+    return [...new Set([...area.eventPlaceIds, ...(Array.isArray(global.PLACES) ? global.PLACES.filter(isOsloPlace).map(p => p.id) : [])])];
+  }
+  function selectNews(items, today) {
+    const seen = new Set();
+    return items.filter(item => {
+      if (!item || !/^artikler\/[a-z0-9-]+\.html$/.test(item.url || "") || !Object.hasOwn(localNews, item.url) || !validDate(item.date) || !dateOnly(item.date) || item.date > today || !item.title || seen.has(item.url)) return false;
+      seen.add(item.url);
+      return true;
+    }).sort((a,b) => b.date.localeCompare(a.date));
+  }
   const dayFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit" });
   const dateFormat = new Intl.DateTimeFormat("nb-NO", { timeZone: "Europe/Oslo", dateStyle: "medium" });
   const timeFormat = new Intl.DateTimeFormat("nb-NO", { timeZone: "Europe/Oslo", dateStyle: "medium", timeStyle: "short" });
@@ -22,7 +43,7 @@
     if (dateOnly(end)) return end >= day(now);
     return Date.parse(end) >= +now;
   }
-  function selectEvents(events, now = new Date(), allowed = area.eventPlaceIds) {
+  function selectEvents(events, now = new Date(), allowed = cityIds()) {
     const seen = new Set();
     return events.filter(event => {
       if (!allowed.includes(event?.place_id) || !isCurrent(event, now) || !event.id || seen.has(event.id)) return false;
@@ -40,7 +61,7 @@
   }
   function nearbyIds(position) {
     if (!position || typeof global.distMeters !== "function") return [];
-    return area.eventPlaceIds.filter(id => {
+    return cityIds().filter(id => {
       const point = coords(place(id));
       return point && global.distMeters(position, point) <= 2000;
     });
@@ -61,7 +82,7 @@
     a.rel = "noopener noreferrer";
     return a;
   }
-  let dialog, trigger, locationLabel, eventsList, cityButton, nearButton, locateButton, dateFilter;
+  let dialog, trigger, locationLabel, eventsList, cityButton, nearButton, locateButton, dateFilter, newsList;
   let position = null, scope = "city", selectedPlace = "", generation = 0, openEpoch = 0, previousFocus;
   function setScope(next) {
     scope = next; selectedPlace = "";
@@ -77,7 +98,7 @@
       if (!runtime) throw new Error("Events runtime unavailable");
       if (!runtime.ready) await runtime.init();
       if (token !== generation || !dialog.open) return;
-      const allowed = selectedPlace ? area.eventPlaceIds.filter(id => id === selectedPlace) : scope === "near" ? nearbyIds(position) : area.eventPlaceIds;
+      const allowed = selectedPlace ? cityIds().filter(id => id === selectedPlace) : scope === "near" ? nearbyIds(position) : cityIds();
       const now = new Date();
       let events = selectEvents(runtime.getAll(), now, allowed);
       const today = day(now);
@@ -105,6 +126,28 @@
       }
     } catch {
       if (token === generation && dialog.open) eventsList.replaceChildren(element("p", "Arrangementene kunne ikke lastes. Lukk og åpne Her og nå for å prøve igjen."));
+    }
+  }
+  async function loadNews() {
+    const epoch = openEpoch;
+    newsList.replaceChildren(element("p", "Henter lokale artikler …"));
+    const feeds = await Promise.allSettled(["Nyhetshjul.json", "Nyhetshjul2.json", "Kulturhjul.json"].map(async file => {
+      const response = await fetch(new URL(file, newspaper), { cache: "no-store" });
+      if (!response.ok) throw new Error("News unavailable");
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("Invalid news feed");
+      return data;
+    }));
+    if (!dialog.open || epoch !== openEpoch) return;
+    const items = selectNews(feeds.flatMap(f => f.status === "fulfilled" ? f.value : []), day(new Date()));
+    newsList.replaceChildren();
+    if (feeds.some(f => f.status === "rejected")) newsList.append(element("p", "En eller flere avisstrømmer er utilgjengelige."));
+    if (!items.length) newsList.append(element("p", "Ingen lokale artikler kunne vises i dette utvalget."));
+    for (const item of items) {
+      const article = element("article", "", "hg-area-event");
+      article.append(element("p", localNews[item.url] + " · " + item.date), link(item.title, new URL(item.url, newspaper).href));
+      if (item.excerpt) article.append(element("p", item.excerpt));
+      newsList.append(article);
     }
   }
   function locate() {
@@ -159,14 +202,22 @@
     eventsList = element("div"); eventsList.setAttribute("aria-live", "polite");
     events.append(label, eventsList);
     const news = element("section");
-    news.append(element("h2", "Paradisavisa Oslo"), element("p", "Lokale nyheter og kultur. Egen Oslo-strøm er ikke koblet til ennå."), link("Åpne Paradisavisa", "https://paradispartiet.github.io/Paradisavisa/"));
+    newsList = element("div"); newsList.setAttribute("aria-live", "polite");
+    news.append(element("h2", "Paradisavisa Oslo"), element("p", "Redaksjonelt avgrenset utvalg av publiserte Oslo-saker · hele byen"), newsList, link("Åpne Paradisavisa", newspaper));
     const discover = element("section");
     discover.append(element("h2", "Oppdag Oslo"), element("p", "Historiske steder, personer, natur, ruter og merker i History Go."));
     const explore = element("button", "Åpne Utforsk");
     explore.type = "button";
     explore.addEventListener("click", () => { dialog.close(); document.getElementById("nearbyExploreToggle")?.click(); });
     discover.append(explore);
-    main.append(events, news, discover);
+    const nav = element("nav", "", "hg-area-nav");
+    nav.setAttribute("aria-label", "Oslo-forsiden");
+    for (const [label, section] of [["Hva skjer", events], ["Nyheter", news], ["Oppdag", discover]]) {
+      const button = element("button", label); button.type = "button";
+      button.addEventListener("click", () => section.scrollIntoView({block:"start"}));
+      nav.append(button);
+    }
+    main.append(nav, events, news, discover);
     dialog.append(header, locationLabel, toolbar, main);
     document.body.append(dialog);
     dialog.addEventListener("close", () => { generation++; openEpoch++; position = null; trigger.setAttribute("aria-expanded", "false"); previousFocus?.focus(); });
@@ -177,7 +228,7 @@
     if (!dialog) return false;
     const epoch = ++openEpoch;
     locateButton.disabled = false;
-    selectedPlace = area.eventPlaceIds.includes(options.placeId) ? options.placeId : "";
+    selectedPlace = cityIds().includes(options.placeId) ? options.placeId : "";
     scope = "city";
     position = null;
     locationLabel.textContent = selectedPlace ? "Arrangementer ved valgt sted. Velg Hele Oslo for byens kalender." : "Oslo er første områdeportal. Finn nærområdet hvis du ønsker det.";
@@ -187,6 +238,7 @@
     if (!dialog.open) { previousFocus = document.activeElement; dialog.showModal(); }
     trigger.setAttribute("aria-expanded", "true");
     render();
+    loadNews();
     // Only reuse an existing browser permission automatically; never prompt on open.
     if (!selectedPlace && navigator.permissions?.query) {
       navigator.permissions.query({ name: "geolocation" }).then(permission => {
@@ -195,7 +247,7 @@
     }
     return true;
   }
-  global.HGAreaPortal = { open, selectEvents, isCurrent, supportsPlace: id => area.eventPlaceIds.includes(id) };
+  global.HGAreaPortal = { open, selectEvents, isCurrent, supportsPlace: id => cityIds().includes(id), isOsloPlace, selectNews };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })(window);
