@@ -1,0 +1,37 @@
+{
+  "status": "temporary_people_integration_probe_prepared_not_run",
+  "baseline": "680522eed32c563de28720d1beda88c802a57fb1",
+  "existingPlaceIndex": 1538,
+  "existingPeopleManifest": 795,
+  "existingCivicationPeople": 1453,
+  "existingAttributions": 255,
+  "targets": [
+    {
+      "id": "balthazar_lange",
+      "placeId": "sagene_brannstasjon"
+    },
+    {
+      "id": "christian_furst",
+      "placeId": "sagene_kirke"
+    },
+    {
+      "id": "ove_ekman",
+      "placeId": "bjoelsen_skole"
+    },
+    {
+      "id": "christen_brun",
+      "placeId": "sagene_kirke"
+    }
+  ],
+  "expected": {
+    "newPeopleManifest": 799,
+    "newCivicationPeople": 1457,
+    "newAttributions": 258
+  },
+  "limitations": [
+    "Three primary place IDs are absent from the active place manifest and index. No permanent activation is safe yet.",
+    "Candidate probe only; tests not executed in connector context; source completion remains needs_research.",
+    "Christen Brun has no portrait; not approved as a curated PlaceCard member.",
+    "Existing Place and People manifest bytes restored; runner-generated outputs remain disposable. No publication."
+  ]
+}

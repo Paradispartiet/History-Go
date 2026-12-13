@@ -62,6 +62,72 @@ function probeFagverk(targets){
  return result;
 }
 
+
+const PEOPLE_MANIFEST="data/people/manifest.json", PEOPLE_INDEX="data/Civication/historyPeople_index.json", ATTRIBUTIONS="data/people/people_image_attributions.json";
+const peopleSpecs=[
+ ["by","sagene_brannstasjon","balthazar_lange"],
+ ["religion","sagene_kirke","christian_furst"],
+ ["utdanning","bjoelsen_skole","ove_ekman"],
+ ["religion","sagene_kirke","christen_brun"]
+];
+export function checkPeopleDelta(before,after,expectedIds){
+ const target=new Set(expectedIds),old=Object.values(before.categories).flat(),next=Object.values(after.categories).flat(),oldIds=new Set(old.map(x=>x.id));
+ const added=next.filter(x=>!oldIds.has(x.id)).map(x=>x.id).sort();
+ const oldUnchanged=canonical(next.filter(x=>oldIds.has(x.id)))===canonical(old);
+ const duplicates=next.filter((x,i)=>next.findIndex(y=>y.id===x.id)!==i).map(x=>x.id);
+ return {before:old.length,after:next.length,added,oldUnchanged,duplicates,passed:oldUnchanged&&!duplicates.length&&expectedIds.every(id=>!oldIds.has(id))&&added.length===target.size&&added.every(id=>target.has(id))&&after.person_count===next.length};
+}
+// Run inside the temporary Place manifest overlay, never in production.
+// Source readiness is intentionally not promoted: this checks integration only.
+function probePeople(targets,oldPayloadHashes){
+ const manifest=read(PEOPLE_MANIFEST),before=read(PEOPLE_INDEX),original=fs.readFileSync(path.join(ROOT,PEOPLE_MANIFEST)),beforeAttr=read(ATTRIBUTIONS);
+ const result={status:"temporary_people_manifest_probe",publication_allowed:false,targets:[],commands:[]};
+ const checked=(args)=>{const r=run(args);result.commands.push(r);ensure(r.status===0,args.join(" ")+" failed")};
+ try{
+  const index=read(INDEX),people=[];
+  for(const [category,placeId,id] of peopleSpecs){
+   const rel="people/"+category+"/oslo/"+placeId+"/"+id+".json",person=read("data/"+rel);
+   const claimFile="data/people/claims/"+category+"/oslo/"+placeId+"/"+id+".claims.json",claims=read(claimFile);
+   ensure(person.id===id&&person.category===category&&person.placeId===placeId&&person.places.includes(placeId),"People identity/anchor "+id);
+   ensure(index.some(x=>x.id===placeId)&&targets.some(x=>x.id===placeId),"inactive place "+placeId);
+   ensure(!manifest.files.includes(rel)&&claims.person_id===id&&claims.profile_file==="data/"+rel,"existing manifest or claim mismatch "+id);
+   ensure(claims.completion.fact_review==="passed"&&claims.completion.editorial_review==="passed","review missing "+id);
+   if(person.image)ensure(exists(person.image)&&person.image===person.cardImage&&person.imageMeta?.sourcePage&&person.imageMeta?.licenseUrl,"portrait provenance "+id);
+   else ensure(!person.cardImage,"orphan cardImage "+id);
+   people.push({id,rel,person});
+  }
+  checked(["run","audit:people-profile-canonical"]);
+  manifest.files.push(...people.map(x=>x.rel));
+  fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),JSON.stringify(manifest,null,2)+"\n");
+  checked(["run","civication:history-people:build"]);
+  checked(["run","civication:history-people:check"]);
+  result.indexDelta=checkPeopleDelta(before,read(PEOPLE_INDEX),people.map(x=>x.id));
+  ensure(result.indexDelta.passed,"Civication index preservation");
+  checked(["run","people:images:attributions:write"]);
+  const afterAttr=read(ATTRIBUTIONS),ids=new Set(people.map(x=>x.id));
+  const newAttr=afterAttr.filter(x=>ids.has(x.personId));
+  result.attributions={oldRows:beforeAttr.length,newRows:afterAttr.length,added:newAttr.map(x=>x.personId),oldUnchanged:canonical(afterAttr.filter(x=>!ids.has(x.personId)))===canonical(beforeAttr)};
+  ensure(result.attributions.oldUnchanged&&newAttr.length===3&&people.filter(x=>x.person.image).every(x=>newAttr.some(y=>y.personId===x.id&&y.file===x.person.image)),"attribution parity");
+  checked(["run","audit:people-of-places"]);
+  checked(["run","place-open:build"]);
+  checked(["run","place-open:check"]);
+  const global=fs.readdirSync(path.join(ROOT,"data/runtime/people-all")).filter(x=>/^part-\d+\.json$/.test(x)).flatMap(x=>read("data/runtime/people-all/"+x));
+  for(const x of people){
+   const matches=global.filter(y=>y.id===x.id),place=read(payloadFor(x.person.placeId));
+   const local=(place.people||[]).filter(y=>y.id===x.id);
+   const exact=matches.length===1&&local.length===1&&canonical(matches[0])===canonical(x.person)&&canonical(local[0])===canonical(x.person);
+   result.targets.push({id:x.id,placeId:x.person.placeId,globalCount:matches.length,placeCount:local.length,exact,hasPortrait:Boolean(x.person.image)});
+   ensure(exact,"People runtime parity "+x.id);
+  }
+  result.existingPayloadsUnchanged=[...oldPayloadHashes].every(([id,h])=>exists(payloadFor(id))&&digest(payloadFor(id))===h);
+  ensure(result.existingPayloadsUnchanged,"existing place payload changed");
+  result.passed=true;
+ }catch(e){result.passed=false;result.error=e.stack||String(e)}
+ finally{fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),original)}
+ result.manifestRestored=fs.readFileSync(path.join(ROOT,PEOPLE_MANIFEST)).equals(original);
+ return result;
+}
+
 function main(){
  ensure(process.env.GITHUB_ACTIONS==="true"&&process.env.AKERSELVA_DISPOSABLE_PREVIEW==="1"&&process.env.RUNNER_TEMP,"disposable CI only");
  const out=path.resolve(process.env.RUNNER_TEMP,"akerselva-place-preview");
@@ -99,6 +165,7 @@ function main(){
     report.targets.push(result);
    }
    report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
+   if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored;}
    if(!report.technical_pass)process.exitCode=1;
   }finally{fs.writeFileSync(path.join(ROOT,MANIFEST),beforeManifest)}
  }catch(e){report.error=e.stack||String(e);report.technical_pass=false;process.exitCode=1}
