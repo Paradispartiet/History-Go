@@ -108,5 +108,44 @@ function planMeetings(input,discover){
   return {ok:true,pairs,windows,counts,profile_count:links.profile_count,live_activation:false,relationship_change:false,send_invitation:false};
  }catch(e){return fail("planning_unavailable");}
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities)});
+/** @param {any} input */
+function reviewWindows(input){
+ const {plan,population,meetingBindings,anchor,enabled}=input||{};
+ const fail=()=>({ok:false,rows:[],eligible:[],live_activation:false});
+ if(enabled!==true||!plan?.ok||!Array.isArray(plan.windows)||!Array.isArray(population)||!Array.isArray(meetingBindings)||typeof anchor!=="string")return fail();
+ const rows=[];
+ for(const w of plan.windows){
+  const reason=[];
+  const routines=w.occurrence_ids.map((id,i)=>{
+   const prefix="population:"+anchor+":",member=w.members[i]?.candidate_id;
+   if(typeof id!=="string"||!id.startsWith(prefix))return null;
+   const tail=id.slice(prefix.length),split=tail.indexOf(":"),day=Number(tail.slice(0,split)),routineId=tail.slice(split+1);
+   const person=population.find(p=>p.candidate_id===member),routine=person?.routines.find(r=>r.routine_id===routineId);
+   const matches=meetingBindings.filter(b=>b.candidate_id===member&&b.routine_id===routineId&&b.activity===routine?.activity);
+   return routine&&Number.isSafeInteger(day)&&day>=1?{day,routine,person,binding:matches.length===1?matches[0]:null}:null;
+  });
+  if(routines.length!==2||routines.some(r=>!r))return fail();
+  if(routines.some(r=>!r.binding))reason.push("missing_pilot_binding");
+  const arena=routines.every(r=>r.binding&&r.binding.meetingPlace===routines[0].binding?.meetingPlace)?routines[0].binding.meetingPlace:null;
+  if(!arena)reason.push("concrete_meeting_area_unconfirmed");
+  // Only the garden's existing low-threshold public arrival policy is approved for this first pair pilot.
+  // Other venues retain their current player-facing rules and require separate NPC review.
+  if(w.place_id!=="botanisk_hage")reason.push("venue_policy_review_required");
+  if(w.place_id==="furuset_aktivitetspark"&&![4,5,6,7,8,9,10].includes(Number(w.game_date.slice(5,7))))reason.push("outside_simulation_season");
+  if(w.place_id==="salt_oslo")reason.push("venue_suspended");
+  if(w.place_id==="botanisk_hage"){
+   const close=[4,5,6,7,8,9].includes(Number(w.game_date.slice(5,7)))?1260:1020;
+   const starts=routines.map(r=>{const [h,m]=r.routine.start.split(":").map(Number);return h*60+m;});
+   if(routines.some((r,i)=>starts[i]<420||starts[i]+r.routine.duration_minutes>close))reason.push("outside_simulated_hours");
+   if(routines.some(r=>r.person.candidate_id==="candidate_private_b02_003"&&Math.floor((r.day-1)/7)%2===1))reason.push("family_weekend");
+   if(Math.min(...starts.map((s,i)=>s+Math.min(10,routines[i].routine.duration_minutes)))-Math.max(...starts)<5)reason.push("arrival_windows_do_not_overlap");
+   const approved=["candidate_health_b04_013","candidate_private_b02_003"].sort().join("|");
+   if(w.members.map(m=>m.candidate_id).sort().join("|")!==approved)reason.push("private_availability_review_required");
+  }
+  const eligible=reason.length===0;
+  rows.push({...w,meeting_place_id:arena,review_status:eligible?"approved_fictional_arrival_candidate":"held",reasons:reason,live_activation:false,relationship_change:false,send_invitation:false});
+ }
+ return {ok:true,rows,eligible:rows.filter(r=>r.review_status==="approved_fictional_arrival_candidate"),live_activation:false,send_invitation:false};
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows});
 });
