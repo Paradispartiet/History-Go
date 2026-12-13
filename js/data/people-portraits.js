@@ -2,6 +2,21 @@
   "use strict";
 
   const portraits = {
+    "ulrik_frederik_gyldenlove": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Frans_van_Mieris_(I)_-_Portr%C3%A6t_af_grev_Ulrik_Frederik_Gyldenl%C3%B8ve_(1638-1704)%2C_1662%2C_KMSsp565.jpg",
+      "credit": "Frans van Mieris den eldre / Statens Museum for Kunst (KMSsp565)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP.",
+      "assetKind": "illustration"
+    },
+    "vilhelm_dybwad": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Vilhelm-dybwad.png",
+      "credit": "Christoffer Gade Rude / Oslo Museum (OB.F12819æ)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
     "marit_moum_aune": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Marit_Moum_Aune.jpg",
       "credit": "Trond Rømo",
