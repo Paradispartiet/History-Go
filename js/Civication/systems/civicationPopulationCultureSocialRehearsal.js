@@ -99,5 +99,34 @@ function agreement(input,readFollowup){
   return {ok:true,...record};
  }catch(e){return fail("agreement_unavailable");}
 }
-return Object.freeze({converse,followup:input=>followup(input,converse),agreement:input=>agreement(input,x=>followup(x,converse))});
+/** @param {any} input @param {Function} readAgreement */
+function secondConversation(input,readAgreement){
+ const {clockMinute,storage,engine,secondActivity,enabled}=input||{};
+ const fail=()=>({ok:false,live_activation:false,player_relationship_changed:false});
+ if(enabled!==true||!Number.isSafeInteger(clockMinute)||clockMinute<15660||!Array.isArray(secondActivity)||typeof readAgreement!=="function")return fail();
+ try{
+  const agreement=readAgreement(input);
+  if(!agreement.ok)return fail();
+  const key="hg_civi_population_culture_second_conversation_v1:2026-12-13";
+  const base=JSON.parse(storage.getItem("hg_civi_population_culture_social_followup_v1:2026-12-13")).relationship;
+  const messageId="fixture_maja_camilla_second_film_conversation_20261223";
+  const message={id:messageId,friendId:base.friendId,actionId:"approach",phase:"evening",locationId:"place:cinemateket_oslo"};
+  const reply={messageId,friendId:base.friendId,actionId:"approach",responseId:"reply",phase:"evening",locationId:message.locationId};
+  const relationship=engine.updateRelationshipFromSocialResponse(message,reply,base);
+  const dialogue=[{speaker:"Maja Bektas",text:"Så hyggelig at vi fikk til en ny filmkveld."},{speaker:"Camilla Bako",text:"Ja, og fint at vi fant en visning begge hadde råd til."}];
+  const record={schema:"civication_culture_second_conversation_v1",mode:"fictional_test_only",event_id:agreement.event_id,relationship,dialogue};
+  const raw=storage.getItem(key),serialized=JSON.stringify(record);
+  if(raw!==null&&raw!==serialized)return fail();
+  if(raw===null){
+   if(clockMinute>=15670||agreement.members.some(m=>secondActivity.filter(r=>r.candidate_id===m.candidate_id&&r.event_id===agreement.event_id&&r.status==="returning"&&r.charged_ore===m.planned_cost_ore&&r.remaining_ore===m.balance_ore-m.planned_cost_ore&&r.live_activation===false).length!==1))return fail();
+   if(storage.getItem(key)!==null)return fail();
+   storage.setItem(key,serialized);
+   if(storage.getItem(key)!==serialized)return fail();
+  }
+  const s=engine.buildRelationshipSummary(relationship);
+  return {ok:true,dialogue,stage:s.relationshipStage,stageLabel:s.stageLabel,relationshipLevel:s.relationshipLevel,historyCount:s.historyCount,live_activation:false,player_relationship_changed:false,send_invitation:false};
+ }catch(e){return fail();}
+}
+const readAgreement=input=>agreement(input,x=>followup(x,converse));
+return Object.freeze({converse,followup:input=>followup(input,converse),agreement:readAgreement,secondConversation:input=>secondConversation(input,readAgreement)});
 });
