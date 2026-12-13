@@ -63,6 +63,18 @@ function refresh(){
    for(const member of population.agreement.members){const p=doc.createElement("p");p.textContent=member.name+": planlagt "+member.planned_cost_ore/100+" kr av "+member.balance_ore/100+" kr.";agreement.appendChild(p);}
    const n=doc.createElement("p");n.textContent="Gjensidig testavtale. Ingen betaling eller billettbestilling.";agreement.appendChild(n);area.appendChild(agreement);
   }
+  if(population?.secondActivity?.length){
+   const section2=doc.createElement("section");section2.id="civiPopulationSecondCultureActivity";
+   const h=doc.createElement("h5");h.textContent="Gjennomføring av den nye filmkvelden";section2.appendChild(h);
+   for(const r of population.secondActivity){const p=doc.createElement("p");p.dataset.secondCultureCandidate=r.candidate_id;p.textContent=r.name+": "+(labels[r.status]||"Utilgjengelig")+(Number.isSafeInteger(r.remaining_ore)?". Gjenværende budsjett: "+r.remaining_ore/100+" kr. Gjennomført: "+r.completed+".":"");section2.appendChild(p);}
+   area.appendChild(section2);
+  }
+  if(population?.secondConversation?.ok){
+   const chat=doc.createElement("section");chat.id="civiPopulationSecondCultureConversation";
+   const h=doc.createElement("h5");h.textContent="Samtale etter andre filmkveld";chat.appendChild(h);
+   for(const line of population.secondConversation.dialogue){const p=doc.createElement("p");p.textContent=line.speaker+": "+line.text;chat.appendChild(p);}
+   const relation=doc.createElement("p");relation.textContent="Relasjon: "+population.secondConversation.stageLabel+". Samtaler: "+population.secondConversation.historyCount+".";chat.appendChild(relation);area.appendChild(chat);
+  }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
  }
  const body=doc.createElement("div");body.innerHTML=card?context.card.render(card):dir.render(rows);section.appendChild(body);
