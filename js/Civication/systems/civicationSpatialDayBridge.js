@@ -2172,13 +2172,13 @@
       const { walking, latestDeparture } = quote, slack = latestDeparture - clock.currentMinutes;
       const title = (p.kind === "park_walk" ? "gåturen" : "avtalen") + (p.friendName ? " med " + p.friendName : "");
       return [{ id: p.id, dayIndex: p.dayIndex, title, latestDeparture, currentMinute: clock.currentMinutes,
-        agendaStatus: slack < 0 ? "late" : walking === 0 ? "arrived" : slack === 0 ? "depart_now" : slack <= 20 ? "depart_soon" : "later" }];
+        agendaStatus: walking === 0 ? "arrived" : slack < 0 ? "late" : slack === 0 ? "depart_now" : slack <= 20 ? "depart_soon" : "later" }];
     });
   }
 
-  function starterWalkDeparture() {
-    const first = acceptedSocialWalks().find(a => isPlannedParkWalk(a) && !a.completed && a.timeState !== "elapsed");
-    return first ? nonCultureSocialDepartures([first]) : [];
+  function notifySocialDepartures(walks = acceptedSocialWalks()) {
+    const appointments = walks.filter(p => isPlannedParkWalk(p) || isSaraHomeVisit(p));
+    return notifyCultureDepartures(nonCultureSocialDepartures(appointments));
   }
 
   function friendInitiatives(){
@@ -2378,7 +2378,7 @@
       catalog.ensureLoaded?.();
     }
     if(starter) loadPlannedWalkMap();
-    notifyCultureDepartures(starterWalkDeparture());
+    notifySocialDepartures(walks);
     if (old && old.innerHTML === html) return true;
     // A player-agenda refresh may change a warning without changing the
     // focused action. Keep that same button in the keyboard flow.
@@ -2751,6 +2751,7 @@
     friendInitiatives,
     friendInitiativesHtml,
     notifyCultureDepartures,
+    notifySocialDepartures,
     setCulturePlan,
     cultureEventsHtml,
     cultureEventQuote,

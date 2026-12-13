@@ -383,6 +383,16 @@ async function saraHomeVisit(outcome){
    assert.equal(getPublicPlace(home),undefined);
    const trips=travel.getState().travelLog.length;
    cal.setClock({phase:"evening",currentMinutes:1150});
+   const notices=[];
+   window.showToast=(message, duration, options)=>{ notices.push(message); options.onShown(); };
+   for(const [minute, expected] of [[1149,"Snart tid for avreise"],[1150,"Dra nå til"],[1151,"Du rekker ikke"]]){
+     cal.setClock({currentMinutes:minute});
+     assert.equal(bridge.notifySocialDepartures(),1);
+     assert.ok(notices.at(-1).startsWith(expected));
+     assert.ok(notices.at(-1).includes("Sara"));
+     assert.equal(bridge.notifySocialDepartures(),0);
+   }
+   cal.setClock({currentMinutes:1150});
    const exact=bridge.afterShiftRoutePlan();
    assert.equal(exact.appointment.latestDeparture,1150);
    assert.equal(exact.direct.arrivalMinute,1200);
