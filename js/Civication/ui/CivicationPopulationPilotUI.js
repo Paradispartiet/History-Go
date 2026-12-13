@@ -41,6 +41,13 @@ function refresh(){
    shared.textContent="Samme simulerte arrangement: "+group.members.join(" og ")+". Ingen automatisk relasjonsendring.";
    area.appendChild(shared);
   }
+  if(population?.conversation?.ok){
+   const chat=doc.createElement("section");chat.id="civiPopulationCultureConversation";chat.setAttribute("aria-label","Fiktiv samtale etter filmen");
+   const heading=doc.createElement("h5");heading.textContent="Samtale etter filmen";chat.appendChild(heading);
+   for(const line of population.conversation.dialogue){const p=doc.createElement("p");p.textContent=line.speaker+": "+line.text;chat.appendChild(p);}
+   const relation=doc.createElement("p");relation.textContent="Relasjon mellom karakterene: "+population.conversation.stageLabel+". Samtaler: "+population.conversation.historyCount+".";chat.appendChild(relation);
+   area.appendChild(chat);
+  }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
  }
  const body=doc.createElement("div");body.innerHTML=card?context.card.render(card):dir.render(rows);section.appendChild(body);
