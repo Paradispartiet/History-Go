@@ -479,7 +479,14 @@
           cultureRehearsal=await response.json();
         }catch(error){console.warn("[CivicationShellLoader] culture rehearsal unavailable",error);}
       }
-      w.CivicationPopulationRuntimeAdapter=w.CivicationPopulationRuntimeAdapterFactory.create(w,{...data,cultureReviewData,cultureRehearsal});
+      let householdConfig=null;
+      if(cultureRehearsal){
+        try{
+          const response=await w.fetch("data/Civication/economy/nok-budget-prototype-2026.json");
+          if(response.ok)householdConfig=await response.json();
+        }catch(error){console.warn("[CivicationShellLoader] household references unavailable",error);}
+      }
+      w.CivicationPopulationRuntimeAdapter=w.CivicationPopulationRuntimeAdapterFactory.create(w,{...data,cultureReviewData,cultureRehearsal,householdConfig});
       w.CIVICATION_POPULATION_INVITATIONS_ENABLED=true;
       w.CivicationPopulationPilotUI.start();
       return true;
