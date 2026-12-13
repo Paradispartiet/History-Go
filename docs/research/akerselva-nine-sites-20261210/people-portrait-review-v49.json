@@ -1,0 +1,46 @@
+{
+  "status": "inactive_people_portrait_source_review",
+  "baseline": "ec8a37e84b29153a1456453d55d8584562409543",
+  "observedMain": "07f81e96ae34ef9385d7d17fd94fdacb95e2812b",
+  "v47CI": {
+    "head": "68ea3c76922dc5f1357aff18cfcbf33181cb8780",
+    "success": 30,
+    "failure": 1,
+    "run": 49046671058,
+    "blockingError": "metadata_mismatch: metadataSnapshot.externalLinks samsvarer ikke med place-filen.",
+    "artifact": 16648607161,
+    "affectedPacket": "not identified in console log"
+  },
+  "oveEkman": {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hans_Heyerdahl_Portrett_av_Ove_Ekman_OB.00560.jpg",
+    "secondarySource": "https://www.wikidata.org/wiki/File:Hans_Heyerdahl_Portrett_av_Ove_Ekman_OB.00560.jpg",
+    "artist": "Hans Heyerdahl",
+    "photographer": "Rune Aakvik",
+    "collection": "Oslo Museum",
+    "inventory": "OB.00560",
+    "year": 1898,
+    "license": "CC BY-SA 3.0",
+    "candidateBlob": "6ffc00a91df1143bce32d3081cf7f85436f03cc3",
+    "sourceSha256PreviouslyRecorded": "f31b9c50f2a2467a121c60766d6e4ab40a2125e49230617e9b7b876099d057c2",
+    "review": "Direct Commons page accessible; subject, medium, attribution and license confirmed; existing WebP visually inspected. Original SHA256 inherited from V47, not recomputed in this review. Direct museum catalog inaccessible.",
+    "active": false
+  },
+  "christenBrun": {
+    "status": "unresolved",
+    "review": "Norsk kunstnerleksikon confirms painter 1828–1905; Commons search returned paintings by him, not verified portraits of him.",
+    "sources": [
+      "https://nkl.snl.no/Christen_Brun",
+      "https://commons.wikimedia.org/wiki/Category:Christen_Brun"
+    ]
+  },
+  "counts": {
+    "canonicalProfiles": 4,
+    "reviewedPortraits": 3,
+    "manifestChanges": 0
+  },
+  "remaining": [
+    "Identify affected production packet from CI artifact; reconcile with current main and ownership before changing metadata.",
+    "Fresh identity and anchor checks; full People manifest, schema, runtime and PlaceCard QA before activation.",
+    "Find verified portrait of Christen Brun; no substituted portrait."
+  ]
+}
