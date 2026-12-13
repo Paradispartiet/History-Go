@@ -654,7 +654,7 @@ function dailyRhythm(input){
  }
  const events=journal.filter(e=>e.status==="simulated_completed").map(e=>({...e,mode:"fictional_test_only",completed:true}));
  const needs=projectNeeds({candidate,initial,events,clockMinute,enabled});
- if(!needs.ok)return fail(needs.reason);
+ if(!needs.ok||!("energy" in needs)||!("social_need" in needs)||!("interests" in needs))return fail("invalid_needs_projection");
  let hunger=initial.hunger,last=plan.day_start;
  const clamp=n=>Math.max(0,Math.min(100,n));
  for(const e of events){hunger=clamp(hunger+(e.end_minute-last)/12);if(e.kind==="meal")hunger=clamp(hunger-35);last=e.end_minute;}
