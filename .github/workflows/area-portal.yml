@@ -9,6 +9,9 @@ on:
       - 'scripts/verify-area-portal.mjs'
       - '.github/workflows/area-portal.yml'
   workflow_dispatch:
+concurrency:
+  group: area-portal-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
