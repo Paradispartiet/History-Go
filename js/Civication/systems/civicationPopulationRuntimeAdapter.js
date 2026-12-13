@@ -193,10 +193,34 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
    if(!selection)return off();
    const now=getAbsoluteMinute();
    if(now===null||now<2160)return {status:"not_yet_scheduled",live_activation:false};
-   const result=store.tickCharacter({calendar:cal,storage:w.localStorage,selection,authorization:{mode:"fictional_test_only",approved:true,candidate_id:candidate.candidate_id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,budget_ore:spec.budget*100}});
+   const result=store.tickCharacter({calendar:cal,storage:w.localStorage,selection,readHistorical:true,authorization:{mode:"fictional_test_only",approved:true,candidate_id:candidate.candidate_id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,budget_ore:spec.budget*100}});
    if(!result.ok)return {status:"held",reason:result.reason,live_activation:false};
    return {status:result.record.status,candidate_id:candidate.candidate_id,event_id:event.event_id,name:candidate.name,title:event.title,remaining_ore:result.remaining_ore,charged_ore:result.record.charged_ore,completed:result.completed_event_ids.length,live_activation:false};
   }catch(error){return off();}
+ }
+ // Reuse the same character ledger for the accepted second activity.
+ function getAgreedCultureExecution(agreement){
+  if(!agreement?.ok||agreement.mode!=="fictional_test_only"||agreement.status!=="mutually_agreed_simulation"||agreement.live_activation!==false||agreement.booking!==false||agreement.charged!==false)return [];
+  const cal=w.CivicationCalendar,choice=w.CivicationPopulationCultureChoice,store=w.CivicationPopulationCultureRehearsalStore,now=getAbsoluteMinute();
+  if(cal?.getGameDate?.(1)!=="2026-12-13"||!choice||!store||now===null||now<12600||!Array.isArray(agreement.members)||agreement.members.length!==2)return [];
+  return agreement.members.map(member=>{
+   const held=()=>({candidate_id:member.candidate_id,name:member.name,status:"held",live_activation:false});
+   try{
+    const spec=rehearsalProfiles.find(s=>s.id===member.candidate_id);
+    const candidate=population.find(p=>p.candidate_id===member.candidate_id);
+    if(!spec||!candidate||!Number.isSafeInteger(member.balance_ore)||!Number.isSafeInteger(member.planned_cost_ore)||member.planned_cost_ore<0||member.balance_ore<member.planned_cost_ore)return held();
+    const occurrences=w.CivicationPopulationTimeline.occurrences([candidate],"2026-12-13",9,12);
+    const occurrence=occurrences.find(o=>o.game_date==="2026-12-23"&&o.routine_id===spec.id+":0"&&o.activity===spec.activity&&o.start_absolute_minute===15540);
+    if(!occurrence)return held();
+    const event={event_id:agreement.event_id,place_id:agreement.place_id,title:agreement.title,start_absolute_minute:agreement.start_absolute_minute,end_absolute_minute:agreement.end_absolute_minute,status:"canonical_reviewed",source_verified:true,interest_match_confirmed:true,end_verified:true};
+    const clearance={candidate_id:spec.id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,flexibility_approved:true,private_constraints_cleared:true,work_and_care_cleared:true,access_confirmed:true,timeline_complete:true,travel_before_minutes:30,travel_after_minutes:30,available_from:15510,available_through:15690,budget_nok:member.balance_ore/100,price_nok:member.planned_cost_ore/100,travel_cost_nok:0,price_verified:true,travel_verified:true};
+    const selection=choice.choose({candidate,occurrence,options:[{event,clearance,tags_reviewed:true,interest_tags:[spec.interest]}],timeline:occurrences,clockMinute:12600,preferences:{candidate_id:spec.id,reviewed:true,interests:[{tag:spec.interest,weight:90}]},history:{candidate_id:spec.id,complete:true,completed_event_ids:[spec.eventId]}});
+    if(!selection)return held();
+    const r=store.tickCharacter({calendar:cal,storage:w.localStorage,selection,authorization:{mode:"fictional_test_only",approved:true,candidate_id:spec.id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,budget_ore:spec.budget*100}});
+    if(!r.ok)return held();
+    return {candidate_id:spec.id,name:candidate.name,event_id:event.event_id,title:event.title,status:r.record.status,remaining_ore:r.remaining_ore,charged_ore:r.record.charged_ore,completed:r.completed_event_ids.length,live_activation:false};
+   }catch(error){return held();}
+  });
  }
  function getCultureRehearsalPopulation(){
   if(!enabled()||new URLSearchParams(w.location?.search||"").get("cultureRehearsal")!=="1")return {rows:[],sharedAttendance:[],live_activation:false};
@@ -207,7 +231,9 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const conversation=w.CivicationCalendar?.getGameDate?.(1)==="2026-12-13"&&social?social.converse({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,enabled:true}):null;
   const followup=conversation?.ok&&social?.followup?social.followup({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,enabled:true}):null;
   const agreement=followup?.ok&&social?.agreement?social.agreement({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,enabled:true,population,timeline:w.CivicationPopulationTimeline,choice:w.CivicationPopulationCultureChoice}):null;
-  return {rows,sharedAttendance,conversation,followup,agreement,live_activation:false,relationship_change:false,send_invitation:false};
+  const secondActivity=getAgreedCultureExecution(agreement);
+  const secondConversation=agreement?.ok&&social?.secondConversation?social.secondConversation({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,secondActivity,enabled:true,population,timeline:w.CivicationPopulationTimeline,choice:w.CivicationPopulationCultureChoice}):null;
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
