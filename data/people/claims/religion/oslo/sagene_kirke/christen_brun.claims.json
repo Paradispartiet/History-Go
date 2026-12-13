@@ -1,0 +1,135 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "christen_brun",
+  "profile_file": "data/people/religion/oslo/sagene_kirke/christen_brun.json",
+  "identity": {
+    "canonical_identity": "Christen Brun (1828–1905), maler og konservator, ikke biskopen med samme navn.",
+    "name_variants": [
+      "Christen Brun"
+    ],
+    "not": [
+      "Biskopen Christen Brun"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "identity",
+      "claim": "Christen Brun (1828–1905) var maler og konservator.",
+      "source_url": "https://nkl.snl.no/Christen_Brun",
+      "source_location": "Faktaboks",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "education",
+      "claim": "Brun studerte ved kunstakademiet i Düsseldorf 1848–1850.",
+      "source_url": "https://nkl.snl.no/Christen_Brun",
+      "source_location": "Utdannelse",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "sagene",
+      "claim": "Brun malte Nedtakelsen fra korset for Sagene kirke i 1891 som kopi etter Rubens.",
+      "source_url": "https://nkl.snl.no/Christen_Brun",
+      "source_location": "Offentlige arbeider, Sagene, Kristiania (1891)",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "antwerp",
+      "claim": "Alterbildet i Sagene kirke er Bruns kopi etter altertavlen i katedralen i Antwerpen.",
+      "source_url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+      "source_location": "Avsnitt om altertavla",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "vestre_aker",
+      "claim": "Brun malte Kristi oppstandelse for Vestre Aker kirke i 1857.",
+      "source_url": "https://nkl.snl.no/Christen_Brun",
+      "source_location": "Offentlige arbeider, Vestre Aker",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "identity"
+    ],
+    "placeId": [
+      "sagene"
+    ],
+    "places[sagene_kirke]": [
+      "sagene"
+    ],
+    "tags": [
+      "sagene",
+      "vestre_aker"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "sagene",
+          "vestre_aker"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "education"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "sagene"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "antwerp"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "vestre_aker"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "5/5",
+    "fact_review": "pending",
+    "editorial_review": "pending",
+    "source_verified_at": "2026-12-13",
+    "validator_version": "1.0.0",
+    "current_status": "needs_research"
+  }
+}
