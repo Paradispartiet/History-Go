@@ -72,3 +72,17 @@ test("insufficient planning lead time prevents proposed group meeting",()=>asser
 test("overlapping host commitment prevents proposed group meeting",()=>{const f=groupFixture();assert.equal(groupPlans({...f,timeline:{occurrences:(...args)=>[...timelinePlan.occurrences(...args),{candidate_id:"candidate_health_b04_008",start_absolute_minute:15470,end_absolute_minute:15500}]}}).groups.length,0);});
 test("disabled group planner has no effects",()=>assert.equal(groupPlans({...groupFixture(),enabled:false}).ok,false));
 test("duplicate proposed routine fails group planning",()=>{const f=groupFixture();assert.equal(groupPlans({...f,proposals:{...f.proposals,rows:[...f.proposals.rows,f.proposals.rows[0]]}}).ok,false);});
+
+const {introducePoetryGroup}=require("../js/Civication/systems/civicationPopulationSocialNetwork.js");
+function introductionFixture(){
+ const f=extendedFixture();const first=additionalArrivalInteractions(f.input);
+ const second=additionalArrivalInteractions({...f.input,clockMinute:14045,review:poetryNextReview});
+ const network=replayRehearsal({...replayInput,clockMinute:14045,additionalInteractions:second});
+ const meetingBindings=[...extendedBindings,...planProposals.rows.filter(r=>r.routine_id==="candidate_private_b02_015:0").map(r=>({...r,meetingPlace:"deichman_bjorvika"}))];
+ return {bag:f.bag,first,second,input:{...planInput,storage:f.input.storage,meetingBindings,network,clockMinute:14045}};
+}
+test("group introduction needs prior approval and creates two independent social edges only after completion",()=>{const f=introductionFixture();assert.equal(introducePoetryGroup(f.input).status,"agreed");assert.equal(f.bag.size,3);assert.equal(introducePoetryGroup({...f.input,clockMinute:15480}).status,"in_progress");assert.deepEqual(introducePoetryGroup({...f.input,clockMinute:15494}).interactions,[]);const r=introducePoetryGroup({...f.input,clockMinute:15495});assert.equal(r.status,"completed");assert.equal(r.interactions.length,2);const graph=replayRehearsal({...replayInput,clockMinute:15495,additionalInteractions:[...f.second,...r.interactions]});assert.ok(graph.ok);assert.deepEqual(graph.relations.map(x=>x.relationshipLevel).sort(),[1,1,2]);assert.equal(f.bag.size,4);assert.deepEqual(introducePoetryGroup({...f.input,clockMinute:16000}),r);assert.equal(f.bag.size,4);assert.equal(introducePoetryGroup({...f.input,clockMinute:15494}).ok,false);});
+test("group introduction cannot be backfilled after missed approval",()=>{const f=introductionFixture();assert.equal(introducePoetryGroup({...f.input,clockMinute:15495}).ok,false);assert.equal(f.bag.size,2);});
+test("group introduction requires the earlier acquaintance",()=>{const f=introductionFixture();const network=replayRehearsal({...replayInput,clockMinute:14045,additionalInteractions:f.first});assert.equal(introducePoetryGroup({...f.input,network}).ok,false);});
+test("group introduction rejects unbound guests and disabled simulation",()=>{const f=introductionFixture();assert.equal(introducePoetryGroup({...f.input,meetingBindings:[]}).ok,false);assert.equal(introducePoetryGroup({...f.input,enabled:false}).ok,false);});
+test("missed group completion window does not create social edges",()=>{const f=introductionFixture();assert.ok(introducePoetryGroup(f.input).ok);assert.equal(introducePoetryGroup({...f.input,clockMinute:15500}).ok,false);assert.equal(f.bag.size,3);});
