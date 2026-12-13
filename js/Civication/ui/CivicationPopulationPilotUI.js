@@ -157,6 +157,16 @@ function refresh(){
     section.appendChild(journal);
     const note=doc.createElement("p");note.textContent="Én særskilt definert testdag. Aktiviteter beregnes fra spillklokken; ingen faktisk arbeidstid, reise, måltidskjøp eller betaling.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.weeklyRhythm?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationWeeklyRhythm";
+    const h=doc.createElement("h5");h.textContent="Individuelle testuker – 11.–17. januar";section.appendChild(h);
+    for(const row of population.weeklyRhythm.rows){
+     const p=doc.createElement("p");p.dataset.npcWeeklyRhythm=row.candidate_id;
+     const day=row.days[row.days.length-1];
+     p.textContent=row.name+": "+row.days.filter(d=>d.completed_count===d.journal.length).length+"/7 avsluttede døgn. "+(day.current?"Pågår: "+day.current.label+". ":"")+"Simulerte måltidsutgifter: "+row.spent_ore/100+" kr. Rest av ukebudsjett: "+row.balance_ore/100+" kr. Overskudd: "+row.needs.energy+"/100. Sult: "+row.hunger+"/100.";section.appendChild(p);
+    }
+    const note=doc.createElement("p");note.textContent="Avgrensede fiktive ukeplaner og måltidspriser. Fritidsvinduer er egenaktiviteter, ikke bekreftet oppmøte. Ingen lønnsutbetaling eller reell belastning.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
