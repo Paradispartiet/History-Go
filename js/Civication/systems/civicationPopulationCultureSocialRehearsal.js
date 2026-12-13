@@ -60,5 +60,44 @@ function followup(input,firstConversation){
   return {ok:true,mode:"fictional_test_only",dialogue,proposal,stage:summary.relationshipStage,stageLabel:summary.stageLabel,relationshipLevel:summary.relationshipLevel,historyCount:summary.historyCount,live_activation:false,player_relationship_changed:false,send_invitation:false};
  }catch(e){return unavailable();}
 }
-return Object.freeze({converse,followup:input=>followup(input,converse)});
+/** @param {any} input @param {Function} readFollowup */
+function agreement(input,readFollowup){
+ const {clockMinute,rows,storage,enabled,engine,choice,population,timeline}=input||{};
+ const fail=reason=>({ok:false,reason,live_activation:false,booking:false,charge_player:false});
+ if(enabled!==true||!Number.isSafeInteger(clockMinute)||clockMinute<12600||!Array.isArray(rows)||!Array.isArray(population)||typeof timeline?.occurrences!=="function"||typeof choice?.choose!=="function"||typeof readFollowup!=="function")return fail("not_ready");
+ const follow=readFollowup({clockMinute,rows,storage,enabled,engine});
+ if(!follow.ok||follow.relationshipLevel<2||follow.proposal?.id!=="fixture_camilla_maja_next_filmclub_20261223")return fail("no_mutual_initiative");
+ const ids=["candidate_health_b04_006","candidate_culture_b06_017"],key="hg_civi_population_culture_agreement_v1:2026-12-13";
+ const candidates=ids.map(id=>population.find(p=>p.candidate_id===id));
+ const members=ids.map(id=>rows.filter(r=>r.candidate_id===id&&r.status==="completed"&&r.event_id==="fixture_maja_film_20261216"&&r.completed===1&&r.live_activation===false));
+ if(candidates.some(c=>!c)||members.some(m=>m.length!==1||!Number.isSafeInteger(m[0].remaining_ore)||m[0].remaining_ore<0))return fail("prior_activity_not_complete");
+ // Fictional alternatives, NOT a listing of actual screenings or offers.
+ const alternatives=[{event_id:"fixture_shared_film_premium_20261223",title:"Filmklubb – testvisning A",price:110,start:15540,end:15660},{event_id:"fixture_shared_film_budget_20261223",title:"Filmklubb – testvisning B",price:70,start:15540,end:15660}];
+ try{
+  const plans=alternatives.map(option=>{
+   const selections=candidates.map((candidate,i)=>{
+    const occurrences=timeline.occurrences([candidate],"2026-12-13",9,12);
+    const occurrence=occurrences.find(o=>o.game_date==="2026-12-23"&&o.routine_id===candidate.candidate_id+":0"&&o.start_absolute_minute===15540&&o.activity===(i===0?"filmklubb":"filmvisning"));
+    if(!occurrence)return null;
+    const tag=i===0?"film":"filmvisning";
+    const event={event_id:option.event_id,place_id:"cinemateket_oslo",title:option.title,start_absolute_minute:option.start,end_absolute_minute:option.end,status:"canonical_reviewed",source_verified:true,interest_match_confirmed:true,end_verified:true};
+    const clearance={candidate_id:candidate.candidate_id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,flexibility_approved:true,private_constraints_cleared:true,work_and_care_cleared:true,access_confirmed:true,timeline_complete:true,travel_before_minutes:30,travel_after_minutes:30,available_from:15510,available_through:15690,budget_nok:members[i][0].remaining_ore/100,price_nok:option.price,travel_cost_nok:0,price_verified:true,travel_verified:true};
+    return choice.choose({candidate,occurrence,options:[{event,clearance,tags_reviewed:true,interest_tags:[tag]}],timeline:occurrences,clockMinute:12600,preferences:{candidate_id:candidate.candidate_id,reviewed:true,interests:[{tag,weight:90}]},history:{candidate_id:candidate.candidate_id,complete:true,completed_event_ids:["fixture_maja_film_20261216"]}});
+   });
+   return {option,selections};
+  }).filter(p=>p.selections.every(Boolean)).sort((a,b)=>a.option.price-b.option.price||a.option.event_id.localeCompare(b.option.event_id));
+  if(!plans.length)return fail("no_mutually_affordable_activity");
+  const selected=plans[0],record={schema:"civication_culture_agreement_v1",mode:"fictional_test_only",proposal_id:follow.proposal.id,event_id:selected.option.event_id,title:selected.option.title,place_id:"cinemateket_oslo",date:"2026-12-23",start_absolute_minute:selected.option.start,end_absolute_minute:selected.option.end,members:ids.map((id,i)=>({candidate_id:id,name:candidates[i].name,balance_ore:members[i][0].remaining_ore,planned_cost_ore:selected.option.price*100})),status:"mutually_agreed_simulation",booking:false,charged:false,charge_player:false,live_activation:false};
+  const raw=storage.getItem(key),serialized=JSON.stringify(record);
+  if(raw!==null&&raw!==serialized)return fail("agreement_changed_or_corrupt");
+  if(raw===null){
+   if(clockMinute>=15510)return fail("decision_window_closed");
+   if(storage.getItem(key)!==null)return fail("storage_changed");
+   storage.setItem(key,serialized);
+   if(storage.getItem(key)!==serialized)return fail("storage_verification_failed");
+  }
+  return {ok:true,...record};
+ }catch(e){return fail("agreement_unavailable");}
+}
+return Object.freeze({converse,followup:input=>followup(input,converse),agreement:input=>agreement(input,x=>followup(x,converse))});
 });
