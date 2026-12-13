@@ -137,6 +137,16 @@ function refresh(){
     if(population.membershipIndex.conflicts.length){const p=doc.createElement("p");p.textContent=population.membershipIndex.conflicts.length+" avtalekonflikter krever ny vurdering.";section.appendChild(p);}
     net.appendChild(section);
    }
+   if(population.socialPriorities?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
+    const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
+    const reasons={higher_priority_conflict:"kolliderer med prioritert aktivitet",budget:"over testbudsjettet",existing_commitment:"eksisterende forpliktelse",clearance_missing:"tilgjengelighet ikke avklart",rest_or_leisure_limit:"for lite fritid"};
+    for(const d of population.socialPriorities.decisions){
+     const p=doc.createElement("p");p.dataset.npcPriority=d.id;
+     p.textContent=d.topic+": "+(d.status==="preferred_review_only"?"foretrukket forslag":d.reasons.map(r=>reasons[r]||r).join(", "));section.appendChild(p);
+    }
+    const b=doc.createElement("p");b.textContent="Beregnet gjenværende testbudsjett: "+population.socialPriorities.remaining_budget_ore/100+" kr. Ingen avtale eller betaling er gjennomført.";section.appendChild(b);net.appendChild(section);
+   }
    area.appendChild(net);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
