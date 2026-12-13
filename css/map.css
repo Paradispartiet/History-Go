@@ -485,6 +485,12 @@ body.hg-app.map-only .map-controls {
   position: absolute;
   overflow: visible;
 }
+#map .hg-place-detail-marker.is-label-only {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
 /* Badge experiment: the existing square/dot renderers stay intact as fallback.
    The same category artwork can replace both at every zoom when loaded. */
 body.hg-app #map .hg-place-area-marker {
@@ -527,7 +533,8 @@ body.hg-app #map .hg-place-detail-marker.has-category-badge .hg-place-detail-bad
   display: block;
 }
 
-body.hg-app #map .hg-place-detail-marker .hg-place-detail-label {
+body.hg-app #map .hg-place-detail-marker .hg-place-detail-label,
+body.hg-app #map .hg-place-area-marker .hg-place-detail-label {
   position: absolute;
   display: block;
   left: 50%;
@@ -535,15 +542,15 @@ body.hg-app #map .hg-place-detail-marker .hg-place-detail-label {
   transform: translateX(-50%);
   z-index: 1;
   width: max-content;
-  max-width: 146px;
+  max-width: 154px;
   white-space: normal;
   overflow-wrap: anywhere;
   color: #000;
-  text-transform: none;
   font-family: "Open Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 11px;
+  text-transform: none;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 16px;
+  line-height: 15px;
   letter-spacing: 0;
   text-align: center;
   /* Plain black map text: no backdrop, halo, padding or label box. */
@@ -586,25 +593,3 @@ body.hg-app #map .hg-place-detail-marker.has-category-badge:active .hg-place-det
 .hg-fysen-map-popup a { display: inline-flex; align-items: center; min-height: 44px; color: #17673b; font-weight: 650; text-decoration: underline; }
 .map-controls .hg-fysen-map-option { border-color: rgba(108, 194, 135, .45); }
 body .map-controls .hg-fysen-map-option .hg-fysen-map-option-label { position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip: auto !important; white-space: normal !important; font-size: 10px; }
-
-/* Dedicated transparent artwork replaces only the native detail badge. */
-body.hg-app #map .hg-place-detail-marker .hg-place-map-illustration {
-  display: none;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-body.hg-app #map .hg-place-detail-marker.has-map-illustration {
-  background-color: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body.hg-app #map .hg-place-detail-marker.has-map-illustration .hg-place-map-illustration {
-  display: block;
-}
-body.hg-app #map .hg-place-detail-marker.has-map-illustration .hg-place-detail-badge {
-  display: none;
-}

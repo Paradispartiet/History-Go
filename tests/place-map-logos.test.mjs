@@ -1,0 +1,152 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import crypto from "node:crypto";
+import vm from "node:vm";
+const code = fs.readFileSync("js/ui/place-map-logos.js","utf8");
+const registry = JSON.parse(fs.readFileSync("data/places/map-logos.json","utf8"));
+const index = fs.readFileSync("index.html","utf8");
+const css = fs.readFileSync("css/place-map-logos.css","utf8");
+
+function resolver(data, ok = true) {
+  let requests = 0;
+  const window = {};
+  vm.runInNewContext(code, {
+    window, document:{getElementById:()=>null},
+    fetch: async () => { requests++; return {ok, json:async()=>data}; }
+  });
+  return {api:window.HGPlaceMapLogos, requests:()=>requests};
+}
+test("shared resolver only exposes unique approved entries and safe asset paths", async () => {
+  const {api,requests} = resolver({version:1,approved:[
+    {placeId:"a",src:"bilder/kart/steder/a.webp"},
+    {placeId:"b",src:"bilder/kart/steder/b.webp"},
+    {placeId:"b",src:"bilder/kart/steder/b2.webp"},
+    {placeId:"c",src:"https://example.com/c.webp"},
+    {placeId:"d",src:"bilder/kart/steder/../d.webp"}
+  ],candidates:[{placeId:"e",src:"bilder/kart/steder/e.webp"}]});
+  assert.equal(api.get("a"),null);
+  await Promise.all([api.load(),api.load()]);
+  assert.equal(requests(),1);
+  assert.equal(api.get("a").src,"bilder/kart/steder/a.webp");
+  for (const id of ["b","c","d","e","__proto__","unknown"]) assert.equal(api.get(id),null);
+});
+test("failed or incompatible registry does not expose images", async () => {
+  for (const [data,ok] of [[{version:2,approved:[{placeId:"a",src:"bilder/kart/steder/a.webp"}]},true],[null,false]]) {
+    const {api}=resolver(data,ok);
+    await api.load();
+    assert.equal(api.get("a"),null);
+  }
+});
+test("approved register only references existing, unique local files", () => {
+  assert.equal(registry.version,1);
+  const ids=new Set();
+  for(const entry of registry.approved){
+    assert.ok(!ids.has(entry.placeId));
+    ids.add(entry.placeId);
+    assert.match(entry.src,/^bilder\/kart\/steder\/[a-z0-9_-]+\.webp$/);
+    assert.ok(fs.existsSync(entry.src),entry.src);
+  }
+});
+test("presentation has a dedicated stylesheet and remains hidden before image load", () => {
+  assert.match(index,/css\/place-map-logos\.css\?v=/);
+  assert.match(index,/js\/ui\/place-map-logos\.js\?v=/);
+  assert.match(code,/node\.hidden = true/);
+  assert.match(code,/current\(\)\?\.id === place\.id/);
+  assert.match(code,/place\.hero\.after\(node\)/);
+  assert.match(css,/object-fit: contain/);
+  assert.match(css,/\.pc-map-logo\[hidden\]/);
+});
+
+test("map mode uses the same approved source at close zoom only", async () => {
+  const {api} = resolver({version:1,approved:[{placeId:"a",src:"bilder/kart/steder/a.webp"}]});
+  await api.load();
+  assert.equal(api.getMapSource("a",16,false,false),api.get("a").src);
+  for (const [zoom,badges,favorites] of [[15.79,false,false],[16,true,false],[16,false,true]]) assert.equal(api.getMapSource("a",zoom,badges,favorites),"");
+  assert.equal(api.getMapSource("missing",16,false,false),"");
+});
+
+test("staged candidates retain exact local files and are not activated by candidate status", async () => {
+  const {api}=resolver(registry);
+  await api.load();
+  const approved=new Set(registry.approved.map(x=>x.placeId));
+  const ids=new Set();
+  for(const entry of registry.candidates ?? []) {
+    assert.ok(!ids.has(entry.placeId)); ids.add(entry.placeId);
+    assert.ok(fs.existsSync(entry.src),entry.src);
+    assert.ok(fs.existsSync(entry.placeFile),entry.placeFile);
+    assert.match(entry.gitBlob,/^[0-9a-f]{40}$/);
+    if (!approved.has(entry.placeId)) assert.equal(api.get(entry.placeId),null);
+  }
+});
+
+test("desktop map hides a vector dot only while artwork is actually visible", () => {
+  const mapCode=fs.readFileSync("js/map.js","utf8");
+  function extract(name){const start=mapCode.indexOf("    function "+name+"(");const end=mapCode.indexOf("\n    }",start)+6;assert.ok(start>=0);return mapCode.slice(start,end);}
+  const actions=[];
+  const MAP={getSource:()=>true,setFeatureState:()=>actions.push("set"),removeFeatureState:()=>actions.push("remove")};
+  const {syncMapLogoFeatureState,removeMapLogoDetailMarker}=new Function("MAP","SRC",extract("syncMapLogoFeatureState")+"\n"+extract("removeMapLogoDetailMarker")+"\nreturn {syncMapLogoFeatureState,removeMapLogoDetailMarker}")(MAP,"places");
+  const entry={element:{dataset:{placeId:"a"}},marker:{remove:()=>actions.push("marker removed")}};
+  syncMapLogoFeatureState(entry,true);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,true);removeMapLogoDetailMarker(entry);
+  assert.deepEqual(actions,["set","remove","set","remove","marker removed"]);
+  const make=new Function("isBadgeMarkerMode","favoriteSymbolMode","PLACE_DETAIL_BADGE_MIN_ZOOM",extract("mapLogoVisible")+"\nreturn mapLogoVisible");
+  const visible=make(()=>false,()=>false,15.8);
+  const image={complete:true,naturalWidth:100,dataset:{placeMapLogo:"1"}};
+  assert.equal(visible({badgeImage:image},16),true);
+  assert.equal(visible({badgeImage:image},15.79),false);
+  assert.equal(visible({badgeImage:{...image,naturalWidth:0}},16),false);
+  assert.equal(visible({badgeImage:{...image,complete:false}},16),false);
+  assert.equal(make(()=>true,()=>false,15.8)({badgeImage:image},16),false);
+  assert.equal(make(()=>false,()=>true,15.8)({badgeImage:image},16),false);
+});
+
+function reviewedVariant(register, entry) {
+  const matches = [...(register.candidates ?? []), ...(register.intakeVariants ?? [])]
+    .filter(candidate => candidate.placeId === entry.placeId && candidate.src === entry.src);
+  if (matches.length !== 1) return null;
+  const candidate = matches[0];
+  return candidate.placeId && candidate.placeFile && candidate.visualReview?.approved === true
+    && candidate.visualReview?.reviewedGitBlob === candidate.gitBlob
+    && typeof candidate.visualReview?.reference === "string"
+    && candidate.visualReview.reference.trim()
+    ? candidate : null;
+}
+
+test("approved artwork must have explicit visual approval and match the reviewed binary", () => {
+  const variants = [...(registry.candidates ?? []), ...(registry.intakeVariants ?? [])];
+  const paths = new Set();
+  for (const candidate of variants) {
+    assert.match(candidate.src,/^bilder\/kart\/steder\/[a-z0-9_-]+\.webp$/);
+    assert.ok(!paths.has(candidate.src), "duplicate variant path: " + candidate.src);
+    paths.add(candidate.src);
+    const bytes = fs.readFileSync(candidate.src);
+    const blob = crypto.createHash("sha1").update(Buffer.from("blob " + bytes.length + "\0")).update(bytes).digest("hex");
+    assert.equal(blob, candidate.gitBlob, "reviewed artwork bytes changed: " + candidate.src);
+    if (candidate.placeId == null) {
+      assert.notEqual(candidate.visualReview?.approved, true);
+      continue;
+    }
+    assert.match(candidate.placeFile, /^data\/places\/[a-zA-Z0-9_/-]+\.json$/);
+    const raw = JSON.parse(fs.readFileSync(candidate.placeFile, "utf8"));
+    const place = Array.isArray(raw) ? raw.find(x => x.id === candidate.placeId) : raw;
+    assert.equal(place?.id, candidate.placeId);
+    assert.equal(place?.name ?? place?.title, candidate.canonicalName);
+  }
+  for (const entry of registry.approved) {
+    assert.ok(reviewedVariant(registry, entry), "missing exact approved review: " + entry.placeId + " " + entry.src);
+  }
+});
+
+test("new artwork can be selected independently of the preserved legacy version", () => {
+  const legacy = {placeId:"a",src:"bilder/kart/steder/a.webp",gitBlob:"old",placeFile:"data/places/a.json",visualReview:{approved:false}};
+  const newer = {placeId:"a",src:"bilder/kart/steder/a-v2.webp",gitBlob:"new",placeFile:"data/places/a.json",visualReview:{approved:true,reviewedGitBlob:"new",reference:"verified-reference"}};
+  const entry = {placeId:"a",src:newer.src};
+  const register = {candidates:[legacy],intakeVariants:[newer]};
+  assert.equal(reviewedVariant(register,entry),newer);
+  assert.equal(reviewedVariant(register,{placeId:"a",src:legacy.src}),null);
+  assert.equal(reviewedVariant(register,{placeId:"b",src:newer.src}),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,gitBlob:"replaced"}]},entry),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,visualReview:{...newer.visualReview,reference:""}}]},entry),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[newer,newer]},entry),null);
+  assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,placeFile:null}]},entry),null);
+});

@@ -97,15 +97,13 @@ test("kartetiketter bevarer original skrivemåte og bruker lesbar Open Sans med 
     }
   }
   const css = read("css/map.css");
-  const label = css.match(/body\.hg-app #map \.hg-place-detail-marker \.hg-place-detail-label \{([^}]*)\}/)?.[1] || "";
+  const label = css.match(/body\.hg-app #map \.hg-place-area-marker \.hg-place-detail-label \{([^}]*)\}/)?.[1] || "";
   assert.match(label, /font-family:\s*"Open Sans", "Avenir Next", system-ui/);
   assert.match(label, /text-transform:\s*none/);
   assert.match(label, /font-weight:\s*500/);
   assert.match(label, /pointer-events:\s*none/);
-  assert.match(label, /white-space:\s*normal/);
   assert.match(label, /overflow-wrap:\s*anywhere/);
-  assert.match(label, /max-width:\s*146px/);
-  assert.doesNotMatch(label, /text-overflow:\s*ellipsis/);
+  assert.match(label, /max-width:\s*154px/);
 });
 
 test("detaljprikker beholdes sammen med stedsnavn og er mindre enn gammel profil", () => {

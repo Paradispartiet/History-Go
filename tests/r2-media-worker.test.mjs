@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
-import worker,{ALLOWED,createWorker} from "../infra/r2-media/worker.mjs";
+import worker,{ALLOWED,ALLOWED_V2,createWorker} from "../infra/r2-media/worker.mjs";
+import {loadVerifiedRows,verifyLive} from "../infra/r2-media/verify-live.mjs";
 const manifest = JSON.parse(await readFile(new URL("../docs/R2_MEDIA_VERIFIED_PILOT.json",import.meta.url),"utf8"));
 const images = Object.entries(manifest.images);
 const request = (key,method="GET") => new Request("https://pilot.example/"+key,{method});
@@ -89,4 +90,116 @@ test("PNG delivery is available only through an explicit allowlist; production r
   const unsupported=key.replace(/\.PNG$/,".svg");
   assert.equal((await createWorker({[unsupported]:body.length}).fetch(request(unsupported),pngEnv)).status,404);
   assert.equal(reads,2);
+});
+
+test("V2 candidate matches all 18 active locally verified objects; default still rejects literature",async()=>{
+  const rows=await loadVerifiedRows();
+  assert.equal(rows.all.length,18);
+  assert.equal(rows.all.reduce((n,r)=>n+r.bytes,0),8734594);
+  const candidate=createWorker(ALLOWED_V2);
+  for(const row of rows.literature){
+    const body=await readFile(new URL("../"+row.path,import.meta.url));
+    objects.set(row.key,{body,size:body.length,httpMetadata:{contentType:"image/webp"},httpEtag:'"test-v2"'});
+    for(const method of ["GET","HEAD"]){
+      calls.length=0;
+      assert.equal((await worker.fetch(request(row.key,method),env)).status,404);
+      assert.equal(calls.length,0);
+    }
+  }
+  for(const row of rows.all){
+    calls.length=0;
+    const get=await candidate.fetch(request(row.key),env);
+    assert.equal(get.status,200);
+    assert.equal(get.headers.get("content-type"),"image/webp");
+    assert.equal(get.headers.get("content-length"),String(row.bytes));
+    assert.equal(get.headers.get("x-content-type-options"),"nosniff");
+    assert.equal(createHash("sha256").update(Buffer.from(await get.arrayBuffer())).digest("hex"),row.sha256);
+    const head=await candidate.fetch(request(row.key,"HEAD"),env);
+    assert.equal(head.status,200);
+    assert.equal(head.headers.get("content-length"),String(row.bytes));
+    assert.equal(await head.text(),"");
+    assert.deepEqual(calls,[["get",row.key],["head",row.key]]);
+  }
+  assert.equal(Object.isFrozen(ALLOWED_V2),true);
+});
+
+test("V2 candidate denies unlisted and malformed paths, writes and unsafe bucket responses",async()=>{
+  const rows=await loadVerifiedRows();
+  const row=rows.literature[0], candidate=createWorker(ALLOWED_V2);
+  const local=await readFile(new URL("../"+row.path,import.meta.url));
+  const value={body:local,size:local.length,httpMetadata:{contentType:"image/webp"}};
+  calls.length=0;
+  for(const key of ["","private/file.json",row.key+"?x=1",row.key+"%2fmore",row.key.replace(row.sha256,"0".repeat(64))]){
+    const res=await candidate.fetch(request(key),env);
+    assert.equal(res.status,404);
+    assert.equal(res.headers.get("cache-control"),"no-store");
+  }
+  for(const method of ["POST","PUT","PATCH","DELETE","OPTIONS"]){
+    const res=await candidate.fetch(request(row.key,method),env);
+    assert.equal(res.status,405);
+    assert.equal(res.headers.get("allow"),"GET, HEAD");
+  }
+  assert.equal(calls.length,0);
+  for(const [bad,status] of [[null,404],[{...value,size:1},502],[{...value,httpMetadata:{contentType:"text/html"}},502],[{...value,body:null},502]]){
+    const res=await candidate.fetch(request(row.key),{MEDIA:{get:async()=>bad}});
+    assert.equal(res.status,status);
+    assert.equal(res.headers.get("cache-control"),"no-store");
+  }
+  const err=await candidate.fetch(request(row.key),{MEDIA:{get:async()=>{throw Error("private secret")}}});
+  assert.equal(err.status,503);
+  assert.doesNotMatch(await err.text(),/private secret/);
+});
+
+test("read-only live verifier covers all three fixed target modes with mocked network",async()=>{
+  const rows=await loadVerifiedRows();
+  const byKey=new Map();
+  for(const row of rows.all){
+    const body=await readFile(new URL("../"+row.path,import.meta.url));
+    byKey.set(row.key,{body,size:body.length,httpMetadata:{contentType:"image/webp"}});
+  }
+  const bucket={MEDIA:{get:async key=>byKey.get(key)||null,head:async key=>byKey.get(key)||null}};
+  for(const [target,count,rejections] of [["direct",18,0],["worker-v1",10,11],["worker-v2",18,3]]){
+    const observed=[];
+    const responder=target==="worker-v1"?worker:createWorker(ALLOWED_V2);
+    const result=await verifyLive(target,{log:()=>{},fetchImpl:async(url,opts)=>{
+      assert.ok(["GET","HEAD"].includes(opts.method));
+      assert.equal(opts.redirect,"error");
+      observed.push([url,opts.method]);
+      const response=await responder.fetch(new Request(url,{method:opts.method}),bucket);
+      Object.defineProperty(response,"url",{value:url});
+      return response;
+    }});
+    assert.deepEqual(result.failures,[]);
+    assert.equal(result.objects,count);
+    assert.equal(result.head,count);
+    assert.equal(result.get,count);
+    assert.equal(result.rejections,rejections);
+    assert.equal(observed.length,count*2+rejections);
+  }
+  await assert.rejects(verifyLive("https://arbitrary.example",{fetchImpl:async()=>{throw Error("must never fetch")}}),/Unknown verification target/);
+});
+
+test("live verifier rejects byte corruption even if size and MIME match",async()=>{
+  const rows=await loadVerifiedRows();
+  const byKey=new Map();
+  for(const row of rows.all){
+    const body=await readFile(new URL("../"+row.path,import.meta.url));
+    byKey.set(row.key,{body,size:body.length,httpMetadata:{contentType:"image/webp"}});
+  }
+  const key=rows.literature[0].key;
+  const original=byKey.get(key);
+  const corrupt=Buffer.from(original.body);
+  corrupt[corrupt.length-1]^=1;
+  byKey.set(key,{...original,body:corrupt});
+  const candidate=createWorker(ALLOWED_V2);
+  const bucket={MEDIA:{get:async k=>byKey.get(k)||null,head:async k=>byKey.get(k)||null}};
+  const result=await verifyLive("direct",{log:()=>{},fetchImpl:async(url,opts)=>{
+    const response=await candidate.fetch(new Request(url,{method:opts.method}),bucket);
+    Object.defineProperty(response,"url",{value:url});
+    return response;
+  }});
+  assert.equal(result.head,18);
+  assert.equal(result.get,17);
+  assert.equal(result.failures.length,1);
+  assert.match(result.failures[0],/SHA-256 mismatch/);
 });

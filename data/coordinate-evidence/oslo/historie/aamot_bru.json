@@ -5,13 +5,13 @@
   "evidenceStatus": "applied_to_place",
   "coordinateDecision": "do_not_change_coordinates_yet",
   "currentCoordinate": {
-    "lat": 60.0185966,
-    "lon": 10.615812,
+    "lat": 59.9262573,
+    "lon": 10.7529345,
     "r": 45,
     "coordStatus": "verified_geometry",
-    "coordSource": "OpenStreetMap way 791117473 – Åmot bru; historical identity cross-checked with Oslo byleksikon",
+    "coordSource": "OpenStreetMap – Åmodt bro way 381752960",
     "coordType": "bridge_center",
-    "coordNote": "Batch 171 object-type-first: exact OSM way 791117473 carries the Åmot bru identity and man_made=bridge, with exact Polygon bridge geometry. Fresh exact-object representation point is 60.0185966, 10.615812, 0.00 m from the locked revalidation coordinate. Oslo byleksikon documents the iron chain suspension bridge as built in 1851 for Åmotsund, later dismantled and re-erected at Akerselva in 1957. Canonical scope is the bridge itself; no nearby Akerselva feature, road crossing or nearest/first-hit proxy is used."
+    "coordNote": "Åmodt bro over Akerselva: OSM way 381752960 has man_made=bridge, bridge:structure=suspension and Wikidata Q1779633. The coordinate is the centroid of its closed polygon. The previous way 791117473 represents a different bridge outside central Oslo."
   },
   "identity": {
     "currentName": "Åmot bru",
@@ -31,11 +31,11 @@
   "evidence": [
     {
       "sourceProvider": "osm",
-      "sourceName": "OpenStreetMap – Åmot bru way 791117473",
-      "sourceUrl": "https://www.openstreetmap.org/way/791117473",
-      "sourceObjectId": "osm-way:791117473",
+      "sourceName": "OpenStreetMap – Åmodt bro way 381752960",
+      "sourceUrl": "https://www.openstreetmap.org/way/381752960",
+      "sourceObjectId": "osm-way:381752960",
       "sourceQuality": "unique_exact_named_bridge_way",
-      "finding": "Exact OSM way 791117473 carries the Åmot bru identity, man_made=bridge and Polygon geometry. Representation point: 60.0185966, 10.615812.",
+      "finding": "Åmodt bro over Akerselva: OSM way 381752960 has man_made=bridge, bridge:structure=suspension and Wikidata Q1779633. The coordinate is the centroid of its closed polygon. The previous way 791117473 represents a different bridge outside central Oslo.",
       "canVerifyCoordinate": true,
       "reason": "Exact physical bridge object and geometry; no nearest or first-hit selection."
     },
@@ -54,7 +54,7 @@
   "sourceObjectCandidates": [
     {
       "sourceProvider": "osm",
-      "sourceObjectId": "osm-way:791117473",
+      "sourceObjectId": "osm-way:381752960",
       "canApplyToPlace": true
     },
     {
@@ -66,7 +66,7 @@
   "geometryCandidates": [
     {
       "sourceProvider": "osm",
-      "sourceObjectId": "osm-way:791117473",
+      "sourceObjectId": "osm-way:381752960",
       "geometryType": "Polygon",
       "coordRole": "area_anchor",
       "canApplyToPlace": true
@@ -74,10 +74,10 @@
   ],
   "coordinateCandidates": [
     {
-      "lat": 60.0185966,
-      "lon": 10.615812,
+      "lat": 59.9262573,
+      "lon": 10.7529345,
       "coordRole": "area_anchor",
-      "sourceObjectId": "osm-way:791117473",
+      "sourceObjectId": "osm-way:381752960",
       "canApplyToPlace": true
     }
   ],
@@ -87,8 +87,6 @@
     "nextAction": "Exact Åmot bru bridge identity and geometric representation point are applied to canonical place."
   },
   "notes": [
-    "Batch 171 object-type-first: exact OSM way 791117473 carries the Åmot bru identity and man_made=bridge, with exact Polygon bridge geometry. Fresh exact-object representation point is 60.0185966, 10.615812, 0.00 m from the locked revalidation coordinate. Oslo byleksikon documents the iron chain suspension bridge as built in 1851 for Åmotsund, later dismantled and re-erected at Akerselva in 1957. Canonical scope is the bridge itself; no nearby Akerselva feature, road crossing or nearest/first-hit proxy is used.",
-    "Fresh anchor drift from locked production coordinate: 0.00 m.",
-    "Place-id and Åmot/Aamot normalized names were absent from current manifest-loaded canonical place data before production."
+    "Åmodt bro over Akerselva: OSM way 381752960 has man_made=bridge, bridge:structure=suspension and Wikidata Q1779633. The coordinate is the centroid of its closed polygon. The previous way 791117473 represents a different bridge outside central Oslo."
   ]
 }

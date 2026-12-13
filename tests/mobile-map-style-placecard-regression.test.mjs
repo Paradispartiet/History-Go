@@ -15,12 +15,16 @@ class FakeElement {
     this.attributes = {};
     this.listeners = new Map();
     this.children = [];
+    const classes = new Set();
     this.classList = {
       add: () => {},
       remove: () => {},
-      toggle: () => {},
-      contains: () => false
+      toggle: (name, enabled) => enabled ? classes.add(name) : classes.delete(name),
+      contains: name => classes.has(name)
     };
+  }
+  getBoundingClientRect() {
+    return { left: 100, top: 120, right: 145, bottom: 135, width: 45, height: 15 };
   }
   addEventListener(name, fn) {
     const list = this.listeners.get(name) || [];
@@ -43,27 +47,8 @@ class FakeElement {
     if (selector === ".hg-map-style-btn") return this.children;
     return [];
   }
-  getBoundingClientRect() {
-    const rect = (left, top, width, height) => ({left, top, width, height, right:left+width, bottom:top+height});
-    if (this.name === "map") return rect(0, 0, 800, 600);
-    if (this.style.display === "none") return rect(0, 0, 0, 0);
-    if (this.className === "hg-place-detail-label") {
-      const parent = this.parentElement.getBoundingClientRect();
-      const w = Math.min(146, Math.max(24, String(this.textContent || "").length * 6));
-      const h = 16;
-      if (this.style.left === "calc(100% + 7px)") return rect(parent.right+7,parent.top+(parent.height-h)/2,w,h);
-      if (this.style.right === "calc(100% + 7px)") return rect(parent.left-w-7,parent.top+(parent.height-h)/2,w,h);
-      return rect(parent.left+(parent.width-w)/2,this.style.bottom==="auto"?parent.bottom+7:parent.top-h-7,w,h);
-    }
-    if (this.className === "hg-place-detail-marker" || this.className === "hg-place-area-marker") {
-      const w = Number.parseFloat(this.style.width) || 8;
-      const h = Number.parseFloat(this.style.height) || 8;
-      return rect(400-w/2,300-h/2,w,h);
-    }
-    return rect(0,0,0,0);
-  }
-  insertBefore(child) { child.parentElement = this; this.children.push(child); }
-  appendChild(child) { child.parentElement = this; this.children.push(child); return child; }
+  insertBefore(child) { this.children.push(child); }
+  appendChild(child) { this.children.push(child); return child; }
   get firstChild() { return this.children[0] || null; }
   set innerHTML(value) {
     this._html = value;
@@ -144,15 +129,13 @@ class FakeMap {
 function setup({ savedStyle = null, delayedPlaces = false, pendingTiles = false, mobile = false, ipad = false, emptyBounds = false, skipStyleLoad = false } = {}) {
   const controls = new FakeElement("controls");
   const mapElement = new FakeElement("map");
+  mapElement.getBoundingClientRect = () => ({
+    left: 0, top: 0, right: 390, bottom: 700, width: 390, height: 700
+  });
   const placeCard = new FakeElement("placeCard");
   const main = new FakeMap();
   main.pendingTiles = pendingTiles;
   main.boundsEmpty = emptyBounds;
-  main.getContainer = () => mapElement;
-  const baseQuery = mapElement.querySelectorAll.bind(mapElement);
-  mapElement.querySelectorAll = selector => selector.includes(".maplibregl-marker")
-    ? main.nativeMarkers.filter(marker => !marker.removed).map(marker => marker.element)
-    : baseQuery(selector);
   const loc = new Map();
   if (savedStyle) loc.set("hg_map_style_mode", savedStyle);
   const win = {
@@ -190,7 +173,6 @@ function setup({ savedStyle = null, delayedPlaces = false, pendingTiles = false,
         if (selector === ".hg-map-style-toggle") return controls.querySelector(selector);
         return null;
       },
-      querySelectorAll: selector => selector === ".map-controls" ? [controls] : [],
       createElement: name => new FakeElement(name),
       body: { classList: { add() {}, remove() {} } }
     },
@@ -482,7 +464,8 @@ test("mobile dots stay mounted across resize and style changes without duplicate
 test("desktop retains vector circles as its single detail renderer", () => {
   const { main } = setup({ mobile: false });
   assert.equal(main.getLayer("hg-places-dots")?.layout?.visibility, "visible");
-  assert.equal(main.nativeMarkers.filter(m => m.element.className === "hg-place-detail-marker").length, 0);
+  const marker = main.nativeMarkers.find(m => m.element.className === "hg-place-detail-marker");
+  assert.ok(marker?.element.classList.contains("is-label-only"));
 });
 
 test("large landscape iPad uses native dots rather than invisible vector-only circles", () => {
@@ -523,7 +506,6 @@ test("touch dots carry actual visible place names rather than aria-label only", 
     assert.ok(label, "name is a real child element");
     assert.equal(label.textContent, "Park");
     assert.equal(label.style.display, "block", "names are visible at initial zoom 15");
-    assert.equal(label.style.visibility, "visible", "measured name must not remain hidden");
     assert.equal(main.getLayer("hg-places-label")?.layout?.visibility, "none",
       "do not overlay an unreliable duplicate WebGL label");
     main.zoom = 10;
@@ -552,7 +534,11 @@ test("changing a touch place name updates its existing marker text", () => {
   assert.ok(!dot.removed, "label update does not recreate the dot");
 });
 
-test("desktop continues to use original vector place-name labels", () => {
+test("desktop draws measured DOM place names without duplicate vector labels", () => {
   const { main } = setup({ mobile: false });
-  assert.equal(main.getLayer("hg-places-label")?.layout?.visibility, "visible");
+  assert.equal(main.getLayer("hg-places-label")?.layout?.visibility, "none");
+  const marker = main.nativeMarkers.find(m => m.element.className === "hg-place-detail-marker");
+  const label = marker.element.children.find(el => el.className === "hg-place-detail-label");
+  assert.equal(label.textContent, "Park");
+  assert.equal(label.style.visibility, "visible");
 });

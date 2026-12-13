@@ -1,0 +1,29 @@
+/* The approved map illustration is independent of the title photo and QuizCard. */
+#placeCard .pc-map-logo {
+  display: block;
+  width: clamp(100px, 22vw, 160px);
+  height: auto;
+  max-height: 112px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 12px auto 8px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+#placeCard .pc-map-logo[hidden] { display: none !important; }
+
+/* Approved place art has a separate presentation from the category badge. */
+body.hg-app #map :is(.hg-place-area-marker,.hg-place-detail-marker).has-place-illustration {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+body.hg-app #map :is(.hg-place-area-marker,.hg-place-detail-marker).has-place-illustration img[data-place-map-logo="1"] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

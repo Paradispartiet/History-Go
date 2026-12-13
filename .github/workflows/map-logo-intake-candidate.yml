@@ -1,0 +1,60 @@
+name: Map logo intake (candidate branch only)
+on:
+  push:
+    branches:
+      - feature/placecard-shared-map-logos-20261208
+    paths:
+      - historygo-kartlogo-import-1.zip
+      - historygo-kartlogo-import-2.zip
+
+permissions:
+  contents: write
+
+concurrency:
+  group: map-logo-intake-candidate
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/feature/placecard-shared-map-logos-20261208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: feature/placecard-shared-map-logos-20261208
+      - name: Validate and import both packages without activating any images
+        shell: bash
+        run: |
+          set -euo pipefail
+          a=historygo-kartlogo-import-1.zip
+          b=historygo-kartlogo-import-2.zip
+          if [[ ! -f "$a" || ! -f "$b" ]]; then
+            echo "Both intake packages are needed; no changes made."
+            exit 0
+          fi
+          python3 scripts/import-map-logos.py "$a" "$b"
+          python3 scripts/import-map-logos.py "$a" "$b" --apply
+          node --test tests/place-map-logos.test.mjs
+          git add -- data/places/map-logos.json bilder/kart/steder/
+          python3 - <<'PY'
+          import re
+          import subprocess
+          changes = subprocess.check_output(['git','diff','--cached','--name-status'], text=True).splitlines()
+          for line in changes:
+              status, path = line.split('\t')
+              if path == 'data/places/map-logos.json' and status == 'M':
+                  continue
+              if status == 'A' and re.fullmatch(r'bilder/kart/steder/[a-z0-9_]+-v[1-9][0-9]*\.webp', path):
+                  continue
+              raise SystemExit('Unexpected staged change: ' + line)
+          print('Validated staged paths:', len(changes))
+          PY
+          if git diff --cached --quiet; then
+            echo "Already imported; no duplicate commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage validated newer map-logo variants without activation"
+          git push origin HEAD:refs/heads/feature/placecard-shared-map-logos-20261208

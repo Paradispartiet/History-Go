@@ -2,12 +2,18 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 
-const workerOrigin = "https://history-go-media.history-go-aha.workers.dev";
+const literature = process.argv.includes("--literature");
+const workerOrigin = literature ? "https://pub-abe2a64010c3432ca0c0f4bb0e8fa547.r2.dev" : "https://history-go-media.history-go-aha.workers.dev";
+const pagePath = literature ? "/r2-media-literature-pilot.html" : "/r2-media-pilot.html";
+const manifestPath = literature ? "/docs/R2_MEDIA_LITERATURE_TRANSFER_20261209.json" : "/docs/R2_MEDIA_VERIFIED_PILOT.json";
+const count = literature ? 8 : 10;
 const root = new URL("../", import.meta.url);
 const read = path => readFile(new URL(path, root));
-const manifest = JSON.parse(await read("docs/R2_MEDIA_VERIFIED_PILOT.json"));
+const manifest = JSON.parse(await read(manifestPath.slice(1)));
+const rows = literature ? manifest.images.map(row=>[row.path,row]) : Object.entries(manifest.images);
+assert.equal(rows.length,count);
 const files = new Map();
-for (const [path, row] of Object.entries(manifest.images)) {
+for (const [path, row] of rows) {
   const bytes = await read(path);
   files.set("/" + path, bytes);
   files.set("/" + row.key, bytes);
@@ -47,11 +53,11 @@ try {
         contentType:"application/javascript"
       });
       if (url.pathname === "/js/aha.js") return route.fulfill({body:"",contentType:"application/javascript"});
-      const types = {"/r2-media-pilot.html":"text/html","/js/core/r2-media-pilot.mjs":"application/javascript","/docs/R2_MEDIA_VERIFIED_PILOT.json":"application/json"};
+      const types = {[pagePath]:"text/html","/js/core/r2-media-pilot.mjs":"application/javascript",[manifestPath]:"application/json"};
       if (!Object.hasOwn(types,url.pathname)) return route.abort();
       return route.fulfill({body:await read(url.pathname.slice(1)),contentType:types[url.pathname]});
     });
-    await page.goto("http://localhost:8765/r2-media-pilot.html");
+    await page.goto("http://localhost:8765"+pagePath);
     const status = async expected => {
       try {
         await page.waitForFunction(expected => document.querySelector("#status")?.textContent === expected, expected);
@@ -62,26 +68,26 @@ try {
         throw error;
       }
       const images = page.locator("#images img");
-      assert.equal(await images.count(), 10);
+      assert.equal(await images.count(), count);
       if (expected.includes("Feil 0")) {
-        assert.equal(await images.evaluateAll(nodes => nodes.filter(img => img.complete && img.naturalWidth > 0).length), 10);
+        assert.equal(await images.evaluateAll(nodes => nodes.filter(img => img.complete && img.naturalWidth > 0).length), count);
       }
     };
-    const localOK = "R2 0 · Lokale 10 · Feil 0 · Venter 0";
-    const remoteOK = "R2 10 · Lokale 0 · Feil 0 · Venter 0";
-    const bothFail = "R2 0 · Lokale 0 · Feil 10 · Venter 0";
+    const localOK = `R2 0 · Lokale ${count} · Feil 0 · Venter 0`;
+    const remoteOK = `R2 ${count} · Lokale 0 · Feil 0 · Venter 0`;
+    const bothFail = `R2 0 · Lokale 0 · Feil ${count} · Venter 0`;
     await status(allowLocal ? localOK : bothFail);
     assert.equal(remoteRequests, 0, "Default must not request R2");
     if (scenario === "local" || scenario === "sequence") {
       await page.locator("#fallback").click();
       await status(localOK);
-      assert.equal(await page.getByText(/ · lokal reserve$/).count(), 10);
+      assert.equal(await page.getByText(/ · lokal reserve$/).count(), count);
       assert.equal(remoteRequests, 0, "Simulated failure must not contact R2");
     }
     if (scenario !== "local") {
       await page.locator("#remote").click();
       await status(allowRemote ? remoteOK : allowLocal ? localOK : bothFail);
-      assert.ok(remoteRequests >= 10, "Each R2 image must actually be requested");
+      assert.ok(remoteRequests >= count, "Each R2 image must actually be requested");
     }
     if (scenario === "sequence") {
       allowRemote = false;

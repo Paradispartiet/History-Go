@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History Go – R2-litteraturpilot</title>
+<style>
+html:not(.hg-auth-verified) body{visibility:hidden!important}
+body{font:16px system-ui,sans-serif;background:#10151c;color:#f4f4f4;margin:20px}
+main{max-width:960px;margin:auto}button{font:inherit;padding:10px 14px;margin:4px}
+#images{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+figure{margin:0;padding:12px;background:#1b2530;border-radius:10px;overflow-wrap:anywhere}
+img{width:100%;aspect-ratio:1;object-fit:contain}
+figcaption{font-size:13px}output{display:block;margin:16px 0}
+</style>
+<script src="js/aha.js"></script>
+<script src="js/auth/require-login.js?v=20261027-1"></script>
+</head>
+<body><main>
+<h1>R2 – litteraturundermerker</h1>
+<p>Separat testvisning mot R2s utviklingsadresse, ikke distribusjons-Worker. Ingen endring i ordinære merkebilder.</p>
+<button id="local" disabled>Lokale bilder</button><button id="remote" disabled>Test R2</button>
+<button id="fallback" disabled>Simuler R2-feil</button>
+<output id="status" role="status">Laster pilotregister …</output>
+<section id="images" aria-label="Litteraturundermerker"></section>
+</main>
+<script type="module">
+import { loadPilotImage } from "./js/core/r2-media-pilot.mjs";
+const testOrigin = "https://pub-abe2a64010c3432ca0c0f4bb0e8fa547.r2.dev";
+const expected = Object.freeze({"bilder/merker/litteratur/undermerker/skjonnlitteratur-brodert-v1.webp":"8c5b61c93e53d6c42c26042c48d1901ad4dbb409da4d1bc372b7b1ebdfe5eadd","bilder/merker/litteratur/undermerker/sakprosa-brodert-v1.webp":"f5bc46ae8b1037b7ecca2ac981b8cf1c9c7a6a4c707ac4e4d2e078c7b7cf7fa5","bilder/merker/litteratur/undermerker/poesi-brodert-v1.webp":"363ea0a23fba44e16482606a86e96241b5f52ac5b001dee626cdefcc3cc164fd","bilder/merker/litteratur/undermerker/drama-brodert-v1.webp":"86a2d3d613c7dd71fb698f5689c7c050572528828e275372c8773de7c4e6ea71","bilder/merker/litteratur/undermerker/krim-brodert-v1.webp":"f67810662f34e796896815ec032471c493b50bc9ad59d7112f8761ba49757d2f","bilder/merker/litteratur/undermerker/barn_og_ungdom-brodert-v1.webp":"40d09f35350b67fd32d6c004bb28af37163ef254a1c5a16b6d339e99da7278dc","bilder/merker/litteratur/undermerker/klassikere-brodert-v1.webp":"4e678b2ce6c51209fed9d0b9de00a2b1ba79998a5af2ef57581637ad2e696b62","bilder/merker/litteratur/undermerker/forfattere_og_litteratursteder-brodert-v1.webp":"d1c5f49a623c1c1291a4a9a17e9dfddbdf55cef6cb07cba2bc9fb4d3e2d99118"});
+function resolveLiteratureImage(path, manifest, enabled) {
+  const local = {primary:path, fallback:null};
+  if (!enabled || !Object.hasOwn(expected,path)) return local;
+  const row = manifest.images[path];
+  if (row?.sha256 !== expected[path] || row.content_type !== "image/webp" || !Number.isSafeInteger(row.bytes) || row.bytes <= 0 || row.key !== `media/v1/${row.sha256}/${path.split("/").pop()}`) return local;
+  return {primary:testOrigin + "/" + row.key, fallback:path};
+}
+const grid = document.getElementById("images");
+const status = document.getElementById("status");
+let manifest, cancellations = [], generation = 0;
+function render(enabled, simulateFailure = false) {
+  const current = ++generation;
+  for (const cancel of cancellations) cancel();
+  cancellations = [];
+  grid.replaceChildren();
+  let remote = 0, local = 0, failed = 0;
+  const paths = Object.keys(manifest.images);
+  const update = () => {
+    if (current !== generation) return;
+    status.textContent = `R2 ${remote} · Lokale ${local} · Feil ${failed} · Venter ${paths.length-remote-local-failed}`;
+  };
+  update();
+  for (const path of paths) {
+    const plan = resolveLiteratureImage(path, manifest, enabled);
+    if (plan.fallback) {
+      plan.primary = simulateFailure
+        ? "data:image/webp,invalid"
+        : plan.primary;
+    }
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    const caption = document.createElement("figcaption");
+    img.alt = path.split("/").pop();
+    const label = img.alt;
+    caption.textContent = label + " · venter";
+    figure.append(img, caption);
+    grid.append(figure);
+    let settled = false;
+    img.addEventListener("load", () => {
+      if (current !== generation || settled) return;
+      settled = true;
+      const isR2 = !!plan.fallback && img.src === plan.primary;
+      if (isR2) remote++; else local++;
+      caption.textContent = label + (isR2 ? " · R2" : enabled ? " · lokal reserve" : " · lokal");
+      update();
+    });
+    // Register before loadPilotImage: the first remote error is not a final error.
+    img.addEventListener("error", () => {
+      if (current !== generation || settled) return;
+      if (plan.fallback && img.src === plan.primary) {
+        caption.textContent = label + " · prøver lokal reserve";
+        return;
+      }
+      settled = true;
+      failed++;
+      caption.textContent = label + " · feil";
+      update();
+    });
+    cancellations.push(loadPilotImage(img, plan));
+  }
+}
+try {
+  const response = await fetch("./docs/R2_MEDIA_LITERATURE_TRANSFER_20261209.json");
+  if (!response.ok) throw Error("Pilotregister mangler");
+  const evidence = await response.json();
+  if (evidence.version !== 1 || evidence.scope !== "literature-underbadges-transfer-evidence" || evidence.production_enabled !== false || evidence.worker_allowlist_enabled !== false || !Array.isArray(evidence.images) || evidence.images.length !== 8 || evidence.total_bytes !== 4069316 || evidence.images.reduce((sum,row)=>sum+row.bytes,0)!==evidence.total_bytes) throw Error("Ugyldig overføringsregister");
+  manifest = {images:Object.fromEntries(evidence.images.map(row=>[row.path,row]))};
+  const paths = Object.keys(manifest.images || {});
+  if (paths.length !== 8 || paths.some(path => !resolveLiteratureImage(path, manifest, true).fallback)) {
+    throw Error("Ugyldig pilotregister");
+  }
+  document.getElementById("local").onclick = () => render(false);
+  document.getElementById("remote").onclick = () => render(true);
+  document.getElementById("local").disabled = false;
+  document.getElementById("remote").disabled = false;
+  const fallback = document.getElementById("fallback");
+  fallback.onclick = () => render(true, true);
+  fallback.disabled = false;
+  render(false);
+} catch {
+  status.textContent = "Pilotregisteret er ikke tilgjengelig eller ugyldig. Ingen bilder er endret.";
+}
+</script></body></html>
