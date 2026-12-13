@@ -27,9 +27,9 @@
     },
     {
       "id": "competition",
-      "claim": "Fürst vant arkitektkonkurransen om Sagene kirke i 1887.",
+      "claim": "Christian Fürst vant arkitektkonkurransen om Sagene kirke.",
       "source_url": "https://snl.no/Sagene_kirke",
-      "source_location": "Arkitekturen",
+      "source_location": "Arkitekturen; konkurransedato utelatt fordi SNL oppgir 1887 og Norsk kunstnerleksikon oppgir første premie i 1888.",
       "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-12-13",
@@ -50,8 +50,8 @@
     {
       "id": "arendal",
       "claim": "Fürst tegnet Trefoldighetskirken i Arendal i nygotisk stil.",
-      "source_url": "https://snl.no/Christian_F%C3%BCrst",
-      "source_location": "Arkitektpraksis",
+      "source_url": "https://nkl.snl.no/Christian_F%C3%BCrst",
+      "source_location": "Innledningen om tidlige arbeider og Utførte arbeider: Kirker",
       "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-12-13",
@@ -61,8 +61,8 @@
     {
       "id": "alesund",
       "claim": "Christian Fürst og broren Hans Backer Fürst deltok i gjenoppbyggingen av Ålesund 1904–1907.",
-      "source_url": "https://snl.no/Christian_F%C3%BCrst",
-      "source_location": "Arkitektpraksis, avsnitt om kompaniskap",
+      "source_url": "https://nkl.snl.no/Christian_F%C3%BCrst",
+      "source_location": "Innledningen om brødrenes kompaniskap, 1904–1907",
       "source_type": "recognized_reference",
       "temporal_status": "historical",
       "verified_at": "2026-12-13",
@@ -79,6 +79,22 @@
       "verified_at": "2026-12-13",
       "status": "verified",
       "evidence_level": "direct"
+    },
+    {
+      "id": "competition_year_conflict",
+      "claim": "Konkurranseåret er angitt ulikt i to fagkilder.",
+      "status": "source_conflict",
+      "sources": [
+        {
+          "url": "https://snl.no/Sagene_kirke",
+          "value": "Konkurranse avholdt 1887"
+        },
+        {
+          "url": "https://nkl.snl.no/Christian_F%C3%BCrst",
+          "value": "Første premie 1888"
+        }
+      ],
+      "publication_decision": "omit"
     }
   ],
   "field_claim_map": {
@@ -149,9 +165,9 @@
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "6/6",
-    "fact_review": "pending",
-    "editorial_review": "pending",
+    "claims_verified": "6/7",
+    "fact_review": "passed",
+    "editorial_review": "passed",
     "source_verified_at": "2026-12-13",
     "validator_version": "1.0.0",
     "current_status": "needs_research"

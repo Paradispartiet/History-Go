@@ -68,6 +68,17 @@
       "verified_at": "2026-12-13",
       "status": "verified",
       "evidence_level": "direct"
+    },
+    {
+      "id": "conservator",
+      "claim": "Brun var teknisk konservator ved Nasjonalgalleriet fra 1. januar 1870 til sin død i 1905.",
+      "source_url": "https://nkl.snl.no/Christen_Brun",
+      "source_location": "Biografisk hovedtekst, første avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -92,7 +103,8 @@
         "claim_ids": [
           "identity",
           "sagene",
-          "vestre_aker"
+          "vestre_aker",
+          "conservator"
         ]
       }
     ],
@@ -106,17 +118,23 @@
       {
         "sentence": 2,
         "claim_ids": [
-          "sagene"
+          "conservator"
         ]
       },
       {
         "sentence": 3,
         "claim_ids": [
-          "antwerp"
+          "sagene"
         ]
       },
       {
         "sentence": 4,
+        "claim_ids": [
+          "antwerp"
+        ]
+      },
+      {
+        "sentence": 5,
         "claim_ids": [
           "vestre_aker"
         ]
@@ -125,9 +143,9 @@
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "5/5",
-    "fact_review": "pending",
-    "editorial_review": "pending",
+    "claims_verified": "6/6",
+    "fact_review": "passed",
+    "editorial_review": "passed",
     "source_verified_at": "2026-12-13",
     "validator_version": "1.0.0",
     "current_status": "needs_research"
