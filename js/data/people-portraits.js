@@ -2,6 +2,20 @@
   "use strict";
 
   const portraits = {
+    "torbjorn_yggeseth": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Torbj%C3%B8rn_Yggeseth_1960b.jpg",
+      "credit": "UPI",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "jelena_valbe": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yelena_V%C3%A4lbe_in_2021_-_01.jpg",
+      "credit": "Idrettsdepartementet i Republikken Tatarstan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
     "armin_kogler": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Holmenkollen_Ski_Festival_1980_DEX_PR_014286_(cropped).jpg",
       "credit": "Paul Andreas Røstad / DEXTRA Photo",
