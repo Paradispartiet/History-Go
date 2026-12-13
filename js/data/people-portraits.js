@@ -2,6 +2,48 @@
   "use strict";
 
   const portraits = {
+    "armin_kogler": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Holmenkollen_Ski_Festival_1980_DEX_PR_014286_(cropped).jpg",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "bjorn_wirkola": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bj%C3%B8rn_Wirkola_(DEX_PR_000170).jpg",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "julija_tsjepalova": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Julia_Tchepalova_by_Ivan_Isaev_from_Russian_Ski_Magazine.JPG",
+      "credit": "Ivan Isaev / Russian Ski Magazine",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "larissa_lazutina": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%B7%D1%83%D1%82%D0%B8%D0%BD%D0%B0_%D0%9B%D0%B0%D1%80%D0%B8%D1%81%D0%B0_%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D1%8C%D0%B5%D0%B2%D0%BD%D0%B0.jpg",
+      "credit": "Det russiske forsvarsdepartementet",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "marjatta_kajosmaa": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Holmenkollen_Ski_Festival_1972_DEX_PR_014059_(cropped).jpg",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "torbjorn_falkanger": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Torbj%C3%B8rn_Falkanger_61136.jpeg",
+      "credit": "Alf Schrøder",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
     "hallgeir_brenden": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Hallgeir_Brenden_-_Fo30141603170059.jpg",
       "credit": "Ukjent fotograf / Arkivverket (Billedbladet Nå, Fo30141603170059)",
