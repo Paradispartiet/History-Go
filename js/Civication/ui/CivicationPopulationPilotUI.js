@@ -218,6 +218,15 @@ function refresh(){
     }
     const note=doc.createElement("p");note.textContent="Fiktive husholdnings- og arbeidsscenarioer, skatteparametre fra 2026. Matlageret er en separat testuke, ikke fullstendig kosthold eller bekreftet ukeplan.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.economicRegistry?.ok){
+    const r=population.economicRegistry,section=doc.createElement("section");section.id="civiPopulationEconomicRegistry";
+    const h=doc.createElement("h5");h.textContent="Økonomiregister for hele karakterbefolkningen";section.appendChild(h);
+    const count=doc.createElement("p");count.id="civiPopulationEconomicRegistryCount";count.textContent=r.total+" klassifiserte karakterer. "+r.projected_count+" modellerte månedsøkonomier. "+r.unresolved_count+" uavklarte inntekts- og husholdningsprofiler.";section.appendChild(count);
+    const categories={employment_reference_review:"Ordinære yrkesreferanser",training_contract_review:"Opplæring og forskerkontrakter",self_employment_review:"Selvstendig og prosjektbasert inntekt",pension_review:"Pensjon",student_finance_review:"Studiefinansiering",benefit_eligibility_review:"Arbeidssøker og stønadsgrunnlag",public_office_review:"Offentlige verv",sport_income_review:"Idrettsinntekter"};
+    for(const [key,value] of Object.entries(r.counts)){const p=doc.createElement("p");p.textContent=(categories[key]||key)+": "+value;section.appendChild(p);}
+    for(const row of r.new_monthly){const p=doc.createElement("p");p.dataset.npcRegistryMonthly=row.candidate_id;p.textContent=row.name+": Bruttolønn "+row.gross_salary_ore/100+" kr. Modellert nettolønn "+(row.net_salary_ore/100).toFixed(2)+" kr. "+(row.profile.reference_kind==="conditional_tariff_scenario"?"Betinget tariffscenario, ikke dokumentert arbeidskontrakt.":"Gjenbrukt bred yrkesreferanse, ikke individuell lønn.");section.appendChild(p);}
+    const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De ti månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.restaurantChoices?.ok){
     const section=doc.createElement("section");section.id="civiPopulationRestaurantChoices";
     const h=doc.createElement("h5");h.textContent="Historiske menyreferanser – selvstendige restaurantvalg";section.appendChild(h);
