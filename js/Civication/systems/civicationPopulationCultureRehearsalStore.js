@@ -58,7 +58,14 @@ function tickCharacter(input,execution){
    occurrences.add(s.occurrence_id);events.add(s.event_id);remaining=r.remaining_ore;lastMinute=r.last_minute;
    if(r.status==="completed")completed.push(s.event_id);
  }
- if(match>=0&&match!==ledger.entries.length-1)return fail("historical_occurrence_closed");
+ if(match>=0&&match!==ledger.entries.length-1){
+   if(input.readHistorical!==true)return fail("historical_occurrence_closed");
+   const entry=ledger.entries[match],record=entry.record;
+   if(JSON.stringify(entry.selection)!==JSON.stringify(selection)||!closed(record))return fail("selection_changed");
+   // Read-only snapshot of the completed occurrence, not the current balance.
+   const history=ledger.entries.slice(0,match+1).filter(x=>x.record.status==="completed").map(x=>x.record.event_id);
+   return Object.freeze({ok:true,mode:"fictional_test_only",candidate_id:selection.candidate_id,remaining_ore:record.remaining_ore,completed_event_ids:Object.freeze(history),record:Object.freeze({...record,completed_event_ids:Object.freeze([...record.completed_event_ids])}),historical:true,live_activation:false,charge_player:false,send_invitation:false});
+ }
  const existing=match>=0?ledger.entries[match]:null;
  if(!existing&&(events.has(selection.event_id)||ledger.entries.length>=1000||ledger.entries.some(x=>!closed(x.record))))return fail("duplicate_event_or_unfinished_activity");
  if(existing&&JSON.stringify(existing.selection)!==JSON.stringify(selection))return fail("selection_changed");
