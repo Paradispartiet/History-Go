@@ -53,8 +53,15 @@ function refresh(){
    const heading=doc.createElement("h5");heading.textContent="Dagen etter – ny samtale";follow.appendChild(heading);
    for(const line of population.followup.dialogue){const p=doc.createElement("p");p.textContent=line.speaker+": "+line.text;follow.appendChild(p);}
    const status=doc.createElement("p");status.textContent="Relasjon mellom karakterene: "+population.followup.stageLabel+". Samtaler: "+population.followup.historyCount+".";follow.appendChild(status);
-   const proposal=doc.createElement("p");proposal.id="civiPopulationCultureProposal";proposal.textContent=population.followup.proposal.from+": "+population.followup.proposal.text+" Forslag – venter på arrangement og tilgjengelighet.";follow.appendChild(proposal);
+   const proposal=doc.createElement("p");proposal.id="civiPopulationCultureProposal";proposal.textContent=population.followup.proposal.from+": "+population.followup.proposal.text+(population.agreement?.ok?" Simulert avtale inngått.":" Forslag – venter på arrangement og tilgjengelighet.");follow.appendChild(proposal);
    area.appendChild(follow);
+  }
+  if(population?.agreement?.ok){
+   const agreement=doc.createElement("section");agreement.id="civiPopulationCultureAgreement";
+   const h=doc.createElement("h5");h.textContent="Ny fiktiv avtale – 23. desember";agreement.appendChild(h);
+   const event=doc.createElement("p");event.textContent=population.agreement.title+" · Cinemateket · kl. 19.00–21.00 (fiktivt program)";agreement.appendChild(event);
+   for(const member of population.agreement.members){const p=doc.createElement("p");p.textContent=member.name+": planlagt "+member.planned_cost_ore/100+" kr av "+member.balance_ore/100+" kr.";agreement.appendChild(p);}
+   const n=doc.createElement("p");n.textContent="Gjensidig testavtale. Ingen betaling eller billettbestilling.";agreement.appendChild(n);area.appendChild(agreement);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
  }
