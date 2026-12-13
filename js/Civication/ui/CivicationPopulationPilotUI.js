@@ -146,6 +146,17 @@ function refresh(){
     const state=doc.createElement("p");state.textContent=n.initiative==="rest_first"?"Hvile prioriteres.":n.initiative==="seek_contact"?"Ønsker sosial kontakt.":"Balanserte behov.";section.appendChild(state);
     const note=doc.createElement("p");note.textContent="Fiktive modellverdier basert på registrerte erfaringer og en definert starttilstand, ikke en psykologisk vurdering.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.dailyRhythm?.ok){
+    const rhythm=population.dailyRhythm,section=doc.createElement("section");section.id="civiPopulationDailyRhythm";
+    const h=doc.createElement("h5");h.textContent="Sunnivas simulerte mandag – 11. januar";section.appendChild(h);
+    const state=doc.createElement("p");state.id="civiPopulationDailyRhythmState";
+    state.textContent=(rhythm.current?"Pågår: "+rhythm.current.label:"Dagen er avsluttet.")+" Overskudd: "+rhythm.needs.energy+"/100. Sult: "+rhythm.hunger+"/100. Fullført: "+rhythm.completed_count+"/"+rhythm.journal.length+".";section.appendChild(state);
+    const journal=doc.createElement("ul");
+    const clock=n=>String(Math.floor((n%1440)/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+    for(const e of rhythm.journal){const li=doc.createElement("li");li.dataset.npcDailyActivity=e.id;li.textContent=clock(e.start_minute)+"–"+(e.end_minute===rhythm.day_start+1440?"24:00":clock(e.end_minute))+" "+e.label+" · "+(e.status==="simulated_completed"?"simulert fullført":e.status==="in_progress"?"pågår":"planlagt");journal.appendChild(li);}
+    section.appendChild(journal);
+    const note=doc.createElement("p");note.textContent="Én særskilt definert testdag. Aktiviteter beregnes fra spillklokken; ingen faktisk arbeidstid, reise, måltidskjøp eller betaling.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
