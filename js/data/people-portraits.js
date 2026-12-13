@@ -2,6 +2,13 @@
   "use strict";
 
   const portraits = {
+    "arne_hoel": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Arne_Hoel_1948.jpg",
+      "credit": "Ukjent fotograf / Norsk Bergverksmuseum",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Kilden viser et utsnitt av lagbildet fra St. Moritz i 1948. Konvertert til WebP uten oppskalering."
+    },
     "adam_malysz": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Adam_Malysz.jpg",
       "credit": "Cezary Piwowarski",
