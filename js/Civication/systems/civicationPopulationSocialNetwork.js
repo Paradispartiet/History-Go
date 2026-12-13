@@ -518,5 +518,70 @@ function membershipIndex(input){
  const members=[...memberships].map(([id,groups])=>({candidate_id:id,name:people.get(id).name,circles:groups.sort((a,b)=>a.circle_id.localeCompare(b.circle_id))})).sort((a,b)=>a.candidate_id.localeCompare(b.candidate_id));
  return {ok:true,members,circle_count:circles.length,membership_count:members.reduce((s,m)=>s+m.circles.length,0),bridge_members:members.filter(m=>m.circles.length>1),conflicts,live_activation:false,send_invitation:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function prioritizeAppointments(input){
+ const {candidate,memberIndex,preferences,options,commitments,network,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,selected:[],decisions:[],live_activation:false,send_invitation:false});
+ const integer=(x,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ if(enabled!==true||!integer(clockMinute)||!candidate?.candidate_id||!memberIndex?.ok||!network?.ok||network.live_activation!==false||!Array.isArray(network.relations)||!Array.isArray(options)||!Array.isArray(commitments)||preferences?.reviewed!==true||preferences.candidate_id!==candidate.candidate_id||!integer(preferences.budget_ore)||!integer(preferences.leisure_minutes)||!Array.isArray(preferences.interests))return fail("not_ready");
+ const member=memberIndex.members?.find(m=>m.candidate_id===candidate.candidate_id);
+ if(!member||!Array.isArray(member.circles))return fail("unknown_membership");
+ const weights=new Map();
+ for(const r of preferences.interests){if(typeof r?.topic!=="string"||weights.has(r.topic)||!integer(r.weight,0,100))return fail("invalid_preferences");weights.set(r.topic,r.weight);}
+ const busy=[];
+ for(const c of commitments){if(c?.candidate_id!==candidate.candidate_id||!integer(c.start_absolute_minute)||!integer(c.end_absolute_minute)||c.end_absolute_minute<=c.start_absolute_minute)return fail("invalid_commitment");busy.push(c);}
+ const ids=new Set(),ranked=[],decisions=[];
+ const conflict=(a,b)=>a.start_absolute_minute<b.end_absolute_minute+30&&b.start_absolute_minute<a.end_absolute_minute+30;
+ for(const o of options){
+  if(!o||typeof o.id!=="string"||!o.id||ids.has(o.id)||o.mode!=="fictional_test_only"||o.status!=="proposed"||o.live_activation!==false||!integer(o.start_absolute_minute,clockMinute+30)||!integer(o.end_absolute_minute)||o.end_absolute_minute<=o.start_absolute_minute||o.end_absolute_minute>clockMinute+20160||!integer(o.cost_ore)||!Array.isArray(o.member_ids)||new Set(o.member_ids).size!==o.member_ids.length||!o.member_ids.includes(candidate.candidate_id)||o.member_ids.length<2)return fail("invalid_option");
+  ids.add(o.id);
+  const circle=member.circles.find(c=>c.circle_id===o.circle_id&&c.topic===o.topic);
+  const reasons=[];
+  if(!circle||!weights.has(o.topic))reasons.push("interest_or_membership_unreviewed");
+  if(o.private_availability_reviewed!==true||o.work_care_cleared!==true||o.access_reviewed!==true||o.price_reviewed!==true||o.travel_reviewed!==true||o.other_members_reviewed!==true)reasons.push("clearance_missing");
+  if(o.cost_ore>preferences.budget_ore)reasons.push("budget");
+  if(o.end_absolute_minute-o.start_absolute_minute+60>preferences.leisure_minutes)reasons.push("rest_or_leisure_limit");
+  if(busy.some(c=>conflict(o,c)))reasons.push("existing_commitment");
+  const levels=o.member_ids.filter(id=>id!==candidate.candidate_id).map(id=>{
+   const r=network.relations.find(r=>r.members?.length===2&&r.members.some(m=>m.candidate_id===id)&&r.members.some(m=>m.candidate_id===candidate.candidate_id));
+   return integer(r?.relationshipLevel,0,5)?r.relationshipLevel:0;
+  });
+  if(levels.some(l=>l<1))reasons.push("relationship_unconfirmed");
+  const score=2*(weights.get(o.topic)??0)+10*Math.min(...levels);
+  if(reasons.length)decisions.push({id:o.id,topic:o.topic,status:"held",reasons,score});
+  else ranked.push({option:o,score});
+ }
+ ranked.sort((a,b)=>b.score-a.score||a.option.cost_ore-b.option.cost_ore||a.option.start_absolute_minute-b.option.start_absolute_minute||a.option.id.localeCompare(b.option.id));
+ const selected=[];let remaining=preferences.budget_ore,leisure=preferences.leisure_minutes;
+ for(const {option:o,score} of ranked){
+  const duration=o.end_absolute_minute-o.start_absolute_minute+60,reasons=[];
+  if(selected.some(s=>conflict(o,s)))reasons.push("higher_priority_conflict");
+  if(o.cost_ore>remaining)reasons.push("cumulative_budget");
+  if(duration>leisure)reasons.push("cumulative_leisure_limit");
+  if(reasons.length){decisions.push({id:o.id,topic:o.topic,status:"held",reasons,score});continue;}
+  selected.push({...o,status:"preferred_review_only",score,live_activation:false,send_invitation:false});remaining-=o.cost_ore;leisure-=duration;
+  decisions.push({id:o.id,topic:o.topic,status:"preferred_review_only",reasons:[],score});
+ }
+ decisions.sort((a,b)=>a.id.localeCompare(b.id));
+ return {ok:true,candidate_id:candidate.candidate_id,selected,decisions,remaining_budget_ore:remaining,remaining_leisure_minutes:leisure,policy:"reviewed_interest_relationship_greedy_v1",live_activation:false,send_invitation:false,charge_player:false,persist:false};
+}
+/** @param {any} input @param {Function} choose */
+function rehearsalPriorities(input,choose){
+ const {population,timeline,anchor,clockMinute,memberIndex,network,enabled}=input||{};
+ const id="candidate_public_b05_009",decision=41015,start=51090;
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<decision||clockMinute>=start-30||typeof timeline?.occurrences!=="function"||typeof choose!=="function"||!Array.isArray(population)||!memberIndex?.ok)return null;
+ const candidate=population.find(p=>p.candidate_id===id),member=memberIndex.members?.find(m=>m.candidate_id===id);
+ if(!candidate||!member?.circles?.some(c=>c.circle_id==="fixture_circle_cycling")||!member.circles.some(c=>c.circle_id==="fixture_poetry_circle_bjorvika"))return null;
+ try{
+  const commitments=timeline.occurrences([candidate],anchor,29,42);
+  const options=[
+   {id:"fixture_priority_cycling",circle_id:"fixture_circle_cycling",topic:"sykling",member_ids:[id,"candidate_health_b04_018"],start_absolute_minute:start,end_absolute_minute:start+15,cost_ore:3000},
+   {id:"fixture_priority_poetry",circle_id:"fixture_poetry_circle_bjorvika",topic:"poesi",member_ids:[id,"candidate_health_b04_008","candidate_private_b02_015"],start_absolute_minute:start,end_absolute_minute:start+15,cost_ore:5000},
+   {id:"fixture_priority_expensive",circle_id:"fixture_poetry_circle_bjorvika",topic:"poesi",member_ids:[id,"candidate_private_b02_015"],start_absolute_minute:start+1440,end_absolute_minute:start+1455,cost_ore:15000}
+  ].map(o=>({...o,mode:"fictional_test_only",status:"proposed",live_activation:false,private_availability_reviewed:true,work_care_cleared:true,access_reviewed:true,price_reviewed:true,travel_reviewed:true,other_members_reviewed:true}));
+  // Explicit fictional preference and budget, not derived from a real price or a personality label.
+  return choose({candidate,memberIndex,network,clockMinute,enabled,commitments,options,preferences:{candidate_id:id,reviewed:true,budget_ore:12000,leisure_minutes:180,interests:[{topic:"sykling",weight:90},{topic:"poesi",weight:75}]}});
+ }catch(e){return null;}
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
