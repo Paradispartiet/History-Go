@@ -2,7 +2,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path");
 function exercise(read,check){
-const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json",library:"data/places/by/oslo/places/deichman_bjorvika.json",games:"data/places/subkultur/oslo/house_of_nerds.json",engebret:"data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json",localLibrary:"data/places/litteratur/oslo/places_litteratur/deichman_grunerlokka.json",fitnessPark:"data/places/sport/europa/norway/urban_movement/furuset_aktivitetspark/furuset_aktivitetspark.json",pool:"data/places/sport/europa/norway/oslo_sport/toyenbadet.json",football:"data/places/sport/europa/norway/oslo_sport/daelenenga_idrettspark.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
+const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json",library:"data/places/by/oslo/places/deichman_bjorvika.json",games:"data/places/subkultur/oslo/house_of_nerds.json",engebret:"data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json",localLibrary:"data/places/litteratur/oslo/places_litteratur/deichman_grunerlokka.json",fitnessPark:"data/places/sport/europa/norway/urban_movement/furuset_aktivitetspark/furuset_aktivitetspark.json",pool:"data/places/sport/europa/norway/oslo_sport/toyenbadet.json",football:"data/places/sport/europa/norway/oslo_sport/daelenenga_idrettspark.json",museum:"data/places/kunst/oslo/places_kunst/nasjonalmuseet.json",opera:"data/places/scenekunst/oslo/places_scenekunst/operahuset.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
 const scripts=["js/Civication/core/civicationCalendar.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/civicationPopulationSchedule.js","js/Civication/systems/civicationPopulationTimeline.js","js/Civication/systems/civicationPopulationEncounters.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/ui/CivicationPopulationCharacterCard.js","js/Civication/ui/CivicationPopulationDirectory.js","js/Civication/systems/civicationPopulationRuntimeAdapter.js"];
 const storage=new Map();let fail=false;
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(fail)throw Error("fixture storage failure");storage.set(k,String(v));},removeItem:k=>storage.delete(k)};
@@ -18,7 +18,7 @@ let w=boot();const setup=(day,minute,place="st_hanshaugen_park",phase="forenoon"
 };
 const ops=()=>w.CivicationPopulationRuntimeAdapter.getEncounterOpportunities();
 const dir=()=>w.CivicationPopulationDirectory.list(w.CivicationPopulationDirectory.liveContext(w));
-check("seventy authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===70);
+check("seventy-two authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===72);
 check("no encounters without arrival",ops().length===0);
 const met=new Set();
 for(const [d,m,phase] of [[2,1080,"evening"],[5,1050,"afternoon"],[6,600,"forenoon"],[6,660,"forenoon"],[6,720,"lunch"],[6,840,"afternoon"],[7,690,"forenoon"],[7,720,"lunch"]]){
@@ -100,7 +100,17 @@ for(const [d,m,name,place,prefix] of sportsCases){
  setup(d,m+10,place,phase);check(name+" sports absent after window",ops().every(o=>o.name!==name));
  setup(d,m,"cafe_engebret",phase);check(name+" sports absent at wrong venue",ops().every(o=>o.name!==name));
 }
-check("all seventy reachable across venues",met.size===70);
+check("original seventy reachable across venues",met.size===70);
+for(const [d,m,name,place,prefix] of [[6,840,"Robin Shah","nasjonalmuseet","simulated_museum_forecourt:"],[7,900,"Markus Karimi","operahuset","simulated_opera_foyer:"]]){
+ setup(d,m-1,place,"afternoon");check(name+" absent before arrival",ops().every(o=>o.name!==name));
+ setup(d,m,place,"afternoon");const o=ops().find(o=>o.name===name);check(name+" available at arrival",!!o&&o.activityId.startsWith(prefix));if(o)met.add(o.candidateId);
+ setup(d,m+9,place,"afternoon");check(name+" available at minute nine",ops().some(o=>o.name===name));
+ setup(d,m+10,place,"afternoon");check(name+" absent after window",ops().every(o=>o.name!==name));
+ setup(d,m,place==="operahuset"?"nasjonalmuseet":"operahuset","afternoon");check(name+" absent at wrong venue",ops().every(o=>o.name!==name));
+}
+check("all seventy-two reachable across venues",met.size===72);
+setup(4,1110,"vika_kino","evening");check("unconfirmed cinema not activated",ops().length===0);
+setup(4,1110,"hausmania","evening");check("unconfirmed rehearsal access not activated",ops().length===0);
 setup(6,540,"toyenbadet");check("Vilde excluded before opening",ops().every(o=>o.name!=="Vilde Hassan"));
 setup(356,600,"toyenbadet");check("festive period recurring swimming suspended",ops().length===0);
 for(const [d,m,name,place] of localCases.filter(x=>x[3]==="furuset_aktivitetspark")){
