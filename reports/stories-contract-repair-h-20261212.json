@@ -1,0 +1,65 @@
+{
+  "base": "9774614ed4597729c6409f8a24534cf1a767d2e0",
+  "records": [
+    {
+      "id": "st_vg_huset_tabloid_digital_dognrytme_1994",
+      "old": 16,
+      "new": 16,
+      "oldType": "publishing",
+      "newType": "turning_point",
+      "removedInternalSources": [],
+      "layers": 3
+    },
+    {
+      "id": "st_beierbrua_fabrikkjentenes_bro",
+      "old": 25,
+      "new": 16,
+      "oldType": "urban_labour_literature_history",
+      "newType": "cultural",
+      "removedInternalSources": [],
+      "layers": 3
+    },
+    {
+      "id": "st_alnaparken_jordvei_til_elvemiljopark",
+      "old": 24,
+      "new": 16,
+      "oldType": "environmental",
+      "newType": "historical_event",
+      "removedInternalSources": [
+        {
+          "title": "History Go: aktive naturrutekoblinger",
+          "url": "data/natur/nature_routes_place_map.json"
+        },
+        {
+          "title": "History Go: fremmedarter",
+          "url": "data/natur/flora/fremmedarter.json"
+        }
+      ],
+      "layers": 3
+    },
+    {
+      "id": "st_svartdalen_fra_kraftdal_til_gammelskogsti",
+      "old": 24,
+      "new": 17,
+      "oldType": "environmental",
+      "newType": "historical_event",
+      "removedInternalSources": [
+        {
+          "title": "History Go: aktive naturrutekoblinger",
+          "url": "data/natur/nature_routes_place_map.json"
+        },
+        {
+          "title": "History Go: fremmedarter",
+          "url": "data/natur/flora/fremmedarter.json"
+        }
+      ],
+      "layers": 3
+    }
+  ],
+  "checks": {
+    "score_formula": "tools/check_stories_integrity.mts",
+    "untouched": 200,
+    "full_validator": "not run",
+    "runtime_rebuild": "pending"
+  }
+}

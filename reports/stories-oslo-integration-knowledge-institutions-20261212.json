@@ -1,0 +1,151 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "b6e9ce2411d52f71eef308955d9c9cba3d15bc09",
+  "records": [
+    {
+      "id": "st_universitetet_i_oslo_blindern_campus_som_kunnskapsby",
+      "year": 1936,
+      "episode": "1936",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_universitetet_i_oslo_blindern.json",
+      "place_open_path": "data/runtime/place-open/universitetet_i_oslo_blindern.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_forskningsparken_fra_forskning_til_innovasjon",
+      "year": 1989,
+      "episode": "1989-11-15",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_forskningsparken.json",
+      "place_open_path": "data/runtime/place-open/forskningsparken.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_bi_nydalen_okonomi_som_kunnskapsfelt",
+      "year": 2005,
+      "episode": "2005",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_bi_nydalen.json",
+      "place_open_path": "data/runtime/place-open/bi_nydalen.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_radiumhospitalet_kreftforskning_som_spesialmiljo",
+      "year": 1932,
+      "episode": "1932-05-21",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_radiumhospitalet.json",
+      "place_open_path": "data/runtime/place-open/radiumhospitalet.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_oslo_met_pilestredet_profesjonskunnskap_i_byen",
+      "year": 2018,
+      "episode": "2018-01-12",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 22
+      },
+      "source_path": "data/stories/stories_oslo_met_pilestredet.json",
+      "place_open_path": "data/runtime/place-open/oslo_met_pilestredet.json",
+      "runtime_path": "data/runtime/stories-all/part-006.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "unmodified_records_in_runtime_shard": 47,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Five street-art records deferred because corresponding place-open paths return 404; no place identity changes.",
+    "Blindern: first site opening distinguished from 1960s expansion.",
+    "BI: 2005 relocation rather than 1943 founding.",
+    "OsloMet: university status rather than campus founding."
+  ]
+}

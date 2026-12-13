@@ -1,0 +1,188 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "8983e4b7648cbe2f976aec7302b82e619c0e2e8b",
+  "records": [
+    {
+      "id": "st_nybrua_broen_som_aapnet_oestover",
+      "type": "historical_event",
+      "year": 1827,
+      "episode": "1827",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 4,
+        "play_value": 3,
+        "originality": 3,
+        "total": 15
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_nybrua_vaterlandsparken_split.json",
+      "place_open_path": "data/runtime/place-open/nybrua_vaterlandsparken.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_villa_grande_gimle_hl_senteret_1941",
+      "type": "historical_event",
+      "year": 1941,
+      "episode": "1941",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_villa_grande.json",
+      "place_open_path": "data/runtime/place-open/villa_grande.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_gamle_deichman_arven_fra_carl_deichman",
+      "type": "cultural",
+      "year": 1785,
+      "episode": "1785-01-12",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_gamle_deichman.json",
+      "place_open_path": "data/runtime/place-open/gamle_deichman.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_tronsmo_bokhandel_radikal_uavhengig_1973",
+      "type": "cultural",
+      "year": 2015,
+      "episode": "2015",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_tronsmo_bokhandel.json",
+      "place_open_path": "data/runtime/place-open/tronsmo_bokhandel.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_nrk_marienlyst_radio_tv_samlet",
+      "type": "cultural",
+      "year": 1945,
+      "episode": "1945-05-09",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_nrk_huset_marienlyst.json",
+      "place_open_path": "data/runtime/place-open/nrk_huset_marienlyst.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_nrk_huset_marienlyst_medieproduksjon_som_arbeidsplass",
+      "type": "cultural",
+      "year": 1960,
+      "episode": "1960",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [
+        "NRK: Om NRK Marienlyst",
+        "History Go place registry: nrk_huset_marienlyst"
+      ],
+      "source_path": "data/stories/stories_nrk_huset_marienlyst.json",
+      "place_open_path": "data/runtime/place-open/nrk_huset_marienlyst.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "preserved": [
+    "st_vaterlandsparken_waterland_til_park"
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 6,
+    "post_change_three_layer_parity": 6,
+    "relation_comparisons": 42,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Nybrua canonical split file located; existing park story unchanged.",
+    "Villa Grande: omit disputed Thorne duration and unconfirmed extension details.",
+    "NRK: distinguish permanent television building construction 1963–1969 from earlier television facilities; omit ambiguous 1958 groundbreaking.",
+    "Tronsmo and NRK: align year with primary episode."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "6ca53b0a455fdd9feb835aade8059cb63902c4d4",
+  "records": [
+    {
+      "id": "st_eldorado_bokhandel_kino_ble_bokrom",
+      "type": "turning_point",
+      "year": 2013,
+      "episode": "2013-09",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_eldorado_bokhandel.json",
+      "place_open_path": "data/runtime/place-open/eldorado_bokhandel.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_norli_universitetsgata_bokhandel_mellom_institusjonene",
+      "type": "cultural",
+      "year": 1890,
+      "episode": "1890-05",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_norli_universitetsgata.json",
+      "place_open_path": "data/runtime/place-open/norli_universitetsgata.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_klassekampen_redaksjon_ideer_som_dagsorden",
+      "type": "historical_event",
+      "year": 1969,
+      "episode": "1969-02-07",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_klassekampen_redaksjon.json",
+      "place_open_path": "data/runtime/place-open/klassekampen_redaksjon.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_salt_fra_kunstprosjekt_til_fjordarena",
+      "type": "turning_point",
+      "year": 2017,
+      "episode": "2017",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_salt.json",
+      "place_open_path": "data/runtime/place-open/salt.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_blaa_akerselva_som_klubbrom",
+      "type": "cultural",
+      "year": 1998,
+      "episode": "1998-02-28",
+      "score": {
+        "narrative": 3,
+        "historical": 4,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 18
+      },
+      "source_path": "data/stories/stories_blaa.json",
+      "place_open_path": "data/runtime/place-open/blaa.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "unmodified_global_records": 556,
+    "unique_global_ids": 561,
+    "episode_v1_before": 509,
+    "episode_v1_after": 514,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Good Game deferred: company behind Gamer.no is not verified as NRK editorial unit; place association must be resolved separately. Blå substituted.",
+    "SALT: distinguish move/setup 2016 from public opening 2017.",
+    "Norli: source conflict about exact original address, use biographical lexicon chronology.",
+    "Klassekampen: distinguish 1969 founding from later Grønland 4 address."
+  ]
+}

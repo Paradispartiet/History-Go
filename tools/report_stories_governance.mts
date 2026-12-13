@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
@@ -68,17 +68,23 @@ function normalizeDataPath(value: unknown): string {
 }
 
 async function activeStoryFiles(): Promise<string[]> {
-  const data = await readJson(STORIES_MANIFEST);
-  if (!isObj(data) || !Array.isArray(data.files)) {
-    throw new Error(`Stories-manifest må ha files-array: ${STORIES_MANIFEST}`);
-  }
-
+  const manifests = (await readdir(path.join(ROOT, 'data/stories')))
+    .filter((name) => /^stories_manifest.*\.json$/u.test(name))
+    .map((name) => `data/stories/${name}`).sort();
+  if (!manifests.includes(STORIES_MANIFEST)) throw new Error(`Mangler hovedmanifest: ${STORIES_MANIFEST}`);
   const files = new Set<string>();
-  for (const [index, entry] of data.files.entries()) {
-    if (!isObj(entry) || !text(entry.path)) {
-      throw new Error(`Stories-manifest-entry mangler path: index=${index}`);
+  for (const manifest of manifests) {
+    const data = await readJson(manifest);
+    if (!isObj(data) || !Array.isArray(data.files)) {
+      throw new Error(`Stories-manifest må ha files-array: ${manifest}`);
     }
-    files.add(normalizeDataPath(entry.path));
+    for (const [index, entry] of data.files.entries()) {
+      const raw = typeof entry === 'string' ? entry : isObj(entry) ? entry.path : null;
+      if (!text(raw) || (manifest === STORIES_MANIFEST && !isObj(entry))) {
+        throw new Error(`Stories-manifest-entry mangler path: manifest=${manifest} index=${index}`);
+      }
+      files.add(normalizeDataPath(raw));
+    }
   }
   return [...files].sort();
 }
@@ -97,9 +103,31 @@ async function totalPlaceRecords(): Promise<number> {
     throw new Error(`Place-manifest må ha files-array: ${PLACES_MANIFEST}`);
   }
 
+  const files = new Set(data.files.map(normalizeDataPath));
+  const registry = await readJson('data/cities/manifest.json');
+  if (!isObj(registry) || !Array.isArray(registry.cities)) throw new Error('Byregister mangler cities-array');
+  const cityIds = new Set<string>();
+  for (const entry of registry.cities) {
+    const cityId = isObj(entry) ? text(entry.cityId) : '';
+    const raw = isObj(entry) ? text(entry.manifest) : '';
+    if (!cityId || !raw || cityIds.has(cityId)) throw new Error(`Ugyldig eller duplisert bypakke: ${cityId}`);
+    cityIds.add(cityId);
+    const relative = raw.replace(/^\.?\//, '');
+    const manifest = relative.startsWith('data/') ? relative : `data/cities/${relative}`;
+    const city = await readJson(manifest);
+    if (!isObj(city) || city.cityId !== cityId || !isObj(city.places) || !Array.isArray(city.places.files)) {
+      throw new Error(`Ugyldig bymanifest: ${manifest}`);
+    }
+    const packageFiles = city.places.files.map(normalizeDataPath);
+    if (new Set(packageFiles).size !== packageFiles.length ||
+      (typeof city.places.count === 'number' && city.places.count !== packageFiles.length)) {
+      throw new Error(`Ugyldig place-filantall i bypakke: ${cityId}`);
+    }
+    for (const file of packageFiles) files.add(file);
+  }
+
   const seen = new Set<string>();
-  for (const item of data.files) {
-    const file = normalizeDataPath(item);
+  for (const file of files) {
     const rows = entityRows(await readJson(file), file, ['places']);
     for (const [index, row] of rows.entries()) {
       if (!isObj(row) || !text(row.id)) {

@@ -1,0 +1,159 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "286683d2c093ad2ec686c0ee3cc8176adceb9fed",
+  "records": [
+    {
+      "id": "st_galgeberg_straffen_som_stedsnavn",
+      "type": "historical_event",
+      "year": 1815,
+      "episode": "1815",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "source_path": "data/stories/stories_galgeberg.json",
+      "place_open_path": "data/runtime/place-open/galgeberg.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_damstredet_telthusbakken_for_murbyen",
+      "type": "turning_point",
+      "year": null,
+      "episode": "1815–1816",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 4,
+        "play_value": 3,
+        "originality": 3,
+        "total": 15
+      },
+      "source_path": "data/stories/stories_damstredet_telthusbakken.json",
+      "place_open_path": "data/runtime/place-open/damstredet_telthusbakken.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_damstredet_wergeland_veslebrunen",
+      "type": "personal",
+      "year": 1839,
+      "episode": "1839",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_damstredet_telthusbakken.json",
+      "place_open_path": "data/runtime/place-open/damstredet_telthusbakken.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_damstredet_sigurd_dickman",
+      "type": "tragedy",
+      "year": 1942,
+      "episode": "1942-11-26",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_damstredet_telthusbakken.json",
+      "place_open_path": "data/runtime/place-open/damstredet_telthusbakken.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_deichman_grunerlokka_bydelsbibliotek_som_scene",
+      "type": "cultural",
+      "year": 1914,
+      "episode": "1914",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_deichman_grunerlokka.json",
+      "place_open_path": "data/runtime/place-open/deichman_grunerlokka.json",
+      "runtime_path": "data/runtime/stories-all/part-005.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "unmodified_global_records": 556,
+    "unique_global_ids": 561,
+    "episode_v1_before": 504,
+    "episode_v1_after": 509,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Galgeberg anchored to last known execution in 1815 rather than arbitrary year 1600.",
+    "Telthusbakken uses documented dating range 1815–1816 for surveying and deeds.",
+    "Dickman chronology corrected using Jewish Museum Oslo: Rolle remained interned until January 1944.",
+    "Deichman: opening year 1914, not unverified exact day."
+  ]
+}

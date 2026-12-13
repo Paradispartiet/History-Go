@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { validateStoryDating } from './lib/storyDating.mjs';
 
@@ -9,7 +9,7 @@ const EPISODE_MANIFEST = 'data/stories/stories_episode_v1_manifest.json';
 const STORY_TYPES = 'data/stories/story_types.json';
 const PEOPLE_MANIFEST = 'data/people/manifest.json';
 const CATEGORY_CONTRACT = 'data/categories/category_contract.json';
-const LEGACY_CATEGORIES = new Set<unknown>(['populaerkultur']);
+const LEGACY_CATEGORIES = new Set<unknown>(['populaerkultur', 'popkultur']);
 
 type Obj = Record<string, unknown>;
 type Story = Obj & {
@@ -121,11 +121,51 @@ async function placeIds(): Promise<{ ids: Set<unknown>; files: number }> {
   }
   const files = (manifest.files as unknown[]).map(text).filter(Boolean)
     .map((file) => file.startsWith('data/') ? file : `data/${file}`);
-  for (const file of files) {
+  // City packages are loaded separately by js/data/city-package-loader.js.
+  // Validate references to registered package places without changing map activation.
+  const cityRegistryFile = 'data/cities/manifest.json';
+  const cityRegistry = await json(cityRegistryFile, 'Byregister');
+  const allFiles = new Set(files);
+  if (!isObj(cityRegistry) || !Array.isArray(cityRegistry.cities)) {
+    errors.push(`Byregister må ha cities-array: ${cityRegistryFile}`);
+  } else {
+    const cityIds = new Set<string>();
+    for (const entry of cityRegistry.cities) {
+      const cityId = isObj(entry) ? text(entry.cityId) : '';
+      const raw = isObj(entry) ? text(entry.manifest) : '';
+      if (!cityId || !raw || cityIds.has(cityId)) {
+        errors.push(`Ugyldig eller duplisert bypakke: ${cityId}`);
+        continue;
+      }
+      cityIds.add(cityId);
+      const relative = raw.replace(/^\.?\//, '');
+      const cityFile = relative.startsWith('data/') ? relative : `data/cities/${relative}`;
+      const city = await json(cityFile, 'Bymanifest');
+      if (!isObj(city) || city.cityId !== cityId || !isObj(city.places) || !Array.isArray(city.places.files)) {
+        errors.push(`Ugyldig bymanifest eller places.files: ${cityFile}`);
+        continue;
+      }
+      const packageFiles = new Set<string>();
+      for (const item of city.places.files) {
+        const rawPath = text(item).replace(/^\.?\//, '');
+        const file = rawPath.startsWith('data/') ? rawPath : `data/${rawPath}`;
+        if (!rawPath || packageFiles.has(file)) {
+          errors.push(`Ugyldig eller duplisert place-fil i bypakke: ${cityId}: ${file}`);
+          continue;
+        }
+        packageFiles.add(file);
+        allFiles.add(file);
+      }
+      if (typeof city.places.count === 'number' && city.places.count !== packageFiles.size) {
+        errors.push(`Antall place-filer avviker i bypakke: ${cityId}`);
+      }
+    }
+  }
+  for (const file of allFiles) {
     const data = await json(file, 'Place-sourcefil');
     for (const id of idsFrom(data, file, 'Place', ['places']) ?? []) out.add(id);
   }
-  return { ids: out, files: files.length };
+  return { ids: out, files: allFiles.size };
 }
 
 async function peopleIds(): Promise<Set<unknown> | undefined> {
@@ -300,7 +340,12 @@ function validateStory(
 }
 
 async function main(): Promise<void> {
-  const manifest = await json(STORIES_MANIFEST, 'Stories-manifest');
+  // Use the same manifest discovery rule and ordering as build-place-open-payloads.mjs.
+  const manifestFiles = (await readdir(path.join(ROOT, 'data/stories')))
+    .filter((name) => /^stories_manifest.*\.json$/u.test(name))
+    .map((name) => `data/stories/${name}`)
+    .sort();
+  if (!manifestFiles.includes(STORIES_MANIFEST)) errors.push(`Mangler hovedmanifest: ${STORIES_MANIFEST}`);
   const placeData = await placeIds();
   const people = await peopleIds();
   const categories = await validCategories();
@@ -314,17 +359,24 @@ async function main(): Promise<void> {
     nextScenes: 0, episodeFiles: 0, episodeStories: 0,
   };
 
-  if (!isObj(manifest) || !Array.isArray(manifest.files)) {
-    errors.push(`Stories-manifest må ha files-array: ${STORIES_MANIFEST}`);
-  } else {
+  for (const manifestFile of manifestFiles) {
+    const manifest = await json(manifestFile, 'Stories-manifest');
+    if (!isObj(manifest) || !Array.isArray(manifest.files)) {
+      errors.push(`Stories-manifest må ha files-array: ${manifestFile}`);
+      continue;
+    }
     for (const [index, entry] of manifest.files.entries()) {
-      if (!isObj(entry) || !text(entry.path)) {
-        errors.push(`Manifest-entry mangler path: index=${index}`);
+      // Runtime accepts string paths and object entries; retain the main manifest's
+      // stricter object/category contract while checking optional categories in submanifests.
+      const file = typeof entry === 'string' ? text(entry) : isObj(entry) ? text(entry.path) : '';
+      if (!file || (manifestFile === STORIES_MANIFEST && !isObj(entry))) {
+        errors.push(`Manifest-entry mangler path: manifest=${manifestFile} index=${index}`);
         continue;
       }
-      const file = text(entry.path);
       active.add(file);
-      if (!categories.has(entry.category)) errors.push(`Ugyldig manifest category: category=${String(entry.category)} path=${file}`);
+      if (isObj(entry) && (manifestFile === STORIES_MANIFEST || present(entry.category)) && !categories.has(entry.category)) {
+        errors.push(`Ugyldig manifest category: category=${String(entry.category)} path=${file}`);
+      }
       if (loaded.has(file)) continue;
       loaded.add(file);
       const stories = await json(file, 'Story-fil');
@@ -347,6 +399,7 @@ async function main(): Promise<void> {
   }
 
   console.log('Stories integrity summary');
+  console.log(`- Stories-manifester: ${manifestFiles.length}`);
   console.log(`- Story-filer: ${stats.files}`);
   console.log(`- Stories: ${stats.stories}`);
   console.log(`- Place-koblede stories: ${stats.placeLinked}`);

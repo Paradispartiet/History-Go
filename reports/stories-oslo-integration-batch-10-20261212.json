@@ -1,0 +1,160 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "080ce0f84b8ac75ffbb9228b112692030a6ac603",
+  "records": [
+    {
+      "id": "st_bislett_hjalmar_andersen_1952",
+      "type": "historical_event",
+      "year": 1952,
+      "episode": "1952-02",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_bislett.json",
+      "place_open_path": "data/runtime/place-open/bislett_stadion.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_holmenkollen_nansen_tale_1892",
+      "type": "historical_event",
+      "year": 1892,
+      "episode": "1892",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_holmenkollen.json",
+      "place_open_path": "data/runtime/place-open/holmenkollen_nasjonalanlegg.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_nordre_aasen_idrettspark_skeid_hjemmebane_1950",
+      "type": "historical_event",
+      "year": 1950,
+      "episode": "1950",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [
+        {
+          "title": "History Go place data: Nordre Åsen idrettspark"
+        }
+      ],
+      "source_path": "data/stories/stories_nordre_aasen_idrettspark.json",
+      "place_open_path": "data/runtime/place-open/nordre_aasen_idrettspark.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_domkirke_bybrann_1624",
+      "type": "historical_event",
+      "year": 1697,
+      "episode": "1697-11-07",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_oslo_domkirke.json",
+      "place_open_path": "data/runtime/place-open/oslo_domkirke.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_nasjonalbiblioteket_solli_plass_1999",
+      "type": "cultural",
+      "year": 1999,
+      "episode": "1999",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_nasjonalbiblioteket.json",
+      "place_open_path": "data/runtime/place-open/nasjonalbiblioteket.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "held": [],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Holmenkollen: preserve Nansen link with documented statue, no unsupported speech claim.",
+    "Skeid: distinguish 1950 pitch from own clubhouse in 1970, citing club.",
+    "Cathedral: avoid precise altarpiece year due to conflicting sources; align main year with consecration.",
+    "National library: avoid unverified exact transfer day."
+  ]
+}

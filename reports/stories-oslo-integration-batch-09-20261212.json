@@ -1,0 +1,160 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "4ccb54a388a8666bef36b763c62bcc7b4a91c3a7",
+  "records": [
+    {
+      "id": "st_nasjonalmuseet_samlingsbygget_2022",
+      "type": "cultural",
+      "year": 2022,
+      "episode": "2022-06-11",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_nasjonalmuseet.json",
+      "place_open_path": "data/runtime/place-open/nasjonalmuseet.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_astrup_fearnley_privatsamling_tjuvholmen_2012",
+      "type": "cultural",
+      "year": 2012,
+      "episode": "2012-09-27",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_astrup_fearnley.json",
+      "place_open_path": "data/runtime/place-open/astrup_fearnley.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_teknisk_museum_jubileumsutstilling_1914",
+      "type": "historical_event",
+      "year": 1914,
+      "episode": "1914-07-13",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [
+        {
+          "title": "Norsk Teknisk Museums venner – historiske milepæler",
+          "url": "https://www.tekniskmuseum.no/venneforeningen/om-foreningen.html"
+        }
+      ],
+      "source_path": "data/stories/stories_teknisk_museum.json",
+      "place_open_path": "data/runtime/place-open/teknisk_museum.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_botanisk_hage_kunnskap_ny_nasjon_1814",
+      "type": "historical_event",
+      "year": 1814,
+      "episode": "1814",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_botanisk_hage.json",
+      "place_open_path": "data/runtime/place-open/botanisk_hage.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_naturhistorisk_museum_ida_2009",
+      "type": "historical_event",
+      "year": 2009,
+      "episode": "2009-05-19",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_naturhistorisk_museum.json",
+      "place_open_path": "data/runtime/place-open/naturhistorisk_museum.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Nasjonalmuseet: distinguish 86 rooms of the collection presentation from total exhibition rooms.",
+    "Astrup Fearnley: credit Norwegian architectural partner; distinguish ceremonial and public opening.",
+    "Technical Museum: add documented signal column offer, avoid unsupported timing of acquisition.",
+    "Ida: attribute discovery year to museum, add Nakrem, avoid overclaim about phylogenetic significance."
+  ]
+}

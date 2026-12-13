@@ -1,0 +1,159 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "d7a48d4289f6f6772a147c31152edf1a8f2aa2ba",
+  "records": [
+    {
+      "id": "st_akerselva_fyrstikkpikene_1889",
+      "type": "conflict",
+      "year": 1889,
+      "episode": "1889-10-23",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "source_path": "data/stories/stories_akerselva.json",
+      "place_open_path": "data/runtime/place-open/bryn_industriomrade.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_oscarsborg_blucher_1940",
+      "type": "historical_event",
+      "year": 1940,
+      "episode": "1940-04-09",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "source_path": "data/stories/stories_oscarsborg_festning.json",
+      "place_open_path": "data/runtime/place-open/oscarsborg_festning.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_tigeren_tigerstaden_2000",
+      "type": "cultural",
+      "year": 2000,
+      "episode": "2000-12-05",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_tigeren.json",
+      "place_open_path": "data/runtime/place-open/tigeren.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_alnaelva_skjult_lesbar_byelv_2005",
+      "type": "turning_point",
+      "year": 2004,
+      "episode": "2004",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "source_path": "data/stories/stories_alnaelva.json",
+      "place_open_path": "data/runtime/place-open/alnaelva.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_hovedoya_kalknatur_kloster_forsvar_1147",
+      "type": "historical_event",
+      "year": 1147,
+      "episode": "1147",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "source_path": "data/stories/stories_hovedoya.json",
+      "place_open_path": "data/runtime/place-open/hovedoya.json",
+      "runtime_path": "data/runtime/stories-all/part-001.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 5,
+    "post_change_three_layer_parity": 5,
+    "relation_comparisons": 35,
+    "unmodified_global_records": 556,
+    "unique_global_ids": 561,
+    "episode_v1_before": 479,
+    "episode_v1_after": 484,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Four legacy types normalized to canonical types.",
+    "Alna: anchor on documented Leirfossen reopening in 2004; preserve legacy ID.",
+    "Hovedøya: avoid conflicting personal names in founding accounts; retain landscape context.",
+    "Tigeren and match strike retain existing main prose; add episode contract."
+  ]
+}

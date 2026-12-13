@@ -1,0 +1,56 @@
+{
+  "status": "repair_candidate_not_ci_validated",
+  "baseline": "e0cc5cf9c906c1f7def6e9e4d7d8ed3000303a70",
+  "baselineReproducedShards": 6,
+  "storyIdsPreserved": 561,
+  "changedStories": 4,
+  "migratedCount": 322,
+  "repairs": [
+    {
+      "id": "st_gronland_basarene_handel_gjor_mangfold_synlig",
+      "changedFields": [
+        "related_places"
+      ]
+    },
+    {
+      "id": "st_oslo_posthus_byens_informasjonsmaskin",
+      "changedFields": [
+        "type",
+        "sources",
+        "episode",
+        "score"
+      ]
+    },
+    {
+      "id": "st_advokat_dehlis_plass_fire_bilder",
+      "changedFields": [
+        "chapters",
+        "type",
+        "year",
+        "story"
+      ]
+    },
+    {
+      "id": "st_lisbon_jardim_gulbenkian_modernistisk_hage_som_kulturrom",
+      "changedFields": [
+        "related_places"
+      ]
+    }
+  ],
+  "legacyAlias": {
+    "alias": "popkultur",
+    "canonical": "media",
+    "authority": "data/categories/category_contract.json",
+    "note": "Validator accepts existing legacy aliases only; no new canonical category."
+  },
+  "unresolvedCriciuma": [
+    "criciuma_parque_ecologico_jose_milanese",
+    "criciuma_rio_criciuma",
+    "criciuma_morro_casagrande_morro_do_ceu",
+    "criciuma_apa_bosque_do_repouso",
+    "criciuma_apa_morro_albino_estevao"
+  ],
+  "unresolvedNote": "These IDs absent from active places_index. Preserve stories; investigate source registry and activation independently. No exceptions added.",
+  "desktop": "Unresolved; no change to browser tests.",
+  "limitations": "Full build and CI not executed; shard algorithm reproduced from existing generator; source and exact Place-open arrays verified."
+}

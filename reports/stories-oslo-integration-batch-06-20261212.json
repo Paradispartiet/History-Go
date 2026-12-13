@@ -1,0 +1,191 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "b2ebafb684e8c4b79ab3506b3212f931d114415b",
+  "records": [
+    {
+      "id": "st_folketeateret_folkets_scene",
+      "type": "cultural",
+      "year": 1918,
+      "episode": "1918",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_folketeateret.json",
+      "place_open_path": "data/runtime/place-open/folketeateret.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_folketeateret_kino_teater_opera_musikal",
+      "type": "cultural",
+      "year": 1952,
+      "episode": "1952-11-24",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_folketeateret.json",
+      "place_open_path": "data/runtime/place-open/folketeateret.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_folketeateret_passasjen_og_blandingsbygget",
+      "type": "cultural",
+      "year": 1935,
+      "episode": "1935",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_folketeateret.json",
+      "place_open_path": "data/runtime/place-open/folketeateret.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_vaterland_elvegata_ved_vannet",
+      "type": "historical_event",
+      "year": 1959,
+      "episode": "1959",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_vaterland.json",
+      "place_open_path": "data/runtime/place-open/vaterland_historisk_elvelop.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_vaterland_da_elva_forsvant_under_byen",
+      "type": "historical_event",
+      "year": 1964,
+      "episode": "1964–1969",
+      "score": {
+        "narrative": 3,
+        "historical": 2,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 16
+      },
+      "removed_duplicate_or_non_https_references": [],
+      "source_path": "data/stories/stories_vaterland.json",
+      "place_open_path": "data/runtime/place-open/vaterland_historisk_elvelop.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    },
+    {
+      "id": "st_advokat_dehlis_plass_fire_bilder",
+      "type": "cultural",
+      "year": 1946,
+      "episode": "1946-06",
+      "score": {
+        "narrative": 3,
+        "historical": 3,
+        "source": 5,
+        "play_value": 3,
+        "originality": 3,
+        "total": 17
+      },
+      "removed_duplicate_or_non_https_references": [
+        {
+          "title": "Oslo byleksikon – Advokat Dehlis plass",
+          "url": "https://oslobyleksikon.no/side/Advokat_Dehlis_plass"
+        },
+        {
+          "title": "Lokalhistoriewiki – Advokat Dehlis plass",
+          "url": "https://lokalhistoriewiki.no/wiki/Advokat_Dehlis_plass"
+        }
+      ],
+      "source_path": "data/stories/stories_bjoelsenparken_elvenaer.json",
+      "place_open_path": "data/runtime/place-open/bjoelsenparken_elvenaer.json",
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "parity": true
+    }
+  ],
+  "checks": {
+    "baseline_three_layer_parity": 6,
+    "post_change_three_layer_parity": 6,
+    "relation_comparisons": 42,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "editorial_decisions": [
+    "Migrate all stories in each source file together.",
+    "Folketeateret theatre transition uses 1952 as year and 1952-11-24 as episode.",
+    "Elvegata uses 1959 as main episode anchor.",
+    "Retain legacy Dehli place_id; no place migration."
+  ]
+}

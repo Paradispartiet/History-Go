@@ -1,0 +1,76 @@
+{
+  "status": "branch_candidate_integrated_not_merged",
+  "base": "c83153d37c97bef150e92fde2bbedbc679bad3ad",
+  "records": [
+    {
+      "id": "st_good_game_redaksjon_spill_ble_offentlighet",
+      "place_id": "nrk_huset_marienlyst",
+      "episode": "2017-12-10",
+      "score": {
+        "narrative": 4,
+        "historical": 5,
+        "source": 5,
+        "play_value": 4,
+        "originality": 5,
+        "total": 23
+      },
+      "parity": true,
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "editorial_change": "replace unsupported NRK Good Game redaction with documented 2017 event; retain legacy ID"
+    },
+    {
+      "id": "st_stilla_nydalen_elva_som_senker_farten",
+      "place_id": "stilla_nydalen",
+      "episode": "2011-03-02",
+      "score": {
+        "narrative": 4,
+        "historical": 4,
+        "source": 5,
+        "play_value": 4,
+        "originality": 4,
+        "total": 21
+      },
+      "parity": true,
+      "fields_preserved": [
+        "id",
+        "place_id",
+        "person_id",
+        "related_people",
+        "related_places",
+        "next_scenes",
+        "tags"
+      ],
+      "editorial_change": "use documented river-wide environmental event, not an invented local measurement; retain corrected name and legacy ID"
+    }
+  ],
+  "checks": {
+    "source_place_global_parity": 2,
+    "relation_comparisons": 14,
+    "unmodified_records_in_runtime_shard": 102,
+    "duplicate_manifest_paths": 0,
+    "full_repository_validator": "not run",
+    "ci": "not run"
+  },
+  "remaining": {
+    "excluded_places": [
+      "hausmannsgate_aksen",
+      "nybrua_pilarrom",
+      "gronland_underganger",
+      "kuba_akselpassasjer",
+      "vulkan_murvegger"
+    ],
+    "reason": "Hybrid-/akse-/vegg-/undergang-/passasje-objekter, pensjonerte duplikatposter og tematiske eller skiftende habitatlokaliteter uten publiserbar egen geometri skal ikke være aktive History Go-steder. Kildedata kan beholdes for historikk eller migrering, men ID-ene filtreres ut av aktiv place-index og runtime.",
+    "policy": "Preserve archived source and global records; no activation or fabricated episode migration."
+  },
+  "expected_total": 561,
+  "expected_episode_v1": 556,
+  "expected_remaining": 5
+}
