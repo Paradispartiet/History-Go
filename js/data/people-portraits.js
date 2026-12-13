@@ -2,6 +2,28 @@
   "use strict";
 
   const portraits = {
+    "iver_elieson_glads_molle": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Portrett_av_Iver_Elieson_-_Oslo_Museum_-_OB.00124.jpg",
+      "credit": "Ukjent kunstner / Oslo Museum (OB.00124)",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP.",
+      "assetKind": "illustration"
+    },
+    "kari_diesen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kari-Diesen-OB.F13362.jpg",
+      "credit": "Ukjent fotograf / Oslo Museum (OB.F13362)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "miksa_roth": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:R%C3%B3th_Miksa.jpg",
+      "credit": "Aladár Székely",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Konvertert til WebP uten oppskalering."
+    },
     "arpad_szenes": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:%C3%81rp%C3%A1d_Szenes_Busto_na_Esta%C3%A7%C3%A3o_do_Metro_do_Rato_01.jpg",
       "credit": "GualdimG (foto av bysten i Rato)",
