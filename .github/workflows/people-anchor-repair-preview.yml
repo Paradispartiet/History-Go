@@ -4,6 +4,9 @@ on:
     paths:
       - 'docs/research/akerselva-nine-sites-20261210/people-anchor-repair-v60.json'
       - '.github/workflows/people-anchor-repair-preview.yml'
+concurrency:
+  group: people-anchor-repair-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
