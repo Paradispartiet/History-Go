@@ -236,5 +236,58 @@ function additionalArrivalInteractions(input){
  }
  return out;
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions});
+/** @param {any} input @param {Function} discover */
+function groupPlans(input,discover){
+ const {source,population,proposals,timeline,network,anchor,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,groups:[],live_activation:false,send_invitation:false});
+ if(enabled!==true||!Number.isSafeInteger(clockMinute)||clockMinute<0||!network?.ok||network.live_activation!==false||!Array.isArray(network.relations)||typeof discover!=="function"||typeof timeline?.occurrences!=="function"||proposals?.schema!=="civication_population_place_proposals_v1"||!Array.isArray(proposals.rows)||!Array.isArray(proposals.places))return fail("not_ready");
+ const links=discover({source,population,enabled});
+ if(!links.ok)return fail("invalid_profiles");
+ try{
+  const day=Math.floor(clockMinute/1440)+1;
+  if(day>364994)return fail("invalid_day");
+  const occurrences=timeline.occurrences(population,anchor,day,day+6),profiles=new Map(population.map(p=>[p.candidate_id,p])),places=new Set(proposals.places.map(p=>p.place)),bindings=new Map();
+  for(const r of proposals.rows){
+   if(bindings.has(r.routine_id)||!Array.isArray(r.place_options)||r.place_options.some(id=>!places.has(id))||!Array.isArray(r.confirmed_occurrences)||r.confirmed_occurrences.length)return fail("invalid_proposals");
+   bindings.set(r.routine_id,r);
+  }
+  const pairKey=ids=>JSON.stringify([...ids].sort());
+  const pairs=new Map(links.opportunities.map(l=>[pairKey(l.members.map(m=>m.candidate_id)),l]));
+  const known=new Map();
+  for(const r of network.relations){
+   const ids=r.members?.map(m=>m.candidate_id);
+   if(!Array.isArray(ids)||ids.length!==2||new Set(ids).size!==2||ids.some(id=>!profiles.has(id))||known.has(pairKey(ids))||!Number.isSafeInteger(r.relationshipLevel)||!Number.isSafeInteger(r.historyCount))return fail("invalid_network");
+   known.set(pairKey(ids),r);
+  }
+  const groups=[],seen=new Set();
+  for(const r of network.relations){
+   if(r.relationshipLevel<2||r.historyCount<2||r.initiative_eligible!==true||r.last_interaction_minute>clockMinute)continue;
+   const ids=r.members.map(m=>m.candidate_id);
+   const shared=pairs.get(pairKey(ids))?.common_interests||[];
+   for(const guest of population){
+    const gid=guest.candidate_id;
+    if(ids.includes(gid)||ids.some(id=>known.has(pairKey([id,gid]))))continue;
+    const topics=shared.filter(t=>ids.every(id=>pairs.get(pairKey([id,gid]))?.common_interests.includes(t)));
+    for(const topic of topics){
+     // Conservative exact topic/compound match, no inferred semantic equivalence.
+     const relevant=r=>typeof r.activity==="string"&&(r.activity===topic||r.activity.startsWith(topic));
+     const venueSets=ids.map(id=>new Set(profiles.get(id).routines.filter(relevant).flatMap(r=>{const b=bindings.get(r.routine_id);return b?.status==="place_proposed"&&b.candidate_id===id&&b.activity===r.activity&&b.location_category_id===r.location_category_id?b.place_options:[];})));
+     for(const o of occurrences.filter(o=>o.candidate_id===gid&&relevant(o))){
+      const b=bindings.get(o.routine_id),start=o.start_absolute_minute,end=start+15;
+      if(start<=clockMinute+30||end>o.end_absolute_minute||start%1440+15>=1440||!b||b.candidate_id!==gid||b.activity!==o.activity||b.location_category_id!==o.location_category_id||b.status!=="place_proposed")continue;
+      if(ids.some(id=>occurrences.some(x=>x.candidate_id===id&&x.start_absolute_minute<end+30&&x.end_absolute_minute>start-30)))continue;
+      for(const place_id of b.place_options.filter(id=>venueSets.every(s=>s.has(id)))){
+       const key=JSON.stringify([pairKey(ids),gid,topic,place_id,o.occurrence_id]);
+       if(seen.has(key))continue;seen.add(key);
+       groups.push({id:key,hosts:ids.map(id=>({candidate_id:id,name:profiles.get(id).name})),guest:{candidate_id:gid,name:guest.name},topic,place_id,game_date:o.game_date,guest_occurrence_id:o.occurrence_id,start_absolute_minute:start,end_absolute_minute:end,status:"group_introduction_review_only",private_availability_confirmed:false,access_confirmed:false,guest_consent_confirmed:false,relationship_change:false,send_invitation:false,live_activation:false});
+      }
+     }
+    }
+   }
+  }
+  groups.sort((a,b)=>a.start_absolute_minute-b.start_absolute_minute||a.id.localeCompare(b.id));
+  return {ok:true,groups,live_activation:false,send_invitation:false,relationship_change:false};
+ }catch(e){return fail("group_planning_unavailable");}
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities)});
 });
