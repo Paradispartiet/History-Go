@@ -64,5 +64,49 @@ function replayRehearsal(input,project){
  if(secondConversation?.ok&&(interactions.length!==2||!add(secondConversation,3,15660,"fixture_maja_camilla_second_film_conversation_20261223","filmklubb","place:cinemateket_oslo",0)))return fail();
  return project({engine,population,clockMinute,enabled,interactions});
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project)});
+/** @param {any} input @param {Function} discover */
+function planMeetings(input,discover){
+ const {source,population,proposals,timeline,anchor,fromDay,throughDay,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,pairs:[],windows:[],live_activation:false});
+ if(enabled!==true||typeof discover!=="function"||typeof timeline?.occurrences!=="function"||proposals?.schema!=="civication_population_place_proposals_v1"||!Array.isArray(proposals.rows)||!Array.isArray(proposals.places)||!Number.isSafeInteger(fromDay)||!Number.isSafeInteger(throughDay)||fromDay<1||throughDay<fromDay||throughDay-fromDay>6)return fail("not_ready");
+ const links=discover({source,population,enabled});
+ if(!links.ok)return fail("invalid_profiles");
+ try{
+  const places=new Set(proposals.places.map(p=>p.place)),bindings=new Map();
+  if(places.size!==proposals.places.length)return fail("duplicate_place");
+  for(const r of proposals.rows){
+   if(typeof r?.routine_id!=="string"||bindings.has(r.routine_id)||!Array.isArray(r.place_options)||!Array.isArray(r.confirmed_occurrences)||r.confirmed_occurrences.length!==0||r.place_options.some(id=>!places.has(id)))return fail("invalid_proposals");
+   bindings.set(r.routine_id,r);
+  }
+  const occurrences=timeline.occurrences(population,anchor,fromDay,throughDay),byPerson=new Map();
+  for(const o of occurrences){if(!byPerson.has(o.candidate_id))byPerson.set(o.candidate_id,[]);byPerson.get(o.candidate_id).push(o);}
+  const pairs=[],windows=[];
+  for(const link of links.opportunities){
+   const ids=link.members.map(m=>m.candidate_id),left=byPerson.get(ids[0])||[],right=byPerson.get(ids[1])||[];
+   let sameCategory=false,sameVenue=false,overlap=false;
+   const local=[];
+   for(const x of left)for(const y of right){
+    if(x.location_category_id!==y.location_category_id||x.game_date!==y.game_date)continue;
+    sameCategory=true;
+    const a=bindings.get(x.routine_id),b=bindings.get(y.routine_id);
+    if(!a||!b||a.candidate_id!==x.candidate_id||b.candidate_id!==y.candidate_id||a.activity!==x.activity||b.activity!==y.activity||a.location_category_id!==x.location_category_id||b.location_category_id!==y.location_category_id||a.status!=="place_proposed"||b.status!=="place_proposed")continue;
+    const common=[...new Set(a.place_options.filter(id=>b.place_options.includes(id)))].sort();
+    if(!common.length)continue;
+    sameVenue=true;
+    const start=Math.max(x.start_absolute_minute,y.start_absolute_minute),end=Math.min(x.end_absolute_minute,y.end_absolute_minute);
+    if(end-start<10)continue;
+    overlap=true;
+    for(const place_id of common)local.push({members:link.members,common_interests:link.common_interests,place_id,game_date:x.game_date,occurrence_ids:[x.occurrence_id,y.occurrence_id],start_absolute_minute:start,end_absolute_minute:end,overlap_minutes:end-start,same_activity:x.activity===y.activity,status:"review_only",presence_confirmed:false,availability_confirmed:false,access_confirmed:false,relationship_change:false,send_invitation:false,live_activation:false});
+   }
+   const status=overlap?"overlap_at_proposed_venue":sameVenue?"same_venue_different_time":sameCategory?"same_day_category_no_common_venue":"no_same_day_category";
+   pairs.push({members:link.members,common_interests:link.common_interests,status,window_count:local.length});
+   windows.push(...local);
+  }
+  windows.sort((a,b)=>a.start_absolute_minute-b.start_absolute_minute||a.place_id.localeCompare(b.place_id)||a.occurrence_ids.join(":").localeCompare(b.occurrence_ids.join(":")));
+  const counts={overlap_at_proposed_venue:0,same_venue_different_time:0,same_day_category_no_common_venue:0,no_same_day_category:0};
+  for(const p of pairs)counts[p.status]++;
+  return {ok:true,pairs,windows,counts,profile_count:links.profile_count,live_activation:false,relationship_change:false,send_invitation:false};
+ }catch(e){return fail("planning_unavailable");}
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities)});
 });
