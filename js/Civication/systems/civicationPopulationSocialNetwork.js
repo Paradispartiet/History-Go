@@ -625,7 +625,7 @@ function needsPreferences(input){
  const weights=new Map(needs.interests.map(r=>[r.topic,r.weight]));
  if(weights.size!==needs.interests.length||preferences.interests.some(r=>!Number.isInteger(weights.get(r.topic))||weights.get(r.topic)<0||weights.get(r.topic)>100))return null;
  // Rest limits are hard constraints. Social motivation cannot override them.
- const cap=needs.energy<35?0:needs.energy<55?90:preferences.leisure_minutes;
+ const cap=needs.energy<35||needs.initiative==="meal_first"?0:needs.energy<55?90:preferences.leisure_minutes;
  return {...preferences,leisure_minutes:Math.min(preferences.leisure_minutes,cap),interests:preferences.interests.map(r=>({topic:r.topic,weight:Math.min(100,weights.get(r.topic)+(needs.social_need>=65?5:0))}))};
 }
 /** @param {any} input */
