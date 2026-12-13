@@ -105,6 +105,11 @@ function refresh(){
     }
     net.appendChild(groups);
    }
+   if(population.groupIntroduction?.ok){
+    const intro=doc.createElement("section");intro.id="civiPopulationPoetryGroupIntroduction";
+    const h=doc.createElement("h5");h.textContent="Fiktiv introduksjon i poesimiljøet";intro.appendChild(h);
+    const state=doc.createElement("p");state.textContent=population.groupIntroduction.status==="completed"?"Gjennomført: Sofia Tran har snakket separat med Leila Strand og Sunniva Park.":population.groupIntroduction.status==="in_progress"?"Samtalen pågår.":"Fiktiv avtale med alle tre: 23. desember kl. 18.00. Offentlig foajé, ingen billettbestilling.";intro.appendChild(state);net.appendChild(intro);
+   }
    area.appendChild(net);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
