@@ -91,7 +91,7 @@ function refresh(){
    }
    for(const event of population.additionalInteractions||[]){
     const line=doc.createElement("p");line.dataset.npcArrivalInteraction=event.id;
-    line.textContent=(event.topic==="poesi"?"Deichman Bjørvika: Leila Strand og Sunniva Park har snakket om poesi.":"Østensjøvannet: Samira Nystad og Eirik Salazar har utvekslet observasjoner om fugler.")+" Fiktivt møte, ingen spillerhandling.";
+    line.textContent=(event.topic==="poesi"?"Deichman Bjørvika: Leila Strand og Sunniva Park har snakket om poesi.":event.topic==="hagebruk"?"Botanisk hage: Perin Johansen og Elena Stokke har snakket om hagebruk.":"Østensjøvannet: Samira Nystad og Eirik Salazar har utvekslet observasjoner om fugler.")+" Fiktivt møte, ingen spillerhandling.";
     net.appendChild(line);
    }
    if(population.groupPlans?.ok&&population.groupPlans.groups.length){
@@ -117,6 +117,16 @@ function refresh(){
     const status=doc.createElement("p");status.id="civiPopulationPoetryCircleStatus";
     status.textContent=population.poetryCircle.status==="completed"?"Gjennomført: Sofia tok initiativ til nytt møte.":population.poetryCircle.status==="in_progress"?"Gruppemøtet pågår.":population.poetryCircle.status==="agreed"?"Sofia har tatt initiativ til et nytt fiktivt møte 30. desember kl. 18.00.":"Neste møte holdes tilbake for kontroll.";
     circle.appendChild(status);net.appendChild(circle);
+   }
+   if(population.interestCircles?.ok&&population.interestCircles.circles.length){
+    const section=doc.createElement("section");section.id="civiPopulationInterestCircles";
+    const heading=doc.createElement("h5");heading.textContent="Andre fiktive interessekretser";section.appendChild(heading);
+    const weekdays={wednesday:"onsdag",saturday:"lørdag",sunday:"søndag"};
+    for(const c of population.interestCircles.circles){
+     const p=doc.createElement("p");p.dataset.npcInterestCircle=c.id;
+     p.textContent=c.name+": "+c.members.map(m=>m.name).join(" og ")+". Møteønske: "+(c.weekly_preference.every_weeks===2?"annenhver ":"")+weekdays[c.weekly_preference.weekday]+" kl. "+c.weekly_preference.start+". Ingen ny avtale bekreftet.";section.appendChild(p);
+    }
+    net.appendChild(section);
    }
    area.appendChild(net);
   }
