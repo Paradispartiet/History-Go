@@ -207,12 +207,23 @@ function refresh(){
     if(population.restaurantFood?.ok)for(const r of population.restaurantFood.rows){const line=doc.createElement("p");line.dataset.npcRestaurantBalance=r.candidate_id;line.textContent=r.name+": Simulert restaurantutgift "+(r.restaurant_spent_ore/100).toFixed(2)+" kr. Saldo etter alle modellerte kjøp "+(r.balance_ore/100).toFixed(2)+" kr.";section.appendChild(line);}
     const note=doc.createElement("p");note.textContent="Avgrenset testscenario på Café Engebret. Ingen Fysen-pris verifisert, ingen reell meny, reservasjon, bestilling, betaling eller melding. Relasjonsvirkning først etter simulert fullføring.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.expandedHouseholds?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationExpandedHouseholds";
+    const h=doc.createElement("h5");h.textContent="Fire nye individuelle husholdninger";section.appendChild(h);
+    for(const row of population.expandedHouseholds.rows){
+     const p=doc.createElement("p");p.dataset.npcExpandedHousehold=row.candidate_id;
+     p.textContent=row.name+": Modellert bruttolønn "+row.gross_salary_ore/100+" kr. Beregnet nettolønn "+(row.net_salary_ore/100).toFixed(2)+" kr. Mottatt lønn "+(row.received_ore/100).toFixed(2)+" kr. Saldo før matkjøp "+(row.balance_ore/100).toFixed(2)+" kr. "+row.profile.reference_label+" (SSB 2025, "+(row.profile.reference_kind==="broader_occupation_proxy_median"?"yrkesproxy":"yrkesmedian")+").";section.appendChild(p);
+     const food=population.expandedFood?.rows?.find(r=>r.candidate_id===row.candidate_id);
+     if(food){const line=doc.createElement("p");line.dataset.npcExpandedFood=row.candidate_id;line.textContent=food.completed_count+"/"+food.request_count+" testmåltider. Dagligvarekjøp "+(food.food_spent_ore/100).toFixed(2)+" kr. Saldo etter innkjøp "+(food.balance_ore/100).toFixed(2)+" kr.";section.appendChild(line);}
+    }
+    const note=doc.createElement("p");note.textContent="Fiktive husholdnings- og arbeidsscenarioer, skatteparametre fra 2026. Matlageret er en separat testuke, ikke fullstendig kosthold eller bekreftet ukeplan.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.restaurantChoices?.ok){
     const section=doc.createElement("section");section.id="civiPopulationRestaurantChoices";
     const h=doc.createElement("h5");h.textContent="Historiske menyreferanser – selvstendige restaurantvalg";section.appendChild(h);
     for(const g of population.restaurantChoices.groups){
      for(const c of g.candidates){
-      const line=doc.createElement("p");line.dataset.npcRestaurantChoice=c.venue_id;
+      const line=doc.createElement("p");line.dataset.npcRestaurantChoice=c.venue_id;line.dataset.npcRestaurantGroup=g.id;
       line.textContent=(c===g.preferred?"Foretrukket priseksempel: ":"Alternativt priseksempel: ")+c.name+" · "+c.menu_period+" · "+c.orders.map(o=>o.name+": "+o.dish_name+" "+o.price_ore/100+" kr").join("; ")+" · Samlet "+c.total_ore/100+" kr.";section.appendChild(line);
       const link=doc.createElement("a");link.href=c.source_url;link.textContent="Menykilde: "+c.name;link.target="_blank";link.rel="noopener noreferrer";section.appendChild(link);
      }
