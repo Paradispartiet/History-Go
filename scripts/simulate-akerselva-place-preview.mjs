@@ -5,6 +5,7 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
+import {validatePeopleClaimsDocument,splitSentences} from "../tools/audit-people-profile-canonical.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const MANIFEST="data/places/manifest.json",INDEX="data/places/places_index.json";
 const specs=[["by","bentsebrua"],["by","grunerbrua"],["by","voyenbrua"],["by","sagene_brannstasjon"],["utdanning","bjoelsen_skole"],["historie","sagene_folkebad"],["religion","sagene_kirke"]];
@@ -94,9 +95,22 @@ function probePeople(targets,oldPayloadHashes){
    ensure(claims.completion.fact_review==="passed"&&claims.completion.editorial_review==="passed","review missing "+id);
    if(person.image)ensure(exists(person.image)&&person.image===person.cardImage&&person.imageMeta?.sourcePage&&person.imageMeta?.licenseUrl,"portrait provenance "+id);
    else ensure(!person.cardImage,"orphan cardImage "+id);
-   people.push({id,rel,person});
+   people.push({id,rel,person,claims,claimFile});
   }
-  checked(["run","audit:people-profile-canonical"]);
+  result.targetClaimValidation=people.map(x=>{
+   const errors=validatePeopleClaimsDocument(x.claims,x.person,{claimsPath:x.claimFile});
+   for(const field of ["desc","popupDesc"]){
+    const mappings=x.claims.sentence_claim_map[field]||[];
+    if(mappings.length!==splitSentences(x.person[field]).length)errors.push(field+" coverage mismatch");
+   }
+   return {id:x.id,errors};
+  });
+  ensure(result.targetClaimValidation.every(x=>!x.errors.length),"target People claims failed");
+  // Preserve the full repository gate, but collect downstream disposable
+  // integration diagnostics even if unrelated profiles fail that gate.
+  const fullAudit=run(["run","audit:people-profile-canonical"]);
+  result.commands.push(fullAudit);
+  result.fullRepositoryClaimsPassed=fullAudit.status===0;
   manifest.files.push(...people.map(x=>x.rel));
   fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),JSON.stringify(manifest,null,2)+"\n");
   checked(["run","civication:history-people:build"]);
@@ -121,8 +135,10 @@ function probePeople(targets,oldPayloadHashes){
   }
   result.existingPayloadsUnchanged=[...oldPayloadHashes].every(([id,h])=>exists(payloadFor(id))&&digest(payloadFor(id))===h);
   ensure(result.existingPayloadsUnchanged,"existing place payload changed");
-  result.passed=true;
- }catch(e){result.passed=false;result.error=e.stack||String(e)}
+  result.integrationPassed=true;
+  result.passed=result.fullRepositoryClaimsPassed===true;
+  if(!result.passed)result.blocker="Full repository People claims gate failed; disposable integration evidence does not authorize publication.";
+ }catch(e){result.passed=false;result.integrationPassed=false;result.error=e.stack||String(e)}
  finally{fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),original)}
  result.manifestRestored=fs.readFileSync(path.join(ROOT,PEOPLE_MANIFEST)).equals(original);
  return result;
