@@ -824,7 +824,7 @@ function monthlyHousehold(input){
  const fail=reason=>({ok:false,reason,entries:[],live_activation:false});
  const int=n=>Number.isSafeInteger(n)&&n>=0;
  const start=27360,end=72000;
- if(enabled!==true||!candidate?.candidate_id||!household?.ok||household.candidate_id!==candidate.candidate_id||profile?.candidate_id!==candidate.candidate_id||profile.role!==candidate.occupation||profile.reviewed!==true||profile.mode!=="fictional_test_only"||!int(clockMinute)||clockMinute<start||clockMinute>end||!int(profile.opening_ore)||!int(profile.gross_monthly_nok)||profile.gross_monthly_nok===0||!int(profile.pay_day)||profile.pay_day<1||profile.pay_day>31||profile.source!=="https://www.ssb.no/statbank/table/11418/"||profile.reference_year!==2025||!["occupation_group_median","broader_occupation_proxy_median"].includes(profile.reference_kind)||typeof calculator?.preview!=="function")return fail("not_ready");
+ if(enabled!==true||!candidate?.candidate_id||!household?.ok||household.candidate_id!==candidate.candidate_id||profile?.candidate_id!==candidate.candidate_id||profile.role!==candidate.occupation||profile.reviewed!==true||profile.mode!=="fictional_test_only"||!int(clockMinute)||clockMinute<start||clockMinute>end||!int(profile.opening_ore)||!int(profile.gross_monthly_nok)||profile.gross_monthly_nok===0||!int(profile.pay_day)||profile.pay_day<1||profile.pay_day>31||!((profile.source==="https://www.ssb.no/statbank/table/11418/"&&profile.reference_year===2025&&["occupation_group_median","broader_occupation_proxy_median"].includes(profile.reference_kind))||(profile.reference_kind==="conditional_tariff_scenario"&&profile.reference_year===2026&&candidate.candidate_id==="candidate_private_b02_011"&&candidate.occupation==="Butikkmedarbeider"&&config?.job?.id==="retail_assistant_tariff_1"&&config.job.roleTitle==="Ekspeditør / butikkmedarbeider"&&config.job.employmentPercent===100&&profile.source==="https://www.virke.no/tariff-og-lonn/finn-tariffavtale/landsoverenskomsten-hk/"&&profile.source===config.job.source&&profile.gross_monthly_nok===config.job.grossMonthlyNok))||typeof calculator?.preview!=="function")return fail("not_ready");
  try{
   // NPC-only calculator input; does not mutate shared job catalogue or player wallet.
   const job={id:"npc_salary_"+candidate.candidate_id,careerId:"npc_reference",roleTitle:candidate.occupation,grossMonthlyNok:profile.gross_monthly_nok,source:profile.source};
@@ -1144,5 +1144,45 @@ function expandedFood(input){
  }
  return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function populationEconomicRegistry(input){
+ const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<27360||clockMinute>72000||!Array.isArray(source?.batches))return fail("not_ready");
+ const people=source.batches.flatMap(b=>b.people);
+ if(people.length!==108||new Set(people.map(p=>p.candidate_id)).size!==108||people.some(p=>typeof p.occupation!=="string"||!p.occupation||typeof p.candidate_id!=="string"))return fail("invalid_population");
+ const first=rehearsalMonth(input),second=expandedMonth(input);
+ if(!first?.ok||!second?.ok)return fail("existing_profiles_unavailable");
+ const established=[...first.rows,...second.rows],profiles=new Map(established.map(r=>[r.candidate_id,r]));
+ const additions=[
+  {id:"candidate_academic_b03_012",from:"candidate_academic_b03_011",opening:1900000,pay:12,rooms:2},
+  {id:"candidate_public_b05_008",from:"candidate_public_b05_009",opening:1600000,pay:12,rooms:1},
+  {id:"candidate_public_b05_010",from:"candidate_public_b05_009",opening:1700000,pay:15,rooms:1}
+ ];
+ for(const spec of additions){
+  const candidate=people.find(p=>p.candidate_id===spec.id),base=profiles.get(spec.from);
+  if(!candidate||!base||candidate.occupation!==base.profile.role)return fail("role_mismatch");
+  const profile={...base.profile,candidate_id:spec.id,opening_ore:spec.opening,pay_day:spec.pay,rooms:spec.rooms};
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.id,reviewed:true,areaId:"oslo_baerum",rooms:spec.rooms,householdId:"one_adult"}});
+  const row=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!row.ok)return fail("reused_profile_unavailable");
+  profiles.set(spec.id,row);
+ }
+ const candidate=people.find(p=>p.candidate_id==="candidate_private_b02_011"),job=config?.job;
+ if(!candidate||candidate.occupation!=="Butikkmedarbeider"||job?.id!=="retail_assistant_tariff_1"||job.roleTitle!=="Ekspeditør / butikkmedarbeider"||job.employmentPercent!==100||job.source!=="https://www.virke.no/tariff-og-lonn/finn-tariffavtale/landsoverenskomsten-hk/"||!Number.isSafeInteger(job.grossMonthlyNok)||job.grossMonthlyNok<=0)return fail("tariff_unavailable");
+ const profile={candidate_id:candidate.candidate_id,role:candidate.occupation,reference_label:job.label,reference_kind:"conditional_tariff_scenario",reference_year:2026,source:job.source,gross_monthly_nok:job.grossMonthlyNok,pay_day:15,opening_ore:1500000,rooms:1,reviewed:true,mode:"fictional_test_only"};
+ const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:candidate.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
+ const retail=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+ if(!retail.ok)return fail("tariff_projection_unavailable");profiles.set(candidate.candidate_id,retail);
+ const counts={};
+ const rows=people.map(p=>{
+  const role=p.occupation,projected=profiles.get(p.candidate_id);
+  const category=p.candidate_id.startsWith("candidate_sport_")?"sport_income_review":/^Pensjonert /.test(role)?"pension_review":/^(Masterstudent|Student i )/.test(role)?"student_finance_review":role==="Arbeidssøker"?"benefit_eligibility_review":/^(Selvstendig |Billedkunstner$|Utøvende musiker$|Forfatter$)/.test(role)?"self_employment_review":/^(Stortingsrepresentant|Ordfører|Statssekretær|Statsråd|Statsminister)/.test(role)?"public_office_review":/^(Lærling|Studentassistent|Stipendiat|Postdoktor)/.test(role)?"training_contract_review":"employment_reference_review";
+  const status=projected?"projected_reference":"unresolved";
+  counts[category]=(counts[category]||0)+1;
+  return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:"income_and_household_scenario_not_reviewed"};
+ });
+ return {ok:true,rows,counts,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
