@@ -30,6 +30,38 @@ export function checkIndex(before,after,targets){
  const unchanged=canonical(after.filter(x=>oldIds.has(x.id)))===canonical(before);
  return {oldRows:before.length,newRows:after.length,added:newIds,missing,priorRowsUnchanged:unchanged,collisions:targets.filter(x=>priorById.has(x.id)||counts.get(x.id)!==1).map(x=>x.id),unexpectedAdded:newIds.filter(id=>!targetIds.has(id)),missingTargets:targets.filter(x=>!newIds.includes(x.id)).map(x=>x.id)};
 }
+
+// Audit the stronger curated content gate with a temporary registry overlay.
+// No source-level approval is implied; restore source bytes even on failure.
+function probeFagverk(targets){
+ const registryPath="data/fagverk/fagverk_registry.json";
+ const registry=read(registryPath),originals=new Map();
+ const save=(relative,value)=>{
+  const full=path.join(ROOT,relative);
+  if(!originals.has(relative))originals.set(relative,fs.readFileSync(full));
+  fs.writeFileSync(full,JSON.stringify(value,null,2)+"\n");
+ };
+ const result={status:"temporary_curated_gate_only",publication_allowed:false,targets:targets.map(t=>t.id),existingRegistryLinks:Object.keys(registry.placeLinks||{}).length};
+ try{
+  ensure(registry.placeLinks&&typeof registry.placeLinks==="object","Fagverk registry missing");
+  for(const t of targets){
+   const p=read("data/"+t.file),fv=p.fagverk;
+   ensure(fv?.schema==="history_go_place_fagverk_v2"&&fv.status==="in_production"&&!registry.placeLinks[t.id],"unexpected Fagverk state "+t.id);
+   // Run the real curated quality gate, not the weaker in-production branch.
+   p.fagverk={...fv,status:"curated"};
+   registry.placeLinks[t.id]={sourceFile:t.file,field:"fagverk",schema:fv.schema,level:fv.level,status:"curated"};
+   save("data/"+t.file,p);
+  }
+  save(registryPath,registry);
+  const x=spawnSync(process.execPath,["scripts/audit-fagverk-place-pages.mjs"],{cwd:ROOT,encoding:"utf8",maxBuffer:10*1024*1024});
+  result.audit={status:x.status,stdout:x.stdout?.slice(-8000),stderr:x.stderr?.slice(-12000),error:x.error?.message};
+  result.passed=x.status===0;
+ }catch(e){result.passed=false;result.error=e.message}
+ finally{for(const [relative,bytes] of originals)fs.writeFileSync(path.join(ROOT,relative),bytes)}
+ result.sourceRestored=targets.every(t=>digest("data/"+t.file)===t.sourceHash);
+ return result;
+}
+
 function main(){
  ensure(process.env.GITHUB_ACTIONS==="true"&&process.env.AKERSELVA_DISPOSABLE_PREVIEW==="1"&&process.env.RUNNER_TEMP,"disposable CI only");
  const out=path.resolve(process.env.RUNNER_TEMP,"akerselva-place-preview");
@@ -56,6 +88,8 @@ function main(){
    const after=read(INDEX),delta=checkIndex(before,after,targets);
    report.stages.indexDelta=delta;
    ensure(delta.added.length===7&&delta.newRows===delta.oldRows+7&&delta.priorRowsUnchanged&&[delta.missing,delta.collisions,delta.unexpectedAdded,delta.missingTargets].every(x=>!x.length),"place index preservation failed");
+   report.stages.fagverkCuratedGate=probeFagverk(targets);
+   ensure(report.stages.fagverkCuratedGate.sourceRestored,"Fagverk source restore failed");
    report.stages.payloadBuild=run(["run","place-open:build"]);ensure(report.stages.payloadBuild.status===0,"place-open build failed");
    report.stages.payloadCheck=run(["run","place-open:check"]);ensure(report.stages.payloadCheck.status===0,"place-open check failed");
    report.stages.existingPayloads={checked:oldPayloadHashes.size,missing:[...oldPayloadHashes].filter(([id])=>!exists(payloadFor(id))).map(([id])=>id),changed:[...oldPayloadHashes].filter(([id,h])=>exists(payloadFor(id))&&digest(payloadFor(id))!==h).map(([id])=>id)};
@@ -64,7 +98,7 @@ function main(){
     const result={id:t.id,indexSourceMatches:row.sourceFile===t.file,identityMatches:p?.id===t.id&&p.category===t.cat,sourceUnchanged:digest("data/"+t.file)===t.sourceHash,heroMatches:row.image===t.source.image&&p.image===t.source.image,frontMatches:row.frontImage===t.source.frontImage&&p.frontImage===t.source.frontImage,legacyCardImageAbsent:!row.cardImage&&!p.cardImage,coordinatesPreserved:row.lat===t.source.lat&&row.lon===t.source.lon&&p.lat===t.source.lat&&p.lon===t.source.lon,fagverkPreserved:canonical(p.fagverk)===canonical(t.source.fagverk),objectsPreserved:canonical(p.objects)===canonical(t.source.objects),frontPresent:Boolean(t.source.frontImage),coordinateStatus:t.source.coordStatus,gameplayRadius:t.source.r??null};
     report.targets.push(result);
    }
-   report.technical_pass=report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
+   report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
    if(!report.technical_pass)process.exitCode=1;
   }finally{fs.writeFileSync(path.join(ROOT,MANIFEST),beforeManifest)}
  }catch(e){report.error=e.stack||String(e);report.technical_pass=false;process.exitCode=1}
