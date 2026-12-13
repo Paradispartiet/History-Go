@@ -2,7 +2,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path");
 function exercise(read,check){
-const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json",library:"data/places/by/oslo/places/deichman_bjorvika.json",games:"data/places/subkultur/oslo/house_of_nerds.json",engebret:"data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
+const data=Object.fromEntries(Object.entries({source:"docs/civication/character-candidates-108.json",locations:"data/Civication/map/phaseLocations.json",proposals:"docs/civication/character-candidates-108.place-proposals.json",historyPeople:"data/Civication/historyPeople_index.json",friends:"data/Civication/map/friends.json",place:"data/places/by/oslo/places/st_hanshaugen_park.json",secondPlace:"data/places/natur/oslo/sognsvann.json",myralokka:"data/places/natur/oslo/places_oslo_natur_akerselvarute/myralokka.json",kuba:"data/places/natur/oslo/places_oslo_natur_akerselvarute/kuba_parken.json",vigeland:"data/places/by/oslo/places/vigelandsparken.json",garden:"data/places/vitenskap/oslo/places_vitenskap/botanisk_hage.json",birdHide:"data/places/natur/oslo/places_oslo_natur_ostensjovannet/ostensjovannet_fugletarn.json",library:"data/places/by/oslo/places/deichman_bjorvika.json",games:"data/places/subkultur/oslo/house_of_nerds.json",engebret:"data/places/naeringsliv/oslo/places_naeringsliv_oslo_oppdag_kvadraturen_batch_02/cafe_engebret.json",localLibrary:"data/places/litteratur/oslo/places_litteratur/deichman_grunerlokka.json",fitnessPark:"data/places/sport/europa/norway/urban_movement/furuset_aktivitetspark/furuset_aktivitetspark.json"}).map(([k,p])=>[k,JSON.parse(read(p))]));
 const scripts=["js/Civication/core/civicationCalendar.js","js/Civication/core/CivicationTravelState.js","js/Civication/systems/civicationPopulationSchedule.js","js/Civication/systems/civicationPopulationTimeline.js","js/Civication/systems/civicationPopulationEncounters.js","js/Civication/systems/civicationRelationshipEngine.js","js/Civication/systems/civicationFriendMessages.js","js/Civication/ui/CivicationPopulationCharacterCard.js","js/Civication/ui/CivicationPopulationDirectory.js","js/Civication/systems/civicationPopulationRuntimeAdapter.js"];
 const storage=new Map();let fail=false;
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(fail)throw Error("fixture storage failure");storage.set(k,String(v));},removeItem:k=>storage.delete(k)};
@@ -18,7 +18,7 @@ let w=boot();const setup=(day,minute,place="st_hanshaugen_park",phase="forenoon"
 };
 const ops=()=>w.CivicationPopulationRuntimeAdapter.getEncounterOpportunities();
 const dir=()=>w.CivicationPopulationDirectory.list(w.CivicationPopulationDirectory.liveContext(w));
-check("fifty-five authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===55);
+check("sixty-three authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===63);
 check("no encounters without arrival",ops().length===0);
 const met=new Set();
 for(const [d,m,phase] of [[2,1080,"evening"],[5,1050,"afternoon"],[6,600,"forenoon"],[6,660,"forenoon"],[6,720,"lunch"],[6,840,"afternoon"],[7,690,"forenoon"],[7,720,"lunch"]]){
@@ -80,7 +80,21 @@ setup(5,750,"cafe_engebret","lunch");const cafeGuest=ops().find(o=>o.name==="San
 setup(5,759,"cafe_engebret","lunch");check("Sander available at minute nine",ops().some(o=>o.name==="Sander Okafor"));
 setup(5,760,"cafe_engebret","lunch");check("Sander unavailable after window",ops().every(o=>o.name!=="Sander Okafor"));
 setup(5,750,"house_of_nerds","lunch");check("Sander absent at wrong venue",ops().every(o=>o.name!=="Sander Okafor"));
-check("all fifty-five reachable across venues",met.size===55);
+check("original fifty-five reachable across venues",met.size===55);
+const localCases=[[6,900,"Mina Eriksen","deichman_grunerlokka","simulated_local_library_arrival:"],[6,780,"Sana Holberg","deichman_grunerlokka","simulated_local_library_arrival:"],[97,570,"Sofia Tran","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[93,1080,"Helene Adebayo","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[97,660,"Noah Berglund","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[98,840,"Aisha Torgersen","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[93,1110,"Magnus Afolabi","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[94,1050,"Ingeborg Dias","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[93,1140,"Aksel Rahimi","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[94,1020,"Lene Petrov","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[94,1140,"Kristoffer Duarte","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"],[92,720,"Johan Bektas","furuset_aktivitetspark","simulated_outdoor_fitness_arrival:"]];
+for(const [d,m,name,place,prefix] of localCases){
+ const phase=m>=1080?"evening":m>=720?"afternoon":"forenoon";
+ setup(d,m-1,place,phase);check(name+" absent before arrival",ops().every(o=>o.name!==name));
+ setup(d,m,place,phase);const o=ops().find(o=>o.name===name);check(name+" available at arrival",!!o&&o.activityId.startsWith(prefix));if(o)met.add(o.candidateId);
+ setup(d,m+9,place,phase);check(name+" available at minute nine",ops().some(o=>o.name===name));
+ setup(d,m+10,place,phase);check(name+" absent after window",ops().every(o=>o.name!==name));
+ setup(d,m,"cafe_engebret",phase);check(name+" absent at wrong venue",ops().every(o=>o.name!==name));
+}
+check("all sixty-three reachable across venues",met.size===63);
+for(const [d,m,name,place] of localCases.filter(x=>x[3]==="furuset_aktivitetspark")){
+ setup(d-91,m,place,m>=1080?"evening":"forenoon");check(name+" winter training not assumed",ops().every(o=>o.name!==name));
+}
+setup(2,1110,"deichman_grunerlokka","evening");check("Sigrid held outside staffed hours",ops().every(o=>o.name!=="Sigrid Mohan"));
 for(const [d,m] of [[1,660],[6,600],[6,690],[6,720],[6,780],[7,600],[7,720],[7,780]]){
  setup(d,m,"cafe_engebret","lunch");check("closed restaurant at "+d+":"+m,ops().length===0);
 }

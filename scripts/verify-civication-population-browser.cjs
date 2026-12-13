@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===55,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===63,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -100,6 +100,16 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   assert.equal(await section.getByRole("button",{name:"Hils på Yusuf Lind",exact:true}).count(),0,"Sunday closed");
   await arrive(118,720,"salt_oslo","lunch");
   assert.equal(await section.getByRole("button",{name:"Hils på Markus Karimi",exact:true}).count(),0,"SALT suspended");
+  const mina=section.getByRole("button",{name:"Hils på Mina Eriksen",exact:true});
+  await arrive(118,899,"deichman_grunerlokka","afternoon");assert.equal(await mina.count(),0);
+  await arrive(118,900,"deichman_grunerlokka","afternoon");await mina.click();
+  await section.getByRole("button",{name:"Mina Eriksen",exact:true}).waitFor();
+  assert.equal(await mina.count(),0,"library greeting cannot repeat");
+  const helene=section.getByRole("button",{name:"Hils på Helene Adebayo",exact:true});
+  await arrive(2,1080,"furuset_aktivitetspark","evening");assert.equal(await helene.count(),0,"winter season");
+  await arrive(121,1080,"furuset_aktivitetspark","evening");await helene.click();
+  await section.getByRole("button",{name:"Helene Adebayo",exact:true}).waitFor();
+  assert.equal(await helene.count(),0,"fitness greeting cannot repeat");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
