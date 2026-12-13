@@ -2,6 +2,14 @@
   "use strict";
 
   const portraits = {
+    "marit_moum_aune": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Marit_Moum_Aune.jpg",
+      "credit": "Trond Rømo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modification": "Konvertert til WebP uten beskjæring eller oppskalering.",
+      "assetKind": "illustration"
+    },
     "aud_schonemann": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Aud_Sch%C3%B8nemann_1970_(cropped).jpeg",
       "credit": "Rigmor Dahl Delphin",
