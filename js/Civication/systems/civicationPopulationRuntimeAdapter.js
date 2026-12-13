@@ -30,8 +30,8 @@ const RIVER_ACTIVITIES=new Set(["byvandring","naturtur","fototur","historievandr
 const norm=s=>String(s??"").normalize("NFKC").trim().toLocaleLowerCase("nb-NO");
 const weekdays=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
 /** @param {any} w
- * @param {{source?: any, locations?: any, proposals?: any, historyPeople?: any, friends?: any, place?: any, secondPlace?: any, myralokka?: any, kuba?: any, vigeland?: any, garden?: any, birdHide?: any, library?: any, games?: any, engebret?: any, localLibrary?: any, fitnessPark?: any, pool?: any, football?: any, museum?: any, opera?: any}} [options] */
-function create(w,{source,locations,proposals,historyPeople,friends,place,secondPlace,myralokka,kuba,vigeland,garden,birdHide,library,games,engebret,localLibrary,fitnessPark,pool,football,museum,opera}={}){
+ * @param {{source?: any, locations?: any, proposals?: any, historyPeople?: any, friends?: any, place?: any, secondPlace?: any, myralokka?: any, kuba?: any, vigeland?: any, garden?: any, birdHide?: any, library?: any, games?: any, engebret?: any, localLibrary?: any, fitnessPark?: any, pool?: any, football?: any, museum?: any, opera?: any, cultureReviewData?: any}} [options] */
+function create(w,{source,locations,proposals,historyPeople,friends,place,secondPlace,myralokka,kuba,vigeland,garden,birdHide,library,games,engebret,localLibrary,fitnessPark,pool,football,museum,opera,cultureReviewData}={}){
  const schedule=w.CivicationPopulationSchedule,encounters=w.CivicationPopulationEncounters,engine=w.CivicationRelationshipEngine;
  if(!schedule||!encounters||!engine||!Array.isArray(friends?.friends)||!historyPeople?.categories||!Array.isArray(proposals?.rows)||place?.id!==PLACE||!Number.isFinite(place.lat)||!Number.isFinite(place.lon))throw Error("Pilot data incomplete");
  if(secondPlace?.id!==SECOND||!Number.isFinite(secondPlace.lat)||!Number.isFinite(secondPlace.lon))throw Error("Second pilot place incomplete");
@@ -149,6 +149,20 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const relationships={};for(const id of reconciledIds){const fid="npc:"+id,r=w.CivicationFriendMessages?.getSocialRelationship?.(fid);if(r)relationships[fid]=r;}
   return {context:{dayIndex:c.dayIndex,weekday,time,phase,locationId:"place:"+here.placeId,playerPresent:true,locationVerified:true,verifiedBindings,reconciledIds},relationships};
  }
+ // Read-only canonical projection, separate from public encounters and persistent relationships.
+ function getCultureReviewStatus(){
+  const unavailable=()=>Object.freeze({status:"unavailable",reviewedRoutines:0,sourceObservations:0,projectedCandidates:0,activeCharacters:0,invitationExecution:false});
+  if(!enabled()||!cultureReviewData||!w.CivicationPopulationCultureCalendar||!w.CivicationPopulationTimeline||!w.CivicationPopulationCultureFlex||!w.CivicationPopulationCultureChoice||!w.CivicationPopulationCultureSharedIntentions)return unavailable();
+  const {review,manifest,observations,eventFiles}=cultureReviewData;
+  if(review?.schema!=="civication_population_culture_event_review_v1"||!Array.isArray(review.rows)||!Array.isArray(review.reviewed_event_bindings)||!Array.isArray(manifest?.files)||!eventFiles||observations?.schema!=="civication_culture_source_observations_v1"||!Array.isArray(observations.observations))return unavailable();
+  const cal=w.CivicationCalendar,c=cal?.getClock?.(),anchor=cal?.getGameDate?.(1),now=getAbsoluteMinute();
+  if(now===null||!anchor||!Number.isSafeInteger(c?.dayIndex)||c.dayIndex>364997)return unavailable();
+  try{
+   const occurrences=w.CivicationPopulationTimeline.occurrences(population,anchor,c.dayIndex,c.dayIndex+3);
+   const projected=w.CivicationPopulationCultureCalendar.project({review,manifest,eventFiles,occurrences,clock:{startDateISO:anchor,dayIndex:c.dayIndex,currentMinutes:c.currentMinutes}});
+   return Object.freeze({status:"review_only",reviewedRoutines:review.rows.length,sourceObservations:observations.observations.length,projectedCandidates:projected.length,activeCharacters:0,invitationExecution:false});
+  }catch(error){return unavailable();}
+ }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
  // simulated public meeting area. Reply is an authored simulation policy, never a
@@ -162,7 +176,7 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   if(saved?.ok!==true||saved.relationship?.friendId!==r.relationship.friendId)return {ok:false,reason:saved?.reason||"relationship_storage_unavailable"};
   return {ok:true,relationship:saved.relationship,summary:r.summary,persisted:true,storedByExistingBridge:true};
  }
- return Object.freeze({getCharacterDirectoryData,getAbsoluteMinute,getEncounterOpportunities,greet,getPilotStatus:()=>({candidates:pilot.length,routines:bindings.length,kind:"fictional_public_park_encounters",enabled:enabled(),invitationExecution:false})});
+ return Object.freeze({getCharacterDirectoryData,getAbsoluteMinute,getCultureReviewStatus,getEncounterOpportunities,greet,getPilotStatus:()=>({candidates:pilot.length,routines:bindings.length,kind:"fictional_public_park_encounters",enabled:enabled(),invitationExecution:false})});
 }
 return Object.freeze({create});
 });
