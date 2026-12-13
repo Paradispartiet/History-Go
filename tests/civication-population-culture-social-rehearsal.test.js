@@ -1,0 +1,11 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path");
+const {converse}=require("../js/Civication/systems/civicationPopulationCultureSocialRehearsal.js");
+const w={};new Function("window",fs.readFileSync(path.join(__dirname,"../js/Civication/systems/civicationRelationshipEngine.js"),"utf8"))(w);
+function fixture(engine){const bag=new Map();let writes=0;const storage={getItem:k=>bag.get(k)??null,setItem:(k,v)=>{writes++;bag.set(k,v)}};const rows=["candidate_health_b04_006","candidate_culture_b06_017"].map(candidate_id=>({candidate_id,event_id:"fixture_maja_film_20261216",status:"returning",live_activation:false}));return {input:{engine,storage,clockMinute:5618,rows,enabled:true},bag,writes:()=>writes}}
+test("one authored reciprocal conversation uses actual relationship engine",()=>{const f=fixture(w.CivicationRelationshipEngine),r=converse(f.input);assert.equal(r.relationshipLevel,1);assert.equal(r.stage,"recognized");assert.equal(r.historyCount,1);assert.equal(r.dialogue.length,2);assert.equal(r.player_relationship_changed,false);assert.equal(r.send_invitation,false);assert.equal(f.bag.size,1);assert.equal(converse({...f.input,clockMinute:5700,rows:[]}).historyCount,1);assert.equal(f.writes(),1);});
+for(const [name,change] of [["before end",x=>x.clockMinute=5617],["missed window",x=>x.clockMinute=5628],["alone",x=>x.rows.pop()],["off",x=>x.enabled=false],["coattendance without conversation",x=>x.rows.forEach(r=>r.status="attending")]])test(name,()=>{const f=fixture(w.CivicationRelationshipEngine);change(f.input);assert.equal(converse(f.input).ok,false);assert.equal(f.writes(),0);});
+test("failed write",()=>{const f=fixture(w.CivicationRelationshipEngine);f.input.storage.setItem=()=>{throw Error("quota")};assert.equal(converse(f.input).ok,false);});
+test("corrupt store untouched",()=>{const f=fixture(w.CivicationRelationshipEngine);f.bag.set("hg_civi_population_culture_social_rehearsal_v1:2026-12-13","{}");assert.equal(converse(f.input).ok,false);assert.equal(f.writes(),0);});
+test("rewind before conversation hides outcome",()=>{const f=fixture(w.CivicationRelationshipEngine);assert.ok(converse(f.input).ok);assert.equal(converse({...f.input,clockMinute:5617}).ok,false);});
