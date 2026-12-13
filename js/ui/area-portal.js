@@ -185,7 +185,7 @@
     render();
     return true;
   }
-  global.HGAreaPortal = { open, selectEvents, isCurrent };
+  global.HGAreaPortal = { open, selectEvents, isCurrent, supportsPlace: id => area.eventPlaceIds.includes(id) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })(window);
