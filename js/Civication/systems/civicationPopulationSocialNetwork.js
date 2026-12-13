@@ -28,5 +28,41 @@ function project(input){
  relations.sort((a,b)=>a.members[0].candidate_id.localeCompare(b.members[0].candidate_id)||a.members[1].candidate_id.localeCompare(b.members[1].candidate_id));
  return {ok:true,relations,interaction_count:ids.size,live_activation:false,player_relationship_changed:false,send_invitation:false,persist:false};
 }
-return Object.freeze({project});
+/** @param {any} input */
+function opportunities(input){
+ const {source,population,enabled}=input||{};
+ const fail=()=>({ok:false,opportunities:[],profile_count:0,live_activation:false});
+ if(enabled!==true||!Array.isArray(source?.batches)||!Array.isArray(population))return fail();
+ const profiles=source.batches.flatMap(b=>Array.isArray(b?.people)?b.people:[]);
+ const map=new Map();
+ for(const p of profiles){if(typeof p?.candidate_id!=="string"||map.has(p.candidate_id)||!Array.isArray(p.interests)||!Array.isArray(p.weekly_routine))return fail();map.set(p.candidate_id,p);}
+ const runtime=new Set();
+ for(const p of population){if(!map.has(p?.candidate_id)||runtime.has(p.candidate_id))return fail();runtime.add(p.candidate_id);}
+ const sorted=profiles.filter(p=>runtime.has(p.candidate_id)).sort((a,b)=>a.candidate_id.localeCompare(b.candidate_id)),out=[];
+ for(let i=0;i<sorted.length;i++)for(let j=i+1;j<sorted.length;j++){
+  const a=sorted[i],b=sorted[j];
+  const common=[...new Set(a.interests.filter(x=>typeof x==="string"&&x.trim()&&b.interests.includes(x)))].sort();
+  if(!common.length)continue;
+  const sharedRoutineCategories=[...new Set(a.weekly_routine.map(r=>r.location_category_id).filter(c=>typeof c==="string"&&b.weekly_routine.some(r=>r.location_category_id===c)))].sort();
+  out.push({members:[{candidate_id:a.candidate_id,name:a.name},{candidate_id:b.candidate_id,name:b.name}],common_interests:common,shared_routine_categories:sharedRoutineCategories,status:"review_only",relationship_confirmed:false,availability_confirmed:false,contact_allowed:false,send_invitation:false,live_activation:false});
+ }
+ return {ok:true,opportunities:out,profile_count:sorted.length,live_activation:false,player_relationship_changed:false};
+}
+/** @param {any} input @param {Function} project */
+function replayRehearsal(input,project){
+ const {engine,population,clockMinute,enabled,conversation,followup,secondConversation}=input||{};
+ const fail=()=>({ok:false,relations:[],live_activation:false,player_relationship_changed:false});
+ if(enabled!==true||!Number.isSafeInteger(clockMinute)||typeof project!=="function")return fail();
+ const ids=["candidate_health_b04_006","candidate_culture_b06_017"],interactions=[];
+ const add=(result,level,start,id,topic,location,initiator)=>{
+  if(!result?.ok||result.relationshipLevel!==level||result.historyCount!==level||result.live_activation!==false||result.player_relationship_changed!==false||clockMinute<start)return false;
+  interactions.push({id,members:ids.slice(),mode:"fictional_test_only",initiator_id:ids[initiator],respondent_id:ids[1-initiator],start_minute:start-1,end_minute:start,location_id:location,topic,response:"reply",completed:true,availability_reviewed:true,player_required:false});
+  return true;
+ };
+ if(conversation?.ok&&!add(conversation,1,5618,"fixture_maja_camilla_film_conversation_20261216","film","place:cinemateket_oslo",0))return fail();
+ if(followup?.ok&&(!interactions.length||!add(followup,2,6840,"fixture_maja_camilla_followup_20261217","filmklubb","channel:fictional_phone",1)))return fail();
+ if(secondConversation?.ok&&(interactions.length!==2||!add(secondConversation,3,15660,"fixture_maja_camilla_second_film_conversation_20261223","filmklubb","place:cinemateket_oslo",0)))return fail();
+ return project({engine,population,clockMinute,enabled,interactions});
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project)});
 });
