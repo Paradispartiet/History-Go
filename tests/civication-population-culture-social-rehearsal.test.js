@@ -19,3 +19,18 @@ test("next-day conversation remembers previous meeting and proposes a new activi
 for(const [name,change] of [["before followup",x=>x.clockMinute=6839],["missed followup",x=>x.clockMinute=6850],["partner absent",x=>x.rows.pop()],["unfinished film",x=>x.rows[0].status="returning"],["followup disabled",x=>x.enabled=false]])test(name,()=>{const f=nextDay();change(f.input);assert.equal(followup(f.input).ok,false);assert.equal(f.writes(),1);});
 test("no earlier conversation means no followup",()=>{const f=fixture(w.CivicationRelationshipEngine);assert.equal(followup({...f.input,clockMinute:6840,rows:f.input.rows.map(r=>({...r,status:"completed",completed:1}))}).ok,false);assert.equal(f.writes(),0);});
 test("followup failed write does not advance relationship",()=>{const f=nextDay();f.input.storage.setItem=()=>{throw Error("quota")};assert.equal(followup(f.input).ok,false);assert.equal(f.writes(),1);});
+
+const {agreement}=require("../js/Civication/systems/civicationPopulationCultureSocialRehearsal.js");
+const schedule=require("../js/Civication/systems/civicationPopulationSchedule.js");
+const timeline=require("../js/Civication/systems/civicationPopulationTimeline.js");
+const choice=require("../js/Civication/systems/civicationPopulationCultureChoice.js");
+const readAgreement=p=>JSON.parse(fs.readFileSync(path.join(__dirname,"..",p),"utf8"));
+function agreementFixture(){
+ const f=nextDay();assert.ok(followup(f.input).ok);
+ const population=schedule.buildPopulation(readAgreement("docs/civication/character-candidates-108.json"),readAgreement("data/Civication/map/phaseLocations.json"));
+ return {...f,input:{...f.input,clockMinute:12600,population,timeline,choice,rows:f.input.rows.map(r=>({...r,remaining_ore:r.candidate_id==="candidate_health_b04_006"?15000:8000}))}};
+}
+test("mutual agreement selects affordable option for both characters without debit",()=>{const f=agreementFixture(),r=agreement(f.input);assert.ok(r.ok);assert.equal(r.event_id,"fixture_shared_film_budget_20261223");assert.deepEqual(r.members.map(m=>m.planned_cost_ore),[7000,7000]);assert.deepEqual(r.members.map(m=>m.balance_ore),[15000,8000]);assert.equal(r.booking,false);assert.equal(r.charged,false);assert.equal(r.charge_player,false);assert.deepEqual(agreement({...f.input,clockMinute:15550}),r);assert.equal(f.writes(),3);});
+for(const [name,mutate] of [["before agreement",x=>x.clockMinute=12599],["missed departure",x=>x.clockMinute=15510],["not affordable",x=>x.rows[1].remaining_ore=6900],["unfinished film",x=>x.rows[1].status="returning"],["missing member",x=>x.rows.pop()],["disabled",x=>x.enabled=false]])test("agreement "+name,()=>{const f=agreementFixture();mutate(f.input);assert.equal(agreement(f.input).ok,false);assert.equal(f.writes(),2);});
+test("conflicting routine blocks agreement",()=>{const f=agreementFixture();f.input.timeline={occurrences:(...args)=>[...timeline.occurrences(...args),{candidate_id:args[0][0].candidate_id,occurrence_id:"fixture_conflict",start_absolute_minute:15550,end_absolute_minute:15600}]};assert.equal(agreement(f.input).ok,false);assert.equal(f.writes(),2);});
+test("agreement write failure never reports success",()=>{const f=agreementFixture();f.input.storage.setItem=()=>{throw Error("quota");};assert.equal(agreement(f.input).ok,false);assert.equal(f.writes(),2);});
