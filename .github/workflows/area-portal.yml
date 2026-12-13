@@ -1,0 +1,23 @@
+name: Area portal verification
+on:
+  pull_request:
+    paths:
+      - 'js/ui/area-portal.js'
+      - 'css/area-portal.css'
+      - 'index.html'
+      - 'js/ui/place-onsite-surface.js'
+      - 'scripts/verify-area-portal.mjs'
+      - '.github/workflows/area-portal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  area-portal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check js/ui/area-portal.js
+      - run: node scripts/verify-area-portal.mjs
