@@ -2,6 +2,62 @@
   "use strict";
 
   const portraits = {
+    "arne_hoel": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Arne_Hoel_1948.jpg",
+      "credit": "Ukjent fotograf / Norsk Bergverksmuseum",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Kilden viser et utsnitt av lagbildet fra St. Moritz i 1948. Konvertert til WebP uten oppskalering."
+    },
+    "adam_malysz": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Adam_Malysz.jpg",
+      "credit": "Cezary Piwowarski",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring eller oppskalering og konvertert til WebP."
+    },
+    "berit_aunli": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Berit_Aunli_DEX_PR_014268_(cropped).jpg",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring eller oppskalering og konvertert til WebP."
+    },
+    "espen_bredesen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Espen_Bredesen_(cropped).JPG",
+      "credit": "Bjoertvedt",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten beskjæring eller oppskalering og konvertert til WebP."
+    },
+    "jens_weissflog": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2017-10-03_FIS_SGP_2017_Klingenthal_0_Jens_Wei%C3%9Fflog.jpg",
+      "credit": "Christian Bier",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten beskjæring eller oppskalering og konvertert til WebP."
+    },
+    "magnar_estenstad": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Magnar_Estenstad_1949.jpg",
+      "credit": "Carl Normann / DigitaltMuseum",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten beskjæring eller oppskalering og konvertert til WebP."
+    },
+    "simon_ammann": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Simon_Ammann_(2011).jpg",
+      "credit": "Sławek",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring eller oppskalering og konvertert til WebP."
+    },
+    "thomas_alsgaard": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Thomas_Alsgaard_(NOR)_2013.jpg",
+      "credit": "Bysprinten",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modification": "Størrelsestilpasset uten beskjæring eller oppskalering og konvertert til WebP."
+    },
     "alexander_lange_kielland": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Portrett_av_Alexander_Kielland_%286943431657%29.jpg",
       "credit": "E. Hohlenberg / Nasjonalbiblioteket",
