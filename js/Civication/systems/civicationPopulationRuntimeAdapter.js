@@ -240,7 +240,8 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const meetingPlan=anchor&&Number.isSafeInteger(day)&&day>=1&&day<=364994?networkEngine?.planMeetings?.({source,population,proposals,timeline:w.CivicationPopulationTimeline,anchor,fromDay:day,throughDay:day+6,enabled:true}):null;
   const meetingReview=networkEngine?.reviewWindows?.({plan:meetingPlan,population,meetingBindings,anchor,enabled:true})||null;
   const garden=networkEngine?.gardenInteraction?.({storage:w.localStorage,review:meetingReview,clockMinute:getAbsoluteMinute(),anchor,enabled:true})||null;
-  const additionalInteractions=networkEngine?.additionalArrivalInteractions?.({storage:w.localStorage,review:meetingReview,clockMinute:getAbsoluteMinute(),anchor,enabled:true})||[];
+  const gardenRepeat=networkEngine?.repeatGarden?.({storage:w.localStorage,review:meetingReview,clockMinute:getAbsoluteMinute(),anchor,enabled:true})||null;
+  const additionalInteractions=[...(networkEngine?.additionalArrivalInteractions?.({storage:w.localStorage,review:meetingReview,clockMinute:getAbsoluteMinute(),anchor,enabled:true})||[]),...(gardenRepeat?[gardenRepeat]:[])];
   const baseSocialNetwork=networkEngine?.replayRehearsal?.({engine:w.CivicationRelationshipEngine,population,clockMinute:getAbsoluteMinute(),enabled:true,conversation,followup,secondConversation,garden,additionalInteractions})||null;
   const groupInput={source,population,proposals,timeline:w.CivicationPopulationTimeline,network:baseSocialNetwork,anchor,clockMinute:getAbsoluteMinute(),enabled:true};
   const groupIntroduction=networkEngine?.introducePoetryGroup?.({...groupInput,storage:w.localStorage,meetingBindings})||null;
@@ -248,7 +249,8 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const circleInteractions=poetryCircle?.ok&&poetryCircle.status==="completed"?poetryCircle.interactions:[];
   const socialNetwork=groupIntroduction?.ok&&groupIntroduction.status==="completed"?networkEngine.replayRehearsal({engine:w.CivicationRelationshipEngine,population,clockMinute:getAbsoluteMinute(),enabled:true,conversation,followup,secondConversation,garden,additionalInteractions:[...additionalInteractions,...groupIntroduction.interactions,...circleInteractions]}):baseSocialNetwork;
   const groupPlans=networkEngine?.groupPlans?.({...groupInput,network:socialNetwork})||null;
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,live_activation:false,relationship_change:false,send_invitation:false};
+  const interestCircles=networkEngine?.interestCircles?.({storage:w.localStorage,network:socialNetwork,population,clockMinute:getAbsoluteMinute(),anchor,enabled:true,secondActivity,secondConversation})||null;
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
