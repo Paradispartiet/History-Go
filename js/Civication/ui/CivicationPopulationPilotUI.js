@@ -199,6 +199,14 @@ function refresh(){
     }
     const note=doc.createElement("p");note.textContent="Alternativ økonomiprognose med hele varepakker og datert prisgrunnlag. Erstatter ukens illustrative måltidsutgifter i denne prognosen; ikke et tillegg. Ingen fullstendig ernæringsmodell, holdbarhetskontroll eller restaurantbestilling. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.restaurantVisit?.ok){
+    const v=population.restaurantVisit,section=doc.createElement("section");section.id="civiPopulationRestaurantVisit";
+    const h=doc.createElement("h5");h.textContent="Sofias fiktive restaurantinitiativ – 21. januar";section.appendChild(h);
+    const p=doc.createElement("p");p.dataset.npcRestaurantStatus=v.status;p.textContent=v.status==="completed"?"Simulert gjennomført: Sofia og Sunniva.":v.status==="in_progress"?"Simulert besøk pågår: Sofia og Sunniva.":"Fiktiv avtale: Sofia inviterer Sunniva kl. 18.00–19.00.";section.appendChild(p);
+    for(const order of v.plan.orders){const li=doc.createElement("p");li.textContent=(order.candidate_id==="candidate_private_b02_015"?"Sofia":"Sunniva")+": "+order.dish_name+" "+order.price_ore/100+" kr (syntetisk testpris).";section.appendChild(li);}
+    if(population.restaurantFood?.ok)for(const r of population.restaurantFood.rows){const line=doc.createElement("p");line.dataset.npcRestaurantBalance=r.candidate_id;line.textContent=r.name+": Simulert restaurantutgift "+(r.restaurant_spent_ore/100).toFixed(2)+" kr. Saldo etter alle modellerte kjøp "+(r.balance_ore/100).toFixed(2)+" kr.";section.appendChild(line);}
+    const note=doc.createElement("p");note.textContent="Avgrenset testscenario på Café Engebret. Ingen Fysen-pris verifisert, ingen reell meny, reservasjon, bestilling, betaling eller melding. Relasjonsvirkning først etter simulert fullføring.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
