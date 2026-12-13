@@ -19,3 +19,17 @@ test("interest matches never create relationships",()=>assert.equal(replayRehear
 test("existing three validated outcomes replay into one relationship",()=>{const r=replayRehearsal({...replayInput,conversation:outcome(1),followup:outcome(2),secondConversation:outcome(3)});assert.ok(r.ok);assert.equal(r.relations.length,1);assert.equal(r.interaction_count,3);assert.equal(r.relations[0].relationshipLevel,3);});
 test("replay rejects missing predecessor",()=>assert.equal(replayRehearsal({...replayInput,followup:outcome(2)}).ok,false));
 test("replay rejects future interaction",()=>assert.equal(replayRehearsal({...replayInput,clockMinute:5000,conversation:outcome(1)}).ok,false));
+
+const {planMeetings}=require("../js/Civication/systems/civicationPopulationSocialNetwork.js");
+const schedulePlan=require("../js/Civication/systems/civicationPopulationSchedule.js");
+const timelinePlan=require("../js/Civication/systems/civicationPopulationTimeline.js");
+const readPlan=p=>JSON.parse(fs.readFileSync(path.join(__dirname,"..",p),"utf8"));
+const planProposals=readPlan("docs/civication/character-candidates-108.place-proposals.json");
+const planInput={source,population:schedulePlan.buildPopulation(source,readPlan("data/Civication/map/phaseLocations.json")),proposals:planProposals,timeline:timelinePlan,anchor:"2026-12-13",fromDay:1,throughDay:7,enabled:true};
+test("all canonical interest pairs classified by actual weekly overlap and proposed venues",()=>{const r=planMeetings(planInput);assert.ok(r.ok);assert.equal(r.pairs.length,229);assert.deepEqual(r.counts,{overlap_at_proposed_venue:22,same_venue_different_time:13,same_day_category_no_common_venue:22,no_same_day_category:172});assert.equal(r.windows.length,22);assert.ok(r.windows.every(x=>x.overlap_minutes>=10&&!x.presence_confirmed&&!x.access_confirmed&&!x.relationship_change&&!x.send_invitation));});
+test("meeting windows are never confirmed availability",()=>assert.ok(planMeetings(planInput).windows.every(x=>x.status==="review_only"&&!x.availability_confirmed&&!x.live_activation)));
+test("disabled meeting planner",()=>assert.equal(planMeetings({...planInput,enabled:false}).ok,false));
+test("meeting planner rejects excessive date range",()=>assert.equal(planMeetings({...planInput,throughDay:8}).ok,false));
+test("meeting planner rejects duplicate venue proposal",()=>assert.equal(planMeetings({...planInput,proposals:{...planProposals,rows:[...planProposals.rows,planProposals.rows[0]]}}).ok,false));
+test("meeting planner rejects falsely confirmed occurrence",()=>assert.equal(planMeetings({...planInput,proposals:{...planProposals,rows:planProposals.rows.map((x,i)=>i?x:{...x,confirmed_occurrences:["fake"]})}}).ok,false));
+test("meeting planner rejects invalid game date",()=>assert.equal(planMeetings({...planInput,anchor:"invalid"}).ok,false));
