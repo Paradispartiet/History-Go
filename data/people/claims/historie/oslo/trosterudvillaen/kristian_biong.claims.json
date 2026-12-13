@@ -81,6 +81,50 @@
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
+    },
+    {
+      "id": "training",
+      "claim": "Biong gikk på Den kongelige tegneskole i 1890–1892 og arbeidet for arkitekter i England fra 1895.",
+      "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+      "source_location": "Utdannelse og biografiens første avsnitt",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "functions",
+      "claim": "Trosterudvillaen var overlegebolig, mens det nærliggende asylet var en psykiatrisk institusjon.",
+      "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+      "source_location": "Innledning",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "opening",
+      "claim": "Villaen ble oppført i 1901; privatasylet åpnet samme år.",
+      "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+      "source_location": "Bildetekst og innledning",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "styles",
+      "claim": "Biong arbeidet i forskjellige arkitektoniske stilretninger, blant annet nyklassisisme og funksjonalisme.",
+      "source_url": "https://nkl.snl.no/Kristian_Hjalmar_Biong",
+      "source_location": "Biografiens avsnitt om arkitektens uttrykksmidler",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -98,6 +142,9 @@
     ],
     "image": [
       "portrait"
+    ],
+    "kindLabel": [
+      "identity"
     ]
   },
   "sentence_claim_map": {
@@ -110,14 +157,65 @@
           "clinic"
         ]
       }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "training"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "practice"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "villa",
+          "clinic",
+          "opening",
+          "functions"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "functions"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claim_ids": [
+          "styles",
+          "other"
+        ]
+      },
+      {
+        "sentence": 6,
+        "claim_ids": [
+          "villa",
+          "practice",
+          "opening"
+        ]
+      },
+      {
+        "sentence": 7,
+        "claim_ids": [
+          "portrait"
+        ]
+      }
     ]
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "6/6",
+    "claims_verified": "10/10",
     "fact_review": "passed",
     "editorial_review": "passed",
-    "source_verified_at": "2026-10-28",
+    "source_verified_at": "2026-12-13",
     "validator_version": "1.0.0",
     "current_status": "ready_people_v1"
   }
