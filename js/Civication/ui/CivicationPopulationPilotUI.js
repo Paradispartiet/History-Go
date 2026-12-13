@@ -21,11 +21,20 @@ function refresh(){
   const button=doc.createElement("button");button.type="button";button.className="civi-btn secondary";button.textContent="Hils på "+op.name;
   button.addEventListener("click",()=>{const r=adapter.greet(op.eventId);feedback=r.ok?"Du hilste på "+op.name+".":"Møtet er ikke tilgjengelig nå.";refresh();});section.appendChild(button);
  }
+ if(new URLSearchParams(w.location?.search||"").get("cultureRehearsal")==="1"){
+  const rehearsal=adapter.getCultureRehearsalStatus?.();
+  const area=doc.createElement("section");area.id="civiPopulationCultureRehearsal";area.setAttribute("aria-label","Kulturliv – fiktiv test");
+  const h=doc.createElement("h4");h.textContent="Kulturliv – fiktiv test";area.appendChild(h);
+  const labels={scheduled:"Planlagt",outbound:"På vei til kino",attending:"På kino",returning:"På vei hjem",completed:"Gjennomført",calendar_mismatch:"Testkalenderen er ikke valgt",not_yet_scheduled:"Ikke planlagt ennå",held:"Testaktiviteten er stanset",unavailable:"Testaktiviteten er utilgjengelig"};
+  const p=doc.createElement("p");p.id="civiPopulationCultureRehearsalStatus";p.textContent=labels[rehearsal?.status]||"Utilgjengelig";area.appendChild(p);
+  if(rehearsal?.name){const details=doc.createElement("p");details.textContent=rehearsal.name+" – "+rehearsal.title+". Testbudsjett: "+(rehearsal.remaining_ore/100)+" kr. Gjennomført: "+rehearsal.completed+".";area.appendChild(details);}
+  const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
+ }
  const body=doc.createElement("div");body.innerHTML=card?context.card.render(card):dir.render(rows);section.appendChild(body);
  if(card){const back=doc.createElement("button");back.type="button";back.className="civi-btn secondary";back.textContent="Tilbake til bekjentskaper";back.addEventListener("click",()=>{selected=null;refresh();});section.appendChild(back);}
  else body.querySelectorAll("[data-civi-population-friend]").forEach(b=>b.addEventListener("click",()=>{selected=b.getAttribute("data-civi-population-friend");refresh();}));
  return true;
 }
-function start(){if(w.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return false;if(started)return refresh();started=true;for(const ev of ["civi:dayPhaseChanged","civi:travelStateUpdated","civi:inboxChanged","updateProfile"])w.addEventListener(ev,refresh);return refresh();}
+function start(){if(w.CIVICATION_POPULATION_INVITATIONS_ENABLED!==true)return false;if(started)return refresh();started=true;for(const ev of ["civi:dayPhaseChanged","civi:travelStateUpdated","civi:inboxChanged","updateProfile","civi:cultureRehearsalClockChanged"])w.addEventListener(ev,refresh);return refresh();}
 w.CivicationPopulationPilotUI={start,refresh};
 })(window);
