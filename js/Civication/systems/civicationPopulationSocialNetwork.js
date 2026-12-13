@@ -152,6 +152,18 @@ const additionalArrivalFixtures=Object.freeze([
     "key": "poetry_followup",
     "requires": "fixture_leila_sunniva_poetry_20261215",
     "private_review": "Fiktiv klarering: Leila har ingen ekstravakt; Sunniva har valgt samme rutinevindu. Begge ønsker en kort samtale etter forrige møte."
+  },
+  {
+    "members": ["candidate_academic_b03_011","candidate_health_b04_007"],
+    "date": "2026-12-26",
+    "start": 19290,
+    "place": "ostensjovannet",
+    "arena": "ostensjovannet_fugletarn",
+    "topic": "fuglekikking",
+    "id": "fixture_samira_eirik_birds_20261226",
+    "key": "birds_followup",
+    "requires": "fixture_samira_eirik_birds_20261219",
+    "private_review": "Fiktiv klarering for denne datoen: Eirik har fri fra legevakt; Samira ønsker en kort samtale. Ingen påstand om faktisk adgang eller føre."
   }
 ]);
 function reviewWindows(input){
@@ -384,5 +396,56 @@ function poetryCircle(input,verifyIntroduction){
   return {...base,status:"completed",appointment,interactions};
  }catch(e){return fail("circle_unavailable");}
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function repeatGarden(input){
+ const {storage,review,clockMinute,anchor,enabled}=input||{};
+ const ids=["candidate_health_b04_013","candidate_private_b02_003"];
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<20825||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function")return null;
+ try{
+  const first=gardenInteraction({...input,review:null});
+  if(!first)return null;
+  const record={id:"fixture_perin_elena_garden_20261227",members:ids,mode:"fictional_test_only",initiator_id:ids[1],respondent_id:ids[0],start_minute:20820,end_minute:20825,location_id:"place:botanisk_hage",topic:"hagebruk",response:"reply",completed:true,availability_reviewed:true,player_required:false};
+  const key="hg_civi_population_social_garden_repeat_v1:"+anchor,serialized=JSON.stringify(record),raw=storage.getItem(key);
+  if(raw!==null)return raw===serialized?record:null;
+  // Separate authored consent: Elena's alternate family weekend is clear;
+  // Perin accepts a daytime meeting. Only this exact fictional recurrence.
+  if(clockMinute>=20830||!review?.ok||review.eligible?.filter(r=>r.game_date==="2026-12-27"&&r.meeting_place_id==="botanisk_hage"&&r.start_absolute_minute===20820&&r.end_absolute_minute>=20825&&r.members.map(m=>m.candidate_id).sort().join("|")===ids.join("|")).length!==1)return null;
+  if(storage.getItem(key)!==null)return null;
+  storage.setItem(key,serialized);
+  return storage.getItem(key)===serialized?record:null;
+ }catch(e){return null;}
+}
+/** @param {any} input */
+function interestCircles(input){
+ const {storage,network,population,clockMinute,anchor,enabled,secondActivity,secondConversation}=input||{};
+ const fail=()=>({ok:false,circles:[],live_activation:false,send_invitation:false});
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||!network?.ok||network.live_activation!==false||!Array.isArray(network.relations)||!Array.isArray(population)||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function")return fail();
+ const specs=[
+  {id:"film",name:"Filmklubben",topic:"film",ids:["candidate_health_b04_006","candidate_culture_b06_017"],formed:15690,history:3,weekly:{weekday:"wednesday",start:"19:00",place_id:"cinemateket_oslo"}},
+  {id:"birds",name:"Fuglekretsen",topic:"fuglekikking",ids:["candidate_academic_b03_011","candidate_health_b04_007"],formed:19295,history:2,weekly:{weekday:"saturday",start:"09:30",place_id:"ostensjovannet_fugletarn"}},
+  {id:"garden",name:"Hagekretsen",topic:"hagebruk",ids:["candidate_health_b04_013","candidate_private_b02_003"],formed:20825,history:2,weekly:{weekday:"sunday",start:"11:00",place_id:"botanisk_hage",every_weeks:2}}
+ ];
+ const circles=[];
+ for(const spec of specs){
+  if(clockMinute<spec.formed)continue;
+  const members=spec.ids.map(id=>population.find(p=>p.candidate_id===id));
+  const relation=network.relations.find(r=>r.members.map(m=>m.candidate_id).sort().join("|")===[...spec.ids].sort().join("|"));
+  if(members.some(m=>!m)||!relation||relation.relationshipLevel<2||relation.historyCount<spec.history||!relation.topics.includes(spec.topic))continue;
+  if(spec.id==="film"&&(!secondConversation?.ok||!Array.isArray(secondActivity)||spec.ids.some(id=>secondActivity.filter(r=>r.candidate_id===id&&r.status==="completed"&&r.completed===2&&r.live_activation===false).length!==1)))continue;
+  // Explicit authored membership consent for these pilots. Membership does not
+  // reserve any next session. Independent keys allow overlapping memberships.
+  const charter={schema:"civication_npc_social_circle_v1",mode:"fictional_test_only",id:"fixture_circle_"+spec.id,name:spec.name,topic:spec.topic,members:members.map(m=>({candidate_id:m.candidate_id,name:m.name,joined_minute:spec.formed})),consenting_ids:spec.ids,formed_minute:spec.formed,weekly_preference:spec.weekly,live_activation:false,send_invitation:false};
+  const key="hg_civi_population_interest_circle_v1:"+anchor+":"+spec.id,serialized=JSON.stringify(charter);
+  try{
+   let raw=storage.getItem(key);
+   if(raw===null){
+    if(clockMinute>=spec.formed+5||storage.getItem(key)!==null)continue;
+    storage.setItem(key,serialized);raw=storage.getItem(key);
+   }
+   if(raw===serialized)circles.push(charter);
+  }catch(e){/* fail closed for this circle */}
+ }
+ return {ok:true,circles,live_activation:false,send_invitation:false,relationship_change:false};
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
