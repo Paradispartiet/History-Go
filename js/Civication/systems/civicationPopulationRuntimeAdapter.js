@@ -255,8 +255,9 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const now=getAbsoluteMinute();
   const appointments=poetryCircle?.ok&&poetryCircle.status==="agreed"&&poetryCircle.appointment?.start_absolute_minute>=now?[{...poetryCircle.appointment,circle_id:poetryCircle.charter.id,status:"agreed",member_ids:poetryCircle.appointment.consenting_ids}]:[];
   const membershipIndex=networkEngine?.membershipIndex?.({population,circles:charters,appointments,clockMinute:now,enabled:true})||null;
-  const socialPriorities=networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true})||null;
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,live_activation:false,relationship_change:false,send_invitation:false};
+  const socialNeeds=networkEngine?.rehearsalNeeds?.({population,cyclingCircle,clockMinute:now,anchor,enabled:true})||null;
+  const socialPriorities=networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true,needs:socialNeeds})||null;
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,socialNeeds,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
