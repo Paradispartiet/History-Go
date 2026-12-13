@@ -703,7 +703,7 @@ function weeklyRhythm(input){
  const days=[],totals={sleep:0,meal:0,travel:0,work:0,rest:0,hobby:0,social:0};let state=initial,spent=0;
  for(const plan of plans){
   const r=dailyRhythm({candidate,initial:{...state,minute:plan.day_start},plan,clockMinute:Math.min(Math.max(clockMinute,plan.day_start),plan.day_start+1440),enabled});
-  if(!r.ok)return fail(r.reason);
+  if(!r.ok||!("needs" in r)||!("hunger" in r))return fail(r.reason);
   if(clockMinute<plan.day_start)continue;
   const cost=r.journal.filter(e=>e.status==="simulated_completed").reduce((n,e)=>n+e.cost_ore,0);spent+=cost;
   for(const k of Object.keys(totals))totals[k]+=r.totals[k];
