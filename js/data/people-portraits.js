@@ -2,6 +2,48 @@
   "use strict";
 
   const portraits = {
+    "ernst_vettori": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ernst_Vettori_(AUT)_2016.jpg",
+      "credit": "Ailura",
+      "license": "CC BY-SA 3.0 at",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "helena_takalo": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Holmenkollen_Ski_Festival_1976_DEX_PR_014185_(cropped).jpg",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "helmut_recknagel": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Feldberg-_Internationales_Skispringen%3B_Helmut_Recknagel_mit_Skiern%3B_Portrait_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._046981b.jpeg",
+      "credit": "Willy Pragher / Landesarchiv Baden-Württemberg, Staatsarchiv Freiburg W 134 Nr. 046981b",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "hilkka_riihivuori": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hilkka_Riihivuori_DEX_PR_014300.jpg",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Beskåret rundt utøveren og konvertert til WebP uten oppskalering."
+    },
+    "severin_freund": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Severin_Freund_(13172563724)_(cropped).jpg",
+      "credit": "Fryta 73",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "stefania_belmondo": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Stefania_Belmondo_1992.jpg",
+      "credit": "Wayne77",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Beskåret rundt utøveren og konvertert til WebP uten oppskalering."
+    },
     "brit_pettersen": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Brit_Pettersen_DEX_PR_014292.jpg",
       "credit": "Paul Andreas Røstad / DEXTRA Photo",
