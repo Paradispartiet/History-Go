@@ -89,6 +89,11 @@ function refresh(){
    if(population.garden){
     const p=doc.createElement("p");p.id="civiPopulationGardenInteraction";p.textContent="Botanisk hage: Perin Johansen og Elena Stokke har snakket om hagebruk. Fiktivt møte, ingen spillerhandling.";net.appendChild(p);
    }
+   for(const event of population.additionalInteractions||[]){
+    const line=doc.createElement("p");line.dataset.npcArrivalInteraction=event.id;
+    line.textContent=(event.topic==="poesi"?"Deichman Bjørvika: Leila Strand og Sunniva Park har snakket om poesi.":"Østensjøvannet: Samira Nystad og Eirik Salazar har utvekslet observasjoner om fugler.")+" Fiktivt møte, ingen spillerhandling.";
+    net.appendChild(line);
+   }
    area.appendChild(net);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
