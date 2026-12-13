@@ -818,5 +818,65 @@ function rehearsalHouseholds(input){
  }
  return {ok:true,rows,live_activation:false,charge_player:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function monthlyHousehold(input){
+ const {candidate,household,config,calculator,profile,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,entries:[],live_activation:false});
+ const int=n=>Number.isSafeInteger(n)&&n>=0;
+ const start=27360,end=72000;
+ if(enabled!==true||!candidate?.candidate_id||!household?.ok||household.candidate_id!==candidate.candidate_id||profile?.candidate_id!==candidate.candidate_id||profile.role!==candidate.occupation||profile.reviewed!==true||profile.mode!=="fictional_test_only"||!int(clockMinute)||clockMinute<start||clockMinute>end||!int(profile.opening_ore)||!int(profile.gross_monthly_nok)||profile.gross_monthly_nok===0||!int(profile.pay_day)||profile.pay_day<1||profile.pay_day>31||profile.source!=="https://www.ssb.no/statbank/table/11418/"||profile.reference_year!==2025||!["occupation_group_median","broader_occupation_proxy_median"].includes(profile.reference_kind)||typeof calculator?.preview!=="function")return fail("not_ready");
+ try{
+  // NPC-only calculator input; does not mutate shared job catalogue or player wallet.
+  const job={id:"npc_salary_"+candidate.candidate_id,careerId:"npc_reference",roleTitle:candidate.occupation,grossMonthlyNok:profile.gross_monthly_nok,source:profile.source};
+  const estimate=calculator.preview({...config,job,jobs:[]},{employed:true,employmentPercent:100,jobId:job.id});
+  const salary=Math.round(estimate.monthlyNet*100),tax=Math.round(estimate.monthlyTax*100);
+  const m=household.monthly,transport=Math.round(config.budget.transport.priceNok*100);
+  if(![salary,tax,m.rent_ore,m.electricity_ore,m.food_reference_ore,transport].every(int)||salary+tax!==profile.gross_monthly_nok*100)return fail("invalid_amount");
+  // Food is a reserved envelope, not a second debit for the existing weekly meal journal.
+  // Opening balance, due dates and employment are authored simulation assumptions.
+  const at=(day,hour=9)=>start+(day-1)*1440+hour*60;
+  const schedule=[
+   {id:"rent",kind:"bill",label:"Husleie",minute:at(1),amount_ore:m.rent_ore},
+   {id:"transport",kind:"bill",label:"30-dagers transportbillett",minute:at(1,10),amount_ore:transport},
+   {id:"salary",kind:"income",label:"Modellert nettolønn",minute:at(profile.pay_day,8),amount_ore:salary},
+   {id:"electricity",kind:"bill",label:"Strømreferanse",minute:at(20),amount_ore:m.electricity_ore}
+  ].sort((a,b)=>a.minute-b.minute||a.id.localeCompare(b.id));
+  let balance=profile.opening_ore,received=0,paid=0,unpaid=0;
+  const entries=[];
+  for(const e of schedule){
+   let status="planned";
+   if(e.minute<=clockMinute){
+    if(e.kind==="income"){balance+=e.amount_ore;received+=e.amount_ore;status="simulated_received";}
+    else if(e.amount_ore<=balance){balance-=e.amount_ore;paid+=e.amount_ore;status="simulated_paid";}
+    else{unpaid+=e.amount_ore;status="unpaid";}
+   }
+   if(![balance,received,paid,unpaid].every(int))return fail("invalid_balance");
+   entries.push({...e,id:candidate.candidate_id+":2027-01:"+e.id,status});
+  }
+  const futureBills=entries.filter(e=>e.kind==="bill"&&e.status==="planned").reduce((s,e)=>s+e.amount_ore,0);
+  const protected_ore=m.food_reference_ore+futureBills+unpaid;
+  if(!int(protected_ore))return fail("invalid_reserve");
+  return {ok:true,candidate_id:candidate.candidate_id,name:candidate.name,month:"2027-01",profile,opening_ore:profile.opening_ore,gross_salary_ore:profile.gross_monthly_nok*100,estimated_tax_ore:tax,net_salary_ore:salary,received_ore:received,paid_ore:paid,unpaid_ore:unpaid,balance_ore:balance,food_reserved_ore:m.food_reference_ore,future_bills_ore:futureBills,discretionary_ceiling_ore:Math.max(0,balance-protected_ore),entries,reference_tax_year:config.referenceYear,mode:"fictional_test_only",live_activation:false,persist:false,charge_player:false};
+ }catch(e){return fail("month_unavailable");}
+}
+/** @param {any} input */
+function rehearsalMonth(input){
+ const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<27360||clockMinute>72000||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people);
+ const common={reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025};
+ const specs=[
+  {...common,candidate_id:"candidate_public_b05_009",role:"Politisk rådgiver",occupation_code:"2422",reference_label:"Høyere saksbehandlere i offentlig og privat virksomhet",reference_kind:"broader_occupation_proxy_median",gross_monthly_nok:61630,pay_day:12,opening_ore:1800000,rooms:1},
+  {...common,candidate_id:"candidate_private_b02_015",role:"Advokat",occupation_code:"2611",reference_label:"Jurister og advokater",reference_kind:"occupation_group_median",gross_monthly_nok:80830,pay_day:25,opening_ore:2200000,rooms:2}
+ ];
+ const rows=[];
+ for(const profile of specs){
+  const candidate=people.find(p=>p.candidate_id===profile.candidate_id);
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:profile.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:profile.rooms,householdId:"one_adult"}});
+  const r=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!r.ok)return null;rows.push(r);
+ }
+ return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
