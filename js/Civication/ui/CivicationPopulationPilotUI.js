@@ -75,6 +75,13 @@ function refresh(){
    for(const line of population.secondConversation.dialogue){const p=doc.createElement("p");p.textContent=line.speaker+": "+line.text;chat.appendChild(p);}
    const relation=doc.createElement("p");relation.textContent="Relasjon: "+population.secondConversation.stageLabel+". Samtaler: "+population.secondConversation.historyCount+".";chat.appendChild(relation);area.appendChild(chat);
   }
+  if(population?.networkOpportunities?.ok&&population?.socialNetwork?.ok){
+   const net=doc.createElement("section");net.id="civiPopulationSocialNetwork";net.setAttribute("aria-label","Karakterenes sosiale nettverk – test");
+   const h=doc.createElement("h5");h.textContent="Karakterenes sosiale nettverk";net.appendChild(h);
+   const stats=doc.createElement("p");stats.textContent=population.networkOpportunities.profile_count+" karakterprofiler. "+population.networkOpportunities.opportunities.length+" mulige interesseforbindelser – ikke bekreftede vennskap.";net.appendChild(stats);
+   for(const r of population.socialNetwork.relations){const p=doc.createElement("p");p.dataset.npcRelation="true";p.textContent=r.members.map(m=>m.name).join(" og ")+": "+r.stageLabel+". Samtaler: "+r.historyCount+".";net.appendChild(p);}
+   area.appendChild(net);
+  }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
  }
  const body=doc.createElement("div");body.innerHTML=card?context.card.render(card):dir.render(rows);section.appendChild(body);
