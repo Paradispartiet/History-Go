@@ -1023,5 +1023,69 @@ function restaurantFoodProjection(input){
  if([...ids].some(id=>rows.filter(r=>r.candidate_id===id).length!==1))return null;
  return {ok:true,rows,live_activation:false,charge_player:false,persist:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function restaurantChoices(input){
+ const {population,groups,menus,preferences,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,groups:[],live_activation:false});
+ if(enabled!==true||!Array.isArray(population)||!Array.isArray(groups)||!Array.isArray(menus)||!Array.isArray(preferences))return fail("not_ready");
+ const int=n=>Number.isSafeInteger(n)&&n>=0,people=new Map(),prefs=new Map(),venues=new Map(),groupIds=new Set();
+ for(const p of population){if(typeof p?.candidate_id!=="string"||people.has(p.candidate_id))return fail("invalid_population");people.set(p.candidate_id,p);}
+ for(const p of preferences){
+  if(!people.has(p?.candidate_id)||prefs.has(p.candidate_id)||p.reviewed!==true||!int(p.max_ore)||!Array.isArray(p.ranked_tags)||!p.ranked_tags.length||new Set(p.ranked_tags).size!==p.ranked_tags.length||p.ranked_tags.some(t=>typeof t!=="string"||!t))return fail("invalid_preference");
+  prefs.set(p.candidate_id,p);
+ }
+ for(const m of menus){
+  if(typeof m?.venue_id!=="string"||venues.has(m.venue_id)||typeof m.name!=="string"||m.evidence_kind!=="seasonal_source_reference"||typeof m.source_url!=="string"||!m.source_url.startsWith("https://")||!Number.isFinite(Date.parse(m.reviewed_on))||typeof m.menu_period!=="string"||!Array.isArray(m.dishes)||!m.dishes.length)return fail("invalid_menu");
+  const ids=new Set();
+  for(const d of m.dishes){if(typeof d.id!=="string"||ids.has(d.id)||typeof d.name!=="string"||!int(d.price_ore)||d.price_ore<=0||d.currency!=="NOK"||d.price_kind!=="exact"||!Array.isArray(d.tags)||!d.tags.length||d.tags.some(t=>typeof t!=="string"||!t))return fail("invalid_dish");ids.add(d.id);}
+  venues.set(m.venue_id,m);
+ }
+ const results=[];
+ for(const g of groups){
+  if(typeof g?.id!=="string"||groupIds.has(g.id)||g.mode!=="fictional_test_only"||g.reviewed!==true||!Array.isArray(g.member_ids)||g.member_ids.length<2||new Set(g.member_ids).size!==g.member_ids.length||g.member_ids.some(id=>!prefs.has(id)))return fail("invalid_group");
+  groupIds.add(g.id);
+  const candidates=[],held=[];
+  for(const m of venues.values()){
+   const orders=[];
+   for(const id of g.member_ids){
+    const p=prefs.get(id);
+    const options=m.dishes.filter(d=>d.price_ore<=p.max_ore).map(d=>({d,rank:p.ranked_tags.findIndex(t=>d.tags.includes(t))})).filter(x=>x.rank>=0).sort((a,b)=>a.rank-b.rank||a.d.price_ore-b.d.price_ore||a.d.id.localeCompare(b.d.id));
+    if(!options.length)break;
+    const {d,rank}=options[0];orders.push({candidate_id:id,name:people.get(id).name,dish_id:d.id,dish_name:d.name,price_ore:d.price_ore,preference_rank:rank});
+   }
+   if(orders.length!==g.member_ids.length){held.push({venue_id:m.venue_id,reason:"no_affordable_preferred_dish_for_every_member"});continue;}
+   const total=orders.reduce((s,o)=>s+o.price_ore,0),rank=orders.reduce((s,o)=>s+o.preference_rank,0);
+   if(!int(total)||!int(rank))return fail("invalid_total");
+   candidates.push({venue_id:m.venue_id,name:m.name,source_url:m.source_url,menu_period:m.menu_period,orders,total_ore:total,preference_penalty:rank,availability_confirmed:false,price_current:false});
+  }
+  candidates.sort((a,b)=>a.preference_penalty-b.preference_penalty||a.total_ore-b.total_ore||a.venue_id.localeCompare(b.venue_id));
+  results.push({id:g.id,member_ids:g.member_ids,preferred:candidates[0]||null,candidates,held,status:"historical_price_review_only"});
+ }
+ return {ok:true,groups:results,live_activation:false,send_invitation:false,charge_player:false,persist:false};
+}
+/** @param {any} input */
+function rehearsalRestaurantChoices(input){
+ const {population,network,food,clockMinute,enabled}=input||{};
+ if(enabled!==true||!network?.ok||network.live_activation!==false||!Array.isArray(network.relations)||!food?.ok||!Array.isArray(food.rows)||!Number.isSafeInteger(clockMinute)||clockMinute<51840||clockMinute>72000)return null;
+ const ids=["candidate_private_b02_015","candidate_public_b05_009"];
+ if(!network.relations.some(r=>r.members?.map(m=>m.candidate_id).sort().join("|")===ids.join("|")&&r.relationshipLevel>=2&&r.historyCount>=2))return null;
+ const caps=ids.map((id,i)=>{const r=food.rows.find(r=>r.candidate_id===id);return r?.ok&&r.clockMinute===clockMinute&&Number.isSafeInteger(r.food_available_ore)?Math.min(r.food_available_ore,i===0?45000:30000):null;});
+ if(caps.some(c=>c===null))return null;
+ // Hand-reviewed historic menu snapshots, not Fysen responses or current January prices.
+ // Preferences are authored fictional test choices; not dietary or allergy claims.
+ const menus=[
+  {venue_id:"cafe_engebret",name:"Café Engebret",source_url:"https://kristian-andaur-nldw-engebret.squarespace.com/lunsj-meny",reviewed_on:"2026-12-13",menu_period:"Oktober 2026 – lunsj",evidence_kind:"seasonal_source_reference",dishes:[
+   {id:"fish_soup",name:"Fisk- og skalldyrsuppe",price_ore:28500,tags:["fish","seafood"]},
+   {id:"shrimp",name:"Rekesmørbrød",price_ore:31500,tags:["seafood"]},
+   {id:"steak",name:"Biffsmørbrød",price_ore:34500,tags:["meat"]}
+  ]},
+  {venue_id:"lorry",name:"Lorry",source_url:"https://lorry.no/meny/julelunsj",reviewed_on:"2026-12-13",menu_period:"Julelunsj 2026",evidence_kind:"seasonal_source_reference",dishes:[
+   {id:"salmon",name:"Røkelaks",price_ore:29000,tags:["fish"]},
+   {id:"skagen",name:"Skagensmørbrød",price_ore:29000,tags:["seafood"]},
+   {id:"vegetarian",name:"Vegetarisk juletallerken",price_ore:43500,tags:["vegetarian"]}
+  ]}
+ ].map(m=>({...m,dishes:m.dishes.map(d=>({...d,currency:"NOK",price_kind:"exact"}))}));
+ return restaurantChoices({population,groups:[{id:"poetry_pair_lunch_review",member_ids:ids,reviewed:true,mode:"fictional_test_only"}],menus,preferences:ids.map((id,i)=>({candidate_id:id,reviewed:true,max_ore:caps[i],ranked_tags:i===0?["vegetarian","seafood","fish"]:["fish","seafood"]})),enabled});
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
