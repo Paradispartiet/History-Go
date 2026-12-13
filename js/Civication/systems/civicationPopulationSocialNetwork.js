@@ -878,5 +878,90 @@ function rehearsalMonth(input){
  }
  return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function foodLedger(input){
+ const {config,monthly,requests,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,live_activation:false});
+ const int=n=>Number.isSafeInteger(n)&&n>=0;
+ if(enabled!==true||monthly?.ok!==true||monthly.mode!=="fictional_test_only"||monthly.live_activation!==false||!int(monthly.opening_ore)||!int(monthly.food_reserved_ore)||!Array.isArray(monthly.entries)||!Array.isArray(requests)||!int(clockMinute)||clockMinute<27360||clockMinute>72000||!Array.isArray(config?.shopProducts)||!Array.isArray(config?.shopMeals))return fail("not_ready");
+ const products=new Map(),recipes=new Map(),seen=new Set();
+ for(const p of config.shopProducts){
+  const price=Math.round(p.priceNok*100);
+  if(typeof p.id!=="string"||products.has(p.id)||!int(price)||price<=0||Math.abs(p.priceNok*100-price)>0.000001||!int(p.packageQuantity)||p.packageQuantity===0||!["g","ml"].includes(p.baseUnit)||p.priceKind!=="dated_retail_reference_not_live_quote"||typeof p.sourceId!=="string"||!p.sourceId.startsWith("https://")||!Number.isFinite(Date.parse(p.checkedOn)))return fail("invalid_product");
+  products.set(p.id,{...p,price_ore:price});
+ }
+ for(const m of config.shopMeals){
+  if(typeof m.id!=="string"||recipes.has(m.id)||!Array.isArray(m.ingredients)||!m.ingredients.length||new Set(m.ingredients.map(i=>i.productId)).size!==m.ingredients.length||m.ingredients.some(i=>!products.has(i.productId)||products.get(i.productId).baseUnit!==i.baseUnit||!int(i.amount)||i.amount===0))return fail("invalid_recipe");
+  recipes.set(m.id,m);
+ }
+ const events=[];
+ for(const e of monthly.entries){
+  if(typeof e.id!=="string"||seen.has(e.id)||!["bill","income"].includes(e.kind)||!int(e.amount_ore)||!int(e.minute)||e.minute<27360||e.minute>=72000)return fail("invalid_month_entry");
+  seen.add(e.id);events.push(e);
+ }
+ const slots=new Set();
+ for(const r of requests){
+  if(r?.candidate_id!==monthly.candidate_id||r.mode!=="fictional_test_only"||r.reviewed!==true||typeof r.id!=="string"||seen.has(r.id)||!int(r.minute)||r.minute<27360||r.minute>=72000||slots.has(r.minute)||!Array.isArray(r.recipe_ids)||!r.recipe_ids.length||new Set(r.recipe_ids).size!==r.recipe_ids.length||r.recipe_ids.some(id=>!recipes.has(id)))return fail("invalid_meal_request");
+  seen.add(r.id);slots.add(r.minute);events.push({...r,kind:"meal"});
+ }
+ events.sort((a,b)=>a.minute-b.minute||(a.kind==="meal"?1:0)-(b.kind==="meal"?1:0)||a.id.localeCompare(b.id));
+ let balance=monthly.opening_ore,received=0,bills=0,unpaid=0,spent=0,completed=0;
+ const stock=new Map(),journal=[],purchases=[];
+ for(const e of events){
+  if(e.minute>clockMinute)break;
+  if(e.kind==="income"){balance+=e.amount_ore;received+=e.amount_ore;continue;}
+  if(e.kind==="bill"){if(balance>=e.amount_ore){balance-=e.amount_ore;bills+=e.amount_ore;}else unpaid+=e.amount_ore;continue;}
+  const protectedBills=unpaid+events.filter(x=>x.kind==="bill"&&x.minute>e.minute).reduce((s,x)=>s+x.amount_ore,0);
+  const available=Math.max(0,Math.min(monthly.food_reserved_ore-spent,balance-protectedBills));
+  let selected=null;
+  for(const id of e.recipe_ids){
+   const recipe=recipes.get(id),basket=[];let price=0;
+   for(const i of recipe.ingredients){
+    const p=products.get(i.productId),quantity=Math.ceil(Math.max(0,i.amount-(stock.get(p.id)||0))/p.packageQuantity);
+    if(quantity){price+=quantity*p.price_ore;basket.push({product_id:p.id,title:p.title,packages:quantity,amount:quantity*p.packageQuantity,base_unit:p.baseUnit,cost_ore:quantity*p.price_ore,source:p.sourceId,checked_on:p.checkedOn});}
+   }
+   if(!int(price))return fail("invalid_purchase");
+   if(price<=available){selected={recipe,basket,price};break;}
+  }
+  if(!selected){journal.push({id:e.id,minute:e.minute,status:"held_insufficient_food_budget",purchase_ore:0});continue;}
+  // All-or-nothing basket: no debit or inventory mutation before affordability.
+  for(const b of selected.basket){stock.set(b.product_id,(stock.get(b.product_id)||0)+b.amount);purchases.push({...b,meal_request_id:e.id,minute:e.minute});}
+  for(const i of selected.recipe.ingredients)stock.set(i.productId,stock.get(i.productId)-i.amount);
+  balance-=selected.price;spent+=selected.price;completed++;
+  if(!int(balance)||!int(spent)||[...stock.values()].some(n=>!int(n)))return fail("invalid_state");
+  journal.push({id:e.id,minute:e.minute,status:"simulated_completed",recipe_id:selected.recipe.id,title:selected.recipe.title,purchase_ore:selected.price});
+ }
+ const futureBills=events.filter(e=>e.kind==="bill"&&e.minute>clockMinute).reduce((s,e)=>s+e.amount_ore,0);
+ const remaining=monthly.food_reserved_ore-spent;
+ if(![balance,received,bills,unpaid,spent,remaining].every(int)||balance!==monthly.opening_ore+received-bills-spent)return fail("invalid_balance");
+ return {ok:true,candidate_id:monthly.candidate_id,name:monthly.name,clockMinute,opening_ore:monthly.opening_ore,balance_ore:balance,received_ore:received,bills_paid_ore:bills,unpaid_ore:unpaid,food_spent_ore:spent,food_remaining_ore:remaining,food_available_ore:Math.max(0,Math.min(remaining,balance-unpaid-futureBills)),discretionary_ceiling_ore:Math.max(0,balance-unpaid-futureBills-remaining),completed_count:completed,request_count:requests.length,journal,purchases,stock:[...stock].filter(([id,n])=>n>0).map(([id,n])=>({product_id:id,title:products.get(id).title,amount:n,base_unit:products.get(id).baseUnit})),mode:"fictional_test_only",live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
+function rehearsalFood(input){
+ const {config,monthlyHouseholds,clockMinute,enabled}=input||{};
+ if(enabled!==true||!monthlyHouseholds?.ok||!Number.isSafeInteger(clockMinute)||clockMinute<41760||clockMinute>72000)return null;
+ const rows=[];
+ for(const monthly of monthlyHouseholds.rows){
+  const sunniva=monthly.candidate_id==="candidate_public_b05_009";
+  if(!sunniva&&monthly.candidate_id!=="candidate_private_b02_015")return null;
+  const requests=[];
+  for(let d=0;d<7;d++){
+   const start=41760+d*1440;
+   const recipes=[sunniva?"oats-with-milk":"oats-milk-banana",d%2===0?"pasta-lentils-carrot":"rice-lentils-tomato-onion",d%2===0?"rice-lentils-tomato-onion":"pasta-tomato-onion"];
+   for(const [i,offset] of [(d>=5?510:450),750,(sunniva||d>=5?1050:1080)].entries())requests.push({id:monthly.candidate_id+":meal:"+d+":"+i,candidate_id:monthly.candidate_id,mode:"fictional_test_only",reviewed:true,minute:start+offset,recipe_ids:[recipes[i]]});
+  }
+  const r=foodLedger({config,monthly,requests,clockMinute,enabled});
+  if(!r.ok)return null;rows.push(r);
+ }
+ return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
+}
+/** @param {any} input */
+function compareFoodQuote(input){
+ const {ledger,response,restaurantId,dishName,nowMs,homeCostOre,enabled}=input||{};
+ if(enabled!==true||!ledger?.ok||ledger.mode!=="fictional_test_only"||ledger.live_activation!==false||!Number.isSafeInteger(homeCostOre)||homeCostOre<0)return null;
+ const quote=restaurantPriceOption({response,restaurantId,dishName,nowMs,budgetOre:ledger.food_available_ore,enabled});
+ if(!quote)return null;
+ return {ok:true,home_ingredient_cost_ore:homeCostOre,restaurant:quote,preference:quote.within_budget&&quote.price_ore<=homeCostOre?"restaurant_review_only":"home_review_only",live_activation:false,charge_player:false,send_invitation:false};
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
