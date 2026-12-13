@@ -207,6 +207,19 @@ function refresh(){
     if(population.restaurantFood?.ok)for(const r of population.restaurantFood.rows){const line=doc.createElement("p");line.dataset.npcRestaurantBalance=r.candidate_id;line.textContent=r.name+": Simulert restaurantutgift "+(r.restaurant_spent_ore/100).toFixed(2)+" kr. Saldo etter alle modellerte kjøp "+(r.balance_ore/100).toFixed(2)+" kr.";section.appendChild(line);}
     const note=doc.createElement("p");note.textContent="Avgrenset testscenario på Café Engebret. Ingen Fysen-pris verifisert, ingen reell meny, reservasjon, bestilling, betaling eller melding. Relasjonsvirkning først etter simulert fullføring.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.restaurantChoices?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationRestaurantChoices";
+    const h=doc.createElement("h5");h.textContent="Historiske menyreferanser – selvstendige restaurantvalg";section.appendChild(h);
+    for(const g of population.restaurantChoices.groups){
+     for(const c of g.candidates){
+      const line=doc.createElement("p");line.dataset.npcRestaurantChoice=c.venue_id;
+      line.textContent=(c===g.preferred?"Foretrukket priseksempel: ":"Alternativt priseksempel: ")+c.name+" · "+c.menu_period+" · "+c.orders.map(o=>o.name+": "+o.dish_name+" "+o.price_ore/100+" kr").join("; ")+" · Samlet "+c.total_ore/100+" kr.";section.appendChild(line);
+      const link=doc.createElement("a");link.href=c.source_url;link.textContent="Menykilde: "+c.name;link.target="_blank";link.rel="noopener noreferrer";section.appendChild(link);
+     }
+     if(!g.preferred){const line=doc.createElement("p");line.textContent="Ingen felles rimelig menyreferanse.";section.appendChild(line);}
+    }
+    const note=doc.createElement("p");note.textContent="Fiktive matpreferanser og individuelle budsjettgrenser. Sesongmenyer fra restaurantenes egne nettsider, ikke verifiserte Fysen-priser. Ingen bekreftet januarservering, reservasjon eller ny betaling.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
