@@ -289,5 +289,48 @@ function groupPlans(input,discover){
   return {ok:true,groups,live_activation:false,send_invitation:false,relationship_change:false};
  }catch(e){return fail("group_planning_unavailable");}
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities)});
+/** @param {any} input @param {Function} plan */
+function introducePoetryGroup(input,plan){
+ const {storage,clockMinute,anchor,enabled,meetingBindings}=input||{};
+ const fail=reason=>({ok:false,reason,interactions:[],live_activation:false,send_invitation:false});
+ const ids=["candidate_health_b04_008","candidate_public_b05_009","candidate_private_b02_015"];
+ const start=15480,end=15495,decision=14045;
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<decision||typeof plan!=="function"||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function"||!Array.isArray(meetingBindings))return fail("not_ready");
+ try{
+  // Rebuild the original candidate against the current profile and routine data.
+  const planned=plan({...input,clockMinute:decision});
+  const matches=planned?.groups?.filter(g=>g.hosts.map(h=>h.candidate_id).join("|")===ids.slice(0,2).join("|")&&g.guest.candidate_id===ids[2]&&g.topic==="poesi"&&g.place_id==="deichman_bjorvika"&&g.start_absolute_minute===start&&g.end_absolute_minute===end)||[];
+  if(!planned?.ok||matches.length!==1)return fail("plan_changed");
+  const group=matches[0];
+  if(ids.some(id=>meetingBindings.filter(b=>b.candidate_id===id&&b.routine_id===id+":0"&&b.meetingPlace===group.place_id).length!==1))return fail("binding_missing");
+  // Authored consent and private availability apply only to this fictional test:
+  // Leila has no shift, Sunniva sets aside reading time, Sofia has no urgent work.
+  // A short free public-lobby conversation during simulated library hours, not an event reservation.
+  const approval={schema:"civication_npc_group_approval_v1",mode:"fictional_test_only",group,consenting_ids:ids,private_availability_reviewed:true,public_lobby_only:true,charge_player:false,send_invitation:false,live_activation:false};
+  const key="hg_civi_population_poetry_group_v1:"+anchor,completedKey=key+":completed";
+  const serialized=JSON.stringify(approval);
+  let raw=storage.getItem(key);
+  if(raw===null){
+   if(clockMinute>=start-30||storage.getItem(completedKey)!==null)return fail("no_prior_approval");
+   if(storage.getItem(key)!==null)return fail("storage_changed");
+   storage.setItem(key,serialized);
+   raw=storage.getItem(key);
+  }
+  if(raw!==serialized)return fail("approval_invalid");
+  const make=(host,index)=>({id:"fixture_poetry_group_20261223_"+index,members:[host,ids[2]],mode:"fictional_test_only",initiator_id:host,respondent_id:ids[2],start_minute:start+index*5,end_minute:start+(index+1)*5,location_id:"place:deichman_bjorvika",topic:"poesi",response:"reply",completed:true,availability_reviewed:true,player_required:false});
+  const interactions=[make(ids[0],0),make(ids[1],1)];
+  const done=JSON.stringify(interactions),saved=storage.getItem(completedKey);
+  if(saved!==null){
+   if(saved!==done||clockMinute<end)return fail("completion_invalid");
+   return {ok:true,status:"completed",group,interactions,live_activation:false,send_invitation:false};
+  }
+  if(clockMinute<end)return {ok:true,status:clockMinute<start?"agreed":"in_progress",group,interactions:[],live_activation:false,send_invitation:false};
+  if(clockMinute>=end+5)return fail("missed_group_window");
+  if(storage.getItem(completedKey)!==null)return fail("storage_changed");
+  storage.setItem(completedKey,done);
+  if(storage.getItem(completedKey)!==done)return fail("write_failed");
+  return {ok:true,status:"completed",group,interactions,live_activation:false,send_invitation:false};
+ }catch(e){return fail("group_unavailable");}
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities))});
 });
