@@ -240,8 +240,9 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const meetingPlan=anchor&&Number.isSafeInteger(day)&&day>=1&&day<=364994?networkEngine?.planMeetings?.({source,population,proposals,timeline:w.CivicationPopulationTimeline,anchor,fromDay:day,throughDay:day+6,enabled:true}):null;
   const meetingReview=networkEngine?.reviewWindows?.({plan:meetingPlan,population,meetingBindings,anchor,enabled:true})||null;
   const garden=networkEngine?.gardenInteraction?.({storage:w.localStorage,review:meetingReview,clockMinute:getAbsoluteMinute(),anchor,enabled:true})||null;
-  const socialNetwork=networkEngine?.replayRehearsal?.({engine:w.CivicationRelationshipEngine,population,clockMinute:getAbsoluteMinute(),enabled:true,conversation,followup,secondConversation,garden})||null;
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,live_activation:false,relationship_change:false,send_invitation:false};
+  const additionalInteractions=networkEngine?.additionalArrivalInteractions?.({storage:w.localStorage,review:meetingReview,clockMinute:getAbsoluteMinute(),anchor,enabled:true})||[];
+  const socialNetwork=networkEngine?.replayRehearsal?.({engine:w.CivicationRelationshipEngine,population,clockMinute:getAbsoluteMinute(),enabled:true,conversation,followup,secondConversation,garden,additionalInteractions})||null;
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
