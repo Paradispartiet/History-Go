@@ -94,6 +94,17 @@ function refresh(){
     line.textContent=(event.topic==="poesi"?"Deichman Bjørvika: Leila Strand og Sunniva Park har snakket om poesi.":"Østensjøvannet: Samira Nystad og Eirik Salazar har utvekslet observasjoner om fugler.")+" Fiktivt møte, ingen spillerhandling.";
     net.appendChild(line);
    }
+   if(population.groupPlans?.ok&&population.groupPlans.groups.length){
+    const groups=doc.createElement("section");groups.id="civiPopulationGroupPlans";
+    const title=doc.createElement("h5");title.textContent="Mulige sosiale grupper";groups.appendChild(title);
+    for(const g of population.groupPlans.groups){
+     const p=doc.createElement("p");p.dataset.npcGroupGuest=g.guest.candidate_id;
+     const minute=g.start_absolute_minute%1440;
+     p.textContent=g.hosts.map(x=>x.name).join(" og ")+" – mulig nytt møte med "+g.guest.name+". "+g.topic+" · "+g.game_date+" kl. "+String(Math.floor(minute/60)).padStart(2,"0")+":"+String(minute%60).padStart(2,"0")+". Forslag, ikke avtale. Samtykke, adgang og privat tilgjengelighet må avklares.";
+     groups.appendChild(p);
+    }
+    net.appendChild(groups);
+   }
    area.appendChild(net);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
