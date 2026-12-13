@@ -188,6 +188,17 @@ function refresh(){
     }
     const note=doc.createElement("p");note.textContent="Fiktive startbeløp, lønningsdager og regninger. Matreservasjon er ikke en ekstra betaling; øvrige levekostnader er ikke modellert. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.householdFood?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationHouseholdFood";
+    const h=doc.createElement("h5");h.textContent="Individuelle matlagre og innkjøp – testuke 11.–17. januar";section.appendChild(h);
+    for(const row of population.householdFood.rows){
+     const p=doc.createElement("p");p.dataset.npcFoodHousehold=row.candidate_id;
+     p.textContent=row.name+": "+row.completed_count+"/"+row.request_count+" simulerte måltider. Dagligvarekjøp "+(row.food_spent_ore/100).toFixed(2)+" kr. Saldo etter innkjøp og regninger "+(row.balance_ore/100).toFixed(2)+" kr. Gjenværende matreservasjon "+(row.food_remaining_ore/100).toFixed(2)+" kr.";section.appendChild(p);
+     const list=doc.createElement("ul");list.dataset.npcPantry=row.candidate_id;
+     for(const s of row.stock){const li=doc.createElement("li");li.textContent=s.title+": "+s.amount+" "+s.base_unit;list.appendChild(li);}section.appendChild(list);
+    }
+    const note=doc.createElement("p");note.textContent="Alternativ økonomiprognose med hele varepakker og datert prisgrunnlag. Erstatter ukens illustrative måltidsutgifter i denne prognosen; ikke et tillegg. Ingen fullstendig ernæringsmodell, holdbarhetskontroll eller restaurantbestilling. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
