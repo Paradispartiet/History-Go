@@ -2,6 +2,21 @@
   "use strict";
 
   const portraits = {
+    "heinrich_ernst_schirmer": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Knud_Bergslien_-_Heinrich_Ernst_Schirmer_-_Norsk_portrettarkiv_-_Riksantikvaren_-_S000179_(cropped).jpg",
+      "credit": "Knud Bergslien / Riksantikvaren (S000179)",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "modification": "Størrelsestilpasset arkivutsnitt og konvertert til WebP.",
+      "assetKind": "illustration"
+    },
+    "leonor_teles": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:MKr25818_Leonor_Teles_and_Jo%C3%A3o_Canijo_(Mal_(Mal_Viver%2C_Berlinale_2023).jpg",
+      "credit": "Martin Kraft (photo.martinkraft.com)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Beskåret rundt Leonor Teles og konvertert til WebP."
+    },
     "iver_elieson_glads_molle": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Portrett_av_Iver_Elieson_-_Oslo_Museum_-_OB.00124.jpg",
       "credit": "Ukjent kunstner / Oslo Museum (OB.00124)",
