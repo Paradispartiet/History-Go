@@ -2,6 +2,20 @@
   "use strict";
 
   const portraits = {
+    "georg_bull": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Georg_Bull_OB.F15053b.jpg",
+      "credit": "Ukjent fotograf / Oslo Museum (OB.F15053b)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Størrelsestilpasset og konvertert til WebP."
+    },
+    "ninger_lise_rypdal": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ABBA_Waterloo_-_Christiania_Teater_Oslo_-_Inger_Lise_Rypdal_(4).jpg",
+      "credit": "Ssu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Størrelsestilpasset og konvertert til WebP."
+    },
     "heinrich_ernst_schirmer": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Knud_Bergslien_-_Heinrich_Ernst_Schirmer_-_Norsk_portrettarkiv_-_Riksantikvaren_-_S000179_(cropped).jpg",
       "credit": "Knud Bergslien / Riksantikvaren (S000179)",
