@@ -128,6 +128,15 @@ function refresh(){
     }
     net.appendChild(section);
    }
+   if(population.membershipIndex?.ok&&population.membershipIndex.circle_count){
+    const section=doc.createElement("section");section.id="civiPopulationMembershipIndex";
+    const h=doc.createElement("h5");h.textContent="Samlet gruppemedlemskap";section.appendChild(h);
+    const count=doc.createElement("p");count.textContent=population.membershipIndex.circle_count+" kretser · "+population.membershipIndex.members.length+" unike medlemmer · "+population.membershipIndex.membership_count+" medlemskap.";section.appendChild(count);
+    for(const m of population.membershipIndex.bridge_members){const p=doc.createElement("p");p.dataset.npcBridgeMember=m.candidate_id;p.textContent=m.name+": "+m.circles.map(c=>c.name).join(" og ")+". Separate medlemskap.";section.appendChild(p);}
+    if(population.cyclingCircle?.charter){const p=doc.createElement("p");p.textContent="Sykkelkretsen: "+population.cyclingCircle.charter.members.map(m=>m.name).join(" og ")+". Fiktivt møteønske, søndag kl. 11.30.";section.appendChild(p);}
+    if(population.membershipIndex.conflicts.length){const p=doc.createElement("p");p.textContent=population.membershipIndex.conflicts.length+" avtalekonflikter krever ny vurdering.";section.appendChild(p);}
+    net.appendChild(section);
+   }
    area.appendChild(net);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
