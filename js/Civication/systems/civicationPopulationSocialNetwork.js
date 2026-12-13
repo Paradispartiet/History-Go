@@ -1174,6 +1174,29 @@ function populationEconomicRegistry(input){
  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:candidate.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
  const retail=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
  if(!retail.ok)return fail("tariff_projection_unavailable");profiles.set(candidate.candidate_id,retail);
+ // Phase 74: SSB table 11418, 2025 median monthly earnings, both sexes.
+ // Source selection checked 2026-12-13; identical household assumptions are scenarios, not biographical facts.
+ const phase74=[
+  {"candidate_id":"candidate_private_b02_001","role":"Bibliotekar","occupation_code":"2622","reference_label":"Bibliotekarer og andre informasjonsarbeidere","gross_monthly_nok":53360,"rooms":1},
+  {"candidate_id":"candidate_private_b02_002","role":"Elektriker","occupation_code":"7411","reference_label":"Elektrikere","gross_monthly_nok":54930,"rooms":1},
+  {"candidate_id":"candidate_private_b02_005","role":"Sykepleier","occupation_code":"2223","reference_label":"Sykepleiere","gross_monthly_nok":57830,"rooms":1},
+  {"candidate_id":"candidate_private_b02_014","role":"Kokk","occupation_code":"5120","reference_label":"Kokker","gross_monthly_nok":41610,"rooms":1},
+  {"candidate_id":"candidate_health_b04_001","role":"Helsefagarbeider","occupation_code":"5321","reference_label":"Helsefagarbeidere","gross_monthly_nok":51430,"rooms":1},
+  {"candidate_id":"candidate_health_b04_002","role":"Helsefagarbeider","occupation_code":"5321","reference_label":"Helsefagarbeidere","gross_monthly_nok":51430,"rooms":1},
+  {"candidate_id":"candidate_health_b04_003","role":"Sykepleier","occupation_code":"2223","reference_label":"Sykepleiere","gross_monthly_nok":57830,"rooms":1},
+  {"candidate_id":"candidate_health_b04_004","role":"Spesialsykepleier","occupation_code":"2221","reference_label":"Spesialsykepleiere","gross_monthly_nok":63810,"rooms":2},
+  {"candidate_id":"candidate_health_b04_014","role":"Psykolog","occupation_code":"2634","reference_label":"Psykologer","gross_monthly_nok":66270,"rooms":2},
+  {"candidate_id":"candidate_health_b04_015","role":"Psykolog","occupation_code":"2634","reference_label":"Psykologer","gross_monthly_nok":66270,"rooms":2}
+ ];
+ for(const spec of phase74){
+  const candidate=people.find(p=>p.candidate_id===spec.candidate_id);
+  if(!candidate||candidate.occupation!==spec.role||profiles.has(spec.candidate_id))return fail("phase74_role_mismatch");
+  const profile={...spec,reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025,reference_kind:"occupation_group_median",pay_day:15,opening_ore:spec.rooms===1?1500000:2000000};
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:spec.rooms,householdId:"one_adult"}});
+  const row=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!row.ok)return fail("phase74_projection_unavailable");
+  profiles.set(spec.candidate_id,row);
+ }
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
