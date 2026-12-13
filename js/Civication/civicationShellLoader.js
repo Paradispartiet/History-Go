@@ -470,7 +470,8 @@
         try{
           await loadScripts([
             "js/Civication/systems/civicationPopulationCultureExecution.js",
-            "js/Civication/systems/civicationPopulationCultureRehearsalStore.js"
+            "js/Civication/systems/civicationPopulationCultureRehearsalStore.js",
+            "js/Civication/systems/civicationPopulationCultureSocialRehearsal.js"
           ]);
           const response=await w.fetch("docs/civication/population-first-culture-activity-review-20261213.json");
           if(!response.ok)throw Error("Culture rehearsal data unavailable");
