@@ -332,5 +332,57 @@ function introducePoetryGroup(input,plan){
   return {ok:true,status:"completed",group,interactions,live_activation:false,send_invitation:false};
  }catch(e){return fail("group_unavailable");}
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities))});
+/** @param {any} input @param {Function} verifyIntroduction */
+function poetryCircle(input,verifyIntroduction){
+ const {storage,clockMinute,anchor,enabled,population,timeline,meetingBindings}=input||{};
+ const fail=reason=>({ok:false,reason,interactions:[],live_activation:false,send_invitation:false});
+ const ids=["candidate_health_b04_008","candidate_public_b05_009","candidate_private_b02_015"];
+ const formation=15495,start=25560,end=25575;
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<formation||typeof verifyIntroduction!=="function"||typeof timeline?.occurrences!=="function"||!Array.isArray(population)||!Array.isArray(meetingBindings)||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function")return fail("not_ready");
+ try{
+  const intro=verifyIntroduction(input);
+  if(!intro?.ok||intro.status!=="completed"||intro.interactions.length!==2)return fail("introduction_not_completed");
+  const members=ids.map(id=>population.find(p=>p.candidate_id===id));
+  if(members.some(p=>!p)||ids.some(id=>meetingBindings.filter(b=>b.candidate_id===id&&b.routine_id===id+":0"&&b.meetingPlace==="deichman_bjorvika").length!==1))return fail("binding_missing");
+  const key="hg_civi_population_poetry_circle_v1:"+anchor,sessionKey=key+":2026-12-30";
+  // Authored fictional membership consent after the introduction. Weekly preference
+  // is not a blanket reservation or automatic approval of later sessions.
+  const charter={schema:"civication_npc_social_circle_v1",mode:"fictional_test_only",id:"fixture_poetry_circle_bjorvika",name:"Poesikretsen",topic:"poesi",members:members.map(p=>({candidate_id:p.candidate_id,name:p.name,joined_minute:formation})),consenting_ids:ids,formed_minute:formation,weekly_preference:{weekday:"wednesday",start:"18:00",duration_minutes:15,place_id:"deichman_bjorvika"},live_activation:false,send_invitation:false};
+  const serialized=JSON.stringify(charter);
+  let raw=storage.getItem(key);
+  if(raw===null){
+   if(clockMinute>=formation+5)return fail("membership_window_missed");
+   if(storage.getItem(key)!==null)return fail("storage_changed");
+   storage.setItem(key,serialized);raw=storage.getItem(key);
+  }
+  if(raw!==serialized)return fail("membership_invalid");
+  const base={ok:true,charter,interactions:[],live_activation:false,send_invitation:false};
+  // A single reviewed recurrence, not approval of all future Wednesdays.
+  const slots=timeline.occurrences(population,anchor,18,18);
+  const guest=slots.filter(o=>o.candidate_id===ids[2]&&o.routine_id===ids[2]+":0"&&o.activity==="poesikveld"&&o.game_date==="2026-12-30"&&o.start_absolute_minute===start&&o.end_absolute_minute>=end);
+  const clash=slots.some(o=>ids.slice(0,2).includes(o.candidate_id)&&o.start_absolute_minute<end+30&&o.end_absolute_minute>start-30);
+  if(guest.length!==1||clash)return {...base,status:"held",reason:"routine_conflict"};
+  // Authored clearance for this fictional date only: all three agree; no shift,
+  // urgent work or reading-time conflict; public lobby within simulated hours.
+  const appointment={id:"fixture_poetry_circle_20261230",date:"2026-12-30",start_absolute_minute:start,end_absolute_minute:end,place_id:"deichman_bjorvika",initiator_id:ids[2],consenting_ids:ids,mode:"fictional_test_only",private_availability_reviewed:true,public_lobby_only:true,price_ore:0,live_activation:false};
+  const make=(host,index)=>({id:appointment.id+"_"+index,members:[ids[2],host],mode:"fictional_test_only",initiator_id:ids[2],respondent_id:host,start_minute:start+index*5,end_minute:start+(index+1)*5,location_id:"place:deichman_bjorvika",topic:"poesi",response:"reply",completed:true,availability_reviewed:true,player_required:false});
+  const interactions=[make(ids[0],0),make(ids[1],1)];
+  const scheduled=JSON.stringify({appointment,status:"agreed"}),completed=JSON.stringify({appointment,status:"completed",interactions});
+  let session=storage.getItem(sessionKey);
+  if(session===null){
+   if(clockMinute>=start-30)return {...base,status:"held",reason:"approval_window_missed"};
+   if(storage.getItem(sessionKey)!==null)return fail("storage_changed");
+   storage.setItem(sessionKey,scheduled);session=storage.getItem(sessionKey);
+  }
+  if(session===completed)return clockMinute>=end?{...base,status:"completed",appointment,interactions}:fail("clock_rewind");
+  if(session!==scheduled)return fail("session_invalid");
+  if(clockMinute<end)return {...base,status:clockMinute<start?"agreed":"in_progress",appointment};
+  if(clockMinute>=end+5)return {...base,status:"held",reason:"meeting_window_missed",appointment};
+  if(storage.getItem(sessionKey)!==scheduled)return fail("storage_changed");
+  storage.setItem(sessionKey,completed);
+  if(storage.getItem(sessionKey)!==completed)return fail("write_failed");
+  return {...base,status:"completed",appointment,interactions};
+ }catch(e){return fail("circle_unavailable");}
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
