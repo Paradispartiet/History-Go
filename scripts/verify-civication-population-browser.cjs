@@ -131,7 +131,32 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
-  console.log("Population browser pilot passed: default off, first encounter, reload, duplicate guard, second encounter and character card.");
+  // Isolated culture rehearsal uses the real clock, UI, and storage; no player itinerary or wallet.
+  await page.goto(url+"&cultureRehearsal=1",{waitUntil:"domcontentloaded"});await ready();
+  const culture=page.locator("#civiPopulationCultureRehearsal");
+  const status=culture.locator("#civiPopulationCultureRehearsalStatus");
+  await culture.waitFor();
+  assert.equal(await status.innerText(),"Testkalenderen er ikke valgt");
+  const setCultureClock=async(minute,day=4)=>page.evaluate(({minute,day})=>window.CivicationCalendar.setClock({startDateISO:"2026-12-13",dayIndex:day,currentMinutes:minute,phase:"evening",isLoggedIn:false}),{minute,day});
+  await setCultureClock(1020);
+  assert.equal(await status.innerText(),"Planlagt");
+  assert.match(await culture.innerText(),/250 kr/);
+  await setCultureClock(1080);
+  assert.equal(await status.innerText(),"På vei til kino");
+  assert.match(await culture.innerText(),/150 kr/);
+  await setCultureClock(1110);
+  assert.equal(await status.innerText(),"På kino");
+  await page.reload({waitUntil:"domcontentloaded"});await ready();await culture.waitFor();
+  assert.equal(await status.innerText(),"På kino");
+  assert.match(await culture.innerText(),/150 kr/);
+  await setCultureClock(1298);assert.equal(await status.innerText(),"På vei hjem");
+  await setCultureClock(1328);assert.equal(await status.innerText(),"Gjennomført");
+  assert.match(await culture.innerText(),/Gjennomført: 1/);
+  await setCultureClock(1350);assert.match(await culture.innerText(),/150 kr/);
+  await page.screenshot({path:output+"/culture-rehearsal.png",fullPage:true});
+  await page.goto(url,{waitUntil:"domcontentloaded"});await ready();
+  assert.equal(await culture.count(),0,"ordinary population pilot has no culture rehearsal UI");
+  console.log("Population browser pilot passed: default off, encounters, reload and isolated culture rehearsal.");
  }catch(e){await page.screenshot({path:output+"/failure.png",fullPage:true}).catch(()=>{});throw e;}
  finally{fs.writeFileSync(output+"/page-errors.json",JSON.stringify(errors,null,2));await context.close();await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
