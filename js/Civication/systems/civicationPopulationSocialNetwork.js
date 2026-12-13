@@ -580,8 +580,60 @@ function rehearsalPriorities(input,choose){
    {id:"fixture_priority_expensive",circle_id:"fixture_poetry_circle_bjorvika",topic:"poesi",member_ids:[id,"candidate_private_b02_015"],start_absolute_minute:start+1440,end_absolute_minute:start+1455,cost_ore:15000}
   ].map(o=>({...o,mode:"fictional_test_only",status:"proposed",live_activation:false,private_availability_reviewed:true,work_care_cleared:true,access_reviewed:true,price_reviewed:true,travel_reviewed:true,other_members_reviewed:true}));
   // Explicit fictional preference and budget, not derived from a real price or a personality label.
-  return choose({candidate,memberIndex,network,clockMinute,enabled,commitments,options,preferences:{candidate_id:id,reviewed:true,budget_ore:12000,leisure_minutes:180,interests:[{topic:"sykling",weight:90},{topic:"poesi",weight:75}]}});
+  const baseline={candidate_id:id,reviewed:true,budget_ore:12000,leisure_minutes:180,interests:[{topic:"sykling",weight:90},{topic:"poesi",weight:75}]};
+  const preferences=input.needs?needsPreferences({preferences:baseline,needs:input.needs}):baseline;
+  if(!preferences)return null;
+  return choose({candidate,memberIndex,network,clockMinute,enabled,commitments,options,preferences});
  }catch(e){return null;}
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function projectNeeds(input){
+ const {candidate,initial,events,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,live_activation:false});
+ const int=(x,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ const clamp=n=>Math.max(0,Math.min(100,n));
+ if(enabled!==true||!candidate?.candidate_id||initial?.candidate_id!==candidate.candidate_id||initial.mode!=="fictional_test_only"||initial.reviewed!==true||!int(initial.minute)||!int(clockMinute,initial.minute)||!int(initial.energy,0,100)||!int(initial.social_need,0,100)||!Array.isArray(initial.interests)||!Array.isArray(events))return fail("not_ready");
+ const interests=new Map();
+ for(const i of initial.interests){if(typeof i?.topic!=="string"||!i.topic||interests.has(i.topic)||!int(i.weight,0,100))return fail("invalid_interests");interests.set(i.topic,i.weight);}
+ let energy=initial.energy,need=initial.social_need,last=initial.minute,socialCount=0;const seen=new Set();
+ const ordered=[...events].sort((a,b)=>(a?.start_minute??0)-(b?.start_minute??0)||String(a?.id).localeCompare(String(b?.id)));
+ // Fractional changes are retained during replay; round only the output.
+ for(const e of ordered){
+  if(!e||typeof e.id!=="string"||!e.id||seen.has(e.id)||e.candidate_id!==candidate.candidate_id||e.mode!=="fictional_test_only"||e.completed!==true||e.reviewed!==true||!int(e.start_minute,last)||!int(e.end_minute,e.start_minute+1,clockMinute)||!["rest","work","social","hobby"].includes(e.kind))return fail("invalid_event");
+  seen.add(e.id);need=clamp(need+(e.start_minute-last)/240);
+  const duration=e.end_minute-e.start_minute;
+  if(e.kind==="rest"){energy=clamp(energy+duration/10);need=clamp(need+duration/240);}
+  if(e.kind==="work"){energy=clamp(energy-duration/15);need=clamp(need+duration/240);}
+  if(e.kind==="hobby"||e.kind==="social"){
+   if(!interests.has(e.topic)||!["positive","neutral","negative"].includes(e.outcome))return fail("unreviewed_experience");
+   energy=clamp(energy-duration/20);
+   if(e.kind==="social"){socialCount++;need=clamp(need-(e.outcome==="positive"?Math.min(20,5+duration/6):e.outcome==="neutral"?2:0));}
+   interests.set(e.topic,clamp(interests.get(e.topic)+(e.outcome==="positive"?3:e.outcome==="negative"?-3:0)));
+  }
+  last=e.end_minute;
+ }
+ need=clamp(need+(clockMinute-last)/240);
+ return {ok:true,candidate_id:candidate.candidate_id,clockMinute,energy:Math.round(energy),social_need:Math.round(need),interests:[...interests].map(([topic,weight])=>({topic,weight})),social_count:socialCount,event_count:seen.size,initiative:energy<35?"rest_first":need>=65?"seek_contact":"balanced",mode:"fictional_test_only",live_activation:false,persist:false};
+}
+/** @param {any} input */
+function needsPreferences(input){
+ const {preferences,needs}=input||{};
+ if(!needs?.ok||needs.mode!=="fictional_test_only"||needs.live_activation!==false||preferences?.reviewed!==true||needs.candidate_id!==preferences.candidate_id||!Number.isSafeInteger(preferences.leisure_minutes)||preferences.leisure_minutes<0||!Array.isArray(needs.interests)||!Array.isArray(preferences.interests)||!Number.isInteger(needs.energy)||needs.energy<0||needs.energy>100||!Number.isInteger(needs.social_need)||needs.social_need<0||needs.social_need>100)return null;
+ const weights=new Map(needs.interests.map(r=>[r.topic,r.weight]));
+ if(weights.size!==needs.interests.length||preferences.interests.some(r=>!Number.isInteger(weights.get(r.topic))||weights.get(r.topic)<0||weights.get(r.topic)>100))return null;
+ // Rest limits are hard constraints. Social motivation cannot override them.
+ const cap=needs.energy<35?0:needs.energy<55?90:preferences.leisure_minutes;
+ return {...preferences,leisure_minutes:Math.min(preferences.leisure_minutes,cap),interests:preferences.interests.map(r=>({topic:r.topic,weight:Math.min(100,weights.get(r.topic)+(needs.social_need>=65?5:0))}))};
+}
+/** @param {any} input */
+function rehearsalNeeds(input){
+ const {population,cyclingCircle,clockMinute,anchor,enabled}=input||{};
+ const id="candidate_public_b05_009";
+ if(enabled!==true||anchor!=="2026-12-13"||!Array.isArray(population)||!Number.isSafeInteger(clockMinute)||clockMinute<41015||!cyclingCircle?.ok||!Array.isArray(cyclingCircle.interactions)||cyclingCircle.interactions.length!==2)return null;
+ const candidate=population.find(p=>p.candidate_id===id);
+ const events=cyclingCircle.interactions.map(e=>({id:e.id,candidate_id:id,mode:e.mode,completed:e.completed,reviewed:e.availability_reviewed,start_minute:e.start_minute,end_minute:e.end_minute,kind:"social",topic:e.topic,outcome:e.response==="reply"?"positive":"neutral"}));
+ // Authored baseline, not inferred from occupation or personality. No fabricated sleep/work history.
+ return projectNeeds({candidate,initial:{candidate_id:id,mode:"fictional_test_only",reviewed:true,minute:30930,energy:70,social_need:40,interests:[{topic:"sykling",weight:90},{topic:"poesi",weight:75}]},events,clockMinute,enabled});
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
