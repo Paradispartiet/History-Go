@@ -682,5 +682,87 @@ function rehearsalDailyRhythm(input){
   return dailyRhythm({candidate,initial:{candidate_id:id,mode:"fictional_test_only",reviewed:true,minute:dayStart,energy:before.energy,social_need:before.social_need,interests:before.interests,hunger:30},plan:{candidate_id:id,mode:"fictional_test_only",reviewed:true,day_start:dayStart,activities},clockMinute,enabled});
  }catch(e){return null;}
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function weeklyRhythm(input){
+ const {candidate,initial,plans,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,days:[],live_activation:false});
+ const valid=n=>Number.isSafeInteger(n)&&n>=0;
+ if(enabled!==true||!candidate?.candidate_id||!Array.isArray(plans)||plans.length!==7||!valid(initial?.minute)||initial.minute%1440!==0||!valid(initial.balance_ore)||!valid(clockMinute)||clockMinute<initial.minute||clockMinute>initial.minute+10080)return fail("not_ready");
+ const ids=new Set();let plannedCost=0;
+ for(const [i,p] of plans.entries()){
+  if(p?.day_start!==initial.minute+i*1440||p.candidate_id!==candidate.candidate_id||!Array.isArray(p.activities))return fail("invalid_day");
+  let last=p.day_start;
+  for(const e of p.activities){
+   if(!e||ids.has(e.id)||e.start_minute!==last||!valid(e.cost_ore)||!valid(e.end_minute)||e.end_minute<=last||(!["meal","travel"].includes(e.kind)&&e.cost_ore!==0))return fail("invalid_week_journal");
+   ids.add(e.id);last=e.end_minute;plannedCost+=e.cost_ore;
+   if(!valid(plannedCost))return fail("invalid_cost");
+  }
+  if(last!==p.day_start+1440)return fail("incomplete_day");
+ }
+ if(plannedCost>initial.balance_ore)return fail("insufficient_week_budget");
+ const days=[],totals={sleep:0,meal:0,travel:0,work:0,rest:0,hobby:0,social:0};let state=initial,spent=0;
+ for(const plan of plans){
+  const r=dailyRhythm({candidate,initial:{...state,minute:plan.day_start},plan,clockMinute:Math.min(Math.max(clockMinute,plan.day_start),plan.day_start+1440),enabled});
+  if(!r.ok)return fail(r.reason);
+  if(clockMinute<plan.day_start)continue;
+  const cost=r.journal.filter(e=>e.status==="simulated_completed").reduce((n,e)=>n+e.cost_ore,0);spent+=cost;
+  for(const k of Object.keys(totals))totals[k]+=r.totals[k];
+  days.push({...r,spent_ore:cost,balance_ore:initial.balance_ore-spent});
+  state={...state,minute:plan.day_start+1440,energy:r.needs.energy,social_need:r.needs.social_need,interests:r.needs.interests,hunger:r.hunger};
+ }
+ return {ok:true,candidate_id:candidate.candidate_id,name:candidate.name,days,totals,planned_cost_ore:plannedCost,spent_ore:spent,balance_ore:initial.balance_ore-spent,needs:days[days.length-1].needs,hunger:days[days.length-1].hunger,mode:"fictional_test_only",live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
+function rehearsalWeek(input){
+ const {population,timeline,anchor,clockMinute,enabled}=input||{};
+ const start=41760;
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<start||clockMinute>start+10080||!Array.isArray(population)||typeof timeline?.occurrences!=="function")return null;
+ const before=rehearsalNeeds({...input,clockMinute:start});
+ if(!before?.ok)return null;
+ const specs=[
+  {id:"candidate_public_b05_009",workStart:480,workEnd:990,mealCosts:[3500,6500,9000],balance:180000,energy:before.energy,need:before.social_need,interests:before.interests},
+  {id:"candidate_private_b02_015",workStart:510,workEnd:1020,mealCosts:[4000,7500,10000],balance:220000,energy:75,need:50,interests:[{topic:"poesi",weight:85},{topic:"styrketrening",weight:80}]}
+ ];
+ try{
+  const rows=[];
+  for(const spec of specs){
+   const candidate=population.find(p=>p.candidate_id===spec.id);
+   if(!candidate)return null;
+   const plans=[];
+   for(let i=0;i<7;i++){
+    const dayStart=start+i*1440,weekend=i>=5;
+    const blocks=[];
+    const add=(kind,s,e,label,cost=0,extra={})=>blocks.push({kind,start_minute:dayStart+s,end_minute:dayStart+e,label,cost_ore:cost,reviewed:true,...extra});
+    add("sleep",0,weekend?480:420,"Søvn");add("meal",weekend?480:420,weekend?510:450,"Frokost",spec.mealCosts[0]);
+    if(!weekend){
+     add("travel",spec.workStart-30,spec.workStart,"Reise til jobb");
+     add("work",spec.workStart,720,"Arbeid");add("meal",720,750,"Lunsj",spec.mealCosts[1]);
+     add("work",750,spec.workEnd,"Arbeid");add("travel",spec.workEnd,spec.workEnd+30,"Reise hjem");
+    }else add("meal",720,750,"Lunsj",spec.mealCosts[1]);
+    const dinner=weekend?1020:spec.workEnd+30;add("meal",dinner,dinner+30,"Middag",spec.mealCosts[2]);
+    add("sleep",1380,1440,"Søvn");
+    const occurrences=timeline.occurrences([candidate],anchor,30+i,30+i);
+    for(const o of occurrences){
+     const topic=spec.interests.find(t=>o.activity===t.topic||o.activity.startsWith(t.topic)||(t.topic==="styrketrening"&&o.activity==="styrkeøkt"))?.topic;
+     if(!topic||o.start_absolute_minute<dayStart||o.end_absolute_minute>dayStart+1440)return null;
+     add("hobby",o.start_absolute_minute-dayStart,o.end_absolute_minute-dayStart,"Fiktiv egenaktivitet: "+o.activity,0,{topic,outcome:"neutral",routine_id:o.routine_id,venue_confirmed:false});
+    }
+    if(spec.id==="candidate_public_b05_009"&&i===0)add("hobby",1050,1110,"Lesing",0,{topic:"poesi",outcome:"positive"});
+    blocks.sort((a,b)=>a.start_minute-b.start_minute);
+    const filled=[];let cursor=dayStart;
+    for(const b of blocks){
+     if(b.start_minute<cursor)return null;
+     if(b.start_minute>cursor)filled.push({kind:"rest",label:"Egentid",start_minute:cursor,end_minute:b.start_minute,cost_ore:0,reviewed:true});
+     filled.push(b);cursor=b.end_minute;
+    }
+    if(cursor!==dayStart+1440)return null;
+    plans.push({candidate_id:spec.id,mode:"fictional_test_only",reviewed:true,day_start:dayStart,activities:filled.map((e,j)=>({...e,id:"fixture_week_"+spec.id+"_"+i+"_"+j}))});
+   }
+   const result=weeklyRhythm({candidate,initial:{candidate_id:spec.id,mode:"fictional_test_only",reviewed:true,minute:start,energy:spec.energy,social_need:spec.need,hunger:30,interests:spec.interests,balance_ore:spec.balance},plans,clockMinute,enabled});
+   if(!result.ok)return null;rows.push(result);
+  }
+  return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
+ }catch(e){return null;}
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
