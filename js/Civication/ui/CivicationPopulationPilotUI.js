@@ -83,6 +83,12 @@ function refresh(){
    if(population.meetingPlan?.ok){
     const plan=doc.createElement("p");plan.id="civiPopulationMeetingPlan";plan.textContent=population.meetingPlan.pairs.length+" vurderte karakterpar. "+population.meetingPlan.windows.length+" mulige møtevinduer de neste sju spilldagene. Arena, adgang og tilgjengelighet er ikke bekreftet.";net.appendChild(plan);
    }
+   if(population.meetingReview?.ok){
+    const p=doc.createElement("p");p.id="civiPopulationMeetingReview";p.textContent=population.meetingReview.eligible.length+" godkjente fiktive møtekandidater. "+(population.meetingReview.rows.length-population.meetingReview.eligible.length)+" holdt for videre kontroll.";net.appendChild(p);
+   }
+   if(population.garden){
+    const p=doc.createElement("p");p.id="civiPopulationGardenInteraction";p.textContent="Botanisk hage: Perin Johansen og Elena Stokke har snakket om hagebruk. Fiktivt møte, ingen spillerhandling.";net.appendChild(p);
+   }
    area.appendChild(net);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
