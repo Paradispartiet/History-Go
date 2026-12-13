@@ -58,3 +58,17 @@ test("repeated poetry meeting creates a second interaction and acquaintance",()=
 test("second poetry meeting cannot occur without recorded predecessor",()=>{const f=extendedFixture();assert.deepEqual(additionalArrivalInteractions({...f.input,clockMinute:14045,review:poetryNextReview}),[]);assert.equal(f.bag.size,0);});
 test("missed or unreviewed followup never produces a relationship effect",()=>{const f=extendedFixture();additionalArrivalInteractions(f.input);assert.equal(additionalArrivalInteractions({...f.input,clockMinute:14050,review:poetryNextReview}).length,1);assert.equal(additionalArrivalInteractions({...f.input,clockMinute:14045,review:null}).length,1);assert.equal(f.bag.size,1);});
 test("corrupt predecessor prevents a second poetry interaction",()=>{const f=extendedFixture();additionalArrivalInteractions(f.input);f.bag.set("hg_civi_population_social_arrival_v1:2026-12-13:poetry","{}");assert.deepEqual(additionalArrivalInteractions({...f.input,clockMinute:14045,review:poetryNextReview}),[]);assert.equal(f.bag.size,1);});
+
+const {groupPlans}=require("../js/Civication/systems/civicationPopulationSocialNetwork.js");
+function groupFixture(){
+ const f=extendedFixture(),first=additionalArrivalInteractions(f.input);
+ const second=additionalArrivalInteractions({...f.input,clockMinute:14045,review:poetryNextReview});
+ const network=replayRehearsal({...replayInput,clockMinute:14045,additionalInteractions:second});
+ return {...planInput,network,clockMinute:14045,first};
+}
+test("acquainted poetry pair finds Sofia's next canonical routine without creating a relationship",()=>{const f=groupFixture(),r=groupPlans(f);assert.ok(r.ok);assert.equal(r.groups.length,1);const g=r.groups[0];assert.equal(g.guest.name,"Sofia Tran");assert.equal(g.game_date,"2026-12-23");assert.equal(g.place_id,"deichman_bjorvika");assert.equal(g.start_absolute_minute,15480);assert.equal(g.end_absolute_minute,15495);assert.equal(g.relationship_change,false);assert.equal(g.guest_consent_confirmed,false);assert.equal(g.private_availability_confirmed,false);assert.equal(g.access_confirmed,false);assert.equal(g.send_invitation,false);assert.equal(f.network.relations.length,1);});
+test("single previous conversation does not qualify group hosts",()=>{const f=groupFixture();const network=replayRehearsal({...replayInput,clockMinute:14045,additionalInteractions:f.first});assert.equal(groupPlans({...f,network}).groups.length,0);});
+test("insufficient planning lead time prevents proposed group meeting",()=>assert.equal(groupPlans({...groupFixture(),clockMinute:15460}).groups.length,0));
+test("overlapping host commitment prevents proposed group meeting",()=>{const f=groupFixture();assert.equal(groupPlans({...f,timeline:{occurrences:(...args)=>[...timelinePlan.occurrences(...args),{candidate_id:"candidate_health_b04_008",start_absolute_minute:15470,end_absolute_minute:15500}]}}).groups.length,0);});
+test("disabled group planner has no effects",()=>assert.equal(groupPlans({...groupFixture(),enabled:false}).ok,false));
+test("duplicate proposed routine fails group planning",()=>{const f=groupFixture();assert.equal(groupPlans({...f,proposals:{...f.proposals,rows:[...f.proposals.rows,f.proposals.rows[0]]}}).ok,false);});
