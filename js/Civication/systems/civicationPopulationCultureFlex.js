@@ -1,6 +1,7 @@
 // Review-only, one-day flexibility. The caller must supply a complete, explicitly cleared timeline and canonical reviewed event; no runtime side effects.
 (function(scope,factory){const api=factory();if(typeof module!=="undefined"&&module.exports)module.exports=api;if(scope)scope.CivicationPopulationCultureFlex=api;})(typeof window!=="undefined"?window:null,function(){
 "use strict";
+/** @param {{candidate?: any, occurrence?: any, event?: any, clearance?: any, timeline?: any[], clockMinute?: number}} [options] */
 function plan({candidate, occurrence, event, clearance, timeline, clockMinute}={}) {
  const whole=n=>Number.isSafeInteger(n)&&n>=0;
  const txt=s=>typeof s==="string"&&s.trim().length>0;
