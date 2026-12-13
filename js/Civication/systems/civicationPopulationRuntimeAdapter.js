@@ -30,8 +30,8 @@ const RIVER_ACTIVITIES=new Set(["byvandring","naturtur","fototur","historievandr
 const norm=s=>String(s??"").normalize("NFKC").trim().toLocaleLowerCase("nb-NO");
 const weekdays=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
 /** @param {any} w
- * @param {{source?: any, locations?: any, proposals?: any, historyPeople?: any, friends?: any, place?: any, secondPlace?: any, myralokka?: any, kuba?: any, vigeland?: any, garden?: any, birdHide?: any, library?: any, games?: any, engebret?: any, localLibrary?: any, fitnessPark?: any, pool?: any, football?: any, museum?: any, opera?: any, cultureReviewData?: any, cultureRehearsal?: any}} [options] */
-function create(w,{source,locations,proposals,historyPeople,friends,place,secondPlace,myralokka,kuba,vigeland,garden,birdHide,library,games,engebret,localLibrary,fitnessPark,pool,football,museum,opera,cultureReviewData,cultureRehearsal}={}){
+ * @param {{source?: any, locations?: any, proposals?: any, historyPeople?: any, friends?: any, place?: any, secondPlace?: any, myralokka?: any, kuba?: any, vigeland?: any, garden?: any, birdHide?: any, library?: any, games?: any, engebret?: any, localLibrary?: any, fitnessPark?: any, pool?: any, football?: any, museum?: any, opera?: any, cultureReviewData?: any, cultureRehearsal?: any, householdConfig?: any}} [options] */
+function create(w,{source,locations,proposals,historyPeople,friends,place,secondPlace,myralokka,kuba,vigeland,garden,birdHide,library,games,engebret,localLibrary,fitnessPark,pool,football,museum,opera,cultureReviewData,cultureRehearsal,householdConfig}={}){
  const schedule=w.CivicationPopulationSchedule,encounters=w.CivicationPopulationEncounters,engine=w.CivicationRelationshipEngine;
  if(!schedule||!encounters||!engine||!Array.isArray(friends?.friends)||!historyPeople?.categories||!Array.isArray(proposals?.rows)||place?.id!==PLACE||!Number.isFinite(place.lat)||!Number.isFinite(place.lon))throw Error("Pilot data incomplete");
  if(secondPlace?.id!==SECOND||!Number.isFinite(secondPlace.lat)||!Number.isFinite(secondPlace.lon))throw Error("Second pilot place incomplete");
@@ -258,8 +258,9 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const socialNeeds=networkEngine?.rehearsalNeeds?.({population,cyclingCircle,clockMinute:now,anchor,enabled:true})||null;
   const dailyRhythm=networkEngine?.rehearsalDailyRhythm?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,cyclingCircle,enabled:true})||null;
   const weeklyRhythm=networkEngine?.rehearsalWeek?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,cyclingCircle,enabled:true})||null;
+  const householdReferences=networkEngine?.rehearsalHouseholds?.({source,config:householdConfig,calculator:w.CivicationNokBudget,weeklyRhythm,enabled:true})||null;
   const socialPriorities=networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true,needs:weeklyRhythm?.ok?weeklyRhythm.rows[0].needs:dailyRhythm?.ok?dailyRhythm.needs:socialNeeds})||null;
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,live_activation:false,relationship_change:false,send_invitation:false};
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,householdReferences,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
