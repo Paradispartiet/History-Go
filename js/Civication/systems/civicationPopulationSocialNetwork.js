@@ -703,7 +703,7 @@ function weeklyRhythm(input){
  const days=[],totals={sleep:0,meal:0,travel:0,work:0,rest:0,hobby:0,social:0};let state=initial,spent=0;
  for(const plan of plans){
   const r=dailyRhythm({candidate,initial:{...state,minute:plan.day_start},plan,clockMinute:Math.min(Math.max(clockMinute,plan.day_start),plan.day_start+1440),enabled});
-  if(!r.ok||!("needs" in r)||!("hunger" in r))return fail(r.reason);
+  if(!r.ok||!("needs" in r)||!("hunger" in r))return fail("invalid_day_projection");
   if(clockMinute<plan.day_start)continue;
   const cost=r.journal.filter(e=>e.status==="simulated_completed").reduce((n,e)=>n+e.cost_ore,0);spent+=cost;
   for(const k of Object.keys(totals))totals[k]+=r.totals[k];
@@ -764,5 +764,59 @@ function rehearsalWeek(input){
   return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
  }catch(e){return null;}
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function householdReferences(input){
+ const {config,calculator,candidate,selection,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,live_activation:false});
+ if(enabled!==true||!candidate?.candidate_id||typeof candidate.occupation!=="string"||selection?.reviewed!==true||selection.candidate_id!==candidate.candidate_id||config?.currency?.nokPerPC!==1||!Array.isArray(config.shopMeals)||!Array.isArray(config.shopProducts))return fail("not_ready");
+ const cents=n=>typeof n==="number"&&Number.isSafeInteger(Math.round(n*100))&&n>=0&&Math.abs(n*100-Math.round(n*100))<0.000001?Math.round(n*100):null;
+ try{
+  const refs=calculator.costOfLivingScenario(config,{areaId:selection.areaId,rooms:selection.rooms,householdId:selection.householdId});
+  const electricity=calculator.getElectricityProfile(config),transport=config.budget?.transport;
+  if(!refs.ok||!electricity||cents(transport?.monthlyNok)===null||typeof transport.source!=="string"||!transport.source.startsWith("https://"))return fail("reference_unavailable");
+  const meals=[],ids=new Set();
+  for(const meal of config.shopMeals){
+   if(!meal?.id||ids.has(meal.id)||!Array.isArray(meal.ingredients)||!meal.ingredients.length)return fail("invalid_recipe");
+   ids.add(meal.id);let cost=0;const evidence=[];
+   for(const ingredient of meal.ingredients){
+    const matches=config.shopProducts.filter(p=>p.id===ingredient.productId),product=matches[0],price=cents(product?.priceNok);
+    if(matches.length!==1||price===null||product.priceKind!=="dated_retail_reference_not_live_quote"||product.baseUnit!==ingredient.baseUnit||!Number.isSafeInteger(product.packageQuantity)||product.packageQuantity<=0||!Number.isSafeInteger(ingredient.amount)||ingredient.amount<=0||typeof product.sourceId!=="string"||!product.sourceId.startsWith("https://")||!Number.isFinite(Date.parse(product.checkedOn)))return fail("invalid_ingredient_reference");
+    cost+=price*ingredient.amount/product.packageQuantity;
+    evidence.push({product_id:product.id,source:product.sourceId,checked_on:product.checkedOn});
+   }
+   if(!Number.isSafeInteger(Math.round(cost)))return fail("invalid_cost");
+   meals.push({meal_id:meal.id,title:meal.title,portion_cost_ore:Math.round(cost),evidence,kind:"ingredient_consumption_estimate_not_purchase"});
+  }
+  const rent=cents(refs.monthlyRentNok),food=cents(refs.monthlyFoodNok),power=cents(electricity.monthlyNok),transit=cents(transport.monthlyNok);
+  if(rent===null||food===null||power===null||transit===null)return fail("invalid_reference");
+  const total=rent+food+power+transit;
+  if(!Number.isSafeInteger(total))return fail("invalid_total");
+  const job=calculator.resolveSalaryJob(config,{roleTitle:candidate.occupation});
+  const salary=job?calculator.preview(config,{employed:true,employmentPercent:100,jobId:job.id}):null;
+  const net=salary?cents(salary.monthlyNet):null;
+  return {ok:true,candidate_id:candidate.candidate_id,name:candidate.name,currency:"NOK",monthly:{rent_ore:rent,food_reference_ore:food,electricity_ore:power,transport_equivalent_ore:transit,partial_total_ore:total,net_salary_ore:net,partial_remainder_ore:net===null?null:net-total},salary_status:net===null?"exact_role_reference_missing":"reference_estimate",sources:{rent:refs.rentSource,food:refs.foodSource,electricity:electricity.source,transport:transport.source},meals,selection,excludes_other_costs:true,restaurant_prices_confirmed:false,mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ }catch(e){return fail("reference_unavailable");}
+}
+/** @param {any} input */
+function restaurantPriceOption(input){
+ const {response,restaurantId,dishName,nowMs,budgetOre,enabled}=input||{};
+ if(enabled!==true||response?.status!=="DOCUMENTED_PUBLIC_MENUS"||response.realtimeAvailability!==false||response.city!=="Oslo"||!Array.isArray(response.results)||!Number.isFinite(nowMs)||!Number.isSafeInteger(budgetOre)||budgetOre<0)return null;
+ const matches=response.results.filter(r=>r.restaurant?.id===restaurantId&&r.restaurant?.city==="Oslo"&&r.dish?.name===dishName&&r.dish.currency==="NOK"&&r.dish.priceKind==="exact"&&Number.isSafeInteger(r.dish.priceMinor)&&r.dish.priceMinor>0&&r.dish.priceMinor<=5000000&&typeof r.menu?.sourceUrl==="string"&&r.menu.sourceUrl.startsWith("https://")&&Date.parse(r.menu.observedAt)<=Date.parse(r.menu.lastCheckedAt)&&Date.parse(r.menu.lastCheckedAt)<=nowMs&&Date.parse(r.menu.freshUntil)>nowMs);
+ if(matches.length!==1)return null;
+ const r=matches[0];
+ return {restaurant_id:restaurantId,dish_name:dishName,price_ore:r.dish.priceMinor,source_url:r.menu.sourceUrl,observed_at:r.menu.observedAt,within_budget:r.dish.priceMinor<=budgetOre,status:"price_review_only",availability_confirmed:false,send_invitation:false,charge_player:false,live_activation:false};
+}
+/** @param {any} input */
+function rehearsalHouseholds(input){
+ const {source,config,calculator,weeklyRhythm,enabled}=input||{};
+ if(enabled!==true||!weeklyRhythm?.ok||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people),rows=[];
+ for(const row of weeklyRhythm.rows){
+  const candidate=people.find(p=>p.candidate_id===row.candidate_id);
+  const result=householdReferences({config,calculator,candidate,enabled,selection:{candidate_id:row.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:row.candidate_id==="candidate_public_b05_009"?1:2,householdId:"one_adult"}});
+  if(!result.ok)return null;rows.push(result);
+ }
+ return {ok:true,rows,live_activation:false,charge_player:false};
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
