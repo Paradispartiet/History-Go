@@ -131,3 +131,24 @@ test("cycling circle requires prior poetry membership and earlier cycling conver
 test("cycling circle rejects disabled simulation",()=>{const f=cyclingFixture();assert.equal(cyclingCircle({...f.input,clockMinute:30935,enabled:false}).ok,false);});
 test("membership index rejects duplicate circle identities",()=>{const f=cyclingFixture();assert.equal(membershipIndex({population:planInput.population,circles:[f.poetry.charter,f.poetry.charter],clockMinute:41015,enabled:true}).ok,false);});
 test("shared member appointment overlap and travel gap are reported without changing memberships",()=>{const f=cyclingFixture();cyclingCircle({...f.input,clockMinute:30935});const c=cyclingCircle({...f.input,clockMinute:41015}).charter,p=f.poetry.charter;const a=(id,g,t)=>({id,circle_id:g.id,mode:"fictional_test_only",live_activation:false,status:"agreed",member_ids:g.members.map(m=>m.candidate_id),start_absolute_minute:t,end_absolute_minute:t+15});const base={population:planInput.population,circles:[p,c],clockMinute:41015,enabled:true};const r=membershipIndex({...base,appointments:[a("one",p,42000),a("two",c,42020)]});assert.equal(r.conflicts.length,1);assert.equal(r.conflicts[0].candidate_id,"candidate_public_b05_009");assert.equal(r.membership_count,5);assert.equal(membershipIndex({...base,appointments:[a("one",p,42000),a("two",c,42045)]}).conflicts.length,0);});
+
+const {prioritizeAppointments,rehearsalPriorities}=require("../js/Civication/systems/civicationPopulationSocialNetwork.js");
+function priorityFixture(){
+ const f=cyclingFixture();cyclingCircle({...f.input,clockMinute:30935});const c=cyclingCircle({...f.input,clockMinute:41015});
+ const circles=[f.poetry.charter,c.charter],memberIndex=membershipIndex({population:planInput.population,circles,clockMinute:41015,enabled:true});
+ const intro=introducePoetryGroup({...f.input,clockMinute:41015});
+ const network=replayRehearsal({...replayInput,clockMinute:41015,additionalInteractions:[...c.interactions,...intro.interactions]});
+ const id="candidate_public_b05_009";
+ // Actual two cycling conversations; reviewed poetry relationships from the earlier test.
+ const fullNetwork={...network,relations:[...network.relations,...f.input.network.relations]};
+ const input={population:planInput.population,timeline:timelinePlan,anchor:planInput.anchor,clockMinute:41015,memberIndex,network:fullNetwork,enabled:true};
+ const r=rehearsalPriorities(input);
+ const base={candidate:planInput.population.find(p=>p.candidate_id===id),memberIndex,network:fullNetwork,clockMinute:41015,enabled:true,commitments:[],options:r.selected.map(o=>({...o,status:"proposed"})),preferences:{candidate_id:id,reviewed:true,budget_ore:12000,leisure_minutes:180,interests:[{topic:"sykling",weight:90},{topic:"poesi",weight:75}]}};
+ return {input,r,base};
+}
+test("prioritization respects competing membership, budget and free time",()=>{const {r}=priorityFixture();assert.ok(r.ok);assert.equal(r.selected.length,1);assert.equal(r.selected[0].topic,"sykling");assert.equal(r.remaining_budget_ore,9000);assert.equal(r.remaining_leisure_minutes,105);assert.ok(r.decisions.find(x=>x.id==="fixture_priority_poetry").reasons.includes("higher_priority_conflict"));assert.ok(r.decisions.find(x=>x.id==="fixture_priority_expensive").reasons.includes("budget"));assert.equal(r.persist,false);assert.equal(r.charge_player,false);});
+test("work and care review cannot be bypassed",()=>{const {base}=priorityFixture();assert.ok(prioritizeAppointments({...base,options:base.options.map(o=>({...o,work_care_cleared:false}))}).decisions[0].reasons.includes("clearance_missing"));});
+test("existing commitments remain protected",()=>{const {base}=priorityFixture();assert.ok(prioritizeAppointments({...base,commitments:[{candidate_id:base.candidate.candidate_id,start_absolute_minute:51080,end_absolute_minute:51110}]}).decisions[0].reasons.includes("existing_commitment"));});
+test("rest and leisure budget are hard limits",()=>{const {base}=priorityFixture();assert.ok(prioritizeAppointments({...base,preferences:{...base.preferences,leisure_minutes:60}}).decisions[0].reasons.includes("rest_or_leisure_limit"));});
+test("unconfirmed relationships are held",()=>{const {base}=priorityFixture();assert.ok(prioritizeAppointments({...base,network:{...base.network,relations:[]}}).decisions[0].reasons.includes("relationship_unconfirmed"));});
+test("duplicate appointments or disabled pilot fail closed",()=>{const {base}=priorityFixture();assert.equal(prioritizeAppointments({...base,options:[...base.options,...base.options]}).ok,false);assert.equal(prioritizeAppointments({...base,enabled:false}).ok,false);});
