@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadStories", () => loadScriptOnce("js/stories/stories_loader.js"));
     await safeRun("loadBrands", () => loadScriptOnce("js/brands/brands_loader.js"));
     await Promise.all([
-      safeRun("loadPeoplePortraits", () => loadScriptOnce("js/data/people-portraits.js?v=20261212-people-portraits6")),
+      safeRun("loadPeoplePortraits", () => loadScriptOnce("js/data/people-portraits.js?v=20261212-people-portraits7")),
       safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js"))
     ]);
     await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js"));

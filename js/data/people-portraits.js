@@ -2,6 +2,27 @@
   "use strict";
 
   const portraits = {
+    "hallgeir_brenden": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hallgeir_Brenden_-_Fo30141603170059.jpg",
+      "credit": "Ukjent fotograf / Arkivverket (Billedbladet Nå, Fo30141603170059)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "reidar_andersen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Reidar_Andersen_989.jpeg",
+      "credit": "Ukjent fotograf / Norsk Bergverksmuseum",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "toralf_engan": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Toralf_Engan_1957.jpg",
+      "credit": "Ukjent fotograf / Schrøder Foto i Trondheim",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
     "gregor_schlierenzauer": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:20150927_FIS_Summer_Grand_Prix_Hinzenbach_4650.jpg",
       "credit": "Ailura",
