@@ -1,0 +1,58 @@
+{
+  "status": "candidate_source_repair_not_activated",
+  "baseline": "74bbafb2cececaa74ac74ae6c6eb406ccfc889f8",
+  "anchors": [
+    {
+      "id": "jan_garbarek",
+      "placeId": "sentrum_scene",
+      "sources": [
+        "https://www.jazzarkivet.no/component/content/category/14-jazz-i-norge",
+        "https://www.dagbladet.no/kultur/alltid-underveis/63022234",
+        "https://snl.no/Jan_Garbarek"
+      ],
+      "evidence": "Jan Garbarek deltok som 15-åring i amatørjazz-NM i Sentrum kino, dagens Sentrum Scene, 25. november 1962. Kvartetten hans vant konkurransens moderne klasse, og Garbarek fikk første solistpris. Mesterskapet ble et viktig springbrett inn i det profesjonelle jazzmiljøet."
+    },
+    {
+      "id": "aurora",
+      "placeId": "sentrum_scene",
+      "sources": [
+        "https://www.aftenposten.no/oslo/byliv/i/xR9bj/aurora-en-musikalsk-sensasjon",
+        "https://www.dagsavisen.no/kultur/se-bildene-fra-aurora-konserten-pa-sentrum-scene/6114757"
+      ],
+      "evidence": "Aurora Aksnes opptrådte på Sentrum Scene under by:Larm 6. mars 2015, før debutalbumet var utgitt. Aftenposten anmeldte konserten dagen etter og beskrev interessen rundt den unge artisten. I mars 2019 rapporterte Dagsavisen om to utsolgte Aurora-konserter på samme scene."
+    },
+    {
+      "id": "sigrid",
+      "placeId": "rockefeller",
+      "sources": [
+        "https://www.rockefeller.no/events/sigrid/1CTnLH2QHc"
+      ],
+      "evidence": "Sigrid spilte på Rockefeller under by:Larm i 2017. I jubileumsprogrammet for 2026 omtaler spillestedet konserten som starten på hennes internasjonale gjennombrudd. Rockefeller annonserte to nye konserter med artisten som del av sitt 40-årsjubileum i januar 2026."
+    },
+    {
+      "id": "kristian_birkeland_teknologi_og_industri",
+      "placeId": "bla_skilt_eyde_birkeland_bolteloekka_alle_10",
+      "sources": [
+        "https://www.oslobyesvel.no/kalender/skiltavduking-eyde-og-birkeland/2",
+        "https://www.hydro.com/no/no/media/nyheter/2023/120-ar-siden-hydros-viktigste-middagsselskap/"
+      ],
+      "evidence": "Oslo Byes Vel og Hydro dokumenterer møtet mellom Kristian Birkeland og Sam Eyde 13. februar 1903 ved Bolteløkka allé 10, og minneskiltets avduking i 2023. Ingen ny Akerselva-tilknytning er påstått."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "sam_eyde_industriutbygger",
+      "canonicalCandidate": "sam_eyde",
+      "source": [
+        "https://www.oslobyesvel.no/kalender/skiltavduking-eyde-og-birkeland/2",
+        "https://www.hydro.com/no/no/media/nyheter/2023/120-ar-siden-hydros-viktigste-middagsselskap/"
+      ],
+      "action": "Audit all saved ID references and role schema before reusing existing canonical record and migrating duplicate; do not create another person or invent an Akerselva link."
+    }
+  ],
+  "limitations": [
+    "Existing images and person IDs unchanged. Existing music image provenance not reviewed.",
+    "Source files only; derived Civication and Place-open data require regeneration and complete CI.",
+    "Birkeland legacy business schema preserved; provenance evidence held in this report."
+  ]
+}
