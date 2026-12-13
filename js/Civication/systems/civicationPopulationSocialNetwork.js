@@ -50,7 +50,7 @@ function opportunities(input){
 }
 /** @param {any} input @param {Function} project */
 function replayRehearsal(input,project){
- const {engine,population,clockMinute,enabled,conversation,followup,secondConversation,garden}=input||{};
+ const {engine,population,clockMinute,enabled,conversation,followup,secondConversation,garden,additionalInteractions=[]}=input||{};
  const fail=()=>({ok:false,relations:[],live_activation:false,player_relationship_changed:false});
  if(enabled!==true||!Number.isSafeInteger(clockMinute)||typeof project!=="function")return fail();
  const ids=["candidate_health_b04_006","candidate_culture_b06_017"],interactions=[];
@@ -63,6 +63,8 @@ function replayRehearsal(input,project){
  if(followup?.ok&&(!interactions.length||!add(followup,2,6840,"fixture_maja_camilla_followup_20261217","filmklubb","channel:fictional_phone",1)))return fail();
  if(secondConversation?.ok&&(interactions.length!==2||!add(secondConversation,3,15660,"fixture_maja_camilla_second_film_conversation_20261223","filmklubb","place:cinemateket_oslo",0)))return fail();
  if(garden)interactions.push(garden);
+ if(!Array.isArray(additionalInteractions))return fail();
+ interactions.push(...additionalInteractions);
  return project({engine,population,clockMinute,enabled,interactions});
 }
 /** @param {any} input @param {Function} discover */
@@ -110,6 +112,36 @@ function planMeetings(input,discover){
  }catch(e){return fail("planning_unavailable");}
 }
 /** @param {any} input */
+const additionalArrivalFixtures=Object.freeze([
+  {
+    "members": [
+      "candidate_health_b04_008",
+      "candidate_public_b05_009"
+    ],
+    "date": "2026-12-15",
+    "start": 3960,
+    "place": "deichman_bjorvika",
+    "arena": "deichman_bjorvika",
+    "topic": "poesi",
+    "id": "fixture_leila_sunniva_poetry_20261215",
+    "key": "poetry",
+    "private_review": "Fiktiv klarering: Leila har ingen ekstravakt; Sunniva har valgt å bruke dette avtalte rutinevinduet."
+  },
+  {
+    "members": [
+      "candidate_academic_b03_011",
+      "candidate_health_b04_007"
+    ],
+    "date": "2026-12-19",
+    "start": 9210,
+    "place": "ostensjovannet",
+    "arena": "ostensjovannet_fugletarn",
+    "topic": "fuglekikking",
+    "id": "fixture_samira_eirik_birds_20261219",
+    "key": "birds",
+    "private_review": "Fiktiv klarering: Eirik har ikke legevakt denne lørdagen; Samiras koravtale berøres ikke."
+  }
+]);
 function reviewWindows(input){
  const {plan,population,meetingBindings,anchor,enabled}=input||{};
  const fail=()=>({ok:false,rows:[],eligible:[],live_activation:false});
@@ -131,7 +163,15 @@ function reviewWindows(input){
   if(!arena)reason.push("concrete_meeting_area_unconfirmed");
   // Only the garden's existing low-threshold public arrival policy is approved for this first pair pilot.
   // Other venues retain their current player-facing rules and require separate NPC review.
-  if(w.place_id!=="botanisk_hage")reason.push("venue_policy_review_required");
+  const extra=additionalArrivalFixtures.find(spec=>anchor==="2026-12-13"&&spec.date===w.game_date&&spec.place===w.place_id&&spec.arena===arena&&spec.start===w.start_absolute_minute&&spec.members.join("|")===w.members.map(m=>m.candidate_id).join("|")&&w.common_interests.includes(spec.topic));
+  if(w.place_id!=="botanisk_hage"&&!extra)reason.push("venue_policy_review_required");
+  if(extra){
+   const starts=routines.map(r=>{const [h,m]=r.routine.start.split(":").map(Number);return h*60+m;});
+   if(Math.min(...starts.map((start,i)=>start+Math.min(10,routines[i].routine.duration_minutes)))-Math.max(...starts)<5)reason.push("arrival_windows_do_not_overlap");
+   if(extra.place==="deichman_bjorvika"&&routines.some((r,i)=>starts[i]<480||starts[i]+r.routine.duration_minutes>1320))reason.push("outside_simulated_hours");
+   // Public library lobby / quiet bird hide only. The authored clearances above
+   // are limited to these exact fictional occurrences, never general admission.
+  }
   if(w.place_id==="furuset_aktivitetspark"&&![4,5,6,7,8,9,10].includes(Number(w.game_date.slice(5,7))))reason.push("outside_simulation_season");
   if(w.place_id==="salt_oslo")reason.push("venue_suspended");
   if(w.place_id==="botanisk_hage"){
@@ -163,5 +203,25 @@ function gardenInteraction(input){
   return storage.getItem(key)===serialized?interaction:null;
  }catch(e){return null;}
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction});
+/** @param {any} input */
+function additionalArrivalInteractions(input){
+ const {storage,review,clockMinute,anchor,enabled}=input||{};
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function")return [];
+ const out=[];
+ for(const spec of additionalArrivalFixtures){
+  if(clockMinute<spec.start+5)continue;
+  const interaction={id:spec.id,members:spec.members.slice(),mode:"fictional_test_only",initiator_id:spec.members[0],respondent_id:spec.members[1],start_minute:spec.start,end_minute:spec.start+5,location_id:"place:"+spec.arena,topic:spec.topic,response:"reply",completed:true,availability_reviewed:true,player_required:false};
+  const key="hg_civi_population_social_arrival_v1:"+anchor+":"+spec.key;
+  try{
+   const serialized=JSON.stringify(interaction),raw=storage.getItem(key);
+   if(raw!==null){if(raw===serialized)out.push(interaction);continue;}
+   if(clockMinute>=spec.start+10||!review?.ok||review.eligible?.filter(r=>r.review_status==="approved_fictional_arrival_candidate"&&r.game_date===spec.date&&r.meeting_place_id===spec.arena&&r.start_absolute_minute===spec.start&&r.end_absolute_minute>=spec.start+5&&r.members.map(m=>m.candidate_id).join("|")===spec.members.join("|")).length!==1)continue;
+   if(storage.getItem(key)!==null)continue;
+   storage.setItem(key,serialized);
+   if(storage.getItem(key)===serialized)out.push(interaction);
+  }catch(e){/* No persisted interaction, no relationship effect. */}
+ }
+ return out;
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,additionalArrivalInteractions});
 });
