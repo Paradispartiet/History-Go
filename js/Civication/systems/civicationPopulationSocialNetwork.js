@@ -447,5 +447,76 @@ function interestCircles(input){
  }
  return {ok:true,circles,live_activation:false,send_invitation:false,relationship_change:false};
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function cyclingCircle(input){
+ const {storage,source,population,proposals,timeline,anchor,clockMinute,enabled,poetryCircle}=input||{};
+ const fail=reason=>({ok:false,reason,interactions:[],charter:null,live_activation:false});
+ const ids=["candidate_health_b04_018","candidate_public_b05_009"],starts=[30930,41010],formation=41015;
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<0||!poetryCircle?.ok||poetryCircle.charter?.id!=="fixture_poetry_circle_bjorvika"||!poetryCircle.charter.members?.some(m=>m.candidate_id===ids[1])||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function"||typeof timeline?.occurrences!=="function"||!Array.isArray(population)||!Array.isArray(source?.batches)||!Array.isArray(proposals?.rows))return fail("not_ready");
+ try{
+  const profiles=ids.map(id=>source.batches.flatMap(b=>b.people).filter(p=>p.candidate_id===id)),members=ids.map(id=>population.filter(p=>p.candidate_id===id));
+  if(profiles.some(p=>p.length!==1||!p[0].interests?.includes("sykling"))||members.some(m=>m.length!==1))return fail("profile_changed");
+  if(ids.some(id=>proposals.rows.filter(r=>r.candidate_id===id&&r.routine_id===id+":1"&&r.status==="place_proposed"&&r.place_options?.length===1&&r.place_options[0]==="sognsvann"&&r.confirmed_occurrences?.length===0).length!==1))return fail("venue_changed");
+  const interactions=[];
+  for(const [i,start] of starts.entries()){
+   if(clockMinute<start+5)continue;
+   if(i>0&&interactions.length!==1)break;
+   const day=Math.floor(start/1440)+1;
+   const slots=timeline.occurrences(population,anchor,day,day);
+   const nina=slots.filter(o=>o.candidate_id===ids[0]&&o.routine_id===ids[0]+":1"&&o.activity==="sykkeltur"&&o.start_absolute_minute===start&&o.end_absolute_minute>=start+5);
+   const sunniva=slots.filter(o=>o.candidate_id===ids[1]&&o.routine_id===ids[1]+":1"&&o.activity==="sykling"&&o.end_absolute_minute===start-30);
+   if(nina.length!==1||sunniva.length!==1||slots.some(o=>ids.includes(o.candidate_id)&&o.occurrence_id!==nina[0].occurrence_id&&o.occurrence_id!==sunniva[0].occurrence_id&&o.start_absolute_minute<start+35&&o.end_absolute_minute>start-30))break;
+   // Two exact authored fictional clearances: Nina has no urgent work,
+   // Sunniva chooses to stay 35 minutes longer, both consent to a short
+   // public-area conversation. No actual winter cycling or access claim.
+   const event={id:"fixture_sunniva_nina_cycling_"+i,members:ids,mode:"fictional_test_only",initiator_id:ids[i%2],respondent_id:ids[1-i%2],start_minute:start,end_minute:start+5,location_id:"place:sognsvann",topic:"sykling",response:"reply",completed:true,availability_reviewed:true,player_required:false};
+   const key="hg_civi_population_cycling_circle_v1:"+anchor+":"+i,serialized=JSON.stringify(event);
+   let raw=storage.getItem(key);
+   if(raw===null){
+    if(clockMinute>=start+10||storage.getItem(key)!==null)break;
+    storage.setItem(key,serialized);raw=storage.getItem(key);
+   }
+   if(raw!==serialized)break;
+   interactions.push(event);
+  }
+  let charter=null;
+  if(interactions.length===2){
+   const record={schema:"civication_npc_social_circle_v1",mode:"fictional_test_only",id:"fixture_circle_cycling",name:"Sykkelkretsen",topic:"sykling",members:members.map(m=>({candidate_id:m[0].candidate_id,name:m[0].name,joined_minute:formation})),consenting_ids:ids,formed_minute:formation,weekly_preference:{weekday:"sunday",start:"11:30",place_id:"sognsvann"},live_activation:false,send_invitation:false};
+   const key="hg_civi_population_cycling_circle_v1:"+anchor+":charter",serialized=JSON.stringify(record);
+   let raw=storage.getItem(key);
+   if(raw===null&&clockMinute<formation+5&&storage.getItem(key)===null){storage.setItem(key,serialized);raw=storage.getItem(key);}
+   if(raw===serialized)charter=record;
+  }
+  return {ok:true,interactions,charter,live_activation:false,send_invitation:false};
+ }catch(e){return fail("cycling_unavailable");}
+}
+/** @param {any} input */
+function membershipIndex(input){
+ const {population,circles,appointments=[],clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,members:[],conflicts:[],live_activation:false});
+ if(enabled!==true||!Number.isSafeInteger(clockMinute)||clockMinute<0||!Array.isArray(population)||!Array.isArray(circles)||!Array.isArray(appointments))return fail("not_ready");
+ const people=new Map(),groups=new Map(),memberships=new Map();
+ for(const p of population){if(typeof p?.candidate_id!=="string"||people.has(p.candidate_id))return fail("invalid_population");people.set(p.candidate_id,p);}
+ for(const c of circles){
+  if(c?.schema!=="civication_npc_social_circle_v1"||c.mode!=="fictional_test_only"||c.live_activation!==false||c.send_invitation!==false||typeof c.id!=="string"||groups.has(c.id)||!Array.isArray(c.members)||c.members.length<2||!Array.isArray(c.consenting_ids)||!Number.isSafeInteger(c.formed_minute)||c.formed_minute>clockMinute)return fail("invalid_circle");
+  const ids=c.members.map(m=>m.candidate_id);
+  if(new Set(ids).size!==ids.length||new Set(c.consenting_ids).size!==ids.length||c.consenting_ids.length!==ids.length||c.members.some(m=>!people.has(m.candidate_id)||people.get(m.candidate_id).name!==m.name||!c.consenting_ids.includes(m.candidate_id)||!Number.isSafeInteger(m.joined_minute)||m.joined_minute<c.formed_minute||m.joined_minute>clockMinute))return fail("invalid_membership");
+  groups.set(c.id,c);
+  for(const id of ids){if(!memberships.has(id))memberships.set(id,[]);memberships.get(id).push({circle_id:c.id,name:c.name,topic:c.topic});}
+ }
+ const seen=new Set(),byPerson=new Map(),conflicts=[];
+ for(const a of appointments){
+  const c=groups.get(a?.circle_id);
+  if(!c||typeof a.id!=="string"||seen.has(a.id)||a.mode!=="fictional_test_only"||a.live_activation!==false||a.status!=="agreed"||!Array.isArray(a.member_ids)||new Set(a.member_ids).size!==a.member_ids.length||a.member_ids.length<2||a.member_ids.some(id=>!c.members.some(m=>m.candidate_id===id))||!Number.isSafeInteger(a.start_absolute_minute)||!Number.isSafeInteger(a.end_absolute_minute)||a.start_absolute_minute<clockMinute||a.end_absolute_minute<=a.start_absolute_minute)return fail("invalid_appointment");
+  seen.add(a.id);
+  for(const id of a.member_ids){if(!byPerson.has(id))byPerson.set(id,[]);byPerson.get(id).push(a);}
+ }
+ for(const [id,rows] of byPerson)for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+  const a=rows[i],b=rows[j];
+  if(a.start_absolute_minute<b.end_absolute_minute+30&&b.start_absolute_minute<a.end_absolute_minute+30)conflicts.push({candidate_id:id,appointment_ids:[a.id,b.id].sort(),reason:"overlap_or_travel_buffer"});
+ }
+ const members=[...memberships].map(([id,groups])=>({candidate_id:id,name:people.get(id).name,circles:groups.sort((a,b)=>a.circle_id.localeCompare(b.circle_id))})).sort((a,b)=>a.candidate_id.localeCompare(b.candidate_id));
+ return {ok:true,members,circle_count:circles.length,membership_count:members.reduce((s,m)=>s+m.circles.length,0),bridge_members:members.filter(m=>m.circles.length>1),conflicts,live_activation:false,send_invitation:false};
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
