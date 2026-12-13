@@ -177,6 +177,17 @@ function refresh(){
     const list=doc.createElement("p");list.textContent="Eksempler på ingrediensforbruk: "+population.householdReferences.rows[0].meals.map(m=>m.title+" "+(m.portion_cost_ore/100).toFixed(2)+" kr").join(" · ");section.appendChild(list);
     const note=doc.createElement("p");note.textContent="Separate referanseberegninger, ikke betalinger, leiekontrakter eller komplett husholdningsbudsjett. Matreferansen legges ikke oppå ukens simulerte måltidsutgifter.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.monthlyHouseholds?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationMonthlyHouseholds";
+    const h=doc.createElement("h5");h.textContent="Individuell økonomijournal – januar 2027";section.appendChild(h);
+    for(const row of population.monthlyHouseholds.rows){
+     const p=doc.createElement("p");p.dataset.npcMonthlyHousehold=row.candidate_id;
+     p.textContent=row.name+": Simulert saldo "+(row.balance_ore/100).toFixed(2)+" kr. Mottatt lønn "+(row.received_ore/100).toFixed(2)+" kr. Betalte regninger "+(row.paid_ore/100).toFixed(2)+" kr. Reservert mat "+row.food_reserved_ore/100+" kr. Disponibel øvre grense "+(row.discretionary_ceiling_ore/100).toFixed(2)+" kr.";section.appendChild(p);
+     const evidence=doc.createElement("p");evidence.textContent="Lønnsgrunnlag: "+row.profile.reference_label+" (SSB 2025), "+(row.profile.reference_kind==="broader_occupation_proxy_median"?"bredere yrkesproxy":"yrkesgruppens median")+". Skattemodell "+row.reference_tax_year+".";section.appendChild(evidence);
+     const list=doc.createElement("ul");for(const e of row.entries){const li=doc.createElement("li");li.dataset.npcMonthlyEntry=e.id;li.textContent=(Math.floor((e.minute-27360)/1440)+1)+". januar: "+e.label+" "+(e.amount_ore/100).toFixed(2)+" kr – "+({planned:"planlagt",simulated_paid:"simulert betalt",simulated_received:"simulert mottatt",unpaid:"ubetalt"}[e.status]||e.status);list.appendChild(li);}section.appendChild(list);
+    }
+    const note=doc.createElement("p");note.textContent="Fiktive startbeløp, lønningsdager og regninger. Matreservasjon er ikke en ekstra betaling; øvrige levekostnader er ikke modellert. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
