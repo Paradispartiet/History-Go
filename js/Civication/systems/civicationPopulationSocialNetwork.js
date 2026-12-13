@@ -1085,7 +1085,64 @@ function rehearsalRestaurantChoices(input){
    {id:"vegetarian",name:"Vegetarisk juletallerken",price_ore:43500,tags:["vegetarian"]}
   ]}
  ].map(m=>({...m,dishes:m.dishes.map(d=>({...d,currency:"NOK",price_kind:"exact"}))}));
- return restaurantChoices({population,groups:[{id:"poetry_pair_lunch_review",member_ids:ids,reviewed:true,mode:"fictional_test_only"}],menus,preferences:ids.map((id,i)=>({candidate_id:id,reviewed:true,max_ore:caps[i],ranked_tags:i===0?["vegetarian","seafood","fish"]:["fish","seafood"]})),enabled});
+ const groups=[{id:"poetry_pair_lunch_review",member_ids:ids,reviewed:true,mode:"fictional_test_only"}];
+ const preferences=ids.map((id,i)=>({candidate_id:id,reviewed:true,max_ore:caps[i],ranked_tags:i===0?["vegetarian","seafood","fish"]:["fish","seafood"]}));
+ const birdIds=["candidate_academic_b03_011","candidate_health_b04_007"];
+ if(input.expandedFood?.ok&&network.relations.some(r=>r.members?.map(m=>m.candidate_id).sort().join("|")===birdIds.join("|")&&r.relationshipLevel>=2&&r.historyCount>=2)){
+  const birdCaps=birdIds.map((id,i)=>{const row=input.expandedFood.rows.find(r=>r.candidate_id===id);return row?.ok&&row.clockMinute===clockMinute&&Number.isSafeInteger(row.food_available_ore)?Math.min(row.food_available_ore,i===0?30000:35000):null;});
+  if(birdCaps.every(c=>c!==null)){
+   groups.push({id:"bird_pair_lunch_review",member_ids:birdIds,reviewed:true,mode:"fictional_test_only"});
+   preferences.push(...birdIds.map((id,i)=>({candidate_id:id,reviewed:true,max_ore:birdCaps[i],ranked_tags:i===0?["fish","seafood"]:["meat","fish"]})));
+  }
+ }
+ return restaurantChoices({population,groups,menus,preferences,enabled});
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+/** @param {any} input */
+function expandedMonth(input){
+ const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<27360||clockMinute>72000||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people);
+ const common={reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025};
+ const specs=[
+  {...common,candidate_id:"candidate_private_b02_003",role:"Regnskapsfører",occupation_code:"3313",reference_label:"Regnskapsførere",reference_kind:"occupation_group_median",gross_monthly_nok:61500,pay_day:15,opening_ore:1800000,rooms:2},
+  {...common,candidate_id:"candidate_health_b04_006",role:"Fysioterapeut",occupation_code:"2264",reference_label:"Fysioterapeuter",reference_kind:"occupation_group_median",gross_monthly_nok:54350,pay_day:12,opening_ore:1200000,rooms:1},
+  {...common,candidate_id:"candidate_academic_b03_011",role:"Professor",occupation_code:"2310",reference_label:"Universitets- og høyskolelektorer/-lærere",reference_kind:"broader_occupation_proxy_median",gross_monthly_nok:62740,pay_day:12,opening_ore:2000000,rooms:2},
+  {...common,candidate_id:"candidate_health_b04_007",role:"Fastlege",occupation_code:"2211",reference_label:"Allmennpraktiserende leger",reference_kind:"broader_occupation_proxy_median",gross_monthly_nok:83080,pay_day:25,opening_ore:2400000,rooms:2}
+ ];
+ const rows=[];
+ for(const profile of specs){
+  const matches=people.filter(p=>p.candidate_id===profile.candidate_id);
+  if(matches.length!==1)return null;
+  const candidate=matches[0];
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:profile.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:profile.rooms,householdId:"one_adult"}});
+  const r=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!r.ok)return null;rows.push(r);
+ }
+ return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
+}
+/** @param {any} input */
+function expandedFood(input){
+ const {config,expanded,clockMinute,enabled}=input||{};
+ if(enabled!==true||!expanded?.ok||!Array.isArray(expanded.rows)||!Number.isSafeInteger(clockMinute)||clockMinute<41760||clockMinute>72000)return null;
+ const rows=[];
+ for(const monthly of expanded.rows){
+  const preference={
+   candidate_private_b02_003:["oats-with-milk","pasta-tomato-onion","rice-lentils-tomato-onion"],
+   candidate_health_b04_006:["oats-with-milk","pasta-lentils-carrot","pasta-tomato-onion"],
+   candidate_academic_b03_011:["oats-milk-banana","rice-lentils-tomato-onion","pasta-lentils-carrot"],
+   candidate_health_b04_007:["oats-milk-banana","pasta-lentils-carrot","rice-lentils-tomato-onion"]
+  }[monthly.candidate_id];
+  if(!preference)return null;
+  const requests=[];
+  // Separate bounded food-budget rehearsal, not a verified work/attendance schedule.
+  for(let d=0;d<7;d++)for(const [i,offset] of [480,780,1140].entries()){
+   const first=preference[i],fallback=i===0?"oats-with-milk":"pasta-tomato-onion";
+   requests.push({id:monthly.candidate_id+":expanded_meal:"+d+":"+i,candidate_id:monthly.candidate_id,mode:"fictional_test_only",reviewed:true,minute:41760+d*1440+offset,recipe_ids:[...new Set([first,fallback])]});
+  }
+  const r=foodLedger({config,monthly,requests,clockMinute,enabled});
+  if(!r.ok)return null;rows.push(r);
+ }
+ return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
+}
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
