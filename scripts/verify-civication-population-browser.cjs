@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===63,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===70,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -110,6 +110,15 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await arrive(121,1080,"furuset_aktivitetspark","evening");await helene.click();
   await section.getByRole("button",{name:"Helene Adebayo",exact:true}).waitFor();
   assert.equal(await helene.count(),0,"fitness greeting cannot repeat");
+  const kaja=section.getByRole("button",{name:"Hils på Kaja Kowalska",exact:true});
+  await arrive(126,629,"toyenbadet");assert.equal(await kaja.count(),0);
+  await arrive(126,630,"toyenbadet");await kaja.click();
+  await section.getByRole("button",{name:"Kaja Kowalska",exact:true}).waitFor();
+  assert.equal(await kaja.count(),0,"swimming greeting cannot repeat");
+  const martin=section.getByRole("button",{name:"Hils på Martin El-Sayed",exact:true});
+  await arrive(130,1080,"daelenenga_idrettspark","evening");await martin.click();
+  await section.getByRole("button",{name:"Martin El-Sayed",exact:true}).waitFor();
+  assert.equal(await martin.count(),0,"football greeting cannot repeat");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
