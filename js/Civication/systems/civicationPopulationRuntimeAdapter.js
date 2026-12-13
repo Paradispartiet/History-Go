@@ -205,7 +205,8 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const sharedAttendance=[...new Set(active.map(r=>r.event_id))].map(event_id=>({event_id,members:active.filter(r=>r.event_id===event_id).map(r=>r.name)})).filter(x=>x.members.length>1);
   const social=w.CivicationPopulationCultureSocialRehearsal;
   const conversation=w.CivicationCalendar?.getGameDate?.(1)==="2026-12-13"&&social?social.converse({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,enabled:true}):null;
-  return {rows,sharedAttendance,conversation,live_activation:false,relationship_change:false,send_invitation:false};
+  const followup=conversation?.ok&&social?.followup?social.followup({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,enabled:true}):null;
+  return {rows,sharedAttendance,conversation,followup,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
