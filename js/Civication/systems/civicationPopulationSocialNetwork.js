@@ -678,7 +678,7 @@ function rehearsalDailyRhythm(input){
   if(timeline.occurrences([candidate],anchor,day,day).some(o=>o.start_absolute_minute<dayStart+1440&&o.end_absolute_minute>dayStart))return null;
   const activities=[
    ["sleep",0,420,"Søvn"],["meal",420,450,"Frokost"],["travel",450,480,"Reise til jobb"],["work",480,720,"Arbeid"],["meal",720,750,"Lunsj"],["work",750,990,"Arbeid"],["travel",990,1020,"Reise hjem"],["meal",1020,1050,"Middag"],["hobby",1050,1110,"Lesing"],["rest",1110,1380,"Egentid"],["sleep",1380,1440,"Søvn"]
-  ].map(([kind,start,end,label],i)=>({id:"fixture_sunniva_day30_"+i,kind,label,start_minute:dayStart+start,end_minute:dayStart+end,reviewed:true,...(kind==="hobby"?{topic:"poesi",outcome:"positive"}:{})}));
+  ].map(([kind,start,end,label],i)=>({id:"fixture_sunniva_day30_"+i,kind,label,start_minute:dayStart+Number(start),end_minute:dayStart+Number(end),reviewed:true,...(kind==="hobby"?{topic:"poesi",outcome:"positive"}:{})}));
   return dailyRhythm({candidate,initial:{candidate_id:id,mode:"fictional_test_only",reviewed:true,minute:dayStart,energy:before.energy,social_need:before.social_need,interests:before.interests,hunger:30},plan:{candidate_id:id,mode:"fictional_test_only",reviewed:true,day_start:dayStart,activities},clockMinute,enabled});
  }catch(e){return null;}
 }
