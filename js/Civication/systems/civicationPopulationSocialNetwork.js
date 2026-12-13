@@ -50,7 +50,7 @@ function opportunities(input){
 }
 /** @param {any} input @param {Function} project */
 function replayRehearsal(input,project){
- const {engine,population,clockMinute,enabled,conversation,followup,secondConversation}=input||{};
+ const {engine,population,clockMinute,enabled,conversation,followup,secondConversation,garden}=input||{};
  const fail=()=>({ok:false,relations:[],live_activation:false,player_relationship_changed:false});
  if(enabled!==true||!Number.isSafeInteger(clockMinute)||typeof project!=="function")return fail();
  const ids=["candidate_health_b04_006","candidate_culture_b06_017"],interactions=[];
@@ -62,6 +62,7 @@ function replayRehearsal(input,project){
  if(conversation?.ok&&!add(conversation,1,5618,"fixture_maja_camilla_film_conversation_20261216","film","place:cinemateket_oslo",0))return fail();
  if(followup?.ok&&(!interactions.length||!add(followup,2,6840,"fixture_maja_camilla_followup_20261217","filmklubb","channel:fictional_phone",1)))return fail();
  if(secondConversation?.ok&&(interactions.length!==2||!add(secondConversation,3,15660,"fixture_maja_camilla_second_film_conversation_20261223","filmklubb","place:cinemateket_oslo",0)))return fail();
+ if(garden)interactions.push(garden);
  return project({engine,population,clockMinute,enabled,interactions});
 }
 /** @param {any} input @param {Function} discover */
@@ -147,5 +148,20 @@ function reviewWindows(input){
  }
  return {ok:true,rows,eligible:rows.filter(r=>r.review_status==="approved_fictional_arrival_candidate"),live_activation:false,send_invitation:false};
 }
-return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows});
+/** @param {any} input */
+function gardenInteraction(input){
+ const {storage,review,clockMinute,anchor,enabled}=input||{};
+ if(enabled!==true||anchor!=="2026-12-13"||!Number.isSafeInteger(clockMinute)||clockMinute<665||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function")return null;
+ const members=["candidate_health_b04_013","candidate_private_b02_003"],key="hg_civi_population_social_garden_rehearsal_v1:2026-12-13";
+ const interaction={id:"fixture_perin_elena_garden_20261213",members,mode:"fictional_test_only",initiator_id:members[0],respondent_id:members[1],start_minute:660,end_minute:665,location_id:"place:botanisk_hage",topic:"hagebruk",response:"reply",completed:true,availability_reviewed:true,player_required:false};
+ try{
+  const serialized=JSON.stringify(interaction),raw=storage.getItem(key);
+  if(raw!==null)return raw===serialized?interaction:null;
+  if(clockMinute>=670||!review?.ok||review.eligible?.filter(r=>r.review_status==="approved_fictional_arrival_candidate"&&r.game_date==="2026-12-13"&&r.meeting_place_id==="botanisk_hage"&&r.start_absolute_minute===660&&r.end_absolute_minute>=665&&r.members.map(m=>m.candidate_id).sort().join("|")===members.join("|")).length!==1)return null;
+  if(storage.getItem(key)!==null)return null;
+  storage.setItem(key,serialized);
+  return storage.getItem(key)===serialized?interaction:null;
+ }catch(e){return null;}
+}
+return Object.freeze({project,opportunities,replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction});
 });
