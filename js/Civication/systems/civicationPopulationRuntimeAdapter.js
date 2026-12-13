@@ -164,7 +164,12 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   }catch(error){return unavailable();}
  }
  // Explicit fictional rehearsal. Never uses source observations as live clearance or touches player funds.
- function getCultureRehearsalStatus(){
+ const rehearsalProfiles=Object.freeze([
+  {id:"candidate_health_b04_006",activity:"filmklubb",interest:"film",original:5460,budget:250,price:100,eventId:"fixture_maja_film_20261216",place:"cinemateket_oslo",title:"Fanny og Alexander",start:5430,end:5618},
+  {id:"candidate_culture_b06_017",activity:"filmvisning",interest:"filmvisning",original:5460,budget:180,price:100,eventId:"fixture_maja_film_20261216",place:"cinemateket_oslo",title:"Fanny og Alexander",start:5430,end:5618},
+  {id:"candidate_public_b05_013",activity:"teater",interest:"teater",original:5430,budget:1000,price:810,eventId:"fixture_rakel_theatre_20261216",place:"oslo_nye_teater_hovedscenen",title:"Snøfall",start:5400,end:5525}
+ ]);
+ function getCultureRehearsalStatus(candidateId="candidate_health_b04_006"){
   const off=()=>({status:"unavailable",live_activation:false});
   if(!enabled()||!cultureRehearsal||new URLSearchParams(w.location?.search||"").get("cultureRehearsal")!=="1")return off();
   const review=cultureRehearsal,cal=w.CivicationCalendar,choice=w.CivicationPopulationCultureChoice,store=w.CivicationPopulationCultureRehearsalStore;
@@ -172,22 +177,33 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   try{
    const anchor="2026-12-13";
    if(cal.getGameDate(1)!==anchor)return {status:"calendar_mismatch",live_activation:false};
-   const candidate=population.find(p=>p.candidate_id===review.candidate_id);
+   const spec=rehearsalProfiles.find(x=>x.id===candidateId);
+   if(!spec)return off();
+   const candidate=population.find(p=>p.candidate_id===spec.id);
+   const profile=source.batches.flatMap(b=>b.people).find(p=>p.candidate_id===spec.id);
+   if(!profile?.interests?.includes(spec.interest))return off();
    if(!candidate)return off();
    const occurrences=w.CivicationPopulationTimeline.occurrences([candidate],anchor,1,7);
-   const occurrence=occurrences.find(o=>o.routine_id===review.routine_id&&o.game_date==="2026-12-16");
-   if(!occurrence||occurrence.start_absolute_minute!==5460||occurrence.duration_minutes!==60)return off();
+   const occurrence=occurrences.find(o=>o.routine_id===spec.id+":0"&&o.game_date==="2026-12-16"&&o.activity===spec.activity);
+   if(!occurrence||occurrence.start_absolute_minute!==spec.original||occurrence.duration_minutes!==60)return off();
    // Deliberately synthetic event ID and clearances, only in this explicitly enabled browser rehearsal.
-   const event={event_id:"fixture_maja_film_20261216",place_id:review.place_id,title:review.event_observation.title,start_absolute_minute:5430,end_absolute_minute:5618,status:"canonical_reviewed",source_verified:true,interest_match_confirmed:true,end_verified:true};
-   const clearance={candidate_id:candidate.candidate_id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,flexibility_approved:true,private_constraints_cleared:true,work_and_care_cleared:true,access_confirmed:true,timeline_complete:true,travel_before_minutes:30,travel_after_minutes:30,available_from:5400,available_through:5650,budget_nok:250,price_nok:100,travel_cost_nok:0,price_verified:true,travel_verified:true};
-   const selection=choice.choose({candidate,occurrence,options:[{event,clearance,tags_reviewed:true,interest_tags:["film"]}],timeline:occurrences,clockMinute:2160,preferences:{candidate_id:candidate.candidate_id,reviewed:true,interests:[{tag:"film",weight:90}]},history:{candidate_id:candidate.candidate_id,complete:true,completed_event_ids:[]}});
+   const event={event_id:spec.eventId,place_id:spec.place,title:spec.title,start_absolute_minute:spec.start,end_absolute_minute:spec.end,status:"canonical_reviewed",source_verified:true,interest_match_confirmed:true,end_verified:true};
+   const clearance={candidate_id:candidate.candidate_id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,flexibility_approved:true,private_constraints_cleared:true,work_and_care_cleared:true,access_confirmed:true,timeline_complete:true,travel_before_minutes:30,travel_after_minutes:30,available_from:spec.start-30,available_through:spec.end+32,budget_nok:spec.budget,price_nok:spec.price,travel_cost_nok:0,price_verified:true,travel_verified:true};
+   const selection=choice.choose({candidate,occurrence,options:[{event,clearance,tags_reviewed:true,interest_tags:[spec.interest]}],timeline:occurrences,clockMinute:2160,preferences:{candidate_id:candidate.candidate_id,reviewed:true,interests:[{tag:spec.interest,weight:90}]},history:{candidate_id:candidate.candidate_id,complete:true,completed_event_ids:[]}});
    if(!selection)return off();
    const now=getAbsoluteMinute();
    if(now===null||now<2160)return {status:"not_yet_scheduled",live_activation:false};
-   const result=store.tickCharacter({calendar:cal,storage:w.localStorage,selection,authorization:{mode:"fictional_test_only",approved:true,candidate_id:candidate.candidate_id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,budget_ore:25000}});
+   const result=store.tickCharacter({calendar:cal,storage:w.localStorage,selection,authorization:{mode:"fictional_test_only",approved:true,candidate_id:candidate.candidate_id,occurrence_id:occurrence.occurrence_id,event_id:event.event_id,budget_ore:spec.budget*100}});
    if(!result.ok)return {status:"held",reason:result.reason,live_activation:false};
-   return {status:result.record.status,name:candidate.name,title:event.title,remaining_ore:result.remaining_ore,charged_ore:result.record.charged_ore,completed:result.completed_event_ids.length,live_activation:false};
+   return {status:result.record.status,candidate_id:candidate.candidate_id,event_id:event.event_id,name:candidate.name,title:event.title,remaining_ore:result.remaining_ore,charged_ore:result.record.charged_ore,completed:result.completed_event_ids.length,live_activation:false};
   }catch(error){return off();}
+ }
+ function getCultureRehearsalPopulation(){
+  if(!enabled()||new URLSearchParams(w.location?.search||"").get("cultureRehearsal")!=="1")return {rows:[],sharedAttendance:[],live_activation:false};
+  const rows=rehearsalProfiles.map(spec=>getCultureRehearsalStatus(spec.id));
+  const active=rows.filter(r=>r.status==="attending"&&r.event_id);
+  const sharedAttendance=[...new Set(active.map(r=>r.event_id))].map(event_id=>({event_id,members:active.filter(r=>r.event_id===event_id).map(r=>r.name)})).filter(x=>x.members.length>1);
+  return {rows,sharedAttendance,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
@@ -202,7 +218,7 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   if(saved?.ok!==true||saved.relationship?.friendId!==r.relationship.friendId)return {ok:false,reason:saved?.reason||"relationship_storage_unavailable"};
   return {ok:true,relationship:saved.relationship,summary:r.summary,persisted:true,storedByExistingBridge:true};
  }
- return Object.freeze({getCharacterDirectoryData,getAbsoluteMinute,getCultureReviewStatus,getCultureRehearsalStatus,getEncounterOpportunities,greet,getPilotStatus:()=>({candidates:pilot.length,routines:bindings.length,kind:"fictional_public_park_encounters",enabled:enabled(),invitationExecution:false})});
+ return Object.freeze({getCharacterDirectoryData,getAbsoluteMinute,getCultureReviewStatus,getCultureRehearsalStatus,getCultureRehearsalPopulation,getEncounterOpportunities,greet,getPilotStatus:()=>({candidates:pilot.length,routines:bindings.length,kind:"fictional_public_park_encounters",enabled:enabled(),invitationExecution:false})});
 }
 return Object.freeze({create});
 });
