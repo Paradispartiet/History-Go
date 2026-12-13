@@ -7,6 +7,10 @@ Disse reglene gjelder for hele repositoriet.
 Les `docs/COMMON_CONTROL_STANDARD_V1.md` før kontrollplan, CI eller mergearbeid. Klassifiser K0–K4, velg relevante kontroller, behold alle eksisterende canonical krav og obligatoriske gates, og dokumenter kontrollbevis i PR. Ikke start duplikatkjøringer eller vent passivt på kø; fortsett uavhengig produksjon. Standarden endrer ikke READ-FIRST, faglige krav, seksdimensjonal kvalitetsport eller final-head/fresh-main-krav.
 
 
+## Arbeidsruting for Skrivekunstakademiets felles fagdata
+
+Nye generelle Dikotomiatlas- og felles språkakademiendringer forberedes i `EchoNetAHA/AHA-EchoNet`, ikke som parallelle atlasversjoner i History Go. Dette gjelder ikke stedbundne språkdata, historiske påstander, Knowledge, quiz, stedsproduksjon eller andre akademier. Behold eksisterende kildegrener og drift. Følg [overleveringsreglene](docs/AHA_FAGKILDE_OVERGANG.md); endelig kildeeierskap aktiveres først etter dokumentert godkjenning og produksjonskontroll. Alle eksisterende History Go-kontroller gjelder uendret.
+
 ## Kartillustrasjoner — obligatorisk hurtigløp
 
 Følg `docs/PLACE_MAP_LOGOS_INTEGRATION.md` § Hurtigløp for bildearkivering. Alle genererte kartillustrasjoner (også forkastede eller uferdige varianter) arkiveres med original og transparent WebP, registreres som inaktive kandidater, overføres til GitHub, merges til main når relevante obligatoriske kontroller består, og verifiseres i main før neste sted påbegynnes. Ikke vent på faglig/visuell godkjenning for å arkivere et bilde. Aktivering er en separat kvalitetsport. Ikke start full Place-, Fagverk-, quiz- eller nettleserproduksjon for en ren inaktiv bildevariant. Eksisterende obligatoriske gates og final-head/fresh-main-krav gjelder inntil eventuell særskilt validert CI-ruting er innført.

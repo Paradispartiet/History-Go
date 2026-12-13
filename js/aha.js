@@ -501,10 +501,14 @@ window.HistoryGoAHAAuth = {
   scheduleAutosave: scheduleHistoryGoAutosave
 };
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initHistoryGoAhaAuthBridge);
-} else {
-  initHistoryGoAhaAuthBridge();
+// The export-only recovery page needs the same client and login gate, but
+// must not start profile caching, readback, or synchronization.
+if (document.currentScript?.getAttribute("data-hg-auth-only") !== "1") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHistoryGoAhaAuthBridge);
+  } else {
+    initHistoryGoAhaAuthBridge();
+  }
 }
 
 function buildNextUpLearningSignal() {

@@ -82,10 +82,10 @@
   async function openPsychologyRoom() {
     if (!window.HGPsychologyRoomEntry?.open) {
       await new Promise((resolve, reject) => {
-        let script = document.querySelector('script[src="js/ui/psychology-room-entry.js"]');
+        let script = document.querySelector('script[src^="js/ui/psychology-room-entry.js"]');
         if (!script) {
           script = document.createElement("script");
-          script.src = "js/ui/psychology-room-entry.js";
+          script.src = "js/ui/psychology-room-entry.js?v=20261210-psyko-cutover";
           script.async = false;
           document.body.appendChild(script);
         }
@@ -126,7 +126,7 @@
           <li><span class="hg-onb-step-icon" aria-hidden="true">📚</span><div><strong><button type="button" class="hg-onb-card-link" data-hg-welcome-action="stories">Stories <span aria-hidden="true">↗</span></button></strong><p>Les fortellinger om mennesker, hendelser og steder. Utforsk historiene som knytter fortiden til omgivelsene dine.</p></div></li>
           <li><span class="hg-onb-step-icon" aria-hidden="true">📖</span><div><strong><button type="button" class="hg-onb-card-link" data-hg-welcome-action="lesespor">Lesespor <span aria-hidden="true">↗</span></button></strong><p>Finn tekster, artikler og kilder som gir nye perspektiver på historie, steder og samfunn.</p></div></li>
           <li class="hg-onb-sprakatlas"><span class="hg-onb-step-icon" aria-hidden="true">🗣️</span><div><strong><a class="hg-onb-card-link" href="sprakatlas.html">Språkatlas Norge <span aria-hidden="true">↗</span></a></strong><p>Utforsk norske dialekter og talemål. Se hvordan ord, uttale og språktrekk varierer mellom steder og regioner.</p></div></li>
-          <li><span class="hg-onb-step-icon" aria-hidden="true">🧠</span><div><strong><button type="button" class="hg-onb-card-link" data-hg-welcome-action="psychology">Psykologirommet <span aria-hidden="true">↗</span></button></strong><p>Utforsk psykologiske temaer, teorier og øvelser. Reflekter over hvordan vi tenker, føler og handler.</p></div></li>
+          <li><span class="hg-onb-step-icon" aria-hidden="true">🧠</span><div><strong><button type="button" class="hg-onb-card-link" data-hg-welcome-action="psychology">Psyko <span aria-hidden="true">↗</span></button></strong><p>Utforsk psykologiske temaer, teorier og øvelser. Reflekter over hvordan vi tenker, føler og handler.</p></div></li>
           <li><span class="hg-onb-step-icon" aria-hidden="true">🎯</span><div><strong>Ta quiz og samle merker</strong><p>Test kunnskapen din om steder, personer og fagområder. Samle merker og oppdag hva du mestrer.</p></div></li>
           <li><span class="hg-onb-step-icon" aria-hidden="true">🏆</span><div><strong><a class="hg-onb-card-link" href="knowledge.html">Se hva du har samlet <span aria-hidden="true">↗</span></a></strong><p>Se oversikter over steder du har besøkt, kunnskap, historiske personer og merker du har oppnådd.</p></div></li>
           <li><span class="hg-onb-step-icon" aria-hidden="true">👤</span><div><strong><a class="hg-onb-card-link" href="profile.html">Min profil <span aria-hidden="true">↗</span></a></strong><p>Følg fremgangen din og finn samlingene, oppdagelsene og aktiviteten din samlet på ett sted.</p></div></li>

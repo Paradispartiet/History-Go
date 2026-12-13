@@ -112,7 +112,16 @@ try{
    await page.locator('#pcQuizExpandedClose').click();
    await page.locator('#pcQuiz').click({timeout:16000});
    await page.waitForFunction(target=>location.hash.startsWith('#/quiz/'+target),id,{timeout:30000});
-   await page.waitForFunction(()=>document.querySelector('#quizChoices button:not(:disabled)'),null,{timeout:30000});
+   // The route changes before a cold fullquiz has loaded its first question.
+   const firstEnabledAnswer=page.locator('#quizModal #quizChoices button:enabled').first();
+   await firstEnabledAnswer.waitFor({state:'visible',timeout:85000}).catch(async error=>{
+    const state=await page.evaluate(()=>({
+     question:document.querySelector('#quizQuestion')?.textContent?.trim(),
+     answers:document.querySelectorAll('#quizChoices button').length,
+     enabledAnswers:document.querySelectorAll('#quizChoices button:enabled').length
+    }));
+    throw new Error('Fullquiz did not show an enabled answer: '+JSON.stringify(state),{cause:error});
+   });
    const question=(await page.locator('#quizQuestion').innerText()).trim();
    const sourceQ=quizById.get(id).get(question);
    assert.ok(sourceQ,id+' displayed quiz question absent from registered fullquiz: '+question);

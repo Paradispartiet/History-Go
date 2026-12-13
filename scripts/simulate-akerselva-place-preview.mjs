@@ -111,6 +111,10 @@ function probePeople(targets,oldPayloadHashes){
   const fullAudit=run(["run","audit:people-profile-canonical"]);
   result.commands.push(fullAudit);
   result.fullRepositoryClaimsPassed=fullAudit.status===0;
+  const anchorBaseline=run(["run","audit:people-of-places"]);
+  result.commands.push(anchorBaseline);
+  const baselineReport=read("reports/people-of-places-status.json");
+  result.anchorBaseline={status:anchorBaseline.status,summary:baselineReport.summary,weakAnchors:baselineReport.peopleWithoutStrongAnchor};
   manifest.files.push(...people.map(x=>x.rel));
   fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),JSON.stringify(manifest,null,2)+"\n");
   checked(["run","civication:history-people:build"]);
@@ -122,7 +126,14 @@ function probePeople(targets,oldPayloadHashes){
   const newAttr=afterAttr.filter(x=>ids.has(x.personId));
   result.attributions={oldRows:beforeAttr.length,newRows:afterAttr.length,added:newAttr.map(x=>x.personId),oldUnchanged:canonical(afterAttr.filter(x=>!ids.has(x.personId)))===canonical(beforeAttr)};
   ensure(result.attributions.oldUnchanged&&newAttr.length===3&&people.filter(x=>x.person.image).every(x=>newAttr.some(y=>y.personId===x.id&&y.file===x.person.image)),"attribution parity");
-  checked(["run","audit:people-of-places"]);
+  const anchorAudit=run(["run","audit:people-of-places"]);
+  result.commands.push(anchorAudit);
+  const afterAnchorReport=read("reports/people-of-places-status.json");
+  result.anchorAudit={status:anchorAudit.status,summary:afterAnchorReport.summary,weakAnchors:afterAnchorReport.peopleWithoutStrongAnchor};
+  const candidateIds=new Set(people.map(x=>x.id));
+  ensure(!(afterAnchorReport.peopleWithoutStrongAnchor||[]).some(x=>candidateIds.has(x.personId)),"target missing primary anchor");
+  ensure(Number(afterAnchorReport.summary.invalidPlaceRefs)===0&&Number(afterAnchorReport.summary.duplicatePeopleIds)===0,"invalid People references or duplicates");
+  result.fullRepositoryAnchorPassed=anchorAudit.status===0;
   checked(["run","place-open:build"]);
   checked(["run","place-open:check"]);
   const global=fs.readdirSync(path.join(ROOT,"data/runtime/people-all")).filter(x=>/^part-\d+\.json$/.test(x)).flatMap(x=>read("data/runtime/people-all/"+x));
@@ -136,8 +147,8 @@ function probePeople(targets,oldPayloadHashes){
   result.existingPayloadsUnchanged=[...oldPayloadHashes].every(([id,h])=>exists(payloadFor(id))&&digest(payloadFor(id))===h);
   ensure(result.existingPayloadsUnchanged,"existing place payload changed");
   result.integrationPassed=true;
-  result.passed=result.fullRepositoryClaimsPassed===true;
-  if(!result.passed)result.blocker="Full repository People claims gate failed; disposable integration evidence does not authorize publication.";
+  result.passed=result.fullRepositoryClaimsPassed===true&&result.fullRepositoryAnchorPassed===true;
+  if(!result.passed)result.blocker="Full repository People claims or anchor gate failed; disposable integration evidence does not authorize publication.";
  }catch(e){result.passed=false;result.integrationPassed=false;result.error=e.stack||String(e)}
  finally{fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),original)}
  result.manifestRestored=fs.readFileSync(path.join(ROOT,PEOPLE_MANIFEST)).equals(original);
