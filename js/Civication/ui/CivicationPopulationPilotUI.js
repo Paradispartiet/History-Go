@@ -137,6 +137,15 @@ function refresh(){
     if(population.membershipIndex.conflicts.length){const p=doc.createElement("p");p.textContent=population.membershipIndex.conflicts.length+" avtalekonflikter krever ny vurdering.";section.appendChild(p);}
     net.appendChild(section);
    }
+   if(population.socialNeeds?.ok){
+    const section=doc.createElement("section");section.id="civiPopulationSocialNeeds";
+    const h=doc.createElement("h5");h.textContent="Sunnivas individuelle testbehov";section.appendChild(h);
+    const n=population.socialNeeds;
+    const p=doc.createElement("p");p.textContent="Overskudd: "+n.energy+"/100. Sosialt behov: "+n.social_need+"/100. Registrerte sosiale erfaringer: "+n.social_count+".";section.appendChild(p);
+    const i=doc.createElement("p");i.textContent=n.interests.map(x=>x.topic+": "+x.weight+"/100").join(" · ");section.appendChild(i);
+    const state=doc.createElement("p");state.textContent=n.initiative==="rest_first"?"Hvile prioriteres.":n.initiative==="seek_contact"?"Ønsker sosial kontakt.":"Balanserte behov.";section.appendChild(state);
+    const note=doc.createElement("p");note.textContent="Fiktive modellverdier basert på registrerte erfaringer og en definert starttilstand, ikke en psykologisk vurdering.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);
