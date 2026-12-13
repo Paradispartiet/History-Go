@@ -13,7 +13,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
  fs.mkdirSync(output,{recursive:true});
  const url=origin+"/Civication.html?populationPilot=1";
  const ready=async()=>{
-  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===70,{},{timeout:90000});
+  await page.waitForFunction(()=>window.CIVICATION_POPULATION_INVITATIONS_ENABLED===true&&window.CivicationPopulationRuntimeAdapter?.getPilotStatus?.().candidates===72,{},{timeout:90000});
   await page.locator("#civiPopulationPilot").waitFor({timeout:15000});
  };
  const arrive=async(day,minute=600,place="st_hanshaugen_park",phase="forenoon")=>page.evaluate(({d,minute,place,phase})=>{
@@ -119,6 +119,15 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   await arrive(130,1080,"daelenenga_idrettspark","evening");await martin.click();
   await section.getByRole("button",{name:"Martin El-Sayed",exact:true}).waitFor();
   assert.equal(await martin.count(),0,"football greeting cannot repeat");
+  const robin=section.getByRole("button",{name:"Hils på Robin Shah",exact:true});
+  await arrive(132,839,"nasjonalmuseet","afternoon");assert.equal(await robin.count(),0);
+  await arrive(132,840,"nasjonalmuseet","afternoon");await robin.click();
+  await section.getByRole("button",{name:"Robin Shah",exact:true}).waitFor();
+  assert.equal(await robin.count(),0,"museum greeting cannot repeat");
+  const markus=section.getByRole("button",{name:"Hils på Markus Karimi",exact:true});
+  await arrive(133,900,"operahuset","afternoon");await markus.click();
+  await section.getByRole("button",{name:"Markus Karimi",exact:true}).waitFor();
+  assert.equal(await markus.count(),0,"opera greeting cannot repeat");
   await page.goto(origin+"/Civication.html",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>!!window.CivicationFriendMessages,{},{timeout:90000});
   assert.equal(await page.locator("#civiPopulationPilot").count(),0);
