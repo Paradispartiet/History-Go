@@ -233,7 +233,10 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const agreement=followup?.ok&&social?.agreement?social.agreement({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,enabled:true,population,timeline:w.CivicationPopulationTimeline,choice:w.CivicationPopulationCultureChoice}):null;
   const secondActivity=getAgreedCultureExecution(agreement);
   const secondConversation=agreement?.ok&&social?.secondConversation?social.secondConversation({engine:w.CivicationRelationshipEngine,storage:w.localStorage,clockMinute:getAbsoluteMinute(),rows,secondActivity,enabled:true,population,timeline:w.CivicationPopulationTimeline,choice:w.CivicationPopulationCultureChoice}):null;
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,live_activation:false,relationship_change:false,send_invitation:false};
+  const networkEngine=w.CivicationPopulationSocialNetwork;
+  const socialNetwork=networkEngine?.replayRehearsal?.({engine:w.CivicationRelationshipEngine,population,clockMinute:getAbsoluteMinute(),enabled:true,conversation,followup,secondConversation})||null;
+  const networkOpportunities=networkEngine?.opportunities?.({source,population,enabled:true})||null;
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
