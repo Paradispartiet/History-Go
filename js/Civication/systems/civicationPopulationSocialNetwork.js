@@ -140,6 +140,18 @@ const additionalArrivalFixtures=Object.freeze([
     "id": "fixture_samira_eirik_birds_20261219",
     "key": "birds",
     "private_review": "Fiktiv klarering: Eirik har ikke legevakt denne lørdagen; Samiras koravtale berøres ikke."
+  },
+  {
+    "members": ["candidate_health_b04_008","candidate_public_b05_009"],
+    "date": "2026-12-22",
+    "start": 14040,
+    "place": "deichman_bjorvika",
+    "arena": "deichman_bjorvika",
+    "topic": "poesi",
+    "id": "fixture_leila_sunniva_poetry_20261222",
+    "key": "poetry_followup",
+    "requires": "fixture_leila_sunniva_poetry_20261215",
+    "private_review": "Fiktiv klarering: Leila har ingen ekstravakt; Sunniva har valgt samme rutinevindu. Begge ønsker en kort samtale etter forrige møte."
   }
 ]);
 function reviewWindows(input){
@@ -210,6 +222,7 @@ function additionalArrivalInteractions(input){
  const out=[];
  for(const spec of additionalArrivalFixtures){
   if(clockMinute<spec.start+5)continue;
+  if(spec.requires&&!out.some(r=>r.id===spec.requires))continue;
   const interaction={id:spec.id,members:spec.members.slice(),mode:"fictional_test_only",initiator_id:spec.members[0],respondent_id:spec.members[1],start_minute:spec.start,end_minute:spec.start+5,location_id:"place:"+spec.arena,topic:spec.topic,response:"reply",completed:true,availability_reviewed:true,player_required:false};
   const key="hg_civi_population_social_arrival_v1:"+anchor+":"+spec.key;
   try{
