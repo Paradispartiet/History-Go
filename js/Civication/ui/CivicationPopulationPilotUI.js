@@ -80,6 +80,9 @@ function refresh(){
    const h=doc.createElement("h5");h.textContent="Karakterenes sosiale nettverk";net.appendChild(h);
    const stats=doc.createElement("p");stats.textContent=population.networkOpportunities.profile_count+" karakterprofiler. "+population.networkOpportunities.opportunities.length+" mulige interesseforbindelser – ikke bekreftede vennskap.";net.appendChild(stats);
    for(const r of population.socialNetwork.relations){const p=doc.createElement("p");p.dataset.npcRelation="true";p.textContent=r.members.map(m=>m.name).join(" og ")+": "+r.stageLabel+". Samtaler: "+r.historyCount+".";net.appendChild(p);}
+   if(population.meetingPlan?.ok){
+    const plan=doc.createElement("p");plan.id="civiPopulationMeetingPlan";plan.textContent=population.meetingPlan.pairs.length+" vurderte karakterpar. "+population.meetingPlan.windows.length+" mulige møtevinduer de neste sju spilldagene. Arena, adgang og tilgjengelighet er ikke bekreftet.";net.appendChild(plan);
+   }
    area.appendChild(net);
   }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
