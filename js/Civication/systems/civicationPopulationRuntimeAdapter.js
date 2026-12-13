@@ -259,8 +259,9 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const dailyRhythm=networkEngine?.rehearsalDailyRhythm?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,cyclingCircle,enabled:true})||null;
   const weeklyRhythm=networkEngine?.rehearsalWeek?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,cyclingCircle,enabled:true})||null;
   const householdReferences=networkEngine?.rehearsalHouseholds?.({source,config:householdConfig,calculator:w.CivicationNokBudget,weeklyRhythm,enabled:true})||null;
+  const monthlyHouseholds=networkEngine?.rehearsalMonth?.({source,config:householdConfig,calculator:w.CivicationNokBudget,clockMinute:now,anchor,enabled:true})||null;
   const socialPriorities=networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true,needs:weeklyRhythm?.ok?weeklyRhythm.rows[0].needs:dailyRhythm?.ok?dailyRhythm.needs:socialNeeds})||null;
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,householdReferences,live_activation:false,relationship_change:false,send_invitation:false};
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,householdReferences,monthlyHouseholds,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
