@@ -78,10 +78,19 @@ export function checkPeopleDelta(before,after,expectedIds){
  const duplicates=next.filter((x,i)=>next.findIndex(y=>y.id===x.id)!==i).map(x=>x.id);
  return {before:old.length,after:next.length,added,oldUnchanged,duplicates,passed:oldUnchanged&&!duplicates.length&&expectedIds.every(id=>!oldIds.has(id))&&added.length===target.size&&added.every(id=>target.has(id))&&after.person_count===next.length};
 }
+export function compareAttributions(before,after){
+ const key=x=>JSON.stringify([x.personId,x.file]);
+ const prior=new Map(before.map(x=>[key(x),x])),next=new Map(after.map(x=>[key(x),x]));
+ const missing=before.filter(x=>!next.has(key(x))).map(x=>({personId:x.personId,file:x.file}));
+ const added=after.filter(x=>!prior.has(key(x))).map(x=>({personId:x.personId,file:x.file}));
+ const changed=after.filter(x=>prior.has(key(x))&&canonical(prior.get(key(x)))!==canonical(x)).map(x=>({personId:x.personId,file:x.file}));
+ const unique=prior.size===before.length&&next.size===after.length;
+ return {before:before.length,after:after.length,missing,added,changed,unique,identical:unique&&!missing.length&&!added.length&&!changed.length};
+}
 // Run inside the temporary Place manifest overlay, never in production.
 // Source readiness is intentionally not promoted: this checks integration only.
 function probePeople(targets,oldPayloadHashes){
- const manifest=read(PEOPLE_MANIFEST),before=read(PEOPLE_INDEX),original=fs.readFileSync(path.join(ROOT,PEOPLE_MANIFEST)),beforeAttr=read(ATTRIBUTIONS);
+ const manifest=read(PEOPLE_MANIFEST),before=read(PEOPLE_INDEX),original=fs.readFileSync(path.join(ROOT,PEOPLE_MANIFEST)),beforeAttr=read(ATTRIBUTIONS),originalAttributions=fs.readFileSync(path.join(ROOT,ATTRIBUTIONS));
  const result={status:"temporary_people_manifest_probe",publication_allowed:false,targets:[],commands:[]};
  const checked=(args)=>{const r=run(args);result.commands.push(r);ensure(r.status===0,args.join(" ")+" failed")};
  try{
@@ -115,6 +124,11 @@ function probePeople(targets,oldPayloadHashes){
   result.commands.push(anchorBaseline);
   const baselineReport=read("reports/people-of-places-status.json");
   result.anchorBaseline={status:anchorBaseline.status,summary:baselineReport.summary,weakAnchors:baselineReport.peopleWithoutStrongAnchor};
+  // First regenerate using the unchanged People manifest, distinguishing
+  // inherited attribution drift from any regression caused by these four candidates.
+  checked(["run","people:images:attributions:write"]);
+  const regeneratedBaseline=read(ATTRIBUTIONS);
+  result.attributionBaseline=compareAttributions(beforeAttr,regeneratedBaseline);
   manifest.files.push(...people.map(x=>x.rel));
   fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),JSON.stringify(manifest,null,2)+"\n");
   checked(["run","civication:history-people:build"]);
@@ -124,8 +138,16 @@ function probePeople(targets,oldPayloadHashes){
   checked(["run","people:images:attributions:write"]);
   const afterAttr=read(ATTRIBUTIONS),ids=new Set(people.map(x=>x.id));
   const newAttr=afterAttr.filter(x=>ids.has(x.personId));
-  result.attributions={oldRows:beforeAttr.length,newRows:afterAttr.length,added:newAttr.map(x=>x.personId),oldUnchanged:canonical(afterAttr.filter(x=>!ids.has(x.personId)))===canonical(beforeAttr)};
-  ensure(result.attributions.oldUnchanged&&newAttr.length===3&&people.filter(x=>x.person.image).every(x=>newAttr.some(y=>y.personId===x.id&&y.file===x.person.image)),"attribution parity");
+  const untouched=afterAttr.filter(x=>!ids.has(x.personId));
+  const candidateDelta=compareAttributions(regeneratedBaseline,untouched);
+  const storedDelta=compareAttributions(beforeAttr,untouched);
+  const expectedPortraits=people.filter(x=>x.person.image);
+  const candidateParity=newAttr.length===expectedPortraits.length&&expectedPortraits.every(x=>newAttr.some(y=>y.personId===x.id&&y.file===x.person.image&&y.sourcePage===x.person.imageMeta.sourcePage&&y.license===x.person.imageMeta.license&&y.licenseUrl===x.person.imageMeta.licenseUrl));
+  result.attributions={oldRows:beforeAttr.length,newRows:afterAttr.length,added:newAttr.map(x=>x.personId),candidateDelta,storedDelta,candidateParity};
+  ensure(candidateDelta.identical&&candidateParity,"candidate attribution regression");
+  result.fullRepositoryAttributionsPassed=result.attributionBaseline.identical&&storedDelta.identical;
+  // The inherited drift remains a blocking gate; never use the regenerated
+  // file for publication if it removes or changes previously recorded credits.
   const anchorAudit=run(["run","audit:people-of-places"]);
   result.commands.push(anchorAudit);
   const afterAnchorReport=read("reports/people-of-places-status.json");
@@ -147,11 +169,12 @@ function probePeople(targets,oldPayloadHashes){
   result.existingPayloadsUnchanged=[...oldPayloadHashes].every(([id,h])=>exists(payloadFor(id))&&digest(payloadFor(id))===h);
   ensure(result.existingPayloadsUnchanged,"existing place payload changed");
   result.integrationPassed=true;
-  result.passed=result.fullRepositoryClaimsPassed===true&&result.fullRepositoryAnchorPassed===true;
-  if(!result.passed)result.blocker="Full repository People claims or anchor gate failed; disposable integration evidence does not authorize publication.";
+  result.passed=result.fullRepositoryClaimsPassed===true&&result.fullRepositoryAnchorPassed===true&&result.fullRepositoryAttributionsPassed===true;
+  if(!result.passed)result.blocker="Full repository People claims, anchor or attribution gate failed; disposable integration evidence does not authorize publication.";
  }catch(e){result.passed=false;result.integrationPassed=false;result.error=e.stack||String(e)}
- finally{fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),original)}
+ finally{fs.writeFileSync(path.join(ROOT,PEOPLE_MANIFEST),original);fs.writeFileSync(path.join(ROOT,ATTRIBUTIONS),originalAttributions)}
  result.manifestRestored=fs.readFileSync(path.join(ROOT,PEOPLE_MANIFEST)).equals(original);
+ result.attributionsRestored=fs.readFileSync(path.join(ROOT,ATTRIBUTIONS)).equals(originalAttributions);
  return result;
 }
 
@@ -192,7 +215,7 @@ function main(){
     report.targets.push(result);
    }
    report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
-   if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored;}
+   if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored&&report.stages.peoplePreview.attributionsRestored;}
    if(!report.technical_pass)process.exitCode=1;
   }finally{fs.writeFileSync(path.join(ROOT,MANIFEST),beforeManifest)}
  }catch(e){report.error=e.stack||String(e);report.technical_pass=false;process.exitCode=1}

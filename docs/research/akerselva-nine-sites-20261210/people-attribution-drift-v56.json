@@ -1,0 +1,33 @@
+{
+  "status": "v56_attribution_drift_probe_prepared_not_run",
+  "baseline": "d05072674536f0828e5ddbb16a00c4e532dd892a",
+  "verifiedRun": 49152345081,
+  "priorResults": {
+    "newPeopleClaimValidation": 4,
+    "existingCivicationPreserved": 1453,
+    "newCivication": 1457,
+    "storedAttributions": 288,
+    "regeneratedWithCandidates": 266,
+    "addedCandidateAttributions": 3,
+    "netExistingAttributionLoss": 25,
+    "globalClaimErrors": 34
+  },
+  "existingAnchorBlockers": [
+    "jan_garbarek",
+    "aurora",
+    "sigrid",
+    "sam_eyde_industriutbygger",
+    "kristian_birkeland_teknologi_og_industri"
+  ],
+  "confirmedExamplesOfMissingCanonicalImageMeta": [
+    "alexander_lange_kielland",
+    "anton_ronneberg",
+    "otto_sverdrup"
+  ],
+  "limitations": [
+    "Net loss of 25 is not a full identified removal list; V56 computes exact missing, added, changed keys before and after candidate overlay.",
+    "Existing unverified person-place associations must not be invented.",
+    "Retain all global gates, restore original attribution bytes and manifest, continue only disposable runtime diagnostics.",
+    "No active data changed."
+  ]
+}
