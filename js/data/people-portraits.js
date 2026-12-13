@@ -2,6 +2,41 @@
   "use strict";
 
   const portraits = {
+    "gregor_schlierenzauer": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:20150927_FIS_Summer_Grand_Prix_Hinzenbach_4650.jpg",
+      "credit": "Ailura",
+      "license": "CC BY-SA 3.0 at",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "marjo_matikainen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Marjomatikainenkalstr%C3%B6m.jpg",
+      "credit": "Motopark",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "martin_koch": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Martin_Koch_(2011)_cropped.jpg",
+      "credit": "Sławek (foto), César (utsnitt)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "matti_hautamaki": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Matti_Hautam%C3%A4ki_FIN.JPG",
+      "credit": "Bjoertvedt",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "toni_nieminen": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Toni_Nieminen_(FIN)_1992.jpg",
+      "credit": "Ukjent fotograf / Lahti bymuseum (Finna)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
     "ernst_vettori": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Ernst_Vettori_(AUT)_2016.jpg",
       "credit": "Ailura",
