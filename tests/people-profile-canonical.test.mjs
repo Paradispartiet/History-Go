@@ -224,3 +224,16 @@ test('repository audit validates the canonical framework without requiring pilot
   const result = auditRepository(root, { now: new Date('2026-07-27T12:00:00Z') });
   assert.deepEqual(result.errors, []);
 });
+
+test('historical names containing bor do not trigger a current residence claim', () => {
+  const { profile, document, claimsPath } = fixture();
+  profile.desc = 'Personen arbeidet sammen med Bendik Kaltenborn.';
+  profile.popupDesc = 'Personen studerte i Göteborg. Personen spilte Eilert Løvborg.';
+  assert.deepEqual(validatePeopleClaimsDocument(document, profile, { claimsPath }), []);
+});
+
+test('actual residence remains subject to the current claim requirement', () => {
+  const { profile, document, claimsPath } = fixture();
+  profile.desc = 'Test Person bor i Oslo.';
+  assert.ok(validatePeopleClaimsDocument(document, profile, { claimsPath }).some(error => /nåtidspåstand/.test(error)));
+});

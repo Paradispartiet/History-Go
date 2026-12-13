@@ -62,7 +62,12 @@ export function splitSentences(value) {
 
 function containsTerm(sentence, terms) {
   const lower = sentence.toLocaleLowerCase('nb');
-  return terms.some((term) => lower.includes(term));
+  return terms.some((term) => {
+    // "bor" must be a verb, not part of a name such as Kaltenborn,
+    // Göteborg or Løvborg. Preserve all other existing term checks.
+    if (term === 'bor') return /(?:^|[^\p{L}\p{M}\p{N}_])bor(?=$|[^\p{L}\p{M}\p{N}_])/u.test(lower);
+    return lower.includes(term);
+  });
 }
 
 function daysBetween(later, earlier) {
