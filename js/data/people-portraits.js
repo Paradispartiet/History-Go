@@ -2,6 +2,27 @@
   "use strict";
 
   const portraits = {
+    "aud_schonemann": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Aud_Sch%C3%B8nemann_1970_(cropped).jpeg",
+      "credit": "Rigmor Dahl Delphin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "bokken_lasson": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bokken_Lasson_TM_T01046a.jpg",
+      "credit": "Ukjent fotograf / Oslo Museum (TM.T01046a)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
+    "gustav_berg_jaeger": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gustav_Berg-J%C3%A6ger_i_Kringkastingsselskapet_AS_1925_-_Wilse_-_NF.WB_19287.jpg",
+      "credit": "Anders Beer Wilse / Norsk Folkemuseum (NF.WB 19287)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP."
+    },
     "torbjorn_yggeseth": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Torbj%C3%B8rn_Yggeseth_1960b.jpg",
       "credit": "UPI",
