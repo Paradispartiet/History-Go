@@ -1,6 +1,7 @@
 // Deterministic, per-occurrence selection proposal. No booking, persistence, or runtime side effects.
 (function(scope,factory){if(typeof module!=="undefined"&&module.exports)module.exports=factory(require("./civicationPopulationCultureFlex.js"));else if(scope)scope.CivicationPopulationCultureChoice=factory(scope.CivicationPopulationCultureFlex);})(typeof window!=="undefined"?window:null,function(flex){
 "use strict";
+/** @param {{candidate?: any, occurrence?: any, options?: any[], timeline?: any[], clockMinute?: number, preferences?: any, history?: any, priorChoice?: any}} [input] @param {{plan: Function}} [flex] */
 function choose({candidate,occurrence,options,timeline,clockMinute,preferences,history,priorChoice=null}={},flex){
  const txt=x=>typeof x==="string"&&x.trim().length>0;
  const int=x=>Number.isSafeInteger(x)&&x>=0;
