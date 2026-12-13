@@ -99,3 +99,24 @@ test("circle membership cannot be retroactively created after its window",()=>{c
 test("missed recurring meeting produces no relationship effect",()=>{const f=circleFixture();assert.ok(poetryCircle({...f.input,clockMinute:15495}).ok);const r=poetryCircle({...f.input,clockMinute:25580});assert.equal(r.status,"held");assert.deepEqual(r.interactions,[]);});
 test("a conflicting routine blocks recurrence without erasing membership",()=>{const f=circleFixture();const r=poetryCircle({...f.input,clockMinute:15495,timeline:{occurrences:(...args)=>[...timelinePlan.occurrences(...args),...(args[2]===18?[{candidate_id:"candidate_health_b04_008",start_absolute_minute:25550,end_absolute_minute:25570}]:[])]}});assert.equal(r.status,"held");assert.equal(r.reason,"routine_conflict");assert.equal(r.charter.members.length,3);assert.equal(f.bag.size,5);});
 test("disabled circle simulation cannot create membership",()=>{const f=circleFixture();assert.equal(poetryCircle({...f.input,clockMinute:15495,enabled:false}).ok,false);assert.equal(f.bag.size,4);});
+
+const {repeatGarden,interestCircles}=require("../js/Civication/systems/civicationPopulationSocialNetwork.js");
+const outdoorReview=(fromDay,throughDay)=>reviewWindows({...gardenReviewInput,meetingBindings:extendedBindings,plan:planMeetings({...planInput,fromDay,throughDay})});
+function outdoorCircleFixture(){
+ const bag=new Map(),storage={getItem:k=>bag.get(k)??null,setItem:(k,v)=>bag.set(k,v)};
+ const base={storage,anchor:planInput.anchor,enabled:true,population:planInput.population};
+ const garden=gardenInteraction({...base,clockMinute:665,review:outdoorReview(1,7)});
+ const first=additionalArrivalInteractions({...base,clockMinute:9215,review:outdoorReview(1,7)});
+ const second=additionalArrivalInteractions({...base,clockMinute:19295,review:outdoorReview(8,14)});
+ const g2=repeatGarden({...base,clockMinute:20825,review:outdoorReview(15,21)});
+ const network=(t,arr)=>replayRehearsal({...replayInput,clockMinute:t,garden,additionalInteractions:arr,conversation:outcome(1),followup:outcome(2),secondConversation:outcome(3)});
+ const secondActivity=["candidate_health_b04_006","candidate_culture_b06_017"].map(candidate_id=>({candidate_id,status:"completed",completed:2,live_activation:false}));
+ const circles=(t,arr,extra={})=>interestCircles({...base,clockMinute:t,network:network(t,arr),secondActivity,secondConversation:outcome(3),...extra});
+ return {bag,base,garden,first,second,g2,circles};
+}
+test("three independent circles form only with completed social history and exact fictional consent",()=>{const f=outdoorCircleFixture();assert.ok(f.garden);assert.ok(f.g2);assert.equal(f.first.length,1);assert.equal(f.second.length,2);assert.equal(f.circles(15690,f.first).circles.length,1);assert.equal(f.circles(19295,f.second).circles.length,2);const result=f.circles(20825,[...f.second,f.g2]);assert.deepEqual(result.circles.map(c=>c.name),["Filmklubben","Fuglekretsen","Hagekretsen"]);assert.equal(result.circles[2].weekly_preference.every_weeks,2);assert.ok(result.circles.every(c=>c.members.length===2&&!c.live_activation&&!c.send_invitation));assert.deepEqual(f.circles(26000,[...f.second,f.g2]),result);});
+test("film membership requires both completed second activities",()=>{const f=outdoorCircleFixture();assert.equal(f.circles(15690,f.first,{secondActivity:[]}).circles.length,0);});
+test("outdoor recurrence needs earlier persisted conversation",()=>{const f=outdoorCircleFixture(),bag=new Map(),base={...f.base,storage:{getItem:k=>bag.get(k)??null,setItem:(k,v)=>bag.set(k,v)}};assert.equal(repeatGarden({...base,clockMinute:20825,review:outdoorReview(15,21)}),null);assert.deepEqual(additionalArrivalInteractions({...base,clockMinute:19295,review:outdoorReview(8,14)}),[]);});
+test("garden repeat cannot be created after missed window",()=>{const f=outdoorCircleFixture();f.bag.delete("hg_civi_population_social_garden_repeat_v1:2026-12-13");assert.equal(repeatGarden({...f.base,clockMinute:20830,review:outdoorReview(15,21)}),null);});
+test("garden repeat cannot use family-week review",()=>{const f=outdoorCircleFixture();f.bag.delete("hg_civi_population_social_garden_repeat_v1:2026-12-13");assert.equal(repeatGarden({...f.base,clockMinute:20825,review:outdoorReview(8,14)}),null);});
+test("disabled circles have no effect",()=>{const f=outdoorCircleFixture();assert.equal(f.circles(20825,[...f.second,f.g2],{enabled:false}).ok,false);});
