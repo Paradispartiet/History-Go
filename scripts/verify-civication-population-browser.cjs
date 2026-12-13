@@ -222,6 +222,7 @@ const origin=process.env.CIVICATION_TEST_ORIGIN||"http://127.0.0.1:8765";
   const network=culture.locator("#civiPopulationSocialNetwork");
   assert.match(await network.innerText(),/108 karakterprofiler/);
   assert.match(await network.innerText(),/229 mulige interesseforbindelser/);
+  assert.match(await network.locator("#civiPopulationMeetingPlan").innerText(),/229 vurderte karakterpar.*mulige møtevinduer/);
   assert.equal(await network.locator("[data-npc-relation]").count(),1);
   assert.match(await network.locator("[data-npc-relation]").innerText(),/vennlig kontakt.*Samtaler: 3/);
   await page.screenshot({path:output+"/culture-rehearsal.png",fullPage:true});
