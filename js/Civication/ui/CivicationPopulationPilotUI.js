@@ -48,6 +48,14 @@ function refresh(){
    const relation=doc.createElement("p");relation.textContent="Relasjon mellom karakterene: "+population.conversation.stageLabel+". Samtaler: "+population.conversation.historyCount+".";chat.appendChild(relation);
    area.appendChild(chat);
   }
+  if(population?.followup?.ok){
+   const follow=doc.createElement("section");follow.id="civiPopulationCultureFollowup";
+   const heading=doc.createElement("h5");heading.textContent="Dagen etter – ny samtale";follow.appendChild(heading);
+   for(const line of population.followup.dialogue){const p=doc.createElement("p");p.textContent=line.speaker+": "+line.text;follow.appendChild(p);}
+   const status=doc.createElement("p");status.textContent="Relasjon mellom karakterene: "+population.followup.stageLabel+". Samtaler: "+population.followup.historyCount+".";follow.appendChild(status);
+   const proposal=doc.createElement("p");proposal.id="civiPopulationCultureProposal";proposal.textContent=population.followup.proposal.from+": "+population.followup.proposal.text+" Forslag – venter på arrangement og tilgjengelighet.";follow.appendChild(proposal);
+   area.appendChild(follow);
+  }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
  }
  const body=doc.createElement("div");body.innerHTML=card?context.card.render(card):dir.render(rows);section.appendChild(body);
