@@ -62,7 +62,7 @@
     return a;
   }
   let dialog, trigger, locationLabel, eventsList, cityButton, nearButton, locateButton, dateFilter;
-  let position = null, scope = "city", selectedPlace = "", generation = 0, previousFocus;
+  let position = null, scope = "city", selectedPlace = "", generation = 0, openEpoch = 0, previousFocus;
   function setScope(next) {
     scope = next; selectedPlace = "";
     cityButton.setAttribute("aria-pressed", String(next === "city"));
@@ -109,14 +109,16 @@
   }
   function locate() {
     if (!navigator.geolocation) { locationLabel.textContent = "Posisjon er ikke tilgjengelig. Du kan fortsatt se hele Oslo."; return; }
+    const epoch = openEpoch;
     locateButton.disabled = true;
     navigator.geolocation.getCurrentPosition(result => {
+      if (!dialog.open || epoch !== openEpoch) return;
       locateButton.disabled = false;
-      if (!dialog.open) return;
       position = { lat: result.coords.latitude, lon: result.coords.longitude };
       locationLabel.textContent = "Nærområdet: arrangementer innen 2 km fra posisjonen din (Oslo-pilot).";
       setScope("near");
     }, () => {
+      if (!dialog.open || epoch !== openEpoch) return;
       locateButton.disabled = false;
       locationLabel.textContent = "Kunne ikke hente posisjonen. Du kan fortsatt se hele Oslo.";
     }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
@@ -167,12 +169,14 @@
     main.append(events, news, discover);
     dialog.append(header, locationLabel, toolbar, main);
     document.body.append(dialog);
-    dialog.addEventListener("close", () => { generation++; position = null; trigger.setAttribute("aria-expanded", "false"); previousFocus?.focus(); });
+    dialog.addEventListener("close", () => { generation++; openEpoch++; position = null; trigger.setAttribute("aria-expanded", "false"); previousFocus?.focus(); });
     trigger.addEventListener("click", () => open());
   }
   function open(options = {}) {
     init();
     if (!dialog) return false;
+    const epoch = ++openEpoch;
+    locateButton.disabled = false;
     selectedPlace = area.eventPlaceIds.includes(options.placeId) ? options.placeId : "";
     scope = "city";
     position = null;
@@ -183,6 +187,12 @@
     if (!dialog.open) { previousFocus = document.activeElement; dialog.showModal(); }
     trigger.setAttribute("aria-expanded", "true");
     render();
+    // Only reuse an existing browser permission automatically; never prompt on open.
+    if (!selectedPlace && navigator.permissions?.query) {
+      navigator.permissions.query({ name: "geolocation" }).then(permission => {
+        if (permission.state === "granted" && epoch === openEpoch && dialog.open) locate();
+      }).catch(() => {});
+    }
     return true;
   }
   global.HGAreaPortal = { open, selectEvents, isCurrent, supportsPlace: id => area.eventPlaceIds.includes(id) };
