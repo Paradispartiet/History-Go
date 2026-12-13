@@ -22,12 +22,25 @@ function refresh(){
   button.addEventListener("click",()=>{const r=adapter.greet(op.eventId);feedback=r.ok?"Du hilste på "+op.name+".":"Møtet er ikke tilgjengelig nå.";refresh();});section.appendChild(button);
  }
  if(new URLSearchParams(w.location?.search||"").get("cultureRehearsal")==="1"){
-  const rehearsal=adapter.getCultureRehearsalStatus?.();
+  const population=adapter.getCultureRehearsalPopulation?.();
+  const rehearsal=population?.rows?.[0]||adapter.getCultureRehearsalStatus?.();
   const area=doc.createElement("section");area.id="civiPopulationCultureRehearsal";area.setAttribute("aria-label","Kulturliv – fiktiv test");
   const h=doc.createElement("h4");h.textContent="Kulturliv – fiktiv test";area.appendChild(h);
   const labels={scheduled:"Planlagt",outbound:"På vei til kino",attending:"På kino",returning:"På vei hjem",completed:"Gjennomført",calendar_mismatch:"Testkalenderen er ikke valgt",not_yet_scheduled:"Ikke planlagt ennå",held:"Testaktiviteten er stanset",unavailable:"Testaktiviteten er utilgjengelig"};
   const p=doc.createElement("p");p.id="civiPopulationCultureRehearsalStatus";p.textContent=labels[rehearsal?.status]||"Utilgjengelig";area.appendChild(p);
   if(rehearsal?.name){const details=doc.createElement("p");details.textContent=rehearsal.name+" – "+rehearsal.title+". Testbudsjett: "+(rehearsal.remaining_ore/100)+" kr. Gjennomført: "+rehearsal.completed+".";area.appendChild(details);}
+  for(const r of (population?.rows||[]).slice(1)){
+   if(!r.name)continue;
+   const item=doc.createElement("p");item.dataset.cultureCandidate=r.candidate_id;
+   const status=r.title==="Snøfall"&&r.status==="attending"?"På teater":r.title==="Snøfall"&&r.status==="outbound"?"På vei til teater":labels[r.status]||"Utilgjengelig";
+   item.textContent=r.name+" – "+r.title+". "+status+". Testbudsjett: "+(r.remaining_ore/100)+" kr. Gjennomført: "+r.completed+".";
+   area.appendChild(item);
+  }
+  for(const group of population?.sharedAttendance||[]){
+   const shared=doc.createElement("p");shared.dataset.sharedCultureEvent=group.event_id;
+   shared.textContent="Samme simulerte arrangement: "+group.members.join(" og ")+". Ingen automatisk relasjonsendring.";
+   area.appendChild(shared);
+  }
   const n=doc.createElement("p");n.textContent="Simulerte testverdier, ingen billett eller belastning av spillerens konto.";area.appendChild(n);section.appendChild(area);
  }
  const body=doc.createElement("div");body.innerHTML=card?context.card.render(card):dir.render(rows);section.appendChild(body);
