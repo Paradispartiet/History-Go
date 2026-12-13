@@ -2,6 +2,22 @@
   "use strict";
 
   const portraits = {
+    "arpad_szenes": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%C3%81rp%C3%A1d_Szenes_Busto_na_Esta%C3%A7%C3%A3o_do_Metro_do_Rato_01.jpg",
+      "credit": "GualdimG (foto av bysten i Rato)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP.",
+      "assetKind": "illustration"
+    },
+    "karl_xii": {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Copy_Charles_XII_-_Nationalmuseum_-_17886.png",
+      "credit": "Hyacinthe Rigauds verksted / Nationalmuseum (NM 883)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "modification": "Størrelsestilpasset uten oppskalering og konvertert til WebP.",
+      "assetKind": "illustration"
+    },
     "ulrik_frederik_gyldenlove": {
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Frans_van_Mieris_(I)_-_Portr%C3%A6t_af_grev_Ulrik_Frederik_Gyldenl%C3%B8ve_(1638-1704)%2C_1662%2C_KMSsp565.jpg",
       "credit": "Frans van Mieris den eldre / Statens Museum for Kunst (KMSsp565)",
