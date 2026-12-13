@@ -1,16 +1,15 @@
 {
-  "status": "candidate_source_repair_not_activated",
+  "status": "candidate_source_repair_with_identity_audit_pending",
   "baseline": "74bbafb2cececaa74ac74ae6c6eb406ccfc889f8",
   "anchors": [
     {
       "id": "jan_garbarek",
-      "placeId": "sentrum_scene",
+      "placeId": "gamlebyen_skole",
       "sources": [
-        "https://www.jazzarkivet.no/component/content/category/14-jazz-i-norge",
-        "https://www.dagbladet.no/kultur/alltid-underveis/63022234",
+        "https://salt-peanuts.eu/youtube/gamlebyen-1962/",
         "https://snl.no/Jan_Garbarek"
       ],
-      "evidence": "Jan Garbarek deltok som 15-åring i amatørjazz-NM i Sentrum kino, dagens Sentrum Scene, 25. november 1962. Kvartetten hans vant konkurransens moderne klasse, og Garbarek fikk første solistpris. Mesterskapet ble et viktig springbrett inn i det profesjonelle jazzmiljøet."
+      "evidence": "Et bevart NRK-opptak fra jazzkjelleren på Gamlebyen skole dokumenterer Jan Garbareks kvartett i jazzmiljøet rundt ungdomsklubben i 1962. Jazzskolen ble drevet av Arild Wickstrøm og Bjørn Johansen. Samme år vant Garbarek både solistpris og orkesterpris i NM for amatørjazzmusikere. Jazzkjelleren gir dermed en konkret inngang til hans tidlige musikerliv."
     },
     {
       "id": "aurora",
@@ -37,22 +36,43 @@
         "https://www.hydro.com/no/no/media/nyheter/2023/120-ar-siden-hydros-viktigste-middagsselskap/"
       ],
       "evidence": "Oslo Byes Vel og Hydro dokumenterer møtet mellom Kristian Birkeland og Sam Eyde 13. februar 1903 ved Bolteløkka allé 10, og minneskiltets avduking i 2023. Ingen ny Akerselva-tilknytning er påstått."
+    },
+    {
+      "id": "sam_eyde",
+      "placeId": "bla_skilt_eyde_birkeland_bolteloekka_alle_10",
+      "relationship": "secondary; preserve villa_grande primary",
+      "sources": [
+        "https://www.oslobyesvel.no/kalender/skiltavduking-eyde-og-birkeland/2",
+        "https://www.hydro.com/no/no/media/nyheter/2023/120-ar-siden-hydros-viktigste-middagsselskap/"
+      ],
+      "evidence": "Named first meeting and memorial plaque documented by Oslo Byes Vel and Hydro."
     }
   ],
   "remaining": [
     {
       "id": "sam_eyde_industriutbygger",
       "canonicalCandidate": "sam_eyde",
-      "source": [
-        "https://www.oslobyesvel.no/kalender/skiltavduking-eyde-og-birkeland/2",
-        "https://www.hydro.com/no/no/media/nyheter/2023/120-ar-siden-hydros-viktigste-middagsselskap/"
-      ],
-      "action": "Audit all saved ID references and role schema before reusing existing canonical record and migrating duplicate; do not create another person or invent an Akerselva link."
+      "action": "Inventory repository references before moving legacy role record. Preserve ID and role data until migration contract is verified; no removal in this candidate."
     }
   ],
   "limitations": [
     "Existing images and person IDs unchanged. Existing music image provenance not reviewed.",
     "Source files only; derived Civication and Place-open data require regeneration and complete CI.",
     "Birkeland legacy business schema preserved; provenance evidence held in this report."
-  ]
+  ],
+  "sourceConflict": {
+    "id": "jan_garbarek",
+    "issue": "NM venue",
+    "sources": [
+      {
+        "url": "https://www.dagbladet.no/kultur/alltid-underveis/63022234",
+        "venue": "Sentrum kino"
+      },
+      {
+        "url": "https://oslobilder.no/ARB/AAB-118819?count=18606&fuzzy=1&page=12&pos=1097&query=%22Oslo+kommune%22&rows=96&search_context=1&sort_by=identifier&without_pictures=1",
+        "venue": "Klingenberg kino (catalog search excerpt; full record not accessible in this session)"
+      }
+    ],
+    "decision": "Do not attach person to uncertain competition venue. Direct recorded school association instead."
+  }
 }
