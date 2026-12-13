@@ -1,13 +1,13 @@
 {
   "schema": "fish-pulse-6-editorial-review-v1",
-  "status": "draft_pending_integration",
+  "status": "taxonomy_ids_complete_pending_synonym_and_runtime_review",
   "date": "2026-12-13",
   "source_register": "reports/fauna/fish-coverage-pulse-6-20261213.json",
   "counts": {
     "records": 25,
-    "direct_species_pages": 21,
-    "linked_species_id_only": 1,
-    "numeric_id_pending": 3,
+    "direct_species_pages": 25,
+    "linked_species_id_only": 0,
+    "numeric_id_pending": 0,
     "regional_survey_records": 16,
     "quiz_drafts": 25,
     "card_drafts": 25,
@@ -15,7 +15,7 @@
   },
   "checks": {
     "unique_latin": 25,
-    "unique_ids": 22,
+    "unique_ids": 25,
     "quiz_valid": 25,
     "regional_evidence": 16
   },
@@ -353,12 +353,13 @@
     {
       "name": "Liten laksetobis",
       "latin": "Arctozenus risso",
-      "taxon_id": null,
-      "taxonomy_evidence": "name supported; numeric ID pending",
-      "source_url": "https://lister.artsdatabanken.no/naturtyper/2025/1203",
+      "taxon_id": 26200,
+      "taxonomy_evidence": "individual species page confirmed in this review",
+      "source_url": "https://artsdatabanken.no/arter/takson/26200",
       "additional_taxonomy_evidence": null,
       "known_aliases": [
-        "Arctozenus rissoi"
+        "Arctozenus rissoi",
+        "Notolepis rissoi"
       ],
       "regional_evidence": {
         "source_url": "https://www.hi.no/hi/nettrapporter/toktrapport-2026-3",
@@ -371,8 +372,12 @@
         "title": "Liten laksetobis",
         "latin": "Arctozenus risso",
         "habitat": "Saltvann",
-        "description": "Liten laksetobis er en marin fisk registrert i fangstene på reketoktet i Skagerrak og Norskerenna i 2025. Registreringen gjelder samlet toktområde, ikke en bestemt lokalitet.",
-        "status": "draft"
+        "description": "En langstrakt marin fisk som forekommer i Norskehavet, Barentshavet og ved Svalbard. Artsdatabanken oppgir funn av individer på 6–33 cm i Barentshavet.",
+        "status": "draft",
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/26200",
+          "https://lister.artsdatabanken.no/rodlisteforarter/2021/3852"
+        ]
       },
       "quiz_draft": {
         "question": "Hvilken art har det vitenskapelige navnet Arctozenus risso?",
@@ -382,16 +387,22 @@
           "Liten laksetobis"
         ],
         "correct_index": 2,
-        "source_url": "https://lister.artsdatabanken.no/naturtyper/2025/1203",
+        "source_url": "https://artsdatabanken.no/arter/takson/26200",
         "status": "draft"
       },
       "illustration_brief": {
         "status": "not_generated",
-        "reference": "https://lister.artsdatabanken.no/naturtyper/2025/1203",
+        "reference": "https://artsdatabanken.no/arter/takson/26200",
         "trait_note": "Lang, smal og sølvfarget kropp; kontroller finneplassering.",
         "requirement": "Use verified species-specific anatomy reference; lateral view, entire fish, neutral background; no generic substitution."
       },
-      "place_id": null
+      "place_id": null,
+      "redlist": {
+        "year": 2021,
+        "category": "LC",
+        "scope": "Norge",
+        "source_url": "https://lister.artsdatabanken.no/rodlisteforarter/2021/3852"
+      }
     },
     {
       "name": "Krokulke",
@@ -479,7 +490,7 @@
       "name": "Horngjel",
       "latin": "Belone belone",
       "taxon_id": 26316,
-      "taxonomy_evidence": "species page located",
+      "taxonomy_evidence": "individual species page confirmed in this review",
       "source_url": "https://artsdatabanken.no/arter/takson/26316",
       "additional_taxonomy_evidence": null,
       "known_aliases": [],
@@ -520,10 +531,12 @@
       "name": "Langhalet langebarn",
       "latin": "Lumpenus lampretaeformis",
       "taxon_id": 26532,
-      "taxonomy_evidence": "species page located",
+      "taxonomy_evidence": "individual species page confirmed in this review",
       "source_url": "https://artsdatabanken.no/arter/takson/26532",
       "additional_taxonomy_evidence": null,
-      "known_aliases": [],
+      "known_aliases": [
+        "Lumpenus lampraetaeformis"
+      ],
       "regional_evidence": {
         "source_url": "https://www.hi.no/hi/nettrapporter/toktrapport-2026-3",
         "table": "13.3",
@@ -560,11 +573,13 @@
     {
       "name": "Snyltefisk",
       "latin": "Echiodon drummondii",
-      "taxon_id": null,
-      "taxonomy_evidence": "name supported; numeric ID pending",
-      "source_url": "https://www.hi.no/hi/nettrapporter/toktrapport-2026-3",
+      "taxon_id": 83710,
+      "taxonomy_evidence": "individual species page confirmed in this review",
+      "source_url": "https://artsdatabanken.no/arter/takson/83710",
       "additional_taxonomy_evidence": null,
-      "known_aliases": [],
+      "known_aliases": [
+        "Echiodon drummondi"
+      ],
       "regional_evidence": {
         "source_url": "https://www.hi.no/hi/nettrapporter/toktrapport-2026-3",
         "table": "13.3",
@@ -576,8 +591,12 @@
         "title": "Snyltefisk",
         "latin": "Echiodon drummondii",
         "habitat": "Saltvann",
-        "description": "Snyltefisk er en marin fisk registrert i fangstene på reketoktet i Skagerrak og Norskerenna i 2025. Registreringen gjelder samlet toktområde, ikke en bestemt lokalitet.",
-        "status": "draft"
+        "description": "En langstrakt marin fisk. Arten er registrert i reketoktet i Skagerrak og Norskerenna i 2025 og vurdert som livskraftig i Norge.",
+        "status": "draft",
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/83710",
+          "https://lister.artsdatabanken.no/rodlisteforarter/2021/444"
+        ]
       },
       "quiz_draft": {
         "question": "Hvilken art har det vitenskapelige navnet Echiodon drummondii?",
@@ -587,16 +606,22 @@
           "Fireflekket var"
         ],
         "correct_index": 1,
-        "source_url": "https://www.hi.no/hi/nettrapporter/toktrapport-2026-3",
+        "source_url": "https://artsdatabanken.no/arter/takson/83710",
         "status": "draft"
       },
       "illustration_brief": {
         "status": "not_generated",
-        "reference": "https://www.hi.no/hi/nettrapporter/toktrapport-2026-3",
+        "reference": "https://artsdatabanken.no/arter/takson/83710",
         "trait_note": null,
         "requirement": "Use verified species-specific anatomy reference; lateral view, entire fish, neutral background; no generic substitution."
       },
-      "place_id": null
+      "place_id": null,
+      "redlist": {
+        "year": 2021,
+        "category": "LC",
+        "scope": "Norge",
+        "source_url": "https://lister.artsdatabanken.no/rodlisteforarter/2021/444"
+      }
     },
     {
       "name": "Fireflekket var",
@@ -684,7 +709,7 @@
       "name": "Arktisk ålebrosme",
       "latin": "Lycodes frigidus",
       "taxon_id": 26515,
-      "taxonomy_evidence": "species link identified from genus page; direct fetch unavailable",
+      "taxonomy_evidence": "individual species page confirmed in this review",
       "source_url": "https://artsdatabanken.no/arter/takson/26515",
       "additional_taxonomy_evidence": "https://artsdatabanken.no/arter/takson/26511",
       "known_aliases": [],
@@ -933,9 +958,9 @@
     {
       "name": "Svartkjeks",
       "latin": "Eumicrotremus derjugini",
-      "taxon_id": null,
-      "taxonomy_evidence": "name supported; numeric ID pending",
-      "source_url": "https://nortaxa.artsdatabanken.no/name-info/42939",
+      "taxon_id": 26401,
+      "taxonomy_evidence": "individual species page confirmed in this review",
+      "source_url": "https://artsdatabanken.no/arter/takson/26401",
       "additional_taxonomy_evidence": null,
       "known_aliases": [],
       "regional_evidence": null,
@@ -943,8 +968,12 @@
         "title": "Svartkjeks",
         "latin": "Eumicrotremus derjugini",
         "habitat": "Saltvann",
-        "description": "Svartkjeks er en marin fisk. Artsnavnet er dokumentert i Artsdatabankens artsregister eller taksonomiske oversikt. Nærmere habitat og kjennetegn må kildekontrolleres.",
-        "status": "draft"
+        "description": "En marin kjeksfisk med reproduserende bestand i norske farvann. Utbredelse og bestandsutvikling er lite kjent.",
+        "status": "draft",
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/26401",
+          "https://lister.artsdatabanken.no/rodlisteforarter/2021/12601"
+        ]
       },
       "quiz_draft": {
         "question": "Hvilken art har det vitenskapelige navnet Eumicrotremus derjugini?",
@@ -954,22 +983,28 @@
           "Svartkjeks"
         ],
         "correct_index": 2,
-        "source_url": "https://nortaxa.artsdatabanken.no/name-info/42939",
+        "source_url": "https://artsdatabanken.no/arter/takson/26401",
         "status": "draft"
       },
       "illustration_brief": {
         "status": "not_generated",
-        "reference": "https://nortaxa.artsdatabanken.no/name-info/42939",
+        "reference": "https://artsdatabanken.no/arter/takson/26401",
         "trait_note": null,
         "requirement": "Use verified species-specific anatomy reference; lateral view, entire fish, neutral background; no generic substitution."
       },
-      "place_id": null
+      "place_id": null,
+      "redlist": {
+        "year": 2021,
+        "category": "LC",
+        "scope": "Norge",
+        "source_url": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12601"
+      }
     },
     {
       "name": "Pukkelringbuk",
       "latin": "Liparis bathyarcticus",
       "taxon_id": 103014,
-      "taxonomy_evidence": "species page located",
+      "taxonomy_evidence": "individual species page confirmed in this review",
       "source_url": "https://artsdatabanken.no/arter/takson/103014",
       "additional_taxonomy_evidence": null,
       "known_aliases": [],
@@ -978,8 +1013,12 @@
         "title": "Pukkelringbuk",
         "latin": "Liparis bathyarcticus",
         "habitat": "Saltvann",
-        "description": "Pukkelringbuk er en marin fisk. Artsnavnet er dokumentert i Artsdatabankens artsregister eller taksonomiske oversikt. Nærmere habitat og kjennetegn må kildekontrolleres.",
-        "status": "draft"
+        "description": "En marin ringbuk med dokumentert reproduksjon i norske farvann. Det foreligger begrenset kunnskap om utbredelse og bestandsutvikling.",
+        "status": "draft",
+        "source_urls": [
+          "https://artsdatabanken.no/arter/takson/103014",
+          "https://lister.artsdatabanken.no/rodlisteforarter/2021/21521"
+        ]
       },
       "quiz_draft": {
         "question": "Hvilken art har det vitenskapelige navnet Liparis bathyarcticus?",
@@ -998,12 +1037,19 @@
         "trait_note": null,
         "requirement": "Use verified species-specific anatomy reference; lateral view, entire fish, neutral background; no generic substitution."
       },
-      "place_id": null
+      "place_id": null,
+      "redlist": {
+        "year": 2021,
+        "category": "LC",
+        "scope": "Norge",
+        "source_url": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21521"
+      }
     }
   ],
   "notes": [
     "Use Arctozenus risso as Artsdatabanken spelling; retain HI spelling rissoi as search alias, not a separate species.",
     "Known aliases are not an exhaustive synonym review.",
-    "No changes to canonical species manifest, runtime, or existing artwork."
+    "No changes to canonical species manifest, runtime, or existing artwork.",
+    "Follow-up 6C: three missing numeric taxon IDs confirmed by following official Red List links; Lycodes frigidus and Liparis bathyarcticus individual pages rechecked. Prior IDs retained. Full cross-register synonym and artwork review remain pending."
   ]
 }
