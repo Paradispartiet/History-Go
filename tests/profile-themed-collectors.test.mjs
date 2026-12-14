@@ -359,8 +359,8 @@ test('six additional heritage collections use explicit canonical IDs and exclude
   assert.equal(rows('lesekiosker').length,places.filter(p=>p.id.startsWith('lesekiosk_')&&/^lesekiosk/i.test(p.name)).length);
 });
 test('shared canonical visit contributes to multiple thematic collections without a new progress store',()=>{
-  assert.equal(rows('middelalderkirker',['nidarosdomen']).filter(r=>r.visited).length,1);
-  assert.equal(rows('domkirker',['nidarosdomen']).filter(r=>r.visited).length,1);
+  assert.equal(rows('industri',['kistefos_tresliperi_jevnaker']).filter(r=>r.visited).length,1);
+  assert.equal(rows('museer',['kistefos_tresliperi_jevnaker']).filter(r=>r.visited).length,1);
   assert.equal(rows('lesekiosker',['lesekiosk_22_vigelandsparken']).filter(r=>r.visited).length,1);
   assert.equal(rows('parker',['lesekiosk_22_vigelandsparken']).filter(r=>r.visited).length,0);
 });
