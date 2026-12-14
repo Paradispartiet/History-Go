@@ -19,7 +19,10 @@ test('nine unique thematic collectors and canonical membership', () => {
     assert.ok(rows(def.id).length > 0);
     const ids = rows(def.id).map(r=>r.place.id);
     assert.equal(new Set(ids).size,ids.length);
-    if (def.ids) assert.equal(ids.length,def.ids.length);
+    if (def.ids) {
+      assert.ok(def.ids.every(id=>ids.includes(id)));
+      assert.equal(ids.length,def.ids.length+(def.pendingEntries||[]).filter(row=>places.some(p=>p.id===row.id)).length);
+    }
   }
 });
 test('stave church collection excludes Vang historical site and counts real visits only', () => {
@@ -53,7 +56,7 @@ test('national stave church target is 28, even before all places exist in runtim
   assert.equal(def.ids.length + def.pendingEntries.length,def.target);
   assert.equal(new Set(def.pendingEntries.map(row=>row.id)).size,11);
   assert.ok(def.pendingEntries.some(row=>row.name==='Urnes stavkirke'));
-  assert.equal(rows('stavkirker').length,17);
+  assert.equal(rows('stavkirker').length,17+def.pendingEntries.filter(row=>places.some(p=>p.id===row.id)).length);
   assert.match(def.source,/riksantikvaren\.no/);
 });
 test('railway and castle collectors exclude unrelated similarly named places',()=>{
@@ -65,10 +68,11 @@ test('railway and castle collectors exclude unrelated similarly named places',()
 test('new canonical churches activate exactly once, while absent ones stay out of visit progress',()=>{
   const def=find('stavkirker');
   const candidate=def.pendingEntries.find(row=>row.id==='urnes_stavkirke');
-  const before=rows('stavkirker',[candidate.id]);
+  const fixture=places.filter(p=>!def.pendingEntries.some(row=>row.id===p.id));
+  const before=rows('stavkirker',[candidate.id],[],fixture);
   assert.equal(before.filter(r=>r.visited).length,0);
   const newPlace={id:candidate.id,name:candidate.name};
-  const after=rows('stavkirker',[candidate.id],[],[...places,newPlace,newPlace]);
+  const after=rows('stavkirker',[candidate.id],[],[...fixture,newPlace,newPlace]);
   assert.equal(after.length,18);
   assert.equal(after.filter(r=>r.visited).length,1);
   assert.equal(def.pendingEntries.filter(row=>!after.some(r=>r.place.id===row.id)).length,10);
