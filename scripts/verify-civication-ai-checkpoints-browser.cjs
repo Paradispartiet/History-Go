@@ -8,6 +8,9 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs'].includes(req.url)){
+   res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
+  }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -45,6 +48,31 @@ const assert=require('node:assert/strict');
   assert.equal(result.fulfilled,1);assert.equal(result.rejected,1);assert.equal(result.revision,2);assert.equal(result.minute,60);
   assert.ok(result.rollback&&result.invalid&&result.stale);assert.equal(result.other,null);assert.equal(result.final.revision,2);assert.equal(result.final.snapshot.calendar.minute,60);
   await page.reload();assert.equal(await page.evaluate(async()=> (await window.CivicationAICheckpoints.create({namespace:'test-a'}).read()).revision),2);
+  const mid=await page.evaluate(async()=>{
+   const {buildCalendar}=await import('/calendar-engine.mjs');
+   const {startPilot,advanceFromGameClock,publicStatus}=await import('/autonomous-pilot.mjs');
+   const agents=Object.fromEntries(Array.from({length:108},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:10000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+   const profiles=Object.fromEntries(Object.keys(agents).map((id,i)=>[id,{needs:{hunger:i%2?0:95,fatigue:0},interests:['nature']}]));
+   const city={version:1,places:{home:{opening:[[0,168]]},park:{opening:[[0,168]]}},routes:[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}]};
+   const events=[{id:'meal',kind:'meal',placeId:'home',durationMinutes:30,priceOre:3500,relief:70},{id:'walk',kind:'interest',placeId:'park',durationMinutes:30,priceOre:0,topicId:'nature'}];
+   const initial=startPilot(buildCalendar({city,hour:0,agents,venues:{home:{capacity:108},park:{capacity:108}}},events),profiles,{synthetic:true});
+   const s=advanceFromGameClock(initial,{dayIndex:1,currentMinutes:5});
+   const store=window.CivicationAICheckpoints.create({namespace:'autonomous-test'});
+   await store.save(s,0);
+   return {travelling:publicStatus(s,'npc:1').status,place:publicStatus(s,'npc:1').placeId,bookings:s.calendar.bookings.length};
+  });
+  assert.deepEqual(mid,{travelling:'travelling',place:null,bookings:108});
+  await page.reload();
+  const finish=await page.evaluate(async()=>{
+   const {advanceFromGameClock}=await import('/autonomous-pilot.mjs');
+   const store=window.CivicationAICheckpoints.create({namespace:'autonomous-test'});
+   const r=await store.read(),s=advanceFromGameClock(r.snapshot,{dayIndex:1,currentMinutes:120});
+   await store.save(s,r.revision);
+   const replay=advanceFromGameClock(s,{dayIndex:1,currentMinutes:120});
+   return {events:s.calendar.legs.filter(l=>l.type==='event'&&l.status==='completed').length,trips:s.calendar.legs.filter(l=>l.type!=='event'&&l.status==='completed').length,learned:Object.values(s.profiles).reduce((n,p)=>n+Object.values(p.learning).reduce((m,q)=>m+q.completed,0),0),money:Object.values(s.calendar.agents).reduce((n,a)=>n+a.balanceOre,0),same:JSON.stringify(replay)===JSON.stringify(s),home:Object.values(s.calendar.agents).every(a=>a.placeId==='home')};
+  });
+  assert.deepEqual(finish,{events:108,trips:108,learned:108,money:891000,same:true,home:true});
+  console.log('Autonomous browser smoke passed: 108 actors, individual activity choices, mid-travel reload, complete travel, spending and learning.');
   console.log('IndexedDB browser smoke passed: 108 synthetic agents, reload, concurrent revision guard, rollback, namespace isolation.');
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
