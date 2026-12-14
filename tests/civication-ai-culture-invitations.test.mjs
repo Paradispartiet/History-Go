@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createGastronomicProfiles,gastronomicHistory,rankSyntheticRestaurants} from '../js/Civication/ai/gastronomic-habits.mjs';
-import {reviewArchivedMenu,chooseSyntheticDish} from '../js/Civication/ai/restaurant-intelligence.mjs';
+import {reviewArchivedMenu,chooseSyntheticDish,reviewRestaurantMenuPages} from '../js/Civication/ai/restaurant-intelligence.mjs';
 import {buildCalendar,reserve} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
@@ -176,4 +176,29 @@ test('9D-3 108 separate restaurant reviews preserve input, identity and budgets'
   assert.equal(JSON.stringify(f),before);assert.ok(r.length>0&&r.every(x=>x.totalOre<=20000&&!x.activationAllowed));choices.push(r[0].placeId);
  }
  assert.equal(choices.length,108);assert.equal(new Set(choices).size,2);
+});
+
+function archivedPages(){
+ const restaurant={name:'Example',slug:'example',address:'Example 1',city:'Oslo'};
+ const row=(i)=>({name:'Testrett '+i,priceMinor:10000+i,priceKind:'exact',currency:'NOK',restaurant:{...restaurant},menu:{sourceUrl:'https://example.org/menu',observedAt:'2026-12-10'}});
+ const base={source:'verified-menu-archive',realtime:false,archiveDate:'2026-12-12',lastRefreshAt:'2026-12-12',snapshotId:'a'.repeat(64),restaurant,count:52};
+ return [{offset:0,response:{...base,items:Array.from({length:50},(_,i)=>row(i)),nextOffset:50}},{offset:50,response:{...base,items:[row(50),row(51)],nextOffset:null}}];
+}
+const reviewPages=p=>reviewRestaurantMenuPages(p,{restaurantSlug:'example',asOfDate:'2026-12-14'});
+test('9D-4 complete restaurant-specific pages preserve exact NOK evidence',()=>{
+ const pages=archivedPages(),r=reviewPages(pages);
+ assert.equal(r.observedRows,52);assert.equal(r.reviewedRows,52);assert.equal(r.rows[51].priceOre,10051);assert.equal(r.activationAllowed,false);assert.equal(r.availability,'unknown');
+});
+test('9D-4 incomplete, repeated or reordered pages cannot become a complete menu',()=>{
+ const p=archivedPages();
+ for(const bad of [[p[0]],[p[1],p[0]],[p[0],p[0],p[1]]])assert.throws(()=>reviewPages(bad));
+});
+test('9D-4 changed snapshot, restaurant identity, or next offset fails closed',()=>{
+ for(const mutate of [p=>p[1].response.snapshotId='b'.repeat(64),p=>p[1].response.restaurant={...p[1].response.restaurant,address:'Other 2'},p=>p[1].response.items[0].restaurant.slug='other',p=>p[0].response.nextOffset=49,p=>p[1].response.realtime=true]){
+  const p=archivedPages();mutate(p);assert.throws(()=>reviewPages(p));
+ }
+});
+test('9D-4 ambiguous prices and future observations excluded, zero retained only if explicit',()=>{
+ const p=archivedPages();p[0].response.items[0].priceKind='from';p[0].response.items[1].priceMinor=null;p[0].response.items[2].menu.observedAt='2026-12-15';p[0].response.items[3].priceMinor=0;
+ const r=reviewPages(p);assert.equal(r.reviewedRows,49);assert.equal(r.excludedOrDuplicateRows,3);assert.equal(r.rows[0].priceOre,0);assert.ok(r.rows.every(x=>!x.activationAllowed));
 });
