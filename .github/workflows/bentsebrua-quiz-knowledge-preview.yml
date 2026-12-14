@@ -8,6 +8,7 @@ on:
       - 'scripts/simulate-bentsebrua-quiz-knowledge.mjs'
       - 'scripts/simulate-akerselva-quiz-knowledge.mjs'
       - 'scripts/simulate-akerselva-place-preview.mjs'
+      - 'scripts/preview-sagene-kirke-placecard.mjs'
       - 'tests/akerselva-place-preview.test.mjs'
       - 'scripts/akerselva-quizcard-candidates.mjs'
       - 'scripts/verify-akerselva-quizcard-candidate-dom.mjs'
@@ -28,7 +29,7 @@ jobs:
   preview:
     if: github.event.pull_request.number == 7847 && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,5 +76,21 @@ jobs:
         with:
           name: akerselva-place-materialization-preview
           path: ${{ runner.temp }}/akerselva-place-preview/result.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Install Chromium once for focused church preview
+        if: success()
+        run: npx playwright install --with-deps chromium
+      - name: Preview Sagene kirke in the actual app (mobile, tablet, desktop)
+        if: success()
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        run: node scripts/preview-sagene-kirke-placecard.mjs
+      - name: Retain church PlaceCard visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sagene-kirke-placecard-preview
+          path: ${{ runner.temp }}/sagene-kirke-placecard-preview/
           if-no-files-found: warn
           retention-days: 7
