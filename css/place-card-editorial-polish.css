@@ -4,6 +4,8 @@
    the pinned hero geometry, or the reading/quiz actions. */
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct{
   --pc-editorial-accent:#ecd07a;
+  --pc-editorial-display:Georgia,"Times New Roman",serif;
+  --pc-editorial-heading:#f8f6ef;
   --pc-editorial-line:rgba(236,230,216,.15);
   --pc-editorial-text:rgba(248,249,251,.89);
   --pc-editorial-muted:rgba(232,237,245,.70);
@@ -67,7 +69,7 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   max-width:63ch;
   color:var(--pc-editorial-text);
   font-size:clamp(16px,1.9vw,18px);
-  line-height:1.7;
+  line-height:1.75;
   letter-spacing:.002em;
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
@@ -112,20 +114,24 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   margin:0 0 18px;
   padding:0 0 0 12px;
   border-left:3px solid var(--pc-editorial-accent);
-  color:#f8f6ef;
-  font-size:clamp(16px,2vw,19px);
-  line-height:1.35;
-  letter-spacing:-.012em;
-  font-weight:760;
+  color:var(--pc-editorial-heading);
+  font-family:var(--pc-editorial-display);
+  font-size:clamp(21px,2.5vw,26px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  font-weight:600;
+  overflow-wrap:anywhere;
   text-transform:none;
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
   .pc-sheet-section-head h2{
-  color:#f8f6ef;
-  font-size:clamp(16px,2vw,19px);
-  line-height:1.35;
-  font-weight:760;
-  letter-spacing:-.012em;
+  color:var(--pc-editorial-heading);
+  font-family:var(--pc-editorial-display);
+  font-size:clamp(21px,2.5vw,26px);
+  line-height:1.25;
+  font-weight:600;
+  letter-spacing:-.015em;
+  overflow-wrap:anywhere;
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
   .pc-sheet-canonical-history{
@@ -214,6 +220,12 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
   .pc-round-gallery-brand{
   border-top:1px solid var(--pc-editorial-line);
+}
+/* Keyboard focus stays visible without moving or cropping collection art. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-round-gallery-item:focus-visible{
+  outline:2px solid var(--pc-editorial-accent);
+  outline-offset:3px;
 }
 /* The canonical Before/After figures should not lose their source imagery. */
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
