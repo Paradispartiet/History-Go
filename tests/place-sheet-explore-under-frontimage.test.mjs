@@ -84,7 +84,7 @@ test("Editorial knowledge styles all four canonical sections without changing vi
   for (const section of ["reading", "learning", "language", "sources"]) {
     assert.ok(knowledge.includes(".pc-sheet-" + section), section);
     const renderer = fs.readFileSync("js/ui/place-sheet/sections/" + section + ".ts", "utf8");
-    assert.ok(renderer.includes('data-hg-place-sheet-owner="' + section + '"'), section);
+    assert.ok(renderer.includes('data-hg-place-sheet-owner="' + section + '"') || renderer.includes('setAttribute("data-hg-place-sheet-owner", "' + section + '")'), section);
   }
   for (const selector of [".pc-sheet-reading-card > strong", ".hg-place-learning-chapter > strong", ".hg-language-entry h3"]) {
     assert.ok(knowledge.includes(selector), selector);
