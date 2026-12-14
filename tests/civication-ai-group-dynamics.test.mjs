@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
+import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {groupRelationship,observeGroups,socialNetwork} from '../js/Civication/ai/group-dynamics.mjs';
+function fixture(n=4,{kind='meal',capacity=n,price=100}={}){
+ const agents=Object.fromEntries(Array.from({length:n},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:1000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+ const profiles=Object.fromEntries(Object.keys(agents).map((id,i)=>[id,{needs:{hunger:0,fatigue:0},interests:['music'],socialPolicy:{enabled:true,initiative:1,openness:1,threshold:.3,receptivity:.8,blockedIds:[]},groupPolicy:{enabled:true,willingness:1,assertiveness:i%2,repair:1,maxPriceOre:1000}}]));
+ const city={version:1,places:{home:{opening:[[0,168]]},venue:{opening:[[0,168]],socialAllowed:true}},routes:[{id:'out',from:'home',to:'venue',mode:'walk',minutes:10,costOre:10},{id:'back',from:'venue',to:'home',mode:'walk',minutes:15,costOre:10}]};
+ const event={id:'group',kind:'group',groupKind:kind,topicId:'music',placeId:'venue',durationMinutes:30,priceOre:price,admission:true};
+ return startPilot(buildCalendar({city,hour:0,agents,venues:{home:{capacity:n},venue:{capacity}}},[event]),profiles,{synthetic:true});
+}
+test('four characters accept and travel, no memory before completion',()=>{const s=advancePilot(fixture(),5);assert.equal(s.groups.invitations[0].status,'accepted');assert.equal(s.groups.invitations[0].approvals.length,4);assert.equal(s.groups.completed.length,0);assert.ok(Object.values(s.calendar.agents).every(a=>a.placeId===null));});
+test('paid group meal settles budget and records four memories',()=>{const s=advancePilot(fixture(),120);assert.equal(s.groups.completed.length,1);assert.equal(socialNetwork(s).length,6);assert.ok(Object.values(s.calendar.agents).every(a=>a.balanceOre===880&&a.placeId==='home'&&a.memory.filter(m=>m.kind==='group').length===1));});
+test('one decline prevents entire booking',()=>{const s=fixture();s.profiles['npc:3'].groupPolicy.willingness=.1;const t=advancePilot(s,120);assert.equal(t.groups.invitations[0].status,'declined');assert.equal(t.calendar.bookings.length,0);assert.equal(t.groups.completed.length,0);});
+test('unaffordable participant prevents whole reservation',()=>{const s=fixture();s.calendar.agents['npc:3'].balanceOre=99;const t=advancePilot(s,120);assert.equal(t.groups.invitations[0].status,'unavailable');assert.equal(t.calendar.bookings.length,0);assert.equal(t.calendar.agents['npc:3'].balanceOre,99);});
+test('capacity rejection is atomic',()=>{const s=advancePilot(fixture(4,{capacity:3}),120);assert.equal(s.groups.invitations[0].status,'unavailable');assert.equal(s.calendar.bookings.length,0);});
+test('blocked pair is never grouped together',()=>{const s=fixture();s.profiles['npc:0'].socialPolicy.blockedIds=['npc:1'];const t=advancePilot(s,120);assert.ok(t.groups.invitations.every(q=>!(q.members.includes('npc:0')&&q.members.includes('npc:1'))));});
+test('private venue blocks all invitations',()=>{const s=fixture();s.calendar.places.venue.socialAllowed=false;assert.equal(advancePilot(s,120).groups.invitations.length,0);});
+test('culture requires explicit admission',()=>{const s=fixture(4,{kind:'culture'});s.calendar.catalog.group.admission=false;assert.equal(advancePilot(s,120).groups.invitations.length,0);});
+test('urgent hunger excludes actor from group',()=>{const s=fixture();s.profiles['npc:0'].needs.hunger=95;const t=advancePilot(s,120);assert.ok(t.groups.completed.length===1&&!t.groups.completed[0].members.includes('npc:0'));});
+test('discussion creates disagreement and later cooperative repair',()=>{let s=advancePilot(fixture(4,{kind:'discussion'}),120);assert.equal(groupRelationship(s,'npc:0','npc:1').tension,.25);assert.equal(groupRelationship(s,'npc:0','npc:1').conflicts,1);s.calendar.catalog.group.groupKind='cooperate';s=advancePilot(s,480);const r=groupRelationship(s,'npc:0','npc:1');assert.equal(r.tension,0);assert.equal(r.repairs,1);});
+test('reload during travel and repeated observation do not duplicate',()=>{const s=fixture(),a=advancePilot(s,120),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,5))),120);assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.groups,b.groups);const before=JSON.stringify(b);observeGroups(b);assert.equal(JSON.stringify(b),before);});
+test('108 agents form 27 groups and 162 pair links',()=>{const s=advancePilot(fixture(108),120);assert.equal(s.groups.completed.length,27);assert.equal(new Set(s.groups.completed.flatMap(q=>q.members)).size,108);assert.equal(socialNetwork(s).length,162);assert.equal(s.calendar.legs.filter(l=>l.status==='completed'&&l.type!=='event').length,216);assert.ok(Object.values(s.calendar.agents).every(a=>a.balanceOre===880));});
