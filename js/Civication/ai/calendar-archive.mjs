@@ -60,3 +60,17 @@ export function restoreCalendarHistory(state,segments){
  delete full.calendar.archive;
  return full;
 }
+
+// One envelope is saved atomically by the existing compressed checkpoint store.
+// Keep the segments outside the live state after reading the envelope.
+export function packCalendarArchive(state,segments){
+ restoreCalendarHistory(state,segments);
+ check(!own(state,'calendarArchiveSegments'),'Nested archive envelope');
+ return {...state,calendarArchiveSegments:structuredClone(segments)};
+}
+export function unpackCalendarArchive(snapshot){
+ check(Array.isArray(snapshot?.calendarArchiveSegments),'Missing calendar archive envelope');
+ const {calendarArchiveSegments:segments,...state}=snapshot;
+ restoreCalendarHistory(state,segments);
+ return {state,segments};
+}
