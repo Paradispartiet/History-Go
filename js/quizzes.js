@@ -67,9 +67,13 @@
     return _setFileCache.get(url);
   }
 
-  const data = await fetchJson(path);
-  _setFileCache.set(url, data);
-  return data;
+  if (_setFilePending.has(url)) return _setFilePending.get(url);
+  const pending = fetchJson(path).then(data => {
+    _setFileCache.set(url, data);
+    return data;
+  }).finally(() => _setFilePending.delete(url));
+  _setFilePending.set(url, pending);
+  return pending;
 }
 
   
@@ -98,18 +102,22 @@ function findNextSet(setList, currentSetId) {
 }
 
   
-  async function loadManifestData() {
-  const m = await fetchJson(QUIZ_MANIFEST_PATH);
-
-  if (!m) {
-    throw new Error("manifest mangler");
+  let manifestDataPromise = null;
+  function loadManifestData() {
+    if (!manifestDataPromise) {
+      manifestDataPromise = fetchJson(QUIZ_MANIFEST_PATH).then(m => {
+        if (!m) throw new Error("manifest mangler");
+        return {
+          files: Array.isArray(m.files) ? m.files : [],
+          sets: Array.isArray(m.sets) ? m.sets : []
+        };
+      }).catch(error => {
+        manifestDataPromise = null;
+        throw error;
+      });
+    }
+    return manifestDataPromise;
   }
-
-  return {
-    files: Array.isArray(m.files) ? m.files : [],
-    sets: Array.isArray(m.sets) ? m.sets : []
-  };
-}
 
 
   function getQuizCount(targetId) {
@@ -295,6 +303,7 @@ function findNextSet(setList, currentSetId) {
   const _byTarget = new Map();     // targetId -> questions[]
   const _byTargetSets = new Map(); // targetId -> setMeta[]
   const _setFileCache = new Map();
+  const _setFilePending = new Map();
   const _all = [];
 
   function targetKey(q) {
@@ -308,39 +317,8 @@ function findNextSet(setList, currentSetId) {
     _byTarget.get(key).push(q);
   }
 
-  async function ensureLoaded() {
-    if (_loaded) return;
-    if (_loading) return _loading;
-
-    _loading = (async () => {
-      const { files, sets } = await loadManifestData();
-
-      const lists = await Promise.all(
-        files.map(async (f) => {
-          try {
-            const data = await fetchJson(f);
-            return Array.isArray(data) ? data : [];
-          } catch (e) {
-            dwarn("could not load", f, e);
-            return [];
-          }
-        })
-      );
-
-      const flat = lists.flat();
-      flat.forEach((q) => {
-        _all.push(q);
-        indexQuestion(q);
-      });
-
-
-
-      
-// ---- INDEX SET METADATA ----
-// Støtter både:
-// A) ferdig ekspandert manifest: { targetId, file, set_id, order }
-// B) kompakt manifest:          { targetId, file }  -> ekspanderes fra file.sets[]
-
+  // Reuse the canonical expansion rules for global and target-scoped loading.
+  async function expandSetMetadata(sets) {
 const expandedSets = [];
 const seenSetKeys = new Set();
 
@@ -400,6 +378,61 @@ for (const entry of sets) {
     dwarn("could not expand set file", entry.file, e);
   }
 }
+    return expandedSets;
+  }
+
+  QuizEngine.hasManifestTarget = async function(targetId) {
+    const tid = s(targetId);
+    if (!tid) return false;
+    const { sets } = await loadManifestData();
+    return sets.some(entry => entry?.file && s(entry.targetId) === tid);
+  };
+
+  async function getTargetSetMetadata(tid) {
+    if (!_loaded) {
+      const { sets } = await loadManifestData();
+      const scoped = await expandSetMetadata(sets.filter(entry => entry?.file && s(entry.targetId) === tid));
+      if (scoped.length) return scoped.sort((a,b) => (a.order||0)-(b.order||0));
+      // Legacy question lists and unresolved compact metadata retain global fallback.
+      await ensureLoaded();
+    }
+    return _byTargetSets.get(tid) || [];
+  }
+
+  async function ensureLoaded() {
+    if (_loaded) return;
+    if (_loading) return _loading;
+
+    _loading = (async () => {
+      const { files, sets } = await loadManifestData();
+
+      const lists = await Promise.all(
+        files.map(async (f) => {
+          try {
+            const data = await fetchJson(f);
+            return Array.isArray(data) ? data : [];
+          } catch (e) {
+            dwarn("could not load", f, e);
+            return [];
+          }
+        })
+      );
+
+      const flat = lists.flat();
+      flat.forEach((q) => {
+        _all.push(q);
+        indexQuestion(q);
+      });
+
+
+
+      
+// ---- INDEX SET METADATA ----
+// Støtter både:
+// A) ferdig ekspandert manifest: { targetId, file, set_id, order }
+// B) kompakt manifest:          { targetId, file }  -> ekspanderes fra file.sets[]
+
+const expandedSets = await expandSetMetadata(sets);
 
 expandedSets.forEach((setMeta) => {
 
@@ -982,8 +1015,6 @@ if (canTag) {
 
   QuizEngine.start = async function (targetId) {
     try {
-      await ensureLoaded();
-
       const tid = s(targetId);
       const person =
         API.getPersonById(tid) ||
@@ -1028,7 +1059,7 @@ if (canTag) {
 
 // ---- CHECK FOR SET FIRST ----
 
-const setList = (_byTargetSets && _byTargetSets.get(tid)) || [];
+const setList = await getTargetSetMetadata(tid);
 
 if (setList.length) {
 
@@ -1370,8 +1401,6 @@ if (perfect) {
   // ============================================================
   QuizEngine.startReview = async function (request = {}) {
     try {
-      await ensureLoaded();
-
       const tid = s(request.targetId || request.target_id);
       const requestedSetId = s(request.setId || request.set_id);
       const wantedIds = new Set(arr(request.questionIds || request.question_ids).map(s).filter(Boolean));
@@ -1391,7 +1420,7 @@ if (perfect) {
         return false;
       }
 
-      const setList = (_byTargetSets && _byTargetSets.get(tid)) || [];
+      const setList = await getTargetSetMetadata(tid);
       const setMeta = setList.find((item) => s(item?.set_id) === requestedSetId);
       if (!setMeta) {
         API.showToast("Fant ikke quizsettet som skal repeteres");
@@ -1466,9 +1495,7 @@ if (perfect) {
       return { targetId: tid, mode: "none", hasAny: false, totalSets: 0, completedSets: 0, remainingSets: 0, isComplete: false };
     }
 
-    await ensureLoaded();
-
-    const setList = (_byTargetSets && _byTargetSets.get(tid)) || [];
+    const setList = await getTargetSetMetadata(tid);
     if (setList.length) {
       const progress = safeParse("hg_quiz_sets_v1", {});
       const completedSets = countCompletedSets(setList, progress);
