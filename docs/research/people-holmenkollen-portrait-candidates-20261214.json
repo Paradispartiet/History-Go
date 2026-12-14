@@ -4,7 +4,7 @@
   "base": "59d927750e00d2faccc22d66bc788f99e87c8c57",
   "placeId": "holmenkollen_nasjonalanlegg",
   "status": "research_only_not_apply_input",
-  "scope": "Six canonical person IDs verified to lack explicit or fallback portrait at baseline. No binary download, visual review, source data or runtime change. Candidate workflow dispatch unavailable via current connector. Do not apply this research report directly.",
+  "scope": "Twelve canonical person IDs verified to lack explicit or fallback portrait at checked baseline. Ten candidates with file-level source metadata; two remain on hold. No binary download, visual review, source data or runtime change. Candidate workflow dispatch unavailable via current connector. Do not apply this research report directly.",
   "candidates": [
     {
       "personId": "birger_ruud",
@@ -17,7 +17,8 @@
       "height": 798,
       "sourceDate": "1949",
       "status": "source_metadata_verified_pending_visual_review",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14"
     },
     {
       "personId": "thorleif_haug",
@@ -31,7 +32,20 @@
       "sourceDate": "1922",
       "status": "source_metadata_verified_pending_visual_review",
       "note": "Landskapsformat; kontroller egnet utsnitt før valg.",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14",
+      "alternatives": [
+        {
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Thorleif_Haug_(1894_-_1934)_(14592463994)_(cropped).jpg",
+          "creator": "Unknown photographer / Trondheim byarkiv",
+          "credit": "Trondheim byarkiv / Sportsklubben Freidig (F23978)",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "width": 2038,
+          "height": 2887,
+          "note": "Historical collector card circa 1930, cropped; image content and framing pending."
+        }
+      ]
     },
     {
       "personId": "maren_lundby",
@@ -45,7 +59,8 @@
       "sourceDate": "2019-02-28",
       "status": "source_metadata_verified_pending_visual_review",
       "note": "Allerede beskåret fra medaljeseremoni; personvern/personlighetsrettigheter vurderes for redaksjonell kontekst.",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14"
     },
     {
       "personId": "petter_northug",
@@ -59,7 +74,8 @@
       "sourceDate": "2011-02-27",
       "status": "source_metadata_verified_pending_visual_review",
       "note": "Fotograf ber om kreditering i umiddelbar nærhet av bildet.",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14"
     },
     {
       "personId": "gjermund_eggen",
@@ -72,14 +88,112 @@
       "sourceDate": "1960s",
       "status": "hold_identity_and_license_review",
       "note": "Historikken viser opprinnelig gruppefoto; kontroll av individuelt utsnitt og lisens for faktisk gjenbruk gjenstår.",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14",
+      "alternatives": [
+        {
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Gjermund_Eggen_1966.jpg",
+          "creator": "Billedbladet NÅ / van Deurs og Østen",
+          "credit": "Riksarkivet",
+          "license": "No known copyright restrictions",
+          "note": "Not an accepted explicit license in current pipeline; do not apply."
+        }
+      ]
     },
     {
       "personId": "lauritz_bergendahl",
       "sourcePage": "https://commons.wikimedia.org/wiki/Category:Lauritz_Bergendahl",
       "status": "hold_file_level_license_review",
       "note": "Fem kildefiler i Commons-kategorien; filnivå ikke verifisert.",
+      "approved": false,
+      "additionalLead": {
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Portrait_de_Lauritz_Bergendahl_en_1937_-_01.jpg",
+        "note": "Secondary index PICRYL reports public domain and Nasjonalbiblioteket; original Commons file-level page not accessible in this session. Remains on hold."
+      }
+    },
+    {
+      "personId": "matti_nykanen",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Matti_Nyk%C3%A4nen_(FIN)_2014.jpg",
+      "creator": "Jakke Nikkarinen / Suomen Moneta",
+      "credit": "Jakke Nikkarinen / Suomen Moneta",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 2765,
+      "height": 3146,
+      "sourceDate": "2014-01-30",
+      "note": "Cropped from original source; original Commons file records reviewed external license.",
+      "status": "source_metadata_verified_pending_visual_review",
+      "approved": false
+    },
+    {
+      "personId": "anette_sagen",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Anettesagen2010(1)_cropped_.jpg",
+      "creator": "Thomas Andersen (J4xx); derivative Manuguf",
+      "credit": "Thomas Andersen (J4xx); derivative Manuguf",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 711,
+      "sourceDate": "2010-03-03",
+      "note": "Opening of the rebuilt Holmenkollen ski jump; rotated and cropped derivative. Visual suitability not checked.",
+      "status": "source_metadata_verified_pending_visual_review",
+      "approved": false
+    },
+    {
+      "personId": "johannes_thingnes_bo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Johannes_Thingnes_B%C3%B8_2019.jpg",
+      "creator": "Andreaze",
+      "credit": "Andreaze",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1219,
+      "height": 2256,
+      "sourceDate": "2019-03-14",
+      "note": "Portrait-oriented photograph; visual suitability not checked.",
+      "status": "source_metadata_verified_pending_visual_review",
+      "approved": false
+    },
+    {
+      "personId": "ole_einar_bjorndalen",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ole_Einar_Bj%C3%B6rndalen_in_%C3%96stersund_2015.jpg",
+      "creator": "Andreaze",
+      "credit": "Andreaze",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1245,
+      "height": 2228,
+      "sourceDate": "2015",
+      "note": "Portrait-oriented photograph; visual suitability not checked.",
+      "status": "source_metadata_verified_pending_visual_review",
+      "approved": false
+    },
+    {
+      "personId": "vegard_ulvang",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Vegard_Ulvang.jpg",
+      "creator": "Wayne77",
+      "credit": "Wayne77",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 3400,
+      "height": 2018,
+      "sourceDate": "1992-02-22",
+      "note": "Source describes 1992 Olympic race, with 2018 date in file metadata; check crop and source chronology.",
+      "status": "source_metadata_verified_pending_visual_review",
+      "approved": false
+    },
+    {
+      "personId": "oddvar_bra",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Oddvar_Br%C3%A5_DEX_PR_014238.jpg",
+      "creator": "Paul Andreas Røstad / DEXTRA Photo",
+      "credit": "Paul Andreas Røstad / DEXTRA Photo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceDate": "1981-03-14",
+      "note": "Digitalt Museum photograph; dimensions and crop pending.",
+      "status": "source_metadata_verified_pending_visual_review",
       "approved": false
     }
-  ]
+  ],
+  "lastChecked": "2026-12-14",
+  "verificationBase": "59d927750e00d2faccc22d66bc788f99e87c8c57"
 }
