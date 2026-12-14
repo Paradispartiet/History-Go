@@ -45,7 +45,7 @@ test("Story manifest, sharded runtime and Place-open retain the same single corr
   assert.equal(open.stories.length, 1);
   assert.deepEqual(open.stories[0], s);
   assert.equal(open.place.id, "rockefeller");
-  assert.deepEqual(open.people.map(p => p.id), ["mari_boine", "joachim_nielsen", "morten_harket"]);
+  assert.deepEqual(open.people.map(p => p.id), ["mari_boine", "joachim_nielsen", "morten_harket", "sigrid"]);
   assert.deepEqual(open.brands, []); // no invented commercial brand
 });
 

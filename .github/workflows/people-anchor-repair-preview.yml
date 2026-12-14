@@ -31,6 +31,9 @@ jobs:
           set -euo pipefail
           npm run civication:history-people:build
           npm run civication:history-people:check
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts --check
+          git diff --binary -- data/Civication/scenarioPeople/generated data/Civication/scenarioPeople_index.json > /tmp/people-anchor-preview/scenario-people.patch
           npm run place-open:build
           npm run place-open:check
           git diff --name-only -- data/runtime data/Civication/historyPeople_index.json
