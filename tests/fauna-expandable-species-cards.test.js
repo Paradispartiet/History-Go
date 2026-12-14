@@ -49,7 +49,7 @@ test("interactive species dialog expands, answers and closes without writing col
  const ids=["natureGrid","natureStats","natureCount","natureSearch","natureMessage","natureMore","natureDialog","natureDetails","natureExpand","natureClose","natureMenuToggle","natureMenu"];
  const elements=Object.fromEntries(ids.map(x=>[x,new Element()]));
  document={body:{dataset:{natureKind:"fauna"}},activeElement:null,getElementById:k=>elements[k]||null,createElement:t=>new Element(t),createDocumentFragment:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
- const fish=[{id:"emne_fauna_al",title:"Ål",latin:"Anguilla anguilla",taxonomy:{familie:"Anguillidae"}},{id:"emne_fauna_roye",title:"Røye",latin:"Salvelinus alpinus",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
+ const fish=[{id:"emne_fauna_suter",title:"Suter",latin:"Tinca tinca",taxonomy:{familie:"Tincidae"}},{id:"emne_fauna_havsil",title:"Havsil",latin:"Ammodytes marinus",taxonomy:{familie:"Ammodytidae"}},{id:"emne_fauna_lake",title:"Lake",latin:"Lota lota",taxonomy:{familie:"Lotidae"}},{id:"emne_fauna_al",title:"Ål",latin:"Anguilla anguilla",taxonomy:{familie:"Anguillidae"}},{id:"emne_fauna_roye",title:"Røye",latin:"Salvelinus alpinus",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
  const storage={getItem:()=>JSON.stringify({collected:{fauna:["anchovy"]}}),setItem:()=>{throw Error("collection write");}};
  const ctx={document,window:{addEventListener(){}},localStorage:storage,Element,HTMLElement:Element,console,fetch:async p=>({ok:true,json:async()=>p==="data/runtime/nature-all.json"?{groups:{fauna:["data/runtime/nature-all/test.json"]}}:fish})};
  vm.runInNewContext(js,ctx);
@@ -100,6 +100,21 @@ test("interactive species dialog expands, answers and closes without writing col
  assert.ok(charr);charr.emit("click");
  assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
  assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/r%C3%B8ye"));
+ elements.natureClose.emit("click");
+ const tench=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Suter, ikke samlet");
+ assert.ok(tench);tench.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 70 cm / 7,5 kg"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent?.includes("innført i Norge")));
+ elements.natureClose.emit("click");
+ const sandeel=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Havsil, ikke samlet");
+ assert.ok(sandeel);sandeel.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 10 år; sjelden over 2 år"));
+ elements.natureClose.emit("click");
+ const burbot=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Lake, ikke samlet");
+ assert.ok(burbot);burbot.emit("click");
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/lake_-_fiskeart"));
+
 
 
 });
