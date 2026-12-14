@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {mappedPlace,reviewCulture} from '../js/Civication/ai/culture-calendar-review.mjs';
+const load=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const source=load('docs/civication/character-candidates-108.culture-calendar-snapshot.json');
+const proposals=load('docs/civication/character-candidates-108.place-proposals.json');
+const opts=source.window;
+const review=(events=source.events)=>reviewCulture({calendar:{version:1,events},proposals,...opts});
+test('pinned culture source reproduces actual review counts',()=>{const r=review();assert.equal(source.provenance.totalSourceEvents,500);assert.equal(source.events.length,145);assert.deepEqual(r.counts,{...source.expectedCounts,sourceEvents:145});assert.equal(r.counts.matchedRoutines,9);assert.equal(r.counts.matchedEvents,39);});
+test('explicit venues only; no ambiguous stage or architecture mappings',()=>{assert.equal(mappedPlace('Cinemateket – Lillebil'),'cinemateket_oslo');assert.equal(mappedPlace('Oslo Nye Teater'),null);assert.equal(mappedPlace('Operaen, Hovedscenen'),null);assert.equal(mappedPlace('MUNCH-ish'),null);});
+test('all candidate event links are proposed places and remain unconfirmed',()=>{const r=review();for(const q of r.routines){const p=proposals.rows.find(x=>x.routine_id===q.routineId);assert.equal(q.scheduleVerified,false);assert.equal(q.activationAllowed,false);for(const id of q.eventIds){const e=r.events.find(e=>e.eventId===id);assert.ok(p.place_options.includes(e.placeId));assert.equal(e.admission,'unknown');assert.equal(e.availabilityVerified,false);}}});
+test('unknown price, missing duration and source notes are preserved',()=>{const r=review(),e=r.events.find(x=>x.eventId==='cinemateket-wonderful-life-20261215-1800');assert.equal(e.exactPriceOre,null);assert.equal(e.priceFromOre,7000);assert.equal(e.priceToOre,10000);assert.equal(e.durationMinutes,null);assert.ok(e.priceNote.includes('individuell billettpris ikke lest'));});
+const sample={id:'sample',title:'Test',date:'2026-12-20',time:'18:00',endTime:'19:00',venue:'Cinemateket – Tancred',city:'Oslo',category:'Film',url:'https://example.org/event',source:'Fixture',checked:'2026-12-14',status:'planlagt',price:0};
+test('free price is not access and exact times are not NPC availability',()=>{const e=review([sample]).events[0];assert.equal(e.exactPriceOre,0);assert.equal(e.durationMinutes,60);assert.equal(e.admission,'unknown');assert.equal(e.availabilityVerified,false);});
+test('sold out, cancelled, stale window, wrong city, future source and unsafe URLs excluded',()=>{for(const patch of [{status:'utsolgt'},{status:'avlyst'},{date:'2026-12-13'},{city:'Bergen'},{checked:'2026-12-15'},{url:'http://example.org'},{url:'https://user:pass@example.org'},{url:'javascript:alert(1)'},{venue:'Oslo Nye Teater'}])assert.equal(review([{...sample,...patch}]).events.length,0);});
+test('no invented duration or price when time or price is invalid',()=>{const e=review([{...sample,time:'24:00',price:-1}]).events[0];assert.equal(e.startMinute,null);assert.equal(e.durationMinutes,null);assert.equal(e.exactPriceOre,null);});
+test('duplicate event IDs and invalid date range fail closed',()=>{assert.throws(()=>review([sample,sample]));assert.throws(()=>reviewCulture({calendar:{version:1,events:[]},proposals,asOfDate:'2026-12-14',throughDate:'2026-12-13'}));});
