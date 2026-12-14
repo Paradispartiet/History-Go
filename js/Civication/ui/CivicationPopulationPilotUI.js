@@ -247,6 +247,14 @@ function refresh(){
       section.appendChild(p);
      }
     }
+    if(r.office_budgets){
+     const heading=doc.createElement("h6");heading.textContent="Offentlige verv – dokumenterte godtgjøringsreferanser";section.appendChild(heading);
+     for(const row of r.office_budgets.rows){
+      const p=doc.createElement("p");p.dataset.npcOfficeBudget=row.candidate_id;
+      p.textContent=row.name+": "+(row.annual_reference_ore/100)+" kr årlig bruttoreferanse; "+(row.monthly_gross_equivalent_ore/100).toFixed(2)+" kr brutto per måned. "+(row.kind==="municipal_oslo_comparison"?"Oslo-sats som sammenligning, kommune uavklart.":row.kind==="ordinary_state_secretary_scenario"?"Sats for ordinær statssekretær, funksjon ikke bekreftet.":"Nasjonal fast sats, faktisk vervsperiode ikke bekreftet.")+" Ingen nettoinntekt eller utbetaling bokført.";
+      const link=doc.createElement("a");link.href=row.source;link.textContent=" Kilde";link.target="_blank";link.rel="noopener noreferrer";p.appendChild(link);section.appendChild(p);
+     }
+    }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
    if(population.restaurantChoices?.ok){

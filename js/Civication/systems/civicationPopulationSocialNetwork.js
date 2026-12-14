@@ -1233,6 +1233,38 @@ function conditionalBusinessBenefitBudgets(input){
  return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
 }
 /** @param {any} input */
+function conditionalPublicOfficeBudgets(input){
+ const {source,config,calculator,enabled}=input||{};
+ if(enabled!==true||config?.referenceYear!==2026||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people);
+ const parliament="https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Vedtak/Sak/?p=109130";
+ const government="https://www.regjeringen.no/no/om-regjeringa/arsgodtgjorelse-for-politisk-ledelse/id3053568/";
+ const municipal="https://www.oslo.kommune.no/politikk/reglement-for-folkevalgte/lonn-og-godtgjorelse/";
+ const specs=[
+  {id:"candidate_public_b05_011",role:"Stortingsrepresentant",scope:"politikk_parlamentarisk_arbeid",annual:1272209,source:parliament,kind:"national_fixed_rate",effective:"2026-05-01"},
+  {id:"candidate_public_b05_012",role:"Stortingsrepresentant",scope:"politikk_parlamentarisk_arbeid",annual:1272209,source:parliament,kind:"national_fixed_rate",effective:"2026-05-01"},
+  {id:"candidate_public_b05_013",role:"Stortingsrepresentant",scope:"politikk_parlamentarisk_arbeid",annual:1272209,source:parliament,kind:"national_fixed_rate",effective:"2026-05-01"},
+  {id:"candidate_public_b05_014",role:"Ordfører",scope:"politikk_kommunal_ledelse",annual:1815703,source:municipal,kind:"municipal_oslo_comparison",effective:"2026-05-01"},
+  {id:"candidate_public_b05_015",role:"Ordfører",scope:"politikk_kommunal_ledelse",annual:1815703,source:municipal,kind:"municipal_oslo_comparison",effective:"2026-05-01"},
+  {id:"candidate_public_b05_016",role:"Statssekretær",scope:"politikk_regjeringsledelse",annual:1280709,source:government,kind:"ordinary_state_secretary_scenario",effective:null},
+  {id:"candidate_public_b05_017",role:"Statsråd (minister)",scope:"politikk_regjeringsledelse",annual:1815703,source:parliament,kind:"national_fixed_rate",effective:"2026-05-01"},
+  {id:"candidate_public_b05_018",role:"Statsminister",scope:"politikk_regjeringsledelse",annual:2234978,source:parliament,kind:"national_fixed_rate",effective:"2026-05-01"}
+ ];
+ const rows=[];
+ for(const spec of specs){
+  const matches=people.filter(p=>p.candidate_id===spec.id&&p.occupation===spec.role&&p.role_scope===spec.scope);
+  if(matches.length!==1)return null;
+  const candidate=matches[0];
+  const house=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.id,reviewed:true,areaId:"oslo_baerum",rooms:2,householdId:"one_adult"}});
+  if(!house.ok)return null;
+  const annual=spec.annual*100;
+  // A published annual office rate is not evidence of actual office tenure,
+  // municipality, net pay, pension membership, allowances or another income.
+  rows.push({candidate_id:spec.id,name:candidate.name,role:spec.role,kind:spec.kind,annual_reference_ore:annual,monthly_gross_equivalent_ore:Math.round(annual/12),source:spec.source,effective_from:spec.effective,checked_on:"2026-12-14",municipality_confirmed:false,comparison_municipality:spec.kind==="municipal_oslo_comparison"?"Oslo":null,office_tenure_confirmed:false,net_ore:null,booked_income_ore:0,partial_household_cost_ore:house.monthly.partial_total_ore,household_assumption:"fictional_one_adult_two_rooms_oslo_baerum",mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false});
+ }
+ return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
 function populationEconomicRegistry(input){
  const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
  const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
@@ -1333,6 +1365,8 @@ function populationEconomicRegistry(input){
  if(!conditionalBudgets)return fail("conditional_budget_unavailable");
  const variableBudgets=conditionalBusinessBenefitBudgets(input);
  if(!variableBudgets)return fail("variable_budget_unavailable");
+ const officeBudgets=conditionalPublicOfficeBudgets(input);
+ if(!officeBudgets)return fail("office_budget_unavailable");
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
@@ -1341,7 +1375,7 @@ function populationEconomicRegistry(input){
   counts[category]=(counts[category]||0)+1;
   return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:"income_and_household_scenario_not_reviewed"};
  });
- return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
 return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
