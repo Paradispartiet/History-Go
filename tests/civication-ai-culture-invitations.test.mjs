@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createGastronomicProfiles,gastronomicHistory,rankSyntheticRestaurants} from '../js/Civication/ai/gastronomic-habits.mjs';
 import {reviewArchivedMenu,chooseSyntheticDish} from '../js/Civication/ai/restaurant-intelligence.mjs';
 import {buildCalendar,reserve} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -131,4 +132,48 @@ test('9D-2 documented Fysen sample passes historical price review without activa
  assert.equal(reviewed.length,8);
  assert.deepEqual(reviewed.map(r=>r.priceOre),[37500,29500,29500,45500,87500,79500,87500,87500]);
  assert.ok(reviewed.every(r=>r.activationAllowed===false&&r.availability==='unknown'&&r.ingredients==='unknown'));
+});
+
+test('9D-3 108 neutral trial profiles are deterministic and detached from demographics',()=>{
+ const profiles=createGastronomicProfiles(source),values=Object.values(profiles);
+ assert.equal(values.length,108);assert.equal(new Set(values.map(p=>p.styleId)).size,4);
+ assert.ok(values.every(p=>p.synthetic&&!p.activationAllowed&&p.avoidTags.length===0&&p.dietarySafety==='unknown'));
+ const shuffled={batches:source.batches.slice().reverse().map(b=>({people:b.people.slice().reverse().map(p=>({candidate_id:p.candidate_id,name:'Changed',occupation:'Changed'}))}))};
+ assert.deepEqual(createGastronomicProfiles(shuffled),profiles);
+});
+function restaurantReviewFixture(){
+ const profile={synthetic:true,styleId:'habit',preferredTags:['fish'],avoidTags:[]};
+ const make=(id,price,tag)=>({id,occasions:['everyday','social'],mealMinutes:30,startMinute:110,endMinute:180,event:{kind:'culture-meal',placeId:id,syntheticAdmission:true,syntheticExactPrice:true,syntheticMenu:[{id:'dish',name:tag,priceOre:price,foodTags:[tag],syntheticExactPrice:true}]},route:{synthetic:true,from:'home',to:id,returnTo:'home',outMinutes:5,backMinutes:5,outOre:100,backOre:100}});
+ return {profile,actor:{placeId:'home',balanceOre:30000},options:[make('fish',7000,'fish'),make('veg',5000,'vegetarian')],memory:[],asOfMinute:100,occasion:'everyday',maxTotalOre:20000,protectedOre:10000,committedOre:0};
+}
+const gastronomicMeal=(id,placeId,minute=90)=>({eventId:id,kind:'meal-choice',outcome:'completed',placeId,dishId:'dish',minute,priceOre:5000});
+test('9D-3 ranking uses individual preferences and exact round-trip costs',()=>{
+ const f=restaurantReviewFixture(),a=rankSyntheticRestaurants(f);
+ assert.equal(a.length,2);assert.equal(a[0].placeId,'fish');assert.equal(a[0].totalOre,7200);
+ f.profile.preferredTags=['vegetarian'];assert.equal(rankSyntheticRestaurants(f)[0].placeId,'veg');
+});
+test('9D-3 protected reserves and committed costs constrain all restaurant alternatives',()=>{
+ const f=restaurantReviewFixture();f.committedOre=14000;const r=rankSyntheticRestaurants(f);
+ assert.equal(r.length,1);assert.equal(r[0].placeId,'veg');
+ f.committedOre=15000;assert.equal(rankSyntheticRestaurants(f).length,0);
+});
+test('9D-3 only completed distinct recent meal records establish a habitual venue',()=>{
+ const m=[gastronomicMeal('a','veg'),gastronomicMeal('b','veg'),gastronomicMeal('c','veg'),gastronomicMeal('a','veg'),gastronomicMeal('future','fish',101),{...gastronomicMeal('pending','fish'),outcome:'pending'},gastronomicMeal('conflict','fish'),gastronomicMeal('conflict','veg')];
+ const h=gastronomicHistory(m,100);
+ assert.equal(h.completedMeals,3);assert.deepEqual(h.habitualPlaces.map(v=>v.placeId),['veg']);
+ assert.equal(gastronomicHistory(m,100000).completedMeals,0);
+ const f=restaurantReviewFixture();f.memory=m;assert.equal(rankSyntheticRestaurants(f)[0].placeId,'veg');
+});
+test('9D-3 route, timing, occasion, authored avoid tags and source type fail closed',()=>{
+ for(const mutate of [f=>f.options[0].route.synthetic=false,f=>f.options[0].route.returnTo='other',f=>f.options[0].startMinute=100,f=>f.options[0].endMinute=120,f=>f.options[0].occasions=['special'],f=>f.profile.avoidTags=['fish'],f=>f.options[0].event.syntheticAdmission=false,f=>f.options[0].event.syntheticMenu[0].priceOre=null]){
+  const f=restaurantReviewFixture();mutate(f);assert.deepEqual(rankSyntheticRestaurants(f).map(x=>x.placeId),['veg']);
+ }
+});
+test('9D-3 108 separate restaurant reviews preserve input, identity and budgets',()=>{
+ const profiles=createGastronomicProfiles(source),choices=[];
+ for(const p of Object.values(profiles)){
+  const f=restaurantReviewFixture();f.profile=p;const before=JSON.stringify(f),r=rankSyntheticRestaurants(f);
+  assert.equal(JSON.stringify(f),before);assert.ok(r.length>0&&r.every(x=>x.totalOre<=20000&&!x.activationAllowed));choices.push(r[0].placeId);
+ }
+ assert.equal(choices.length,108);assert.equal(new Set(choices).size,2);
 });
