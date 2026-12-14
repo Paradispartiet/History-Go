@@ -39,13 +39,13 @@ jobs:
       - run: node scripts/discover-events.mjs
       - run: node scripts/plan-event-import.mjs
       - name: Discover structured event candidates
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter' || github.head_ref == 'feature/events-v18-opera-adapter'
         run: node scripts/discover-events.mjs --live
       - name: Preview append-only imports (no push)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter' || github.head_ref == 'feature/events-v18-opera-adapter'
         run: node scripts/plan-event-import.mjs --preview --apply-preview
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter' || github.head_ref == 'feature/events-v18-opera-adapter'
         with:
           name: events-source-review
           path: |

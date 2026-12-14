@@ -163,7 +163,101 @@ function verifyMunchAdapter(){
   if(checks.some(x=>!x))throw Error("MUNCH adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
   return checks.length;
 }
-const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter();
+// Read-only adapter for the official Opera calendar. No inferred end times or ticket status.
+const operaUrl="https://www.operaen.no/program/";
+const weekdays=["søndag","mandag","tirsdag","onsdag","torsdag","fredag","lørdag"];
+const osloDate=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"});
+const osloClock=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const entityMap={amp:"&",nbsp:" ",shy:"",quot:'"',apos:"'",aring:"å",oslash:"ø",aelig:"æ",eacute:"é",ndash:"–",mdash:"—"};
+function operaText(html){
+ return html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ").replace(/<[^>]*>/g," ").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(whole,key)=>{
+   if(key[0]==="#"){const n=key[1].toLowerCase()==="x"?parseInt(key.slice(2),16):Number(key.slice(1));return Number.isInteger(n)&&n>0&&n<=0x10ffff?String.fromCodePoint(n):whole;}
+   return Object.hasOwn(entityMap,key)?entityMap[key]:whole;
+ }).replace(/[\u00ad\u200b]/g,"").replace(/\s+/g," ").trim();
+}
+function operaDay(heading,now){
+ const m=heading.toLowerCase().match(/^(søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag)\s+(\d{1,2})\/(\d{1,2})$/u);
+ if(!m||!Number.isFinite(Date.parse(now)))return null;
+ const today=osloDate.format(new Date(now)),year=Number(today.slice(0,4)), hits=[];
+ for(const y of [year,year+1]){
+   const d=new Date(Date.UTC(y,Number(m[3])-1,Number(m[2]),12));
+   if(d.getUTCMonth()!==Number(m[3])-1||d.getUTCDate()!==Number(m[2])||weekdays[d.getUTCDay()]!==m[1])continue;
+   const day=d.toISOString().slice(0,10),delta=(Date.parse(day)-Date.parse(today))/86400000;
+   if(delta>=0&&delta<=370)hits.push(day);
+ }
+ return hits.length===1?hits[0]:null;
+}
+function operaStart(day,clock){
+ if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(clock))return null;
+ const hits=["+01:00","+02:00"].map(offset=>day+"T"+clock+":00"+offset).filter(s=>osloDate.format(new Date(s))===day&&osloClock.format(new Date(s))===clock);
+ return hits.length===1?hits[0]:null;
+}
+const operaStages=["Hovedscenen","Scene 2","Formidlingssenteret","Foajeen","Prøvesalen"];
+const operaType={Opera:"TheaterEvent",Ballett:"DanceEvent",Konsert:"MusicEvent"};
+function operaCalendar(html,source,existing,now){
+ const candidates=[],issues=[],seen=new Set();
+ if(source.url!==operaUrl||source.place_id!=="operahuset")return {candidates,issues,days:0,rows:0};
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const headings=[...body.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3\s*>/gi)];
+ let days=0,rows=0,previousDay="";
+ const norm=s=>s.normalize("NFKC").replace(/[\u00ad\u200b]/g,"").replace(/\s+/g," ").trim().toLowerCase();
+ for(let i=0;i<headings.length;i++){
+   const h=headings[i],label=operaText(h[1]),day=operaDay(label,now);
+   if(!day){if(/^\w+\s+\d+\/\d+/u.test(label))issues.push({reason:"unresolved_calendar_date",heading:label});continue;}
+   if(previousDay&&day<previousDay){issues.push({reason:"nonchronological_calendar",heading:label});continue;}
+   previousDay=day;days++;
+   const section=body.slice(h.index+h[0].length,headings[i+1]?.index??body.length);
+   const links=[...section.matchAll(/<a\b[^>]*\bhref\s*=\s*["']((?:https:\/\/www\.operaen\.no)?\/forestillinger\/[a-z0-9-]+\/)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)];
+   for(let j=0;j<links.length;j++){
+     const link=links[j];rows++;
+     const titleText=operaText(link[2]),title=titleText.replace(/\s+(?:Utsolgt|Avlyst|Få billetter)$/i,"").trim();
+     const before=operaText(section.slice(j?links[j-1].index+links[j-1][0].length:0,link.index));
+     const after=operaText(section.slice(link.index+link[0].length,links[j+1]?.index??section.length));
+     const first=before.match(/(?:^|\s)(\d{2}:\d{2})$/);
+     const second=after.match(/^(\d{2}:\d{2})\s+(Opera|Ballett|Konsert)(?:\s*\/\s*(?:Opera|Ballett|Konsert|formidling|annet))*\s*\/\s*(Hovedscenen|Scene 2|Formidlingssenteret|Foajeen|Prøvesalen)(?=\s|$)/i);
+     if(!title||!first||!second||first[1]!==second[1]){issues.push({reason:"unconfirmed_time_or_stage",title:title.slice(0,160),heading:label});continue;}
+     const stage=operaStages.find(s=>s.toLowerCase()===second[3].toLowerCase()),category=Object.keys(operaType).find(s=>s.toLowerCase()===second[2].toLowerCase());
+     const start=operaStart(day,first[1]);if(!stage||!category||!start){issues.push({reason:"invalid_time_or_stage",title,heading:label});continue;}
+     const detail_url=link[1].startsWith("/")?"https://www.operaen.no"+link[1]:link[1];
+     const key=JSON.stringify([norm(title),Date.parse(start),stage,detail_url]);
+     if(seen.has(key))continue;seen.add(key);
+     const exact=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title)&&Date.parse(e.start)===Date.parse(start));
+     const cancelled=/\bavlyst\b/i.test(titleText)||/^\s*avlyst\b/i.test(after.slice(second[0].length));
+     const action=exact.length>1?"ambiguous_match":cancelled?"cancellation_review":exact.length===1?"matched":"html_calendar_review";
+     candidates.push({action,existing_id:exact.length===1?exact[0].id:null,place_id:source.place_id,title,start,end:"",source_url:source.url,detail_url,stage,event_type:operaType[category],structured_status:cancelled?"EventCancelled":"",evidence_kind:"opera_calendar_html"});
+   }
+ }
+ return {candidates,issues,days,rows};
+}
+function verifyOperaAdapter(){
+ const now="2026-12-14T07:00:00Z",source={url:operaUrl,place_id:"operahuset"};
+ const row=(title="Nøtteknekkeren",time="18:00",stage="Hovedscenen",time2=time)=>'<li><span>'+time+'</span><a href="/forestillinger/notteknekkeren-ballett/">'+title+'</a><p>'+time2+' Ballett / '+stage+'</p><span>Utsolgt</span></li>';
+ const group=(heading,rows)=>'<h3>'+heading+'</h3><ul>'+rows+'</ul>';
+ const old={id:"legacy",place_id:"operahuset",title:"Nøtteknekkeren",start:"2026-12-14T18:00:00+01:00"};
+ const run=(h=group("Mandag 14/12",row()),s=source,existing=[old])=>operaCalendar(h,s,existing,now);
+ const a=run().candidates[0],checks=[
+  a?.action==="matched",a?.existing_id==="legacy",a?.start===old.start,a?.stage==="Hovedscenen",a?.end==="",
+  run(group("Mandag 14/12",row("Nøtteknekkeren Utsolgt"))).candidates[0]?.title===old.title,
+  run(group("Mandag 14/12",row("Nøtteknekkeren Avlyst"))).candidates[0]?.action==="cancellation_review",
+  run(group("Mandag 14/12",row("Tenn lys!","18:00","Trefoldighetskirken"))).candidates.length===0,
+  run(group("Mandag 14/12",row("Nøtteknekkeren","18:00","Hovedscenen","19:00"))).candidates.length===0,
+  run(group("Mandag 14/12",row("Nøtteknekkeren","18:00","Scene 2"))).candidates[0]?.stage==="Scene 2",
+  run(group("Mandag 14/12",row("Nøtteknekkeren","18:00","Scene 20"))).candidates.length===0,
+  run(group("Lørdag 2/1",row())).candidates[0]?.start==="2027-01-02T18:00:00+01:00",
+  run(group("Mandag 2/1",row())).candidates.length===0,
+  run(group("Mandag 14/12",row()+row("Nøtteknekkeren","19:00"))).candidates.length===2,
+  run(group("Mandag 14/12",row("Ny forestilling"))).candidates[0]?.action==="html_calendar_review",
+  run(group("Mandag 14/12",row()),{...source,url:"https://evil.example/"}).candidates.length===0,
+  run(group("Mandag 14/12",row()),source,[old,{...old,id:"other"}]).candidates[0]?.action==="ambiguous_match",
+  operaStart("2027-06-01","18:00")==="2027-06-01T18:00:00+02:00",
+  operaStart("2027-03-28","02:30")===null,operaStart("2027-10-31","02:30")===null,
+  run(group("Mandag 14/12",row("N&oslash;tte&shy;knekkeren"))).candidates[0]?.title===old.title,
+  run(group("Mandag 14/12",row()+row())).candidates.length===1
+ ];
+ if(checks.some(x=>!x))throw Error("Opera adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
@@ -177,7 +271,14 @@ if(process.argv.includes("--live")){
    const url=validatedUrl(source,places);
    if(!cache.has(url.href))cache.set(url.href,fetchHtml(url));
    const html=await cache.get(url.href);
-   results.push(extractCandidates(html,source,existing));
+   const result=extractCandidates(html,source,existing);
+   if(source.url===operaUrl&&source.place_id==="operahuset"){
+     const calendar=operaCalendar(html,source,existing,new Date().toISOString());
+     result.calendar_diagnostics={days:calendar.days,rows:calendar.rows,accepted:calendar.candidates.length};
+     // Structured records retain priority if present; HTML is review-only.
+     if(!result.structured){result.candidates=calendar.candidates;result.issues.push(...calendar.issues);if(calendar.candidates.length)result.outcome="html_calendar_events_found";}
+   }
+   results.push(result);
   }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
  }
  const registered=new Set(config.sources.map(s=>s.url));
@@ -202,5 +303,5 @@ if(process.argv.includes("--live")){
  const queue=consolidate(results);
  const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
+ console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
 }
