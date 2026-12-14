@@ -6,6 +6,9 @@ on:
   pull_request:
     branches:
       - civication/character-candidates-108-staging-20261212
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
