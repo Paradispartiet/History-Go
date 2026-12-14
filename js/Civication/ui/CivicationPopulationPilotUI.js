@@ -293,6 +293,13 @@ function refresh(){
     const count=doc.createElement("p");count.id="civiPopulationAgentMemoryCount";count.textContent=m.rows.length+" individuelle hukommelser; "+m.visible_event_count+" registrerte simulerte episoder.";section.appendChild(count);
     const note=doc.createElement("p");note.textContent="Isolert nettleserlagring. Avviste eller ubesvarte initiativ gir tre døgns pause mot samme person. Ingen nye hendelser oppdiktet.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.agentActionHistory?.ok){
+    const r=population.agentActionHistory,section=doc.createElement("section");section.id="civiPopulationAgentActionHistory";
+    const h=doc.createElement("h5");h.textContent="Civication AI – utførte interne oppgaver";section.appendChild(h);
+    const count=doc.createElement("p");count.id="civiPopulationAgentActionCount";count.textContent=r.rows.length+" handlingsjournaler; "+r.completed_count+" utførte interne oppgaver.";section.appendChild(count);
+    for(const row of r.rows){const p=doc.createElement("p");p.dataset.npcAgentAction=row.candidate_id;const a=row.recent_actions[0];p.textContent=row.name+": "+row.completed_count+" interne oppgaver. "+(a?(a.artifact.next_step||a.artifact.items?.join(", ")||"Intern oppgave"):"Ingen registrert intern oppgave ennå.");section.appendChild(p);}
+    const note=doc.createElement("p");note.textContent="Utført internt planarbeid, ikke fysiske aktiviteter. Tidligere oppgaver påvirker neste periodes intensjoner. Ingen betaling eller invitasjon.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.agentDailyPlans?.ok){
     const r=population.agentDailyPlans,section=doc.createElement("section");section.id="civiPopulationAgentDailyPlans";
     const h=doc.createElement("h5");h.textContent="Civication AI – selvstendige planbeslutninger";section.appendChild(h);

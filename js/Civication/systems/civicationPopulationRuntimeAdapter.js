@@ -271,18 +271,21 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const culturePriceReview=economicRegistry?.ok&&cultureReviewData?networkEngine?.documentedCulturePriceReview?.({activityBudgets:economicRegistry.activity_budgets,review:cultureReviewData.review,observations:cultureReviewData.observations,firstReview:cultureRehearsal,enabled:true})||null:null;
   const socialPriorities=networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true,needs:weeklyRhythm?.ok?weeklyRhythm.rows[0].needs:dailyRhythm?.ok?dailyRhythm.needs:socialNeeds})||null;
   const economicSocialPriorities=economicRegistry?.ok?networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true,activityBudgets:economicRegistry.activity_budgets,needs:weeklyRhythm?.ok?weeklyRhythm.rows[0].needs:dailyRhythm?.ok?dailyRhythm.needs:socialNeeds})||null:null;
-  let agentIntelligence=null,agentMemory=null,agentDailyPlans=null;
+  let agentIntelligence=null,agentMemory=null,agentDailyPlans=null,agentActionHistory=null;
   if(economicRegistry?.ok&&socialNetwork?.ok&&Number.isSafeInteger(day)&&day>=1&&day<365000){
    try{
     const occurrences=w.CivicationPopulationTimeline.occurrences(population,anchor,day,day+1);
     const knownNeeds=[...(weeklyRhythm?.ok?weeklyRhythm.rows.map(r=>r.needs):[]),dailyRhythm?.needs,socialNeeds].filter(n=>n?.ok&&n.clockMinute===now);
     const needs=[...new Map(knownNeeds.map(n=>[n.candidate_id,n])).values()];
     agentMemory=networkEngine.populationAgentMemory({source,activityBudgets:economicRegistry.activity_budgets,network:socialNetwork,storage:w.localStorage,anchor,clockMinute:now,enabled:true});
-    if(agentMemory?.ok)agentIntelligence=networkEngine.populationAgentIntelligence({source,activityBudgets:economicRegistry.activity_budgets,network:socialNetwork,occurrences,needs,culturePriceReview,agentMemory,clockMinute:now,enabled:true});
+    const actionInput={source,storage:w.localStorage,anchor,clockMinute:now,enabled:true};
+    const priorActions=networkEngine.populationAgentActionHistory(actionInput);
+    if(agentMemory?.ok&&priorActions?.ok)agentIntelligence=networkEngine.populationAgentIntelligence({source,activityBudgets:economicRegistry.activity_budgets,network:socialNetwork,occurrences,needs,culturePriceReview,agentMemory,actionHistory:priorActions,clockMinute:now,enabled:true});
     if(agentIntelligence?.ok)agentDailyPlans=networkEngine.populationAgentDailyPlans({source,intelligence:agentIntelligence,occurrences,storage:w.localStorage,anchor,clockMinute:now,enabled:true});
+    if(agentDailyPlans?.ok)agentActionHistory=networkEngine.populationAgentActionHistory(actionInput);
    }catch(error){agentIntelligence=null;}
   }
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,economicSocialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,householdReferences,monthlyHouseholds,householdFood,restaurantVisit,restaurantFood,restaurantChoices,expandedHouseholds,expandedFood,economicRegistry,culturePriceReview,agentIntelligence,agentMemory,agentDailyPlans,live_activation:false,relationship_change:false,send_invitation:false};
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,economicSocialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,householdReferences,monthlyHouseholds,householdFood,restaurantVisit,restaurantFood,restaurantChoices,expandedHouseholds,expandedFood,economicRegistry,culturePriceReview,agentIntelligence,agentMemory,agentDailyPlans,agentActionHistory,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the

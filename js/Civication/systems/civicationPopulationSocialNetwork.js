@@ -1507,8 +1507,52 @@ function populationAgentMemory(input){
  }catch(error){return fail("storage_unavailable");}
 }
 /** @param {any} input */
+function populationAgentActionHistory(input){
+ const {source,storage,anchor,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
+ const int=n=>Number.isSafeInteger(n)&&n>=0;
+ const txt=x=>typeof x==="string"&&x.length>0&&x.length<=1000;
+ if(enabled!==true||anchor!=="2026-12-13"||!int(clockMinute)||clockMinute<27360||clockMinute>72000||!Array.isArray(source?.batches)||typeof storage?.getItem!=="function")return fail("not_ready");
+ const people=source.batches.flatMap(b=>b.people),profiles=new Map(people.map(p=>[p.candidate_id,p]));
+ if(people.length!==108||profiles.size!==108)return fail("population_invalid");
+ const kinds=["goal_planning","interest_planning","finance_review"];
+ const held=["rest","meal_review","routine_review","contact_review","culture_price_review"];
+ const gate={rest:"private_time_and_needs_clearance",meal_review:"meal_ledger_and_time_clearance",routine_review:"verified_activity_and_private_time",contact_review:"mutual_availability_and_consent",culture_price_review:"current_price_transport_and_access"};
+ try{
+  const raw=storage.getItem("hg_civi_agent_daily_plans_v1:"+anchor),snap=raw===null?{schema:"civication_agent_daily_plans_v1",anchor,records:[],high_water:null}:JSON.parse(raw);
+  if(snap?.schema!=="civication_agent_daily_plans_v1"||snap.anchor!==anchor||!Array.isArray(snap.records)||snap.records.length>14000||(snap.high_water!==null&&(!int(snap.high_water)||snap.high_water<27360||snap.high_water>72000)))return fail("snapshot_invalid");
+  const events=[],seen=new Set();
+  for(const r of snap.records){
+   const p=profiles.get(r?.candidate_id);
+   if(!p||!int(r.minute)||r.minute<27360||r.minute>72000||snap.high_water===null||r.minute>snap.high_water||!txt(r.subject)||seen.has(r.id))return fail("record_invalid");
+   const day=Math.floor(r.minute/1440)+1,period=Math.floor(r.minute%1440/360);
+   if(r.day!==day||r.period!==period||r.id!=="plan:"+r.candidate_id+":"+day+":"+period)return fail("record_invalid");
+   seen.add(r.id);
+   if(held.includes(r.kind)){
+    if(r.status!=="awaiting_action_clearance"||r.required_clearance!==gate[r.kind])return fail("record_invalid");
+    continue;
+   }
+   if(!kinds.includes(r.kind)||r.status!=="internal_plan_recorded"||r.required_clearance!==null)return fail("record_invalid");
+   if(r.kind==="goal_planning"&&r.subject!==p.personal_goal)return fail("goal_invalid");
+   if(r.kind==="interest_planning"&&!p.interests.includes(r.subject))return fail("interest_invalid");
+   if(r.kind==="finance_review"&&r.subject!=="Avklare disponibel inntekt før betalte aktiviteter")return fail("finance_invalid");
+   if(r.minute>clockMinute)continue;
+   // Executed internal work produces a bounded notebook entry, never an external activity or real progress claim.
+   const artifact=r.kind==="goal_planning"?{kind:"goal_next_step",goal:p.personal_goal,next_step:"Identifisere én gjennomførbar deloppgave for målet",requires_review:true}:r.kind==="interest_planning"?{kind:"interest_next_step",interest:r.subject,next_step:"Undersøke et gjennomførbart alternativ for interessen",requires_review:true}:{kind:"finance_checklist",items:["inntektsgrunnlag","disponible midler","faste utgifter"],requires_review:true};
+   events.push({id:"action:"+r.id,plan_id:r.id,candidate_id:r.candidate_id,minute:r.minute,kind:r.kind,artifact,status:"internal_action_completed",cost_ore:0,external_action:false,live_activation:false,charge_player:false,send_invitation:false});
+  }
+  events.sort((a,b)=>a.minute-b.minute||a.id.localeCompare(b.id));
+  const cutoff=Math.floor(clockMinute/360)*360;
+  const rows=people.map(p=>{
+   const own=events.filter(e=>e.candidate_id===p.candidate_id),prior=own.filter(e=>e.minute<cutoff),last=prior[prior.length-1]||null;
+   return {candidate_id:p.candidate_id,name:p.name,completed_count:own.length,recent_actions:own.slice(-5).reverse(),prior_period_last_kind:last?.kind??null,prior_period_last_minute:last?.minute??null,prior_interest:last?.kind==="interest_planning"?last.artifact.interest:null};
+  });
+  return {ok:true,rows,clockMinute,completed_count:events.length,active_agents:rows.filter(r=>r.completed_count>0).length,mode:"fictional_test_only",source:"durable_agent_plan_journal",live_activation:false,charge_player:false,send_invitation:false};
+ }catch(error){return fail("storage_unavailable");}
+}
+/** @param {any} input */
 function populationAgentIntelligence(input){
- const {source,activityBudgets,network,occurrences,needs=[],culturePriceReview,agentMemory,clockMinute,enabled}=input||{};
+ const {source,activityBudgets,network,occurrences,needs=[],culturePriceReview,agentMemory,actionHistory,clockMinute,enabled}=input||{};
  const fail=reason=>({ok:false,reason,agents:[],live_activation:false});
  const txt=x=>typeof x==="string"&&x.trim().length>0;
  const int=x=>Number.isSafeInteger(x)&&x>=0;
@@ -1528,6 +1572,11 @@ function populationAgentIntelligence(input){
  if(agentMemory!==undefined){
   if(!agentMemory?.ok||agentMemory.clockMinute!==clockMinute||agentMemory.live_activation!==false||!Array.isArray(agentMemory.rows)||agentMemory.rows.length!==108)return fail("agent_memory_unavailable");
   for(const m of agentMemory.rows){if(!ids.has(m.candidate_id)||episodic.has(m.candidate_id)||!Array.isArray(m.contact_feedback))return fail("agent_memory_invalid");episodic.set(m.candidate_id,m);}
+ }
+ const actions=new Map();
+ if(actionHistory!==undefined){
+  if(!actionHistory?.ok||actionHistory.clockMinute!==clockMinute||actionHistory.live_activation!==false||!Array.isArray(actionHistory.rows)||actionHistory.rows.length!==108)return fail("action_history_invalid");
+  for(const h of actionHistory.rows){if(!ids.has(h.candidate_id)||actions.has(h.candidate_id))return fail("action_history_invalid");actions.set(h.candidate_id,h);}
  }
  const agents=[];
  for(const p of people){
@@ -1557,12 +1606,14 @@ function populationAgentIntelligence(input){
   const prices=culturePriceReview?.ok?culturePriceReview.rows.filter(x=>x.candidate_id===p.candidate_id).flatMap(x=>x.alternatives):[];
   const affordable=prices.find(x=>["within_simulated_budget","no_price_barrier"].includes(x.affordability));
   if(affordable)add("culture_price_review",45,"historical_entry_price_comparison",{title:affordable.title,price_ore:affordable.price_ore,requires_current_price_and_access:true});
-  if(b.kind==="funding_unresolved")add("finance_review",50,"unconfirmed_disposable_income");
-  add("goal_planning",35,"individual_personal_goal",{goal:p.personal_goal});
-  // Planning an interest at home is an intention, not a claim of available materials or free admission.
-  add("interest_planning",30,"individual_interest",{interest:p.interests[0]});
+  const action=actions.get(p.candidate_id);
+  // A completed internal review changes the next period's priorities, not the facts of the world.
+  if(b.kind==="funding_unresolved")add("finance_review",action?.prior_period_last_kind==="finance_review"?25:50,"unconfirmed_disposable_income");
+  add("goal_planning",action?.prior_period_last_kind==="goal_planning"?25:35,"individual_personal_goal",{goal:p.personal_goal});
+  const interest=p.interests.find(x=>x!==action?.prior_interest)||p.interests[0];
+  add("interest_planning",30,"individual_interest",{interest});
   options.sort((a,b)=>b.score-a.score||a.kind.localeCompare(b.kind));
-  agents.push({candidate_id:p.candidate_id,name:p.name,identity:{occupation:p.occupation,personality:p.personality,goal:p.personal_goal,interests:p.interests.slice(),private_constraint:p.private_constraint},state:{energy:n?.energy??null,social_need:n?.social_need??null,needs_observed:!!n,funding:b.kind,food_ceiling_ore:b.food_ceiling_ore,leisure_ceiling_ore:b.leisure_ceiling_ore},memory:{source:"existing_simulation_journals",relations:memory,meal_count:b.food?.completed_count??null,episodic:episodes??null},options,selected:options[0],policy:"individual_intention_v1",live_activation:false,persist:false,charge_player:false,send_invitation:false});
+  agents.push({candidate_id:p.candidate_id,name:p.name,identity:{occupation:p.occupation,personality:p.personality,goal:p.personal_goal,interests:p.interests.slice(),private_constraint:p.private_constraint},state:{energy:n?.energy??null,social_need:n?.social_need??null,needs_observed:!!n,funding:b.kind,food_ceiling_ore:b.food_ceiling_ore,leisure_ceiling_ore:b.leisure_ceiling_ore},memory:{source:"existing_simulation_journals",relations:memory,meal_count:b.food?.completed_count??null,episodic:episodes??null,prior_action_kind:action?.prior_period_last_kind??null},options,selected:options[0],policy:"individual_intention_v1",live_activation:false,persist:false,charge_player:false,send_invitation:false});
  }
  return {ok:true,agents,clockMinute,mode:"fictional_test_only",live_activation:false,persist:false,charge_player:false,send_invitation:false};
 }
@@ -1829,5 +1880,5 @@ function populationEconomicRegistry(input){
  if(!activityBudgets)return fail("activity_budget_unavailable");
  return {ok:true,rows,counts,activity_budgets:activityBudgets,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,review_holds:reviewHolds,modeled_count:profiles.size+conditionalIds.size,conditional_count:conditionalIds.size,review_hold_count:reviewHolds.length,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,documentedCulturePriceReview,populationAgentMemory,populationAgentIntelligence,populationAgentDailyPlans,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,documentedCulturePriceReview,populationAgentMemory,populationAgentIntelligence,populationAgentDailyPlans,populationAgentActionHistory,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
