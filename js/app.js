@@ -310,6 +310,20 @@ function loadScriptOnce(src) {
   if (window.__HG_SCRIPT_PROMISES__[url]) return window.__HG_SCRIPT_PROMISES__[url];
 
   window.__HG_SCRIPT_PROMISES__[url] = new Promise((resolve, reject) => {
+    let settled = false;
+    let timer;
+    const finish = (error, script) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (error) reject(error);
+      else resolve(script);
+    };
+    const fail = () => finish(new Error(`Kunne ikke laste script: ${url}`));
+    timer = setTimeout(() => {
+      finish(new Error(`Tidsavbrudd ved lasting av script: ${url}`));
+    }, 30000);
+
     const existing = Array.from(document.scripts || []).find(script => {
       const attr = script.getAttribute("src") || "";
       if (!attr) return false;
@@ -320,25 +334,30 @@ function loadScriptOnce(src) {
       }
     });
 
+    const loaded = script => {
+      script.dataset.hgLoaded = "1";
+      finish(null, script);
+    };
     if (existing) {
       if (existing.dataset.hgLoaded === "1") {
-        resolve(existing);
+        finish(null, existing);
         return;
       }
-      existing.addEventListener("load", () => resolve(existing), { once: true });
-      existing.addEventListener("error", () => reject(new Error(`Kunne ikke laste script: ${url}`)), { once: true });
+      existing.addEventListener("load", () => loaded(existing), { once: true });
+      existing.addEventListener("error", fail, { once: true });
       return;
     }
 
     const script = document.createElement("script");
     script.src = url;
     script.defer = true;
-    script.onload = () => {
-      script.dataset.hgLoaded = "1";
-      resolve(script);
-    };
-    script.onerror = () => reject(new Error(`Kunne ikke laste script: ${url}`));
-    document.head.appendChild(script);
+    script.onload = () => loaded(script);
+    script.onerror = fail;
+    try {
+      document.head.appendChild(script);
+    } catch (error) {
+      finish(error);
+    }
   });
 
   return window.__HG_SCRIPT_PROMISES__[url];
