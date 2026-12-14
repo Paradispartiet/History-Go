@@ -8,17 +8,11 @@ on:
       - 'data/places/places_index.json'
       - 'tests/profile-themed-collectors.test.mjs'
       - '.github/workflows/profile-themed-collectors.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'js/ui/personal-collection-v1.js'
-      - 'css/personal-collection-v1.css'
-      - 'profile.html'
-      - 'data/places/places_index.json'
-      - 'tests/profile-themed-collectors.test.mjs'
-      - '.github/workflows/profile-themed-collectors.yml'
 permissions:
   contents: read
+concurrency:
+  group: profile-themed-collectors-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   collector-regressions:
     runs-on: ubuntu-latest
