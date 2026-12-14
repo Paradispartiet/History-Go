@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 const window = {};
-const document = { readyState: "loading", addEventListener() {} };
+const document = { readyState: "loading", addEventListener() {}, querySelector() { return true; } };
+vm.runInNewContext(readFileSync(new URL("../js/events/events_loader.js", import.meta.url), "utf8"), { window, document, Intl, Date, URL });
 vm.runInNewContext(readFileSync(new URL("../js/ui/area-portal.js", import.meta.url), "utf8"), { window, document, Intl, Date, URL });
 const { selectEvents, isCurrent, supportsPlace, isOsloPlace, selectNews, indexCategories, eventCategory, filterCategory } = window.HGAreaPortal;
 const now = new Date("2026-12-13T22:30:00Z");
@@ -54,4 +55,14 @@ assert.ok(active.some(e => e.place_id === "trefoldighetskirken"), "existing conc
 assert.ok(active.some(e => e.place_id === "oslo_domkirke"), "existing cathedral visible");
 assert.ok(active.filter(e => e.verified_at === "2026-12-14").every(e => /^https:\/\//.test(e.source_url)), "new events require HTTPS source");
 assert.ok(!active.some(e => e.id === "evt_barcode_2026_03_21_001"), "expired sample excluded");
-console.log("Her og nå: 34 original assertions and canonical Events parity checks passed");
+// Verify the same clock logic used by the original Events API.
+assert.equal(window.HGEvents.isCurrent({...base,end:"2026-12-12"},+now),false);
+assert.equal(isCurrent({...base,start:"2026-12-15",end:"2026-12-14"},now),false);
+assert.equal(isCurrent({...base,start:"2026-12-13T23:00:00+01:00",end:"2026-12-13T22:00:00+01:00"},now),false);
+window.HGEvents.all = [base,{...base,id:"expired",end:"2026-12-12"},{...base,id:"cancelled",status:"cancelled"}];
+assert.equal(window.HGEvents.getCurrent(+now).length,1);
+for (const file of manifest.files) {
+  const payload = readJson("data/runtime/place-open/" + file.entity_id + ".json");
+  assert.deepEqual(stable(payload.events),stable(canonical.filter(e=>e.place_id===file.entity_id)), "place payload parity: "+file.entity_id);
+}
+console.log("Her og nå V5: shared Events date policy and canonical/place/runtime parity passed");
