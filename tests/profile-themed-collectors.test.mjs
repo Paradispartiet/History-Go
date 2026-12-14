@@ -226,3 +226,15 @@ test('all pending churches have distinct Commons image sources and attribution r
     assert.ok(queue.productionCandidates.some(q=>q.id===row.id&&q.imageDraft==='docs/collections/stave-church-image-candidates.json'));
   }
 });
+
+test('image dimensions and uncropped derivative policy are present for every source',()=>{
+  const images=JSON.parse(read('docs/collections/stave-church-image-candidates.json'));
+  for(const row of images.candidates){
+    const {width,height}=row.originalDimensions;
+    assert.ok(width>0&&height>0);
+    assert.equal(row.orientation,width>height?'landscape':'portrait');
+    assert.equal(row.derivativePolicy.maxLongEdge,1600);
+    assert.equal(row.derivativePolicy.crop,false);
+    assert.equal(row.derivativePolicy.upscale,false);
+  }
+});
