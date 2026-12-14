@@ -36,11 +36,18 @@ jobs:
       - run: node scripts/verify-area-portal.mjs
       - run: node scripts/audit-events.mjs
       - run: node scripts/discover-events.mjs
+  live-source-probe:
+    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'feature/events-source-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Discover structured event candidates
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/discover-events.mjs --live
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         with:
           name: events-source-review
           path: events-source-review.json

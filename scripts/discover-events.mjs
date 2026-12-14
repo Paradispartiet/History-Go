@@ -1,5 +1,19 @@
 // Structured-data discovery only; never changes the canonical Events register.
 import {readFileSync,writeFileSync} from "node:fs";
+// Exact host-to-place routing. Shared concert listings never imply a particular stage.
+const allowedPlacesByHost={
+  "www.munch.no":["munch_museet"],
+  "www.operaen.no":["operahuset"],
+  "www.nationaltheatret.no":["nationaltheatret"],
+  "www.detnorsketeatret.no":["det_norske_teatret"],
+  "www.rockefeller.no":["rockefeller","john_dee","sentrum_scene"],
+  "www.litteraturhuset.no":["litteraturhuset"]
+};
+function validateSource(source, knownPlaces){
+  const url=new URL(source.url);
+  if(url.protocol!=="https:"||url.port||url.username||url.password||!Object.hasOwn(allowedPlacesByHost,url.hostname)||!allowedPlacesByHost[url.hostname].includes(source.place_id)||!knownPlaces.has(source.place_id)||!Array.isArray(source.aliases)||!source.aliases.length||source.aliases.some(a=>typeof a!=="string"||!a.trim()||a!==a.normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase()))throw Error("Source not allowed");
+  return url;
+}
 function extractCandidates(html, source, existing) {
   const clean=s=>typeof s==="string"?s.normalize("NFKC").trim().replace(/\s+/g," "):"";
   const norm=s=>clean(s).toLowerCase();
@@ -59,17 +73,56 @@ function verifyExtractor(){
     extractCandidates(html(evt),src,[old,{...old,id:"another"}]).candidates[0]?.action==="ambiguous_match"
   ];if(checks.some(x=>!x))throw Error("fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));return checks.length;
 }
-const checks=verifyExtractor();
+function verifyRouting(){
+  const known=new Set(Object.values(allowedPlacesByHost).flat());
+  const src={url:"https://www.rockefeller.no/",place_id:"john_dee",aliases:["john dee"]};
+  const rejected=x=>{try{validateSource(x,known);return false}catch{return true}};
+  const html=name=>'<script type="application/ld+json">'+JSON.stringify({"@type":"MusicEvent",name:"Concert",startDate:"2027-01-11T19:00:00+01:00",location:{name}})+'</script>';
+  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
+  const manifest=JSON.parse(readFileSync(new URL("../data/events/events_manifest.json",import.meta.url),"utf8"));
+  const ids=new Set(manifest.files.map(x=>x.entity_id));
+  const keys=new Set();const aliasesByHost=new Map();
+  for(const source of config.sources){
+    const url=validateSource(source,ids);
+    const key=JSON.stringify([url.href,source.place_id]);
+    if(keys.has(key))throw Error("Duplicate source route");keys.add(key);
+    for(const alias of source.aliases){
+      const akey=JSON.stringify([url.hostname,alias]);
+      if(aliasesByHost.has(akey)&&aliasesByHost.get(akey)!==source.place_id)throw Error("Ambiguous venue alias");
+      aliasesByHost.set(akey,source.place_id);
+    }
+  }
+  const checks=[
+    validateSource(src,known).hostname==="www.rockefeller.no",
+    rejected({...src,place_id:"munch_museet"}),
+    rejected({...src,url:"http://www.rockefeller.no/"}),
+    rejected({...src,url:"https://www.rockefeller.no.evil.example/"}),
+    rejected({...src,url:"https://user@www.rockefeller.no/"}),
+    rejected({...src,url:"https://www.rockefeller.no:444/"}),
+    rejected({...src,aliases:[]}),
+    rejected({...src,aliases:["John Dee"]}),
+    extractCandidates(html("John Dee"),src,[]).candidates[0]?.place_id==="john_dee",
+    extractCandidates(html("Sentrum Scene"),src,[]).candidates.length===0,
+    extractCandidates(html("Rockefeller"),src,[]).candidates.length===0,
+    extractCandidates(html("Rockefeller – John Dee – Sentrum Scene"),src,[]).candidates.length===0,
+    config.sources.length===keys.size,
+    [...new Set(config.sources.map(x=>x.place_id))].length>=8
+  ];
+  if(checks.some(x=>!x))throw Error("routing fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+  return checks.length;
+}
+const checks=verifyExtractor()+verifyRouting();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
  const existing=JSON.parse(readFileSync(new URL("../data/runtime/events-all.json",import.meta.url),"utf8"));
  if(config.schema_version!==1||!Array.isArray(config.sources)||config.sources.length>30)throw Error("Invalid source registry");
+ const manifest=JSON.parse(readFileSync(new URL("../data/events/events_manifest.json",import.meta.url),"utf8"));
+ const knownPlaces=new Set(manifest.files.map(x=>x.entity_id));
  const results=[];
  for(const source of config.sources){
   try{
-   const url=new URL(source.url);
-   if(url.protocol!=="https:"||url.hostname!=="www.munch.no"||url.port||url.username||url.password||source.place_id!=="munch_museet"||!Array.isArray(source.aliases))throw Error("Source not allowed");
+   const url=validateSource(source,knownPlaces);
    const res=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(15000),headers:{"User-Agent":"HistoryGo-Events-Review/1.0","Accept":"text/html"}});
    if(!res.ok)throw Error("HTTP "+res.status+"; redirect or unavailable");
    if(!res.headers.get("content-type")?.includes("text/html"))throw Error("Not HTML");
