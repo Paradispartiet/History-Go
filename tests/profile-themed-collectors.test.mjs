@@ -47,7 +47,7 @@ test('profile loads collector surface and stylesheet',()=>{
   const html=read('profile.html');
   assert.match(html,/js\/ui\/personal-collection-v1\.js/);
   assert.match(html,/css\/personal-collection-v1\.css/);
-  assert.match(read('css/personal-collection-v1.css'),/\.hg-collector-dialog/);
+  assert.match(read('css/themed-collections.css'),/\.hg-collector-dialog/);
 });
 
 test('national stave church target is 28, even before all places exist in runtime',()=>{
@@ -302,4 +302,26 @@ test('third image review locks accepted originals and cards and retains rejected
   assert.equal(k.rejectedSources.length,2);
   assert.equal(k.author,'W. Bulach');
   assert.equal(k.originalDimensions.width,2400);
+});
+
+test('Explore header drawer loads the shared collection library and profile deep link',()=>{
+  const index=read('index.html');
+  assert.match(index,/id="nearbyListContainer"/);
+  assert.match(index,/data-open-explore-collections/);
+  assert.match(index,/js\/ui\/personal-collection-v1\.js/);
+  assert.match(index,/css\/themed-collections\.css/);
+  assert.match(read('profile.html'),/css\/themed-collections\.css/);
+  assert.match(read('js/ui/personal-collection-v1.js'),/index\.html\?exploreCollections=1/);
+});
+test('final photo review keeps every accepted candidate and hash lock',()=>{
+  const review=JSON.parse(read('docs/collections/stave-church-image-review-04.json'));
+  assert.equal(review.items.length,11);
+  assert.equal(review.items.filter(row=>row.decision==='accept_candidate').length,11);
+  const prior=JSON.parse(read('docs/collections/stave-church-image-review-03.json'));
+  for(const row of review.items){
+    assert.match(row.originalSha256,/^[a-f0-9]{64}$/);
+    assert.match(row.cardSha256,/^[a-f0-9]{64}$/);
+    const old=prior.items.find(item=>item.id===row.id);
+    if(old.decision==='accept_candidate')assert.equal(row.cardSha256,old.cardSha256);
+  }
 });
