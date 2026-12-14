@@ -101,10 +101,17 @@
     });
   }
 
-  function runQuizWithParallelWarmup(targetId) {
+  async function runQuizWithParallelWarmup(targetId) {
     if (typeof window.QuizEngine?.start !== "function") return Promise.resolve(false);
 
     if (quizColdStartComplete) {
+      return Promise.resolve(window.QuizEngine.start(targetId)).then(() => true);
+    }
+
+    // Canonical set targets can start without prefetching every unrelated quiz.
+    // Keep the legacy accelerator for engines/targets without scoped support.
+    if (typeof window.QuizEngine.hasManifestTarget === "function"
+        && await window.QuizEngine.hasManifestTarget(targetId).catch(() => false)) {
       return Promise.resolve(window.QuizEngine.start(targetId)).then(() => true);
     }
 
