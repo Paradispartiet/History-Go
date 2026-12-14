@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/civication-ai-integration-preflight.test.cjs tests/civication-population-pilot-lifecycle.test.js tests/civication-ai-autonomous-pilot.test.mjs tests/civication-ai-social-psychology.test.mjs tests/civication-ai-group-dynamics.test.mjs
+      - run: node --test tests/civication-ai-integration-preflight.test.cjs tests/civication-population-pilot-lifecycle.test.js tests/civication-ai-autonomous-pilot.test.mjs tests/civication-ai-social-psychology.test.mjs tests/civication-ai-group-dynamics.test.mjs tests/civication-ai-household-economy.test.mjs
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node scripts/verify-civication-ai-checkpoints-browser.cjs
