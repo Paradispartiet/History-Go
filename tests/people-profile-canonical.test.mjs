@@ -224,3 +224,17 @@ test('repository audit validates the canonical framework without requiring pilot
   const result = auditRepository(root, { now: new Date('2026-07-27T12:00:00Z') });
   assert.deepEqual(result.errors, []);
 });
+
+test('current claims require whole-word phrases, not name substrings', () => {
+  for (const sentence of ['Personen arbeidet med Kaltenborn.', 'Personen studerte i Göteborg.', 'Personen spilte Eilert Løvborg.']) {
+    const { profile, document, claimsPath } = fixture();
+    profile.desc = sentence;
+    assert.deepEqual(validatePeopleClaimsDocument(document, profile, { claimsPath }), []);
+  }
+  for (const sentence of ['Personen bor i Oslo.', 'Personen leder teatret.', 'Personen er ansatt ved teatret.', 'Personen arbeider ved teatret.', 'Personen spiller nå hovedrollen.', 'Personen er teatersjef.']) {
+    const { profile, document, claimsPath } = fixture();
+    profile.desc = sentence;
+    const errors = validatePeopleClaimsDocument(document, profile, { claimsPath });
+    assert.ok(errors.some(error => /nåtidspåstand/.test(error)), sentence);
+  }
+});
