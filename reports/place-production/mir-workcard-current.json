@@ -1,0 +1,159 @@
+{
+  "schema": "history_go_place_workcard_v2",
+  "place_id": "mir_grunerlokka_lufthavn",
+  "category": "subkultur",
+  "status": "in_progress",
+  "checked_at": "2026-12-14",
+  "base_sha": "bc83de8c38cecc6c7f832a1beeb12d49f95df77f",
+  "canonical_source": "data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json",
+  "identity": "MIR som scene og bar i Grünerløkka Lufthavn i Toftes gate 69; organisasjonens historie er eksplisitt kontekst. Markveien 61 er den midlertidige adressen, ikke kartpunktet.",
+  "prior_work": {
+    "main": "Eksisterende Place gjenbrukes. Ingen ny Place-ID.",
+    "open_pr_search": "Ingen åpne PR-treff på eksakt mir_grunerlokka_lufthavn. Bredt MIR-søk gav PR 7342, men dens oppgitte 20-stedersscope eier ikke MIR.",
+    "branch_search": "Søk mir gav bare test/ekspeditor-amir-egenkontroll-20261111 i første resultat; ingen identifisert MIR-produksjonsgren.",
+    "people": "mir_grunerlokka_lufthavn_miljoet finnes som kollektiv miljørecord med tomme bilder; ikke en ferdig personlig People-kobling. Sanering krever egen People-review.",
+    "quiz": "Ingen eksakte target-treff i data/quiz ved repo-søk; profil og settantall er ikke valgt.",
+    "workflow_v3": "Ingen eksisterende workflow-record funnet for stedet. Dette er et ordinært arbeidskort, ikke en V3-projeksjon."
+  },
+  "baseline": {
+    "identity": "REVIDER: eksisterende navn sammenstiller scene og organisasjon; presiser eierskap i tekst og produksjonspakke.",
+    "coordinates": "BEHOLD: Geonorge-adressepunkt, r=60, coordRole=display_marker; ingen ny koordinatverifikasjon hevdes.",
+    "badge": "REVIDER: underground_scener finnes ikke i gjeldende hovedbadgefil. Endelig erstatning krever stedsspesifikk vurdering.",
+    "description": "REVIDER: kort historisk forbehold og interne History Go-/quizinstrukser må erstattes med historieprosa.",
+    "year": "REVIDER: 2003 mangler verifisert støtte som MIR-etablering. Ikke erstatt med organisasjonens stiftelsesår.",
+    "fagverk": "MANGLER: egen Place-eid Fagverk-blokk; obligatorisk, aldri N/A.",
+    "images": "MANGLER: image og stående frontImage med dokumenterte rettigheter; bilder på operatørsiden er ikke fri gjenbrukstillatelse.",
+    "language": "MANGLER: kildebelagt stedsspesifikt språkspor. MIR-navnets romstasjonsforklaring er bare kandidat fra ikke-lesbar sekundærside.",
+    "chronology": "REVIDER: 1994 gjelder organisasjonen; 2019 og 2021 gjelder flytting og retur. Epoker må regenereres i integrasjonstrinnet.",
+    "people": "REVIDER: miljørecord er ikke person. Ingen ny person opprettes for å fylle samlingen.",
+    "objects": "RESEARCH: offisiell utstyrsliste bærer konkrete lyd-/instrumentkandidater; lokalt medlemsbilde og faktisk objektidentitet må vurderes.",
+    "brands": "RESEARCH: MIR og Grünerløkka Lufthavn må vurderes separat mot place-first-regelen; ingen automatisk selvkobling.",
+    "productions": "RESEARCH: konkrete utgivelser og uttrykk, ikke generisk konsertvirksomhet som filler.",
+    "stories": "RESEARCH: flytting kan ha narrativ verdi, men chronology alene godkjenner ikke Story.",
+    "quiz_knowledge_quizcard": "MANGLER: selvstendig quizløp, Knowledge og operativt QuizCard; aldri godkjent som N/A ved closeout.",
+    "before_after": "RESEARCH: historiske foto finnes som kandidater; sammenlignbarhet og rettigheter ikke verifisert.",
+    "news": "RESEARCH: gammel arrangementsside viser ingen events; dette beviser ikke at scenen er stengt eller at hele nyhetsfanen er N/A.",
+    "reading_sources": "RESEARCH: offisielle undersider lest; Lesespor krever separat kontrakt og tilgangsvurdering.",
+    "relations_routes": "RESEARCH: scene, organisasjon, bygg, Galleri 69 og midlertidig adresse må holdes atskilt.",
+    "runtime_i18n": "PÅVENTER integrasjonstrinn etter tekst; eksisterende en/es/pt-oversettelser må synkroniseres.",
+    "ui": "IKKE KONTROLLERT: ingen app-/mobil-/desktop- eller flip-QA er gjennomført."
+  },
+  "active_phase": "Canonical description: locally validated",
+  "active_filescope": [
+    "data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json",
+    "data/places/production/mir_grunerlokka_lufthavn.json",
+    "data/places/subkultur-production/mir_grunerlokka_lufthavn.json",
+    "reports/place-production/mir-workcard-current.json"
+  ],
+  "active_merge_boundary": "preflight / canonical_content",
+  "branch_status": "draft PR candidate",
+  "live_status": "not_live",
+  "next_phase": "Separate integration: Fagverk, language, licensed images and collections, chronology/runtime/i18n; source-led quiz loop and real app QA remain required.",
+  "completion": "NOT_COMPLETE",
+  "last_reviewed_checkpoint": "Identitet og kilder gjennomgått; claim-first tekst produsert.",
+  "production_profile": "standard",
+  "profile_status": "confirmed",
+  "profile_reason": "Arbeids- og øvingsinfrastruktur, sceneorganisering og flyttehistorie bærer flere selvstendige spor; ingen major-status utledes av husets alder.",
+  "underbadge_ids": [
+    "diy_og_selvorganisering"
+  ],
+  "badge_reason": "Artistene organiserer arrangement og promotering innen dokumenterte ikke-kommersielle driftsrammer; verken rave, punk eller okkupasjon utledes automatisk.",
+  "rule_preflight": {
+    "schema": "history_go_place_rule_preflight_v1",
+    "status": "PASS",
+    "place_id": "mir_grunerlokka_lufthavn",
+    "category": "subkultur",
+    "recorded_at": "2026-12-14T13:33:21.466Z",
+    "rule": "Files must be read in full before this evidence is recorded; hashes prove freshness, not comprehension.",
+    "files": [
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
+        "sha256": "eacaec225d5a1c61e43ed6cbe9754bc007ecff3818dfd630940dd4f4870ba7f5"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
+        "sha256": "2fba6e0e7e6747b6c95266c57ca875ce7b6b2bfbe5e9e1abac79c02ad35aee0d"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_PROFILES.md",
+        "sha256": "b42bb5cc086737acc0046d8d871c54f10b2b7fdf1d56cf0a447b02b9227feb8b"
+      },
+      {
+        "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+        "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd"
+      },
+      {
+        "path": "data/places/README_place_rounds.md",
+        "sha256": "9e7eb88f4c701b8588473e63bb03697762f3c178df7716acdc12a16d406c4525"
+      },
+      {
+        "path": "data/badges/index.json",
+        "sha256": "7a796a0902c6ec0f651241d062363f2dfd8a196e9eebfc78baf960e4f507fdbf"
+      },
+      {
+        "path": "data/badges/place_production_routing_v1.json",
+        "sha256": "97e1b78c1797a5194492ef16a66f3c9d3d5b543c093a35962fd60bbb7be3d721"
+      },
+      {
+        "path": "docs/PLACE_OBJECTS_CANONICAL.md",
+        "sha256": "fbd5e39905942e116c1fef9e375253c54f93d292b82bac03379d011f38fe93c6"
+      },
+      {
+        "path": "data/brands/brand_rules_v1_1.json",
+        "sha256": "c8009c5f872560c46a164d3399e193cd7fd33d80ecb70f37496f8ad1b89b786a"
+      },
+      {
+        "path": "data/badges/subkultur.json",
+        "sha256": "c7b6fd230927441211f0a6830d163982f46ce805577772345c1b2d967060c9e5"
+      }
+    ],
+    "contract_snapshot": {
+      "full_place_collection_count": 4,
+      "candidate_collections": [
+        "people",
+        "objects",
+        "brands",
+        "productions"
+      ],
+      "category_expression": "productions",
+      "related_is_placecard_collection": false,
+      "no_filler": true,
+      "routing_order": [
+        "universal_canonical_core",
+        "primary_badge_family",
+        "active_underbadge_ids",
+        "place_specific_source_review",
+        "confirmed_production_profile",
+        "final_content_plan"
+      ]
+    }
+  },
+  "checks": {
+    "description_packet": "PASS: 25 claims; 2 ingress sentences and 24 article sentences covered",
+    "subculture_report": "PASS: 1 report; 0 failures",
+    "rule_preflight": "PASS: current hashes",
+    "json_and_diff": "PASS",
+    "app_ui": "NOT_RUN",
+    "github_ci": "NOT_RUN",
+    "merge": "NOT_DONE",
+    "repository_description_gate": "FAIL: 466 reported issues across existing catalogue; zero issues naming MIR. Full gate is not waived."
+  },
+  "quality_review": {
+    "scope": "Full Place production remains incomplete; scores are not rounded up from description checks.",
+    "scores": {
+      "correctness_evidence": 4,
+      "coverage_completion": 2,
+      "editorial_quality": 4,
+      "technical_integrity": 3,
+      "safety_responsibility": 5,
+      "maintainability_traceability": 4
+    },
+    "total": 22,
+    "conclusion": "NOT_COMPLETE; no final quality approval"
+  },
+  "blockers": [
+    "Full repository description validator reports 466 catalogue issues outside MIR; mandatory CI cannot be claimed green.",
+    "Fagverk, licensed images, language, collections, full quiz/Knowledge/QuizCard, generated runtime/i18n and actual UI QA remain open."
+  ]
+}
+

@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "4.2",
+  "validatorVersion": "4.2.1",
+  "placeId": "mir_grunerlokka_lufthavn",
+  "placeFile": "data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json",
+  "status": "ready_v4_2",
+  "identity": {
+    "status": "resolved",
+    "represents": "MIR som scene og bar i Grünerløkka Lufthavn i Toftes gate 69, med organisasjon og bygning som eksplisitt kontekst.",
+    "period": "Scenehistorien dokumentert gjennom flyttingen 2019–2021 og driftskilder kontrollert 2026-12-14; MIRs opprinnelige åpningsår er ikke fastslått.",
+    "excludes": [
+      "hele bygningens skolehistorie som MIR-historie",
+      "Markveien 61 som dagens kartplassering",
+      "1994 som dokumentert åpningsår for MIR"
+    ]
+  },
+  "metadataSnapshot": {
+    "name": "MIR – Grünerløkka Lufthavn",
+    "category": "subkultur",
+    "address": {
+      "street": "Toftes gate",
+      "number": "69",
+      "postcode": "0552",
+      "city": "Oslo",
+      "country": "NO"
+    }
+  },
+  "textHashes": {
+    "algorithm": "sha256",
+    "desc": "82fe193e457d460276e08189db7bf19c6199ef1d9f6b7a8e5b6eb5f536b7a534",
+    "popupDesc": "fa66ded459c3799390dd2fd61f795197221291c0db2b637a7d0994005d99bf1d"
+  },
+  "claims": [
+    {
+      "id": "claim_mir_scene",
+      "claim": "MIR er Lufthavnas ikke-kommersielle scene for band, DJ-er og kulturarrangementer.",
+      "sourceUrl": "https://www.lufthavna.no/om-mir",
+      "sourceLocation": "OM MIR, første avsnitt og dagsutleie",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "identity",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_address",
+      "claim": "MIRs adresse er Toftes gate 69, Oslo.",
+      "sourceUrl": "https://www.lufthavna.no/om-mir",
+      "sourceLocation": "OM MIR, første avsnitt og dagsutleie",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_organisation",
+      "claim": "Lufthavna driver MIR, Galleri 69 og kunstnernes arbeids- og øvingsrom.",
+      "sourceUrl": "https://www.lufthavna.no/gr%C3%BCnerl%C3%B8kka-lufthavn",
+      "sourceLocation": "OM LUFTHAVNA, stiftelse og avsnittene om 2019–2021",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_founded",
+      "claim": "Grünerløkka Lufthavn ble stiftet i 1994.",
+      "sourceUrl": "https://www.lufthavna.no/gr%C3%BCnerl%C3%B8kka-lufthavn",
+      "sourceLocation": "OM LUFTHAVNA, stiftelse og avsnittene om 2019–2021",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical",
+      "timelineYear": 1994,
+      "timelineScope": "institution_context"
+    },
+    {
+      "id": "claim_mir_exile",
+      "claim": "MIR og Lufthavna flyttet til Markveien 61 i april 2019 under totalrehabilitering.",
+      "sourceUrl": "https://www.lufthavna.no/gr%C3%BCnerl%C3%B8kka-lufthavn",
+      "sourceLocation": "OM LUFTHAVNA, stiftelse og avsnittene om 2019–2021",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical",
+      "timelineYear": 2019,
+      "timelineScope": "site_event"
+    },
+    {
+      "id": "claim_mir_return",
+      "claim": "Lufthavna returnerte til Toftes gate i september 2021.",
+      "sourceUrl": "https://www.lufthavna.no/gr%C3%BCnerl%C3%B8kka-lufthavn",
+      "sourceLocation": "OM LUFTHAVNA, stiftelse og avsnittene om 2019–2021",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical",
+      "timelineYear": 2021,
+      "timelineScope": "site_event"
+    },
+    {
+      "id": "claim_mir_reopening",
+      "claim": "MIR holdt åpningsfest 5. november 2021 etter tilbakeflyttingen.",
+      "sourceUrl": "https://www.lufthavna.no/gr%C3%BCnerl%C3%B8kka-lufthavn",
+      "sourceLocation": "OM LUFTHAVNA, stiftelse og avsnittene om 2019–2021",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_mir_rooms",
+      "claim": "Lufthavna tilbyr 45 arbeidsrom, blant dem fem lydisolerte bandrom, lydstudioer og atelierer.",
+      "sourceUrl": "https://www.lufthavna.no/arbeidslokaler",
+      "sourceLocation": "ARBEIDSLOKALER, øvingsrom, tildeling og vilkår",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_built_rooms",
+      "claim": "Øvingsrommene ble bygget i 2021 for øving med trommesett.",
+      "sourceUrl": "https://www.lufthavna.no/arbeidslokaler",
+      "sourceLocation": "ARBEIDSLOKALER, øvingsrom, tildeling og vilkår",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_mir_shared_rooms",
+      "claim": "Som regel deler tre band hvert øvingsrom.",
+      "sourceUrl": "https://www.lufthavna.no/arbeidslokaler",
+      "sourceLocation": "ARBEIDSLOKALER, øvingsrom, tildeling og vilkår",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_landlord",
+      "claim": "Stiftelsen leier og drifter eiendommen som eies av Oslo kommune ved Kulturetaten.",
+      "sourceUrl": "https://www.lufthavna.no/arbeidslokaler",
+      "sourceLocation": "ARBEIDSLOKALER, øvingsrom, tildeling og vilkår",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_new_room",
+      "claim": "I 2021 ble MIRs nye lokale beskrevet med inngang fra porten og plassering ut mot Toftes gate.",
+      "sourceUrl": "https://www.vartoslo.no/anja-skjulstad-bydel-grnerlokka-cafe-mir/grunerlokka-lufthavn-har-vaert-i-eksil-siden-2019-snart-er-anja-caf-mir-og-ovingsrommene-tilbake-i-toftesgate-igjen/311459",
+      "sourceLocation": "Cecilie Klem 01.07.2021, avsnittet før Fantastisk å komme hjem igjen og uttalelsen fra Anja Skjulstad",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_mir_leader",
+      "claim": "Daglig leder Anja Skjulstad beskrev i 2021 overgangen fra å tilpasse seg lokalene til lokaler tilrettelagt for kulturlivet.",
+      "sourceUrl": "https://www.vartoslo.no/anja-skjulstad-bydel-grnerlokka-cafe-mir/grunerlokka-lufthavn-har-vaert-i-eksil-siden-2019-snart-er-anja-caf-mir-og-ovingsrommene-tilbake-i-toftesgate-igjen/311459",
+      "sourceLocation": "Cecilie Klem 01.07.2021, avsnittet før Fantastisk å komme hjem igjen og uttalelsen fra Anja Skjulstad",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_mir_quiet_rooms",
+      "claim": "Musikkarbeidsrom brukes til små høyttalere på lavt volum eller hodetelefoner; lydlekkasje mellom etasjer kan forekomme.",
+      "sourceUrl": "https://www.lufthavna.no/arbeidslokaler",
+      "sourceLocation": "ARBEIDSLOKALER, øvingsrom, tildeling og vilkår",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_equipment",
+      "claim": "MIRs tekniske liste omfatter Nord Stage 3, trommesett, gitarforsterkere og DJ-utstyr.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "BOOKING/FAQ, billettinntekter, kapasitet, nabohensyn; TECH. SPECS. 01.09.26",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_allocation",
+      "claim": "Stiftelsens styre vurderer søknader og tildeler arbeidslokaler.",
+      "sourceUrl": "https://www.lufthavna.no/arbeidslokaler",
+      "sourceLocation": "ARBEIDSLOKALER, øvingsrom, tildeling og vilkår",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_musician_terms",
+      "claim": "Musikkrommenes fremleietakere må være profesjonelle musikere eller ha musikkproduksjon som hovedbeskjeftigelse og bo og virke i Oslo.",
+      "sourceUrl": "https://www.lufthavna.no/arbeidslokaler",
+      "sourceLocation": "ARBEIDSLOKALER, øvingsrom, tildeling og vilkår",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_school",
+      "claim": "Kommunens Maskinistskole og Den Elementær-tekniske dagskole flyttet inn i 1902; handelsskolen fulgte på 1960-tallet.",
+      "sourceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/musikkens-hus",
+      "sourceLocation": "Om kultureiendommen og Grünerløkka lufthavn",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_mir_old_name",
+      "claim": "Toftes gate 69 har tidligere vært kjent som Musikkens hus.",
+      "sourceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/musikkens-hus",
+      "sourceLocation": "Om kultureiendommen og Grünerløkka lufthavn",
+      "sourceType": "official",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_mir_capacity",
+      "claim": "MIR oppgir kapasitet 160 uten møbler og sitteplasser til omtrent 60.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "BOOKING/FAQ, billettinntekter, kapasitet, nabohensyn; TECH. SPECS. 01.09.26",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_income",
+      "claim": "Billettinntekter tilfaller artistene etter tekniker- og billettørutgifter.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "BOOKING/FAQ, billettinntekter, kapasitet, nabohensyn; TECH. SPECS. 01.09.26",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_neighbours",
+      "claim": "Konsertene skal avsluttes innen klokken 23 av hensyn til naboene.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "BOOKING/FAQ, billettinntekter, kapasitet, nabohensyn; TECH. SPECS. 01.09.26",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_promotion",
+      "claim": "Arrangører lager egne arrangementssider; MIR deler dem og kan henge opp plakater på huset.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "BOOKING/FAQ, billettinntekter, kapasitet, nabohensyn; TECH. SPECS. 01.09.26",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_daytime",
+      "claim": "Kafeen er stengt på dagtid, men lokalet kan leies til kulturarrangementer når lydsjekk tillater det.",
+      "sourceUrl": "https://www.lufthavna.no/om-mir",
+      "sourceLocation": "OM MIR, første avsnitt og dagsutleie",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_age",
+      "claim": "MIR oppgir aldersgrense 20 år.",
+      "sourceUrl": "https://www.lufthavna.no/om-mir",
+      "sourceLocation": "OM MIR, første avsnitt og dagsutleie",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-14",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    }
+  ],
+  "sentenceCoverage": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claimIds": [
+          "claim_mir_scene",
+          "claim_mir_address",
+          "claim_mir_organisation",
+          "claim_mir_rooms"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claimIds": [
+          "claim_mir_exile",
+          "claim_mir_return",
+          "claim_mir_reopening"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claimIds": [
+          "claim_mir_scene",
+          "claim_mir_address"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claimIds": [
+          "claim_mir_organisation"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_mir_founded",
+          "claim_mir_organisation"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claimIds": [
+          "claim_mir_rooms"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claimIds": [
+          "claim_mir_school",
+          "claim_mir_old_name"
+        ]
+      },
+      {
+        "sentence": 6,
+        "claimIds": [
+          "claim_mir_school"
+        ]
+      },
+      {
+        "sentence": 7,
+        "claimIds": [
+          "claim_mir_old_name"
+        ]
+      },
+      {
+        "sentence": 8,
+        "claimIds": [
+          "claim_mir_landlord"
+        ]
+      },
+      {
+        "sentence": 9,
+        "claimIds": [
+          "claim_mir_exile"
+        ]
+      },
+      {
+        "sentence": 10,
+        "claimIds": [
+          "claim_mir_exile",
+          "claim_mir_return",
+          "claim_mir_organisation"
+        ]
+      },
+      {
+        "sentence": 11,
+        "claimIds": [
+          "claim_mir_return",
+          "claim_mir_reopening"
+        ]
+      },
+      {
+        "sentence": 12,
+        "claimIds": [
+          "claim_mir_new_room"
+        ]
+      },
+      {
+        "sentence": 13,
+        "claimIds": [
+          "claim_mir_leader"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_mir_built_rooms"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_mir_shared_rooms"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_mir_capacity"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_mir_income"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_mir_promotion"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_mir_neighbours"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_mir_equipment"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_mir_age"
+        ]
+      },
+      {
+        "sentence": 22,
+        "claimIds": [
+          "claim_mir_allocation"
+        ]
+      },
+      {
+        "sentence": 23,
+        "claimIds": [
+          "claim_mir_musician_terms"
+        ]
+      },
+      {
+        "sentence": 24,
+        "claimIds": [
+          "claim_mir_daytime"
+        ]
+      }
+    ]
+  },
+  "reviews": {
+    "factual": {
+      "status": "passed",
+      "reviewedAt": "2026-12-14",
+      "reviewer": "Codex, kildegjennomgang",
+      "notes": "Alle setninger kontrollert mot leste operatør- og kommunesider. Egetableringsår og navneforklaring holdes tilbake."
+    },
+    "editorial": {
+      "status": "passed",
+      "reviewedAt": "2026-12-14",
+      "reviewer": "Codex, separat språkgjennomgang",
+      "introducedNewFacts": false,
+      "notes": "Flytting, artistvilkår og arbeid i kunstnerhuset bærer teksten. Skolehistorien er avgrenset til bygningen. Interne instrukser er fjernet."
+    }
+  },
+  "quizReadiness": {
+    "questions": [
+      {
+        "question": "Hvem driver MIR?",
+        "answer": "Grünerløkka Lufthavn.",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_organisation"
+        ]
+      },
+      {
+        "question": "Hvor ligger MIR?",
+        "answer": "Toftes gate 69 i Oslo.",
+        "type": "hvor",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_address"
+        ]
+      },
+      {
+        "question": "Hvor holdt MIR til under rehabiliteringen?",
+        "answer": "Markveien 61.",
+        "type": "hvor",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_exile"
+        ]
+      },
+      {
+        "question": "Hva måtte kulturvirksomheten gjøre under rehabiliteringen?",
+        "answer": "Flytte midlertidig til Markveien 61.",
+        "type": "hva_skjedde",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_exile"
+        ]
+      },
+      {
+        "question": "Når markerte MIR gjenåpningen i Toftes gate?",
+        "answer": "5. november 2021.",
+        "type": "når",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_reopening"
+        ]
+      },
+      {
+        "question": "Hva slags rom ble bygget for band i 2021?",
+        "answer": "Lydisolerte øvingsrom tilrettelagt for trommesett.",
+        "type": "hva_ble_bygget_produsert_eller_endret",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_built_rooms"
+        ]
+      },
+      {
+        "question": "Hvem får billettinntektene etter de oppgitte arrangementsutgiftene?",
+        "answer": "Artistene.",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_income"
+        ]
+      },
+      {
+        "question": "Hvorfor skal konsertene avsluttes innen klokken 23?",
+        "answer": "Av hensyn til naboene.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_neighbours"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completedUnder": "4.2",
+    "currentStatus": "current",
+    "sourceVerifiedAt": "2026-12-14",
+    "claimsVerified": {
+      "verified": 25,
+      "total": 25
+    },
+    "factualReview": "passed",
+    "editorialReview": "passed",
+    "validatorVersion": "4.2.1"
+  }
+}
