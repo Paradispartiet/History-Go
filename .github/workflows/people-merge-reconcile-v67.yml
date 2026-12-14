@@ -1,0 +1,84 @@
+name: People merge reconciliation V67 (temporary)
+on:
+  push:
+    branches: [repair/people-merge-v67-20261214]
+    paths: ['.github/workflows/people-merge-reconcile-v67.yml']
+permissions:
+  contents: write
+concurrency:
+  group: people-merge-reconcile-v67
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Merge main only into isolated candidate and regenerate
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          main="$(git rev-parse origin/main)"
+          echo "$main" >/tmp/people-main-sha
+          if ! git merge --no-ff --no-commit "$main"; then
+            git rev-parse --verify MERGE_HEAD
+            mapfile -t conflicts < <(git diff --name-only --diff-filter=U)
+            test "${#conflicts[@]}" -gt 0
+            for file in "${conflicts[@]}"; do
+              case "$file" in
+                data/runtime/people-all/part-*.json) ;;
+                *) echo "Unexpected conflict: $file"; exit 1 ;;
+              esac
+              git checkout --ours -- "$file"
+              git add -- "$file"
+            done
+          fi
+          git rev-parse --verify MERGE_HEAD
+          npm run civication:history-people:build
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts
+          npm run place-open:build
+          npm run civication:history-people:check
+          node --experimental-strip-types scripts/build-civication-scenario-people-index.mts --check
+          npm run place-open:check
+          npm run audit:people-of-places
+      - name: Verify parallel People records survive byte-for-byte as JSON objects
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const main=fs.readFileSync('/tmp/people-main-sha','utf8').trim();
+          const oldRead=p=>JSON.parse(execFileSync('git',['show',main+':'+p],{encoding:'utf8',maxBuffer:16*1024*1024}));
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const before=oldRead('data/runtime/people-all.json').files.flatMap(oldRead);
+          const after=read('data/runtime/people-all.json').files.flatMap(read);
+          const allowed=new Set(['sam_eyde','sam_eyde_industriutbygger','jan_garbarek','aurora','sigrid','kristian_birkeland_teknologi_og_industri']);
+          const beforeMap=new Map(before.map(p=>[p.id,p]));
+          const afterMap=new Map(after.map(p=>[p.id,p]));
+          assert.equal(beforeMap.size,before.length);
+          assert.equal(afterMap.size,after.length);
+          assert.equal(after.length,before.length-1);
+          assert.ok(beforeMap.has('sam_eyde_industriutbygger'));
+          assert.ok(!afterMap.has('sam_eyde_industriutbygger'));
+          assert.ok(afterMap.get('sam_eyde').legacyIds.includes('sam_eyde_industriutbygger'));
+          for(const [id,p] of beforeMap) if(!allowed.has(id)) assert.deepEqual(afterMap.get(id),p,'Parallel person changed: '+id);
+          for(const id of afterMap.keys()) assert.ok(beforeMap.has(id),'Unexpected added ID: '+id);
+          console.log('Main '+main+': '+before.length+' -> '+after.length+' People; unrelated profiles preserved.');
+          NODE
+          node --test tests/akerselva-fagverk-people-contract.test.mjs tests/civication-history-people-bridge.test.js
+      - name: Commit regenerated files on candidate only
+        run: |
+          set -euo pipefail
+          git add data/runtime data/Civication/historyPeople_index.json data/Civication/scenarioPeople/generated data/Civication/scenarioPeople_index.json
+          git diff --cached --check
+          git commit -m "Merge current main and regenerate People/Civication runtime without losing parallel records"
+          git push origin HEAD:refs/heads/repair/people-merge-v67-20261214
