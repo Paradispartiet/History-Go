@@ -28,6 +28,8 @@ def exact_match(response, owner, identifier):
     record = {k: matches[0][k] for k in FIELDS if k in matches[0]}
     return {"status": "metadata_retrieved_pending_review",
             "record": record, "approved": False,
+            "licenseScope": "object_not_picture",
+            "pictureLicenseVerified": False,
             "imageDownloaded": False}
 
 def query(owner, identifier):
@@ -54,6 +56,7 @@ def self_test():
     result = exact_match(payload(doc), "OMU", "OB.K0233")
     assert result["status"] == "metadata_retrieved_pending_review"
     assert result["approved"] is False and result["imageDownloaded"] is False
+    assert result["licenseScope"] == "object_not_picture" and result["pictureLicenseVerified"] is False
     assert exact_match(payload(doc), "NF", "OB.K0233")["status"] == "held"
     assert exact_match(payload(doc), "OMU", "OB.K0234")["status"] == "held"
     assert exact_match(payload(doc, doc), "OMU", "OB.K0233")["status"] == "held"
