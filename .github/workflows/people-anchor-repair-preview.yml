@@ -17,7 +17,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/setup-node-npm
+      # Scenario People uses native TypeScript stripping, as in civication-scenario-people.yml.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
       - name: Inventory legacy identity references without modifying records
         shell: bash
         run: |
