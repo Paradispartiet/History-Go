@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
-  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs'].includes(req.url)){
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
   }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}
@@ -93,6 +93,29 @@ const assert=require('node:assert/strict');
    return {conversations:s.social.conversations.length,edges:Object.keys(s.social.edges).length,memories:Object.values(s.calendar.agents).reduce((n,a)=>n+a.memory.filter(m=>m.kind==='conversation').length,0),replay:before===JSON.stringify(s),confidence:Object.values(s.profiles).every(p=>p.development.confidence===.02)};
   });
   assert.deepEqual(socialEnd,{conversations:54,edges:108,memories:108,replay:true,confidence:true});
+  const groupMid=await page.evaluate(async()=>{
+   const {buildCalendar}=await import('/calendar-engine.mjs');
+   const {startPilot,advancePilot}=await import('/autonomous-pilot.mjs');
+   const agents=Object.fromEntries(Array.from({length:108},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:1000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+   const profiles=Object.fromEntries(Object.keys(agents).map((id,i)=>[id,{needs:{hunger:0,fatigue:0},interests:['music'],socialPolicy:{enabled:true,initiative:1,openness:1,threshold:.3,receptivity:.8,blockedIds:[]},groupPolicy:{enabled:true,willingness:1,assertiveness:i%2,repair:1,maxPriceOre:1000}}]));
+   const city={version:1,places:{home:{opening:[[0,168]]},venue:{opening:[[0,168]],socialAllowed:true}},routes:[{id:'out',from:'home',to:'venue',mode:'walk',minutes:10,costOre:10},{id:'back',from:'venue',to:'home',mode:'walk',minutes:15,costOre:10}]};
+   const calendar=buildCalendar({city,hour:0,agents,venues:{home:{capacity:108},venue:{capacity:108}}},[{id:'group',kind:'group',groupKind:'meal',topicId:'music',placeId:'venue',durationMinutes:30,priceOre:100}]);
+   const s=advancePilot(startPilot(calendar,profiles,{synthetic:true}),5);
+   await window.CivicationAICheckpoints.create({namespace:'group-test'}).save(s,0);
+   return {accepted:s.groups.invitations.filter(q=>q.status==='accepted').length,completed:s.groups.completed.length};
+  });
+  assert.deepEqual(groupMid,{accepted:27,completed:0});
+  await page.reload();
+  const groupEnd=await page.evaluate(async()=>{
+   const {advancePilot}=await import('/autonomous-pilot.mjs');
+   const {observeGroups,socialNetwork}=await import('/group-dynamics.mjs');
+   const store=window.CivicationAICheckpoints.create({namespace:'group-test'}),r=await store.read(),s=advancePilot(r.snapshot,120);
+   const before=JSON.stringify(s);observeGroups(s);
+   await store.save(s,r.revision);
+   return {groups:s.groups.completed.length,links:socialNetwork(s).length,memories:Object.values(s.calendar.agents).reduce((n,a)=>n+a.memory.filter(m=>m.kind==='group').length,0),trips:s.calendar.legs.filter(l=>l.status==='completed'&&l.type!=='event').length,balances:Object.values(s.calendar.agents).every(a=>a.balanceOre===880&&a.placeId==='home'),replay:before===JSON.stringify(s)};
+  });
+  assert.deepEqual(groupEnd,{groups:27,links:162,memories:108,trips:216,balances:true,replay:true});
+  console.log('Group browser smoke passed: 27 groups, 162 pair links, 216 trips, reload and exact individual budgets.');
   console.log('Social browser smoke passed: 54 completed conversations, 108 directional edges, 108 distinct memories, reload and replay.');
   console.log('Autonomous browser smoke passed: 108 actors, individual activity choices, mid-travel reload, complete travel, spending and learning.');
   console.log('IndexedDB browser smoke passed: 108 synthetic agents, reload, concurrent revision guard, rollback, namespace isolation.');
