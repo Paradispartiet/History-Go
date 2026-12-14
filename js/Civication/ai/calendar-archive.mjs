@@ -12,6 +12,8 @@ function settled(s){
  const completed=new Set(s.calendar.bookings.filter(b=>b.status==='completed').map(b=>b.id));
  check(s.social.initiatives.every(q=>q.status!=='accepted'||!completed.has(q.id)||socialIds.has(q.id)),'Unobserved conversation');
  check(s.groups.invitations.every(q=>q.status!=='accepted'||!completed.has(q.id)||groupIds.has(q.id)),'Unobserved group');
+ const cultureIds=new Set((s.culture?.completed??[]).map(q=>q.id));
+ check((s.culture?.invitations??[]).every(q=>q.status!=='accepted'||!completed.has(q.id)||cultureIds.has(q.id)),'Unobserved culture meeting');
 }
 function totals(bookings,legs,through,agents){
  const bookingIds=bookings.map(b=>b.id),ids=new Set(bookingIds),legIds=new Set();
