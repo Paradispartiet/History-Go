@@ -9,6 +9,8 @@ on:
       - 'scripts/preview-akerselva-additional-media.py'
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v38.json'
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v40.json'
+      - 'scripts/preview-akerselva-brand-sources.py'
+      - 'docs/research/akerselva-nine-sites-20261210/brand-members-v79.json'
       - '.github/workflows/akerselva-media-original-preview.yml'
 permissions:
   contents: read
@@ -65,5 +67,16 @@ jobs:
         with:
           name: akerselva-people-identity-v42
           path: ${{ runner.temp }}/akerselva-people-identity-v42.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Fetch official brand originals for review
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: python3 scripts/preview-akerselva-brand-sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-brand-source-originals-unapproved
+          path: ${{ runner.temp }}/akerselva-brand-source-preview/
           if-no-files-found: warn
           retention-days: 7
