@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('thirty-five unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 35);
+test('forty-three unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 43);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -340,7 +340,7 @@ test('four new curated collections reuse real places and exclude similarly named
   assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
 });
 test('thematic directory groups partition every collector exactly once',()=>{
-  const expected={historie:17,kultur:9,by_natur:8,idrett:1};
+  const expected={historie:20,kultur:11,by_natur:11,idrett:1};
   for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
   assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
 });
@@ -395,4 +395,18 @@ test('eight V5 collections use canonical membership without name-only matches',(
   }
   for(const id of ['havner','torg'])assert.equal(rows(id,['etnesjoen_torg_og_kai']).filter(r=>r.visited).length,1);
   for(const id of ['parlamenter','radhus','observatorier'])assert.equal(rows(id,['unregistered']).filter(r=>r.visited).length,0);
+});
+
+
+test('eight V6 collections use unique canonical memberships and exclude unrelated place records',()=>{
+  const expected={"kraftverk":14,"kanaler_sluser":8,"gruver":6,"badesteder":5,"fosser":5,"kunstnerhjem":5,"medisinhistorie":6,"konsertscener":7};
+  for(const [id,count] of Object.entries(expected)){
+    assert.equal(rows(id).length,count);
+    assert.equal(new Set(rows(id).map(r=>r.place.id)).size,count);
+  }
+  for(const [id,excluded] of [['medisinhistorie','rikshospitalet'],['medisinhistorie','radiumhospitalet'],['fosser','ovre_verket_ulefoss'],['konsertscener','elvestrekning_bla_brenneriveien'],['badesteder','sandefjord_kurbad'],['kanaler_sluser','frysjadammen']]){
+    assert.ok(!rows(id).some(r=>r.place.id===excluded));
+  }
+  for(const id of Object.keys(expected))assert.equal(rows(id,['unregistered']).filter(r=>r.visited).length,0);
+  assert.equal(rows('kraftverk',['nore_i_kraftverk','nore_i_kraftverk']).filter(r=>r.visited).length,1);
 });
