@@ -1,0 +1,39 @@
+{
+  "schema": "akerselva_portrait_pipeline_verification_v1",
+  "baseline": "16f2cc085c8040ab131aecb29212f9a2bb12f9d3",
+  "date": "2026-12-14",
+  "scope": "K2 targeted read-only dry-run probe; K0 source recheck",
+  "sources": [
+    {
+      "id": "karl_xii",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:David_von_Krafft_-_Karl_XII,_1682-1718,_kung_av_Sverige_-_NMGrh_1114_-_Nationalmuseum.jpg",
+      "originalImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/David_von_Krafft_-_Karl_XII%2C_1682-1718%2C_kung_av_Sverige_-_NMGrh_1114_-_Nationalmuseum.jpg",
+      "wikidataId": "Q52934",
+      "license": "Public domain",
+      "dimensions": [
+        762,
+        1000
+      ],
+      "sourceReview": "Commons NMGrh 1114 identity, 762x1000 original opened and visually inspected; Wikidata Q52934 verified; public domain."
+    },
+    {
+      "id": "hagbarth_schytte_berg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Hagbarth_Schytte-Berg_MR-05718.jpg",
+      "originalImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Hagbarth_Schytte-Berg_MR-05718.jpg",
+      "wikidataId": "Q526357",
+      "license": "CC BY-SA 4.0",
+      "dimensions": [
+        5868,
+        8751
+      ],
+      "sourceReview": "Commons MR-05718 identity, Mathias Røstad / NTNU UB, 5868x8751, CC BY-SA 4.0, Wikidata Q526357 verified. Original image URL confirmed from Commons link, direct retrieval unsuccessful in this session."
+    }
+  ],
+  "test": "Existing disposable preview invokes npm run people:images:apply (no --write), exact candidate-ID selection, SHA-256 checks on candidate, manifest, attribution and source JSON plus all existing local people images. No workflow changes.",
+  "limits": [
+    "Test authored, not executed on this head.",
+    "No actual image download or write in dry-run.",
+    "Christen Brun source still pending image access and rights.",
+    "Det Norske Teatret workflow untouched."
+  ]
+}

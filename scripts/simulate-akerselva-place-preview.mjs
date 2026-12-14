@@ -297,6 +297,25 @@ function probeReusedPeople(targets,oldPayloadHashes){
  return result;
 }
 // Test the two reviewed original portrait assets without replacing existing files.
+// Exercise the canonical People-image apply selector without download or writes.
+function probePortraitPipelineDryRun(){
+ const plan=read("docs/research/akerselva-nine-sites-20261210/portrait-apply-preparation-v93.json");
+ const candidateFile="data/people/people_image_candidates.json",attributionFile="data/people/people_image_attributions.json";
+ const candidates=read(candidateFile),selected=plan.candidateIds.map(id=>candidates.filter(x=>x.candidateId===id));
+ ensure(selected.length===2&&selected.every(x=>x.length===1),"portrait candidate selection not unique");
+ const rows=selected.map(x=>x[0]);
+ ensure(new Set(rows.map(x=>x.personId)).size===2&&rows.every(x=>x.approved===false),"unexpected approval or duplicate portrait person");
+ const files=[candidateFile,attributionFile,"data/people/manifest.json",...rows.map(x=>x.sourceFile)];
+ const before=new Map(files.map(f=>[f,digest(f)]));
+ const snapshot=()=>{const dir="bilder/kort/people";const names=fs.readdirSync(path.join(ROOT,dir),{recursive:true}).map(String).sort();return canonical(names.filter(n=>fs.statSync(path.join(ROOT,dir,n)).isFile()).map(n=>[n,digest(path.join(dir,n))]));};
+ const imagesBefore=snapshot();
+ const payload={version:2,selections:rows.map(x=>({personId:x.personId,candidateId:x.candidateId,approvalMode:"normal"}))};
+ const dryRun=run(["run","people:images:apply","--","--review-payload="+JSON.stringify(payload)]);
+ const unchanged=[...before].every(([f,h])=>digest(f)===h)&&snapshot()===imagesBefore;
+ const matched=rows.every(x=>dryRun.stdout?.includes("[dry-run] would apply "+x.personId+" ("));
+ return {status:"canonical_apply_dry_run_only",publication_allowed:false,selected:rows.map(x=>x.personId),command:dryRun.command,exitCode:dryRun.status,matched,unchanged,passed:dryRun.status===0&&matched&&unchanged,stdout:dryRun.stdout,stderr:dryRun.stderr};
+}
+
 function probeReusedPortraits(oldPayloadHashes){
  const plan=read("docs/research/akerselva-nine-sites-20261210/reused-portrait-review-v88.json"),originals=new Map(),updated=new Map(),affected=new Map();
  const result={status:"temporary_portrait_application",publication_allowed:false,targets:[]};
@@ -403,6 +422,7 @@ function main(){
    report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved","historicalEventsPreserved","productionsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
    if(report.technical_pass){report.stages.brandsPreview=probeBrands(targets,activePlaces,oldPayloadHashes);report.technical_pass=report.stages.brandsPreview.passed&&report.stages.brandsPreview.restored;}
    if(report.technical_pass){report.stages.reusedPeoplePreview=probeReusedPeople(targets,oldPayloadHashes);report.technical_pass=report.stages.reusedPeoplePreview.passed&&report.stages.reusedPeoplePreview.restored;}
+   if(report.technical_pass){report.stages.portraitPipelineDryRun=probePortraitPipelineDryRun();report.technical_pass=report.stages.portraitPipelineDryRun.passed;}
    if(report.technical_pass){report.stages.reusedPortraitPreview=probeReusedPortraits(oldPayloadHashes);report.technical_pass=report.stages.reusedPortraitPreview.passed&&report.stages.reusedPortraitPreview.restored;}
    if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored&&report.stages.peoplePreview.attributionsRestored;}
    if(!report.technical_pass)process.exitCode=1;
