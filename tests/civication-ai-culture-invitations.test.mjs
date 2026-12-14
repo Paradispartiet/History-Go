@@ -113,3 +113,22 @@ test('invalid dish ID cannot reserve a meal at the base price',()=>{const s=rest
 test('completed meal memory influences future choice; no premature memory or reload duplicates',()=>{const s=restaurantFixture(),mid=advancePilot(s,50);assert.ok(Object.values(mid.calendar.agents).every(a=>a.memory.every(m=>m.kind!=='meal-choice')));const t=advancePilot(JSON.parse(JSON.stringify(mid)),360),full=advancePilot(s,360);assert.deepEqual(t.calendar,full.calendar);assert.deepEqual(t.culture,full.culture);assert.deepEqual(t.economy,full.economy);for(const id of Object.keys(t.profiles)){assert.equal(t.profiles[id].learning.dinner.completed,full.profiles[id].learning.dinner.completed);assert.ok(Math.abs(t.profiles[id].learning.dinner.value-full.profiles[id].learning.dinner.value)<1e-12);}const e=s.calendar.catalog.dinner;assert.equal(chooseSyntheticDish(e,{avoidTags:[],preferredTags:[]},5000,t.calendar.agents['npc:0'].memory).id,'veg');});
 test('archived Fysen exact NOK price review stays historical; unsafe or ambiguous rows excluded',()=>{const d={name:'Testrett',priceMinor:19900,priceKind:'exact',currency:'NOK',restaurant:{slug:'test',city:'Oslo'},menu:{sourceUrl:'https://example.org/menu',observedAt:'2026-12-10'}};const rows=reviewArchivedMenu({source:'verified-menu-archive',realtime:false,archiveDate:'2026-12-12',results:[d,d,{...d,priceKind:'from'},{...d,currency:'SEK'},{...d,restaurant:{slug:'other',city:'Oslo'}},{...d,menu:{...d.menu,observedAt:'2026-12-15'}}]},{restaurantSlug:'test',asOfDate:'2026-12-14'});assert.equal(rows.length,1);assert.equal(rows[0].priceOre,19900);assert.equal(rows[0].availability,'unknown');assert.equal(rows[0].activationAllowed,false);});
 test('108 character restaurant test preserves 108 distinct choices, receipts and return',()=>{const t=advancePilot(restaurantFixture(108),360);assert.equal(t.culture.completed.length,54);const memories=Object.values(t.calendar.agents).flatMap(a=>a.memory.filter(m=>m.kind==='meal-choice'));assert.equal(memories.length,108);assert.equal(memories.filter(m=>m.dishId==='veg').length,54);assert.equal(memories.filter(m=>m.dishId==='fish').length,54);assert.ok(Object.keys(t.calendar.agents).every(id=>reconcileEconomy(t,id).ok));assert.equal(Object.keys(t.calendar.agents).reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),885600);});
+
+test('9D-2 documented Fysen sample passes historical price review without activation',()=>{
+ const s=load(prefix+'.fysen-menu-sample.json'),p=load(s.placeCandidate.path);
+ const [name,slug,address,city,website]=s.restaurantRow,[restaurantIndex,sourceUrl,observedAt]=s.sourceRow;
+ assert.equal(p.id,s.placeCandidate.placeId);
+ assert.equal(p.address.street+' '+p.address.number+', '+p.address.postcode+' '+p.address.city,s.placeCandidate.canonicalAddress);
+ assert.equal(address,s.placeCandidate.archiveAddress);
+ assert.notEqual(address,s.placeCandidate.canonicalAddress);
+ assert.ok(p.externalLinks.some(e=>e.url===website));
+ assert.equal(s.placeCandidate.activationAllowed,false);
+ assert.equal(s.provenance.sourceQuarantined,false);
+ assert.equal(restaurantIndex,s.provenance.restaurantIndex);
+ assert.ok(s.rows.every(r=>r[0]===s.provenance.sourceIndex&&r[4]==='exact'&&r[8]==='NOK'));
+ const results=s.rows.map(r=>({name:r[1],priceMinor:r[3],priceKind:r[4],currency:r[8],restaurant:{name,slug,address,city},menu:{sourceUrl,observedAt}}));
+ const reviewed=reviewArchivedMenu({source:'verified-menu-archive',realtime:false,archiveDate:s.provenance.archiveDate,results},{restaurantSlug:slug,asOfDate:s.asOfDate});
+ assert.equal(reviewed.length,8);
+ assert.deepEqual(reviewed.map(r=>r.priceOre),[37500,29500,29500,45500,87500,79500,87500,87500]);
+ assert.ok(reviewed.every(r=>r.activationAllowed===false&&r.availability==='unknown'&&r.ingredients==='unknown'));
+});
