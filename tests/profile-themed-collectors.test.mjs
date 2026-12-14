@@ -232,9 +232,28 @@ test('image dimensions and uncropped derivative policy are present for every sou
   for(const row of images.candidates){
     const {width,height}=row.originalDimensions;
     assert.ok(width>0&&height>0);
-    assert.equal(row.orientation,width>height?'landscape':'portrait');
+    assert.equal(row.orientation,width>height?'landscape':width<height?'portrait':'square');
     assert.equal(row.derivativePolicy.maxLongEdge,1600);
     assert.equal(row.derivativePolicy.crop,false);
     assert.equal(row.derivativePolicy.upscale,false);
+  }
+});
+
+test('actual image review preserves approved sources and documents all replacements',()=>{
+  const review=JSON.parse(read('docs/collections/stave-church-image-review-01.json'));
+  const images=JSON.parse(read('docs/collections/stave-church-image-candidates.json'));
+  assert.equal(review.items.length,11);
+  assert.equal(review.items.filter(row=>row.decision==='accept_candidate').length,6);
+  assert.equal(review.items.filter(row=>row.decision==='replace').length,4);
+  assert.equal(review.items.filter(row=>row.decision==='download_failed').length,1);
+  for(const row of review.items){
+    const next=images.candidates.find(candidate=>candidate.id===row.id);
+    assert.ok(next);
+    if(row.decision==='accept_candidate') assert.equal(next.commonsFile,row.commonsFile);
+    else {
+      assert.notEqual(next.commonsFile,row.commonsFile);
+      assert.equal(next.previousSource.commonsFile,row.commonsFile);
+    }
+    if(row.cardSha256) assert.match(row.cardSha256,/^[a-f0-9]{64}$/);
   }
 });
