@@ -34,9 +34,21 @@ function finishDay(state, content, select = scene => scene.valg[0].id) {
     assert.ok(++steps < 200, "one real day must terminate");
   }
 }
+function playUpToPhase(state, content, phase, select = scene => scene.valg[0].id) {
+  for (let steps = 0; steps < 30 && !state.dagFerdig && state.fase !== phase; steps++) {
+    const scene = R.selectNextScene(state, content);
+    if (scene) R.applyChoice(state, content, scene.id, select(scene));
+    else R.advance(state, content);
+  }
+  assert.equal(state.fase, phase, "the preceding authored choices lead to the correct phase");
+  assert.equal(state.dagFerdig, false);
+}
 test("low energy adds a small, visible strain only for strenuous choices", () => {
   const content = pack("ekspeditor");
-  const exhausted = S.createInitialState(content);
+  const start = S.createInitialState(content);
+  playUpToPhase(start, content, "formiddag");
+  assert.equal(R.selectNextScene(start, content)?.id, "apning_01_forste_okt");
+  const exhausted = clone(start);
   exhausted.meters.energi = 18;
   exhausted.meters.psyke = 24;
   exhausted.meters.handlingsrom = 45;
@@ -48,9 +60,10 @@ test("low energy adds a small, visible strain only for strenuous choices", () =>
   assert.match(exhausted.arkiv.at(-1).konsekvensTekst, /handlingsrom/);
   assert.match(R.capacityWarning(exhausted), /Lav energi og lite psykisk overskudd/);
 
-  const better = S.createInitialState(content);
+  const better = clone(start);
   better.meters.energi = 18;
   better.meters.psyke = 24;
+  better.meters.handlingsrom = 45;
   R.applyChoice(better, content, "apning_01_forste_okt", "aapne_raskt");
   assert.equal(better.meters.psyke, 24, "brief low-effort work must not incur extra strain");
   assert.equal(better.meters.handlingsrom, 45, "only justified extra effects may apply");
@@ -77,6 +90,7 @@ test("low-capacity work creates authored, delayed consequences on day three", ()
     ["privat_morgen_start", "lunsj_01_pausen"].includes(scene.id)
       ? scene.valg.at(-1).id : scene.valg[0].id);
   R.startNextDay(state, content);
+  playUpToPhase(state, content, "formiddag", scene => scene.valg.at(-1).id);
   assert.ok(state.meters.energi <= 60,
     "skipping meals and rest during a complete shift led to meaningful fatigue");
   const fatigue = R.selectNextScene(state, content);

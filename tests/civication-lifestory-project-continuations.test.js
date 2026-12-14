@@ -20,9 +20,18 @@ function selectRole(scope) {
   const b = base.role.symposium.rollebroer.find(b => b.role_scope === scope);
   primary = { badge_id: b.badge_id, label: b.navn };
 }
+// Rebuild the immutable authored catalog once per saved chapter sequence.
+// Each path still round-trips and reconciles its own serialized player state.
+const restoredCatalogs = new Map();
 function restore(state) {
-  let c = C.buildContent(clone(raw));
-  for (const id of R.getContinuationIds(state)) c = C.appendContinuation(c, packs[id]);
+  const ids = R.getContinuationIds(state);
+  const key = JSON.stringify(ids);
+  if (!restoredCatalogs.has(key)) {
+    let c = C.buildContent(clone(raw));
+    for (const id of ids) c = C.appendContinuation(c, packs[id]);
+    restoredCatalogs.set(key, c);
+  }
+  const c = restoredCatalogs.get(key);
   S.reconcileContent(state, c);
   return c;
 }

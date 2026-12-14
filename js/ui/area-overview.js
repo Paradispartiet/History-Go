@@ -275,23 +275,6 @@
     document.head.appendChild(link);
   }
 
-  function ensureButton() {
-    if (document.getElementById(BUTTON_ID)) return document.getElementById(BUTTON_ID);
-    const actions = document.querySelector(".app-footer .app-actions");
-    if (!actions) return null;
-
-    const button = document.createElement("button");
-    button.id = BUTTON_ID;
-    button.className = "pc-action pc-action-icon";
-    button.type = "button";
-    button.setAttribute("aria-label", "Område");
-    button.title = "Område";
-
-    const routeButton = document.getElementById("pcRoute");
-    actions.insertBefore(button, routeButton || null);
-    return button;
-  }
-
   function ensureRoot() {
     let root = document.getElementById(ROOT_ID);
     if (root) return root;
@@ -378,12 +361,17 @@
   }
 
   function close() {
+    if (!state.open) return;
     const root = document.getElementById(ROOT_ID);
     if (!root) return;
     root.hidden = true;
     root.setAttribute("aria-hidden", "true");
     document.body?.classList.remove("hg-area-open");
     state.open = false;
+  }
+
+  function closeUnlessCenteredOn(placeId) {
+    if (state.open && state.centerPlaceId !== safeText(placeId)) close();
   }
 
   function open(options = {}) {
@@ -476,7 +464,7 @@
   }
 
   function bindButton() {
-    const button = ensureButton();
+    const button = document.getElementById(BUTTON_ID);
     if (!button || button.dataset.areaOverviewBound === "1") return Boolean(button);
     button.dataset.areaOverviewBound = "1";
     button.addEventListener("click", (event) => {
@@ -484,6 +472,7 @@
       event.stopPropagation();
       open();
     });
+    button.disabled = false;
     return true;
   }
 
@@ -503,6 +492,7 @@
     RADII_KM,
     open,
     close,
+    closeUnlessCenteredOn,
     setRadius,
     buildDistanceIndex,
     distanceKm,

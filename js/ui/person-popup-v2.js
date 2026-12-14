@@ -495,7 +495,7 @@
 
   async function configureQuizButton(popup, personId) {
     const button = popup?.querySelector?.("[data-person-quiz]");
-    if (!button) return;
+    if (!button || !personId) return;
     const engine = global.QuizEngine;
     if (engine && typeof engine.getTargetSummary === "function") {
       try {
@@ -507,6 +507,18 @@
         }
       } catch {}
     }
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      // The current app shell does not load the legacy data-quiz delegate.
+      // Open the canonical quiz route from this popup, once per tap.
+      event.stopPropagation();
+      helper("closePopup")?.();
+      if (typeof global.HGAppRouter?.toQuiz === "function") {
+        global.HGAppRouter.toQuiz(personId);
+      } else {
+        global.location.href = "index.html#/quiz/" + encodeURIComponent(personId);
+      }
+    });
     button.hidden = false;
     helper("enhanceQuizButton")?.(button, personId);
   }

@@ -94,6 +94,24 @@
     });
   }
 
+  // Identity projection only. The caller must look up a collected canonical
+  // person through CivicationHistoryPeopleBridge. This is neither a profile
+  // write nor evidence of a role, encounter or action by the real person.
+  function projectHistoryGoSimulation(personId) {
+    if (typeof personId !== "string" || !/^[a-z0-9][a-z0-9_-]{0,159}$/i.test(personId)) return null;
+    return Object.freeze({
+      schema: SCHEMA,
+      actor_id: "hg-sim:" + personId,
+      actor_type: "history_go_simulation",
+      control_mode: "simulation",
+      world_scope: "solo",
+      person_ref: Object.freeze({ source: "history_go_people", person_id: personId }),
+      role_ref: null,
+      role_history: Object.freeze([]),
+      last_role_event_id: null
+    });
+  }
+
   function changeActorRole(catalog, actor, nextRef, eventId) {
     assertSpec(actor);
     if (actor.schema !== SCHEMA || !KINDS.has(actor.actor_type)) {
@@ -120,5 +138,5 @@
     });
   }
 
-  return Object.freeze({ buildRoleCatalog, resolveRole, createActor, changeActorRole });
+  return Object.freeze({ buildRoleCatalog, resolveRole, createActor, changeActorRole, projectHistoryGoSimulation });
 });

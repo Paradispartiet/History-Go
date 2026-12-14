@@ -19,9 +19,18 @@ const contents = [C.appendContinuation(base, packs[0])];
 contents.push(C.appendContinuation(contents[0], packs[1]));
 let primary = { badge_id: 'subkultur', label: 'Gangster' };
 globalThis.CivicationLifePositions = { getLifeContext: () => ({ primary_life_position: primary }) };
+// Rebuild the immutable authored catalog once per saved chapter sequence.
+// Each path still round-trips and reconciles its own serialized player state.
+const restoredCatalogs = new Map();
 function restore(s) {
-  let c = C.buildContent(clone(raw));
-  for (const id of R.getContinuationIds(s)) c = C.appendContinuation(c, packs.find(p => p.id === id));
+  const ids = R.getContinuationIds(s);
+  const key = JSON.stringify(ids);
+  if (!restoredCatalogs.has(key)) {
+    let c = C.buildContent(clone(raw));
+    for (const id of ids) c = C.appendContinuation(c, packs.find(p => p.id === id));
+    restoredCatalogs.set(key, c);
+  }
+  const c = restoredCatalogs.get(key);
   S.reconcileContent(s, c);
   return c;
 }

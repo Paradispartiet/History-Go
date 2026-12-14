@@ -417,6 +417,9 @@ function hidePlaceCardUntilReady() {
   card.classList.remove("is-open", "is-collapsed");
   card.classList.add("is-hidden");
   card.dataset.currentPlaceId = "";
+  delete card.dataset.userCollapsedPlaceId;
+  document.body.classList.remove("pc-collapsed");
+  setPlaceCardMiniVisible(false);
   if (window.bottomSheetController?.hide) {
     window.bottomSheetController.hide();
   } else if (window.bottomSheetController?.setState) {
@@ -2740,15 +2743,27 @@ return true;
 
 // Read the current place at the time of each click, not when PlaceCard last
 // rendered. All five permanent footer buttons work even before first render.
-function getFooterActionPlace() {
-  const id = String(document.getElementById("placeCard")?.dataset?.currentPlaceId || "").trim();
-  if (!id) return null;
+function getFooterPlaceById(id) {
   const loaded = window.HGPlaceOpen?.getPlace?.(id);
   if (loaded && String(loaded.id || "").trim() === id) return loaded;
   const last = window.__HG_LAST_FOOTER_PLACE;
   if (last && String(last.id || "").trim() === id) return last;
-  const listed = Array.isArray(window.PLACES) ? window.PLACES.find(p => String(p?.id || "").trim() === id) : null;
-  return listed || { id, name: String(document.getElementById("pcTitle")?.textContent || id) };
+  return Array.isArray(window.PLACES) ? window.PLACES.find(p => String(p?.id || "").trim() === id) : null;
+}
+function getFooterActionPlace(allowPendingPlaceRoute = false) {
+  const id = String(document.getElementById("placeCard")?.dataset?.currentPlaceId || "").trim();
+  if (id) return getFooterPlaceById(id)
+    || { id, name: String(document.getElementById("pcTitle")?.textContent || id) };
+  if (!allowPendingPlaceRoute) return null;
+  // A same-page map transition can temporarily clear the visible card.
+  // Use only the explicit canonical place, never a previous card. A pending
+  // Quiz place is accepted only during its own Civication detour.
+  // A plain map route (or an unresolved ID) keeps the global routes drawer.
+  try {
+    const route = window.HGAppRouter?.parseHash?.();
+    const pending = route?.name === "place" ? String(route.params?.[0] || "").trim() : "";
+    return pending ? getFooterPlaceById(pending) || null : null;
+  } catch { return null; }
 }
 function openFooterRoutesDrawer() {
   const select = /** @type {HTMLSelectElement|null} */ (document.getElementById("leftPanelMode"));
@@ -2772,7 +2787,9 @@ function bindFooterActionsOnce() {
     if (!button?.closest(".app-footer")) return;
     e.preventDefault();
     e.stopPropagation();
-    const place = getFooterActionPlace();
+    const mode = window.HGCivicationMode;
+    const detourQuiz = button.id === "pcQuiz" && mode?.hasOwnedMapReturn?.() === true && mode?.isMapArrivalRoute?.() === true;
+    const place = getFooterActionPlace(button.id === "pcRoute" || detourQuiz);
     if (button.id === "pcRoute") {
       const alreadyOpen = Boolean(document.getElementById("pcRouteMenu"));
       closeRoute();
@@ -2796,7 +2813,7 @@ function bindFooterActionsOnce() {
         ev.preventDefault();
         ev.stopPropagation();
         closeRoute();
-        const selected = getFooterActionPlace();
+        const selected = getFooterActionPlace(true);
         if (choice === "routes") return openFooterRoutesDrawer();
         if (!selected) return window.showToast?.("Velg et sted på kartet først.");
         if (typeof window.showNavRouteToPlace === "function") return void window.showNavRouteToPlace(selected);
@@ -2933,7 +2950,7 @@ function collapsePlaceCard(explicitUserAction = true) {
  */
 function expandPlaceCard() {
   const pc = getPlaceCardEl();
-  if (!pc) return;
+  if (!pc?.dataset.currentPlaceId) return;
 
   delete pc.dataset.userCollapsedPlaceId;
   pc.classList.remove("is-collapsed");
@@ -3023,6 +3040,7 @@ function initPlaceCardCollapse() {
 }
 
 window.initPlaceCardCollapse = initPlaceCardCollapse;
+window.dismissPlaceCard = hidePlaceCardUntilReady;
 window.collapsePlaceCard = collapsePlaceCard;
 window.expandPlaceCard = expandPlaceCard;
 window.togglePlaceCard = togglePlaceCard;

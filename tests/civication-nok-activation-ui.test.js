@@ -26,6 +26,7 @@ async function create(config, wallet) {
   unapproved.status = 'prototype_not_activated';
   unapproved.migration.activated = false;
   const inactive = await create(unapproved, { balance: 123.45 });
+  assert.equal(inactive.window.CivicationEconomyUI.nokActivationBlocker(), null);
   assert.equal(inactive.window.document.querySelector('[data-nok-activate]'), null, 'unapproved configuration cannot expose activation');
   inactive.window.close();
   const approved = JSON.parse(JSON.stringify(prototype));
@@ -38,11 +39,13 @@ async function create(config, wallet) {
   const host = w.document.getElementById('civiEconomyPanel');
   const state = w.CivicationState;
   const blocked = JSON.stringify(state.getWallet());
+  assert.equal(w.CivicationEconomyUI.nokActivationBlocker(), 'UNSETTLED_LEGACY_PAYROLL');
   host.querySelector('[data-nok-activate]').click();
   assert.equal(JSON.stringify(state.getWallet()), blocked);
   assert.ok(host.textContent.includes('Tidligere opptjent lønn må gjøres opp'));
   state.updateWallet({ ...state.getWallet(), completed_game_days_v1: [] });
   state.setActivePosition({ career_id: 'unmapped', title: 'Old role' });
+  assert.equal(w.CivicationEconomyUI.nokActivationBlocker(), 'ACTIVE_JOB_NOT_MAPPED');
   host.querySelector('[data-nok-activate]').click();
   assert.ok(host.textContent.includes('aktive jobben mangler lønnsvilkår'));
   assert.equal(state.getWallet().nok_v1, undefined);

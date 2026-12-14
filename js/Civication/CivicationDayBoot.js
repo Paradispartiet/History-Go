@@ -146,6 +146,11 @@
       // re-rendre fra tomt til fylt.
       /** @type {CiviDayMethodBag|undefined} */
       const engine = window.HG_CiviEngine;
+      try {
+        await window.CivicationDailyMailBuilder?.prepareJoblessDay?.(engine);
+      } catch (error) {
+        console.warn("[CivicationDayBoot] kunne ikke klargjøre den private dagen", error);
+      }
       await engine?.onAppOpen?.();
       // Restoring an already-open or queued action need not fire an inbox
       // update. Publish a view refresh after the complete layer is present.

@@ -118,6 +118,14 @@ test('low energy triggers a real, authored shop-floor follow-up with a choice', 
   R.startNextDay(state, content);
   assert.equal(state.dag, 2);
   assert.equal(state.threadState.arbeidsrytme_og_overskudd.status, 'active');
+  // The morning starts privately; handle it before testing conditions at work.
+  for (let steps = 0; steps < 15 && !state.dagFerdig && state.fase === 'morgen'; steps++) {
+    const scene = R.selectNextScene(state, content);
+    if (scene) R.applyChoice(state, content, scene.id, scene.valg[0].id);
+    else R.advance(state, content);
+  }
+  assert.equal(state.fase, 'formiddag');
+  assert.equal(state.dagFerdig, false);
   // Boundary values below exercise the scene condition, not fake a journey.
   state.meters.energi = 62;
   assert.equal(R.getCandidateScenes(state, content).some(s => s.id === name), false);

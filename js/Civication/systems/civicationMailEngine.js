@@ -340,10 +340,23 @@
   }
 
 
+  function trimInbox(items) {
+    if (items.length <= MAX_INBOX) return items.slice();
+    // A compatibility sync can provide a full list of older, resolved
+    // messages while a fresh actionable message exists only in this store.
+    // Keep the open action instead of evicting it to preserve old history.
+    const keep = new Set(items.filter(isActiveThreadItem).slice(0, MAX_INBOX));
+    for (const item of items) {
+      if (keep.size >= MAX_INBOX) break;
+      keep.add(item);
+    }
+    return items.filter(item => keep.has(item));
+  }
+
   function mergeByIdPreserveHistory(existingItems, incomingItems) {
     const existing = Array.isArray(existingItems) ? existingItems.slice() : [];
     const incoming = Array.isArray(incomingItems) ? incomingItems : [];
-    if (!incoming.length) return existing.slice(0, MAX_INBOX);
+    if (!incoming.length) return trimInbox(existing);
 
     const map = new Map();
     existing.forEach((item) => {
@@ -377,7 +390,7 @@
       ordered.push(item);
     }
 
-    return ordered.slice(0, MAX_INBOX);
+    return trimInbox(ordered);
   }
 
   // Defensivt sikkerhetsnett når meldingslisten bygges: skulle to AKTIVE
@@ -501,26 +514,32 @@
       const p = ev?.activityProposal;
       if (!row || row.deleted || row.archived || row.resolved
         || ev?.actionId !== "invite" || ev?.channel !== "private"
-        || !["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(p?.kind) || p.status !== "proposed") return { ok:false, reason:"not_pending" };
+        || !["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal","home_visit"].includes(p?.kind) || p.status !== "proposed") return { ok:false, reason:"not_pending" };
       const duration=window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p.kind)?.duration ?? (p.kind==="library_shared_read"?45:p.kind==="library_shared_study"?60:p.kind==="cinema_mongoland"?84:30);
       if(p.endMinute-p.startMinute!==duration)return {ok:false,reason:"invalid_time"};
       const kind = response?.kind;
       const incoming=p.direction==="incoming";
-      if(incoming&&(ev.source!=="civication_friend_initiative"||!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(p.kind)
+      const bridge = window.CivicationSpatialDayBridge;
+      const starter=bridge?.isPlannedParkWalk?.(p)===true&&p.friendId===ev.friendId;
+      if((p.starterWalk===true||p.historyRoutineId)&&!starter)return {ok:false,reason:"invalid_starter_walk"};
+      const homeVisit=bridge?.isSaraHomeVisit?.(p)===true&&p.friendId===ev.friendId;
+      if(p.kind==="home_visit"&&!homeVisit)return {ok:false,reason:"invalid_home_visit"};
+      if(incoming&&(ev.source!=="civication_friend_initiative"||(!starter&&!homeVisit&&!bridge?.fixedCultureEvent?.(p.kind))
         ||(kind!=="expired"&&response.actor!=="player")))return {ok:false,reason:"player_response_required"};
       if(!incoming&&response?.actor==="player")return {ok:false,reason:"not_incoming"};
-      if(window.CivicationSpatialDayBridge?.fixedCultureEvent?.(p.kind)&&kind==="counterproposed")return {ok:false,reason:"fixed_programme"};
+      if((starter||homeVisit||bridge?.fixedCultureEvent?.(p.kind))&&kind==="counterproposed")return {ok:false,reason:"fixed_programme"};
       if (!["accepted", "declined", "counterproposed", "expired"].includes(kind))
         return { ok:false, reason:"invalid_response" };
       const clock = window.CivicationCalendar?.getClock?.();
       if (!Number.isSafeInteger(clock?.dayIndex) || !Number.isInteger(clock.currentMinutes))
         return { ok:false, reason:"clock_unavailable" };
-      const bridge = window.CivicationSpatialDayBridge;
-      const phaseAllowed = bridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock.phase === p.phase);
+      const phaseAllowed = starter ? ["morning","forenoon","workday","lunch","afternoon"].includes(clock.phase)
+        : bridge?.socialAppointmentPhaseAllowed?.(p.kind,p.phase,clock) ?? (clock.phase === p.phase);
       const expired = clock.dayIndex > p.dayIndex
         || (clock.dayIndex === p.dayIndex && (clock.currentMinutes >= p.startMinute || !phaseAllowed));
-      const future=!!bridge?.canPlanFutureCulture?.(p,clock);
-      const futureDecline=incoming&&kind==="declined"&&!!bridge?.futureCultureTarget?.(p.kind,p.dayIndex,clock);
+      const starterAccepted=starter&&bridge?.canAcceptStarterWalk?.(p,clock)===true;
+      const future=starter?starterAccepted:!!bridge?.canPlanFutureCulture?.(p,clock);
+      const futureDecline=incoming&&kind==="declined"&&(starter||!!bridge?.futureCultureTarget?.(p.kind,p.dayIndex,clock));
       if (kind === "expired" ? !expired : expired || (clock.dayIndex !== p.dayIndex&&!future&&!futureDecline))
         return { ok:false, reason:"stale" };
       if (kind === "accepted" || kind === "counterproposed") {
@@ -529,7 +548,7 @@
         if (!Number.isInteger(start) || (!future&&(start <= clock.currentMinutes
           || !meeting || start < meeting.start || start + duration >= meeting.end)))
           return { ok:false, reason:"invalid_time" };
-        if (kind === "accepted" && window.CivicationSpatialDayBridge?.canScheduleSocialWalk?.(p) !== true)
+        if (kind === "accepted" && !(starter?starterAccepted:bridge?.canScheduleSocialWalk?.(p)===true))
           return {ok:false, reason:"schedule_conflict"};
         if (kind === "accepted" && store.items.some(other => {
           const q = other.event?.activityProposal;
@@ -561,7 +580,7 @@
       const row = (store.items || []).find(m => m.id === mailId && m.event?.id === mailId);
       const p = row?.event?.activityProposal;
       if (!row || row.deleted || row.archived || p?.status !== "counterproposed"
-        || !["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(p.kind) || !Number.isInteger(p.counterStartMinute)
+        || !["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal","home_visit"].includes(p.kind) || !Number.isInteger(p.counterStartMinute)
         || p.counterEndMinute !== p.counterStartMinute + (window.CivicationSpatialDayBridge?.socialActivityDefinition?.(p.kind)?.duration ?? (p.kind==="library_shared_read"?45:p.kind==="library_shared_study"?60:p.kind==="cinema_mongoland"?84:30))) return {ok:false,reason:"not_pending"};
       const clock = window.CivicationCalendar?.getClock?.();
       if(window.CivicationSpatialDayBridge?.fixedCultureEvent?.(p.kind))return {ok:false,reason:"fixed_programme"};
@@ -623,6 +642,13 @@
       try{saveStore({...store,items:store.items.map(m=>m.id===mailId?next:m)});}catch{return {ok:false,reason:"storage"};}
       return {ok:true,proposal,responseText};
     },
+    getStarterWalkInvitations(){
+      return (migrateOldInboxIfNeeded().items||[]).filter(row=>{
+        const p=row.event?.activityProposal;
+        return !row.deleted&&!row.archived&&p?.friendId===row.event?.friendId
+          &&window.CivicationSpatialDayBridge?.isPlannedParkWalk?.(p)===true;
+      }).map(row=>({id:row.id,friendName:row.event.friendName,...row.event.activityProposal}));
+    },
     getFutureCultureInvitations(){
       const day=window.CivicationCalendar?.getClock?.()?.dayIndex;
       if(!Number.isSafeInteger(day))return [];
@@ -634,16 +660,18 @@
     },
     getWalkInvitations(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
-        !row.deleted && !row.archived && ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(row.event?.activityProposal?.kind)
+        !row.deleted && !row.archived && ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal","home_visit"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendName:row.event.friendName,
         responseText:row.event.activityResponseText || "", ...row.event.activityProposal }));
     },
     getAcceptedWalkAppointments(dayIndex) {
       return (migrateOldInboxIfNeeded().items || []).filter(row =>
-        ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal"].includes(row.event?.activityProposal?.kind)
+        ["park_walk","park_training","park_art","restaurant_visit","library_shared_read","library_shared_study","cinema_mongoland","culture_snofall","culture_arja","museum_munch","sport_jordal","home_visit"].includes(row.event?.activityProposal?.kind)
         && row.event.activityProposal.status === "accepted"
-        && ((row.event.activityProposal.kind!=="restaurant_visit"&&!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(row.event.activityProposal.kind))||(!row.deleted&&!row.archived))
+        && (row.event.activityProposal.kind!=="home_visit" || (row.event.friendId===row.event.activityProposal.friendId
+          && row.event.source==="civication_friend_initiative"))
+        && ((row.event.activityProposal.kind!=="restaurant_visit"&&row.event.activityProposal.kind!=="home_visit"&&!row.event.activityProposal.starterWalk&&!row.event.activityProposal.historyRoutineId&&!window.CivicationSpatialDayBridge?.fixedCultureEvent?.(row.event.activityProposal.kind))||(!row.deleted&&!row.archived))
         && row.event.activityProposal.dayIndex === dayIndex
       ).map(row => ({ id:row.id, friendId:row.event.friendId, friendName:row.event.friendName, ...row.event.activityProposal }));
     },
@@ -687,6 +715,13 @@
       const store = migrateOldInboxIfNeeded();
       store.items = (store.items || []).map((m) => m.id === mailId || m?.event?.id === mailId ? { ...m, deleted: true } : m);
       saveStore(store);
+    },
+    isAnswerEngineReady(mailId) {
+      const mail = this.getMail(mailId);
+      if (mail?.event?.source_type === "lifestory_wave_a") {
+        return typeof window.CivicationWaveAInboxBridge?.answer === "function";
+      }
+      return typeof window.HG_CiviEngine?.answer === "function";
     },
     async answerMail(mailId, choiceId) {
       const mail = this.getMail(mailId);

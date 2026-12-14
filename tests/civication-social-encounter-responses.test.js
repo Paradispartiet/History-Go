@@ -28,6 +28,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const assert = require("assert");
+const { loadSocialLocations } = require("./fixtures/civication-social-locations.cjs");
 
 const repoRoot = path.resolve(__dirname, "..");
 
@@ -85,14 +86,14 @@ assert.ok(channels, "CivicationEventChannels skal være lastet");
 assert.ok(eng, "CivicationFriendsEngine skal være lastet");
 assert.ok(bridge, "CivicationFriendMessages skal være lastet");
 
-const locations = readJSON("data/Civication/map/phaseLocations.json").phaseLocations;
+const locations = loadSocialLocations(eng, readJSON("data/Civication/map/phaseLocations.json").phaseLocations);
 const friends = readJSON("data/Civication/map/friends.json").friends;
 const snapshots = readJSON("data/Civication/map/friendPhaseSnapshots.json").friendPhaseSnapshots;
 const opts = { friends, snapshots, locations, dayIndex: 1 };
 
 // Bygger en frisk henvendelses-melding (mail-event) for Mariam på park i leisure.
 function freshApproachEvent(id) {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   const msg = bridge.createApproachMessageFromEncounter(enc);
   const ev = bridge.toMailEvent(msg);
   if (id) { ev.id = id; ev.mail_key = id; }
@@ -290,7 +291,7 @@ check("relationshipDelta akkumuleres i socialHistory og relationshipLevel", () =
   assert.strictEqual(h.actionId, "approach");
   assert.strictEqual(h.responseId, "reply");
   assert.strictEqual(h.phase, "leisure");
-  assert.strictEqual(h.locationId, "park");
+  assert.strictEqual(h.locationId, "place:vigelandsparken");
   assert.strictEqual(h.relationshipDelta, 1);
 });
 
@@ -326,7 +327,7 @@ check("reply lager followup-melding på riktig form (privat, samtalestart)", () 
   assert.strictEqual(fu.actionId, "reply");
   assert.strictEqual(fu.friendId, "friend_demo_01");
   assert.strictEqual(fu.phase, "leisure");
-  assert.strictEqual(fu.locationId, "park");
+  assert.strictEqual(fu.locationId, "place:vigelandsparken");
   assert.strictEqual(fu.threadId, "friend_friend_demo_01");
   assert.strictEqual(fu.title, "Samtale med Mariam");
   assert.strictEqual(fu.body, "Du svarer Mariam. Samtalen er i gang.");
@@ -378,7 +379,7 @@ check("buildSocialEncounterResponseResult er ren og endrer ikke lager", () => {
 });
 
 check("buildSocialEncounterResponseResult kan ta en rå approach-modell direkte", () => {
-  const enc = eng.getSocialEncountersForLocation("leisure", "park", opts)[0];
+  const enc = eng.getSocialEncountersForLocation("leisure", "place:vigelandsparken", opts)[0];
   const model = bridge.createApproachMessageFromEncounter(enc);
   const res = bridge.buildSocialEncounterResponseResult(model, "reply", {});
   assert.strictEqual(res.ok, true);

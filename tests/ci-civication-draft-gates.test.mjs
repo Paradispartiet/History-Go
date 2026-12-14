@@ -17,6 +17,9 @@ test('full Civication regression is postponed on draft, but still runs when read
   assert.match(c, /node scripts\/audit-civication-career-gameplay\.mjs --check/);
   assert.match(c, /node scripts\/audit-civication-role-world-rollout-readiness\.mjs --check/);
   assert.match(c, /node tests\/civication-active-position-recovery-clear\.test\.js/);
+  const focused = c.split('  draft-focused:')[1].split('\n  regression:')[0];
+  assert.match(focused, /node --test tests\/civication-museum-commute\.test\.js/);
+  assert.match(focused, /tests\/civication-day-workday-split\.test\.js/);
   assert.match(c, /regression:\s*\n\s*needs: scope\s*\n\s*if: needs\.scope\.outputs\.regression == 'true' && \(github\.event_name != 'pull_request' \|\| github\.event\.pull_request\.draft == false\)/);
   assert.match(c, /workflow_dispatch:/);
   assert.match(c, /schedule:/);

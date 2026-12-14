@@ -66,6 +66,9 @@ function addCiviContact(contact) {
 
 
 function maybeCreateContactFromChoice(phaseTag, pendingEvent, choice, result) {
+  // Private daily choices do not identify someone the player has met.
+  // Actual invitations and shared activities record relationships themselves.
+  if (window.CivicationEventChannels?.isPrivatePhaseMail?.(pendingEvent)) return false;
   const activeCareerId =
     /** @type {{ career_id?: unknown } | undefined} */ (
       window.CivicationState?.getActivePosition?.()

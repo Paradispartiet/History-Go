@@ -1,5 +1,10 @@
 # Civication – felles aktører og flerspillerklar rollemodell (v1)
 
+> **Tillegg 7. desember:** Se [gjeldende person- og spillerkobling](CIVICATION_SOCIAL_IDENTITIES_INTEGRATION_V1.md).
+> Kapitlene nedenfor beskriver oktobergrunnlaget. Å overskrive en fiktiv NPC
+> med en People-profil er fortsatt forbudt. En egen, tydelig simulert
+> kartidentitet fra People-kilden er nå mulig.
+
 **Beslutning 12. oktober 2026.** Civication er først en fungerende livssimulator for én spiller. Alle eksisterende canonical Role Worlds er gjenbrukbare **rollebeskrivelser** for både spillere og fiktive karakterer. En senere onlinedel er **frivillig og serverstyrt**. Denne PR-en starter ikke server, endrer ikke jobbrettigheter, implementerer ikke online matchmaking og endrer ikke History Go-kjernen.
 
 ## Eksisterende grunnlag, kontrollert i repoet

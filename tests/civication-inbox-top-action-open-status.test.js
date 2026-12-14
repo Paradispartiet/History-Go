@@ -118,6 +118,45 @@ function run() {
   assert.ok(html.includes('data-choice-id="accept"'), 'active open item should render its own choice id');
   assert.ok(html.includes('Aksepter'), 'active open item should render its own choice label');
 
+  const stale = { status: 'pending', event: {
+    id: 'private_morning__calendar_day_30', source_type: 'daily_private_phase',
+    mail_type: 'private', subject: 'Meldingen fra den gamle morgenen',
+    choices: [{ id: 'expired-choice', label: 'Utdatert svar' }]
+  } };
+  const actual = { status: 'pending', event: {
+    ...stale.event, id: 'private_morning__calendar_day_32',
+    subject: 'Dagens frokostvalg', choices: [{ id: 'today-choice', label: 'Spis frokost' }]
+  } };
+  const personal = { status: 'pending', event: {
+    ...stale.event, id: 'personal__calendar_day_29', source_type: 'authored_personal_note',
+    subject: 'En personlig hilsen', choices: [{ id: 'personal-choice', label: 'Svar' }]
+  } };
+  const before = JSON.stringify([stale, actual, personal]);
+  inbox.splice(0, inbox.length, stale, actual, personal);
+  global.CivicationCalendar = { getClock: () => ({ dayIndex: 32 }) };
+  loadScript('js/Civication/systems/day/dayProgressionController.js');
+  global.CivicationDayFlow.getCurrentPhase = () => 'morning';
+  const render = () => {
+    global.CivicationInboxTopActionUI.renderSections();
+    return global.document.getElementById('civiInbox').innerHTML;
+  };
+  const result = render();
+  assert.deepEqual(global.CivicationInboxTopActionUI.getActionable().map(item => item.event.id),
+    [actual.event.id, personal.event.id]);
+  assert.match(result, /2 åpne/);
+  assert.match(result, /Vis gamle meldinger \(1\)[\s\S]*Ikke aktiv i dag[\s\S]*Meldingen fra den gamle morgenen/);
+  assert.match(result, /data-choice-id="today-choice"/);
+  assert.doesNotMatch(result, /data-choice-id="expired-choice"/);
+  assert.equal(JSON.stringify([stale, actual, personal]), before, 'rendering does not mark the message answered');
+  // The main shell and the fallback renderer share the gameplay rule, even
+  // when the mini-sections code is the first script to install its filters.
+  delete global.CivicationInboxItemFilters;
+  global.document.readyState = "loading";
+  loadScript('js/Civication/ui/CivicationMiniSectionsUI.js');
+  assert.equal(global.CivicationInboxItemFilters.isOpenInboxItem(stale), false);
+  assert.equal(global.CivicationInboxItemFilters.isOpenInboxItem(actual), true);
+  assert.equal(global.CivicationInboxItemFilters.isOpenInboxItem(personal), true);
+
   console.log('PASS: Civication inbox open status rendering test completed.');
 }
 

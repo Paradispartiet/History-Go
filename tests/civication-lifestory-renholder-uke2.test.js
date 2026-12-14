@@ -330,3 +330,220 @@ function roleEndingsAreSafe() {
 }
 
 console.log("renholder week-2 day 8–14: 4 actual playthroughs; day-15 and day-22 canonical payroll boundaries passed");
+
+// These authored moments use the shared Lilleborg clock when played in the
+// mapped job. Keep morning checks, work, report and receipt distinct.
+const thirdWeekClosingScenes = [
+  [17, "klage", "etterkontroll", "avklaring", "spor", "kontroll", "avklaring"],
+  [18, "hms", "utforsel", "avvent", "rute", "avgrenset", "avventer"],
+  [19, "tilkomst", "romarbeid", "opptatt", "tilkomst", "fri", "opptatt"],
+  [20, "avstemming", "sporbar_liste", "uavklart_liste", "oversikt", "etterprovbar", "avklaring"]
+].flatMap(([day,opening,followA,followB,flag,valA,valB]) => {
+  const id = "ren_u3_d"+day+"_";
+  return [
+    {day,id:id+opening,target:"forenoon",start:"morning",authored:"morgen",early:"morning",earlyMinute:480,minute:540,
+      trace:["morning"],played:[],thread:"renholder_uke2_oppfolging",shift:true},
+    ...[[followA,valA],[followB,valB]].map(([follow,value]) => ({
+      day,id:id+follow,target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+      trace:["forenoon"],played:[id+opening],thread:"renholder_uke2_oppfolging",flag:[id+flag,value]
+    }))
+  ];
+});
+thirdWeekClosingScenes.push(
+  {day:21,id:"ren_u3_d21_ukeoversikt",target:"forenoon",start:"morning",authored:"morgen",early:"morning",earlyMinute:480,minute:540,
+    trace:["morning"],played:[],thread:"renholder_uke2_oppfolging",shift:true},
+  {day:21,id:"ren_u3_d21_rapport",target:"afternoon",early:"lunch",earlyMinute:720,minute:900,
+    trace:["forenoon","workday","lunch"],played:["ren_u3_d21_ukeoversikt"],thread:"renholder_uke2_oppfolging",caption:"Etter vakta"},
+  ...[["mottak","sendt"],["utkast","utkast"],["ukeslutt","sendt"]].map(([scene,report]) => ({
+    day:21,id:"ren_u3_d21_"+scene,target:"evening",early:"dinner",earlyMinute:1020,minute:1140,authored:"kveld",
+    trace:["forenoon","workday","lunch","afternoon","dinner"],thread:"renholder_uke2_oppfolging",
+    played:["ren_u3_d21_ukeoversikt","ren_u3_d21_rapport"].concat(scene==="ukeslutt"?["ren_u3_d21_mottak"]:[]),
+    flag:["ren_u3_d21_rapport_status",report]
+  }))
+);
+
+for (const timing of [
+  ...thirdWeekClosingScenes,
+  ...[[11,"soel"],[12,"metode"]].map(([day,name])=>({
+    day,id:"ren_u2_d"+day+"_"+name,target:"forenoon",start:"morning",authored:"morgen",
+    early:"morning",earlyMinute:480,minute:540,trace:["morning"],played:[],
+    thread:"renholder_uke2_oppfolging",shift:true
+  })),
+  {day:8,id:"wave_e_life21_d8_foerste_spor",target:"afternoon",early:"lunch",earlyMinute:720,minute:900,
+    trace:["forenoon","workday","lunch"],played:["ren_u2_d8_ukeplan"],thread:"wave_e_life21"},
+  {day:9,id:"wave_e_life21_d9_utkastet",target:"afternoon",early:"forenoon",earlyMinute:540,minute:900,
+    authored:"formiddag",trace:["forenoon","workday","lunch"],played:["wave_e_life21_d8_foerste_spor","ren_u2_d9_soner"],thread:"wave_e_life21",
+    flag:["life21_initial_focus","skape"],caption:"Etter vakta"},
+  {day:9,id:"wave_e_life21_d9_runden",target:"afternoon",early:"forenoon",earlyMinute:540,minute:900,
+    authored:"formiddag",trace:["forenoon","workday","lunch"],played:["wave_e_life21_d8_foerste_spor","ren_u2_d9_soner"],thread:"wave_e_life21",
+    flag:["life21_initial_focus","narmiljo"],caption:"Etter vakta"},
+  {day:9,id:"wave_e_life21_d9_meldingen",target:"afternoon",early:"forenoon",earlyMinute:540,minute:900,
+    authored:"formiddag",trace:["forenoon","workday","lunch"],played:["wave_e_life21_d8_foerste_spor","ren_u2_d9_soner"],thread:"wave_e_life21",
+    flag:["life21_initial_focus","relasjoner"],caption:"Etter vakta"},
+  {day:9,id:"ren_u2_d9_kari_mottak",target:"evening",early:"dinner",earlyMinute:1020,minute:1140,
+    trace:["forenoon","workday","lunch","afternoon","dinner"],
+    played:["ren_u2_d9_soner","wave_e_life21_d9_utkastet"],thread:"renholder_uke2_oppfolging"},
+  {day:11,id:"ren_u2_d11_rengjor",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u2_d11_soel"],thread:"renholder_uke2_oppfolging",route:"arbeid"},
+  {day:11,id:"ren_u2_d11_avklaring",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u2_d11_soel"],thread:"renholder_uke2_oppfolging",route:"avklar"},
+  {day:12,id:"ren_u2_d12_arbeid",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u2_d12_metode"],thread:"renholder_uke2_oppfolging",method:"kjent"},
+  {day:12,id:"ren_u2_d12_veiledning",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u2_d12_metode"],thread:"renholder_uke2_oppfolging",method:"avklaring"},
+  {day:13,id:"ren_u2_d13_tilkomst",target:"forenoon",early:"morning",earlyMinute:480,minute:540,
+    trace:["morning"],played:[],thread:"renholder_uke2_oppfolging",start:"morning",authored:"morgen",shift:true},
+  {day:13,id:"ren_u2_d13_lagerarbeid",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u2_d13_tilkomst"],thread:"renholder_uke2_oppfolging",access:"fri"},
+  {day:13,id:"ren_u2_d13_sperret",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u2_d13_tilkomst"],thread:"renholder_uke2_oppfolging",access:"sperret"},
+  {day:14,id:"ren_u2_d14_rapport",target:"afternoon",early:"lunch",earlyMinute:720,minute:900,
+    trace:["forenoon","workday","lunch"],played:["ren_u2_d14_oversikt"],thread:"renholder_uke2_oppfolging",caption:"Etter vakta"},
+  {day:14,id:"ren_u2_d14_kari_mottak",target:"evening",early:"dinner",earlyMinute:1020,minute:1140,authored:"kveld",
+    trace:["forenoon","workday","lunch","afternoon","dinner"],played:["ren_u2_d14_oversikt","ren_u2_d14_rapport"],
+    thread:"renholder_uke2_oppfolging",report:"sendt"},
+  {day:14,id:"ren_u2_d14_utkast",target:"evening",early:"dinner",earlyMinute:1020,minute:1140,authored:"kveld",
+    trace:["forenoon","workday","lunch","afternoon","dinner"],played:["ren_u2_d14_oversikt","ren_u2_d14_rapport"],
+    thread:"renholder_uke2_oppfolging",report:"utkast"},
+  {day:15,id:"ren_u3_d15_arbeid",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u3_d15_status"],thread:"renholder_uke2_oppfolging"},
+  {day:15,id:"ren_u3_d15_lonnsstatus",target:"evening",early:"dinner",earlyMinute:1020,minute:1140,authored:"kveld",
+    trace:["forenoon","workday","lunch","afternoon","dinner"],played:["ren_u3_d15_status","ren_u3_d15_arbeid"],thread:"renholder_uke2_oppfolging"},
+  {day:15,id:"ren_u3_d15_status",target:"confirmed handover",start:"morning",authored:"morgen",played:[],thread:"renholder_uke2_oppfolging",
+    report:"sendt",carriedStatus:"utfort",receipt:true,copy:/Kari bekreftet at hun fikk ukesrapporten.*står som rengjort/},
+  {day:15,id:"ren_u3_d15_status",target:"unsent draft",start:"morning",authored:"morgen",played:[],thread:"renholder_uke2_oppfolging",
+    report:"utkast",carriedStatus:"sperret",copy:/Kari har ikke fått den.*Lageret var fortsatt sperret/},
+  {day:15,id:"ren_u3_d15_status",target:"receipt pending",start:"morning",authored:"morgen",played:[],thread:"renholder_uke2_oppfolging",
+    report:"sendt",access:"fri",copy:/har ikke bekreftet mottak.*ikke ført lageret som rengjort/},
+  {day:15,id:"ren_u3_d15_status",target:"an older save",start:"morning",authored:"morgen",played:[],thread:"renholder_uke2_oppfolging",
+    copy:/Kari ber deg se over romlista fra forrige uke/},
+  {day:16,id:"ren_u3_d16_materiell",target:"forenoon",start:"morning",authored:"morgen",early:"morning",earlyMinute:480,minute:540,
+    trace:["morning"],played:[],thread:"renholder_uke2_oppfolging",shift:true},
+  {day:16,id:"ren_u3_d16_kjent_rute",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u3_d16_materiell"],thread:"renholder_uke2_oppfolging",material:"kjent_rute"},
+  {day:16,id:"ren_u3_d16_mangel",target:"workday",early:"forenoon",earlyMinute:540,minute:600,
+    trace:["forenoon"],played:["ren_u3_d16_materiell"],thread:"renholder_uke2_oppfolging",material:"mangel_meldt"}
+]) require("node:test").test("Lilleborg: "+timing.id+" waits for "+timing.target, async () => {
+  const {JSDOM}=require("jsdom");
+  const dom=new JSDOM('<body><section id="civiLifestoryPanel"></section></body>',{
+    url:"https://example.test/Civication.html",runScripts:"outside-only"
+  });
+  const w=dom.window;
+  try {
+    const fs=require("node:fs"), path=require("node:path");
+    const read=file=>fs.readFileSync(path.join(__dirname,"..",file),"utf8");
+    const position={career_id:"naeringsliv",role_key:"renholder",title:"Renholder",
+      place_id:"lilleborg_fabrikker",employer_context:{place_id:"lilleborg_fabrikker",source:"renholder_commute_pilot"}};
+    w.CivicationState={getActivePosition:()=>position};
+    w.fetch=async resource=>{
+      try {const json=JSON.parse(read(String(resource).replace(/^\.?\//,"")));return {ok:true,json:async()=>json};}
+      catch{return {ok:false,status:404};}
+    };
+    const load=(...names)=>names.forEach(file=>w.eval(read("js/Civication/"+file)));
+    load("core/CivicationStorageAdapter.js","core/civicationJsonStore.js","core/civicationCalendar.js",
+      "systems/day/dayCalendarBridge.js","systems/civicationCareerRoleResolver.js",
+      "lifestory/lifestoryContent.js","lifestory/lifestoryState.js","lifestory/lifestoryRunner.js",
+      "lifestory/lifestoryEndings.js");
+    const C=w.CivicationLifestoryContent,S=w.CivicationLifestoryState,cal=w.CivicationCalendar;
+    const saved=S.createInitialState(await C.loadContent("renholder"));
+    const {id,day,target}=timing;
+    Object.assign(saved,{dag:day,livsdag:day,kalenderDag:day,fase:timing.authored || (day===9?"kveld":"ettermiddag"),
+      threadState:{[timing.thread]:{status:"active",step:0,lastSceneId:null}},
+      spilteScener:timing.played.slice()});
+    if (day===9) saved.tidligereValg.ren_u2_spor="soner";
+    if (timing.route) saved.tidligereValg.ren_u2_d11_rute=timing.route;
+    if (timing.method) saved.tidligereValg.ren_u2_d12_metode=timing.method;
+    if (timing.access) saved.tidligereValg.ren_u2_d13_lager_tilkomst=timing.access;
+    if (timing.report) saved.tidligereValg.ren_u2_d14_rapport_status=timing.report;
+    if (timing.carriedStatus) saved.tidligereValg.ren_u2_d13_lager_status=timing.carriedStatus;
+    if (timing.carriedStatus==="utfort") saved.tidligereValg.ren_u2_lager_utfort=true;
+    if (timing.receipt) saved.tidligereValg.ren_u2_d14_kari_mottatt=true;
+    if (timing.material) saved.tidligereValg.ren_u3_d16_materiell=timing.material;
+    if (timing.flag) saved.tidligereValg[timing.flag[0]]=timing.flag[1];
+    const start=timing.start || "forenoon";
+    S.save(saved);cal.setClock({dayIndex:day,phase:start,currentMinutes:start==="morning"?480:540});
+    const trace=[];
+    w.CivicationDayProgression={
+      inspect:()=>({canAdvance:true}),
+      advancePhaseIfReady:async()=>{
+        const before=cal.getPhase();trace.push(before);
+        cal.setPhase(cal.DAY_PHASES[cal.DAY_PHASES.indexOf(before)+1]);
+        w.dispatchEvent(new w.Event("civi:dayPhaseChanged"));
+        return {advanced:true};
+      }
+    };
+    const isHour = id === "wave_e_life21_d8_foerste_spor";
+    if (isHour) {
+      w.CivicationDailyMailBuilder = { inspect: () => ({ runtime: { calendar_day: day, items: [] } }) };
+      load("systems/civicationSpatialDayBridge.js");
+    }
+    load("ui/CivicationLifestoryUI.js");
+    const panel=w.document.getElementById("civiLifestoryPanel");
+    const select=()=>panel.querySelector('[data-lifestory-scene="'+id+'"][data-lifestory-choice]');
+    const wait=()=>panel.querySelector('[data-cleaning-calendar-advance="'+target+'"]');
+    const until=async(fn)=>{
+      for(let i=0;i<75;i++){if(fn())return;await new Promise(resolve=>setTimeout(resolve,15));}
+      throw Error("Expected the calendar-aware story view");
+    };
+    await until(()=>wait()||select());
+    if (timing.copy) {
+      assert.match(panel.querySelector('[data-lifestory-audio-scene="'+id+'"] p').textContent,timing.copy);
+      assert.equal(S.load().tidligereValg.ren_u2_d14_kari_mottatt===true,!!timing.receipt);
+      assert.equal(S.load().spilteScener.includes(id),false);
+      assert.equal(cal.getClock().currentMinutes,480);
+      return;
+    }
+    assert.equal(select(),null,"choices must not appear before the correct shift phase");
+    assert.ok(wait());
+    const ui=w.CivicationLifestoryUI;
+    assert.equal(ui.getCurrentSceneInfo().sceneId,null);
+    assert.equal(ui.calendarStoryCheckpoint(start),null);
+    wait().click();await until(select);
+    // The phase event renders before the async calendar handler finishes.
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.deepEqual(trace,timing.trace);
+    assert.equal(cal.getPhase(),target);
+    assert.equal(ui.calendarStoryCheckpoint(target).id,"cleaning-calendar-story:"+id);
+    const caption=timing.caption || (target==="workday" || timing.shift ? "I vakta" : null);
+    if (caption) assert.ok(panel.querySelector(".civi-lifestory-kicker").textContent.includes(caption));
+    const stale=select();
+    cal.setClock({phase:timing.early,currentMinutes:timing.earlyMinute});stale.click();
+    assert.ok(!S.load().spilteScener.includes(id));
+    cal.setClock({phase:target,currentMinutes:timing.minute});ui.refresh();
+    if (isHour) {
+      w.CivicationPlayerMeetForecast = { leisureArrivalWarning: () => ({ startMinute: 930 }) };
+      ui.refresh();
+      assert.ok(select().disabled);
+      assert.match(select().textContent,/ikke tid før neste avtale/);
+      select().click();
+      assert.equal(cal.getClock().currentMinutes,900);
+      assert.ok(!S.load().spilteScener.includes(id));
+      delete w.CivicationPlayerMeetForecast;
+      cal.setClock({currentMinutes:1000});
+      ui.refresh();
+      assert.ok(select().disabled, "do not cross the calendar boundary to fit an hour");
+      assert.match(select().textContent,/mindre enn en time igjen/);
+      cal.setClock({currentMinutes:900});
+      ui.refresh();
+      assert.match(select().textContent,/60 spillminutter · ferdig kl\. 16\.00/i);
+      const save = S.save;
+      S.save = () => {};
+      select().click();
+      S.save = save;
+      assert.equal(cal.getClock().currentMinutes,900,"an unsuccessful story save cannot consume the hour");
+      assert.equal(cal.getClock().dailyFlags?.civi_life21_creative_hour,undefined);
+      assert.ok(!S.load().spilteScener.includes(id));
+    }
+    select().click();
+    assert.equal(S.load().spilteScener.filter(x=>x===id).length,1);
+    assert.equal(cal.getClock().dayIndex,day);
+    if (isHour) {
+      assert.equal(cal.getClock().currentMinutes,960);
+      assert.deepEqual(JSON.parse(JSON.stringify(cal.getClock().dailyFlags.civi_life21_creative_hour)),
+        { day:8,start:900,end:960 });
+      stale.click();
+      assert.equal(cal.getClock().currentMinutes,960,"a stale choice does not spend another hour");
+      assert.equal(S.load().spilteScener.filter(x=>x===id).length,1);
+    }
+  }finally{dom.window.close();}
+});

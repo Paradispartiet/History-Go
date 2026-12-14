@@ -69,8 +69,8 @@ for (const person of model.related_people) {
   assert.equal(person.fictional_scenario_actor,true);
   assert.equal(person.canonical_person_ref,null);
 }
-assert.equal(canonicalRefs.length,15);
-assert.equal(new Set(canonicalRefs).size,15);
+assert.equal(canonicalRefs.length,16);
+assert.equal(new Set(canonicalRefs).size,16);
 
 assert.equal(world.schema,'civication_role_world_v1');
 assert.equal(world.version,1);
@@ -136,7 +136,10 @@ assert.equal(beatKeys.size,56);
 assert.equal(new Set(world.season.coverage.map((beat) => beat.summary)).size,56);
 assert.equal(new Set(world.season.coverage.map((beat) => beat.standing_consequence)).size,56);
 const phaseTypes = {morning:'task',lunch:'relationship',afternoon:'decision',evening:'private_consequence'};
-const useCounts = new Map(canonicalRefs.map((ref) => [ref,0]));
+const finalWorkRef = canonicalRefs.find(ref => ref.endsWith('#publikum_formidling_job_neste_vakt_005'));
+assert.ok(finalWorkRef);
+const seasonRefs = canonicalRefs.filter(ref => ref !== finalWorkRef);
+const useCounts = new Map(seasonRefs.map((ref) => [ref,0]));
 for (let day=1; day<=14; day+=1) {
   const beats = world.season.coverage.filter((beat) => beat.day === day);
   assert.equal(beats.length,4,`day ${day}`);
@@ -149,7 +152,7 @@ for (const beat of world.season.coverage) {
   assert.ok(EXPECTED_AUDIENCES.includes(beat.standing_audience));
   assert.equal(beat.materialization_refs.length,1);
   const ref = beat.materialization_refs[0];
-  assert.ok(canonicalRefs.includes(ref),ref);
+  assert.ok(seasonRefs.includes(ref),ref);
   useCounts.set(ref,useCounts.get(ref)+1);
 }
 for (const [ref,count] of useCounts) assert.ok(count >= 3,`${ref} underused=${count}`);

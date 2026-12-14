@@ -234,5 +234,155 @@
       "skjuler avvik",
       "lar tidspress bli kroppsskade"
     ]
+  },
+  "after_plan_work": {
+    "requires_final_planned_answer": true,
+    "shift_phase": "workday",
+    "first_shift": {
+      "mail_type": "job",
+      "mail_family": "renholder_etter_plan",
+      "phase": "workday",
+      "stage": "stable",
+      "source": "Kari",
+      "id": "renholder_vakta_etter_proveperioden",
+      "subject": "Den første vakta etter vurderingen",
+      "situation": [
+        "Det lyser bak glasset, og døra er lukket. Korridoren er fri. Kari spør om du kan ta den først, så ingen må avbryte møtet."
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "label": "Ta korridoren og la møterommet stå åpent på lista",
+          "effect": 1,
+          "tags": [
+            "tillit"
+          ],
+          "feedback": "Korridoren er tatt. Møterommet står fortsatt til oppfølging."
+        },
+        {
+          "id": "B",
+          "label": "Be om et nytt tidspunkt før du setter opp møterommet",
+          "effect": 1,
+          "tags": [
+            "prioritering"
+          ],
+          "feedback": "Du har bedt om et tidspunkt, men ikke meldt rommet ferdig."
+        }
+      ],
+      "handoff_by_choice": {
+        "A": "Kari har fortsatt møterommet på lista; gårsdagens korridor er registrert.",
+        "B": "Kari skal avklare når møtet er ferdig før rommet settes opp."
+      }
+    },
+    "rotation": [
+      {
+        "mail_type": "job",
+        "mail_family": "renholder_etter_plan",
+        "phase": "workday",
+        "stage": "stable",
+        "source": "Kari",
+        "id": "renholder_vakta_rom",
+        "subject": "Det sitter fortsatt noen i møterommet",
+        "situation": [
+          "Det lyser bak glasset, og døra er lukket. Korridoren er fri. Kari spør om du kan ta den først, så ingen må avbryte møtet."
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Ta korridoren og la møterommet stå åpent på lista",
+            "effect": 1,
+            "tags": [
+              "tillit"
+            ],
+            "feedback": "Korridoren er tatt. Møterommet står fortsatt til oppfølging."
+          },
+          {
+            "id": "B",
+            "label": "Be om et nytt tidspunkt før du setter opp møterommet",
+            "effect": 1,
+            "tags": [
+              "prioritering"
+            ],
+            "feedback": "Du har bedt om et tidspunkt, men ikke meldt rommet ferdig."
+          }
+        ],
+        "handoff_by_choice": {
+          "A": "Kari har fortsatt møterommet på lista; gårsdagens korridor er registrert.",
+          "B": "Kari skal avklare når møtet er ferdig før rommet settes opp."
+        }
+      },
+      {
+        "mail_type": "job",
+        "mail_family": "renholder_etter_plan",
+        "phase": "workday",
+        "stage": "stable",
+        "source": "Kari",
+        "id": "renholder_vakta_inngang",
+        "subject": "Gulvet ved inngangen er vått",
+        "situation": [
+          "Folk har dratt regn inn på matta. Det er travelt i inngangen nå, men gangen ved siden av er fri."
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Varsle ved den våte matta og ta de frie flatene først",
+            "effect": 1,
+            "tags": [
+              "tillit"
+            ],
+            "feedback": "Du har tatt de frie flatene og latt inngangen vente mens folk passerer."
+          },
+          {
+            "id": "B",
+            "label": "Be Kari finne et roligere kvarter for inngangen",
+            "effect": 1,
+            "tags": [
+              "prioritering"
+            ],
+            "feedback": "Inngangen står på lista med ønske om et roligere tidsrom."
+          }
+        ],
+        "handoff_by_choice": {
+          "A": "Kari vil sjekke matta før den strykes fra lista.",
+          "B": "Det er fortsatt behov for et roligere kvarter ved inngangen."
+        }
+      },
+      {
+        "mail_type": "job",
+        "mail_family": "renholder_etter_plan",
+        "phase": "workday",
+        "stage": "stable",
+        "source": "Kari",
+        "id": "renholder_vakta_utstyr",
+        "subject": "To rene kluter igjen",
+        "situation": [
+          "Det ligger to rene kluter på tralla. Det holder til noen flater, men ikke til hele ruten uten å bytte mellom sonene."
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Ta en avgrenset sone og meld hva som mangler",
+            "effect": 1,
+            "tags": [
+              "tillit"
+            ],
+            "feedback": "Den avgrensede sonen er tatt; resten venter på rent utstyr."
+          },
+          {
+            "id": "B",
+            "label": "Be om nye kluter før du starter den planlagte ruten",
+            "effect": 1,
+            "tags": [
+              "prioritering"
+            ],
+            "feedback": "Du har bedt om rent utstyr. Ingen flater er registrert som tatt."
+          }
+        ],
+        "handoff_by_choice": {
+          "A": "Kari har notert hva som står igjen. Dere må sjekke utstyret før resten av ruten starter.",
+          "B": "Kari har fått beskjed om at hele ruten venter på kluter."
+        }
+      }
+    ]
   }
 }

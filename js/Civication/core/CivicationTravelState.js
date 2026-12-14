@@ -14,7 +14,8 @@
   const SOURCE = "CivicationTravelState";
   // The simulated home district in phaseLocations.json is Sagene. This is a
   // public neighbourhood anchor, not the player's GPS or private address.
-  const MAP_HOME = Object.freeze({ lat: 59.9379, lon: 10.7516, placeName: "Sagene" });
+  const MAP_HOME = Object.freeze({ id: "civi_home_sagene", name: "Hjemmet på Sagene",
+    category: "bolig", lat: 59.9379, lon: 10.7516, placeName: "Sagene" });
   const WALK_METERS_PER_MINUTE = 75; // 4.5 km/h in the simulation
   let mapTripInFlight = false;
   const WALK_DETOUR_FACTOR = 1.25; // street detours; not a calculated footpath
@@ -196,7 +197,8 @@
     const calendar = readCalendarSnapshot();
     const requestedAt = nowIso();
     const source = detail && detail.source ? String(detail.source) : null;
-    const origin = place
+    const origin = placeId === MAP_HOME.id ? "simulated_home" : source === "CivicationFriendVisit"
+      ? "simulated_friend_home" : place
       ? source === "CivicationHistoryGoPlaceLayer" ? "history_go_place" : "unknown"
       : "unknown";
     const base = {
@@ -258,7 +260,28 @@
   }
 
   function getCurrentLocation() {
-    return getState().currentLocation || null;
+    const location = getState().currentLocation;
+    const clock = root.CivicationCalendar?.getClock?.();
+    // The last stop is not where the player sleeps. In the absence of an
+    // explicit overnight stay, a new day begins at home. Keep the real
+    // arrival in storage and never record an off-screen journey.
+    if (Number.isInteger(location?.dayIndex) && Number.isInteger(clock?.dayIndex)
+        && location.dayIndex > 0 && location.dayIndex < clock.dayIndex) {
+      const stay=clock.friendOvernight;
+      if (stay?.dayIndex===clock.dayIndex-1 && location.dayIndex===stay.dayIndex
+          && location.origin==="simulated_friend_home" && location.placeId===stay.placeId
+          && location.arrivedAt===stay.arrivedAt && mapCoordinates(location.mapCoordinates)
+          && clock.leisureHistory?.some(r=>r.kind==="shared_home_visit" && r.id===stay.receiptId
+            && r.dayIndex===stay.dayIndex && r.placeId===stay.placeId && r.friendId===stay.friendId)) {
+        return {...location, phase:"morning",dayIndex:clock.dayIndex,
+          calendarMinute:0,overnight:true};
+      }
+      return { placeId: MAP_HOME.id, placeName: MAP_HOME.placeName,
+        category: MAP_HOME.category, origin: "simulated_home", status: "arrived",
+        phase: "morning", dayIndex: clock.dayIndex, calendarMinute: 0,
+        mapCoordinates: mapCoordinates(MAP_HOME) };
+    }
+    return location || null;
   }
 
   function appendTravelLog(entry) {
@@ -283,7 +306,7 @@
       destination.tripId ||
       `travel-${destination.placeId || "destination"}-${completedAt}`
     );
-    const previousLocation = state.currentLocation || null;
+    const previousLocation = getCurrentLocation();
     const currentLocation = {
       ...destination,
       status: "arrived",
@@ -348,13 +371,27 @@
       && from.placeId === id && Number.isInteger(from.calendarMinute)
       && from.calendarMinute <= clock.currentMinutes;
     if (here) return 0;
-    const catalog = root.CivicationHistoryGoPlaceLayer;
-    const target = catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
-      || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
-    const quote = previewMapTravel(target);
+    const quote = previewMapTravel(catalogMapPlace(id));
     // For forecasts retain the duration when today's phase is too short.
     // Callers independently check the relevant deadline/phase boundary.
     return Number.isInteger(quote?.durationMinutes)?quote.durationMinutes:null;
+  }
+
+  function catalogMapPlace(id) {
+    if (id === MAP_HOME.id) return MAP_HOME;
+    const guest=root.CivicationSpatialDayBridge?.acceptedHomeVisitTarget?.(id);
+    if (guest) return guest;
+    const catalog = root.CivicationHistoryGoPlaceLayer;
+    return catalog?.getCatalogPlace?.(id) || catalog?.getPlaces?.()?.find(p=>String(p.id)===id)
+      || (Array.isArray(root.PLACES)?root.PLACES.find(p=>String(p.id)===id):null);
+  }
+
+  // Forecast an onward leg from a proposed stop, never move the player.
+  function estimateWalkBetweenPlaces(fromId, toId) {
+    const from = mapCoordinates(catalogMapPlace(fromId));
+    const to = mapCoordinates(catalogMapPlace(toId));
+    if (!from || !to) return null;
+    return fromId === toId ? 0 : estimateWalk(from, to).durationMinutes;
   }
 
   function mapCoordinates(place) {
@@ -386,10 +423,19 @@
     return progression?.advancePhaseIfReady ? progression : null;
   }
 
+  function mapPhaseBoundary(placeId, clock) {
+    // Only the explicit walk home can use the last waking hour. Ordinary map
+    // trips and day settlement keep their existing end-of-day permissions.
+    return placeId === MAP_HOME.id && clock?.phase === "day_end" ? 1440
+      : root.CivicationCalendar?.getCurrentPhaseEndMinute?.();
+  }
+
   function tripQuoteAtClock(quote, clock, phaseEndMinute) {
     const crossesPhase = quote.arrivalMinute >= phaseEndMinute;
-    const dayEnd = root.CivicationCalendar?.getMapTravelDayEndMinute?.() ?? 1440;
+    const home = quote.placeId === MAP_HOME.id;
+    const dayEnd = home ? 1440 : root.CivicationCalendar?.getMapTravelDayEndMinute?.() ?? 1440;
     const output = { ...quote, phase: clock.phase, phaseEndMinute, crossesPhase };
+    if (home && quote.arrivalMinute >= dayEnd) return { ...output, ok: false, reason: "after_midnight" };
     if (!Number.isFinite(phaseEndMinute) || quote.arrivalMinute >= dayEnd ||
       (crossesPhase && !mapTransition())) return { ...output, ok: false, reason: "phase" };
     if (crossesPhase && !mapTransition().inspect?.()?.canAdvance) {
@@ -422,7 +468,13 @@
     const placeId = place?.id == null ? "" : String(place.id).trim();
     const dayIndex = Number(clock?.dayIndex);
     const departureMinute = Number(clock?.currentMinutes);
-    const phaseEndMinute = calendar?.getCurrentPhaseEndMinute?.();
+    const phaseEnd = mapPhaseBoundary(placeId, clock);
+    // The approved commute itself is the morning obligation. Capture arrival
+    // on the same clock without answering its mail or starting the shift.
+    // Keep other map destinations on the normal phase boundary.
+    const commuteEnd = root.CivicationDayFlow?.isMorningWorkCommute?.(placeId)
+      ? calendar?.getPhaseEndMinute?.("forenoon") : null;
+    const phaseEndMinute = Number.isFinite(commuteEnd) ? commuteEnd : phaseEnd;
     if (!placeId || !Number.isInteger(dayIndex) || dayIndex < 1 ||
       !Number.isInteger(departureMinute) || departureMinute < 0 ||
       !Number.isFinite(phaseEndMinute) || !calendar?.advanceByMinutes || !calendar?.setClock) {
@@ -470,7 +522,9 @@
         throw new Error("Map travel crossed its quoted clock window");
       }
       const { destination } = normalizeTravelRequest({
-        placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer"
+        placeId: quote.placeId, place, source: quote.placeId === MAP_HOME.id ? SOURCE
+          : root.CivicationSpatialDayBridge?.acceptedHomeVisitTarget?.(quote.placeId)
+            ? "CivicationFriendVisit" : "CivicationHistoryGoPlaceLayer"
       });
       const original = trip?.quote || quote;
       const next = commitArrival(state, { ...destination, dayIndex: quote.dayIndex,
@@ -522,7 +576,7 @@
           trip = { ...trip, remaining: pendingMinutes(trip, clock), leg: null };
           if (!storeMapTrip(trip)) return fail("storage");
         }
-        const boundary = calendar.getCurrentPhaseEndMinute();
+        const boundary = mapPhaseBoundary(trip.quote.placeId, clock);
         const next = resumeQuote(trip, clock, boundary);
         if (!next.ok) return fail(next.reason);
         if (!next.crossesPhase) {
@@ -558,7 +612,8 @@
   }
 
   function cancelMapTrip() {
-    if (mapTripInFlight || !getActiveMapTrip() || !storeMapTrip(null)) return false;
+    const trip = getActiveMapTrip();
+    if (mapTripInFlight || !trip || trip.quote.placeId === MAP_HOME.id || !storeMapTrip(null)) return false;
     dispatch("civi:travelStateUpdated", { state: getState(), source: SOURCE, reason: "map_trip_cancelled" });
     return true;
   }
@@ -606,6 +661,7 @@
     handleTravelRequest,
     previewMapTravel,
     estimateMapTravelMinutes,
+    estimateWalkBetweenPlaces,
     takeMapTravel,
     travelAcrossDayPhase,
     getActiveMapTrip,
@@ -615,6 +671,7 @@
     clearPendingTravelRequest,
     getCurrentDestination,
     getCurrentLocation,
+    getMapHome: () => MAP_HOME,
     appendTravelLog,
     completeCurrentTravel
   };

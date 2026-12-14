@@ -127,6 +127,80 @@ async function exerciseCard(page,id){
  // The footer thumbnail must still respond after a place was opened from the map.
  await tap(page,'#pcMini');await cardVisible(page,id);
 }
+async function exerciseAreaNavigation(page, entry) {
+ const areaModule='**/js/ui/area-overview.js*';
+ let allowAreaLoad;
+ const loadGate=new Promise(resolve=>{allowAreaLoad=resolve;});
+ const holdArea=async route=>{await loadGate;await route.continue();};
+ await page.route(areaModule,holdArea);
+ try {
+  // Delay only the lazy module, not the footer itself. Route must stay under
+  // the same finger when the Area action becomes enabled.
+  const url=new URL(entry);
+  url.searchParams.set('areaNavigationCheck','1');
+  const freshEntry=url.toString();
+  await page.goto(freshEntry+'#/place/akerselva',{waitUntil:'domcontentloaded',timeout:60000});
+  await ready(page);
+  await page.waitForFunction(()=>window.__HG_ROUTER_STARTED__===true);
+  await cardVisible(page,'akerselva');
+  const areaButton=page.locator('#pcArea');
+  assert.equal(await areaButton.isDisabled(),true,'Area is reserved but not active before binding');
+  // Visit text and the collapsed-card thumbnail can change independently.
+  // Measure the local gap where lazy insertion used to add a full slot.
+  const routeOffset=()=>page.locator('#pcRoute').evaluate(button=>{
+   const box=button.getBoundingClientRect();
+   return {gap:box.left-document.getElementById('pcVisit').getBoundingClientRect().right,width:box.width};
+  });
+  const before=await routeOffset();
+  assert.ok(before.width>0,'Route is already visible');
+  allowAreaLoad();
+  await page.waitForFunction(()=>window.HGAreaOverview&&document.getElementById('hgAreaOverviewStylesheet')?.sheet);
+  const after=await routeOffset();
+  assert.ok(Math.abs(after.gap-before.gap)<=1,'Loading Area must not add a new footer slot');
+  await tap(page,'#pcArea');
+  const area=page.locator('#hgAreaOverview');
+  await area.waitFor({state:'visible'});
+  await tap(page,'#hgAreaOverview [data-area-radius="5"]');
+  assert.equal(await page.evaluate(()=>window.HGAreaOverview.getState().radiusKm),5);
+  await page.evaluate(()=>window.HGAppRouter.toPlace('akerselva',{replace:true}));
+  assert.equal(await area.isVisible(),true,'Rendering the same place must preserve Area');
+  assert.equal(await page.evaluate(()=>window.HGAreaOverview.getState().radiusKm),5);
+  await cardVisible(page,'akerselva');
+  const transition=await page.evaluate(()=>new Promise(resolve=>{
+   const card=document.getElementById('placeCard');
+   const mini=document.getElementById('pcMini');
+   const prefKey='hg_placecard_collapsed_v1';
+   const preference=localStorage.getItem(prefKey);
+   let vacant=false,staleMini=false,preferenceChanged=false;
+   const sample=()=>{
+    if(!card.dataset.currentPlaceId){
+     vacant=true;
+     staleMini ||= mini.getBoundingClientRect().width>0 || mini.getAttribute('aria-hidden')!=='true';
+    }
+    preferenceChanged ||= localStorage.getItem(prefKey)!==preference;
+    if(card.dataset.currentPlaceId==='stortinget'&&card.getAttribute('aria-hidden')==='false'){
+     observer.disconnect();
+     clearTimeout(timeout);
+     resolve({vacant,staleMini,preferenceChanged});
+    }
+   };
+   const observer=new MutationObserver(sample);
+   observer.observe(card,{attributes:true,attributeFilter:['data-current-place-id','aria-hidden']});
+   observer.observe(mini,{attributes:true,attributeFilter:['style','aria-hidden']});
+   const timeout=setTimeout(()=>{observer.disconnect();resolve({timedOut:true});},15000);
+   window.HGAppRouter.toPlace('stortinget');
+  }));
+  assert.deepEqual(transition,{vacant:true,staleMini:false,preferenceChanged:false},
+   'Going to a different place is not the same as minimizing the previous card');
+  await cardVisible(page,'stortinget');
+  await area.waitFor({state:'hidden'});
+  assert.equal(await page.evaluate(()=>window.HGAreaOverview.getState().open),false);
+  await exerciseCard(page,'stortinget');
+ } finally {
+  allowAreaLoad();
+  await page.unroute(areaModule,holdArea);
+ }
+}
 try{
  for(const [name,engine,width,height] of [['webkit-ipad',webkit,820,1180],['chromium-phone',chromium,390,844]]){
   for(const tracing of [false,true]){
@@ -194,6 +268,10 @@ try{
     await page.reload({waitUntil:'domcontentloaded'});await ready(page);
     await exerciseCard(page,'stortinget');
     result.flows.push({place:'stortinget',directLink:true,reloaded:true});
+    if(name==='webkit-ipad'&&!tracing){
+     await exerciseAreaNavigation(page,entry);
+     result.flows.push({place:'stortinget',previousAreaClosed:true,routePositionStable:true});
+    }
     // WebKit can report cancelled fetches from a prior document when the test
     // navigates/reloads. Keep those separate from real application exceptions.
     const cancelledNavigationRequests=result.errors.filter(message=>

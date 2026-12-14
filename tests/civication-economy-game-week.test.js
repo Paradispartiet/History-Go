@@ -8,7 +8,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const enginePath = path.resolve(__dirname, '../js/Civication/core/civicationEconomyEngine.js');
 
-function setup({ activeCareer = 'handel', startDay = 1, oldWallet = null, withClock = true } = {}) {
+function setup({ activeCareer = 'handel', startDay = 1, oldWallet = null, withClock = true, layoffRisk = 0 } = {}) {
   let dayIndex = startDay;
   let careerId = activeCareer;
   let wallet = oldWallet || { balance: 0, last_tick_iso: null };
@@ -30,7 +30,7 @@ function setup({ activeCareer = 'handel', startDay = 1, oldWallet = null, withCl
   global.HG_CAREERS = [{
     career_id: 'handel', economy: {
       salary_by_tier: { '1': 100 }, weekly_expenses: { base: 20, risk_modifier: 1 },
-      risk: { layoff_chance_per_week: 0 }
+      risk: { layoff_chance_per_week: layoffRisk }
     }, world_logic: { maintenance: { min_quiz_per_weeks: 0 } }
   }, {
     career_id: 'service', economy: {
@@ -48,7 +48,7 @@ function setup({ activeCareer = 'handel', startDay = 1, oldWallet = null, withCl
     getWallet: () => wallet,
     updateWallet: next => { wallet = { ...next }; writes++; },
     getActivePosition: () => careerId ? { career_id: careerId } : null,
-    setActivePosition: () => {}
+    setActivePosition: position => { careerId = position?.career_id || null; }
   };
   if (withClock) global.CivicationCalendar = { getClock: () => ({ dayIndex }) };
   else delete global.CivicationCalendar;
@@ -61,6 +61,7 @@ function setup({ activeCareer = 'handel', startDay = 1, oldWallet = null, withCl
     day: value => { dayIndex = value; },
     wallet: () => wallet,
     state: () => state,
+    active: () => careerId,
     writes: () => writes,
     snapshot: () => global.CivicationEconomyEngine.getEconomySnapshot()
   };
@@ -88,6 +89,23 @@ function setup({ activeCareer = 'handel', startDay = 1, oldWallet = null, withCl
   s.tick();
   assert.equal(s.wallet().balance, 160, 'next game week pays once even in the same calendar week');
   assert.equal(s.wallet().last_tick_day_index, 15);
+}
+
+{
+  // Same seven completed days and earned net; the simulated employer's
+  // decision, not a story choice, is the only difference between these runs.
+  for (const risk of [1, 0]) {
+    const s = setup({ layoffRisk: risk });
+    s.tick();
+    for (let day = 1; day <= 7; day++) s.recordDay(day);
+    s.day(8);
+    s.tick();
+    assert.equal(s.active(), risk ? null : 'handel');
+    assert.equal(s.state().last_layoff_day_index, risk ? 8 : undefined);
+    assert.equal(s.wallet().balance, 80);
+    s.tick();
+    assert.equal(s.wallet().balance, 80, 'job loss does not repeat settlement after reload');
+  }
 }
 
 {

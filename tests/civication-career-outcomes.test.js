@@ -201,6 +201,17 @@ async function run() {
   assert.strictEqual(terminal.mail.mail_type, 'job_outcome', 'Terminal mail should use job_outcome mail_type');
   assert.strictEqual(terminal.mail.mail_class, 'career_outcome', 'Terminal mail should use career_outcome mail_class');
   assert.strictEqual(terminal.mail.career_outcome_meta.status, 'STAGNATED', 'Terminal outcome should expose one supported terminal state');
+  const newRoleRuntime = { ...makeRuntime(3), history: [
+    { id: 'current', source_type: 'planned', plan_id: 'test_plan_v1' },
+    { id: 'old-1', source_type: 'planned', plan_id: 'former_job' },
+    { id: 'old-2', source_type: 'planned', plan_id: 'former_job' }
+  ] };
+  const newRole = await global.CivicationCareerOutcomeRuntime.getTerminalPlanState(active, {
+    ...state, mail_runtime_v1: newRoleRuntime
+  });
+  assert.strictEqual(newRole.mail.career_outcome_meta.metrics.plannedAnswers, 1,
+    'former work answers remain recorded but do not count toward assessment at the new job');
+
 
   state = {
     mail_runtime_v1: makeRuntime(3),

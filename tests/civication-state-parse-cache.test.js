@@ -74,3 +74,19 @@ a.score = -1;
 assert.strictEqual(S.getState().score, 99, 'mutasjon av returnert topp-objekt persisterer ikke uten setState');
 
 console.log('civication-state-parse-cache.test.js passed');
+
+// A first dismissal has no history key. Neither missing nor legacy null data
+// should make the ordinary EventEngine answer throw before the job is cleared.
+const jobHistoryKey = 'hg_job_history_v1';
+for (const prior of [null, 'null', '{}']) {
+  if (prior === null) localStorage.removeItem(jobHistoryKey);
+  else localStorage.setItem(jobHistoryKey, prior);
+  S.appendJobHistoryEnded({ career_id: 'naeringsliv', title: 'Renholder' }, 'fired');
+  const firstEnded = JSON.parse(localStorage.getItem(jobHistoryKey));
+  assert.strictEqual(firstEnded.length, 1);
+  assert.strictEqual(firstEnded[0].end_reason, 'fired');
+  S.appendJobHistoryEnded({ career_id: 'kunst', title: 'Vertskap' }, 'ended');
+  const history = JSON.parse(localStorage.getItem(jobHistoryKey));
+  assert.strictEqual(history.length, 2);
+  assert.deepStrictEqual(history[1], firstEnded[0]);
+}

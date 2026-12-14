@@ -226,6 +226,9 @@ const testFiles = walk('tests').filter((rel) =>
   rel !== 'tests/civication-personal-routes.test.js' &&
   // ORS routing contract exercises private logistics, never career progression.
   rel !== 'tests/civication-road-router.test.js' &&
+  // The museum commute proves arrival and access to a shift, not the
+  // work performed on that shift or its performance and consequences.
+  rel !== 'tests/civication-museum-commute.test.js' &&
   // Routing to an external restaurant does not prove career role gameplay.
   rel !== 'tests/civication-restaurant-detours.test.js' &&
   // Geometric Fysen dining corridor screening is not career competency evidence.

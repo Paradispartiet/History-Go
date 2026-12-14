@@ -104,7 +104,7 @@
       if (status === 'accepted') inbox.accepted.push(invite);
       else if (status === 'completed') inbox.completed.push(invite);
       else if (status === 'declined') inbox.declined.push(invite);
-      else if (status === 'cancelled') inbox.cancelled.push(invite);
+      else if (status === 'cancelled' || (isGameInvite(invite) && ['expired','blocked','reported'].includes(status))) inbox.cancelled.push(invite);
       else inbox.pending.push(invite);
     });
     inbox.declinedCancelled = inbox.declined.concat(inbox.cancelled);
@@ -139,7 +139,7 @@
   }
 
   function normalizeOptions(options = {}){
-    const filter = String(options.filter || 'all') === 'place' ? 'place' : 'all';
+    const filter = ['place','civication','history'].includes(options.filter) ? options.filter : 'all';
     const placeId = String(options.placeId || options.contextId || '').trim();
     return { filter, placeId: filter === 'place' ? placeId : '', sourceSurface: String(options.sourceSurface || 'unknown') };
   }
@@ -157,6 +157,8 @@
 
   function filterInvites(invites, options){
     const items = list(invites);
+    if (options.filter === 'civication') return items.filter(isGameInvite);
+    if (options.filter === 'history') return items.filter(invite => !isGameInvite(invite));
     if (options.filter !== 'place' || !options.placeId) return items;
     return items.filter(invite => String(invite?.context?.contextId || '') === String(options.placeId));
   }
@@ -194,6 +196,8 @@
     if (status === 'completed') return 'Gjennomført.';
     if (status === 'declined') return 'Avslått.';
     if (status === 'cancelled') return 'Avbrutt.';
+    if (status === 'expired') return 'Utløpt.';
+    if (status === 'blocked' || status === 'reported') return 'Ikke lenger aktiv.';
     return 'Status ukjent.';
   }
 
@@ -206,10 +210,22 @@
     return `<button class="hg-social-meet-action" type="button" data-hg-social-meet-chat="${escapeHTML(id)}">Privat chat</button>`;
   }
 
+  function isGameInvite(invite){ return invite?.context?.contextType === 'civication'; }
+
   function inviteActions(invite){
     const id = inviteId(invite);
     if (!id) return '';
     const status = statusValue(invite);
+    if (isGameInvite(invite)) {
+      if (currentMode !== 'fastapi') return '';
+      const permits = invite.actorCanAct || {};
+      const actions = [
+        [permits.can_accept ?? permits.canAccept,'accept','Godta i spillet'],
+        [permits.can_decline ?? permits.canDecline,'decline','Avslå'],
+        [permits.can_cancel ?? permits.canCancel,'cancel','Avbryt']
+      ].map(([allowed,action,label]) => allowed === true ? actionButton(action,label,id) : '').join('');
+      return actions ? `<div class="hg-social-meet-actions">${actions}</div>` : '';
+    }
     if (status === 'pending') return `<div class="hg-social-meet-actions">${actionButton('accept', 'Godta', id)}${actionButton('decline', 'Avslå', id)}</div>`;
     if (status === 'accepted') return `<div class="hg-social-meet-actions">${actionButton('complete', 'Marker gjennomført', id)}${actionButton('cancel', 'Avbryt', id)}${chatActionButton(id)}</div>`;
     if (status === 'completed') return `<div class="hg-social-meet-actions">${chatActionButton(id)}</div>`;
@@ -219,6 +235,14 @@
   function inviteCard(invite){
     const title = invite?.context?.title || invite?.context?.contextId || 'Sted';
     const person = invite?.targetDisplayName || invite?.targetUserId || 'Person';
+    if (isGameInvite(invite)) {
+      const slot = /^st_hanshaugen_park:(\d{4}-\d{2}-\d{2}):([0-9]{4})$/.exec(invite.context.contextId);
+      const minute = Number(slot?.[2]);
+      const time = slot && minute >= 900 && minute <= 989
+        ? slot[1]+' kl. '+String(Math.floor(minute/60)).padStart(2,'0')+'.'+String(minute%60).padStart(2,'0')
+        : 'Ukjent spilltid';
+      return `<article class="hg-social-card"><strong>Civication · Kun i spillet</strong><p>${escapeHTML((invite.targetDisplayName || 'Annen spiller')+' · St. Hanshaugen park · '+time)}</p><p>${escapeHTML(statusText(statusValue(invite)))}</p>${slot ? inviteActions(invite) : ''}</article>`;
+    }
     const preset = invite?.presetLabel || invite?.presetMessageId || 'Kunnskapsmøte';
     const status = statusValue(invite);
     return `<article class="hg-social-card"><strong>${escapeHTML(title)}</strong><p>${escapeHTML([person, preset].filter(Boolean).join(' · '))}</p><p>${escapeHTML(statusText(status))}</p>${inviteActions(invite)}</article>`;
@@ -240,7 +264,7 @@
     const tabs = TABS.map(([status, label]) =>
       `<button type="button" class="hg-social-meet-tab" role="tab" aria-selected="${status === currentTab}" aria-controls="hg-meet-active-list" data-hg-social-meet-tab="${status}">${escapeHTML(label)} (${counts[status]})</button>`
     ).join('');
-    const findPeople = options.filter === 'place' && options.placeId
+    const findPeople = options.filter === 'civication' ? '<p class="muted">Dette er avtaler i spillet, ikke fysiske møter.</p>' : options.filter === 'place' && options.placeId
       ? '<button type="button" class="hg-social-meet-find" data-hg-social-meet-find="1">Finn folk å møte her</button>'
       : '<p class="muted">For å finne folk: Åpne et sted på kartet og velg Møtes.</p>';
     return `
@@ -249,7 +273,7 @@
         ${currentWarning ? `<p class="muted" role="status">${escapeHTML(currentWarning)}</p>` : ''}
         <nav class="hg-social-meet-tabs" role="tablist" aria-label="Møtestatus">${tabs}</nav>
         <div id="hg-meet-active-list" role="tabpanel">${renderBlock(heading, invites, empty)}</div>
-        <p class="muted">Meldinger åpnes i AHA Chat etter at et møte er godtatt.</p>
+        ${options.filter === 'civication' ? '' : '<p class="muted">Meldinger for History Go-treff åpnes i AHA Chat etter aksept.</p>'}
       </section>
     `;
   }
@@ -270,13 +294,13 @@
 
   function renderLoading(options = currentOptions){
     const sheet = ensureSheet();
-    const title = options.filter === 'place' ? getPlaceTitle(options.placeId) : 'Alle møter';
+    const title = options.filter === 'place' ? getPlaceTitle(options.placeId) : options.filter === 'civication' ? 'Civication · Kun i spillet' : 'Alle møter';
     sheet.innerHTML = `<section class="hg-social-meet-panel"><header class="hg-social-meet-head"><div><h2>Møtes</h2><p class="hg-social-meet-context">${escapeHTML(title)}</p></div><button class="hg-social-meet-close" type="button" data-hg-social-meet-close="1" aria-label="Lukk">×</button></header><div class="hg-social-meet-body"><p class="muted" role="status">Laster møter …</p></div></section>`;
   }
 
   function render(options = currentOptions){
     const sheet = ensureSheet();
-    const title = options.filter === 'place' ? getPlaceTitle(options.placeId) : 'Alle møter';
+    const title = options.filter === 'place' ? getPlaceTitle(options.placeId) : options.filter === 'civication' ? 'Civication · Kun i spillet' : 'Alle møter';
     sheet.innerHTML = `<section class="hg-social-meet-panel"><header class="hg-social-meet-head"><div><h2>Møtes</h2><p class="hg-social-meet-context">${escapeHTML(title)}</p></div><button class="hg-social-meet-close" type="button" data-hg-social-meet-close="1" aria-label="Lukk">×</button></header><div class="hg-social-meet-body">${renderProfileSocialContent(options)}</div></section>`;
   }
 
@@ -348,7 +372,8 @@
     for (const adapter of adapters) {
       if (typeof adapter?.[backendMethod] !== 'function') continue;
       try {
-        const result = await adapter[backendMethod](id);
+        const invite = Object.values(currentData).flat().find(item => inviteId(item) === id);
+        const result = await adapter[backendMethod](id, isGameInvite(invite) ? invite.version : undefined);
         if (result?.ok === false) throw new Error(result.reason || 'social_meet_status_error');
         return { ok: true, mode: 'backend', result };
       } catch (_err) {
@@ -356,7 +381,7 @@
       }
     }
     // A rejected server transition must never be replaced by a local success in production.
-    if (root.HG_SOCIAL_MEET_BACKEND === 'fastapi') return { ok: false };
+    if (currentOptions.filter === 'civication' || currentMode === 'fastapi' || root.HG_SOCIAL_MEET_BACKEND === 'fastapi') return { ok: false };
     if (typeof root.HG_Spotmeeting?.[localMethod] === 'function') {
       try {
         const result = await root.HG_Spotmeeting[localMethod](id);

@@ -208,7 +208,7 @@ console.log("Henvend deg fra vennens profilkort (Del D)");
 
 check("approach er en routbar handling og bygger en henvendelsesmodell", () => {
   assert.strictEqual(eng.isRoutableFriendAction("approach"), true);
-  // Mariams fritids-snapshot peker til park (konkret locationId).
+  // Mariams fritids-snapshot peker til den konkrete parken på kartet.
   const res = eng.handleFriendAction("approach", "friend_demo_01", { phase: "leisure", ...opts });
   assert.strictEqual(res.ok, true);
   const m = res.model;
@@ -216,7 +216,7 @@ check("approach er en routbar handling og bygger en henvendelsesmodell", () => {
   assert.strictEqual(m.intent, "approach");
   assert.strictEqual(m.friendId, "friend_demo_01");
   assert.strictEqual(m.phase, "leisure");
-  assert.strictEqual(m.locationId, "park");
+  assert.strictEqual(m.locationId, "place:vigelandsparken");
   assert.strictEqual(m.label, "Henvend deg");
   assert.deepStrictEqual(m.responseOptions, ["reply", "ignore", "decline"]);
 });

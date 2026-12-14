@@ -7,9 +7,15 @@ const vm = require("node:vm");
 const src = fs.readFileSync(path.join(__dirname, "..", "js/ui/toast.js"), "utf8");
 const welcome = fs.readFileSync(path.join(__dirname, "..", "js/ui/onboarding-welcome.js"), "utf8");
 const styles = fs.readFileSync(path.join(__dirname, "..", "css/onboarding.css"), "utf8");
+const app = fs.readFileSync(path.join(__dirname, "..", "js/app.js"), "utf8");
+const gate = app.indexOf("await window.HGLoginGate.ready");
+const loadToast = app.indexOf('await safeRun("loadToast"');
+const firstCoreDependency = app.indexOf('await safeRun("loadPlaceIdAliases"');
+assert.ok(gate >= 0 && gate < loadToast && loadToast < firstCoreDependency,
+  "return strip loads after auth but before a later startup failure can strand a player");
 
-function harness({ ready = true, greeted = true, isCivication = false, storage = new Map() } = {}) {
-  const timers = new Map(), listeners = new Map(), elements = new Map();
+function harness({ ready = true, greeted = true, isCivication = false, storage = new Map(), tabStorage = new Map() } = {}) {
+  const timers = new Map(), listeners = new Map(), elements = new Map(), documentListeners = new Map();
   let clock = 0, nextId = 1;
   const style = () => ({ display: "", removeProperty(key) { delete this[key]; } });
   function element(tag = "div") {
@@ -19,6 +25,7 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
       remove() { if(this.id) elements.delete(this.id); },
       setAttribute(k,v) { this.attributes[k] = v; },
       getAttribute(k) { return this.attributes[k] ?? null; },
+      removeAttribute(k) { delete this.attributes[k]; },
       appendChild(e) { this.children.push(e); if(e.id) elements.set(e.id,e); return e; },
       addEventListener(name, handler) { this["on_" + name] = handler; },
       set innerHTML(value) { this.children = []; this._html = value; },
@@ -38,12 +45,17 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
       createElement: element,
       getElementById(id) { return elements.get(id) || null; },
       querySelector() { return null; },
-      addEventListener() {}
+      addEventListener(type, fn) { documentListeners.set(type, fn); }
     },
     localStorage: {
       getItem(k) { return storage.has(k) ? storage.get(k) : null; },
       setItem(k,v) { storage.set(k,String(v)); },
       removeItem(k) { storage.delete(k); }
+    },
+    sessionStorage: {
+      getItem(k) { return tabStorage.get(k) ?? null; },
+      setItem(k,v) { tabStorage.set(k,String(v)); },
+      removeItem(k) { tabStorage.delete(k); }
     },
     __HG_APP_READY__: ready,
     addEventListener(name, fn) { (listeners.get(name) || (listeners.set(name, []), listeners.get(name))).push(fn); },
@@ -70,7 +82,8 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
     clock = stop;
   }
   const toastText = () => toast.children.find(x=>x.className==="toast-body")?.textContent;
-  return { context, storage, toast, tick, toastText, fire: (type) => context.dispatchEvent({type}) };
+  return { context, storage, toast, tick, toastText, fire: (type) => context.dispatchEvent({type}),
+    click: (selector) => documentListeners.get("click")?.({ target: {closest: key => selector === key || key === "#hgCivicationModeToast" ? {} : null}, preventDefault() {} }) };
 }
 
 // Two messages must be shown in full sequence, never overwritten after 350 ms.
@@ -151,6 +164,27 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   assert.equal(t.context.HGToastRuntime.getPendingCount(), 0);
 }
 
+// A cancelled departure can be on screen or still in the shared queue.
+for (const active of [true, false]) {
+  const t = harness();
+  const key = "civication:departure:28:jordal";
+  if (!active) t.context.showToast("En annen melding", 800);
+  t.context.showToast("Avreise til Jordal", 3800, { key });
+  t.context.showToast("Ny avreisetid til Jordal", 3800, { key });
+  t.context.showToast("Avreise til en annen aktivitet", 1100, { key: "other-event" });
+  t.context.HGToastRuntime.enqueueReward(done => t.context.setTimeout(done, 500));
+  t.context.showToast("Avtalen er avlyst");
+  t.tick(260);
+  assert.equal(t.toastText(), active ? "Avreise til Jordal" : "En annen melding");
+  t.context.HGToastRuntime.dismissByKey(key);
+  assert.equal(t.context.HGToastRuntime.getPendingCount(), 3);
+  assert.equal(t.context.HGToastRuntime.isShowing(), !active);
+  t.tick(active ? 120 : 920);
+  assert.equal(t.toastText(), "Avreise til en annen aktivitet");
+  t.tick(1100 + 120 + 500 + 120);
+  assert.equal(t.toastText(), "Avtalen er avlyst");
+}
+
 // The Civication mission survives a reload even when older than 24 hours.
 {
   const t = harness();
@@ -170,6 +204,79 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   assert.equal(t.storage.has("hg_civication_mode_v1"), false);
 }
 
+// A normal reward tab must not consume a different tab's outbound ticket.
+{
+  const tab = new Map();
+  const civi = harness({isCivication:true,tabStorage:tab});
+  const file = path.join(__dirname, "..", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, {filename:file});
+  civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("karl_johan");
+  const key = "hg_civi_map_return_v1";
+  const original = civi.storage.get(key);
+  const other = harness({storage:civi.storage});
+  Object.assign(other.context.location, { pathname: "/index.html", hash: "#/place/karl_johan" });
+  assert.equal(other.context.HGCivicationMode.isMapArrivalRoute(),false);
+  assert.equal(other.context.HGCivicationMode.render(),null,"another tab at the very same place must be ordinary History Go");
+  other.context.HGCivicationMode.returnToCivication();
+  assert.equal(other.context.location.href,"Civication.html","a normal navigation cannot consume the other tab's return");
+  assert.equal(other.context.HGCivicationMode.hasOwnedMapReturn(),false);
+  assert.equal(other.context.HGCivicationMode.returnFromOwnedMap(),false);
+  assert.equal(civi.storage.get(key),original);
+  const history = harness({storage:civi.storage,tabStorage:tab});
+  assert.equal(history.context.HGCivicationMode.hasOwnedMapReturn(),true);
+  civi.storage.set(key,JSON.stringify({...JSON.parse(original), started_ts:Date.now()-31*60*1000}));
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),false);
+  civi.storage.set(key,original);
+  history.context.HGCivicationMode.saveSession({active:true,place_id:"akershus_festning"});
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),false);
+  assert.equal(history.context.HGCivicationMode.getSession().place_id,"akershus_festning");
+  civi.storage.delete("hg_civication_mode_v1");
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),true);
+  assert.equal(history.context.location.href,"Civication.html?civiReturnPlace=karl_johan");
+  assert.equal(history.context.HGCivicationMode.returnFromOwnedMap(),false,"single-use ticket");
+}
+
+// An explicit side trip should not lose the precise return when another
+// History Go mission is active. The mission's own route still works separately.
+{
+  const tab = new Map();
+  const civi = harness({isCivication:true,tabStorage:tab});
+  const file = path.join(__dirname, "..", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, {filename:file});
+  civi.context.CivicationCalendar = { getClock: () => ({ currentMinutes: 540 }) };
+  civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("munch_museet");
+  const key = "hg_civi_map_return_v1";
+  const before = civi.storage.get(key);
+  const history = harness({storage:civi.storage,tabStorage:tab});
+  Object.assign(history.context.location, {pathname:"/index.html",hash:"#/place/munch_museet"});
+  history.context.HGCivicationMode.saveSession({active:true,title:"Oppdrag ved festningen",place_id:"akershus_festning",return_href:"Civication.html?oppdrag=1"});
+  const savedMission = history.storage.get("hg_civication_mode_v1");
+  history.context.HGCivicationMode.boot();
+  const visible = history.context.HGCivicationMode.render();
+  assert.match(visible.innerHTML, /Oppdrag ved festningen/);
+  assert.match(visible.innerHTML, /data-return-map-detour/);
+  assert.match(visible.innerHTML, /Spilltid 09:00/);
+  assert.equal(visible.getAttribute("data-map-return"), null, "the mission remains visible");
+  history.tick(260);
+  assert.match(history.toastText(), /Spillklokka i Civication står på 09:00/);
+
+  const other = harness({storage:civi.storage});
+  Object.assign(other.context.location, history.context.location);
+  other.context.HGCivicationMode.boot();
+  assert.doesNotMatch(other.context.HGCivicationMode.render().innerHTML, /data-return-map-detour/);
+  other.click("[data-return-map-detour]");
+  assert.equal(other.context.location.href, undefined);
+  other.context.HGCivicationMode.returnToCivication();
+  assert.equal(other.context.location.href, "Civication.html?oppdrag=1");
+  assert.equal(JSON.parse(civi.storage.get(key)).entry_token, JSON.parse(before).entry_token);
+
+  history.click("[data-return-map-detour]");
+  assert.equal(history.context.location.href, "Civication.html?civiReturnPlace=munch_museet");
+  assert.equal(history.storage.get("hg_civication_mode_v1"), savedMission);
+  assert.equal(JSON.parse(civi.storage.get(key)).returning, true);
+  assert.doesNotMatch(history.context.HGCivicationMode.render().innerHTML, /data-return-map-detour/);
+}
+
 // Civication must load the real ordinary queue before its first producers.
 {
   const html = fs.readFileSync(path.join(__dirname, "..", "Civication.html"), "utf8");
@@ -186,7 +293,8 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
 // It is not an earned visit or a mission and cannot replace an active mission.
 {
   const file = path.join(__dirname, "..", "js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
-  const civi = harness({ isCivication:true });
+  const tabStorage = new Map();
+  const civi = harness({ isCivication:true, tabStorage });
   vm.runInContext(fs.readFileSync(file, "utf8"), civi.context, { filename: file });
   civi.context.CivicationCalendar = { getClock: () => ({ currentMinutes: 495 }) };
   civi.context.showToast("Privat påminnelse fra Civication", 1600);
@@ -205,11 +313,13 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   different.tick(600);
   assert.equal(different.toastText(), undefined, "a different URL does not announce the trip");
 
-  const history = harness({ storage: civi.storage, greeted: false, ready: false });
+  const history = harness({ storage: civi.storage, tabStorage, greeted: false, ready: false });
   history.storage.delete("hg_onboarding_shown_v1");
   Object.assign(history.context.location, { pathname: "/History-Go/index.html", hash: "#/place/jernbanetorget" });
   assert.equal(history.context.HGCivicationMode.isMapArrivalRoute(), true);
   const strip = history.context.HGCivicationMode.render();
+  assert.equal(strip.getAttribute("data-map-return"), "true");
+  assert.match(strip.style.bottom, /--hg-map-return-bottom/);
   assert.match(strip.innerHTML, /&lt;Jernbanetorget&gt;/);
   assert.match(strip.innerHTML, /Tilbake til Civication/);
   assert.doesNotMatch(strip.innerHTML, /oppdrag|1\/3/);
@@ -222,12 +332,20 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   history.context.HGCivicationMode.render();
   history.tick(500);
   assert.match(history.toastText(), /Spillklokka i Civication står på 08:15/);
+  history.context.showToast("Separat melding som skal bli stående");
+  history.context.location.hash = "#/quiz/jernbanetorget";
+  history.context.HGCivicationMode.render();
+  assert.equal(history.toast.style.display, "none", "the clock should not cover quiz choices");
+  assert.match(strip.innerHTML, /map-return-clock">Spilltid 08:15/);
+  history.tick(120);
+  assert.equal(history.toastText(), "Separat melding som skal bli stående");
+  history.context.location.hash = "#/place/jernbanetorget";
   history.context.HGCivicationMode.render();
   history.fire("hashchange");
   history.tick(16000);
   assert.equal(history.toast.style.display, "none");
   assert.equal(history.storage.has("hg_onboarding_shown_v1"), false, "the ordinary welcome is not consumed");
-  const reload = harness({ storage: civi.storage, greeted: false });
+  const reload = harness({ storage: civi.storage, tabStorage, greeted: false });
   Object.assign(reload.context.location, history.context.location);
   reload.context.HGCivicationMode.render();
   reload.tick(1000);
@@ -237,6 +355,7 @@ function harness({ ready = true, greeted = true, isCivication = false, storage =
   assert.equal(JSON.parse(civi.storage.get("hg_civi_map_return_v1")).returning, true);
   history.context.HGCivicationMode.saveSession({active:true,title:"Tidligere oppdrag",target_type:"place",place_id:"akershus",return_href:"Civication.html?oppdrag=1"});
   assert.match(history.context.HGCivicationMode.render().innerHTML, /Tidligere oppdrag/);
+  assert.equal(history.context.HGCivicationMode.render().getAttribute("data-map-return"), null, "actual missions are not map detours");
   history.context.HGCivicationMode.returnToCivication();
   assert.equal(history.context.location.href, "Civication.html?oppdrag=1");
   assert.ok(!civi.storage.has("hg_civi_map_return_v1"));
@@ -303,3 +422,101 @@ assert.match(styles, /has\(#hgCivicationModeToast\)/);
 assert.match(styles, /body\.hg-app\.hg-load-failed > #hgCivicationModeToast\s*\{[^}]*opacity:\s*1[^}]*pointer-events:\s*auto/,
   "a failed History Go load must not hide or disable the Civication return");
 console.log("history go toast, welcome and Civication handoff contracts ok");
+
+// Run the real progression engine's boot listener, capturing only its timer
+// so asynchronous progress evaluation can complete before the toast assertions.
+const { test } = require("node:test");
+const onboardingEngine = fs.readFileSync(path.join(__dirname, "..", "js/onboarding/onboardingEngine.js"), "utf8");
+test("Only an ordinary entry offers the generic welcome, without silencing Civication progress", async () => {
+  const key = "hg_welcome_toast_seen_v1";
+  for (const surface of ["civi", "arrival", "history"]) {
+    const tab = new Map();
+    const t = harness({isCivication:surface === "civi", tabStorage:tab});
+    if (surface === "arrival") {
+      t.storage.set("hg_civi_map_return_v1",JSON.stringify({place_id:"radhusplassen",started_ts:Date.now()}));
+      Object.assign(t.context.location,{pathname:"/index.html",hash:"#/place/radhusplassen"});
+      assert.equal(t.context.HGCivicationMode.isMapArrivalRoute(),true);
+    }
+    t.storage.set("quiz_progress",JSON.stringify({radhusplassen:{completed:["first"]}}));
+    let onReady;
+    t.context.document.addEventListener = (name, fn) => {
+      if (name === "DOMContentLoaded") onReady = fn;
+    };
+    vm.runInContext(onboardingEngine,t.context,{filename:"js/onboarding/onboardingEngine.js"});
+    async function boot() {
+      let run;
+      const schedule = t.context.setTimeout;
+      t.context.setTimeout = fn => { run = fn; return 0; };
+      onReady();
+      t.context.setTimeout = schedule;
+      await run();
+    }
+    await boot();
+    assert.ok(t.context.HGOnboarding.getState().announced.first_quiz,"historic progress still initializes");
+    t.tick(500);
+    if (surface === "history") {
+      assert.match(t.toastText(),/Velkommen tilbake/);
+      assert.equal(tab.get(key),"1");
+      t.tick(6000);
+      await boot();
+      t.tick(500);
+      assert.equal(t.context.HGToastRuntime.isShowing(),false,"welcome remains session-scoped");
+    } else {
+      assert.equal(tab.has(key),false,"a game or detour does not consume the welcome");
+      assert.equal(t.context.HGToastRuntime.isShowing(),false);
+      t.context.CivicationState = {getActivePosition:() => ({career_id:"kunst"})};
+      await t.context.HGOnboarding.refresh();
+      t.tick(500);
+      assert.match(t.toastText(),/Første rolle valgt/);
+    }
+  }
+});
+
+// Only a visible departure notice can cross in the initiating tab. Ordinary
+// private feedback, dismissed reminders and queued messages stay in Civication.
+{
+  const key = "hg_civi_map_return_v1";
+  const tab = new Map();
+  const civi = harness({isCivication:true,tabStorage:tab});
+  const file = path.join(__dirname,"..","js/Civication/ui/CivicationHistoryGoPlaceLayer.js");
+  vm.runInContext(fs.readFileSync(file,"utf8"),civi.context,{filename:file});
+  civi.context.CivicationCalendar = {getClock:()=>({currentMinutes:1070})};
+  const visit=()=>civi.context.CivicationHistoryGoPlaceLayer.visitHistoryGoPlace("jordal_amfi");
+  const departure="Snart tid for avreise til Vålerenga – Lillehammer.";
+  let shown=0;
+  const options={key:"civication:departure:28:jordal_vif_lillehammer_20261217",onShown(){shown++;}};
+  civi.context.showToast("Privat melding fra en venn");
+  civi.context.showToast(departure,options);
+  civi.tick(260);
+  visit();
+  assert.equal(shown,0,"a queued reminder has not been displayed");
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"queued notice is not carried");
+  civi.toast.children[0].on_click();
+  civi.tick(120);
+  assert.equal(civi.toastText(),departure);
+  assert.equal(shown,1);
+  visit();
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,departure);
+
+  const arrive=(sessionStorage)=>{
+    const hg=harness({storage:civi.storage,tabStorage:sessionStorage});
+    Object.assign(hg.context.location,{pathname:"/index.html",hash:"#/place/jordal_amfi"});
+    hg.context.HGCivicationMode.boot();
+    hg.tick(260);
+    return hg;
+  };
+  const unrelated=arrive(new Map());
+  assert.equal(unrelated.context.HGCivicationMode.render(),null);
+  assert.equal(unrelated.toastText(),undefined,"an ordinary tab sees neither the clock nor the departure reminder");
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,departure,"other tab cannot consume it");
+  const hg=arrive(tab);
+  assert.equal(hg.toastText(),departure,"the owned view shows the important notice first");
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"one-shot payload removed");
+  hg.toast.children[0].on_click();
+  hg.tick(120);
+  assert.match(hg.toastText(),/Spillklokka i Civication står på 17:50/);
+  assert.notEqual(arrive(tab).toastText(),departure,"no replay on reload");
+  civi.toast.children[0].on_click();
+  visit();
+  assert.equal(JSON.parse(civi.storage.get(key)).departure_notice,undefined,"dismissal is respected");
+}

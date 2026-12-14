@@ -22,7 +22,7 @@ Four fictional current-work actors are scoped only to this playable role: senior
 
 ## Mail and day-one foundation
 
-The package provides a deterministic 16-step plan and 15 source mails across all nine required types: 4 job, 4 people and one each conflict, story, event, micro, followup, knowledge and consequence. There is no generic fallback.
+The original package contained 15 source mails for 16 plan steps. It now contains 16 source mails: 5 job, 4 people and one each conflict, story, event, micro, followup, knowledge and consequence. Only the final plan step uses the new job family, and the closing case is excluded from the supplementary mail pool.
 
 ## History Go boundary
 

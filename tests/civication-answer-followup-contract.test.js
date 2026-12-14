@@ -64,6 +64,29 @@ async function run() {
   assert.strictEqual(result.legacyImmediateFollowupEnqueued, false, 'suppressed daily mail should not report enqueue');
   assert.strictEqual(called, false, 'suppressed daily mail should not call enqueueImmediateFollowupEvent');
 
+  global.CivicationWorkdayRuntime = { isWorkdayActive: () => true };
+  engine = makeEngine(event('shift_intro'));
+  called = false;
+  engine.enqueueImmediateFollowupEvent = async () => { called = true; return true; };
+  result = await engine.answer('shift_intro', 'A');
+  assert.strictEqual(result.ok, true);
+  assert.strictEqual(called, false, 'the shift already supplies the next work assignment');
+  delete global.CivicationWorkdayRuntime;
+
+  global.weekKey = () => '2026-W50';
+  global.CivicationState.setActivePosition(null);
+  global.CivicationState.setState({ stability: 'FIRED' });
+  engine = makeEngine(event('private_after_dismissal', {
+    mail_class: 'daily_private', source_type: 'daily_private_phase',
+    daily_mail_meta: { phase: 'lunch' }
+  }));
+  const extra = [];
+  engine.enqueueEvent = (mail) => extra.push(mail);
+  result = await engine.answer('private_after_dismissal', 'A');
+  assert.strictEqual(result.ok, true, 'the day continues after a real dismissal');
+  assert.deepStrictEqual(extra, [], 'a private answer cannot fire someone who no longer has a job');
+  assert.strictEqual(global.CivicationState.getActivePosition(), null);
+
   console.log('civication-answer-followup-contract.test.js passed');
 }
 run().catch(error => { console.error(error); process.exit(1); });

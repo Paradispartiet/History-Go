@@ -251,12 +251,10 @@
   }
 
   function metaLine(action) {
-    const parts = [
-      action.phaseLabel || action.phase,
-      action.mail_type,
-      action.slot,
-      action.status
-    ]
+    const sender = norm(findInboxEventById(norm(action.id))?.from);
+    const parts = (window.DEBUG
+      ? [action.phaseLabel || action.phase, action.mail_type, action.slot, action.status]
+      : [action.phaseLabel, sender ? "Fra " + sender : ""])
       .map(function (part) { return String(part || "").trim(); })
       .filter(Boolean);
     if (!parts.length) return "";
@@ -616,8 +614,8 @@
       if (appointment.travelMinutes === 0) {
         notes.push("Registrert framme ved " + place + ".");
       } else if (appointment.travelMinutes !== null) {
-        notes.push("Til " + place + ": " + appointment.travelMinutes
-          + " min standard reisetid fra nåværende posisjon.");
+        notes.push("Til " + place + ": ca. " + appointment.travelMinutes
+          + " min til fots herfra.");
         if (appointment.latestDeparture >= 0) {
           notes.push("Beregnet seneste avreise kl. " + label(appointment.latestDeparture) + ".");
         }
@@ -628,8 +626,31 @@
         notes.push("Kan kollidere med avtalen, inkludert reise eller faseskifte.");
       }
     }
+    const playerMeet = /** @type {any} */ (window).CivicationPlayerMeetForecast;
+    const direct = !forecast.crossesMidnight && playerMeet?.leisureArrivalWarning?.(forecast.end);
+    if (direct) {
+      const starts = "Spillavtale kl. " + label(direct.startMinute) + ": ";
+      notes.push(starts + (direct.arrivalMinute === forecast.end
+        ? "valget varer til kl. " + label(forecast.end) + "."
+        : "beregnet framme kl. " + label(direct.arrivalMinute) + ", selv om du går straks etterpå."));
+    }
+    if (!forecast.crossesMidnight) {
+      const departure = playerMeet?.departureBeforePhase?.(forecast.end);
+      if (departure) {
+        notes.push("Spillavtale kl. " + label(departure.startMinute) +
+          ": går du straks etterpå, er beregnet ankomst kl. " + label(departure.arrivalMinute) + ".");
+      }
+    }
     return '<small class="civi-next-action-sub" data-civi-activity-forecast>'
       + escapeHtml(notes.join(" ")) + '</small>';
+  }
+
+  function awaitingAnswerEngine(mailId) {
+    return window.CivicationMailEngine?.isAnswerEngineReady?.(mailId) === false;
+  }
+
+  function answerLoadingHtml() {
+    return '<p class="civi-next-action-sub muted" role="status">Gjør klar svaret …</p>';
   }
 
   function buildChoicesHtml(action) {
@@ -647,6 +668,7 @@
 
     if (action.isTaskGate && !generatedPhaseDecisionInTaskSlot(action)) {
       if (expandedTaskGateId === mailId) {
+        if (awaitingAnswerEngine(mailId)) return answerLoadingHtml();
         return ""
           + "<p class=\"civi-next-action-sub muted\">Oppgave som må gjøres før du kan gå videre.</p>"
           + buildTaskGateSheetHtml(action, mailId);
@@ -692,6 +714,17 @@
         + '</div>';
     }
 
+    if (action.slot === "go_to_work" && window.CivicationDayFlow?.workplaceArrivalPending?.()) {
+      return '<p>Du må komme fram til arbeidsstedet før vakta starter.</p>'
+        + '<button type="button" class="civi-btn" data-civi-museum-commute>Gå til arbeidsstedet</button>';
+    }
+    if (action.slot === "go_to_work" && window.CivicationDayFlow?.mappedWorkplace?.()
+        && typeof window.HG_CiviEngine?.answer !== "function") {
+      return '<p role="status">Gjør vakta klar …</p>';
+    }
+    // The saved queue can render before the day boot has an answer engine.
+    // Keep the message readable and let the normal day-ready event reveal its choices.
+    if (awaitingAnswerEngine(mailId)) return answerLoadingHtml();
     const choices = resolveActionChoices(action);
     if (!choices.length) {
       if (isAnswerableAction(action)) {
@@ -730,7 +763,8 @@
         const forecast = activityForecastHtml(mailId, choiceId);
         return "<button class=\"civi-btn\" type=\"button\" data-civi-next-action-answer=\"1\" data-mail-id=\""
           + escapeHtml(mailId) + "\" data-choice-id=\"" + escapeHtml(choiceId) + "\">"
-          + escapeHtml(choice?.label || choiceId) + (forecast ? "<br>" + forecast : "") + "</button>";
+          + escapeHtml(action.slot === "go_to_work" && window.CivicationDayFlow?.mappedWorkplace?.()
+            ? (window.CivicationDayFlow?.shiftStartLabel?.() || "Start vakta") : (choice?.label || choiceId)) + (forecast ? "<br>" + forecast : "") + "</button>";
       }).join("")
       + "</div>";
   }
@@ -831,6 +865,8 @@
         return "<p>" + escapeHtml(line) + "</p>";
       }).join("") + "</div>" : "")
       + currentMealContextHtml(action)
+      + (action.phase === "day_end" && action.slot === "day_summary" && !isQueuedAction(action)
+        ? (window.CivicationSpatialDayBridge?.renderDayLeisureRecap?.() || "") : "")
       + buildChoicesHtml(action)
       + "</article>");
     return action;
@@ -964,11 +1000,19 @@
     const initialRebuild = runtimeNeedsRebuild(initialInspection, active);
     if (existing && !initialRebuild.needsRebuild) return { ok: true, action: existing, stage: "current" };
 
-    const advanceResult = existing && initialRebuild.needsRebuild
+    // A reload immediately after accepting a mapped job can restore the
+    // position before its first daily queue has been saved. Build that queue
+    // in place; an empty morning is not permission to skip the commute.
+    const recoverMappedMorning = phase === "morning" && initialRebuild.needsRebuild
+      && window.CivicationDayFlow?.mappedWorkplace?.(active);
+    const advanceResult = (existing && initialRebuild.needsRebuild) || recoverMappedMorning
       ? { advanced: false, action: null, reason: initialRebuild.reason }
       : await advanceUntilNextRealAction();
     let current = existing && initialRebuild.needsRebuild ? null : (advanceResult?.action || getCurrentAction());
     if (current) return { ok: true, action: current, stage: "advanced", advance: advanceResult };
+    if (["player_meet_departure", "museum_lunch_time"].includes(advanceResult?.reason)) {
+      return { ok: true, action: null, stage: advanceResult.reason, advance: advanceResult };
+    }
 
     const builder = window.CivicationDailyMailBuilder || null;
     if (!builder || typeof builder.startToday !== "function") {
@@ -1022,7 +1066,7 @@
     return { ok: false, action: null, reason: debug.reason, debug };
   }
 
-  async function advanceUntilNextRealAction() {
+  async function advanceUntilNextRealAction(holdForPlans = true) {
     const maxLoops = 12;
     for (let i = 0; i < maxLoops; i += 1) {
       const current = getCurrentAction();
@@ -1037,7 +1081,17 @@
         return { advanced: i > 0, action: null, reason: inspection.reason || "not_ready" };
       }
 
-      const result = await Promise.resolve(window.CivicationDayProgression?.advancePhaseIfReady?.());
+      // Do not erase a usable walking window by jumping the clock to the
+      // next phase after an answer. Explicit phase advance and travel still
+      // use the shared controller and cannot bypass required choices.
+      if (holdForPlans && window.CivicationDailyMailBuilder?.hasAnsweredMuseumLunch?.()) {
+        return { advanced: i > 0, action: null, reason: "museum_lunch_time" };
+      }
+      const meeting = /** @type {any} */ (window).CivicationPlayerMeetForecast;
+      if (holdForPlans && meeting?.availableDeparture?.()) {
+        return { advanced: i > 0, action: null, reason: "player_meet_departure" };
+      }
+      const result = await Promise.resolve(window.CivicationDayProgression?.advancePhaseIfReady?.({holdForCulture:holdForPlans}));
       dispatchNextActionUpdates();
       if (!result || result.advanced === false) {
         return { advanced: i > 0, action: getCurrentAction(), reason: result?.reason || "advance_failed" };
@@ -1054,6 +1108,10 @@
       open();
       return Promise.resolve({ ok: false, reason: "action_changed" });
     }
+    if (awaitingAnswerEngine(mailId)) {
+      render();
+      return Promise.resolve({ ok: false, reason: "answer_initializing" });
+    }
 
     perfMark("civi-answer-click");
     answerInFlight = true;
@@ -1064,6 +1122,12 @@
     const action = getCurrentAction();
     const spatial = /** @type {any} */ (window).CivicationSpatialDayBridge;
     const appointment = spatial?.getAppointmentForAction?.(mailId);
+    const mailEvent = window.CivicationMailEngine?.getMail?.(mailId)?.event;
+    const joblessDay = window.CivicationLifestoryUI?.usesJoblessPrivateFallback?.() === true;
+    const isStandaloneLifeReply = action?.source === "inbox"
+      && mailEvent?.source_type === "life" && joblessDay;
+    const isJoblessMorningReply = joblessDay && mailEvent?.source_type === "daily_private_phase"
+      && action?.slot === "private_morning" && window.CivicationCalendar?.getPhase?.() === "morning";
     answerDebugContext = {
       mailId,
       choiceId,
@@ -1136,6 +1200,7 @@
         if (answerResult?.ok === false) {
           notifyFailure(answerResult.reason === "appointment_not_available"
             ? "Avtalen har endret seg. Se valgene som fortsatt er åpne."
+            : answerResult.reason === "workplace_arrival_required" ? "Kom fram til arbeidsstedet før du starter vakta."
             : answerResult.reason === "story_checkpoint_pending" ? "Fortsett i Min dag før du besvarer denne saken."
               : "Kunne ikke svare på mail", answerResult);
           if (answerResult.reason === "not_found" && action?.source === "day_phase"
@@ -1149,6 +1214,14 @@
           try { window.showToast?.(String(answerResult.feedback)); } catch (_e) {}
         }
         dispatchNextActionUpdates();
+        // Reading a dismissal or sending a standalone reply is not a phase
+        // choice. Return to Min dag with the rest of that time still available.
+        // Finishing a short morning routine likewise leaves a usable morning
+        // for the rest of the world, rather than automatically skipping to lunch.
+        if (answerResult?.careerOutcomeStatus === "FIRED" || isStandaloneLifeReply || isJoblessMorningReply) {
+          close();
+          return answerResult;
+        }
         return advanceUntilNextRealAction().then(function (progressResult) {
           const next = progressResult?.action || getCurrentAction();
           perfMark("civi-answer-after-advanceUntilNextRealAction");
@@ -1206,7 +1279,7 @@
         dispatchNextActionUpdates();
         return { advanced: result?.advanced === true, action: getCurrentAction(), reason: result?.reason };
       })
-      : advanceUntilNextRealAction();
+      : advanceUntilNextRealAction(false);
 
     runner
       .then(function (progressResult) {
@@ -1361,6 +1434,13 @@
         return;
       }
 
+      const commute = target.closest("[data-civi-museum-commute]");
+      if (commute && modal.contains(commute)) {
+        event.preventDefault();
+        if (window.CivicationDayFlow?.openWorkCommute?.()) close();
+        return;
+      }
+
       const answerBtn = target.closest("[data-civi-next-action-answer]");
       if (answerBtn && modal.contains(answerBtn) && !answerBtn.disabled) {
         event.preventDefault();
@@ -1375,7 +1455,7 @@
   }
 
   function setupEvents() {
-    ["civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "updateProfile"].forEach(function (eventName) {
+    ["civi:dayReady", "civi:dayPhaseChanged", "civi:inboxChanged", "civi:travelStateUpdated", "civi:lifestoryChanged", "civi:playerMeetAgendaUpdated", "updateProfile"].forEach(function (eventName) {
       window.addEventListener(eventName, refresh);
     });
   }

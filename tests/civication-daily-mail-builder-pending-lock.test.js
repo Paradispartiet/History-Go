@@ -19,6 +19,8 @@ function setup(inbox) {
   global.CivicationMailEngine = { getInbox() { return inbox; } };
   global.CivicationState = { getInbox() { return inbox; }, getState() { return {}; }, setState() {} };
   global.CivicationEventEngine = function CivicationEventEngine() {};
+  global.CivicationCalendar = { getClock: () => ({ dayIndex: 32 }) };
+  loadScript('js/Civication/systems/day/dayProgressionController.js');
   loadScript('js/Civication/systems/civicationDailyMailBuilder.js');
 }
 
@@ -55,6 +57,21 @@ function run() {
     false,
     'resolved inbox items must not block daily/job mail enqueue'
   );
+
+  const datedPrivateMail = {
+    status: 'pending',
+    event: {source_type: 'daily_private_phase', id: 'private_morning__calendar_day_31',
+      choices: [{id: 'reply', label: 'Svar'}]}
+  };
+  setup([datedPrivateMail]);
+  const hasPending = global.CivicationDailyMailBuilder.hasBlockingPendingAction;
+  assert.strictEqual(hasPending(), false, 'yesterday cannot block building the new day');
+  assert.strictEqual(datedPrivateMail.status, 'pending', 'no history is rewritten');
+  datedPrivateMail.event.id = 'private_morning__calendar_day_32';
+  assert.strictEqual(hasPending(), true, 'today still needs its answer');
+  datedPrivateMail.event.source_type = 'authored_personal_note';
+  datedPrivateMail.event.id = 'private_morning__calendar_day_31';
+  assert.strictEqual(hasPending(), true, 'unrelated correspondence remains actionable');
 
   console.log('PASS: Civication DailyMailBuilder pending lock test completed.');
 }

@@ -650,17 +650,19 @@ body.civi-app.civi-mini-mode .civi-category-tab.is-active[data-category="kommers
 body.civi-app.civi-mini-mode .civi-category-tab.is-active[data-category="kultur"]    { --tab-accent: var(--civi-hue-kultur); }
 body.civi-app.civi-mini-mode .civi-hidden-by-category { display:none !important; }
 
-body.civi-app.civi-mini-mode .civi-category-empty {
-  display: none;
-  border: 1px dashed rgba(127,167,214,0.4);
+body.civi-app.civi-mini-mode .civi-leisure-entry {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid var(--civi-mini-border, rgba(127,167,214,0.4));
   border-radius: 16px;
   padding: 14px;
   color: var(--civi-mini-muted);
   background: var(--card2);
 }
-body.civi-app.civi-mini-mode .civi-category-empty.is-visible { display:block; }
-body.civi-app.civi-mini-mode .civi-category-empty h3 { margin:0 0 6px; color:var(--civi-mini-text); font-size:16px; }
-body.civi-app.civi-mini-mode .civi-category-empty p { margin:0; }
+body.civi-app.civi-mini-mode .civi-leisure-entry[hidden] { display:none; }
+body.civi-app.civi-mini-mode .civi-leisure-entry h2 { margin:0 0 6px; color:var(--civi-mini-text); font-size:16px; }
+body.civi-app.civi-mini-mode .civi-leisure-entry p { margin:0 0 10px; }
+body.civi-app #civiSpatialLeisure { scroll-margin-top: 88px; }
 
 @media (max-width: 900px) {
   body.civi-app.civi-mini-mode .civi-panels > section:not(#civiLifestorySection):not(#civiDashboardSection):not(#civiLifeHomeControls):not(#civiDayPhasePanel),

@@ -60,6 +60,71 @@ for (const type of ["velg_bosted", "aapne_butikk", "gaa_til_quiz", "gaa_til_byen
   assert.ok(brukteTyper.has(type), `handlingen "${type}" er ikke i bruk i noe valg`);
 }
 
+// Opening the meal view is an optional in-place destination, not a purchase.
+{
+  const shop = content.scenes.find(s => s.id === "wave_f_c05_oversikt_bevart");
+  const draft = content.scenes.find(s => s.id === "wave_f_c05_henvendelse_utkast");
+  assert.deepEqual(shop.valg.find(v => v.id === "behold").handling, { type:"aapne_matplan" });
+  assert.equal(shop.valg.find(v => v.id === "avgrens").handling, undefined);
+  assert.ok(draft.valg.every(v => !v.handling), "a draft does not navigate or send a message");
+  const calls = [];
+  globalThis.CivicationEconomyUI = { openDailyDestination(kind) { calls.push(kind); return true; } };
+  try {
+    assert.deepEqual(Actions.perform(shop.valg[0].handling), { utfoert:true, type:"aapne_matplan" });
+    assert.deepEqual(calls,["food"]);
+  } finally {
+    delete globalThis.CivicationEconomyUI;
+  }
+  assert.deepEqual(Actions.perform(shop.valg[0].handling), { utfoert:false, type:"aapne_matplan" });
+}
+
+// Opening local suggestions is an intention, not a walk or participation.
+{
+  const find = id => content.scenes.find(s => s.id === id);
+  const first = find("wave_e_life21_d8_foerste_spor").valg.find(v => v.id === "narmiljo");
+  const next = find("wave_e_life21_d9_runden");
+  const programme = find("wave_e_life21_d13_aktivitet");
+  const explore = [first, next.valg.find(v => v.id === "undersok"), programme.valg.find(v => v.id === "mott_opp")];
+  let calls = 0;
+  globalThis.CivicationSpatialDayBridge = { showLeisureDiscovery() { calls++; return true; } };
+  try {
+    for (const choice of explore) {
+      assert.deepEqual(choice.handling, { type: "aapne_naermiljo" });
+      assert.deepEqual(Actions.perform(choice.handling), { utfoert:true, type:"aapne_naermiljo" });
+      assert.equal(choice.effekter.meters, undefined, "opening an overview is not exertion");
+    }
+    assert.equal(first.effekter.flagg.life21_initial_focus, "narmiljo", "existing storyline branch is preserved");
+    assert.doesNotMatch(first.konsekvensTekst, /Du går til fots/i);
+    assert.doesNotMatch(next.tekst, /gårsdagens runde|husker du en plakat/i);
+    assert.doesNotMatch(programme.tekst, /Du har sett hvor|En plakat/i);
+    assert.equal(calls,3,"the three entries reuse one navigation surface");
+  } finally {
+    delete globalThis.CivicationSpatialDayBridge;
+  }
+  assert.deepEqual(Actions.perform(first.handling), { utfoert:false, type:"aapne_naermiljo" });
+}
+
+// A wish to make contact opens fictional contacts, but records no send.
+{
+  const find = id => content.scenes.find(s => s.id === id);
+  const start = find("wave_e_life21_d8_foerste_spor").valg.find(v => v.id === "relasjoner");
+  const follow = find("wave_e_life21_d9_meldingen");
+  const later = find("wave_e_life21_d13_samtalen").valg.find(v => v.id === "inviter");
+  let opened = 0;
+  globalThis.CivicationCityLayer = { openFriendDirectory() { opened++; return true; } };
+  try {
+    for (const choice of [start, later]) {
+      assert.deepEqual(choice.handling, { type:"aapne_spillvenner" });
+      assert.deepEqual(Actions.perform(choice.handling), { utfoert:true,type:"aapne_spillvenner" });
+      assert.equal(choice.effekter.meters, undefined, "opening a list does not earn a relationship effect");
+    }
+    assert.equal(opened,2);
+    assert.doesNotMatch(start.konsekvensTekst, /Du sender|Du har tatt kontakt/);
+    assert.doesNotMatch(follow.tekst, /du sendte i går/i);
+  } finally { delete globalThis.CivicationCityLayer; }
+  assert.deepEqual(Actions.perform(start.handling), { utfoert:false,type:"aapne_spillvenner" });
+}
+
 // --- 2b. Debatt-handlinger peker på EKTE debatter (id-sync mot data/debates) ---
 {
   const debateIds = new Set();

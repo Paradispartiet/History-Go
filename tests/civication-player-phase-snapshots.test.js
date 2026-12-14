@@ -327,7 +327,7 @@ check("friend snapshot velges fortsatt for aktiv fase", () => {
   const mariam = friends.find((f) => f.id === "friend_demo_01");
   const p = eng.resolveFriendMapPresence(mariam, "leisure", snapshots, 1);
   assert.strictEqual(p.source, "snapshot");
-  assert.strictEqual(p.locationId, "park");
+  assert.strictEqual(p.locationId, "place:vigelandsparken");
 });
 
 if (failures > 0) {

@@ -160,5 +160,37 @@ timeInput.value="11:00";
     "stale ORS result must be discarded after route deletion");
   assert(!/\bgetPos\s*\(|\bgeolocation\b|\baha_import_payload_v1\b/.test(source),
     "meal planner cannot infer actual GPS or AHA history");
+  const mapSteps=[];
+  const known={id:"cafe_engebret",name:"Café Engebret"};
+  let loadedPlace=known;
+  window.CivicationMealPlan.resolveFysenPlace=()=>({
+    placeId:known.id,placeName:known.name,buildingAddress:"Bankplassen 1B"
+  });
+  window.CivicationFysenLiveRestaurants.lookup=async()=>({
+    status:"DOCUMENTED_PUBLIC_MENUS",
+    results:[{restaurant:{name:"Engebret Café",address:"Bankplassen 1"},
+      dish:{name:"Pasta"},menu:{sourceUrl:"https://example.org/test-meny"}}]
+  });
+  window.CivicationHistoryGoPlaceLayer={
+    getPlaces:()=>[loadedPlace].filter(Boolean),
+    getCatalogPlace:id=>id===known.id?loadedPlace:null,
+    openPlaceMenu:place=>{assert.equal(place,known);mapSteps.push("place");}
+  };
+  window.CivicationMiniSectionsUI={closePopup:()=>mapSteps.push("close food dialog")};
+  window.CivicationSpatialDayBridge={openMap:context=>{
+    assert.equal(context.place_id,known.id);
+    mapSteps.push("map");
+  }};
+  const prices=findText("button","Søk etter menypris");
+  await prices.parentNode.listeners.submit({preventDefault(){}});
+  const toMap=findText("button","Se serveringssted på spillkartet");
+  assert(toMap);
+  toMap.listeners.click();
+  assert.deepEqual(mapSteps,["close food dialog","map","place"],
+    "the modal focus trap must be gone before the map card is opened");
+  loadedPlace=null;
+  toMap.listeners.click();
+  assert.deepEqual(mapSteps,["close food dialog","map","place"],
+    "a missing destination must not close the dialog or open a different card");
   console.log("PASS: Civication nearby Fysen UI gates city search and ORS detour independently");
 })().catch(error=>{console.error(error);process.exitCode=1});

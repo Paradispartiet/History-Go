@@ -170,6 +170,13 @@
     return { ...next, changed: true };
   }
 
+  function interruptWorkday(roleScope) {
+    const rt = getRuntime();
+    if (rt.active !== true || !roleScope || rt.role_scope !== roleScope) return false;
+    setRuntime({ ...rt, active: false });
+    return true;
+  }
+
   function isWorkdayActive() {
     return getRuntime().active === true;
   }
@@ -191,6 +198,7 @@
     getWorkdayDayIndex,
     startWorkday,
     completeWorkday,
+    interruptWorkday,
     reset
   };
 })();

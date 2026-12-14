@@ -142,6 +142,12 @@ assert.equal(sceneSchema.properties.schema.const, "civication_scene_v1");
   const stableA = compiler.stableStringify(first, 2);
   const stableB = compiler.stableStringify(second, 2);
   assert.equal(stableB, stableA);
+  const serialized = compiler.serializeRegistry(first);
+  assert.equal(serialized, compiler.serializeRegistry(second));
+  assert.deepEqual(JSON.parse(serialized), JSON.parse(stableA));
+  assert.ok(serialized.length < stableA.length, "short scalar lists reduce only whitespace");
+  const edge = { tags: ['med «anførsel»', 'linje\nny', 'a"b'], flags: [1, -2.5, true, null] };
+  assert.deepEqual(JSON.parse(compiler.serializeRegistry(edge)), edge);
   assert(!stableA.includes('"generated_at"'), "registry-hash skal ikke avhenge av klokketid");
 
   console.log(`civication-compiled-scene-registry.test.js: PASS (${first.stats.scene_count} scener / ${first.stats.role_count} roller / ${first.stats.ignored_source_file_count} ignored / ${first.stats.shadowed_duplicate_count} shadowed / ${first.legacy_fallback_inventory.file_count} legacy fallback-filer)`);

@@ -12,6 +12,7 @@ from app.domains.social_meet.spotmeeting_models import (
     CreateSpotmeetingInviteRequest,
     SpotmeetingActorActions,
     SpotmeetingContext,
+    SpotmeetingContextType,
     SpotmeetingInvitePage,
     SpotmeetingInviteRecord,
     SpotmeetingInviteState,
@@ -219,6 +220,15 @@ class SpotmeetingInviteService:
                 detail="The requested Spotmeeting invite is not available",
             )
 
+        if (
+            record.context_type is SpotmeetingContextType.CIVICATION
+            and next_state is SpotmeetingInviteState.COMPLETED
+        ):
+            raise SocialMeetDomainError(
+                code="invalid_invite_transition",
+                detail="Civication attendance is not tracked by Spotmeeting",
+            )
+
         if expected_version is not None and expected_version != record.version:
             raise _conflict()
         if record.state is SpotmeetingInviteState.EXPIRED:
@@ -300,7 +310,11 @@ def _to_view(record: SpotmeetingInviteRecord, auth_user_id: UUID) -> Spotmeeting
             (is_sender and record.state is SpotmeetingInviteState.PENDING)
             or (is_participant and record.state is SpotmeetingInviteState.ACCEPTED)
         ),
-        can_complete=is_participant and record.state is SpotmeetingInviteState.ACCEPTED,
+        can_complete=(
+            is_participant
+            and record.state is SpotmeetingInviteState.ACCEPTED
+            and record.context_type is not SpotmeetingContextType.CIVICATION
+        ),
         can_report=is_participant and record.state is not SpotmeetingInviteState.BLOCKED,
         can_block=is_participant and record.state is not SpotmeetingInviteState.BLOCKED,
     )

@@ -18,6 +18,12 @@ const html = fs.readFileSync(path.join(ROOT, "Civication.html"), "utf8");
 // projiserer samme day/mail-sannhet på kartet; shell-loaderen injiserer resten.
 const STATIC_SCRIPTS = [
   "js/aha.js",
+  "js/config.js",
+  "js/social/HGSocialMeetSupabaseClient.js",
+  "js/social/HGSocialMeetAdapter.js",
+  "js/social/HGSocialMeetUI.js",
+  "js/Civication/ui/CivicationPlayerMeetEntry.js",
+  "js/ui/toast.js",
   "js/Civication/core/CivicationCloudSave.js",
   "js/Civication/civicationV2Config.js",
   "js/Civication/core/CivicationStorageAdapter.js",
@@ -29,6 +35,7 @@ const STATIC_SCRIPTS = [
   "js/Civication/lifestory/lifestoryEndings.js",
   "js/Civication/lifestory/lifestoryShellBridge.js",
   "js/Civication/ui/CivicationLifestoryActions.js",
+  "js/Civication/lifestory/civicationSharedPriceCase.js",
   "js/Civication/ui/CivicationLifestoryUI.js",
   "js/Civication/lifestory/civicationWaveAInboxBridge.js",
   "js/Civication/lifestory/civicationWaveAPrivateRoleBridge.js",
@@ -37,14 +44,14 @@ const STATIC_SCRIPTS = [
 ];
 
 const scriptTags = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)]
-  .map((match) => match[1]);
+  .map((match) => match[1].split("?")[0]);
 // Account auth and the common navigation are preboot shell services, not
 // members of the ordered Civication Life Story runtime.
 const auth = scriptTags.find(src => src.startsWith("js/auth/require-login.js"));
 const sharedNav = scriptTags.find(src => src.startsWith("js/ui/universal-header-nav.js"));
 assert.ok(auth, "Civication protects player state before loading the game");
 assert.ok(sharedNav, "Civication shares the History Go navigation");
-assert.ok(scriptTags.indexOf(auth) < scriptTags.indexOf(STATIC_SCRIPTS[1]),
+assert.ok(scriptTags.indexOf(auth) < scriptTags.indexOf("js/Civication/core/CivicationCloudSave.js"),
   "auth guard must run before cloud save and the story runtime");
 const loadedScripts = scriptTags.filter(src => src !== auth && src !== sharedNav);
 assert.deepStrictEqual(
@@ -56,8 +63,8 @@ assert.deepStrictEqual(
 // Konto og skylagring starter før Life Story kan lese lokalt lagret rolle.
 // Config setter deretter flagget; shell-loaderen står sist.
 assert.strictEqual(loadedScripts[0], "js/aha.js");
-assert.strictEqual(loadedScripts[1], "js/Civication/core/CivicationCloudSave.js");
-assert.strictEqual(loadedScripts[2], "js/Civication/civicationV2Config.js");
+const cloudSaveIndex = loadedScripts.indexOf("js/Civication/core/CivicationCloudSave.js");
+assert.strictEqual(loadedScripts[cloudSaveIndex + 1], "js/Civication/civicationV2Config.js");
 assert.strictEqual(loadedScripts[loadedScripts.length - 1], "js/Civication/civicationShellLoader.js");
 
 // --- 2. Skallet er SYNLIG som standard (ikke skjult, ikke merket legacy) ---
@@ -123,6 +130,14 @@ for (const file of NON_SHELL_ENGINES) {
 
 // --- 5. Shell-loaderen deler produkt-skall, day/mail og legacy/debug ---
 const loader = require("../js/Civication/civicationShellLoader.js");
+// Both entry modes must see the same History Go quiz log before weekly
+// maintenance. A missing API used to treat eight completed quizzes as zero.
+for (const scripts of [loader.SHELL_SCRIPTS, loader.LEGACY_SCRIPTS]) {
+  const learning = scripts.indexOf("js/learningLog.js");
+  const economy = scripts.indexOf("js/Civication/core/civicationEconomyEngine.js");
+  assert.ok(learning >= 0 && learning < economy);
+  assert.equal(scripts.filter(file => file === "js/learningLog.js").length, 1);
+}
 assert.ok(Array.isArray(loader.SHELL_SCRIPTS) && loader.SHELL_SCRIPTS.length >= 40,
   "shell-loaderen skal bære produkt-skallet");
 assert.ok(Array.isArray(loader.DAY_SCRIPTS) && loader.DAY_SCRIPTS.length >= 20,

@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const root = typeof window !== 'undefined' ? window : globalThis;
-  const CONTEXT_TYPES = Object.freeze(['place','quiz','route','observation','topic','circle']);
+  const CONTEXT_TYPES = Object.freeze(['place','quiz','route','observation','topic','circle','civication']);
   const STATUSES = Object.freeze(['pending','accepted','declined','cancelled','completed']);
   const PRESETS = Object.freeze([
     {presetMessageId:'quiz_together',label:'Vil du ta denne quizen sammen?'},
@@ -78,18 +78,18 @@
     const senderProfileId = row.sender_profile_id || row.senderProfileId || row.created_by || row.createdByUserId;
     const recipientProfileId = row.recipient_profile_id || row.recipientProfileId || row.target_user_id || row.targetUserId;
     return {
-      inviteId: row.id || row.inviteId,
+      inviteId: row.invite_id || row.id || row.inviteId,
       createdByUserId: senderProfileId || '',
       targetUserId: recipientProfileId || '',
       senderProfileId: senderProfileId || '',
       recipientProfileId: recipientProfileId || '',
       targetDisplayName: row.counterpart_display_name || row.counterpartDisplayName || row.targetDisplayName || '',
       context: {
-        contextType: row.context_type || row.context?.contextType,
-        contextId: row.context_id || row.context?.contextId,
+        contextType: row.context_type || row.context?.context_type || row.context?.contextType,
+        contextId: row.context_id || row.context?.context_id || row.context?.contextId,
         title: row.context_title || row.context?.title || '',
         reason: row.context_reason || row.context?.reason || '',
-        sourceSurface: row.source_surface || row.context?.sourceSurface || ''
+        sourceSurface: row.source_surface || row.context?.source_surface || row.context?.sourceSurface || ''
       },
       presetMessageId,
       presetLabel: presetLabel(presetMessageId),
