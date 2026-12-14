@@ -1,0 +1,46 @@
+{
+  "schema": "history_go_people_identity_migration_review_v1",
+  "status": "blocked_pending_compatibility_migration",
+  "baseline": "9ffdc9c610625e969cab94d6f4679a0274ef8867",
+  "canonicalId": "sam_eyde",
+  "legacyId": "sam_eyde_industriutbygger",
+  "verifiedCanonicalPlaces": [
+    "villa_grande",
+    "bla_skilt_eyde_birkeland_bolteloekka_alle_10"
+  ],
+  "legacyRole": {
+    "source": "data/people/naeringsliv/oslo/people_naeringsliv_oslo.json",
+    "mailId": "ml_people_eyde_001",
+    "roleScopes": [
+      "mellomleder",
+      "formann"
+    ],
+    "preserveAllRoleFields": true,
+    "sourcePlaceRefRequiresSeparateReview": "akerselva_industriomrade"
+  },
+  "observedV61ReferenceFiles": [
+    ".github/workflows/people-anchor-repair-preview.yml",
+    "data/Civication/compiledSceneRegistryV1.json",
+    "data/Civication/historyPeople_index.json",
+    "data/Civication/mailFamilies/naeringsliv/people/mellomleder_people.json",
+    "data/Civication/scenarioPeople/generated/naeringsliv.json",
+    "data/people/naeringsliv/oslo/people_naeringsliv_oslo.json",
+    "data/runtime/people-all/part-003.json",
+    "docs/research/akerselva-nine-sites-20261210/people-anchor-repair-v60.json",
+    "reports/oslo-people-coverage.json",
+    "reports/people-invalid-place-refs.json",
+    "reports/people-invalid-place-refs.md",
+    "reports/people-place-coverage.json",
+    "reports/people-popup-readiness.json",
+    "reports/place-production/akerselva-vferdig-recovery-20261031.md",
+    "tests/akerselva-fagverk-people-contract.test.mjs"
+  ],
+  "referenceEvidence": "https://github.com/Paradispartiet/History-Go/actions/runs/49169477675",
+  "acceptance": [
+    "Single displayed canonical Sam Eyde profile.",
+    "Legacy ID remains resolvable for persisted references, or migration is explicitly verified.",
+    "Preserve role payload and mail choices; do not infer Akerselva association.",
+    "Regenerate all affected indexes and verify strict primary-anchor gate without exemptions.",
+    "No unrelated records removed."
+  ]
+}

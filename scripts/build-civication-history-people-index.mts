@@ -35,6 +35,7 @@ type LightPerson = {
   year?: number;
   image?: string;
   cardImage?: string;
+  legacyIds?: string[];
 };
 
 function readJSON(file: string): unknown {
@@ -74,6 +75,10 @@ function toLightPerson(row: PersonRow): LightPerson | null {
   if (image) light.image = image;
   const cardImage = str(row.cardImage);
   if (cardImage) light.cardImage = cardImage;
+  if (Array.isArray(row.legacyIds)) {
+    const aliases = [...new Set(row.legacyIds.map(str).filter(Boolean))];
+    if (aliases.length) light.legacyIds = aliases;
+  }
   return light;
 }
 
