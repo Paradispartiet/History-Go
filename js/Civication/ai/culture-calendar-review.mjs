@@ -14,7 +14,12 @@ const MATCH=Object.freeze({
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 const minute=s=>typeof s==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
-const validUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}};
+const validUrl=s=>{
+ // Conservative source-link grammar; no credentials, backslash or whitespace.
+ if(typeof s!=='string'||!/^https:\/\/(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?:[/?#][^\s\\]*)?$/i.test(s))return false;
+ if(typeof URL!=='function')return true;
+ try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}
+};
 const money=n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(n*100);
 export function mappedPlace(venue){return own(VENUES,venue)?VENUES[venue]:null;}
 export function reviewCulture({calendar,proposals,asOfDate,fromDate=asOfDate,throughDate}){
