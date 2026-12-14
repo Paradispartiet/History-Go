@@ -1218,6 +1218,29 @@ function populationEconomicRegistry(input){
   if(!row.ok)return fail("phase75_projection_unavailable");
   profiles.set(spec.candidate_id,row);
  }
+ // Phase 76: verified 2025 both-sex occupation medians (SSB 11418).
+ // Seniority, discipline, individual employment contract and actual household are not inferred.
+ const phase76=[
+  {"candidate_id":"candidate_academic_b03_010","role":"Førsteamanuensis","occupation_code":"2310","reference_label":"Universitets- og høyskolelektorer/-lærere","gross_monthly_nok":62740,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418?loadedQueryId=10001951&timeType=top&timeValue=2"},
+  {"candidate_id":"candidate_academic_b03_013","role":"Forskningsleder","occupation_code":"1223","reference_label":"Forsknings- og utviklingsledere","gross_monthly_nok":96010,"rooms":2,"reference_kind":"occupation_group_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_academic_b03_014","role":"Forskningsleder","occupation_code":"1223","reference_label":"Forsknings- og utviklingsledere","gross_monthly_nok":96010,"rooms":2,"reference_kind":"occupation_group_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_academic_b03_015","role":"Forskningsleder","occupation_code":"1223","reference_label":"Forsknings- og utviklingsledere","gross_monthly_nok":96010,"rooms":2,"reference_kind":"occupation_group_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_academic_b03_016","role":"Instituttleder","occupation_code":"1345","reference_label":"Ledere av utdanning og undervisning","gross_monthly_nok":75610,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_academic_b03_017","role":"Instituttleder","occupation_code":"1345","reference_label":"Ledere av utdanning og undervisning","gross_monthly_nok":75610,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_academic_b03_018","role":"Dekan","occupation_code":"1345","reference_label":"Ledere av utdanning og undervisning","gross_monthly_nok":75610,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_public_b05_002","role":"Saksbehandler (plan/bygg)","occupation_code":"2422","reference_label":"Høyere saksbehandlere i offentlig og privat virksomhet","gross_monthly_nok":61630,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418/?rxid=104778ee-46e7-4bdd-8f1e-f64b4328d2c6"},
+  {"candidate_id":"candidate_public_b05_004","role":"Rådgiver","occupation_code":"2422","reference_label":"Høyere saksbehandlere i offentlig og privat virksomhet","gross_monthly_nok":61630,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418/?rxid=104778ee-46e7-4bdd-8f1e-f64b4328d2c6"},
+  {"candidate_id":"candidate_public_b05_005","role":"Seniorrådgiver","occupation_code":"2422","reference_label":"Høyere saksbehandlere i offentlig og privat virksomhet","gross_monthly_nok":61630,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418/?rxid=104778ee-46e7-4bdd-8f1e-f64b4328d2c6"}
+ ];
+ for(const spec of phase76){
+  const candidate=people.find(p=>p.candidate_id===spec.candidate_id);
+  if(!candidate||candidate.occupation!==spec.role||profiles.has(spec.candidate_id))return fail("phase76_role_mismatch");
+  const profile={...spec,reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025,checked_on:"2026-12-14",pay_day:15,opening_ore:spec.rooms===1?1500000:2000000};
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:spec.rooms,householdId:"one_adult"}});
+  const row=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!row.ok)return fail("phase76_projection_unavailable");
+  profiles.set(spec.candidate_id,row);
+ }
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
