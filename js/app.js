@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadNearbyPlacesList", () => loadScriptOnce("dist/web/nearbyPlacesList.js?v=20261127-mobile1"));
     await safeRun("loadNearbyPeopleList", () => loadScriptOnce("dist/web/nearbyPeopleList.js"));
     await safeRun("loadLists", () => loadScriptOnce("js/ui/lists.js"));
-    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20260912-live-surfaces2"));
+    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20261214-area-v5"));
 
     // persistence.js etter lists.js: saveVisited() kaller renderCollection() (lists.js)
     // og bruker state.js-globalene (personDialogs/peopleCollected/merits). Må være
