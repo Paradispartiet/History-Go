@@ -152,6 +152,16 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
     padding-top:18px;
   }
 }
+/* Wider covers must gain height rather than crop away documentary context.
+   The sticky controller measures this natural geometry before pinning.
+   Preserve the canonical focal point and cover policy, and the pinned height. */
+@media (min-width:900px) {
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct:not(.is-original-photo-pinned)
+    .pc-heading-hero.has-photo-source:not(.is-collapsed) {
+    aspect-ratio:5 / 2;
+    height:auto;
+  }
+}
 /* Compact one-column reading on phones, preserving the original media order. */
 @media (max-width:739px) {
   body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
