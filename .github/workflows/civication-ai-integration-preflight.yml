@@ -20,3 +20,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/civication-ai-integration-preflight.test.cjs
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/verify-civication-ai-checkpoints-browser.cjs
