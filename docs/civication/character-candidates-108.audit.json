@@ -1,0 +1,40 @@
+{
+  "kind": "civication_character_staging_audit_v1",
+  "source": "docs/civication/character-candidates-108.json",
+  "source_blob": "4ea37a61cb574bf2c5c2d3f755b959e7e849ee47",
+  "status": "staged_not_runtime_integrated",
+  "checked_against": "branch base from main",
+  "counts": {
+    "profiles": 108,
+    "roles_with_existing_scope": 72,
+    "private_profiles_without_role_scope": 24,
+    "professional_profiles_without_role_scope": 12,
+    "weekly_routines": 216,
+    "proposed_mentorships": 42,
+    "existing_demo_friends": 4
+  },
+  "checks": {
+    "count": true,
+    "batch_counts": true,
+    "ids_unique": true,
+    "names_unique": true,
+    "no_demo_friend_collisions": true,
+    "two_routines_per_person": true,
+    "routine_locations": true,
+    "routine_times": true,
+    "routine_days": true,
+    "unmet": true,
+    "initiative_gates": true,
+    "mentorship_references": true,
+    "mentorship_consent": true,
+    "role_scopes_exist": true,
+    "fictional_profiles_unactivated": true
+  },
+  "limitations": [
+    "Global person register and prior business character branch have not been reconciled.",
+    "Role scope existence does not prove exact title, authorization or runtime binding.",
+    "Location categories are generic; specific venues, prices and event availability are not validated.",
+    "No friendship, invitation, mentorship, portrait or map marker has been activated.",
+    "No repository CI or browser test has been executed in this session."
+  ]
+}
