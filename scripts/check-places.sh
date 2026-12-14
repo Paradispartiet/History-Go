@@ -3,6 +3,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+echo "== App startup script timeout ==" 
+node --test tests/app-startup-script-timeout.test.mjs
+
 echo "== Places JSON parse =="
 node <<'NODE'
 const fs = require('fs');
