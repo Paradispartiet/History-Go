@@ -6,6 +6,7 @@ import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs'
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {reviewCulture} from '../js/Civication/ai/culture-calendar-review.mjs';
 import {discoverCulture} from '../js/Civication/ai/culture-interest-discovery.mjs';
+import {detachCalendarHistory,restoreCalendarHistory} from '../js/Civication/ai/calendar-archive.mjs';
 import {sharedCultureOptions,observeCulture} from '../js/Civication/ai/culture-invitations.mjs';
 const prefix='docs/civication/character-candidates-108';
 const load=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
@@ -32,3 +33,22 @@ test('long event or insufficient travel time cannot reserve across decision wind
 test('existing work takes priority over culture invitation',()=>{const s=fixture();s.calendar.catalog.work={id:'work',kind:'work',placeId:'home',priceOre:0,durationMinutes:60};s.profiles['npc:0'].economyPolicy.work={eventId:'work',wageOrePerHour:18000,weekdays:[0],startMinute:0,endMinute:120};const t=advancePilot(s,120);assert.equal(t.culture.invitations.length,0);assert.equal(reconcileEconomy(t,'npc:0').earnedOre,18000);});
 test('reload during trip preserves calendar and culture records, no duplicate observation',()=>{const s=fixture(),a=advancePilot(s,120),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,15))),120);assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.culture,b.culture);const before=JSON.stringify(b);observeCulture(b);assert.equal(JSON.stringify(b),before);});
 test('108-character synthetic pilot forms 54 pairs with exact spending and no duplicated actors',()=>{const s=advancePilot(fixture(108),120);assert.equal(s.culture.completed.length,54);assert.equal(new Set(s.culture.completed.flatMap(x=>x.members)).size,108);assert.equal(s.calendar.legs.filter(l=>l.status==='completed'&&l.type!=='event').length,216);assert.ok(Object.keys(s.calendar.agents).every(id=>reconcileEconomy(s,id).ok&&s.calendar.agents[id].balanceOre===15700));});
+
+function futureFixture(n=2,opts={}){
+ const s=fixture(n,{start:1460,...opts});for(const p of Object.values(s.profiles))p.culturePolicy.advancePlanning=true;return s;
+}
+function nextMorning(s){
+ const t=advancePilot(s,1440);
+ // Explicitly isolate the scheduling gate from accumulated hunger/fatigue.
+ for(const p of Object.values(t.profiles))p.needs={hunger:0,fatigue:0};
+ return t;
+}
+test('future intention does not reserve a leg, spend cash, or add a memory',()=>{const s=advancePilot(futureFixture(),120);assert.equal(s.culture.futurePlans.length,1);const p=s.culture.futurePlans[0];assert.equal(p.status,'tentative');assert.equal(p.startMinute,1460);assert.equal(p.reservationCreated,false);assert.equal(s.calendar.bookings.length,0);assert.equal(s.calendar.legs.length,0);assert.ok(Object.values(s.calendar.agents).every(a=>a.balanceOre===20000&&a.memory.length===0));});
+test('advance planning is opt-in for both participants',()=>{const s=futureFixture();delete s.profiles['npc:1'].culturePolicy.advancePlanning;assert.equal(advancePilot(s,120).culture.futurePlans.length,0);});
+test('seven-day horizon and no duplicate tentative plan',()=>{const s=futureFixture(2,{start:8*1440+20});assert.equal(advancePilot(s,120).culture.futurePlans.length,0);const t=nextMorning(futureFixture());assert.equal(t.culture.futurePlans.length,1);});
+test('future intention is revalidated and converted to booking at the actual decision',()=>{const s=nextMorning(futureFixture()),t=advancePilot(s,1560),p=t.culture.futurePlans[0];assert.equal(p.status,'reserved');assert.equal(p.reservationCreated,true);assert.equal(t.culture.completed.length,1);assert.equal(p.bookingId,t.culture.completed[0].id);assert.ok(Object.keys(t.calendar.agents).every(id=>reconcileEconomy(t,id).ok&&t.calendar.agents[id].balanceOre===15700));});
+test('work at event time overrides prior tentative culture plan',()=>{const s=nextMorning(futureFixture());s.calendar.catalog.work={id:'work',kind:'work',placeId:'home',priceOre:0,durationMinutes:60};s.profiles['npc:0'].economyPolicy.work={eventId:'work',wageOrePerHour:18000,weekdays:[1],startMinute:0,endMinute:120};const t=advancePilot(s,1560);assert.equal(t.culture.futurePlans[0].status,'expired');assert.equal(t.culture.completed.length,0);assert.equal(reconcileEconomy(t,'npc:0').earnedOre,18000);});
+test('changed budget or missing return route expires plan without spending',()=>{for(const change of [s=>s.calendar.agents['npc:1'].balanceOre=8000,s=>s.calendar.routes=s.calendar.routes.filter(r=>r.id!=='back')]){const s=nextMorning(futureFixture());change(s);const t=advancePilot(s,1560);assert.equal(t.culture.futurePlans[0].status,'expired');assert.equal(t.calendar.bookings.length,0);}});
+test('changed consent and cancelled event are revalidated',()=>{let s=nextMorning(futureFixture());s.profiles['npc:1'].culturePolicy.willingness=0;let t=advancePilot(s,1560);assert.equal(t.culture.futurePlans[0].status,'declined');assert.equal(t.calendar.bookings.length,0);s=nextMorning(futureFixture());delete s.calendar.catalog['film-fixture'];t=advancePilot(s,1560);assert.equal(t.culture.futurePlans[0].status,'withdrawn');assert.equal(t.calendar.bookings.length,0);});
+test('reload preserves intended pair and completion without duplicate reservation',()=>{const s=nextMorning(futureFixture(4)),a=advancePilot(s,1560),b=advancePilot(JSON.parse(JSON.stringify(s)),1560);assert.deepEqual(a,b);assert.equal(a.culture.futurePlans.length,2);assert.ok(a.culture.futurePlans.every(p=>p.status==='reserved'));assert.equal(a.culture.completed.length,2);});
+test('archive retains completed culture meetings and refuses unobserved completion',()=>{const t=advancePilot(advancePilot(fixture(),120),1440);const a=detachCalendarHistory(t);assert.deepEqual(restoreCalendarHistory(a.state,[a.segment]),t);const broken=structuredClone(t);broken.culture.completed=[];assert.throws(()=>detachCalendarHistory(broken));});
