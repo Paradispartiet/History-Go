@@ -11,6 +11,7 @@ on:
       - 'scripts/verify-area-portal.mjs'
       - 'scripts/audit-events.mjs'
       - 'scripts/discover-events.mjs'
+      - 'scripts/plan-event-import.mjs'
       - 'data/events/source-registry.json'
       - 'data/events/**'
       - 'data/runtime/events-all.json'
@@ -36,12 +37,19 @@ jobs:
       - run: node scripts/verify-area-portal.mjs
       - run: node scripts/audit-events.mjs
       - run: node scripts/discover-events.mjs
+      - run: node scripts/plan-event-import.mjs
       - name: Discover structured event candidates
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import'
         run: node scripts/discover-events.mjs --live
+      - name: Preview append-only imports (no push)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v16-safe-import'
+        run: node scripts/plan-event-import.mjs --preview --apply-preview
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import'
         with:
           name: events-source-review
-          path: events-source-review.json
+          path: |
+            events-source-review.json
+            events-import-plan.json
+            events-import-preview.patch
           retention-days: 14
