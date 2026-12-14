@@ -3,8 +3,8 @@
   "date": "2026-12-14",
   "base": "59d927750e00d2faccc22d66bc788f99e87c8c57",
   "placeId": "holmenkollen_nasjonalanlegg",
-  "status": "research_only_not_apply_input",
-  "scope": "Twelve canonical person IDs verified to lack explicit or fallback portrait at checked baseline. Ten candidates with file-level source metadata; two remain on hold. No binary download, visual review, source data or runtime change. Candidate workflow dispatch unavailable via current connector. Do not apply this research report directly.",
+  "status": "research_and_controlled_candidate_request_pending_ci",
+  "scope": "Twelve missing portrait identities. Nine primary files have explicit CC license metadata; Haug and Eggen require territorial license or alternative review; Bergendahl has institutional identity evidence and a license lead pending original-file verification. No download or visual approval. Controlled discovery request in this branch, no automatic approval or activation.",
   "candidates": [
     {
       "personId": "birger_ruud",
@@ -25,13 +25,13 @@
       "sourcePage": "https://commons.wikimedia.org/wiki/File:Thorleif_Haug_3425.jpeg",
       "creator": "Per Braaten",
       "credit": "Per Braaten / Hol Bygdearkiv, HBA.H9017-0469",
-      "license": "Public domain",
+      "license": "Public domain in Norway (PD Norway)",
       "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
       "width": 785,
       "height": 516,
       "sourceDate": "1922",
-      "status": "source_metadata_verified_pending_visual_review",
-      "note": "Landskapsformat; kontroller egnet utsnitt før valg.",
+      "status": "hold_territorial_license_review",
+      "note": "Commons specifies Norwegian public domain; check territorial scope or choose the alternative under explicit CC BY 2.0.",
       "approved": false,
       "sourceMetadataRechecked": "2026-12-14",
       "alternatives": [
@@ -102,14 +102,23 @@
     },
     {
       "personId": "lauritz_bergendahl",
-      "sourcePage": "https://commons.wikimedia.org/wiki/Category:Lauritz_Bergendahl",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:26651_Lauritz_Bergendahl.jpg",
       "status": "hold_file_level_license_review",
-      "note": "Fem kildefiler i Commons-kategorien; filnivå ikke verifisert.",
+      "note": "Institutional collection confirms portrait identity and photographer. Wikidata P18 identifies same file.",
       "approved": false,
       "additionalLead": {
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Portrait_de_Lauritz_Bergendahl_en_1937_-_01.jpg",
         "note": "Secondary index PICRYL reports public domain and Nasjonalbiblioteket; original Commons file-level page not accessible in this session. Remains on hold."
-      }
+      },
+      "sourceMetadataRechecked": "2026-12-14",
+      "creator": "Gabrielsen",
+      "credit": "Fotograf: Gabrielsen. Oslo Museum/OB.D0475",
+      "width": 788,
+      "height": 1200,
+      "sourceDate": "circa 1910",
+      "licenseLead": "CC BY-SA 4.0 reported by mirrored Commons record; original file-level license still requires verification",
+      "identityEvidence": "https://oslobilder.no/OMU/OB.D0475",
+      "wikidata": "https://www.wikidata.org/wiki/Q6517188"
     },
     {
       "personId": "matti_nykanen",
@@ -123,7 +132,8 @@
       "sourceDate": "2014-01-30",
       "note": "Cropped from original source; original Commons file records reviewed external license.",
       "status": "source_metadata_verified_pending_visual_review",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14"
     },
     {
       "personId": "anette_sagen",
@@ -137,7 +147,8 @@
       "sourceDate": "2010-03-03",
       "note": "Opening of the rebuilt Holmenkollen ski jump; rotated and cropped derivative. Visual suitability not checked.",
       "status": "source_metadata_verified_pending_visual_review",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14"
     },
     {
       "personId": "johannes_thingnes_bo",
@@ -151,7 +162,8 @@
       "sourceDate": "2019-03-14",
       "note": "Portrait-oriented photograph; visual suitability not checked.",
       "status": "source_metadata_verified_pending_visual_review",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14"
     },
     {
       "personId": "ole_einar_bjorndalen",
@@ -165,7 +177,8 @@
       "sourceDate": "2015",
       "note": "Portrait-oriented photograph; visual suitability not checked.",
       "status": "source_metadata_verified_pending_visual_review",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14"
     },
     {
       "personId": "vegard_ulvang",
@@ -179,7 +192,19 @@
       "sourceDate": "1992-02-22",
       "note": "Source describes 1992 Olympic race, with 2018 date in file metadata; check crop and source chronology.",
       "status": "source_metadata_verified_pending_visual_review",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14",
+      "alternatives": [
+        {
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Vegard_Ulvang_Albertville_1992_(NOR).jpg",
+          "creator": "Wayne77",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "width": 798,
+          "height": 881,
+          "note": "Derived portrait crop; source describes 1992 event but file metadata is dated 2018."
+        }
+      ]
     },
     {
       "personId": "oddvar_bra",
@@ -189,9 +214,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "sourceDate": "1981-03-14",
-      "note": "Digitalt Museum photograph; dimensions and crop pending.",
+      "note": "Commons confirms Holmenkollen 50 km winner 14 March 1981, border removed in 2022; visual crop pending.",
       "status": "source_metadata_verified_pending_visual_review",
-      "approved": false
+      "approved": false,
+      "sourceMetadataRechecked": "2026-12-14",
+      "width": 2690,
+      "height": 2032
     }
   ],
   "lastChecked": "2026-12-14",
