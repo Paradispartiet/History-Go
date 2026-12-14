@@ -719,7 +719,7 @@
     global.setTimeout(renderAll, 1200);
   }
 
-  global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection };
+  global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection, collectorRows, getCollectorDefinitions: () => COLLECTORS.map(def => ({...def, ids: def.ids?.slice()})) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
   global.addEventListener?.("updateProfile", () => global.setTimeout(renderAll, 0));
