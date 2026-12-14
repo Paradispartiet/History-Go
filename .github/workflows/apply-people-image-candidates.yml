@@ -42,7 +42,6 @@ jobs:
       REVIEW_PAYLOAD: ${{ inputs.review_payload }}
       REPORT_DIR: reports/people-image-apply
       CANDIDATE_FILE: data/people/people_image_candidates.json
-      PEOPLE_APPLY_PLAN: ${{ runner.temp }}/people-image-apply-plan.json
 
     steps:
       - name: Check out repository
@@ -61,7 +60,10 @@ jobs:
           mkdir -p "$REPORT_DIR"
 
       - name: Prepare and validate reviewed selection scope
-        run: node scripts/people-image-apply-scope.mjs prepare
+        run: |
+          export PEOPLE_APPLY_PLAN="$RUNNER_TEMP/people-image-apply-plan.json"
+          printf 'PEOPLE_APPLY_PLAN=%s\n' "$PEOPLE_APPLY_PLAN" >> "$GITHUB_ENV"
+          node scripts/people-image-apply-scope.mjs prepare
 
       - name: Run dry-run apply
         if: ${{ github.event_name != 'push' && inputs.write_output == 'false' }}
