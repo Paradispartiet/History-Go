@@ -1427,6 +1427,29 @@ function populationEconomicRegistry(input){
   if(!row.ok)return fail("phase76_projection_unavailable");
   profiles.set(spec.candidate_id,row);
  }
+ // Phase 82: 2025 SSB occupational medians, with seniority and assistant/management proxies explicitly marked.
+ const phase82=[
+  {"candidate_id":"candidate_health_b04_010","role":"Avdelingssykepleier","occupation_code":"1342","reference_label":"Ledere av helsetjenester","gross_monthly_nok":71330,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/ledere-av-helsetjenester"},
+  {"candidate_id":"candidate_health_b04_011","role":"Miljøassistent","occupation_code":"3412","reference_label":"Miljøarbeidere innen sosiale fagfelt","gross_monthly_nok":52680,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418/?rxid=2811a876-7d7f-4164-90e6-2ce23a645f50"},
+  {"candidate_id":"candidate_health_b04_012","role":"Miljøarbeider","occupation_code":"3412","reference_label":"Miljøarbeidere innen sosiale fagfelt","gross_monthly_nok":52680,"rooms":1,"reference_kind":"occupation_group_median","evidence_url":"https://www.ssb.no/statbank/table/11418/?rxid=2811a876-7d7f-4164-90e6-2ce23a645f50"},
+  {"candidate_id":"candidate_health_b04_018","role":"Klinikkleder","occupation_code":"1342","reference_label":"Ledere av helsetjenester","gross_monthly_nok":71330,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/ledere-av-helsetjenester"},
+  {"candidate_id":"candidate_public_b05_001","role":"Førstekonsulent","occupation_code":"2422","reference_label":"Høyere saksbehandlere i offentlig og privat virksomhet","gross_monthly_nok":61630,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/hoyere-saksbehandlere-i-offentlig-og-privat-virksomhet"},
+  {"candidate_id":"candidate_public_b05_003","role":"Førstekonsulent","occupation_code":"2422","reference_label":"Høyere saksbehandlere i offentlig og privat virksomhet","gross_monthly_nok":61630,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/hoyere-saksbehandlere-i-offentlig-og-privat-virksomhet"},
+  {"candidate_id":"candidate_culture_b06_004","role":"Kuratorassistent","occupation_code":"2621","reference_label":"Arkivarer og kuratorer","gross_monthly_nok":56080,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/arkivarer-og-kuratorer"},
+  {"candidate_id":"candidate_culture_b06_005","role":"Senior kurator","occupation_code":"2621","reference_label":"Arkivarer og kuratorer","gross_monthly_nok":56080,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/arkivarer-og-kuratorer"},
+  {"candidate_id":"candidate_culture_b06_010","role":"Fast musiker (band/ensemble)","occupation_code":"2652","reference_label":"Dirigenter, komponister, musikere og sangere","gross_monthly_nok":61710,"rooms":1,"reference_kind":"occupation_group_median","evidence_url":"https://lonnsstatistikk.no/yrke/dirigenter-komponister-musikere-og-sangere"},
+  {"candidate_id":"candidate_culture_b06_018","role":"Regissør","occupation_code":"2654","reference_label":"Regissører","gross_monthly_nok":62500,"rooms":2,"reference_kind":"occupation_group_median","evidence_url":"https://lonnsstatistikk.no/yrke/regissorer"},
+  {"candidate_id":"candidate_academic_b03_008","role":"Seniorforsker","occupation_code":"2631","reference_label":"Rådgivere/forskere, samfunnsøkonomi","gross_monthly_nok":71120,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/radgivere-forskere-samfunnsokonomi"}
+ ];
+ for(const spec of phase82){
+  const candidate=people.find(p=>p.candidate_id===spec.candidate_id);
+  if(!candidate||candidate.occupation!==spec.role||profiles.has(spec.candidate_id))return fail("phase82_role_mismatch");
+  const profile={...spec,reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025,checked_on:"2026-12-14",pay_day:15,opening_ore:spec.rooms===1?1500000:2000000};
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:spec.rooms,householdId:"one_adult"}});
+  const row=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!row.ok)return fail("phase82_projection_unavailable");
+  profiles.set(spec.candidate_id,row);
+ }
  const conditionalBudgets=conditionalEducationPensionBudgets(input);
  if(!conditionalBudgets)return fail("conditional_budget_unavailable");
  const variableBudgets=conditionalBusinessBenefitBudgets(input);
