@@ -257,3 +257,25 @@ test('actual image review preserves approved sources and documents all replaceme
     if(row.cardSha256) assert.match(row.cardSha256,/^[a-f0-9]{64}$/);
   }
 });
+
+test('second photo review preserves ten accepted motifs and a third Kaupanger candidate',()=>{
+  const review=JSON.parse(read('docs/collections/stave-church-image-review-02.json'));
+  const images=JSON.parse(read('docs/collections/stave-church-image-candidates.json'));
+  assert.equal(review.items.length,11);
+  assert.equal(review.downloaded,11);
+  assert.equal(review.verifiedOriginalAndCardHashes,22);
+  assert.equal(review.items.filter(row=>row.decision==='accept_candidate').length,10);
+  assert.equal(review.items.filter(row=>row.decision==='replace').length,1);
+  for(const row of review.items){
+    const candidate=images.candidates.find(c=>c.id===row.id);
+    assert.ok(candidate);
+    assert.match(row.cardSha256,/^[a-f0-9]{64}$/);
+    if(row.decision==='accept_candidate')assert.equal(candidate.commonsFile,row.commonsFile);
+    else{
+      assert.equal(row.id,'kaupanger_stavkirke');
+      assert.ok(candidate.rejectedSources.some(old=>old.commonsFile===row.commonsFile));
+      assert.notEqual(candidate.commonsFile,row.commonsFile);
+      assert.equal(candidate.reviewRound,3);
+    }
+  }
+});
