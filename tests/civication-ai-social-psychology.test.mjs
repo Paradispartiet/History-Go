@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
-import {relationship,effectiveInterests,observeSocial} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,effectiveInterests,observeSocial,rebuildSocialIndex} from '../js/Civication/ai/social-psychology.mjs';
 function fixture(count=2,{social=true,capacity=count}={}){
  const places={park:{opening:[[0,168]],socialAllowed:true},other:{opening:[[0,168]],socialAllowed:true}};
  const agents=Object.fromEntries(Array.from({length:count},(_,i)=>['npc:'+i,{kind:'npc',placeId:'park',homeId:'park',balanceOre:0,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
@@ -23,3 +23,5 @@ test('daily confidence and trust are capped per day',()=>{const s=advancePilot(f
 test('learned interest needs three distinct days',()=>{let s=fixture(1,{social:false});delete s.calendar.catalog.rest;for(let day=1;day<=3;day++){s=advancePilot(s,day*1440);assert.equal(effectiveInterests(s.profiles['npc:0']).includes('art'),day===3);}assert.ok(s.profiles['npc:0'].development.curiosity<=.15);assert.deepEqual(s.profiles['npc:0'].interests,['nature']);});
 test('inactivity weakens trust but preserves encounter count',()=>{const s=advancePilot(fixture(),30),before=relationship(s,'npc:0','npc:1'),after=relationship(s,'npc:0','npc:1',30+20*1440);assert.ok(after.trust<before.trust);assert.equal(after.encounters,before.encounters);});
 test('108 agents pair without duplicate participants or budgets',()=>{const s=advancePilot(fixture(108),120);assert.equal(s.social.conversations.length,54);assert.equal(new Set(s.social.conversations.flatMap(c=>c.participants)).size,108);assert.equal(Object.keys(s.social.edges).length,108);assert.ok(Object.values(s.calendar.agents).every(a=>a.balanceOre===0&&a.memory.filter(m=>m.kind==='conversation').length===1));});
+test('pair index rebuild is equivalent to stored index and preserves all transcripts',()=>{let s=fixture();s.profiles['npc:0'].interests=['nature','art'];s.profiles['npc:1'].interests=['nature','art'];s=advancePilot(s,420);assert.deepEqual(s.social.conversations.map(c=>c.topicId),['art','nature']);const old=JSON.parse(JSON.stringify(s));delete old.social.index;const rebuilt=rebuildSocialIndex(old);assert.deepEqual(rebuilt,s.social.index);assert.deepEqual(advancePilot(old,840),advancePilot(s,840));});
+test('legacy snapshot without index recovers on next decision',()=>{const s=advancePilot(fixture(),30),old=JSON.parse(JSON.stringify(s));delete old.social.index;const restored=advancePilot(old,420),expected=advancePilot(s,420);assert.deepEqual(restored.social.conversations,expected.social.conversations);assert.deepEqual(restored.social.index,expected.social.index);assert.deepEqual(restored.calendar,expected.calendar);});
