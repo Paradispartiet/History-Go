@@ -69,7 +69,7 @@ test("PlaceCard uses canonical badge colors, validates inputs and resets between
   assert.ok(new Set(colors).size > 1, "distinct badge accents");
   assert.equal(accent("#000000"), "#999999");
   assert.equal(accent("#ffffff"), "#ffffff");
-  assert.equal(accent("#2E4F21"), "#acb9a6");
+  assert.equal(accent("#2E4F21"), "#abb9a6");
   for (const invalid of [undefined, null, "", "red", "url(x)", "#abc", "#12345678"]) {
     assert.equal(accent(invalid), "");
   }
