@@ -1,6 +1,5 @@
 // 9B: Canonical place audit and review-only routine options. No actual presence,
 // opening hours, bookings, invitations, travel or spending are inferred.
-const own=(o,k)=>Object.prototype.hasOwnProperty.call(o??{},k);
 const text=x=>typeof x==='string'&&x.trim().length>0;
 const int=x=>Number.isSafeInteger(x)&&x>=0;
 const coord=(n,max)=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=max;
@@ -37,5 +36,5 @@ export function menuQuoteForReview(row,{restaurantId,nowMs}={}){
  if(![seen,checked,until].every(Number.isFinite)||seen>checked||checked>nowMs||until<=nowMs)return null;
  let source;try{source=new URL(row.menu.sourceUrl);}catch{return null;}
  if(source.protocol!=='https:'||source.username||source.password)return null;
- return {restaurantId,dish:row.dish.name,priceOre:row.dish.priceMinor,currency:'NOK',sourceUrl:source.href,checkedAt:row.menu.lastCheckedAt,freshUntil:row.menu.freshUntil,status:'price_review_only',kitchenOpen:false,accessVerified:false,activationAllowed:false};
+ return {restaurantId,dish:row.dish.name,priceOre:row.dish.priceMinor,currency:'NOK',sourceUrl:source.href,checkedAt:row.menu.lastCheckedAt,freshUntil:row.menu.freshUntil,status:'price_review_only',kitchenOpen:'unknown',accessVerified:false,activationAllowed:false};
 }
