@@ -317,6 +317,83 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   overflow-wrap:anywhere;
 }
 
+/* Editorial navigation: decorative glyphs, visible text and native buttons.
+   Keep the dock's existing horizontal overflow and all content-aware visibility. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav{
+  gap:4px;
+  background:#080808;
+  border-top-color:var(--pc-editorial-line);
+  box-shadow:none;
+  backdrop-filter:none;
+  scroll-padding-inline:12px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump]:not([hidden]){
+  display:inline-flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-width:48px;
+  min-height:44px;
+  padding:4px 9px;
+  border-radius:8px;
+  border-color:transparent;
+  background:transparent;
+  color:var(--pc-editorial-heading);
+  font-size:11px;
+  line-height:1.3;
+  font-weight:650;
+  white-space:nowrap;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump]:not([hidden])::before{
+  content:"";
+  display:block;
+  width:18px;
+  height:18px;
+  flex:none;
+  background:var(--pc-editorial-accent);
+  -webkit-mask:var(--pc-nav-glyph) center / contain no-repeat;
+  mask:var(--pc-nav-glyph) center / contain no-repeat;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump]:not([hidden]):hover{
+  color:var(--pc-editorial-accent);
+  border-color:var(--pc-editorial-line);
+  background:var(--pc-editorial-gallery-surface);
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump]:not([hidden]):focus-visible{
+  color:var(--pc-editorial-accent);
+  outline:2px solid var(--pc-editorial-accent);
+  outline-offset:-3px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="about"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2010%2012%203l8%207v10H4z%20M9%2020v-7h6v7%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="history"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v7l4%202%20M21%2012a9%209%200%201%201-18%200%209%209%200%200%201%2018%200%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="stories"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h7l2%202%202-2h7v15h-7l-2%201-2-1H3z%20M12%207v14%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="before-after"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v18%20M3%205h6v14H3z%20M15%205h6v14h-6z%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="news"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h16v16H4z%20M8%208h8%20M8%2012h8%20M8%2016h5%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="reading"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h12l2%202v16H5z%20M8%207h8%20M8%2011h8%20M8%2015h5%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="language"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h12v10H9l-4%204v-4H3z%20M17%209h4v9h-3l-3%203v-4%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="learning"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010%2012%205l9%205-9%205z%20M6%2012v5l6%203%206-3v-5%22%2F%3E%3C%2Fsvg%3E");
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="sources"]{
+  --pc-nav-glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h10l4%204v14H5z%20M15%203v5h4%20M8%2012h8%20M8%2016h8%22%2F%3E%3C%2Fsvg%3E");
+}
+
 /* Editorial knowledge: existing canonical owners only. No visibility,
    hydration, collection state, link destinations or atlas map changes. */
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
