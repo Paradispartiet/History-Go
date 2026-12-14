@@ -43,14 +43,14 @@ function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&int(r.costOre)&&int(r.minutes)&&r.minutes>0).sort((x,y)=>x.costOre-y.costOre||x.minutes-y.minutes||cmp(x.id,y.id))[0];
 }
 // Extended evenings are explicitly authored, opt-in, bounded to six hours and
-// a single simulation day. Meal components must be at the same venue.
+// a single simulation day. Cross-venue meals require explicit opt-in.
 function itinerary(w,e){
  if(e.syntheticEvening!==true)return {events:[e],start:e.startMinute,end:e.startMinute+e.durationMinutes,extended:false};
  const events=[e];
  for(const [field,before] of [['mealBeforeId',true],['mealAfterId',false]]){
   if(e[field]==null)continue;
   const m=own(w.catalog,e[field])?w.catalog[e[field]]:null;
-  if(!m||m.kind!=='culture-meal'||m.syntheticExactPrice!==true||m.syntheticAdmission!==true||m.placeId!==e.placeId||!int(m.startMinute)||!int(m.durationMinutes)||!m.durationMinutes||!int(m.priceOre)||!Number.isFinite(m.relief)||m.relief<0||m.relief>100||before&&m.startMinute+m.durationMinutes>e.startMinute||!before&&m.startMinute<e.startMinute+e.durationMinutes)return null;
+  if(!m||m.kind!=='culture-meal'||m.syntheticExactPrice!==true||m.syntheticAdmission!==true||!own(w.places,m.placeId)||w.places[m.placeId].socialAllowed!==true||m.placeId!==e.placeId&&e.syntheticCityEvening!==true||!int(m.startMinute)||!int(m.durationMinutes)||!m.durationMinutes||!int(m.priceOre)||!Number.isFinite(m.relief)||m.relief<0||m.relief>100||before&&m.startMinute+m.durationMinutes>e.startMinute||!before&&m.startMinute<e.startMinute+e.durationMinutes)return null;
   events.push(m);
  }
  events.sort((a,b)=>a.startMinute-b.startMinute||cmp(a.id,b.id));
@@ -65,8 +65,22 @@ function workConflict(s,id,start,end){
 function trip(s,id,e,limit){
  const w=s.calendar,a=w.agents[id],p=s.profiles[id].culturePolicy,plan=itinerary(w,e);
  if(!plan)return null;
- const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
- if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)return null;
+ const first=plan.events[0],last=plan.events.at(-1);
+ const out=a.placeId===first.placeId?null:route(w,a,a.placeId,first.placeId),back=a.homeId===last.placeId?null:route(w,a,last.placeId,a.homeId);
+ if(a.placeId!==first.placeId&&!out||a.homeId!==last.placeId&&!back)return null;
+ const transfers=[];
+ for(let i=1;i<plan.events.length;i++){
+  const prev=plan.events[i-1],next=plan.events[i];
+  const r=prev.placeId===next.placeId?null:route(w,a,prev.placeId,next.placeId);
+  if(prev.placeId!==next.placeId&&!r||prev.startMinute+prev.durationMinutes+(r?.minutes??0)>next.startMinute)return null;
+  transfers.push(r);
+ }
+ if(e.syntheticCityEvening===true&&p.cityEvening!==true)return null;
+ const food=s.profiles[id].foodPreferences;
+ if(food!=null){
+  if(!Array.isArray(food.avoidTags)||!food.avoidTags.every(x=>typeof x==='string')||!Array.isArray(food.preferredTags)||!food.preferredTags.every(x=>typeof x==='string'))return null;
+  if(plan.events.some(m=>m.kind==='culture-meal'&&(!Array.isArray(m.foodTags)||m.foodTags.some(t=>food.avoidTags.includes(t)))))return null;
+ }
  const depart=plan.start-(out?.minutes??0),finish=plan.end+(back?.minutes??0);
  if(depart<w.minute)return null;
  if(plan.extended){
@@ -75,9 +89,9 @@ function trip(s,id,e,limit){
   const career=s.career?.actors?.[id];
   if(career&&s.career.catalog.courses.some(q=>effectiveInterests(s.profiles[id]).includes(q.topicId)&&!career.certificates.some(c=>c.certificate===q.certificate)))return null;
  }else if(finish>w.minute+limit)return null;
- const cost=plan.events.reduce((n,x)=>n+x.priceOre,0)+(out?.costOre??0)+(back?.costOre??0);
+ const cost=plan.events.reduce((n,x)=>n+x.priceOre,0)+(out?.costOre??0)+ (back?.costOre??0)+transfers.reduce((n,r)=>n+(r?.costOre??0),0);
  if(!int(cost)||cost>p.maxPriceOre||!canSpendDiscretionary(s,id,cost))return null;
- return {cost,plan,out,back,travel:{...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})}};
+ return {cost,plan,out,back,transfers,travel:{...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})}};
 }
 // Reserve the complete chain on a temporary world. Any failure discards every
 // component, so a sold-out synthetic meal cannot leave a paid show reservation.
@@ -86,7 +100,7 @@ function reserveEvening(w,e,id,members,trips){
  let world=w;const componentIds=[];
  for(let i=0;i<plan.events.length;i++){
   const item=plan.events[i],bookingId=item.id===e.id?id:JSON.stringify([id,'component',i]);
-  const travel=Object.fromEntries(members.map((actor,j)=>[actor,{...(i===0&&trips[j].out?{outRoute:trips[j].out.id}:{}),...(i===plan.events.length-1&&trips[j].back?{returnRoute:trips[j].back.id}:{})}]));
+  const travel=Object.fromEntries(members.map((actor,j)=>[actor,{...((i===0?trips[j].out:trips[j].transfers[i-1])?{outRoute:(i===0?trips[j].out:trips[j].transfers[i-1]).id}:{}),...(i===plan.events.length-1&&trips[j].back?{returnRoute:trips[j].back.id}:{})}]));
   const r=reserve(world,{bookingId,eventId:item.id,start:item.startMinute,members,accepted:members,travel});
   if(!r.ok)return {world:w,ok:false,reason:r.reason};
   world=r.world;componentIds.push(bookingId);
@@ -101,7 +115,7 @@ function compatible(s,a,b){
 // guarantee future availability, or displace work/study at execution time.
 function futureEligible(s,id,e){
  const p=s.profiles[id],q=p?.culturePolicy,t=p?.socialPolicy;
- return s.calendar.agents[id]?.kind==='npc'&&q?.enabled===true&&q.advancePlanning===true&&unit(q.initiative)&&unit(q.willingness)&&unit(q.threshold)&&int(q.maxPriceOre)&&t?.enabled===true&&Array.isArray(t.blockedIds)&&own(s.economy?.accounts,id)&&effectiveInterests(p).includes(e.topicId)&&e.priceOre<=q.maxPriceOre&&(e.syntheticEvening!==true||q.extendedEvening===true);
+ return s.calendar.agents[id]?.kind==='npc'&&q?.enabled===true&&q.advancePlanning===true&&unit(q.initiative)&&unit(q.willingness)&&unit(q.threshold)&&int(q.maxPriceOre)&&t?.enabled===true&&Array.isArray(t.blockedIds)&&own(s.economy?.accounts,id)&&effectiveInterests(p).includes(e.topicId)&&e.priceOre<=q.maxPriceOre&&(e.syntheticEvening!==true||q.extendedEvening===true)&&(e.syntheticCityEvening!==true||q.cityEvening===true);
 }
 export function planFutureCulture(s,limit=120){
  initializeCulture(s);
@@ -174,7 +188,10 @@ export function observeCulture(s){
   const chain=q.componentIds??[q.id];
   if(!chain.every(id=>s.calendar.bookings.some(x=>x.id===id&&x.status==='completed')))continue;
   const finish=q.componentIds?Math.max(...s.calendar.legs.filter(l=>chain.includes(l.bookingId)).map(l=>l.end)):b.end;
-  for(const id of q.members)s.calendar.agents[id].memory.push({eventId:JSON.stringify([q.id,id,'culture']),minute:finish,kind:'culture',cultureEventId:q.eventId,partnerId:q.members.find(a=>a!==id),outcome:'completed'});
+  for(const id of q.members){
+   const details=q.componentIds?{components:chain.map(k=>{const x=s.calendar.bookings.find(b=>b.id===k);return {eventId:x.eventId,placeId:x.placeId};}),spentOre:s.calendar.legs.filter(l=>l.actorId===id&&chain.includes(l.bookingId)).reduce((n,l)=>n+l.priceOre,0)}:{};
+   s.calendar.agents[id].memory.push({eventId:JSON.stringify([q.id,id,'culture']),minute:finish,kind:'culture',cultureEventId:q.eventId,partnerId:q.members.find(a=>a!==id),outcome:'completed',...details});
+  }
   s.culture.completed.push({id:q.id,eventId:q.eventId,members:[...q.members],minute:finish,simulated:true});
  }
 }
