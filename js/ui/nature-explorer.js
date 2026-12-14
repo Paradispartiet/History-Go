@@ -506,6 +506,260 @@ const faunaFactProfiles={
     "distributionSource": "https://snl.no/panserulke",
     "sourceLabel": "Store norske leksikon"
   }
+,
+
+  "emne_fauna_piggvar": {
+    "latin": "Scophthalmus maximus",
+    "size": "Opptil 1 m / 25 kg",
+    "distribution": "Fra Svartehavet og Middelhavet til Helgeland.",
+    "biologySource": "https://snl.no/piggvar",
+    "distributionSource": "https://snl.no/piggvar",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_sandkutling": {
+    "latin": "Pomatoschistus minutus",
+    "size": "Opptil 11 cm",
+    "lifespan": "Opptil 3 år",
+    "distribution": "Grunne kystområder og brakkvann; også ned til 200 m.",
+    "diet": "Små bunndyr.",
+    "biologySource": "https://snl.no/sandkutling",
+    "distributionSource": "https://snl.no/sandkutling",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11627"
+    }
+  },
+  "emne_fauna_smaavar": {
+    "latin": "Phrynorhombus norvegicus",
+    "size": "Opptil 12 cm",
+    "distribution": "Fra Irland og Island til Murmansk; langs hele norskekysten.",
+    "biologySource": "https://snl.no/sm%C3%A5var",
+    "distributionSource": "https://snl.no/sm%C3%A5var",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_smorflyndre": {
+    "latin": "Glyptocephalus cynoglossus",
+    "size": "Opptil 62 cm / 2,5 kg",
+    "distribution": "Nord-Atlanteren på begge sider; i Norge særlig på bløtbunn på 100–300 m.",
+    "biologySource": "https://snl.no/sm%C3%B8rflyndre",
+    "distributionSource": "https://snl.no/sm%C3%B8rflyndre",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_stor_havnaal": {
+    "latin": "Entelurus aequoreus",
+    "size": "Over 60 cm",
+    "distribution": "Fra Azorene til Island og Norge, blant marin vegetasjon.",
+    "biologySource": "https://snl.no/stor_havn%C3%A5l",
+    "distributionSource": "https://snl.no/stor_havn%C3%A5l",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_storsil": {
+    "latin": "Hyperoplus lanceolatus",
+    "size": "Vanligvis rundt 20 cm; opptil 40 cm",
+    "distribution": "Nordlige Atlanterhav.",
+    "biologySource": "https://snl.no/storsil",
+    "distributionSource": "https://snl.no/storsil",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_stromsild": {
+    "latin": "Argentina sphyraena",
+    "size": "Opptil 35 cm",
+    "distribution": "Dypere kystvann til Nordland; østlige Atlanterhav sør til Gibraltar og Middelhavet.",
+    "biologySource": "https://snl.no/str%C3%B8msild",
+    "distributionSource": "https://snl.no/str%C3%B8msild",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_tangsnelle": {
+    "latin": "Syngnathus typhle",
+    "size": "Opptil 35 cm",
+    "distribution": "Østlige Atlanterhav fra Nord-Afrika til Nord-Norge, også Østersjøen, Middelhavet og Svartehavet.",
+    "diet": "Små krepsdyr og fiskeyngel.",
+    "biologySource": "https://snl.no/tangsnelle",
+    "distributionSource": "https://snl.no/tangsnelle",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_tangsprell": {
+    "latin": "Pholis gunnellus",
+    "size": "Opptil 25 cm",
+    "distribution": "Begge sider av nordlige Atlanterhav; hele norskekysten, ofte blant tang og tare.",
+    "biologySource": "https://snl.no/tangsprell",
+    "distributionSource": "https://snl.no/tangsprell",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_tretradet_tangbrosme": {
+    "latin": "Gaidropsarus vulgaris",
+    "size": "Opptil 60 cm",
+    "distribution": "Fra Gibraltar til Norge og i Middelhavet; vanligvis 10–150 m dyp.",
+    "biologySource": "https://snl.no/tangbrosmer",
+    "distributionSource": "https://snl.no/tangbrosmer",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_uflekket_storsil": {
+    "latin": "Hyperoplus immaculatus",
+    "size": "Opptil 35 cm",
+    "distribution": "Hovedsakelig sør og vest for De britiske øyer.",
+    "diet": "Dyreplankton og småfisk.",
+    "biologySource": "https://snl.no/uflekket_storsil",
+    "distributionSource": "https://snl.no/uflekket_storsil",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_ulkekutling": {
+    "latin": "Lebetus scorpioides",
+    "size": "Sjelden over 4 cm",
+    "distribution": "Fra Den engelske kanal til Island og Vest-Norge; trolig vanlig nord til Lofoten. Utbredelsen er ufullstendig kjent.",
+    "biologySource": "https://snl.no/ulkekutling",
+    "distributionSource": "https://snl.no/ulkekutling",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_vanlig_floyfisk": {
+    "latin": "Callionymus lyra",
+    "size": "Hann opptil 30 cm; hunn mindre",
+    "distribution": "Fra Lofoten til Marokko og Azorene, også Middelhavet og Svartehavet.",
+    "biologySource": "https://snl.no/vanlig_fl%C3%B8yfisk",
+    "distributionSource": "https://snl.no/vanlig_fl%C3%B8yfisk",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_firetradet_tangbrosme": {
+    "latin": "Enchelyopus cimbrius",
+    "size": "Opptil 40 cm",
+    "distribution": "Nordlige Atlanterhav og Østersjøen, på 50–550 m dyp.",
+    "biologySource": "https://snl.no/tangbrosmer",
+    "distributionSource": "https://snl.no/tangbrosmer",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_flekket_floyfisk": {
+    "latin": "Callionymus maculatus",
+    "size": "Hann rundt 15 cm; hunn opptil 11 cm",
+    "distribution": "Fra Middelhavet til Trøndelag og Island; sand- og mudderbunn.",
+    "diet": "Virvelløse bunndyr.",
+    "biologySource": "https://snl.no/flekket_fl%C3%B8yfisk",
+    "distributionSource": "https://snl.no/flekket_fl%C3%B8yfisk",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_glasstunge": {
+    "latin": "Buglossidium luteum",
+    "size": "Opptil 13 cm",
+    "distribution": "Kystfarvann fra Angola til Kattegat og Middelhavet; sjelden i Norge.",
+    "biologySource": "https://snl.no/glasstunge",
+    "distributionSource": "https://snl.no/glasstunge",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_gressgylte": {
+    "latin": "Centrolabrus exoletus",
+    "size": "Opptil 18 cm",
+    "lifespan": "Opptil 8 år",
+    "distribution": "Europeisk kyst fra Portugal til Norge, sparsomt nord til rundt 64° N.",
+    "biologySource": "https://snl.no/gressgylt",
+    "distributionSource": "https://snl.no/gressgylt",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_orekyt": {
+    "latin": "Phoxinus phoxinus",
+    "size": "Vanligvis 8–10 cm; opptil 12 cm",
+    "distribution": "Europa og Nord-Asia; naturlig i deler av Norge, men menneskeskapt spredning har utvidet området.",
+    "diet": "Insektlarver og krepsdyr.",
+    "biologySource": "https://snl.no/%C3%B8rekyt",
+    "distributionSource": "https://snl.no/%C3%B8rekyt",
+    "sourceLabel": "Store norske leksikon",
+    "sizeSource": "https://lille.snl.no/%C3%B8rekyt"
+  },
+  "emne_fauna_brasme": {
+    "latin": "Abramis brama",
+    "size": "Vanligvis under 1,5 kg i Norge; opptil 5 kg",
+    "distribution": "Store deler av Mellom-Europa og Sverige; i Norge særlig sørøstlige lavlandsvassdrag.",
+    "diet": "Dyreplankton som yngel; senere insektlarver, muslinger og snegler.",
+    "biologySource": "https://snl.no/brasme",
+    "distributionSource": "https://snl.no/brasme",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13695"
+    }
+  },
+  "emne_fauna_gullbust": {
+    "latin": "Leuciscus leuciscus",
+    "size": "Vanligvis 15–25 cm",
+    "distribution": "Europa og Asia; i Norge særlig vassdragene rundt Oslofjorden.",
+    "biologySource": "https://snl.no/gullbust",
+    "distributionSource": "https://snl.no/gullbust",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6885"
+    }
+  },
+  "emne_fauna_kanadaroye": {
+    "latin": "Salvelinus namaycush",
+    "size": "Kan overstige 45 kg",
+    "distribution": "Naturlig i Nord-Amerika; innført i enkelte norske innsjøer.",
+    "diet": "Plankton og vanninsekter som ung; senere fisk.",
+    "biologySource": "https://snl.no/kanadar%C3%B8ye",
+    "distributionSource": "https://snl.no/kanadar%C3%B8ye",
+    "sourceLabel": "Store norske leksikon",
+    "alien": {
+      "code": "HI",
+      "label": "Høy risiko",
+      "year": 2023,
+      "area": "Fastlands-Norge med havområder",
+      "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/2003"
+    }
+  },
+  "emne_fauna_pukkellaks": {
+    "latin": "Oncorhynchus gorbuscha",
+    "size": "Typisk rundt 1,5 kg",
+    "lifespan": "2 år; dør etter gyting",
+    "distribution": "Naturlig i nordlige Stillehavet; introdusert i Russland mot Atlanterhavet og spredt til Norge.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/pukkellaks",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/pukkellaks",
+    "sourceLabel": "Havforskningsinstituttet",
+    "alien": {
+      "code": "SE",
+      "label": "Svært høy risiko",
+      "year": 2023,
+      "area": "Fastlands-Norge med havområder",
+      "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1909"
+    }
+  },
+  "emne_fauna_blaakveite": {
+    "latin": "Reinhardtius hippoglossoides",
+    "size": "Opptil 120 cm / 20 kg",
+    "lifespan": "Trolig over 30 år",
+    "distribution": "Nordøstarktisk bestand: eggakanten til Frans Josefs land og dypere deler av Barentshavet.",
+    "diet": "Reker, lodde, polartorsk og fiskeavfall.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/nordostarktisk-blakveite",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/nordostarktisk-blakveite",
+    "sourceLabel": "Havforskningsinstituttet"
+  },
+  "emne_fauna_blaalange": {
+    "latin": "Molva dypterygia",
+    "size": "Opptil 1,5 m / 15 kg",
+    "lifespan": "Minst 30 år",
+    "distribution": "Fra Marokko til Island, Nordsjøen, Skagerrak og sørvestlige Barentshavet; også vestlige Nord-Atlanteren.",
+    "diet": "Fisk.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/blalange",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/blalange",
+    "sourceLabel": "Havforskningsinstituttet"
+  },
+  "emne_fauna_habrann": {
+    "latin": "Lamna nasus",
+    "size": "Over 3 m / 150–200 kg",
+    "lifespan": "Antatt rundt 30 år",
+    "distribution": "Nord-Atlanteren og Middelhavet; langs norskekysten til sørøstlige Barentshavet.",
+    "diet": "Stimfisk, andre fisker og blekksprut.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/habrann",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/habrann",
+    "sourceLabel": "Havforskningsinstituttet"
+  }
 
 };
 function factLink(parent,label,url){
@@ -526,7 +780,7 @@ function speciesFacts(a){
   const item=node("div","ne-metric");item.appendChild(node("span","ne-metric-label",label));item.appendChild(node("strong","",value));metrics.appendChild(item);
  });
  summary.appendChild(metrics);
- factLink(summary,"Kilde: "+sourceLabel,p.biologySource);detailTarget.appendChild(summary);
+ factLink(summary,"Kilde: "+sourceLabel,p.biologySource);if(p.sizeSource&&p.sizeSource!==p.biologySource)factLink(summary,"Størrelseskilde",p.sizeSource);detailTarget.appendChild(summary);
  }
  if(p.redlist){
   const s=node("section","ne-detail-section ne-redlist");
@@ -535,6 +789,13 @@ function speciesFacts(a){
   s.appendChild(node("strong","",p.redlist.label));
   s.appendChild(node("p","",p.redlist.area+" · Norsk rødliste "+p.redlist.year));
   factLink(s,"Se vurderingen hos Artsdatabanken",p.redlist.source);detailTarget.appendChild(s);
+ }
+ if(p.alien){
+  const s=node("section","ne-detail-section ne-alien");
+  s.appendChild(node("h3","","Fremmedartstatus"));
+  s.appendChild(node("strong","",p.alien.code+" – "+p.alien.label));
+  s.appendChild(node("p","",p.alien.area+" · Fremmedartslista "+p.alien.year));
+  factLink(s,"Se risikovurderingen hos Artsdatabanken",p.alien.source);detailTarget.appendChild(s);
  }
  if(p.distribution){
   const s=node("section","ne-detail-section");
