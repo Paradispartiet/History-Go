@@ -179,7 +179,7 @@ function probePeople(targets,oldPayloadHashes){
 }
 
 // Compare candidate identities with all manifest-loaded historical event owners.
-export // Inventory contract for the expanded production batch. A future member is
+// Inventory contract for the expanded production batch. A future member is
 // allowed without editing a count here; the existing reviewed IDs must survive.
 const requiredCollectionMembers={
   "sagene_kirke": {

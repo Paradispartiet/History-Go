@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {checkIndex,checkPeopleDelta,compareAttributions,auditHistoricalEventCandidates,brandIdentityHits} from "../scripts/simulate-akerselva-place-preview.mjs";
+import {checkIndex,checkPeopleDelta,compareAttributions,auditCollectionInventory,brandIdentityHits} from "../scripts/simulate-akerselva-place-preview.mjs";
 test("place preview detects loss, duplicate candidate and old row mutation",()=>{
  const old=[{id:"old",lat:1},{id:"old",lat:2}],targets=[{id:"new"}];
  const ok=checkIndex(old,[...old,{id:"new"}],targets);
@@ -31,15 +31,22 @@ test("attribution comparison identifies removed, added, changed and duplicate cr
 });
 
 
-test("historical event audit rejects duplicate IDs, wrong ownership and missing image provenance",()=>{
- const place={id:"bath",historical_events:[1900,2025].map(year=>({id:"bath_"+year,type:"historical_event",placeSpecific:true,physicalEventAtPlace:true,year,date:year+"-05-10",source_urls:["https://example.org/a","https://example.org/b"],image:"image.svg",imageMeta:{disclosure:"illustration",rightsBasis:"original"}}))};
- assert.equal(auditHistoricalEventCandidates([],place).passed,true);
- assert.equal(auditHistoricalEventCandidates([{id:"other",historical_events:[{id:"bath_1900"}]}],place).passed,false);
- assert.equal(auditHistoricalEventCandidates([],{...place,historical_events:[place.historical_events[0],place.historical_events[0]]}).passed,false);
- assert.equal(auditHistoricalEventCandidates([],{...place,historical_events:[{...place.historical_events[0],physicalEventAtPlace:false},place.historical_events[1]]}).passed,false);
- assert.equal(auditHistoricalEventCandidates([],{...place,historical_events:[{...place.historical_events[0],imageMeta:{}},place.historical_events[1]]}).passed,false);
+test("collection inventory supports more members and year precision, rejects loss, collisions and missing provenance",()=>{
+ const events=[1900,1926,2000,2021,2025].map(year=>({id:"bath_"+year,type:"historical_event",placeSpecific:true,physicalEventAtPlace:true,year,desc:"Event",source_urls:["https://example.org/a","https://example.org/b"],image:"image.svg",imageMeta:{source:"original",credit:"Artist",license:"Original",mediaType:"editorial_illustration",disclosure:"illustration",rightsBasis:"original"}}));
+ events[0].date="1900-05-10";
+ const place={id:"bath",historical_events:events};
+ const audit=(p,active=[],assetExists=()=>true)=>auditCollectionInventory(active,[{id:p.id,source:p}],assetExists);
+ assert.equal(audit(place).passed,true);
+ assert.equal(audit(place).count,5);
+ assert.equal(audit(place,[{id:"other",objects:[{id:"bath_1900"}]}]).passed,false);
+ assert.equal(audit({...place,historical_events:[events[0],events[0]]}).passed,false);
+ assert.equal(audit({...place,historical_events:[{...events[0],physicalEventAtPlace:false}]}).passed,false);
+ assert.equal(audit({...place,historical_events:[{...events[0],imageMeta:{}}]}).passed,false);
+ assert.equal(audit({...place,historical_events:[{...events[0],date:"1901-05-10"}]}).passed,false);
+ assert.equal(audit(place,[],()=>false).passed,false);
+ assert.equal(audit({id:"sagene_kirke",objects:[]}).passed,false);
 });
-
+ 
 test("brand identity audit detects normalized names and aliases without accepting unrelated brands",()=>{
  const candidate={id:"bjoelsen_skoles_musikkorps",name:"Bjølsen Skoles Musikkorps",aliases:["BSMK"]};
  assert.equal(brandIdentityHits(candidate,[{id:"other",name:"Other"}]).length,0);
