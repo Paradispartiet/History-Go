@@ -46,3 +46,13 @@
 .hg-explore-directory [data-explore-collector-count] {font-size:.86rem;opacity:.8;}
 .hg-collector-place {border-color:color-mix(in srgb,currentColor 22%,transparent);}
 @media(max-width:520px){.hg-explore-directory .hg-collector-grid {grid-template-columns:1fr 1fr;gap:.6rem}.hg-explore-directory .hg-collector-card {min-height:170px;padding:.8rem}.hg-collector-heading h2{font-size:1.5rem}.hg-collector-card strong{font-size:.95rem}.hg-collector-card small{font-size:.75rem}}
+
+/* Collection covers use existing place imagery only. Icon remains the no-photo fallback. */
+.hg-collector-card > .hg-collector-cover {position:relative;display:grid;place-items:center;width:100%;height:64px;border-radius:.6rem;background:color-mix(in srgb,CanvasText 9%,Canvas);overflow:hidden;opacity:1;}
+.hg-explore-directory .hg-collector-cover {height:116px;}
+.hg-collector-cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hg-collector-cover .hg-collector-icon {font-size:1.8rem;}
+.hg-explore-directory .hg-collector-cover .hg-collector-icon {font-size:2.6rem;}
+.hg-collector-card strong {overflow-wrap:anywhere;}
+@media(max-width:520px){.hg-explore-directory .hg-collector-cover{height:86px;}}
+@media(max-width:340px){.hg-explore-directory .hg-collector-grid{grid-template-columns:1fr;}}
