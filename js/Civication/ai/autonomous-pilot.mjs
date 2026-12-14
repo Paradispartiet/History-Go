@@ -2,6 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests} from './social-psychology.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const clamp=n=>Math.min(100,Math.max(0,n));
@@ -19,16 +20,18 @@ export function startPilot(calendar,profiles,{synthetic=false}={}){
   if(a.kind!=='npc'||!p||!Array.isArray(p.interests)||!['hunger','fatigue'].every(k=>Number.isFinite(p.needs?.[k])&&p.needs[k]>=0&&p.needs[k]<=100))throw Error('Invalid pilot actor');
   p.learning={};
  }
- return {version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
+ const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
+ initializeSocial(s);return s;
 }
 function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&int(r.costOre)&&Number.isSafeInteger(r.minutes)&&r.minutes>0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
 }
 function score(p,e){
- const base=e.kind==='meal'?.20+p.needs.hunger/125:e.kind==='rest'?.15+p.needs.fatigue/125:e.kind==='routine'?.25:p.interests.includes(e.topicId)?.78:.32;
+ const base=e.kind==='meal'?.20+p.needs.hunger/125:e.kind==='rest'?.15+p.needs.fatigue/125:e.kind==='routine'?.25:effectiveInterests(p).includes(e.topicId)?.78:.32;
  return Math.min(1,Math.max(0,base+(own(p.learning,e.id)?p.learning[e.id].value:0)*.20));
 }
 function choose(s){
+ planSocial(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
  const offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -66,14 +69,17 @@ function settle(s,target){
    }
    if(!own(p.learning,e.id))Object.defineProperty(p.learning,e.id,{value:{completed:0,value:0},enumerable:true,writable:true,configurable:true});
    const q=p.learning[e.id];q.completed++;q.value+=.2*(signal-q.value);
+   observeInterest(s,id,e,l);
   }
   grow(p,target-t);
  }
+ observeSocial(s);
 }
 export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
+ if(!s.social)initializeSocial(s);
  while(s.calendar.minute<target){
   if(s.calendar.minute===s.nextDecision)choose(s);
   settle(s,Math.min(target,s.nextDecision));
