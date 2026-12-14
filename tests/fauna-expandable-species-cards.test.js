@@ -26,3 +26,55 @@ test("existing collection remains read-only and flora has no expansion control",
  assert.match(js,/if\(!expandButton\)return/);
  assert.match(js,/link\.href="index\.html#\/map"/);
 });
+
+test("interactive species dialog expands, answers and closes without writing collection",async()=>{
+ let document;
+ class Element {
+  constructor(tag="div"){
+   this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.events={};this.value="";this.hidden=false;this.isConnected=true;this.classes=new Set();
+   this.classList={add:x=>this.classes.add(x),contains:x=>this.classes.has(x),toggle:(x,on)=>{const flag=on===undefined?!this.classes.has(x):on;if(flag)this.classes.add(x);else this.classes.delete(x);return flag;}};
+  }
+  appendChild(x){this.children.push(x);return x;}
+  replaceChildren(...x){this.children=x;}
+  get firstChild(){return this.children[0];}
+  setAttribute(k,v){this.attrs[k]=String(v);}
+  getAttribute(k){return this.attrs[k];}
+  removeAttribute(k){delete this.attrs[k];}
+  addEventListener(k,fn){(this.events[k]??=[]).push(fn);}
+  emit(k){for(const fn of this.events[k]||[])fn({target:this});}
+  focus(){document.activeElement=this;}
+  showModal(){this.open=true;}
+  close(){this.open=false;this.emit("close");}
+ }
+ const ids=["natureGrid","natureStats","natureCount","natureSearch","natureMessage","natureMore","natureDialog","natureDetails","natureExpand","natureClose","natureMenuToggle","natureMenu"];
+ const elements=Object.fromEntries(ids.map(x=>[x,new Element()]));
+ document={body:{dataset:{natureKind:"fauna"}},activeElement:null,getElementById:k=>elements[k]||null,createElement:t=>new Element(t),createDocumentFragment:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
+ const fish=[{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
+ const storage={getItem:()=>JSON.stringify({collected:{fauna:["anchovy"]}}),setItem:()=>{throw Error("collection write");}};
+ const ctx={document,window:{addEventListener(){}},localStorage:storage,Element,HTMLElement:Element,console,fetch:async p=>({ok:true,json:async()=>p==="data/runtime/nature-all.json"?{groups:{fauna:["data/runtime/nature-all/test.json"]}}:fish})};
+ vm.runInNewContext(js,ctx);
+ await new Promise(resolve=>setImmediate(resolve));
+ const find=(n,p)=>p(n)?n:n.children.map(c=>find(c,p)).find(Boolean);
+ const card=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ansjos, samlet");
+ assert.ok(card);card.focus();card.emit("click");
+ assert.equal(elements.natureDialog.open,true);
+ elements.natureExpand.emit("click");
+ assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"true");
+ assert.ok(elements.natureDialog.classList.contains("ne-expanded"));
+ const quiz=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-practice");
+ assert.ok(quiz);
+ const correct=find(quiz,x=>x.tagName==="BUTTON"&&x.textContent==="Engraulidae");
+ const wrong=find(quiz,x=>x.tagName==="BUTTON"&&x.textContent!=="Engraulidae");
+ const feedback=find(quiz,x=>x.className==="ne-practice-feedback");
+ assert.ok(correct&&wrong&&feedback);
+ wrong.emit("click");assert.match(feedback.textContent,/Ikke riktig/);
+ correct.emit("click");assert.match(feedback.textContent,/Riktig!/);
+ assert.equal(correct.getAttribute("aria-pressed"),"true");
+ assert.equal(wrong.getAttribute("aria-pressed"),"false");
+ elements.natureExpand.emit("click");assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
+ elements.natureExpand.emit("click");elements.natureClose.emit("click");
+ assert.equal(elements.natureDialog.open,false);
+ assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
+ assert.equal(document.activeElement,card);
+ card.emit("click");assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
+});
