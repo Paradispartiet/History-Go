@@ -6,6 +6,8 @@ on:
     paths:
       - 'js/Civication/systems/civicationAI*.js'
       - 'js/Civication/ui/CivicationPopulationPilotUI.js'
+      - 'js/Civication/systems/civicationPopulationRuntimeAdapter.js'
+      - 'tests/civication-population-pilot-lifecycle.test.js'
       - 'tests/civication-ai-*.test.cjs'
       - 'scripts/verify-civication-ai-*.cjs'
       - 'docs/civication/character-candidates-108*.json'
@@ -23,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/civication-ai-integration-preflight.test.cjs
+      - run: node --test tests/civication-ai-integration-preflight.test.cjs tests/civication-population-pilot-lifecycle.test.js
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node scripts/verify-civication-ai-checkpoints-browser.cjs
