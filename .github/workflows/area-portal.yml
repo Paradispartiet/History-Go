@@ -1,0 +1,64 @@
+name: Area portal verification
+on:
+  pull_request:
+    paths:
+      - 'js/ui/area-portal.js'
+      - 'js/events/events_loader.js'
+      - 'js/app.js'
+      - 'css/area-portal.css'
+      - 'index.html'
+      - 'js/ui/place-onsite-surface.js'
+      - 'scripts/verify-area-portal.mjs'
+      - 'scripts/audit-events.mjs'
+      - 'scripts/discover-events.mjs'
+      - 'scripts/events-concert-adapter.mjs'
+      - 'scripts/plan-event-import.mjs'
+      - 'data/events/source-registry.json'
+      - 'data/events/**'
+      - 'data/runtime/events-all.json'
+      - '.github/workflows/area-portal.yml'
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+concurrency:
+  group: area-portal-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  area-portal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check js/events/events_loader.js
+      - run: node --check js/ui/area-portal.js
+      - run: node scripts/verify-area-portal.mjs
+      - run: node scripts/audit-events.mjs
+      - run: node scripts/discover-events.mjs
+      - run: node scripts/plan-event-import.mjs
+      - name: Discover structured event candidates
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter' || github.head_ref == 'feature/events-v18-opera-adapter' || github.head_ref == 'feature/events-v19-nationaltheatret-adapter' || github.head_ref == 'feature/events-v20-dnt-adapter' || github.head_ref == 'feature/events-v21-concert-adapter' || github.head_ref == 'feature/events-v22-verified-theatre-import' || github.head_ref == 'feature/events-v24-main-integration'
+        run: node scripts/discover-events.mjs --live
+      - name: Install browser for concert source probe
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v21-concert-adapter' || github.head_ref == 'feature/events-v22-verified-theatre-import' || github.head_ref == 'feature/events-v24-main-integration'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Read rendered concert programme
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v21-concert-adapter' || github.head_ref == 'feature/events-v22-verified-theatre-import' || github.head_ref == 'feature/events-v24-main-integration'
+        run: node scripts/discover-events.mjs --live --browser-concerts
+      - name: Preview append-only imports (no push)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter' || github.head_ref == 'feature/events-v18-opera-adapter' || github.head_ref == 'feature/events-v19-nationaltheatret-adapter' || github.head_ref == 'feature/events-v20-dnt-adapter' || github.head_ref == 'feature/events-v21-concert-adapter' || github.head_ref == 'feature/events-v22-verified-theatre-import' || github.head_ref == 'feature/events-v24-main-integration'
+        run: node scripts/plan-event-import.mjs --preview --apply-preview
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source' || github.head_ref == 'feature/events-v16-safe-import' || github.head_ref == 'feature/events-v17-munch-adapter' || github.head_ref == 'feature/events-v18-opera-adapter' || github.head_ref == 'feature/events-v19-nationaltheatret-adapter' || github.head_ref == 'feature/events-v20-dnt-adapter' || github.head_ref == 'feature/events-v21-concert-adapter' || github.head_ref == 'feature/events-v22-verified-theatre-import' || github.head_ref == 'feature/events-v24-main-integration'
+        with:
+          name: events-source-review
+          path: |
+            events-source-review.json
+            events-import-plan.json
+            events-import-preview.patch
+          retention-days: 14

@@ -1,0 +1,20 @@
+/* Permanent area entry outside the scrollable place actions. */
+body.hg-app .app-footer #hgAreaPortalButton{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;gap:5px;padding:0 6px;border:0;background:transparent;color:#f6c800;font:750 12px/1 system-ui;white-space:nowrap;pointer-events:auto;cursor:pointer}
+#hgAreaPortalButton svg{width:24px;height:24px;flex:none}
+#hgAreaPortalButton:focus-visible,.hg-area-dialog :is(button,a,select):focus-visible{outline:2px solid #f6c800;outline-offset:2px}
+.hg-area-dialog{box-sizing:border-box;width:min(720px,calc(100% - 20px));max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;padding:18px;color:#f8f8f1;background:#101010;border:1px solid #454545;border-radius:16px;font:16px/1.5 system-ui;color-scheme:dark}
+.hg-area-dialog::backdrop{background:#000a}
+.hg-area-dialog h1,.hg-area-dialog h2,.hg-area-dialog h3{color:#f8f8f1;margin:0 0 8px}
+.hg-area-dialog h1{font-size:30px}.hg-area-dialog h2{font-size:20px}.hg-area-dialog h3{font-size:17px}
+.hg-area-dialog p{margin:8px 0;color:#ddd}
+.hg-area-header,.hg-area-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hg-area-toolbar{justify-content:flex-start}
+.hg-area-dialog button,.hg-area-dialog select{min-height:44px;padding:8px 12px;border:1px solid #555;border-radius:8px;color:inherit;background:#171717;font:inherit;cursor:pointer}
+.hg-area-dialog button[aria-pressed=true]{border-color:#f6c800;color:#f6c800}
+.hg-area-dialog a{color:#f6c800;text-decoration:underline}
+.hg-area-dialog section{padding:18px 0;border-top:1px solid #393939;margin-top:14px}
+.hg-area-event{padding:12px 0;border-bottom:1px solid #333}
+
+.hg-area-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.hg-area-nav button{color:#f6c800;padding:8px 4px;font-weight:700}
+.hg-area-event a{font-size:18px;font-weight:700}
