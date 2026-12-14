@@ -178,6 +178,15 @@ function probePeople(targets,oldPayloadHashes){
  return result;
 }
 
+// Compare candidate identities with all manifest-loaded historical event owners.
+export function auditHistoricalEventCandidates(activePlaces, candidatePlace) {
+ const events=candidatePlace.historical_events||[], ids=events.map(e=>e.id);
+ const existing=activePlaces.flatMap(p=>(p.historical_events||[]).map(e=>({placeId:p.id,id:e.id})));
+ const collisions=existing.filter(e=>ids.includes(e.id));
+ const valid=events.every(e=>e.id?.startsWith(candidatePlace.id+"_")&&e.type==="historical_event"&&e.placeSpecific===true&&e.physicalEventAtPlace===true&&Number.isInteger(e.year)&&e.date?.startsWith(String(e.year)+"-")&&e.source_urls?.length>=2&&e.imageMeta?.disclosure&&e.imageMeta?.rightsBasis&&e.image);
+ return {count:events.length,unique:new Set(ids).size===ids.length,collisions,valid,passed:events.length===2&&new Set(ids).size===2&&!collisions.length&&valid};
+}
+
 function main(){
  ensure(process.env.GITHUB_ACTIONS==="true"&&process.env.AKERSELVA_DISPOSABLE_PREVIEW==="1"&&process.env.RUNNER_TEMP,"disposable CI only");
  const out=path.resolve(process.env.RUNNER_TEMP,"akerselva-place-preview");
@@ -195,6 +204,13 @@ function main(){
    if(p.frontImage)ensure(exists(p.frontImage)&&p.frontImageMeta?.sourceSha256&&p.frontImageMeta.sourceSha256!==p.imageMeta.sourceSha256,"invalid independent front "+id);
    targets.push({id,cat,file,source:p,sourceHash:digest("data/"+file)});
   }
+  const folkebad=targets.find(t=>t.id==="sagene_folkebad").source;
+  const activePlaces=manifest.files.flatMap(f=>{const p=read("data/"+f);return Array.isArray(p)?p:[p]});
+  report.stages.historicalEventIdentity=auditHistoricalEventCandidates(activePlaces,folkebad);
+  ensure(report.stages.historicalEventIdentity.passed,"historical event identity or metadata");
+  for(const event of folkebad.historical_events){
+   ensure(exists(event.image),"missing event image "+event.id);
+  }
   const oldPayloadHashes=new Map([...new Set(before.map(x=>x.id))].filter(id=>exists(payloadFor(id))).map(id=>[id,digest(payloadFor(id))]));
   const beforeManifest=fs.readFileSync(path.join(ROOT,MANIFEST),"utf8");
   manifest.files.push(...targets.map(x=>x.file));
@@ -211,10 +227,10 @@ function main(){
    report.stages.existingPayloads={checked:oldPayloadHashes.size,missing:[...oldPayloadHashes].filter(([id])=>!exists(payloadFor(id))).map(([id])=>id),changed:[...oldPayloadHashes].filter(([id,h])=>exists(payloadFor(id))&&digest(payloadFor(id))!==h).map(([id])=>id)};
    for(const t of targets){
     const row=after.find(x=>x.id===t.id),payload=read(payloadFor(t.id)),p=payload.place;
-    const result={id:t.id,indexSourceMatches:row.sourceFile===t.file,identityMatches:p?.id===t.id&&p.category===t.cat,sourceUnchanged:digest("data/"+t.file)===t.sourceHash,heroMatches:row.image===t.source.image&&p.image===t.source.image,frontMatches:row.frontImage===t.source.frontImage&&p.frontImage===t.source.frontImage,legacyCardImageAbsent:!row.cardImage&&!p.cardImage,coordinatesPreserved:row.lat===t.source.lat&&row.lon===t.source.lon&&p.lat===t.source.lat&&p.lon===t.source.lon,fagverkPreserved:canonical(p.fagverk)===canonical(t.source.fagverk),objectsPreserved:canonical(p.objects)===canonical(t.source.objects),frontPresent:Boolean(t.source.frontImage),coordinateStatus:t.source.coordStatus,gameplayRadius:t.source.r??null};
+    const result={id:t.id,indexSourceMatches:row.sourceFile===t.file,identityMatches:p?.id===t.id&&p.category===t.cat,sourceUnchanged:digest("data/"+t.file)===t.sourceHash,heroMatches:row.image===t.source.image&&p.image===t.source.image,frontMatches:row.frontImage===t.source.frontImage&&p.frontImage===t.source.frontImage,legacyCardImageAbsent:!row.cardImage&&!p.cardImage,coordinatesPreserved:row.lat===t.source.lat&&row.lon===t.source.lon&&p.lat===t.source.lat&&p.lon===t.source.lon,fagverkPreserved:canonical(p.fagverk)===canonical(t.source.fagverk),objectsPreserved:canonical(p.objects)===canonical(t.source.objects),historicalEventsPreserved:canonical(p.historical_events)===canonical(t.source.historical_events),frontPresent:Boolean(t.source.frontImage),coordinateStatus:t.source.coordStatus,gameplayRadius:t.source.r??null};
     report.targets.push(result);
    }
-   report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
+   report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved","historicalEventsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
    if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored&&report.stages.peoplePreview.attributionsRestored;}
    if(!report.technical_pass)process.exitCode=1;
   }finally{fs.writeFileSync(path.join(ROOT,MANIFEST),beforeManifest)}
