@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'js/ui/area-portal.js'
+      - 'js/events/events_loader.js'
+      - 'js/app.js'
+      - 'data/runtime/place-open/**'
       - 'css/area-portal.css'
       - 'index.html'
       - 'js/ui/place-onsite-surface.js'
@@ -24,5 +27,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check js/events/events_loader.js
       - run: node --check js/ui/area-portal.js
       - run: node scripts/verify-area-portal.mjs
