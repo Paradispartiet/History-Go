@@ -56,7 +56,11 @@ run("js/ui/personal-collection-v1.js");
 window.HGPersonalCollectionV1.renderAll();
   
 // Hydrate the same canonical place index used by the actual profile.
-window.PLACES = JSON.parse(read("data/places/places_index.json"));
+const canonicalPlaces = JSON.parse(read("data/places/places_index.json"));
+const pendingIds = new Set(window.HGPersonalCollectionV1.getCollectorDefinitions().find(def=>def.id==="stavkirker").pendingEntries.map(entry=>entry.id));
+// Preserve the 17-active/11-pending fixture when future place batches are published.
+window.PLACES = canonicalPlaces.filter(place=>!pendingIds.has(place.id));
+const groundCount = window.PLACES.filter(place=>place.groundhopper===true).length;
 window.localStorage.setItem("visited_places", JSON.stringify({heddal_stavkirke:true}));
 window.localStorage.setItem("hg_groundhopper_stats_v1", JSON.stringify({visited_groundhopper_places:["ullevaal_stadion"]}));
 // JSDOM has no native modal implementation in some versions.
@@ -72,23 +76,40 @@ const churchCard = overview.querySelector('[data-collector-id="stavkirker"]');
 assert(churchCard.textContent.includes("1 av 28 besøkt"));
 assert.strictEqual(churchCard.querySelector("progress").max,28);
 assert.strictEqual(churchCard.querySelector("progress").value,1);
+// Exercise Leaflet integration calls without remote tiles or pretending to render a real map.
+let activeMap = null;
+let removedMaps = 0;
+window.L = {
+  map(container) {
+    activeMap = {container, markers:[], fitBounds(bounds){this.bounds=bounds;return this;}, invalidateSize(){}, remove(){removedMaps++;}};
+    return activeMap;
+  },
+  tileLayer(){return {addTo(){return this;}};},
+  circleMarker(coords,style){return {addTo(map){map.markers.push({coords,style});return this;},bindPopup(){return this;}};}
+};
 click('[data-panel="oversikt"] [data-collector-id="stavkirker"]');
 const dialog = window.document.querySelector(".hg-collector-dialog");
 assert(dialog.open, "collector opens in full-screen modal");
 assert.strictEqual(dialog.querySelectorAll("[data-collector-list] .hg-collector-place").length,28);
 assert.strictEqual(dialog.querySelectorAll("[data-collector-list] article.hg-collector-place").length,11);
-assert(!dialog.querySelector('a[href*="urnes_stavkirke"]'), "pending churches have no playable place link");
+assert(!dialog.querySelector('a[href^="index.html?collectionPlace=urnes_stavkirke"]'), "pending churches have no playable place link");
+assert.strictEqual(activeMap.markers.length,17,"only active churches receive map markers");
+assert.strictEqual(activeMap.markers.filter(marker=>marker.style.color==="#21824e").length,1,"visited church is marked separately");
 click('.hg-collector-dialog [data-collector-filter="visited"]');
 assert.strictEqual(dialog.querySelectorAll("[data-collector-list] .hg-collector-place").length,1);
 assert(dialog.querySelector('a[href*="heddal_stavkirke"]'));
+assert.strictEqual(activeMap.markers.length,1,"visited filter updates the map as well as list");
 click('.hg-collector-dialog [data-collector-filter="missing"]');
 assert.strictEqual(dialog.querySelectorAll("[data-collector-list] .hg-collector-place").length,27);
+assert.strictEqual(activeMap.markers.length,16,"pending churches never get fictitious map pins");
 assert.strictEqual(dialog.querySelector('[data-collector-filter="missing"]').getAttribute("aria-pressed"),"true");
 click(".hg-collector-dialog [data-close-collector]");
 assert(!dialog.open, "collector closes");
+assert(removedMaps>=3,"obsolete collector map instances are removed");
 click('[data-panel="oversikt"] [data-collector-id="groundhopper"]');
-assert(dialog.open && dialog.textContent.includes("1 av 44"), "existing Groundhopper visit is preserved");
+assert(dialog.open && dialog.textContent.includes("1 av "+groundCount), "existing Groundhopper visit is preserved");
 click(".hg-collector-dialog [data-close-collector]");
+delete window.L;
 window.HGPersonalCollectionV1.renderAll();
 assert.strictEqual(window.document.querySelectorAll("[data-themed-collectors]").length,2,"rerender does not duplicate sections");
 
