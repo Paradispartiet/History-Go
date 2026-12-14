@@ -165,6 +165,38 @@ const assert=require('node:assert/strict');
    return {certificates:Object.values(s.career.actors).reduce((n,a)=>n+a.certificates.length,0),hires:s.career.hires.length,rejections:Object.values(s.career.actors).flatMap(a=>a.applications).filter(a=>a.status==='no-vacancy').length,wages:Object.keys(s.career.actors).reduce((n,id)=>n+reconcileEconomy(s,id).earnedOre,0),balanced:Object.keys(s.career.actors).every(id=>reconcileEconomy(s,id).ok),replay:before===JSON.stringify(s)};
   });
   assert.deepEqual(careerEnd,{certificates:4,hires:2,rejections:2,wages:36000,balanced:true,replay:true});
+  const compressed=await page.evaluate(async()=>{
+   const api=window.CivicationAICheckpoints;
+   const {snapshot}=await api.create({namespace:'social-test'}).read();
+   const store=api.create({namespace:'compressed-test',compressed:true});
+   await store.save(snapshot,0);
+   const r=await store.read();
+   return {same:JSON.stringify(r.snapshot)===JSON.stringify(snapshot),revision:r.revision,...r.storage};
+  });
+  assert.equal(compressed.same,true);assert.equal(compressed.revision,1);assert.equal(compressed.format,'gzip-json-v1');
+  assert.ok(compressed.compressedBytes<compressed.rawBytes);
+  await page.reload();
+  const compressedReload=await page.evaluate(async()=>{
+   const api=window.CivicationAICheckpoints,store=api.create({namespace:'compressed-test',compressed:true});
+   const {snapshot:original}=await api.create({namespace:'social-test'}).read(),r=await store.read();
+   const same=JSON.stringify(r.snapshot)===JSON.stringify(original);
+   const later=structuredClone(r.snapshot);later.calendar.minute+=1;
+   const writes=await Promise.allSettled([store.save(later,1),store.save(later,1)]);
+   const row=await store.read();
+   let rollback=false,invalid=false,integrity=false;
+   try{await store.save(original,2);}catch(e){rollback=String(e).includes('rollback');}
+   try{await api.encode({...original,bad:undefined});}catch(e){invalid=String(e).includes('Non-JSON');}
+   const packed=await api.encode(original);
+   try{await api.decode({revision:1,...packed,sha256:'0'.repeat(64)});}catch(e){integrity=String(e).includes('integrity');}
+   const migration=api.create({namespace:'migration-test'});
+   await migration.save(original,0);
+   const zip=api.create({namespace:'migration-test',compressed:true});
+   await zip.save(original,1);const zipped=await migration.read();
+   await migration.save(original,2);const plain=await zip.read();
+   return {same,accepted:writes.filter(x=>x.status==='fulfilled').length,rejected:writes.filter(x=>x.status==='rejected').length,revision:row.revision,rollback,invalid,integrity,migrated:zipped.storage.format==='gzip-json-v1'&&plain.revision===3&&JSON.stringify(plain.snapshot)===JSON.stringify(original)&&plain.storage===undefined};
+  });
+  assert.deepEqual(compressedReload,{same:true,accepted:1,rejected:1,revision:2,rollback:true,invalid:true,integrity:true,migrated:true});
+  console.log('Compressed AI checkpoint browser proof: '+JSON.stringify(compressed));
   console.log('Career browser smoke passed: study reload, exams, limited jobs, completed work and exact ledger.');
   console.log('Economy browser smoke passed: completed work, payroll, assistance, reload and exact ledger.');
   console.log('Group browser smoke passed: 27 groups, 162 pair links, 216 trips, reload and exact individual budgets.');
