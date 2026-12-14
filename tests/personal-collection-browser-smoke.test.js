@@ -102,7 +102,7 @@ assert(!dialog.querySelector("[data-collector-filter]"),"personal collection can
 assert.strictEqual(personalMap.activeMap.markers.length,1);
 click(".hg-collector-dialog [data-close-collector]");
 click('[data-panel="oversikt"] [data-collector-id="groundhopper"]');
-assert(dialog.open && dialog.textContent.includes("1 steder i din samling"), "existing Groundhopper visit is preserved");
+assert(dialog.open && dialog.textContent.includes("1 sted i din samling"), "existing Groundhopper visit is preserved");
 click(".hg-collector-dialog [data-close-collector]");
 delete window.L;
 window.HGPersonalCollectionV1.renderAll();
