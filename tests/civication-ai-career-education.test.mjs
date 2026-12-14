@@ -10,7 +10,7 @@ const questions=[
  {id:'q3',prompt:'Hva prioriteres ved fare?',options:['Hastighet','Salg','Sikkerhet'],correct:2},
  {id:'q4',prompt:'Hvorfor avtale arbeidsoppgaver?',options:['Forutsigbarhet','Unngå ansvar','Skjule rutiner'],correct:0}
 ];
-function fixture(n=4,{aptitude=1,positions=2,advanced=true,required=120}={}){
+export function fixture(n=4,{aptitude=1,positions=2,advanced=true,required=120}={}){
  const agents=Object.fromEntries(Array.from({length:n},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:10000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
  const profiles=Object.fromEntries(Object.keys(agents).map(id=>[id,{needs:{hunger:0,fatigue:0},interests:['service'],economyPolicy:{foodReserveOre:7000,aidDailyCapOre:2000,rentOre:0,fixedOre:0,work:null},careerPolicy:{enabled:true,aptitude}}]));
  const events=[{id:'study',kind:'study',placeId:'home',durationMinutes:60,priceOre:0},{id:'work',kind:'work',placeId:'home',durationMinutes:60,priceOre:0},{id:'meal',kind:'meal',placeId:'home',durationMinutes:30,priceOre:0,relief:100},{id:'rest',kind:'rest',placeId:'home',durationMinutes:60,priceOre:0,relief:100}];
