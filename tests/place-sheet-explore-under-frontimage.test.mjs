@@ -116,6 +116,21 @@ test("Editorial dock supplies one decorative glyph for every canonical navigatio
   assert.match(shellSource, /hasSectionContent\(shell, placeId, text\(button\.dataset\.hgPlaceSheetJump\)\)/);
 });
 
+test("Tablet magazine adapts knowledge columns without touching hero or collection geometry", () => {
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  const tablet = editorial.split("/* Tablet magazine layout:")[1];
+  assert.ok(tablet);
+  assert.match(tablet, /@media \(min-width:721px\)/);
+  assert.match(tablet, /:not\(\[hidden\]\)\{[^}]*margin-top:24px;[^}]*padding-top:18px;/);
+  for (const selector of [".pc-sheet-reading-list", ".hg-place-learning-chapters", ".hg-place-source-link-list", ".pc-sheet-news-list"]) {
+    assert.ok(tablet.includes(selector), selector);
+  }
+  assert.match(tablet, /grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,320px\),1fr\)\);/);
+  assert.match(tablet, /button\[data-hg-place-sheet-jump\]:not\(\[hidden\]\)\{[^}]*flex:1 0 auto;/);
+  assert.doesNotMatch(tablet, /\.pc-sheet-hero|\.pc-frontcard|\.pc-collection|\.pc-round-gallery|\.pc-body|!important/);
+  assert.doesNotMatch(tablet, /(?:display|position|overflow|visibility|order|aspect-ratio)\s*:/);
+});
+
 test("Place Sheet orders photo, section navigation, description and collection visuals", () => {
   assert.match(
     shellSource,
