@@ -468,20 +468,86 @@
       "gol_stavkirke_bygdoy"
     ],
     "target": 28,
-    "pendingNames": [
-      "Borgund stavkirke",
-      "Grip stavkirke",
-      "Haltdalen stavkirke",
-      "Hopperstad stavkirke",
-      "Høre stavkirke",
-      "Kaupanger stavkirke",
-      "Kvernes stavkirke",
-      "Rødven stavkirke",
-      "Røldal stavkirke",
-      "Undredal stavkirke",
-      "Urnes stavkirke"
-    ],
-    "source": "https://riksantikvaren.no/aktuelt/nyheter/stavkyrkjene-vare/"
+    "source": "https://riksantikvaren.no/arbeidsomrader/stavkirker",
+    "pendingEntries": [
+      {
+        "id": "borgund_stavkirke",
+        "name": "Borgund stavkirke",
+        "municipality": "Lærdal",
+        "county": "Vestland",
+        "source": "https://snl.no/Borgund_stavkirke"
+      },
+      {
+        "id": "grip_stavkirke",
+        "name": "Grip stavkirke",
+        "municipality": "Kristiansund",
+        "county": "Møre og Romsdal",
+        "source": "https://snl.no/Grip_stavkirke"
+      },
+      {
+        "id": "haltdalen_stavkirke",
+        "name": "Haltdalen stavkirke",
+        "municipality": "Trondheim",
+        "county": "Trøndelag",
+        "source": "https://snl.no/Haltdalen_stavkirke"
+      },
+      {
+        "id": "hopperstad_stavkirke",
+        "name": "Hopperstad stavkirke",
+        "municipality": "Vik",
+        "county": "Vestland",
+        "source": "https://snl.no/Hopperstad_stavkirke"
+      },
+      {
+        "id": "hore_stavkirke",
+        "name": "Høre stavkirke",
+        "municipality": "Vang",
+        "county": "Innlandet",
+        "source": "https://snl.no/H%C3%B8re_stavkirke"
+      },
+      {
+        "id": "kaupanger_stavkirke",
+        "name": "Kaupanger stavkirke",
+        "municipality": "Sogndal",
+        "county": "Vestland",
+        "source": "https://snl.no/Kaupanger_stavkirke"
+      },
+      {
+        "id": "kvernes_stavkirke",
+        "name": "Kvernes stavkirke",
+        "municipality": "Averøy",
+        "county": "Møre og Romsdal",
+        "source": "https://snl.no/Kvernes_stavkirke"
+      },
+      {
+        "id": "rodven_stavkirke",
+        "name": "Rødven stavkirke",
+        "municipality": "Rauma",
+        "county": "Møre og Romsdal",
+        "source": "https://snl.no/R%C3%B8dven_stavkirke"
+      },
+      {
+        "id": "roldal_stavkirke",
+        "name": "Røldal stavkirke",
+        "municipality": "Ullensvang",
+        "county": "Vestland",
+        "source": "https://snl.no/R%C3%B8ldal_stavkirke"
+      },
+      {
+        "id": "undredal_stavkirke",
+        "name": "Undredal stavkirke",
+        "municipality": "Aurland",
+        "county": "Vestland",
+        "source": "https://snl.no/Undredal_stavkirke"
+      },
+      {
+        "id": "urnes_stavkirke",
+        "name": "Urnes stavkirke",
+        "municipality": "Luster",
+        "county": "Vestland",
+        "source": "https://snl.no/Urnes_stavkirke"
+      }
+    ]
   },
   {
     "id": "groundhopper",
@@ -680,7 +746,7 @@
 ];
   function collectorRows(def, places, visited, groundVisits) {
   const seen = new Set();
-  const members = new Set(def.ids || []);
+  const members = new Set([...(def.ids || []), ...(def.pendingEntries || []).map(entry=>entry.id)]);
   return places.filter(p => {
     if (!p?.id || seen.has(p.id) || !(def.groundhopper ? p.groundhopper === true : members.has(p.id))) return false;
     seen.add(p.id);
@@ -742,7 +808,8 @@
     const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
     const done=collectorProgress(rows);
     const goal=collectorTarget(def,rows);
-    const pending=def.pendingNames || [];
+    const available = new Set(rows.map(row=>row.place.id));
+    const pending=(def.pendingEntries || []).filter(entry=>!available.has(entry.id));
     if (!collectorDialog) {
       collectorDialog=document.createElement("dialog");
       collectorDialog.className="hg-collector-dialog";
@@ -756,7 +823,7 @@
     function filter(mode) {
       const visible=rows.filter(row=>mode==="all" || (mode==="visited" ? row.visited : !row.visited));
       const unavailable=mode==="visited" ? [] : pending;
-      target.innerHTML=visible.map(({place:p,visited})=>`<a class="hg-collector-place" href="index.html?collectionPlace=${encodeURIComponent(p.id)}"><strong>${esc(p.name||p.id)}</strong><span>${visited?"✓ Besøkt":"Ikke besøkt"} · Åpne sted →</span></a>`) .join("") + unavailable.map(name=>`<article class="hg-collector-place"><strong>${esc(name)}</strong><span>Ikke lagt inn i History Go ennå</span></article>`).join("");
+      target.innerHTML=visible.map(({place:p,visited})=>`<a class="hg-collector-place" href="index.html?collectionPlace=${encodeURIComponent(p.id)}"><strong>${esc(p.name||p.id)}</strong><span>${visited?"✓ Besøkt":"Ikke besøkt"} · Åpne sted →</span></a>`) .join("") + unavailable.map(entry=>`<article class="hg-collector-place"><strong>${esc(entry.name)}</strong><span>${esc(entry.municipality)} · ${esc(entry.county)}</span><span>Ikke lagt inn i History Go ennå</span><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">Les fagkilden ↗</a></article>`).join("");
       if(!target.innerHTML) target.innerHTML="<p>Ingen steder i dette utvalget.</p>";
       collectorDialog.querySelectorAll("[data-collector-filter]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.collectorFilter===mode)));
       drawCollectorMap(map,visible);
@@ -820,7 +887,7 @@
     global.setTimeout(renderAll, 1200);
   }
 
-  global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection, collectorRows, getCollectorDefinitions: () => COLLECTORS.map(def => ({...def, ids: def.ids?.slice(), pendingNames: def.pendingNames?.slice()})) };
+  global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection, collectorRows, getCollectorDefinitions: () => COLLECTORS.map(def => ({...def, ids: def.ids?.slice(), pendingEntries: def.pendingEntries?.map(entry=>({...entry}))})) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
   global.addEventListener?.("updateProfile", () => global.setTimeout(renderAll, 0));
