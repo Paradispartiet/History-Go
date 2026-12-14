@@ -150,6 +150,14 @@ exClick(".hg-collector-dialog [data-close-collector]");
 exClick("[data-close-directory]");
 assert(!directory.open);
 assert(exploreMap.removedMaps>=4);
+let destination="";
+ex.HGAppRouter={navigate(route){destination=route;}};
+exClick("[data-open-explore-collections]");
+exClick('.hg-explore-directory [data-collector-id="stavkirker"]');
+exClick('.hg-collector-dialog a[href="index.html?collectionPlace=heddal_stavkirke"]');
+assert.strictEqual(destination,"#/place/heddal_stavkirke");
+assert(!directory.open&&!detail.open,"opening a place returns to the main map without reloading");
+
 exploreDom.window.close();
 
 
