@@ -359,7 +359,109 @@ function verifyNationalAdapter(){
  if(checks.some(x=>!x))throw Error("Nationaltheatret adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
 }
-const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter();
+// DNT public stage index and performance detail pages; bounded, review-only discovery.
+const dntUrl="https://www.detnorsketeatret.no/framsyningar";
+const dntStages=["Hovudscenen","Scene 2","Scene 3","Bikuben","Det Norske Teatret"];
+const dntMonths=["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"];
+const dntWeekdays=["søndag","måndag","tysdag","onsdag","torsdag","fredag","laurdag"];
+const dntNorm=s=>s.normalize("NFKC").replace(/[\u00ad\u200b]/g,"").replace(/^[«“"]|[»”"]$/g,"").replace(/\s+/g," ").trim().toLowerCase();
+function dntDetailUrl(path){
+ if(typeof path!=="string")return null;
+ const m=path.match(/^(?:https:\/\/www\.detnorsketeatret\.no)?\/(framsyningar|innsikt)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
+ return m?"https://www.detnorsketeatret.no/"+m[1]+"/"+m[2]:null;
+}
+function dntLinks(html,source){
+ if(source.url!==dntUrl||source.place_id!=="det_norske_teatret")return [];
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const heads=[...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2\s*>/gi)], map=new Map(), ambiguous=new Set();
+ for(let i=0;i<heads.length;i++){
+  const h=heads[i],stage=dntStages.find(s=>dntNorm(s)===dntNorm(operaText(h[1])));
+  if(!stage)continue;
+  const section=body.slice(h.index+h[0].length,heads[i+1]?.index??body.length);
+  for(const link of section.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"'<>\s]+)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)){
+   const url=dntDetailUrl(link[1]),title=operaText(link[2]);
+   if(!url||!title||title.length>200||/^(kjøp billett|sjå alle tilgjengelege datoar|les meir)$/i.test(title))continue;
+   const prior=map.get(url);
+   if(prior&&(prior.stage!==stage||dntNorm(prior.title)!==dntNorm(title)))ambiguous.add(url);
+   else map.set(url,{url,stage,title});
+  }
+ }
+ return [...map.values()].filter(x=>!ambiguous.has(x.url)).slice(0,30);
+}
+function dntStart(text,now){
+ const m=text.match(/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+(\d{1,2})\.\s+(jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)\.?\s+(\d{4})\s*\/\s*(\d{2}:\d{2})(?=\s|$)/i);
+ if(!m)return null;
+ const month=dntMonths.indexOf(m[3].toLowerCase()),year=Number(m[4]),day=Number(m[2]),d=new Date(Date.UTC(year,month,day,12));
+ if(d.getUTCMonth()!==month||d.getUTCDate()!==day||dntWeekdays[d.getUTCDay()]!==m[1].toLowerCase())return null;
+ const date=d.toISOString().slice(0,10),today=osloDate.format(new Date(now)),delta=(Date.parse(date)-Date.parse(today))/86400000;
+ if(delta<0||delta>550)return null;
+ const start=operaStart(date,m[5]);
+ return start?{start,rest:text.slice(m[0].length).trim()}:null;
+}
+function dntCalendar(html,source,existing,now){
+ const candidates=[],issues=[],seen=new Set();
+ if(source.place_id!=="det_norske_teatret"||source.url!==dntDetailUrl(source.url)||source.index_url!==dntUrl||!dntStages.includes(source.stage)||typeof source.title!=="string")return {candidates,issues,rows:0};
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const heading=body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/i),h1=heading?operaText(heading[1]):"";
+ const title=source.title,normalized=dntNorm(title);
+ if(!normalized||![normalized,normalized+" "+normalized].includes(dntNorm(h1))){
+  issues.push({reason:"detail_title_not_confirmed",title,detail_heading:h1.slice(0,200)});return {candidates,issues,rows:0};
+ }
+ let rows=0;
+ for(const item of body.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li\s*>/gi)){
+  const line=operaText(item[1]);
+  if(!/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./i.test(line))continue;
+  rows++;
+  const parsed=dntStart(line,now);
+  if(!parsed){issues.push({reason:"invalid_or_past_date",title,line:line.slice(0,180)});continue;}
+  const status=parsed.rest.match(/^(Ledige billettar|Få billettar|Utselt|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i);
+  if(!status){issues.push({reason:"unconfirmed_performance_row",title,line:line.slice(0,180)});continue;}
+  const cancelled=/^(avlyst|kansellert)$/i.test(status[1]),key=JSON.stringify([normalized,Date.parse(parsed.start),cancelled]);
+  if(seen.has(key))continue;seen.add(key);
+  const exact=existing.filter(e=>e.place_id===source.place_id&&dntNorm(e.title)===normalized&&Date.parse(e.start)===Date.parse(parsed.start));
+  const action=exact.length>1?"ambiguous_match":cancelled?"cancellation_review":exact.length===1?"matched":"html_calendar_review";
+  candidates.push({action,existing_id:exact.length===1?exact[0].id:null,place_id:source.place_id,title,start:parsed.start,end:"",source_url:source.url,index_url:source.index_url,stage:source.stage,event_type:source.url.includes("/innsikt/")?"EducationEvent":"TheaterEvent",structured_status:cancelled?"EventCancelled":"",evidence_kind:"dnt_detail_html"});
+ }
+ return {candidates,issues,rows};
+}
+function verifyDntAdapter(){
+ const index={url:dntUrl,place_id:"det_norske_teatret"};
+ const detail="https://www.detnorsketeatret.no/framsyningar/juleroser";
+ const s={url:detail,place_id:index.place_id,index_url:dntUrl,stage:"Hovudscenen",title:"Juleroser"};
+ const now="2026-12-14T07:00:00Z";
+ const old={id:"legacy",place_id:s.place_id,title:"Juleroser",start:"2026-12-20T15:00:00+01:00"};
+ const page=(rows,heading="Jule&shy;roser Jule&shy;roser")=>"<h1>"+heading+"</h1><ul>"+rows+"</ul>";
+ const row=(text="Søndag 20. des. 2026 / 15:00 Ledige billettar Kjøp billett")=>"<li>"+text+"</li>";
+ const run=(html=page(row()),source=s,existing=[old])=>dntCalendar(html,source,existing,now);
+ const list='<h2>Hovudscenen</h2><h3><a href="/framsyningar/juleroser/">Jule&shy;roser</a></h3><a href="https://evil.example/framsyningar/evil">Bad</a><h2>Scene 2</h2><a href="/framsyningar/gutta">«Gutta»</a><h2>Turné</h2><a href="/framsyningar/outside">Outside</a>';
+ const a=run().candidates[0],links=dntLinks(list,index);
+ const checks=[
+ links.length===2,links[0]?.url===detail,links[0]?.title==="Juleroser",links[1]?.stage==="Scene 2",
+ dntLinks(list,{...index,place_id:"operahuset"}).length===0,
+ dntLinks(list+'<h2>Scene 3</h2><a href="/framsyningar/juleroser">Juleroser</a>',index).length===1,
+ dntDetailUrl("/framsyningar/juleroser?x=1")===null,
+ dntDetailUrl("https://www.detnorsketeatret.no.evil.example/framsyningar/juleroser")===null,
+ a?.action==="matched",a?.existing_id==="legacy",a?.start===old.start,a?.stage==="Hovudscenen",a?.end==="",
+ run(page(row("Søndag 20. des. 2026 / 17:30 Ledige billettar"))).candidates[0]?.action==="html_calendar_review",
+ run(page(row("Søndag 20. des. 2026 / 15:00 Avlyst"))).candidates[0]?.action==="cancellation_review",
+ run(page(row("Søndag 20. des. 2026 / 15:00 Ikkje i sal"))).candidates[0]?.action==="matched",
+ run(page(row("Søndag 20. des. 2026 / 15:00 Utselt"))).candidates[0]?.action==="matched",
+ run(page(row("Måndag 20. des. 2026 / 15:00 Ledige billettar"))).candidates.length===0,
+ run(page(row("Søndag 13. des. 2026 / 15:00 Ledige billettar"))).candidates.length===0,
+ run(page(row("Søndag 20. des. 2026 / 25:00 Ledige billettar"))).candidates.length===0,
+ run(page(row("Søndag 20. des. 2026 / 15:00 Ukjent"))).candidates.length===0,
+ run(page(row(),"Annan framsyning")).candidates.length===0,
+ run(page(row()),{...s,stage:"Turné"}).candidates.length===0,
+ run(page(row()),{...s,index_url:"https://evil.example/"}).candidates.length===0,
+ run(page(row()+row())).candidates.length===1,
+ run(page(row()),s,[old,{...old,id:"other"}]).candidates[0]?.action==="ambiguous_match",
+ dntStart("Tysdag 1. jun. 2027 / 19:30 Ledige billettar",now)?.start==="2027-06-01T19:30:00+02:00",
+ run(page(row()),{...s,url:"https://evil.example/framsyningar/juleroser"}).candidates.length===0
+ ];
+ if(checks.some(x=>!x))throw Error("DNT adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
@@ -385,6 +487,7 @@ if(process.argv.includes("--live")){
      result.calendar_diagnostics={days:calendar.days,rows:calendar.rows,accepted:calendar.candidates.length,external:calendar.external};
      if(!result.structured){result.candidates=calendar.candidates;result.issues.push(...calendar.issues);if(calendar.candidates.length)result.outcome="html_calendar_events_found";}
    }
+   if(source.url===dntUrl&&source.place_id==="det_norske_teatret")result.dnt_links=dntLinks(html,source);
    results.push(result);
   }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
  }
@@ -399,6 +502,18 @@ if(process.argv.includes("--live")){
     results.push(extractCandidates(await cache.get(target.href),source,existing));
   }catch(error){results.push({source_url:url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
  }
+ const dntDiscovered=results.flatMap(r=>r.dnt_links||[]).slice(0,24);
+ // Use only the exact detail links found under mapped stages in the official index.
+ for(const detail of dntDiscovered){
+   const source={...detail,index_url:dntUrl,place_id:"det_norske_teatret",aliases:["det norske teatret"],discovery_only:true};
+   try{
+     const url=validatedUrl(source,places);
+     if(dntDetailUrl(url.href)!==url.href)throw Error("Unexpected detail URL");
+     if(!cache.has(url.href))cache.set(url.href,fetchHtml(url));
+     const html=await cache.get(url.href),calendar=dntCalendar(html,source,existing,new Date().toISOString());
+     results.push({source_url:source.url,place_id:source.place_id,candidates:calendar.candidates,issues:calendar.issues,outcome:calendar.candidates.length?"html_calendar_events_found":"no_html_calendar_events",calendar_diagnostics:{rows:calendar.rows,accepted:calendar.candidates.length},stage:source.stage});
+   }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
+ }
  async function fetchHtml(url){
    const res=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(15000),headers:{"User-Agent":"HistoryGo-Events-Review/1.0","Accept":"text/html"}});
    if(!res.ok)throw Error("HTTP "+res.status+"; redirect or unavailable");
@@ -408,7 +523,7 @@ if(process.argv.includes("--live")){
    return html;
  }
  const queue=consolidate(results);
- const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,results,queue};
+ const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,dnt_discovered:dntDiscovered,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
+ console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),dnt:{details:dntDiscovered.length,rows:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+(x.calendar_diagnostics?.rows||0),0),accepted:results.filter(x=>x.place_id==="det_norske_teatret").reduce((n,x)=>n+x.candidates.length,0)},actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
 }
