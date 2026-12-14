@@ -201,7 +201,7 @@ function operaCalendar(html,source,existing,now){
  const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
  const headings=[...body.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3\s*>/gi)];
  let days=0,rows=0,previousDay="";
- const norm=s=>s.normalize("NFKC").replace(/[\u00ad\u200b]/g,"").replace(/\s+/g," ").trim().toLowerCase();
+ const norm=s=>s.normalize("NFKC").replace(/[\u00ad\u200b]/g,"").replace(/[–—]/g,"-").replace(/\s+/g," ").trim().toLowerCase();
  for(let i=0;i<headings.length;i++){
    const h=headings[i],label=operaText(h[1]),day=operaDay(label,now);
    if(!day){if(/^\w+\s+\d+\/\d+/u.test(label))issues.push({reason:"unresolved_calendar_date",heading:label});continue;}
@@ -253,7 +253,8 @@ function verifyOperaAdapter(){
   operaStart("2027-06-01","18:00")==="2027-06-01T18:00:00+02:00",
   operaStart("2027-03-28","02:30")===null,operaStart("2027-10-31","02:30")===null,
   run(group("Mandag 14/12",row("N&oslash;tte&shy;knekkeren"))).candidates[0]?.title===old.title,
-  run(group("Mandag 14/12",row()+row())).candidates.length===1
+  run(group("Mandag 14/12",row()+row())).candidates.length===1,
+  run(group("Mandag 14/12",row("Ina - Christmas")),source,[{...old,title:"Ina – Christmas"}]).candidates[0]?.action==="matched"
  ];
  if(checks.some(x=>!x))throw Error("Opera adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
