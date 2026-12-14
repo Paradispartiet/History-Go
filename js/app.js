@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
-    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1"));
+    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261027-about-image-inset1"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Disse lastes fra app-entry for å slippe å gjøre index.html mer skjør.
     await safeRun("loadBootFast", () => loadScriptOnce("js/boot-fast.js"));
-    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261111-map-clickthrough1"));
+    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1"));
     await safeRun("loadAppRouter", () => loadScriptOnce("js/router/AppRouter.js"));
 
     // Critical boot gjør bare index brukbar: kart + places_index + markører.
@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadHGDebates", () => loadScriptOnce("js/hgDebates.js"));
     await safeRun("loadHGReads", () => loadScriptOnce("js/hgReads.js"));
     await safeRun("loadQuizAnswerShuffle", () => loadScriptOnce("js/quiz/answer-shuffle.js"));
-    await safeRun("loadQuizzes", () => loadScriptOnce("js/quizzes.js"));
+    await safeRun("loadQuizzes", () => loadScriptOnce("js/quizzes.js?v=20261214-quiz-target1"));
 
     // QuizEngine må bindes til det ekte app-API-et (window.PLACES) FØR routeren
     // kan route til #/quiz; ellers bruker QuizEngine fortsatt default null-API
