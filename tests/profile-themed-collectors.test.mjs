@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('thirteen unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 13);
+test('nineteen unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 19);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -340,7 +340,27 @@ test('four new curated collections reuse real places and exclude similarly named
   assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
 });
 test('thematic directory groups partition every collector exactly once',()=>{
-  const expected={historie:4,kultur:4,by_natur:4,idrett:1};
+  const expected={historie:8,kultur:5,by_natur:5,idrett:1};
   for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
   assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
+});
+
+test('six additional heritage collections use explicit canonical IDs and exclude misleading names',()=>{
+  const expected={middelalderkirker:39,klostre:9,herregarder:14,industri:37,slagsteder:8,lesekiosker:21};
+  for(const [id,count] of Object.entries(expected)){
+    assert.equal(rows(id).length,count);
+    assert.equal(new Set(rows(id).map(row=>row.place.id)).size,count);
+  }
+  assert.ok(!rows('middelalderkirker').some(r=>['asker_kirke_kirkested','tune_kirke_kirkested','heddal_stavkirke','frogner_kirke'].includes(r.place.id)));
+  assert.ok(!rows('klostre').some(r=>['klosterenga_skulpturpark','klosteroya_union_skien'].includes(r.place.id)));
+  assert.ok(!rows('herregarder').some(r=>r.place.id==='talgje_kyrkje'));
+  assert.ok(!rows('industri').some(r=>r.place.id==='fabrikken_kulturscene'));
+  assert.ok(!rows('slagsteder').some(r=>r.place.id==='menstad_bru_menstadslaget'));
+  assert.equal(rows('lesekiosker').length,places.filter(p=>p.id.startsWith('lesekiosk_')&&/^lesekiosk/i.test(p.name)).length);
+});
+test('shared canonical visit contributes to multiple thematic collections without a new progress store',()=>{
+  assert.equal(rows('middelalderkirker',['nidarosdomen']).filter(r=>r.visited).length,1);
+  assert.equal(rows('domkirker',['nidarosdomen']).filter(r=>r.visited).length,1);
+  assert.equal(rows('lesekiosker',['lesekiosk_22_vigelandsparken']).filter(r=>r.visited).length,1);
+  assert.equal(rows('parker',['lesekiosk_22_vigelandsparken']).filter(r=>r.visited).length,0);
 });
