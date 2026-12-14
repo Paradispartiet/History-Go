@@ -1,0 +1,5 @@
+# V47 – redaksjonelt mottaksregister
+
+AHA V46 kjøring 49398283407 besto faktisk overføring: 17 produkter, 13 målfil-/validatorblobs, identisk eksport og ren arbeidskopi. Kvittering 2959f0603f450be3ec1668594f8745eab01ac836286bfba0e6e10c3ab869c8c5. AHA V46 ble merget i PR #1556.
+
+Denne grenen bevarer de fire V45-filene fra PR #7997 mot nyere main, med tre konkrete CI-rutingsrettelser (concurrency, cancel-in-progress, domeneinput). V47 mottaksregister bruker SQLite med transaksjon, unik pakkehash, lenkede kvitteringer og kontroll av lagret JSON. Identisk pakke gir idempotent kvittering; distinkte revisjoner beholdes. Målavvik blokkerer registrering. Kjør med en ekstern absolutt databasefil; ingen endring i canonical fagverksdata eller runtime. Lokal kjede er ikke signert og kan ikke bevise integritet mot en angriper med full databasekontroll. Ny mottakstest bruker syntetisk pakke mot faktiske målbytes; den virkelige V46-pakken er ikke registrert i en varig History Go-database ennå. Faglig godkjenning, aktualitet og publiseringskontrakt gjenstår.
