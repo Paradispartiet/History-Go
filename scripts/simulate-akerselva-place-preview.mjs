@@ -316,7 +316,70 @@ function probePortraitPipelineDryRun(){
  return {status:"canonical_apply_dry_run_only",publication_allowed:false,selected:rows.map(x=>x.personId),command:dryRun.command,exitCode:dryRun.status,matched,unchanged,passed:dryRun.status===0&&matched&&unchanged,stdout:dryRun.stdout,stderr:dryRun.stderr};
 }
 
-function probeReusedPortraits(oldPayloadHashes){
+// Canonical write command against an isolated copy of the People tree.
+ // Never use the real checkout as the write command's working directory.
+ function probePortraitPipelineWrite(){
+  const candidateFile="data/people/people_image_candidates.json",attributionFile="data/people/people_image_attributions.json";
+  const plan=read("docs/research/akerselva-nine-sites-20261210/portrait-apply-preparation-v93.json");
+  const evidence=read("docs/research/akerselva-nine-sites-20261210/reused-portrait-review-v88.json");
+  const rows=read(candidateFile).filter(x=>plan.candidateIds.includes(x.candidateId));
+  ensure(rows.length===2&&rows.every(x=>x.approved===false),"portrait write preview selection");
+  const scratch=fs.mkdtempSync(path.join(process.env.RUNNER_TEMP,"akerselva-portrait-write-"));
+  const result={status:"isolated_canonical_write_preview",publication_allowed:false,targets:[],passed:false};
+  const filesIn=(root,dir)=>fs.readdirSync(path.join(root,dir),{recursive:true}).map(String).sort().filter(n=>fs.statSync(path.join(root,dir,n)).isFile()).map(n=>path.join(dir,n));
+  const hashes=(root,dir)=>Object.fromEntries(filesIn(root,dir).map(f=>[f,createHash("sha256").update(fs.readFileSync(path.join(root,f))).digest("hex")]));
+  const original=hashes(ROOT,"data/people"),originalImages=hashes(ROOT,"bilder/kort/people");
+  const parse=f=>JSON.parse(fs.readFileSync(path.join(scratch,f),"utf8"));
+  try{
+   fs.mkdirSync(path.join(scratch,"data"),{recursive:true});
+   fs.cpSync(path.join(ROOT,"data/people"),path.join(scratch,"data/people"),{recursive:true});
+   const imageDir="bilder/kort/people";
+   fs.mkdirSync(path.join(scratch,imageDir),{recursive:true});
+   // Preserve every existing destination for the selected IDs; unrelated images
+   // stay in the checkout, whose complete image hashes are checked afterwards.
+   const copied=Object.keys(originalImages).filter(f=>rows.some(x=>path.dirname(f)===imageDir&&path.basename(f).startsWith(x.personId+".")));
+   for(const f of copied)fs.copyFileSync(path.join(ROOT,f),path.join(scratch,f));
+   const selection={version:2,selections:rows.map(x=>({personId:x.personId,candidateId:x.candidateId,approvalMode:"normal"}))};
+   const args=[path.join(ROOT,"dist/tools/people-image-pipeline.mjs"),"apply","--write","--review-payload="+JSON.stringify(selection)];
+   const runWrite=spawnSync(process.execPath,args,{cwd:scratch,encoding:"utf8",timeout:180000,maxBuffer:10*1024*1024});
+   result.command=["node","dist/tools/people-image-pipeline.mjs","apply","--write","--review-payload=<two exact candidate IDs>"];
+   result.exitCode=runWrite.status;result.stdout=runWrite.stdout?.slice(-8000);result.stderr=runWrite.stderr?.slice(-8000);
+   ensure(runWrite.status===0,"canonical write failed: "+(runWrite.error?.message||runWrite.stderr?.slice(-1000)||"unknown"));
+   const after=hashes(scratch,"data/people");
+   const allowed=new Set([attributionFile,...rows.map(x=>x.sourceFile)]);
+   const changes=[...new Set([...Object.keys(original),...Object.keys(after)])].filter(f=>original[f]!==after[f]);
+   ensure(changes.every(f=>allowed.has(f))&&changes.length===allowed.size,"unexpected isolated people file change");
+   const credits=parse(attributionFile),prior=read(attributionFile),ids=new Set(rows.map(x=>x.personId));
+   ensure(compareAttributions(prior,credits.filter(x=>!ids.has(x.personId))).identical,"prior attribution drift");
+   const fields=new Set(["image","cardImage","imageMeta","wikidataId"]);
+   const withoutImage=p=>Object.fromEntries(Object.entries(p).filter(([k])=>!fields.has(k)));
+   for(const x of rows){
+    const before=read(x.sourceFile),afterPeople=parse(x.sourceFile);
+    const old=(Array.isArray(before)?before:[before]),next=(Array.isArray(afterPeople)?afterPeople:[afterPeople]);
+    ensure(old.length===next.length&&old.every((p,i)=>p.id===next[i].id),"person identity drift");
+    const i=old.findIndex(p=>p.id===x.personId),p=next[i];
+    ensure(i>=0&&!old[i].image&&!old[i].cardImage,"existing portrait refused");
+    ensure(old.every((v,k)=>canonical(k===i?withoutImage(v):v)===canonical(k===i?withoutImage(next[k]):next[k])),"non-image person data drift");
+    ensure(p.image&&p.image===p.cardImage&&path.dirname(p.image)===imageDir&&!copied.includes(p.image),"unexpected image path");
+    ensure(p.imageMeta?.candidateId===x.candidateId&&p.imageMeta.sourcePage===x.commonsPage&&p.imageMeta.license===x.license,"portrait attribution mismatch");
+    const image=fs.readFileSync(path.join(scratch,p.image));
+    const sha=createHash("sha256").update(image).digest("hex");
+    ensure(sha===evidence.portraits.find(y=>y.personId===x.personId)?.sourceSha256,"downloaded original differs from reviewed source "+x.personId);
+    ensure(credits.filter(y=>y.personId===x.personId&&y.file===p.image&&y.sourcePage===x.commonsPage).length===1,"missing unique credit");
+    result.targets.push({id:p.id,image:p.image,originalSha256:sha,bytes:image.length,credit:p.imageMeta.credit});
+   }
+   ensure(copied.every(f=>createHash("sha256").update(fs.readFileSync(path.join(scratch,f))).digest("hex")===originalImages[f]),"existing destination changed");
+   result.changedPeopleFiles=changes;result.priorCreditsPreserved=true;result.passed=result.targets.length===2;
+  }catch(e){result.error=e.stack||String(e);result.passed=false;}
+  finally{
+   fs.rmSync(scratch,{recursive:true,force:true});
+   result.checkoutUnchanged=canonical(hashes(ROOT,"data/people"))===canonical(original)&&canonical(hashes(ROOT,"bilder/kort/people"))===canonical(originalImages);
+   result.passed=result.passed&&result.checkoutUnchanged;
+  }
+  return result;
+ }
+ 
+ function probeReusedPortraits(oldPayloadHashes){
  const plan=read("docs/research/akerselva-nine-sites-20261210/reused-portrait-review-v88.json"),originals=new Map(),updated=new Map(),affected=new Map();
  const result={status:"temporary_portrait_application",publication_allowed:false,targets:[]};
  const attributionFile="data/people/people_image_attributions.json",baseline=read(attributionFile);
@@ -423,6 +486,7 @@ function main(){
    if(report.technical_pass){report.stages.brandsPreview=probeBrands(targets,activePlaces,oldPayloadHashes);report.technical_pass=report.stages.brandsPreview.passed&&report.stages.brandsPreview.restored;}
    if(report.technical_pass){report.stages.reusedPeoplePreview=probeReusedPeople(targets,oldPayloadHashes);report.technical_pass=report.stages.reusedPeoplePreview.passed&&report.stages.reusedPeoplePreview.restored;}
    if(report.technical_pass){report.stages.portraitPipelineDryRun=probePortraitPipelineDryRun();report.technical_pass=report.stages.portraitPipelineDryRun.passed;}
+   if(report.technical_pass){report.stages.portraitPipelineWrite=probePortraitPipelineWrite();report.technical_pass=report.stages.portraitPipelineWrite.passed;}
    if(report.technical_pass){report.stages.reusedPortraitPreview=probeReusedPortraits(oldPayloadHashes);report.technical_pass=report.stages.reusedPortraitPreview.passed&&report.stages.reusedPortraitPreview.restored;}
    if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored&&report.stages.peoplePreview.attributionsRestored;}
    if(!report.technical_pass)process.exitCode=1;
