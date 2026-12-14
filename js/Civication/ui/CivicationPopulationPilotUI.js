@@ -287,6 +287,17 @@ function refresh(){
     }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.culturePriceReview?.ok){
+    const r=population.culturePriceReview,section=doc.createElement("section");section.id="civiPopulationCulturePriceReview";
+    const h=doc.createElement("h5");h.textContent="Kulturpriser – historisk sammenligning mot individuelle budsjetter";section.appendChild(h);
+    const count=doc.createElement("p");count.id="civiPopulationCulturePriceCount";count.textContent=r.matched_count+" av "+r.rows.length+" kulturrutiner har prisreferanse; "+r.unmatched_count+" mangler prisgrunnlag.";section.appendChild(count);
+    const labels={within_simulated_budget:"innenfor simulert fritidsramme",insufficient_simulated_budget:"over simulert fritidsramme",funding_unresolved:"inntekt uavklart",no_price_barrier:"ingen prisbarriere for inngang"};
+    for(const row of r.rows){
+     const p=doc.createElement("p");p.dataset.npcCulturePrice=row.routine_id;p.textContent=row.name+" · "+row.activity+": "+(row.alternatives.length?row.alternatives.map(a=>a.title+" "+a.price_ore/100+" kr ("+(labels[a.affordability]||a.affordability)+")").join("; "):"Prisgrunnlag mangler.");
+     for(const a of row.alternatives){const link=doc.createElement("a");link.href=a.source_url;link.textContent=" Kilde";link.target="_blank";link.rel="noopener noreferrer";p.appendChild(link);}section.appendChild(p);
+    }
+    const note=doc.createElement("p");note.textContent="Kun tidligere dokumenterte prisreferanser. Transport, aktuell pris, arrangementstilknytning og adgang er ikke bekreftet. Ingen invitasjon eller betaling.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.restaurantChoices?.ok){
     const section=doc.createElement("section");section.id="civiPopulationRestaurantChoices";
     const h=doc.createElement("h5");h.textContent="Historiske menyreferanser – selvstendige restaurantvalg";section.appendChild(h);

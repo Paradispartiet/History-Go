@@ -1403,6 +1403,45 @@ function activityAffordability(input){
  return {...base,status:priceOre<=ceiling?"within_simulated_budget":"insufficient_simulated_budget",price_ore:priceOre,ceiling_ore:ceiling};
 }
 /** @param {any} input */
+function documentedCulturePriceReview(input){
+ const {activityBudgets,review,observations,firstReview,enabled}=input||{};
+ const int=n=>Number.isSafeInteger(n)&&n>=0;
+ if(enabled!==true||activityBudgets?.mode!=="fictional_test_only"||activityBudgets.live_activation!==false||!Array.isArray(activityBudgets.rows)||review?.schema!=="civication_population_culture_event_review_v1"||!Array.isArray(review.rows)||observations?.schema!=="civication_culture_source_observations_v1"||!Array.isArray(observations.observations)||firstReview?.schema!=="civication_culture_first_activity_review_v1"||firstReview.runtime_activation!==false)return null;
+ const budgets=new Map(activityBudgets.rows.map(b=>[b.candidate_id,b]));
+ if(budgets.size!==activityBudgets.rows.length)return null;
+ const refs=[];
+ const film=firstReview.event_observation;
+ if(firstReview.place_id==="cinemateket_oslo"&&int(film?.general_ordinary_ticket_nok)&&/^https:\/\//.test(film?.price_source||"")){
+  refs.push({id:"cinemateket_ordinary_reference",place_id:firstReview.place_id,title:"Ordinær kinobillett",price_ore:film.general_ordinary_ticket_nok*100,source_url:film.price_source,observed_on:firstReview.reviewed_on,kind:"general_admission_reference",event_specific:false});
+ }
+ const seen=new Set();
+ for(const o of observations.observations){
+  if(o.status!=="source_review_only"||o.eligible_for_runtime!==false||!/^https:\/\//.test(o.source_url||"")||typeof o.title!=="string"||typeof o.place_id!=="string")continue;
+  const price=int(o.published_price_nok)?o.published_price_nok:int(o.published_ordinary_price_nok)?o.published_ordinary_price_nok:null;
+  if(price===null)continue;
+  const id=o.place_id+":"+o.title;
+  if(seen.has(id)){
+   const r=refs.find(x=>x.id===id);
+   if(!r||r.price_ore!==price*100||r.source_url!==o.source_url)return null;
+   continue;
+  }
+  seen.add(id);refs.push({id,place_id:o.place_id,title:o.title,price_ore:price*100,source_url:o.source_url,observed_on:o.observed_on,kind:"published_historical_event_reference",event_specific:true});
+ }
+ const rows=[],routineIds=new Set();
+ for(const r of review.rows){
+  if(typeof r.routine_id!=="string"||routineIds.has(r.routine_id)||!budgets.has(r.candidate_id)||!Array.isArray(r.place_options))return null;
+  routineIds.add(r.routine_id);
+  const budget=budgets.get(r.candidate_id);
+  const alternatives=refs.filter(x=>r.place_options.includes(x.place_id)).map(ref=>{
+   const affordability=activityAffordability({budget,category:"culture",priceOre:ref.price_ore,priceReviewed:true,enabled});
+   return {...ref,affordability:affordability?.status||"funding_unresolved",transport_cost_ore:null,total_cost_ore:null,price_current:false,access_confirmed:false,event_binding_confirmed:false};
+  }).sort((a,b)=>a.price_ore-b.price_ore||a.id.localeCompare(b.id));
+  // A venue match is not a confirmed interest match to an event or a current quote.
+  rows.push({routine_id:r.routine_id,candidate_id:r.candidate_id,name:r.name,activity:r.activity,alternatives,status:alternatives.length?"historical_price_comparison":"price_reference_missing",booking_confirmed:false,send_invitation:false,charge_player:false,persist:false,live_activation:false});
+ }
+ return {ok:true,rows,references:refs,matched_count:rows.filter(r=>r.alternatives.length).length,unmatched_count:rows.filter(r=>!r.alternatives.length).length,mode:"historical_reference_review_only",live_activation:false,persist:false,charge_player:false,send_invitation:false};
+}
+/** @param {any} input */
 function populationEconomicRegistry(input){
  const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
  const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
@@ -1598,5 +1637,5 @@ function populationEconomicRegistry(input){
  if(!activityBudgets)return fail("activity_budget_unavailable");
  return {ok:true,rows,counts,activity_budgets:activityBudgets,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,review_holds:reviewHolds,modeled_count:profiles.size+conditionalIds.size,conditional_count:conditionalIds.size,review_hold_count:reviewHolds.length,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,documentedCulturePriceReview,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
