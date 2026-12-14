@@ -76,6 +76,64 @@ function section(title,values){
  else{const ul=node("ul");vals.forEach(v=>ul.appendChild(node("li","",v)));s.appendChild(ul);}
  detailTarget.appendChild(s);
 }
+// Sourced enrichment by canonical ID and scientific name. Missing facts are omitted.
+const faunaFactProfiles={
+ emne_fauna_laks:{
+  latin:"Salmo salar",
+  size:"Opptil 150 cm og 40 kg (hann)",
+  lifespan:"2–8 år",
+  distribution:"Nord-Atlanteren, elver på begge sider av Atlanteren og Østersjøen.",
+  diet:"Insekter i ferskvann; plankton, fiskeyngel og etter hvert pelagisk fisk i havet.",
+  redlist:{code:"NT",label:"Nær truet",year:2021,area:"Norge",source:"https://lister.artsdatabanken.no/rodlisteforarter/2021/8149"},
+  biologySource:"https://www.hi.no/hi/temasider/arter/laks",
+  distributionSource:"https://www.hi.no/hi/temasider/arter/laks"
+ },
+ emne_fauna_orret:{
+  latin:"Salmo trutta",
+  size:"Maksimal vekt ca. 12–14 kg",
+  lifespan:"Vanligvis rundt 5 år; kan bli over 30 år",
+  distribution:"Vid naturlig utbredelse i Norge, fra lavland til fjell. Sjøørret vandrer også ut i kystvann.",
+  diet:"Insektlarver i ferskvann; blant annet sild og brisling i sjøen.",
+  redlist:{code:"LC",label:"Livskraftig",year:2021,area:"Norge",source:"https://lister.artsdatabanken.no/rodlisteforarter/2021/15990"},
+  biologySource:"https://www.hi.no/hi/temasider/arter/orret-aure",
+  distributionSource:"https://www.hi.no/hi/temasider/arter/orret-aure"
+ }
+};
+function factLink(parent,label,url){
+ if(typeof url!=="string"||!url.startsWith("https://"))return;
+ const link=node("a","ne-fact-source",label);
+ link.href=url;link.target="_blank";link.rel="noopener noreferrer";parent.appendChild(link);
+}
+function speciesFacts(a){
+ const p=faunaFactProfiles[String(a.id)];
+ if(!p||p.latin!==latin(a))return;
+ const summary=node("section","ne-detail-section ne-species-summary");
+ summary.appendChild(node("h3","","Størrelse og levealder"));
+ const metrics=node("div","ne-metrics");
+ [["Størrelse",p.size],["Levealder",p.lifespan]].forEach(([label,value])=>{
+  if(!value)return;
+  const item=node("div","ne-metric");item.appendChild(node("span","ne-metric-label",label));item.appendChild(node("strong","",value));metrics.appendChild(item);
+ });
+ summary.appendChild(metrics);
+ factLink(summary,"Kilde: Havforskningsinstituttet",p.biologySource);detailTarget.appendChild(summary);
+ if(p.redlist){
+  const s=node("section","ne-detail-section ne-redlist");
+  s.appendChild(node("h3","","Rødlistestatus"));
+  s.appendChild(node("span","ne-redlist-code ne-redlist-"+p.redlist.code.toLowerCase(),p.redlist.code));
+  s.appendChild(node("strong","",p.redlist.label));
+  s.appendChild(node("p","",p.redlist.area+" · Norsk rødliste "+p.redlist.year));
+  factLink(s,"Se vurderingen hos Artsdatabanken",p.redlist.source);detailTarget.appendChild(s);
+ }
+ if(p.distribution){
+  const s=node("section","ne-detail-section");
+  s.appendChild(node("h3","","Utbredelse"));s.appendChild(node("p","",p.distribution));
+  factLink(s,"Se utbredelse hos Havforskningsinstituttet",p.distributionSource);detailTarget.appendChild(s);
+ }
+ if(p.diet){
+  const s=node("section","ne-detail-section");s.appendChild(node("h3","","Føde"));s.appendChild(node("p","",p.diet));
+  factLink(s,"Kilde: Havforskningsinstituttet",p.biologySource);detailTarget.appendChild(s);
+ }
+}
 function practiceQuiz(a){
  const answer=String(a.taxonomy?.familie||"").trim();
  if(!answer)return;
@@ -128,6 +186,7 @@ function openArt(a){
  if(expandButton){
   detailTarget=node("div","ne-fact-grid");
   details.appendChild(detailTarget);
+  speciesFacts(a);
   section("Klassifikasjon",[
    a.taxonomy?.klasse?"Klasse: "+a.taxonomy.klasse:"",
    a.taxonomy?.familie?"Familie: "+a.taxonomy.familie:"",
