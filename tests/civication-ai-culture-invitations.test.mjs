@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
+import {buildCalendar,reserve} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {reviewCulture} from '../js/Civication/ai/culture-calendar-review.mjs';
@@ -55,3 +55,23 @@ test('archive retains completed culture meetings and refuses unobserved completi
 
 test('rescheduled event withdraws the old intention rather than confirming it',()=>{const s=nextMorning(futureFixture());s.calendar.catalog['film-fixture'].startMinute=1580;const t=advancePilot(s,1560);assert.equal(t.culture.futurePlans[0].status,'withdrawn');assert.equal(t.calendar.bookings.length,0);});
 test('108 actors create 54 distinct tentative pairs without reservations or costs',()=>{const t=advancePilot(futureFixture(108),120);assert.equal(t.culture.futurePlans.length,54);assert.equal(new Set(t.culture.futurePlans.flatMap(q=>q.members)).size,108);assert.equal(t.calendar.bookings.length,0);assert.ok(Object.keys(t.calendar.agents).every(id=>t.calendar.agents[id].balanceOre===20000&&reconcileEconomy(t,id).ok));});
+
+function eveningFixture(n=2,{meals=true,start=80,duration=150}={}){
+ const s=fixture(n,{start,duration});
+ for(const p of Object.values(s.profiles)){p.culturePolicy.extendedEvening=true;p.culturePolicy.maxEveningMinutes=360;}
+ const e=s.calendar.catalog['film-fixture'];e.syntheticEvening=true;
+ if(meals){
+  e.mealBeforeId='dinner';e.mealAfterId='dessert';
+  s.calendar.catalog.dinner={id:'dinner',kind:'culture-meal',placeId:'cinema',startMinute:start-45,durationMinutes:30,priceOre:2000,relief:40,syntheticAdmission:true,syntheticExactPrice:true};
+  s.calendar.catalog.dessert={id:'dessert',kind:'culture-meal',placeId:'cinema',startMinute:start+duration+10,durationMinutes:30,priceOre:1000,relief:20,syntheticAdmission:true,syntheticExactPrice:true};
+ }
+ return s;
+}
+test('extended show crosses decision windows with exact travel and completion',()=>{const s=eveningFixture(2,{meals:false});let t=advancePilot(s,120);assert.equal(t.culture.invitations[0].status,'accepted');assert.equal(t.culture.completed.length,0);assert.equal(t.calendar.legs.filter(l=>l.status==='active'&&l.type==='event').length,2);t=advancePilot(t,360);assert.equal(t.culture.completed.length,1);assert.ok(Object.keys(t.calendar.agents).every(id=>t.calendar.agents[id].placeId==='home'&&reconcileEconomy(t,id).spentOre===4300&&reconcileEconomy(t,id).ok));});
+test('meal-show-meal chain reserves atomically and records culture only after return',()=>{const s=eveningFixture();let t=advancePilot(s,240);assert.equal(t.calendar.bookings.length,3);assert.equal(t.culture.completed.length,0);assert.equal(t.calendar.bookings.find(b=>b.eventId==='film-fixture').status,'completed');t=advancePilot(t,360);assert.equal(t.culture.completed.length,1);assert.equal(t.culture.completed[0].minute,285);assert.ok(Object.keys(t.calendar.agents).every(id=>t.calendar.agents[id].placeId==='home'&&reconcileEconomy(t,id).spentOre===7300&&reconcileEconomy(t,id).ok));});
+test('missing meal terms or insufficient whole-evening budget prevents all reservations',()=>{for(const change of [s=>delete s.calendar.catalog.dinner.syntheticExactPrice,s=>s.profiles['npc:1'].culturePolicy.maxPriceOre=7000,s=>s.calendar.agents['npc:1'].balanceOre=14000]){const s=eveningFixture();change(s);const t=advancePilot(s,360);assert.equal(t.calendar.bookings.length,0);assert.equal(t.culture.completed.length,0);}});
+test('later component capacity failure rolls back earlier dinner and show',()=>{const s=eveningFixture(3);s.calendar.places.cinema.capacity=2;s.profiles['npc:2'].culturePolicy.enabled=false;s.calendar.agents['npc:2'].placeId='cinema';s.calendar.agents['npc:2'].homeId='cinema';const r=reserve(s.calendar,{bookingId:'other',eventId:'dessert',start:240,members:['npc:2'],accepted:['npc:2']});assert.equal(r.ok,true);s.calendar=r.world;const t=advancePilot(s,360);assert.equal(t.culture.invitations[0].status,'unavailable');assert.equal(t.calendar.bookings.length,1);assert.ok(['npc:0','npc:1'].every(id=>reconcileEconomy(t,id).spentOre===0));});
+test('later work window blocks an extended evening even before work begins',()=>{const s=eveningFixture();s.calendar.catalog.work={id:'work',kind:'work',placeId:'home',priceOre:0,durationMinutes:60};s.profiles['npc:0'].economyPolicy.work={eventId:'work',wageOrePerHour:18000,weekdays:[0],startMinute:120,endMinute:240};const t=advancePilot(s,360);assert.equal(t.culture.completed.length,0);assert.equal(reconcileEconomy(t,'npc:0').earnedOre,18000);});
+test('both actors must opt in and six-hour cap is enforced',()=>{for(const change of [s=>delete s.profiles['npc:1'].culturePolicy.extendedEvening,s=>s.profiles['npc:0'].culturePolicy.maxEveningMinutes=200,s=>s.profiles['npc:0'].culturePolicy.maxEveningMinutes=480]){const s=eveningFixture();change(s);assert.equal(advancePilot(s,360).calendar.bookings.length,0);}});
+test('reload mid-show preserves chain and costs, archive restores complete evening',()=>{const s=eveningFixture(),full=advancePilot(s,1440),reloaded=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,180))),1440);assert.deepEqual(reloaded,full);const a=detachCalendarHistory(full);assert.deepEqual(restoreCalendarHistory(a.state,[a.segment]),full);});
+test('population evening: 108 characters, 54 complete chains, 324 activities and 216 travel legs',()=>{const t=advancePilot(eveningFixture(108),360);assert.equal(t.culture.completed.length,54);assert.equal(t.calendar.bookings.length,162);assert.equal(t.calendar.legs.filter(l=>l.type==='event'&&l.status==='completed').length,324);assert.equal(t.calendar.legs.filter(l=>l.type!=='event'&&l.status==='completed').length,216);assert.ok(Object.keys(t.calendar.agents).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===7300&&t.calendar.agents[id].placeId==='home'));});
