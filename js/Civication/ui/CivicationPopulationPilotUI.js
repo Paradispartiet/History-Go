@@ -16,6 +16,18 @@ function refresh(){
  section.replaceChildren();
  const heading=doc.createElement("h3");heading.textContent="Bekjentskaper – testpilot";section.appendChild(heading);
  const note=doc.createElement("p");note.textContent="Fiktive karakterer. Du kan møte dem i St. Hanshaugen park og ved Sognsvann når ukeplanen og spillklokken stemmer.";section.appendChild(note);
+ const plans=adapter.getPublicDayPlans?.()||[];
+ const agenda=doc.createElement("section");agenda.setAttribute("aria-label","Planlagte aktiviteter i byen");
+ const agendaHeading=doc.createElement("h4");agendaHeading.textContent="Byliv i dag – planlagte aktiviteter";agenda.appendChild(agendaHeading);
+ const disclaimer=doc.createElement("p");disclaimer.textContent="Simulerte, offentlige ukeplaner. Planene bekrefter ikke at karakterene har ankommet.";agenda.appendChild(disclaimer);
+ if(!plans.length){const empty=doc.createElement("p");empty.textContent="Ingen flere planlagte pilotaktiviteter i dag.";agenda.appendChild(empty);}
+ else{
+  const list=doc.createElement("ul");
+  const time=n=>String(Math.floor(n/60)%24).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+(n>=1440?" (+1 dag)":"");
+  for(const p of plans){const li=doc.createElement("li");li.textContent=time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName+" · "+p.activity+" · "+(p.status==="planned_window"?"Planlagt tidsrom nå":"Planlagt senere");list.appendChild(li);}
+  agenda.appendChild(list);
+ }
+ section.appendChild(agenda);
  if(feedback){const msg=doc.createElement("p");msg.setAttribute("role","status");msg.textContent=feedback;section.appendChild(msg);}
  for(const op of ops){
   const button=doc.createElement("button");button.type="button";button.className="civi-btn secondary";button.textContent="Hils på "+op.name;
