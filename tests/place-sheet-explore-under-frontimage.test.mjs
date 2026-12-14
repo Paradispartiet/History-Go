@@ -97,6 +97,25 @@ test("Editorial knowledge styles all four canonical sections without changing vi
   assert.doesNotMatch(knowledge, /!important|\.hg-language-atlas|\.hg-language-collect/);
 });
 
+test("Editorial dock supplies one decorative glyph for every canonical navigation item", () => {
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  const dock = editorial.split("/* Editorial navigation:")[1].split("/* Editorial knowledge:")[0];
+  const navItems = shellSource.split("const NAV_ITEMS = [")[1].split("] as const;")[0];
+  const ids = [...navItems.matchAll(/\["([^"]+)",\s*"([^"]+)"\]/g)].map(match => match[1]);
+  const glyphs = [...dock.matchAll(/button\[data-hg-place-sheet-jump="([^"]+)"\]\{\s*--pc-nav-glyph:url\("data:image\/svg\+xml,([^"]+)"\);/g)];
+  assert.deepEqual(glyphs.map(match => match[1]), ids);
+  for (const [,id,encoded] of glyphs) {
+    assert.match(decodeURIComponent(encoded), /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 24 24"[^>]*><path d="[^"]+"\/><\/svg>$/, id);
+  }
+  assert.match(dock, /button\[data-hg-place-sheet-jump\]:not\(\[hidden\]\)\{[^}]*min-width:48px;[^}]*min-height:44px;/);
+  assert.match(dock, /:not\(\[hidden\]\)::before\{[^}]*content:"";[^}]*-webkit-mask:var\(--pc-nav-glyph\)[^}]*mask:var\(--pc-nav-glyph\)/);
+  assert.match(dock, /:focus-visible\{[^}]*outline:2px solid var\(--pc-editorial-accent\);/);
+  assert.doesNotMatch(dock, /(?:overflow-x|overflow-y|position|order|pointer-events)\s*:|!important/);
+  assert.match(phase6Css, /button\[hidden\]\{\s*display:none !important;/);
+  assert.match(shellSource, /hidden>\$\{label\}<\/button>/);
+  assert.match(shellSource, /hasSectionContent\(shell, placeId, text\(button\.dataset\.hgPlaceSheetJump\)\)/);
+});
+
 test("Place Sheet orders photo, section navigation, description and collection visuals", () => {
   assert.match(
     shellSource,
