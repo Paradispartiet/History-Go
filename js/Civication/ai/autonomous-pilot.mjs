@@ -6,7 +6,7 @@ import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInter
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
-import {initializeCulture,planCulture,observeCulture} from './culture-invitations.mjs';
+import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const clamp=n=>Math.min(100,Math.max(0,n));
@@ -39,6 +39,8 @@ function choose(s){
  planWork(s,STEP);
  planStudy(s,STEP);
  planCulture(s,STEP);
+ settleFutureCulture(s,STEP);
+ planFutureCulture(s,STEP);
  planGroups(s,STEP);
  planSocial(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
