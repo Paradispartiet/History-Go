@@ -50,9 +50,9 @@ test('profile loads collector surface and stylesheet',()=>{
 test('national stave church target is 28, even before all places exist in runtime',()=>{
   const def=find('stavkirker');
   assert.equal(def.target,28);
-  assert.equal(def.ids.length + def.pendingNames.length,def.target);
-  assert.equal(new Set(def.pendingNames).size,11);
-  assert.ok(def.pendingNames.includes('Urnes stavkirke'));
+  assert.equal(def.ids.length + def.pendingEntries.length,def.target);
+  assert.equal(new Set(def.pendingEntries.map(row=>row.id)).size,11);
+  assert.ok(def.pendingEntries.some(row=>row.name==='Urnes stavkirke'));
   assert.equal(rows('stavkirker').length,17);
   assert.match(def.source,/riksantikvaren\.no/);
 });
@@ -60,4 +60,25 @@ test('railway and castle collectors exclude unrelated similarly named places',()
   assert.equal(rows('jernbane').length,40);
   assert.ok(!rows('jernbane').some(r=>r.place.id==='majorstuen_tbanestasjon'));
   assert.ok(!rows('slott').some(r=>r.place.id==='roseslottet'));
+});
+
+test('new canonical churches activate exactly once, while absent ones stay out of visit progress',()=>{
+  const def=find('stavkirker');
+  const candidate=def.pendingEntries.find(row=>row.id==='urnes_stavkirke');
+  const before=rows('stavkirker',[candidate.id]);
+  assert.equal(before.filter(r=>r.visited).length,0);
+  const newPlace={id:candidate.id,name:candidate.name};
+  const after=rows('stavkirker',[candidate.id],[],[...places,newPlace,newPlace]);
+  assert.equal(after.length,18);
+  assert.equal(after.filter(r=>r.visited).length,1);
+  assert.equal(def.pendingEntries.filter(row=>!after.some(r=>r.place.id===row.id)).length,10);
+});
+test('pending church source records and production queue agree',()=>{
+  const q=JSON.parse(read('docs/collections/stave-church-production-queue.json'));
+  const def=find('stavkirker');
+  assert.equal(q.target,28);
+  assert.equal(q.productionCandidates.length,11);
+  assert.equal(q.scope,'research_only_not_live_place_data');
+  assert.equal(JSON.stringify(q.productionCandidates.map(row=>row.id)),JSON.stringify(def.pendingEntries.map(row=>row.id)));
+  assert.ok(q.productionCandidates.every(row=>row.source.startsWith('https://snl.no/') && row.requiredBeforeActivation.length===6));
 });
