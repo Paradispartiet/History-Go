@@ -5,6 +5,8 @@ on:
       - civication/character-candidates-108-staging-20261212
     paths:
       - 'js/Civication/systems/civicationAI*.js'
+      - 'js/Civication/ai/**'
+      - 'tests/civication-ai-*.test.mjs'
       - 'js/Civication/ui/CivicationPopulationPilotUI.js'
       - 'js/Civication/systems/civicationPopulationRuntimeAdapter.js'
       - 'tests/civication-population-pilot-lifecycle.test.js'
@@ -25,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/civication-ai-integration-preflight.test.cjs tests/civication-population-pilot-lifecycle.test.js
+      - run: node --test tests/civication-ai-integration-preflight.test.cjs tests/civication-population-pilot-lifecycle.test.js tests/civication-ai-autonomous-pilot.test.mjs
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node scripts/verify-civication-ai-checkpoints-browser.cjs
