@@ -32,6 +32,20 @@ test("Editorial archive separates title, description and credit without cropping
   assert.match(editorial, /\.pc-round-gallery-item > img\{[^}]*height:auto;[^}]*object-fit:contain;/);
 });
 
+test("Editorial timeline preserves both canonical owners and readable source links", () => {
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  const timeline = editorial.split("/* Editorial timeline:")[1].split("/* 4. Consistent")[0];
+  assert.match(timeline, /\.hg-place-timeline::before\{[^}]*var\(--pc-editorial-accent\)/);
+  assert.match(timeline, /\.hg-place-timeline-marker\{[^}]*background:var\(--pc-editorial-accent\);/);
+  assert.match(timeline, /\.hg-place-timeline-period\{[^}]*overflow-wrap:anywhere;/);
+  assert.match(timeline, /\.hg-place-timeline-copy > strong\{[^}]*font-family:var\(--pc-editorial-display\);/);
+  assert.match(timeline, /\.hg-place-timeline-copy a\{[^}]*text-decoration:underline;/);
+  assert.match(timeline, /\.hg-place-timeline-copy a:focus-visible\{[^}]*outline:2px solid/);
+  assert.doesNotMatch(timeline, /(?:display|position|grid-template-columns|order|content|visibility)\s*:/);
+  assert.match(shellSource, /mountCanonicalHistory\(historySlot, place\)\?\.classList\.add\("pc-sheet-canonical-history"\)/);
+  assert.match(shellSource, /mountCanonicalChronology\(historySlot, place\)\?\.classList\.add\("pc-sheet-canonical-history"\)/);
+});
+
 test("Place Sheet orders photo, section navigation, description and collection visuals", () => {
   assert.match(
     shellSource,

@@ -159,6 +159,56 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   opacity:.72;
 }
 
+/* Editorial timeline: shared by historical layers and Leksikon chronology.
+   Preserve source ownership, event order, links and existing marker geometry. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline::before{
+  background:linear-gradient(180deg,var(--pc-editorial-accent),rgba(236,208,122,.18));
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline-marker{
+  background:var(--pc-editorial-accent);
+  box-shadow:0 0 0 1px rgba(236,208,122,.45);
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline-period{
+  color:var(--pc-editorial-accent);
+  font-size:12px;
+  line-height:1.45;
+  font-weight:700;
+  letter-spacing:.055em;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline-copy{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline-copy > strong{
+  color:var(--pc-editorial-heading);
+  font-family:var(--pc-editorial-display);
+  font-size:clamp(18px,2.2vw,23px);
+  line-height:1.35;
+  font-weight:600;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline-copy a{
+  color:var(--pc-editorial-accent);
+  text-decoration:underline;
+  text-underline-offset:.18em;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline-copy a:focus-visible{
+  outline:2px solid var(--pc-editorial-accent);
+  outline-offset:2px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-canonical-history .hg-place-timeline-item:not(:last-child){
+  padding-bottom:22px;
+}
+
 /* 4. Consistent, uncropped original images; category labels and optional
    factual descriptions/credits below the media rather than over the artwork. */
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
