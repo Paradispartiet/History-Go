@@ -7,6 +7,8 @@
 
   const promises = new Map();
   const payloads = new Map();
+  const stale = new Set();
+  const unmarkedRetries = new Set();
 
   const idOf = value => String(value && typeof value === "object" ? value.id : value || "").trim();
   const list = value => Array.isArray(value) ? value : [];
@@ -30,6 +32,31 @@
     Reflect.set(global, name, collection);
     return merged;
   }
+
+  const coordMeta = [
+    "locatorType", "sourceProvider", "sourceObjectId", "geocodeAccuracy",
+    "coordRole", "coordType", "coordStatus", "coordSource", "coordVerifiedAt", "coordNote"
+  ];
+  const areaFields = ["geometry", "anchors", "address", "mapLod", "placeScope"];
+  const validPosition = p => Number.isFinite(p?.lat) && Math.abs(p.lat) <= 90
+    && Number.isFinite(p?.lon) && Math.abs(p.lon) <= 180 && Number.isFinite(p?.r) && p.r > 0;
+  const indexedFor = id => list(global.PLACES).find(p => idOf(p) === id && p.sourceFile && validPosition(p));
+  const differentPosition = (indexed, incoming) => !!indexed && validPosition(incoming)
+    && ["lat", "lon", "r"].some(key => indexed[key] !== incoming[key]);
+
+  function mergeIndexedGeography(incoming) {
+    const indexed = indexedFor(idOf(incoming));
+    if (!indexed || !incoming) return incoming;
+    const place = { ...incoming, lat: indexed.lat, lon: indexed.lon, r: indexed.r };
+    const mixed = differentPosition(indexed, incoming);
+    for (const key of [...coordMeta, ...areaFields]) {
+      if (Object.prototype.hasOwnProperty.call(indexed, key)) place[key] = indexed[key];
+      else if (mixed) delete place[key];
+    }
+    return place;
+  }
+
+  const isOffline = () => global.navigator?.onLine === false;
 
   function relationKey(relation) {
     return String(relation?.id || [
@@ -104,11 +131,14 @@
     for (const brand of incoming) if (brand?.id) global.HGBrands.byId[brand.id] = brand;
   }
 
-  function apply(payload) {
+  function apply(payload, cacheFallback) {
     const placeId = idOf(payload?.place);
     if (!placeId) throw new Error("Place-open payload mangler place.id");
 
-    const place = replacePlaceIn("PLACES", payload.place);
+    const mixed = differentPosition(indexedFor(placeId), payload.place);
+    if (cacheFallback || (mixed && !unmarkedRetries.has(placeId))) stale.add(placeId);
+    else stale.delete(placeId);
+    const place = replacePlaceIn("PLACES", mergeIndexedGeography(payload.place));
     replacePlaceIn("HGPlaces", place);
     replacePlaceIn("allPlaces", place);
     const people = list(payload.people).map(person => Reflect.get(global, "HGPeoplePortraits")?.apply(person) ?? person);
@@ -133,11 +163,19 @@
     return place;
   }
 
+  function currentPayload(id) {
+    const payload = payloads.get(id);
+    return payload ? { ...payload, place: mergeIndexedGeography(payload.place) } : null;
+  }
+
   function preload(value) {
     const placeId = idOf(value);
     if (!placeId) return Promise.resolve(null);
-    if (payloads.has(placeId)) return Promise.resolve(payloads.get(placeId).place);
     if (promises.has(placeId)) return promises.get(placeId);
+    if (payloads.has(placeId) && (!stale.has(placeId) || isOffline())) {
+      return Promise.resolve(currentPayload(placeId).place);
+    }
+    if (stale.has(placeId)) unmarkedRetries.add(placeId);
 
     const url = new URL(`data/runtime/place-open/${encodeURIComponent(placeId)}.json`, document.baseURI);
     // Place-open is the canonical payload for the card currently being opened.
@@ -146,14 +184,14 @@
     const promise = fetch(url, { cache: "no-cache" })
       .then(response => {
         if (!response.ok) throw new Error(`${response.status} ${url}`);
-        return response.json();
+        const cacheFallback = response.headers?.get?.("X-HG-Place-Open-Fallback") === "1";
+        return response.json().then(payload => apply(payload, cacheFallback));
       })
-      .then(apply)
       .catch(error => {
-        promises.delete(placeId);
         console.warn("[HGPlaceOpen]", placeId, error);
-        return value && typeof value === "object" ? value : null;
-      });
+        return currentPayload(placeId)?.place || (value && typeof value === "object" ? value : null);
+      })
+      .finally(() => promises.delete(placeId));
     promises.set(placeId, promise);
     return promise;
   }
@@ -161,8 +199,12 @@
   global.HGPlaceOpen = {
     preload,
     ensure: preload,
-    has: value => payloads.has(idOf(value)),
-    get: value => payloads.get(idOf(value)) || null,
-    getPlace: value => payloads.get(idOf(value))?.place || null
+    has: value => {
+      const id = idOf(value);
+      return payloads.has(id) && (!stale.has(id) || isOffline());
+    },
+    mergeIndexedGeography,
+    get: value => currentPayload(idOf(value)),
+    getPlace: value => currentPayload(idOf(value))?.place || null
   };
 })(window);

@@ -384,7 +384,8 @@ function mergePlaceIntoPlaces(placeId, patch) {
   if (!patch || typeof patch !== "object") return null;
   const placesArr = Array.isArray(window.PLACES) ? window.PLACES : [];
   const idx = placesArr.findIndex((p) => String(p?.id || "").trim() === String(placeId || "").trim());
-  const merged = idx >= 0 ? ({ ...placesArr[idx], ...patch }) : patch;
+  const payload = idx >= 0 ? (window.HGPlaceOpen?.mergeIndexedGeography?.(patch) || patch) : patch;
+  const merged = idx >= 0 ? ({ ...placesArr[idx], ...payload }) : payload;
   if (idx >= 0) placesArr[idx] = merged;
   return merged;
 }
