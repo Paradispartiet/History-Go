@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('nineteen unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 19);
+test('twenty-seven unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 27);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -340,7 +340,7 @@ test('four new curated collections reuse real places and exclude similarly named
   assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
 });
 test('thematic directory groups partition every collector exactly once',()=>{
-  const expected={historie:8,kultur:5,by_natur:5,idrett:1};
+  const expected={historie:13,kultur:7,by_natur:6,idrett:1};
   for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
   assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
 });
@@ -363,4 +363,22 @@ test('shared canonical visit contributes to multiple thematic collections withou
   assert.equal(rows('museer',['kistefos_tresliperi_jevnaker']).filter(r=>r.visited).length,1);
   assert.equal(rows('lesekiosker',['lesekiosk_22_vigelandsparken']).filter(r=>r.visited).length,1);
   assert.equal(rows('parker',['lesekiosk_22_vigelandsparken']).filter(r=>r.visited).length,0);
+});
+
+test('eight V4 collections use canonical unique IDs and exclude name-only matches',()=>{
+  const expected={verdensarv:5,arkeologi:30,vikingtid:15,bergkunst:5,minnesmerker:22,kunstgallerier:15,universiteter:8,historiske_hotell:6};
+  for(const [id,count] of Object.entries(expected)){
+    assert.equal(rows(id).length,count);
+    assert.equal(new Set(rows(id).map(row=>row.place.id)).size,count);
+  }
+  assert.ok(!rows('verdensarv').some(r=>['lisbon_museu_do_fado','lisbon_belem_bydel','tynset_stasjon_rorosbanen'].includes(r.place.id)));
+  assert.ok(!rows('vikingtid').some(r=>r.place.id==='askim_gummivarefabrikk'));
+  assert.ok(!rows('kunstgallerier').some(r=>r.place.id==='the_mini_bottle_gallery'));
+  assert.ok(!rows('universiteter').some(r=>r.place.id==='norli_universitetsgata'));
+  assert.ok(!rows('historiske_hotell').some(r=>r.place.id==='skanevik_fjordhotel_pippifestivalen'));
+});
+test('rock art and archaeology share visits, as do Viking and world heritage sites',()=>{
+  for(const id of ['bergkunst','arkeologi'])assert.equal(rows(id,['helgaberget_etne']).filter(r=>r.visited).length,1);
+  for(const id of ['verdensarv','vikingtid'])assert.equal(rows(id,['jelling_kongsgard']).filter(r=>r.visited).length,1);
+  assert.equal(rows('minnesmerker',['ruth_maier_minne']).filter(r=>r.visited).length,1);
 });
