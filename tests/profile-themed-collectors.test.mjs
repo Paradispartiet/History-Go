@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('twenty-seven unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 27);
+test('thirty-five unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 35);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -340,7 +340,7 @@ test('four new curated collections reuse real places and exclude similarly named
   assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
 });
 test('thematic directory groups partition every collector exactly once',()=>{
-  const expected={historie:13,kultur:7,by_natur:6,idrett:1};
+  const expected={historie:17,kultur:9,by_natur:8,idrett:1};
   for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
   assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
 });
@@ -381,4 +381,18 @@ test('rock art and archaeology share visits, as do Viking and world heritage sit
   for(const id of ['bergkunst','arkeologi'])assert.equal(rows(id,['helgaberget_etne']).filter(r=>r.visited).length,1);
   for(const id of ['verdensarv','vikingtid'])assert.equal(rows(id,['jelling_kongsgard']).filter(r=>r.visited).length,1);
   assert.equal(rows('minnesmerker',['ruth_maier_minne']).filter(r=>r.visited).length,1);
+});
+
+
+test('eight V5 collections use canonical membership without name-only matches',()=>{
+  const expected={"havner":10,"gravlunder":4,"parlamenter":2,"kinoer":10,"torg":14,"radhus":3,"observatorier":2,"bryggerier":4};
+  for(const [id,count] of Object.entries(expected)){
+    assert.equal(rows(id).length,count);
+    assert.equal(new Set(rows(id).map(r=>r.place.id)).size,count);
+  }
+  for(const [id,excluded] of [['kinoer','lisbon_doclisboa'],['radhus','radhusplassen'],['gravlunder','peststotten_krist_kirkegard'],['torg','lesekiosk_56_vestgrensa_2']]){
+    assert.ok(!rows(id).some(r=>r.place.id===excluded));
+  }
+  for(const id of ['havner','torg'])assert.equal(rows(id,['etnesjoen_torg_og_kai']).filter(r=>r.visited).length,1);
+  for(const id of ['parlamenter','radhus','observatorier'])assert.equal(rows(id,['unregistered']).filter(r=>r.visited).length,0);
 });
