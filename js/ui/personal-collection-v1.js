@@ -547,14 +547,16 @@
         "county": "Vestland",
         "source": "https://snl.no/Urnes_stavkirke"
       }
-    ]
+    ],
+    "group": "historie"
   },
   {
     "id": "groundhopper",
     "label": "Groundhopper",
     "icon": "⚽",
     "description": "Idrettsarenaer i Groundhopper-registeret.",
-    "groundhopper": true
+    "groundhopper": true,
+    "group": "idrett"
   },
   {
     "id": "festninger",
@@ -570,7 +572,8 @@
       "kongsvinger_festning",
       "christiansholm_festning_kristiansand",
       "bohus_festning_bagaholmen"
-    ]
+    ],
+    "group": "historie"
   },
   {
     "id": "museer",
@@ -638,7 +641,8 @@
       "jodisk_museum_oslo",
       "ibsen_museum_teater",
       "ekebergparken_museum"
-    ]
+    ],
+    "group": "kultur"
   },
   {
     "id": "fyr",
@@ -655,7 +659,8 @@
       "gronningen_fyr_kristiansand",
       "torungen_fyr_arendal",
       "homborsund_fyr_grimstad"
-    ]
+    ],
+    "group": "by_natur"
   },
   {
     "id": "domkirker",
@@ -666,7 +671,8 @@
       "oslo_domkirke",
       "tonsberg_domkirke",
       "kristiansand_domkirke_byhistorie"
-    ]
+    ],
+    "group": "historie"
   },
   {
     "id": "jernbane",
@@ -714,7 +720,8 @@
       "otta_stasjon_gudbrandsdalen",
       "notodden_stasjon_industriarv",
       "norsk_jernbanemuseum_hamar"
-    ]
+    ],
+    "group": "by_natur"
   },
   {
     "id": "slott",
@@ -725,7 +732,8 @@
       "slottet",
       "kalmar_slott",
       "akershus_slott"
-    ]
+    ],
+    "group": "historie"
   },
   {
     "id": "skulpturer",
@@ -741,9 +749,130 @@
       "sigrid_undset_statue",
       "skulptursonen_ovre_slottsgate",
       "klosterenga_skulpturpark"
-    ]
+    ],
+    "group": "kultur"
+  },
+  {
+    "id": "parker",
+    "label": "Park- og hagesamler",
+    "icon": "🌳",
+    "description": "Parker, hager og kulturparker i det kuraterte stedsregisteret.",
+    "ids": [
+      "st_hanshaugen_park",
+      "slottsparken",
+      "botsparken",
+      "stensparken",
+      "vigelandsparken",
+      "middelalder_oslo",
+      "brekkeparken_skien",
+      "furulunden_mandal_kulturpark",
+      "baneheia_kristiansand_bypark",
+      "ekebergparken",
+      "furuset_haugerud_skogbelte",
+      "kuba_parken",
+      "vaterlandsparken",
+      "alnaparken",
+      "botanisk_hage",
+      "minneparken_gamlebyen",
+      "torshovparken",
+      "frognerparken",
+      "sofienbergparken",
+      "kampen_park",
+      "nygardsparken_bergen",
+      "grorudparken",
+      "klosterenga_skulpturpark",
+      "peer_gynt_parken"
+    ],
+    "group": "by_natur"
+  },
+  {
+    "id": "broer",
+    "label": "Brosamler",
+    "icon": "🌉",
+    "description": "Broer med byhistorisk, arkitektonisk eller historisk betydning.",
+    "ids": [
+      "menstad_bru_menstadslaget",
+      "beierbrua",
+      "hausmannsbrua",
+      "ankerbrua",
+      "nybrua_vaterlandsparken",
+      "akrobaten_gangbro",
+      "aamot_bru"
+    ],
+    "group": "by_natur"
+  },
+  {
+    "id": "biblioteker",
+    "label": "Biblioteksamler",
+    "icon": "📚",
+    "description": "Bibliotekbygninger, inkludert historiske biblioteksteder.",
+    "ids": [
+      "deichman_bjorvika",
+      "nasjonalbiblioteket",
+      "gamle_deichman",
+      "deichman_grunerlokka"
+    ],
+    "group": "kultur"
+  },
+  {
+    "id": "teatre",
+    "label": "Teater- og scenesamler",
+    "icon": "🎭",
+    "description": "Teatre, opera og kuraterte scenekunststeder.",
+    "ids": [
+      "fredrikshalds_teater",
+      "nationaltheatret",
+      "det_norske_teatret",
+      "chat_noir",
+      "edderkoppen_scene",
+      "latter",
+      "folketeateret",
+      "operahuset",
+      "black_box_teater",
+      "dansens_hus_oslo",
+      "riksscenen",
+      "oslo_nye_teater_hovedscenen",
+      "det_andre_teatret",
+      "nordic_black_theatre_cafeteatret",
+      "centralteatret",
+      "kloden_teater_pilotscenen",
+      "grusomhetens_teater",
+      "rommen_scene",
+      "kilden_teater_konserthus_kristiansand",
+      "lisbon_teatro_nacional_d_maria_ii",
+      "lisbon_teatro_sao_luiz",
+      "lisbon_teatro_tivoli_bbva",
+      "den_nationale_scene",
+      "rogaland_teater",
+      "trondelag_teater",
+      "halogaland_teater",
+      "teater_ibsen",
+      "nordland_teater",
+      "teatret_vart_plassen",
+      "teater_vestland_nynorskhuset",
+      "det_vestnorske_teateret",
+      "beaivvas_coarvematta",
+      "brageteatret_union_scene",
+      "haugesund_teater_haut_scene",
+      "ostfold_teater",
+      "turneteatret_i_trondelag",
+      "teater_innlandet_hamar_kulturhus",
+      "teateret_kristiansand",
+      "rosendal_teater",
+      "cornerteateret",
+      "drammens_teater",
+      "teater_manu",
+      "sandvika_teater",
+      "papirhuset_teater",
+      "grenland_friteater",
+      "samovarteateret_sor_varanger_kultursal",
+      "radstua_teaterhus",
+      "hamar_teater"
+    ],
+    "group": "kultur"
   }
 ];
+  const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
   function collectorRows(def, places, visited, groundVisits) {
   const seen = new Set();
   const members = new Set([...(def.ids || []), ...(def.pendingEntries || []).map(entry=>entry.id)]);
@@ -784,7 +913,7 @@
       const cover=displayRows.map(({place})=>s(place.cardImage||place.frontImage||place.image)).find(Boolean);
       const names=displayRows.slice(0,3).map(row=>row.place.name||row.place.id).join(" · ");
       const preview=names+(displayRows.length>3?" · +"+(displayRows.length-3):"");
-      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
+      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}" data-collector-group="${esc(def.group)}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
     }).join("");
   }
   function removeCollectorMap() {
@@ -877,6 +1006,7 @@
   }
 
   let directory = null;
+  let directoryGroup = "all";
   function hideBrokenCollectorCover(event) {
     if(event.target instanceof HTMLImageElement && event.target.closest(".hg-collector-cover"))event.target.remove();
   }
@@ -901,27 +1031,32 @@
     const html=state.places.length?collectorCards(state):collectorPlaces===null?'<p role="status">Henter samlinger og steder …</p>':'<p role="status">Stedsregisteret er ikke tilgjengelig akkurat nå. <button type="button" data-retry-collections>Prøv igjen</button></p>';
     if(collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
     const search=directory.querySelector("input");
-    const query=s(search?.value).toLocaleLowerCase("nb");
+    const query=s(search?.value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
     let count=0;
     grid.querySelectorAll("[data-collector-id]").forEach(node=>{
       if (!(node instanceof HTMLElement)) return;
-      node.hidden=Boolean(query)&&!s(node.textContent).toLocaleLowerCase("nb").includes(query);
+      const content=s(node.textContent).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
+      node.hidden=(directoryGroup!=="all" && node.dataset.collectorGroup!==directoryGroup)||(Boolean(query)&&!content.includes(query));
       if(!node.hidden) count++;
     });
     const result=directory.querySelector("[data-explore-collector-count]");
-    if(result)result.textContent=state.places.length?count+" av "+COLLECTORS.length+" samlinger":"";
+    if(result)result.textContent=state.places.length?(count?count+" av "+COLLECTORS.length+" samlinger":"Ingen samlinger i dette utvalget"):"";
+    directory.querySelectorAll("[data-directory-group]").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("data-directory-group")===directoryGroup)));
   }
   function openExploreDirectory() {
     if(!directory){
       directory=document.createElement("dialog");
       directory.className="hg-collector-dialog hg-explore-directory";
       directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
-      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      const groups=directory.querySelector(".hg-directory-groups");
+      if(groups)groups.innerHTML=COLLECTOR_GROUPS.map(group=>`<button type="button" data-directory-group="${esc(group.id)}" aria-pressed="${group.id==="all"}">${esc(group.label)}</button>`).join("");
       directory.addEventListener("input",renderExploreDirectory);
       directory.addEventListener("error",hideBrokenCollectorCover,true);
       directory.addEventListener("click",event=>{
-        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections]") : null;
+        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group]") : null;
         if(!button)return;
+        if(button.hasAttribute("data-directory-group")){directoryGroup=button.getAttribute("data-directory-group")||"all";renderExploreDirectory();return;}
         if(button.hasAttribute("data-close-directory")){directory.close();return;}
         if(button.hasAttribute("data-retry-collections")){collectorPlaces=null;openExploreDirectory();return;}
         const def=COLLECTORS.find(item=>item.id===button.getAttribute("data-collector-id"));
