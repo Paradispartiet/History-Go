@@ -1586,6 +1586,208 @@
       "bjorgan_prestegard_kvikne",
       "sogne_gamle_prestegard"
     ]
+  },
+  {
+    "id": "bla_skilt",
+    "label": "Blåskiltsamler",
+    "icon": "🔵",
+    "group": "historie",
+    "description": "Kuraterte offentlig synlige blå kulturhistoriske skilt. Ingen adgang til private boliger kreves.",
+    "ids": [
+      "bla_skilt_stein_mehren_ullevalsveien_60",
+      "bla_skilt_christopher_hornsrud_mogens_thorsens_gate_5",
+      "bla_skilt_helverschous_lokke_munkedamsveien_35",
+      "bla_skilt_enerhaugen_samfund_smedgata_34",
+      "bla_skilt_aud_schonemann_vetlandsveien_69d",
+      "bla_skilt_gartnerlokka_urtegata_50",
+      "bla_skilt_cathinka_guldberg_lovisenberggata_15a",
+      "bla_skilt_sulpen_keysers_gate_5",
+      "bla_skilt_vebjorn_tandberg_kongens_gate_15",
+      "bla_skilt_kjeglebanen_briskebyveien_21",
+      "bla_skilt_fredrikke_qvam_pilestredet_81",
+      "bla_skilt_sophie_borchgrevink_cort_adelers_gate_33",
+      "bla_skilt_universal_presentkort_lille_grensen_7",
+      "bla_skilt_inger_sitter_president_harbitz_gate_19b",
+      "bla_skilt_per_ung_jarlsborgveien_12a",
+      "bla_skilt_robert_levin_gabels_gate_46b",
+      "bla_skilt_helga_eng_waldemar_thranes_gate_42",
+      "bla_skilt_thekla_resvoll_bestum_tverrvei_1",
+      "bla_skilt_anne_cath_vestly_wergelandsveien_7",
+      "bla_skilt_eyde_birkeland_bolteloekka_alle_10",
+      "bla_skilt_holmenkollen_sanatorium_kongeveien_26",
+      "bla_skilt_kim_friele_haakon_tveters_vei_12",
+      "bla_skilt_elisabet_helsing_thor_olsens_gate_10",
+      "bla_skilt_marcus_thrane_fredriksborgveien_18",
+      "bla_skilt_anna_rogstad_henrichsens_gate_3",
+      "bla_skilt_astri_stockfleth_sofies_gate_74"
+    ]
+  },
+  {
+    "id": "oyer",
+    "label": "Øysamler",
+    "icon": "🏝️",
+    "group": "by_natur",
+    "description": "Registrerte øyer i fjord- og kystlandskap. Bruk lovlige landingssteder og respekter ferdselsforbud.",
+    "ids": [
+      "hovedoya",
+      "gressholmen",
+      "heggholmen",
+      "rambergoya",
+      "ormoya",
+      "malmoya",
+      "nakholmen",
+      "lindoya",
+      "bleikoya",
+      "ulvoya",
+      "taraldsoy"
+    ]
+  },
+  {
+    "id": "innsjoer",
+    "label": "Innsjø- og tjernsamler",
+    "icon": "🌊",
+    "group": "by_natur",
+    "description": "Registrerte innsjøer og tjern. Besøk fra tillatte stier og utsiktspunkter; respekter drikkevannsrestriksjoner.",
+    "ids": [
+      "alnsjoen_alna_kilde",
+      "ostensjovannet",
+      "maridalsvannet",
+      "skraperudtjern",
+      "stordalsvatnet_etne",
+      "suldalsvatnet",
+      "bogstadvannet",
+      "rullestadvatnet",
+      "krokavatnet_etneforkastningen",
+      "sandvikevatnet_etne"
+    ]
+  },
+  {
+    "id": "elver",
+    "label": "Elvesamler",
+    "icon": "🏞️",
+    "group": "by_natur",
+    "description": "Registrerte elver og vassdrag som hele geografiske besøksmål, ikke separate delstrekninger.",
+    "ids": [
+      "akerselva",
+      "alnaelva",
+      "ljanselva",
+      "etneelva",
+      "vikedalselva",
+      "mosneselva_etne",
+      "vaulaelva_vassdraget"
+    ]
+  },
+  {
+    "id": "glassverk",
+    "label": "Glassverksamler",
+    "icon": "🫙",
+    "group": "historie",
+    "description": "Historiske glassverk og dokumenterte produksjonsmiljøer, også nedlagte anlegg.",
+    "ids": [
+      "hurdal_verk_glassverk",
+      "hadeland_glassverk",
+      "nostetangen_glassverk",
+      "magnor_glassverk",
+      "gjovik_glassverk_historisk_miljo",
+      "biri_glassverk_historisk_sted"
+    ]
+  },
+  {
+    "id": "jernverk",
+    "label": "Jernverksamler",
+    "icon": "⚒️",
+    "group": "historie",
+    "description": "Historiske jernverk og bevarte verkssamfunn. Besøk bare tilgjengelige områder.",
+    "ids": [
+      "feiring_jernverk",
+      "moss_jernverk_konventionsgarden",
+      "hassel_jernverk",
+      "eidsfoss_jernverk",
+      "nes_jernverk_tvedestrand",
+      "eidsvoll_verk_andelva"
+    ]
+  },
+  {
+    "id": "kirkeruiner",
+    "label": "Kirkeruinsamler",
+    "icon": "🧱",
+    "group": "historie",
+    "description": "Registrerte ruiner av kirker og kapeller. Respekter vernebestemmelser.",
+    "ids": [
+      "nes_kirkeruiner",
+      "lausen_kapell_ruin",
+      "holla_kirkeruin_ulefoss",
+      "mariakirken_ruin_oslo",
+      "clemenskirken_ruin_oslo"
+    ]
+  },
+  {
+    "id": "luftfart",
+    "label": "Luftfartshistoriesamler",
+    "icon": "✈️",
+    "group": "historie",
+    "description": "Historiske flyplassmiljøer, kun fra offentlig tilgjengelige besøksområder; aldri adgang til operative eller avstengte områder.",
+    "ids": [
+      "kjeller_flyplass",
+      "lista_flystasjon_farsund",
+      "kristiansand_lufthavn_kjevik"
+    ]
+  },
+  {
+    "id": "forhistoriske_gravminner",
+    "label": "Forhistorisk gravminnesamler",
+    "icon": "🪨",
+    "group": "historie",
+    "description": "Registrerte gravhauger, gravfelt og gravrøyser. Kulturminnene skal ikke berøres eller forstyrres.",
+    "ids": [
+      "krakstad_kirke_og_gravhaug",
+      "hunnfeltet_gravfelt",
+      "molen_brunlanes_gravroysfelt",
+      "sorheimsmoen_gravfelt",
+      "grindheimsveien_nord_gravfelt",
+      "tesdal_gravfelt",
+      "varhaug_nervik",
+      "dysjanes_rivaisen_gravroys",
+      "hidlesnes_nernes_gravroys",
+      "hoyland_gravhaug_etne"
+    ]
+  },
+  {
+    "id": "kirker_1800",
+    "label": "1800-tallets kirkesamler",
+    "icon": "⛪",
+    "group": "historie",
+    "description": "Kuraterte kirkebygg registrert med bygge- eller innvielsesår på 1800-tallet. Eldre kirkesteder kan ha en ny kirke fra perioden.",
+    "ids": [
+      "kampen_kirke",
+      "sofienberg_kirke",
+      "onsøy_kirke",
+      "spydeberg_kirke",
+      "bragernes_kirke",
+      "lillehammer_kirke",
+      "romedal_kirke",
+      "tolga_kirke",
+      "grue_finnskog_kirke",
+      "alvdal_kirke",
+      "tjome_kirke_faerder",
+      "stokke_kirke_sandefjord",
+      "tonsberg_domkirke",
+      "bamble_kirke",
+      "hjartdal_kirke",
+      "atra_kirke_tinn",
+      "amli_kirke",
+      "hornnes_kirke",
+      "lyngdal_kirke",
+      "gjerstad_kirke",
+      "kvinesdal_kirke",
+      "haegebostad_kirke",
+      "vegarshei_kirke",
+      "birkenes_kirke",
+      "iveland_kirke",
+      "uranienborg_kirke",
+      "paulus_kirke",
+      "gronland_kirke"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
