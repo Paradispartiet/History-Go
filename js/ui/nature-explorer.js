@@ -1050,6 +1050,264 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1762"
     }
   }
+,
+
+  "emne_fauna_bekkeroye": {
+    "latin": "Salvelinus fontinalis",
+    "size": "Vanligvis under 1 kg; unntaksvis 4 kg eller mer",
+    "distribution": "Naturlig øst i Nord-Amerika; innført i Norge fra 1883. Trives i kalde, klare bekker.",
+    "biologySource": "https://snl.no/bekker%C3%B8ye",
+    "distributionSource": "https://snl.no/bekker%C3%B8ye",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_sandkryper": {
+    "latin": "Gobio gobio",
+    "size": "Sjelden over 13–15 cm",
+    "distribution": "Naturlig i europeiske vassdrag nord til Sør-Sverige; innført i Norge, blant annet i Numedalslågen og på Lista.",
+    "biologySource": "https://snl.no/sandkryper",
+    "distributionSource": "https://snl.no/sandkryper",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_vederbuk": {
+    "latin": "Leuciscus idus",
+    "size": "Vanligvis 30–40 cm i Norge; opptil 1 m",
+    "distribution": "Eurasia; naturlig i sørøstlige norske vassdrag, også utsatt andre steder.",
+    "diet": "Insekter, krepsdyr, bløtdyr, fiskeyngel og planter.",
+    "biologySource": "https://snl.no/vederbuk",
+    "distributionSource": "https://snl.no/vederbuk",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_hvitfinnet_steinulke": {
+    "latin": "Cottus gobio",
+    "size": "Vanligvis ca. 10 cm; opptil 17 cm",
+    "distribution": "Naturlige norske forekomster i Store Le og nedre Haldenvassdraget; også registrert i andre vassdrag.",
+    "biologySource": "https://snl.no/hvitfinnet_steinulke",
+    "distributionSource": "https://snl.no/hvitfinnet_steinulke",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_karpe": {
+    "latin": "Cyprinus carpio",
+    "size": "Over 1 m og opptil omkring 40 kg; vanligvis ca. 30 cm",
+    "distribution": "Forekommer som innført ferskvannsfisk i Norge.",
+    "biologySource": "https://snl.no/karpe_-_fisk",
+    "distributionSource": "https://snl.no/karpe_-_fisk",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_piggskate": {
+    "latin": "Raja clavata",
+    "distribution": "Fra Svartehavet og Middelhavet til Island og Kvitsjøen; norskekysten, på bløtbunn 20–300 m.",
+    "biologySource": "https://snl.no/piggskate",
+    "distributionSource": "https://snl.no/piggskate",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_kloskate": {
+    "latin": "Amblyraja radiata",
+    "size": "Opptil 100 cm / 17 kg",
+    "distribution": "Nordlige Atlanterhav; vanlig langs norskekysten på 20–400 m dyp.",
+    "diet": "Fisk og krepsdyr.",
+    "biologySource": "https://snl.no/kloskate",
+    "distributionSource": "https://snl.no/kloskate",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_rundskate": {
+    "latin": "Rajella fyllae",
+    "distribution": "Kontinentalskråningen i Nord-Atlanteren fra Nova Scotia via Grønland til Barentshavet og sørover til Skagerrak.",
+    "biologySource": "https://snl.no/rundskate",
+    "distributionSource": "https://snl.no/rundskate",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_spisskate": {
+    "latin": "Dipturus oxyrinchus",
+    "size": "Opptil 1,5 m",
+    "distribution": "Fra Middelhavet og Nord-Afrika til Færøyene og Finnmark; ofte dypere enn 200 m.",
+    "biologySource": "https://snl.no/spisskate",
+    "distributionSource": "https://snl.no/spisskate",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1505"
+    }
+  },
+  "emne_fauna_svartskate": {
+    "latin": "Dipturus nidarosiensis",
+    "size": "Opptil 2 m",
+    "distribution": "Dypt vann i nordlige Atlanterhav; kjent fra blant annet Trondheimsfjorden. Utbredelsen er ufullstendig kjent.",
+    "biologySource": "https://snl.no/svartskate",
+    "distributionSource": "https://snl.no/svartskate",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_gulringskate": {
+    "latin": "Dipturus batis",
+    "distribution": "Nordøst-Atlantisk art; norsk forekomst var ikke dokumentert i rødlistevurderingen fra 2021.",
+    "biologySource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/34844",
+    "distributionSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/34844",
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/34844"
+    }
+  },
+  "emne_fauna_storskate": {
+    "latin": "Dipturus intermedius",
+    "size": "Opptil 2,4 m / 100 kg",
+    "distribution": "Nordøstlige Atlanterhav; svært sjelden i norske farvann.",
+    "diet": "Hovedsakelig fisk, også andre skater.",
+    "biologySource": "https://snl.no/storskate",
+    "distributionSource": "https://snl.no/storskate",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "CR",
+      "label": "Kritisk truet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/28490"
+    }
+  },
+  "emne_fauna_vanlig_ulke": {
+    "latin": "Myoxocephalus scorpius",
+    "distribution": "Norske kystfarvann; ofte 0–25 m, i nord også dypere.",
+    "diet": "Småfisk, krepsdyr og børstemark.",
+    "biologySource": "https://snl.no/vanlig_ulke",
+    "distributionSource": "https://snl.no/vanlig_ulke",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_dvergulke": {
+    "latin": "Taurulus bubalis",
+    "size": "Opptil 17 cm",
+    "distribution": "Fra Biscaya til Murmansk og lokalt i Middelhavet; langs hele norskekysten på grunt vann.",
+    "biologySource": "https://snl.no/dvergulke",
+    "distributionSource": "https://snl.no/dvergulke",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_hornulke": {
+    "latin": "Myoxocephalus quadricornis",
+    "size": "Opptil 10 cm i Mjøsa, 35 cm i Østersjøen og 60 cm ved Alaska",
+    "distribution": "Arktiske kyststrøk, nordlige Østersjøen og enkelte innsjøer; i Norge Mjøsa og Store Le.",
+    "biologySource": "https://snl.no/hornulke",
+    "distributionSource": "https://snl.no/hornulke",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_glattulke": {
+    "latin": "Gymnocanthus tricuspis",
+    "size": "Opptil 21 cm i Norge; 30 cm ved Grønland",
+    "distribution": "Sirkumpolar arktisk art; fåtallig ved Finnmark, vanlig ved Svalbard, 10–240 m dyp.",
+    "biologySource": "https://snl.no/glattulke",
+    "distributionSource": "https://snl.no/glattulke",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_rognkjeks": {
+    "latin": "Cyclopterus lumpus",
+    "size": "Hunner opptil 60 cm / 10 kg; hanner opptil 30 cm",
+    "distribution": "Begge sider av Nord-Atlanteren og Østersjøen; langs hele norskekysten.",
+    "biologySource": "https://snl.no/rognkjeks",
+    "distributionSource": "https://snl.no/rognkjeks",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/2374"
+    }
+  },
+  "emne_fauna_slimaal": {
+    "latin": "Myxine glutinosa",
+    "distribution": "Nordlige Atlanterhav; vanlig langs norskekysten på mudderbunn fra ca. 30 til 1200 m.",
+    "diet": "Blant annet døde og svekkede fisk.",
+    "biologySource": "https://snl.no/slim%C3%A5l",
+    "distributionSource": "https://snl.no/slim%C3%A5l",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_havnioye": {
+    "latin": "Petromyzon marinus",
+    "distribution": "Større norske elver, særlig fra svenskegrensen til Midt-Norge; vandrer mellom ferskvann og hav.",
+    "biologySource": "https://snl.no/havni%C3%B8ye",
+    "distributionSource": "https://snl.no/havni%C3%B8ye",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_elvenioye": {
+    "latin": "Lampetra fluviatilis",
+    "distribution": "Sørøstlige Norge vest til Bergenstraktene; bekker, elver, innsjøer og kystområder.",
+    "diet": "Voksne suger blod og kroppsvæske fra fisk.",
+    "biologySource": "https://snl.no/elveni%C3%B8ye",
+    "distributionSource": "https://snl.no/elveni%C3%B8ye",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7071"
+    }
+  },
+  "emne_fauna_bekkenioye": {
+    "latin": "Lampetra planeri",
+    "size": "Vanligvis 10–20 cm",
+    "distribution": "Lever i bekker og øvre elvepartier; gjennomfører hele livssyklusen i ferskvann.",
+    "diet": "Larver filtrerer mikroorganismer og organisk materiale; voksne tar ikke til seg næring.",
+    "biologySource": "https://snl.no/bekkeni%C3%B8ye",
+    "distributionSource": "https://snl.no/bekkeni%C3%B8ye",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_arktisk_nioye": {
+    "latin": "Lethenteron camtschaticum",
+    "size": "Opptil 30 cm vest i utbredelsesområdet; over 60 cm ved Japan",
+    "distribution": "Nordlige områder; i Norge kjent fra Pasvikelva.",
+    "diet": "Havvandrende individer lever parasittisk på fisk.",
+    "biologySource": "https://snl.no/arktisk_ni%C3%B8ye",
+    "distributionSource": "https://snl.no/arktisk_ni%C3%B8ye",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "VU",
+      "label": "Sårbar (nedgradert)",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11973"
+    }
+  },
+  "emne_fauna_nebbskate": {
+    "latin": "Leucoraja fullonica",
+    "distribution": "Historisk fra Madeira og Marokko til Murmanskkysten; nå svært sjelden i norske farvann.",
+    "biologySource": "https://snl.no/nebbskate",
+    "distributionSource": "https://snl.no/nebbskate",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "CR",
+      "label": "Kritisk truet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22391"
+    }
+  },
+  "emne_fauna_isskate": {
+    "latin": "Amblyraja hyperborea",
+    "size": "Under 1 m",
+    "distribution": "Kaldt, dypt vann i blant annet Norskehavet og Barentshavet; i Norskehavet 300–2000 m.",
+    "biologySource": "https://snl.no/isskate",
+    "distributionSource": "https://snl.no/isskate",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_flekkskate": {
+    "latin": "Raja montagui",
+    "distribution": "Kystnære havområder; kan finnes ned til omkring 500 m. Ikke egnet for norsk rødlistevurdering i 2021.",
+    "diet": "Krepsdyr.",
+    "biologySource": "https://snl.no/flekkskate",
+    "distributionSource": "https://snl.no/flekkskate",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26070"
+    }
+  }
 
 };
 function factLink(parent,label,url){
