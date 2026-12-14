@@ -37,10 +37,10 @@ jobs:
       - run: node scripts/audit-events.mjs
       - run: node scripts/discover-events.mjs
       - name: Discover structured event candidates
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source'
         run: node scripts/discover-events.mjs --live
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v15-multi-source'
         with:
           name: events-source-review
           path: events-source-review.json
