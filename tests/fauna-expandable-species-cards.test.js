@@ -49,7 +49,7 @@ test("interactive species dialog expands, answers and closes without writing col
  const ids=["natureGrid","natureStats","natureCount","natureSearch","natureMessage","natureMore","natureDialog","natureDetails","natureExpand","natureClose","natureMenuToggle","natureMenu"];
  const elements=Object.fromEntries(ids.map(x=>[x,new Element()]));
  document={body:{dataset:{natureKind:"fauna"}},activeElement:null,getElementById:k=>elements[k]||null,createElement:t=>new Element(t),createDocumentFragment:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
- const fish=[{id:"emne_fauna_pukkellaks",title:"Pukkellaks",latin:"Oncorhynchus gorbuscha",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_kanadaroye",title:"Kanadarøye",latin:"Salvelinus namaycush",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_suter",title:"Suter",latin:"Tinca tinca",taxonomy:{familie:"Tincidae"}},{id:"emne_fauna_havsil",title:"Havsil",latin:"Ammodytes marinus",taxonomy:{familie:"Ammodytidae"}},{id:"emne_fauna_lake",title:"Lake",latin:"Lota lota",taxonomy:{familie:"Lotidae"}},{id:"emne_fauna_al",title:"Ål",latin:"Anguilla anguilla",taxonomy:{familie:"Anguillidae"}},{id:"emne_fauna_roye",title:"Røye",latin:"Salvelinus alpinus",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
+ const fish=[{id:"emne_fauna_kveite",title:"Kveite",latin:"Hippoglossus hippoglossus",taxonomy:{familie:"Pleuronectidae"}},{id:"emne_fauna_polartorsk",title:"Polartorsk",latin:"Boreogadus saida",taxonomy:{familie:"Gadidae"}},{id:"emne_fauna_regnbueorret",title:"Regnbueørret",latin:"Oncorhynchus mykiss",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_pukkellaks",title:"Pukkellaks",latin:"Oncorhynchus gorbuscha",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_kanadaroye",title:"Kanadarøye",latin:"Salvelinus namaycush",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_suter",title:"Suter",latin:"Tinca tinca",taxonomy:{familie:"Tincidae"}},{id:"emne_fauna_havsil",title:"Havsil",latin:"Ammodytes marinus",taxonomy:{familie:"Ammodytidae"}},{id:"emne_fauna_lake",title:"Lake",latin:"Lota lota",taxonomy:{familie:"Lotidae"}},{id:"emne_fauna_al",title:"Ål",latin:"Anguilla anguilla",taxonomy:{familie:"Anguillidae"}},{id:"emne_fauna_roye",title:"Røye",latin:"Salvelinus alpinus",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
  const storage={getItem:()=>JSON.stringify({collected:{fauna:["anchovy"]}}),setItem:()=>{throw Error("collection write");}};
  const ctx={document,window:{addEventListener(){}},localStorage:storage,Element,HTMLElement:Element,console,fetch:async p=>({ok:true,json:async()=>p==="data/runtime/nature-all.json"?{groups:{fauna:["data/runtime/nature-all/test.json"]}}:fish})};
  vm.runInNewContext(js,ctx);
@@ -124,6 +124,21 @@ test("interactive species dialog expands, answers and closes without writing col
  const lakeTrout=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Kanadarøye, ikke samlet");
  assert.ok(lakeTrout);lakeTrout.emit("click");
  assert.ok(find(elements.natureDetails,x=>x.textContent==="HI – Høy risiko"));
+ elements.natureClose.emit("click");
+ const halibut=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Kveite, ikke samlet");
+ assert.ok(halibut);halibut.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Dokumentert ca. 38 år; maksimum anslått til ca. 50 år"));
+ elements.natureClose.emit("click");
+ const polarCod=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Polartorsk, ikke samlet");
+ assert.ok(polarCod);polarCod.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="EN"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/6475"));
+ elements.natureClose.emit("click");
+ const rainbow=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Regnbueørret, ikke samlet");
+ assert.ok(rainbow);rainbow.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="HI – Høy risiko"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/fremmedartslista/2023/1762"));
+
 
 
 
