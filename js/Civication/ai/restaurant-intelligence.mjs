@@ -27,3 +27,23 @@ export function chooseSyntheticDish(e,preferences,maxPriceOre,memory=[]){
  const score=d=>d.foodTags.filter(t=>p.preferredTags.includes(t)).length*2+Math.min(3,memory.filter(m=>m.kind==='meal-choice'&&m.dishId===d.id&&m.placeId===e.placeId&&m.outcome==='completed').length);
  return e.syntheticMenu.filter(d=>d.priceOre<=maxPriceOre&&!d.foodTags.some(t=>p.avoidTags.includes(t))).sort((a,b)=>score(b)-score(a)||a.priceOre-b.priceOre||cmp(a.id,b.id))[0]??null;
 }
+
+// Fysen's restaurant-specific endpoint uses items (not search's results).
+// Accept a complete sequence from one immutable response snapshot, never a partial menu.
+// A source snapshot ID is not an independent cryptographic verification.
+export function reviewRestaurantMenuPages(pages,{restaurantSlug,asOfDate}={}){
+ if(!Array.isArray(pages)||pages.length===0||!text(restaurantSlug)||!/^\d{4}-\d{2}-\d{2}$/.test(asOfDate))throw Error('invalid menu pages');
+ const first=pages[0]?.response,identity=first?.restaurant;
+ if(first?.source!=='verified-menu-archive'||first.realtime!==false||!identity||identity.slug!==restaurantSlug||identity.city?.toLowerCase()!=='oslo'||!text(identity.name)||!text(identity.address)||!int(first.count)||first.count===0||first.count>50000||!/^([a-f0-9]{64})$/.test(first.snapshotId??''))throw Error('invalid menu identity');
+ const same=r=>r?.slug===identity.slug&&r.name===identity.name&&r.address===identity.address&&r.city===identity.city;
+ let expected=0;const items=[];
+ for(let i=0;i<pages.length;i++){
+  const {offset,response:r}=pages[i]??{};
+  if(offset!==expected||r?.source!==first.source||r.realtime!==false||r.snapshotId!==first.snapshotId||r.archiveDate!==first.archiveDate||r.lastRefreshAt!==first.lastRefreshAt||r.count!==first.count||!same(r.restaurant)||!Array.isArray(r.items)||r.items.length===0||r.items.length>50||!r.items.every(d=>same(d?.restaurant)))throw Error('inconsistent menu page');
+  items.push(...r.items);expected+=r.items.length;
+  if(expected>first.count||r.nextOffset!==(expected<first.count?expected:null)||i<pages.length-1&&r.nextOffset===null)throw Error('invalid menu pagination');
+ }
+ if(expected!==first.count)throw Error('incomplete menu snapshot');
+ const rows=reviewArchivedMenu({source:first.source,realtime:false,archiveDate:first.archiveDate,results:items},{restaurantSlug,asOfDate});
+ return {restaurant:{...identity},snapshotId:first.snapshotId,archiveDate:first.archiveDate,observedRows:items.length,reviewedRows:rows.length,excludedOrDuplicateRows:items.length-rows.length,rows,status:'historical_price_review_only',availability:'unknown',activationAllowed:false};
+}
