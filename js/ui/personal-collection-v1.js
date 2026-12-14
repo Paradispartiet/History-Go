@@ -644,7 +644,10 @@
       "arendal_stasjon",
       "grimstad_stasjon_grimstadbanen",
       "audnedal_stasjon_lyngdal",
-      "oslo_s"
+      "oslo_s",
+      "otta_stasjon_gudbrandsdalen",
+      "notodden_stasjon_industriarv",
+      "norsk_jernbanemuseum_hamar"
     ]
   },
   {
