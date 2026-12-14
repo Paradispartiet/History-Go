@@ -187,6 +187,81 @@ export function auditHistoricalEventCandidates(activePlaces, candidatePlace) {
  return {count:events.length,unique:new Set(ids).size===ids.length,collisions,valid,passed:events.length===2&&new Set(ids).size===2&&!collisions.length&&valid};
 }
 
+// Disposable Brands overlay. The church's prior two memberships are preserved;
+// only the documented source and new place association are appended.
+const BRAND_MASTER="data/brands/brands_master.json", BRAND_MAP="data/brands/brands_by_place.json";
+const brandPlanPath="docs/research/akerselva-nine-sites-20261210/brand-materialization-v84.json";
+const normBrand=x=>String(x||"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+export function brandIdentityHits(candidate,records){
+ const keys=new Set([candidate.id,candidate.name,...(candidate.aliases||[])].map(normBrand).filter(Boolean));
+ return records.filter(r=>[r?.id,r?.name,...(r?.aliases||[])].map(normBrand).some(x=>x&&keys.has(x)));
+}
+function probeBrands(targets,activePlaces,oldPayloadHashes){
+ const originalMaster=fs.readFileSync(path.join(ROOT,BRAND_MASTER)),originalMap=fs.readFileSync(path.join(ROOT,BRAND_MAP));
+ const result={status:"temporary_brand_registry_probe",publication_allowed:false,targets:[],commands:[]};
+ const checked=args=>{const r=run(args);result.commands.push(r);ensure(r.status===0,args.join(" ")+" failed")};
+ const write=(f,v)=>fs.writeFileSync(path.join(ROOT,f),JSON.stringify(v,null,2)+"\n");
+ try{
+  const plan=read(brandPlanPath),master=read(BRAND_MASTER),mapping=read(BRAND_MAP),actors=Object.values(read("data/brands/actors_by_place.json")).flat();
+  const embedded=activePlaces.flatMap(p=>[...(Array.isArray(p.brands)?p.brands:[]),...(Array.isArray(p.brand)?p.brand:[])]).filter(x=>x&&typeof x==="object");
+  const existing=[...master,...actors,...embedded], beforeCount=master.length, expected=new Map();
+  const church=master.find(b=>b.id===plan.reuse.id);
+  ensure(church&&master.filter(b=>b.id===church.id).length===1,"church identity");
+  ensure(!actors.some(b=>b.id===church.id),"church actor collision");
+  const previousChurch=JSON.parse(JSON.stringify(church));
+  const oldChurchPlaces=Object.entries(mapping).filter(([id,ids])=>ids.includes(church.id)).map(([id])=>id);
+  const priorChurchPayloads=new Map(oldChurchPlaces.map(id=>[id,read(payloadFor(id))]));
+  const addMapping=(placeId,id)=>{
+   ensure(targets.some(t=>t.id===placeId)&&!mapping[placeId],"target mapping already exists "+placeId);
+   mapping[placeId]=[id];
+  };
+  const validateLogo=record=>{
+   ensure(record.logo&&exists(record.logo)&&record.imageMeta?.sourcePage&&record.imageMeta?.rightsBasis&&record.imageMeta?.usageContext==="referential_identification"&&record.imageMeta?.noEndorsement===true&&!record.imageMeta?.generated&&!record.imageMeta?.reconstructed,"logo provenance "+record.id);
+   if(record.imageMeta.sha256)ensure(digest(record.logo)===record.imageMeta.sha256,"logo bytes "+record.id);
+  };
+  for(const record of plan.recordCandidates){
+   const hits=brandIdentityHits(record,existing);
+   ensure(!hits.length,"candidate identity collision "+record.id);
+   validateLogo(record);
+   ensure(record.place_ids.length===1,"candidate place scope");
+   const materialized={...record,state:"catalog",status:"active",verification:"verified",verified_at:"2026-12-14"};
+   master.push(materialized);existing.push(materialized);
+   addMapping(record.place_ids[0],record.id);expected.set(record.place_ids[0],materialized);
+  }
+  validateLogo(church);
+  church.place_ids=[...new Set([...church.place_ids,plan.reuse.placeId])];
+  church.source_urls=[...new Set([...church.source_urls,...plan.reuse.recordCandidate.source_urls])];
+  addMapping(plan.reuse.placeId,church.id);expected.set(plan.reuse.placeId,church);
+  ensure(master.length===beforeCount+2&&new Set(master.map(x=>x.id)).size===master.length,"brand master delta");
+  write(BRAND_MASTER,master);write(BRAND_MAP,mapping);
+  checked(["run","place-open:build"]);checked(["run","place-open:check"]);
+  for(const [placeId,record] of expected){
+   const rows=read(payloadFor(placeId)).brands||[];
+   const exact=rows.length===1&&canonical(rows[0])===canonical(record);
+   result.targets.push({placeId,brandId:record.id,exact,logo:record.logo});
+   ensure(exact,"brand payload parity "+placeId);
+  }
+  for(const [id,prior] of priorChurchPayloads){
+   const updated=read(payloadFor(id));
+   ensure((prior.brands||[]).some(x=>canonical(x)===canonical(previousChurch)),"prior church membership "+id);
+   const wanted={...prior,brands:prior.brands.map(x=>x.id===church.id?church:x)};
+   ensure(canonical(updated)===canonical(wanted),"unrelated church payload mutation "+id);
+  }
+  result.existingPayloadsPreserved=[...oldPayloadHashes].every(([id,hash])=>priorChurchPayloads.has(id)||digest(payloadFor(id))===hash);
+  ensure(result.existingPayloadsPreserved,"unrelated brand payload changed");
+  result.priorChurchMemberships=oldChurchPlaces;
+  result.masterBefore=beforeCount;result.masterAfter=master.length;
+  result.logoCoverage=result.targets.length===3&&result.targets.every(x=>x.exact&&exists(x.logo));
+  result.passed=result.logoCoverage;
+ }catch(e){result.passed=false;result.error=e.stack||String(e)}
+ finally{
+  fs.writeFileSync(path.join(ROOT,BRAND_MASTER),originalMaster);fs.writeFileSync(path.join(ROOT,BRAND_MAP),originalMap);
+  const restore=run(["run","place-open:build"]);result.commands.push(restore);
+  result.restored=restore.status===0&&fs.readFileSync(path.join(ROOT,BRAND_MASTER)).equals(originalMaster)&&fs.readFileSync(path.join(ROOT,BRAND_MAP)).equals(originalMap)&&[...oldPayloadHashes].every(([id,hash])=>exists(payloadFor(id))&&digest(payloadFor(id))===hash);
+ }
+ return result;
+}
+
 function main(){
  ensure(process.env.GITHUB_ACTIONS==="true"&&process.env.AKERSELVA_DISPOSABLE_PREVIEW==="1"&&process.env.RUNNER_TEMP,"disposable CI only");
  const out=path.resolve(process.env.RUNNER_TEMP,"akerselva-place-preview");
@@ -205,7 +280,7 @@ function main(){
    targets.push({id,cat,file,source:p,sourceHash:digest("data/"+file)});
   }
   const folkebad=targets.find(t=>t.id==="sagene_folkebad").source;
-  const activePlaces=manifest.files.flatMap(f=>{const p=read("data/"+f);return Array.isArray(p)?p:[p]});
+  const activePlaces=manifest.files.flatMap(f=>{const p=read("data/"+f);return Array.isArray(p)?p:Array.isArray(p?.places)?p.places:[p]});
   report.stages.historicalEventIdentity=auditHistoricalEventCandidates(activePlaces,folkebad);
   ensure(report.stages.historicalEventIdentity.passed,"historical event identity or metadata");
   for(const event of folkebad.historical_events){
@@ -231,6 +306,7 @@ function main(){
     report.targets.push(result);
    }
    report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved","historicalEventsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
+   if(report.technical_pass){report.stages.brandsPreview=probeBrands(targets,activePlaces,oldPayloadHashes);report.technical_pass=report.stages.brandsPreview.passed&&report.stages.brandsPreview.restored;}
    if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored&&report.stages.peoplePreview.attributionsRestored;}
    if(!report.technical_pass)process.exitCode=1;
   }finally{fs.writeFileSync(path.join(ROOT,MANIFEST),beforeManifest)}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {checkIndex,checkPeopleDelta,compareAttributions,auditHistoricalEventCandidates} from "../scripts/simulate-akerselva-place-preview.mjs";
+import {checkIndex,checkPeopleDelta,compareAttributions,auditHistoricalEventCandidates,brandIdentityHits} from "../scripts/simulate-akerselva-place-preview.mjs";
 test("place preview detects loss, duplicate candidate and old row mutation",()=>{
  const old=[{id:"old",lat:1},{id:"old",lat:2}],targets=[{id:"new"}];
  const ok=checkIndex(old,[...old,{id:"new"}],targets);
@@ -38,4 +38,11 @@ test("historical event audit rejects duplicate IDs, wrong ownership and missing 
  assert.equal(auditHistoricalEventCandidates([],{...place,historical_events:[place.historical_events[0],place.historical_events[0]]}).passed,false);
  assert.equal(auditHistoricalEventCandidates([],{...place,historical_events:[{...place.historical_events[0],physicalEventAtPlace:false},place.historical_events[1]]}).passed,false);
  assert.equal(auditHistoricalEventCandidates([],{...place,historical_events:[{...place.historical_events[0],imageMeta:{}},place.historical_events[1]]}).passed,false);
+});
+
+test("brand identity audit detects normalized names and aliases without accepting unrelated brands",()=>{
+ const candidate={id:"bjoelsen_skoles_musikkorps",name:"Bjølsen Skoles Musikkorps",aliases:["BSMK"]};
+ assert.equal(brandIdentityHits(candidate,[{id:"other",name:"Other"}]).length,0);
+ assert.equal(brandIdentityHits(candidate,[{id:"old",aliases:["bsmk"]}]).length,1);
+ assert.equal(brandIdentityHits(candidate,[{id:"bjoelsen_skoles_musikkorps"}]).length,1);
 });
