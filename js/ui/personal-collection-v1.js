@@ -440,6 +440,516 @@
     }, 1250);
   }
 
+
+  // Thematic collections use canonical place IDs and existing progress only.
+  const COLLECTORS = [
+  {
+    "id": "stavkirker",
+    "label": "Stavkirkesamler",
+    "icon": "⛪",
+    "description": "Alle 28 bevarte stavkirker i Norge, etter Riksantikvarens oversikt.",
+    "ids": [
+      "nore_stavkirke",
+      "uvdal_stavkirke",
+      "rollag_stavkirke",
+      "flesberg_stavkirke",
+      "torpo_stavkirke",
+      "ringebu_stavkirke",
+      "lom_stavkirke",
+      "hegge_stavkirke",
+      "reinli_stavkirke",
+      "lomen_stavkirke",
+      "oye_stavkirke",
+      "hedalen_stavkirke",
+      "garmo_stavkirke_maihaugen",
+      "hoyjord_stavkirke",
+      "heddal_stavkirke",
+      "eidsborg_stavkirke",
+      "gol_stavkirke_bygdoy"
+    ],
+    "target": 28,
+    "source": "https://riksantikvaren.no/arbeidsomrader/stavkirker",
+    "pendingEntries": [
+      {
+        "id": "borgund_stavkirke",
+        "name": "Borgund stavkirke",
+        "municipality": "Lærdal",
+        "county": "Vestland",
+        "source": "https://snl.no/Borgund_stavkirke"
+      },
+      {
+        "id": "grip_stavkirke",
+        "name": "Grip stavkirke",
+        "municipality": "Kristiansund",
+        "county": "Møre og Romsdal",
+        "source": "https://snl.no/Grip_stavkirke"
+      },
+      {
+        "id": "haltdalen_stavkirke",
+        "name": "Haltdalen stavkirke",
+        "municipality": "Trondheim",
+        "county": "Trøndelag",
+        "source": "https://snl.no/Haltdalen_stavkirke"
+      },
+      {
+        "id": "hopperstad_stavkirke",
+        "name": "Hopperstad stavkirke",
+        "municipality": "Vik",
+        "county": "Vestland",
+        "source": "https://snl.no/Hopperstad_stavkirke"
+      },
+      {
+        "id": "hore_stavkirke",
+        "name": "Høre stavkirke",
+        "municipality": "Vang",
+        "county": "Innlandet",
+        "source": "https://snl.no/H%C3%B8re_stavkirke"
+      },
+      {
+        "id": "kaupanger_stavkirke",
+        "name": "Kaupanger stavkirke",
+        "municipality": "Sogndal",
+        "county": "Vestland",
+        "source": "https://snl.no/Kaupanger_stavkirke"
+      },
+      {
+        "id": "kvernes_stavkirke",
+        "name": "Kvernes stavkirke",
+        "municipality": "Averøy",
+        "county": "Møre og Romsdal",
+        "source": "https://snl.no/Kvernes_stavkirke"
+      },
+      {
+        "id": "rodven_stavkirke",
+        "name": "Rødven stavkirke",
+        "municipality": "Rauma",
+        "county": "Møre og Romsdal",
+        "source": "https://snl.no/R%C3%B8dven_stavkirke"
+      },
+      {
+        "id": "roldal_stavkirke",
+        "name": "Røldal stavkirke",
+        "municipality": "Ullensvang",
+        "county": "Vestland",
+        "source": "https://snl.no/R%C3%B8ldal_stavkirke"
+      },
+      {
+        "id": "undredal_stavkirke",
+        "name": "Undredal stavkirke",
+        "municipality": "Aurland",
+        "county": "Vestland",
+        "source": "https://snl.no/Undredal_stavkirke"
+      },
+      {
+        "id": "urnes_stavkirke",
+        "name": "Urnes stavkirke",
+        "municipality": "Luster",
+        "county": "Vestland",
+        "source": "https://snl.no/Urnes_stavkirke"
+      }
+    ]
+  },
+  {
+    "id": "groundhopper",
+    "label": "Groundhopper",
+    "icon": "⚽",
+    "description": "Idrettsarenaer i Groundhopper-registeret.",
+    "groundhopper": true
+  },
+  {
+    "id": "festninger",
+    "label": "Festningssamler",
+    "icon": "🏰",
+    "description": "Festninger og historiske forsvarsanlegg i denne samlingen.",
+    "ids": [
+      "akershus_festning",
+      "oscarsborg_festning",
+      "fredriksten_festning",
+      "fredrikstad_festning_gamlebyen",
+      "basmo_festning",
+      "kongsvinger_festning",
+      "christiansholm_festning_kristiansand",
+      "bohus_festning_bagaholmen"
+    ]
+  },
+  {
+    "id": "museer",
+    "label": "Museumssamler",
+    "icon": "🏛️",
+    "description": "Museer i den første kuraterte samlingen.",
+    "ids": [
+      "gamle_hvam_museum",
+      "nannestad_bygdemuseum",
+      "borgarsyssel_museum_olavsbyen",
+      "moss_mollebyen_industri",
+      "folkenborg_museum",
+      "nes_lensemuseum",
+      "hallingdal_museum_nesbyen",
+      "drammen_museum_marienlyst",
+      "dagali_museum",
+      "aal_bygdamuseum",
+      "gol_bygdemuseum",
+      "norsk_skogmuseum_elverum",
+      "lesja_bygdemuseum",
+      "tolga_os_museum",
+      "hadeland_folkemuseum",
+      "norsk_vegmuseum_oyer",
+      "finnetunet_skogfinsk_museum",
+      "valdres_folkemuseum_fagernes",
+      "tynset_bygdemuseum",
+      "eidskog_museum_almenninga",
+      "rendalen_bygdemuseum",
+      "skjaak_bygdamuseum",
+      "stenberg_toten_museum",
+      "solor_museum_flisa",
+      "blokkodden_villmarksmuseum",
+      "husantunet_alvdal_bygdemuseum",
+      "koppangtunet_stor_elvdal",
+      "land_museum_dokka",
+      "kistefos_tresliperi_jevnaker",
+      "jutulheimen_vagaa_bygdamuseum",
+      "larvik_museum_verksgarden",
+      "preus_museum_horten",
+      "vest_telemark_museum_eidsborg",
+      "tinn_museum_austbygde",
+      "kuben_aust_agder_museum",
+      "mollenborg_kanonmuseum_kristiansand",
+      "lista_museum_vanse",
+      "bygland_museum",
+      "mandal_museum_andorsengarden",
+      "flekkefjord_museum",
+      "lillesand_by_og_sjofartsmuseum",
+      "risor_museum",
+      "arendal_sjofartsmuseum",
+      "lindesnes_bygdemuseum",
+      "egge_gard_steinkjer",
+      "nasjonalmuseet",
+      "munch_museet",
+      "astrup_fearnley",
+      "naturhistorisk_museum",
+      "teknisk_museum",
+      "nordisk_bibelmuseum",
+      "norges_hjemmefrontmuseum",
+      "flop_museum",
+      "norsk_folkemuseum",
+      "norsk_maritimt_museum",
+      "historisk_museum",
+      "vigelandmuseet",
+      "jodisk_museum_oslo",
+      "ibsen_museum_teater",
+      "ekebergparken_museum"
+    ]
+  },
+  {
+    "id": "fyr",
+    "label": "Fyrsamler",
+    "icon": "💡",
+    "description": "Fyr og fyrstasjoner langs kysten.",
+    "ids": [
+      "homlungen_fyr",
+      "faerder_fyr",
+      "lindesnes_fyr",
+      "lista_fyr",
+      "ryvingen_fyr_mandal",
+      "oksoy_fyr_kristiansand",
+      "gronningen_fyr_kristiansand",
+      "torungen_fyr_arendal",
+      "homborsund_fyr_grimstad"
+    ]
+  },
+  {
+    "id": "domkirker",
+    "label": "Domkirkesamler",
+    "icon": "⛪",
+    "description": "Domkirker i den første kuraterte samlingen.",
+    "ids": [
+      "oslo_domkirke",
+      "tonsberg_domkirke",
+      "kristiansand_domkirke_byhistorie"
+    ]
+  },
+  {
+    "id": "jernbane",
+    "label": "Jernbanesamler",
+    "icon": "🚂",
+    "description": "Jernbanestasjoner, museumsbaner og jernbaneminner i pilotregisteret.",
+    "ids": [
+      "nationaltheatret_stasjon",
+      "kornsjo_grensestasjon",
+      "kroderbanen_kroderen_stasjon",
+      "vikersund_stasjon_randsfjordbanen",
+      "hamar_stasjon_jernbanebyen",
+      "eina_stasjon_totenbanen",
+      "fagernes_stasjon_valdresbanen",
+      "lillehammer_stasjon",
+      "dombas_stasjon_jernbaneknutepunkt",
+      "kongsvinger_stasjon_grensebanen",
+      "elverum_stasjon_jernbanemiljo",
+      "tynset_stasjon_rorosbanen",
+      "stange_stasjon_dovrebanen",
+      "gran_stasjon_gjovikbanen",
+      "lena_stasjon_totenbanen",
+      "reinsvoll_stasjon_totenbanen",
+      "dokka_stasjon_valdresbanen",
+      "skarnes_stasjon_kongsvingerbanen",
+      "skreia_stasjon_totenbanen",
+      "flisa_stasjon_solorbanen",
+      "os_stasjon_rorosbanen",
+      "horten_stasjon_vestfoldbanen",
+      "tonsberg_stasjon_vestfoldbanen",
+      "sandefjord_stasjon_vestfoldbanen",
+      "larvik_stasjon_vestfoldbanen",
+      "rjukanbanen_rjukan_stasjon",
+      "tinnoset_stasjon_tinnosbanen",
+      "mael_stasjon_rjukanbanen",
+      "kragero_stasjon_kragerobanen",
+      "treungen_stasjon_treungenbanen",
+      "bo_stasjon_sorlandsbanen",
+      "nelaug_stasjon_amli",
+      "kristiansand_stasjon",
+      "arendal_stasjon",
+      "grimstad_stasjon_grimstadbanen",
+      "audnedal_stasjon_lyngdal",
+      "oslo_s",
+      "otta_stasjon_gudbrandsdalen",
+      "notodden_stasjon_industriarv",
+      "norsk_jernbanemuseum_hamar"
+    ]
+  },
+  {
+    "id": "slott",
+    "label": "Slottssamler",
+    "icon": "🏰",
+    "description": "Historiske slott i pilotregisteret.",
+    "ids": [
+      "slottet",
+      "kalmar_slott",
+      "akershus_slott"
+    ]
+  },
+  {
+    "id": "skulpturer",
+    "label": "Skulptursamler",
+    "icon": "🗿",
+    "description": "Offentlige skulpturer og skulpturparker i pilotregisteret.",
+    "ids": [
+      "tigeren",
+      "ekebergparken",
+      "alf_proysen_statue_nittedal",
+      "camilla_collett_statue",
+      "henrik_wergeland_statue",
+      "sigrid_undset_statue",
+      "skulptursonen_ovre_slottsgate",
+      "klosterenga_skulpturpark"
+    ]
+  }
+];
+  function collectorRows(def, places, visited, groundVisits) {
+  const seen = new Set();
+  const members = new Set([...(def.ids || []), ...(def.pendingEntries || []).map(entry=>entry.id)]);
+  return places.filter(p => {
+    if (!p?.id || seen.has(p.id) || !(def.groundhopper ? p.groundhopper === true : members.has(p.id))) return false;
+    seen.add(p.id);
+    return true;
+  }).map(p => ({place:p,visited:visited.has(p.id) || (def.groundhopper === true && groundVisits.has(p.id))}))
+    .sort((a,b)=> Number(b.visited)-Number(a.visited) || String(a.place.name || a.place.id).localeCompare(String(b.place.name || b.place.id),"nb"));
+}
+  const collectorRendered = new WeakMap();
+  let collectorMap = null;
+  let collectorLoading = null;
+  let collectorPlaces = null;
+  let collectorDialog = null;
+  function collectorState() {
+    const visited = new Set(progressRows("visited_places").map(row => row.id));
+    const stats = readJson("hg_groundhopper_stats_v1", {});
+    const groundVisits = new Set(list(stats?.visited_groundhopper_places).map(row =>
+      s(typeof row === "object" ? row?.placeId || row?.place_id || row?.id : row)).filter(Boolean));
+    const places = dataRows("PLACES");
+    return {places: places.length ? places : collectorPlaces || [], visited, groundVisits};
+  }
+  function collectorProgress(rows) {
+    return rows.reduce((n,row)=>n+Number(row.visited),0);
+  }
+  function collectorTarget(def, rows) { return Math.max(def.target || 0, rows.length); }
+  function collectorCoverage(def, rows) {
+    return def.target ? rows.length+" av "+def.target+" steder tilgjengelig i History Go" : "Pilotregister · "+rows.length+" steder";
+  }
+  function collectorCards(state, personal = false) {
+    return COLLECTORS.map(def => {
+      const rows = collectorRows(def,state.places,state.visited,state.groundVisits);
+      const done = collectorProgress(rows);
+      const target = collectorTarget(def, rows);
+      if (personal && !done) return "";
+      const displayRows=personal?rows.filter(row=>row.visited):rows;
+      const cover=displayRows.map(({place})=>s(place.cardImage||place.frontImage||place.image)).find(Boolean);
+      const names=displayRows.slice(0,3).map(row=>row.place.name||row.place.id).join(" · ");
+      const preview=names+(displayRows.length>3?" · +"+(displayRows.length-3):"");
+      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
+    }).join("");
+  }
+  function removeCollectorMap() {
+    if (collectorMap) { collectorMap.remove(); collectorMap = null; }
+  }
+  function drawCollectorMap(container, rows) {
+    removeCollectorMap();
+    const valid = rows.filter(({place:p})=>p.lat!=null && p.lon!=null && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lon)) && Math.abs(Number(p.lat))<=90 && Math.abs(Number(p.lon))<=180);
+    if (!global.L || !valid.length) { container.hidden = true; return; }
+    container.hidden = false;
+    try {
+      collectorMap = global.L.map(container,{scrollWheelZoom:false});
+      global.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap contributors",maxZoom:19}).addTo(collectorMap);
+      valid.forEach(({place:p,visited})=>{
+        const link=document.createElement("a");
+        link.textContent=p.name || p.id;
+        link.href="index.html?collectionPlace="+encodeURIComponent(p.id);
+        global.L.circleMarker([Number(p.lat),Number(p.lon)],{radius:7,color:visited?"#21824e":"#666",fillOpacity:visited?0.9:0.45}).addTo(collectorMap).bindPopup(link);
+      });
+      collectorMap.fitBounds(valid.map(({place:p})=>[Number(p.lat),Number(p.lon)]),{padding:[24,24],maxZoom:12});
+      collectorMap.invalidateSize();
+    } catch { removeCollectorMap(); container.hidden=true; }
+  }
+  function openCollector(def, personal = false) {
+    const state=collectorState();
+    const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
+    const done=collectorProgress(rows);
+    const goal=collectorTarget(def,rows);
+    const available = new Set(rows.map(row=>row.place.id));
+    const pending=personal ? [] : (def.pendingEntries || []).filter(entry=>!available.has(entry.id));
+    if (!collectorDialog) {
+      collectorDialog=document.createElement("dialog");
+      collectorDialog.className="hg-collector-dialog";
+      collectorDialog.setAttribute("aria-labelledby","hgCollectorTitle");
+      collectorDialog.addEventListener("close",removeCollectorMap);
+      collectorDialog.addEventListener("click",navigateExplorePlace);
+      document.body.append(collectorDialog);
+    }
+    collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${personal ? done+(done===1?" sted i din samling":" steder i din samling") : esc(def.description)+" · "+done+" av "+goal+" steder besøkt · "+esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
+    if(personal){
+      collectorDialog.querySelector("progress")?.remove();
+      collectorDialog.querySelector(".hg-collector-filters")?.remove();
+      const legend=collectorDialog.querySelector(".muted");
+      if(legend) legend.textContent="Kart og liste viser bare dine besøkte steder.";
+    }
+    const target=collectorDialog.querySelector("[data-collector-list]");
+    const map=collectorDialog.querySelector(".hg-collector-map");
+    function filter(mode) {
+      const visible=rows.filter(row=>mode==="all" || (mode==="visited" ? row.visited : !row.visited));
+      const unavailable=mode==="visited" ? [] : pending;
+      target.innerHTML=visible.map(({place:p,visited})=>`<a class="hg-collector-place" href="index.html?collectionPlace=${encodeURIComponent(p.id)}"><strong>${esc(p.name||p.id)}</strong><span>${visited?"✓ Besøkt":"Ikke besøkt"} · Åpne sted →</span></a>`) .join("") + unavailable.map(entry=>`<article class="hg-collector-place"><strong>${esc(entry.name)}</strong><span>${esc(entry.municipality)} · ${esc(entry.county)}</span><span>Ikke lagt inn i History Go ennå</span><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">Les fagkilden ↗</a></article>`).join("");
+      if(!target.innerHTML) target.innerHTML="<p>Ingen steder i dette utvalget.</p>";
+      collectorDialog.querySelectorAll("[data-collector-filter]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.collectorFilter===mode)));
+      drawCollectorMap(map,visible);
+    }
+    if (!personal && def.source) { const link=document.createElement("a"); link.href=def.source; link.textContent="Kilde til samlingsmålet: Riksantikvaren"; link.target="_blank"; link.rel="noopener noreferrer"; collectorDialog.append(link); }
+    collectorDialog.querySelector("[data-close-collector]").addEventListener("click",()=>collectorDialog.close());
+    collectorDialog.querySelectorAll("[data-collector-filter]").forEach(btn=>btn.addEventListener("click",()=>filter(btn.dataset.collectorFilter)));
+    if (!collectorDialog.open) collectorDialog.showModal();
+    filter(personal ? "visited" : "all");
+  }
+  function renderThemedCollectors() {
+    const state=collectorState();
+    const ready=state.places.length>0;
+    for (const panelId of ["oversikt","samling"]) {
+      const panel=document.querySelector('[data-panel="'+panelId+'"]');
+      if (!panel) continue;
+      let section=panel.querySelector("[data-themed-collectors]");
+      if (!section) {
+        section=document.createElement("section");
+        section.className="profile-section hg-themed-collectors";
+        section.setAttribute("data-themed-collectors","1");
+        section.innerHTML='<div class="section-head"><h2>Mine stedssamlinger</h2><a class="link-small" href="index.html?exploreCollections=1">Utforsk alle samlinger →</a></div><div class="hg-collector-grid" data-collector-grid></div>';
+        const anchor=panel.querySelector(panelId==="oversikt"?"[data-personal-collection-hero]":"[data-collection-overview]");
+        if(anchor) anchor.after(section); else panel.prepend(section);
+        section.addEventListener("error",hideBrokenCollectorCover,true);
+        section.addEventListener("click",event=>{
+          const button=event.target instanceof Element ? event.target.closest("[data-collector-id]") : null;
+          const def=COLLECTORS.find(item=>item.id===button?.getAttribute("data-collector-id"));
+          if(def) openCollector(def,true);
+        });
+      }
+      const grid=section.querySelector("[data-collector-grid]");
+      const html=ready?(collectorCards(state,true)||'<p class="muted">Ingen samlede steder ennå. Finn din første samling i Utforsk.</p>'):'<p class="muted">'+(collectorPlaces===null?"Henter registrerte steder …":"Stedsregisteret er ikke tilgjengelig akkurat nå.")+'</p>';
+      if(grid && collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
+    }
+    if(!ready && !collectorLoading && collectorPlaces===null && global.DataHub?.loadPlacesBase){
+      collectorLoading=Promise.resolve().then(()=>global.DataHub.loadPlacesBase()).then(rows=>{collectorPlaces=Array.isArray(rows)?rows:[];},()=>{collectorPlaces=[];}).finally(renderThemedCollectors);
+    }
+  }
+
+  let directory = null;
+  function hideBrokenCollectorCover(event) {
+    if(event.target instanceof HTMLImageElement && event.target.closest(".hg-collector-cover"))event.target.remove();
+  }
+  function navigateExplorePlace(event) {
+    if(!directory?.open || !global.HGAppRouter?.navigate || !(event.target instanceof Element))return;
+    const link=event.target.closest('a[href^="index.html?collectionPlace="]');
+    if(!link)return;
+    const id=new URLSearchParams(link.getAttribute("href")?.split("?")[1]||"").get("collectionPlace");
+    if(!id)return;
+    event.preventDefault();
+    collectorDialog?.close();
+    directory.close();
+    const toggle=document.getElementById("nearbyExploreToggle");
+    if(toggle?.getAttribute("aria-expanded")==="true")toggle.click();
+    global.HGAppRouter.navigate("#/place/"+encodeURIComponent(id));
+  }
+  function renderExploreDirectory() {
+    if (!directory?.open) return;
+    const grid=directory.querySelector("[data-explore-collector-grid]");
+    if (!grid) return;
+    const state=collectorState();
+    const html=state.places.length?collectorCards(state):collectorPlaces===null?'<p role="status">Henter samlinger og steder …</p>':'<p role="status">Stedsregisteret er ikke tilgjengelig akkurat nå. <button type="button" data-retry-collections>Prøv igjen</button></p>';
+    if(collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
+    const search=directory.querySelector("input");
+    const query=s(search?.value).toLocaleLowerCase("nb");
+    let count=0;
+    grid.querySelectorAll("[data-collector-id]").forEach(node=>{
+      if (!(node instanceof HTMLElement)) return;
+      node.hidden=Boolean(query)&&!s(node.textContent).toLocaleLowerCase("nb").includes(query);
+      if(!node.hidden) count++;
+    });
+    const result=directory.querySelector("[data-explore-collector-count]");
+    if(result)result.textContent=state.places.length?count+" av "+COLLECTORS.length+" samlinger":"";
+  }
+  function openExploreDirectory() {
+    if(!directory){
+      directory=document.createElement("dialog");
+      directory.className="hg-collector-dialog hg-explore-directory";
+      directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.addEventListener("input",renderExploreDirectory);
+      directory.addEventListener("error",hideBrokenCollectorCover,true);
+      directory.addEventListener("click",event=>{
+        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections]") : null;
+        if(!button)return;
+        if(button.hasAttribute("data-close-directory")){directory.close();return;}
+        if(button.hasAttribute("data-retry-collections")){collectorPlaces=null;openExploreDirectory();return;}
+        const def=COLLECTORS.find(item=>item.id===button.getAttribute("data-collector-id"));
+        if(def) openCollector(def,false);
+      });
+      document.body.append(directory);
+    }
+    if(!directory.open) directory.showModal();
+    renderExploreDirectory();
+    if(!collectorState().places.length && !collectorLoading && global.DataHub?.loadPlacesBase){
+      collectorLoading=Promise.resolve().then(()=>global.DataHub.loadPlacesBase()).then(rows=>{collectorPlaces=Array.isArray(rows)?rows:[];},()=>{collectorPlaces=[];}).finally(()=>{collectorLoading=null;renderExploreDirectory();});
+    }
+  }
+  function installExploreEntry() {
+    const button=document.querySelector("[data-open-explore-collections]");
+    if(!button || button.hasAttribute("data-collections-bound"))return;
+    button.setAttribute("data-collections-bound","1");
+    button.addEventListener("click",openExploreDirectory);
+    if(new URLSearchParams(global.location.search).get("exploreCollections")==="1"){
+      openExploreDirectory();
+      try {
+        const url=new URL(global.location.href);
+        url.searchParams.delete("exploreCollections");
+        global.history.replaceState(global.history.state,"",url.pathname+url.search+url.hash);
+      } catch {}
+    }
+  }
+
   function renderAll() {
     if (!document.body?.classList.contains("profile-page")) return;
     document.title = "Min samling | History Go";
@@ -447,6 +957,7 @@
     installMoreMenu();
     renderHomeHero();
     renderCollectionOverview();
+    renderThemedCollectors();
     renderRecentlyCollected();
     renderRelationships();
     renderGeography();
@@ -459,12 +970,15 @@
 
   function boot() {
     renderAll();
+    installExploreEntry();
     global.setTimeout(renderAll, 300);
     global.setTimeout(renderAll, 1200);
   }
 
-  global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection };
+  global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection, collectorRows, getCollectorDefinitions: () => COLLECTORS.map(def => ({...def, ids: def.ids?.slice(), pendingEntries: def.pendingEntries?.map(entry=>({...entry}))})) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
-  global.addEventListener?.("updateProfile", () => global.setTimeout(renderAll, 0));
+  global.addEventListener?.("updateProfile", () => global.setTimeout(()=>{renderAll();renderExploreDirectory();}, 0));
+  global.addEventListener?.("hg:places-ready", renderExploreDirectory);
+  global.addEventListener?.("storage", renderExploreDirectory);
 })(window);

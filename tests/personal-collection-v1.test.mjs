@@ -126,7 +126,12 @@ test("canonical relation paths can include places, people, knowledge, subjects a
   assert.match(collectionRuntime, /data-node-kind="\$\{kind\}"/);
   assert.match(collectionRuntime, /collectionRelation/);
   assert.match(collectionRuntime, /Hver sti bruker bare eksplisitte/);
-  assert.doesNotMatch(collectionRuntime, /distance|nearest|nearby/i);
+  // The explicit relationship feature may not infer connections from spatial proximity.
+  // Explore uses the existing nearbyExploreToggle navigation control independently.
+  const relationStart = collectionRuntime.indexOf("function explicitPlaceIds(");
+  const relationEnd = collectionRuntime.indexOf("function renderGeography(", relationStart);
+  assert.ok(relationStart >= 0 && relationEnd > relationStart);
+  assert.doesNotMatch(collectionRuntime.slice(relationStart, relationEnd), /distance|nearest|nearby/i);
 });
 
 test("knowledge units expose every explicit place, related people and relationship exploration", () => {

@@ -54,6 +54,115 @@ run("js/profile.js");
 window.initProfileTabs?.();
 run("js/ui/personal-collection-v1.js");
 window.HGPersonalCollectionV1.renderAll();
+  
+// Hydrate the same canonical place index used by the actual profile.
+const canonicalPlaces = JSON.parse(read("data/places/places_index.json"));
+const pendingIds = new Set(window.HGPersonalCollectionV1.getCollectorDefinitions().find(def=>def.id==="stavkirker").pendingEntries.map(entry=>entry.id));
+// Preserve the 17-active/11-pending fixture when future place batches are published.
+window.PLACES = canonicalPlaces.filter(place=>!pendingIds.has(place.id));
+const groundCount = window.PLACES.filter(place=>place.groundhopper===true).length;
+window.localStorage.setItem("visited_places", JSON.stringify({heddal_stavkirke:true}));
+window.localStorage.setItem("hg_groundhopper_stats_v1", JSON.stringify({visited_groundhopper_places:["ullevaal_stadion"]}));
+// JSDOM has no native modal implementation in some versions.
+window.HTMLDialogElement.prototype.showModal ||= function(){ this.setAttribute("open",""); };
+window.HTMLDialogElement.prototype.close ||= function(){ this.removeAttribute("open"); this.dispatchEvent(new window.Event("close")); };
+window.HGPersonalCollectionV1.renderAll();
+const overview = window.document.querySelector('[data-panel="oversikt"] [data-themed-collectors]');
+const collection = window.document.querySelector('[data-panel="samling"] [data-themed-collectors]');
+assert(overview && collection, "personal collectors are reachable from both profile panels");
+const expectedPersonal = window.HGPersonalCollectionV1.getCollectorDefinitions().filter(def =>
+  window.HGPersonalCollectionV1.collectorRows(def,window.PLACES,new Set(["heddal_stavkirke"]),new Set(["ullevaal_stadion"])).some(row=>row.visited)).length;
+assert.strictEqual(overview.querySelectorAll("[data-collector-id]").length,expectedPersonal);
+assert.strictEqual(collection.querySelectorAll("[data-collector-id]").length,expectedPersonal);
+const churchCard = overview.querySelector('[data-collector-id="stavkirker"]');
+assert(churchCard.textContent.includes("1 samlet"));
+assert(churchCard.textContent.includes("Heddal"));
+assert(!churchCard.querySelector("progress"),"profile does not show uncollected targets");
+assert(!overview.querySelector('[data-collector-id="fyr"]'),"unvisited collections are hidden");
+assert(overview.querySelector('a[href="index.html?exploreCollections=1"]'),"profile links to the full Explore directory");
+function installMapStub(win) {
+  const state={activeMap:null,removedMaps:0};
+  win.L = {
+    map(container) {
+      state.activeMap = {container, markers:[], fitBounds(bounds){this.bounds=bounds;return this;}, invalidateSize(){}, remove(){state.removedMaps++;}};
+      return state.activeMap;
+    },
+    tileLayer(){return {addTo(){return this;}};},
+    circleMarker(coords,style){return {addTo(map){map.markers.push({coords,style});return this;},bindPopup(){return this;}};}
+  };
+  return state;
+}
+const personalMap=installMapStub(window);
+click('[data-panel="oversikt"] [data-collector-id="stavkirker"]');
+const dialog = window.document.querySelector(".hg-collector-dialog");
+assert(dialog.open, "personal collector opens in modal");
+assert.strictEqual(dialog.querySelectorAll("[data-collector-list] .hg-collector-place").length,1);
+assert(dialog.querySelector('a[href*="heddal_stavkirke"]'));
+assert(!dialog.querySelector("[data-collector-filter]"),"personal collection cannot reveal missing places");
+assert.strictEqual(personalMap.activeMap.markers.length,1);
+click(".hg-collector-dialog [data-close-collector]");
+click('[data-panel="oversikt"] [data-collector-id="groundhopper"]');
+assert(dialog.open && dialog.textContent.includes("1 sted i din samling"), "existing Groundhopper visit is preserved");
+assert.strictEqual(dialog.querySelectorAll("[data-collector-list] .hg-collector-place").length,1,"Groundhopper profile contains only the visited stadium");
+assert(dialog.querySelector('[data-collector-list] a[href="index.html?collectionPlace=ullevaal_stadion"]'),"legacy visit resolves to the actual stadium");
+assert.strictEqual(personalMap.activeMap.markers.length,1,"Groundhopper profile map contains only the visited stadium");
+click(".hg-collector-dialog [data-close-collector]");
+delete window.L;
+window.HGPersonalCollectionV1.renderAll();
+assert.strictEqual(window.document.querySelectorAll("[data-themed-collectors]").length,2,"rerender does not duplicate sections");
+
+// Exercise the real map page markup and the shared directory runtime in isolation.
+const exploreDom=new JSDOM(read("index.html"),{url:"http://localhost/index.html",runScripts:"outside-only",pretendToBeVisual:true});
+const ex=exploreDom.window;
+ex.PLACES=window.PLACES;
+ex.localStorage.setItem("visited_places",JSON.stringify({heddal_stavkirke:true}));
+ex.localStorage.setItem("hg_groundhopper_stats_v1",JSON.stringify({visited_groundhopper_places:["ullevaal_stadion"]}));
+ex.HTMLDialogElement.prototype.showModal ||= function(){this.setAttribute("open","");};
+ex.HTMLDialogElement.prototype.close ||= function(){this.removeAttribute("open");this.dispatchEvent(new ex.Event("close"));};
+const exploreMap=installMapStub(ex);
+vm.runInContext(read("js/ui/personal-collection-v1.js"),exploreDom.getInternalVMContext());
+ex.document.dispatchEvent(new ex.Event("DOMContentLoaded"));
+const exClick=selector=>{const node=ex.document.querySelector(selector);assert(node,selector);node.click();};
+assert(ex.document.querySelector("#nearbyListContainer [data-open-explore-collections]"),"entry belongs to header Explore drawer");
+exClick("[data-open-explore-collections]");
+const directory=ex.document.querySelector(".hg-explore-directory");
+assert(directory.open);
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]").length,9);
+const input=directory.querySelector("input");
+input.value="stavkirke";input.dispatchEvent(new ex.Event("input",{bubbles:true}));
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,1);
+input.value="";input.dispatchEvent(new ex.Event("input",{bubbles:true}));
+exClick('.hg-explore-directory [data-collector-id="stavkirker"]');
+const detail=ex.document.querySelector(".hg-collector-dialog:not(.hg-explore-directory)");
+assert(detail.open && directory.open);
+assert.strictEqual(detail.querySelectorAll("[data-collector-list] .hg-collector-place").length,28);
+assert.strictEqual(detail.querySelectorAll("[data-collector-list] article.hg-collector-place").length,11);
+assert.strictEqual(exploreMap.activeMap.markers.length,17);
+assert.strictEqual(exploreMap.activeMap.markers.filter(marker=>marker.style.color==="#21824e").length,1);
+exClick('.hg-collector-dialog [data-collector-filter="visited"]');
+assert.strictEqual(detail.querySelectorAll("[data-collector-list] .hg-collector-place").length,1);
+assert.strictEqual(exploreMap.activeMap.markers.length,1);
+exClick('.hg-collector-dialog [data-collector-filter="missing"]');
+assert.strictEqual(detail.querySelectorAll("[data-collector-list] .hg-collector-place").length,27);
+assert.strictEqual(exploreMap.activeMap.markers.length,16);
+exClick(".hg-collector-dialog [data-close-collector]");
+assert(!detail.open && directory.open,"closing detail returns to the collection library");
+exClick('.hg-explore-directory [data-collector-id="groundhopper"]');
+assert(detail.open && detail.textContent.includes("1 av "+groundCount));
+exClick(".hg-collector-dialog [data-close-collector]");
+exClick("[data-close-directory]");
+assert(!directory.open);
+assert(exploreMap.removedMaps>=4);
+let destination="";
+ex.HGAppRouter={navigate(route){destination=route;}};
+exClick("[data-open-explore-collections]");
+exClick('.hg-explore-directory [data-collector-id="stavkirker"]');
+exClick('.hg-collector-dialog a[href="index.html?collectionPlace=heddal_stavkirke"]');
+assert.strictEqual(destination,"#/place/heddal_stavkirke");
+assert(!directory.open&&!detail.open,"opening a place returns to the main map without reloading");
+
+exploreDom.window.close();
+
 
 click(".profile-more-trigger");
 click('[data-secondary-panel="spill"]');
@@ -70,4 +179,4 @@ window.HGGameRegistry.renderGameRegistry(registry);
 assert.strictEqual(spillPanel.querySelectorAll(".profile-games-grid .profile-game-card").length, registry.games.length, "Spill renders every canonical registered game");
 
 dom.window.close();
-console.log("Min samling browser smoke passed: flush tabs and Mer → Spill work.");
+console.log("Min samling browser smoke passed: flush tabs, themed collectors, modal filters and Mer → Spill work.");
