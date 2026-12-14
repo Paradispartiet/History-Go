@@ -104,3 +104,28 @@ test('first content batch remains staged and all questions trace to source claim
     }
   }
 });
+
+test('second content batch has distinct candidates, cited claims and qualified uncertain dates',()=>{
+  const queue=JSON.parse(read('docs/collections/stave-church-production-queue.json'));
+  const batches=[1,2].map(n=>JSON.parse(read('docs/collections/stave-church-content-batch-0'+n+'.json')));
+  const candidates=batches.flatMap(batch=>batch.candidates);
+  assert.equal(new Set(candidates.map(row=>row.id)).size,6);
+  const batch=batches[1];
+  assert.equal(batch.scope,'research_only_not_live_place_data');
+  assert.equal(batch.candidates.length,3);
+  for(const row of batch.candidates){
+    assert.equal(row.releaseStatus,'research_candidate_not_live');
+    assert.ok(queue.productionCandidates.some(q=>q.id===row.id&&q.contentDraft==='docs/collections/stave-church-content-batch-02.json'));
+    assert.equal(row.claims.length,5);
+    assert.equal(row.quizDraft.length,5);
+    for(const question of row.quizDraft){
+      const claim=row.claims.find(x=>x.id===question.claimId);
+      assert.ok(claim&&row.sources.some(source=>source.id===claim.sourceId));
+      assert.equal(new Set(question.options).size,3);
+      assert.ok(Number.isInteger(question.correctIndex)&&question.correctIndex>=0&&question.correctIndex<3);
+    }
+  }
+  const undredal=batch.candidates.find(row=>row.name==='Undredal stavkirke');
+  assert.equal(undredal.yearApprox,null);
+  assert.ok(undredal.claims.some(claim=>claim.id==='uncertainty'));
+});
