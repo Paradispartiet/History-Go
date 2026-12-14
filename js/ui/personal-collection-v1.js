@@ -1230,6 +1230,127 @@
       "hotel_du_nord",
       "grand_hotel"
     ]
+  },
+  {
+    "id": "havner",
+    "label": "Havnesamler",
+    "icon": "⚓",
+    "group": "by_natur",
+    "description": "Kuraterte historiske havneområder, uthavner og kaianlegg.",
+    "ids": [
+      "drammen_tollbod_havn",
+      "grimstad_byhistorie_og_havn",
+      "tvedestrand_byhistorie_og_havn",
+      "farsund_byhistorie_havn",
+      "lillesand_byhistorie_og_havn",
+      "ny_hellesund_uthavn_sogne",
+      "lyngor_uthavn_tvedestrand",
+      "merdo_uthavn_arendal",
+      "etnesjoen_torg_og_kai",
+      "havnelageret"
+    ]
+  },
+  {
+    "id": "gravlunder",
+    "label": "Gravlundssamler",
+    "icon": "🪦",
+    "group": "historie",
+    "description": "Kuraterte historiske gravlunder og kirkegårder; besøk skjer med respekt.",
+    "ids": [
+      "gamlebyen_gravlund",
+      "var_frelsers_gravlund",
+      "vestre_gravlund",
+      "lisbon_cemiterio_dos_prazeres"
+    ]
+  },
+  {
+    "id": "parlamenter",
+    "label": "Parlamentssamler",
+    "icon": "🏛️",
+    "group": "historie",
+    "description": "Registrerte parlamentariske bygninger.",
+    "ids": [
+      "stortinget",
+      "lisbon_assembleia_da_republica"
+    ]
+  },
+  {
+    "id": "kinoer",
+    "label": "Kinosamler",
+    "icon": "🎬",
+    "group": "kultur",
+    "description": "Kuraterte kinoer og cinematek med filmhistorisk betydning.",
+    "ids": [
+      "saga_kino",
+      "klingenberg_kino",
+      "gimle_kino",
+      "vika_kino",
+      "colosseum_kino",
+      "cinemateket_oslo",
+      "lisbon_cinemateca_portuguesa",
+      "lisbon_cinema_sao_jorge",
+      "lisbon_cinema_ideal",
+      "lisbon_cinema_nimas"
+    ]
+  },
+  {
+    "id": "torg",
+    "label": "Torgsamler",
+    "icon": "⛲",
+    "group": "by_natur",
+    "description": "Kuraterte offentlige torg, byplasser og markedsplasser.",
+    "ids": [
+      "radhusplassen",
+      "toyen_torg",
+      "olaf_ryes_plass",
+      "carl_berner_plass",
+      "momarken_markedsplass",
+      "inger_hagerups_plass",
+      "alexander_kiellands_plass",
+      "eidsvolls_plass",
+      "arbeidersamfunnets_plass",
+      "etnesjoen_torg_og_kai",
+      "wessels_plass",
+      "grev_wedels_plass",
+      "rudolf_nilsens_plass",
+      "hammersborg_torg"
+    ]
+  },
+  {
+    "id": "radhus",
+    "label": "Rådhussamler",
+    "icon": "🏫",
+    "group": "historie",
+    "description": "Registrerte rådhus og historiske kommunale administrasjonsbygninger.",
+    "ids": [
+      "gamle_radhus",
+      "arendal_gamle_radhus",
+      "oslo_radhus"
+    ]
+  },
+  {
+    "id": "observatorier",
+    "label": "Observatoriesamler",
+    "icon": "🔭",
+    "group": "kultur",
+    "description": "Registrerte astronomiske observatorier og formidlingssteder.",
+    "ids": [
+      "observatoriet",
+      "folkeobservatoriet_holmenkollen"
+    ]
+  },
+  {
+    "id": "bryggerier",
+    "label": "Bryggerihistoriesamler",
+    "icon": "🏭",
+    "group": "historie",
+    "description": "Kuraterte historiske bryggerier og bryggerimiljøer.",
+    "ids": [
+      "lillehammer_bryggeri_historisk_miljo",
+      "schous_bryggeri",
+      "ringnes_bryggeri",
+      "st_halvard_bryggeri"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
