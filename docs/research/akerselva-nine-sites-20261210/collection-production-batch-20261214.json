@@ -1,0 +1,50 @@
+{
+  "schema": "akerselva_collection_production_batch_v1",
+  "date": "2026-12-14",
+  "baseline": "a17e8b4b7d6ed8772457c1e2322fde99425bed71",
+  "scope": "inactive production branch only",
+  "places": [
+    {
+      "placeId": "sagene_brannstasjon",
+      "materializedMembers": [
+        "sagene_brannstasjon_vann_roykdykkerbil_ra41585",
+        "sagene_brannstasjon_brannlift_ra42508"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.egenes.as/11843",
+          "note": "Supplier confirms Scania P380 Metz B32 delivery at reopening; direct source opened."
+        },
+        {
+          "url": "https://modell-utrykning.com/utskiftet-kjoretoy-oslo-brann-og-redningsetat/",
+          "note": "Full catalogue opened; exact registration and years; duplicate RA 42508 consolidated."
+        },
+        {
+          "url": "https://bos-fahrzeuge.info/einsatzfahrzeuge/96423/Oslo_-_Oslo_Brann-_og_Redningsetat_-_GW-AtemschutzWasser_-_32_aD",
+          "note": "Indexed record explicitly matches registration and Sagene; full page not inspected in this round."
+        },
+        {
+          "url": "https://bos-fahrzeuge.info/einsatzfahrzeuge/117520/Oslo_-_Oslo_Brann-_og_Redningsetat_-_TLK_-_33",
+          "note": "Indexed record explicitly matches registration and Sagene; full page not inspected in this round."
+        }
+      ],
+      "remaining": "Visual and runtime acceptance plus review of inaccessible full BOS pages. No collection PASS asserted."
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "materializedMembers": [],
+      "newLead": {
+        "source": "https://www.oslobilder.no/BAR/A-20031/Ua/0002/013?count=695&page=5&pos=433&query=%22skilt%22&search_context=1",
+        "identity": "Archive photograph from Sagene school 1926 catalogued as swimming hall with Brådypt sign.",
+        "crosscheck": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+        "note": "Restoration account documents original enamel signs as models for copies, but not this individual sign's survival. Painted entrance sign also specifically documented; physical substrate and independent evidence unresolved."
+      },
+      "decision": "Retain lamp and footbath draft artwork; no artificial second object or claim of original survival."
+    }
+  ],
+  "limits": [
+    "Two original illustrations and two actual Place draft member records. Full CI not started; source changes stay off PR until larger batch.",
+    "No production profile, manifest, People, Brands or unrelated files changed.",
+    "No current vehicle deployment information or photo reuse inferred."
+  ]
+}
