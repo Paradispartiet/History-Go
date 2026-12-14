@@ -287,6 +287,12 @@ function refresh(){
     }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.agentMemory?.ok){
+    const m=population.agentMemory,section=doc.createElement("section");section.id="civiPopulationAgentMemory";
+    const h=doc.createElement("h5");h.textContent="Civication AI – episodisk hukommelse";section.appendChild(h);
+    const count=doc.createElement("p");count.id="civiPopulationAgentMemoryCount";count.textContent=m.rows.length+" individuelle hukommelser; "+m.visible_event_count+" registrerte simulerte episoder.";section.appendChild(count);
+    const note=doc.createElement("p");note.textContent="Isolert nettleserlagring. Avviste eller ubesvarte initiativ gir tre døgns pause mot samme person. Ingen nye hendelser oppdiktet.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.agentIntelligence?.ok){
     const r=population.agentIntelligence,section=doc.createElement("section");section.id="civiPopulationAgentIntelligence";
     const h=doc.createElement("h5");h.textContent="Civication AI – individuelle intensjoner";section.appendChild(h);
@@ -295,7 +301,7 @@ function refresh(){
     for(const a of r.agents){
      const d=doc.createElement("details");d.dataset.npcAgent=a.candidate_id;
      const summary=doc.createElement("summary");summary.textContent=a.name+" – "+(labels[a.selected.kind]||a.selected.kind);d.appendChild(summary);
-     const p=doc.createElement("p");p.textContent="Personlighet: "+a.identity.personality+". Mål: "+a.identity.goal+". Interesser: "+a.identity.interests.join(", ")+". Behov: "+(a.state.needs_observed?"simulerte observasjoner":"ikke observert")+". Relasjonshukommelse: "+a.memory.relations.length+" forbindelser. Prioritet: "+(labels[a.selected.kind]||a.selected.kind)+". Privat tidsbegrensning må respekteres.";d.appendChild(p);section.appendChild(d);
+     const p=doc.createElement("p");p.textContent="Personlighet: "+a.identity.personality+". Mål: "+a.identity.goal+". Interesser: "+a.identity.interests.join(", ")+". Behov: "+(a.state.needs_observed?"simulerte observasjoner":"ikke observert")+". Relasjonshukommelse: "+a.memory.relations.length+" forbindelser. Episoder: "+(a.memory.episodic?.episode_count??0)+". Prioritet: "+(labels[a.selected.kind]||a.selected.kind)+". Privat tidsbegrensning må respekteres.";d.appendChild(p);section.appendChild(d);
     }
     const note=doc.createElement("p");note.textContent="Intensjonsforslag, ikke gjennomførte handlinger. Ingen nye vennskap, betalinger eller invitasjoner opprettet.";section.appendChild(note);net.appendChild(section);
    }
