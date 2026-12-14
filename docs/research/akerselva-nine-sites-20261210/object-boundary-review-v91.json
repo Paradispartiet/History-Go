@@ -1,0 +1,125 @@
+{
+  "schema": "akerselva_objects_boundary_review_v1",
+  "date": "2026-12-14",
+  "baseline": "40650c0828c9c24194d2e80f379fd94f719354c4",
+  "prior": "member-materialization-v90.json",
+  "scope": "K0 research evidence and boundary decision only; no canonical Place or asset change",
+  "rules": [
+    "docs/PLACE_OBJECTS_CANONICAL.md sections 1, 3, 4, 5, 5A",
+    "docs/COMMON_CONTROL_STANDARD_V1.md"
+  ],
+  "v90Evidence": {
+    "head": "40650c0828c9c24194d2e80f379fd94f719354c4",
+    "workflowRuns": {
+      "total": 32,
+      "success": 32
+    },
+    "disposablePreview": "https://github.com/Paradispartiet/History-Go/actions/runs/49309787229",
+    "mediaOriginalPreview": "https://github.com/Paradispartiet/History-Go/actions/runs/49309786948",
+    "limitations": "Disposable seven-target index and place-open verification passed. Media workflow checks source originals, not actual visual approval of all V90 SVGs. No production activation."
+  },
+  "candidates": [
+    {
+      "id": "sagene_folkebad_original_damptett_lampe",
+      "identity": "A particular original humidity-resistant light fitting, recovered from a box in the attic during rehabilitation; formerly in a shower room and reused in the therapy-pool area.",
+      "dating": "Exact manufacturing date unknown",
+      "maker": "Kristiania belysning, attributed by the project architect on the basis of Mats Linder archive material",
+      "sources": [
+        {
+          "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+          "locator": "Belysning og skilt, 29 April 2023 (original article Fortidsvern 1-2022)",
+          "supports": [
+            "specific recovered fitting",
+            "maker attribution",
+            "restoration and documented relocation"
+          ]
+        },
+        {
+          "url": "https://www.ydarkitekter.no/sagene-bad",
+          "locator": "Project description, 2018–2022",
+          "supports": [
+            "conversion of former technical basement into new therapy pool"
+          ],
+          "doesNotSupport": [
+            "independent item-level lamp identification",
+            "current lamp condition"
+          ]
+        }
+      ],
+      "decision": "retain_specific_candidate_not_materialized",
+      "reason": "Independent lamp-level documentation not located; an ancillary lighting fixture alone does not explain the public bath's primary function.",
+      "nextEvidence": "Item-specific Byantikvaren documentation or independent archive record; do not infer model or production year."
+    },
+    {
+      "id": "sagene_folkebad_tilbakefort_fotbad",
+      "identity": "Reinstated foot-washing fixtures associated with the historical washing function; no individually identified basin or proven surviving original.",
+      "sources": [
+        {
+          "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+          "locator": "Lag på lag; archival drawings of foot-washing equipment",
+          "supports": [
+            "archival design evidence and restoration approach"
+          ]
+        },
+        {
+          "url": "https://oslobyleksikon.no/side/Sagene_bad",
+          "locator": "Historical functions",
+          "supports": [
+            "historic section for foot bathing"
+          ]
+        },
+        {
+          "url": "https://dinside.dagbladet.no/fritid/strommer-til-nakenbad-forst-utsolgt/83552132",
+          "published": "2025-09-06",
+          "locator": "Caption FOTKUMMER, photograph credited to Mats Fagerberg / Oslo Badstuforening",
+          "supports": [
+            "multiple foot-washing basins described after public reopening",
+            "association with workers' washing needs"
+          ],
+          "doesNotSupport": [
+            "specific individual object identity",
+            "original material or exact date",
+            "current December 2026 configuration"
+          ]
+        },
+        {
+          "url": "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+          "locator": "Beliggenhet and Fasiliteter",
+          "supports": [
+            "public reopening in spring 2025 and operating bath"
+          ],
+          "doesNotSupport": [
+            "identity or number of foot basins"
+          ]
+        }
+      ],
+      "imageEvidence": "Photo caption opened; direct photograph retrieval unsuccessful. No independent visual inspection or reuse rights claimed. Existing V90 symbolic illustration is retained but not approved as an individually identified object.",
+      "decision": "retain_source_bounded_holdback_fixed_equipment_boundary",
+      "reason": "New dated caption confirms plural basins, not a specific unique object. Whether the relevant member is a distinguishable piece of equipment or part of a fixed installation remains unresolved. Do not create duplicate basin objects or claim original fabric.",
+      "nextEvidence": "Identify one physically distinguishable basin and its configuration using item-specific documentation; if inseparable from the wash installation, route to the appropriate existing interpretation/Structures owner after profile review."
+    }
+  ],
+  "collectionDecision": {
+    "status": "SOURCE-BOUNDED HOLDBACK",
+    "acceptedNewCanonicalMembers": 0,
+    "newDatedPostReopeningEvidence": 1,
+    "reason": "Two distinct leads but neither a coherent, independently verified two-member object set nor a justified signature-object exception.",
+    "preserve": [
+      "existing V90 school program",
+      "both staged V90 illustrations",
+      "all prior People, quiz and event records"
+    ],
+    "privacy": "Operator describes the bath as a phone/camera-free zone; use published documentation or permission-based imagery only."
+  },
+  "quality": {
+    "scope": "this provisional research only, not Place closeout",
+    "correctness": 4,
+    "coverage": 2,
+    "editorial": 4,
+    "technical": 3,
+    "responsibility": 5,
+    "maintainability": 4,
+    "total": 22,
+    "conclusion": "Not merge-ready; no activation, no final profile or canonical member approval."
+  }
+}
