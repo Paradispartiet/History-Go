@@ -10,6 +10,7 @@ on:
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v38.json'
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v40.json'
       - 'scripts/preview-akerselva-brand-sources.py'
+      - 'scripts/prepare-akerselva-brand-transfer.py'
       - 'docs/research/akerselva-nine-sites-20261210/brand-members-v79.json'
       - '.github/workflows/akerselva-media-original-preview.yml'
 permissions:
@@ -73,6 +74,12 @@ jobs:
         env:
           AKERSELVA_MEDIA_PREVIEW: '1'
         run: python3 scripts/preview-akerselva-brand-sources.py
+      - name: Prepare visually reviewed brand candidates for transfer
+        env:
+          AKERSELVA_MEDIA_PREVIEW: '1'
+        run: |
+          command -v pdfimages || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 scripts/prepare-akerselva-brand-transfer.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
