@@ -1,0 +1,170 @@
+{
+  "schema": "akerselva_source_review_v1",
+  "date": "2026-12-14",
+  "baseline": "29820af24ba1ec87a63388efe09e0ae814f3a50e",
+  "scope": "K0 research only; draft object texts, no canonical profile or runtime change",
+  "prior": "object-boundary-review-v91.json",
+  "verifiedCI": {
+    "head": "29820af24ba1ec87a63388efe09e0ae814f3a50e",
+    "total": 32,
+    "success": 32,
+    "preview": "https://github.com/Paradispartiet/History-Go/actions/runs/49312764925",
+    "portraitPreview": {
+      "status": "temporary_application_passed",
+      "personIds": [
+        "karl_xii",
+        "hagbarth_schytte_berg"
+      ],
+      "primaryAnchors": [
+        "akershus_festning",
+        "stensparken"
+      ],
+      "priorCreditsPreserved": true,
+      "source": "job 151734486735 log; no production apply"
+    }
+  },
+  "objectCandidates": [
+    {
+      "id": "sagene_brannstasjon_stigebil_2024",
+      "placeId": "sagene_brannstasjon",
+      "name": "Stigebilen fra 2024",
+      "type": "fire_ladder_vehicle",
+      "physicalIdentity": "Specific vehicle supplied to replace the B32 aerial platform at Sagene, photographed and described in Egenes delivery 2159; no inference of current deployment.",
+      "dating": "Delivered January 2024",
+      "desc": "I januar 2024 fikk Sagene en ny stigebil med 32 meters arbeidshøyde. Den erstattet en eldre brannlift. Den leddede stigen og redningskurven gjør det mulig å hjelpe mennesker ut fra høyereliggende etasjer. Bilen viser hvordan brannstasjonens utstyr har utviklet seg fra hestetrukne brannvogner til moderne høyderedning.",
+      "sources": [
+        {
+          "url": "https://www.egenes.as/enda-en-stigebil-til-oslo",
+          "supports": [
+            "Specific replacement delivery at Sagene",
+            "delivery month",
+            "32 m working height",
+            "articulated ladder and rescue basket"
+          ]
+        },
+        {
+          "url": "https://www.egenes.as/product-pdf/create?products=13508",
+          "locator": "Page 1 visually inspected; delivery date on supplier page",
+          "supports": [
+            "Specific delivery photo and product identity"
+          ],
+          "independence": "same supplier"
+        },
+        {
+          "url": "https://brannredning.no/nedgang-i-oppdrag-men-fortsatt-travelt-i-oslo/",
+          "date": "2026-04-21",
+          "supports": [
+            "Sagene had a ladder vehicle among three types in 2025"
+          ],
+          "doesNotSupport": [
+            "same physical vehicle confirmed by independent registration"
+          ]
+        },
+        {
+          "url": "https://oslobyleksikon.no/side/Sagene_brannstasjon",
+          "supports": [
+            "historical horse-drawn vehicles",
+            "station ladder-vehicle function"
+          ]
+        }
+      ],
+      "decision": "new specific physical candidate; independent item-level identity and rights-cleared member preview still pending",
+      "media": "Supplier photo inspected, no reuse license established; no copy committed."
+    },
+    {
+      "id": "sagene_brannstasjon_mannskapsbil_2025_candidate",
+      "placeId": "sagene_brannstasjon",
+      "name": "Mannskapsbilen i 2025",
+      "type": "fire_engine",
+      "desc": "Brann & Redning oppgir at mannskapsbilen ved Sagene rykket ut 2 567 ganger i 2025. Mange av oppdragene var unødige utrykninger, så tallet er ikke et mål på antall branner.",
+      "sources": [
+        {
+          "url": "https://brannredning.no/nedgang-i-oppdrag-men-fortsatt-travelt-i-oslo/",
+          "date": "2026-04-21",
+          "supports": [
+            "dated unit-level statistics, O-31"
+          ]
+        }
+      ],
+      "decision": "operational designation alone does not identify a single physical vehicle across time; retain as lead not canonical Object"
+    },
+    {
+      "id": "sagene_brannstasjon_redningsdykkerbil_2023_candidate",
+      "placeId": "sagene_brannstasjon",
+      "name": "Redningsdykkerbilen i 2023",
+      "type": "rescue_diver_vehicle",
+      "desc": "Ved omorganiseringen av redningstjenesten i 2023 ble det besluttet å beholde en egen redningsdykkerbil på Sagene. Den er et eksempel på stasjonens spesialiserte redningsarbeid.",
+      "sources": [
+        {
+          "url": "https://brannredning.no/nye-fagtjenester-i-oslo-brann-og-redningsetat/",
+          "date": "2023-03-17",
+          "supports": [
+            "dated retention of independent rescue diving unit O-32"
+          ]
+        },
+        {
+          "url": "https://brannredning.no/nedgang-i-oppdrag-men-fortsatt-travelt-i-oslo/",
+          "date": "2026-04-21",
+          "supports": [
+            "rescue-diver vehicle type active in 2025"
+          ]
+        }
+      ],
+      "decision": "operational unit not yet individually identified; no current whereabouts claim"
+    }
+  ],
+  "portraitResearch": {
+    "personId": "christen_brun",
+    "identity": "Painter 1828–1905, not bishop 1846–1917",
+    "sources": [
+      {
+        "url": "https://nkl.snl.no/Christen_Brun",
+        "finding": "Painter's identity, Düsseldorf studies, Nasjonalgalleriet technical conservator, bibliography identifies documentation archive."
+      },
+      {
+        "url": "https://marcus.uib.no/instance/photograph/ubb-bs-ok-00967.html",
+        "finding": "Explicitly depicts bishop born 1846; reject."
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Category:Christen_Brun",
+        "finding": "No verified likeness found."
+      },
+      {
+        "url": "https://www.getty.edu/vow/ULANFullDisplay?find=500018688&nation=&page=1&role=&subjectid=500710441",
+        "finding": "Authority record, not likeness."
+      },
+      {
+        "url": "https://malkasten.org/historisches-vereinsarchiv/",
+        "finding": "Archive maintains historic drawings and photographs; promising search route only, no Brun portrait identified."
+      },
+      {
+        "url": "https://rhd.uit.no/folketellinger/ftliste.aspx?bnr=0005&ft=1900&kenr=348&knr=0301",
+        "finding": "1900 census distinguishes painter/conservator born Bergen 1828, not portrait."
+      }
+    ],
+    "decision": "placeholder remains; no invented likeness; canonical people-image workflow cannot be manually dispatched through available connector"
+  },
+  "counts": {
+    "newSpecificVehicleLeads": 1,
+    "newDatedOperationalLeads": 2,
+    "temporaryPortraitsVerified": 2,
+    "newCanonicalMembers": 0,
+    "newImages": 0
+  },
+  "limits": [
+    "No canonical profile or manifest changes; no claim of current station equipment allocation.",
+    "No independently identified second physical object; collection remains source-bounded holdback.",
+    "Oslo Museum historical photo catalogue pages inaccessible in this run.",
+    "V92 final CI not yet verified."
+  ],
+  "quality": {
+    "correctness": 4,
+    "coverage": 2,
+    "editorial": 4,
+    "technical": 3,
+    "responsibility": 5,
+    "maintainability": 4,
+    "total": 22,
+    "conclusion": "Provisional research; not merge-ready."
+  }
+}
