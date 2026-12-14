@@ -15,6 +15,34 @@ export function initializeSocial(s){
   p.development={confidence:0,curiosity:0,confidenceDay:-1,curiosityDay:-1,topics:{},habits:{}};
  }
 }
+// The index is derived entirely from authoritative logs. Old snapshots rebuild
+// on first use; all new log appends update it in the same synchronous operation.
+const undirected=(a,b)=>JSON.stringify([a,b].sort(cmp));
+function pairEntry(index,a,b){
+ const k=undirected(a,b);
+ return index.pairs[k]??={lastInitiative:null,topics:{}};
+}
+function indexInitiative(index,q){pairEntry(index,q.actorId,q.partnerId).lastInitiative={minute:q.minute,status:q.status};}
+function indexConversation(index,q){
+ index.completed[JSON.stringify(q.id)]=true;
+ if(q.participants.length===2&&q.topicId!==null)pairEntry(index,...q.participants).topics[JSON.stringify(q.topicId)]=q.minute;
+}
+export function rebuildSocialIndex(s){
+ const index={version:1,pairs:{},completed:{},initiatives:s.social.initiatives.length,conversations:s.social.conversations.length};
+ for(const q of s.social.initiatives)indexInitiative(index,q);
+ for(const q of s.social.conversations)indexConversation(index,q);
+ s.social.index=index;return index;
+}
+function socialIndex(s){
+ const i=s.social.index;
+ return i?.version===1&&i.initiatives===s.social.initiatives.length&&i.conversations===s.social.conversations.length?i:rebuildSocialIndex(s);
+}
+function recordInitiative(s,q){
+ const i=socialIndex(s);s.social.initiatives.push(q);indexInitiative(i,q);i.initiatives++;
+}
+function recordConversation(s,q){
+ const i=socialIndex(s);s.social.conversations.push(q);indexConversation(i,q);i.conversations++;
+}
 function requireSocial(s){if(s.synthetic!==true||s.social?.version!==1)throw Error('Invalid synthetic social state');}
 function increase(d,k,day){if(day>d[k+'Day']){d[k]=Math.min(MAX_DRIFT,d[k]+.02);d[k+'Day']=day;}}
 export function effectiveInterests(p){
@@ -64,7 +92,7 @@ function eligible(s,id){
  return a?.kind==='npc'&&enabled(p)&&a.placeId!==null&&!s.calendar.legs.some(l=>l.actorId===id&&(l.status==='pending'||l.status==='active'));
 }
 function cooling(s,a,b){
- const last=s.social.initiatives.filter(e=>e.actorId===a&&e.partnerId===b||e.actorId===b&&e.partnerId===a).at(-1);
+ const last=socialIndex(s).pairs[undirected(a,b)]?.lastInitiative;
  return last&&s.calendar.minute-last.minute<(last.status==='declined'?DECLINE:REPEAT);
 }
 export function planSocial(s,limit=120){
@@ -82,10 +110,10 @@ export function planSocial(s,limit=120){
   const b=candidates[0].b,accepted=rating(s,b,a,'reply')>=s.profiles[b].socialPolicy.threshold;
   const id=JSON.stringify(['social8e',minute,a,b]);
   used.add(a);used.add(b);
-  if(!accepted){s.social.initiatives.push({id,minute,actorId:a,partnerId:b,status:'declined'});continue;}
+  if(!accepted){recordInitiative(s,{id,minute,actorId:a,partnerId:b,status:'declined'});continue;}
   const r=reserve(s.calendar,{bookingId:id,eventId:event.id,start:minute,members:[a,b],accepted:[a,b]});
-  if(!r.ok){s.social.initiatives.push({id,minute,actorId:a,partnerId:b,status:'unavailable',reason:r.reason});continue;}
-  s.calendar=r.world;s.social.initiatives.push({id,minute,actorId:a,partnerId:b,status:'accepted'});
+  if(!r.ok){recordInitiative(s,{id,minute,actorId:a,partnerId:b,status:'unavailable',reason:r.reason});continue;}
+  s.calendar=r.world;recordInitiative(s,{id,minute,actorId:a,partnerId:b,status:'accepted'});
  }
 }
 // Only a reserved, mutually accepted and fully completed two-person event can
@@ -93,15 +121,15 @@ export function planSocial(s,limit=120){
 export function observeSocial(s){
  requireSocial(s);
  for(const q of s.social.initiatives){
-  if(q.status!=='accepted'||s.social.conversations.some(c=>c.id===q.id))continue;
+  if(q.status!=='accepted'||own(socialIndex(s).completed,JSON.stringify(q.id)))continue;
   const b=s.calendar.bookings.find(b=>b.id===q.id&&b.status==='completed');
   if(!b||b.members.length!==2||!b.members.includes(q.actorId)||!b.members.includes(q.partnerId)||s.calendar.catalog[b.eventId]?.kind!=='social')continue;
   const legs=s.calendar.legs.filter(l=>l.bookingId===q.id&&l.type==='event'&&l.status==='completed');
   if(legs.length!==2||!b.members.every(id=>legs.some(l=>l.actorId===id&&l.end===b.end&&l.to===b.placeId)))continue;
   const [a,z]=[q.actorId,q.partnerId],p=s.profiles[a],r=s.profiles[z];
   const shared=effectiveInterests(p).filter(t=>effectiveInterests(r).includes(t)).sort(cmp);
-  const old=s.social.conversations.filter(c=>c.participants.includes(a)&&c.participants.includes(z));
-  shared.sort((x,y)=>(old.filter(c=>c.topicId===x).at(-1)?.minute??-1)-(old.filter(c=>c.topicId===y).at(-1)?.minute??-1)||cmp(x,y));
+  const topics=socialIndex(s).pairs[undirected(a,z)]?.topics??{};
+  shared.sort((x,y)=>(topics[JSON.stringify(x)]??-1)-(topics[JSON.stringify(y)]??-1)||cmp(x,y));
   const topic=shared[0]??null,minute=b.end,day=Math.floor(minute/DAY);
   const c={id:q.id,minute,participants:[a,z],placeId:b.placeId,topicId:topic,turns:[{actorId:a,intent:'open_topic',topicId:topic},{actorId:z,intent:'reply',topicId:topic}],simulated:true};
   for(const [from,to] of [[a,z],[z,a]]){
@@ -110,6 +138,6 @@ export function observeSocial(s){
    increase(s.profiles[from].development,'confidence',day);
    s.calendar.agents[from].memory.push({eventId:JSON.stringify([q.id,from,'conversation']),minute,kind:'conversation',conversationId:q.id,partnerId:to,topicId:topic,outcome:'completed'});
   }
-  s.social.conversations.push(c);
+  recordConversation(s,c);
  }
 }
