@@ -391,9 +391,9 @@ function dntLinks(html,source){
  return [...map.values()].filter(x=>!ambiguous.has(x.url)).slice(0,30);
 }
 function dntStart(text,now){
- const m=text.match(/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+(\d{1,2})\.\s+(jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des)\.?\s+(\d{4})\s*\/\s*(\d{2}:\d{2})(?=\s|$)/i);
+ const m=text.match(/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+(\d{1,2})\.\s+(jan|feb|mars?|apr|mai|juni?|jul|aug|sep|okt|nov|des)\.?\s+(\d{4})\s*\/\s*(\d{2}:\d{2})(?=\s|$)/i);
  if(!m)return null;
- const month=dntMonths.indexOf(m[3].toLowerCase()),year=Number(m[4]),day=Number(m[2]),d=new Date(Date.UTC(year,month,day,12));
+ const month=dntMonths.indexOf(({mars:"mar",juni:"jun"})[m[3].toLowerCase()]||m[3].toLowerCase()),year=Number(m[4]),day=Number(m[2]),d=new Date(Date.UTC(year,month,day,12));
  if(d.getUTCMonth()!==month||d.getUTCDate()!==day||dntWeekdays[d.getUTCDay()]!==m[1].toLowerCase())return null;
  const date=d.toISOString().slice(0,10),today=osloDate.format(new Date(now)),delta=(Date.parse(date)-Date.parse(today))/86400000;
  if(delta<0||delta>550)return null;
@@ -416,7 +416,7 @@ function dntCalendar(html,source,existing,now){
   rows++;
   const parsed=dntStart(line,now);
   if(!parsed){issues.push({reason:"invalid_or_past_date",title,line:line.slice(0,180)});continue;}
-  const status=parsed.rest.match(/^(Ledige billettar|Få billettar|Utselt|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i);
+  const status=parsed.rest.match(/^(Ledige billettar|Få billettar|Utselt|Utseld|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i);
   if(!status){issues.push({reason:"unconfirmed_performance_row",title,line:line.slice(0,180)});continue;}
   const cancelled=/^(avlyst|kansellert)$/i.test(status[1]),key=JSON.stringify([normalized,Date.parse(parsed.start),cancelled]);
   if(seen.has(key))continue;seen.add(key);
@@ -457,13 +457,13 @@ async function discoverDntRendered(details,existing,now){
     await page.goto(source.url,{waitUntil:"domcontentloaded",timeout:15000});
     if(dntDetailUrl(page.url())!==source.url)throw Error("Unexpected detail redirect");
     // Wait only for public programme text; no booking, consent or ticket interaction.
-    await page.waitForFunction(()=>/(?:Ledige billettar|Få billettar|Utselt|Ikkje i sal)/i.test(document.body.innerText),{},{timeout:6000}).catch(()=>{});
+    await page.waitForFunction(()=>/(?:Ledige billettar|Få billettar|Utselt|Utseld|Ikkje i sal)/i.test(document.body.innerText),{},{timeout:6000}).catch(()=>{});
     const data=await page.evaluate(()=>{
      const clean=s=>s.replace(/\s+/g," ").trim();
      const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";
      const pattern=/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./i;
      const full=/(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./gi;
-     const status=/(?:Ledige billettar|Få billettar|Utselt|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i;
+     const status=/(?:Ledige billettar|Få billettar|Utselt|Utseld|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i;
      const current=location.pathname.replace(/\/$/,"");
      const related=e=>[...e.querySelectorAll("a[href]")].some(a=>{
        try{const u=new URL(a.href);return u.origin===location.origin&&/^\/(?:framsyningar|innsikt)\//.test(u.pathname)&&u.pathname.replace(/\/$/,"")!==current;}catch{return true;}
@@ -535,6 +535,9 @@ function verifyDntAdapter(){
  run(page(row()+row())).candidates.length===1,
  run(page(row()),s,[old,{...old,id:"other"}]).candidates[0]?.action==="ambiguous_match",
  dntStart("Tysdag 1. jun. 2027 / 19:30 Ledige billettar",now)?.start==="2027-06-01T19:30:00+02:00",
+ dntStart("FREDAG 05. mars 2027 / 19:30 Ledige billettar",now)?.start==="2027-03-05T19:30:00+01:00",
+ dntStart("TYSDAG 08. juni 2027 / 19:00 Ledige billettar",now)?.start==="2027-06-08T19:00:00+02:00",
+ run(page(row("Søndag 20. des. 2026 / 15:00 Utseld"))).candidates[0]?.action==="matched",
  run(page(row()),{...s,url:"https://evil.example/framsyningar/juleroser"}).candidates.length===0,
  run(page(row(),"«Gutta» «Gutta»"),{...s,title:"«Gutta»"},[]).candidates.length===1,
  dntRenderedCalendar({heading:"Juleroser Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false}]},s,[old],now).candidates[0]?.existing_id==="legacy",
