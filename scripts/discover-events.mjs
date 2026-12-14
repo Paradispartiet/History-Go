@@ -59,26 +59,82 @@ function verifyExtractor(){
     extractCandidates(html(evt),src,[old,{...old,id:"another"}]).candidates[0]?.action==="ambiguous_match"
   ];if(checks.some(x=>!x))throw Error("fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));return checks.length;
 }
-const checks=verifyExtractor();
+const venueHosts = {
+  munch_museet:"www.munch.no", operahuset:"www.operaen.no",
+  nationaltheatret:"www.nationaltheatret.no", det_norske_teatret:"www.detnorsketeatret.no",
+  rockefeller:"www.rockefeller.no", john_dee:"www.rockefeller.no", sentrum_scene:"www.rockefeller.no",
+  litteraturhuset:"www.litteraturhuset.no"
+};
+function validatedUrl(source,places){
+  const url=new URL(source.url);
+  if(url.protocol!=="https:"||!Object.hasOwn(venueHosts,source.place_id)||url.hostname!==venueHosts[source.place_id]||url.port||url.username||url.password||url.hash||!places.has(source.place_id)||!Array.isArray(source.aliases)||!source.aliases.length||source.aliases.some(a=>typeof a!=="string"||!a.trim()||a!==a.trim().toLowerCase()))throw Error("Source not allowed");
+  return url;
+}
+function consolidate(results){
+  const groups=new Map(), norm=v=>v.normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase(), date=v=>v&&v.includes("T")?new Date(v).toISOString():v;
+  for(const r of results)for(const c of r.candidates){
+    const key=JSON.stringify([c.place_id,norm(c.title),date(c.start)]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(c);
+  }
+  return [...groups.values()].map(items=>{
+    const distinct=new Set(items.map(c=>JSON.stringify([c.action,c.existing_id,date(c.end),c.structured_status])));
+    return {...items[0],action:distinct.size>1?"conflicting_evidence_review":items[0].action,source_urls:[...new Set(items.map(c=>c.source_url))].sort(),observations:items};
+  });
+}
+function verifyMultiSource(){
+  const base={url:"https://www.rockefeller.no/",place_id:"john_dee",aliases:["john dee"]};
+  const event={"@type":"MusicEvent",name:"Concert",startDate:"2027-01-11T13:00:00+01:00",location:{name:"John Dee"}};
+  const run=(e,s=base)=>extractCandidates(`<script type="application/ld+json">${JSON.stringify(e)}</script>`,s,[]);
+  const first=run(event);
+  const checks=[
+    first.candidates.length===1,
+    run(event,{...base,place_id:"rockefeller",aliases:["rockefeller"]}).candidates.length===0,
+    run(event,{...base,place_id:"sentrum_scene",aliases:["sentrum scene"]}).candidates.length===0,
+    consolidate([first,first]).length===1,
+    consolidate([first,run({...event,startDate:"2027-01-11T12:00:00Z"})]).length===1,
+    consolidate([first,run({...event,eventStatus:"EventCancelled"})])[0].action==="conflicting_evidence_review",
+    consolidate([first,run({...event,endDate:"2027-01-11T14:00:00+01:00"})])[0].action==="conflicting_evidence_review",
+    consolidate([first,run({...event,startDate:"2027-01-12T13:00:00+01:00"})]).length===2,
+    consolidate([{candidates:[]}]).length===0
+  ];
+  if(checks.some(x=>!x))throw Error("multi-source fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+  return checks.length;
+}
+function verifySourcePolicy(){
+  const places=new Set(Object.keys(venueHosts)), base={url:"https://www.rockefeller.no/",place_id:"john_dee",aliases:["john dee"]};
+  const allowed=s=>{try{validatedUrl(s,places);return true}catch{return false}};
+  const checks=[allowed(base),!allowed({...base,url:"https://evil.example/"}),!allowed({...base,place_id:"operahuset"}),!allowed({...base,url:"https://www.rockefeller.no.evil.example/"}),!allowed({...base,url:"https://x@www.rockefeller.no/"}),!allowed({...base,aliases:[]}),!allowed({...base,url:"http://www.rockefeller.no/"})];
+  if(checks.some(x=>!x))throw Error("source policy fixture failure");
+  return checks.length;
+}
+const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
  const existing=JSON.parse(readFileSync(new URL("../data/runtime/events-all.json",import.meta.url),"utf8"));
  if(config.schema_version!==1||!Array.isArray(config.sources)||config.sources.length>30)throw Error("Invalid source registry");
- const results=[];
+ const manifest=JSON.parse(readFileSync(new URL("../data/events/events_manifest.json",import.meta.url),"utf8"));
+ const places=new Set(manifest.files.map(x=>x.entity_id));
+ const results=[], cache=new Map();
  for(const source of config.sources){
   try{
-   const url=new URL(source.url);
-   if(url.protocol!=="https:"||url.hostname!=="www.munch.no"||url.port||url.username||url.password||source.place_id!=="munch_museet"||!Array.isArray(source.aliases))throw Error("Source not allowed");
+   const url=validatedUrl(source,places);
+   if(!cache.has(url.href))cache.set(url.href,fetchHtml(url));
+   const html=await cache.get(url.href);
+   results.push(extractCandidates(html,source,existing));
+  }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
+ }
+ async function fetchHtml(url){
    const res=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(15000),headers:{"User-Agent":"HistoryGo-Events-Review/1.0","Accept":"text/html"}});
    if(!res.ok)throw Error("HTTP "+res.status+"; redirect or unavailable");
    if(!res.headers.get("content-type")?.includes("text/html"))throw Error("Not HTML");
    const reader=res.body.getReader();let size=0,html="";const decoder=new TextDecoder();
    try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>4*1024*1024)throw Error("Response too large");html+=decoder.decode(value,{stream:true});}html+=decoder.decode();}finally{await reader.cancel().catch(()=>{});}
-   results.push(extractCandidates(html,source,existing));
-  }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
+   return html;
  }
- const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,results};
+ const queue=consolidate(results);
+ const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0)}));
+ console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size}));
 }
