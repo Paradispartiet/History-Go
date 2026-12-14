@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('sixty-one unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 61);
+test('seventy-three unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 73);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -340,7 +340,7 @@ test('four new curated collections reuse real places and exclude similarly named
   assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
 });
 test('thematic directory groups partition every collector exactly once',()=>{
-  const expected={historie:32,kultur:14,by_natur:14,idrett:1};
+  const expected={historie:35,kultur:18,by_natur:14,idrett:6};
   for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
   assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
 });
@@ -442,4 +442,17 @@ test('ten V8 collections use canonical memberships and exclude related but disti
   assert.equal(new Set(all).size,112);
   for(const [id,excluded] of [['luftfart','mir_grunerlokka_lufthavn'],['oyer','tjuvholmen'],['innsjoer','ostensjovannet_fugletarn'],['elver','ljanselva_skullerud'],['kirkeruiner','kampen_kirke'],['bla_skilt','bla_skilt_krisesenteret_camilla_waldemar_thranes_gate_70']])assert.ok(!rows(id).some(r=>r.place.id===excluded));
   assert.ok(rows('kirker_1800').every(r=>r.place.year>=1800&&r.place.year<1900));
+});
+
+
+test('twelve V9 collections have canonical memberships and preserve shared visit progress',()=>{
+  const expected={"motorsport":11,"skate_bmx":9,"ski_ake":5,"ishockey":4,"friidrett":5,"vitenskapsmuseer":7,"forskningshistorie":6,"elektronikkhistorie":5,"filmhistorie":3,"fado":5,"uavhengige_kulturhus":12,"tekstilindustri":6};
+  for(const [id,count] of Object.entries(expected)){
+    const members=rows(id).map(r=>r.place.id);
+    assert.equal(members.length,count);
+    assert.equal(new Set(members).size,count);
+    assert.equal(rows(id,['unregistered']).filter(r=>r.visited).length,0);
+    assert.equal(rows(id,[members[0],members[0]]).filter(r=>r.visited).length,1);
+  }
+  for(const [id,excluded] of [['filmhistorie','colosseum_kino'],['forskningshistorie','rikshospitalet'],['motorsport','momarken_markedsplass'],['ski_ake','holmenkollen_kapell'],['uavhengige_kulturhus','kafe_x_tromso']])assert.ok(!rows(id).some(r=>r.place.id===excluded));
 });
