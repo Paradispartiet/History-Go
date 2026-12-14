@@ -56,3 +56,35 @@ export function reviewHistoricalAffordability(rows,{balanceOre,protectedOre,comm
  if(ceiling<0)return [];
  return rows.filter(r=>r?.status==='historical_price_review_only'&&r.activationAllowed===false&&r.availability==='unknown'&&r.ingredients==='unknown'&&r.currency==='NOK'&&text(r.id)&&int(r.priceOre)&&r.priceOre<=ceiling&&https(r.sourceUrl)&&Number.isFinite(Date.parse(r.observedAt))).map(r=>({...r,totalEstimateOre:r.priceOre+quotedTravelOre,remainingDiscretionaryOre:available-r.priceOre,status:'historical_budget_estimate_only'})).sort((a,b)=>a.priceOre-b.priceOre||cmp(a.id,b.id));
 }
+
+// Read source-preserving multi-restaurant snapshots without granting runtime permission.
+// Address/domain matching supports geographic review only; subvenues require separate review.
+export function reviewOsloRestaurantArchive(snapshot,places){
+ if(snapshot?.schema!=='civication_fysen_multi_restaurant_archive_v1'||snapshot.status!=='historical_review_only'||snapshot.provenance?.sha256IndependentlyChecked!==true||!/^([a-f0-9]{64})$/.test(snapshot.provenance.sha256??'')||!Array.isArray(snapshot.restaurants)||!Array.isArray(places))throw Error('invalid multi-restaurant snapshot');
+ const placeMap=new Map(places.map(p=>[p?.id,p]));
+ if(placeMap.size!==places.length)throw Error('duplicate place identity');
+ const seen=new Set(),seenIndex=new Set(),seenSource=new Set(),out=[];
+ const host=url=>{try{return new URL(url).hostname.toLowerCase().replace(/^www\./,'')}catch{return ''}};
+ const address=p=>p?.address? p.address.street+' '+p.address.number+', '+p.address.postcode+' '+p.address.city:'';
+ for(const r of snapshot.restaurants){
+  const [name,slug,addr,city,website]=r.restaurantRow??[],i=r.restaurantIndex,c=r.placeCandidate;
+  if(!text(name)||!text(slug)||!text(addr)||city!=='Oslo'||!int(i)||seen.has(slug)||seenIndex.has(i)||!Array.isArray(r.sourceRows)||!Array.isArray(r.rows)||c?.activationAllowed!==false)throw Error('invalid restaurant record');
+  seen.add(slug);seenIndex.add(i);
+  const src=new Map();
+  for(const s of r.sourceRows){
+   if(!int(s.index)||seenSource.has(s.index)||!Array.isArray(s.row)||s.row[0]!==i||!text(s.row[1])||!text(s.row[2]))throw Error('invalid source ownership');
+   src.set(s.index,s.row);seenSource.add(s.index);
+  }
+  if(!r.rows.every(row=>Array.isArray(row)&&src.has(row[0])))throw Error('cross-restaurant menu row');
+  let mapping='canonical_place_unresolved',placeId=null;
+  if(c.placeId!==null){
+   const p=placeMap.get(c.placeId),domain=host(website);
+   if(!p||address(p)!==addr||c.address!==addr||!domain||!p.externalLinks?.some(l=>host(l.url)===domain)||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||p.lat!==c.lat||p.lon!==c.lon||!['venue_address_match_subvenue_review','address_and_official_domain_match'].includes(c.status))throw Error('place evidence mismatch');
+   mapping=c.status;placeId=p.id;
+  } else if(c.status!=='canonical_place_unresolved')throw Error('invalid unresolved place');
+  const results=r.rows.map(row=>({name:row[1],priceMinor:row[3],priceKind:row[4],currency:row[8],restaurant:{name,slug,address:addr,city},menu:{sourceUrl:src.get(row[0])[1],observedAt:src.get(row[0])[2]}}));
+  const reviewed=reviewArchivedMenu({source:'verified-menu-archive',realtime:false,archiveDate:snapshot.provenance.archiveDate,results},{restaurantSlug:slug,asOfDate:snapshot.asOfDate});
+  out.push({slug,name,address:addr,placeId,mapping,archiveRows:r.rows.length,reviewedRows:reviewed.length,excludedOrDuplicateRows:r.rows.length-reviewed.length,rows:reviewed,activationAllowed:false});
+ }
+ return out;
+}
