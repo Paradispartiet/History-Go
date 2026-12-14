@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
-  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs','/career-education.mjs'].includes(req.url)){
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs','/career-education.mjs','/calendar-archive.mjs'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
   }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}
@@ -196,6 +196,32 @@ const assert=require('node:assert/strict');
    return {same,accepted:writes.filter(x=>x.status==='fulfilled').length,rejected:writes.filter(x=>x.status==='rejected').length,revision:row.revision,rollback,invalid,integrity,migrated:zipped.storage.format==='gzip-json-v1'&&plain.revision===3&&JSON.stringify(plain.snapshot)===JSON.stringify(original)&&plain.storage===undefined};
   });
   assert.deepEqual(compressedReload,{same:true,accepted:1,rejected:1,revision:2,rollback:true,invalid:true,integrity:true,migrated:true});
+  const archiveSaved=await page.evaluate(async()=>{
+   const {advancePilot}=await import('/autonomous-pilot.mjs');
+   const {detachCalendarHistory,packCalendarArchive}=await import('/calendar-archive.mjs');
+   const api=window.CivicationAICheckpoints;
+   const {snapshot}=await api.create({namespace:'career-test'}).read();
+   const full=advancePilot(snapshot,2880);
+   const a=detachCalendarHistory(full),packed=packCalendarArchive(a.state,[a.segment]);
+   await api.create({namespace:'calendar-archive-test',compressed:true}).save(packed,0);
+   await api.create({namespace:'calendar-archive-reference'}).save(full,0);
+   return {legs:a.segment.legs.length,active:a.state.calendar.legs.length};
+  });
+  assert.ok(archiveSaved.legs>0);assert.equal(archiveSaved.active,0);
+  await page.reload();
+  const archiveReload=await page.evaluate(async()=>{
+   const {advancePilot}=await import('/autonomous-pilot.mjs');
+   const {unpackCalendarArchive,restoreCalendarHistory}=await import('/calendar-archive.mjs');
+   const api=window.CivicationAICheckpoints;
+   const {snapshot:packed}=await api.create({namespace:'calendar-archive-test',compressed:true}).read();
+   const {snapshot:full}=await api.create({namespace:'calendar-archive-reference'}).read();
+   const a=unpackCalendarArchive(packed);
+   const same=JSON.stringify(restoreCalendarHistory(a.state,a.segments))===JSON.stringify(full);
+   const after=restoreCalendarHistory(advancePilot(a.state,3000),a.segments);
+   return {same,continued:JSON.stringify(after)===JSON.stringify(advancePilot(full,3000))};
+  });
+  assert.deepEqual(archiveReload,{same:true,continued:true});
+  console.log('Calendar archive browser smoke passed: atomic compressed envelope, reload, exact history and continuation.');
   console.log('Compressed AI checkpoint browser proof: '+JSON.stringify(compressed));
   console.log('Career browser smoke passed: study reload, exams, limited jobs, completed work and exact ledger.');
   console.log('Economy browser smoke passed: completed work, payroll, assistance, reload and exact ledger.');
