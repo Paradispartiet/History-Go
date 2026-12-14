@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fixture} from './civication-ai-career-education.test.mjs';
+import {fixture} from './civication-ai-career-fixture.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {jobCapacity,runLaborMarket} from '../js/Civication/ai/career-education.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
@@ -21,3 +21,27 @@ test('sparse answer array fails validation',()=>{const s=scenario(),q=s.career.c
 import {gradeExam as grade} from '../js/Civication/ai/career-education.mjs';
 test('read-only metrics preserve state and expose inequality and reconciliation',()=>{const s=until(scenario(),8*1440+120),before=JSON.stringify(s),m=societySnapshot(s);assert.equal(JSON.stringify(s),before);assert.equal(m.population,4);assert.equal(m.qualified,4);assert.equal(m.positions,3);assert.equal(m.employed,3);assert.equal(m.ledgerErrors,0);assert.ok(m.cashGini>=0&&m.cashGini<=1);assert.equal(m.jobLosses,2);});
 test('longitudinal replay across job closure is deterministic',()=>{const s=until(scenario(),3*1440),a=advancePilot(s,3*1440+120),b=advancePilot(JSON.parse(JSON.stringify(s)),3*1440+120);assert.deepEqual(a,b);});
+export function integratedScenario(){
+ const {calendar,profiles,catalog}=fixture(6,{positions:3,advanced:true});
+ catalog.marketChanges=[{jobId:'entry',day:5,positions:1},{jobId:'entry',day:10,positions:4}];
+ calendar.places.home.socialAllowed=true;
+ calendar.catalog.chat={id:'chat',kind:'social',placeId:'home',durationMinutes:30,priceOre:0};
+ calendar.catalog.group={id:'group',kind:'group',groupKind:'meal',topicId:'service',placeId:'home',durationMinutes:30,priceOre:500};
+ for(const p of Object.values(profiles)){
+  p.socialPolicy={enabled:true,initiative:1,openness:1,threshold:.3,receptivity:.8,blockedIds:[]};
+  p.groupPolicy={enabled:true,willingness:1,assertiveness:.5,repair:1,maxPriceOre:1000};
+ }
+ return startPilot(calendar,profiles,{synthetic:true,careerCatalog:catalog});
+}
+test('fourteen-day integrated society: work, education, social and household systems reconcile',()=>{
+ let s=integratedScenario();const history=[];
+ for(let day=0;day<14;day++){
+  s=until(s,day*1440+120);history.push(societySnapshot(s));
+  assert.equal(history.at(-1).ledgerErrors,0);
+  assert.ok(history.at(-1).employed<=history.at(-1).positions);
+ }
+ const m=history.at(-1);
+ assert.equal(m.population,6);assert.equal(m.certificates,12);
+ assert.ok(m.jobLosses>0&&m.promotions>0&&m.paidWagesOre>0&&m.groupActivities>0&&m.conversations>0);
+ assert.ok(m.cashGini>=0&&m.cashGini<=1);
+});
