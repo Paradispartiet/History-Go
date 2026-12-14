@@ -98,32 +98,45 @@
     });
   }
 
+  // Shared date policy: use Oslo calendar dates for all-day events and
+  // explicit instants for timed events. Editorial cancellation always wins.
+  const osloDayFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit" });
+  const osloDay = ms => osloDayFormat.format(new Date(ms));
+  const dateOnly = value => /^\d{4}-\d{2}-\d{2}$/.test(value);
+  function validDate(value) {
+    if (typeof value !== "string" || !value) return false;
+    const prefix = value.slice(0,10);
+    const check = new Date(prefix + "T12:00:00Z");
+    if (!dateOnly(prefix) || !Number.isFinite(+check) || check.toISOString().slice(0,10) !== prefix) return false;
+    return dateOnly(value) || (/(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value)));
+  }
+  function eventWindow(evt) {
+    if (!evt || !validDate(evt.start)) return null;
+    const end = evt.end || evt.start;
+    if (!validDate(end)) return null;
+    const startDay = dateOnly(evt.start) ? evt.start : osloDay(Date.parse(evt.start));
+    const endDay = dateOnly(end) ? end : osloDay(Date.parse(end));
+    if (endDay < startDay || (!dateOnly(evt.start) && !dateOnly(end) && Date.parse(end) < Date.parse(evt.start))) return null;
+    return { start: evt.start, end };
+  }
   function eventIsUpcoming(evt, nowMs = Date.now()) {
-    const startMs = parseDateValue(evt.start);
-    const endMs = parseDateValue(evt.end);
-
-    if (evt.status === "cancelled") return false;
-    if (evt.status === "ongoing") return true;
-    if (evt.status === "upcoming") return true;
-    if (evt.status === "past") return false;
-
-    if (startMs == null) return false;
-    if (endMs != null) return endMs >= nowMs;
-    return startMs >= nowMs;
+    if (!evt || ["cancelled", "past"].includes(evt.status)) return false;
+    const range = eventWindow(evt);
+    if (!range) return false;
+    return dateOnly(range.end) ? range.end >= osloDay(nowMs) : Date.parse(range.end) >= nowMs;
   }
 
   function eventIsPast(evt, nowMs = Date.now()) {
-    const startMs = parseDateValue(evt.start);
-    const endMs = parseDateValue(evt.end);
-
+    if (!evt || evt.status === "cancelled") return false;
     if (evt.status === "past") return true;
-    if (evt.status === "cancelled") return false;
-    if (evt.status === "upcoming") return false;
-    if (evt.status === "ongoing") return false;
+    const range = eventWindow(evt);
+    if (!range) return false;
+    return dateOnly(range.end) ? range.end < osloDay(nowMs) : Date.parse(range.end) < nowMs;
+  }
 
-    if (endMs != null) return endMs < nowMs;
-    if (startMs != null) return startMs < nowMs;
-    return false;
+  function eventIsOngoing(evt, nowMs = Date.now()) {
+    if (!eventIsUpcoming(evt, nowMs)) return false;
+    return dateOnly(evt.start) ? evt.start <= osloDay(nowMs) : Date.parse(evt.start) <= nowMs;
   }
 
   async function fetchJson(path) {
@@ -225,6 +238,14 @@
       return this.byTag[asString(tag)] || [];
     },
 
+    isCurrent(event, nowMs = Date.now()) {
+      return eventIsUpcoming(event, nowMs);
+    },
+
+    getCurrent(nowMs = Date.now()) {
+      return this.getAll().filter(event => eventIsUpcoming(event, nowMs));
+    },
+
     getUpcomingByPlace(placeId) {
       const nowMs = Date.now();
       return this.getByPlace(placeId).filter(evt => eventIsUpcoming(evt, nowMs));
@@ -236,7 +257,8 @@
     },
 
     getOngoingByPlace(placeId) {
-      return this.getByPlace(placeId).filter(evt => evt.status === "ongoing");
+      const nowMs = Date.now();
+      return this.getByPlace(placeId).filter(evt => eventIsOngoing(evt, nowMs));
     }
   };
 })();
