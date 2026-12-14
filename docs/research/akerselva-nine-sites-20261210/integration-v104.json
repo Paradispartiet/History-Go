@@ -1,0 +1,103 @@
+{
+  "schema": "akerselva_integration_v104",
+  "date": "2026-12-14",
+  "baseline": "c2cebaa0f4b5e9d188cec2b67287c42ccc8538ce",
+  "stagedHead": "9b3eeed69f2de05cdd35e0c740d07eae1b5ef4bd",
+  "mainHead": "d74d362a9aad6827b25617472c581d17432a4cc4",
+  "priorCI": {
+    "success": 32,
+    "failed": 0,
+    "preview": "https://github.com/Paradispartiet/History-Go/actions/runs/49380249057",
+    "portraitWrite": {
+      "passed": true,
+      "originalHashesMatched": 2,
+      "checkoutUnchanged": true
+    }
+  },
+  "integration": {
+    "mainChanges": [
+      {
+        "path": "bilder/kart/steder/lisbon_padrao_dos_descobrimentos-v1.webp",
+        "blob": "52c223f048dc27843f30eeb726ad6eebc0b1c757"
+      },
+      {
+        "path": "data/places/map-logos.json",
+        "blob": "dea0646ff2fe9f17e3b80b075067f25af5879825"
+      }
+    ],
+    "overlap": [],
+    "stagedChanges": [
+      {
+        "filename": ".github/workflows/akerselva-media-original-preview.yml",
+        "status": "modified",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "bilder/illustrasjoner/places/grunerbrua_front_map_candidate_v100.svg",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "bilder/illustrasjoner/places/voyenbrua_front_map_candidate_v100.svg",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/research/akerselva-nine-sites-20261210/archive-metadata-preview-v102.json",
+        "status": "added",
+        "additions": 69,
+        "deletions": 0,
+        "changes": 69,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/research/akerselva-nine-sites-20261210/front-artwork-candidates-v100.json",
+        "status": "added",
+        "additions": 97,
+        "deletions": 0,
+        "changes": 97,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/research/akerselva-nine-sites-20261210/front-visual-review-v101.json",
+        "status": "added",
+        "additions": 73,
+        "deletions": 0,
+        "changes": 73,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/research/akerselva-nine-sites-20261210/portrait-review-package-v103.json",
+        "status": "added",
+        "additions": 84,
+        "deletions": 0,
+        "changes": 84,
+        "previous_filename": null
+      },
+      {
+        "filename": "scripts/preview-akerselva-archive-metadata.py",
+        "status": "added",
+        "additions": 94,
+        "deletions": 0,
+        "changes": 94,
+        "previous_filename": null
+      }
+    ],
+    "activation": 0
+  },
+  "limits": [
+    "V100 map illustrations remain supporting diagrams, not approved front images.",
+    "V102 museum metadata lookup and V103 image-level license distinction await live test.",
+    "Portrait review package is not approval; canonical writes remain gated.",
+    "Final-head CI and actual seven-site browser acceptance remain pending."
+  ]
+}
