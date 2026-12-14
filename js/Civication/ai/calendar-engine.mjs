@@ -49,10 +49,12 @@ function fitsCapacity(w,place,start,end,count){
 // A booking is atomic, including all outward and optional return legs.
 // Every participant must explicitly accept; players are never automatically booked.
 export function reserve(w,request){
- const {bookingId,eventId,start,members,travel={},accepted=[]}=request??{};
+ const {bookingId,eventId,start,members,travel={},accepted=[],dishChoices}=request??{};
  if(!key(bookingId)||!key(eventId)||!int(start)||start<w.minute||!Array.isArray(members)||!members.length||new Set(members).size!==members.length||!Array.isArray(accepted))return fail(w,'invalid-request');
  if(w.archive?.bookingIds.includes(bookingId)||w.bookings.some(b=>b.id===bookingId))return fail(w,'duplicate-booking');
  const e=own(w.catalog,eventId)?w.catalog[eventId]:null;if(!e)return fail(w,'unknown-event');
+ const individual=e.kind==='culture-meal'&&e.syntheticAdmission===true&&e.syntheticExactPrice===true&&Array.isArray(e.syntheticMenu);
+ if(individual&&(!dishChoices||Object.keys(dishChoices).length!==members.length||!members.every(id=>own(dishChoices,id)))||!individual&&dishChoices!==undefined)return fail(w,'invalid-dish-choice');
  const end=start+e.durationMinutes;
  if(!int(end)||e.startMinute!=null&&start!==e.startMinute||e.endMinute!=null&&end>e.endMinute||!open(w.places[e.placeId],start,end))return fail(w,'closed-or-wrong-time');
  if(!fitsCapacity(w,e.placeId,start,end,members.length))return fail(w,'capacity');
@@ -66,7 +68,11 @@ export function reserve(w,request){
   if(t.outRoute){const r=w.routes.find(r=>r.id===t.outRoute);const route=r&&findRoute(w,a,t.outRoute,r.from,e.placeId);if(!route)return fail(w,'invalid-route');
    const depart=start-route.minutes;if(!int(depart)||depart<w.minute)return fail(w,'insufficient-travel-time');
    legs.push(make('travel-out',depart,start,route.from,route.to,route.costOre));}
-  legs.push(make('event',start,end,e.placeId,e.placeId,e.priceOre));
+  const d=individual?e.syntheticMenu.find(d=>d.id===dishChoices[actorId]&&d.syntheticExactPrice===true&&int(d.priceOre)&&d.priceOre<=5000000&&typeof d.name==='string'&&d.name.trim()):null;
+  if(individual&&!d)return fail(w,'invalid-dish-choice');
+  const eventLeg=make('event',start,end,e.placeId,e.placeId,d?d.priceOre:e.priceOre);
+  if(d)eventLeg.dish={id:d.id,name:d.name,priceOre:d.priceOre};
+  legs.push(eventLeg);
   if(t.returnRoute){const r=findRoute(w,a,t.returnRoute,e.placeId,a.homeId);if(!r||!int(end+r.minutes))return fail(w,'invalid-return');legs.push(make('travel-home',end,end+r.minutes,r.from,r.to,r.costOre));}
   if(!project(w,actorId,legs))return fail(w,'schedule-location-or-budget');
   newLegs.push(...legs);
