@@ -1442,6 +1442,56 @@ function documentedCulturePriceReview(input){
  return {ok:true,rows,references:refs,matched_count:rows.filter(r=>r.alternatives.length).length,unmatched_count:rows.filter(r=>!r.alternatives.length).length,mode:"historical_reference_review_only",live_activation:false,persist:false,charge_player:false,send_invitation:false};
 }
 /** @param {any} input */
+function populationAgentIntelligence(input){
+ const {source,activityBudgets,network,occurrences,needs=[],culturePriceReview,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,agents:[],live_activation:false});
+ const txt=x=>typeof x==="string"&&x.trim().length>0;
+ const int=x=>Number.isSafeInteger(x)&&x>=0;
+ if(enabled!==true||!int(clockMinute)||!Array.isArray(source?.batches)||!Array.isArray(occurrences)||!Array.isArray(needs)||activityBudgets?.mode!=="fictional_test_only"||activityBudgets.live_activation!==false||activityBudgets.clockMinute!==clockMinute||!Array.isArray(activityBudgets.rows)||!network?.ok||network.live_activation!==false||!Array.isArray(network.relations))return fail("not_ready");
+ const people=source.batches.flatMap(b=>b.people),ids=new Set(people.map(p=>p.candidate_id));
+ if(people.length!==108||ids.size!==108||people.some(p=>!txt(p.candidate_id)||!txt(p.name)||!txt(p.personality)||!txt(p.personal_goal)||!txt(p.private_constraint)||!Array.isArray(p.interests)||!p.interests.length||p.interests.some(x=>!txt(x))))return fail("profile_invalid");
+ const budgets=new Map(activityBudgets.rows.map(b=>[b.candidate_id,b]));
+ if(budgets.size!==108||activityBudgets.rows.length!==108||people.some(p=>!budgets.has(p.candidate_id)))return fail("budget_partition_invalid");
+ const seen=new Set();
+ for(const o of occurrences){if(!ids.has(o?.candidate_id)||!txt(o.occurrence_id)||seen.has(o.occurrence_id)||!txt(o.activity)||!int(o.start_absolute_minute)||!int(o.end_absolute_minute)||o.end_absolute_minute<=o.start_absolute_minute)return fail("timeline_invalid");seen.add(o.occurrence_id);}
+ const observed=new Map();
+ for(const n of needs){
+  if(!n?.ok||n.mode!=="fictional_test_only"||n.live_activation!==false||!ids.has(n.candidate_id)||n.clockMinute!==clockMinute||observed.has(n.candidate_id)||![n.energy,n.social_need].every(v=>int(v)&&v<=100))return fail("needs_invalid");
+  observed.set(n.candidate_id,n);
+ }
+ const agents=[];
+ for(const p of people){
+  const b=budgets.get(p.candidate_id);
+  if(b.live_activation!==false||!["simulated_cash","funding_unresolved"].includes(b.kind))return fail("budget_invalid");
+  const n=observed.get(p.candidate_id);
+  const memory=network.relations.filter(r=>r.members?.length===2&&r.members.some(m=>m.candidate_id===p.candidate_id)).map(r=>{
+   const other=r.members.find(m=>m.candidate_id!==p.candidate_id);
+   return {other_id:other.candidate_id,other_name:other.name,relationship_level:r.relationshipLevel,trust:r.trust,history_count:r.historyCount,topics:r.topics,last_interaction_minute:r.last_interaction_minute,initiative_eligible:r.initiative_eligible===true};
+  }).sort((a,b)=>b.relationship_level-a.relationship_level||b.last_interaction_minute-a.last_interaction_minute||a.other_id.localeCompare(b.other_id));
+  const own=occurrences.filter(o=>o.candidate_id===p.candidate_id&&o.end_absolute_minute>clockMinute).sort((a,b)=>a.start_absolute_minute-b.start_absolute_minute||a.occurrence_id.localeCompare(b.occurrence_id));
+  const current=own.find(o=>o.start_absolute_minute<=clockMinute)||null,next=own.find(o=>o.start_absolute_minute>clockMinute)||null;
+  const options=[];
+  const add=(kind,score,reason,detail={})=>options.push({kind,score,reason,...detail,status:"intent_review_only",execute:false});
+  // Missing observations remain unknown, never silently become numerical personality traits.
+  if(n?.energy<35)add("rest",100,"observed_low_energy");
+  if(n?.initiative==="meal_first")add("meal_review",105,"observed_meal_need");
+  if(current)add("routine_review",95,"planned_window_now",{activity:current.activity,occurrence_id:current.occurrence_id});
+  else if(next)add("routine_review",next.start_absolute_minute-clockMinute<=120?75:40,"upcoming_routine",{activity:next.activity,occurrence_id:next.occurrence_id});
+  const contact=memory.find(m=>m.initiative_eligible&&m.history_count>0);
+  if(contact)add("contact_review",n?.social_need>=65?85:55,"prior_simulated_contact",{other_id:contact.other_id,topics:contact.topics,requires_mutual_availability:true});
+  const prices=culturePriceReview?.ok?culturePriceReview.rows.filter(x=>x.candidate_id===p.candidate_id).flatMap(x=>x.alternatives):[];
+  const affordable=prices.find(x=>["within_simulated_budget","no_price_barrier"].includes(x.affordability));
+  if(affordable)add("culture_price_review",45,"historical_entry_price_comparison",{title:affordable.title,price_ore:affordable.price_ore,requires_current_price_and_access:true});
+  if(b.kind==="funding_unresolved")add("finance_review",50,"unconfirmed_disposable_income");
+  add("goal_planning",35,"individual_personal_goal",{goal:p.personal_goal});
+  // Planning an interest at home is an intention, not a claim of available materials or free admission.
+  add("interest_planning",30,"individual_interest",{interest:p.interests[0]});
+  options.sort((a,b)=>b.score-a.score||a.kind.localeCompare(b.kind));
+  agents.push({candidate_id:p.candidate_id,name:p.name,identity:{occupation:p.occupation,personality:p.personality,goal:p.personal_goal,interests:p.interests.slice(),private_constraint:p.private_constraint},state:{energy:n?.energy??null,social_need:n?.social_need??null,needs_observed:!!n,funding:b.kind,food_ceiling_ore:b.food_ceiling_ore,leisure_ceiling_ore:b.leisure_ceiling_ore},memory:{source:"existing_simulation_journals",relations:memory,meal_count:b.food?.completed_count??null},options,selected:options[0],policy:"individual_intention_v1",live_activation:false,persist:false,charge_player:false,send_invitation:false});
+ }
+ return {ok:true,agents,clockMinute,mode:"fictional_test_only",live_activation:false,persist:false,charge_player:false,send_invitation:false};
+}
+/** @param {any} input */
 function populationEconomicRegistry(input){
  const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
  const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
@@ -1637,5 +1687,5 @@ function populationEconomicRegistry(input){
  if(!activityBudgets)return fail("activity_budget_unavailable");
  return {ok:true,rows,counts,activity_budgets:activityBudgets,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,review_holds:reviewHolds,modeled_count:profiles.size+conditionalIds.size,conditional_count:conditionalIds.size,review_hold_count:reviewHolds.length,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,documentedCulturePriceReview,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,documentedCulturePriceReview,populationAgentIntelligence,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });

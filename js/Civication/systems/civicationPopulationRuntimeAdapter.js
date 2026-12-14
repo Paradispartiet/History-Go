@@ -271,7 +271,16 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const culturePriceReview=economicRegistry?.ok&&cultureReviewData?networkEngine?.documentedCulturePriceReview?.({activityBudgets:economicRegistry.activity_budgets,review:cultureReviewData.review,observations:cultureReviewData.observations,firstReview:cultureRehearsal,enabled:true})||null:null;
   const socialPriorities=networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true,needs:weeklyRhythm?.ok?weeklyRhythm.rows[0].needs:dailyRhythm?.ok?dailyRhythm.needs:socialNeeds})||null;
   const economicSocialPriorities=economicRegistry?.ok?networkEngine?.rehearsalPriorities?.({population,timeline:w.CivicationPopulationTimeline,anchor,clockMinute:now,memberIndex:membershipIndex,network:socialNetwork,enabled:true,activityBudgets:economicRegistry.activity_budgets,needs:weeklyRhythm?.ok?weeklyRhythm.rows[0].needs:dailyRhythm?.ok?dailyRhythm.needs:socialNeeds})||null:null;
-  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,economicSocialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,householdReferences,monthlyHouseholds,householdFood,restaurantVisit,restaurantFood,restaurantChoices,expandedHouseholds,expandedFood,economicRegistry,culturePriceReview,live_activation:false,relationship_change:false,send_invitation:false};
+  let agentIntelligence=null;
+  if(economicRegistry?.ok&&socialNetwork?.ok&&Number.isSafeInteger(day)&&day>=1&&day<365000){
+   try{
+    const occurrences=w.CivicationPopulationTimeline.occurrences(population,anchor,day,day+1);
+    const knownNeeds=[...(weeklyRhythm?.ok?weeklyRhythm.rows.map(r=>r.needs):[]),dailyRhythm?.needs,socialNeeds].filter(n=>n?.ok&&n.clockMinute===now);
+    const needs=[...new Map(knownNeeds.map(n=>[n.candidate_id,n])).values()];
+    agentIntelligence=networkEngine.populationAgentIntelligence({source,activityBudgets:economicRegistry.activity_budgets,network:socialNetwork,occurrences,needs,culturePriceReview,clockMinute:now,enabled:true});
+   }catch(error){agentIntelligence=null;}
+  }
+  return {rows,sharedAttendance,conversation,followup,agreement,secondActivity,secondConversation,socialNetwork,networkOpportunities,meetingPlan,meetingReview,garden,additionalInteractions,groupPlans,groupIntroduction,poetryCircle,interestCircles,cyclingCircle,membershipIndex,socialPriorities,economicSocialPriorities,socialNeeds,dailyRhythm,weeklyRhythm,householdReferences,monthlyHouseholds,householdFood,restaurantVisit,restaurantFood,restaurantChoices,expandedHouseholds,expandedFood,economicRegistry,culturePriceReview,agentIntelligence,live_activation:false,relationship_change:false,send_invitation:false};
  }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
