@@ -300,6 +300,13 @@ function refresh(){
     }
     const note=doc.createElement("p");note.textContent="Fiktive matpreferanser og individuelle budsjettgrenser. Sesongmenyer fra restaurantenes egne nettsider, ikke verifiserte Fysen-priser. Ingen bekreftet januarservering, reservasjon eller ny betaling.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.economicSocialPriorities?.ok){
+    const r=population.economicSocialPriorities,section=doc.createElement("section");section.id="civiPopulationEconomicSocialPriorities";
+    const h=doc.createElement("h5");h.textContent="Avtalevalg med deltakernes simulerte kjøpekraft";section.appendChild(h);
+    const labels={budget:"eget fritidsbudsjett for lavt",participant_funding_unresolved:"deltakers inntekt uavklart",participant_budget_missing:"deltakers budsjett mangler",participant_budget_insufficient:"deltakers fritidsbudsjett for lavt",participant_cumulative_budget:"samlet deltakerbudsjett overskredet",cost_scope_unverified:"prisfordeling uavklart",higher_priority_conflict:"kolliderer med prioritert aktivitet"};
+    for(const d of r.decisions){const p=doc.createElement("p");p.dataset.npcEconomicPriority=d.id;p.textContent=d.topic+(d.id==="fixture_priority_free_cycling"?" (gratis testalternativ)":"")+": "+(d.status==="preferred_review_only"?"foretrukket forslag":d.reasons.map(x=>labels[x]||x).join(", "));section.appendChild(p);}
+    const note=doc.createElement("p");note.textContent="Felles kontroll av alle deltakeres fritidsrammer. Fiktive testpriser, ingen betaling eller invitasjon sendt.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.socialPriorities?.ok){
     const section=doc.createElement("section");section.id="civiPopulationSocialPriorities";
     const h=doc.createElement("h5");h.textContent="Sunnivas fiktive avtaleprioritering";section.appendChild(h);

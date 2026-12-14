@@ -520,10 +520,23 @@ function membershipIndex(input){
 }
 /** @param {any} input */
 function prioritizeAppointments(input){
- const {candidate,memberIndex,preferences,options,commitments,network,clockMinute,enabled}=input||{};
+ const {candidate,memberIndex,preferences,options,commitments,network,clockMinute,enabled,activityBudgets}=input||{};
  const fail=reason=>({ok:false,reason,selected:[],decisions:[],live_activation:false,send_invitation:false});
  const integer=(x,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
  if(enabled!==true||!integer(clockMinute)||!candidate?.candidate_id||!memberIndex?.ok||!network?.ok||network.live_activation!==false||!Array.isArray(network.relations)||!Array.isArray(options)||!Array.isArray(commitments)||preferences?.reviewed!==true||preferences.candidate_id!==candidate.candidate_id||!integer(preferences.budget_ore)||!integer(preferences.leisure_minutes)||!Array.isArray(preferences.interests))return fail("not_ready");
+ // Economic path is opt-in for this rehearsal; never silently fall back to the old fixture budget.
+ const economic=activityBudgets!==undefined;
+ const funding=new Map(),reserved=new Map();
+ if(economic){
+  if(activityBudgets?.mode!=="fictional_test_only"||activityBudgets.live_activation!==false||activityBudgets.clockMinute!==clockMinute||!Array.isArray(activityBudgets.rows))return fail("activity_budget_unavailable");
+  for(const b of activityBudgets.rows){
+   if(typeof b?.candidate_id!=="string"||funding.has(b.candidate_id)||b.live_activation!==false||!["simulated_cash","funding_unresolved"].includes(b.kind)||(b.kind==="simulated_cash"&&!integer(b.leisure_ceiling_ore)))return fail("invalid_activity_budget");
+   funding.set(b.candidate_id,b);
+  }
+  if(!funding.has(candidate.candidate_id))return fail("activity_budget_unavailable");
+ }
+ const own=funding.get(candidate.candidate_id);
+ const budgetLimit=economic?Math.min(preferences.budget_ore,own.kind==="simulated_cash"?own.leisure_ceiling_ore:0):preferences.budget_ore;
  const member=memberIndex.members?.find(m=>m.candidate_id===candidate.candidate_id);
  if(!member||!Array.isArray(member.circles))return fail("unknown_membership");
  const weights=new Map();
@@ -539,7 +552,15 @@ function prioritizeAppointments(input){
   const reasons=[];
   if(!circle||!weights.has(o.topic))reasons.push("interest_or_membership_unreviewed");
   if(o.private_availability_reviewed!==true||o.work_care_cleared!==true||o.access_reviewed!==true||o.price_reviewed!==true||o.travel_reviewed!==true||o.other_members_reviewed!==true)reasons.push("clearance_missing");
-  if(o.cost_ore>preferences.budget_ore)reasons.push("budget");
+  if(o.cost_ore>budgetLimit)reasons.push("budget");
+  if(economic){
+   // This pilot explicitly models the fixture price as equal per participant.
+   // No inferred split, reimbursement or future salary is used.
+   if(o.cost_scope!=="per_member_fixture")reasons.push("cost_scope_unverified");
+   if(o.member_ids.some(id=>!funding.has(id)))reasons.push("participant_budget_missing");
+   if(o.cost_ore>0&&o.member_ids.some(id=>funding.get(id)?.kind==="funding_unresolved"))reasons.push("participant_funding_unresolved");
+   if(o.member_ids.some(id=>{const b=funding.get(id);return b?.kind==="simulated_cash"&&o.cost_ore>b.leisure_ceiling_ore;}))reasons.push("participant_budget_insufficient");
+  }
   if(o.end_absolute_minute-o.start_absolute_minute+60>preferences.leisure_minutes)reasons.push("rest_or_leisure_limit");
   if(busy.some(c=>conflict(o,c)))reasons.push("existing_commitment");
   const levels=o.member_ids.filter(id=>id!==candidate.candidate_id).map(id=>{
@@ -552,18 +573,20 @@ function prioritizeAppointments(input){
   else ranked.push({option:o,score});
  }
  ranked.sort((a,b)=>b.score-a.score||a.option.cost_ore-b.option.cost_ore||a.option.start_absolute_minute-b.option.start_absolute_minute||a.option.id.localeCompare(b.option.id));
- const selected=[];let remaining=preferences.budget_ore,leisure=preferences.leisure_minutes;
+ const selected=[];let remaining=budgetLimit,leisure=preferences.leisure_minutes;
  for(const {option:o,score} of ranked){
   const duration=o.end_absolute_minute-o.start_absolute_minute+60,reasons=[];
   if(selected.some(s=>conflict(o,s)))reasons.push("higher_priority_conflict");
   if(o.cost_ore>remaining)reasons.push("cumulative_budget");
+  if(economic&&o.member_ids.some(id=>{const b=funding.get(id);return b?.kind==="simulated_cash"&&(reserved.get(id)||0)+o.cost_ore>b.leisure_ceiling_ore;}))reasons.push("participant_cumulative_budget");
   if(duration>leisure)reasons.push("cumulative_leisure_limit");
   if(reasons.length){decisions.push({id:o.id,topic:o.topic,status:"held",reasons,score});continue;}
   selected.push({...o,status:"preferred_review_only",score,live_activation:false,send_invitation:false});remaining-=o.cost_ore;leisure-=duration;
+  if(economic)for(const id of o.member_ids)reserved.set(id,(reserved.get(id)||0)+o.cost_ore);
   decisions.push({id:o.id,topic:o.topic,status:"preferred_review_only",reasons:[],score});
  }
  decisions.sort((a,b)=>a.id.localeCompare(b.id));
- return {ok:true,candidate_id:candidate.candidate_id,selected,decisions,remaining_budget_ore:remaining,remaining_leisure_minutes:leisure,policy:"reviewed_interest_relationship_greedy_v1",live_activation:false,send_invitation:false,charge_player:false,persist:false};
+ return {ok:true,candidate_id:candidate.candidate_id,selected,decisions,remaining_budget_ore:remaining,remaining_leisure_minutes:leisure,policy:economic?"participant_cash_guard_v2":"reviewed_interest_relationship_greedy_v1",live_activation:false,send_invitation:false,charge_player:false,persist:false};
 }
 /** @param {any} input @param {Function} choose */
 function rehearsalPriorities(input,choose){
@@ -578,12 +601,13 @@ function rehearsalPriorities(input,choose){
    {id:"fixture_priority_cycling",circle_id:"fixture_circle_cycling",topic:"sykling",member_ids:[id,"candidate_health_b04_018"],start_absolute_minute:start,end_absolute_minute:start+15,cost_ore:3000},
    {id:"fixture_priority_poetry",circle_id:"fixture_poetry_circle_bjorvika",topic:"poesi",member_ids:[id,"candidate_health_b04_008","candidate_private_b02_015"],start_absolute_minute:start,end_absolute_minute:start+15,cost_ore:5000},
    {id:"fixture_priority_expensive",circle_id:"fixture_poetry_circle_bjorvika",topic:"poesi",member_ids:[id,"candidate_private_b02_015"],start_absolute_minute:start+1440,end_absolute_minute:start+1455,cost_ore:15000}
-  ].map(o=>({...o,mode:"fictional_test_only",status:"proposed",live_activation:false,private_availability_reviewed:true,work_care_cleared:true,access_reviewed:true,price_reviewed:true,travel_reviewed:true,other_members_reviewed:true}));
+  ].map(o=>({...o,cost_scope:"per_member_fixture",mode:"fictional_test_only",status:"proposed",live_activation:false,private_availability_reviewed:true,work_care_cleared:true,access_reviewed:true,price_reviewed:true,travel_reviewed:true,other_members_reviewed:true}));
+  if(input.activityBudgets!==undefined)options.push({...options[0],id:"fixture_priority_free_cycling",cost_ore:0});
   // Explicit fictional preference and budget, not derived from a real price or a personality label.
   const baseline={candidate_id:id,reviewed:true,budget_ore:12000,leisure_minutes:180,interests:[{topic:"sykling",weight:90},{topic:"poesi",weight:75}]};
   const preferences=input.needs?needsPreferences({preferences:baseline,needs:input.needs}):baseline;
   if(!preferences)return null;
-  return choose({candidate,memberIndex,network,clockMinute,enabled,commitments,options,preferences});
+  return choose({candidate,memberIndex,network,clockMinute,enabled,commitments,options,preferences,activityBudgets:input.activityBudgets});
  }catch(e){return null;}
 }
 /** @param {any} input */
