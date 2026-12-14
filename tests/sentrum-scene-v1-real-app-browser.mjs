@@ -12,7 +12,7 @@ const data = JSON.parse(fs.readFileSync('data/runtime/place-open/sentrum_scene.j
 const collection = JSON.parse(fs.readFileSync('data/quizcards/musikk/topp10_musikk_oslo_v1_batch01.json','utf8'));
 const card = collection.cards.find(c => c.targetId === id);
 assert.ok(card && card.questions.length === 10);
-assert.equal(data.people.length,2);
+assert.deepEqual(data.people.map(person => person.id).sort(), ['aurora','inger_sitter','ove_bang']);
 assert.equal(data.place.fagverk?.status,'curated');
 const out = 'artifacts/sentrum_scene-v1-app-qa';
 fs.mkdirSync(out,{recursive:true});
@@ -90,8 +90,8 @@ try {
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
    await popup.waitFor({state:'visible',timeout:15000});
    const pplText=await popup.textContent();
-   for(const name of ['Ove Bang','Inger Sitter'])assert.ok(pplText.includes(name),name+' not present in People popup');
-   entry.checks.push('People preview opens the documented Sentrum Scene booking professional');
+   for(const name of ['Ove Bang','Inger Sitter','Aurora'])assert.ok(pplText.includes(name),name+' not present in People popup');
+   entry.checks.push('People preview shows all three documented Sentrum Scene profiles');
    await page.screenshot({path:path.join(out,'sentrum_scene-placecard-'+width+'.png'),fullPage:true});
    await popup.locator('[data-close-popup]').click({timeout:10000});
    assert.equal(pageErrors.length,0,'JS errors on PlaceCard: '+pageErrors.join(' | '));
