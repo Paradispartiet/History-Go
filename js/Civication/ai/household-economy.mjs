@@ -85,6 +85,7 @@ export function observeEconomy(s){
 export function reconcileEconomy(s,id){
  const l=account(s,id);if(!l)return null;
  const a=s.calendar.agents[id],spentOre=s.calendar.legs.filter(q=>q.actorId===id&&['active','completed'].includes(q.status)).reduce((n,q)=>sum(n,q.priceOre),0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre-spentOre-l.billsPaidOre;
- return {balanceOre:a.balanceOre,spentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,ok:expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const totalSpentOre=sum(spentOre,s.calendar.archive?.spentByActor?.[id]??0);
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre-totalSpentOre-l.billsPaidOre;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,ok:expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
