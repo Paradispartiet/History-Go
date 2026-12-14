@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('six unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 6);
+test('nine unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 9);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -45,4 +45,19 @@ test('profile loads collector surface and stylesheet',()=>{
   assert.match(html,/js\/ui\/personal-collection-v1\.js/);
   assert.match(html,/css\/personal-collection-v1\.css/);
   assert.match(read('css/personal-collection-v1.css'),/\.hg-collector-dialog/);
+});
+
+test('national stave church target is 28, even before all places exist in runtime',()=>{
+  const def=find('stavkirker');
+  assert.equal(def.target,28);
+  assert.equal(def.ids.length + def.pendingNames.length,def.target);
+  assert.equal(new Set(def.pendingNames).size,11);
+  assert.ok(def.pendingNames.includes('Urnes stavkirke'));
+  assert.equal(rows('stavkirker').length,17);
+  assert.match(def.source,/riksantikvaren\.no/);
+});
+test('railway and castle collectors exclude unrelated similarly named places',()=>{
+  assert.equal(rows('jernbane').length,40);
+  assert.ok(!rows('jernbane').some(r=>r.place.id==='majorstuen_tbanestasjon'));
+  assert.ok(!rows('slott').some(r=>r.place.id==='roseslottet'));
 });
