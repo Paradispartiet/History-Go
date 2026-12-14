@@ -79,6 +79,8 @@ jobs:
         run: |
           set -euo pipefail
           git add data/runtime data/Civication/historyPeople_index.json data/Civication/scenarioPeople/generated data/Civication/scenarioPeople_index.json
-          git diff --cached --check
+          # Compare with the merged main, not the older candidate parent.
+          # Existing whitespace on main must not block this migration.
+          git diff --cached --check "$(cat /tmp/people-main-sha)"
           git commit -m "Merge current main and regenerate People/Civication runtime without losing parallel records"
           git push origin HEAD:refs/heads/repair/people-merge-v67-20261214
