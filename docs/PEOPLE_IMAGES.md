@@ -155,3 +155,7 @@ Endringer i tillatte kilder, lisensmatrise, kandidatformat, review-payload, writ
 3. dette dokumentet;
 4. relevante Actions-workflows;
 5. people schema/audit dersom canonical personfelter endres.
+
+## Visuell forhåndsvisning fra GitHub Actions
+
+`People portrait review previews` er en separat, read-only workflow. Den henter de eksakte, registrerte Commons-originalene for avgrensede, ikke-godkjente kandidater, sammenligner byteantall og SHA-1 med Commons API og lager individuelle, ubeskårne review-forhåndsvisninger, kontaktark og metadata i et midlertidig artifact. Ingen candidate-, canonical-, runtime- eller attribusjonsfiler endres, og ingen PR opprettes av workflowen. En teknisk vellykket forhåndsvisning er ikke redaksjonell identitets- eller lisensgodkjenning. Redaktør må fortsatt kontrollere originalkilden, motiv, rettigheter og utsnitt før apply. Ved nedlastingsfeil beholdes rapporten, men jobben feiler.

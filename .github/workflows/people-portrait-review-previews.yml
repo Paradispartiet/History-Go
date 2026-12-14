@@ -1,0 +1,49 @@
+name: People portrait review previews
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/people-portrait-review-previews.yml'
+      - 'scripts/build-people-review-previews.mjs'
+      - 'tests/people-review-previews.test.mjs'
+  workflow_dispatch:
+    inputs:
+      people_ids:
+        description: 'Comma-separated canonical IDs; empty uses current portrait batch'
+        type: string
+        default: ''
+      per_person:
+        description: 'Maximum alternatives per person (1–5)'
+        type: string
+        default: '3'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Test review-only constraints
+        run: node --test tests/people-review-previews.test.mjs
+      - name: Fetch exact originals and render review previews
+        env:
+          REVIEW_PEOPLE_IDS: ${{ inputs.people_ids }}
+          REVIEW_PER_PERSON: ${{ inputs.per_person || '3' }}
+        run: |
+          export REVIEW_OUTPUT_DIR="$RUNNER_TEMP/people-review-previews"
+          node scripts/build-people-review-previews.mjs
+      - name: Upload review-only artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: people-review-previews-${{ github.run_id }}
+          path: ${{ runner.temp }}/people-review-previews/
+          if-no-files-found: warn
+          retention-days: 14
