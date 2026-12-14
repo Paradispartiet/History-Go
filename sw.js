@@ -282,7 +282,7 @@ function fetchWithTimeout(req, timeoutMs = 4500) {
   return fetch(req, { signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
-async function networkFirst(req, cacheName) {
+async function networkFirst(req, cacheName, markPlaceOpenFallback = false) {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetchWithTimeout(req);
@@ -290,7 +290,15 @@ async function networkFirst(req, cacheName) {
     return res;
   } catch {
     const cached = await cache.match(req);
-    if (cached) return cached;
+    if (cached) {
+      if (!markPlaceOpenFallback) return cached;
+      // Mark only the returned copy; Cache Storage keeps the original bytes.
+      const headers = new Headers(cached.headers);
+      headers.delete("Content-Length");
+      headers.delete("Content-Encoding");
+      headers.set("X-HG-Place-Open-Fallback", "1");
+      return new Response(cached.body, { status: cached.status, statusText: cached.statusText, headers });
+    }
     const accept = req.headers.get("accept") || "";
     if (accept.includes("application/json") || req.url.includes("/data/") || req.url.endsWith(".json")) {
       return new Response(JSON.stringify({ error: "offline_or_network_error" }), {
@@ -364,7 +372,7 @@ self.addEventListener("fetch", (/** @type {any} */ event) => {
       // payload after a deploy. networkFirst is bounded (4.5 s) and retains
       // the cached payload strictly as the offline/timeout fallback.
       if (path.includes("/data/runtime/place-open/")) {
-        event.respondWith(networkFirst(req, CACHE_RUNTIME));
+        event.respondWith(networkFirst(req, CACHE_RUNTIME, true));
         return;
       }
       if (path.includes("/data/runtime/")) {
