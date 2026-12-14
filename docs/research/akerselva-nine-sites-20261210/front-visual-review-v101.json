@@ -1,0 +1,73 @@
+{
+  "schema": "akerselva_front_visual_review_v101",
+  "baseline": "5aa434796a628cc16ec723b0ebc80576d01a80a6",
+  "date": "2026-12-14",
+  "status": "both_map_assets_rendered_supporting_only",
+  "reviewMethod": "Reconstructed exact UTF-8 SVG bytes; Git blob SHA-1 independently matched both repository blobs. CairoSVG rendered both to 1000x1500 PNG; inspected each full image in container.",
+  "assets": [
+    {
+      "placeId": "grunerbrua",
+      "path": "bilder/illustrasjoner/places/grunerbrua_front_map_candidate_v100.svg",
+      "gitBlob": "2a22d217c2385504a6116793ddd333047c016778",
+      "sha256": "1f6469cda45f8255101136bca6de2e3a98b2d16efaba36b1a1532f0447340d28",
+      "dimensions": [
+        1000,
+        1500
+      ],
+      "layout": "No clipped title, subtitle, credits or scale in full-size render.",
+      "motif": "Single bridge footprint, insufficient recognition of physical place.",
+      "decision": "preserve as supporting map diagram; do not link as frontImage"
+    },
+    {
+      "placeId": "voyenbrua",
+      "path": "bilder/illustrasjoner/places/voyenbrua_front_map_candidate_v100.svg",
+      "gitBlob": "5841e15d905af126b9bca070937aed06e64516ae",
+      "sha256": "7d52484a3f7055acd253a494540b72cd545ebabb3cf4af1e1d87f47ebba672eb",
+      "dimensions": [
+        1000,
+        1500
+      ],
+      "layout": "No clipping; upper footprint close to diagram heading, no overlap at full size.",
+      "motif": "Single bridge footprint, insufficient recognition of physical place.",
+      "decision": "preserve as supporting map diagram; do not link as frontImage"
+    }
+  ],
+  "photoCandidates": [
+    {
+      "placeId": "grunerbrua",
+      "creator": "Inger Munch",
+      "source": "https://www.akerselva.no/inger-munch",
+      "caption": "Grünerbroen. Den er den eldste broforbindelsen over Akerselven.",
+      "publishedSeries": 1932,
+      "visualReference": "https://www.akerselva.no/_next/image?q=75&url=%2Fassets%2Fexhibition-scroller%2F92.jpg&w=3840",
+      "visualReview": "Actual opened preview shows a wooden bridge between banks in a naturally tall river photograph. Strong historical motif, distinct from the 1961 hero. Gallery links have repeated generic alt text; exact archive identity and caption-image match require independent confirmation.",
+      "identityStatus": "historical predecessor only; never caption as present 1953 bridge",
+      "archiveLeads": [
+        "https://oslobilder.no/OMU/OB.Z01047",
+        "https://oslobilder.no/OMU/OB.Z01122"
+      ],
+      "rightsStatus": "Do not assume publication or reuse terms from gallery display. Exact item, original and rights unresolved; no photo copied."
+    },
+    {
+      "placeId": "voyenbrua",
+      "creator": "Truls Teigen",
+      "date": 1961,
+      "archiveId": "OB.K0233",
+      "source": "https://oslobilder.no/OMU/OB.K0233",
+      "evidence": "Indexed museum catalogue names bridge, river and factory; original source access failed.",
+      "rightsStatus": "No exact reuse grant or actual photo retrieved."
+    }
+  ],
+  "counts": {
+    "renderedAndInspected": 2,
+    "exactBlobMatches": 2,
+    "frontApproved": 0,
+    "previousFrontsStaged": 5,
+    "activePlaces": 0
+  },
+  "limits": [
+    "No actual PlaceCard browser QA, no new canonical frontImage link.",
+    "V99 CI still running; do not restart it.",
+    "Do not use approximate map art to mark mandatory front gate passed."
+  ]
+}
