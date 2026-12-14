@@ -129,3 +129,30 @@ test('second content batch has distinct candidates, cited claims and qualified u
   assert.equal(undredal.yearApprox,null);
   assert.ok(undredal.claims.some(claim=>claim.id==='uncertainty'));
 });
+
+test('third content batch preserves Møre church distinctions and revised dating',()=>{
+  const queue=JSON.parse(read('docs/collections/stave-church-production-queue.json'));
+  const batches=[1,2,3].map(n=>JSON.parse(read('docs/collections/stave-church-content-batch-0'+n+'.json')));
+  const candidates=batches.flatMap(batch=>batch.candidates);
+  assert.equal(new Set(candidates.map(row=>row.id)).size,9);
+  const batch=batches[2];
+  assert.equal(batch.scope,'research_only_not_live_place_data');
+  assert.equal(batch.candidates.length,3);
+  for(const row of batch.candidates){
+    assert.equal(row.releaseStatus,'research_candidate_not_live');
+    assert.ok(queue.productionCandidates.some(q=>q.id===row.id&&q.contentDraft==='docs/collections/stave-church-content-batch-03.json'));
+    assert.equal(row.claims.length,5);
+    assert.equal(row.quizDraft.length,5);
+    for(const question of row.quizDraft){
+      const claim=row.claims.find(x=>x.id===question.claimId);
+      assert.ok(claim&&row.sources.some(source=>source.id===claim.sourceId));
+      assert.equal(new Set(question.options).size,3);
+      assert.ok(Number.isInteger(question.correctIndex)&&question.correctIndex>=0&&question.correctIndex<3);
+    }
+  }
+  const kvernes=batch.candidates.find(row=>row.id==='kvernes_stavkirke');
+  assert.equal(kvernes.yearApprox,1633);
+  assert.equal(kvernes.claims.find(claim=>claim.id==='dating').sourceId,'research');
+  assert.equal(batch.candidates.find(row=>row.id==='rodven_stavkirke').yearApprox,null);
+  assert.match(batch.candidates.find(row=>row.id==='grip_stavkirke').claims.find(claim=>claim.id==='bracing').text,/ikke skorder/);
+});
