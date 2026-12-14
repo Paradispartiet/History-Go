@@ -46,6 +46,38 @@ test("Editorial timeline preserves both canonical owners and readable source lin
   assert.match(shellSource, /mountCanonicalChronology\(historySlot, place\)\?\.classList\.add\("pc-sheet-canonical-history"\)/);
 });
 
+test("PlaceCard uses canonical badge colors, validates inputs and resets between places", () => {
+  const runtime = fs.readFileSync("js/ui/place-card.js", "utf8");
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  const match = runtime.match(/function placeCardEditorialBadgeAccent\(raw\) \{[\s\S]*?\n\}/);
+  assert.ok(match, "actual runtime helper");
+  const accent = new Function(match[0] + "\nreturn placeCardEditorialBadgeAccent;")();
+  const luminance = hex => {
+    const channels = hex.slice(1).match(/../g).map(part => parseInt(part,16)/255)
+      .map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+    return .2126*channels[0]+.7152*channels[1]+.0722*channels[2];
+  };
+  const index = JSON.parse(fs.readFileSync("data/badges/index.json", "utf8"));
+  const colors = [];
+  for (const file of index.files) {
+    const badge = JSON.parse(fs.readFileSync(file, "utf8"));
+    const color = accent(badge.color);
+    assert.match(color, /^#[0-9a-f]{6}$/, badge.id);
+    assert.ok((luminance(color)+.05)/(luminance("#20201e")+.05) >= 4.5, badge.id);
+    colors.push(color);
+  }
+  assert.ok(new Set(colors).size > 1, "distinct badge accents");
+  assert.equal(accent("#000000"), "#999999");
+  assert.equal(accent("#ffffff"), "#ffffff");
+  assert.equal(accent("#2E4F21"), "#acb9a6");
+  for (const invalid of [undefined, null, "", "red", "url(x)", "#abc", "#12345678"]) {
+    assert.equal(accent(invalid), "");
+  }
+  assert.match(runtime, /placeCardEditorialBadgeAccent\(getBadgeForPlace\(place, getBadgesSource\(\)\)\?\.color\)/);
+  assert.match(runtime, /if \(editorialAccent\) card\.style\.setProperty\("--pc-editorial-badge-accent", editorialAccent\);\s*else card\.style\.removeProperty\("--pc-editorial-badge-accent"\);/);
+  assert.match(editorial, /--pc-editorial-accent:var\(--pc-editorial-badge-accent,#ecd07a\);/);
+});
+
 test("Place Sheet orders photo, section navigation, description and collection visuals", () => {
   assert.match(
     shellSource,
