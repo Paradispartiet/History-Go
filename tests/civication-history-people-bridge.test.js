@@ -16,6 +16,7 @@ const roleModelRuntimePath = path.join(root, "js/Civication/systems/civicationRo
 const FIXTURE_INDEX = {
   schema: "civication_history_people_index_v1",
   categories: {
+    historie: [{ id: "sam_eyde", name: "Sam Eyde", category: "historie", placeId: "villa_grande", legacyIds: ["sam_eyde_industriutbygger"] }],
     kunst: [
       { id: "edvard_munch", name: "Edvard Munch", category: "kunst", desc: "Maler.", placeId: "ekely" },
       { id: "gustav_vigeland", name: "Gustav Vigeland", category: "kunst", desc: "Billedhugger.", placeId: "vigelandsparken" }
@@ -89,6 +90,15 @@ function archetypeRow(overrides) {
 }
 
 async function run() {
+  // Legacy and current saved IDs resolve to the same canonical learning reference.
+  {
+    const bridge = freshEnv(["sam_eyde_industriutbygger", "sam_eyde"]);
+    await bridge.load();
+    assert.deepStrictEqual(bridge.getCollectedIds(), ["sam_eyde"]);
+    assert.strictEqual(bridge.getPersonById("sam_eyde_industriutbygger"), bridge.getPersonById("sam_eyde"));
+    assert.deepStrictEqual(bridge.getCollectedByIds(["sam_eyde_industriutbygger", "sam_eyde"]).map(p => p.id), ["sam_eyde"]);
+    assert.strictEqual(bridge.getCollectedByCategory("historie").length, 1);
+  }
   // 1) Ingen samlede personer -> arketypen står urørt.
   {
     const bridge = freshEnv([]);

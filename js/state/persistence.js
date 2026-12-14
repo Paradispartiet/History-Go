@@ -290,7 +290,8 @@ window.HG_getGroundhopperAchievements = getGroundhopperAchievements;
 
 // Eksponert for QuizEngine-rewards: marker person som samlet + persistér.
 window.savePeopleCollected = function (personId) {
-  const id = String(personId ?? "").trim();
+  const rawId = String(personId ?? "").trim();
+  const id = rawId === "sam_eyde_industriutbygger" ? "sam_eyde" : rawId;
   if (!id) return;
   if (typeof peopleCollected !== "object" || peopleCollected == null) return;
   if (peopleCollected[id]) return;
