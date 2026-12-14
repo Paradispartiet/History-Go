@@ -5,6 +5,7 @@ import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
+import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const clamp=n=>Math.min(100,Math.max(0,n));
@@ -14,7 +15,7 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 function validate(s){
  if(s?.version!==1||s.authority!=='minute-calendar'||s.synthetic!==true||s.calendar?.version!==1||!int(s.calendar.minute)||!int(s.nextDecision)||s.nextDecision<s.calendar.minute||s.nextDecision-s.calendar.minute>STEP||!s.profiles)throw Error('Invalid isolated pilot');
 }
-export function startPilot(calendar,profiles,{synthetic=false}={}){
+export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null}={}){
  if(!synthetic||calendar?.version!==1||!int(calendar.minute)||calendar.minute%STEP||calendar.legs.length||calendar.bookings.length||Object.keys(calendar.agents).length!==Object.keys(profiles).length)throw Error('Settled synthetic pilot required');
  const copy=structuredClone(profiles);
  for(const [id,a] of Object.entries(calendar.agents)){
@@ -23,7 +24,7 @@ export function startPilot(calendar,profiles,{synthetic=false}={}){
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
- initializeSocial(s);initializeGroups(s);initializeEconomy(s);return s;
+ initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);return s;
 }
 function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&int(r.costOre)&&Number.isSafeInteger(r.minutes)&&r.minutes>0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
@@ -33,7 +34,9 @@ function score(p,e){
  return Math.min(1,Math.max(0,base+(own(p.learning,e.id)?p.learning[e.id].value:0)*.20));
 }
 function choose(s){
+ runLaborMarket(s);
  planWork(s,STEP);
+ planStudy(s,STEP);
  planGroups(s,STEP);
  planSocial(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
@@ -81,13 +84,14 @@ function settle(s,target){
  observeSocial(s);
  observeGroups(s);
  observeEconomy(s);
+ observeCareer(s);
 }
 export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
  if(!s.social)initializeSocial(s);
- initializeGroups(s);initializeEconomy(s);
+ initializeGroups(s);initializeEconomy(s);initializeCareer(s);
  while(s.calendar.minute<target){
   if(s.calendar.minute===s.nextDecision)choose(s);
   settle(s,Math.min(target,s.nextDecision));
