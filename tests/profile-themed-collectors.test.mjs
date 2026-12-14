@@ -275,7 +275,31 @@ test('second photo review preserves ten accepted motifs and a third Kaupanger ca
       assert.equal(row.id,'kaupanger_stavkirke');
       assert.ok(candidate.rejectedSources.some(old=>old.commonsFile===row.commonsFile));
       assert.notEqual(candidate.commonsFile,row.commonsFile);
-      assert.equal(candidate.reviewRound,3);
+      assert.ok(candidate.reviewRound>=3);
     }
   }
+});
+
+test('third image review locks accepted originals and cards and retains rejected Kaupanger sources',()=>{
+  const review=JSON.parse(read('docs/collections/stave-church-image-review-03.json'));
+  const prior=JSON.parse(read('docs/collections/stave-church-image-review-02.json'));
+  const images=JSON.parse(read('docs/collections/stave-church-image-candidates.json'));
+  assert.equal(review.items.length,11);
+  assert.equal(review.verifiedOriginalAndCardHashes,22);
+  const accepted=review.items.filter(row=>row.decision==='accept_candidate');
+  assert.equal(accepted.length,10);
+  for(const row of accepted){
+    const old=prior.items.find(item=>item.id===row.id);
+    const current=images.candidates.find(item=>item.id===row.id);
+    assert.equal(old.cardSha256,row.cardSha256);
+    assert.equal(current.commonsFile,row.commonsFile);
+    assert.equal(current.licenseUrl,row.licenseUrl);
+    assert.match(row.originalSha256,/^[a-f0-9]{64}$/);
+    assert.match(row.cardSha256,/^[a-f0-9]{64}$/);
+  }
+  const k=images.candidates.find(item=>item.id==='kaupanger_stavkirke');
+  assert.equal(k.reviewRound,4);
+  assert.equal(k.rejectedSources.length,2);
+  assert.equal(k.author,'W. Bulach');
+  assert.equal(k.originalDimensions.width,2400);
 });
