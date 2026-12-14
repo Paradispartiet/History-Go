@@ -33,6 +33,7 @@ export function sharedCultureOptions(discovery){
 export function initializeCulture(s){
  if(s.synthetic!==true||s.authority!=='minute-calendar')throw Error('Synthetic culture pilot only');
  s.culture??={version:1,invitations:[],completed:[]};
+ s.culture.futurePlans??=[];
 }
 function ready(s,id,e){
  const a=s.calendar.agents[id],p=s.profiles[id],c=p?.culturePolicy,t=p?.socialPolicy;
@@ -53,6 +54,45 @@ function compatible(s,a,b){
  if(s.profiles[a].socialPolicy.blockedIds.includes(b)||s.profiles[b].socialPolicy.blockedIds.includes(a))return false;
  return !s.culture.invitations.some(q=>q.status==='declined'&&q.members.includes(a)&&q.members.includes(b)&&s.calendar.minute-q.minute<2880);
 }
+// Tentative plans are not calendar reservations. They cannot spend money,
+// guarantee future availability, or displace work/study at execution time.
+function futureEligible(s,id,e){
+ const p=s.profiles[id],q=p?.culturePolicy,t=p?.socialPolicy;
+ return s.calendar.agents[id]?.kind==='npc'&&q?.enabled===true&&q.advancePlanning===true&&unit(q.initiative)&&unit(q.willingness)&&unit(q.threshold)&&int(q.maxPriceOre)&&t?.enabled===true&&Array.isArray(t.blockedIds)&&own(s.economy?.accounts,id)&&effectiveInterests(p).includes(e.topicId)&&e.priceOre<=q.maxPriceOre;
+}
+export function planFutureCulture(s,limit=120){
+ initializeCulture(s);
+ const now=s.calendar.minute,day=Math.floor(now/1440);
+ if(s.culture.lastFuturePlanDay===day)return;
+ s.culture.lastFuturePlanDay=day;
+ const plans=s.culture.futurePlans,used=new Set(plans.filter(q=>q.status==='tentative').flatMap(q=>q.members));
+ const ids=Object.keys(s.calendar.agents).sort(cmp);
+ const events=Object.values(s.calendar.catalog).filter(e=>e.kind==='culture'&&e.admission===true&&e.syntheticAdmission===true&&e.syntheticExactPrice===true&&int(e.priceOre)&&int(e.startMinute)&&int(e.durationMinutes)&&e.durationMinutes>0&&e.startMinute>=now+limit&&e.startMinute<=now+7*1440&&e.startMinute%limit+e.durationMinutes<=limit&&s.calendar.places[e.placeId]?.socialAllowed===true).sort((a,b)=>a.startMinute-b.startMinute||cmp(a.id,b.id));
+ for(const e of events)for(const a of ids){
+  if(used.has(a)||!futureEligible(s,a,e)||s.profiles[a].culturePolicy.initiative<s.profiles[a].culturePolicy.threshold||plans.some(q=>q.eventId===e.id&&q.members.includes(a)))continue;
+  const partner=ids.filter(b=>b!==a&&!used.has(b)&&futureEligible(s,b,e)&&compatible(s,a,b)&&s.profiles[b].culturePolicy.willingness>=s.profiles[b].culturePolicy.threshold&&!plans.some(q=>q.eventId===e.id&&q.members.includes(b))).sort((b,c)=>relationship(s,a,c).trust-relationship(s,a,b).trust||cmp(b,c))[0];
+  if(!partner)continue;
+  const members=[a,partner];used.add(a);used.add(partner);
+  plans.push({id:JSON.stringify(['culture-intent',e.id,...members]),eventId:e.id,members,createdMinute:now,startMinute:e.startMinute,status:'tentative',costVerifiedForExecution:false,reservationCreated:false});
+ }
+}
+function intendedPartner(s,id,e){
+ const q=s.culture.futurePlans.find(q=>q.status==='tentative'&&q.eventId===e.id&&q.members.includes(id));
+ return q?q.members.find(b=>b!==id):null;
+}
+export function settleFutureCulture(s,limit=120){
+ initializeCulture(s);const now=s.calendar.minute;
+ for(const q of s.culture.futurePlans){
+  if(q.status!=='tentative')continue;
+  const e=own(s.calendar.catalog,q.eventId)?s.calendar.catalog[q.eventId]:null;
+  if(!e||e.startMinute!==q.startMinute||!q.members.every(id=>futureEligible(s,id,e))||!compatible(s,...q.members)){
+   q.status='withdrawn';q.resolvedMinute=now;continue;
+  }
+  const actual=s.culture.invitations.find(x=>x.eventId===q.eventId&&x.members.length===2&&q.members.every(id=>x.members.includes(id)));
+  if(actual){q.status=actual.status==='accepted'?'reserved':actual.status;q.resolvedMinute=now;q.reservationCreated=actual.status==='accepted';q.bookingId=actual.status==='accepted'?actual.id:null;continue;}
+  if(q.startMinute<now+limit){q.status='expired';q.resolvedMinute=now;}
+ }
+}
 export function planCulture(s,limit=120){
  initializeCulture(s);
  const w=s.calendar,now=w.minute,ids=Object.keys(w.agents).sort(cmp),used=new Set();
@@ -64,7 +104,8 @@ export function planCulture(s,limit=120){
   for(const e of events){
    if(!ready(s,a,e)||s.profiles[a].culturePolicy.initiative<s.profiles[a].culturePolicy.threshold)continue;
    const ta=trip(s,a,e,limit);if(!ta)continue;
-   const partners=ids.filter(b=>b!==a&&!used.has(b)&&ready(s,b,e)&&compatible(s,a,b)).map(b=>({b,trip:trip(s,b,e,limit),trust:relationship(s,a,b).trust})).filter(x=>x.trip).sort((x,y)=>y.trust-x.trust||x.trip.cost-y.trip.cost||cmp(x.b,y.b));
+   const intended=intendedPartner(s,a,e);
+   const partners=ids.filter(b=>b!==a&&!used.has(b)&&ready(s,b,e)&&compatible(s,a,b)&&(!intended||b===intended)&&(!intendedPartner(s,b,e)||intendedPartner(s,b,e)===a)).map(b=>({b,trip:trip(s,b,e,limit),trust:relationship(s,a,b).trust})).filter(x=>x.trip).sort((x,y)=>y.trust-x.trust||x.trip.cost-y.trip.cost||cmp(x.b,y.b));
    if(!partners.length)continue;
    const {b,trip:tb}=partners[0],id=JSON.stringify(['culture9c',e.id,a,b]),members=[a,b],p=s.profiles[b].culturePolicy;
    used.add(a);used.add(b);
