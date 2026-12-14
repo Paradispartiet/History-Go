@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
-  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs','/career-education.mjs','/calendar-archive.mjs'].includes(req.url)){
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs','/career-education.mjs','/calendar-archive.mjs','/culture-invitations.mjs'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
   }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}
@@ -221,6 +221,29 @@ const assert=require('node:assert/strict');
    return {same,continued:JSON.stringify(after)===JSON.stringify(advancePilot(full,3000))};
   });
   assert.deepEqual(archiveReload,{same:true,continued:true});
+  const cultureMid=await page.evaluate(async()=>{
+   const {buildCalendar}=await import('/calendar-engine.mjs');
+   const {startPilot,advancePilot}=await import('/autonomous-pilot.mjs');
+   const agents=Object.fromEntries(Array.from({length:2},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:20000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+   const profiles=Object.fromEntries(Object.keys(agents).map(id=>[id,{needs:{hunger:0,fatigue:0},interests:['film'],socialPolicy:{enabled:true,initiative:1,openness:1,threshold:.3,receptivity:.8,blockedIds:[]},culturePolicy:{enabled:true,initiative:1,willingness:1,threshold:.5,maxPriceOre:10000},economyPolicy:{foodReserveOre:7000,aidDailyCapOre:0,rentOre:0,fixedOre:0,work:null}}]));
+   const city={version:1,places:{home:{opening:[[0,168]]},cinema:{opening:[[0,168]],socialAllowed:true}},routes:[{id:'out',from:'home',to:'cinema',mode:'walk',minutes:10,costOre:100},{id:'back',from:'cinema',to:'home',mode:'walk',minutes:15,costOre:200}]};
+   const e={id:'film-fixture',kind:'culture',placeId:'cinema',topicId:'film',startMinute:20,durationMinutes:60,priceOre:4000,admission:true,syntheticAdmission:true,syntheticExactPrice:true};
+   const s=advancePilot(startPilot(buildCalendar({city,hour:0,agents,venues:{home:{capacity:2},cinema:{capacity:2}}},[e]),profiles,{synthetic:true}),15);
+   await window.CivicationAICheckpoints.create({namespace:'culture-test',compressed:true}).save(s,0);
+   return {accepted:s.culture.invitations[0].status,completed:s.culture.completed.length,travel:Object.values(s.calendar.agents).every(a=>a.placeId===null)};
+  });
+  assert.deepEqual(cultureMid,{accepted:'accepted',completed:0,travel:true});
+  await page.reload();
+  const cultureEnd=await page.evaluate(async()=>{
+   const {advancePilot}=await import('/autonomous-pilot.mjs');
+   const {observeCulture}=await import('/culture-invitations.mjs');
+   const {reconcileEconomy}=await import('/household-economy.mjs');
+   const store=window.CivicationAICheckpoints.create({namespace:'culture-test',compressed:true}),r=await store.read(),s=advancePilot(r.snapshot,120);
+   const before=JSON.stringify(s);observeCulture(s);await store.save(s,r.revision);
+   return {completed:s.culture.completed.length,balanced:Object.keys(s.calendar.agents).every(id=>reconcileEconomy(s,id).ok&&s.calendar.agents[id].balanceOre===15700),memories:Object.values(s.calendar.agents).reduce((n,a)=>n+a.memory.filter(m=>m.kind==='culture').length,0),replay:JSON.stringify(s)===before};
+  });
+  assert.deepEqual(cultureEnd,{completed:1,balanced:true,memories:2,replay:true});
+  console.log('Culture invitation browser smoke passed: consent, compressed travel reload, exact spending and distinct memories.');
   console.log('Calendar archive browser smoke passed: atomic compressed envelope, reload, exact history and continuation.');
   console.log('Compressed AI checkpoint browser proof: '+JSON.stringify(compressed));
   console.log('Career browser smoke passed: study reload, exams, limited jobs, completed work and exact ledger.');
