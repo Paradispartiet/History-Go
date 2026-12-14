@@ -22,11 +22,13 @@ function validateCatalog(calendar,c){
   const e=calendar.catalog[j.eventId];check(own(calendar.catalog,j.eventId)&&e.kind==='work'&&e.priceOre===0&&e.durationMinutes>0&&e.durationMinutes<=120&&e.durationMinutes<=j.endMinute-j.startMinute,'Invalid job event');
   ids.add(j.id);
  }
+ const changes=c.marketChanges??[];check(Array.isArray(changes),'Invalid market changes');
+ const seen=new Set();for(const x of changes){const k=JSON.stringify([x.jobId,x.day]);const j=c.jobs.find(j=>j.id===x.jobId);check(j&&int(x.day)&&x.day>=j.opensDay&&int(x.positions)&&!seen.has(k),'Invalid market change');seen.add(k);}
 }
 export function initializeCareer(s,catalog=null){
  if(s.career)return;
  const active=Object.entries(s.profiles).filter(([,p])=>eligibleProfile(p));
- if(!active.length){s.career={version:1,catalog:{courses:[],jobs:[]},actors:{},lastMarketDay:-1,hires:[]};return;}
+ if(!active.length){s.career={version:1,catalog:{courses:[],jobs:[]},actors:{},lastMarketDay:-1,hires:[],losses:[],marketHistory:[]};return;}
  check(s.synthetic===true,'Synthetic career only');validateCatalog(s.calendar,catalog);
  const actors={};
  for(const [id,p] of active){
@@ -34,7 +36,7 @@ export function initializeCareer(s,catalog=null){
   check(Number.isFinite(p.careerPolicy.aptitude)&&p.careerPolicy.aptitude>=0&&p.careerPolicy.aptitude<=1,'Invalid aptitude');
   Object.defineProperty(actors,id,{value:{certificates:[],progress:{},attempts:[],reservations:[],jobId:null,applications:[]},enumerable:true,writable:true,configurable:true});
  }
- s.career={version:1,catalog:structuredClone(catalog),actors,lastMarketDay:-1,hires:[]};
+ s.career={version:1,catalog:structuredClone(catalog),actors,lastMarketDay:-1,hires:[],losses:[],marketHistory:[]};
 }
 function has(a,req){return req.every(c=>a.certificates.some(x=>x.certificate===c));}
 function courseProgress(a,c){return own(a.progress,c.id)?a.progress[c.id]:0;}
@@ -46,18 +48,39 @@ export function simulatedAnswers(q,minutes,aptitude,attempt){
  return q.questions.map((x,i)=>{const score=((i*37+attempt*19)%100)/100;return score<mastery?x.correct:(x.correct+1+(i%2))%3;});
 }
 export function gradeExam(course,answers){
- check(Array.isArray(answers)&&answers.length===course.questions.length&&answers.every(x=>int(x)&&x<3),'Invalid exam answers');
+ check(Array.isArray(answers)&&answers.length===course.questions.length&&Array.from(answers).every(x=>int(x)&&x<3),'Invalid exam answers');
  const score=answers.filter((x,i)=>x===course.questions[i].correct).length;
  return {score,total:answers.length,passed:score>=course.passCount};
+}
+export function jobCapacity(c,job,day){
+ if(day<job.opensDay)return 0;
+ const changes=(c.catalog.marketChanges??[]).filter(x=>x.jobId===job.id&&x.day<=day).sort((a,b)=>a.day-b.day);
+ return changes.at(-1)?.positions??job.positions;
 }
 export function runLaborMarket(s){
  const now=s.calendar.minute,day=Math.floor(now/DAY),c=s.career;
  if(now%DAY!==0||c.lastMarketDay===day)return;
  c.lastMarketDay=day;
+ c.losses??=[];c.marketHistory??=[];
+ for(const job of c.catalog.jobs){
+  const capacity=jobCapacity(c,job,day);
+  const previous=day===0?0:jobCapacity(c,job,day-1);
+  if(previous!==capacity)c.marketHistory.push({day,jobId:job.id,previous,capacity});
+  const employed=Object.keys(c.actors).filter(id=>c.actors[id].jobId===job.id).sort((a,b)=>{
+   const hired=id=>c.hires.filter(h=>h.actorId===id&&h.jobId===job.id).at(-1)?.day??-1;
+   return hired(a)-hired(b)||cmp(a,b);
+  });
+  for(const id of employed.slice(capacity)){
+   check(available(s,id),'Market change requires settled actor');
+   c.actors[id].jobId=null;s.profiles[id].economyPolicy.work=null;
+   c.losses.push({actorId:id,jobId:job.id,day,reason:'capacity-reduction'});
+   s.calendar.agents[id].memory.push({eventId:JSON.stringify(['job-loss',job.id,id,day]),minute:now,kind:'job-loss',jobId:job.id,outcome:'completed'});
+  }
+ }
  const jobs=c.catalog.jobs.filter(j=>j.opensDay<=day).sort((a,b)=>b.wageOrePerHour-a.wageOrePerHour||cmp(a.id,b.id));
  const moved=new Set();
  for(const job of jobs){
-  let free=job.positions-Object.values(c.actors).filter(a=>a.jobId===job.id).length;
+  let free=jobCapacity(c,job,day)-Object.values(c.actors).filter(a=>a.jobId===job.id).length;
   if(free<=0)continue;
   const applicants=Object.keys(c.actors).filter(id=>{
    const a=c.actors[id],p=s.profiles[id],old=c.catalog.jobs.find(j=>j.id===a.jobId);
@@ -70,6 +93,7 @@ export function runLaborMarket(s){
    const previous=a.jobId;a.jobId=job.id;free--;moved.add(id);
    p.economyPolicy.work={eventId:job.eventId,wageOrePerHour:job.wageOrePerHour,weekdays:[...job.weekdays],startMinute:job.startMinute,endMinute:job.endMinute};
    c.hires.push({actorId:id,jobId:job.id,previousJobId:previous,day,wageOrePerHour:job.wageOrePerHour});
+   s.calendar.agents[id].memory.push({eventId:JSON.stringify(['hire',job.id,id,day]),minute:now,kind:previous?'promotion':'employment',jobId:job.id,outcome:'completed'});
   }
  }
 }
