@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
-  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs'].includes(req.url)){
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
   }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}
@@ -72,6 +72,28 @@ const assert=require('node:assert/strict');
    return {events:s.calendar.legs.filter(l=>l.type==='event'&&l.status==='completed').length,trips:s.calendar.legs.filter(l=>l.type!=='event'&&l.status==='completed').length,learned:Object.values(s.profiles).reduce((n,p)=>n+Object.values(p.learning).reduce((m,q)=>m+q.completed,0),0),money:Object.values(s.calendar.agents).reduce((n,a)=>n+a.balanceOre,0),same:JSON.stringify(replay)===JSON.stringify(s),home:Object.values(s.calendar.agents).every(a=>a.placeId==='home')};
   });
   assert.deepEqual(finish,{events:108,trips:108,learned:108,money:891000,same:true,home:true});
+  const socialMid=await page.evaluate(async()=>{
+   const {buildCalendar}=await import('/calendar-engine.mjs');
+   const {startPilot,advancePilot}=await import('/autonomous-pilot.mjs');
+   const agents=Object.fromEntries(Array.from({length:108},(_,i)=>['npc:'+i,{kind:'npc',placeId:'park',homeId:'park',balanceOre:0,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+   const profiles=Object.fromEntries(Object.keys(agents).map((id,i)=>[id,{needs:{hunger:0,fatigue:0},interests:['nature'],socialPolicy:{enabled:true,initiative:1,openness:1,threshold:.3,receptivity:i%2?.2:.8,blockedIds:[]}}]));
+   const calendar=buildCalendar({city:{version:1,places:{park:{opening:[[0,168]],socialAllowed:true}},routes:[]},hour:0,agents,venues:{park:{capacity:108}}},[{id:'chat',kind:'social',placeId:'park',durationMinutes:30,priceOre:0}]);
+   const s=advancePilot(startPilot(calendar,profiles,{synthetic:true}),15);
+   await window.CivicationAICheckpoints.create({namespace:'social-test'}).save(s,0);
+   return {accepted:s.social.initiatives.filter(q=>q.status==='accepted').length,conversations:s.social.conversations.length};
+  });
+  assert.deepEqual(socialMid,{accepted:54,conversations:0});
+  await page.reload();
+  const socialEnd=await page.evaluate(async()=>{
+   const {advancePilot}=await import('/autonomous-pilot.mjs');
+   const {observeSocial}=await import('/social-psychology.mjs');
+   const store=window.CivicationAICheckpoints.create({namespace:'social-test'}),r=await store.read(),s=advancePilot(r.snapshot,30);
+   const before=JSON.stringify(s);observeSocial(s);
+   await store.save(s,r.revision);
+   return {conversations:s.social.conversations.length,edges:Object.keys(s.social.edges).length,memories:Object.values(s.calendar.agents).reduce((n,a)=>n+a.memory.filter(m=>m.kind==='conversation').length,0),replay:before===JSON.stringify(s),confidence:Object.values(s.profiles).every(p=>p.development.confidence===.02)};
+  });
+  assert.deepEqual(socialEnd,{conversations:54,edges:108,memories:108,replay:true,confidence:true});
+  console.log('Social browser smoke passed: 54 completed conversations, 108 directional edges, 108 distinct memories, reload and replay.');
   console.log('Autonomous browser smoke passed: 108 actors, individual activity choices, mid-travel reload, complete travel, spending and learning.');
   console.log('IndexedDB browser smoke passed: 108 synthetic agents, reload, concurrent revision guard, rollback, namespace isolation.');
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
