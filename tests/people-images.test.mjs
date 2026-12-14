@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, access } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, access, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
-import { isAllowedLicense, loadPeople, applyCandidates, candidateIdFor, rankCandidates, validateEditorialIllustrationMeta, validateEditorialIllustrationFile, validateOriginalGeneratedEditorialMeta, validateOriginalGeneratedEditorialFile } from '../dist/tools/people-image-pipeline.mjs';
+import { isAllowedLicense, loadPeople, regenerateAttributions, applyCandidates, candidateIdFor, rankCandidates, validateEditorialIllustrationMeta, validateEditorialIllustrationFile, validateOriginalGeneratedEditorialMeta, validateOriginalGeneratedEditorialFile } from '../dist/tools/people-image-pipeline.mjs';
 
 assert.equal(isAllowedLicense('Public Domain'), true);
 assert.equal(isAllowedLicense('CC0'), true);
@@ -78,6 +78,42 @@ function humanClaim(){ return { mainsnak: { datavalue: { value: { id: 'Q5' } } }
 function p18Claim(file){ return { mainsnak: { datavalue: { value: file } } }; }
 function candidate(overrides={}){ return { personId:'ada', personName:'Ada', sourceFile:'data/people/folder/array.json', personIndex:0, pointer:'/0', wikidataId:'Q1', commonsFileName:'Ada.jpg', originalImageUrl:'https://upload.wikimedia.org/wikipedia/commons/a/ada.jpg', commonsPage:'https://commons.wikimedia.org/wiki/File:Ada.jpg', creator:'Creator', credit:'Credit', license:'CC BY-SA 4.0', licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/', width:10, height:10, approved:true, reason:'test', score:100, ...overrides }; }
 async function withCwd(dir, fn){ const old=process.cwd(); process.chdir(dir); try { return await fn(); } finally { process.chdir(old); } }
+
+// A real-catalog regression: regeneration must not silently discard credits
+// already published in the canonical attribution register.
+{
+  const existing = JSON.parse(await readFile('data/people/people_image_attributions.json', 'utf8'));
+  assert.ok(existing.length > 0, 'canonical attribution register is not empty');
+  const entries = await loadPeople();
+  const dir = await mkdtemp(path.join(tmpdir(), 'people-credits-regeneration-'));
+  try {
+    await mkdir(path.join(dir, 'data/people'), { recursive: true });
+    await withCwd(dir, async () => {
+      await regenerateAttributions(entries, true);
+      const first = await readFile('data/people/people_image_attributions.json', 'utf8');
+      const regenerated = JSON.parse(first);
+      const key = row => JSON.stringify([row.personId, row.file]);
+      const byKey = new Map(regenerated.map(row => [key(row), row]));
+      const missing = existing.filter(row => !byKey.has(key(row))).map(key);
+      assert.deepEqual(missing, [], 'regeneration removed existing person/image credits');
+      assert.equal(byKey.size, regenerated.length, 'duplicate regenerated attribution keys');
+      const fields = ['source', 'sourcePage', 'creator', 'credit', 'license', 'licenseUrl', 'modification'];
+      const normalize = value => String(value ?? '').trim();
+      const changed = existing.flatMap(row => {
+        const next = byKey.get(key(row));
+        return fields.filter(field => normalize(row[field]) !== normalize(next[field]))
+          .map(field => ({ personId: row.personId, file: row.file, field }));
+      });
+      assert.deepEqual(changed, [], 'regenerated credits differ from the canonical register; update reviewed metadata and register together');
+      await regenerateAttributions(entries, true);
+      const second = await readFile('data/people/people_image_attributions.json', 'utf8');
+      assert.equal(second, first, 'real-catalog attribution regeneration is deterministic');
+    });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
 
 {
   const dir = await mkdtemp(path.join(tmpdir(), 'people-transparent-'));
