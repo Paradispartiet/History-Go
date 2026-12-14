@@ -1,6 +1,7 @@
 // 8F: synthetic NPC groups. No player invitations, real reservations or payments.
 import {reserve} from './calendar-engine.mjs';
 import {effectiveInterests,relationship} from './social-psychology.mjs';
+import {canSpendDiscretionary} from './household-economy.mjs';
 const DAY=1440,cmp=(a,b)=>a<b?-1:a>b?1:0,unit=n=>Number.isFinite(n)&&n>=0&&n<=1;
 const key=(a,b)=>JSON.stringify([a,b].sort(cmp));
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -37,6 +38,7 @@ export function planGroups(s,limit=120){
    if(approvals.length!==members.length){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:'declined'});break;}
    const earliest=now+Math.max(...members.map(a=>routes[a].out?.minutes??0)),start=e.startMinute??earliest;
    if(start<earliest||start+e.durationMinutes+Math.max(...members.map(a=>routes[a].back?.minutes??0))>now+limit){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:'unavailable'});break;}
+   if(!members.every(a=>canSpendDiscretionary(s,a,e.priceOre+(routes[a].out?.costOre??0)+(routes[a].back?.costOre??0)))){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:'unavailable',reason:'protected-food-reserve'});break;}
    const travelSpec=Object.fromEntries(members.map(a=>[a,{...(routes[a].out?{outRoute:routes[a].out.id}:{}),...(routes[a].back?{returnRoute:routes[a].back.id}:{})}]));
    const r=reserve(s.calendar,{bookingId:id,eventId:e.id,start,members,accepted:approvals,travel:travelSpec});
    s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:r.ok?'accepted':'unavailable',...(r.ok?{}:{reason:r.reason})});
