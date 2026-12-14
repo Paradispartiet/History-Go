@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createGastronomicProfiles,gastronomicHistory,rankSyntheticRestaurants} from '../js/Civication/ai/gastronomic-habits.mjs';
-import {reviewArchivedMenu,chooseSyntheticDish,reviewRestaurantMenuPages,reviewHistoricalAffordability} from '../js/Civication/ai/restaurant-intelligence.mjs';
+import {reviewArchivedMenu,chooseSyntheticDish,reviewRestaurantMenuPages,reviewHistoricalAffordability,reviewOsloRestaurantArchive} from '../js/Civication/ai/restaurant-intelligence.mjs';
 import {buildCalendar,reserve} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
@@ -226,4 +226,31 @@ test('9D-4 real historical prices can be compared to synthetic protected budgets
  assert.throws(()=>reviewHistoricalAffordability(rows,{...budget,quotedTravelOre:undefined}));
  const main=rows.find(x=>x.priceOre===56500);
  assert.ok(!r.some(x=>x.id===main.id));
+});
+
+function osloArchiveFixture(){
+ const snapshot=load(prefix+'.fysen-oslo-restaurant-archive.json'),places=snapshot.restaurants.filter(r=>r.placeCandidate.placeId).map(r=>load(r.placeCandidate.path));
+ return {snapshot,places};
+}
+test('9D-5 three restaurant selections preserve source counts, prices and mapping status',()=>{
+ const {snapshot,places}=osloArchiveFixture(),r=reviewOsloRestaurantArchive(snapshot,places);
+ assert.equal(r.length,3);assert.deepEqual(r.map(x=>x.archiveRows),[25,32,14]);assert.deepEqual(r.map(x=>x.reviewedRows),[25,29,14]);
+ assert.deepEqual(r.map(x=>x.placeId),['frognerseteren',null,'ekebergrestauranten']);
+ assert.deepEqual(r.map(x=>x.mapping),['venue_address_match_subvenue_review','canonical_place_unresolved','address_and_official_domain_match']);
+ assert.ok(r.every(x=>!x.activationAllowed&&x.rows.every(d=>!d.activationAllowed&&d.availability==='unknown')));
+});
+test('9D-5 foreign source ownership and duplicate restaurant identifiers are rejected',()=>{
+ for(const change of [s=>s.restaurants[0].rows[0][0]=s.restaurants[1].sourceRows[0].index,s=>s.restaurants[0].sourceRows[0].row[0]=s.restaurants[1].restaurantIndex,s=>s.restaurants.push(s.restaurants[0])]){
+  const {snapshot,places}=osloArchiveFixture();change(snapshot);assert.throws(()=>reviewOsloRestaurantArchive(snapshot,places));
+ }
+});
+test('9D-5 canonical restaurant binding rejects altered addresses, domains and coordinates',()=>{
+ for(const change of [p=>p[0].address.number='999',p=>p[0].externalLinks=[],p=>p[0].lat=0]){
+  const {snapshot,places}=osloArchiveFixture();change(places);assert.throws(()=>reviewOsloRestaurantArchive(snapshot,places));
+ }
+});
+test('9D-5 separate historical affordability estimates do not fabricate routes or reservations',()=>{
+ const {snapshot,places}=osloArchiveFixture(),r=reviewOsloRestaurantArchive(snapshot,places),budget={balanceOre:100000,protectedOre:40000,committedOre:10000,maxMealOre:50000,quotedTravelOre:2000};
+ for(const restaurant of r){const affordable=reviewHistoricalAffordability(restaurant.rows,budget);assert.ok(affordable.every(x=>x.priceOre<=48000&&x.restaurantSlug===restaurant.slug&&!x.activationAllowed));}
+ assert.throws(()=>reviewHistoricalAffordability(r[0].rows,{...budget,quotedTravelOre:undefined}));
 });
