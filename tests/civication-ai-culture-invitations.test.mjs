@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createGastronomicProfiles,gastronomicHistory,rankSyntheticRestaurants} from '../js/Civication/ai/gastronomic-habits.mjs';
-import {reviewArchivedMenu,chooseSyntheticDish,reviewRestaurantMenuPages} from '../js/Civication/ai/restaurant-intelligence.mjs';
+import {reviewArchivedMenu,chooseSyntheticDish,reviewRestaurantMenuPages,reviewHistoricalAffordability} from '../js/Civication/ai/restaurant-intelligence.mjs';
 import {buildCalendar,reserve} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
@@ -201,4 +201,29 @@ test('9D-4 changed snapshot, restaurant identity, or next offset fails closed',(
 test('9D-4 ambiguous prices and future observations excluded, zero retained only if explicit',()=>{
  const p=archivedPages();p[0].response.items[0].priceKind='from';p[0].response.items[1].priceMinor=null;p[0].response.items[2].menu.observedAt='2026-12-15';p[0].response.items[3].priceMinor=0;
  const r=reviewPages(p);assert.equal(r.reviewedRows,49);assert.equal(r.excludedOrDuplicateRows,3);assert.equal(r.rows[0].priceOre,0);assert.ok(r.rows.every(x=>!x.activationAllowed));
+});
+
+function verifiedEngebret(){
+ const s=load(prefix+'.fysen-engebret-archive.json'),[name,slug,address,city]=s.restaurantRow,src=new Map(s.sourceRows.map(x=>[x.index,x.row]));
+ const results=s.rows.map(r=>({name:r[1],priceMinor:r[3],priceKind:r[4],currency:r[8],restaurant:{name,slug,address,city},menu:{sourceUrl:src.get(r[0])[1],observedAt:src.get(r[0])[2]}}));
+ return {s,rows:reviewArchivedMenu({source:'verified-menu-archive',realtime:false,archiveDate:s.provenance.archiveDate,results},{restaurantSlug:slug,asOfDate:s.asOfDate})};
+}
+test('9D-4 complete Engebret archived selection preserves all 15 exact prices and original sample',()=>{
+ const {s,rows}=verifiedEngebret(),sample=load(prefix+'.fysen-menu-sample.json');
+ assert.equal(s.provenance.sha256IndependentlyChecked,true);
+ assert.equal(s.provenance.sha256,sample.provenance.manifestDeclaredSha256);
+ assert.equal(s.provenance.indexBlob,sample.provenance.indexBlob);
+ assert.equal(rows.length,15);
+ assert.deepEqual(s.rows.slice(0,8),sample.rows);
+ assert.deepEqual(rows.map(r=>r.priceOre),[37500,29500,29500,45500,87500,79500,87500,87500,79500,56500,56500,28500,24000,24000,24000]);
+ assert.ok(rows.every(r=>r.activationAllowed===false));
+});
+test('9D-4 real historical prices can be compared to synthetic protected budgets without activation',()=>{
+ const {rows}=verifiedEngebret(),budget={balanceOre:100000,protectedOre:40000,committedOre:10000,quotedTravelOre:2000,maxMealOre:50000};
+ const r=reviewHistoricalAffordability(rows,budget);
+ assert.equal(r.length,8);assert.ok(r.every(x=>x.priceOre<=48000&&x.totalEstimateOre<=50000&&!x.activationAllowed));
+ assert.equal(reviewHistoricalAffordability(rows,{...budget,balanceOre:60000}).length,0);
+ assert.throws(()=>reviewHistoricalAffordability(rows,{...budget,quotedTravelOre:undefined}));
+ const main=rows.find(x=>x.priceOre===56500);
+ assert.ok(!r.some(x=>x.id===main.id));
 });
