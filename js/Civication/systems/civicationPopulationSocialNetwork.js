@@ -1197,6 +1197,27 @@ function populationEconomicRegistry(input){
   if(!row.ok)return fail("phase74_projection_unavailable");
   profiles.set(spec.candidate_id,row);
  }
+ // Phase 75: both-sex, all-sector 2025 SSB medians; broad proxies are explicitly labelled.
+ // Evidence URLs are retained separately from the canonical statistics table.
+ const phase75=[
+  {"candidate_id":"candidate_private_b02_008","role":"Logistikkplanlegger","occupation_code":"4322","reference_label":"Logistikkmedarbeidere","gross_monthly_nok":56200,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/logistikkmedarbeidere"},
+  {"candidate_id":"candidate_private_b02_010","role":"Bussjåfør","occupation_code":"8331","reference_label":"Bussjåfører og trikkeførere","gross_monthly_nok":47270,"rooms":1,"reference_kind":"occupation_group_median","evidence_url":"https://www.ssb.no/arbeid-og-lonn/lonn-og-arbeidskraftkostnader/artikler/hva-er-vanlig-lonn-i-norge"},
+  {"candidate_id":"candidate_private_b02_017","role":"Butikksjef","occupation_code":"1420","reference_label":"Varehandelssjefer","gross_monthly_nok":55390,"rooms":1,"reference_kind":"occupation_group_median","evidence_url":"https://lonnsstatistikk.no/yrke/varehandelssjefer"},
+  {"candidate_id":"candidate_private_b02_019","role":"Barnehagelærer","occupation_code":"2342","reference_label":"Førskole-/barnehagelærere","gross_monthly_nok":53550,"rooms":1,"reference_kind":"occupation_group_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_private_b02_024","role":"Grafisk designer","occupation_code":"2166","reference_label":"Grafiske- og multimediadesignere","gross_monthly_nok":60520,"rooms":2,"reference_kind":"occupation_group_median","evidence_url":"https://lonnsstatistikk.no/yrke/grafiske-og-multimediadesignere"},
+  {"candidate_id":"candidate_health_b04_005","role":"Bioingeniør","occupation_code":"3212","reference_label":"Bioingeniører","gross_monthly_nok":56270,"rooms":1,"reference_kind":"occupation_group_median","evidence_url":"https://www.ssb.no/statbank/table/11418/?rxid=2811a876-7d7f-4164-90e6-2ce23a645f50"},
+  {"candidate_id":"candidate_health_b04_009","role":"Overlege","occupation_code":"2212","reference_label":"Legespesialister","gross_monthly_nok":107160,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/legespesialister"},
+  {"candidate_id":"candidate_health_b04_016","role":"Spesialistpsykolog","occupation_code":"2634","reference_label":"Psykologer","gross_monthly_nok":66270,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"}
+ ];
+ for(const spec of phase75){
+  const candidate=people.find(p=>p.candidate_id===spec.candidate_id);
+  if(!candidate||candidate.occupation!==spec.role||profiles.has(spec.candidate_id))return fail("phase75_role_mismatch");
+  const profile={...spec,reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025,checked_on:"2026-12-14",pay_day:15,opening_ore:spec.rooms===1?1500000:2000000};
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:spec.rooms,householdId:"one_adult"}});
+  const row=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!row.ok)return fail("phase75_projection_unavailable");
+  profiles.set(spec.candidate_id,row);
+ }
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
