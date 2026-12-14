@@ -14,6 +14,23 @@ const grid=document.getElementById("natureGrid"),stats=document.getElementById("
  search=/** @type {HTMLInputElement} */ (document.getElementById("natureSearch")),message=document.getElementById("natureMessage"),more=document.getElementById("natureMore"),
  dialog=/** @type {HTMLDialogElement} */ (document.getElementById("natureDialog")),details=document.getElementById("natureDetails");
 let all=[],activeFilter="all",limit=36;
+const expandButton=document.getElementById("natureExpand");
+let detailTarget=details;
+let returnFocus=null;
+function setExpanded(expanded){
+ if(!expandButton)return;
+ dialog.classList.toggle("ne-expanded",expanded);
+ expandButton.setAttribute("aria-pressed",String(expanded));
+ expandButton.textContent=expanded?"⤡ Mindre visning":"⤢ Fullskjerm";
+ expandButton.setAttribute("aria-label",expanded?"Gå tilbake til kompakt artskort":"Utvid artskort til fullskjerm");
+ if(expanded)dialog.scrollTop=0;
+}
+expandButton?.addEventListener("click",()=>setExpanded(!dialog.classList.contains("ne-expanded")));
+dialog.addEventListener("close",()=>{
+ setExpanded(false);
+ if(returnFocus?.isConnected)returnFocus.focus();
+ returnFocus=null;
+});
 const node=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=String(txt);return x;};
 const list=(v)=>Array.isArray(v)?v.filter(Boolean).map(String):v?[String(v)]:[];
 const name=(a)=>String(a.taxonomy?.norsk_navn || a.title || a.name || a.id || "Ukjent art");
@@ -57,11 +74,14 @@ function section(title,values){
  const s=node("section","ne-detail-section");s.appendChild(node("h3","",title));
  if(vals.length===1)s.appendChild(node("p","",vals[0]));
  else{const ul=node("ul");vals.forEach(v=>ul.appendChild(node("li","",v)));s.appendChild(ul);}
- details.appendChild(s);
+ detailTarget.appendChild(s);
 }
 function openArt(a){
  details.replaceChildren();
- details.appendChild(node("div","",icon));
+ detailTarget=details;
+ returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+ setExpanded(false);
+ details.appendChild(node("div","ne-detail-kicker",kind==="fauna"?"FINN FAUNA · ARTSKORT":icon));
  const h=node("h2","",name(a));h.id="natureDetailTitle";details.appendChild(h);
  if(latin(a))details.appendChild(node("p","ne-detail-latin",latin(a)));
  details.appendChild(node("p","ne-detail-status",collected().has(String(a.id))?"✓ Samlet gjennom quiz":"Ikke samlet ennå"));
@@ -75,8 +95,17 @@ function openArt(a){
   }
   details.appendChild(wrap);
   if(imageInfo.exampleLabel)details.appendChild(node("p","ne-image-credit",imageInfo.exampleLabel));
- }else if(kind==="flora"){
+ }else if(kind==="flora"||expandButton){
   details.appendChild(node("p","ne-no-photo","Illustrasjon under arbeid. Artsinformasjonen er tilgjengelig."));
+ }
+ if(expandButton){
+  detailTarget=node("div","ne-fact-grid");
+  details.appendChild(detailTarget);
+  section("Klassifikasjon",[
+   a.taxonomy?.klasse?"Klasse: "+a.taxonomy.klasse:"",
+   a.taxonomy?.familie?"Familie: "+a.taxonomy.familie:"",
+   latin(a)?"Art: "+latin(a):""
+  ].filter(Boolean));
  }
  section("Kjennetegn",a.kjennetegn);
  section("Leveområder",a.habitat?.biotop||a.bykontekst?.typiske_steder);
@@ -84,10 +113,19 @@ function openArt(a){
  section("Når kan du se arten?",(kind==="fauna" ? [a.fenologi?.flytid,a.fenologi?.aktiv,a.fenologi?.blomstring,a.fenologi?.sesong] : [a.fenologi?.blomstring,a.fenologi?.sesong]).find(v=>list(v).length));
  section("Økologisk rolle",a.økologi?.rolle);
  section("I Oslo",a.bykontekst?.typiske_steder);
- section("Familie",a.taxonomy?.familie);
+ if(expandButton){
+  section("Lokale forekomster",a.bykontekst?.oslo_observert_typisk);
+ }else section("Familie",a.taxonomy?.familie);
  const source=list(a.source_urls).find(v=>v.startsWith("https://"));
  if(source){const s=node("section","ne-detail-section");s.appendChild(node("h3","","Kilde"));
-  const aLink=node("a","","Se artskilde ↗");aLink.href=source;aLink.target="_blank";aLink.rel="noopener noreferrer";s.appendChild(aLink);details.appendChild(s);}
+  const aLink=node("a","","Se artskilde ↗");aLink.href=source;aLink.target="_blank";aLink.rel="noopener noreferrer";s.appendChild(aLink);detailTarget.appendChild(s);}
+ if(expandButton){
+  const s=node("section","ne-detail-section");
+  s.appendChild(node("h3","","Quiz og samling"));
+  s.appendChild(node("p","","Finn arten på et sted i History Go og gjennomfør den tilknyttede quizen for å samle den."));
+  const link=node("a","","Utforsk kartet");
+  link.href="index.html#/map";s.appendChild(link);detailTarget.appendChild(s);
+ }
  if(typeof dialog.showModal==="function")dialog.showModal();
  else dialog.setAttribute("open","");
 }
@@ -104,6 +142,7 @@ function card(a,have){
  if(latin(a))body.appendChild(node("span","ne-latin",latin(a)));
  if(imageInfo?.exampleLabel)body.appendChild(node("span","ne-latin",imageInfo.exampleLabel));
  body.appendChild(node("span","ne-status"+(have?" collected":""),have?"✓ Samlet":"Ikke samlet"));
+ if(expandButton)body.appendChild(node("span","ne-card-open","Åpne artskort ↗"));
  b.appendChild(body);b.addEventListener("click",()=>openArt(a));return b;
 }
 function render(){
@@ -160,7 +199,7 @@ document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("cl
  render();
 }));
 more.addEventListener("click",()=>{limit+=36;render();});
-const closeDialog=()=>{if(typeof dialog.close==="function")dialog.close();else dialog.removeAttribute("open");};
+const closeDialog=()=>{if(typeof dialog.close==="function")dialog.close();else{dialog.removeAttribute("open");setExpanded(false);if(returnFocus?.isConnected)returnFocus.focus();returnFocus=null;}};
 document.getElementById("natureClose").addEventListener("click",closeDialog);
 dialog.addEventListener("click",e=>{if(e.target===dialog)closeDialog();});
 const toggle=document.getElementById("natureMenuToggle"),nav=document.getElementById("natureMenu");
