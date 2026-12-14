@@ -156,3 +156,34 @@ test('third content batch preserves Møre church distinctions and revised dating
   assert.equal(batch.candidates.find(row=>row.id==='rodven_stavkirke').yearApprox,null);
   assert.match(batch.candidates.find(row=>row.id==='grip_stavkirke').claims.find(claim=>claim.id==='bracing').text,/ikke skorder/);
 });
+
+test('complete national draft queue covers exactly eleven missing churches and 55 distinct questions',()=>{
+  const queue=JSON.parse(read('docs/collections/stave-church-production-queue.json'));
+  const batches=[1,2,3,4].map(n=>JSON.parse(read('docs/collections/stave-church-content-batch-0'+n+'.json')));
+  const candidates=batches.flatMap(batch=>batch.candidates);
+  const ids=candidates.map(row=>row.id);
+  assert.equal(ids.length,11);
+  assert.equal(new Set(ids).size,11);
+  assert.deepEqual([...ids].sort(),queue.productionCandidates.map(row=>row.id).sort());
+  assert.ok(candidates.every(row=>row.releaseStatus==='research_candidate_not_live'&&row.remainingGates.length===5));
+  assert.equal(candidates.reduce((n,row)=>n+row.claims.length,0),55);
+  const questions=candidates.flatMap(row=>row.quizDraft);
+  assert.equal(questions.length,55);
+  assert.equal(new Set(questions.map(row=>row.id)).size,55);
+  for(const [i,batch] of batches.entries())for(const row of batch.candidates){
+    assert.equal(row.claims.length,5);
+    assert.equal(row.quizDraft.length,5);
+    assert.ok(queue.productionCandidates.some(q=>q.id===row.id&&q.contentDraft==='docs/collections/stave-church-content-batch-0'+(i+1)+'.json'));
+    for(const question of row.quizDraft){
+      const claim=row.claims.find(x=>x.id===question.claimId);
+      assert.ok(claim&&row.sources.some(source=>source.id===claim.sourceId));
+      assert.equal(new Set(question.options).size,3);
+      assert.ok(Number.isInteger(question.correctIndex)&&question.correctIndex>=0&&question.correctIndex<3);
+    }
+  }
+  const haltdalen=candidates.find(row=>row.id==='haltdalen_stavkirke');
+  assert.equal(haltdalen.municipality,'Trondheim');
+  assert.match(haltdalen.claims.find(claim=>claim.id==='reuse').text,/Ålen/);
+  assert.equal(haltdalen.yearApprox,null);
+  assert.equal(candidates.find(row=>row.id==='hore_stavkirke').yearApprox,null);
+});
