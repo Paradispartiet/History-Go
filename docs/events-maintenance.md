@@ -1,0 +1,5 @@
+# Events maintenance
+
+One canonical register: data/events/events_manifest.json and its listed files. Runtime aggregate and per-place payloads are generated views. Never delete or cancel an event merely because a source is temporarily unavailable or an event disappears from a page. A cancellation requires an explicit organizer statement, with evidence. The audit is read-only; no source crawling or automatic changes are implemented in this version.
+
+Run `node scripts/audit-events.mjs` (optional `--as-of 2026-12-14T12:00:00+01:00`). The existing area portal workflow runs the audit on PRs, manual dispatch, and daily at 06:15 UTC once present on the default branch. Seven days is a provisional review threshold, not a claim that the event is invalid. Date-only entries are not confirmed all-day programs; missing end times are not invented. Potential duplicates are review candidates, not automatically merged. Historical events stay in the registry. Record updates with source URL and verification date; rebuild runtime and place payloads together.

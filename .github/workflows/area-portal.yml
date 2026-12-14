@@ -9,9 +9,12 @@ on:
       - 'index.html'
       - 'js/ui/place-onsite-surface.js'
       - 'scripts/verify-area-portal.mjs'
+      - 'scripts/audit-events.mjs'
       - 'data/events/**'
       - 'data/runtime/events-all.json'
       - '.github/workflows/area-portal.yml'
+  schedule:
+    - cron: '15 6 * * *'
   workflow_dispatch:
 concurrency:
   group: area-portal-${{ github.event.pull_request.number || github.ref }}
@@ -29,3 +32,4 @@ jobs:
       - run: node --check js/events/events_loader.js
       - run: node --check js/ui/area-portal.js
       - run: node scripts/verify-area-portal.mjs
+      - run: node scripts/audit-events.mjs
