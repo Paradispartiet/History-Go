@@ -1052,6 +1052,184 @@
       "lesekiosk_8_radhusgata_28",
       "lesekiosk_48_valerenga_kirke"
     ]
+  },
+  {
+    "id": "verdensarv",
+    "label": "Verdensarvsamler",
+    "icon": "🌍",
+    "group": "historie",
+    "description": "Registrerte besøkssteder innen UNESCOs verdensarvområder; flere steder kan tilhøre samme innskriving.",
+    "ids": [
+      "vemork_rjukan_industriarv",
+      "notodden_industriarv_hydro",
+      "jelling_kongsgard",
+      "lisbon_torre_de_belem",
+      "lisbon_mosteiro_dos_jeronimos"
+    ]
+  },
+  {
+    "id": "arkeologi",
+    "label": "Arkeologisamler",
+    "icon": "🏺",
+    "group": "historie",
+    "description": "Kuraterte funnsteder, gravfelt, boplasser, bergkunst og arkeologiske kulturminner.",
+    "ids": [
+      "nostvet_boplass",
+      "raknehaugen",
+      "stunner_boplass",
+      "krakstad_kirke_og_gravhaug",
+      "solbergfeltet_helleristninger",
+      "hunnfeltet_gravfelt",
+      "gjellestadskipet_jellhaugen",
+      "veien_kulturminnepark",
+      "stein_gard_halvdanshaugen",
+      "kaupang_bikjholberget",
+      "oseberghaugen_tonsberg",
+      "borrerhaugene_midgard",
+      "gokstadhaugen_sandefjord",
+      "istrehagan_steinsetting",
+      "bjarkoy_tore_hund",
+      "helgaberget_etne",
+      "bruteigsteinen_etne",
+      "duesteinen_etne",
+      "sorheimsmoen_gravfelt",
+      "grindheimsveien_nord_gravfelt",
+      "tesdal_gravfelt",
+      "etnesjoen_forromersk_landsby",
+      "gjerdesvagen_jernvinne",
+      "grindheim_jernvinne",
+      "keisarhaugen_frette",
+      "stampehaug_meland",
+      "hoyland_gravhaug_etne",
+      "grindheim_runestein",
+      "ekeberg_helleristninger",
+      "tune_skipet_funnsted"
+    ]
+  },
+  {
+    "id": "vikingtid",
+    "label": "Vikingtidssamler",
+    "icon": "🛡️",
+    "group": "historie",
+    "description": "Vikingtidens funnsteder, maktlandskap, historiske minnesteder og formidlingssteder.",
+    "ids": [
+      "tune_skipet_funnsted",
+      "kaupang_bikjholberget",
+      "oseberghaugen_tonsberg",
+      "borrerhaugene_midgard",
+      "gokstadhaugen_sandefjord",
+      "midgard_vikingsenter_horten",
+      "hafrsfjord",
+      "avaldsnes_kongsgard",
+      "stiklestad",
+      "viking_planet_oslo",
+      "vikingtidsmuseet",
+      "gjellestadskipet_jellhaugen",
+      "grindheim_runestein",
+      "jelling_kongsgard",
+      "bjarkoy_tore_hund"
+    ]
+  },
+  {
+    "id": "bergkunst",
+    "label": "Bergkunstsamler",
+    "icon": "🪨",
+    "group": "historie",
+    "description": "Registrerte helleristningsfelt og bergkunstlokaliteter.",
+    "ids": [
+      "solbergfeltet_helleristninger",
+      "ekeberg_helleristninger",
+      "helgaberget_etne",
+      "bruteigsteinen_etne",
+      "duesteinen_etne"
+    ]
+  },
+  {
+    "id": "minnesmerker",
+    "label": "Minnesmerkesamler",
+    "icon": "🕊️",
+    "group": "historie",
+    "description": "Kuraterte minnesmerker, minnesteder og snublesteiner. Besøk registreres med respekt for stedets betydning.",
+    "ids": [
+      "peststotten_krist_kirkegard",
+      "trandumskogen",
+      "minnehallen_stavern",
+      "hakonshella_bauta",
+      "bjarkoy_tore_hund",
+      "sekken_slagsted",
+      "alf_proysen_statue_nittedal",
+      "ruth_maier_minne",
+      "camilla_collett_statue",
+      "henrik_wergeland_statue",
+      "sigrid_undset_statue",
+      "oscar_braaten_statuen",
+      "folgefonden_minnesmerke_skanevik",
+      "reichwald_snublesteiner_skanevik",
+      "lisbon_padrao_dos_descobrimentos",
+      "lisbon_estatua_eca_de_queiros",
+      "snublestein_rebekka_blatt_nordre_gate_13",
+      "snublestein_fanny_steinsapir_bjerregaards_gate_68",
+      "snublestein_benno_damelin_schonings_gate_14",
+      "snublestein_salomon_bogomolno_d_y_jens_bjelkes_gate_64",
+      "snublestein_harry_isidor_mendel_ullevalsveien_97",
+      "snublestein_isak_kaplan_kirkegardsgata_2"
+    ]
+  },
+  {
+    "id": "kunstgallerier",
+    "label": "Kunstgallerisamler",
+    "icon": "🖼️",
+    "group": "kultur",
+    "description": "Kuraterte gallerier, kunsthaller og kunstnerstyrte utstillingssteder.",
+    "ids": [
+      "tbs_gallery",
+      "galleri_map",
+      "the_oslo_gallery",
+      "kunsthall_oslo",
+      "galleri_mini_oslo",
+      "purenkel_galleri",
+      "fotogalleriet",
+      "norske_grafikere",
+      "galleri_lnm",
+      "ram_galleri",
+      "galleri_schaeffers_gate_5",
+      "kunstnernes_hus",
+      "kosk_oslo",
+      "oslo_prosjektrom",
+      "kunstnerforbundet"
+    ]
+  },
+  {
+    "id": "universiteter",
+    "label": "Universitets- og høgskolesamler",
+    "icon": "🎓",
+    "group": "kultur",
+    "description": "Universitets- og høgskolecampuser samt historiske undervisningsbygninger.",
+    "ids": [
+      "universitetets_gamle_hovedbygning",
+      "universitetets_gamle_kjemi",
+      "universitetet_i_oslo_blindern",
+      "oslo_met_pilestredet",
+      "arkitektur_og_designhogskolen",
+      "bi_nydalen",
+      "psykologisk_institutt_uio",
+      "lisbon_instituto_superior_tecnico"
+    ]
+  },
+  {
+    "id": "historiske_hotell",
+    "label": "Historisk hotellsamler",
+    "icon": "🏨",
+    "group": "by_natur",
+    "description": "Kuraterte historiske hotellsteder og hotellbygninger med dokumentert kulturhistorie.",
+    "ids": [
+      "sundvollen_hotell_skysskifte",
+      "dalen_hotel_tokke",
+      "lisbon_pestana_palace_hotel",
+      "lisbon_bairro_alto_hotel_praca_luis_de_camoes",
+      "hotel_du_nord",
+      "grand_hotel"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
