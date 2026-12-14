@@ -293,6 +293,16 @@ function refresh(){
     const count=doc.createElement("p");count.id="civiPopulationAgentMemoryCount";count.textContent=m.rows.length+" individuelle hukommelser; "+m.visible_event_count+" registrerte simulerte episoder.";section.appendChild(count);
     const note=doc.createElement("p");note.textContent="Isolert nettleserlagring. Avviste eller ubesvarte initiativ gir tre døgns pause mot samme person. Ingen nye hendelser oppdiktet.";section.appendChild(note);net.appendChild(section);
    }
+   if(population.agentDailyPlans?.ok){
+    const r=population.agentDailyPlans,section=doc.createElement("section");section.id="civiPopulationAgentDailyPlans";
+    const h=doc.createElement("h5");h.textContent="Civication AI – selvstendige planbeslutninger";section.appendChild(h);
+    const count=doc.createElement("p");count.id="civiPopulationAgentDailyPlanCount";count.textContent=r.recorded_count+" av "+r.rows.length+" beslutninger registrert i perioden; "+r.internal_count+" interne planer, "+r.held_count+" avventer handlingsavklaring.";section.appendChild(count);
+    for(const row of r.rows){
+     const p=doc.createElement("p");p.dataset.npcAgentPlan=row.candidate_id;
+     p.textContent=row.name+": "+(row.record?row.record.subject+" – "+(row.record.status==="internal_plan_recorded"?"intern plan registrert":"avventer handlingsavklaring"):"ingen registrert plan på dette tidspunktet")+(row.changed_since_plan?". Intensjonen har endret seg.":"");section.appendChild(p);
+    }
+    const note=doc.createElement("p");note.textContent="Inntil én selvstendig planbeslutning per karakter per seks spilltimer. Ingen aktivitet, betaling eller invitasjon gjennomført.";section.appendChild(note);net.appendChild(section);
+   }
    if(population.agentIntelligence?.ok){
     const r=population.agentIntelligence,section=doc.createElement("section");section.id="civiPopulationAgentIntelligence";
     const h=doc.createElement("h5");h.textContent="Civication AI – individuelle intensjoner";section.appendChild(h);

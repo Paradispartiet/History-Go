@@ -1567,6 +1567,73 @@ function populationAgentIntelligence(input){
  return {ok:true,agents,clockMinute,mode:"fictional_test_only",live_activation:false,persist:false,charge_player:false,send_invitation:false};
 }
 /** @param {any} input */
+function populationAgentDailyPlans(input){
+ const {source,intelligence,occurrences,storage,anchor,clockMinute,enabled}=input||{};
+ const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
+ const txt=x=>typeof x==="string"&&x.length>0&&x.length<=1000;
+ const int=x=>Number.isSafeInteger(x)&&x>=0;
+ if(enabled!==true||anchor!=="2026-12-13"||!int(clockMinute)||clockMinute<27360||clockMinute>72000||!Array.isArray(source?.batches)||intelligence?.ok!==true||intelligence.mode!=="fictional_test_only"||intelligence.live_activation!==false||intelligence.clockMinute!==clockMinute||!Array.isArray(intelligence.agents)||!Array.isArray(occurrences)||typeof storage?.getItem!=="function"||typeof storage?.setItem!=="function")return fail("not_ready");
+ const people=source.batches.flatMap(b=>b.people),profiles=new Map(people.map(p=>[p.candidate_id,p]));
+ const agents=new Map(intelligence.agents.map(a=>[a.candidate_id,a]));
+ if(people.length!==108||profiles.size!==108||agents.size!==108||intelligence.agents.length!==108||people.some(p=>!agents.has(p.candidate_id)))return fail("population_invalid");
+ const day=Math.floor(clockMinute/1440)+1,period=Math.floor((clockMinute%1440)/360);
+ const kinds=["rest","meal_review","routine_review","contact_review","culture_price_review","finance_review","goal_planning","interest_planning"];
+ // Store only internal planning decisions. No physical activity, time reservation, payment or message is executed.
+ const internal=["goal_planning","interest_planning","finance_review"];
+ const gates={rest:"private_time_and_needs_clearance",meal_review:"meal_ledger_and_time_clearance",routine_review:"verified_activity_and_private_time",contact_review:"mutual_availability_and_consent",culture_price_review:"current_price_transport_and_access"};
+ const normalize=r=>{
+  if(!r||!profiles.has(r.candidate_id)||!int(r.minute)||r.minute<27360||r.minute>72000||!kinds.includes(r.kind)||!txt(r.subject))return null;
+  const d=Math.floor(r.minute/1440)+1,slot=Math.floor(r.minute%1440/360);
+  const id="plan:"+r.candidate_id+":"+d+":"+slot;
+  const status=internal.includes(r.kind)?"internal_plan_recorded":"awaiting_action_clearance";
+  const gate=internal.includes(r.kind)?null:gates[r.kind];
+  if(r.id!==id||r.day!==d||r.period!==slot||r.status!==status||r.required_clearance!==gate)return null;
+  return {id,candidate_id:r.candidate_id,minute:r.minute,day:d,period:slot,kind:r.kind,subject:r.subject,status,required_clearance:gate};
+ };
+ const timeline=new Map();
+ for(const o of occurrences){if(!profiles.has(o?.candidate_id)||!txt(o.occurrence_id)||timeline.has(o.occurrence_id)||!int(o.start_absolute_minute)||!int(o.end_absolute_minute)||o.end_absolute_minute<=o.start_absolute_minute)return fail("timeline_invalid");timeline.set(o.occurrence_id,o);}
+ const proposals=[];
+ for(const p of people){
+  const a=agents.get(p.candidate_id),o=a.selected;
+  if(a.live_activation!==false||a.identity?.goal!==p.personal_goal||!o||o.execute!==false||o.status!=="intent_review_only"||!kinds.includes(o.kind))return fail("intent_invalid");
+  let subject;
+  if(o.kind==="goal_planning")subject=p.personal_goal;
+  else if(o.kind==="interest_planning"){if(!p.interests.includes(o.interest))return fail("interest_invalid");subject=o.interest;}
+  else if(o.kind==="finance_review")subject="Avklare disponibel inntekt før betalte aktiviteter";
+  else if(o.kind==="rest")subject="Vurdere hvile";
+  else if(o.kind==="meal_review")subject="Vurdere måltid";
+  else if(o.kind==="routine_review"){const t=timeline.get(o.occurrence_id);if(!t||t.candidate_id!==p.candidate_id||t.activity!==o.activity||t.end_absolute_minute<=clockMinute)return fail("routine_invalid");subject=t.activity;}
+  else if(o.kind==="contact_review"){if(!profiles.has(o.other_id)||o.other_id===p.candidate_id||!a.memory?.relations?.some(r=>r.other_id===o.other_id&&r.initiative_eligible))return fail("contact_invalid");subject=profiles.get(o.other_id).name;}
+  else {if(!txt(o.title)||o.requires_current_price_and_access!==true)return fail("culture_invalid");subject=o.title;}
+  const r=normalize({id:"plan:"+p.candidate_id+":"+day+":"+period,candidate_id:p.candidate_id,minute:clockMinute,day,period,kind:o.kind,subject,status:internal.includes(o.kind)?"internal_plan_recorded":"awaiting_action_clearance",required_clearance:internal.includes(o.kind)?null:gates[o.kind]});
+  if(!r)return fail("plan_invalid");proposals.push(r);
+ }
+ // One immutable decision per character per six-hour game-time period. No catch-up of unobserved periods.
+ // The bounded pilot covers at most 32 days; this is separate from the episodic memory journal.
+ const key="hg_civi_agent_daily_plans_v1:"+anchor,cap=14000;
+ try{
+  const raw=storage.getItem(key),snapshot=raw===null?{schema:"civication_agent_daily_plans_v1",anchor,records:[],high_water:null}:JSON.parse(raw);
+  if(snapshot?.schema!=="civication_agent_daily_plans_v1"||snapshot.anchor!==anchor||!Array.isArray(snapshot.records)||snapshot.records.length>cap||(snapshot.high_water!==null&&(!int(snapshot.high_water)||snapshot.high_water<27360||snapshot.high_water>72000)))return fail("snapshot_invalid");
+  const records=new Map();
+  for(const r of snapshot.records){const v=normalize(r);if(!v||records.has(v.id)||snapshot.high_water===null||v.minute>snapshot.high_water)return fail("snapshot_record_invalid");records.set(v.id,v);}
+  const rewind=snapshot.high_water!==null&&clockMinute<snapshot.high_water;
+  if(!rewind)for(const r of proposals){if(!records.has(r.id))records.set(r.id,r);}
+  if(records.size>cap)return fail("capacity_reached");
+  const all=[...records.values()].sort((a,b)=>a.minute-b.minute||a.id.localeCompare(b.id));
+  const high=rewind?snapshot.high_water:clockMinute;
+  const serialized=JSON.stringify({schema:"civication_agent_daily_plans_v1",anchor,records:all,high_water:high});
+  // Repeated polling within a period with no new decisions must not write just to advance a clock.
+  if(!rewind&&(raw===null||records.size!==snapshot.records.length)){storage.setItem(key,serialized);if(storage.getItem(key)!==serialized)return fail("storage_unavailable");}
+  const visible=all.filter(r=>r.minute<=clockMinute);
+  const rows=proposals.map(p=>{
+   const saved=records.get(p.id);
+   const record=saved&&saved.minute<=clockMinute?saved:null;
+   return {candidate_id:p.candidate_id,name:profiles.get(p.candidate_id).name,current_intent:p.kind,record,changed_since_plan:!!record&&record.kind!==p.kind,recorded:!!record,live_activation:false,send_invitation:false,charge_player:false};
+  });
+  return {ok:true,rows,clockMinute,day,period,visible_record_count:visible.length,stored_record_count:all.length,recorded_count:rows.filter(r=>r.recorded).length,internal_count:rows.filter(r=>r.record?.status==="internal_plan_recorded").length,held_count:rows.filter(r=>r.record?.status==="awaiting_action_clearance").length,mode:"fictional_test_only",storage_scope:"isolated_browser_rehearsal",live_activation:false,send_invitation:false,charge_player:false};
+ }catch(error){return fail("storage_unavailable");}
+}
+/** @param {any} input */
 function populationEconomicRegistry(input){
  const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
  const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
@@ -1762,5 +1829,5 @@ function populationEconomicRegistry(input){
  if(!activityBudgets)return fail("activity_budget_unavailable");
  return {ok:true,rows,counts,activity_budgets:activityBudgets,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,review_holds:reviewHolds,modeled_count:profiles.size+conditionalIds.size,conditional_count:conditionalIds.size,review_hold_count:reviewHolds.length,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,documentedCulturePriceReview,populationAgentMemory,populationAgentIntelligence,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,documentedCulturePriceReview,populationAgentMemory,populationAgentIntelligence,populationAgentDailyPlans,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
