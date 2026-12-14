@@ -81,6 +81,7 @@ function settle(s,target){
    }
    if(!own(p.learning,e.id))Object.defineProperty(p.learning,e.id,{value:{completed:0,value:0},enumerable:true,writable:true,configurable:true});
    const q=p.learning[e.id];q.completed++;q.value+=.2*(signal-q.value);
+   if(e.kind==='culture-meal'&&l.dish)s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'dish']),kind:'meal-choice',dishId:l.dish.id,dishName:l.dish.name,placeId:e.placeId,minute:l.end,priceOre:l.dish.priceOre,outcome:'completed'});
    observeInterest(s,id,e,l);
   }
   grow(p,target-t);
