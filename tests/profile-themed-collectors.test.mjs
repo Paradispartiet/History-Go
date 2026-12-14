@@ -187,3 +187,25 @@ test('complete national draft queue covers exactly eleven missing churches and 5
   assert.equal(haltdalen.yearApprox,null);
   assert.equal(candidates.find(row=>row.id==='hore_stavkirke').yearApprox,null);
 });
+
+test('all pending stave churches have distinct building coordinate candidates with documented provenance',()=>{
+  const queue=JSON.parse(read('docs/collections/stave-church-production-queue.json'));
+  const geo=JSON.parse(read('docs/collections/stave-church-coordinate-candidates.json'));
+  assert.equal(geo.scope,'research_only_not_live_place_data');
+  assert.equal(geo.candidates.length,11);
+  assert.equal(new Set(geo.candidates.map(row=>row.sourceObjectId)).size,11);
+  assert.deepEqual(geo.candidates.map(row=>row.id).sort(),queue.productionCandidates.map(row=>row.id).sort());
+  for(const row of geo.candidates){
+    assert.equal(row.status,'source_compared_candidate_not_live');
+    assert.ok(row.lat>=58&&row.lat<=65&&row.lon>=4&&row.lon<=12);
+    assert.match(row.sourceObjectId,/^osm-way:[0-9]+$/);
+    assert.ok(row.secondary.deltaMeters<=25);
+    assert.ok(queue.productionCandidates.some(q=>q.id===row.id&&q.coordinateDraft==='docs/collections/stave-church-coordinate-candidates.json'));
+  }
+  const grip=geo.candidates.find(row=>row.id==='grip_stavkirke');
+  assert.ok(grip.exceptions.some(row=>row.type==='rejected_conflicting_wikidata_coordinate'&&row.deltaMeters>3000));
+  const kvernes=geo.candidates.find(row=>row.id==='kvernes_stavkirke');
+  assert.equal(kvernes.sourceObjectId,'osm-way:557722496');
+  assert.ok(kvernes.exceptions.some(row=>row.sourceObjectId==='osm-way:557722521'));
+  assert.equal(geo.candidates.find(row=>row.id==='haltdalen_stavkirke').municipality,'Trondheim');
+});
