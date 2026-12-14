@@ -289,6 +289,223 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21421"
     }
   }
+,
+
+  "emne_fauna_abbor": {
+    "latin": "Perca fluviatilis",
+    "size": "Sjelden over 50 cm og 4 kg",
+    "distribution": "Vanlig på Sørlandet og Østlandet; også spredt til nye vassdrag av mennesker.",
+    "diet": "Småfisk og fiskeyngel hos større individer.",
+    "biologySource": "https://snl.no/abbor",
+    "distributionSource": "https://snl.no/abbor",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_gjedde": {
+    "latin": "Esox lucius",
+    "size": "Opptil 20 kg",
+    "distribution": "Naturlig i sørlige og nordlige deler av Norge; flyttet til andre vassdrag.",
+    "diet": "Primært fisk, også artsfrender.",
+    "biologySource": "https://snl.no/gjedde",
+    "distributionSource": "https://snl.no/gjedde",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_mort": {
+    "latin": "Rutilus rutilus",
+    "size": "Vanligvis under 25–30 cm; enkelte over 50 cm",
+    "distribution": "Innsjøer og langsomt rennende elver; blant annet på Østlandet.",
+    "biologySource": "https://snl.no/mort",
+    "distributionSource": "https://snl.no/mort",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_suter": {
+    "latin": "Tinca tinca",
+    "size": "Opptil 70 cm / 7,5 kg",
+    "distribution": "Naturlig i Sør- og Mellom-Europa; innført i Norge, blant annet langs Skagerrak.",
+    "diet": "Bunndyr i sedimentene.",
+    "biologySource": "https://snl.no/suter",
+    "distributionSource": "https://snl.no/suter",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_sorv": {
+    "latin": "Scardinius erythrophthalmus",
+    "size": "Opptil 45 cm / 2 kg",
+    "distribution": "Naturlig i lavlandet på Østlandet; spredt av mennesker til flere norske vassdrag.",
+    "diet": "Bunndyr, dyreplankton, alger og plantemateriale.",
+    "biologySource": "https://snl.no/s%C3%B8rv",
+    "distributionSource": "https://snl.no/s%C3%B8rv",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_torsk": {
+    "latin": "Gadus morhua",
+    "size": "Opptil 180 cm / 55 kg; betydelig bestandsvariasjon",
+    "distribution": "Nord-Atlanteren på begge sider, fra Biscaya til arktiske farvann.",
+    "biologySource": "https://snl.no/torsk",
+    "distributionSource": "https://snl.no/torsk",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_hyse": {
+    "latin": "Melanogrammus aeglefinus",
+    "size": "Vanligvis rundt 70 cm; opptil 110 cm",
+    "lifespan": "Opptil 20 år",
+    "distribution": "Begge sider av Nord-Atlanteren; i øst fra Portugal til Barentshavet.",
+    "diet": "Bunndyr; større fisk tar også småfisk.",
+    "biologySource": "https://snl.no/hyse",
+    "distributionSource": "https://snl.no/hyse",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_sypike": {
+    "latin": "Trisopterus minutus",
+    "size": "Opptil 40 cm; sjelden over 25 cm i Norge",
+    "distribution": "Østlige Atlanterhav fra Den iberiske halvøy til Nord-Norge.",
+    "biologySource": "https://snl.no/sypike",
+    "distributionSource": "https://snl.no/sypike",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_oyepal": {
+    "latin": "Trisopterus esmarkii",
+    "size": "Sjelden over 20 cm / 100 g",
+    "distribution": "Fra Den engelske kanal til Island og Bjørnøya; langs norskekysten til Barentshavet.",
+    "diet": "Pelagiske krepsdyr, blant annet krill og hoppekreps.",
+    "biologySource": "https://snl.no/%C3%B8yep%C3%A5l",
+    "distributionSource": "https://snl.no/%C3%B8yep%C3%A5l",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_gapeflyndre": {
+    "latin": "Hippoglossoides platessoides",
+    "size": "Opptil 52 cm",
+    "distribution": "Nordlige Atlanterhav; langs norskekysten, gjerne på bløtbunn på 10–500 m.",
+    "biologySource": "https://snl.no/gapeflyndre",
+    "distributionSource": "https://snl.no/gapeflyndre",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_rodspette": {
+    "latin": "Pleuronectes platessa",
+    "size": "Vanligvis 40–50 cm; sjeldent opptil 100 cm / 7 kg",
+    "distribution": "Østlige Atlanterhav fra Barentshavet til Middelhavet og Nordvest-Afrika.",
+    "biologySource": "https://snl.no/r%C3%B8dspette",
+    "distributionSource": "https://snl.no/r%C3%B8dspette",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_sei": {
+    "latin": "Pollachius virens",
+    "size": "Opptil 130 cm / 20 kg",
+    "distribution": "Nord-Atlanteren på begge sider, også langs norskekysten og i Barentshavet.",
+    "biologySource": "https://snl.no/sei",
+    "distributionSource": "https://snl.no/sei",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_bergnebb": {
+    "latin": "Ctenolabrus rupestris",
+    "size": "Opptil 18 cm",
+    "distribution": "Fra Middelhavet og Marokko til Norge; vanlig nord til Trøndelag.",
+    "diet": "Muslinger og krepsdyr.",
+    "biologySource": "https://snl.no/bergnebb",
+    "distributionSource": "https://snl.no/bergnebb",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_gronngylt": {
+    "latin": "Symphodus melops",
+    "size": "Opptil 25 cm",
+    "distribution": "Middelhavet og Azorene til Norge; vanlig langs sør- og vestkysten til Trondheimsfjorden.",
+    "diet": "Små organismer i strandsonen.",
+    "biologySource": "https://snl.no/gr%C3%B8nngylt",
+    "distributionSource": "https://snl.no/gr%C3%B8nngylt",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_slettvar": {
+    "latin": "Scophthalmus rhombus",
+    "size": "Sjelden over 60 cm; opptil 75 cm / 8 kg",
+    "distribution": "Fra Middelhavet til Nordland, ofte på sand eller blandet bunn på 5–75 m.",
+    "biologySource": "https://snl.no/slettvar",
+    "distributionSource": "https://snl.no/slettvar",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_berggylt": {
+    "latin": "Labrus bergylta",
+    "size": "Opptil 60 cm",
+    "lifespan": "Nærmere 20 år",
+    "distribution": "Nord-Afrika og Middelhavet til Trøndelag; særlig vanlig sør og vest i Norge.",
+    "diet": "Børstemark, bløtdyr og krepsdyr.",
+    "biologySource": "https://snl.no/berggylt",
+    "distributionSource": "https://snl.no/berggylt",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_karuss": {
+    "latin": "Carassius carassius",
+    "size": "Ca. 45 cm / 3,5 kg under gode vekstforhold",
+    "distribution": "Spredt i norske dammer og tjern, også på Vestlandet og nord til Tromsø; naturlig innvandring er omdiskutert.",
+    "biologySource": "https://snl.no/karuss",
+    "distributionSource": "https://snl.no/karuss",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_krokle": {
+    "latin": "Osmerus eperlanus",
+    "size": "Vandrende former opptil 35 cm; ferskvannsformer sjelden over 20 cm",
+    "distribution": "Innsjøer og store elver på Østlandet; enkelte bestander vandrer til sjøen.",
+    "biologySource": "https://snl.no/kr%C3%B8kle",
+    "distributionSource": "https://snl.no/kr%C3%B8kle",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_lake": {
+    "latin": "Lota lota",
+    "distribution": "Nordlige Eurasia og Nord-Amerika; i Norge østafjells og deler av Trøndelag og Nord-Norge.",
+    "diet": "Bunnlevende krepsdyr og småfisk.",
+    "biologySource": "https://snl.no/lake_-_fiskeart",
+    "distributionSource": "https://snl.no/lake_-_fiskeart",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_bergkutling": {
+    "latin": "Pomatoschistus pictus",
+    "size": "Sjelden over 6 cm",
+    "distribution": "Fra Kanariøyene til Nordland, også Middelhavet og Kattegat.",
+    "biologySource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
+    "distributionSource": "https://artsdatabanken.no/Widgets/237673/Bergkutling",
+    "sourceLabel": "Artsdatabanken"
+  },
+  "emne_fauna_breiflabb": {
+    "latin": "Lophius piscatorius",
+    "size": "Vanligvis rundt 1 m; opptil 2 m",
+    "lifespan": "Opptil 25 år",
+    "distribution": "Marine bunnområder fra fjæra til mer enn 2000 meters dyp.",
+    "diet": "Mest fisk; også krepsdyr og blekksprut.",
+    "biologySource": "https://snl.no/breiflabb",
+    "distributionSource": "https://snl.no/breiflabb",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_glattsil": {
+    "latin": "Gymnammodytes semisquamatus",
+    "size": "Vanligvis ca. 15 cm; opptil 30 cm",
+    "distribution": "Fra Portugal til Shetland og Vest-Norge.",
+    "biologySource": "https://snl.no/glattsil",
+    "distributionSource": "https://snl.no/glattsil",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_havsil": {
+    "latin": "Ammodytes marinus",
+    "size": "Opptil 25 cm",
+    "lifespan": "Opptil 10 år; sjelden over 2 år",
+    "distribution": "Kystfarvann i nordlige Atlanterhav og Østersjøen; 10–40 m dyp.",
+    "biologySource": "https://snl.no/havsil",
+    "distributionSource": "https://snl.no/havsil",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_hornkvabbe": {
+    "latin": "Chirolophis ascanii",
+    "size": "Opptil 25 cm",
+    "distribution": "Nordøst-Atlanteren; hele norskekysten til Barentshavet, særlig på hardbunn.",
+    "diet": "Bunnlevende virvelløse dyr.",
+    "biologySource": "https://snl.no/hornkvabbe",
+    "distributionSource": "https://snl.no/hornkvabbe",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_panserulke": {
+    "latin": "Agonus cataphractus",
+    "size": "Opptil 20 cm",
+    "distribution": "Fra Den engelske kanal til Kvitsjøen; bunnfisk ned til 300 m.",
+    "biologySource": "https://snl.no/panserulke",
+    "distributionSource": "https://snl.no/panserulke",
+    "sourceLabel": "Store norske leksikon"
+  }
 
 };
 function factLink(parent,label,url){
