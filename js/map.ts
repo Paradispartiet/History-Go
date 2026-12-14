@@ -113,6 +113,7 @@
   const L_GLOW = "hg-places-glow";
   const L_HIT  = "hg-places-hit";
   const L_DOTS = "hg-places-dots";
+  const L_OVERVIEW_DOTS = "hg-places-overview-dots";
   const L_LAB  = "hg-places-label";
   const L_AREA_GLOW = "hg-place-areas-glow";
   const L_AREA_HIT = "hg-place-areas-hit";
@@ -124,6 +125,7 @@
   const PLACE_DETAIL_HIT_MIN_ZOOM = 9.8;
   const PLACE_DETAIL_LABEL_MIN_ZOOM = 15.0;
   const PLACE_DETAIL_BADGE_MIN_ZOOM = 15.8;
+  const PLACE_MAP_LOGO_MIN_ZOOM = 11.5;
   const PLACE_DETAIL_FULL_ZOOM = 12.7;
   const PLACE_SCOPE_AREA = "area";
   const PLACE_MAP_LOD_OVERVIEW = "overview";
@@ -135,7 +137,7 @@
   const PLACE_HIT_PRIORITY = [L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_LAB, L_LAB, L_AREA_GLOW, L_GLOW];
   // MapLibre can retain the GeoJSON source while removing individual style layers.
   // A source alone is not proof that the user can see or tap the place dots.
-  const REQUIRED_PLACE_LAYERS = [L_GLOW, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT];
+  const REQUIRED_PLACE_LAYERS = [L_OVERVIEW_DOTS, L_GLOW, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT];
   const PLACE_TAP_TOLERANCE_PX = 12;
   const PLACE_POINTER_MOVE_TOLERANCE_PX = 7;
   const PLACE_GESTURE_COOLDOWN_MS = 180;
@@ -710,7 +712,7 @@
 
   function removeIfExists() {
     if (!MAP) return;
-    [L_AREA_LAB, L_LAB, L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_GLOW, L_GLOW].forEach(id => {
+    [L_AREA_LAB, L_LAB, L_AREA_HIT, L_HIT, L_AREA_DOTS, L_DOTS, L_AREA_GLOW, L_GLOW, L_OVERVIEW_DOTS].forEach(id => {
       if (MAP.getLayer(id)) MAP.removeLayer(id);
     });
     if (MAP.getSource(SRC)) MAP.removeSource(SRC);
@@ -782,9 +784,10 @@
 
   function mapLogoVisible(entry, zoom) {
     const image = entry.badgeImage;
-    return !isBadgeMarkerMode() && !favoriteSymbolMode() && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
+    return !isBadgeMarkerMode() && !favoriteSymbolMode() && zoom >= PLACE_MAP_LOGO_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
   }
   function mapLogoSize(zoom) {
+    if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 18 + 22 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
     return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
   }
   function selectMapLogoEntries(entries, features, zoom) {
@@ -799,21 +802,24 @@
       if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) continue;
       const area = feature.properties.mapLod !== PLACE_MAP_LOD_DETAIL;
       const fallback = area ? interpolatePlaceAreaMarkerSide(zoom, feature.properties.visited === 1) : Math.max(12, nativeDetailDotDiameter(zoom));
-      const half = Math.max(fallback, mapLogoSrc(id, zoom) ? mapLogoSize(zoom) : 0) / 2;
-      points.set(id, { point, half });
+      points.set(id, { point, half: fallback / 2, area, logo: !!mapLogoSrc(id, zoom) });
     }
     const half = mapLogoSize(zoom) / 2;
-    for (const entry of candidates) {
-      const id = entry.element.dataset.placeId;
-      const candidate = points.get(id);
-      if (!candidate) continue;
+    const chosen = new Set();
+    const eligible = [...points.entries()].filter(([, item]) => item.logo).sort(([a, left], [b, right]) => Number(right.area) - Number(left.area) || (a < b ? -1 : a > b ? 1 : 0));
+    for (const [id, candidate] of eligible) {
       const blocked = [...points].some(([otherId, other]) => otherId !== id && Math.abs(candidate.point.x - other.point.x) < half + other.half + 5 && Math.abs(candidate.point.y - other.point.y) < half + other.half + 5);
-      if (!blocked) selected.add(entry);
+      if (blocked) continue;
+      chosen.add(id);
+      candidate.half = half;
+    }
+    for (const entry of candidates) {
+      if (chosen.has(entry.element.dataset.placeId)) selected.add(entry);
     }
     return selected;
   }
   function mapLogoSrc(id: string, zoom: number): string {
-    if (isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return "";
+    if (isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_MAP_LOGO_MIN_ZOOM) return "";
     const registry = (window as any).HGPlaceMapLogos;
     return registry ? registry.getMapSource(id, zoom, false, false) : "";
   }
@@ -1127,7 +1133,7 @@
     const badgesReady = isBadgeMarkerMode() && placeBadgeImages.size > 0;
     const favoriteReady = favoriteSymbolMode();
     if ((!badgesReady && !favoriteReady && zoom < PLACE_DETAIL_MIN_ZOOM) ||
-        (!badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM)) {
+        (!badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_MAP_LOGO_MIN_ZOOM)) {
       for (const entry of placeDetailMarkers.values()) removeMapLogoDetailMarker(entry);
       placeDetailMarkers.clear();
       return;
@@ -1142,7 +1148,7 @@
     let visible = features.filter(feature => {
       if (feature?.properties?.mapLod !== PLACE_MAP_LOD_DETAIL) return false;
       if (!favoriteSymbolMode() && zoom < PLACE_DETAIL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
-      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM &&
+      if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc(String(feature.properties.id || ""), zoom) &&
           !(badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) return false;
       const coords = feature.geometry?.coordinates;
       if (!Array.isArray(coords) || coords.length < 2) return false;
@@ -1160,7 +1166,7 @@
     if (!visible.length) {
       visible = features.filter(feature => feature?.properties?.mapLod === PLACE_MAP_LOD_DETAIL &&
           (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))) &&
-          (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM ||
+          (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM || !!mapLogoSrc(String(feature.properties.id || ""), zoom) ||
             (badgesReady && placeBadgeImages.has((feature.properties.badgeKey || badgeCategoryId(feature.properties.category))))))
         .sort((a, b) => {
           const [ax, ay] = a.geometry.coordinates;
@@ -1480,6 +1486,7 @@
     const src = MAP.getSource(SRC);
     if (src && REQUIRED_PLACE_LAYERS.every(id => MAP.getLayer(id))) {
       src.setData(fc);
+      if (typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(L_OVERVIEW_DOTS, "visibility", favoriteSymbolMode() || isBadgeMarkerMode() ? "none" : "visible");
       updateNativeDetailDotSizes();
       for (const layer of [L_DOTS, L_GLOW, L_LAB, L_AREA_LAB]) {
         if (MAP.getLayer(layer) && typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(layer, "visibility",
@@ -1494,6 +1501,22 @@
     removeIfExists();
     MAP.addSource(SRC, { type: "geojson", data: fc, promoteId: "id" });
     updateNativeDetailDotSizes();
+
+    MAP.addLayer({
+      id: L_OVERVIEW_DOTS,
+      layout: { visibility: favoriteSymbolMode() || isBadgeMarkerMode() ? "none" : "visible" },
+      maxzoom: PLACE_DETAIL_MIN_ZOOM,
+      filter: PLACE_DETAIL_LOD_FILTER,
+      type: "circle",
+      source: SRC,
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 2.2, 5, 2.5, 9.8, 3.1],
+        "circle-color": ["get", "fill"],
+        "circle-stroke-color": "#17212a",
+        "circle-stroke-width": 0.75,
+        "circle-opacity": 0.95
+      }
+    });
 
     MAP.addLayer({
       id: L_GLOW,
@@ -1751,7 +1774,7 @@
 
   function moveMarkersOnTop() {
     if (!MAP) return;
-    [L_AREA_GLOW, L_GLOW, L_AREA_DOTS, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT].forEach(id => {
+    [L_OVERVIEW_DOTS, L_AREA_GLOW, L_GLOW, L_AREA_DOTS, L_DOTS, L_LAB, L_AREA_LAB, L_HIT, L_AREA_HIT].forEach(id => {
       if (MAP.getLayer(id)) MAP.moveLayer(id);
     });
   }

@@ -61,8 +61,8 @@ test("presentation has a dedicated stylesheet and remains hidden before image lo
 test("map mode uses the same approved source at close zoom only", async () => {
   const {api} = resolver({version:1,approved:[{placeId:"a",src:"bilder/kart/steder/a.webp"}]});
   await api.load();
-  assert.equal(api.getMapSource("a",16,false,false),api.get("a").src);
-  for (const [zoom,badges,favorites] of [[15.79,false,false],[16,true,false],[16,false,true]]) assert.equal(api.getMapSource("a",zoom,badges,favorites),"");
+  for (const zoom of [11.5, 12, 13, 15.79, 15.8, 16]) assert.equal(api.getMapSource("a",zoom,false,false),api.get("a").src);
+  for (const [zoom,badges,favorites] of [[0,false,false],[11.49,false,false],[12,true,false],[12,false,true],[16,true,false],[16,false,true]]) assert.equal(api.getMapSource("a",zoom,badges,favorites),"");
   assert.equal(api.getMapSource("missing",16,false,false),"");
 });
 
@@ -89,15 +89,17 @@ test("desktop map hides a vector dot only while artwork is actually visible", ()
   const entry={element:{dataset:{placeId:"a"}},marker:{remove:()=>actions.push("marker removed")}};
   syncMapLogoFeatureState(entry,true);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,false);syncMapLogoFeatureState(entry,true);removeMapLogoDetailMarker(entry);
   assert.deepEqual(actions,["set","remove","set","remove","marker removed"]);
-  const make=new Function("isBadgeMarkerMode","favoriteSymbolMode","PLACE_DETAIL_BADGE_MIN_ZOOM",extract("mapLogoVisible")+"\nreturn mapLogoVisible");
-  const visible=make(()=>false,()=>false,15.8);
+  const make=new Function("isBadgeMarkerMode","favoriteSymbolMode","PLACE_MAP_LOGO_MIN_ZOOM",extract("mapLogoVisible")+"\nreturn mapLogoVisible");
+  const visible=make(()=>false,()=>false,11.5);
   const image={complete:true,naturalWidth:100,dataset:{placeMapLogo:"1"}};
   assert.equal(visible({badgeImage:image},16),true);
-  assert.equal(visible({badgeImage:image},15.79),false);
+  assert.equal(visible({badgeImage:image},11.49),false);
+  assert.equal(visible({badgeImage:image},11.5),true);
+  assert.equal(visible({badgeImage:image},13),true);
   assert.equal(visible({badgeImage:{...image,naturalWidth:0}},16),false);
   assert.equal(visible({badgeImage:{...image,complete:false}},16),false);
-  assert.equal(make(()=>true,()=>false,15.8)({badgeImage:image},16),false);
-  assert.equal(make(()=>false,()=>true,15.8)({badgeImage:image},16),false);
+  assert.equal(make(()=>true,()=>false,11.5)({badgeImage:image},16),false);
+  assert.equal(make(()=>false,()=>true,11.5)({badgeImage:image},16),false);
 });
 
 function reviewedVariant(register, entry) {
@@ -149,4 +151,43 @@ test("new artwork can be selected independently of the preserved legacy version"
   assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,visualReview:{...newer.visualReview,reference:""}}]},entry),null);
   assert.equal(reviewedVariant({...register,intakeVariants:[newer,newer]},entry),null);
   assert.equal(reviewedVariant({...register,intakeVariants:[{...newer,placeFile:null}]},entry),null);
+});
+
+
+test("city illustration size is continuous and preserves close zoom", () => {
+  for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
+    const code = fs.readFileSync(path, "utf8");
+    const fn = code.match(/function mapLogoSize\(zoom\) \{[\s\S]*?\n\s*\}/)?.[0];
+    assert.ok(fn);
+    const size = new Function("PLACE_MAP_LOGO_MIN_ZOOM", "PLACE_DETAIL_BADGE_MIN_ZOOM", fn + "\nreturn mapLogoSize")(11.5, 15.8);
+    assert.equal(size(11.5), 18);
+    assert.ok(size(13) > 18 && size(13) < size(15));
+    assert.ok(Math.abs(size(15.7999) - size(15.8)) < .001);
+    assert.equal(size(15.8), 40);
+    assert.ok(Math.abs(size(18) - 53.2) < .0001);
+    assert.equal(size(22), 68);
+    assert.match(code, /zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc/);
+  }
+});
+
+
+test("city collisions select one stable illustration without obscuring fallback dots", () => {
+  for (const path of ["js/map.ts", "js/map.js", "dist/web/map.js"]) {
+    const code = fs.readFileSync(path, "utf8");
+    const start = code.indexOf("function selectMapLogoEntries(");
+    const end = code.indexOf("function mapLogoSrc(", start);
+    const fn = code.slice(start, end);
+    const choose = new Function("MAP", "mapLogoVisible", "PLACE_MAP_LOD_DETAIL", "interpolatePlaceAreaMarkerSide", "nativeDetailDotDiameter", "mapLogoSrc", "mapLogoSize", fn + "\nreturn selectMapLogoEntries")({project: ([x,y]) => ({x,y})}, e => e.loaded, "detail", () => 10, () => 6, id => id !== "plain", () => 26);
+    const point = (id, x, lod = "detail") => ({properties:{id,mapLod:lod,visited:0},geometry:{coordinates:[x,0]}});
+    const entry = (id, loaded = true) => ({loaded,element:{dataset:{placeId:id},style:{}}});
+    const a=entry("a"), b=entry("b"), area=entry("area");
+    const ids = result => [...result].map(e=>e.element.dataset.placeId).sort();
+    assert.deepEqual(ids(choose([a,b],[point("a",0),point("b",26)],13)),["a"]);
+    assert.deepEqual(ids(choose([b,a],[point("b",26),point("a",0)],13)),["a"]);
+    assert.deepEqual(ids(choose([a,b],[point("a",0),point("b",40)],13)),["a","b"]);
+    assert.deepEqual(ids(choose([a,b],[point("a",0),point("b",0)],13)),[]);
+    assert.deepEqual(ids(choose([a],[point("a",0),point("plain",10)],13)),[]);
+    assert.deepEqual(ids(choose([a,area],[point("a",0),point("area",26,"area")],13)),["area"]);
+    assert.deepEqual(ids(choose([entry("a",false),b],[point("a",0),point("b",26)],13)),[]);
+  }
 });

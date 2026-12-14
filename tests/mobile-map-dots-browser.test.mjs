@@ -248,6 +248,26 @@ try {
       },
         "style changes must not blink or duplicate dots at width=" + width);
     }
+    // The real application bundle uses an independent low-zoom layer even on touch.
+    const overview = await page.evaluate(() => {
+      const map = window.__testMap;
+      const result = [];
+      for (const zoom of [0, 2, 5, 8, 9.79, 9.8, 12]) {
+        map.zoom = zoom;
+        map.emit("zoom");
+        map.emit("zoomend");
+        window.HGMap.refreshMarkers();
+        const layer = map.getLayer("hg-places-overview-dots");
+        const source = map.getSource("hg-places");
+        result.push({ zoom, visible: layer.layout.visibility === "visible" && zoom < layer.maxzoom, filter:layer.filter, hasDetail:source.data.features.some(f=>f.properties.id==="torggata") });
+      }
+      return result;
+    });
+    for (const level of overview) {
+      assert.equal(level.visible, level.zoom < 9.8, "overview/detail handover at " + level.zoom);
+      assert.equal(level.hasDetail,true,"isolated detail stays in source");
+      assert.deepEqual(level.filter,["==",["get","mapLod"],"detail"]);
+    }
     await page.close();
     }
     await browser.close();
