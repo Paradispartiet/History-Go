@@ -14,6 +14,7 @@ on:
       - 'tests/civication-population-pilot-lifecycle.test.js'
       - 'tests/civication-ai-*.test.cjs'
       - 'scripts/verify-civication-ai-*.cjs'
+      - 'scripts/verify-civication-ai-canonical-sources.mjs'
       - 'docs/civication/character-candidates-108*.json'
       - '.github/workflows/civication-ai-integration-preflight.yml'
 concurrency:
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/civication-ai-integration-preflight.test.cjs tests/civication-population-pilot-lifecycle.test.js tests/civication-ai-autonomous-pilot.test.mjs tests/civication-ai-social-psychology.test.mjs tests/civication-ai-group-dynamics.test.mjs tests/civication-ai-household-economy.test.mjs tests/civication-ai-career-education.test.mjs tests/civication-ai-society-metrics.test.mjs tests/civication-ai-calendar-archive.test.mjs
+      - run: node --test tests/civication-ai-integration-preflight.test.cjs tests/civication-population-pilot-lifecycle.test.js tests/civication-ai-autonomous-pilot.test.mjs tests/civication-ai-social-psychology.test.mjs tests/civication-ai-group-dynamics.test.mjs tests/civication-ai-household-economy.test.mjs tests/civication-ai-career-education.test.mjs tests/civication-ai-society-metrics.test.mjs tests/civication-ai-calendar-archive.test.mjs tests/civication-ai-canonical-sources.test.mjs
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: node scripts/verify-civication-ai-checkpoints-browser.cjs
