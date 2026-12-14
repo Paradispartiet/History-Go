@@ -1144,7 +1144,7 @@ function expandedFood(input){
  }
  return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
 }
-/** @param {any} input */
+/** @param {number} annualNok */
 function pensionOnly2026(annualNok){
  // Annualised 2026 pension-only illustration, full-year/full-degree tax credit,
  // ordinary mainland taxation; no other income, assets or special deductions.
@@ -1188,6 +1188,49 @@ function conditionalEducationPensionBudgets(input){
  const liv=people.find(p=>p.candidate_id==="candidate_private_b02_007"&&p.occupation==="Pensjonert lærer"&&p.age===61);
  if(!liv)return null;
  return {rows,held:[{candidate_id:liv.candidate_id,name:liv.name,reason:"age_61_retirement_status_not_pension_entitlement"}],live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
+function conditionalBusinessBenefitBudgets(input){
+ const {source,config,calculator,enabled}=input||{};
+ if(enabled!==true||config?.referenceYear!==2026||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people);
+ // Illustrative sensitivity inputs only, not market rates, booked orders or real earnings.
+ // Amounts are VAT-exclusive; no registration status, VAT liability or actual tax is assumed.
+ const specs=[
+  {id:"candidate_private_b02_006",role:"Selvstendig illustratør",stream:"illustration_commissions",values:[[12000,6000,4000],[35000,30000,6000],[60000,55000,10000]]},
+  {id:"candidate_culture_b06_001",role:"Billedkunstner",stream:"art_sales",values:[[5000,5000,8000],[30000,20000,10000],[65000,65000,15000]]},
+  {id:"candidate_culture_b06_009",role:"Utøvende musiker",stream:"performance_fees",values:[[10000,5000,6000],[32000,27000,8000],[55000,50000,12000]]},
+  {id:"candidate_culture_b06_011",role:"Forfatter",stream:"royalties_and_commissions",values:[[0,0,3000],[25000,15000,5000],[55000,45000,8000]]}
+ ];
+ const rows=[];
+ for(const spec of specs){
+  const matches=people.filter(p=>p.candidate_id===spec.id&&p.occupation===spec.role);
+  if(matches.length!==1)return null;
+  const candidate=matches[0];
+  const house=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
+  if(!house.ok)return null;
+  const partial=house.monthly.partial_total_ore;
+  const alternatives=spec.values.map(([invoiced,received,cost],i)=>{
+   const invoiced_ore=invoiced*100,received_ore=received*100,cost_ore=cost*100;
+   const profit_ore=invoiced_ore-cost_ore,cash_after_cost_ore=received_ore-cost_ore;
+   const reserve_ore=Math.round(Math.max(0,profit_ore)*0.40);
+   const cash_after_reserve_ore=cash_after_cost_ore-reserve_ore;
+   return {scenario:["low","middle","high"][i],invoiced_ore,received_ore,cost_ore,receivable_ore:invoiced_ore-received_ore,profit_ore,cash_after_cost_ore,tax_reserve_ore:reserve_ore,cash_after_reserve_ore,private_withdrawal_ceiling_ore:Math.max(0,cash_after_reserve_ore),business_cash_shortfall_ore:Math.max(0,-cash_after_reserve_ore),household_gap_ore:Math.max(0,partial-Math.max(0,cash_after_reserve_ore))};
+  });
+  rows.push({candidate_id:spec.id,name:candidate.name,kind:"business_cash_sensitivity",stream:spec.stream,partial_cost_ore:partial,alternatives,source:"https://info.altinn.no/starte-og-drive/skatt-og-avgift/skatt/skatt-for-enkeltpersonforetak/",tax_source:"https://www.skatteetaten.no/bedrift-og-organisasjon/skatt/forskuddsskatt/forskuddsskatt-for-enkeltpersonforetak/",reserve_rate:0.40,assumptions:["hypothetical_sole_proprietorship_not_confirmed","synthetic_amounts_not_market_references","costs_paid_in_period","no_opening_cash","vat_excluded_no_vat_model","reserve_not_calculated_tax"],actual_income_ore:null,actual_tax_ore:null,booked_income_ore:0,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false});
+ }
+ const matches=people.filter(p=>p.candidate_id==="candidate_private_b02_016"&&p.occupation==="Arbeidssøker"&&p.age===32);
+ if(matches.length!==1)return null;
+ const candidate=matches[0];
+ const house=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:candidate.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
+ if(!house.ok)return null;
+ const alternatives=[0,300000,500000,1000000].map(annual=>{
+  const basis=Math.min(annual,819294);
+  const gross=Math.round(basis*100*0.624);
+  return {hypothetical_prior_annual_ore:annual*100,capped_basis_ore:basis*100,annual_gross_equivalent_ore:gross,monthly_gross_equivalent_ore:Math.round(gross/12),income_threshold_12m_met:annual>=204824};
+ });
+ rows.push({candidate_id:candidate.candidate_id,name:candidate.name,kind:"benefit_sensitivity",alternatives,partial_cost_ore:house.monthly.partial_total_ore,source:"https://www.nav.no/dagpenger",calculator_source:"https://www.nav.no/dagpenger/kalkulator",rates_effective:"2026-05-01",minimum_12m_ore:20482400,minimum_36m_ore:40964700,cap_ore:81929400,compensation_rate:0.624,required_work_loss_percent:50,prior_income_confirmed:false,eligibility_confirmed:false,approved_payment_ore:0,actual_net_ore:null,assumptions:["hypothetical_qualifying_12m_income","full_unemployment","no_child_supplement","annualised_gross_not_payment_schedule","other_eligibility_conditions_unverified"],mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false});
+ return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
 }
 /** @param {any} input */
 function populationEconomicRegistry(input){
@@ -1288,6 +1331,8 @@ function populationEconomicRegistry(input){
  }
  const conditionalBudgets=conditionalEducationPensionBudgets(input);
  if(!conditionalBudgets)return fail("conditional_budget_unavailable");
+ const variableBudgets=conditionalBusinessBenefitBudgets(input);
+ if(!variableBudgets)return fail("variable_budget_unavailable");
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
@@ -1296,7 +1341,7 @@ function populationEconomicRegistry(input){
   counts[category]=(counts[category]||0)+1;
   return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:"income_and_household_scenario_not_reviewed"};
  });
- return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
 return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });

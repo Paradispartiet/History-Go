@@ -235,6 +235,18 @@ function refresh(){
      }
      for(const row of conditional.held){const p=doc.createElement("p");p.dataset.npcConditionalHeld=row.candidate_id;p.textContent=row.name+": 61 år; pensjonsgrunnlag uavklart. Ingen pensjon bokført.";section.appendChild(p);}
     }
+    if(r.variable_budgets){
+     const heading=doc.createElement("h6");heading.textContent="Variabel næringsøkonomi og dagpenger – kun følsomhetseksempler";section.appendChild(heading);
+     for(const row of r.variable_budgets.rows){
+      const p=doc.createElement("p");p.dataset.npcVariableBudget=row.candidate_id;
+      if(row.kind==="business_cash_sensitivity"){
+       p.textContent=row.name+": Fiktive lav/middels/høy-scenarioer (omsetning / mottatt / kostnad / disponibelt etter skattereserve): "+row.alternatives.map(a=>[a.invoiced_ore,a.received_ore,a.cost_ore,a.cash_after_reserve_ore].map(n=>(n/100).toFixed(2)+" kr").join(" / ")).join("; ")+". 40 % reserve av positivt overskudd, ikke beregnet skatt. Ingen omsetning bokført; foretaksform og MVA uavklart.";
+      }else{
+       p.textContent=row.name+": Betinget brutto dagpengeekvivalent per måned: "+row.alternatives.map(a=>(a.hypothetical_prior_annual_ore/100)+" kr tidligere årsinntekt / "+(a.monthly_gross_equivalent_ore/100).toFixed(2)+" kr").join("; ")+". Ingen innvilget ytelse. Faktisk inntekt og vilkår uavklart.";
+      }
+      section.appendChild(p);
+     }
+    }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
    if(population.restaurantChoices?.ok){
