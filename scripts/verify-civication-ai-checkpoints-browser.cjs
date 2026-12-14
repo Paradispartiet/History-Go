@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
-  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs'].includes(req.url)){
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs','/career-education.mjs'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
   }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}
@@ -139,6 +139,33 @@ const assert=require('node:assert/strict');
    return {wages:a.paidWagesOre,minutes:a.workMinutes,workerBalance:a.balanceOre,aid:b.aidOre,unemployedBalance:b.balanceOre,balanced:a.ok&&b.ok,replay:before===JSON.stringify(s)};
   });
   assert.deepEqual(wageEnd,{wages:90000,minutes:300,workerBalance:100000,aid:7000,unemployedBalance:7000,balanced:true,replay:true});
+  const studyMid=await page.evaluate(async()=>{
+   const {buildCalendar}=await import('/calendar-engine.mjs');
+   const {startPilot,advancePilot}=await import('/autonomous-pilot.mjs');
+   const agents=Object.fromEntries(Array.from({length:4},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:10000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+   const profiles=Object.fromEntries(Object.keys(agents).map(id=>[id,{needs:{hunger:0,fatigue:0},interests:['service'],economyPolicy:{foodReserveOre:7000,aidDailyCapOre:2000,rentOre:0,fixedOre:0,work:null},careerPolicy:{enabled:true,aptitude:1}}]));
+   const questions=[{id:'q1',prompt:'Uklar bestilling?',options:['Avklar','Gjett','Ignorer'],correct:0},{id:'q2',prompt:'Registreringsfeil?',options:['Skjul','Korriger','Slett'],correct:1},{id:'q3',prompt:'Fare?',options:['Hastighet','Salg','Sikkerhet'],correct:2},{id:'q4',prompt:'Arbeidsplan?',options:['Forutsigbarhet','Unngå ansvar','Skjul'],correct:0}];
+   const courses=[{id:'basic',certificate:'basic-cert',topicId:'service',eventId:'study',requiredMinutes:120,prerequisites:[],questions,passCount:3}];
+   const jobs=[{id:'entry',positions:2,topicId:'service',eventId:'work',requires:['basic-cert'],wageOrePerHour:18000,weekdays:[0,1,2,3,4],startMinute:0,endMinute:120,opensDay:1}];
+   const events=[{id:'study',kind:'study',placeId:'home',durationMinutes:60,priceOre:0},{id:'work',kind:'work',placeId:'home',durationMinutes:60,priceOre:0},{id:'meal',kind:'meal',placeId:'home',durationMinutes:30,priceOre:0,relief:100},{id:'rest',kind:'rest',placeId:'home',durationMinutes:60,priceOre:0,relief:100}];
+   const calendar=buildCalendar({city:{version:1,places:{home:{opening:[[0,168]]}},routes:[]},hour:0,agents,venues:{home:{capacity:4}}},events);
+   const s=advancePilot(startPilot(calendar,profiles,{synthetic:true,careerCatalog:{courses,jobs}}),30);
+   await window.CivicationAICheckpoints.create({namespace:'career-test'}).save(s,0);
+   return Object.values(s.career.actors).reduce((n,a)=>n+a.certificates.length,0);
+  });
+  assert.equal(studyMid,0);
+  await page.reload();
+  const careerEnd=await page.evaluate(async()=>{
+   const {advancePilot}=await import('/autonomous-pilot.mjs');
+   const {observeCareer}=await import('/career-education.mjs');
+   const {reconcileEconomy}=await import('/household-economy.mjs');
+   const store=window.CivicationAICheckpoints.create({namespace:'career-test'}),r=await store.read();
+   const s=advancePilot(advancePilot(r.snapshot,1440),1560);
+   const before=JSON.stringify(s);observeCareer(s);await store.save(s,r.revision);
+   return {certificates:Object.values(s.career.actors).reduce((n,a)=>n+a.certificates.length,0),hires:s.career.hires.length,rejections:Object.values(s.career.actors).flatMap(a=>a.applications).filter(a=>a.status==='no-vacancy').length,wages:Object.keys(s.career.actors).reduce((n,id)=>n+reconcileEconomy(s,id).earnedOre,0),balanced:Object.keys(s.career.actors).every(id=>reconcileEconomy(s,id).ok),replay:before===JSON.stringify(s)};
+  });
+  assert.deepEqual(careerEnd,{certificates:4,hires:2,rejections:2,wages:36000,balanced:true,replay:true});
+  console.log('Career browser smoke passed: study reload, exams, limited jobs, completed work and exact ledger.');
   console.log('Economy browser smoke passed: completed work, payroll, assistance, reload and exact ledger.');
   console.log('Group browser smoke passed: 27 groups, 162 pair links, 216 trips, reload and exact individual budgets.');
   console.log('Social browser smoke passed: 54 completed conversations, 108 directional edges, 108 distinct memories, reload and replay.');
