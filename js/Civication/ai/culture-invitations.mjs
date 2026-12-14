@@ -84,12 +84,12 @@ export function settleFutureCulture(s,limit=120){
  initializeCulture(s);const now=s.calendar.minute;
  for(const q of s.culture.futurePlans){
   if(q.status!=='tentative')continue;
+  const actual=s.culture.invitations.find(x=>x.eventId===q.eventId&&x.members.length===2&&q.members.every(id=>x.members.includes(id)));
+  if(actual){q.status=actual.status==='accepted'?'reserved':actual.status;q.resolvedMinute=now;q.reservationCreated=actual.status==='accepted';q.bookingId=actual.status==='accepted'?actual.id:null;continue;}
   const e=own(s.calendar.catalog,q.eventId)?s.calendar.catalog[q.eventId]:null;
   if(!e||e.kind!=='culture'||e.admission!==true||e.syntheticAdmission!==true||e.syntheticExactPrice!==true||e.startMinute!==q.startMinute||!q.members.every(id=>futureEligible(s,id,e))||!compatible(s,...q.members)){
    q.status='withdrawn';q.resolvedMinute=now;continue;
   }
-  const actual=s.culture.invitations.find(x=>x.eventId===q.eventId&&x.members.length===2&&q.members.every(id=>x.members.includes(id)));
-  if(actual){q.status=actual.status==='accepted'?'reserved':actual.status;q.resolvedMinute=now;q.reservationCreated=actual.status==='accepted';q.bookingId=actual.status==='accepted'?actual.id:null;continue;}
   if(q.startMinute<now+limit){q.status='expired';q.resolvedMinute=now;}
  }
 }
