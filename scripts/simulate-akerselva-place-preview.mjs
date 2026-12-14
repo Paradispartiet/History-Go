@@ -296,6 +296,54 @@ function probeReusedPeople(targets,oldPayloadHashes){
  }
  return result;
 }
+// Test the two reviewed original portrait assets without replacing existing files.
+function probeReusedPortraits(oldPayloadHashes){
+ const plan=read("docs/research/akerselva-nine-sites-20261210/reused-portrait-review-v88.json"),originals=new Map(),updated=new Map(),affected=new Map();
+ const result={status:"temporary_portrait_application",publication_allowed:false,targets:[]};
+ const attributionFile="data/people/people_image_attributions.json",baseline=read(attributionFile);
+ const save=(f,v)=>{if(!originals.has(f))originals.set(f,fs.readFileSync(path.join(ROOT,f)));fs.writeFileSync(path.join(ROOT,f),JSON.stringify(v,null,2)+"\n")};
+ try{
+  for(const [id] of oldPayloadHashes){
+   const p=read(payloadFor(id));
+   if((p.people||[]).some(person=>plan.portraits.some(x=>x.personId===person.id)))affected.set(id,p);
+  }
+  for(const x of plan.portraits){
+   const raw=read(x.sourceFile),person=(Array.isArray(raw)?raw:[raw]).find(p=>p.id===x.personId);
+   ensure(person&&!person.image&&!person.cardImage,"portrait overwrite refused "+x.personId);
+   ensure(exists(x.path)&&digest(x.path)===x.sha256&&x.reviewedSourceIdentity&&x.reviewedSourceLicense,"portrait evidence "+x.personId);
+   const prior=JSON.parse(JSON.stringify(person));
+   Object.assign(person,{image:x.path,cardImage:x.path,imageMeta:x.imageMeta});
+   if(x.mediaType==="portrait_painting")person.popupDesc=person.popupDesc+" Portrettet er et historisk maleri, ikke et fotografi.";
+   updated.set(x.personId,{prior,person});
+   save(x.sourceFile,raw);
+  }
+  originals.set(attributionFile,fs.readFileSync(path.join(ROOT,attributionFile)));
+  ensure(run(["run","people:images:attributions:write"]).status===0,"attribution generation");
+  const after=read(attributionFile),ids=new Set(updated.keys()),newRows=after.filter(x=>ids.has(x.personId));
+  result.attributions={prior:baseline.length,new:newRows.length,priorPreserved:compareAttributions(baseline,after.filter(x=>!ids.has(x.personId))).identical};
+  ensure(result.attributions.priorPreserved&&newRows.length===2,"attribution preservation");
+  for(const x of plan.portraits)ensure(newRows.some(row=>row.personId===x.personId&&row.file===x.path&&row.license===x.license&&row.sourcePage===x.sourcePage),"new credit "+x.personId);
+  ensure(run(["run","place-open:build"]).status===0&&run(["run","place-open:check"]).status===0,"portrait payload build/check");
+  for(const [id,prior] of affected){
+   const expected={...prior,people:prior.people.map(p=>updated.get(p.id)?.person||p)};
+   ensure(canonical(read(payloadFor(id)))===canonical(expected),"unrelated existing payload change "+id);
+  }
+  ensure([...oldPayloadHashes].every(([id,hash])=>affected.has(id)||digest(payloadFor(id))===hash),"unrelated payload changed");
+  for(const x of plan.portraits){
+   const p=read(payloadFor(updated.get(x.personId).person.placeId));
+   ensure((p.people||[]).some(y=>y.id===x.personId&&y.image===x.path),"primary anchor image missing "+x.personId);
+   result.targets.push({id:x.personId,image:x.path,primaryAnchor:updated.get(x.personId).person.placeId});
+  }
+  result.affectedExistingPlaces=[...affected.keys()];result.passed=result.targets.length===2;
+ }catch(e){result.passed=false;result.error=e.stack||String(e)}
+ finally{
+  for(const [f,bytes] of originals)fs.writeFileSync(path.join(ROOT,f),bytes);
+  const restore=run(["run","place-open:build"]);
+  result.restored=restore.status===0&&[...originals].every(([f,bytes])=>fs.readFileSync(path.join(ROOT,f)).equals(bytes))&&[...oldPayloadHashes].every(([id,hash])=>digest(payloadFor(id))===hash);
+ }
+ return result;
+}
+
 function auditChurchObjects(activePlaces,church){
  const objects=church.objects||[],ids=objects.map(o=>o.id);
  const collisions=activePlaces.flatMap(p=>(Array.isArray(p.objects)?p.objects:[]).filter(o=>ids.includes(o.id)).map(o=>({placeId:p.id,id:o.id})));
@@ -351,6 +399,7 @@ function main(){
    report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved","historicalEventsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
    if(report.technical_pass){report.stages.brandsPreview=probeBrands(targets,activePlaces,oldPayloadHashes);report.technical_pass=report.stages.brandsPreview.passed&&report.stages.brandsPreview.restored;}
    if(report.technical_pass){report.stages.reusedPeoplePreview=probeReusedPeople(targets,oldPayloadHashes);report.technical_pass=report.stages.reusedPeoplePreview.passed&&report.stages.reusedPeoplePreview.restored;}
+   if(report.technical_pass){report.stages.reusedPortraitPreview=probeReusedPortraits(oldPayloadHashes);report.technical_pass=report.stages.reusedPortraitPreview.passed&&report.stages.reusedPortraitPreview.restored;}
    if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored&&report.stages.peoplePreview.attributionsRestored;}
    if(!report.technical_pass)process.exitCode=1;
   }finally{fs.writeFileSync(path.join(ROOT,MANIFEST),beforeManifest)}
