@@ -6,8 +6,8 @@ const add=(a,b)=>{const v=a+b;check(int(v),'Unsafe archive sum');return v;};
 function settled(s){
  check(s?.synthetic===true&&s.authority==='minute-calendar'&&s.calendar?.version===1&&int(s.calendar.minute)&&s.calendar.minute%DAY===0&&s.nextDecision===s.calendar.minute,'Archive requires a settled midnight');
  check(s.calendar.bookings.every(b=>['completed','cancelled'].includes(b.status))&&s.calendar.legs.every(l=>['completed','cancelled'].includes(l.status)),'Archive has active reservations');
- for(const a of Object.values(s.economy.accounts))check(a.reservations.every(r=>r.credited||s.calendar.bookings.some(b=>b.id===r.bookingId&&b.status==='cancelled')),'Uncredited work');
- for(const a of Object.values(s.career.actors))check(a.reservations.every(r=>r.credited||s.calendar.bookings.some(b=>b.id===r.bookingId&&b.status==='cancelled')),'Uncredited study');
+ for(const a of Object.values(s.economy.accounts))check(a.reservations.every(r=>r.credited),'Uncredited work');
+ for(const a of Object.values(s.career.actors))check(a.reservations.every(r=>r.credited),'Uncredited study');
  const socialIds=new Set(s.social.conversations.map(q=>q.id)),groupIds=new Set(s.groups.completed.map(q=>q.id));
  const completed=new Set(s.calendar.bookings.filter(b=>b.status==='completed').map(b=>b.id));
  check(s.social.initiatives.every(q=>q.status!=='accepted'||!completed.has(q.id)||socialIds.has(q.id)),'Unobserved conversation');
