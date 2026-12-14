@@ -75,3 +75,26 @@ test('later work window blocks an extended evening even before work begins',()=>
 test('both actors must opt in and six-hour cap is enforced',()=>{for(const change of [s=>delete s.profiles['npc:1'].culturePolicy.extendedEvening,s=>s.profiles['npc:0'].culturePolicy.maxEveningMinutes=200,s=>s.profiles['npc:0'].culturePolicy.maxEveningMinutes=480]){const s=eveningFixture();change(s);assert.equal(advancePilot(s,360).calendar.bookings.length,0);}});
 test('reload mid-show preserves chain and costs, archive restores complete evening',()=>{const s=eveningFixture(),full=advancePilot(s,1440),reloaded=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,180))),1440);assert.deepEqual(reloaded,full);const a=detachCalendarHistory(full);assert.deepEqual(restoreCalendarHistory(a.state,[a.segment]),full);});
 test('population evening: 108 characters, 54 complete chains, 324 activities and 216 travel legs',()=>{const t=advancePilot(eveningFixture(108),360);assert.equal(t.culture.completed.length,54);assert.equal(t.calendar.bookings.length,162);assert.equal(t.calendar.legs.filter(l=>l.type==='event'&&l.status==='completed').length,324);assert.equal(t.calendar.legs.filter(l=>l.type!=='event'&&l.status==='completed').length,216);assert.ok(Object.keys(t.calendar.agents).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===7300&&t.calendar.agents[id].placeId==='home'));});
+
+function cityEveningFixture(n=2){
+ const s=eveningFixture(n);const w=s.calendar;
+ for(const p of Object.values(s.profiles)){p.culturePolicy.cityEvening=true;p.foodPreferences={avoidTags:[],preferredTags:['vegetarian']};}
+ w.places.restaurant={opening:[[0,10080]],capacity:n,socialAllowed:true};
+ w.places.cafe={opening:[[0,10080]],capacity:n,socialAllowed:true};
+ w.catalog['film-fixture'].syntheticCityEvening=true;
+ Object.assign(w.catalog.dinner,{placeId:'restaurant',foodTags:['vegetarian']});
+ Object.assign(w.catalog.dessert,{placeId:'cafe',foodTags:['dairy']});
+ w.routes=[
+ {id:'home-dinner',from:'home',to:'restaurant',mode:'walk',minutes:10,costOre:100},
+ {id:'dinner-film',from:'restaurant',to:'cinema',mode:'walk',minutes:15,costOre:200},
+ {id:'film-cafe',from:'cinema',to:'cafe',mode:'walk',minutes:10,costOre:300},
+ {id:'cafe-home',from:'cafe',to:'home',mode:'walk',minutes:15,costOre:200}];
+ return s;
+}
+test('three-venue evening has four routes per actor and exact combined receipts',()=>{const t=advancePilot(cityEveningFixture(),360);assert.equal(t.culture.completed.length,1);assert.equal(t.calendar.bookings.length,3);assert.equal(t.calendar.legs.filter(l=>l.type!=='event').length,8);for(const id of Object.keys(t.calendar.agents)){const a=t.calendar.agents[id],m=a.memory.find(m=>m.kind==='culture');assert.equal(a.placeId,'home');assert.equal(m.spentOre,7800);assert.deepEqual(m.components.map(c=>c.placeId),['restaurant','cinema','cafe']);assert.equal(reconcileEconomy(t,id).spentOre,7800);assert.ok(reconcileEconomy(t,id).ok);}});
+test('missing transfer or insufficient connection time rejects complete chain',()=>{for(const change of [s=>s.calendar.routes=s.calendar.routes.filter(r=>r.id!=='dinner-film'),s=>s.calendar.routes.find(r=>r.id==='dinner-film').minutes=16,s=>s.calendar.routes.find(r=>r.id==='film-cafe').minutes=11]){const s=cityEveningFixture();change(s);const t=advancePilot(s,360);assert.equal(t.calendar.bookings.length,0);assert.equal(t.culture.completed.length,0);}});
+test('different budgets and transport modes protect both participants',()=>{for(const change of [s=>s.profiles['npc:1'].culturePolicy.maxPriceOre=7799,s=>s.calendar.agents['npc:1'].balanceOre=14799,s=>s.calendar.agents['npc:1'].modes=['bus']]){const s=cityEveningFixture();change(s);assert.equal(advancePilot(s,360).calendar.bookings.length,0);}});
+test('food avoidance and missing food tags fail closed without inferred dietary safety',()=>{for(const change of [s=>s.profiles['npc:1'].foodPreferences.avoidTags=['dairy'],s=>delete s.calendar.catalog.dessert.foodTags]){const s=cityEveningFixture();change(s);assert.equal(advancePilot(s,360).calendar.bookings.length,0);}});
+test('city itinerary requires event and actor opt-in and public meal venues',()=>{for(const change of [s=>delete s.calendar.catalog['film-fixture'].syntheticCityEvening,s=>delete s.profiles['npc:1'].culturePolicy.cityEvening,s=>s.calendar.places.restaurant.socialAllowed=false]){const s=cityEveningFixture();change(s);assert.equal(advancePilot(s,360).calendar.bookings.length,0);}});
+test('city evening checkpoint mid-transfer preserves exact itinerary and memories',()=>{const s=cityEveningFixture(),mid=advancePilot(s,70);assert.ok(Object.values(mid.calendar.agents).every(a=>a.placeId===null));const t=advancePilot(JSON.parse(JSON.stringify(mid)),360);assert.deepEqual(t,advancePilot(s,360));});
+test('108 characters complete 54 city evenings with 432 travel legs and exact ledgers',()=>{const t=advancePilot(cityEveningFixture(108),360);assert.equal(t.culture.completed.length,54);assert.equal(t.calendar.legs.filter(l=>l.type!=='event'&&l.status==='completed').length,432);assert.equal(t.calendar.legs.filter(l=>l.type==='event'&&l.status==='completed').length,324);assert.ok(Object.keys(t.calendar.agents).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===7800&&t.calendar.agents[id].placeId==='home'));});
