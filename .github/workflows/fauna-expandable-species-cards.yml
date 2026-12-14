@@ -1,0 +1,21 @@
+name: Finn Fauna expandable cards
+on:
+  pull_request:
+    paths:
+      - 'finn-fauna.html'
+      - 'finn-flora.html'
+      - 'css/nature-explorer.css'
+      - 'js/ui/nature-explorer.js'
+      - 'tests/fauna-expandable-species-cards.test.js'
+      - '.github/workflows/fauna-expandable-species-cards.yml'
+permissions:
+  contents: read
+jobs:
+  species-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/fauna-expandable-species-cards.test.js
