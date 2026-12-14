@@ -317,6 +317,86 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   overflow-wrap:anywhere;
 }
 
+/* Editorial knowledge: existing canonical owners only. No visibility,
+   hydration, collection state, link destinations or atlas map changes. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-canonical-reading,.pc-sheet-canonical-sources,.pc-sheet-learning .hg-place-learning-section){
+  background:transparent;
+  border-color:var(--pc-editorial-line);
+  box-shadow:none;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-canonical-reading > h3,.pc-sheet-sources .pc-unified-section-title,.pc-sheet-learning .hg-place-learning-heading h3,.pc-sheet-language .hg-language-hero h2){
+  font-family:var(--pc-editorial-display);
+  color:var(--pc-editorial-heading);
+  font-size:clamp(21px,2.5vw,26px);
+  line-height:1.3;
+  font-weight:600;
+  letter-spacing:-.015em;
+  text-transform:none;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-reading-card,.pc-sheet-learning .hg-place-learning-chapter,.pc-sheet-language .hg-language-entry,.pc-sheet-language .hg-language-hero,.pc-sheet-sources .hg-place-source-link-list a){
+  background:var(--pc-editorial-gallery-surface);
+  border-color:var(--pc-editorial-line);
+  border-radius:12px;
+  box-shadow:none;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-reading-card > strong,.pc-sheet-learning .hg-place-learning-chapter > strong,.pc-sheet-language .hg-language-entry h3){
+  font-family:var(--pc-editorial-display);
+  color:var(--pc-editorial-heading);
+  font-size:clamp(18px,2vw,22px);
+  line-height:1.35;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-reading-card > p,.pc-sheet-learning .hg-place-learning-intro,.pc-sheet-learning .hg-place-learning-chapter > p,.pc-sheet-language .hg-language-meaning,.pc-sheet-sources .hg-place-source-list){
+  color:var(--pc-editorial-text);
+  font-size:14px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-reading-card > span,.pc-sheet-language .hg-language-meta-row,.pc-sheet-sources .hg-place-source-photo figcaption span){
+  color:var(--pc-editorial-gallery-credit);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-learning .hg-place-learning-eyebrow,.pc-sheet-learning .hg-place-learning-chapter > span,.pc-sheet-learning .hg-place-learning-chapter > small,.pc-sheet-language .hg-language-kicker,.pc-sheet-language .hg-language-entry-type,.pc-sheet-sources .hg-place-source-link-list a span){
+  color:var(--pc-editorial-accent);
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-reading-card a,.pc-sheet-learning .hg-place-learning-all,.pc-sheet-language .hg-language-sources a,.pc-sheet-sources .hg-place-image-credit a,.pc-sheet-sources .hg-place-source-photo figcaption a){
+  color:var(--pc-editorial-accent);
+  text-decoration:underline;
+  text-underline-offset:.18em;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-reading,.pc-sheet-learning,.pc-sheet-language,.pc-sheet-sources) :is(a,button):focus-visible{
+  outline:2px solid var(--pc-editorial-accent);
+  outline-offset:2px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-learning .hg-place-learning-heading{
+  flex-wrap:wrap;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-learning .hg-place-learning-all{
+  max-width:100%;
+  white-space:normal;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-language .hg-language-example{
+  border-left-color:var(--pc-editorial-accent);
+}
+
 @media (max-width:520px){
   body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
     .pc-heading-hero .pc-heading-content .pc-title-row #pcTitle{
