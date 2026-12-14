@@ -3,7 +3,7 @@
    relocate, resize or restyle the original People/Badges collection controls,
    the pinned hero geometry, or the reading/quiz actions. */
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct{
-  --pc-editorial-accent:#ecd07a;
+  --pc-editorial-accent:var(--pc-editorial-badge-accent,#ecd07a);
   --pc-editorial-display:Georgia,"Times New Roman",serif;
   --pc-editorial-heading:#f8f6ef;
   --pc-editorial-gallery-surface:#141414;
@@ -163,12 +163,12 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
    Preserve source ownership, event order, links and existing marker geometry. */
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
   .pc-sheet-canonical-history .hg-place-timeline::before{
-  background:linear-gradient(180deg,var(--pc-editorial-accent),rgba(236,208,122,.18));
+  background:linear-gradient(180deg,var(--pc-editorial-accent),transparent);
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
   .pc-sheet-canonical-history .hg-place-timeline-marker{
   background:var(--pc-editorial-accent);
-  box-shadow:0 0 0 1px rgba(236,208,122,.45);
+  box-shadow:0 0 0 0 1px var(--pc-editorial-accent);
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
   .pc-sheet-canonical-history .hg-place-timeline-period{
@@ -226,7 +226,7 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
   .pc-round-gallery-item:hover{
-  border-color:rgba(236,208,122,.52);
+  border-color:var(--pc-editorial-accent);
   background:var(--pc-editorial-gallery-hover);
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
