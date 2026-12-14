@@ -209,3 +209,20 @@ test('all pending stave churches have distinct building coordinate candidates wi
   assert.ok(kvernes.exceptions.some(row=>row.sourceObjectId==='osm-way:557722521'));
   assert.equal(geo.candidates.find(row=>row.id==='haltdalen_stavkirke').municipality,'Trondheim');
 });
+
+test('all pending churches have distinct Commons image sources and attribution records without activation',()=>{
+  const queue=JSON.parse(read('docs/collections/stave-church-production-queue.json'));
+  const images=JSON.parse(read('docs/collections/stave-church-image-candidates.json'));
+  assert.equal(images.scope,'research_only_not_live_place_data');
+  assert.equal(images.candidates.length,11);
+  assert.equal(new Set(images.candidates.map(row=>row.commonsFile)).size,11);
+  assert.deepEqual(images.candidates.map(row=>row.id).sort(),queue.productionCandidates.map(row=>row.id).sort());
+  for(const row of images.candidates){
+    assert.match(row.sourcePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(row.licenseUrl,/^https:\/\/creativecommons\.org\/licenses\/by-sa\//);
+    assert.ok(row.author&&row.credit.includes(row.author));
+    assert.equal(row.status,'metadata_only_not_imported');
+    assert.ok(row.remaining.includes('inspect_actual_image_and_subject'));
+    assert.ok(queue.productionCandidates.some(q=>q.id===row.id&&q.imageDraft==='docs/collections/stave-church-image-candidates.json'));
+  }
+});
