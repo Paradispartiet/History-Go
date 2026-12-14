@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs/collections/stave-church-image-candidates.json"
 MAX_BYTES = 30 * 1024 * 1024
-REVIEW_LOCK = ROOT / "docs/collections/stave-church-image-review-03.json"
+REVIEW_LOCK = ROOT / "docs/collections/stave-church-image-review-04.json"
 
 def source_url(name):
     if "/" in name or "\\" in name or not name.lower().endswith((".jpg", ".jpeg")):
@@ -42,8 +42,8 @@ def read_candidates():
 def read_approved_lock(rows):
     review = json.loads(REVIEW_LOCK.read_text(encoding="utf-8"))
     approved = {r["id"]: r for r in review["items"] if r["decision"] == "accept_candidate"}
-    if len(approved) != 10:
-        raise ValueError("Expected ten previously approved sources")
+    if len(approved) != 11:
+        raise ValueError("Expected eleven previously approved sources")
     for row in rows:
         if row["id"] in approved:
             lock = approved[row["id"]]
