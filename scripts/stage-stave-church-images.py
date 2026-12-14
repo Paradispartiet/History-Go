@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs/collections/stave-church-image-candidates.json"
 MAX_BYTES = 30 * 1024 * 1024
+REVIEW_LOCK = ROOT / "docs/collections/stave-church-image-review-03.json"
 
 def source_url(name):
     if "/" in name or "\\" in name or not name.lower().endswith((".jpg", ".jpeg")):
@@ -37,6 +38,26 @@ def read_candidates():
         if r["originalDimensions"]["width"] < 1 or r["originalDimensions"]["height"] < 1:
             raise ValueError("Missing dimensions")
     return rows
+
+def read_approved_lock(rows):
+    review = json.loads(REVIEW_LOCK.read_text(encoding="utf-8"))
+    approved = {r["id"]: r for r in review["items"] if r["decision"] == "accept_candidate"}
+    if len(approved) != 10:
+        raise ValueError("Expected ten previously approved sources")
+    for row in rows:
+        if row["id"] in approved:
+            lock = approved[row["id"]]
+            if any(row[key] != lock[key] for key in ("commonsFile", "sourcePage", "author", "licenseUrl")):
+                raise ValueError("Approved source or attribution changed: " + row["id"])
+            if any(not re.fullmatch(r"[a-f0-9]{64}", lock[key]) for key in ("originalSha256", "cardSha256")):
+                raise ValueError("Missing approved image hash")
+    return approved
+
+def verify_approved_bytes(result, approved):
+    lock = approved.get(result["id"])
+    if lock and any(result[key] != lock[key] for key in ("originalSha256", "cardSha256")):
+        raise ValueError("Previously approved image bytes changed; require fresh visual review")
+    return result
 
 def fetch_original(url):
     request = Request(url, headers={"User-Agent": "HistoryGoStaveChurchReview/1.0 (+https://github.com/Paradispartiet/History-Go)", "Accept": "image/jpeg"})
@@ -83,6 +104,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("/tmp/historygo-stave-church-review"))
     args = parser.parse_args()
     rows = read_candidates()
+    approved = read_approved_lock(rows)
     if args.check:
         print(f"Validated {len(rows)} candidate records (no downloads)")
         return
@@ -94,7 +116,7 @@ def main():
     report = {"scope": "review_only_not_live", "images": [], "errors": []}
     for row in rows:
         try:
-            report["images"].append(prepare(row, out))
+            report["images"].append(verify_approved_bytes(prepare(row, out), approved))
             print("Downloaded:", row["id"], flush=True)
         except Exception as exc:
             report["errors"].append({"id": row["id"], "error": str(exc)})
