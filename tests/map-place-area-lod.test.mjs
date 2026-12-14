@@ -412,3 +412,18 @@ test("forsidekartet filtrerer til favoritter og gjenoppretter alle steder", () =
   context.HGMap.setFavoriteViewOnly(false);
   assert.deepEqual(ids(), ["fav-a", "other-b"]);
 });
+
+
+test("overview dots cover detail places below 9.8 independently of touch renderer", () => {
+  for (const code of [source, legacy, dist]) {
+    assert.match(code, /const L_OVERVIEW_DOTS = "hg-places-overview-dots"/);
+    assert.match(code, /REQUIRED_PLACE_LAYERS = \[L_OVERVIEW_DOTS,/);
+    const layer = code.match(/id: L_OVERVIEW_DOTS,[\s\S]*?\n\s*\}\);/)?.[0] || "";
+    assert.match(layer, /maxzoom: PLACE_DETAIL_MIN_ZOOM/);
+    assert.match(layer, /filter: PLACE_DETAIL_LOD_FILTER/);
+    assert.match(layer, /"circle-radius": \["interpolate", \["linear"\], \["zoom"\], 0, 2\.2/);
+    assert.doesNotMatch(layer, /useNativeTouchDetailMarkers/);
+    assert.match(layer, /favoriteSymbolMode\(\) \|\| isBadgeMarkerMode\(\)/);
+    assert.match(code, /setLayoutProperty\(L_OVERVIEW_DOTS, "visibility"/);
+  }
+});
