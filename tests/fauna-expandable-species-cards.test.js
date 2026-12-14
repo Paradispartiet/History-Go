@@ -49,7 +49,7 @@ test("interactive species dialog expands, answers and closes without writing col
  const ids=["natureGrid","natureStats","natureCount","natureSearch","natureMessage","natureMore","natureDialog","natureDetails","natureExpand","natureClose","natureMenuToggle","natureMenu"];
  const elements=Object.fromEntries(ids.map(x=>[x,new Element()]));
  document={body:{dataset:{natureKind:"fauna"}},activeElement:null,getElementById:k=>elements[k]||null,createElement:t=>new Element(t),createDocumentFragment:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
- const fish=[{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
+ const fish=[{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
  const storage={getItem:()=>JSON.stringify({collected:{fauna:["anchovy"]}}),setItem:()=>{throw Error("collection write");}};
  const ctx={document,window:{addEventListener(){}},localStorage:storage,Element,HTMLElement:Element,console,fetch:async p=>({ok:true,json:async()=>p==="data/runtime/nature-all.json"?{groups:{fauna:["data/runtime/nature-all/test.json"]}}:fish})};
  vm.runInNewContext(js,ctx);
@@ -77,4 +77,17 @@ test("interactive species dialog expands, answers and closes without writing col
  assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
  assert.equal(document.activeElement,card);
  card.emit("click");assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-redlist"),undefined);
+ elements.natureClose.emit("click");
+ const salmon=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Laks, ikke samlet");
+ assert.ok(salmon);salmon.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="NT"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="2–8 år"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/8149"));
+ elements.natureClose.emit("click");
+ const trout=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ørret, ikke samlet");
+ assert.ok(trout);trout.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="LC"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Vanligvis rundt 5 år; kan bli over 30 år"));
+
 });
