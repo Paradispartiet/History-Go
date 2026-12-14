@@ -1788,6 +1788,192 @@
       "paulus_kirke",
       "gronland_kirke"
     ]
+  },
+  {
+    "id": "motorsport",
+    "label": "Motorsportsamler",
+    "icon": "🏁",
+    "group": "idrett",
+    "description": "Registrerte motorsportbaner og historiske banesteder. Besøk fra godkjente publikumsområder.",
+    "ids": [
+      "rudskogen_motorsenter",
+      "valerbanen",
+      "gardermoen_raceway",
+      "gardermoen_motorpark",
+      "grenland_motorsportsenter",
+      "varna_kartring",
+      "naf_gokartsenter_andebu",
+      "kongsberg_motorsenter",
+      "finnskogbanen",
+      "momarken_bilbane",
+      "lyngasbanen"
+    ]
+  },
+  {
+    "id": "skate_bmx",
+    "label": "Skate- og BMX-samler",
+    "icon": "🛹",
+    "group": "idrett",
+    "description": "Registrerte skateparker, BMX-anlegg og pumptracks. Aktivitet er ikke nødvendig for å registrere et besøk.",
+    "ids": [
+      "skur13",
+      "gamlebyen_sport_og_fritid",
+      "oslo_skatehall",
+      "etne_bmx_og_skatepark",
+      "skanevik_skatepark",
+      "etne_pumptrack",
+      "voldslokka_pumptrack",
+      "trikkestallen_skatepark_trondheim",
+      "arena_bekkestua"
+    ]
+  },
+  {
+    "id": "ski_ake",
+    "label": "Ski- og akehistoriesamler",
+    "icon": "🎿",
+    "group": "idrett",
+    "description": "Registrerte skianlegg, skihistoriske museer og akebakker.",
+    "ids": [
+      "morgedal_norsk_skieventyr",
+      "holmenkollen_nasjonalanlegg",
+      "holmenkollen_skimuseum",
+      "skimore_oslo",
+      "korketrekkeren"
+    ]
+  },
+  {
+    "id": "ishockey",
+    "label": "Ishockeysamler",
+    "icon": "🏒",
+    "group": "idrett",
+    "description": "Registrerte ishockeyhaller og baner med dokumentert hockeyhistorie.",
+    "ids": [
+      "jordal_amfi",
+      "manglerudhallen",
+      "furuset_forum",
+      "jordal_ungdomshall"
+    ]
+  },
+  {
+    "id": "friidrett",
+    "label": "Friidrettssamler",
+    "icon": "🏃",
+    "group": "idrett",
+    "description": "Registrerte friidrettsarenaer og flerbruksanlegg med dokumentert friidrettsaktivitet.",
+    "ids": [
+      "bislett_stadion",
+      "daelenenga_idrettspark",
+      "lisbon_pista_moniz_pereira",
+      "etne_idrettsanlegg",
+      "london_stadium_london"
+    ]
+  },
+  {
+    "id": "vitenskapsmuseer",
+    "label": "Vitenskapsmuseumsamler",
+    "icon": "🔬",
+    "group": "kultur",
+    "description": "Registrerte museer og formidlingssentre for vitenskap, teknologi og naturhistorie.",
+    "ids": [
+      "agder_naturmuseum_kristiansand",
+      "naturhistorisk_museum",
+      "teknisk_museum",
+      "lisbon_museu_nacional_de_historia_natural_e_da_ciencia",
+      "lisbon_pavilhao_do_conhecimento",
+      "klimahuset",
+      "setesdal_mineralpark_evje"
+    ]
+  },
+  {
+    "id": "forskningshistorie",
+    "label": "Forskningsinstitusjonssamler",
+    "icon": "🧪",
+    "group": "historie",
+    "description": "Registrerte forskningsmiljøer og institusjoner. Besøk kun fra offentlig tilgjengelige områder; ingen adgang til laboratorier kreves.",
+    "ids": [
+      "forskningsparken",
+      "meteorologisk_institutt",
+      "nobelinstituttet",
+      "lisbon_laboratorio_nacional_engenharia_civil",
+      "lisbon_instituto_ricardo_jorge",
+      "sintef_minalab"
+    ]
+  },
+  {
+    "id": "elektronikkhistorie",
+    "label": "Elektronikk- og radiohistoriesamler",
+    "icon": "📻",
+    "group": "historie",
+    "description": "Registrerte steder knyttet til radio, elektronikk og kommunikasjonsteknologi.",
+    "ids": [
+      "radionette_fodested_bygdoy_alle_67",
+      "stk_pex_kabeltarnet",
+      "tandbergs_radiofabrikk_kjelsas",
+      "bla_skilt_vebjorn_tandberg_kongens_gate_15",
+      "lisbon_antena_1_rdp"
+    ]
+  },
+  {
+    "id": "filmhistorie",
+    "label": "Filmhistoriesamler",
+    "icon": "🎞️",
+    "group": "kultur",
+    "description": "Registrerte filmarkiv, cinemateker og produksjonssteder; omfatter ikke enhver kino.",
+    "ids": [
+      "lisbon_cinemateca_portuguesa",
+      "lisbon_tobis_portuguesa",
+      "cinemateket_oslo"
+    ]
+  },
+  {
+    "id": "fado",
+    "label": "Fadosamler",
+    "icon": "🎸",
+    "group": "kultur",
+    "description": "Registrerte fadohus, museer og kulturmiljøer knyttet til portugisisk fado.",
+    "ids": [
+      "lisbon_mouraria_fado",
+      "lisbon_museu_do_fado",
+      "lisbon_clube_de_fado",
+      "lisbon_tasca_do_chico",
+      "lisbon_casa_museu_amalia_rodrigues"
+    ]
+  },
+  {
+    "id": "uavhengige_kulturhus",
+    "label": "Uavhengig kulturhussamler",
+    "icon": "🎭",
+    "group": "kultur",
+    "description": "Registrerte uavhengige og kunstnerdrevne kulturhus, historiske og nåværende. Respekter private og lukkede rom.",
+    "ids": [
+      "hausmania",
+      "blitzhuset",
+      "xray_ungdomskulturhus",
+      "uffa_huset_trondheim",
+      "hulen_bergen",
+      "bergen_kjott_kulturhus",
+      "tou_stavanger",
+      "lisbon_galeria_ze_dos_bois",
+      "lisbon_fabrica_braco_de_prata",
+      "lisbon_crew_hassan",
+      "lisbon_desterro",
+      "lisbon_anjos70"
+    ]
+  },
+  {
+    "id": "tekstilindustri",
+    "label": "Tekstilindustrisamler",
+    "icon": "🧵",
+    "group": "historie",
+    "description": "Registrerte spinnerier, veverier og tekstilfabrikker med dokumentert produksjonshistorie.",
+    "ids": [
+      "solberg_spinderi",
+      "sjolingstad_ullvarefabrikk",
+      "bomuldsfabriken_arendal",
+      "ovre_foss",
+      "christiania_seildugsfabrik",
+      "seilduksfabrikken_nydalen"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
