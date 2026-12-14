@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {reviewCanonicalActivities,menuQuoteForReview} from '../js/Civication/ai/canonical-activity-review.mjs';
+const root=new URL('../',import.meta.url);
+const load=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
+const proposals=load('docs/civication/character-candidates-108.place-proposals.json');
+const crosswalk=load('docs/civication/character-candidates-108.activity-crosswalk.json');
+const placeEvidence=proposals.places.map(p=>{
+ const bytes=fs.readFileSync(new URL(p.source_path,root));
+ const blobSha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+ return {placeId:p.place,sourcePath:p.source_path,blobSha,record:JSON.parse(bytes.toString('utf8'))};
+});
+const review=()=>reviewCanonicalActivities({proposals,crosswalk,placeEvidence});
+test('all 32 canonical source identities and blob revisions match',()=>{const r=review();assert.equal(r.counts.places,32);assert.equal(r.counts.verifiedPlaces,32);assert.ok(r.places.every(p=>p.identityVerified&&!p.accessVerified));});
+test('216 routines remain review-only, partition is complete',()=>{const r=review();assert.equal(r.counts.routines,216);assert.equal(r.counts.unresolved,28);assert.equal(r.counts.reviewOptions+r.counts.placeOnly,188);assert.equal(r.counts.activated,0);assert.ok(r.routines.every(x=>!x.activationAllowed&&!x.confirmedPresence));console.log('Canonical activity review proof: '+JSON.stringify(r.counts));});
+test('options retain exact canonical place, reviewed type and supported duration',()=>{const r=review();assert.ok(r.counts.reviewOptions>0);for(const row of r.routines)for(const o of row.options){const original=crosswalk.rows.find(x=>x.routine_id===row.routineId);assert.ok(row.placeIds.includes(o.placeId));assert.equal(o.kind,original.proposed_kind);assert.equal(o.durationMinutes,original.target_duration_minutes);assert.ok(original.reviewed_venue_options.includes(o.placeId));assert.equal(o.partial,o.durationMinutes<original.duration_minutes);}});
+test('missing or changed place evidence cannot produce options for that place',()=>{const evidence=placeEvidence.map((e,i)=>i===0?{...e,blobSha:'changed'}:e);const r=reviewCanonicalActivities({proposals,crosswalk,placeEvidence:evidence});assert.equal(r.counts.verifiedPlaces,31);assert.ok(r.routines.every(x=>!x.placeIds.includes(evidence[0].placeId)&&x.options.every(o=>o.placeId!==evidence[0].placeId)));});
+test('duplicate and mismatched routine evidence rejected',()=>{assert.throws(()=>reviewCanonicalActivities({proposals,crosswalk,placeEvidence:[...placeEvidence,placeEvidence[0]]}));assert.throws(()=>reviewCanonicalActivities({proposals,crosswalk:{...crosswalk,rows:crosswalk.rows.slice(1)},placeEvidence}));const copy=structuredClone(crosswalk);copy.rows[0].activity='wrong';assert.throws(()=>reviewCanonicalActivities({proposals,crosswalk:copy,placeEvidence}));});
+test('unsupported or mismatched venue types never become options',()=>{const copy=structuredClone(crosswalk);for(const v of copy.reviewed_venues)v.type='unknown';const r=reviewCanonicalActivities({proposals,crosswalk:copy,placeEvidence});assert.equal(r.counts.reviewOptions,0);assert.equal(r.counts.placeOnly,188);});
+const nowMs=Date.parse('2026-12-14T12:00:00Z'),restaurantId='example';
+const menu=()=>({restaurant:{id:restaurantId,city:'Oslo'},dish:{name:'Testrett',currency:'NOK',priceMinor:15900,priceKind:'exact'},menu:{sourceUrl:'https://example.org/menu',observedAt:'2026-12-13T12:00:00Z',lastCheckedAt:'2026-12-14T10:00:00Z',freshUntil:'2026-12-15T10:00:00Z'}});
+test('exact fresh NOK menu quote stays review-only and service unknown',()=>{const r=menuQuoteForReview(menu(),{restaurantId,nowMs});assert.equal(r.priceOre,15900);assert.equal(r.kitchenOpen,'unknown');assert.equal(r.activationAllowed,false);assert.equal(r.accessVerified,false);});
+test('stale, estimated, wrong venue and unverified menu prices rejected',()=>{for(const patch of [{dish:{...menu().dish,priceKind:'from'}},{dish:{...menu().dish,priceMinor:null}},{restaurant:{id:'other',city:'Oslo'}},{menu:{...menu().menu,freshUntil:'2026-12-14T11:00:00Z'}},{menu:{...menu().menu,sourceUrl:'http://example.org/menu'}},{menu:{...menu().menu,lastCheckedAt:'2026-12-14T13:00:00Z'}}])assert.equal(menuQuoteForReview({...menu(),...patch},{restaurantId,nowMs}),null);});
