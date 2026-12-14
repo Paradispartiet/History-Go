@@ -69,11 +69,17 @@ async function run() {
     try {
       const original=validateOriginal(c.originalImageUrl);
       const api=new URL('https://commons.wikimedia.org/w/api.php');
-      api.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',prop:'imageinfo',iiprop:'url|size|sha1|mime|extmetadata',titles:'File:'+c.commonsFileName});
+      api.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',prop:'imageinfo|revisions',rvprop:'ids|timestamp|content',rvslots:'main',iiprop:'url|size|sha1|mime|extmetadata',titles:'File:'+c.commonsFileName});
       const data=await (await get(api,'application/json')).json();
       const pages=data?.query?.pages;
       assert.ok(Array.isArray(pages)&&pages.length===1&&Array.isArray(pages[0].imageinfo)&&pages[0].imageinfo.length===1,'No unique Commons file metadata');
       const info=pages[0].imageinfo[0];
+      const revision=pages[0].revisions?.[0];
+      const sourceMarkup=revision?.slots?.main?.content;
+      assert.ok(typeof sourceMarkup==='string' && sourceMarkup.length>0 && sourceMarkup.length<1000000,'Missing or oversized source-page revision');
+      const sourceFile=String(i+1).padStart(3,'0')+'-'+c.personId+'-r'+c.rank+'-source.txt';
+      await fs.writeFile(path.join(out,sourceFile),sourceMarkup);
+      Object.assign(row,{sourcePageRevision:revision.revid,sourcePageTimestamp:revision.timestamp,sourcePageMarkup:sourceFile});
       assert.equal(validateOriginal(info.url).href,original.href,'Registered original differs from Commons');
       assert.ok(Number.isInteger(info.size)&&info.size>0&&info.size<=MAX_BYTES,'Original exceeds byte limit');
       const bytes=await boundedImage(await get(original,'image/*'));

@@ -127,9 +127,9 @@ assert(ex.document.querySelector("#nearbyListContainer [data-open-explore-collec
 exClick("[data-open-explore-collections]");
 const directory=ex.document.querySelector(".hg-explore-directory");
 assert(directory.open);
-assert.strictEqual(directory.querySelectorAll("[data-collector-id]").length,19);
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]").length,27);
 exClick('[data-directory-group="kultur"]');
-assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,5);
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,7);
 assert.strictEqual(directory.querySelector('[data-directory-group="kultur"]').getAttribute("aria-pressed"),"true");
 exClick('[data-directory-group="idrett"]');
 assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,1);
@@ -145,7 +145,12 @@ assert(directory.querySelector("[data-explore-collector-count]").textContent.inc
 input.value="";input.dispatchEvent(new ex.Event("input",{bubbles:true}));
 exClick('[data-directory-group="all"]');
 exClick('[data-directory-group="historie"]');
-assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,8);
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,13);
+input.value="verdensarv";input.dispatchEvent(new ex.Event("input",{bubbles:true}));
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,1);
+exClick('.hg-explore-directory [data-collector-id="verdensarv"]');
+assert.strictEqual(ex.document.querySelectorAll(".hg-collector-dialog:not(.hg-explore-directory) [data-collector-list] .hg-collector-place").length,5);
+exClick(".hg-collector-dialog [data-close-collector]");
 exClick('[data-directory-group="kultur"]');
 input.value="lesekiosk";input.dispatchEvent(new ex.Event("input",{bubbles:true}));
 assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,1);

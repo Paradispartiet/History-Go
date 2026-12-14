@@ -4,7 +4,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { isImageOptionalMicroPlace, isPlaceImageNeutralJsonChange } from './lib/place-image-change-classifier.mjs';
+import { isImageOptionalMicroPlace, isPlaceGeographyOnlyJsonChange, isPlaceImageNeutralJsonChange } from './lib/place-image-change-classifier.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=new Set(process.argv.slice(2));
@@ -82,6 +82,7 @@ function changedFiles(){
 }
 function imageNeutralFiles(changed){
   const ignored=new Set();
+  const geographyOnly=new Set();
   for(const sourceFile of changed){
     if(!sourceFile.startsWith('data/places/')||!sourceFile.endsWith('.json'))continue;
     const currentPath=path.resolve(ROOT,sourceFile);
@@ -90,9 +91,10 @@ function imageNeutralFiles(changed){
       const before=JSON.parse(execFileSync('git',['show',`origin/${baseRef()}:${sourceFile}`],{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']}));
       const after=readJson(currentPath);
       if(isPlaceImageNeutralJsonChange(before,after))ignored.add(sourceFile);
+      else if(isPlaceGeographyOnlyJsonChange(before,after,{allowNewAddress:true}))geographyOnly.add(sourceFile);
     }catch{}
   }
-  return ignored;
+  return {ignored,geographyOnly};
 }
 function verifySummary(report,file){
   const saved=readJson(file);
@@ -104,9 +106,13 @@ function verifySummary(report,file){
 const entries=loadEntries();
 const allRows=entries.map(inspect);
 const changed=mode==='changed'?changedFiles():null;
-const imageNeutral=changed?imageNeutralFiles(changed):new Set();
+const {ignored:imageNeutral,geographyOnly}=changed?imageNeutralFiles(changed):{ignored:new Set(),geographyOnly:new Set()};
 const inspected=allRows.filter((row)=>!changed||(changed.has(row.sourceFile)&&!imageNeutral.has(row.sourceFile)));
-const failures=inspected.filter((row)=>row.status==='missing'||row.status==='invalid');
+// Do not turn pre-existing missing images into a blocker for verified location
+// maintenance. Invalid images, new places and changed content remain gated.
+const failures=inspected.filter((row)=>row.status==='invalid'
+  || (row.status==='missing'&&!geographyOnly.has(row.sourceFile)));
+const deferredMissing=inspected.filter((row)=>row.status==='missing'&&geographyOnly.has(row.sourceFile)).length;
 const byCategory={};
 for(const row of allRows){const bucket=byCategory[row.category]||(byCategory[row.category]={total:0,local:0,remote:0,optional:0,missing:0,invalid:0});bucket.total+=1;bucket[row.status]+=1;}
 const report={schema:'history_go_place_image_audit_v1',generatedAt:new Date().toISOString(),mode,totalPlaces:entries.length,checkedPlaces:inspected.length,summary:{local:allRows.filter((row)=>row.status==='local').length,remote:allRows.filter((row)=>row.status==='remote').length,optional:allRows.filter((row)=>row.status==='optional').length,missing:allRows.filter((row)=>row.status==='missing').length,invalid:allRows.filter((row)=>row.status==='invalid').length},byCategory,failures:allRows.filter((row)=>row.status==='missing'||row.status==='invalid')};
@@ -114,5 +120,6 @@ if(reportPath){fs.mkdirSync(path.dirname(reportPath),{recursive:true});fs.writeF
 if(summaryPath)verifySummary(report,summaryPath);
 console.log(`Place image audit: ${report.totalPlaces} steder · ${report.summary.local} lokale · ${report.summary.remote} eksterne · ${report.summary.optional} valgfrie Micro Place-bilder · ${report.summary.missing} mangler · ${report.summary.invalid} ugyldige`);
 if(imageNeutral.size)console.log(`Place image audit: ${imageNeutral.size} filer med kun bilde-nøytrale metadataendringer er utenfor changed-bildeporten.`);
+if(deferredMissing)console.log(`Place image audit: ${deferredMissing} uendrede bildemangler etter rent kartvedlikehold; beholdt i fullstendig bildebacklog.`);
 if(failures.length){for(const row of failures.slice(0,80))console.error(`- ${row.id} [${row.category}] ${row.sourceFile}: ${row.reason}${row.value?` (${row.value})`:''}`);if(failures.length>80)console.error(`… og ${failures.length-80} til`);}
 if((mode==='changed'||strict)&&failures.length)process.exitCode=1;
