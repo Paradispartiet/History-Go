@@ -93,10 +93,18 @@ async function withCwd(dir, fn){ const old=process.cwd(); process.chdir(dir); tr
       const first = await readFile('data/people/people_image_attributions.json', 'utf8');
       const regenerated = JSON.parse(first);
       const key = row => JSON.stringify([row.personId, row.file]);
-      const keys = new Set(regenerated.map(key));
-      const missing = existing.filter(row => !keys.has(key(row))).map(key);
+      const byKey = new Map(regenerated.map(row => [key(row), row]));
+      const missing = existing.filter(row => !byKey.has(key(row))).map(key);
       assert.deepEqual(missing, [], 'regeneration removed existing person/image credits');
-      assert.equal(keys.size, regenerated.length, 'duplicate regenerated attribution keys');
+      assert.equal(byKey.size, regenerated.length, 'duplicate regenerated attribution keys');
+      const fields = ['source', 'sourcePage', 'creator', 'credit', 'license', 'licenseUrl', 'modification'];
+      const normalize = value => String(value ?? '').trim();
+      const changed = existing.flatMap(row => {
+        const next = byKey.get(key(row));
+        return fields.filter(field => normalize(row[field]) !== normalize(next[field]))
+          .map(field => ({ personId: row.personId, file: row.file, field }));
+      });
+      assert.deepEqual(changed, [], 'regenerated credits differ from the canonical register; update reviewed metadata and register together');
       await regenerateAttributions(entries, true);
       const second = await readFile('data/people/people_image_attributions.json', 'utf8');
       assert.equal(second, first, 'real-catalog attribution regeneration is deterministic');
