@@ -257,7 +257,109 @@ function verifyOperaAdapter(){
  if(checks.some(x=>!x))throw Error("Opera adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
 }
-const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter();
+// Nationaltheatret's monthly public calendar; HTML evidence is review-only.
+const nationalUrl="https://www.nationaltheatret.no/kalender";
+const nationalMonths=["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+const nationalStages=["Hovedscenen","Amfiscenen","Vestibyle","Theaterbaren","Kongelosjen"];
+const nationalExternal=["Torshovteatret","Malersalen"];
+const nationalTypes={Forestilling:"TheaterEvent",Omvisning:"EducationEvent",Arrangement:"Event"};
+function nationalOffset(url){
+ if(url===nationalUrl)return 0;
+ const m=typeof url==="string"&&url.match(/^https:\/\/www\.nationaltheatret\.no\/kalender\?monthOffset=([1-5])$/);
+ return m?Number(m[1]):null;
+}
+function nationalDay(label,now,offset){
+ const m=label.toLowerCase().match(/^(søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag)\s+(\d{1,2})\.\s+([a-zæøå]+)(?:\s+(\d{4}))?$/u);
+ if(!m||!Number.isFinite(Date.parse(now))||offset===null)return null;
+ const today=osloDate.format(new Date(now)), month=nationalMonths.indexOf(m[3]);
+ if(month<0)return null;
+ const target=new Date(Date.UTC(Number(today.slice(0,4)),Number(today.slice(5,7))-1+offset,1,12));
+ const year=target.getUTCFullYear();
+ if(target.getUTCMonth()!==month||(m[4]&&Number(m[4])!==year))return null;
+ const d=new Date(Date.UTC(year,month,Number(m[2]),12));
+ if(d.getUTCMonth()!==month||weekdays[d.getUTCDay()]!==m[1])return null;
+ const day=d.toISOString().slice(0,10);
+ return day>=today?day:null;
+}
+function nationalCalendar(html,source,existing,now){
+ const candidates=[],issues=[],seen=new Set();
+ const offset=nationalOffset(source.url);
+ if(source.place_id!=="nationaltheatret"||offset===null)return {candidates,issues,days:0,rows:0,external:0};
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const headings=[...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2\s*>/gi)];
+ let days=0,rows=0,external=0,previous="";
+ const norm=s=>s.normalize("NFKC").replace(/\s+/g," ").trim().toLowerCase();
+ for(let i=0;i<headings.length;i++){
+   const h=headings[i],label=operaText(h[1]),day=nationalDay(label,now,offset);
+   if(!day){if(/^\S+\s+\d+\./u.test(label))issues.push({reason:"unresolved_calendar_date",heading:label});continue;}
+   if(day<previous){issues.push({reason:"nonchronological_calendar",heading:label});continue;}
+   previous=day;days++;
+   const section=body.slice(h.index+h[0].length,headings[i+1]?.index??body.length);
+   const links=[...section.matchAll(/<a\b[^>]*\bhref\s*=\s*["']((?:https:\/\/www\.nationaltheatret\.no)?\/(?:forestillinger\/[a-z0-9-]+|hva-skjer\/[a-z0-9-]+\/[a-z0-9-]+)\/?)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)];
+   for(let j=0;j<links.length;j++){
+     const link=links[j],title=operaText(link[2]);
+     if(!title)continue;
+     rows++;
+     const before=operaText(section.slice(j?links[j-1].index+links[j-1][0].length:0,link.index));
+     const after=operaText(section.slice(link.index+link[0].length,links[j+1]?.index??section.length));
+     const clock=before.match(/(?:^|\s)(\d{2}:\d{2})$/);
+     const labelMatch=after.match(/^(.{1,80}?)\s+(Forestilling|Omvisning|Arrangement)(?=\s|$)/i);
+     const stage=labelMatch&&nationalStages.find(s=>norm(s)===norm(labelMatch[1]));
+     if(labelMatch&&nationalExternal.some(s=>norm(s)===norm(labelMatch[1]))){external++;continue;}
+     if(!clock||!stage||!labelMatch){issues.push({reason:"unconfirmed_time_or_stage",title:title.slice(0,160),heading:label});continue;}
+     const start=operaStart(day,clock[1]);
+     const type=Object.keys(nationalTypes).find(s=>norm(s)===norm(labelMatch[2]));
+     if(!start||!type){issues.push({reason:"invalid_time_or_type",title,heading:label});continue;}
+     const detail_url=link[1].startsWith("/")?"https://www.nationaltheatret.no"+link[1]:link[1];
+     const key=JSON.stringify([norm(title),Date.parse(start),stage,detail_url]);
+     if(seen.has(key))continue;seen.add(key);
+     const exact=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title)&&Date.parse(e.start)===Date.parse(start));
+     const statusText=after.slice(labelMatch[0].length).replace(/\s+\d{2}:\d{2}$/,"").trim();
+     const cancelled=/^(?:avlyst|kansellert)(?:\s|$)/i.test(statusText);
+     const action=exact.length>1?"ambiguous_match":cancelled?"cancellation_review":exact.length===1?"matched":"html_calendar_review";
+     candidates.push({action,existing_id:exact.length===1?exact[0].id:null,place_id:source.place_id,title,start,end:"",source_url:source.url,detail_url,stage,event_type:nationalTypes[type],structured_status:cancelled?"EventCancelled":"",evidence_kind:"nationaltheatret_calendar_html"});
+   }
+ }
+ return {candidates,issues,days,rows,external};
+}
+function verifyNationalAdapter(){
+ const now="2026-12-14T07:00:00Z",source={url:nationalUrl,place_id:"nationaltheatret"};
+ const row=(title="Affekt",time="19:00",stage="Amfiscenen",type="Forestilling",status="Kjøp billetter",path="/forestillinger/affekt")=>'<li><span>'+time+'</span><a href="'+path+'">'+title+'</a><span>'+stage+'</span><span>'+type+'</span><button>'+status+'</button></li>';
+ const group=(label,rows)=>'<h2>'+label+'</h2><ul>'+rows+'</ul>';
+ const day="onsdag 16. desember",old={id:"legacy",title:"Affekt",place_id:source.place_id,start:"2026-12-16T19:00:00+01:00"};
+ const run=(h=group(day,row()),s=source,existing=[old])=>nationalCalendar(h,s,existing,now);
+ const a=run().candidates[0];
+ const jan={...source,url:nationalUrl+"?monthOffset=1"};
+ const checks=[
+ a?.action==="matched",a?.existing_id==="legacy",a?.stage==="Amfiscenen",a?.start===old.start,
+ run(group(day,row("Ny forestilling"))).candidates[0]?.action==="html_calendar_review",
+ run(group(day,row("Affekt","19:00","Amfiscenen","Forestilling","Avlyst"))).candidates[0]?.action==="cancellation_review",
+ run(group(day,row("Affekt","19:00","Amfiscenen","Forestilling","Utsolgt"))).candidates[0]?.action==="matched",
+ run(group(day,row("Høstsonaten","18:00","Torshovteatret"))).external===1,
+ run(group(day,row("Høstsonaten","18:00","Torshovteatret"))).candidates.length===0,
+ run(group(day,row("Test","19:00","Annet lokale"))).candidates.length===0,
+ run(group(day,row("Test","25:00"))).candidates.length===0,
+ run(group(day,row()+row("Affekt","20:00"))).candidates.length===2,
+ run(group(day,row()+row())).candidates.length===1,
+ run(group(day,row()),source,[old,{...old,id:"other"}]).candidates[0]?.action==="ambiguous_match",
+ run(group("lørdag 2. januar 2027",row()),jan).candidates[0]?.start==="2027-01-02T19:00:00+01:00",
+ run(group("lørdag 2. januar 2027",row()),source).candidates.length===0,
+ run(group("mandag 2. januar 2027",row()),jan).candidates.length===0,
+ run(group("lørdag 2. januar 2026",row()),jan).candidates.length===0,
+ run(group(day,row("Omvisning for alle","11:30","Vestibyle","Omvisning","Kjøp billetter","/hva-skjer/omvisninger/omvisninger"))).candidates[0]?.event_type==="EducationEvent",
+ run(group(day,row("Barnas jul","11:30","Theaterbaren","Arrangement"))).candidates[0]?.event_type==="Event",
+ run(group(day,row("Test","19:00","Amfiscenen","Unknown"))).candidates.length===0,
+ nationalOffset(nationalUrl+"?monthOffset=6")===null,
+ nationalOffset(nationalUrl+"?monthOffset=1&foo=bar")===null,
+ nationalOffset("https://evil.example/kalender?monthOffset=1")===null,
+ run(group(day,row()),{...source,place_id:"operahuset"}).candidates.length===0,
+ run(group(day,row("A &amp; B"))).candidates[0]?.title==="A & B",
+ nationalDay("torsdag 1. april 2027",now,4)==="2027-04-01"
+ ];
+ if(checks.some(x=>!x))throw Error("Nationaltheatret adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
@@ -276,6 +378,11 @@ if(process.argv.includes("--live")){
      const calendar=operaCalendar(html,source,existing,new Date().toISOString());
      result.calendar_diagnostics={days:calendar.days,rows:calendar.rows,accepted:calendar.candidates.length};
      // Structured records retain priority if present; HTML is review-only.
+     if(!result.structured){result.candidates=calendar.candidates;result.issues.push(...calendar.issues);if(calendar.candidates.length)result.outcome="html_calendar_events_found";}
+   }
+   if(source.place_id==="nationaltheatret"&&nationalOffset(source.url)!==null){
+     const calendar=nationalCalendar(html,source,existing,new Date().toISOString());
+     result.calendar_diagnostics={days:calendar.days,rows:calendar.rows,accepted:calendar.candidates.length,external:calendar.external};
      if(!result.structured){result.candidates=calendar.candidates;result.issues.push(...calendar.issues);if(calendar.candidates.length)result.outcome="html_calendar_events_found";}
    }
    results.push(result);
@@ -303,5 +410,5 @@ if(process.argv.includes("--live")){
  const queue=consolidate(results);
  const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
+ console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,opera:results.find(x=>x.place_id==="operahuset")?.calendar_diagnostics||null,nationaltheatret:results.filter(x=>x.place_id==="nationaltheatret").map(x=>({url:x.source_url,...x.calendar_diagnostics})),actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
 }
