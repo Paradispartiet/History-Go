@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus} from '../js/Civication/ai/autonomous-pilot.mjs';
+function fixture(count=2){
+ const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
+ const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
+ const agents=Object.fromEntries(Array.from({length:count},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:10000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+ const profiles=Object.fromEntries(Object.keys(agents).map((id,i)=>[id,{needs:{hunger:i%2?0:95,fatigue:0},interests:['nature']}]));
+ const c=buildCalendar({city:{version:1,places,routes},hour:0,agents,venues:{home:{capacity:count},park:{capacity:count}}},[{id:'meal',kind:'meal',placeId:'home',durationMinutes:30,priceOre:3500,relief:70},{id:'rest',kind:'rest',placeId:'home',durationMinutes:60,priceOre:0,relief:60},{id:'walk',kind:'interest',placeId:'park',durationMinutes:30,priceOre:0,topicId:'nature'}]);
+ return {c,profiles,state:startPilot(c,profiles,{synthetic:true})};
+}
+test('explicit synthetic opt-in only',()=>{const {c,profiles}=fixture();assert.throws(()=>startPilot(c,profiles));c.agents['npc:0'].kind='player';assert.throws(()=>startPilot(c,profiles,{synthetic:true}));});
+test('different needs lead to independent choices',()=>{const s=advancePilot(fixture().state,1);assert.equal(s.calendar.bookings.find(b=>b.members[0]==='npc:0').eventId,'meal');assert.equal(s.calendar.bookings.find(b=>b.members[0]==='npc:1').eventId,'walk');});
+test('real travel status with no false location',()=>{const s=advancePilot(fixture().state,1);assert.equal(publicStatus(s,'npc:1').status,'travelling');assert.equal(publicStatus(s,'npc:1').placeId,null);assert.equal(publicStatus(advancePilot(s,10),'npc:1').placeId,'park');});
+test('learning only after completed event',()=>{const s=advancePilot(fixture().state,1);assert.deepEqual(s.profiles['npc:0'].learning,{});const t=advancePilot(s,30);assert.equal(t.profiles['npc:0'].learning.meal.completed,1);assert.equal(t.calendar.agents['npc:0'].balanceOre,6500);assert.equal(t.calendar.agents['npc:0'].memory.length,1);});
+test('input unchanged and reload mid-travel exact',()=>{const s=fixture().state,before=JSON.stringify(s);const a=advancePilot(s,120),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,11))),120);assert.equal(JSON.stringify(s),before);assert.deepEqual(a.calendar,b.calendar);for(const k of Object.keys(a.profiles)){for(const need of ['hunger','fatigue'])assert.ok(Math.abs(a.profiles[k].needs[need]-b.profiles[k].needs[need])<1e-9);assert.deepEqual(a.profiles[k].learning,b.profiles[k].learning);}});
+test('clock is read-only and cannot roll back',()=>{const c={dayIndex:1,currentMinutes:60};const s=advanceFromGameClock(fixture().state,c);assert.equal(s.calendar.minute,60);assert.deepEqual(c,{dayIndex:1,currentMinutes:60});assert.throws(()=>advanceFromGameClock(s,{dayIndex:1,currentMinutes:59}));assert.deepEqual(advanceFromGameClock(s,c),s);});
+test('unaffordable meal falls back without negative balance',()=>{const s=fixture().state;s.calendar.agents['npc:0'].balanceOre=0;const t=advancePilot(s,120);assert.equal(t.calendar.agents['npc:0'].balanceOre,0);assert.notEqual(t.calendar.bookings.find(b=>b.members[0]==='npc:0').eventId,'meal');});
+test('capacity prevents overlapping bookings at park',()=>{const s=fixture().state;s.profiles['npc:0'].needs.hunger=0;s.calendar.places.park.capacity=1;const t=advancePilot(s,120);assert.equal(t.calendar.bookings.filter(b=>b.eventId==='walk').length,1);});
+test('unknown actor not projected',()=>assert.equal(publicStatus(fixture().state,'missing'),null));
+test('108 synthetic agents execute and balance their own activities',()=>{const s=fixture(108).state,t=advancePilot(s,120);assert.equal(t.calendar.bookings.length,108);assert.equal(t.calendar.legs.filter(l=>l.status==='completed'&&l.type==='event').length,108);assert.equal(t.calendar.legs.filter(l=>l.status==='completed'&&l.type!=='event').length,108);for(const [id,a] of Object.entries(t.calendar.agents)){assert.equal(a.placeId,'home');assert.equal(a.balanceOre+t.calendar.legs.filter(l=>l.actorId===id).reduce((n,l)=>n+l.priceOre,0),10000);assert.equal(Object.values(t.profiles[id].learning).reduce((n,q)=>n+q.completed,0),1);}});
