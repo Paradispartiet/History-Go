@@ -47,3 +47,12 @@ export function reviewRestaurantMenuPages(pages,{restaurantSlug,asOfDate}={}){
  const rows=reviewArchivedMenu({source:first.source,realtime:false,archiveDate:first.archiveDate,results:items},{restaurantSlug,asOfDate});
  return {restaurant:{...identity},snapshotId:first.snapshotId,archiveDate:first.archiveDate,observedRows:items.length,reviewedRows:rows.length,excludedOrDuplicateRows:items.length-rows.length,rows,status:'historical_price_review_only',availability:'unknown',activationAllowed:false};
 }
+
+// Historical affordability is a budget estimate, not an executable restaurant offer.
+// No inferred food tags, opening times, travel costs or dietary safety.
+export function reviewHistoricalAffordability(rows,{balanceOre,protectedOre,committedOre=0,quotedTravelOre,maxMealOre}={}){
+ if(!Array.isArray(rows)||![balanceOre,protectedOre,committedOre,quotedTravelOre,maxMealOre].every(int))throw Error('invalid historical budget review');
+ const available=balanceOre-protectedOre-committedOre-quotedTravelOre,ceiling=Math.min(maxMealOre,available);
+ if(ceiling<0)return [];
+ return rows.filter(r=>r?.status==='historical_price_review_only'&&r.activationAllowed===false&&r.availability==='unknown'&&r.ingredients==='unknown'&&r.currency==='NOK'&&text(r.id)&&int(r.priceOre)&&r.priceOre<=ceiling&&https(r.sourceUrl)&&Number.isFinite(Date.parse(r.observedAt))).map(r=>({...r,totalEstimateOre:r.priceOre+quotedTravelOre,remainingDiscretionaryOre:available-r.priceOre,status:'historical_budget_estimate_only'})).sort((a,b)=>a.priceOre-b.priceOre||cmp(a.id,b.id));
+}
