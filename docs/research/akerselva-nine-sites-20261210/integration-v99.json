@@ -1,0 +1,81 @@
+{
+  "schema": "akerselva_integration_v99",
+  "date": "2026-12-14",
+  "baseline": "bde0fccd63ba55a6a9eb22833430fcc643eed3b2",
+  "stagedHead": "e9403cc9b507e5db035462770dc917a5f1fcd421",
+  "mainHead": "e88b110d9819e585d0c8d4920819e354fc871f15",
+  "priorCI": {
+    "success": 31,
+    "cancelled": 1,
+    "failed": 0,
+    "cancelledRun": "https://github.com/Paradispartiet/History-Go/actions/runs/49375284928",
+    "preview": "https://github.com/Paradispartiet/History-Go/actions/runs/49375284984"
+  },
+  "integration": {
+    "mainChanges": [
+      {
+        "path": "css/place-card-magazine.css",
+        "blob": "49991e5da9ff1c4750499154e4ba7c5a137c3715"
+      },
+      {
+        "path": "css/themed-collections.css",
+        "blob": "c852d9da2fd85f7b0019aca9d8e76ddb6211f128"
+      },
+      {
+        "path": "index.html",
+        "blob": "791c8e9da320f64e214b8dcb74c41fc7dd77f59f"
+      },
+      {
+        "path": "js/ui/personal-collection-v1.js",
+        "blob": "88fa96af3d53ae46128416db9a11d38616820d74"
+      },
+      {
+        "path": "tests/oslo-v1-actual-runtime-visual-browser-audit.mjs",
+        "blob": "043492ffffa75d99450096c711f77511998531d2"
+      },
+      {
+        "path": "tests/personal-collection-browser-smoke.test.js",
+        "blob": "c358f1fbdb3721c40e2a015b3bba1d29289402f5"
+      },
+      {
+        "path": "tests/place-sheet-explore-under-frontimage.test.mjs",
+        "blob": "088a13b768757ea70fece6a6377729da665e6219"
+      },
+      {
+        "path": "tests/profile-themed-collectors.test.mjs",
+        "blob": "cf2920bf13bc2a1f30930927434ad5bb872ea020"
+      }
+    ],
+    "overlap": [],
+    "activation": 0
+  },
+  "frontResearch": [
+    {
+      "placeId": "grunerbrua",
+      "source": "https://commons.wikimedia.org/wiki/File:Oslo._Akerselven_midterste_del_ved_Gr%C3%BCnerbroen_-_NB_MS_G4_0369.jpg",
+      "creator": "Marthinius Skøien",
+      "institution": "Nasjonalbiblioteket",
+      "date": "1880–1910",
+      "dimensions": [
+        5791,
+        4471
+      ],
+      "status": "catalogue identifies river near bridge, public domain Norway tag; exact depicted crossing, visual suitability and complete reuse basis not established; not approved"
+    },
+    {
+      "placeId": "voyenbrua",
+      "source": "https://www.oslobilder.no/ARB/AAB-125036",
+      "status": "previously identified aerial photograph explicitly depicts bridge, exact CC version still unavailable; not approved"
+    },
+    {
+      "placeId": "voyenbrua",
+      "source": "https://www.oslobilder.no/OMU/OB.A16054",
+      "status": "rejected as bridge front: catalogue describes river seen FROM bridge, not bridge itself"
+    }
+  ],
+  "limits": [
+    "No new front image materialized. Do not use same hero original as front.",
+    "V96 isolated write test now included, unexecuted on final head.",
+    "All seven remain inactive. No publication approval."
+  ]
+}

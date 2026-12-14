@@ -56,3 +56,14 @@
 .hg-collector-card strong {overflow-wrap:anywhere;}
 @media(max-width:520px){.hg-explore-directory .hg-collector-cover{height:86px;}}
 @media(max-width:340px){.hg-explore-directory .hg-collector-grid{grid-template-columns:1fr;}}
+
+/* Explore v2: searchable thematic navigation, compact and touch-friendly. */
+.hg-directory-groups {display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem .5rem;}
+.hg-directory-groups button {font:inherit;font-size:.875rem;font-weight:650;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:.55rem .9rem;border-radius:999px;min-height:40px;cursor:pointer;}
+.hg-directory-groups button[aria-pressed="true"] {background:CanvasText;color:Canvas;border-color:CanvasText;}
+.hg-directory-groups button:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+.hg-explore-directory .hg-collector-card {gap:.6rem;transition:background-color .15s ease;}
+.hg-explore-directory .hg-collector-cover {height:clamp(96px,16vw,154px);}
+.hg-explore-directory .hg-collector-card progress {margin-top:auto;}
+@media(max-width:520px){.hg-directory-groups{gap:.35rem}.hg-directory-groups button{font-size:.8rem;padding:.45rem .7rem}.hg-explore-directory .hg-collector-cover{height:92px}}
+@media(prefers-reduced-motion:reduce){.hg-explore-directory .hg-collector-card{transition:none}}
