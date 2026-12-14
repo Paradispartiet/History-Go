@@ -1,0 +1,283 @@
+{
+  "schema": "akerselva_profile_preflight_proposals_v1",
+  "date": "2026-12-14",
+  "baseline": "ead6f2dbd82a6bc639c6b85b9039f8dce294b3a2",
+  "status": "research_preflight_not_canonical_approval",
+  "scope": "K0 existing factuality packets and Badge routing, no place source edit",
+  "rules": [
+    "docs/PLACE_PRODUCTION_CHECKLIST.md",
+    "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
+    "docs/PLACE_PRODUCTION_PROFILES.md",
+    "data/places/README_place_rounds.md",
+    "docs/PLACE_OBJECTS_CANONICAL.md",
+    "data/brands/brand_rules_v1_1.json"
+  ],
+  "counts": {
+    "badgeFamilies": 4,
+    "places": 7,
+    "underbadgeLinks": 13,
+    "proposedFocused": 3,
+    "proposedStandard": 4,
+    "frontImagesPresent": 5,
+    "confirmedCanonicalProfiles": 0
+  },
+  "plans": [
+    {
+      "placeId": "bentsebrua",
+      "category": "by",
+      "underbadge_ids": [
+        "infrastruktur"
+      ],
+      "badge_gate": "category and all underbadge IDs checked against badge index and complete family definitions",
+      "routingFile": "data/badges/place_production_routing_v1.json",
+      "production_profile": "focused",
+      "profile_status": "proposed_after_existing_source_packet_review",
+      "profile_reason": "Avgrenset jernbro med spenn og tidligere trikketrafikk; nabofabrikken er egen kontekst.",
+      "dimensions": {
+        "historical": "medium",
+        "entity": "low",
+        "source": "existing_factuality_packet",
+        "interpretation": "medium",
+        "significance": "local_crossing"
+      },
+      "factualityPacket": "data/places/production/bentsebrua.json",
+      "core": {
+        "fagverkLevel": "standard",
+        "frontPresent": true,
+        "coordStatus": "needs_manual_visual_qa",
+        "actualBrowserAcceptance": "pending"
+      },
+      "materializedMembers": [],
+      "remaining": [
+        "Brospesifikk Objects-kandidatgruppe mangler; ikke granittfundamenter som kunstige Objects.",
+        "Ingen direkte People-identitet bekreftet; fotokreditering alene er ikke nok.",
+        "Ingen naturlig selvstendig Brand eller Structure identifisert.",
+        "Verifiser geometri, gameplay-radius, fullquiz og faktisk PlaceCard-preview."
+      ],
+      "activationAllowed": false
+    },
+    {
+      "placeId": "grunerbrua",
+      "category": "by",
+      "underbadge_ids": [
+        "infrastruktur"
+      ],
+      "badge_gate": "category and all underbadge IDs checked against badge index and complete family definitions",
+      "routingFile": "data/badges/place_production_routing_v1.json",
+      "production_profile": "focused",
+      "profile_status": "proposed_after_existing_source_packet_review",
+      "profile_reason": "Kryssingen og forgjengerbroens historie utgjør et avgrenset infrastrukturskildring.",
+      "dimensions": {
+        "historical": "medium",
+        "entity": "low",
+        "source": "existing_factuality_packet",
+        "interpretation": "medium",
+        "significance": "local_crossing"
+      },
+      "factualityPacket": "data/places/production/grunerbrua.json",
+      "core": {
+        "fagverkLevel": "standard",
+        "frontPresent": false,
+        "coordStatus": "needs_manual_visual_qa",
+        "actualBrowserAcceptance": "pending"
+      },
+      "materializedMembers": [],
+      "remaining": [
+        "Stående frontbilde mangler.",
+        "Karl XII-portrett og relasjon til forgjengerkryssingen krever canonical integrasjon.",
+        "Objects-kandidatgruppe ikke identifisert.",
+        "Verifiser geometri, gameplay-radius, fullquiz og faktisk PlaceCard-preview."
+      ],
+      "activationAllowed": false
+    },
+    {
+      "placeId": "voyenbrua",
+      "category": "by",
+      "underbadge_ids": [
+        "infrastruktur"
+      ],
+      "badge_gate": "category and all underbadge IDs checked against badge index and complete family definitions",
+      "routingFile": "data/badges/place_production_routing_v1.json",
+      "production_profile": "focused",
+      "profile_status": "proposed_after_existing_source_packet_review",
+      "profile_reason": "Ring 2-bro; vanninntak og Memini Aqua er selvstendige naboentities.",
+      "dimensions": {
+        "historical": "medium",
+        "entity": "low",
+        "source": "existing_factuality_packet",
+        "interpretation": "medium",
+        "significance": "local_crossing"
+      },
+      "factualityPacket": "data/places/production/voyenbrua.json",
+      "core": {
+        "fagverkLevel": "standard",
+        "frontPresent": false,
+        "coordStatus": "needs_manual_visual_qa",
+        "actualBrowserAcceptance": "pending"
+      },
+      "materializedMembers": [],
+      "remaining": [
+        "Stående frontbilde mangler.",
+        "Ingen individuelt dokumentert bro-eid gjenstand eller direkte personidentitet; ikke overta nabokunstverk/vanninntak.",
+        "Verifiser geometri, gameplay-radius, fullquiz og faktisk PlaceCard-preview."
+      ],
+      "activationAllowed": false
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "category": "by",
+      "underbadge_ids": [
+        "infrastruktur"
+      ],
+      "badge_gate": "category and all underbadge IDs checked against badge index and complete family definitions",
+      "routingFile": "data/badges/place_production_routing_v1.json",
+      "production_profile": "standard",
+      "profile_status": "proposed_after_existing_source_packet_review",
+      "profile_reason": "Brannberedskap, arkitektur, arbeidsliv og historiske kjøretøy gir flere selvstendige spor.",
+      "dimensions": {
+        "historical": "high",
+        "entity": "medium_or_high",
+        "source": "existing_factuality_packet",
+        "interpretation": "high",
+        "significance": "district_institution"
+      },
+      "factualityPacket": "data/places/production/sagene_brannstasjon.json",
+      "core": {
+        "fagverkLevel": "standard",
+        "frontPresent": true,
+        "coordStatus": "needs_manual_visual_qa",
+        "actualBrowserAcceptance": "pending"
+      },
+      "materializedMembers": [],
+      "remaining": [
+        "To kjøretøy-ID-er dokumentert i V97; full uavhengig kilde og medlemsbilder gjenstår.",
+        "Brannvesenets selvstendige Brand-identitet/logo må verifiseres.",
+        "People-koblinger skal inn i canonical runtime.",
+        "Verifiser geometri, gameplay-radius, fullquiz og faktisk PlaceCard-preview."
+      ],
+      "activationAllowed": false
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "category": "utdanning",
+      "underbadge_ids": [
+        "grunnskole",
+        "utdanningshistorie"
+      ],
+      "badge_gate": "category and all underbadge IDs checked against badge index and complete family definitions",
+      "routingFile": "data/badges/place_production_routing_v1.json",
+      "production_profile": "standard",
+      "profile_status": "proposed_after_existing_source_packet_review",
+      "profile_reason": "Skolearkitektur, utdanningshistorie, okkupasjon, musikkorps og skoleforberedende program gir flere egne spor.",
+      "dimensions": {
+        "historical": "high",
+        "entity": "medium_or_high",
+        "source": "existing_factuality_packet",
+        "interpretation": "high",
+        "significance": "district_institution"
+      },
+      "factualityPacket": "data/places/production/bjoelsen_skole.json",
+      "core": {
+        "fagverkLevel": "standard",
+        "frontPresent": true,
+        "coordStatus": "needs_manual_visual_qa",
+        "actualBrowserAcceptance": "pending"
+      },
+      "materializedMembers": [
+        "bjoelsen_skole_skolestarterklubben"
+      ],
+      "remaining": [
+        "Skolestarterklubben materialisert; faktisk samlingspreview gjenstår.",
+        "Historiske skolegjenstander mangler individuell identitet og medlemsbilde.",
+        "Korpsets Brand og People-manifest krever endelig integrasjon.",
+        "Verifiser geometri, gameplay-radius, fullquiz og faktisk PlaceCard-preview."
+      ],
+      "activationAllowed": false
+    },
+    {
+      "placeId": "sagene_folkebad",
+      "category": "historie",
+      "underbadge_ids": [
+        "sosialhistorie",
+        "kulturminner_og_bevaring"
+      ],
+      "badge_gate": "category and all underbadge IDs checked against badge index and complete family definitions",
+      "routingFile": "data/badges/place_production_routing_v1.json",
+      "production_profile": "standard",
+      "profile_status": "proposed_after_existing_source_packet_review",
+      "profile_reason": "Sosialhistorie, folkehelse, restaurering, gjenåpning og inventar bærer en bred ordinær profil.",
+      "dimensions": {
+        "historical": "high",
+        "entity": "medium_or_high",
+        "source": "existing_factuality_packet",
+        "interpretation": "high",
+        "significance": "district_institution"
+      },
+      "factualityPacket": "data/places/production/sagene_folkebad.json",
+      "core": {
+        "fagverkLevel": "standard",
+        "frontPresent": true,
+        "coordStatus": "needs_manual_visual_qa",
+        "actualBrowserAcceptance": "pending"
+      },
+      "materializedMembers": [
+        "sagene_folkebad_apning_1900",
+        "sagene_folkebad_gjenapning_2025"
+      ],
+      "remaining": [
+        "To historical_events materialisert; faktisk preview gjenstår.",
+        "Lampe og fotbad fortsatt source-bounded holdback.",
+        "Schytte-Berg-portrett og Badstuforening-brand krever canonical integrasjon.",
+        "Verifiser geometri, gameplay-radius, fullquiz og faktisk PlaceCard-preview."
+      ],
+      "activationAllowed": false
+    },
+    {
+      "placeId": "sagene_kirke",
+      "category": "religion",
+      "underbadge_ids": [
+        "trossteder_og_hellige_rom",
+        "kristendom",
+        "religios_kunst_og_arkitektur",
+        "religionshistorie",
+        "religion_og_samfunn"
+      ],
+      "badge_gate": "category and all underbadge IDs checked against badge index and complete family definitions",
+      "routingFile": "data/badges/place_production_routing_v1.json",
+      "production_profile": "standard",
+      "profile_status": "proposed_after_existing_source_packet_review",
+      "profile_reason": "Menighetshistorie, nygotikk, kirkemusikk, alterbilde og restaurering gir flere selvstendige læringsspor.",
+      "dimensions": {
+        "historical": "high",
+        "entity": "medium_or_high",
+        "source": "existing_factuality_packet",
+        "interpretation": "high",
+        "significance": "district_institution"
+      },
+      "factualityPacket": "data/places/production/sagene_kirke.json",
+      "core": {
+        "fagverkLevel": "standard",
+        "frontPresent": true,
+        "coordStatus": "needs_manual_visual_qa",
+        "actualBrowserAcceptance": "pending"
+      },
+      "materializedMembers": [
+        "sagene_kirke_hollenbach_orgel",
+        "sagene_kirke_alterbilde"
+      ],
+      "remaining": [
+        "To Objects materialisert; faktisk samlingspreview gjenstår.",
+        "Christen Brun-portrett mangler tilgang og rettigheter.",
+        "Den norske kirke Brand-kobling og religiøst kategoriuttrykk må ferdigstilles.",
+        "Verifiser geometri, gameplay-radius, fullquiz og faktisk PlaceCard-preview."
+      ],
+      "activationAllowed": false
+    }
+  ],
+  "limits": [
+    "Profile proposals based on existing verified source packets; fresh source-by-source review and official workcard gate remain necessary before canonical confirmation.",
+    "All seven need manual geometry QA; no PASS collection or profile promoted on technical CI alone.",
+    "Stricter Objects contract remains blocking where candidate group is missing; no N/A shortcut for bridges.",
+    "No workflow-state, place card profile, source metadata or manifest changed."
+  ]
+}
