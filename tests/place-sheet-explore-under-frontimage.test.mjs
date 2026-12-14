@@ -8,6 +8,30 @@ const phase6Css = fs.readFileSync("css/place-sheet-phase6.css", "utf8");
 const onsiteRuntime = fs.readFileSync("js/ui/place-onsite-surface.js", "utf8");
 const onsiteCss = fs.readFileSync("css/place-onsite-surface.css", "utf8");
 
+test("Editorial PlaceCard has a distinct heading role and visible gallery focus", () => {
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  assert.match(editorial, /--pc-editorial-display:Georgia,"Times New Roman",serif;/);
+  for (const selector of ["> h3", ".pc-sheet-section-head h2"]) {
+    const start = editorial.indexOf(selector + "{");
+    assert.ok(start >= 0, selector);
+    const rule = editorial.slice(start, editorial.indexOf("}", start));
+    assert.ok(rule.includes("font-family:var(--pc-editorial-display);"), selector);
+    assert.ok(rule.includes("overflow-wrap:anywhere;"), selector);
+  }
+  assert.match(editorial, /\.pc-round-gallery-item:focus-visible\{\s*outline:2px solid var\(--pc-editorial-accent\);/);
+  assert.match(editorial, /\.pc-round-gallery-item > img\{[^}]*object-fit:contain;/);
+});
+
+test("Editorial archive separates title, description and credit without cropping images", () => {
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  assert.match(editorial, /--pc-editorial-gallery-surface:#141414;/);
+  assert.match(editorial, /\.pc-round-gallery-item > \.pc-round-gallery-label\{[^}]*font-family:var\(--pc-editorial-display\);[^}]*font-size:clamp\(18px,2.1vw,22px\);[^}]*overflow-wrap:anywhere;/);
+  assert.match(editorial, /\.pc-round-gallery-credit\{[^}]*color:var\(--pc-editorial-gallery-credit\);[^}]*font-size:12px;/);
+  assert.match(editorial, /\.pc-aerial-photo figcaption\{[^}]*overflow-wrap:anywhere;/);
+  assert.match(editorial, /\.pc-sheet-canonical-before-after figure img\{[^}]*height:auto;[^}]*object-fit:contain;/);
+  assert.match(editorial, /\.pc-round-gallery-item > img\{[^}]*height:auto;[^}]*object-fit:contain;/);
+});
+
 test("Place Sheet orders photo, section navigation, description and collection visuals", () => {
   assert.match(
     shellSource,
