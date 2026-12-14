@@ -8,6 +8,20 @@ const phase6Css = fs.readFileSync("css/place-sheet-phase6.css", "utf8");
 const onsiteRuntime = fs.readFileSync("js/ui/place-onsite-surface.js", "utf8");
 const onsiteCss = fs.readFileSync("css/place-onsite-surface.css", "utf8");
 
+test("Editorial PlaceCard has a distinct heading role and visible gallery focus", () => {
+  const editorial = fs.readFileSync("css/place-card-editorial-polish.css", "utf8");
+  assert.match(editorial, /--pc-editorial-display:Georgia,"Times New Roman",serif;/);
+  for (const selector of ["> h3", ".pc-sheet-section-head h2"]) {
+    const start = editorial.indexOf(selector + "{");
+    assert.ok(start >= 0, selector);
+    const rule = editorial.slice(start, editorial.indexOf("}", start));
+    assert.ok(rule.includes("font-family:var(--pc-editorial-display);"), selector);
+    assert.ok(rule.includes("overflow-wrap:anywhere;"), selector);
+  }
+  assert.match(editorial, /\.pc-round-gallery-item:focus-visible\{\s*outline:2px solid var\(--pc-editorial-accent\);/);
+  assert.match(editorial, /\.pc-round-gallery-item > img\{[^}]*object-fit:contain;/);
+});
+
 test("Place Sheet orders photo, section navigation, description and collection visuals", () => {
   assert.match(
     shellSource,
