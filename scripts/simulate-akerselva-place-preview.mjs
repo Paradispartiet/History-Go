@@ -179,12 +179,75 @@ function probePeople(targets,oldPayloadHashes){
 }
 
 // Compare candidate identities with all manifest-loaded historical event owners.
-export function auditHistoricalEventCandidates(activePlaces, candidatePlace) {
- const events=candidatePlace.historical_events||[], ids=events.map(e=>e.id);
- const existing=activePlaces.flatMap(p=>(p.historical_events||[]).map(e=>({placeId:p.id,id:e.id})));
- const collisions=existing.filter(e=>ids.includes(e.id));
- const valid=events.every(e=>e.id?.startsWith(candidatePlace.id+"_")&&e.type==="historical_event"&&e.placeSpecific===true&&e.physicalEventAtPlace===true&&Number.isInteger(e.year)&&e.date?.startsWith(String(e.year)+"-")&&e.source_urls?.length>=2&&e.imageMeta?.disclosure&&e.imageMeta?.rightsBasis&&e.image);
- return {count:events.length,unique:new Set(ids).size===ids.length,collisions,valid,passed:events.length===2&&new Set(ids).size===2&&!collisions.length&&valid};
+export // Inventory contract for the expanded production batch. A future member is
+// allowed without editing a count here; the existing reviewed IDs must survive.
+const requiredCollectionMembers={
+  "sagene_kirke": {
+    "objects": [
+      "sagene_kirke_hollenbach_orgel",
+      "sagene_kirke_alterbilde"
+    ],
+    "productions": [
+      "sagene_kirke_lysvesper",
+      "sagene_kirke_orgelkonsert_tidebonn",
+      "sagene_kirke_innvielsesprosesjon_1891"
+    ]
+  },
+  "sagene_brannstasjon": {
+    "objects": [
+      "sagene_brannstasjon_vann_roykdykkerbil_ra41585",
+      "sagene_brannstasjon_brannlift_ra42508"
+    ]
+  },
+  "bjoelsen_skole": {
+    "objects": [
+      "bjoelsen_skole_matklokka",
+      "bjoelsen_skole_korpsbrev_1940"
+    ],
+    "productions": [
+      "bjoelsen_skole_skolestarterklubben",
+      "bjoelsen_skole_tiey",
+      "bjoelsen_skole_skolehageundervisning",
+      "bjoelsen_skole_korundervisning",
+      "bjoelsen_skole_korpsopplaering"
+    ]
+  },
+  "sagene_folkebad": {
+    "historical_events": [
+      "sagene_folkebad_apning_1900",
+      "sagene_folkebad_svommehall_1926",
+      "sagene_folkebad_stenging_2000",
+      "sagene_folkebad_skolesvomming_2021",
+      "sagene_folkebad_gjenapning_2025"
+    ]
+  }
+};
+export function auditCollectionInventory(activePlaces, targets, assetExists=exists) {
+ const families=["objects","productions","historical_events"];
+ const existing=new Set(activePlaces.flatMap(p=>families.flatMap(k=>(Array.isArray(p[k])?p[k]:[]).map(x=>x?.id).filter(Boolean))));
+ const seen=new Set(),errors=[],members=[];
+ for(const {id,source} of targets){
+  for(const k of families){
+   const rows=source[k]??[];
+   if(!Array.isArray(rows)){errors.push(id+":"+k+":not_array");continue;}
+   for(const required of requiredCollectionMembers[id]?.[k]||[])if(!rows.some(x=>x.id===required))errors.push("missing_existing:"+required);
+   for(const row of rows){
+    const rid=row?.id;
+    if(typeof rid!=="string"||!rid.startsWith(id+"_")||existing.has(rid)||seen.has(rid))errors.push("identity_or_collision:"+rid);
+    seen.add(rid);
+    const meta=row?.imageMeta;
+    const sourceCount=new Set((Array.isArray(row?.source_urls)?row.source_urls:[]).filter(u=>typeof u==="string"&&/^https:\/\//.test(u))).size;
+    const media=Boolean(row?.image&&assetExists(row.image)&&meta?.source&&meta?.credit&&meta?.license&&(meta?.licenseUrl||meta?.rightsBasis));
+    const illustration=row?.imageKind==="illustration"||meta?.mediaType==="editorial_illustration";
+    if(!media||illustration&&!meta?.disclosure)errors.push("image_provenance:"+rid);
+    if(row?.placeSpecific!==true||!row?.desc||!sourceCount)errors.push("member_content:"+rid);
+    if(k==="objects"&&(row.physicalObject!==true||!row.why_here||!row.whereToFind||sourceCount<2))errors.push("object_evidence:"+rid);
+    if(k==="historical_events"&&(row.type!=="historical_event"||row.physicalEventAtPlace!==true||!Number.isInteger(row.year)||(row.date!==undefined&&!new RegExp("^"+row.year+"-\\d{2}-\\d{2}$").test(row.date))||sourceCount<2))errors.push("event_evidence:"+rid);
+    members.push({placeId:id,family:k,id:rid,sourceCount,media,illustration});
+   }
+  }
+ }
+ return {passed:!errors.length,errors,members,count:members.length,byFamily:Object.fromEntries(families.map(k=>[k,members.filter(x=>x.family===k).length]))};
 }
 
 // Disposable Brands overlay. The church's prior two memberships are preserved;
@@ -450,19 +513,11 @@ function main(){
    if(p.frontImage)ensure(exists(p.frontImage)&&p.frontImageMeta?.sourceSha256&&p.frontImageMeta.sourceSha256!==p.imageMeta.sourceSha256,"invalid independent front "+id);
    targets.push({id,cat,file,source:p,sourceHash:digest("data/"+file)});
   }
-  const folkebad=targets.find(t=>t.id==="sagene_folkebad").source;
   const activePlaces=manifest.files.flatMap(f=>{const p=read("data/"+f);return Array.isArray(p)?p:Array.isArray(p?.places)?p.places:[p]});
   report.stages.churchObjectIdentity=auditChurchObjects(activePlaces,targets.find(t=>t.id==="sagene_kirke").source);
   ensure(report.stages.churchObjectIdentity.passed,"church Object identity or provenance");
-  const program=targets.find(t=>t.id==="bjoelsen_skole").source.productions;
-  const productionHits=activePlaces.flatMap(p=>(Array.isArray(p.productions)?p.productions:[]).filter(x=>x.id===program[0].id).map(x=>p.id));
-  report.stages.schoolProgram={count:program.length,collisions:productionHits,sourceCount:program[0].source_urls.length,imagePresent:exists(program[0].image),disclosure:program[0].imageMeta.disclosure};
-  ensure(program.length===1&&!productionHits.length&&program[0].source_urls.length>=2&&exists(program[0].image)&&program[0].imageMeta.disclosure,"school program identity or image");
-  report.stages.historicalEventIdentity=auditHistoricalEventCandidates(activePlaces,folkebad);
-  ensure(report.stages.historicalEventIdentity.passed,"historical event identity or metadata");
-  for(const event of folkebad.historical_events){
-   ensure(exists(event.image),"missing event image "+event.id);
-  }
+  report.stages.collectionInventory=auditCollectionInventory(activePlaces,targets);
+  ensure(report.stages.collectionInventory.passed,"collection inventory: "+report.stages.collectionInventory.errors.join("; "));
   const oldPayloadHashes=new Map([...new Set(before.map(x=>x.id))].filter(id=>exists(payloadFor(id))).map(id=>[id,digest(payloadFor(id))]));
   const beforeManifest=fs.readFileSync(path.join(ROOT,MANIFEST),"utf8");
   manifest.files.push(...targets.map(x=>x.file));
