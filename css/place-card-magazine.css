@@ -15,7 +15,7 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
   overflow-wrap:anywhere;
 }
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
-  .pc-sheet-intro #pcDesc {
+  :is(.pc-sheet-intro,.pc-sheet-canonical-about) #pcDesc {
   font-family:var(--pc-editorial-display);
   font-size:clamp(19px,2.3vw,25px);
   line-height:1.48;
@@ -155,7 +155,7 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
 /* Compact one-column reading on phones, preserving the original media order. */
 @media (max-width:739px) {
   body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
-    .pc-sheet-intro #pcDesc {
+    :is(.pc-sheet-intro,.pc-sheet-canonical-about) #pcDesc {
     font-size:19px;
     line-height:1.5;
   }
