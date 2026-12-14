@@ -1344,7 +1344,7 @@
       const src = MAP.getSource(SRC);
       if (src && REQUIRED_PLACE_LAYERS.every((id) => MAP.getLayer(id))) {
         src.setData(fc);
-        if (typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(L_OVERVIEW_DOTS, "visibility", favoriteSymbolMode() || isBadgeMarkerMode() ? "none" : "visible");
+        if (typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(L_OVERVIEW_DOTS, "visibility", favoriteSymbolMode() ? "none" : "visible");
         updateNativeDetailDotSizes();
         for (const layer of [L_DOTS, L_GLOW, L_LAB, L_AREA_LAB]) {
           if (MAP.getLayer(layer) && typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(
@@ -1361,7 +1361,7 @@
       updateNativeDetailDotSizes();
       MAP.addLayer({
         id: L_OVERVIEW_DOTS,
-        layout: { visibility: favoriteSymbolMode() || isBadgeMarkerMode() ? "none" : "visible" },
+        layout: { visibility: favoriteSymbolMode() ? "none" : "visible" },
         maxzoom: PLACE_DETAIL_MIN_ZOOM,
         filter: PLACE_DETAIL_LOD_FILTER,
         type: "circle",

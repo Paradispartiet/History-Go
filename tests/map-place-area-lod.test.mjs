@@ -423,7 +423,8 @@ test("overview dots cover detail places below 9.8 independently of touch rendere
     assert.match(layer, /filter: PLACE_DETAIL_LOD_FILTER/);
     assert.match(layer, /"circle-radius": \["interpolate", \["linear"\], \["zoom"\], 0, 2\.2/);
     assert.doesNotMatch(layer, /useNativeTouchDetailMarkers/);
-    assert.match(layer, /favoriteSymbolMode\(\) \|\| isBadgeMarkerMode\(\)/);
+    assert.match(layer, /favoriteSymbolMode\(\) \? "none" : "visible"/);
+    assert.doesNotMatch(layer, /isBadgeMarkerMode/);
     assert.match(code, /setLayoutProperty\(L_OVERVIEW_DOTS, "visibility"/);
   }
 });

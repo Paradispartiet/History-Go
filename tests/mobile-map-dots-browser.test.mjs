@@ -65,6 +65,7 @@ try {
           queryRenderedFeatures() { return []; }
           getLayer(id) { return this.layers.get(id) || null; }
           addLayer(obj) { this.layers.set(obj.id, obj); }
+          setLayoutProperty(id, key, value) { this.layers.get(id).layout[key] = value; }
           removeLayer(id) { this.layers.delete(id); }
           getSource(id) { return this.sources.get(id) || null; }
           addSource(id, config) {
@@ -252,6 +253,8 @@ try {
     const overview = await page.evaluate(() => {
       const map = window.__testMap;
       const result = [];
+      for (const mode of ["badges", "dots"]) {
+      window.HGMap.setMarkerMode(mode);
       for (const zoom of [0, 2, 5, 8, 9.79, 9.8, 12]) {
         map.zoom = zoom;
         map.emit("zoom");
@@ -259,12 +262,14 @@ try {
         window.HGMap.refreshMarkers();
         const layer = map.getLayer("hg-places-overview-dots");
         const source = map.getSource("hg-places");
-        result.push({ zoom, visible: layer.layout.visibility === "visible" && zoom < layer.maxzoom, filter:layer.filter, hasDetail:source.data.features.some(f=>f.properties.id==="torggata") });
+        result.push({ mode, zoom, visible: layer.layout.visibility === "visible" && zoom < layer.maxzoom, filter:layer.filter, hasDetail:source.data.features.some(f=>f.properties.id==="torggata") });
+      }
       }
       return result;
     });
+    assert.equal(overview.length, 14);
     for (const level of overview) {
-      assert.equal(level.visible, level.zoom < 9.8, "overview/detail handover at " + level.zoom);
+      assert.equal(level.visible, level.zoom < 9.8, "overview/detail handover in " + level.mode + " at " + level.zoom);
       assert.equal(level.hasDetail,true,"isolated detail stays in source");
       assert.deepEqual(level.filter,["==",["get","mapLod"],"detail"]);
     }
