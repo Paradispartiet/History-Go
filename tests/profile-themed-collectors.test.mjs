@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('nine unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 9);
+test('thirteen unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 13);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -324,4 +324,23 @@ test('final photo review keeps every accepted candidate and hash lock',()=>{
     const old=prior.items.find(item=>item.id===row.id);
     if(old.decision==='accept_candidate')assert.equal(row.cardSha256,old.cardSha256);
   }
+});
+
+test('four new curated collections reuse real places and exclude similarly named non-members',()=>{
+  const expected={parker:24,broer:7,biblioteker:4,teatre:48};
+  for(const [id,count] of Object.entries(expected)){
+    assert.equal(rows(id).length,count);
+    assert.equal(new Set(rows(id).map(row=>row.place.id)).size,count);
+  }
+  assert.ok(!rows('broer').some(row=>row.place.id==='stamford_bridge_london'));
+  assert.ok(!rows('parker').some(row=>row.place.id==='raufoss_industripark_ammunisjon'));
+  assert.ok(!rows('biblioteker').some(row=>row.place.id==='framtidsbiblioteket_nordmarka'));
+  assert.ok(!rows('teatre').some(row=>row.place.id==='nationaltheatret_stasjon'));
+  assert.ok(!rows('teatre').some(row=>row.place.id==='det_andre_teatret_intimscenen'));
+  assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
+});
+test('thematic directory groups partition every collector exactly once',()=>{
+  const expected={historie:4,kultur:4,by_natur:4,idrett:1};
+  for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
+  assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
 });
