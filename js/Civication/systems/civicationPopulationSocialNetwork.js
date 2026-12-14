@@ -1274,6 +1274,7 @@ function conditionalSportBudgets(input){
  const stipend="https://olympiatoppen.no/for-stipendutovere/stotteordninger/generell-informasjon-om-stipendstotte/";
  // All cost scenarios are authored sensitivity inputs, not quotes or actual expenditure.
  // Employee medians are conditional group comparisons, never individual contracts.
+ /** @type {Array<[string,string,string,string,string,number|null,string|null,number[]]>} */
  const specs=[
   ["001","Mosjonist","sport_utover","Løping","recreation_cost_only",null,null,[300,800,1600]],
   ["002","Klubbspiller","sport_utover","Fotball","club_contract_unknown",null,null,[400,1000,2500]],
@@ -1329,6 +1330,53 @@ function conditionalTrainingBudgets(input){
   rows.push({candidate_id:spec.id,name:candidate.name,role:spec.role,kind:spec.kind,position_code:spec.code,source:spec.source,tariff_source:spec.code?tariff:null,reference_year:2026,checked_on:"2026-12-14",full_time_annual_range_ore:range?range.map(n=>n*100):null,comparison,apprentice_percent_by_halfyear:spec.kind==="apprentice_progression"?[30,40,50,80]:null,apprentice_qualified_start_salary_ore:null,apprentice_halfyear:null,hourly_rate_ore:null,approved_hours:null,hourly_hours_scenarios:spec.kind==="hourly_contract"?[10,20,40]:null,doctoral_annual_progression_percent:spec.code==="1017"?3:null,doctoral_progression_max_years:spec.code==="1017"?4:null,actual_employment_percent:null,actual_contract_confirmed:false,actual_net_ore:null,booked_income_ore:0,partial_household_cost_ore:household.monthly.partial_total_ore,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false});
  }
  return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
+function populationActivityBudgets(input){
+ const {rows,config,first,second,clockMinute,enabled}=input||{};
+ if(enabled!==true||!Array.isArray(rows)||!first?.ok||!second?.ok||!Number.isSafeInteger(clockMinute)||clockMinute<27360||clockMinute>72000)return null;
+ // Reuse the established six meal rehearsals exactly; do not debit them a second time.
+ const prior=new Map();
+ if(clockMinute>=41760){
+  const a=rehearsalFood({config,monthlyHouseholds:first,clockMinute,enabled});
+  const b=expandedFood({config,expanded:second,clockMinute,enabled});
+  if(!a?.ok||!b?.ok)return null;
+  for(const l of [...a.rows,...b.rows])prior.set(l.candidate_id,l);
+ }
+ const result=[];
+ for(const row of rows){
+  const monthly=row.monthly;
+  if(!monthly){
+   result.push({candidate_id:row.candidate_id,name:row.name,kind:"funding_unresolved",food_ceiling_ore:null,leisure_ceiling_ore:null,transport_ticket_paid:null,food:null,live_activation:false,persist:false,charge_player:false});
+   continue;
+  }
+  let ledger=prior.get(row.candidate_id);
+  if(!ledger){
+   const requests=[];
+   // Bounded authored seven-day meal rehearsal, not an inferred diet or full month.
+   for(let d=0;d<7;d++)for(const [i,offset] of [480,780,1140].entries()){
+    const recipe=i===0?"oats-with-milk":i===1?"pasta-lentils-carrot":"rice-lentils-tomato-onion";
+    requests.push({id:row.candidate_id+":activity_meal:"+d+":"+i,candidate_id:row.candidate_id,mode:"fictional_test_only",reviewed:true,minute:41760+d*1440+offset,recipe_ids:[...new Set([recipe,i===0?"oats-with-milk":"pasta-tomato-onion"])]});
+   }
+   ledger=foodLedger({config,monthly,requests,clockMinute,enabled});
+  }
+  if(!ledger?.ok||ledger.candidate_id!==row.candidate_id||ledger.clockMinute!==clockMinute)return null;
+  result.push({candidate_id:row.candidate_id,name:row.name,kind:"simulated_cash",food_ceiling_ore:ledger.food_available_ore,leisure_ceiling_ore:ledger.discretionary_ceiling_ore,transport_ticket_paid:monthly.entries.some(e=>e.id.endsWith(":transport")&&e.status==="simulated_paid"),food:ledger,live_activation:false,persist:false,charge_player:false});
+ }
+ return {rows:result,mode:"fictional_test_only",clockMinute,live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
+function activityAffordability(input){
+ const {budget,category,priceOre,priceReviewed,enabled}=input||{};
+ if(enabled!==true||!budget||budget.live_activation!==false||!["restaurant","culture","social","transport","free"].includes(category))return null;
+ const base={candidate_id:budget.candidate_id,category,live_activation:false,persist:false,charge_player:false,send_invitation:false,booking_confirmed:false};
+ if(priceReviewed!==true||!Number.isSafeInteger(priceOre)||priceOre<0)return {...base,status:"price_unverified"};
+ if(category==="free"&&priceOre!==0)return {...base,status:"price_unverified"};
+ if(priceOre===0)return {...base,status:"no_price_barrier",price_ore:0};
+ if(budget.kind!=="simulated_cash")return {...base,status:"funding_unresolved",price_ore:priceOre};
+ const ceiling=category==="restaurant"?budget.food_ceiling_ore:budget.leisure_ceiling_ore;
+ if(!Number.isSafeInteger(ceiling)||ceiling<0)return null;
+ return {...base,status:priceOre<=ceiling?"within_simulated_budget":"insufficient_simulated_budget",price_ore:priceOre,ceiling_ore:ceiling};
 }
 /** @param {any} input */
 function populationEconomicRegistry(input){
@@ -1522,7 +1570,9 @@ function populationEconomicRegistry(input){
   counts[category]=(counts[category]||0)+1;
   return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:reviewHolds.find(x=>x.candidate_id===p.candidate_id)?.reason||"conditional_reference_not_booked"};
  });
- return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,review_holds:reviewHolds,modeled_count:profiles.size+conditionalIds.size,conditional_count:conditionalIds.size,review_hold_count:reviewHolds.length,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ const activityBudgets=populationActivityBudgets({rows,config,first,second,clockMinute,enabled});
+ if(!activityBudgets)return fail("activity_budget_unavailable");
+ return {ok:true,rows,counts,activity_budgets:activityBudgets,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,review_holds:reviewHolds,modeled_count:profiles.size+conditionalIds.size,conditional_count:conditionalIds.size,review_hold_count:reviewHolds.length,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
-return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
+return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,activityAffordability,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });

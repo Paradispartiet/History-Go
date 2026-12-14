@@ -277,6 +277,14 @@ function refresh(){
      const coverage=doc.createElement("p");coverage.id="civiPopulationEconomicCoverage";coverage.textContent=r.modeled_count+" av "+r.total+" har lønns- eller betinget budsjettmodell. "+r.review_hold_count+" profiler har eksplisitt avklaringsbehov.";section.appendChild(coverage);
      for(const h of r.review_holds){const p=doc.createElement("p");p.dataset.npcReviewHold=h.candidate_id;p.textContent=h.name+": "+h.reason+" Betingede delutgifter "+(h.partial_household_cost_ore/100).toFixed(2)+" kr/mnd. Ingen inntekt bokført.";if(h.source){const a=doc.createElement("a");a.href=h.source;a.textContent=" Kilde";a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);}section.appendChild(p);}
     }
+    if(r.activity_budgets){
+     const heading=doc.createElement("h6");heading.textContent="Daglig kjøpekraft – mat og aktivitetsbudsjett";section.appendChild(heading);
+     const count=doc.createElement("p");count.id="civiPopulationActivityBudgetCount";count.textContent=r.activity_budgets.rows.filter(x=>x.kind==="simulated_cash").length+" simulerte kontantbudsjetter; "+r.activity_budgets.rows.filter(x=>x.kind==="funding_unresolved").length+" uten avklart disponibel inntekt.";section.appendChild(count);
+     for(const b of r.activity_budgets.rows){
+      const p=doc.createElement("p");p.dataset.npcActivityBudget=b.candidate_id;
+      p.textContent=b.name+": "+(b.kind==="simulated_cash"?"Mat tilgjengelig "+(b.food_ceiling_ore/100).toFixed(2)+" kr. Fritidsramme "+(b.leisure_ceiling_ore/100).toFixed(2)+" kr. "+b.food.completed_count+" simulerte måltider. Transportbillett "+(b.transport_ticket_paid?"simulert betalt":"ikke simulert betalt")+".":"Disponibel inntekt uavklart; betalte aktiviteter må avklares.")+" Ingen bestilling eller invitasjon sendt.";section.appendChild(p);
+     }
+    }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
    if(population.restaurantChoices?.ok){
