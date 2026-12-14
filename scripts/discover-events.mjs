@@ -16,7 +16,7 @@ function extractCandidates(html, source, existing) {
       const title=clean(node.name),start=node.startDate,end=node.endDate||"";
       const loc=Array.isArray(node.location)?node.location:[node.location];
       const atVenue=loc.some(l=>source.aliases.includes(norm(typeof l==="string"?l:l?.name)));
-      if(!title||!valid(start)|| (end&&(!valid(end)||Date.parse(end)<Date.parse(start)))||!atVenue){issues.push({title,reason:"incomplete_or_unmapped_event"});}
+      if(!title||!valid(start)|| (end&&(!valid(end)||Date.parse(end)<Date.parse(start)))||!atVenue){issues.push({title,reason:"incomplete_or_unmapped_event",details:[...(!title?["missing_title"]:[]),...(!valid(start)?["invalid_or_missing_start"]:[]),...(end&&(!valid(end)||Date.parse(end)<Date.parse(start))?["invalid_end"]:[]),...(!atVenue?["unmapped_venue"]:[])],venue_names:loc.map(l=>clean(typeof l==="string"?l:l?.name)).filter(Boolean).slice(0,8),start_value:typeof start==="string"?start.slice(0,80):null});}
       else {
         const status=typeof node.eventStatus==="string"?node.eventStatus.split(/[\/#]/).pop():"";
         const key=JSON.stringify([norm(title),start,end,status]);if(!seen.has(key)){
@@ -24,7 +24,7 @@ function extractCandidates(html, source, existing) {
           const matches=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title)&&datesEqual(e.start,start));
           const sameTitle=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title));
           let action=matches.length>1?"ambiguous_match":matches.length===1?(status==="EventCancelled"?"cancellation_review":status==="EventPostponed"||status==="EventRescheduled"||status==="EventMovedOnline"?"schedule_review":end&&!datesEqual(matches[0].end,end)?"end_change_review":"matched"):(sameTitle.length||["EventCancelled","EventPostponed","EventRescheduled","EventMovedOnline"].includes(status)?"schedule_review":"new_candidate");
-          candidates.push({action,existing_id:matches.length===1?matches[0].id:null,place_id:source.place_id,title,start,end,source_url:source.url,structured_status:status});
+          candidates.push({action,existing_id:matches.length===1?matches[0].id:null,place_id:source.place_id,title,start,end,source_url:source.url,structured_status:status,event_type:types(node["@type"]).find(t=>t!=="Event")||"Event"});
         }
       }
     }
@@ -78,7 +78,7 @@ function consolidate(results){
     groups.get(key).push(c);
   }
   return [...groups.values()].map(items=>{
-    const distinct=new Set(items.map(c=>JSON.stringify([c.action,c.existing_id,date(c.end),c.structured_status])));
+    const distinct=new Set(items.map(c=>JSON.stringify([c.action,c.existing_id,date(c.end),c.structured_status,c.event_type])));
     return {...items[0],action:distinct.size>1?"conflicting_evidence_review":items[0].action,source_urls:[...new Set(items.map(c=>c.source_url))].sort(),observations:items};
   });
 }
