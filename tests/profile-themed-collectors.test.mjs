@@ -86,3 +86,21 @@ test('pending church source records and production queue agree',()=>{
   assert.equal(JSON.stringify(q.productionCandidates.map(row=>row.id)),JSON.stringify(def.pendingEntries.map(row=>row.id)));
   assert.ok(q.productionCandidates.every(row=>row.source.startsWith('https://snl.no/') && row.requiredBeforeActivation.length===6));
 });
+
+test('first content batch remains staged and all questions trace to source claims',()=>{
+  const q=JSON.parse(read('docs/collections/stave-church-production-queue.json'));
+  const batch=JSON.parse(read('docs/collections/stave-church-content-batch-01.json'));
+  assert.equal(batch.scope,'research_only_not_live_place_data');
+  assert.equal(batch.candidates.length,3);
+  for (const candidate of batch.candidates) {
+    assert.ok(q.productionCandidates.some(row=>row.id===candidate.id && row.contentDraft));
+    assert.equal(candidate.releaseStatus,'research_candidate_not_live');
+    assert.equal(candidate.quizDraft.length,5);
+    for(const question of candidate.quizDraft) {
+      const claim=candidate.claims.find(row=>row.id===question.claimId);
+      assert.ok(claim && candidate.sources.some(source=>source.id===claim.sourceId));
+      assert.equal(new Set(question.options).size,3);
+      assert.ok(Number.isInteger(question.correctIndex) && question.correctIndex>=0 && question.correctIndex<3);
+    }
+  }
+});
