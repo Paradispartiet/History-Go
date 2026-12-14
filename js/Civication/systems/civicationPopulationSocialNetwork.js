@@ -1472,6 +1472,26 @@ function populationEconomicRegistry(input){
   if(!row.ok)return fail("phase83_projection_unavailable");
   profiles.set(spec.candidate_id,row);
  }
+ // Phase 84: remaining defensible broad comparisons; unknown employment terms remain explicit.
+ const phase84=[
+  {"candidate_id":"candidate_private_b02_012","role":"Ingeniør","occupation_code":"3119","reference_label":"Andre ingeniører","gross_monthly_nok":68780,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/andre-ingeniorer"},
+  {"candidate_id":"candidate_private_b02_022","role":"Bygningsarbeider","occupation_code":"9313","reference_label":"Hjelpearbeidere i bygg (lavere kompetansescenario)","gross_monthly_nok":43690,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/hjelpearbeidere-i-bygg"},
+  {"candidate_id":"candidate_academic_b03_003","role":"Forskningsassistent","occupation_code":"2633","reference_label":"Rådgivere/forskere, humanistiske fag","gross_monthly_nok":58380,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/radgivere-forskere-humanistiske-fag"},
+  {"candidate_id":"candidate_academic_b03_009","role":"Seniorforsker","occupation_code":"2632","reference_label":"Rådgivere/forskere, samfunnsvitenskap (samfunnsgeografi som scenario)","gross_monthly_nok":68360,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/radgivere-forskere-samfunnsvitenskap"},
+  {"candidate_id":"candidate_health_b04_013","role":"Aktivitetsleder (omsorgsarbeid)","occupation_code":"3412","reference_label":"Miljøarbeidere innen sosiale fagfelt","gross_monthly_nok":52680,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/miljoarbeidere-innen-sosiale-fagfelt"},
+  {"candidate_id":"candidate_culture_b06_003","role":"Formidler","occupation_code":"2355","reference_label":"Andre lærere i estetiske fag (kunstpedagogisk sammenligning)","gross_monthly_nok":50970,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrkesgruppe/undervisningsyrker-23"},
+  {"candidate_id":"candidate_culture_b06_012","role":"Redaksjonsmedarbeider","occupation_code":"2641","reference_label":"Forfattere mv. (manusarbeid som sammenligning)","gross_monthly_nok":66300,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/forfattere-mv"},
+  {"candidate_id":"candidate_culture_b06_013","role":"Redaktør (bok)","occupation_code":"2641","reference_label":"Forfattere mv. (bokredaksjon som sammenligning)","gross_monthly_nok":66300,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/forfattere-mv"}
+ ];
+ for(const spec of phase84){
+  const candidate=people.find(p=>p.candidate_id===spec.candidate_id);
+  if(!candidate||candidate.occupation!==spec.role||profiles.has(spec.candidate_id))return fail("phase84_role_mismatch");
+  const profile={...spec,reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025,checked_on:"2026-12-14",pay_day:15,opening_ore:spec.rooms===1?1500000:2000000};
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:spec.rooms,householdId:"one_adult"}});
+  const row=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!row.ok)return fail("phase84_projection_unavailable");
+  profiles.set(spec.candidate_id,row);
+ }
  const conditionalBudgets=conditionalEducationPensionBudgets(input);
  if(!conditionalBudgets)return fail("conditional_budget_unavailable");
  const variableBudgets=conditionalBusinessBenefitBudgets(input);
@@ -1482,15 +1502,27 @@ function populationEconomicRegistry(input){
  if(!sportBudgets)return fail("sport_budget_unavailable");
  const trainingBudgets=conditionalTrainingBudgets(input);
  if(!trainingBudgets)return fail("training_budget_unavailable");
+ const conditionalIds=new Set([...conditionalBudgets.rows,...variableBudgets.rows,...officeBudgets.rows,...sportBudgets.rows,...trainingBudgets.rows].map(r=>r.candidate_id));
+ const reviewSpecs=[{"id":"candidate_private_b02_013","role":"Prosjektleder","reason":"Bransje, prosjektansvar og stillingsnivå må fastsettes.","source":null},{"id":"candidate_academic_b03_002","role":"Laboratorieassistent","reason":"Kjemilaboratorium: kvalifikasjonsnivå, teknikeroppgaver og stillingskode må fastsettes.","source":null},{"id":"candidate_academic_b03_007","role":"Forsker","reason":"Informatikk: forskerstilling, institusjon og stillingskode må fastsettes.","source":null},{"id":"candidate_health_b04_008","role":"Lege i spesialisering","reason":"Helseforetak og gjennomført spesialiseringstid må fastsettes; lokale minstelønnssatser varierer.","source":"https://www.legeforeningen.no/jus-og-arbeidsliv/avtaler-for/leger-ansatt-pa-sykehus/offentlige-sykehus/minimumslonn-sykehus/"},{"id":"candidate_health_b04_017","role":"Fagansvarlig","reason":"Grunnutdanning, fagansvar og eventuell lederfunksjon må fastsettes.","source":null},{"id":"candidate_culture_b06_002","role":"Gallerimedarbeider","reason":"Publikumsservice, salg eller kuratoroppgaver og stillingsprosent må fastsettes.","source":null},{"id":"candidate_private_b02_007","role":"Pensjonert lærer","reason":"61 år: faktisk finansieringsgrunnlag, opptjening og fødselsdato må avklares; ingen alderspensjon antas.","source":"https://www.nav.no/alderspensjon"}];
+ const reviewHolds=[];
+ for(const spec of reviewSpecs){
+  const candidate=people.find(p=>p.candidate_id===spec.id&&p.occupation===spec.role);
+  if(!candidate||profiles.has(spec.id)||conditionalIds.has(spec.id))return fail("review_hold_mismatch");
+  const house=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
+  if(!house.ok)return fail("review_hold_household_unavailable");
+  reviewHolds.push({candidate_id:spec.id,name:candidate.name,role:spec.role,reason:spec.reason,source:spec.source,partial_household_cost_ore:house.monthly.partial_total_ore,actual_income_ore:null,booked_income_ore:0,mode:"review_hold_only",live_activation:false,persist:false,charge_player:false});
+ }
+ const reviewIds=new Set(reviewHolds.map(x=>x.candidate_id));
+ if(people.some(p=>Number(profiles.has(p.candidate_id))+Number(conditionalIds.has(p.candidate_id))+Number(reviewIds.has(p.candidate_id))!==1))return fail("coverage_partition_mismatch");
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
   const category=p.candidate_id.startsWith("candidate_sport_")?"sport_income_review":/^Pensjonert /.test(role)?"pension_review":/^(Masterstudent|Student i )/.test(role)?"student_finance_review":role==="Arbeidssøker"?"benefit_eligibility_review":/^(Selvstendig |Billedkunstner$|Utøvende musiker$|Forfatter$)/.test(role)?"self_employment_review":/^(Stortingsrepresentant|Ordfører|Statssekretær|Statsråd|Statsminister)/.test(role)?"public_office_review":/^(Lærling|Studentassistent|Stipendiat|Postdoktor)/.test(role)?"training_contract_review":"employment_reference_review";
   const status=projected?"projected_reference":"unresolved";
   counts[category]=(counts[category]||0)+1;
-  return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:"income_and_household_scenario_not_reviewed"};
+  return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:reviewHolds.find(x=>x.candidate_id===p.candidate_id)?.reason||"conditional_reference_not_booked"};
  });
- return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,review_holds:reviewHolds,modeled_count:profiles.size+conditionalIds.size,conditional_count:conditionalIds.size,review_hold_count:reviewHolds.length,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
 return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });

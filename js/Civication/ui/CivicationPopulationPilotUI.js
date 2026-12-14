@@ -272,6 +272,11 @@ function refresh(){
       const link=doc.createElement("a");link.href=row.source;link.textContent=" Kilde";link.target="_blank";link.rel="noopener noreferrer";p.appendChild(link);section.appendChild(p);
      }
     }
+    if(r.review_holds){
+     const heading=doc.createElement("h6");heading.textContent="Kartlagte profiler med uavklart inntektsgrunnlag";section.appendChild(heading);
+     const coverage=doc.createElement("p");coverage.id="civiPopulationEconomicCoverage";coverage.textContent=r.modeled_count+" av "+r.total+" har lønns- eller betinget budsjettmodell. "+r.review_hold_count+" profiler har eksplisitt avklaringsbehov.";section.appendChild(coverage);
+     for(const h of r.review_holds){const p=doc.createElement("p");p.dataset.npcReviewHold=h.candidate_id;p.textContent=h.name+": "+h.reason+" Betingede delutgifter "+(h.partial_household_cost_ore/100).toFixed(2)+" kr/mnd. Ingen inntekt bokført.";if(h.source){const a=doc.createElement("a");a.href=h.source;a.textContent=" Kilde";a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);}section.appendChild(p);}
+    }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
    if(population.restaurantChoices?.ok){
