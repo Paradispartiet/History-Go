@@ -774,12 +774,13 @@
   function collectorCoverage(def, rows) {
     return def.target ? rows.length+" av "+def.target+" steder tilgjengelig i History Go" : "Pilotregister · "+rows.length+" steder";
   }
-  function collectorCards(state) {
+  function collectorCards(state, personal = false) {
     return COLLECTORS.map(def => {
       const rows = collectorRows(def,state.places,state.visited,state.groundVisits);
       const done = collectorProgress(rows);
       const target = collectorTarget(def, rows);
-      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span><strong>${esc(def.label)}</strong><span>${done} av ${target} besøkt</span><small>${esc(collectorCoverage(def,rows))}</small><progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress></button>`;
+      if (personal && !done) return "";
+      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(rows.filter(row=>row.visited).map(row=>row.place.name||row.place.id).join(" · ")) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
     }).join("");
   }
   function removeCollectorMap() {
@@ -803,13 +804,13 @@
       collectorMap.invalidateSize();
     } catch { removeCollectorMap(); container.hidden=true; }
   }
-  function openCollector(def) {
+  function openCollector(def, personal = false) {
     const state=collectorState();
     const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
     const done=collectorProgress(rows);
     const goal=collectorTarget(def,rows);
     const available = new Set(rows.map(row=>row.place.id));
-    const pending=(def.pendingEntries || []).filter(entry=>!available.has(entry.id));
+    const pending=personal ? [] : (def.pendingEntries || []).filter(entry=>!available.has(entry.id));
     if (!collectorDialog) {
       collectorDialog=document.createElement("dialog");
       collectorDialog.className="hg-collector-dialog";
@@ -817,7 +818,13 @@
       collectorDialog.addEventListener("close",removeCollectorMap);
       document.body.append(collectorDialog);
     }
-    collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${esc(def.description)} · ${done} av ${goal} steder besøkt · ${esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
+    collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${personal ? done+" steder i din samling" : esc(def.description)+" · "+done+" av "+goal+" steder besøkt · "+esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
+    if(personal){
+      collectorDialog.querySelector("progress")?.remove();
+      collectorDialog.querySelector(".hg-collector-filters")?.remove();
+      const legend=collectorDialog.querySelector(".muted");
+      if(legend) legend.textContent="Kart og liste viser bare dine besøkte steder.";
+    }
     const target=collectorDialog.querySelector("[data-collector-list]");
     const map=collectorDialog.querySelector(".hg-collector-map");
     function filter(mode) {
@@ -828,11 +835,11 @@
       collectorDialog.querySelectorAll("[data-collector-filter]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.collectorFilter===mode)));
       drawCollectorMap(map,visible);
     }
-    if (def.source) { const link=document.createElement("a"); link.href=def.source; link.textContent="Kilde til samlingsmålet: Riksantikvaren"; link.target="_blank"; link.rel="noopener noreferrer"; collectorDialog.append(link); }
+    if (!personal && def.source) { const link=document.createElement("a"); link.href=def.source; link.textContent="Kilde til samlingsmålet: Riksantikvaren"; link.target="_blank"; link.rel="noopener noreferrer"; collectorDialog.append(link); }
     collectorDialog.querySelector("[data-close-collector]").addEventListener("click",()=>collectorDialog.close());
     collectorDialog.querySelectorAll("[data-collector-filter]").forEach(btn=>btn.addEventListener("click",()=>filter(btn.dataset.collectorFilter)));
     if (!collectorDialog.open) collectorDialog.showModal();
-    filter("all");
+    filter(personal ? "visited" : "all");
   }
   function renderThemedCollectors() {
     const state=collectorState();
@@ -845,22 +852,71 @@
         section=document.createElement("section");
         section.className="profile-section hg-themed-collectors";
         section.setAttribute("data-themed-collectors","1");
-        section.innerHTML='<div class="section-head"><h2>Mine samlinger</h2><span class="section-meta">Tematiske stedssamlinger</span></div><div class="hg-collector-grid" data-collector-grid></div>';
+        section.innerHTML='<div class="section-head"><h2>Mine stedssamlinger</h2><a class="link-small" href="index.html?exploreCollections=1">Utforsk alle samlinger →</a></div><div class="hg-collector-grid" data-collector-grid></div>';
         const anchor=panel.querySelector(panelId==="oversikt"?"[data-personal-collection-hero]":"[data-collection-overview]");
         if(anchor) anchor.after(section); else panel.prepend(section);
         section.addEventListener("click",event=>{
           const button=event.target instanceof Element ? event.target.closest("[data-collector-id]") : null;
           const def=COLLECTORS.find(item=>item.id===button?.getAttribute("data-collector-id"));
-          if(def) openCollector(def);
+          if(def) openCollector(def,true);
         });
       }
       const grid=section.querySelector("[data-collector-grid]");
-      const html=ready?collectorCards(state):'<p class="muted">'+(collectorPlaces===null?"Henter registrerte steder …":"Stedsregisteret er ikke tilgjengelig akkurat nå.")+'</p>';
+      const html=ready?(collectorCards(state,true)||'<p class="muted">Ingen samlede steder ennå. Finn din første samling i Utforsk.</p>'):'<p class="muted">'+(collectorPlaces===null?"Henter registrerte steder …":"Stedsregisteret er ikke tilgjengelig akkurat nå.")+'</p>';
       if(grid && collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
     }
     if(!ready && !collectorLoading && collectorPlaces===null && global.DataHub?.loadPlacesBase){
       collectorLoading=Promise.resolve().then(()=>global.DataHub.loadPlacesBase()).then(rows=>{collectorPlaces=Array.isArray(rows)?rows:[];},()=>{collectorPlaces=[];}).finally(renderThemedCollectors);
     }
+  }
+
+  let directory = null;
+  function renderExploreDirectory() {
+    if (!directory?.open) return;
+    const grid=directory.querySelector("[data-explore-collector-grid]");
+    if (!grid) return;
+    const state=collectorState();
+    const html=state.places.length?collectorCards(state):'<p role="status">Henter samlinger og steder …</p>';
+    if(collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
+    const search=directory.querySelector("input");
+    const query=s(search?.value).toLocaleLowerCase("nb");
+    let count=0;
+    grid.querySelectorAll("[data-collector-id]").forEach(node=>{
+      if (!(node instanceof HTMLElement)) return;
+      node.hidden=Boolean(query)&&!s(node.textContent).toLocaleLowerCase("nb").includes(query);
+      if(!node.hidden) count++;
+    });
+    const result=directory.querySelector("[data-explore-collector-count]");
+    if(result)result.textContent=state.places.length?count+" av "+COLLECTORS.length+" samlinger":"";
+  }
+  function openExploreDirectory() {
+    if(!directory){
+      directory=document.createElement("dialog");
+      directory.className="hg-collector-dialog hg-explore-directory";
+      directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.addEventListener("input",renderExploreDirectory);
+      directory.addEventListener("click",event=>{
+        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory]") : null;
+        if(!button)return;
+        if(button.hasAttribute("data-close-directory")){directory.close();return;}
+        const def=COLLECTORS.find(item=>item.id===button.getAttribute("data-collector-id"));
+        if(def) openCollector(def,false);
+      });
+      document.body.append(directory);
+    }
+    if(!directory.open) directory.showModal();
+    renderExploreDirectory();
+    if(!collectorState().places.length && !collectorLoading && global.DataHub?.loadPlacesBase){
+      collectorLoading=Promise.resolve().then(()=>global.DataHub.loadPlacesBase()).then(rows=>{collectorPlaces=Array.isArray(rows)?rows:[];},()=>{collectorPlaces=[];}).finally(()=>{collectorLoading=null;renderExploreDirectory();});
+    }
+  }
+  function installExploreEntry() {
+    const button=document.querySelector("[data-open-explore-collections]");
+    if(!button || button.hasAttribute("data-collections-bound"))return;
+    button.setAttribute("data-collections-bound","1");
+    button.addEventListener("click",openExploreDirectory);
+    if(new URLSearchParams(global.location.search).get("exploreCollections")==="1")openExploreDirectory();
   }
 
   function renderAll() {
@@ -883,6 +939,7 @@
 
   function boot() {
     renderAll();
+    installExploreEntry();
     global.setTimeout(renderAll, 300);
     global.setTimeout(renderAll, 1200);
   }
@@ -890,5 +947,7 @@
   global.HGPersonalCollectionV1 = { collectionCounts, buildRelationshipPaths, renderAll, openAhaCollection, collectorRows, getCollectorDefinitions: () => COLLECTORS.map(def => ({...def, ids: def.ids?.slice(), pendingEntries: def.pendingEntries?.map(entry=>({...entry}))})) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
-  global.addEventListener?.("updateProfile", () => global.setTimeout(renderAll, 0));
+  global.addEventListener?.("updateProfile", () => global.setTimeout(()=>{renderAll();renderExploreDirectory();}, 0));
+  global.addEventListener?.("hg:places-ready", renderExploreDirectory);
+  global.addEventListener?.("storage", renderExploreDirectory);
 })(window);
