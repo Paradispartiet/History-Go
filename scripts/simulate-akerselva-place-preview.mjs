@@ -262,6 +262,47 @@ function probeBrands(targets,activePlaces,oldPayloadHashes){
  return result;
 }
 
+// Reuse existing people via canonical secondary relations, not duplicate profiles.
+function probeReusedPeople(targets,oldPayloadHashes){
+ const relationFile="data/relations.json",original=fs.readFileSync(path.join(ROOT,relationFile));
+ const result={status:"temporary_secondary_relations",publication_allowed:false,targets:[]};
+ try{
+  const plan=read("docs/research/akerselva-nine-sites-20261210/people-reuse-v87.json"),rows=read(relationFile);
+  for(const rel of plan.relations){
+   ensure(!rows.some(r=>r.id===rel.id||(r.personId===rel.personId&&r.placeId===rel.placeId)),"relation already present "+rel.id);
+   const meta=plan.existingProfiles.find(x=>x.id===rel.personId),src=read(meta.file);
+   const person=(Array.isArray(src)?src:[src]).find(x=>x.id===rel.personId);
+   ensure(person?.placeId===meta.primaryAnchor&&person.places.includes(meta.primaryAnchor),"existing person anchor "+rel.personId);
+   ensure(targets.some(t=>t.id===rel.placeId)&&exists(meta.portrait),"relation target or candidate image "+rel.id);
+   rows.push(rel);
+  }
+  fs.writeFileSync(path.join(ROOT,relationFile),JSON.stringify(rows,null,2)+"\n");
+  const build=run(["run","place-open:build"]);ensure(build.status===0,"relation build");
+  const check=run(["run","place-open:check"]);ensure(check.status===0,"relation check");
+  for(const rel of plan.relations){
+   const p=read(payloadFor(rel.placeId)),people=(p.people||[]).filter(x=>x.id===rel.personId),links=(p.relations||[]).filter(x=>x.id===rel.id);
+   const exact=people.length===1&&links.length===1&&canonical(links[0])===canonical(rel);
+   result.targets.push({personId:rel.personId,placeId:rel.placeId,exact,portraitPresent:Boolean(people[0]?.image)});
+   ensure(exact,"secondary relation parity "+rel.id);
+  }
+  result.existingPayloadsPreserved=[...oldPayloadHashes].every(([id,hash])=>digest(payloadFor(id))===hash);
+  ensure(result.existingPayloadsPreserved,"existing payload changed by secondary link");
+  result.passed=result.targets.length===3;
+ }catch(e){result.passed=false;result.error=e.stack||String(e)}
+ finally{
+  fs.writeFileSync(path.join(ROOT,relationFile),original);
+  const restore=run(["run","place-open:build"]);
+  result.restored=restore.status===0&&fs.readFileSync(path.join(ROOT,relationFile)).equals(original)&&[...oldPayloadHashes].every(([id,hash])=>digest(payloadFor(id))===hash);
+ }
+ return result;
+}
+function auditChurchObjects(activePlaces,church){
+ const objects=church.objects||[],ids=objects.map(o=>o.id);
+ const collisions=activePlaces.flatMap(p=>(Array.isArray(p.objects)?p.objects:[]).filter(o=>ids.includes(o.id)).map(o=>({placeId:p.id,id:o.id})));
+ const members=objects.map(o=>({id:o.id,valid:o.physicalObject===true&&o.placeSpecific===true&&o.source_urls?.length>=2&&o.imageMeta?.sourcePage&&o.imageMeta?.licenseUrl&&exists(o.image)}));
+ return {count:objects.length,collisions,members,passed:objects.length===2&&new Set(ids).size===2&&!collisions.length&&members.every(x=>x.valid)};
+}
+
 function main(){
  ensure(process.env.GITHUB_ACTIONS==="true"&&process.env.AKERSELVA_DISPOSABLE_PREVIEW==="1"&&process.env.RUNNER_TEMP,"disposable CI only");
  const out=path.resolve(process.env.RUNNER_TEMP,"akerselva-place-preview");
@@ -281,6 +322,8 @@ function main(){
   }
   const folkebad=targets.find(t=>t.id==="sagene_folkebad").source;
   const activePlaces=manifest.files.flatMap(f=>{const p=read("data/"+f);return Array.isArray(p)?p:Array.isArray(p?.places)?p.places:[p]});
+  report.stages.churchObjectIdentity=auditChurchObjects(activePlaces,targets.find(t=>t.id==="sagene_kirke").source);
+  ensure(report.stages.churchObjectIdentity.passed,"church Object identity or provenance");
   report.stages.historicalEventIdentity=auditHistoricalEventCandidates(activePlaces,folkebad);
   ensure(report.stages.historicalEventIdentity.passed,"historical event identity or metadata");
   for(const event of folkebad.historical_events){
@@ -307,6 +350,7 @@ function main(){
    }
    report.technical_pass=report.stages.fagverkCuratedGate.passed===true&&report.targets.length===7&&report.targets.every(x=>["indexSourceMatches","identityMatches","sourceUnchanged","heroMatches","frontMatches","legacyCardImageAbsent","coordinatesPreserved","fagverkPreserved","objectsPreserved","historicalEventsPreserved"].every(k=>x[k]))&&!report.stages.existingPayloads.missing.length&&!report.stages.existingPayloads.changed.length;
    if(report.technical_pass){report.stages.brandsPreview=probeBrands(targets,activePlaces,oldPayloadHashes);report.technical_pass=report.stages.brandsPreview.passed&&report.stages.brandsPreview.restored;}
+   if(report.technical_pass){report.stages.reusedPeoplePreview=probeReusedPeople(targets,oldPayloadHashes);report.technical_pass=report.stages.reusedPeoplePreview.passed&&report.stages.reusedPeoplePreview.restored;}
    if(report.technical_pass){report.stages.peoplePreview=probePeople(targets,oldPayloadHashes);report.technical_pass=report.stages.peoplePreview.passed&&report.stages.peoplePreview.manifestRestored&&report.stages.peoplePreview.attributionsRestored;}
    if(!report.technical_pass)process.exitCode=1;
   }finally{fs.writeFileSync(path.join(ROOT,MANIFEST),beforeManifest)}

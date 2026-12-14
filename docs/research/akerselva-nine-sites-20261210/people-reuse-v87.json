@@ -1,0 +1,62 @@
+{
+  "schema": "akerselva_people_reuse_v1",
+  "status": "canonical_relation_candidates_not_activated",
+  "sourceEvidence": "docs/research/akerselva-nine-sites-20261210/people-objects-image-evidence-v18.json",
+  "priorVerifiedHead": "2d69c77a704deddc8d1b31d0b134f6d00fd01eff",
+  "priorPreviewRun": 49295734197,
+  "relations": [
+    {
+      "id": "rel_grunerbrua_karl_xii",
+      "type": "person_place",
+      "personId": "karl_xii",
+      "placeId": "grunerbrua",
+      "relation": "felttog_ved_tidligere_bro",
+      "year": 1716,
+      "source": "https://oslobyleksikon.no/side/Gr%C3%BCnerbrua"
+    },
+    {
+      "id": "rel_sagene_brannstasjon_leif_juster",
+      "type": "person_place",
+      "personId": "leif_juster",
+      "placeId": "sagene_brannstasjon",
+      "relation": "barndomshjem",
+      "source": "https://oslobyleksikon.no/side/Sagene_brannstasjon"
+    },
+    {
+      "id": "rel_sagene_folkebad_hagbarth_schytte_berg",
+      "type": "person_place",
+      "personId": "hagbarth_schytte_berg",
+      "placeId": "sagene_folkebad",
+      "relation": "arkitekt",
+      "source": "https://sagenefolkebad.no/historie"
+    }
+  ],
+  "existingProfiles": [
+    {
+      "id": "karl_xii",
+      "primaryAnchor": "akershus_festning",
+      "file": "data/people/historie/oslo/akershus_festning/karl_xii.json",
+      "portrait": "bilder/kort/people/akerselva-20261212-candidates/karl_xii.webp",
+      "portraitStatus": "staged_not_applied"
+    },
+    {
+      "id": "leif_juster",
+      "primaryAnchor": "edderkoppen_scene",
+      "file": "data/people/scenekunst/oslo/edderkoppen_scene/leif_juster.json",
+      "portrait": "bilder/kort/people/leif_juster.webp",
+      "portraitStatus": "existing_manually_approved"
+    },
+    {
+      "id": "hagbarth_schytte_berg",
+      "primaryAnchor": "stensparken",
+      "file": "data/people/by/oslo/people_by_oslo.json",
+      "portrait": "bilder/kort/people/akerselva-20261212-candidates/hagbarth_schytte_berg.webp",
+      "portraitStatus": "staged_not_applied",
+      "datingNote": "Existing work lists 1903; venue history documents opening in May 1900. Do not silently replace work date."
+    }
+  ],
+  "limits": [
+    "Relations concern predecessor crossing, childhood residence and architectural work respectively; not new person IDs or primary anchor changes.",
+    "No publication until final manifest, portrait, source and app checks."
+  ]
+}
