@@ -29,6 +29,8 @@ on:
       - 'dist/web/categories.js'
       - 'tests/etne-people-manifest-integration.test.js'
       - 'tests/people-images.test.mjs'
+      - 'tests/people-portrait-registry.test.mjs'
+      - 'js/data/people-portraits.js'
       - 'tests/etne-people-of-places-*.test.js'
       - 'tests/quiz-content-quality-audit.test.mjs'
       - 'tests/torggata-phase14-discovery.test.mjs'
@@ -137,7 +139,7 @@ jobs:
           while IFS= read -r path; do
             [[ -n "$path" ]] || continue
             case "$path" in
-              data/people/*|bilder/kort/people/*|docs/PEOPLE_IMAGES.md|tests/etne-people-manifest-integration.test.js|tests/people-images.test.mjs|tests/etne-people-of-places-*.test.js|scripts/check-people.sh|scripts/build-civication-history-people-index.mts|data/Civication/historyPeople_index.json|data/Civication/people_access_map.json)
+              data/people/*|bilder/kort/people/*|docs/PEOPLE_IMAGES.md|js/data/people-portraits.js|tests/people-portrait-registry.test.mjs|tests/etne-people-manifest-integration.test.js|tests/people-images.test.mjs|tests/etne-people-of-places-*.test.js|scripts/check-people.sh|scripts/build-civication-history-people-index.mts|data/Civication/historyPeople_index.json|data/Civication/people_access_map.json)
                 people=true
                 ;;
               data/places/*|data/leksikon/places/*|js/map.ts|js/map.js|js/app.js|js/views/MapView.js|scripts/check-places.sh|scripts/run-place-regressions-v1.mjs|.github/ci/place-regression-registry-v1.json|tests/torggata-*|reports/place-production/torggata-*|scripts/audit-politikk-place-production.mjs|scripts/audit-historie-place-production.mjs|scripts/audit-naeringsliv-place-production.mjs|scripts/audit-subkultur-place-production.mjs|tests/politikk-place-production.test.mjs|tests/historie-place-production.test.mjs|tests/naeringsliv-place-production.test.mjs|tests/subkultur-place-production.test.mjs)
@@ -196,6 +198,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup cached Node workspace
         uses: ./.github/actions/setup-node-npm
+      - name: Verify runtime portrait registry
+        run: node --test tests/people-portrait-registry.test.mjs
       - name: Run people check
         run: bash scripts/check-people.sh
 

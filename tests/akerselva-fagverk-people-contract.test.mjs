@@ -45,14 +45,26 @@ test('Akerselva People keep their evidence-based primary sites, not the whole ri
 test('Akerselva excludes undocumented industrial People from canonical and generated data', () => {
   const people = load('data/people/naeringsliv/oslo/people_naeringsliv_oslo.json');
   const runtime = load('data/runtime/place-open/akerselva.json');
-  const ids = ['sam_eyde_industriutbygger', 'kristian_birkeland_teknologi_og_industri'];
+  const history = load('data/people/historie/oslo/people_historie_oslo.json');
+  const ids = ['sam_eyde', 'kristian_birkeland_teknologi_og_industri'];
   for (const id of ids) {
-    const person = people.find(row => row.id === id);
+    const person = [...people, ...history].find(row => row.id === id);
     assert.ok(person, 'Person profile must be preserved: ' + id);
     assert.notEqual(person.placeId, 'akerselva');
     assert.ok(!person.places?.includes('akerselva'));
     assert.ok(!runtime.people?.some(row => row.id === id));
   }
+  assert.ok(!people.some(row => row.id === 'sam_eyde_industriutbygger'));
+  const canonical = history.find(row => row.id === 'sam_eyde');
+  assert.deepEqual(canonical.legacyIds, ['sam_eyde_industriutbygger']);
+  const archived = load('data/Civication/people/naeringsliv/legacy-sam-eyde-role.json');
+  assert.equal(archived.canonical_person_id, canonical.id);
+  assert.equal(archived.original_record.id, canonical.legacyIds[0]);
+  assert.deepEqual(archived.original_record.role_scopes, ['mellomleder', 'formann']);
+  const all = load('data/runtime/people-all.json').files.flatMap(load);
+  assert.equal(all.filter(row => row.id === canonical.id || row.id === canonical.legacyIds[0]).length, 1);
+  assert.deepEqual(all.find(row => row.id === canonical.id), canonical);
+  for (const placeId of canonical.places) assert.deepEqual(load('data/runtime/place-open/' + placeId + '.json').people.find(row => row.id === canonical.id), canonical);
 });
 
 test('Akerselva publishes only two evidenced, deduplicated People profiles', () => {
