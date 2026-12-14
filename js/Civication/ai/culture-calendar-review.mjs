@@ -7,6 +7,14 @@ const VENUES=Object.freeze({
 });
 // Do not map "Oslo Nye Teater" to a specific stage, or the architecture walk
 // to an Opera performance. Both require a separate venue/activity review.
+// Explicit alternate destinations for voluntary interest-based discovery.
+const EXTRA_VENUES=Object.freeze({
+ 'John Dee':'john_dee','Rockefeller':'rockefeller','Sentrum Scene':'sentrum_scene','Chat Noir':'chat_noir',
+ 'Det Norske Teatret, Hovudscenen':'det_norske_teatret','Det Norske Teatret, Scene 2':'det_norske_teatret','Det Norske Teatret, Scene 3':'det_norske_teatret',
+ 'Nationaltheatret':'nationaltheatret','Nationaltheatret, Amfiscenen':'nationaltheatret','Nationaltheatret, Hovedscenen':'nationaltheatret','Nationaltheatret, Kongelosjen':'nationaltheatret','Nationaltheatret, Vestibyle':'nationaltheatret',
+ 'Jordal Amfi':'jordal_amfi','Nasjonalbiblioteket':'nasjonalbiblioteket',
+ 'Operaen – Hovedscenen':'operahuset','Operaen – Formidlingssenteret':'operahuset','Operaen, Hovedscenen':'operahuset','Operaen, Scene 2':'operahuset'
+});
 const MATCH=Object.freeze({
  filmklubb:['Film'],museumstur:['Kunst og museum'],utstillingsbesøk:['Kunst og museum'],galleribesøk:['Kunst og museum'],
  lesedrama:['Litteratur'],danseforestilling:['Dans og ballett']
@@ -21,14 +29,14 @@ const validUrl=s=>{
  try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}
 };
 const money=n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(n*100);
-export function mappedPlace(venue){return own(VENUES,venue)?VENUES[venue]:null;}
-export function reviewCulture({calendar,proposals,asOfDate,fromDate=asOfDate,throughDate}){
+export function mappedPlace(venue,expanded=false){return own(VENUES,venue)?VENUES[venue]:expanded&&own(EXTRA_VENUES,venue)?EXTRA_VENUES[venue]:null;}
+export function reviewCulture({calendar,proposals,asOfDate,fromDate=asOfDate,throughDate,expanded=false}){
  if(calendar?.version!==1||!Array.isArray(calendar.events)||!Array.isArray(proposals?.rows)||!Array.isArray(proposals?.places)||!validDate(asOfDate)||!validDate(fromDate)||!validDate(throughDate)||fromDate<asOfDate||throughDate<fromDate)throw Error('Invalid culture review');
  const places=new Set(proposals.places.map(p=>p.place)),events=[],seen=new Set(),reasons={};
  const bump=k=>reasons[k]=(reasons[k]??0)+1;
  for(const e of calendar.events){
   if(typeof e.id!=='string'||!e.id||seen.has(e.id))throw Error('Duplicate or missing culture event ID');seen.add(e.id);
-  const placeId=mappedPlace(e.venue);
+  const placeId=mappedPlace(e.venue,expanded);
   if(e.city!=='Oslo'||!placeId||!places.has(placeId)){bump('unmapped_venue');continue;}
   if(!validDate(e.date)||e.date<fromDate||e.date>throughDate){bump('outside_window');continue;}
   if(e.status!=='planlagt'){bump('not_planned');continue;}
