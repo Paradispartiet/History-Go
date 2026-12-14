@@ -27,7 +27,7 @@
   function selectNews(items, today, categories = localNews) {
     const seen = new Set();
     return items.filter(item => {
-      if (!item || !/^artikler\/[a-z0-9-]+\.html$/.test(item.url || "") || !Object.hasOwn(categories, item.url) || !validDate(item.date) || !dateOnly(item.date) || item.date > today || !item.title || seen.has(item.url)) return false;
+      if (!item || !/^artikler\/[a-z0-9-]+\.html$/.test(item.url || "") || !Object.prototype.hasOwnProperty.call(categories, item.url) || !validDate(item.date) || !dateOnly(item.date) || item.date > today || !item.title || seen.has(item.url)) return false;
       seen.add(item.url);
       return true;
     }).sort((a,b) => b.date.localeCompare(a.date));
