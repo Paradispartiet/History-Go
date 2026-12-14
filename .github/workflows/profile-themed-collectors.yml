@@ -1,0 +1,31 @@
+name: Profile themed collectors
+on:
+  pull_request:
+    paths:
+      - 'js/ui/personal-collection-v1.js'
+      - 'css/personal-collection-v1.css'
+      - 'profile.html'
+      - 'data/places/places_index.json'
+      - 'tests/profile-themed-collectors.test.mjs'
+      - '.github/workflows/profile-themed-collectors.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'js/ui/personal-collection-v1.js'
+      - 'css/personal-collection-v1.css'
+      - 'profile.html'
+      - 'data/places/places_index.json'
+      - 'tests/profile-themed-collectors.test.mjs'
+      - '.github/workflows/profile-themed-collectors.yml'
+permissions:
+  contents: read
+jobs:
+  collector-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check js/ui/personal-collection-v1.js
+      - run: node --test tests/profile-themed-collectors.test.mjs
