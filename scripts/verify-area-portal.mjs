@@ -71,4 +71,12 @@ assert.ok(munch.every(e => e.source_url.startsWith("https://www.munch.no/en/exhi
 assert.equal(selectEvents(munch,new Date("2026-12-14T04:00:00Z")).length,6);
 assert.equal(munch.filter(e=>window.HGEvents.isCurrent(e,Date.parse("2028-05-29T12:00:00Z"))).length,0);
 assert.equal(filterCategory(munch,"family").length,1);
-console.log("Her og nå V6: shared Events date policy and canonical/place/runtime parity passed");
+const opera = canonical.filter(e => e.place_id === "operahuset");
+assert.equal(opera.length,109);
+assert.equal(new Set(opera.map(e => e.id)).size,opera.length);
+assert.equal(opera.filter(e=>e.title==="Nøtteknekkeren").length,9);
+assert.equal(opera.filter(e=>e.title==="La bohème").length,8);
+assert.equal(filterCategory(opera,"stage").length,opera.filter(e=>["ballett","opera"].includes(e.category)).length);
+assert.equal(selectEvents(opera,new Date("2027-03-20T00:00:00Z")).length,0);
+assert.ok(opera.every(e=>e.start.endsWith("+01:00")&&e.source_url==="https://www.operaen.no/program/"));
+console.log("Her og nå V7: canonical Events and dated opera performances passed");

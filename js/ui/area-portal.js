@@ -62,7 +62,7 @@
   function eventCategory(event) {
     const key = String(event?.category || "").toLowerCase();
     if (/konsert|musikk|music|concert/.test(key)) return "music";
-    if (/teater|scene|dans|theatre|opera|standup/.test(key)) return "stage";
+    if (/teater|scene|dans|theatre|opera|standup|ballett|ballet/.test(key)) return "stage";
     if (/kunst|utstilling|art|exhibition/.test(key)) return "art";
     if (/kino|film|cinema/.test(key)) return "film";
     if (/sport|idrett|fotball/.test(key)) return "sport";
