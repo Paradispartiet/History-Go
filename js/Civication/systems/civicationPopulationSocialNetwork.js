@@ -1145,6 +1145,51 @@ function expandedFood(input){
  return {ok:true,rows,mode:"fictional_test_only",live_activation:false,charge_player:false};
 }
 /** @param {any} input */
+function pensionOnly2026(annualNok){
+ // Annualised 2026 pension-only illustration, full-year/full-degree tax credit,
+ // ordinary mainland taxation; no other income, assets or special deductions.
+ const deduction=Math.min(annualNok*0.40,75400);
+ const ordinary=Math.max(0,annualNok-deduction-114540)*0.22;
+ const insurance=Math.min(annualNok*0.051,Math.max(0,annualNok-99650)*0.25);
+ const bands=[[226100,0.017],[318300,0.04],[725050,0.137],[980100,0.168],[1467200,0.178]];
+ const bracket=bands.reduce((sum,[floor,rate],i)=>sum+Math.max(0,Math.min(annualNok,bands[i+1]?.[0]??annualNok)-floor)*rate,0);
+ const credit=Math.max(0,39100-Math.max(0,Math.min(annualNok,437100)-294200)*0.191-Math.max(0,annualNok-437100)*0.06);
+ const tax=Math.round(Math.max(0,ordinary+insurance+bracket-credit)*100);
+ return {annual_gross_ore:annualNok*100,annual_tax_ore:tax,annual_net_ore:annualNok*100-tax,monthly_net_equivalent_ore:Math.round((annualNok*100-tax)/12)};
+}
+/** @param {any} input */
+function conditionalEducationPensionBudgets(input){
+ const {source,config,calculator,enabled}=input||{};
+ if(enabled!==true||config?.referenceYear!==2026||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people);
+ const specs=[
+  {id:"candidate_private_b02_009",role:"Masterstudent i geografi",age:25,kind:"student_loan"},
+  {id:"candidate_private_b02_021",role:"Student i sosialt arbeid",age:23,kind:"student_loan"},
+  {id:"candidate_private_b02_020",role:"Pensjonert mekaniker",age:67,kind:"pension",rates:[[1958,277425],[1959,272697]]},
+  {id:"candidate_private_b02_023",role:"Pensjonert forsker",age:70,kind:"pension",rates:[[1955,291607],[1956,286880]]}
+ ];
+ const rows=[];
+ for(const spec of specs){
+  const matches=people.filter(p=>p.candidate_id===spec.id&&p.occupation===spec.role&&p.age===spec.age);
+  if(matches.length!==1)return null;
+  const candidate=matches[0];
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
+  if(!household.ok)return null;
+  const cost=household.monthly.partial_total_ore;
+  const base={candidate_id:spec.id,name:candidate.name,kind:spec.kind,partial_cost_ore:cost,household_sources:household.sources,household_assumption:"fictional_one_adult_one_room_oslo_baerum",mode:"conditional_budget_only",eligibility_confirmed:false,live_activation:false,persist:false,charge_player:false};
+  if(spec.kind==="student_loan"){
+   const annual=17036800,average=Math.round(annual/12);
+   rows.push({...base,study_year:"2026-2027",loan_ore:annual,support_months:11,average_budget_month_ore:average,partial_remainder_ore:average-cost,grant_booked_ore:0,debt_if_no_conversion_ore:annual,actual_disbursement_schedule:null,source:"https://lanekassen.no/nb-NO/regelverk/tildeling/del3-kapittel11/voksen-student-i-norge/",schedule_source:"https://lanekassen.no/nb-NO/hjelp-og-kontakt/nar-kommer-pengene/",conditions:["full_time","approved_application","no_grant_assumed"]});
+  }else{
+   const alternatives=spec.rates.map(([birth_year,annual])=>({...pensionOnly2026(annual),birth_year,partial_remainder_ore:pensionOnly2026(annual).monthly_net_equivalent_ore-cost}));
+   rows.push({...base,alternatives,rate_effective:"2026-05-01",tax_reference_year:2026,source:"https://www.nav.no/alderspensjon",tax_source:"https://www.skatteetaten.no/satser/skattefradrag-for-pensjonsinntekt/?year=2026",deduction_source:"https://www.skatteetaten.no/satser/minstefradrag/?year=2026",insurance_source:"https://www.skatteetaten.no/satser/trygdeavgift/?year=2026",conditions:["single","full_insurance_period","full_pension","only_pension_income","annualised_current_rate_not_actual_2026_payout"]});
+  }
+ }
+ const liv=people.find(p=>p.candidate_id==="candidate_private_b02_007"&&p.occupation==="Pensjonert lærer"&&p.age===61);
+ if(!liv)return null;
+ return {rows,held:[{candidate_id:liv.candidate_id,name:liv.name,reason:"age_61_retirement_status_not_pension_entitlement"}],live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
 function populationEconomicRegistry(input){
  const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
  const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
@@ -1241,6 +1286,8 @@ function populationEconomicRegistry(input){
   if(!row.ok)return fail("phase76_projection_unavailable");
   profiles.set(spec.candidate_id,row);
  }
+ const conditionalBudgets=conditionalEducationPensionBudgets(input);
+ if(!conditionalBudgets)return fail("conditional_budget_unavailable");
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
@@ -1249,7 +1296,7 @@ function populationEconomicRegistry(input){
   counts[category]=(counts[category]||0)+1;
   return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:"income_and_household_scenario_not_reviewed"};
  });
- return {ok:true,rows,counts,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
 return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });

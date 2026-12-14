@@ -225,6 +225,16 @@ function refresh(){
     const categories={employment_reference_review:"Ordinære yrkesreferanser",training_contract_review:"Opplæring og forskerkontrakter",self_employment_review:"Selvstendig og prosjektbasert inntekt",pension_review:"Pensjon",student_finance_review:"Studiefinansiering",benefit_eligibility_review:"Arbeidssøker og stønadsgrunnlag",public_office_review:"Offentlige verv",sport_income_review:"Idrettsinntekter"};
     for(const [key,value] of Object.entries(r.counts)){const p=doc.createElement("p");p.textContent=(categories[key]||key)+": "+value;section.appendChild(p);}
     for(const row of r.new_monthly){const p=doc.createElement("p");p.dataset.npcRegistryMonthly=row.candidate_id;p.textContent=row.name+": Bruttolønn "+row.gross_salary_ore/100+" kr. Modellert nettolønn "+(row.net_salary_ore/100).toFixed(2)+" kr. "+(row.profile.reference_kind==="conditional_tariff_scenario"?"Betinget tariffscenario, ikke dokumentert arbeidskontrakt.":row.profile.reference_kind==="occupation_group_median"?"Median for yrkesgruppen (SSB 2025), ikke individuell lønn.":"Bred yrkesreferanse (SSB 2025), ikke individuell lønn.");section.appendChild(p);}
+    const conditional=r.conditional_budgets;
+    if(conditional){
+     const heading=doc.createElement("h6");heading.textContent="Betingede finansieringsbudsjetter – ikke månedsinntekt";section.appendChild(heading);
+     for(const row of conditional.rows){
+      const p=doc.createElement("p");p.dataset.npcConditionalBudget=row.candidate_id;
+      p.textContent=row.kind==="student_loan"?row.name+": Basislån "+row.loan_ore/100+" kr per studieår; 12-måneders budsjettekvivalent "+(row.average_budget_month_ore/100).toFixed(2)+" kr. Ingen stipendkonvertering eller faktiske utbetalinger bokført.":row.name+": Betinget pensjonsreferanse "+row.alternatives.map(a=>a.birth_year+" / "+(a.annual_gross_ore/100)+" kr brutto per år, netto månedsreferanse "+(a.monthly_net_equivalent_ore/100).toFixed(2)+" kr").join("; ")+". Enslig, full trygdetid og fullt uttak; rettighet ikke bekreftet.";
+      section.appendChild(p);
+     }
+     for(const row of conditional.held){const p=doc.createElement("p");p.dataset.npcConditionalHeld=row.candidate_id;p.textContent=row.name+": 61 år; pensjonsgrunnlag uavklart. Ingen pensjon bokført.";section.appendChild(p);}
+    }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
    if(population.restaurantChoices?.ok){
