@@ -502,3 +502,31 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-dir
     transition:none;
   }
 }
+
+/* Tablet magazine layout: adapt to the available card width, not device model.
+   No changes to full-bleed hero, portrait/quiz geometry, collection artwork,
+   full-width round gallery, or section order. Phones retain the V6 layout. */
+@media (min-width:721px){
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    :is(.pc-sheet-history,.pc-sheet-stories,.pc-sheet-before-after,.pc-sheet-news,.pc-sheet-reading,.pc-sheet-language,.pc-sheet-learning,.pc-sheet-sources):not([hidden]){
+    margin-top:24px;
+    padding-top:18px;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    :is(.pc-sheet-canonical-reading,.pc-sheet-canonical-sources,.pc-sheet-learning .hg-place-learning-section){
+    padding:14px;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    :is(.pc-sheet-reading-list,.pc-sheet-learning .hg-place-learning-chapters,.pc-sheet-sources .hg-place-source-link-list,.pc-sheet-canonical-news .pc-sheet-news-list){
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+    gap:12px;
+    align-items:start;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump]:not([hidden]){
+    flex:1 0 auto;
+    max-width:120px;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav{
+    padding-inline:12px;
+  }
+}
