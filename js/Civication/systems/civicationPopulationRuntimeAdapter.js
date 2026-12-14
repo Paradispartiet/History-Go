@@ -36,6 +36,24 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   const relationships={};for(const id of reconciledIds){const fid="npc:"+id,r=w.CivicationFriendMessages?.getSocialRelationship?.(fid);if(r)relationships[fid]=r;}
   return {context:{dayIndex:c.dayIndex,weekday,time,phase,locationId:"place:"+here.placeId,playerPresent:true,locationVerified:true,verifiedBindings,reconciledIds},relationships};
  }
+ // Public, authored routines only. A plan is not evidence of arrival or execution.
+ function getPublicDayPlans(){
+  if(!enabled())return [];
+  const c=w.CivicationCalendar?.getClock?.(),iso=w.CivicationCalendar?.getGameDate?.(c?.dayIndex);
+  if(getAbsoluteMinute()===null||typeof iso!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(iso))return [];
+  const day=weekdays[new Date(iso+"T00:00:00Z").getUTCDay()];if(!day)return [];
+  const result=[];
+  for(const p of pilot){
+   for(const q of p.routines){
+    if(q.weekday!==day)continue;
+    const b=bindings.find(b=>b.candidate_id===p.candidate_id&&b.routine_id===q.routine_id);if(!b)continue;
+    const start=q.start_minute%1440,end=start+q.duration_minutes,placeId=b.place_options[0];
+    if(end<=c.currentMinutes)continue;
+    result.push({routineId:q.routine_id,placeId,placeName:placeNames[placeId],activity:q.activity,startMinute:start,endMinute:end,status:c.currentMinutes>=start?"planned_window":"upcoming",confirmedPresence:false});
+   }
+  }
+  return result.sort((a,b)=>a.startMinute-b.startMinute||a.routineId.localeCompare(b.routineId));
+ }
  function getEncounterOpportunities(){const x=context();return x?encounters.opportunitiesAt(schedule,pilot,x.context,engine,x.relationships):[];}
  // First pilot only supports a player explicitly greeting an NPC in the
  // simulated public park. Reply is an authored simulation policy, never a
@@ -49,7 +67,7 @@ function create(w,{source,locations,proposals,historyPeople,friends,place,second
   if(saved?.ok!==true||saved.relationship?.friendId!==r.relationship.friendId)return {ok:false,reason:saved?.reason||"relationship_storage_unavailable"};
   return {ok:true,relationship:saved.relationship,summary:r.summary,persisted:true,storedByExistingBridge:true};
  }
- return Object.freeze({getCharacterDirectoryData,getAbsoluteMinute,getEncounterOpportunities,greet,getPilotStatus:()=>({candidates:pilot.length,routines:bindings.length,kind:"fictional_public_park_encounters",enabled:enabled(),invitationExecution:false})});
+ return Object.freeze({getCharacterDirectoryData,getAbsoluteMinute,getPublicDayPlans,getEncounterOpportunities,greet,getPilotStatus:()=>({candidates:pilot.length,routines:bindings.length,kind:"fictional_public_park_encounters",enabled:enabled(),invitationExecution:false})});
 }
 return Object.freeze({create});
 });

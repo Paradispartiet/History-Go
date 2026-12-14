@@ -20,6 +20,19 @@ const ops=()=>w.CivicationPopulationRuntimeAdapter.getEncounterOpportunities();
 const dir=()=>w.CivicationPopulationDirectory.list(w.CivicationPopulationDirectory.liveContext(w));
 check("ten authored candidates",w.CivicationPopulationRuntimeAdapter.getPilotStatus().candidates===10);
 check("no encounters without arrival",ops().length===0);
+const plans=()=>w.CivicationPopulationRuntimeAdapter.getPublicDayPlans();
+setup(4,1100,"other","evening");
+check("public plan available before arrival",plans().some(p=>p.placeId==="st_hanshaugen_park"&&p.startMinute===1110&&p.status==="upcoming"));
+setup(4,1110,"other","evening");
+check("public plan window does not imply presence",plans().some(p=>p.placeId==="st_hanshaugen_park"&&p.status==="planned_window"&&p.confirmedPresence===false)&&ops().length===0);
+check("only public pilot locations",plans().every(p=>["st_hanshaugen_park","sognsvann"].includes(p.placeId)));
+check("no private identity data in public plans",plans().every(p=>!p.name&&!p.private_constraint));
+setup(4,1439,"other","evening");
+check("expired plans removed",plans().every(p=>p.endMinute>1439));
+w.CIVICATION_POPULATION_INVITATIONS_ENABLED=false;
+check("disabled pilot exposes no plans",plans().length===0);
+w.CIVICATION_POPULATION_INVITATIONS_ENABLED=true;
+
 const met=new Set();
 for(const [d,m,phase] of [[2,1080,"evening"],[5,1050,"afternoon"],[6,600,"forenoon"],[6,660,"forenoon"],[6,720,"lunch"],[6,840,"afternoon"],[7,690,"forenoon"],[7,720,"lunch"]]){
  setup(d,m,"st_hanshaugen_park",phase);for(const o of ops())met.add(o.candidateId);
