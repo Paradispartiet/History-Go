@@ -1,5 +1,26 @@
 // Structured-data discovery only; never changes the canonical Events register.
 import {readFileSync,writeFileSync} from "node:fs";
+// Venue aliases scoped to the exact organizer and detail-page namespace.
+const munchDetail=url=>typeof url==="string"&&/^https:\/\/www\.munch\.no\/en\/exhibitions\/[a-z0-9]+(?:-+[a-z0-9]+)*\/$/.test(url);
+const munchFloors=new Set(["floor 3","floor 9","floor 10"]);
+function venueMatches(source,names){
+  if(source.place_id==="munch_museet"&&munchDetail(source.url)&&names.length===1&&munchFloors.has(names[0]))return true;
+  return names.some(name=>source.aliases.includes(name));
+}
+// A dedicated exhibition URL may identify one existing record despite a shorter title.
+function sourceIdentity(source,existing){
+  if(source.place_id!=="munch_museet"||!munchDetail(source.url))return [];
+  return existing.filter(e=>e.place_id===source.place_id&&e.source_url===source.url);
+}
+function detailLinks(html,source){
+  if(source.place_id!=="munch_museet"||source.url!=="https://www.munch.no/en/whats-on/?tab=exhibitions")return [];
+  const links=new Set();
+  for(const m of html.matchAll(/\bhref\s*=\s*["']([^"'<>\s]+)["']/gi)){
+    const path=m[1],url=path.startsWith("/en/exhibitions/")?"https://www.munch.no"+path:path;
+    if(munchDetail(url))links.add(url);
+  }
+  return [...links].sort().slice(0,50);
+}
 function extractCandidates(html, source, existing) {
   const clean=s=>typeof s==="string"?s.normalize("NFKC").trim().replace(/\s+/g," "):"";
   const norm=s=>clean(s).toLowerCase();
@@ -15,7 +36,8 @@ function extractCandidates(html, source, existing) {
       structured++;
       const title=clean(node.name),start=node.startDate,end=node.endDate||"";
       const loc=Array.isArray(node.location)?node.location:[node.location];
-      const atVenue=loc.some(l=>source.aliases.includes(norm(typeof l==="string"?l:l?.name)));
+      const names=loc.map(l=>norm(typeof l==="string"?l:l?.name)).filter(Boolean);
+      const atVenue=venueMatches(source,names);
       if(!title||!valid(start)|| (end&&(!valid(end)||Date.parse(end)<Date.parse(start)))||!atVenue){issues.push({title,reason:"incomplete_or_unmapped_event",details:[...(!title?["missing_title"]:[]),...(!valid(start)?["invalid_or_missing_start"]:[]),...(end&&(!valid(end)||Date.parse(end)<Date.parse(start))?["invalid_end"]:[]),...(!atVenue?["unmapped_venue"]:[])],venue_names:loc.map(l=>clean(typeof l==="string"?l:l?.name)).filter(Boolean).slice(0,8),start_value:typeof start==="string"?start.slice(0,80):null});}
       else {
         const status=typeof node.eventStatus==="string"?node.eventStatus.split(/[\/#]/).pop():"";
@@ -23,8 +45,12 @@ function extractCandidates(html, source, existing) {
           seen.add(key);
           const matches=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title)&&datesEqual(e.start,start));
           const sameTitle=existing.filter(e=>e.place_id===source.place_id&&norm(e.title)===norm(title));
-          let action=matches.length>1?"ambiguous_match":matches.length===1?(status==="EventCancelled"?"cancellation_review":status==="EventPostponed"||status==="EventRescheduled"||status==="EventMovedOnline"?"schedule_review":end&&!datesEqual(matches[0].end,end)?"end_change_review":"matched"):(sameTitle.length||["EventCancelled","EventPostponed","EventRescheduled","EventMovedOnline"].includes(status)?"schedule_review":"new_candidate");
-          candidates.push({action,existing_id:matches.length===1?matches[0].id:null,place_id:source.place_id,title,start,end,source_url:source.url,structured_status:status,event_type:types(node["@type"]).find(t=>t!=="Event")||"Event"});
+          const bySource=sourceIdentity(source,existing);
+          const ids=new Set([...matches,...bySource].map(e=>e.id));
+          const matched=ids.size===1?[...matches,...bySource][0]:null;
+          let action=ids.size>1?"ambiguous_match":matched?(status==="EventCancelled"?"cancellation_review":["EventPostponed","EventRescheduled","EventMovedOnline"].includes(status)||!datesEqual(matched.start,start)?"schedule_review":end&&!datesEqual(matched.end,end)?"end_change_review":norm(matched.title)!==norm(title)?"title_review":"matched"):(sameTitle.length||["EventCancelled","EventPostponed","EventRescheduled","EventMovedOnline"].includes(status)?"schedule_review":"new_candidate");
+          if(source.discovery_only&&action==="new_candidate")action="unregistered_source_review";
+          candidates.push({action,existing_id:matched?.id||null,place_id:source.place_id,title,start,end,source_url:source.url,structured_status:status,event_type:types(node["@type"]).find(t=>t!=="Event")||"Event"});
         }
       }
     }
@@ -32,7 +58,7 @@ function extractCandidates(html, source, existing) {
     for(const k of ["mainEntity","itemListElement","item","subEvent","event"])if(node[k])visit(node[k]);
   }
   for(const m of html.matchAll(/<script\b[^>]*\btype\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi)){blocks++;try{visit(JSON.parse(m[1]))}catch{issues.push({reason:"invalid_json_ld"})}}
-  return {source_url:source.url,place_id:source.place_id,blocks,structured,candidates,issues,outcome:structured?"structured_events_found":"no_structured_events"};
+  return {source_url:source.url,place_id:source.place_id,blocks,structured,candidates,issues,detail_links:detailLinks(html,source),outcome:structured?"structured_events_found":"no_structured_events"};
 }
 function verifyExtractor(){
   const src={url:"https://www.munch.no/en/whats-on/",place_id:"munch_museet",aliases:["munch","munchmuseet"]};
@@ -108,7 +134,36 @@ function verifySourcePolicy(){
   if(checks.some(x=>!x))throw Error("source policy fixture failure");
   return checks.length;
 }
-const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy();
+function verifyMunchAdapter(){
+  const url="https://www.munch.no/en/exhibitions/john-savio/",source={url,place_id:"munch_museet",aliases:["munch"]};
+  const evt={"@type":"ExhibitionEvent",name:"John Savio",startDate:"2026-12-04",endDate:"2027-04-18",location:{name:"Floor 9"}};
+  const prior={id:"legacy",place_id:source.place_id,source_url:url,title:"John Savio – Voice of Resistance",start:evt.startDate,end:evt.endDate};
+  const run=(e=evt,s=source,existing=[prior])=>extractCandidates(`<script type="application/ld+json">${JSON.stringify(e)}</script>`,s,existing);
+  const calendar={...source,url:"https://www.munch.no/en/whats-on/?tab=exhibitions"};
+  const links=detailLinks('<a href="/en/exhibitions/john-savio/">A</a><a href="https://www.munch.no/en/exhibitions/monet/">B</a><a href="/en/exhibitions/john-savio/">repeat</a><a href="https://evil.example/en/exhibitions/no/">bad</a><a href="/en/exhibitions/monet/?test=1">query</a>',calendar);
+  const checks=[
+    run().candidates[0]?.action==="title_review",run().candidates[0]?.existing_id==="legacy",
+    run({...evt,name:prior.title}).candidates[0]?.action==="matched",
+    run({...evt,startDate:"2026-12-05"}).candidates[0]?.action==="schedule_review",
+    run({...evt,endDate:"2027-04-19"}).candidates[0]?.action==="end_change_review",
+    run({...evt,eventStatus:"EventCancelled"}).candidates[0]?.action==="cancellation_review",
+    run(evt,source,[prior,{...prior,id:"other"}]).candidates[0]?.action==="ambiguous_match",
+    run(evt,calendar).candidates.length===0,
+    run(evt,{...source,url:"https://evil.example/en/exhibitions/john-savio/"}).candidates.length===0,
+    run(evt,{...source,place_id:"operahuset"}).candidates.length===0,
+    run({...evt,location:{name:"Floor 3"}}).candidates.length===1,
+    run({...evt,location:{name:"Floor 10"}}).candidates.length===1,
+    run({...evt,location:{name:"Floor 99"}}).candidates.length===0,
+    run({...evt,location:[{name:"Floor 9"},{name:"Other venue"}]}).candidates.length===0,
+    run(evt,{...source,discovery_only:true},[]).candidates[0]?.action==="unregistered_source_review",
+    run(evt,source,[]).candidates[0]?.action==="new_candidate",
+    links.length===2,links.includes(url),
+    detailLinks('<a href="/en/exhibitions/monet/">x</a>',source).length===0
+  ];
+  if(checks.some(x=>!x))throw Error("MUNCH adapter fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+  return checks.length;
+}
+const checks=verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
@@ -125,6 +180,17 @@ if(process.argv.includes("--live")){
    results.push(extractCandidates(html,source,existing));
   }catch(error){results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
  }
+ const registered=new Set(config.sources.map(s=>s.url));
+ const discovered=[...new Set(results.flatMap(r=>r.detail_links||[]))].filter(u=>!registered.has(u)).slice(0,12);
+ for(const url of discovered){
+  const source={url,place_id:"munch_museet",aliases:["munch","munchmuseet","munch museum"],discovery_only:true};
+  try{
+    const target=validatedUrl(source,places);
+    if(!munchDetail(target.href))throw Error("Unexpected detail URL");
+    if(!cache.has(target.href))cache.set(target.href,fetchHtml(target));
+    results.push(extractCandidates(await cache.get(target.href),source,existing));
+  }catch(error){results.push({source_url:url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message),candidates:[]});}
+ }
  async function fetchHtml(url){
    const res=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(15000),headers:{"User-Agent":"HistoryGo-Events-Review/1.0","Accept":"text/html"}});
    if(!res.ok)throw Error("HTTP "+res.status+"; redirect or unavailable");
@@ -134,7 +200,7 @@ if(process.argv.includes("--live")){
    return html;
  }
  const queue=consolidate(results);
- const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,results,queue};
+ const report={generated_at:new Date().toISOString(),mode:"review_only",fixture_checks:checks,discovered_detail_urls:discovered,results,queue};
  writeFileSync("events-source-review.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size}));
+ console.log(JSON.stringify({sources:results.length,structured:results.filter(x=>x.outcome==="structured_events_found").length,fetch_failed:results.filter(x=>x.outcome==="fetch_failed").length,candidates:results.reduce((n,x)=>n+x.candidates.length,0),unique_review_items:queue.length,conflicts:queue.filter(x=>x.action==='conflicting_evidence_review').length,unique_urls:cache.size,discovered_detail_urls:discovered.length,actions:Object.fromEntries([...new Set(queue.map(c=>c.action))].map(a=>[a,queue.filter(c=>c.action===a).length]))}));
 }
