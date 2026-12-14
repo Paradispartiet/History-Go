@@ -140,7 +140,9 @@
       }
       for (const event of events) {
         const item = element("article", "", "hg-area-event");
-        item.append(element("h3", event.title), element("p", (place(event.place_id)?.name || event.place_id) + " · " + (dateOnly(event.start) ? dateFormat.format(new Date(event.start + "T12:00:00Z")) : timeFormat.format(new Date(event.start)))));
+        const formatDate = value => dateOnly(value) ? dateFormat.format(new Date(value + "T12:00:00Z")) : timeFormat.format(new Date(value));
+        const period = formatDate(event.start) + (event.end && event.end !== event.start && validDate(event.end) ? " – " + formatDate(event.end) : "");
+        item.append(element("h3", event.title), element("p", (place(event.place_id)?.name || event.place_id) + " · " + period));
         if (event.description) item.append(element("p", event.description));
         const source = safeLink(event.source_url);
         if (source) item.append(link(event.source || "Arrangørens informasjon", source));

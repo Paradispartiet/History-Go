@@ -65,4 +65,10 @@ for (const file of manifest.files) {
   const payload = readJson("data/runtime/place-open/" + file.entity_id + ".json");
   assert.deepEqual(stable(payload.events),stable(canonical.filter(e=>e.place_id===file.entity_id)), "place payload parity: "+file.entity_id);
 }
-console.log("Her og nå V5: shared Events date policy and canonical/place/runtime parity passed");
+const munch = canonical.filter(e => e.place_id === "munch_museet");
+assert.equal(munch.length,6);
+assert.ok(munch.every(e => e.source_url.startsWith("https://www.munch.no/en/exhibitions/")));
+assert.equal(selectEvents(munch,new Date("2026-12-14T04:00:00Z")).length,6);
+assert.equal(munch.filter(e=>window.HGEvents.isCurrent(e,Date.parse("2028-05-29T12:00:00Z"))).length,0);
+assert.equal(filterCategory(munch,"family").length,1);
+console.log("Her og nå V6: shared Events date policy and canonical/place/runtime parity passed");
