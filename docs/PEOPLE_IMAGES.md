@@ -93,6 +93,10 @@ GitHub-hosted Actions-runneren er den autoritative nettverkskjøringen for peopl
 
 Workflowen kjører DNS-/HTTP-sjekker mot npm, Wikidata og Wikimedia Commons før verktøykjeden installeres og kandidatinnhentingen starter. Ved feil stopper workflowen uten å endre kandidatfila eller opprette branch/PR, men rapport-artifactet lastes fortsatt opp for feilsøking. Når `open_draft_pr` er aktivert etter en grønn kjøring, committes bare kandidatfila og korte verifikasjonsrapporter til en `automation/people-image-candidates-<run_id>`-branch. Workflowen pusher aldri direkte til `main`, merger aldri og kjører ikke apply eller bildenedlasting.
 
+## Stedsuavhengig apply-kontroll
+
+Apply-workflowen validerer en eksplisitt v2-kandidatseleksjon (1–20 personer) og bruker et snapshot før skriving, ikke historiske hardkodede personantall. Push-bestillinger krever `APPROVED_FOR_DRAFT_APPLY_ONLY`, dokumentert identitets- og lisensreview, samsvarende kildeside og medlemskap i `place_id`. Manuell dispatch bruker review-payload eller entydige legacy-ID-er. Etter regenerering sammenlignes alle globale person-ID-er og alle place-open-personlister med snapshotet; ikke-valgte personer og valgte personers ikke-bildefelter må være uendret. Eksakte valgte kandidat-ID-er brukes også ved staging av canonical kildefiler. Snapshotet er midlertidig og publiseres ikke. Ingen godkjenning opprettes automatisk, og bare en draft-PR kan opprettes.
+
 ## Kommandoer
 
 ```bash
@@ -140,7 +144,7 @@ Review-siden eksporterer versjonert payload:
 }
 ```
 
-Apply validerer kandidat-ID, avviser to kandidater for samme person, avviser utilstrekkelig identitet og ulovlige lisenser, krever begrunnelse for `best_available`, validerer Commons-/lisensdata på nytt og lar visuelle advarsler passere. Apply skal ikke endre kandidatfila, ikke overskrive eksisterende bilde og første write-batch er begrenset til fem personer.
+Apply validerer kandidat-ID, avviser to kandidater for samme person, avviser utilstrekkelig identitet og ulovlige lisenser, krever begrunnelse for `best_available`, validerer Commons-/lisensdata på nytt og lar visuelle advarsler passere. Apply skal ikke endre kandidatfila, ikke overskrive eksisterende bilde og write-batch er begrenset til 20 personer (pipelineens eksisterende grense).
 
 ## Endringsregel
 

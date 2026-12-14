@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "scope": "research_only_not_live_place_data",
+  "batch": "stave_churchs_01",
+  "sourcePolicy": "Draft facts keyed to source. No visit or card unlock until canonical production validation.",
+  "candidates": [
+    {
+      "id": "borgund_stavkirke",
+      "name": "Borgund stavkirke",
+      "municipality": "Lærdal",
+      "county": "Vestland",
+      "address": "Vindhella 606, 6888 Borgund",
+      "categoryCandidate": "historie",
+      "yearApprox": 1180,
+      "desc": "Ved Vindhella i Lærdal står Borgund stavkirke med sitt karakteristiske, trinnvis oppbygde takparti og dragehoder. Middelalderbyggets godt bevarte ytre har gjort kirken til et viktig forbilde i norsk bygningsvern.",
+      "popupDesc": "Kirkens bærende trestaver gir rom for et høyere midtrom med lavere partier omkring. Svalgangene, de mange takflatene og spontekkingen skaper en særpreget silhuett. Kirken var viet apostelen Andreas, men inventaret viser også senere bruk: prekestolen er fra 1500-tallet og alterbildet fra 1654. Det nyere besøkssenteret og den andre Borgund-kirken er separate bygninger, ikke selve middelalderkirken.",
+      "sources": [
+        {
+          "id": "owner",
+          "url": "https://fortidsminneforeningen.no/museum/borgund-stavkyrkje/",
+          "role": "owner_and_historical_interpretation"
+        }
+      ],
+      "claims": [
+        {
+          "id": "construction",
+          "text": "Det hevede midtrommet bæres av vertikale staver og søyler.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "roof",
+          "text": "Takflater og vegger har karakteristisk spontekking.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "dedication",
+          "text": "Kirken var viet apostelen Andreas.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "layers",
+          "text": "Prekestolen og altertavlen representerer etterreformatoriske inventarlag.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "model",
+          "text": "Borgunds bevarte middelaldereksteriør ble brukt som forbilde ved restaurering av andre stavkirker.",
+          "sourceId": "owner"
+        }
+      ],
+      "quizDraft": [
+        {
+          "id": "borgund_stavkirke_draft_construction",
+          "claimId": "construction",
+          "question": "Hva bærer det hevede midtrommet i Borgund stavkirke?",
+          "options": [
+            "Murhvelv av tegl",
+            "Staver og søyler",
+            "Stålbjelker"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "borgund_stavkirke_draft_roof",
+          "claimId": "roof",
+          "question": "Hva gir takflatene deres karakteristiske skjellpreg?",
+          "options": [
+            "Spon av tre",
+            "Kobberplater",
+            "Glaserte teglstein"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "borgund_stavkirke_draft_dedication",
+          "claimId": "dedication",
+          "question": "Hvilken apostel var kirken viet til?",
+          "options": [
+            "Peter",
+            "Paulus",
+            "Andreas"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "borgund_stavkirke_draft_layers",
+          "claimId": "layers",
+          "question": "Hva viser prekestolen og altertavlen om kirkens historie?",
+          "options": [
+            "At kirken ble bygd i sin helhet på 1600-tallet",
+            "At bygget også fikk inventar etter reformasjonen",
+            "At alt inventaret er fra samme byggefase"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "borgund_stavkirke_draft_model",
+          "claimId": "model",
+          "question": "Hvorfor er Borgund viktig for restaureringshistorien?",
+          "options": [
+            "Den fungerte som forbilde for andre stavkirker",
+            "Den ble flyttet til et friluftsmuseum",
+            "Den er en rekonstruksjon av en steinkirke"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "releaseStatus": "research_candidate_not_live",
+      "remainingGates": [
+        "building_geometry_verification",
+        "licensed_images_and_assets",
+        "canonical_knowledge_ids_and_quiz_format",
+        "manifest_index_and_place_open_generation",
+        "production_validation"
+      ]
+    },
+    {
+      "id": "urnes_stavkirke",
+      "name": "Urnes stavkirke",
+      "municipality": "Luster",
+      "county": "Vestland",
+      "address": "Urnes stavkyrkje, 6870 Ornes",
+      "categoryCandidate": "historie",
+      "yearApprox": 1130,
+      "desc": "På Ornes ved Lustrafjorden står Urnes stavkirke, reist tidlig på 1100-tallet. Den er et møte mellom eldre nordisk treskurd og middelalderens romanske kirkekunst, og kom på verdensarvlisten i 1979.",
+      "popupDesc": "Den utskårne nordportalen ble gjenbrukt fra et eldre kirkebygg på stedet. Dens sammenflettede dyrefigurer er knyttet til urnesstilen. Innvendig vitner dekorerte søylehoder og en bevart middelaldersk kalvariegruppe om en rik kirkelig kunsttradisjon. Urnes var opprinnelig en påkostet privatkirke. Vern av de sårbare overflatene er en sentral del av dagens forvaltning.",
+      "sources": [
+        {
+          "id": "owner",
+          "url": "https://fortidsminneforeningen.no/museum/urnes-stavkyrkje/",
+          "role": "owner_and_historical_interpretation"
+        },
+        {
+          "id": "unesco",
+          "url": "https://whc.unesco.org/en/list/58",
+          "role": "world_heritage_reference"
+        }
+      ],
+      "claims": [
+        {
+          "id": "reuse",
+          "text": "Nordportalen kommer fra en eldre kirke på samme sted.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "style",
+          "text": "Urnesstilen er den siste av vikingtidens kunststilretninger.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "heritage",
+          "text": "Kirken ble innskrevet på UNESCOs verdensarvliste i 1979.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "calvary",
+          "text": "Kalvariegruppen har Kristus på korset flankert av Maria og Johannes døperen.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "romanesque",
+          "text": "Romanske impulser kan ses i søyleutforming og rundbuer.",
+          "sourceId": "owner"
+        }
+      ],
+      "quizDraft": [
+        {
+          "id": "urnes_stavkirke_draft_reuse",
+          "claimId": "reuse",
+          "question": "Hvor kommer den utskårne nordportalen fra?",
+          "options": [
+            "En eldre kirke på Ornes",
+            "En kirke i Bergen",
+            "Et moderne besøkssenter"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "urnes_stavkirke_draft_style",
+          "claimId": "style",
+          "question": "Hvilken kunsttradisjon har gitt urnesstilen navn?",
+          "options": [
+            "Rokokko",
+            "Funksjonalisme",
+            "Sen vikingtids dyreornamentikk"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "urnes_stavkirke_draft_heritage",
+          "claimId": "heritage",
+          "question": "Hvilken internasjonal verneordning omfatter Urnes?",
+          "options": [
+            "Ramsar-konvensjonens våtmarksområder",
+            "UNESCOs verdensarvliste",
+            "NATOs kulturprogram"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "urnes_stavkirke_draft_calvary",
+          "claimId": "calvary",
+          "question": "Hva fremstiller kalvariegruppen over koråpningen?",
+          "options": [
+            "Kristus på korset med to flankefigurer",
+            "Et middelaldersk kongemøte",
+            "En scene fra Noahs ark"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "urnes_stavkirke_draft_romanesque",
+          "claimId": "romanesque",
+          "question": "Hvilket arkitektonisk trekk viser romanske impulser i Urnes?",
+          "options": [
+            "Betonghvelv",
+            "Glassfasader",
+            "Rundbuer og søylehoder"
+          ],
+          "correctIndex": 2
+        }
+      ],
+      "releaseStatus": "research_candidate_not_live",
+      "remainingGates": [
+        "building_geometry_verification",
+        "licensed_images_and_assets",
+        "canonical_knowledge_ids_and_quiz_format",
+        "manifest_index_and_place_open_generation",
+        "production_validation"
+      ]
+    },
+    {
+      "id": "hopperstad_stavkirke",
+      "name": "Hopperstad stavkirke",
+      "municipality": "Vik",
+      "county": "Vestland",
+      "address": "Hopperstadvegen 61, 6893 Vik",
+      "categoryCandidate": "historie",
+      "yearApprox": 1130,
+      "desc": "I jordbrukslandskapet ovenfor Vik står Hopperstad stavkirke med middelalderens trekonstruksjon og et ytre preget av restaureringen på slutten av 1800-tallet. Redningsarbeidet under arkitekt Peter Andreas Blix gjør kirken til et sentralt eksempel på norsk kulturminnevern.",
+      "popupDesc": "Da Fortidsminneforeningen ervervet middelalderdelene i 1880, var mye av kirkens senere historie synlig i tilbygg og interiør. Under restaureringen ble slike deler fjernet. Blix tok utgangspunkt i bevarte spor og brukte Borgund som mønster der grunnlaget manglet. Den middelalderske korskiljeveggen er fortsatt bevart, og baldakinen ved nordre sidealter har malerier av scener fra Jesu barndom.",
+      "sources": [
+        {
+          "id": "owner",
+          "url": "https://fortidsminneforeningen.no/museum/hopperstad-stavkyrkje/",
+          "role": "owner_and_historical_interpretation"
+        },
+        {
+          "id": "snl",
+          "url": "https://snl.no/Hopperstad_stavkirke",
+          "role": "secondary_historical_reference"
+        }
+      ],
+      "claims": [
+        {
+          "id": "purchase",
+          "text": "Fortidsminneforeningen har eid Hopperstad siden 1880.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "architect",
+          "text": "Peter Andreas Blix ledet restaureringen på slutten av 1800-tallet.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "model",
+          "text": "Borgund var modell for rekonstruksjon der sporene ikke ga tilstrekkelig informasjon.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "screen",
+          "text": "Den opprinnelige korskiljeveggen er bevart.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "canopy",
+          "text": "Maleriene i baldakinhvelvet viser hendelser fra Jesu barndom.",
+          "sourceId": "owner"
+        }
+      ],
+      "quizDraft": [
+        {
+          "id": "hopperstad_stavkirke_draft_purchase",
+          "claimId": "purchase",
+          "question": "Hvilken organisasjon tok over middelalderdelene av Hopperstad for å bevare kirken?",
+          "options": [
+            "Den Norske Turistforening",
+            "Fortidsminneforeningen",
+            "Norsk Folkemuseum"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "hopperstad_stavkirke_draft_architect",
+          "claimId": "architect",
+          "question": "Hvem ledet restaureringsarbeidet?",
+          "options": [
+            "Peter Andreas Blix",
+            "Christian Grosch",
+            "Arnstein Arneberg"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "hopperstad_stavkirke_draft_model",
+          "claimId": "model",
+          "question": "Hvilken kirke ble brukt som forbilde når det manglet bygningshistoriske spor?",
+          "options": [
+            "Høyjord",
+            "Grip",
+            "Borgund"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "hopperstad_stavkirke_draft_screen",
+          "claimId": "screen",
+          "question": "Hvilken middelaldersk rominndeling er særlig viktig i Hopperstad?",
+          "options": [
+            "Den bevarte korskiljeveggen",
+            "En moderne glassvegg",
+            "Et underjordisk kapell"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "hopperstad_stavkirke_draft_canopy",
+          "claimId": "canopy",
+          "question": "Hva fremstiller maleriene i baldakinen ved sidealteret?",
+          "options": [
+            "Norske kongers kroninger",
+            "Scener fra Jesu barndom",
+            "Byggingen av Kongevegen"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "releaseStatus": "research_candidate_not_live",
+      "remainingGates": [
+        "building_geometry_verification",
+        "licensed_images_and_assets",
+        "canonical_knowledge_ids_and_quiz_format",
+        "manifest_index_and_place_open_generation",
+        "production_validation"
+      ]
+    }
+  ]
+}

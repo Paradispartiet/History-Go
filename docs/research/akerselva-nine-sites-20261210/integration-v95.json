@@ -1,0 +1,147 @@
+{
+  "schema": "akerselva_integration_v95",
+  "date": "2026-12-14",
+  "baseline": "3564503dce818531865461fc1aed03efce59b132",
+  "stagedHead": "f481fec53530dcd089a3ac12624acd645d833493",
+  "mainHead": "63f34edd698f10e2ef21ad084604142f9c5786a8",
+  "priorCI": {
+    "total": 32,
+    "passed": 32,
+    "preview": "https://github.com/Paradispartiet/History-Go/actions/runs/49320105336"
+  },
+  "integration": {
+    "mainChanges": [
+      {
+        "path": ".github/workflows/apply-people-image-candidates.yml",
+        "blob": "b9e2eb8b3c6ef4119b3bd7ab59d5448da16df0fd"
+      },
+      {
+        "path": ".github/workflows/data-checks.yml",
+        "blob": "f35e69d81d304eacb7f7b15b0849b56a68b0aa53"
+      },
+      {
+        "path": ".github/workflows/personal-collection-checks.yml",
+        "blob": "c541bdeb2cf1928dd8d17461d9091de84d351a90"
+      },
+      {
+        "path": "bilder/kart/steder/egge_gard_steinkjer-v1.webp",
+        "blob": "947abaaf3477ca4799cd0297e8831cd376532dd7"
+      },
+      {
+        "path": "bilder/kart/steder/paulus_kirke-v4.webp",
+        "blob": "24666ed41f5b561ca0a84c16eb50d81fa1e465d3"
+      },
+      {
+        "path": "css/personal-collection-v1.css",
+        "blob": "ba084e8e8e80a2bf30a64a031c317d24a139e20f"
+      },
+      {
+        "path": "css/themed-collections.css",
+        "blob": "4fbd713711191b6de0ca4543f41444bb39655f93"
+      },
+      {
+        "path": "data/places/map-logos.json",
+        "blob": "3a02f25986678b2c9a94f2490f601b2d789a2218"
+      },
+      {
+        "path": "docs/PEOPLE_IMAGES.md",
+        "blob": "9ef170b5a7bcda41daf46dfded972698885a56a4"
+      },
+      {
+        "path": "docs/collections/stave-church-content-batch-01.json",
+        "blob": "b236d728eec8e7e653fd439f77f1812b0c1a124f"
+      },
+      {
+        "path": "docs/collections/stave-church-content-batch-02.json",
+        "blob": "6b90889e80ead2336cd255262d715fc9c2386112"
+      },
+      {
+        "path": "docs/collections/stave-church-content-batch-03.json",
+        "blob": "c77c4c8f6e6bd1e6c289744a91db693d621f7da9"
+      },
+      {
+        "path": "docs/collections/stave-church-content-batch-04.json",
+        "blob": "e046705b88ac0ded9544d59542c5d0f155a0e8f0"
+      },
+      {
+        "path": "docs/collections/stave-church-coordinate-candidates.json",
+        "blob": "879e969b76dad905d7f20c448c4be9bacb3977e5"
+      },
+      {
+        "path": "docs/collections/stave-church-image-candidates.json",
+        "blob": "9820a06ffab847d772a643ca372fcc6028ec545c"
+      },
+      {
+        "path": "docs/collections/stave-church-image-review-01.json",
+        "blob": "3ffabb237df07d8ba94db6a96b82115dab32338a"
+      },
+      {
+        "path": "docs/collections/stave-church-image-review-02.json",
+        "blob": "127899b757e92df996751b65774ed9aa2825dc90"
+      },
+      {
+        "path": "docs/collections/stave-church-image-review-03.json",
+        "blob": "058c28378042ec3dfe43b4dc9cb7c252d41e4960"
+      },
+      {
+        "path": "docs/collections/stave-church-image-review-04.json",
+        "blob": "1b680be1ab4d28eb4c5a6bd41e128780271c2b22"
+      },
+      {
+        "path": "docs/collections/stave-church-production-queue.json",
+        "blob": "1a42ace83e74052612b4e2ff4bc469879abd8353"
+      },
+      {
+        "path": "index.html",
+        "blob": "7e0562fe2290f71b786d568a544f91a8e8c9033c"
+      },
+      {
+        "path": "js/ui/personal-collection-v1.js",
+        "blob": "cac288ddc37a23cf9c3c16816463e1eb871d291b"
+      },
+      {
+        "path": "profile.html",
+        "blob": "aa26fdd2dce1a575a62d895e02fd24fccea49ee3"
+      },
+      {
+        "path": "scripts/people-image-apply-scope.mjs",
+        "blob": "167572a7ee1c43e416c349a6f548f607724f2e14"
+      },
+      {
+        "path": "scripts/stage-stave-church-images.py",
+        "blob": "5012cf298b45e764e64f2751f779fdad831a5a2d"
+      },
+      {
+        "path": "tests/people-images.test.mjs",
+        "blob": "a23a894ae1f0cdef42b24cf64ec5d0a51d41c352"
+      },
+      {
+        "path": "tests/personal-collection-browser-smoke.test.js",
+        "blob": "3f628311c67d3875e88ee9b681c71281dd45478a"
+      },
+      {
+        "path": "tests/personal-collection-v1.test.mjs",
+        "blob": "9fada8f029b28b3638f46af7aa665f080a6543c0"
+      },
+      {
+        "path": "tests/profile-themed-collectors.test.mjs",
+        "blob": "2c3e7ddfe031647fe7467e8ed006e97a056984a0"
+      }
+    ],
+    "overlap": [],
+    "stagedCandidateCount": 180,
+    "productionActivation": 0
+  },
+  "portraitProcess": "Fresh main already contains general-place People apply workflow and scope audit, replacing DNT-only checks. Preserve both upstream implementation and staged Akerselva read-only probe. No new workflow created. Candidate approval and actual canonical apply remain pending.",
+  "sourceRecheck": [
+    "https://commons.wikimedia.org/wiki/File:David_von_Krafft_-_Karl_XII,_1682-1718,_kung_av_Sverige_-_NMGrh_1114_-_Nationalmuseum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hagbarth_Schytte-Berg_MR-05718.jpg",
+    "https://www.wikidata.org/wiki/Q52934",
+    "https://www.wikidata.org/wiki/Q526357"
+  ],
+  "limitations": [
+    "Karl XII original opened; Hagbarth full original direct retrieval unsuccessful; catalogue and license verified.",
+    "No approval, runtime or active manifest edits beyond upstream main.",
+    "Final-head CI not yet executed."
+  ]
+}
