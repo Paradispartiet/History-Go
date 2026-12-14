@@ -2211,6 +2211,14 @@
         : (cultureBalanceMinor(wallet)??Infinity)<p.amountMinor ? " Du har ikke nok spillpenger nå." : "";
       return '<small>'+escapeHtml(billing+precondition)+'</small>';
     };
+    const acceptButton=p=>{
+      const event=fixedCultureEvent(p.kind);
+      if(event && p.dayIndex===W.CivicationCalendar?.getClock?.()?.dayIndex
+        && cultureTicketStatus(event,p.dayIndex,wallet).ticketStatus==="insufficient_funds"){
+        return "<small>Du trenger nok spillpenger til egen billett før du kan takke ja i dag.</small>";
+      }
+      return button(p,"friend_accept","Takk ja");
+    };
     const inviteTitle=p=>isPlannedParkWalk(p)?"med på gåtur":isSaraHomeVisit(p)
       ?"hjem på te":"til "+fixedCultureEvent(p.kind).title;
     const isFreeVisit=p=>isPlannedParkWalk(p)||isSaraHomeVisit(p);
@@ -2218,7 +2226,7 @@
       +rows.map(p=>'<li><strong>'+escapeHtml(socialActorName(p)+" inviterer deg "+inviteTitle(p))+'</strong><small>'
         +escapeHtml((isFreeVisit(p)?"Spilldag "+p.dayIndex+" · kl. ":p.gameDate+" · ")+time(p.startMinute)+"–"+time(p.endMinute)+" · "+p.placeName)+'</small><small>'
         +escapeHtml(isFreeVisit(p)?"Gratis · ingen billett":p.amountMinor/100+" kr for egen spillbillett")+'</small>'+ticketNote(p)
-        +(p.expired?'<small>Starttidspunktet er passert.</small>':button(p,"friend_accept","Takk ja")+button(p,"friend_decline","Takk nei"))+'</li>').join("")+'</ul>';
+        +(p.expired?'<small>Starttidspunktet er passert.</small>':acceptButton(p)+button(p,"friend_decline","Takk nei"))+'</li>').join("")+'</ul>';
   }
   function decorateFriendInitiatives(){
     const panel=document.getElementById("civiDayPlaces")||document.getElementById("civiLifestoryPanel");
