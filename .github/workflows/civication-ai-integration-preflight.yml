@@ -1,0 +1,19 @@
+name: Civication AI integration preflight
+on:
+  push:
+    branches:
+      - civication/ai-8a-integration-preflight-20261214
+  pull_request:
+    branches:
+      - civication/character-candidates-108-staging-20261212
+permissions:
+  contents: read
+jobs:
+  identity-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/civication-ai-integration-preflight.test.cjs
