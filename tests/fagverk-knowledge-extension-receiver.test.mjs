@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {inspectExtension,blobHash} from '../scripts/inspect-fagverk-knowledge-extension.mjs';
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const chapter='vitenskap-fra-observasjon-til-etterprovbar-kunnskap',folder='data/fagverk/vitenskap/'+chapter+'/';
+const files=['01-grunnlag.json','02-fordypning.json','03-anvendelse.json','04-metoder-maling-modeller.json','05-institusjoner-laboratorier-kunnskapssteder.json','06-samfunn-makt-etikk.json','07-teknologi-data-infrastruktur.json','08-natur-medisin-miljo.json','09-paradigmer-teorier-sannhet.json','claims.json'].map(n=>{const path=folder+n;return {path,blob:blobHash(readFileSync(path))}});
+const validators=['scripts/audit-fagverk-vitenskap-unit1.mjs','scripts/audit-fagverk-vitenskap-digital-science-data-infrastructure-coverage.mjs','scripts/build-fagverk-release-manifest.mjs'].map(path=>{const blob=blobHash(readFileSync(path));return {path,blob,observedBlob:blob,unchanged:true}});
+const digest='a'.repeat(64),id='synthetic-proposal';
+function fixture(){
+ const anchor={startLine:2,endLine:2,raw:'A synthetic source line.',anchor:'synthetic source line.'},context={startLine:1,endLine:3,raw:'Before.\nA synthetic source line.\nAfter.'};
+ const evidence={premiseId:'synthetic-premise',proposalId:id,itemDigest:digest,text:'Synthetic proposal',relation:'qualifies',limitation:'Synthetic only',sourceId:'rfc99999',sourceSha256:digest,section:'Synthetic',evidence:{...anchor,digest:hash(anchor),context:{...context,digest:hash(context)}},status:'proposed-not-active',modelEligible:false};
+ const product={id:'kg-v40:'+digest,kind:'quiz',content:{question:'Synthetic?',options:['One','Two','Three','Four'],answerIndex:0,explanation:'Synthetic explanation.',proposalIds:[id]},provenance:[{proposalId:id,itemDigest:digest,sourceId:evidence.sourceId,sourceSha256:digest,section:evidence.section,anchorDigest:evidence.evidence.digest,contextDigest:evidence.evidence.context.digest,limitation:evidence.limitation}],disposition:'proposed-extension',reason:null,reviewStatus:'awaiting-independent-review',runtimeAllowed:false};
+ return {version:44,mode:'isolated-fagverk-extension-review-only',extensionId:'vitenskap-digital-evidence-001',base:{repository:'Paradispartiet/History-Go',chapterId:chapter,sectionId:'vit1-digital-2',commit:'1'.repeat(40),snapshotDigest:digest,files:structuredClone(files),validators:structuredClone(validators)},preflightDigest:digest,importDigest:digest,dossierDigest:digest,packageDigest:digest,products:[product],evidence:[evidence],sources:[{id:evidence.sourceId,sha256:digest,proposalIds:[id]}],summary:{products:1,proposedProducts:1,heldProducts:0,articleSections:0,terms:0,quiz:1,quizOptions:4,claims:1,sources:1,canonicalWrites:0,existingRecordsRemoved:0},independentApprovals:0,runtimeAllowed:false,canonicalImportAllowed:false,publicationAllowed:false,writeEnabled:false,productionEnabled:false};
+}
+const seal=x=>({...x,extensionDigest:hash(x)});
+test('synthetic review extension binds to the actual checked-out ten files and three validators without writes',()=>{
+ const x=seal(fixture()),r=inspectExtension(x);
+ assert.equal(r.status,'received-for-editorial-review');assert.equal(r.observations.length,13);assert.equal(r.counts.quizOptions,4);assert.equal(r.canonicalWrites,0);assert.equal(r.runtimeAllowed,false);assert.deepEqual(inspectExtension(x),r);
+});
+test('reject forged digest, invalid provenance, rehashed activation, orphan evidence and unsupported paths',()=>{
+ const x=seal(fixture());x.products[0].content.question='Changed';assert.throws(()=>inspectExtension(x),/digest mismatch/);
+ const p=fixture();p.products[0].provenance[0].sourceSha256='b'.repeat(64);assert.throws(()=>inspectExtension(seal(p)),/provenance mismatch/);
+ const a=fixture();a.runtimeAllowed=true;assert.throws(()=>inspectExtension(seal(a)),/Nonruntime/);
+ const o=fixture();o.sources[0].proposalIds.push('unknown');assert.throws(()=>inspectExtension(seal(o)),/Orphan/);
+ const f=fixture();f.base.files[0].path='../outside';assert.throws(()=>inspectExtension(seal(f)),/membership mismatch/);
+});
+test('detect base drift and leave extension out of runtime',()=>{
+ const x=fixture();x.base.files[0].blob='f'.repeat(40);const r=inspectExtension(seal(x));
+ assert.equal(r.status,'base-drift-reconciliation-required');assert.equal(r.localBaseFilesMatch,false);assert.equal(r.runtimeAllowed,false);
+});
