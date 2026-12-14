@@ -236,6 +236,8 @@
   }
 
   async function openEvents(placeId) {
+    // The Oslo pilot uses the area portal; retain legacy routing for places not yet covered.
+    if (global.HGAreaPortal?.supportsPlace?.(placeId) && global.HGAreaPortal.open({ placeId })) return;
     await ensureEventsReady();
     const place = currentPlace();
     const events = eventsForPlace(placeId);
