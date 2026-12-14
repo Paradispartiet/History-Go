@@ -1351,6 +1351,134 @@
       "ringnes_bryggeri",
       "st_halvard_bryggeri"
     ]
+  },
+  {
+    "id": "kraftverk",
+    "label": "Kraftverksamler",
+    "icon": "⚡",
+    "group": "historie",
+    "description": "Kuraterte kraftverk og kraftstasjoner som dokumenterer energihistorie. Bare offentlig tilgjengelige områder.",
+    "ids": [
+      "nore_i_kraftverk",
+      "braskereidfoss_kraftverk",
+      "einunna_kraftverk_folldal",
+      "svelgfoss_kraftverk_notodden",
+      "saheim_kraftverk_rjukan",
+      "boylefoss_kraftverk_froland",
+      "tonstad_kraftverk_sirdal",
+      "laudal_kraftverk_lindesnes",
+      "brokke_kraftverk_valle",
+      "holen_kraftverk_bykle",
+      "lisbon_maat",
+      "litledalen_kraftverk",
+      "hardeland_kraftverk",
+      "frysja_33_brekke_kraftstasjon"
+    ]
+  },
+  {
+    "id": "kanaler_sluser",
+    "label": "Kanal- og slusesamler",
+    "icon": "🚢",
+    "group": "by_natur",
+    "description": "Kuraterte kanaler og sluseanlegg, opplevd fra offentlig tilgjengelige områder.",
+    "ids": [
+      "orje_sluser_haldenkanalen",
+      "brekke_sluser_haldenkanalen",
+      "stromsfoss_sluser",
+      "telemarkskanalen_vrangfoss",
+      "lunde_sluse_telemarkskanalen",
+      "kjeldal_sluse_telemarkskanalen",
+      "hogga_sluse_telemarkskanalen",
+      "spangereidkanalen_lindesnes"
+    ]
+  },
+  {
+    "id": "gruver",
+    "label": "Gruvesamler",
+    "icon": "⛏️",
+    "group": "historie",
+    "description": "Registrerte gruver og bergverkshistoriske steder. Besøk bare godkjente besøksområder, aldri avstengte gruveganger.",
+    "ids": [
+      "kongsberg_solvverk",
+      "folldal_gruver",
+      "kvikne_kobberverk",
+      "espedalen_nikkelverk",
+      "knaben_gruver_kvinesdal",
+      "flot_gruve_evje"
+    ]
+  },
+  {
+    "id": "badesteder",
+    "label": "Badestedssamler",
+    "icon": "🏊",
+    "group": "by_natur",
+    "description": "Registrerte badeanlegg, sjøbad og badestrender. Bading er ikke nødvendig for å registrere et besøk.",
+    "ids": [
+      "toyenbadet",
+      "holmlia_bad",
+      "sorenga_sjobad",
+      "operastranda",
+      "ingierstrand_bad"
+    ]
+  },
+  {
+    "id": "fosser",
+    "label": "Fossesamler",
+    "icon": "💧",
+    "group": "by_natur",
+    "description": "Kuraterte fossefall og historiske fossesteder, sett fra trygge og lovlige utsiktspunkter.",
+    "ids": [
+      "sarpsfossen",
+      "bjoelsenfossen",
+      "nedre_foss",
+      "langfoss_etne",
+      "svandalsfossen"
+    ]
+  },
+  {
+    "id": "kunstnerhjem",
+    "label": "Kunstner- og dikterhjemsamler",
+    "icon": "🎨",
+    "group": "kultur",
+    "description": "Registrerte kunstner- og forfatterhjem. Private boliger oppleves kun fra offentlig sted.",
+    "ids": [
+      "lauvlia_kittelsen",
+      "hagan_skredsvig",
+      "aulestad_bjornson",
+      "bjerkebaek_undset",
+      "grotta"
+    ]
+  },
+  {
+    "id": "medisinhistorie",
+    "label": "Medisinhistorisk samler",
+    "icon": "🏥",
+    "group": "historie",
+    "description": "Historiske helsebygg, kursteder og historiske markører. Respekter privatliv og adgangsgrenser; ingen besøk i behandlingsområder kreves.",
+    "ids": [
+      "oslo_hospital",
+      "modum_bad_st_olafs_kilde",
+      "lier_sykehus_historisk_omrade",
+      "sanderud_sykehus_historisk_omrade",
+      "sandefjord_kurbad",
+      "bla_skilt_holmenkollen_sanatorium_kongeveien_26"
+    ]
+  },
+  {
+    "id": "konsertscener",
+    "label": "Konsertsamler",
+    "icon": "🎵",
+    "group": "kultur",
+    "description": "Registrerte konsertlokaler, musikkpaviljonger og scener for musikkframføring.",
+    "ids": [
+      "operahuset",
+      "kilden_teater_konserthus_kristiansand",
+      "blaa",
+      "rockefeller",
+      "john_dee",
+      "sentrum_scene",
+      "musikkpaviljongen_doktorhagen"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
