@@ -76,6 +76,33 @@ function section(title,values){
  else{const ul=node("ul");vals.forEach(v=>ul.appendChild(node("li","",v)));s.appendChild(ul);}
  detailTarget.appendChild(s);
 }
+function practiceQuiz(a){
+ const answer=String(a.taxonomy?.familie||"").trim();
+ if(!answer)return;
+ const families=Array.from(new Set(all.map(x=>String(x.taxonomy?.familie||"").trim()).filter(x=>x&&x!==answer))).sort((a,b)=>a.localeCompare(b,"nb"));
+ if(families.length<2)return;
+ // Stable placement per species; no writes to collection or quiz progression.
+ const seed=Array.from(String(a.id)).reduce((n,c)=>n+c.charCodeAt(0),0);
+ const choices=[families[seed%families.length],families[(seed+1)%families.length]];
+ choices.splice(seed%3,0,answer);
+ const s=node("section","ne-detail-section ne-practice");
+ s.appendChild(node("h3","","Øvingsquiz"));
+ s.appendChild(node("p","","Hvilken familie tilhører "+name(a)+"?"));
+ const group=node("div","ne-practice-options");
+ const feedback=node("p","ne-practice-feedback","Velg ett svar. Øving gir ikke samlingsmerke.");
+ feedback.setAttribute("role","status");
+ const buttons=choices.map(choice=>{
+  const button=node("button","ne-practice-option",choice);
+  button.type="button";button.setAttribute("aria-pressed","false");
+  button.addEventListener("click",()=>{
+   buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+   feedback.textContent=choice===answer?"Riktig! "+name(a)+" tilhører "+answer+".":"Ikke riktig. Prøv igjen.";
+   feedback.classList.toggle("ne-practice-correct",choice===answer);
+  });
+  group.appendChild(button);return button;
+ });
+ s.appendChild(group);s.appendChild(feedback);detailTarget.appendChild(s);
+}
 function openArt(a){
  details.replaceChildren();
  detailTarget=details;
@@ -120,8 +147,9 @@ function openArt(a){
  if(source){const s=node("section","ne-detail-section");s.appendChild(node("h3","","Kilde"));
   const aLink=node("a","","Se artskilde ↗");aLink.href=source;aLink.target="_blank";aLink.rel="noopener noreferrer";s.appendChild(aLink);detailTarget.appendChild(s);}
  if(expandButton){
+  practiceQuiz(a);
   const s=node("section","ne-detail-section");
-  s.appendChild(node("h3","","Quiz og samling"));
+  s.appendChild(node("h3","","Samle arten"));
   s.appendChild(node("p","","Finn arten på et sted i History Go og gjennomfør den tilknyttede quizen for å samle den."));
   const link=node("a","","Utforsk kartet");
   link.href="index.html#/map";s.appendChild(link);detailTarget.appendChild(s);
