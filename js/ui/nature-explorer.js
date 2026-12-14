@@ -760,6 +760,296 @@ const faunaFactProfiles={
     "distributionSource": "https://www.hi.no/hi/temasider/arter/habrann",
     "sourceLabel": "Havforskningsinstituttet"
   }
+,
+
+  "emne_fauna_haagjel": {
+    "latin": "Galeus melastomus",
+    "size": "Opptil 90 cm",
+    "distribution": "Sør- og Vestlandet, sjeldnere nordover; også sørvestlige europeiske farvann og Middelhavet. Vanligvis 180–700 m dyp.",
+    "diet": "Småfisk og bunndyr.",
+    "biologySource": "https://snl.no/h%C3%A5gjel",
+    "distributionSource": "https://snl.no/h%C3%A5gjel",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_hakjerring": {
+    "latin": "Somniosus microcephalus",
+    "size": "Opptil 7 m; gjennomsnitt rundt 3,5 m og 300 kg",
+    "lifespan": "Godt over 100 år, muligens flere hundre",
+    "distribution": "Nord-Atlanteren og Arktis; langs store deler av norskekysten.",
+    "diet": "Fisk og andre dyr, også åtsler.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/hakjerring",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/hakjerring",
+    "sourceLabel": "Havforskningsinstituttet"
+  },
+  "emne_fauna_knurr": {
+    "latin": "Eutrigla gurnardus",
+    "size": "Opptil 45 cm; sjelden over 30 cm i våre farvann",
+    "distribution": "Middelhavet til Finnmark og Island; særlig vanlig i Nordsjøen.",
+    "diet": "Bunnlevende næringsdyr.",
+    "biologySource": "https://snl.no/knurr",
+    "distributionSource": "https://snl.no/knurr",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_kolmule": {
+    "latin": "Micromesistius poutassou",
+    "size": "Sjelden over 50 cm eller 800 g",
+    "distribution": "Nordøst-Atlanteren, inkludert norske fjorder; særlig 100–600 m dyp.",
+    "diet": "Krill, amfipoder og småfisk.",
+    "biologySource": "https://snl.no/kolmule",
+    "distributionSource": "https://snl.no/kolmule",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_kveite": {
+    "latin": "Hippoglossus hippoglossus",
+    "size": "Hunner opptil 3 m / 300 kg; hanner over 1,5 m / 50 kg",
+    "lifespan": "Dokumentert ca. 38 år; maksimum anslått til ca. 50 år",
+    "distribution": "Begge sider av Nord-Atlanteren, fra nordamerikanske farvann til Arktis og Biscaya.",
+    "diet": "Bunnfisk, stimfisk og blekksprut.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/atlantisk-kveite",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/atlantisk-kveite",
+    "sourceLabel": "Havforskningsinstituttet"
+  },
+  "emne_fauna_lodde": {
+    "latin": "Mallotus villosus",
+    "size": "Sjelden over 20 cm / 50 g",
+    "lifespan": "Sjelden over 5 år; dør normalt etter gyting",
+    "distribution": "Bestander ved Newfoundland, Grønland, Island, Beringhavet og Barentshavet.",
+    "diet": "Dyreplankton, blant annet krill og raudåte.",
+    "biologySource": "https://snl.no/lodde",
+    "distributionSource": "https://snl.no/lodde",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_lomre": {
+    "latin": "Microstomus kitt",
+    "size": "Opptil 65 cm / 3 kg",
+    "distribution": "Blant annet norske farvann, Nordsjøen, Irland og Island; særlig hardbunn i taresonen.",
+    "diet": "Reker, mark og muslinger.",
+    "biologySource": "https://snl.no/lomre",
+    "distributionSource": "https://snl.no/lomre",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_lyr": {
+    "latin": "Pollachius pollachius",
+    "size": "Vanligvis opptil 80 cm; maksimum 130 cm",
+    "distribution": "Østlige Nord-Atlanterhav fra vestlige Middelhavet til Finnmark; sjelden nord for Helgeland.",
+    "diet": "Stimfisk og krepsdyr.",
+    "biologySource": "https://snl.no/lyr",
+    "distributionSource": "https://snl.no/lyr",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_lysing": {
+    "latin": "Merluccius merluccius",
+    "size": "Opptil 140 cm",
+    "lifespan": "12 år (oppgitt av HI; aldersbestemmelse er vanskelig)",
+    "distribution": "Mauritania til Island og Nord-Norge, også Nordsjøen og Middelhavet; 30–600 m dyp.",
+    "diet": "Fisk, reker og krill.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/lysing",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/lysing",
+    "sourceLabel": "Havforskningsinstituttet"
+  },
+  "emne_fauna_makrellstorje": {
+    "latin": "Thunnus thynnus",
+    "size": "Opptil 4,5 m",
+    "lifespan": "Registrert opptil 40 år",
+    "distribution": "Atlanterhavet; gyteområder blant annet i Middelhavet og Mexicogolfen. Ses periodevis langs norskekysten.",
+    "diet": "Stimfisk, blekksprut og krepsdyr.",
+    "biologySource": "https://snl.no/makrellst%C3%B8rje",
+    "distributionSource": "https://snl.no/makrellst%C3%B8rje",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_piggha": {
+    "latin": "Squalus acanthias",
+    "size": "Opptil 123 cm",
+    "lifespan": "25 år (oppgitt av HI)",
+    "distribution": "Tempererte havområder; i Nordøst-Atlanteren fra Biscaya til Barentshavet.",
+    "diet": "Dyreplankton som ung; fisk, blekksprut og krepsdyr som voksen.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/piggha",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/piggha",
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "VU",
+      "label": "Sårbar",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12133"
+    }
+  },
+  "emne_fauna_polartorsk": {
+    "latin": "Boreogadus saida",
+    "size": "Vanligvis ca. 25 cm; sjelden over 40 cm",
+    "lifespan": "Sjelden over 7 år",
+    "distribution": "Arktiske havområder rundt Polhavet; blant annet Barentshavet og Porsangerfjorden.",
+    "biologySource": "https://snl.no/polartorsk",
+    "distributionSource": "https://snl.no/polartorsk",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "EN",
+      "label": "Sterkt truet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6475"
+    }
+  },
+  "emne_fauna_grasteinbit": {
+    "latin": "Anarhichas lupus",
+    "size": "Opptil 125 cm / 20 kg",
+    "lifespan": "20–25 år",
+    "distribution": "Barentshavet, norskekysten og Nordsjøen; mer stasjonær enn andre steinbiter.",
+    "diet": "Bunndyr med harde skall, blant annet kråkeboller og krabber.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/16389"
+    }
+  },
+  "emne_fauna_flekksteinbit": {
+    "latin": "Anarhichas minor",
+    "size": "Opptil 180 cm / 26 kg",
+    "lifespan": "40 år",
+    "distribution": "Barentshavet og spredte forekomster sørover til Nordsjøen.",
+    "diet": "Pigghuder og bløtdyr; mer fisk med økende alder.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11259"
+    }
+  },
+  "emne_fauna_blaasteinbit": {
+    "latin": "Anarhichas denticulatus",
+    "size": "Opptil 138 cm / 32 kg",
+    "lifespan": "16 år (oppgitt av HI)",
+    "distribution": "Barentshavet og spredt i Norskehavet; mer pelagisk enn andre steinbiter.",
+    "diet": "Pigghuder, muslinger og fisk.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/steinbit",
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/23328"
+    }
+  },
+  "emne_fauna_svartha": {
+    "latin": "Etmopterus spinax",
+    "size": "Sjelden over 50 cm",
+    "distribution": "Øst-Atlanteren fra Senegal til Island og Nord-Norge, også deler av Middelhavet; dype norske fjorder.",
+    "biologySource": "https://snl.no/svarth%C3%A5",
+    "distributionSource": "https://snl.no/svarth%C3%A5",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/23384"
+    }
+  },
+  "emne_fauna_snabeluer": {
+    "latin": "Sebastes mentella",
+    "size": "Opptil 47 cm / 1,3 kg (HI: nordøstarktisk bestand)",
+    "lifespan": "Over 70 år (HI)",
+    "distribution": "Barentshavet, Svalbard og kontinentalskråningen mot Norskehavet; også pelagiske næringsvandringer.",
+    "diet": "Smått plankton som ung; større plankton og fisk senere.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/uer/snabeluer",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/uer/snabeluer",
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5049"
+    }
+  },
+  "emne_fauna_sik": {
+    "latin": "Coregonus lavaretus",
+    "distribution": "Norske innsjøer og elver med svært ulike lokale bestander; enkelte former vandrer ut i brakkvann.",
+    "diet": "Plankton eller bunndyr, avhengig av bestand.",
+    "biologySource": "https://snl.no/sik",
+    "distributionSource": "https://snl.no/sik",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_harr": {
+    "latin": "Thymallus thymallus",
+    "size": "Kjønnsmodne individer ofte 300–400 g; sjelden over 1,5 kg",
+    "distribution": "Europa øst til Ural; naturlige bestander i flere sørøstlige og nordlige norske vassdrag.",
+    "diet": "Insekter, bløtdyr og krepsdyr; små yngel spiser dyreplankton.",
+    "biologySource": "https://snl.no/harr",
+    "distributionSource": "https://snl.no/harr",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_lagesild": {
+    "latin": "Coregonus albula",
+    "size": "Vanligvis 20–25 cm ved kjønnsmodning",
+    "distribution": "Nord- og Mellom-Europa samt Asia; i Norge særlig sørøstlige vassdrag. Spredt til Pasvik fra utsatt bestand i Finland.",
+    "diet": "Dyreplankton.",
+    "biologySource": "https://snl.no/lagesild",
+    "distributionSource": "https://snl.no/lagesild",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_gjors": {
+    "latin": "Sander lucioperca",
+    "size": "Opptil 100 cm / 20 kg; i Norge mer vanlig opptil 50 cm / 3–4 kg",
+    "distribution": "Øst-Europa; naturlig i Haldenvassdraget, Glomma til Øyeren og Vansjø-Hobølvassdraget. Også utsatt i andre vann.",
+    "diet": "Små, slanke byttefisk som krøkle og lagesild.",
+    "biologySource": "https://snl.no/gj%C3%B8rs",
+    "distributionSource": "https://snl.no/gj%C3%B8rs",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_hork": {
+    "latin": "Gymnocephalus cernuus",
+    "size": "Sjelden over 15 cm i Norge; opptil 25 cm andre steder",
+    "distribution": "Europa og Sibir; i Norge særlig vassdrag på Østlandet, også brakkvann.",
+    "diet": "Virvelløse bunndyr.",
+    "biologySource": "https://snl.no/hork",
+    "distributionSource": "https://snl.no/hork",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_steinsmett": {
+    "latin": "Cottus poecilopus",
+    "size": "Opptil 11 cm",
+    "distribution": "Eurasia; i Norge blant annet Glomma med sidevassdrag samt Signaldals- og Reisavassdraget.",
+    "diet": "Bunndyr, også egg og yngel av fisk.",
+    "biologySource": "https://snl.no/steinsmett",
+    "distributionSource": "https://snl.no/steinsmett",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_nipigget_stingsild": {
+    "latin": "Pungitius pungitius",
+    "size": "Oftest opptil 5 cm; sjelden 7–8 cm",
+    "distribution": "Trolig vanlig i store deler av Norge; ferskvann, brakkvann og sjø, særlig vegetasjonsrike småvann.",
+    "diet": "Små krepsdyr og vanninsekter.",
+    "biologySource": "https://snl.no/nipigget_stingsild",
+    "distributionSource": "https://snl.no/nipigget_stingsild",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_regnbueorret": {
+    "latin": "Oncorhynchus mykiss",
+    "size": "Sjelden over 2 kg i norske ferskvann",
+    "distribution": "Naturlig vest i Nord-Amerika; innført i Norge med få selvreproduserende bestander.",
+    "biologySource": "https://lister.artsdatabanken.no/fremmedartslista/2023/1762",
+    "distributionSource": "https://lister.artsdatabanken.no/fremmedartslista/2023/1762",
+    "sourceLabel": "Artsdatabanken",
+    "alien": {
+      "code": "HI",
+      "label": "Høy risiko",
+      "year": 2023,
+      "area": "Fastlands-Norge med havområder",
+      "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1762"
+    }
+  }
 
 };
 function factLink(parent,label,url){
