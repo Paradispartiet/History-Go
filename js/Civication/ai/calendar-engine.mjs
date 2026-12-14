@@ -51,7 +51,7 @@ function fitsCapacity(w,place,start,end,count){
 export function reserve(w,request){
  const {bookingId,eventId,start,members,travel={},accepted=[]}=request??{};
  if(!key(bookingId)||!key(eventId)||!int(start)||start<w.minute||!Array.isArray(members)||!members.length||new Set(members).size!==members.length||!Array.isArray(accepted))return fail(w,'invalid-request');
- if(w.bookings.some(b=>b.id===bookingId))return fail(w,'duplicate-booking');
+ if(w.archive?.bookingIds.includes(bookingId)||w.bookings.some(b=>b.id===bookingId))return fail(w,'duplicate-booking');
  const e=own(w.catalog,eventId)?w.catalog[eventId]:null;if(!e)return fail(w,'unknown-event');
  const end=start+e.durationMinutes;
  if(!int(end)||e.startMinute!=null&&start!==e.startMinute||e.endMinute!=null&&end>e.endMinute||!open(w.places[e.placeId],start,end))return fail(w,'closed-or-wrong-time');
@@ -97,6 +97,7 @@ export function advanceCalendar(w,target){
 }
 export function dayPlan(w,actorId,day=Math.floor(w.minute/1440)){
  if(!own(w.agents,actorId)||!int(day)||!int(day*1440+1440))throw TypeError('Invalid day plan');
+ if(w.archive&&day*1440<w.archive.throughMinute)throw Error('Restore archived calendar history before reading this day');
  return clone(w.legs.filter(l=>l.actorId===actorId&&l.status!=='cancelled'&&overlap(l,{start:day*1440,end:day*1440+1440})).sort(order));
 }
 // Host supplies candidate opportunities and explicit simulated acceptance.
