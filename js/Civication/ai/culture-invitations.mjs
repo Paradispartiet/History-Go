@@ -1,6 +1,7 @@
 // 9C-3: shared editorial interests and isolated, simulated culture invitations.
 // No editorial event is executable without separately authored synthetic terms.
 import {reserve} from './calendar-engine.mjs';
+import {validSyntheticMenu,chooseSyntheticDish} from './restaurant-intelligence.mjs';
 import {canSpendDiscretionary} from './household-economy.mjs';
 import {effectiveInterests,relationship} from './social-psychology.mjs';
 const int=n=>Number.isSafeInteger(n)&&n>=0;
@@ -50,7 +51,7 @@ function itinerary(w,e){
  for(const [field,before] of [['mealBeforeId',true],['mealAfterId',false]]){
   if(e[field]==null)continue;
   const m=own(w.catalog,e[field])?w.catalog[e[field]]:null;
-  if(!m||m.kind!=='culture-meal'||m.syntheticExactPrice!==true||m.syntheticAdmission!==true||!own(w.places,m.placeId)||w.places[m.placeId].socialAllowed!==true||m.placeId!==e.placeId&&e.syntheticCityEvening!==true||!int(m.startMinute)||!int(m.durationMinutes)||!m.durationMinutes||!int(m.priceOre)||!Number.isFinite(m.relief)||m.relief<0||m.relief>100||before&&m.startMinute+m.durationMinutes>e.startMinute||!before&&m.startMinute<e.startMinute+e.durationMinutes)return null;
+  if(!m||m.kind!=='culture-meal'||m.syntheticMenu!==undefined&&!validSyntheticMenu(m)||m.syntheticExactPrice!==true||m.syntheticAdmission!==true||!own(w.places,m.placeId)||w.places[m.placeId].socialAllowed!==true||m.placeId!==e.placeId&&e.syntheticCityEvening!==true||!int(m.startMinute)||!int(m.durationMinutes)||!m.durationMinutes||!int(m.priceOre)||!Number.isFinite(m.relief)||m.relief<0||m.relief>100||before&&m.startMinute+m.durationMinutes>e.startMinute||!before&&m.startMinute<e.startMinute+e.durationMinutes)return null;
   events.push(m);
  }
  events.sort((a,b)=>a.startMinute-b.startMinute||cmp(a.id,b.id));
@@ -79,7 +80,7 @@ function trip(s,id,e,limit){
  const food=s.profiles[id].foodPreferences;
  if(food!=null){
   if(!Array.isArray(food.avoidTags)||!food.avoidTags.every(x=>typeof x==='string')||!Array.isArray(food.preferredTags)||!food.preferredTags.every(x=>typeof x==='string'))return null;
-  if(plan.events.some(m=>m.kind==='culture-meal'&&(!Array.isArray(m.foodTags)||m.foodTags.some(t=>food.avoidTags.includes(t)))))return null;
+  if(plan.events.some(m=>m.kind==='culture-meal'&&m.syntheticMenu===undefined&&(!Array.isArray(m.foodTags)||m.foodTags.some(t=>food.avoidTags.includes(t)))))return null;
  }
  const depart=plan.start-(out?.minutes??0),finish=plan.end+(back?.minutes??0);
  if(depart<w.minute)return null;
@@ -89,9 +90,19 @@ function trip(s,id,e,limit){
   const career=s.career?.actors?.[id];
   if(career&&s.career.catalog.courses.some(q=>effectiveInterests(s.profiles[id]).includes(q.topicId)&&!career.certificates.some(c=>c.certificate===q.certificate)))return null;
  }else if(finish>w.minute+limit)return null;
- const cost=plan.events.reduce((n,x)=>n+x.priceOre,0)+(out?.costOre??0)+ (back?.costOre??0)+transfers.reduce((n,r)=>n+(r?.costOre??0),0);
+ const fixedCost=plan.events.filter(x=>x.syntheticMenu===undefined).reduce((n,x)=>n+x.priceOre,0)+(out?.costOre??0)+(back?.costOre??0)+transfers.reduce((n,r)=>n+(r?.costOre??0),0);
+ const menus=plan.events.filter(x=>x.syntheticMenu!==undefined),choices={};
+ const min=menus.map(m=>chooseSyntheticDish(m,{avoidTags:food?.avoidTags??[],preferredTags:[]},Number.MAX_SAFE_INTEGER));
+ if(min.some(d=>!d))return null;
+ let cost=fixedCost;
+ const ceiling=Math.min(p.maxPriceOre,a.balanceOre-s.profiles[id].economyPolicy.foodReserveOre);
+ for(let i=0;i<menus.length;i++){
+  const later=min.slice(i+1).reduce((n,d)=>n+d.priceOre,0);
+  const dish=chooseSyntheticDish(menus[i],food,ceiling-cost-later,a.memory);
+  if(!dish)return null;choices[menus[i].id]=dish.id;cost+=dish.priceOre;
+ }
  if(!int(cost)||cost>p.maxPriceOre||!canSpendDiscretionary(s,id,cost))return null;
- return {cost,plan,out,back,transfers,travel:{...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})}};
+ return {cost,plan,out,back,transfers,choices,travel:{...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})}};
 }
 // Reserve the complete chain on a temporary world. Any failure discards every
 // component, so a sold-out synthetic meal cannot leave a paid show reservation.
@@ -101,7 +112,8 @@ function reserveEvening(w,e,id,members,trips){
  for(let i=0;i<plan.events.length;i++){
   const item=plan.events[i],bookingId=item.id===e.id?id:JSON.stringify([id,'component',i]);
   const travel=Object.fromEntries(members.map((actor,j)=>[actor,{...((i===0?trips[j].out:trips[j].transfers[i-1])?{outRoute:(i===0?trips[j].out:trips[j].transfers[i-1]).id}:{}),...(i===plan.events.length-1&&trips[j].back?{returnRoute:trips[j].back.id}:{})}]));
-  const r=reserve(world,{bookingId,eventId:item.id,start:item.startMinute,members,accepted:members,travel});
+  const dishChoices=item.syntheticMenu!==undefined?Object.fromEntries(members.map((actor,j)=>[actor,trips[j].choices[item.id]])):undefined;
+  const r=reserve(world,{bookingId,eventId:item.id,start:item.startMinute,members,accepted:members,travel,...(dishChoices?{dishChoices}:{})});
   if(!r.ok)return {world:w,ok:false,reason:r.reason};
   world=r.world;componentIds.push(bookingId);
  }
