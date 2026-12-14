@@ -351,8 +351,8 @@
       const activityName = route.activity.title.toLowerCase();
       const detourText = route.detour.ok
         ? samePlace
-          ? `${route.detour.firstMinutes} min til fots. Der rekker du ${route.activity.minutes} min ${activityName} før avtalen.`
-          : `${route.detour.firstMinutes} min gange til ${plan.destination.name} + ${route.activity.minutes} min ${activityName} + ${route.detour.onwardMinutes} min dit. Ankomst ca. kl. ${minuteLabel(route.detour.arrivalMinute)}.`
+          ? `${route.detour.firstMinutes} min til fots. Der rekker du ${route.activity.minutes} min ${activityName} før avtalen. Pausen koster 0 kr i spillet.`
+          : `Gå ${route.detour.firstMinutes} min til ${plan.destination.name}. Etter ${route.activity.minutes} min ${activityName} er det ${route.detour.onwardMinutes} min videre til ${a.placeName}. Ankomst ca. kl. ${minuteLabel(route.detour.arrivalMinute)}. Pausen koster 0 kr i spillet.`
         : route.detour.arrivalMinute !== null && route.detour.arrivalMinute > a.startMinute
           ? samePlace
             ? route.direct.ok
