@@ -1,0 +1,111 @@
+{
+  "schema": "akerselva_objects_source_review_v1",
+  "status": "source_reviewed_inactive_research",
+  "baseline": "4698d2ba605b4fb380054c00a552c437d7b01847",
+  "scope": "K1 source review and existing collection preservation; no final profile, registry or runtime change",
+  "date": "2026-12-14",
+  "prior": "collection-materialization-v40.json",
+  "existingObjects": {
+    "placeId": "sagene_kirke",
+    "preserve": [
+      "sagene_kirke_hollenbach_orgel",
+      "sagene_kirke_alterbilde"
+    ],
+    "assetPaths": [
+      "bilder/objects/oslo-akerselva-20261212/sagene_kirke_alterbilde_object_candidate.webp",
+      "bilder/objects/oslo-akerselva-20261212/sagene_kirke_hollenbach_orgel_object_candidate.webp"
+    ]
+  },
+  "newCandidate": {
+    "id": "sagene_kirke_kororgel",
+    "placeId": "sagene_kirke",
+    "name": "Kororgelet fra 1968",
+    "type": "pipe_organ",
+    "description": "Det mindre kororgelet i Sagene kirke ble opprinnelig anskaffet til Sandvika menighetshus i 1968. Instrumentet ble bygd av Norsk Orgel- og harmoniumfabrikk på Snertingdal. Etter å ha vært i Helgerud kirke og ved Abildsø sykehjem kom det til Sagene i 2014. Det ble restaurert og innviet 4. januar 2015.",
+    "function": "Kirkeinstrument med fem stemmer, et eget instrument ved siden av hovedorgelet.",
+    "physicalIdentity": "The specific organ traced from Sandvika through Helgerud and Abildsø to Sagene; not Hollenbach.",
+    "dating": {
+      "acquired": 1968,
+      "receivedAtSagene": 2014,
+      "dedicated": "2015-01-04"
+    },
+    "location": "Sagene kirke; precise current placement and condition not independently inspected.",
+    "sources": [
+      {
+        "url": "https://www.kyrkja.no/nn-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/aktiviteter/kirkemusikk/orglene/kororgelet-i-sagene-kirke/",
+        "location": "Paragraphs 1–4 and disposition",
+        "supports": "Instrument provenance, maker, movements, restoration and dedication date."
+      },
+      {
+        "url": "https://oslobyleksikon.no/side/Sagene_kirke",
+        "location": "Description of church interior",
+        "supports": "Separate choir organ placed in church in 2015; not the date of receipt."
+      },
+      {
+        "url": "https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/",
+        "location": "Organs section",
+        "supports": "Five-stop organ donated by Abildsø sykehjem in autumn 2014."
+      }
+    ],
+    "mediaStatus": "pending rights-cleared photograph or approved marked illustration",
+    "decision": "qualified identity candidate, not materialized; no need to delay existing two-object collection for optional third member"
+  },
+  "holdbacks": [
+    {
+      "placeId": "sagene_folkebad",
+      "candidate": "Originale garderobebåser og tegninger av fotvasker",
+      "source": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+      "finding": "Original dressing facilities partly restored and drawings found in city archive.",
+      "decision": "Hold: architectural fittings not yet individually identified; archive drawings need item reference and copy/location evidence. Do not turn material traces into invented standalone objects."
+    },
+    {
+      "placeId": "bjoelsen_skole",
+      "candidate": "Skolefane dokumentert i barnetog",
+      "source": "https://oslobilder.no/OMU/OB.AK1007q",
+      "finding": "Search index identifies a Bjølsen school banner in a procession photo; full item page inaccessible.",
+      "decision": "Hold: photo accession belongs to photograph, not banner; no reliable date, maker, physical current status or full source review for banner."
+    },
+    {
+      "placeId": "sagene_brannstasjon",
+      "candidate": "Brannbil og stigebil i Oslo Museums fotoarkiv",
+      "sources": [
+        "https://www.oslobilder.no/OMU/OB.A17586",
+        "https://www.oslobilder.no/OMU/OB.A17584"
+      ],
+      "finding": "Search index identifies vehicles at Sagene fire station.",
+      "decision": "Hold: photo catalog IDs do not identify the vehicles as museum objects. Full photo/source review, fleet identifier and disposition needed."
+    },
+    {
+      "placeId": "voyenbrua",
+      "candidate": "Blått skilt ved vanninntaket",
+      "source": "https://oslobyleksikon.no/side/V%C3%B8yenbrua",
+      "finding": "The plaque is north of the bridge and commemorates former water intake.",
+      "decision": "Reject direct bridge ownership; research correct waterworks entity separately."
+    },
+    {
+      "placeId": "bentsebrua",
+      "candidate": "Granittfundamenter",
+      "source": "https://lokalhistoriewiki.no/wiki/Bentsebrua",
+      "finding": "Historic foundations documented during bridge construction.",
+      "decision": "Reject as separate Object: structural parts of the bridge."
+    },
+    {
+      "placeId": "grunerbrua",
+      "candidate": "Historic bridge predecessor",
+      "decision": "Retain previous holdback; no new independently identifiable physical Object source located."
+    }
+  ],
+  "checks": {
+    "sourceCountForNewCandidate": 3,
+    "priorTwoObjectsPreserved": true,
+    "treePathMatchesForNewCandidate": 0,
+    "globalIdAndSemanticAudit": "not_run",
+    "imageReview": "not_run",
+    "runtimeQA": "not_run"
+  },
+  "limits": [
+    "No new canonical object records added; candidate only.",
+    "No claims of complete Objects collection or N/A for blocked places.",
+    "V79 included unchanged; new logos not imported."
+  ]
+}
