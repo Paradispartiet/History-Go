@@ -1450,6 +1450,28 @@ function populationEconomicRegistry(input){
   if(!row.ok)return fail("phase82_projection_unavailable");
   profiles.set(spec.candidate_id,row);
  }
+ // Phase 83: broad occupation comparisons, not exact job-title or individual salaries.
+ const phase83=[
+  {"candidate_id":"candidate_private_b02_018","role":"Lydtekniker","occupation_code":"3521","reference_label":"Teknikere innen radio og tv","gross_monthly_nok":57920,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/teknikere-innen-radio-og-tv"},
+  {"candidate_id":"candidate_public_b05_006","role":"Organisasjonssekretær","occupation_code":"2421","reference_label":"Organisasjonsrådgivere mv.","gross_monthly_nok":70310,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/artikler/lonnsvekst-siste-10-ar"},
+  {"candidate_id":"candidate_public_b05_007","role":"Organisasjonssekretær","occupation_code":"2421","reference_label":"Organisasjonsrådgivere mv.","gross_monthly_nok":70310,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/artikler/lonnsvekst-siste-10-ar"},
+  {"candidate_id":"candidate_culture_b06_006","role":"Museumsdirektør","occupation_code":"1431","reference_label":"Sports-, rekreasjons- og kultursenterledere","gross_monthly_nok":62500,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/sports-rekreasjons-og-kultursenterledere"},
+  {"candidate_id":"candidate_culture_b06_007","role":"Sceneassistent","occupation_code":"3439","reference_label":"Andre yrker innen estetiske fag","gross_monthly_nok":53750,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrkesgruppe/yrker-innen-estetiske-fag-343"},
+  {"candidate_id":"candidate_culture_b06_008","role":"Tekniker (lys/lyd)","occupation_code":"3521","reference_label":"Teknikere innen radio og tv","gross_monthly_nok":57920,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/teknikere-innen-radio-og-tv"},
+  {"candidate_id":"candidate_culture_b06_014","role":"Skuespiller / danser","occupation_code":"2655","reference_label":"Skuespillere (profilens fagområde er skuespill)","gross_monthly_nok":53840,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://www.ssb.no/statbank/table/11418?sq=30119550"},
+  {"candidate_id":"candidate_culture_b06_015","role":"Dramaturg","occupation_code":"2641","reference_label":"Forfattere mv.","gross_monthly_nok":66300,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/forfattere-mv"},
+  {"candidate_id":"candidate_culture_b06_016","role":"Teatersjef","occupation_code":"1431","reference_label":"Sports-, rekreasjons- og kultursenterledere","gross_monthly_nok":62500,"rooms":2,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/sports-rekreasjons-og-kultursenterledere"},
+  {"candidate_id":"candidate_culture_b06_017","role":"Manusmedarbeider","occupation_code":"2641","reference_label":"Forfattere mv.","gross_monthly_nok":66300,"rooms":1,"reference_kind":"broader_occupation_proxy_median","evidence_url":"https://lonnsstatistikk.no/yrke/forfattere-mv"}
+ ];
+ for(const spec of phase83){
+  const candidate=people.find(p=>p.candidate_id===spec.candidate_id);
+  if(!candidate||candidate.occupation!==spec.role||profiles.has(spec.candidate_id))return fail("phase83_role_mismatch");
+  const profile={...spec,reviewed:true,mode:"fictional_test_only",source:"https://www.ssb.no/statbank/table/11418/",reference_year:2025,checked_on:"2026-12-14",pay_day:15,opening_ore:spec.rooms===1?1500000:2000000};
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.candidate_id,reviewed:true,areaId:"oslo_baerum",rooms:spec.rooms,householdId:"one_adult"}});
+  const row=monthlyHousehold({candidate,household,config,calculator,profile,clockMinute,enabled});
+  if(!row.ok)return fail("phase83_projection_unavailable");
+  profiles.set(spec.candidate_id,row);
+ }
  const conditionalBudgets=conditionalEducationPensionBudgets(input);
  if(!conditionalBudgets)return fail("conditional_budget_unavailable");
  const variableBudgets=conditionalBusinessBenefitBudgets(input);
