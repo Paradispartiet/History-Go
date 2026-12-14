@@ -4,6 +4,7 @@
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
+import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const clamp=n=>Math.min(100,Math.max(0,n));
@@ -22,7 +23,7 @@ export function startPilot(calendar,profiles,{synthetic=false}={}){
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
- initializeSocial(s);initializeGroups(s);return s;
+ initializeSocial(s);initializeGroups(s);initializeEconomy(s);return s;
 }
 function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&int(r.costOre)&&Number.isSafeInteger(r.minutes)&&r.minutes>0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
@@ -32,6 +33,7 @@ function score(p,e){
  return Math.min(1,Math.max(0,base+(own(p.learning,e.id)?p.learning[e.id].value:0)*.20));
 }
 function choose(s){
+ planWork(s,STEP);
  planGroups(s,STEP);
  planSocial(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
@@ -46,6 +48,7 @@ function choose(s){
    if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)continue;
    const start=w.minute+(out?.minutes??0);
    if(start+e.durationMinutes+(back?.minutes??0)>w.minute+STEP)continue;
+   if(!['meal','rest'].includes(e.kind)&&!canSpendDiscretionary(s,id,e.priceOre+(out?.costOre??0)+(back?.costOre??0)))continue;
    const travel={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
    const r=reserve(s.calendar,{bookingId:JSON.stringify(['8d',w.minute,id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:travel}});
    if(r.ok){s.calendar=r.world;break;}
@@ -77,13 +80,14 @@ function settle(s,target){
  }
  observeSocial(s);
  observeGroups(s);
+ observeEconomy(s);
 }
 export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
  if(!s.social)initializeSocial(s);
- initializeGroups(s);
+ initializeGroups(s);initializeEconomy(s);
  while(s.calendar.minute<target){
   if(s.calendar.minute===s.nextDecision)choose(s);
   settle(s,Math.min(target,s.nextDecision));
