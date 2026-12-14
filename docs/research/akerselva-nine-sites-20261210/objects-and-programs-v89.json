@@ -1,0 +1,114 @@
+{
+  "schema": "akerselva_collection_source_review_v1",
+  "status": "source_reviewed_candidates_not_activated",
+  "baseline": "8bdec7c99a9bd7c9361407a1aed130e3e983844f",
+  "date": "2026-12-14",
+  "prior": "docs/research/akerselva-nine-sites-20261210/objects-source-review-v80.json",
+  "candidates": [
+    {
+      "id": "sagene_folkebad_original_damptett_lampe",
+      "placeId": "sagene_folkebad",
+      "collection": "objects",
+      "name": "Den originale damptette lampen",
+      "identity": "The single original fitting recovered from a box in the attic, previously in a shower room; restored and installed at therapy pool in former boiler room.",
+      "maker": "Kristiania belysning",
+      "date": "Undated; do not infer exact year",
+      "sourceEvidence": [
+        {
+          "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+          "section": "Belysning og skilt, paragraphs on recovered lamp",
+          "claims": [
+            "Specific surviving physical fitting, recovered from attic",
+            "Maker attribution from Mats Linder archive material, reported by project architect",
+            "Restored for use at therapy pool"
+          ]
+        }
+      ],
+      "secondaryContext": "https://www.ydarkitekter.no/sagene-bad",
+      "decision": "Identity supported by project architect account; ancillary fixture, not adequate as sole main-function signature object. Obtain independent item evidence and exact member image or explicitly labelled reference-based illustration.",
+      "media": "No reuse license established; no photo copied."
+    },
+    {
+      "id": "sagene_folkebad_tilbakefort_fotbad",
+      "placeId": "sagene_folkebad",
+      "collection": "objects",
+      "name": "Tilbakeført fotbad",
+      "identity": "Present reconstructed foot-washing installation, based on archival drawings; not claimed original 1900 or 1926 physical specimen.",
+      "sourceEvidence": [
+        {
+          "url": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+          "section": "Lag på lag; photo caption for restored footbath",
+          "claims": [
+            "Original equipment drawings found in city archive",
+            "Used as basis for restoration where possible",
+            "Footbath caption identifies reconstructed installation"
+          ]
+        },
+        {
+          "url": "https://oslobyleksikon.no/side/Sagene_bad",
+          "section": "Historical functions",
+          "claims": [
+            "Historic facility included foot-bath section"
+          ]
+        }
+      ],
+      "decision": "Strong main-function equipment lead; need distinguish specific installation from building structure and confirm current configuration, photo identity, provenance and collection coherence.",
+      "media": "No image rights established; no source image copied."
+    },
+    {
+      "id": "bjoelsen_skole_skolestarterklubben",
+      "placeId": "bjoelsen_skole",
+      "collection": "productions",
+      "name": "Skolestarterklubben på Bjølsen",
+      "kind": "school_transition_program",
+      "desc": "Et frivillig tilbud før skolestart der kommende førsteklassinger og foresatte får bli kjent med skolen og aktivitetsskolen. Samlingene kombinerer lek, samtaler og praktisk informasjon for å gjøre overgangen til skolen tryggere.",
+      "sourceEvidence": [
+        {
+          "url": "https://bjolsen.osloskolen.no/aktivitetsskolen/aks-pa-bjolsen-skole/skolestarterklubben-pa-bjolsen/",
+          "section": "Program description; updated 20 August 2025",
+          "claims": [
+            "Named voluntary program",
+            "Spring meetings before first grade",
+            "Children and guardians familiarize themselves with school and AKS"
+          ]
+        },
+        {
+          "url": "https://bjolsen.osloskolen.no/om-skolen/ansatte/aktivitetsskolen/",
+          "section": "AKS navigation",
+          "claims": [
+            "Program remains listed under school AKS"
+          ]
+        }
+      ],
+      "decision": "Qualified named school-specific program candidate; source-backed member text drafted, no assertion of measured effect or specific schedule. Needs independent evidence as required, canonical production schema and own member image.",
+      "media": "Prefer privacy-safe symbolic illustration with no identifiable children."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "bjoelsen_skole_arv_2023",
+      "source": "https://www.sintef.no/siste-nytt/2023/elever-lager-sirkular-kunst-for-oslos-forste-plussenergiskole/",
+      "reason": "Bjølsen pupils participated but workshop production took place at Bitraf and project belongs to Voldsløkka Living Lab. Not Bjølsen-owned production or object."
+    },
+    {
+      "id": "sagene_folkebad_malt_hundeskilt",
+      "source": "https://fortidsminneforeningen.no/aktuelt/sagene-folkebad/",
+      "reason": "Preserved painted sign is a surface trace, not independently verified portable object."
+    },
+    {
+      "id": "bjoelsen_skole_fane",
+      "source": "https://oslobilder.no/OMU/OB.AK1007q",
+      "reason": "Photo catalog identifies school banner but does not establish present physical object identity or rights."
+    }
+  ],
+  "retainedHoldbacks": [
+    "All remaining V80 object holdbacks except the newly specific lamp and footbath leads remain unchanged.",
+    "Do not assert final Objects PASS for folkebad; no artwork, photo or canonical registry changed."
+  ],
+  "counts": {
+    "newSpecificObjectLeads": 2,
+    "newProgramCandidates": 1,
+    "excluded": 3,
+    "canonicalMembersAdded": 0
+  }
+}
