@@ -1,0 +1,104 @@
+// Phase 7B: isolated minute scheduler. Time zero = simulation Monday 00:00.
+// Owns a separate snapshot; never run legacy society ticks against it concurrently.
+const own=(o,k)=>Object.hasOwn(o??{},k);
+const int=x=>Number.isSafeInteger(x)&&x>=0;
+const key=x=>typeof x==='string'&&x.length>0;
+const overlap=(a,b)=>a.start<b.end&&b.start<a.end;
+const week=10080;
+const clone=structuredClone;
+const fail=(world,reason)=>({world,ok:false,reason});
+const order=(a,b)=>a.start-b.start||a.end-b.end||(a.id<b.id?-1:a.id>b.id?1:0);
+const id=(...parts)=>JSON.stringify(parts);
+function open(place,start,end){
+ if(!place||!int(start)||!int(end)||end<=start||end-start>week)return false;
+ for(let m=start;m<end;m++)if(!place.opening.some(([a,b])=>a<=m%week&&m%week<b))return false;
+ return true;
+}
+export function buildCalendar(world,events){
+ if(world.city?.version!==1||!int(world.hour)||!int(world.hour*60)||!Array.isArray(events))throw TypeError('Invalid calendar source');
+ const places=Object.fromEntries(Object.entries(world.city.places).map(([k,p])=>[k,{...clone(p),opening:p.opening.map(([a,b])=>[a*60,b*60]),capacity:world.venues?.[k]?.capacity??0}]));
+ const agents=Object.fromEntries(Object.entries(world.agents).map(([k,a])=>{
+  if(!own(places,a.placeId)||!int(a.balanceOre)||!int(a.busyUntil)||a.busyUntil>world.hour)throw Error('Calendar requires settled, idle actors');
+  return [k,{kind:a.kind,placeId:a.placeId,homeId:own(places,a.homeId)?a.homeId:a.placeId,balanceOre:a.balanceOre,modes:clone(a.mobilityPolicy?.modes??[]),interests:clone(a.interests??[]),memory:clone(a.memory??[])}];
+ }));
+ const catalog={};
+ for(const e of events){
+  if(!key(e.id)||own(catalog,e.id)||!own(places,e.placeId)||!int(e.durationMinutes)||!e.durationMinutes||e.durationMinutes>week||!int(e.priceOre)||!key(e.kind)||e.startMinute!=null&&!int(e.startMinute)||e.endMinute!=null&&!int(e.endMinute)||e.kind==='culture'&&e.admission!==true)throw TypeError('Invalid event');
+  Object.defineProperty(catalog,e.id,{value:clone(e),enumerable:true,writable:true,configurable:true});
+ }
+ return {version:1,minute:world.hour*60,places,routes:clone(world.city.routes),agents,catalog,bookings:[],legs:[]};
+}
+function active(l){return l.status==='pending'||l.status==='active';}
+function findRoute(w,actor,routeId,from,to){return w.routes.find(r=>r.id===routeId&&r.from===from&&r.to===to&&actor.modes.includes(r.mode));}
+function project(w,actorId,extra=[]){
+ const a=w.agents[actorId];let location=a.placeId,until=w.minute,spent=0;
+ const legs=[...w.legs.filter(l=>l.actorId===actorId&&active(l)),...extra].sort(order);
+ for(const l of legs){
+  if(l.status==='active'){if(l.end<=w.minute)return false;until=l.end;location=l.to;continue;}
+  if(l.start<until||l.from!==location)return false;
+  until=l.end;location=l.to;spent+=l.priceOre;if(!int(spent)||spent>a.balanceOre)return false;
+ }
+ return true;
+}
+function fitsCapacity(w,place,start,end,count){
+ const cap=w.places[place].capacity;if(!int(cap)||count>cap)return false;
+ const rows=w.bookings.filter(b=>b.status!=='cancelled'&&b.placeId===place&&overlap(b,{start,end}));
+ const times=[start,...rows.map(b=>Math.max(start,b.start))];
+ return times.every(t=>count+rows.filter(b=>b.start<=t&&t<b.end).reduce((s,b)=>s+b.members.length,0)<=cap);
+}
+// A booking is atomic, including all outward and optional return legs.
+// Every participant must explicitly accept; players are never automatically booked.
+export function reserve(w,request){
+ const {bookingId,eventId,start,members,travel={},accepted=[]}=request??{};
+ if(!key(bookingId)||!key(eventId)||!int(start)||start<w.minute||!Array.isArray(members)||!members.length||new Set(members).size!==members.length||!Array.isArray(accepted))return fail(w,'invalid-request');
+ if(w.bookings.some(b=>b.id===bookingId))return fail(w,'duplicate-booking');
+ const e=own(w.catalog,eventId)?w.catalog[eventId]:null;if(!e)return fail(w,'unknown-event');
+ const end=start+e.durationMinutes;
+ if(!int(end)||e.startMinute!=null&&start!==e.startMinute||e.endMinute!=null&&end>e.endMinute||!open(w.places[e.placeId],start,end))return fail(w,'closed-or-wrong-time');
+ if(!fitsCapacity(w,e.placeId,start,end,members.length))return fail(w,'capacity');
+ const newLegs=[];
+ for(const actorId of members){
+  const a=own(w.agents,actorId)?w.agents[actorId]:null;
+  if(!a||a.kind!=='npc'||!accepted.includes(actorId))return fail(w,'consent-required');
+  const t=own(travel,actorId)?travel[actorId]:{};
+  const make=(type,s,f,from,to,priceOre)=>({id:id(bookingId,actorId,type),bookingId,actorId,type,start:s,end:f,from,to,priceOre,status:'pending'});
+  const legs=[];
+  if(t.outRoute){const r=w.routes.find(r=>r.id===t.outRoute);const route=r&&findRoute(w,a,t.outRoute,r.from,e.placeId);if(!route)return fail(w,'invalid-route');
+   const depart=start-route.minutes;if(!int(depart)||depart<w.minute)return fail(w,'insufficient-travel-time');
+   legs.push(make('travel-out',depart,start,route.from,route.to,route.costOre));}
+  legs.push(make('event',start,end,e.placeId,e.placeId,e.priceOre));
+  if(t.returnRoute){const r=findRoute(w,a,t.returnRoute,e.placeId,a.homeId);if(!r||!int(end+r.minutes))return fail(w,'invalid-return');legs.push(make('travel-home',end,end+r.minutes,r.from,r.to,r.costOre));}
+  if(!project(w,actorId,legs))return fail(w,'schedule-location-or-budget');
+  newLegs.push(...legs);
+ }
+ const next=clone(w);next.bookings.push({id:bookingId,eventId,placeId:e.placeId,start,end,members:[...members],status:'reserved'});next.legs.push(...newLegs);return {world:next,ok:true};
+}
+// Explicit future cancellation. Reject if removing it would strand subsequent bookings.
+export function cancel(w,bookingId){
+ const b=w.bookings.find(b=>b.id===bookingId);if(!b||b.status!=='reserved'||w.legs.some(l=>l.bookingId===bookingId&&l.status!=='pending'))return fail(w,'not-cancellable');
+ const next=clone(w);next.bookings.find(b=>b.id===bookingId).status='cancelled';for(const l of next.legs)if(l.bookingId===bookingId)l.status='cancelled';
+ if(!b.members.every(a=>project(next,a)))return fail(w,'dependent-booking');return {world:next,ok:true};
+}
+// Deterministic event boundaries; completion before departure at the same minute.
+export function advanceCalendar(w,target){
+ if(!int(target)||target<w.minute||target-w.minute>week)throw RangeError('Invalid advance');
+ const n=clone(w);const times=[...new Set(n.legs.filter(active).flatMap(l=>[l.start,l.end]).filter(t=>t>=w.minute&&t<=target))].sort((a,b)=>a-b);
+ for(const t of times){n.minute=t;
+  for(const l of n.legs.filter(l=>l.status==='active'&&l.end===t).sort(order)){
+   const a=n.agents[l.actorId];a.placeId=l.to;l.status='completed';a.memory.push({eventId:l.id,minute:t,kind:l.type,bookingId:l.bookingId,priceOre:l.priceOre,outcome:'completed'});
+  }
+  for(const l of n.legs.filter(l=>l.status==='pending'&&l.start===t).sort(order)){
+   const a=n.agents[l.actorId];if(a.placeId!==l.from||a.balanceOre<l.priceOre||n.legs.some(q=>q.actorId===l.actorId&&q.status==='active'))throw Error('Invalid calendar state at execution');
+   a.balanceOre-=l.priceOre;if(l.type!=='event')a.placeId=null;l.status='active';
+  }
+  for(const b of n.bookings){if(b.status!=='reserved'&&b.status!=='in-progress')continue;const legs=n.legs.filter(l=>l.bookingId===b.id);if(legs.every(l=>l.status==='completed'))b.status='completed';else if(legs.some(l=>l.status!=='pending'))b.status='in-progress';}
+ }
+ n.minute=target;return n;
+}
+export function dayPlan(w,actorId,day=Math.floor(w.minute/1440)){
+ if(!own(w.agents,actorId)||!int(day)||!int(day*1440+1440))throw TypeError('Invalid day plan');
+ return clone(w.legs.filter(l=>l.actorId===actorId&&l.status!=='cancelled'&&overlap(l,{start:day*1440,end:day*1440+1440})).sort(order));
+}
+// Host supplies candidate opportunities and explicit simulated acceptance.
+// Returns first feasible choice in supplied priority order, without mutating rejected attempts.
+export function chooseAppointment(w,candidates){for(const r of candidates){const result=reserve(w,r);if(result.ok)return {...result,chosen:r.bookingId};}return fail(w,'no-feasible-appointment');}
