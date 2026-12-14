@@ -8,7 +8,7 @@ const assert=require('node:assert/strict');
  const source=fs.readFileSync(path.join(__dirname,'../js/Civication/systems/civicationAICheckpoints.js'));
  const server=http.createServer((req,res)=>{
   if(req.url==='/store.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(source);}
-  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs'].includes(req.url)){
+  else if(['/calendar-engine.mjs','/autonomous-pilot.mjs','/social-psychology.mjs','/group-dynamics.mjs','/household-economy.mjs'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/javascript'});res.end(fs.readFileSync(path.join(__dirname,'../js/Civication/ai',req.url.slice(1))));
   }
   else {res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><script src="/store.js"></script>');}
@@ -115,6 +115,31 @@ const assert=require('node:assert/strict');
    return {groups:s.groups.completed.length,links:socialNetwork(s).length,memories:Object.values(s.calendar.agents).reduce((n,a)=>n+a.memory.filter(m=>m.kind==='group').length,0),trips:s.calendar.legs.filter(l=>l.status==='completed'&&l.type!=='event').length,balances:Object.values(s.calendar.agents).every(a=>a.balanceOre===880&&a.placeId==='home'),replay:before===JSON.stringify(s)};
   });
   assert.deepEqual(groupEnd,{groups:27,links:162,memories:108,trips:216,balances:true,replay:true});
+  const wageMid=await page.evaluate(async()=>{
+   const {buildCalendar}=await import('/calendar-engine.mjs');
+   const {startPilot,advancePilot}=await import('/autonomous-pilot.mjs');
+   const agents=Object.fromEntries(Array.from({length:2},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:i?0:10000,busyUntil:0,mobilityPolicy:{modes:['walk']}}]));
+   const profiles=Object.fromEntries(Object.keys(agents).map((id,i)=>[id,{needs:{hunger:0,fatigue:0},interests:[],economyPolicy:{foodReserveOre:7000,aidDailyCapOre:2000,rentOre:850000,fixedOre:90000,work:i?null:{eventId:'work',wageOrePerHour:18000,weekdays:[0,1,2,3,4],startMinute:0,endMinute:120}}}]));
+   const calendar=buildCalendar({city:{version:1,places:{home:{opening:[[0,168]]}},routes:[]},hour:0,agents,venues:{home:{capacity:2}}},[{id:'work',kind:'work',placeId:'home',durationMinutes:60,priceOre:0}]);
+   const s=advancePilot(startPilot(calendar,profiles,{synthetic:true}),30);
+   await window.CivicationAICheckpoints.create({namespace:'economy-test'}).save(s,0);
+   return s.economy.accounts['npc:0'].earnedOre;
+  });
+  assert.equal(wageMid,0);
+  await page.reload();
+  const wageEnd=await page.evaluate(async()=>{
+   const {advancePilot}=await import('/autonomous-pilot.mjs');
+   const {reconcileEconomy,observeEconomy}=await import('/household-economy.mjs');
+   const store=window.CivicationAICheckpoints.create({namespace:'economy-test'}),r=await store.read();
+   let s=r.snapshot;
+   for(let day=1;day<=7;day++)s=advancePilot(s,day*1440);
+   const before=JSON.stringify(s);observeEconomy(s);
+   await store.save(s,r.revision);
+   const a=reconcileEconomy(s,'npc:0'),b=reconcileEconomy(s,'npc:1');
+   return {wages:a.paidWagesOre,minutes:a.workMinutes,workerBalance:a.balanceOre,aid:b.aidOre,unemployedBalance:b.balanceOre,balanced:a.ok&&b.ok,replay:before===JSON.stringify(s)};
+  });
+  assert.deepEqual(wageEnd,{wages:90000,minutes:300,workerBalance:100000,aid:7000,unemployedBalance:7000,balanced:true,replay:true});
+  console.log('Economy browser smoke passed: completed work, payroll, assistance, reload and exact ledger.');
   console.log('Group browser smoke passed: 27 groups, 162 pair links, 216 trips, reload and exact individual budgets.');
   console.log('Social browser smoke passed: 54 completed conversations, 108 directional edges, 108 distinct memories, reload and replay.');
   console.log('Autonomous browser smoke passed: 108 actors, individual activity choices, mid-travel reload, complete travel, spending and learning.');
