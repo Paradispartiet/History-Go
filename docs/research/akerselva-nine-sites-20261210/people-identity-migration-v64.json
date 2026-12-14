@@ -1,0 +1,33 @@
+{
+  "schema": "history_go_people_identity_migration_v1",
+  "status": "implemented_pending_ci",
+  "baseline": "a09382065c4db31baed97c649ca6ebae3939e0ad",
+  "canonicalId": "sam_eyde",
+  "legacyId": "sam_eyde_industriutbygger",
+  "legacyRoleArchive": "data/Civication/people/naeringsliv/legacy-sam-eyde-role.json",
+  "legacyMailReferencesPreserved": [
+    "ml_people_eyde_001",
+    "ml_people_eyde_002",
+    "ml_people_eyde_003"
+  ],
+  "runtimeProfilesBefore": 1458,
+  "runtimeProfilesAfter": 1457,
+  "unchangedOtherPeople": 1456,
+  "historyPeopleBefore": 1453,
+  "historyPeopleAfter": 1452,
+  "placePayloads": [
+    "villa_grande",
+    "bla_skilt_eyde_birkeland_bolteloekka_alle_10"
+  ],
+  "scenarioRoles": [
+    "naeringsliv_formann_arbeidsleder",
+    "naeringsliv_industribygger"
+  ],
+  "checks": [
+    "Rebuilt baseline shard files byte-identically before migration",
+    "Preserved original legacy role record verbatim",
+    "Rebuilt scenario deltas and index totals from current canonical data; authoritative generator check required",
+    "Legacy mail IDs retained intentionally and resolved via Civication bridge",
+    "No Akerselva association added"
+  ]
+}

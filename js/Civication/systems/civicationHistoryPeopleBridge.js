@@ -51,6 +51,11 @@
           if (id) peopleById.set(id, person);
         }
       }
+      for (const person of [...peopleById.values()]) {
+        for (const alias of Array.isArray(person?.legacyIds) ? person.legacyIds : []) {
+          if (alias && !peopleById.has(alias)) peopleById.set(alias, person);
+        }
+      }
       return categoriesCache;
     })();
 
@@ -65,7 +70,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem("people_collected") || "{}");
       if (!raw || typeof raw !== "object") return [];
-      return Object.keys(raw).filter((id) => raw[id]);
+      return [...new Set(Object.keys(raw).filter((id) => raw[id]).map(id => peopleById?.get(id)?.id || id))];
     } catch {
       return [];
     }
@@ -91,7 +96,7 @@
 
   function getCollectedByIds(ids) {
     const collected = new Set(getCollectedIds());
-    return [...new Set((Array.isArray(ids) ? ids : []).map(id => String(id || "").trim()))]
+    return [...new Set((Array.isArray(ids) ? ids : []).map(id => String(id || "").trim()).map(id => getPersonById(id)?.id || id))]
       .filter(id => id && collected.has(id))
       .map(getPersonById)
       .filter(Boolean)

@@ -63,6 +63,13 @@ const peopleCollected = JSON.parse(
   localStorage.getItem("people_collected") || "{}"
 );
 
+// Preserve a collected legacy Eyde as the canonical card, not a duplicate.
+if (peopleCollected && typeof peopleCollected === "object" && Object.prototype.hasOwnProperty.call(peopleCollected, "sam_eyde_industriutbygger")) {
+  if (peopleCollected.sam_eyde_industriutbygger) peopleCollected.sam_eyde = true;
+  delete peopleCollected.sam_eyde_industriutbygger;
+  try { localStorage.setItem("people_collected", JSON.stringify(peopleCollected)); } catch {}
+}
+
 /**
  * Keep legacy merit rows self-describing for consumers such as mini-profile,
  * where the category id historically lived inside each merit value even though
