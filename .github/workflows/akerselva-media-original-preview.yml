@@ -4,6 +4,8 @@ on:
     paths:
       - 'docs/research/akerselva-nine-sites-20261210/place-media-candidates-v35.json'
       - 'scripts/preview-akerselva-media.py'
+      - 'scripts/preview-akerselva-archive-metadata.py'
+      - 'docs/research/akerselva-nine-sites-20261210/archive-metadata-preview-v102.json'
       - 'scripts/audit-akerselva-people-identity.py'
       - 'docs/research/akerselva-nine-sites-20261210/people-portrait-materialization-v42.json'
       - 'scripts/preview-akerselva-additional-media.py'
@@ -85,5 +87,16 @@ jobs:
         with:
           name: akerselva-brand-source-originals-unapproved
           path: ${{ runner.temp }}/akerselva-brand-source-preview/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Inspect exact museum archive metadata (no image download)
+        run: |
+          python3 scripts/preview-akerselva-archive-metadata.py --self-test
+          python3 scripts/preview-akerselva-archive-metadata.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-archive-metadata-unapproved
+          path: ${{ runner.temp }}/akerselva-archive-metadata-v102.json
           if-no-files-found: warn
           retention-days: 7
