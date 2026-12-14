@@ -1265,6 +1265,45 @@ function conditionalPublicOfficeBudgets(input){
  return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
 }
 /** @param {any} input */
+function conditionalSportBudgets(input){
+ const {source,config,calculator,enabled}=input||{};
+ if(enabled!==true||config?.referenceYear!==2026||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people);
+ const ssb="https://www.ssb.no/statbank/table/11418?sq=30119550";
+ const tax="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/arbeid-trygd-og-pensjon/hobby-ekstrainntekt-og-smajobber/mottar-du-lonn-fra-en-frivillig-eller-veldedig-organisasjon/";
+ const stipend="https://olympiatoppen.no/for-stipendutovere/stotteordninger/generell-informasjon-om-stipendstotte/";
+ // All cost scenarios are authored sensitivity inputs, not quotes or actual expenditure.
+ // Employee medians are conditional group comparisons, never individual contracts.
+ const specs=[
+  ["001","Mosjonist","sport_utover","Løping","recreation_cost_only",null,null,[300,800,1600]],
+  ["002","Klubbspiller","sport_utover","Fotball","club_contract_unknown",null,null,[400,1000,2500]],
+  ["003","Konkurranseutøver","sport_utover","Svømming","competition_income_unknown",null,null,[800,2000,5000]],
+  ["004","Eliteseriespiller","sport_utover","Fotball","employee_group_comparison",42030,"3421",[800,2000,5000]],
+  ["005","Landslagsutøver","sport_utover","Langrenn","stipend_review",null,null,[1000,3000,8000]],
+  ["006","Profesjonell utøver","sport_utover","Svømming","employee_group_comparison",42030,"3421",[1000,3000,8000]],
+  ["007","Kaptein","sport_kaptein","Fotball","captain_contract_unknown",null,null,[500,1500,4000]],
+  ["008","Trener","sport_trener","Langrenn og løping","coach_group_comparison",47000,"3422",[0,500,1500]],
+  ["009","Hovedtrener","sport_trener","Fotball","coach_group_comparison",47000,"3422",[0,500,1500]],
+  ["010","Sportssjef","sport_sportsledelse","Fotball","management_contract_unknown",null,null,[0,500,1500]],
+  ["011","Idrettsstjerne","sport_legende","Langrenn","sponsor_and_appearance_review",null,null,[500,2000,6000]],
+  ["012","Idrettslegende","sport_legende","Svømming","career_transition_review",null,null,[300,1000,3000]]
+ ];
+ const rows=[];
+ for(const [suffix,role,scope,discipline,kind,median,code,costs] of specs){
+  const id="candidate_sport_b07_"+suffix;
+  const matches=people.filter(p=>p.candidate_id===id&&p.occupation===role&&p.role_scope===scope&&p.discipline===discipline);
+  if(matches.length!==1)return null;
+  const candidate=matches[0];
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
+  if(!household.ok)return null;
+  const partial=household.monthly.partial_total_ore;
+  const reference=median===null?null:{gross_monthly_ore:median*100,occupation_code:code,reference_year:2025,source:ssb,kind:"conditional_employee_group_median",contract_confirmed:false};
+  const scenarios=costs.map((cost,i)=>({scenario:["low","middle","high"][i],sport_cost_ore:cost*100,household_and_sport_cost_ore:partial+cost*100,unfunded_if_no_confirmed_income_ore:partial+cost*100}));
+  rows.push({candidate_id:id,name:candidate.name,role,discipline,kind,reference,scenarios,partial_household_cost_ore:partial,actual_sport_income_ore:null,other_income_ore:null,booked_income_ore:0,booked_stipend_ore:0,booked_sponsor_ore:0,booked_prize_ore:0,booked_reimbursement_ore:0,contract_confirmed:false,tax_status_confirmed:false,stipend_eligibility_confirmed:false,tax_source:tax,stipend_source:stipend,conditional_nonprofit_annual_threshold_ore:1000000,assumptions:["fictional_cost_scenarios_not_market_quotes","no_automatic_income_or_reimbursement","no_assumed_tax_exemption","no_confirmed_club_or_contract"],mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false});
+ }
+ return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
 function populationEconomicRegistry(input){
  const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
  const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
@@ -1367,6 +1406,8 @@ function populationEconomicRegistry(input){
  if(!variableBudgets)return fail("variable_budget_unavailable");
  const officeBudgets=conditionalPublicOfficeBudgets(input);
  if(!officeBudgets)return fail("office_budget_unavailable");
+ const sportBudgets=conditionalSportBudgets(input);
+ if(!sportBudgets)return fail("sport_budget_unavailable");
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
@@ -1375,7 +1416,7 @@ function populationEconomicRegistry(input){
   counts[category]=(counts[category]||0)+1;
   return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:"income_and_household_scenario_not_reviewed"};
  });
- return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
 return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });

@@ -255,6 +255,15 @@ function refresh(){
       const link=doc.createElement("a");link.href=row.source;link.textContent=" Kilde";link.target="_blank";link.rel="noopener noreferrer";p.appendChild(link);section.appendChild(p);
      }
     }
+    if(r.sport_budgets){
+     const heading=doc.createElement("h6");heading.textContent="Idrettsøkonomi – betingede referanser og kostnadsscenarioer";section.appendChild(heading);
+     for(const row of r.sport_budgets.rows){
+      const p=doc.createElement("p");p.dataset.npcSportBudget=row.candidate_id;
+      p.textContent=row.name+": "+row.role+" · "+row.discipline+". "+(row.reference?"Betinget yrkesmedian "+(row.reference.gross_monthly_ore/100)+" kr brutto per måned (SSB 2025), ikke arbeidskontrakt.":"Ingen dokumentert inntektsreferanse.")+" Fiktive idrettskostnader lav/middels/høy: "+row.scenarios.map(a=>(a.sport_cost_ore/100)+" kr").join(" / ")+". Ingen lønn, stipend, premie eller sponsorinntekt bokført.";
+      if(row.reference){const link=doc.createElement("a");link.href=row.reference.source;link.textContent=" SSB";link.target="_blank";link.rel="noopener noreferrer";p.appendChild(link);}
+      section.appendChild(p);
+     }
+    }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
    if(population.restaurantChoices?.ok){
