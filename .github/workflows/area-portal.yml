@@ -10,6 +10,8 @@ on:
       - 'js/ui/place-onsite-surface.js'
       - 'scripts/verify-area-portal.mjs'
       - 'scripts/audit-events.mjs'
+      - 'scripts/discover-events.mjs'
+      - 'data/events/source-registry.json'
       - 'data/events/**'
       - 'data/runtime/events-all.json'
       - '.github/workflows/area-portal.yml'
@@ -33,3 +35,13 @@ jobs:
       - run: node --check js/ui/area-portal.js
       - run: node scripts/verify-area-portal.mjs
       - run: node scripts/audit-events.mjs
+      - run: node scripts/discover-events.mjs
+      - name: Discover structured event candidates
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/discover-events.mjs --live
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          name: events-source-review
+          path: events-source-review.json
+          retention-days: 14
