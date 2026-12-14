@@ -135,6 +135,7 @@
     const PLACE_DETAIL_HIT_MIN_ZOOM = 9.8;
     const PLACE_DETAIL_LABEL_MIN_ZOOM = 15;
     const PLACE_DETAIL_BADGE_MIN_ZOOM = 15.8;
+    const PLACE_MAP_LOGO_MIN_ZOOM = 11.5;
     const PLACE_DETAIL_FULL_ZOOM = 12.7;
     const PLACE_SCOPE_AREA = "area";
     const PLACE_MAP_LOD_OVERVIEW = "overview";
@@ -685,9 +686,10 @@
     }
     function mapLogoVisible(entry, zoom) {
       const image = entry.badgeImage;
-      return !isBadgeMarkerMode() && !favoriteSymbolMode() && zoom >= PLACE_DETAIL_BADGE_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
+      return !isBadgeMarkerMode() && !favoriteSymbolMode() && zoom >= PLACE_MAP_LOGO_MIN_ZOOM && !!image && image.dataset.placeMapLogo === "1" && image.complete && image.naturalWidth > 0;
     }
     function mapLogoSize(zoom) {
+      if (zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return 18 + 22 * Math.max(0, zoom - PLACE_MAP_LOGO_MIN_ZOOM) / (PLACE_DETAIL_BADGE_MIN_ZOOM - PLACE_MAP_LOGO_MIN_ZOOM);
       return Math.min(68, 40 + Math.max(0, zoom - PLACE_DETAIL_BADGE_MIN_ZOOM) * 6);
     }
     function selectMapLogoEntries(entries, features, zoom) {
@@ -716,7 +718,7 @@
       return selected;
     }
     function mapLogoSrc(id, zoom) {
-      if (isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_DETAIL_BADGE_MIN_ZOOM) return "";
+      if (isBadgeMarkerMode() || favoriteSymbolMode() || zoom < PLACE_MAP_LOGO_MIN_ZOOM) return "";
       const registry = window.HGPlaceMapLogos;
       return registry ? registry.getMapSource(id, zoom, false, false) : "";
     }
@@ -1008,7 +1010,7 @@
       }
       const badgesReady = isBadgeMarkerMode() && placeBadgeImages.size > 0;
       const favoriteReady = favoriteSymbolMode();
-      if (!badgesReady && !favoriteReady && zoom < PLACE_DETAIL_MIN_ZOOM || !badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM) {
+      if (!badgesReady && !favoriteReady && zoom < PLACE_DETAIL_MIN_ZOOM || !badgesReady && !favoriteReady && !useNativeTouchDetailMarkers() && zoom < PLACE_MAP_LOGO_MIN_ZOOM) {
         for (const entry of placeDetailMarkers.values()) removeMapLogoDetailMarker(entry);
         placeDetailMarkers.clear();
         return;
@@ -1021,7 +1023,7 @@
         var _a3, _b2;
         if (((_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.mapLod) !== PLACE_MAP_LOD_DETAIL) return false;
         if (!favoriteSymbolMode() && zoom < PLACE_DETAIL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)))) return false;
-        if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !(badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)))) return false;
+        if (!favoriteSymbolMode() && !useNativeTouchDetailMarkers() && zoom < PLACE_DETAIL_LABEL_MIN_ZOOM && !mapLogoSrc(String(feature.properties.id || ""), zoom) && !(badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)))) return false;
         const coords = (_b2 = feature.geometry) == null ? void 0 : _b2.coordinates;
         if (!Array.isArray(coords) || coords.length < 2) return false;
         return typeof (bounds == null ? void 0 : bounds.contains) !== "function" || bounds.contains(coords);
@@ -1033,7 +1035,7 @@
       if (!visible.length) {
         visible = features.filter((feature) => {
           var _a3;
-          return ((_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.mapLod) === PLACE_MAP_LOD_DETAIL && (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) && (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)));
+          return ((_a3 = feature == null ? void 0 : feature.properties) == null ? void 0 : _a3.mapLod) === PLACE_MAP_LOD_DETAIL && (favoriteSymbolMode() || zoom >= PLACE_DETAIL_MIN_ZOOM || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category))) && (favoriteSymbolMode() || useNativeTouchDetailMarkers() || zoom >= PLACE_DETAIL_LABEL_MIN_ZOOM || !!mapLogoSrc(String(feature.properties.id || ""), zoom) || badgesReady && placeBadgeImages.has(feature.properties.badgeKey || badgeCategoryId(feature.properties.category)));
         }).sort((a, b) => {
           const [ax, ay] = a.geometry.coordinates;
           const [bx, by] = b.geometry.coordinates;
