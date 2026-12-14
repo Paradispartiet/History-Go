@@ -46,11 +46,7 @@
     return /(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));
   }
   function isCurrent(event, now = new Date()) {
-    if (!event || ["cancelled", "past"].includes(event.status) || !validDate(event.start)) return false;
-    const end = event.end || event.start;
-    if (!validDate(end)) return false;
-    if (dateOnly(end)) return end >= day(now);
-    return Date.parse(end) >= +now;
+    return global.HGEvents.isCurrent(event, +now);
   }
   function selectEvents(events, now = new Date(), allowed = cityIds()) {
     const seen = new Set();
