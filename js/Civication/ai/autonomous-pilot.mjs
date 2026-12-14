@@ -75,8 +75,8 @@ function settle(s,target){
    grow(p,l.end-t);t=l.end;
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
    let signal=.1;
-   if(e.kind==='meal'||e.kind==='rest'){
-    const k=e.kind==='meal'?'hunger':'fatigue',prev=p.needs[k];
+   if(e.kind==='meal'||e.kind==='culture-meal'||e.kind==='rest'){
+    const k=e.kind==='rest'?'fatigue':'hunger',prev=p.needs[k];
     p.needs[k]=clamp(prev-e.relief);signal=(prev-p.needs[k])/100;
    }
    if(!own(p.learning,e.id))Object.defineProperty(p.learning,e.id,{value:{completed:0,value:0},enumerable:true,writable:true,configurable:true});
