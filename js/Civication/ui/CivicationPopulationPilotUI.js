@@ -264,6 +264,14 @@ function refresh(){
       section.appendChild(p);
      }
     }
+    if(r.training_budgets){
+     const heading=doc.createElement("h6");heading.textContent="Opplærings- og forskerkontrakter – betingede lønnsreferanser";section.appendChild(heading);
+     for(const row of r.training_budgets.rows){
+      const p=doc.createElement("p");p.dataset.npcTrainingBudget=row.candidate_id;
+      p.textContent=row.name+": "+(row.kind==="apprentice_progression"?"Vanlig lærlingprogresjon "+row.apprentice_percent_by_halfyear.join(" / ")+" % av fagarbeiderens begynnerlønn; konkret tariffgrunnlag og halvår uavklart.":row.kind==="hourly_contract"?"Timelønn × godkjente timer. Timescenarioer "+row.hourly_hours_scenarios.join(" / ")+" timer; sats og timer uavklart.":"Utlysningseksempel, full stilling "+row.full_time_annual_range_ore.map(n=>n/100).join("–")+" kr per år. "+row.comparison.map(a=>a.employment_percent+" %: "+(a.min_monthly_gross_ore/100).toFixed(2)+"–"+(a.max_monthly_gross_ore/100).toFixed(2)+" kr/mnd.").join("; ")+(row.position_code==="1017"?" Statlig kode 1017: 3 % årlig automatisk lønnsutvikling i inntil fire år.":""))+" Ingen individuell kontrakt eller utbetaling bokført.";
+      const link=doc.createElement("a");link.href=row.source;link.textContent=" Kilde";link.target="_blank";link.rel="noopener noreferrer";p.appendChild(link);section.appendChild(p);
+     }
+    }
     const note=doc.createElement("p");note.textContent="Ingen antatt lønn, stønad eller pensjon for uavklarte profiler. De "+r.projected_count+" månedsøkonomiene er fiktive scenarioer. Ingen belastning av spillerkonto.";section.appendChild(note);net.appendChild(section);
    }
    if(population.restaurantChoices?.ok){

@@ -1304,6 +1304,33 @@ function conditionalSportBudgets(input){
  return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
 }
 /** @param {any} input */
+function conditionalTrainingBudgets(input){
+ const {source,config,calculator,enabled}=input||{};
+ if(enabled!==true||config?.referenceYear!==2026||!Array.isArray(source?.batches))return null;
+ const people=source.batches.flatMap(b=>b.people);
+ const tariff="https://www.regjeringen.no/no/dokumenter/hovedtariffavtalene-i-staten-2026-2028/id3168033/?ch=10";
+ const postings="https://www.jobbnorge.no/apps/Joblist/JobListBuilder.ashx?id=1e1f1447-9567-4e79-8d0e-b08f5566151f";
+ const specs=[
+  {id:"candidate_private_b02_004",role:"Lærling i medieproduksjon",kind:"apprentice_progression",code:null,range:null,source:"https://utdanning.no/tema/hva_far_jeg_i_lonn_som_laerling"},
+  {id:"candidate_academic_b03_001",role:"Studentassistent",kind:"hourly_contract",code:null,range:null,source:"https://www.uio.no/for-ansatte/arbeidsstotte/lonnsadministrasjon/bilagslonn/toa/opprette-kontrakt/timekontrakt/index.html"},
+  {id:"candidate_academic_b03_004",role:"Stipendiat (PhD)",kind:"doctoral_posting_comparison",code:"1017",range:[565000,620000],source:postings},
+  {id:"candidate_academic_b03_005",role:"Stipendiat (PhD)",kind:"doctoral_posting_comparison",code:"1017",range:[565000,620000],source:postings},
+  {id:"candidate_academic_b03_006",role:"Postdoktor",kind:"postdoctoral_posting_comparison",code:"1352",range:[595000,679000],source:postings}
+ ];
+ const rows=[];
+ for(const spec of specs){
+  const matches=people.filter(p=>p.candidate_id===spec.id&&p.occupation===spec.role);
+  if(matches.length!==1)return null;
+  const candidate=matches[0];
+  const household=householdReferences({candidate,config,calculator,enabled,selection:{candidate_id:spec.id,reviewed:true,areaId:"oslo_baerum",rooms:1,householdId:"one_adult"}});
+  if(!household.ok)return null;
+  const range=spec.range;
+  const comparison=range?[50,75,100].map(percent=>({employment_percent:percent,min_monthly_gross_ore:Math.round(range[0]*percent/12),max_monthly_gross_ore:Math.round(range[1]*percent/12)})):[];
+  rows.push({candidate_id:spec.id,name:candidate.name,role:spec.role,kind:spec.kind,position_code:spec.code,source:spec.source,tariff_source:spec.code?tariff:null,reference_year:2026,checked_on:"2026-12-14",full_time_annual_range_ore:range?range.map(n=>n*100):null,comparison,apprentice_percent_by_halfyear:spec.kind==="apprentice_progression"?[30,40,50,80]:null,apprentice_qualified_start_salary_ore:null,apprentice_halfyear:null,hourly_rate_ore:null,approved_hours:null,hourly_hours_scenarios:spec.kind==="hourly_contract"?[10,20,40]:null,doctoral_annual_progression_percent:spec.code==="1017"?3:null,doctoral_progression_max_years:spec.code==="1017"?4:null,actual_employment_percent:null,actual_contract_confirmed:false,actual_net_ore:null,booked_income_ore:0,partial_household_cost_ore:household.monthly.partial_total_ore,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false});
+ }
+ return {rows,mode:"conditional_budget_only",live_activation:false,persist:false,charge_player:false};
+}
+/** @param {any} input */
 function populationEconomicRegistry(input){
  const {source,config,calculator,clockMinute,anchor,enabled}=input||{};
  const fail=reason=>({ok:false,reason,rows:[],live_activation:false});
@@ -1408,6 +1435,8 @@ function populationEconomicRegistry(input){
  if(!officeBudgets)return fail("office_budget_unavailable");
  const sportBudgets=conditionalSportBudgets(input);
  if(!sportBudgets)return fail("sport_budget_unavailable");
+ const trainingBudgets=conditionalTrainingBudgets(input);
+ if(!trainingBudgets)return fail("training_budget_unavailable");
  const counts={};
  const rows=people.map(p=>{
   const role=p.occupation,projected=profiles.get(p.candidate_id);
@@ -1416,7 +1445,7 @@ function populationEconomicRegistry(input){
   counts[category]=(counts[category]||0)+1;
   return {candidate_id:p.candidate_id,name:p.name,occupation:role,category,status,monthly:projected||null,reason:projected?null:"income_and_household_scenario_not_reviewed"};
  });
- return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
+ return {ok:true,rows,counts,conditional_budgets:conditionalBudgets,variable_budgets:variableBudgets,office_budgets:officeBudgets,sport_budgets:sportBudgets,training_budgets:trainingBudgets,total:rows.length,projected_count:profiles.size,unresolved_count:rows.length-profiles.size,new_monthly:rows.filter(r=>r.monthly&&!established.some(e=>e.candidate_id===r.candidate_id)).map(r=>r.monthly),mode:"fictional_test_only",live_activation:false,charge_player:false,persist:false};
 }
 return Object.freeze({project,opportunities,cyclingCircle,membershipIndex,prioritizeAppointments,populationEconomicRegistry,expandedMonth,expandedFood,restaurantChoices,rehearsalRestaurantChoices,restaurantMeeting,restaurantFoodProjection,foodLedger,rehearsalFood,compareFoodQuote,monthlyHousehold,rehearsalMonth,householdReferences,restaurantPriceOption,rehearsalHouseholds,weeklyRhythm,rehearsalWeek,dailyRhythm,rehearsalDailyRhythm,projectNeeds,needsPreferences,rehearsalNeeds,rehearsalPriorities:input=>rehearsalPriorities(input,prioritizeAppointments),replayRehearsal:input=>replayRehearsal(input,project),planMeetings:input=>planMeetings(input,opportunities),reviewWindows,gardenInteraction,repeatGarden,interestCircles,additionalArrivalInteractions,groupPlans:input=>groupPlans(input,opportunities),introducePoetryGroup:input=>introducePoetryGroup(input,x=>groupPlans(x,opportunities)),poetryCircle:input=>poetryCircle(input,x=>introducePoetryGroup(x,y=>groupPlans(y,opportunities)))});
 });
