@@ -15,6 +15,8 @@ on:
       - 'js/aha.js'
       - 'docs/PERSONAL_COLLECTION_V1.md'
       - 'tests/personal-collection-v1.test.mjs'
+      - 'tests/profile-themed-collectors.test.mjs'
+      - 'docs/collections/stave-church-production-queue.json'
       - 'tests/personal-collection-browser-smoke.test.js'
       - 'tests/social-meet-spotmeeting-browser-smoke.test.js'
       - '.github/workflows/personal-collection-checks.yml'
@@ -48,6 +50,9 @@ jobs:
 
       - name: Test Min samling contract
         run: node --test tests/personal-collection-v1.test.mjs
+
+      - name: Test thematic collector contracts
+        run: node --test tests/profile-themed-collectors.test.mjs
 
       - name: Install test dependencies
         run: npm ci
