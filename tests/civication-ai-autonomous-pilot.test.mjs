@@ -1851,3 +1851,81 @@ test('9D-29 108 adults transfer 108 existing food units through 54 completed del
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),64800);
 });
+
+function cashFamilyFixture(count=2,mutate=()=>{}){
+ return familyFixture(count,(c,p)=>{
+  for(let i=0;i<count;i++){
+   const id='npc:'+i,donor=i%2===1,partner='npc:'+(donor?i-1:i+1),q=p[id];
+   q.familyPolicy.visitEventIds=[];
+   q.familyPolicy.cashSharing={synthetic:true,donorIds:donor?[]:[partner],recipientIds:donor?[partner]:[],maxDailyGiftOre:5000,maxWeeklyGiftOre:12000,targetBalanceOre:20000};
+   Object.assign(q.economyPolicy,{foodReserveOre:10000,rentOre:5000,fixedOre:2000,aidDailyCapOre:0});
+   c.agents[id].balanceOre=donor?30000:10000;
+  }
+  mutate(c,p);
+ });
+}
+const giftsOf=(s,id)=>s.economy.accounts[id].entries.filter(e=>e.kind.startsWith('family-gift-'));
+test('9D-30 family gift is a paired internal transfer and not wage or public assistance',()=>{
+ const s=cashFamilyFixture(),t=advancePilot(s,s.calendar.minute+1),h='npc:1',g='npc:0';
+ assert.equal(giftsOf(t,h).length,1);assert.equal(giftsOf(t,g).length,1);
+ const a=giftsOf(t,h)[0],b=giftsOf(t,g)[0];assert.equal(a.amountOre,5000);assert.equal(b.amountOre,5000);assert.equal(a.ref,b.ref);
+ assert.equal(a.kind,'family-gift-given');assert.equal(b.kind,'family-gift-received');
+ assert.equal(reconcileEconomy(t,h).familyGivenOre,5000);assert.equal(reconcileEconomy(t,g).familyReceivedOre,5000);
+ assert.equal(reconcileEconomy(t,g).aidOre,0);assert.equal(reconcileEconomy(t,g).earnedOre,0);
+ assert.equal(familyNetwork(t,h)[0].cashGivenOre,5000);assert.equal(familyNetwork(t,g)[0].cashReceivedOre,5000);
+ assert.ok([h,g].every(id=>reconcileEconomy(t,id).ok));
+ assert.equal(Object.values(t.calendar.agents).reduce((n,a)=>n+a.balanceOre,0),40000);
+});
+test('9D-30 donor protects food floor, arrears and next fixed-cost cycle',()=>{
+ const s=cashFamilyFixture(2,c=>{c.agents['npc:1'].balanceOre=19000;});
+ const l=s.economy.accounts['npc:1'];l.billsAssessedOre=1000;l.arrearsOre=1000;
+ const t=advancePilot(s,s.calendar.minute+1);
+ assert.equal(giftsOf(t,'npc:1')[0].amountOre,1000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-30 target need limits gift rather than exhausting allowed budget',()=>{
+ const s=cashFamilyFixture(2,c=>{c.agents['npc:0'].balanceOre=19000;});
+ const t=advancePilot(s,s.calendar.minute+1);
+ assert.equal(giftsOf(t,'npc:0')[0].amountOre,1000);
+});
+test('9D-30 refusal, missing consent, unrelated recipient and protected budget prevent gifts',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:0'].familyPolicy.willingness=0;},
+  (_c,p)=>{p['npc:0'].familyPolicy.cashSharing.donorIds=[];},
+  (_c,p)=>{p['npc:1'].familyPolicy.blockedIds=['npc:0'];},
+  (_c,p)=>{p['npc:1'].familyPolicy.parentIds=[];},
+  c=>{c.agents['npc:1'].balanceOre=17000;},
+  c=>{c.agents['npc:0'].balanceOre=20000;},
+  (_c,p)=>{p['npc:1'].familyPolicy.cashSharing.maxWeeklyGiftOre=0;}
+ ]){
+  const s=cashFamilyFixture(2,mutate),t=advancePilot(s,s.calendar.minute+1);
+  assert.equal(giftsOf(t,'npc:1').length,0);assert.equal(giftsOf(t,'npc:0').length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-30 daily and weekly gift ceilings bind across decisions and days',()=>{
+ const s=cashFamilyFixture(2,(c,p)=>{c.agents['npc:1'].balanceOre=100000;p['npc:0'].familyPolicy.cashSharing.targetBalanceOre=50000;});
+ const a=advanceTo(s,s.calendar.minute+120);
+ const b=advanceTo(a,3*1440+480);
+ assert.deepEqual(giftsOf(b,'npc:1').map(e=>e.amountOre),[5000,5000,2000]);
+ assert.equal(reconcileEconomy(b,'npc:1').familyGivenOre,12000);
+ assert.ok(Object.keys(b.profiles).every(id=>reconcileEconomy(b,id).ok));
+});
+test('9D-30 paired ledger reconciliation rejects missing or modified counterpart',()=>{
+ const s=cashFamilyFixture(),t=advancePilot(s,s.calendar.minute+1);
+ giftsOf(t,'npc:0')[0].amountOre++;
+ assert.equal(reconcileEconomy(t,'npc:1').ok,false);assert.equal(reconcileEconomy(t,'npc:0').ok,false);
+});
+test('9D-30 saved state preserves gift idempotency and accounts',()=>{
+ const s=cashFamilyFixture(),now=s.calendar.minute,a=advancePilot(s,now+120);
+ const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,now+1))),now+120);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+ assert.equal(giftsOf(b,'npc:1').length,1);
+});
+test('9D-30 108 adults transfer 2700 kroner in 54 balanced internal gifts',()=>{
+ const s=cashFamilyFixture(108),t=advancePilot(s,s.calendar.minute+1),ids=Object.keys(t.profiles);
+ assert.equal(ids.reduce((n,id)=>n+(reconcileEconomy(t,id).familyGivenOre??0),0),270000);
+ assert.equal(ids.reduce((n,id)=>n+(reconcileEconomy(t,id).familyReceivedOre??0),0),270000);
+ assert.equal(Object.values(t.calendar.agents).reduce((n,a)=>n+a.balanceOre,0),2160000);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&giftsOf(t,id).length===1));
+});
