@@ -1974,6 +1974,182 @@
       "christiania_seildugsfabrik",
       "seilduksfabrikken_nydalen"
     ]
+  },
+  {
+    "id": "grunnlovshistorie",
+    "label": "Grunnlovs- og 1814-samler",
+    "icon": "📜",
+    "group": "historie",
+    "description": "Registrerte steder med dokumentert tilknytning til grunnlovsåret 1814, valg, forhandlinger og unionshistorie.",
+    "ids": [
+      "eidsvollsbygningen",
+      "eidsvoll_verk_andelva",
+      "sorum_kirke",
+      "moss_jernverk_konventionsgarden",
+      "spydeberg_prestegard_1814",
+      "rakkestad_prestegard_1814",
+      "ringebu_stavkirke",
+      "matrand_slagsted_1814",
+      "avisen_tiden_radhusgata_10",
+      "bygdoy_kongsgard"
+    ]
+  },
+  {
+    "id": "historiske_tingsteder",
+    "label": "Tingstedsamler",
+    "icon": "⚖️",
+    "group": "historie",
+    "description": "Registrerte historiske tingsteder og rettshistoriske samlingsmiljøer.",
+    "ids": [
+      "gulatinget_flolid",
+      "frostatinget_logtun",
+      "byremo_tingsted_lyngdal",
+      "tingvatn_fornminnepark_haegebostad"
+    ]
+  },
+  {
+    "id": "bankhistorie",
+    "label": "Bank- og børshistoriesamler",
+    "icon": "🏦",
+    "group": "historie",
+    "description": "Registrerte historiske bankbygninger og børsmiljøer, ikke alle moderne bankfilialer.",
+    "ids": [
+      "grunnlovsbygget_bankplassen",
+      "centralbanken_kirkegata",
+      "borsen_oslo",
+      "norges_bank_bankplassen_4",
+      "norges_bank_bankplassen_2"
+    ]
+  },
+  {
+    "id": "arbeiderhistorie",
+    "label": "Arbeiderbevegelses- og arbeiderboligsamler",
+    "icon": "🤝",
+    "group": "historie",
+    "description": "Registrerte steder knyttet til organisert arbeiderbevegelse og historiske arbeiderboligmiljøer. Private boliger besøkes bare fra offentlig sted.",
+    "ids": [
+      "youngstorget",
+      "folkets_hus_oslo",
+      "folketeateret",
+      "ovre_verket_ulefoss",
+      "honse_lovisas_hus",
+      "bla_skilt_marcus_thrane_fredriksborgveien_18",
+      "baerums_verk_jernverk"
+    ]
+  },
+  {
+    "id": "verft",
+    "label": "Verfts- og skipsbyggingssamler",
+    "icon": "⚓",
+    "group": "historie",
+    "description": "Registrerte historiske skipsverft og fartøyvernmiljøer. Bruk kun offentlig tilgjengelige besøksområder.",
+    "ids": [
+      "isegran_fort_verft",
+      "karljohansvern_horten",
+      "fredriksvern_verft_stavern",
+      "melsomvik_verft",
+      "bredalsholmen_dokk_kristiansand",
+      "pusnes_mekaniske_verksted_arendal",
+      "oslo_mek",
+      "aker_brygge"
+    ]
+  },
+  {
+    "id": "geologi",
+    "label": "Geologisamler",
+    "icon": "🪨",
+    "group": "by_natur",
+    "description": "Registrerte geologiske lokaliteter og landskapsformasjoner samt geologiske formidlingssteder. Respekter vern og ferdselsregler.",
+    "ids": [
+      "evje_mineralsti",
+      "setesdal_mineralpark_evje",
+      "jettegrytene_rullestad",
+      "vannes_geologiske_omrade",
+      "flateskar_stordalen",
+      "terrasselandskapet_etne",
+      "moreneryggen_skanevik",
+      "krokavatnet_etneforkastningen"
+    ]
+  },
+  {
+    "id": "utsiktspunkter",
+    "label": "Utsiktspunktsamler",
+    "icon": "🔭",
+    "group": "by_natur",
+    "description": "Kuraterte utsiktspunkter og utsiktstårn. Bruk trygge og lovlige adkomstveier.",
+    "ids": [
+      "vettakollen",
+      "stovnertarnet",
+      "lisbon_miradouro_sao_pedro_de_alcantara",
+      "lisbon_miradouro_da_graca",
+      "lisbon_miradouro_da_senhora_do_monte"
+    ]
+  },
+  {
+    "id": "verneomrader",
+    "label": "Naturvernsamler",
+    "icon": "🌿",
+    "group": "by_natur",
+    "description": "Registrerte naturreservater, landskapsvernområder og nasjonalparker. Besøk bare der ferdsel er tillatt; respekter sesongvise stengninger.",
+    "ids": [
+      "langebudalen_naturreservat",
+      "saevareidberget_landskapsvernomrade",
+      "brattholmen_naturreservat_etne",
+      "skano_naturreservat_etne",
+      "folgefonnanasjonalpark_etne"
+    ]
+  },
+  {
+    "id": "botaniske_hager",
+    "label": "Botanisk hagesamler",
+    "icon": "🌱",
+    "group": "by_natur",
+    "description": "Registrerte botaniske hager med levende plantesamlinger.",
+    "ids": [
+      "botanisk_hage",
+      "lisbon_jardim_botanico",
+      "lisbon_jardim_botanico_tropical"
+    ]
+  },
+  {
+    "id": "rockklubber",
+    "label": "Rockeklubbsamler",
+    "icon": "🎸",
+    "group": "kultur",
+    "description": "Registrerte steder med dokumentert rocke- og undergrunnsmusikkhistorie, også historiske lokaler.",
+    "ids": [
+      "revolver_oslo",
+      "vaterland_bar_scene",
+      "helvete_neseblod_records",
+      "last_train_oslo",
+      "rock_in_oslo",
+      "hulen_bergen"
+    ]
+  },
+  {
+    "id": "kringkasting",
+    "label": "Kringkastingssamler",
+    "icon": "📡",
+    "group": "kultur",
+    "description": "Registrerte radio- og TV-hus, kringkastingsarkiver og historiske radiomiljøer. Ingen adgang til arbeidslokaler kreves.",
+    "ids": [
+      "nrk_huset_marienlyst",
+      "lisbon_rtp",
+      "lisbon_antena_1_rdp",
+      "lisbon_arquivo_rtp"
+    ]
+  },
+  {
+    "id": "funksjonalisme",
+    "label": "Funksjonalismesamler",
+    "icon": "📐",
+    "group": "kultur",
+    "description": "Kuraterte bygninger med dokumentert funksjonalistisk arkitektur.",
+    "ids": [
+      "villa_stenersen",
+      "saga_kino",
+      "ekebergrestauranten"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];

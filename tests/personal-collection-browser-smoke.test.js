@@ -127,9 +127,9 @@ assert(ex.document.querySelector("#nearbyListContainer [data-open-explore-collec
 exClick("[data-open-explore-collections]");
 const directory=ex.document.querySelector(".hg-explore-directory");
 assert(directory.open);
-assert.strictEqual(directory.querySelectorAll("[data-collector-id]").length,73);
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]").length,85);
 exClick('[data-directory-group="kultur"]');
-assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,18);
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,21);
 assert.strictEqual(directory.querySelector('[data-directory-group="kultur"]').getAttribute("aria-pressed"),"true");
 exClick('[data-directory-group="idrett"]');
 assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,6);
@@ -145,7 +145,7 @@ assert(directory.querySelector("[data-explore-collector-count]").textContent.inc
 input.value="";input.dispatchEvent(new ex.Event("input",{bubbles:true}));
 exClick('[data-directory-group="all"]');
 exClick('[data-directory-group="historie"]');
-assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,35);
+assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,40);
 input.value="verdensarv";input.dispatchEvent(new ex.Event("input",{bubbles:true}));
 assert.strictEqual(directory.querySelectorAll("[data-collector-id]:not([hidden])").length,1);
 exClick('.hg-explore-directory [data-collector-id="verdensarv"]');
