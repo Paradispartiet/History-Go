@@ -1,0 +1,342 @@
+{
+  "schema": "dikotomier_semantisk_samordning_v1",
+  "phase": 125,
+  "status": "editorial_decisions_recorded_runtime_pending",
+  "baseline": {
+    "commit": "48c5128c30f72a98b65df49cee6968661c86592f",
+    "preview_blob": "91702a5cf4962f0b758c565186d9f593d8ceb0f2",
+    "articles": 1500,
+    "questions": 1365,
+    "candidates": 3302
+  },
+  "decisions": [
+    {
+      "ids": [
+        "conflict:tempo_vs_kvalitet",
+        "meta:kvalitet_vs_tempo"
+      ],
+      "decision": "shared_axis_distinct_provenance",
+      "canonical_id": "conflict:tempo_vs_kvalitet",
+      "legacy_context_id": "meta:kvalitet_vs_tempo",
+      "rationale": "Begge beskriver avveiningen mellom arbeidshastighet og resultatets egenskaper. Metateksten har eget redaksjonelt opphav, men ingen selvstendig teoretisk distinksjon i gjeldende ordlyd. Vis én felles akse med konflikt- og metakontekst; behold separate kildehistorikker. Ikke påstå at opprinnelige samtaler er identiske.",
+      "canonical_text": "Arbeidshastighet og resultatkvalitet kan stå i en praktisk spenning når tid og ressurser er begrenset. Bedre arbeidsflyt kan samtidig forbedre begge. Skillet er ikke en nødvendig motsetning.",
+      "contexts": [
+        "Civication: praktiske arbeidsvilkår og avveininger.",
+        "Metateori: hvilke kriterier organisasjoner prioriterer når arbeid bedømmes."
+      ]
+    },
+    {
+      "ids": [
+        "general:foersteordens_andreordens_konstruksjoner_schutz",
+        "general:forsteordens_andreordens_konstruksjon"
+      ],
+      "decision": "canonical_alias",
+      "canonical_id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+      "legacy_id": "general:forsteordens_andreordens_konstruksjon",
+      "rationale": "Samme distinksjon hos Schütz; begge eksempler og kilder beholdes. Tidligere ID fra pulje 108 velges som kanonisk. De to eksisterende spørsmålene må beholdes som historikk; senere pedagogisk revisjon kan gjøre det andre til en anvendelsesoppgave.",
+      "canonical_text": "Førsteordenskonstruksjoner betegner aktørenes meningsdannelse i hverdagen. Andreordenskonstruksjoner er samfunnsforskerens analytiske konstruksjoner av denne meningsverdenen. Forskeren skal både ta aktørenes forståelse på alvor og opprettholde et selvstendig vitenskapelig analyseperspektiv.",
+      "verified_sources": [
+        "https://plato.stanford.edu/entries/schutz/",
+        "https://iep.utm.edu/schutz/"
+      ],
+      "quiz_ids": [
+        "soc108-q5",
+        "soc113-q08"
+      ],
+      "quiz_revision_candidate": {
+        "id": "soc113-q08",
+        "prompt": "Beboere beskriver en gate som utrygg. En forsker analyserer hvordan denne forståelsen dannes. Hvilken av de to konstruksjonene er forskerens analyse?",
+        "options": [
+          "Beboernes førsteordenskonstruksjon",
+          "Forskerens andreordenskonstruksjon",
+          "En ufortolket fysisk observasjon"
+        ],
+        "correct_index": 1,
+        "explanation": "Andreordenskonstruksjonen er forskerens begrepslige analyse av aktørenes egne fortolkninger."
+      }
+    },
+    {
+      "ids": [
+        "general:vanedannelse_typifisering",
+        "general:berger_luckmann_vanedannelse_typifisering"
+      ],
+      "decision": "retain_both_cross_reference",
+      "rationale": "Generell typifisering kategoriserer erfaring; gjensidig typifisering innebærer at aktører deler typifiseringer av handlinger og aktører. En individuell vane kan eksistere uten slik gjensidighet.",
+      "scope": [
+        {
+          "id": "general:vanedannelse_typifisering",
+          "focus": "Rutinedannelse versus kategorisering av erfaring."
+        },
+        {
+          "id": "general:berger_luckmann_vanedannelse_typifisering",
+          "focus": "Individuell rutinedannelse versus intersubjektiv gjensidighet og institusjonell ordning."
+        }
+      ],
+      "verified_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/"
+      ],
+      "quiz_ids": [
+        "soc108-q10",
+        "soc117-q07"
+      ]
+    }
+  ],
+  "preserved_original_articles": [
+    {
+      "id": "conflict:tempo_vs_kvalitet",
+      "kind": "conflict",
+      "poles": [
+        "Tempo",
+        "Kvalitet"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Arbeidshastighet og resultatets egenskaper kan påvirke hverandre under bestemte arbeidsvilkår.",
+      "example": "Gjør det fort, ikke perfekt.",
+      "example_origin": "constructed",
+      "nuance": "Bedre arbeidsflyt kan øke både hastighet og kvalitet; tidspress kan også redusere kvaliteten.",
+      "analysis_question": "Ved hvilket arbeid og hvilke betingelser oppstår avveiningen?",
+      "status": "editorial_draft",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Arbeider",
+          "index": 0,
+          "field": "primary"
+        }
+      ],
+      "editorial_source": "docs/sprakleksikon/dikotomier-klassifisering-pilot-01.json"
+    },
+    {
+      "id": "meta:kvalitet_vs_tempo",
+      "kind": "meta",
+      "poles": [
+        "Kvalitet",
+        "Tempo"
+      ],
+      "meaning": "Arbeidets egenskaper vurderes mot hastigheten det utføres med.",
+      "example": "Her teller antallet mer enn kvaliteten.",
+      "example_origin": "constructed",
+      "nuance": "God organisering kan øke begge; kobling til den bevarte aksen tempo_vs_kvalitet er kandidat, ikke automatisk identitet.",
+      "status": "editorial_draft",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "editorial_source": "docs/sprakleksikon/dikotomier-klassifisering-pilot-02.json"
+    },
+    {
+      "id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+      "kind": "general",
+      "poles": [
+        "Førsteordenskonstruksjoner",
+        "Andreordenskonstruksjoner"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Hos Schütz er førsteordenskonstruksjoner aktørenes hverdagslige fortolkninger, mens andreordenskonstruksjoner er forskerens begreper om disse fortolkningene.",
+      "example": "Beboere omtaler et område som trygt; en forsker analyserer hvordan denne oppfatningen oppstår.",
+      "example_origin": "constructed",
+      "nuance": "Forskerens begreper må ikke ukritisk likestilles med aktørenes egne.",
+      "analysis_question": "Hva er forskerens analytiske konstruksjon?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-108.json"
+    },
+    {
+      "id": "general:vanedannelse_typifisering",
+      "kind": "general",
+      "poles": [
+        "Vanedannelse",
+        "Typifisering"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Vanedannelse gjør gjentatte handlinger rutinemessige; typifisering ordner handlinger og aktører i gjenkjennelige kategorier.",
+      "example": "En ekspeditør gjentar en arbeidsrutine og gjenkjenner samtidig ulike typer kundesituasjoner.",
+      "example_origin": "constructed",
+      "nuance": "Prosessene kan understøtte hverandre, men er ikke identiske.",
+      "analysis_question": "Hva beskriver at handlingen blir en rutine gjennom gjentakelse?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-108.json"
+    },
+    {
+      "id": "general:forsteordens_andreordens_konstruksjon",
+      "kind": "general",
+      "poles": [
+        "Førsteordenskonstruksjon (Schütz)",
+        "Andreordenskonstruksjon (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "filosofi"
+      ],
+      "meaning": "Første orden betegner aktørenes egne hverdagsfortolkninger. Andre orden betegner forskerens analytiske konstruksjoner av denne meningsverdenen.",
+      "example": "En deltaker beskriver et møte som en vennskapelig samtale; forskeren analyserer det ved hjelp av en modell for sosial interaksjon.",
+      "example_origin": "constructed",
+      "nuance": "En vitenskapelig modell må ta aktørenes meningsdannelse på alvor uten å gjenta den ukritisk.",
+      "analysis_question": "Hva betegner forskerens analytiske modell?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "The Methodological Concept of Adequacy from a Historical Perspective",
+          "url": "https://link.springer.com/article/10.1007/s10746-025-09804-2",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-113.json"
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_typifisering",
+      "kind": "general",
+      "poles": [
+        "Vanedannelse (Berger og Luckmann)",
+        "Gjensidig typifisering (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Vanedannelse stabiliserer gjentatt handling; gjensidig typifisering innebærer at aktører gjenkjenner hverandres handlinger som bestemte typer.",
+      "example": "To kolleger gjentar oppgaver og utvikler forventninger om hvem som pleier å gjøre hva.",
+      "example_origin": "constructed",
+      "nuance": "En individuell vane er ikke i seg selv en gjensidig sosial forventning.",
+      "analysis_question": "Hvilket begrep gjelder aktørenes gjensidige kategorisering av handling?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Berger og Luckmann – utdrag, University of Minnesota Duluth",
+          "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+    }
+  ],
+  "preserved_original_questions": [
+    {
+      "id": "soc108-q5",
+      "prompt": "Førsteordenskonstruksjoner – Andreordenskonstruksjoner: Hva er forskerens analytiske konstruksjon?",
+      "options": [
+        "En førsteordenskonstruksjon",
+        "En andreordenskonstruksjon",
+        "En formell aldersgrense"
+      ],
+      "correct_index": 1,
+      "explanation": "En andreordenskonstruksjon. Forskerens begreper må ikke ukritisk likestilles med aktørenes egne."
+    },
+    {
+      "id": "soc108-q10",
+      "prompt": "Vanedannelse – Typifisering: Hva beskriver at handlingen blir en rutine gjennom gjentakelse?",
+      "options": [
+        "Vanedannelse",
+        "Typifisering av kunden",
+        "Ideologikritikk"
+      ],
+      "correct_index": 0,
+      "explanation": "Vanedannelse. Prosessene kan understøtte hverandre, men er ikke identiske."
+    },
+    {
+      "id": "soc113-q08",
+      "prompt": "Førsteordenskonstruksjon (Schütz) – Andreordenskonstruksjon (Schütz): Hva betegner forskerens analytiske modell?",
+      "options": [
+        "Førsteordenskonstruksjon",
+        "Andreordenskonstruksjon",
+        "En biologisk refleks"
+      ],
+      "correct_index": 1,
+      "explanation": "Andreordenskonstruksjon. En vitenskapelig modell må ta aktørenes meningsdannelse på alvor uten å gjenta den ukritisk."
+    },
+    {
+      "id": "soc117-q07",
+      "prompt": "Vanedannelse (Berger og Luckmann) – Gjensidig typifisering (Berger og Luckmann): Hvilket begrep gjelder aktørenes gjensidige kategorisering av handling?",
+      "options": [
+        "Gjensidig typifisering (Berger og Luckmann)",
+        "Vanedannelse (Berger og Luckmann)",
+        "Legitimering"
+      ],
+      "correct_index": 0,
+      "explanation": "Gjensidig typifisering (Berger og Luckmann). En individuell vane er ikke i seg selv en gjensidig sosial forventning."
+    }
+  ],
+  "counting": {
+    "physical_records": 1500,
+    "provisional_distinct_axes_after_two_groupings": 1498,
+    "replacement_candidates_needed": 2,
+    "warning": "1498 gjelder bare etter disse to redaksjonelle grupperingene; ingen uttømmende semantisk godkjenning."
+  },
+  "candidate_articles": [
+    {
+      "id": "general:schutz_logisk_konsistens_adekvans",
+      "poles": [
+        "Logisk konsistens (Schütz)",
+        "Adekvansepostulatet (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "filosofi"
+      ],
+      "meaning": "Logisk konsistens gjelder den vitenskapelige modellens indre sammenheng. Adekvansepostulatet gjelder om modellen av handling kan forstås i sammenheng med aktørenes hverdagslige meningsverden.",
+      "example": "En forsker kan formulere en sammenhengende modell av pendleres valg som likevel overser deres egne grunner.",
+      "example_origin": "constructed",
+      "nuance": "Kravene utfyller hverandre; de er ikke logiske motsetninger. Redaksjonell sammenstilling av metodologiske krav.",
+      "analysis_question": "Hvilket krav gjelder modellens forståelighet i lys av aktørenes meningsverden?",
+      "status": "candidate_not_integrated",
+      "external_sources": [
+        {
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy"
+        },
+        {
+          "url": "https://iep.utm.edu/schutz/",
+          "title": "Alfred Schutz – Internet Encyclopedia of Philosophy"
+        }
+      ],
+      "quiz": {
+        "id": "phase125-q01",
+        "prompt": "En logisk sammenhengende modell overser hvordan aktørene selv forstår handlingen. Hvilket metodologisk krav er særlig relevant?",
+        "options": [
+          "Adekvansepostulatet",
+          "Kravet om rent numeriske data",
+          "Kravet om logisk konsistens alene"
+        ],
+        "correct_index": 0,
+        "explanation": "Adekvansepostulatet knytter forskerens modell til aktørenes meningsverden."
+      }
+    }
+  ],
+  "limitations": [
+    "Preview, kilderegister og quiz er ikke endret; konsumentmigrering og nye artikler må integreres i en separat atomisk endring.",
+    "Ingen fullstendig kilde- eller semantisk kontroll, ingen CI, ingen publisering.",
+    "Kandidaten er kontrollert mot aktuelle polbetegnelser, ikke uttømmende semantisk registerkontroll."
+  ]
+}

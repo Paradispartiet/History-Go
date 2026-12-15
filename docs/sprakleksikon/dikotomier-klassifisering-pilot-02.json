@@ -1,0 +1,612 @@
+{
+  "schema": "sprakleksikon_dichotomy_editorial_pilot_v1",
+  "status": "draft_not_runtime",
+  "note": "Fortsatt kildeverifisering av faglige betydninger; konstruerte eksempler. Meta-etiketter er gjenfunnet fra tidligere samtalesammendrag, ikke bekreftet som eksisterende kanoniske register-ID-er.",
+  "entries": [
+    {
+      "legacy_conflict_id": "ideal_vs_gjennomforbarhet",
+      "poles": [
+        "Ideal",
+        "Gjennomførbarhet"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Et ønsket resultat vurderes mot betingelsene som gjør det mulig å realisere.",
+      "example": "Det er et godt ideal, men umulig å gjennomføre.",
+      "example_origin": "constructed",
+      "nuance": "Endrede ressurser, trinnvis innføring eller en annen metode kan gjøre idealet mer realistisk.",
+      "analysis_question": "Hvilken begrensning er dokumentert, og hvilken er antatt?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Studentassistent",
+          "index": 0,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "detalj_vs_helhet",
+      "poles": [
+        "Detalj",
+        "Helhet"
+      ],
+      "relation_type": "analytisk_skille",
+      "meaning": "En del kan undersøkes isolert eller som del av et større system.",
+      "example": "Du ser bare detaljene, ikke helheten.",
+      "example_origin": "constructed",
+      "nuance": "Detaljer kan forandre helheten, og helheten gir detaljene mening.",
+      "analysis_question": "Hvilken skala er relevant for problemet?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Prosjektmedarbeider",
+          "index": 2,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "kvalitet_vs_tidsfrist",
+      "poles": [
+        "Kvalitet",
+        "Tidsfrist"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Krav til arbeidets resultat kan kollidere med en fast leveringsdato.",
+      "example": "Vi må levere i dag, selv om det ikke er ferdig.",
+      "example_origin": "constructed",
+      "nuance": "Avgrensning, bedre planlegging og trinnvis levering kan redusere konflikten.",
+      "analysis_question": "Hva må være ferdig innen fristen, og hva kan vente?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Prosjektmedarbeider",
+          "index": 2,
+          "field": "secondary"
+        },
+        {
+          "path": "data/Civication/conflicts/naeringsliv_conflicts.json",
+          "blob_sha": "10e40c0ca6d659d513f2c7f018dbd1d10005394b",
+          "tier_label": "Fagarbeider",
+          "index": 1,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "effektivitet_vs_demokratisk_prosess",
+      "poles": [
+        "Effektivitet",
+        "Demokratisk prosess"
+      ],
+      "relation_type": "institusjonell_spenning",
+      "meaning": "Ressursbruk og gjennomføring vurderes mot deltakelse, representasjon og saksbehandling.",
+      "example": "Det går raskere hvis vi slipper å spørre alle.",
+      "example_origin": "constructed",
+      "nuance": "En god prosess kan avdekke feil og gi mer holdbare beslutninger.",
+      "analysis_question": "Effektivitet målt i tid, kostnad eller langsiktig resultat?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Førstekonsulent",
+          "index": 4,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "standardisering_vs_lokal_tilpasning",
+      "poles": [
+        "Standardisering",
+        "Lokal tilpasning"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Felles regler eller løsninger kan stå i spenning til lokale behov.",
+      "example": "Vi skal gjøre det likt overalt.",
+      "example_origin": "constructed",
+      "nuance": "En felles kjerne kan kombineres med lokale variasjoner.",
+      "analysis_question": "Hvilke deler må være standardisert, og hvilke kan variere?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Førstekonsulent",
+          "index": 4,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "byliv_vs_gjennomfart",
+      "poles": [
+        "Byliv",
+        "Gjennomfart"
+      ],
+      "relation_type": "funksjonell_spenning",
+      "meaning": "Byrom kan brukes til opphold, samhandling og aktivitet eller til bevegelse videre.",
+      "example": "Gata skal få folk raskt fram, ikke være et oppholdssted.",
+      "example_origin": "constructed",
+      "nuance": "Et gaterom kan gi plass til både ferdsel og opphold, avhengig av utformingen.",
+      "analysis_question": "Hvilke bevegelser og aktiviteter gis plass?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Rådgiver (byutvikling)",
+          "index": 5,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "tett_by_vs_gronnstruktur",
+      "poles": [
+        "Tett by",
+        "Grønnstruktur"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Konsentrert bebyggelse kan konkurrere med areal til grønne forbindelser og natur.",
+      "example": "Skal vi bygge boliger eller bevare grøntområdene?",
+      "example_origin": "constructed",
+      "nuance": "Tetthet og sammenhengende grønnstruktur kan kombineres gjennom arealplanlegging.",
+      "analysis_question": "Er konflikten et spørsmål om areal, plassering eller kvalitet?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Rådgiver (byutvikling)",
+          "index": 5,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "historie_vs_fremtid",
+      "poles": [
+        "Historie",
+        "Framtid"
+      ],
+      "relation_type": "temporal_spenning",
+      "meaning": "Fortidens erfaringer og materielle spor kan settes opp mot framtidige behov og planer.",
+      "example": "Vi kan ikke leve i fortiden.",
+      "example_origin": "constructed",
+      "nuance": "Historiske erfaringer kan forme nye løsninger uten at alt gammelt bevares.",
+      "analysis_question": "Hvilke tidligere erfaringer er relevante for framtidige valg?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Seniorrådgiver (byutvikling)",
+          "index": 6,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "funksjonsdeling_vs_blandet_by",
+      "poles": [
+        "Funksjonsdeling",
+        "Blandet by"
+      ],
+      "relation_type": "planleggingsspenning",
+      "meaning": "Byfunksjoner kan organiseres i atskilte områder eller integreres i samme nabolag.",
+      "example": "Boliger og arbeidsplasser bør ligge hver for seg.",
+      "example_origin": "constructed",
+      "nuance": "Noen funksjoner krever skjerming, mens andre kan kombineres.",
+      "analysis_question": "Hvilke funksjoner er faktisk uforenlige på den aktuelle skalaen?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Arealplanlegger",
+          "index": 7,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "bilprioritering_vs_myke_trafikanter",
+      "poles": [
+        "Bilprioritering",
+        "Myke trafikanter"
+      ],
+      "relation_type": "fordelingskonflikt",
+      "meaning": "Prioritering av plass, kapasitet og framkommelighet for biler kan konkurrere med behovene til gående og syklende.",
+      "example": "Vi kan ikke fjerne bilfelt for å få sykkelvei.",
+      "example_origin": "constructed",
+      "nuance": "Løsninger kan fordele arealet annerledes og ta hensyn til tilgjengelighet for flere grupper.",
+      "analysis_question": "Hvem får tid, plass og trygghet, og hvem mister det?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Arealplanlegger",
+          "index": 7,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "boligbygging_vs_naeringsareal",
+      "poles": [
+        "Boligbygging",
+        "Næringsareal"
+      ],
+      "relation_type": "arealkonflikt",
+      "meaning": "Et avgrenset areal kan etterspørres til boliger og virksomheter.",
+      "example": "Området må brukes enten til boliger eller bedrifter.",
+      "example_origin": "constructed",
+      "nuance": "Blandet bruk kan være mulig når virksomhetens krav og bomiljøet tillater det.",
+      "analysis_question": "Hvilke typer næring og bolig er aktuelle?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Byplanlegger",
+          "index": 8,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "fortetting_vs_livskvalitet",
+      "poles": [
+        "Fortetting",
+        "Livskvalitet"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Økt bebyggelsestetthet kan påvirke blant annet lys, støy, tilgang og nærmiljø.",
+      "example": "Mer fortetting betyr dårligere livskvalitet.",
+      "example_origin": "constructed",
+      "nuance": "Tetthet kan også gi kortere avstander og bedre tjenestetilbud; virkningen avhenger av utforming.",
+      "analysis_question": "Hvilke konkrete livskvalitetsindikatorer endres?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Byplanlegger",
+          "index": 8,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "investorkrav_vs_offentlig_hensyn",
+      "poles": [
+        "Investorkrav",
+        "Offentlige hensyn"
+      ],
+      "relation_type": "interessekonflikt",
+      "meaning": "Avkastningsmål kan komme i konflikt med samfunnshensyn i utbygging og drift.",
+      "example": "Det som lønner seg for utbyggeren, er ikke nødvendigvis godt for byen.",
+      "example_origin": "constructed",
+      "nuance": "Forutsigbare krav og avtaler kan gjøre samfunnshensyn til del av prosjektets økonomi.",
+      "analysis_question": "Hvem bærer kostnaden, og hvem mottar gevinsten?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Prosjektleder (byutvikling)",
+          "index": 9,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "fremdrift_vs_inkludering",
+      "poles": [
+        "Framdrift",
+        "Inkludering"
+      ],
+      "relation_type": "institusjonell_spenning",
+      "meaning": "Rask gjennomføring kan settes opp mot involvering av flere berørte grupper.",
+      "example": "Vi har ikke tid til å involvere flere.",
+      "example_origin": "constructed",
+      "nuance": "Tidlig medvirkning kan redusere konflikter senere, men det krever planlagt kapasitet.",
+      "analysis_question": "Når og hvordan kan involvering påvirke beslutningen?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Prosjektleder (byutvikling)",
+          "index": 9,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "ikonbygg_vs_hverdagsbygg",
+      "poles": [
+        "Ikonbygg",
+        "Hverdagsbygg"
+      ],
+      "relation_type": "estetisk_spenning",
+      "meaning": "Et bygg kan vurderes som symbolsk landemerke eller som del av den daglige brukssammenhengen.",
+      "example": "Vi trenger et signalbygg, ikke enda et vanlig hus.",
+      "example_origin": "constructed",
+      "nuance": "Et landemerke kan også fungere godt i hverdagen.",
+      "analysis_question": "Hvem definerer byggets betydning: brukere, eiere eller offentligheten?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Arkitekt",
+          "index": 10,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "estetikk_vs_kapital",
+      "poles": [
+        "Estetikk",
+        "Kapital"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Estetiske ambisjoner kan møte økonomiske interesser og rammer.",
+      "example": "Det hadde vært penere, men gir ikke høy nok avkastning.",
+      "example_origin": "constructed",
+      "nuance": "Økonomiske hensyn kan både finansiere og begrense estetiske løsninger.",
+      "analysis_question": "Er konflikten knyttet til budsjett, avkastningskrav eller smak?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Seniorarkitekt",
+          "index": 11,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "originalitet_vs_kontekst",
+      "poles": [
+        "Originalitet",
+        "Kontekst"
+      ],
+      "relation_type": "estetisk_spenning",
+      "meaning": "En nyskapende utforming kan vurderes mot eksisterende omgivelser og kulturelle sammenhenger.",
+      "example": "Bygget må enten skille seg ut eller passe inn.",
+      "example_origin": "constructed",
+      "nuance": "En original løsning kan vokse fram av lokale forhold.",
+      "analysis_question": "Hva innebærer tilpasning i akkurat denne konteksten?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Seniorarkitekt",
+          "index": 11,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "faglig_integritet_vs_politisk_press",
+      "poles": [
+        "Faglig integritet",
+        "Politisk press"
+      ],
+      "relation_type": "institusjonell_spenning",
+      "meaning": "Faglige vurderinger kan komme under press fra politiske prioriteringer eller interesser.",
+      "example": "De faglige anbefalingene må tilpasses det politiske ønsket.",
+      "example_origin": "constructed",
+      "nuance": "Folkevalgte kan legitimt velge mål uten å fordreie faglig dokumentasjon.",
+      "analysis_question": "Hvor går grensen mellom målvalg og påvirkning av faglige vurderinger?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Fagsjef (plan/bygg)",
+          "index": 12,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "estetisk_visjon_vs_realokonomi",
+      "poles": [
+        "Estetisk visjon",
+        "Realøkonomi"
+      ],
+      "relation_type": "praktisk_konflikt",
+      "meaning": "Ønsket kunstnerisk eller arkitektonisk uttrykk kan møte begrensninger i arbeidskraft, materialer og finansiering.",
+      "example": "Vi har tegnet noe vi ikke har råd til å bygge.",
+      "example_origin": "constructed",
+      "nuance": "Materialvalg, omprosjektering og etappebygging kan bevare deler av visjonen.",
+      "analysis_question": "Hvilke reelle ressurser er begrenset?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Byarkitekt",
+          "index": 13,
+          "field": "primary"
+        }
+      ],
+      "status": "editorial_draft"
+    },
+    {
+      "legacy_conflict_id": "langsiktig_by_vs_kortsiktig_gevinst",
+      "poles": [
+        "Langsiktig byutvikling",
+        "Kortsiktig gevinst"
+      ],
+      "relation_type": "temporal_interessekonflikt",
+      "meaning": "Langsiktige virkninger av byutvikling kan stå mot raske økonomiske eller politiske gevinster.",
+      "example": "Dette gir inntekter nå, så konsekvensene får komme senere.",
+      "example_origin": "constructed",
+      "nuance": "Raske gevinster kan finansiere langsiktige tiltak, dersom virkningen faktisk sikres.",
+      "analysis_question": "Hvilken tidshorisont brukes, og hvem bærer framtidige kostnader?",
+      "source_refs": [
+        {
+          "path": "data/Civication/conflicts/by_conflicts.json",
+          "blob_sha": "4235c52654b18f9e04d2fa1eab35360cf3c92de4",
+          "tier_label": "Direktør (byutvikling)",
+          "index": 14,
+          "field": "secondary"
+        }
+      ],
+      "status": "editorial_draft"
+    }
+  ],
+  "meta_axes": [
+    {
+      "recovered_label": "ideal_vs_drift",
+      "poles": [
+        "Ideal",
+        "Drift"
+      ],
+      "meaning": "Et uttalt mål møter de tilbakevendende kravene som gjør at en virksomhet fungerer.",
+      "example": "Vi startet med en idé, men bruker all tiden på driften.",
+      "example_origin": "constructed",
+      "nuance": "Drift kan være forutsetningen for å virkeliggjøre idealet; konflikten må undersøkes konkret.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    },
+    {
+      "recovered_label": "faglig_integritet_vs_systempress",
+      "poles": [
+        "Faglig integritet",
+        "Systempress"
+      ],
+      "meaning": "Faglig begrunnede valg møter organisatoriske krav, insentiver eller begrensninger.",
+      "example": "Systemet krever at jeg gjør det på en måte jeg faglig ikke kan stå inne for.",
+      "example_origin": "constructed",
+      "nuance": "Organisatoriske ordninger kan også beskytte faglig integritet.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    },
+    {
+      "recovered_label": "kvalitet_vs_tempo",
+      "poles": [
+        "Kvalitet",
+        "Tempo"
+      ],
+      "meaning": "Arbeidets egenskaper vurderes mot hastigheten det utføres med.",
+      "example": "Her teller antallet mer enn kvaliteten.",
+      "example_origin": "constructed",
+      "nuance": "God organisering kan øke begge; kobling til den bevarte aksen tempo_vs_kvalitet er kandidat, ikke automatisk identitet.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    },
+    {
+      "recovered_label": "synlighet_vs_substans",
+      "poles": [
+        "Synlighet",
+        "Substans"
+      ],
+      "meaning": "Det som får oppmerksomhet, kan avvike fra innhold, kvalitet og faktisk virkning.",
+      "example": "Det ser bedre ut enn det er.",
+      "example_origin": "constructed",
+      "nuance": "Synlighet kan gjøre substans tilgjengelig; den er ikke i seg selv overflatisk.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    },
+    {
+      "recovered_label": "autonomi_vs_lojalitet",
+      "poles": [
+        "Autonomi",
+        "Lojalitet"
+      ],
+      "meaning": "Selvstendig vurdering settes opp mot troskap til en person, gruppe eller organisasjon.",
+      "example": "Du må velge om du er lojal eller vil gå din egen vei.",
+      "example_origin": "constructed",
+      "nuance": "Kritikk og selvstendighet kan være uttrykk for lojalitet til et felles formål.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    },
+    {
+      "recovered_label": "menneske_vs_organisasjon",
+      "poles": [
+        "Menneske",
+        "Organisasjon"
+      ],
+      "meaning": "Enkeltmenneskets behov og erfaringer kan komme i konflikt med institusjonelle ordninger.",
+      "example": "Vi må tenke på systemet, ikke på hvert enkelt menneske.",
+      "example_origin": "constructed",
+      "nuance": "Organisasjoner er avhengige av mennesker og kan utformes for å ivareta dem.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    },
+    {
+      "recovered_label": "mening_vs_reproduksjon",
+      "poles": [
+        "Mening",
+        "Reproduksjon"
+      ],
+      "meaning": "Et formål eller en erfaring av mening kan avvike fra gjentakelse og videreføring av en praksis.",
+      "example": "Vi gjør det slik fordi vi alltid har gjort det.",
+      "example_origin": "constructed",
+      "nuance": "Gjentakelse kan vedlikeholde mening og samtidig åpne for endring.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    },
+    {
+      "recovered_label": "utvikling_vs_stabilitet",
+      "poles": [
+        "Utvikling",
+        "Stabilitet"
+      ],
+      "meaning": "Endring i en praksis eller struktur vurderes mot kontinuitet og forutsigbarhet.",
+      "example": "Enten fornyer vi oss, eller så holder vi fast på det gamle.",
+      "example_origin": "constructed",
+      "nuance": "Stabilitet på ett nivå kan gjøre endring mulig på et annet.",
+      "provenance": {
+        "kind": "prior_conversation_summary",
+        "date": "2026-04-02",
+        "original_full_text_verified": false
+      },
+      "status": "editorial_draft"
+    }
+  ]
+}

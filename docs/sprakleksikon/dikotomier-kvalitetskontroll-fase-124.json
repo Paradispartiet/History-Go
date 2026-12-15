@@ -1,0 +1,539 @@
+{
+  "schema": "dikotomier_kvalitetskontroll_v1",
+  "phase": 124,
+  "theme": "Registeromfattende kvalitetskontroll",
+  "status": "audit_complete_remediation_pending",
+  "baseline": {
+    "commit": "1eef1835975c2852ad2fba39f505403dae64a9d7",
+    "preview_blob": "91702a5cf4962f0b758c565186d9f593d8ceb0f2",
+    "articles": 1500,
+    "questions": 1365,
+    "candidates": 3302,
+    "patterns": 12
+  },
+  "structural_checks": {
+    "unique_article_ids": 1500,
+    "unique_candidate_ids": 3302,
+    "unique_question_ids": 1365,
+    "missing_core_article_fields": [],
+    "malformed_poles": [],
+    "invalid_quiz_structure": [],
+    "duplicate_prompts": [],
+    "answer_distribution": [
+      455,
+      455,
+      455
+    ],
+    "candidate_links": 660,
+    "unresolved_candidate_links": [],
+    "related_links": 752,
+    "pattern_targets": [
+      {
+        "from": "general:enighet_kritikk",
+        "to": "pattern:med_oss_mot_oss"
+      },
+      {
+        "from": "general:bekreftelse_nektelse",
+        "to": "pattern:ikke_a_men_b"
+      },
+      {
+        "from": "general:endelig_uendelig",
+        "to": "pattern:bare_to_muligheter"
+      },
+      {
+        "from": "general:orden_anomali",
+        "to": "pattern:bare_to_muligheter"
+      },
+      {
+        "from": "general:inklusiv_eksklusiv_disjunksjon",
+        "to": "pattern:enten_eller"
+      },
+      {
+        "from": "general:inklusiv_eksklusiv_disjunksjon",
+        "to": "pattern:og_eller"
+      },
+      {
+        "from": "general:problemdefinisjon_losningsvalg",
+        "to": "pattern:bare_to_muligheter"
+      },
+      {
+        "from": "general:slagord_utredning",
+        "to": "pattern:bare_to_muligheter"
+      }
+    ],
+    "unresolved_related_links": [],
+    "unknown_subject_labels": []
+  },
+  "semantic_review": {
+    "method": "NFKC, lowercase, whitespace normalization and unordered poles; targeted manual comparison of selected sociology articles. Not exhaustive semantic deduplication.",
+    "exact_pair_groups": [
+      {
+        "key": "kvalitet | tempo",
+        "ids": [
+          "conflict:tempo_vs_kvalitet",
+          "meta:kvalitet_vs_tempo"
+        ]
+      }
+    ],
+    "semantic_candidates": [
+      {
+        "ids": [
+          "general:foersteordens_andreordens_konstruksjoner_schutz",
+          "general:forsteordens_andreordens_konstruksjon"
+        ],
+        "assessment": "Strong semantic overlap: same Schütz distinction, singular/plural and examples differ. Review canonical article and retain legacy IDs/quiz references."
+      },
+      {
+        "ids": [
+          "general:vanedannelse_typifisering",
+          "general:berger_luckmann_vanedannelse_typifisering"
+        ],
+        "assessment": "Related but not established duplicate: general typification versus specifically reciprocal typification; review scope before merging."
+      }
+    ],
+    "exact_pair_disposition": "Tempo–kvalitet conflict and meta records have different provenance; meta nuance explicitly notes identity is not established. Preserve both until editorial decision."
+  },
+  "source_audit": {
+    "external_reference_count": 2057,
+    "unique_external_urls": 671,
+    "evidence_label_counts": {
+      "unspecified": 846,
+      "abstract": 8,
+      "dictionary": 4,
+      "textbook excerpt": 7,
+      "dictionary entry": 2,
+      "review excerpt": 1,
+      "abstract excerpt": 1,
+      "textbook section": 2,
+      "retrieved_search_excerpt": 1173,
+      "bibliographic_record_and_retrieved_excerpt": 2,
+      "retrieved_page_passage": 11
+    },
+    "articles_with_external_sources": 1410,
+    "articles_with_internal_source_refs": 57,
+    "articles_with_provenance": 8,
+    "missing_explicit_source": [
+      "general:modell_virkelighet",
+      "general:objektivitet_situert_kunnskap",
+      "general:objektivitet_perspektiv",
+      "general:evidens_hypotese",
+      "general:metodekritikk_vitenskapelig_autoritet",
+      "general:konsensus_kontrovers",
+      "general:finansiering_forskning",
+      "general:makt_sannhet",
+      "general:data_modell",
+      "general:ekspertmakt_offentlighet",
+      "general:institusjon_praksis",
+      "general:ansvar_innovasjon",
+      "general:teknologi_som_frigjoring_teknologi_som_kontroll",
+      "general:tapere_vinnere",
+      "general:fremskritt_kostnader",
+      "general:digital_infrastruktur_fysisk_infrastruktur",
+      "general:globale_effekter_lokale_konsekvenser",
+      "general:kunnskapsdrevet_byutvikling_markedstyrt_gentrifisering",
+      "general:gamle_kunnskapsakser_nye_innovasjonskorridorer",
+      "general:distribuert_robusthet_sentralisert",
+      "general:overvaking_tillit",
+      "general:kunstig_lys_naturlig",
+      "general:offentlig_ansvar_privat_leveranse",
+      "general:beredskapsmargin_effektivisering",
+      "general:lov_sosial_toleranse"
+    ],
+    "invalid_url_format": [],
+    "limitations": "URL format and recorded evidence labels only; URL availability, bibliographic accuracy and claim-to-source fit were not tested."
+  },
+  "metadata_review": {
+    "missing_relation_or_analysis_question": [
+      {
+        "id": "meta:ideal_vs_drift",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      },
+      {
+        "id": "meta:faglig_integritet_vs_systempress",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      },
+      {
+        "id": "meta:kvalitet_vs_tempo",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      },
+      {
+        "id": "meta:synlighet_vs_substans",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      },
+      {
+        "id": "meta:autonomi_vs_lojalitet",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      },
+      {
+        "id": "meta:menneske_vs_organisasjon",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      },
+      {
+        "id": "meta:mening_vs_reproduksjon",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      },
+      {
+        "id": "meta:utvikling_vs_stabilitet",
+        "missing": [
+          "analysis_question",
+          "relation_type"
+        ],
+        "provenance": {
+          "kind": "prior_conversation_summary",
+          "date": "2026-04-02",
+          "original_full_text_verified": false
+        }
+      }
+    ],
+    "articles_without_subjects": [
+      {
+        "id": "conflict:teori_vs_praksis",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:ideal_vs_budsjett",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:estetikk_vs_funksjon",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:regelverk_vs_fleksibilitet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:likhet_vs_saerbehandling",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:bevaring_vs_utvikling",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:form_vs_funksjon",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:demokrati_vs_effektiv_styring",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:tempo_vs_kvalitet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:autoritet_vs_tillit",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:sprak_vs_virkelighet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:verdiskaping_vs_verdiekstraksjon",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:ideal_vs_gjennomforbarhet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:detalj_vs_helhet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:kvalitet_vs_tidsfrist",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:effektivitet_vs_demokratisk_prosess",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:standardisering_vs_lokal_tilpasning",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:byliv_vs_gjennomfart",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:tett_by_vs_gronnstruktur",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:historie_vs_fremtid",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:funksjonsdeling_vs_blandet_by",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:bilprioritering_vs_myke_trafikanter",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:boligbygging_vs_naeringsareal",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:fortetting_vs_livskvalitet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:investorkrav_vs_offentlig_hensyn",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:fremdrift_vs_inkludering",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:ikonbygg_vs_hverdagsbygg",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:estetikk_vs_kapital",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:originalitet_vs_kontekst",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:faglig_integritet_vs_politisk_press",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:estetisk_visjon_vs_realokonomi",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:langsiktig_by_vs_kortsiktig_gevinst",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:lojalitet_vs_selvoppholdelse",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:fagstolthet_vs_underdanighet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:ansvar_vs_kontroll",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:gulvlogikk_vs_ledersprak",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:stabilitet_vs_bemanningspress",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:drift_vs_budsjett",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:menneskelig_slitasje_vs_operativ_flyt",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:visjon_vs_kontantstrom",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:selvfremstilling_vs_reell_drift",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:lojalitet_vs_lønnsomhet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:eierskap_vs_ansvar",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:langsiktighet_vs_uttak",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:strategi_vs_narhet_til_arbeidet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:profil_vs_reell_kontroll",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:vekst_vs_stabilitet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:spraklig_ledelse_vs_operativ_sannhet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:skaping_vs_konsolidering",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:arbeidsplasser_vs_kapitalmakt",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:abstrakt_verdi_vs_reelt_arbeid",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:risiko_vs_ansvar",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:avkastning_vs_lojalitet_til_virksomhet",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:tempo_i_kapital_vs_tid_i_drift",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:samfunnsrolle_vs_eiermakt",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:historisk_arv_vs_ny_ekstraksjon",
+        "kind": "conflict"
+      },
+      {
+        "id": "conflict:legitimitet_vs_dominans",
+        "kind": "conflict"
+      },
+      {
+        "id": "meta:ideal_vs_drift",
+        "kind": "meta"
+      },
+      {
+        "id": "meta:faglig_integritet_vs_systempress",
+        "kind": "meta"
+      },
+      {
+        "id": "meta:kvalitet_vs_tempo",
+        "kind": "meta"
+      },
+      {
+        "id": "meta:synlighet_vs_substans",
+        "kind": "meta"
+      },
+      {
+        "id": "meta:autonomi_vs_lojalitet",
+        "kind": "meta"
+      },
+      {
+        "id": "meta:menneske_vs_organisasjon",
+        "kind": "meta"
+      },
+      {
+        "id": "meta:mening_vs_reproduksjon",
+        "kind": "meta"
+      },
+      {
+        "id": "meta:utvikling_vs_stabilitet",
+        "kind": "meta"
+      }
+    ],
+    "note": "Conflict/meta schema differences may be intentional. Verify consumer requirements before adding fields."
+  },
+  "pedagogical_review": {
+    "questions_with_explicit_article_id": 0,
+    "limitations": "Question structure and distribution verified; answer correctness, ambiguity, semantic redundancy and coverage require separate review. Lack of explicit article_id is a traceability observation, not necessarily a schema error."
+  },
+  "remediation_queue": [
+    {
+      "priority": 1,
+      "action": "Review pair identity and scope; preserve historical IDs and avoid reducing coverage inadvertently."
+    },
+    {
+      "priority": 2,
+      "action": "Locate and verify sources for 25 articles lacking explicit sources; mark evidence honestly."
+    },
+    {
+      "priority": 3,
+      "action": "Check consumer schema and enrich eight meta records where appropriate."
+    },
+    {
+      "priority": 4,
+      "action": "Conduct full semantic overlap, evidence-to-claim and quiz review in bounded batches."
+    }
+  ],
+  "unchanged": [
+    "preview.json",
+    "article content",
+    "quiz content",
+    "candidate register",
+    "main",
+    "AHA"
+  ],
+  "limitations": "No full-text sources retrieved, no UI/CI tests run, no semantic completeness claim, no publication approval."
+}
