@@ -75,3 +75,27 @@ test('9D-7 108 independent daily rhythms reconcile all individual accounts',()=>
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
  assert.equal(ids.reduce((sum,id)=>sum+reconcileEconomy(t,id).spentOre,0),1296000);
 });
+
+test('9D-7 existing non-opted profiles never book authored daily meals',()=>{
+ const {c,profiles}=rhythmFixture(1);delete profiles['npc:0'].mealRhythm;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.ok(t.calendar.bookings.length>0);
+ assert.ok(t.calendar.bookings.every(b=>b.eventId==='generic-meal'));
+ assert.equal(dailyMeals(t,'npc:0').length,0);
+});
+test('9D-7 existing work commitments take priority and a missed lunch is not fabricated',()=>{
+ const {c,profiles}=rhythmFixture(1);
+ c.catalog.work={id:'work',kind:'work',placeId:'home',durationMinutes:120,priceOre:0};
+ profiles['npc:0'].economyPolicy.work={eventId:'work',weekdays:[0],startMinute:600,endMinute:960,wageOrePerHour:20000};
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(t.calendar.bookings.filter(b=>b.eventId==='work').length,3);
+ assert.deepEqual(dailyMeals(t,'npc:0').map(m=>m.slot),['breakfast','dinner']);
+ assert.ok(reconcileEconomy(t,'npc:0').ok);
+});
+test('9D-7 daily meal slots reset at day boundary without duplicating previous meals',()=>{
+ const a=advancePilot(rhythmFixture(1).state,1440),b=advancePilot(a,2700);
+ const meals=dailyMeals(b,'npc:0');
+ assert.deepEqual(meals.map(m=>[m.day,m.slot]),[[0,'breakfast'],[0,'lunch'],[0,'dinner'],[1,'breakfast'],[1,'lunch'],[1,'dinner']]);
+ assert.equal(new Set(meals.map(m=>m.eventId)).size,6);
+ assert.ok(reconcileEconomy(b,'npc:0').ok);
+});
