@@ -130,3 +130,26 @@ test("preview activation requires explicit opt-in, matching approved commit and 
   assert.equal(api.activatePlacePreview({...options,...override}),false);assert.equal(calls.at(-1),undefined);
  }
 });
+
+test("phase 129 unresolved venue queue accounts for every unmapped event without activating places",()=>{
+ const doc=require("../docs/civication/external-culture-place-candidates-20261215.json");
+ const q=require("../docs/civication/external-culture-place-production-queue-20261215.json");
+ assert.equal(q.source_commit,doc.source_commit);
+ assert.equal(q.runtime_enabled,false);
+ assert.equal(q.counts.linked,doc.counts.candidates);
+ assert.equal(q.counts.unmapped,doc.counts.unmapped);
+ assert.equal(q.counts.linked+q.counts.unmapped,q.counts.total_source);
+ const priorityIds=q.priority.flatMap(j=>j.event_ids),otherIds=q.remaining.flatMap(j=>j.event_ids);
+ assert.equal(priorityIds.length,q.counts.priority_events);
+ assert.equal(otherIds.length,q.counts.other_events);
+ assert.equal(new Set([...priorityIds,...otherIds]).size,q.counts.unmapped);
+ assert.equal(priorityIds.length+otherIds.length,q.counts.unmapped);
+ const linkedVenues=new Set(doc.bindings.map(b=>b.venue));
+ for(const j of q.priority){
+  assert.equal(j.event_count,j.event_ids.length);
+  assert.equal(j.status,"needs_canonical_place_production");
+  assert.equal(j.place_id,null);assert.equal(j.latitude,null);assert.equal(j.longitude,null);
+  assert.ok(j.sources.length>0);assert.ok(j.venues.every(v=>!linkedVenues.has(v)));
+ }
+ for(const j of q.remaining){assert.equal(j.event_count,j.event_ids.length);assert.ok(!linkedVenues.has(j.venue));}
+});
