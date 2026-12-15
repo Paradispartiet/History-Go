@@ -7,6 +7,7 @@ on:
       - 'scripts/review-fagverk-knowledge-extension.mjs'
       - 'tools/fagverk-knowledge-review.html'
       - 'scripts/serve-fagverk-knowledge-review.mjs'
+      - 'scripts/portable-fagverk-register.mjs'
       - 'tests/fagverk-knowledge-review-browser.mjs'
       - 'data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/**'
       - 'tests/fagverk-knowledge-extension-receiver.test.mjs'
@@ -36,6 +37,7 @@ jobs:
       - run: node --check scripts/register-fagverk-knowledge-extension.mjs
       - run: node --check scripts/review-fagverk-knowledge-extension.mjs
       - run: node --check scripts/serve-fagverk-knowledge-review.mjs
+      - run: node --check scripts/portable-fagverk-register.mjs
       - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
   panel:
     runs-on: ubuntu-24.04
@@ -86,6 +88,14 @@ jobs:
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" "$RUNNER_TEMP/kg-panel/webkit-ipad-decision.json" > "$RUNNER_TEMP/kg-panel/test-decision-receipt.json"
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
           node -e 'const x=require(process.argv[1]);if(x.counts.needsRevision!==1||x.counts.pending!==15||x.counts.deferred!==1||x.counts.reviewEvents!==2||x.counts.publicationReady!==0)process.exit(1);console.log(JSON.stringify(x.counts))' "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
+      - name: Rehearse portable register recovery with actual AHA package
+        run: |
+          set -euo pipefail
+          umask 077
+          node scripts/portable-fagverk-register.mjs export "$RUNNER_TEMP/kg-review.sqlite" "$RUNNER_TEMP/kg-archive.json"
+          node scripts/portable-fagverk-register.mjs restore "$RUNNER_TEMP/kg-archive.json" "$RUNNER_TEMP/kg-restored.sqlite" > "$RUNNER_TEMP/kg-panel/recovery-report.json"
+          node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-restored.sqlite" > "$RUNNER_TEMP/kg-restored-worklist.json"
+          cmp "$RUNNER_TEMP/kg-panel/test-worklist-after.json" "$RUNNER_TEMP/kg-restored-worklist.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
