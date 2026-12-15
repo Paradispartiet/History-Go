@@ -253,10 +253,11 @@ exClick(".hg-collector-dialog [data-close-collector]");
 const beforeVisits=ex.localStorage.getItem("visited_places");
 const beforeGround=ex.localStorage.getItem("hg_groundhopper_stats_v1");
 exClick("[data-open-expedition]");
-const expeditionSearch=ex.document.querySelector("[data-expedition-search]");
 const totals=()=>ex.document.querySelector("[data-expedition-totals]").dataset;
 const findAndAdd=id=>{
-  expeditionSearch.value=id;expeditionSearch.dispatchEvent(new ex.Event("input",{bubbles:true}));
+  const currentSearch=ex.document.querySelector("[data-expedition-search]");
+  assert(currentSearch,"current expedition search exists");
+  currentSearch.value=id;currentSearch.dispatchEvent(new ex.Event("input",{bubbles:true}));
   exClick('[data-expedition-add="'+id+'"]');
 };
 assert.strictEqual(Number(totals().stops),0);
