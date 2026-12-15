@@ -67,7 +67,7 @@ export function observeInterest(s,actorId,event,leg){
 export function relationship(s,a,b,minute=s.calendar.minute){
  requireSocial(s);
  const edge=own(s.social.edges,pair(a,b))?s.social.edges[pair(a,b)]:null;
- const rows=(edge?.events??[]).filter(e=>e.minute<=minute);
+ const rows=(edge?.events??[]).filter(e=>e.minute<=minute).sort((a,b)=>a.minute-b.minute);
  const days=new Map();let trust=0,last=null;
  const decay=(from,to)=>Math.floor(Math.max(0,to-from-7*DAY)/DAY)*.01;
  for(const e of rows){
@@ -139,5 +139,21 @@ export function observeSocial(s){
    s.calendar.agents[from].memory.push({eventId:JSON.stringify([q.id,from,'conversation']),minute,kind:'conversation',conversationId:q.id,partnerId:to,topicId:topic,outcome:'completed'});
   }
   recordConversation(s,c);
+ }
+}
+
+// 9D-11: completed, mutually accepted home dinners contribute directional trust.
+// Same-day growth remains bounded by relationship(); never credit an invitation alone.
+export function observeHostedDinner(s,actorId,event,leg){
+ requireSocial(s);
+ const h=event.hostedDinner;
+ const b=s.calendar.bookings.find(b=>b.id===leg.bookingId);
+ if(event.kind!=='hosted-dinner'||leg.actorId!==actorId||leg.status!=='completed'||leg.type!=='event'||!s.calendar.legs.includes(leg)||!b||b.eventId!==event.id||!b.members.includes(actorId)||!h||b.members.length!==h.guestIds.length+1||![h.hostId,...h.guestIds].every(id=>b.members.includes(id)&&s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===leg.end)))return;
+ if(!enabled(s.profiles[actorId]))return;
+ for(const other of b.members){
+  if(other===actorId||!enabled(s.profiles[other])||s.profiles[actorId].socialPolicy.blockedIds.includes(other)||s.profiles[other].socialPolicy.blockedIds.includes(actorId))continue;
+  const k=pair(actorId,other),edge=s.social.edges[k]??={from:actorId,to:other,events:[]};
+  if(edge.events.some(e=>e.id===b.id))continue;
+  edge.events.push({id:b.id,minute:leg.end,step:.02+.06*s.profiles[actorId].socialPolicy.receptivity});
  }
 }
