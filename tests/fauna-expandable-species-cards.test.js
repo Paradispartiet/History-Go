@@ -210,3 +210,15 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.match(p.emne_fauna_rodspette.distribution,/middel[h]avsangivelser er trolig feilbestemmelser/);
  assert.equal(p.emne_fauna_rodspette.distributionSource,"https://snl.no/r%C3%B8dspette");
 });
+
+ test("marine pulse five preserves sourced size, diet and range",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.match(p.emne_fauna_sei.diet,/dyreplankton.*større individer.*fisk/);
+ assert.equal(p.emne_fauna_slettvar.size,"Sjelden over 60 cm / 5 kg; opptil 75 cm / 8 kg");
+ assert.match(p.emne_fauna_bergnebb.distribution,/Svartehavet.*sjelden lenger nord/);
+ assert.equal(p.emne_fauna_sei.biologySource,"https://snl.no/sei");
+ assert.equal(p.emne_fauna_slettvar.biologySource,"https://snl.no/slettvar");
+ assert.equal(p.emne_fauna_bergnebb.distributionSource,"https://snl.no/bergnebb");
+ });
