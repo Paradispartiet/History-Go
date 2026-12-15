@@ -29,6 +29,13 @@ function housingContracts(s){
   if(chores!==undefined){
    if(chores?.synthetic!==true||!Array.isArray(chores.eventIds)||chores.eventIds.length>40||new Set(chores.eventIds).size!==chores.eventIds.length||!chores.eventIds.every(x=>typeof x==='string'&&x.trim())||!Array.isArray(chores.acceptedEventIds)||new Set(chores.acceptedEventIds).size!==chores.acceptedEventIds.length||!chores.acceptedEventIds.every(x=>chores.eventIds.includes(x))||!money(chores.maxDailyMinutes)||chores.maxDailyMinutes>240||!money(chores.maxWeeklyMinutes)||chores.maxWeeklyMinutes>1680)throw Error('Invalid household chore policy');
    record.chores={eventIds:[...chores.eventIds].sort(cmp)};
+   const needs=chores.needs;
+   if(needs!==undefined){
+    const tasks=['cleaning','dishes','laundry','tidying'];
+    const fields=['opening','dailyIncrease','threshold','relief','openingSupplies','suppliesPerTask'];
+    if(needs?.synthetic!==true||!fields.every(k=>needs[k]&&Object.keys(needs[k]).length===tasks.length&&tasks.every(t=>own(needs[k],t)&&money(needs[k][t])&&needs[k][t]<=100000))||tasks.some(t=>needs.threshold[t]===0||needs.relief[t]===0)||!money(needs.dishesPerHomeMeal)||needs.dishesPerHomeMeal>100)throw Error('Invalid household needs policy');
+    record.chores.needs={...Object.fromEntries(fields.map(k=>[k,Object.fromEntries(tasks.map(t=>[t,needs[k][t]]))])),dishesPerHomeMeal:needs.dishesPerHomeMeal};
+   }
   }
   const existing=groups.get(h.householdId);
   if(existing&&JSON.stringify(existing)!==JSON.stringify(record))throw Error('Inconsistent shared housing contract');
@@ -78,7 +85,7 @@ export function initializeEconomy(s){
   if(!valid(p.economyPolicy)||!money(s.calendar.agents[id].balanceOre))throw Error('Invalid economy policy');
   accounts[id]={openingBalanceOre:s.calendar.agents[id].balanceOre,earnedOre:0,unpaidOre:0,paidWagesOre:0,aidOre:0,billsAssessedOre:0,billsPaidOre:0,arrearsOre:0,workMinutes:0,reservations:[],entries:[]};
  }
- s.economy={version:1,lastDay:Math.floor(s.calendar.minute/DAY),accounts,...(contracts.length?{housingContracts:contracts}:{})};
+ s.economy={version:1,lastDay:Math.floor(s.calendar.minute/DAY),accounts,...(contracts.length?{housingContracts:contracts}:{}),...(contracts.some(h=>h.chores?.needs)?{householdNeedsStartedMinute:s.calendar.minute}:{})};
 }
 function account(s,id){return own(s.economy?.accounts??{},id)?s.economy.accounts[id]:null;}
 function pending(w,id){return w.legs.filter(l=>l.actorId===id&&l.status==='pending').reduce((n,l)=>sum(n,l.priceOre),0);}
