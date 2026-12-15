@@ -201,10 +201,43 @@ export function observeEconomy(s){
  }
  s.economy.lastDay=Math.floor(now/DAY);
 }
+// 9D-30: gifts are internal transfers, never wages, public assistance or
+// calendar purchases. All accepted transfers are atomic paired ledger entries.
+function giftTotal(l,kind,from=0){
+ return l.entries.filter(e=>e.kind===kind&&e.minute>=from).reduce((n,e)=>sum(n,e.amountOre),0);
+}
+export function planFamilyCash(s,contactAllowed){
+ if(s.synthetic!==true)return;
+ const now=s.calendar.minute,day=Math.floor(now/DAY),today=day*DAY,week=Math.floor(day/7)*7*DAY;
+ const ids=Object.keys(s.economy.accounts).sort(cmp);
+ for(const h of ids){
+  const p=s.profiles[h],q=p.familyPolicy?.cashSharing,l=account(s,h),a=s.calendar.agents[h];
+  if(q?.synthetic!==true||p.familyPolicy.initiative<.5||p.familyPolicy.willingness<.5||!q.maxDailyGiftOre||!q.maxWeeklyGiftOre)continue;
+  for(const g of [...q.recipientIds].sort(cmp)){
+   const r=s.profiles[g],v=r?.familyPolicy?.cashSharing,m=account(s,g),b=s.calendar.agents[g];
+   if(!m||!b||v?.synthetic!==true||r.familyPolicy.willingness<.5||!v.donorIds.includes(h)||!contactAllowed(s,h,g))continue;
+   const ref=JSON.stringify(['9d30-gift',day,h,g]);
+   if(l.entries.some(e=>e.ref===ref)||m.entries.some(e=>e.ref===ref))continue;
+   // Preserve reserved costs, food, unpaid bills and the next full fixed-cost
+   // cycle. Same-day receipts are not available to finance further gifts.
+   const protectedOre=sum(sum(sum(p.economyPolicy.foodReserveOre,l.arrearsOre),p.economyPolicy.rentOre),p.economyPolicy.fixedOre);
+   const surplus=a.balanceOre-pending(s.calendar,h)-protectedOre-giftTotal(l,'family-gift-received',today);
+   const need=v.targetBalanceOre-(b.balanceOre-pending(s.calendar,g));
+   const n=Math.min(surplus,need,q.maxDailyGiftOre-giftTotal(l,'family-gift-given',today),q.maxWeeklyGiftOre-giftTotal(l,'family-gift-given',week));
+   if(!money(n)||n===0||!money(b.balanceOre+n))continue;
+   a.balanceOre-=n;b.balanceOre=sum(b.balanceOre,n);
+   l.entries.push({kind:'family-gift-given',minute:now,amountOre:n,ref,partnerId:g});
+   m.entries.push({kind:'family-gift-received',minute:now,amountOre:n,ref,partnerId:h});
+  }
+ }
+}
 export function reconcileEconomy(s,id){
  const l=account(s,id);if(!l)return null;
  const a=s.calendar.agents[id],spentOre=s.calendar.legs.filter(q=>q.actorId===id&&['active','completed'].includes(q.status)).reduce((n,q)=>sum(n,q.priceOre),0);
  const totalSpentOre=sum(spentOre,s.calendar.archive?.spentByActor?.[id]??0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre-totalSpentOre-l.billsPaidOre;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,ok:expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const familyGivenOre=giftTotal(l,'family-gift-given'),familyReceivedOre=giftTotal(l,'family-gift-received');
+ const gifts=l.entries.filter(e=>['family-gift-given','family-gift-received'].includes(e.kind));
+ const paired=gifts.every(e=>typeof e.ref==='string'&&e.partnerId!==id&&money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&account(s,e.partnerId)?.entries.filter(x=>x.ref===e.ref&&x.partnerId===id&&x.minute===e.minute&&x.amountOre===e.amountOre&&x.kind===(e.kind==='family-gift-given'?'family-gift-received':'family-gift-given')).length===1);
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre-totalSpentOre-l.billsPaidOre;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),ok:paired&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
