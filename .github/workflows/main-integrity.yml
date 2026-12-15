@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: main-integrity-${{ github.event.pull_request.merge_commit_sha || github.sha }}
@@ -40,3 +41,56 @@ jobs:
           npm run places:index:check
           npm run knowledge:canonical:check
           node scripts/build-fagverk-release-manifest.mjs --check
+      - name: Report integration queue (advisory only)
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            function plan(prs,repository,defaultBranch){
+              const rows=prs.map(p=>({n:p.number,draft:p.draft===true,head:p.head?.sha||null,branch:p.head?.ref||null,headRepo:p.head?.repo?.full_name||null,base:p.base?.ref||null,baseRepo:p.base?.repo?.full_name||null,labels:(p.labels||[]).map(l=>l.name).filter(n=>typeof n==="string"&&n.startsWith("workstream:")&&n.length>11)}));
+              const map=new Map();
+              for(const row of rows){if(row.headRepo===repository&&row.branch){const k=row.branch;map.set(k,[...(map.get(k)||[]),row.n]);}}
+              const active=rows.filter(p=>!p.draft);
+              const stack=active.filter(p=>p.baseRepo===repository&&p.base&&p.base!==defaultBranch).map(p=>({n:p.n,parents:map.get(p.base)||[]}));
+              const byLabel=new Map(),byHead=new Map();
+              for(const p of active){if(p.headRepo!==repository||p.baseRepo!==repository||p.base!==defaultBranch)continue;
+                for(const label of new Set(p.labels)){byLabel.set(label,[...(byLabel.get(label)||[]),p.n]);}
+                if(p.head){byHead.set(p.head,[...(byHead.get(p.head)||[]),p.n]);}
+              }
+              const conflicts=m=>[...m.entries()].filter(([,v])=>v.length>1).map(([key,prs])=>({key,prs}));
+              return {total:rows.length,drafts:rows.length-active.length,nonDraft:active.length,stacked:stack,sharedWorkstreams:conflicts(byLabel),identicalHeads:conflicts(byHead),candidates:active.filter(p=>p.baseRepo===repository&&p.base===defaultBranch&&p.headRepo===repository&&p.head).map(p=>({n:p.n,head:p.head})),unclassified:active.filter(p=>p.baseRepo!==repository||p.headRepo!==repository||!p.head||!p.base).map(p=>p.n)};
+            }
+            function tests(plan){
+              const repo="owner/repo",p=(n,o={})=>({number:n,draft:false,head:{sha:"sha"+n,ref:"b"+n,repo:{full_name:repo}},base:{ref:"main",repo:{full_name:repo}},labels:[],...o});
+              const expect=(b)=>{if(!b)throw Error("coordination fixture failed");};
+              let a=plan([p(1),p(2,{draft:true})],repo,"main");expect(a.total===2&&a.drafts===1&&a.candidates.length===1);
+              a=plan([p(1),p(2,{base:{ref:"b1",repo:{full_name:repo}}})],repo,"main");expect(a.stacked[0].parents[0]===1&&a.candidates.length===1);
+              a=plan([p(2,{base:{ref:"missing",repo:{full_name:repo}}})],repo,"main");expect(a.stacked[0].parents.length===0);
+              a=plan([p(1,{labels:[{name:"workstream:maps"}]}),p(2,{labels:[{name:"workstream:maps"}]})],repo,"main");expect(a.sharedWorkstreams.length===1&&a.sharedWorkstreams[0].prs.length===2);
+              a=plan([p(1,{labels:[{name:"maps"}]}),p(2,{labels:[{name:"maps"}]})],repo,"main");expect(a.sharedWorkstreams.length===0);
+              a=plan([p(1),p(2,{head:p(1).head})],repo,"main");expect(a.identicalHeads.length===1);
+              a=plan([p(1,{head:{sha:"x",ref:"b1",repo:{full_name:"fork/repo"}}})],repo,"main");expect(a.candidates.length===0&&a.unclassified[0]===1);
+              a=plan([p(1,{head:null})],repo,"main");expect(a.unclassified.length===1);
+              a=plan([p(1,{labels:[{name:"workstream:x"}]}),p(2,{draft:true,labels:[{name:"workstream:x"}]})],repo,"main");expect(a.sharedWorkstreams.length===0);
+              a=plan([p(1),p(2,{base:{ref:"main",repo:{full_name:"fork/repo"}}})],repo,"main");expect(a.candidates.length===1&&a.unclassified.length===1);
+              return 10;
+            }
+            core.info("Coordination fixtures passed: "+tests(plan));
+            const {owner,repo}=context.repo, fullName=owner+"/"+repo;
+            const defaultBranch=context.payload.repository?.default_branch;
+            if(!defaultBranch)throw Error("Default branch unavailable");
+            const seen=new Map();let complete=true,ended=false;
+            for(let page=1;page<=10;page++){
+              const {data}=await github.rest.pulls.list({owner,repo,state:"open",sort:"created",direction:"asc",per_page:100,page});
+              for(const pr of data){if(seen.has(pr.number))complete=false;seen.set(pr.number,pr);}
+              if(data.length<100){ended=true;break;}
+            }
+            complete=complete&&ended;
+            const result=plan([...seen.values()],fullName,defaultBranch);
+            core.info(JSON.stringify({complete,...result}));
+            await core.summary.addHeading("Advisory integration queue")
+              .addRaw("Snapshot "+(complete?"paginated":"incomplete")+"; "+result.total+" open PRs, "+result.drafts+" drafts, "+result.nonDraft+" non-drafts. Non-draft is not CI approval. No merge, cancellation or ref updates.")
+              .addTable([[{data:"Signal",header:true},{data:"Count",header:true}],["Direct same-repo candidates",String(result.candidates.length)],["Stacked non-drafts",String(result.stacked.length)],["Explicit shared workstreams",String(result.sharedWorkstreams.length)],["Identical-head groups",String(result.identicalHeads.length)],["Unclassified non-drafts",String(result.unclassified.length)]])
+              .addRaw("Exact head IDs, explicit label overlaps and base-branch dependencies are in the log. Only consider one final candidate per workstream after checking content, latest head, CI and dependencies. This report does not grant merge approval.")
+              .write();
+            if(!complete)core.warning("Partial or moving pagination; counts are lower bounds.");
