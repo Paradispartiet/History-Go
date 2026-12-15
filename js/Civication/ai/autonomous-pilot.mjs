@@ -453,6 +453,15 @@ function choreLegs(s,h,id,from,to){
 }
 // 9D-36: derive material need from elapsed days and completed activities.
 // Replaying calendar evidence avoids duplicate growth or supply consumption.
+// 9D-37: authored packs of consumable task units, not food or a second wallet.
+function supplyDefinition(e,h){
+ const q=e?.householdSupply,policy=h.chores?.needs?.shopping;
+ return !!policy&&e?.kind==='household-supply'&&q?.synthetic===true&&units(q.units,Object.keys(policy.capacity),true)&&int(e.priceOre)&&e.priceOre>0&&int(e.durationMinutes)&&e.durationMinutes>=10&&e.durationMinutes<=90&&e.placeId!==h.homeId;
+}
+function supplyLegs(s,h,id,week){
+ const from=week*10080,to=from+10080;
+ return s.calendar.legs.filter(l=>l.actorId===id&&l.status!=='cancelled'&&l.start>=from&&l.start<to&&l.bookingId.startsWith('["9d37-supply",')&&JSON.parse(l.bookingId)[2]===h.householdId);
+}
 function householdNeeds(s,h){
  const p=h.chores?.needs;if(!p)return null;
  const w=s.calendar,start=s.economy.householdNeedsStartedMinute;
@@ -469,6 +478,11 @@ function householdNeeds(s,h){
   growTo(l.end);
   const e=w.catalog[bookings.get(l.bookingId)?.eventId];if(!e)throw Error('Missing household needs event');
   if(e.placeId===h.homeId&&e.kind==='meal'&&e.dailyMeal?.setting==='home'){needs.dishes+=p.dishesPerHomeMeal;if(!int(needs.dishes))throw Error('Unsafe dishes need');}
+  if(l.bookingId.startsWith('["9d37-supply",')&&JSON.parse(l.bookingId)[2]===h.householdId&&supplyDefinition(e,h)){
+   for(const [k,n] of Object.entries(e.householdSupply.units)){
+    supplies[k]+=n;if(!int(supplies[k])||supplies[k]>p.shopping.capacity[k])throw Error('Completed supply purchase exceeds capacity');
+   }
+  }
   if(l.bookingId.startsWith('["9d35-chore",')&&JSON.parse(l.bookingId)[2]===h.householdId&&choreDefinition(e)){
    const k=e.householdChore.task;
    if(supplies[k]<p.suppliesPerTask[k])throw Error('Completed chore exceeds supplies');
@@ -490,6 +504,48 @@ export function householdNeedsReview(s,id){
  if(!h)return null;
  const state=householdNeeds(s,h),p=h.chores.needs;
  return {synthetic:true,householdId:h.householdId,asOfMinute:s.calendar.minute,tasks:Object.keys(state.needs).map(task=>({task,needUnits:state.needs[task],threshold:p.threshold[task],supplies:state.supplies[task],reservedTasks:state.reserved[task],due:state.needs[task]>=p.threshold[task],suppliesAvailable:state.supplies[task]>=p.suppliesPerTask[task]})),scope:'synthetic needs and consumables; daily accumulation and completed home meals'};
+}
+export function householdSupplyReview(s,id,{week=Math.floor(s.calendar.minute/10080)}={}){
+ validate(s);
+ const h=(s.economy?.housingContracts??[]).find(x=>x.chores?.needs?.shopping&&x.members.includes(id));
+ if(!h)return null;
+ if(!int(week)||!int((week+1)*10080)||s.calendar.archive&&week*10080<s.calendar.archive.throughMinute)throw Error('Invalid or archived supply week');
+ const policy=h.chores.needs.shopping;
+ const members=policy.preferences.map(q=>{
+  const legs=supplyLegs(s,h,q.actorId,week),spentOre=legs.filter(l=>['active','completed'].includes(l.status)).reduce((n,l)=>n+l.priceOre,0),reservedOre=legs.filter(l=>l.status==='pending').reduce((n,l)=>n+l.priceOre,0);
+  return {actorId:q.actorId,weeklyBudgetOre:q.personalWeeklyBudgetOre,spentOre,reservedOre,remainingOre:q.personalWeeklyBudgetOre-spentOre-reservedOre,completedPurchases:legs.filter(l=>l.type==='event'&&l.status==='completed').length};
+ });
+ const totals=Object.fromEntries(['weeklyBudgetOre','spentOre','reservedOre','remainingOre','completedPurchases'].map(k=>[k,members.reduce((n,m)=>n+m[k],0)]));
+ return {synthetic:true,householdId:h.householdId,week,members,totals,stock:householdNeeds(s,h).supplies};
+}
+function planHouseholdSupplies(s,limit){
+ const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440,week=Math.floor(now/10080);
+ for(const h of s.economy.housingContracts??[]){
+  const policy=h.chores?.needs?.shopping;if(!policy)continue;
+  const w=s.calendar;
+  if(w.archive&&week*10080<w.archive.throughMinute||w.legs.some(l=>['pending','active'].includes(l.status)&&l.bookingId.startsWith('["9d37-supply",')&&JSON.parse(l.bookingId)[2]===h.householdId))continue;
+  const state=householdNeeds(s,h),options=[];
+  for(const eventId of policy.eventIds){
+   const e=w.catalog[eventId];if(!supplyDefinition(e,h))continue;
+   const pack=e.householdSupply.units;
+   if(!Object.entries(pack).some(([k,n])=>n>0&&state.supplies[k]<=policy.reorderUnits[k]&&h.chores.needs.suppliesPerTask[k]>0)||Object.entries(pack).some(([k,n])=>state.supplies[k]+n>policy.capacity[k]))continue;
+   for(const q of policy.preferences){
+    const id=q.actorId,a=w.agents[id],p=s.profiles[id],job=p.economyPolicy.work;
+    if(!q.acceptedEventIds.includes(eventId)||a.placeId!==h.homeId||p.needs.hunger>=65||p.needs.fatigue>=75||w.legs.some(l=>l.actorId===id&&['active','pending'].includes(l.status)))continue;
+    const out=route(w,a,h.homeId,e.placeId),back=route(w,a,e.placeId,h.homeId);if(!out||!back)continue;
+    const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=e.priceOre+out.costOre+back.costOre;
+    if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute)continue;
+    const used=supplyLegs(s,h,id,week).reduce((n,l)=>n+l.priceOre,0);
+    if(!int(total)||total>q.maxTripOre||total>q.personalWeeklyBudgetOre-used||!canSpendDiscretionary(s,id,total))continue;
+    options.push({id,e,start,out,back,total,used});
+   }
+  }
+  options.sort((a,b)=>a.total-b.total||a.used-b.used||cmp(a.id,b.id)||cmp(a.e.id,b.e.id));
+  for(const {id,e,start,out,back} of options){
+   const r=reserve(w,{bookingId:JSON.stringify(['9d37-supply',now,h.householdId,e.id,id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:{outRoute:out.id,returnRoute:back.id}}});
+   if(r.ok){s.calendar=r.world;break;}
+  }
+ }
 }
 function planHouseholdChores(s,limit){
  const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440,week=Math.floor(day/7)*10080;
@@ -544,6 +600,7 @@ function choose(s){
  planSocial(s,STEP);
  planHouseholdMeals(s,STEP);
  planHouseholdChores(s,STEP);
+ planHouseholdSupplies(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
  const offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -615,6 +672,7 @@ function settle(s,target){
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
    expireFood(p,s.calendar.agents[id],l.end);
    settlePantry(s,id,p,e,l);
+   if(e.kind==='household-supply'&&l.bookingId.startsWith('["9d37-supply",'))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'household-supply']),kind:'household-supply',bookingId:l.bookingId,minute:l.end,units:{...e.householdSupply.units},priceOre:l.priceOre,outcome:'completed'});
    if(e.kind==='household-chore'&&l.bookingId.startsWith('["9d35-chore",')&&choreDefinition(e))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'household-chore']),kind:'household-chore',task:e.householdChore.task,bookingId:l.bookingId,minute:l.end,durationMinutes:l.end-l.start,outcome:'completed'});
    if(e.kind==='hosted-dinner'){settleHostedDinner(s,id,p,e,l);observeHostedDinner(s,id,e,l);}
    let signal=.1;
@@ -657,7 +715,7 @@ export function advancePilot(state,target){
   // keeps meal memory chronology independent of a save during the return.
   let boundary=Math.min(target,s.nextDecision);
   for(const l of s.calendar.legs){
-   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
+   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d37-supply",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
   // A shared pantry must settle at each stock operation's end before
   // another resident's clock advancement can expire or reorder its lots.
