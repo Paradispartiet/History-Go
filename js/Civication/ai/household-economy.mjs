@@ -8,7 +8,7 @@ const sum=(a,b)=>{const n=a+b;if(!money(n))throw Error('Unsafe ledger amount');r
 function valid(p){
  if(!p||!['foodReserveOre','aidDailyCapOre','rentOre','fixedOre'].every(k=>money(p[k])))return false;
  const w=p.work;
- return w==null||typeof w.eventId==='string'&&money(w.wageOrePerHour)&&Array.isArray(w.weekdays)&&w.weekdays.length>0&&new Set(w.weekdays).size===w.weekdays.length&&w.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<7)&&Number.isInteger(w.startMinute)&&Number.isInteger(w.endMinute)&&w.startMinute>=0&&w.startMinute<w.endMinute&&w.endMinute<=DAY&&validBreak(w);
+ return w==null||typeof w.eventId==='string'&&money(w.wageOrePerHour)&&Array.isArray(w.weekdays)&&w.weekdays.length>0&&new Set(w.weekdays).size===w.weekdays.length&&w.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<7)&&Number.isInteger(w.startMinute)&&Number.isInteger(w.endMinute)&&w.startMinute>=0&&w.startMinute<w.endMinute&&w.endMinute<=DAY&&validBreak(w)&&(w.continuousShift===undefined||w.continuousShift===false||w.continuousShift===true&&w.lunchBreak!==undefined);
 }
 export function initializeEconomy(s){
  if(s.synthetic!==true)throw Error('Synthetic economy only');
@@ -44,7 +44,12 @@ function workWithLunch(s,id,w,e,limit){
  if(!validBreak(w)||!q||q.workplaceId!==e.placeId||e.startMinute!=null||e.endMinute!=null)return false;
  const out=a.placeId===e.placeId?null:route(world,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(world,a,e.placeId,a.homeId);
  if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)return false;
- const start=Math.max(now+(out?.minutes??0),base+w.startMinute),end=Math.min(now+limit-(back?.minutes??0),base+w.endMinute);
+ const continuous=w.continuousShift===true;
+ const depart=base+w.startMinute-(out?.minutes??0);
+ // Reserve a full shift in the decision window containing its departure.
+ // Do not invent late arrival, partial shifts or cross-midnight returns.
+ if(continuous&&(depart<now||depart>=now+limit||base+w.endMinute+(back?.minutes??0)>(day+1)*DAY))return false;
+ const start=continuous?base+w.startMinute:Math.max(now+(out?.minutes??0),base+w.startMinute),end=continuous?base+w.endMinute:Math.min(now+limit-(back?.minutes??0),base+w.endMinute);
  if(start>=end)return false;
  const bs=base+w.lunchBreak.startMinute,be=base+w.lunchBreak.endMinute;
  const intervals=[[start,Math.min(end,bs)],[Math.max(start,be),end]].filter(([x,y])=>y>x);
@@ -58,6 +63,9 @@ function workWithLunch(s,id,w,e,limit){
  for(const lunch of [...lunchOptions,null]){
   const pieces=intervals.map(([x,y])=>({start:x,end:y,work:true}));
   if(lunch)pieces.push({start:mealStart,end:mealStart+lunch.durationMinutes,event:lunch,work:false});
+  // An unpaid break occupies the workplace even without an affordable meal.
+  const restStart=mealStart+(lunch?.durationMinutes??0);
+  if(continuous&&restStart<mealEnd)pieces.push({start:restStart,end:mealEnd,work:false,unpaidBreak:true});
   pieces.sort((x,y)=>x.start-y.start);
   if(!pieces.length)continue;
   let next=world;const wages=[];let ok=true;
@@ -71,7 +79,14 @@ function workWithLunch(s,id,w,e,limit){
     if(prior&&(prior.kind!=='work'||prior.sourceWorkEventId!==e.id||prior.placeId!==e.placeId||prior.durationMinutes!==duration||prior.priceOre!==0)){ok=false;break;}
     if(!prior)next={...next,catalog:{...next.catalog,[variant]:event}};
    }
-   const bookingId=JSON.stringify(['9d15-shift',id,now,i]);
+   if(z.unpaidBreak){
+    const variant=JSON.stringify(['9d16-break',e.id,duration]);
+    event={id:variant,kind:'work-break',placeId:e.placeId,durationMinutes:duration,priceOre:0,sourceWorkEventId:e.id};
+    const prior=next.catalog[variant];
+    if(prior&&(prior.kind!==event.kind||prior.sourceWorkEventId!==e.id||prior.placeId!==e.placeId||prior.durationMinutes!==duration||prior.priceOre!==0)){ok=false;break;}
+    if(!prior)next={...next,catalog:{...next.catalog,[variant]:event}};
+   }
+   const bookingId=JSON.stringify([continuous?'9d16-shift':'9d15-shift',id,continuous?day:now,i]);
    const travel={...(i===0&&out?{outRoute:out.id}:{}),...(i===pieces.length-1&&back?{returnRoute:back.id}:{})};
    const result=reserve(next,{bookingId,eventId:event.id,start:z.start,members:[id],accepted:[id],travel:{[id]:travel}});
    if(!result.ok){ok=false;break;}
@@ -92,7 +107,7 @@ export function planWork(s,limit=120){
  const ids=Object.keys(s.economy.accounts).sort(cmp),offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
   const p=s.profiles[id].economyPolicy,w=p.work,a=s.calendar.agents[id],ledger=account(s,id);
-  if(!w||!w.weekdays.includes(weekday)||minute<w.startMinute||minute>=w.endMinute||a.placeId===null||s.calendar.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
+  if(!w||!w.weekdays.includes(weekday)||(w.continuousShift!==true&&minute<w.startMinute)||minute>=w.endMinute||a.placeId===null||s.calendar.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
   const e=own(s.calendar.catalog,w.eventId)?s.calendar.catalog[w.eventId]:null;
   if(!e||e.kind!=='work'||e.priceOre!==0||!Number.isSafeInteger(e.durationMinutes)||e.durationMinutes<=0)continue;
   if(w.lunchBreak!==undefined){workWithLunch(s,id,w,e,limit);continue;}
