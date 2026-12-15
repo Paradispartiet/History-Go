@@ -395,6 +395,7 @@ const faunaFactProfiles={
     "latin": "Pollachius virens",
     "size": "Opptil 130 cm / 20 kg",
     "distribution": "Nord-Atlanteren på begge sider, også langs norskekysten og i Barentshavet.",
+    "diet": "Ung sei lever av dyreplankton som krill og raudåte; større individer tar stadig mer fisk, blant annet sild og øyepål.",
     "biologySource": "https://snl.no/sei",
     "distributionSource": "https://snl.no/sei",
     "sourceLabel": "Store norske leksikon"
@@ -402,7 +403,7 @@ const faunaFactProfiles={
   "emne_fauna_bergnebb": {
     "latin": "Ctenolabrus rupestris",
     "size": "Opptil 18 cm",
-    "distribution": "Fra Middelhavet og Marokko til Norge; vanlig nord til Trøndelag.",
+    "distribution": "Fra Svartehavet og Middelhavet via Marokko til Norge; vanlig nord til Trøndelag, sjelden lenger nord.",
     "diet": "Muslinger og krepsdyr.",
     "biologySource": "https://snl.no/bergnebb",
     "distributionSource": "https://snl.no/bergnebb",
@@ -419,7 +420,7 @@ const faunaFactProfiles={
   },
   "emne_fauna_slettvar": {
     "latin": "Scophthalmus rhombus",
-    "size": "Sjelden over 60 cm; opptil 75 cm / 8 kg",
+    "size": "Sjelden over 60 cm / 5 kg; opptil 75 cm / 8 kg",
     "distribution": "Fra Middelhavet til Nordland, ofte på sand eller blandet bunn på 5–75 m.",
     "biologySource": "https://snl.no/slettvar",
     "distributionSource": "https://snl.no/slettvar",
