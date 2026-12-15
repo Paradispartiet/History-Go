@@ -506,7 +506,7 @@ window.HG_renderGroundhopperProfilePanel = renderGroundhopperProfilePanel;
 }
 // Read-only projection of the existing earned merit register.
 window.HGProfileEarnedBadges = function () {
-  if (!Array.isArray(window.BADGES) && typeof BADGES === "undefined") return [];
+  if (!Array.isArray(BADGES)) return [];
   const result = new Map();
   for (const [key, merit] of Object.entries(ls("merits_by_category", {}))) {
     const points = Number(merit?.points || 0);
@@ -573,6 +573,7 @@ if (!badge) {
       openBadgeModal(badge);
     });
   });
+  window.HGUserProfile?.refreshPersonalPresentation?.();
 }
 
 
