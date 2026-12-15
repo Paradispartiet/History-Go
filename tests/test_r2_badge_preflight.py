@@ -63,5 +63,34 @@ class ReconcileTests(unittest.TestCase):
                 self.run_reconcile(active=[self.old, {**self.new, **changes}])
 
 
+    def test_promote_kunst_exact_scope_and_preserve_historical_evidence(self):
+        import copy
+        import json
+        root = Path(__file__).resolve().parents[1]
+        approval = json.loads((root / "docs/R2_KUNST_PUBLIC_DISTRIBUTION_APPROVAL_20261215.json").read_text())
+        transfer = json.loads((root / "docs/R2_MEDIA_KUNST_TRANSFER_20261215.json").read_text())
+        historical = json.loads((root / "docs/R2_KUNST_ARTWORK_EVIDENCE_20261212.json").read_text())
+        evidence = [{**row, "evidence_file": "docs/R2_KUNST_ARTWORK_EVIDENCE_20261212.json"}
+                    for row in historical["files"]]
+        before = copy.deepcopy(evidence)
+        pending, promoted = module.promote_verified_kunst(evidence, transfer, approval)
+        self.assertEqual((len(pending), len(promoted)), (6, 5))
+        self.assertEqual(evidence, before)
+        self.assertEqual(sum(row["bytes"] for row in promoted), 2673556)
+        self.assertTrue(all(row["historical_review"] in before for row in promoted))
+        for field, value in (("sha256", "b" * 64), ("bytes", 1),
+                             ("verified_url", "https://invalid.example/"),
+                             ("key", "wrong")):
+            bad = copy.deepcopy(transfer)
+            bad["images"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                module.promote_verified_kunst(evidence, bad, approval)
+        with self.assertRaises(ValueError):
+            module.promote_verified_kunst(evidence[:-1] if evidence[-1]["path"] in
+                {r["path"] for r in transfer["images"]} else
+                [r for r in evidence if r["path"] != transfer["images"][0]["path"]],
+                transfer, approval)
+
+
 if __name__ == "__main__":
     unittest.main()
