@@ -68,18 +68,22 @@ jobs:
       - name: Verify canonical index and PlaceCard baseline
         shell: bash
         run: |
+          set +e
           set -uo pipefail
           mkdir -p "$RUNNER_TEMP/akerselva-main-baseline"
           out="$RUNNER_TEMP/akerselva-main-baseline"
           git rev-parse HEAD | tee "$out/head.txt"
           npm run places:index:build 2>&1 | tee "$out/index-build.log"
           build=${PIPESTATUS[0]}
-          git diff --exit-code -- data/places/places_index.json > "$out/index.diff"
-          index=$?
+          git diff -- data/places/places_index.json > "$out/index.diff"
+          node --input-type=module -e 'import fs from "node:fs"; import {execFileSync} from "node:child_process"; import {isDeepStrictEqual} from "node:util"; const p="data/places/places_index.json"; const a=JSON.parse(execFileSync("git",["show","HEAD:"+p],{maxBuffer:20*1024*1024})); const b=JSON.parse(fs.readFileSync(p,"utf8")); if(!isDeepStrictEqual(a,b)){console.error("Semantic index drift");process.exit(1)} console.log("Semantic index parity PASS");' 2>&1 | tee "$out/index-parity.log"
+          index=${PIPESTATUS[0]}
+          npm run places:index:check 2>&1 | tee "$out/index-check.log"
+          canonical=${PIPESTATUS[0]}
           npm run place-open:check 2>&1 | tee "$out/place-open.log"
           payload=${PIPESTATUS[0]}
-          printf 'index_build=%s\nindex_parity=%s\nplace_open=%s\n' "$build" "$index" "$payload" | tee "$out/status.txt"
-          test "$build" -eq 0 && test "$index" -eq 0 && test "$payload" -eq 0
+          printf 'index_build=%s\nindex_parity=%s\ncanonical_index_check=%s\nplace_open=%s\n' "$build" "$index" "$canonical" "$payload" | tee "$out/status.txt"
+          test "$build" -eq 0 && test "$index" -eq 0 && test "$canonical" -eq 0 && test "$payload" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

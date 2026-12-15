@@ -2,6 +2,7 @@
 // K2 disposable preview only. Run on a fresh, expendable checkout with dependencies.
 // Never commit generated files or activate candidate places from this script.
 import fs from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -20,7 +21,8 @@ const read = file => JSON.parse(fs.readFileSync(abs(file),"utf8"));
 const write = (file,value) => fs.writeFileSync(abs(file),JSON.stringify(value,null,2)+"\n");
 const requireCheck = (condition,message) => { if (!condition) throw new Error(message); };
 const digest = file => createHash("sha256").update(fs.readFileSync(abs(file))).digest("hex");
-const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+// Match canonical index checker: object keys are unordered, array order and values are strict.
+const equal = isDeepStrictEqual;
 const files = dir => fs.readdirSync(abs(dir),{recursive:true,withFileTypes:true})
   .filter(entry=>entry.isFile())
   .map(entry=>path.relative(root,path.join(entry.parentPath ?? entry.path,entry.name))).sort();
@@ -43,6 +45,7 @@ try {
   const priorIds = new Set(baseline.map(row=>row.id));
   requireCheck(Array.isArray(manifest.files) && targets.every(t=>!priorIds.has(t.id)&&!manifest.files.includes(t.sourceFile)),"Candidate already active or invalid manifest");
   const beforeRuntime = snapshot();
+  command("npm",["run","places:index:check"]);
   // Fail closed if the current checkout already has generated-data drift.
   command("npm",["run","places:index:build"]);
   requireCheck(equal(read(indexPath),baseline),"Inherited index drift");
@@ -61,7 +64,7 @@ try {
   const next=read(indexPath), added=next.filter(row=>!priorIds.has(row.id));
   requireCheck(next.length===baseline.length+targets.length&&equal(next.filter(row=>priorIds.has(row.id)),baseline),"Existing index rows altered");
   requireCheck(added.length===targets.length&&targets.every(t=>added.filter(row=>row.id===t.id).length===1),"Unexpected index additions");
-  report.index={before:baseline.length,after:next.length,priorRowsUnchanged:true};
+  report.index={before:baseline.length,after:next.length,priorRowsUnchanged:true,comparison:"deep-strict; object key order ignored; array order retained"};
   const afterRuntime=snapshot(), expectedNew=new Set(targets.map(t=>"data/runtime/place-open/"+t.id+".json"));
   const drift=[...beforeRuntime].filter(([file,hash])=>afterRuntime.get(file)!==hash).map(([file])=>file);
   const newFiles=[...afterRuntime.keys()].filter(file=>!beforeRuntime.has(file));
