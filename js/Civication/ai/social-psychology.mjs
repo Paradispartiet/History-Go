@@ -257,9 +257,18 @@ export function planColleagueDinners(s){
      routes[id]={out,back};
     }
     if(!valid)continue;
-    // Both depart at shift end; unequal routes are not yet supported.
-    if(routes[a].out.minutes!==routes[b].out.minutes)continue;
-    const start=x.start+routes[a].out.minutes,end=start+e.durationMinutes;
+    // Staggered departure: individual routes converge at one meal start.
+    // Waiting at the workplace is unpaid and bounded by authored opening.
+    const longest=Math.max(...members.map(id=>routes[id].out.minutes));
+    const start=x.start+longest,end=start+e.durationMinutes;
+    const opening=base.places[x.from]?.opening??[];
+    if(members.some(id=>{
+     const wait=longest-routes[id].out.minutes;
+     if(wait>30)return true;
+     for(let minute=x.start;minute<x.start+wait;minute++)
+      if(!opening.some(([from,to])=>from<=minute%10080&&minute%10080<to))return true;
+     return false;
+    }))continue;
     if(start<day*DAY+960||end>day*DAY+1260||members.some(id=>end+routes[id].back.minutes>x.start+240||end+routes[id].back.minutes>=(day+1)*DAY))continue;
     for(const id of members){
      const actor=base.agents[id],m=s.profiles[id].mealRhythm,{out,back}=routes[id],cost=out.costOre+back.costOre;
