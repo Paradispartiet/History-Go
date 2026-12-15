@@ -218,16 +218,44 @@ function autonomousCompatible(s,host,guest){
  const a=relationship(s,host,guest),b=relationship(s,guest,host);
  return a.trust>=p.hostingPolicy.autonomous.minTrust&&b.trust>=q.hostingPolicy.autonomous.minTrust&&effectiveInterests(p).some(t=>effectiveInterests(q).includes(t));
 }
+
+// 9D-12: derive weekly dinner customs from matching completed memories in both
+// participants. No permanent appointment, new clock, or automatic acceptance.
+export function weeklyDinnerTraditions(s,actorId){
+ if(s.synthetic!==true||!int(s.calendar?.minute)||!own(s.calendar.agents,actorId))throw Error('Invalid tradition review');
+ const now=s.calendar.minute,day=Math.floor(now/1440),week=Math.floor(day/7),a=s.calendar.agents[actorId],groups=new Map();
+ const valid=m=>m?.kind==='hosted-dinner'&&m.outcome==='completed'&&int(m.minute)&&m.minute<=now&&m.minute>=now-28*1440&&Array.isArray(m.participants)&&m.participants.length===1&&mealText(m.hostId)&&mealText(m.recipeId)&&mealText(m.placeId);
+ for(const m of a.memory.filter(valid)){
+  const other=m.participants[0],b=s.calendar.agents[other];
+  if(!b||other===actorId||![actorId,other].includes(m.hostId)||m.role!==(m.hostId===actorId?'host':'guest')||s.calendar.agents[m.hostId].homeId!==m.placeId)continue;
+  if(!b.memory.some(n=>valid(n)&&n.participants[0]===actorId&&n.hostId===m.hostId&&n.minute===m.minute&&n.recipeId===m.recipeId&&n.placeId===m.placeId&&n.role===(m.hostId===other?'host':'guest')))continue;
+  const d=Math.floor(m.minute/1440),weekday=d%7,k=JSON.stringify([other,weekday]);
+  if(!groups.has(k))groups.set(k,{partnerId:other,weekday,weeks:new Map()});
+  const g=groups.get(k),w=Math.floor(d/7),old=g.weeks.get(w);
+  if(!old||m.minute>old.minute)g.weeks.set(w,{minute:m.minute,hostId:m.hostId});
+ }
+ const out=[];
+ for(const g of groups.values()){
+  const weeks=[...g.weeks.keys()].sort((a,b)=>a-b),last=weeks.at(-1);
+  if(weeks.length<2||!weeks.includes(last-1))continue;
+  const recent=g.weeks.get(last);
+  out.push({partnerId:g.partnerId,weekday:g.weekday,completedWeeks:weeks.length,lastMinute:recent.minute,lastHostId:recent.hostId,due:day%7===g.weekday&&week>last});
+ }
+ return out.sort((a,b)=>a.weekday-b.weekday||cmp(a.partnerId,b.partnerId));
+}
+
 function autoDinnerCandidates(s,template){
  const h=template.hostedDinner,host=h?.hostId,p=s.profiles[host],w=s.calendar;
  if(template.kind!=='hosted-dinner-template'||h?.synthetic!==true||h.guestIds!==undefined||!autoHosting(p)||!w.agents[host]||w.agents[host].homeId!==template.placeId)return [];
  const recent=(a,b)=>w.agents[a].memory.some(m=>m.kind==='hosted-dinner'&&m.outcome==='completed'&&m.participants.includes(b)&&m.minute>w.minute-2880);
+ const customs=p.hostingPolicy.autonomous.weeklyTraditions===true?weeklyDinnerTraditions(s,host).filter(t=>t.due):[];
  const guests=Object.keys(w.agents).filter(id=>id!==host&&autonomousCompatible(s,host,id)&&!recent(host,id)&&!recent(id,host)).map(id=>{
   const past=w.agents[host].memory.filter(m=>m.kind==='hosted-dinner'&&m.role==='guest'&&m.hostId===id&&m.outcome==='completed').length;
   const offered=w.agents[host].memory.filter(m=>m.kind==='hosted-dinner'&&m.role==='host'&&m.participants.includes(id)&&m.outcome==='completed').length;
-  return {id,reciprocity:past-offered,trust:Math.min(relationship(s,host,id).trust,relationship(s,id,host).trust)};
- }).sort((a,b)=>b.reciprocity-a.reciprocity||b.trust-a.trust||cmp(a.id,b.id));
- return guests.map(({id})=>({...template,id:JSON.stringify(['9d11-dinner',template.id,Math.floor(w.minute/1440),id]),kind:'hosted-dinner',hostedDinner:{...h,guestIds:[id],autonomousGenerated:true}}));
+  const tradition=s.profiles[id].hostingPolicy.autonomous.weeklyTraditions===true?customs.find(t=>t.partnerId===id):null;
+  return {id,tradition,reciprocity:past-offered,trust:Math.min(relationship(s,host,id).trust,relationship(s,id,host).trust)};
+ }).sort((a,b)=>Number(Boolean(b.tradition))-Number(Boolean(a.tradition))||b.reciprocity-a.reciprocity||b.trust-a.trust||cmp(a.id,b.id));
+ return guests.map(({id,tradition})=>({...template,id:JSON.stringify(['9d11-dinner',template.id,Math.floor(w.minute/1440),id]),kind:'hosted-dinner',hostedDinner:{...h,guestIds:[id],autonomousGenerated:true,...(tradition?{traditionWeekday:tradition.weekday}:{})}}));
 }
 
 function planHostedDinners(s,limit){
@@ -268,7 +296,7 @@ function settleHostedDinner(s,id,p,e,l){
   for(const [k,n] of Object.entries(recipe.pantryRecipe.units))p.pantry.stock[k]-=n;
   a.memory.push({eventId:JSON.stringify([l.id,'host-stock']),kind:'pantry-consumption',minute:l.end,units:{...recipe.pantryRecipe.units},priceOre:0,outcome:'completed'});
  }
- a.memory.push({eventId:JSON.stringify([l.id,'hosted-dinner']),kind:'hosted-dinner',role:id===h.hostId?'host':'guest',hostId:h.hostId,participants:b.members.filter(i=>i!==id),recipeId:h.recipe.id,placeId:e.placeId,minute:l.end,priceOre:0,outcome:'completed'});
+ a.memory.push({eventId:JSON.stringify([l.id,'hosted-dinner']),kind:'hosted-dinner',role:id===h.hostId?'host':'guest',hostId:h.hostId,participants:b.members.filter(i=>i!==id),recipeId:h.recipe.id,placeId:e.placeId,minute:l.end,priceOre:0,...(h.autonomousGenerated===true&&int(h.traditionWeekday)?{traditionWeekday:h.traditionWeekday}:{}),outcome:'completed'});
  a.memory.push({eventId:JSON.stringify([l.id,'daily-meal']),kind:'daily-meal',day:Math.floor(l.start/1440),slot:'dinner',setting:id===h.hostId?'home':'guest-home',placeId:e.placeId,minute:l.end,priceOre:0,outcome:'completed'});
 }
 
