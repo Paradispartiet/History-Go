@@ -441,6 +441,51 @@ function score(p,e){
  const base=e.kind==='meal'?.20+p.needs.hunger/125:e.kind==='rest'?.15+p.needs.fatigue/125:e.kind==='routine'?.25:effectiveInterests(p).includes(e.topicId)?.78:.32;
  return Math.min(1,Math.max(0,base+(own(p.learning,e.id)?p.learning[e.id].value:0)*.20));
 }
+// 9D-35: one actual unpaid task per agreed household event and day.
+// Tasks are authored opportunities, not inferred gender or family duties.
+function choreDefinition(e){
+ const q=e?.householdChore;
+ return e?.kind==='household-chore'&&q?.synthetic===true&&['dishes','cleaning','laundry','tidying'].includes(q.task)&&Array.isArray(q.weekdays)&&q.weekdays.length>0&&new Set(q.weekdays).size===q.weekdays.length&&q.weekdays.every(d=>int(d)&&d<7)&&int(q.minuteOfDay)&&q.minuteOfDay<1440&&int(e.durationMinutes)&&e.durationMinutes>=10&&e.durationMinutes<=120&&q.minuteOfDay+e.durationMinutes<=1440&&e.priceOre===0;
+}
+function choreLegs(s,h,id,from,to){
+ const w=s.calendar;
+ return w.legs.filter(l=>l.actorId===id&&l.type==='event'&&l.status!=='cancelled'&&l.start>=from&&l.start<to&&l.bookingId.startsWith('["9d35-chore",')&&JSON.parse(l.bookingId)[2]===h.householdId);
+}
+function planHouseholdChores(s,limit){
+ const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440,week=Math.floor(day/7)*10080;
+ for(const h of s.economy.housingContracts??[]){
+  if(!h.chores)continue;
+  for(const eventId of h.chores.eventIds){
+   const w=s.calendar,e=w.catalog[eventId];if(!choreDefinition(e)||e.placeId!==h.homeId||!e.householdChore.weekdays.includes(day%7))continue;
+   const start=base+e.householdChore.minuteOfDay,end=start+e.durationMinutes,bookingId=JSON.stringify(['9d35-chore',day,h.householdId,eventId]);
+   if(start<now||end>now+limit||w.bookings.some(b=>b.id===bookingId)||w.archive?.bookingIds.includes(bookingId)||w.archive&&week<w.archive.throughMinute)continue;
+   const candidates=h.chores.preferences.flatMap(q=>{
+    const id=q.actorId,p=s.profiles[id],a=w.agents[id],job=p.economyPolicy.work;
+    if(!q.acceptedEventIds.includes(eventId)||a.placeId!==h.homeId||p.needs.hunger>=65||p.needs.fatigue>=75||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status))||job&&job.weekdays.includes(day%7)&&start<base+job.endMinute&&end>base+job.startMinute)return [];
+    const weekly=choreLegs(s,h,id,week,week+10080).reduce((n,l)=>n+l.end-l.start,0),daily=choreLegs(s,h,id,base,base+1440).reduce((n,l)=>n+l.end-l.start,0);
+    return weekly+e.durationMinutes<=q.maxWeeklyMinutes&&daily+e.durationMinutes<=q.maxDailyMinutes?[{id,weekly,daily}]:[];
+   }).sort((a,b)=>a.weekly-b.weekly||a.daily-b.daily||cmp(a.id,b.id));
+   for(const {id} of candidates){
+    const r=reserve(w,{bookingId,eventId,start,members:[id],accepted:[id]});
+    if(r.ok){s.calendar=r.world;break;}
+   }
+  }
+ }
+}
+export function householdWorkReview(s,id,{week=Math.floor(s.calendar.minute/10080)}={}){
+ validate(s);
+ const h=(s.economy?.housingContracts??[]).find(h=>h.chores&&h.members.includes(id));
+ if(!h)return null;
+ if(!int(week)||!int((week+1)*10080))throw Error('Invalid household work week');
+ const from=week*10080,to=from+10080;
+ if(s.calendar.archive&&from<s.calendar.archive.throughMinute)throw Error('Restore archived household work history');
+ const members=h.chores.preferences.map(q=>{
+  const legs=choreLegs(s,h,q.actorId,from,to);
+  return {actorId:q.actorId,maxWeeklyMinutes:q.maxWeeklyMinutes,completedMinutes:legs.filter(l=>l.status==='completed').reduce((n,l)=>n+l.end-l.start,0),reservedMinutes:legs.filter(l=>['pending','active'].includes(l.status)).reduce((n,l)=>n+l.end-l.start,0),completedTasks:legs.filter(l=>l.status==='completed').length,cookingDuties:s.calendar.agents[q.actorId].memory.filter(m=>m.kind==='household-meal'&&m.role==='cook'&&m.outcome==='completed'&&m.minute>from&&m.minute<=to).length};
+ });
+ const totals=Object.fromEntries(['completedMinutes','reservedMinutes','completedTasks','cookingDuties'].map(k=>[k,members.reduce((n,m)=>n+m[k],0)]));
+ return {synthetic:true,householdId:h.householdId,week,members,totals,scope:'unpaid chore event minutes; cooking duties counted separately, no inferred preparation duration'};
+}
 function choose(s){
  runLaborMarket(s);
  planWork(s,STEP,afterWorkGroceryEligible);
@@ -456,6 +501,7 @@ function choose(s){
  planGroups(s,STEP);
  planSocial(s,STEP);
  planHouseholdMeals(s,STEP);
+ planHouseholdChores(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
  const offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -527,6 +573,7 @@ function settle(s,target){
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
    expireFood(p,s.calendar.agents[id],l.end);
    settlePantry(s,id,p,e,l);
+   if(e.kind==='household-chore'&&l.bookingId.startsWith('["9d35-chore",')&&choreDefinition(e))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'household-chore']),kind:'household-chore',task:e.householdChore.task,bookingId:l.bookingId,minute:l.end,durationMinutes:l.end-l.start,outcome:'completed'});
    if(e.kind==='hosted-dinner'){settleHostedDinner(s,id,p,e,l);observeHostedDinner(s,id,e,l);}
    let signal=.1;
    if(e.kind==='meal'||e.kind==='culture-meal'||e.kind==='hosted-dinner'||e.kind==='rest'){
@@ -656,7 +703,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
  if(!own(w.agents,actorId)||w.agents[actorId].kind!=='npc'||!int(week)||!int((week+1)*10080))throw Error('Invalid social week');
  const from=week*10080,to=from+10080;
  if(w.archive&&from<w.archive.throughMinute)throw Error('Restore archived calendar history before reviewing this week');
- const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],tentative:[],occupiedMinutes:0,socialMinutes:0,familyMinutes:0,careGivenMinutes:0,careReceivedMinutes:0,workMinutes:0,restMinutes:0,travelMinutes:0,unallocatedMinutes:1440,spentOre:0,reservedOre:0}));
+ const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],tentative:[],occupiedMinutes:0,socialMinutes:0,familyMinutes:0,careGivenMinutes:0,careReceivedMinutes:0,houseworkMinutes:0,workMinutes:0,restMinutes:0,travelMinutes:0,unallocatedMinutes:1440,spentOre:0,reservedOre:0}));
  const bookings=new Map(w.bookings.map(b=>[b.id,b]));
  const people=new Map();
  function person(id){
@@ -674,6 +721,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
    const day=days[d-week*7],start=Math.max(l.start,d*1440),end=Math.min(l.end,(d+1)*1440),minutes=end-start;
    day.occupiedMinutes+=minutes;
    if(l.type!=='event')day.travelMinutes+=minutes;
+   else if(e.kind==='household-chore'&&b.id.startsWith('["9d35-chore",'))day.houseworkMinutes+=minutes;
    else if(e.kind==='work'||e.kind==='study')day.workMinutes+=minutes;
    else if(e.kind==='rest'||e.kind==='work-break')day.restMinutes+=minutes;
    if(social){
@@ -706,7 +754,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
   if(day.occupiedMinutes>1440||!int(day.occupiedMinutes))throw Error('Overlapping personal calendar');
   day.unallocatedMinutes=1440-day.occupiedMinutes;
  }
- const keys=['occupiedMinutes','socialMinutes','familyMinutes','careGivenMinutes','careReceivedMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
+ const keys=['occupiedMinutes','socialMinutes','familyMinutes','careGivenMinutes','careReceivedMinutes','houseworkMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
  const totals=Object.fromEntries(keys.map(k=>[k,days.reduce((n,d)=>n+d[k],0)]));
  if(!Object.values(totals).every(int))throw Error('Unsafe social week totals');
  return {synthetic:true,actorId,week,asOfMinute:now,days,network,family:familyNetwork(s,actorId),totals,scope:'calendar-derived time and personal debits; unallocated time is not inferred to be solitude; tentative invitations are not bookings'};
