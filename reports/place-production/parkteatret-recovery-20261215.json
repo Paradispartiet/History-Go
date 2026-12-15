@@ -11163,5 +11163,74 @@
     "activation": false,
     "formalTestsRun": false,
     "next": "Find actual QuizCard resolver and repository tree paths; acquire or produce approved independent images, resolve object identity and register place only after gates."
+  },
+  "phase170": {
+    "date": "2026-12-15",
+    "status": "dedicated_data_quizcard_materialized_unregistered",
+    "baseBlob": "53ab3d708a1a271117fde0e5844d34d461dcb33c",
+    "assetDirectory": {
+      "path": "bilder/QuizCards",
+      "entries": 30,
+      "imageFiles": 29,
+      "subdirectories": 0,
+      "parkteatretNamedFiles": 0,
+      "scope": "Directory listing; no visual semantic alias inspection"
+    },
+    "runtime": {
+      "primary": "js/ui/place-card.js",
+      "sha": "7ee47d27080e2176a5149a48b181cde524479873",
+      "musicManifestIncluded": true,
+      "legacyImageResolverFields": [
+        "quizCardImage",
+        "quizCard",
+        "quiz_card_image"
+      ],
+      "dataRenderedPrecedence": true,
+      "patchController": "js/ui/placeQuizCards.ts",
+      "patchSha": "dedf5f7717a758773ed053d86767758345015540",
+      "musicManifestMissingInPatch": true,
+      "decision": "Do not edit shared runtime in place-only branch until separate audit confirms necessity; main place-card loader includes music."
+    },
+    "existingMusicCards": {
+      "manifest": "data/quizcards/musikk/manifest.json",
+      "sha": "9746b7a0827e6c32624d683375762903aadde355",
+      "collections": 2,
+      "cards": 9,
+      "targetMatches": 0
+    },
+    "newCard": {
+      "path": "data/quizcards/musikk/parkteatret_quizkort_v1.json",
+      "commit": "ddbaacf9af4c285201287d6b32d9ed2f7a9ed2a4",
+      "blob": "0256bf3828985a3d36bc1dd64618714a389d2814",
+      "readbackIdentical": true,
+      "questions": 10,
+      "allOptionsAndClaimRefsValid": true,
+      "answerDistribution": [
+        4,
+        4,
+        2
+      ],
+      "sourceCandidateIds": [
+        "pt_recovery_q01",
+        "pt_recovery_q29",
+        "pt_recovery_q02",
+        "pt_recovery_q03",
+        "pt_recovery_q04",
+        "pt_recovery_q07",
+        "pt_recovery_q10",
+        "pt_recovery_q11",
+        "pt_recovery_q17",
+        "pt_recovery_q24"
+      ],
+      "canonicalFullquizRefsAllocated": 0,
+      "registered": false
+    },
+    "media": {
+      "newImages": 0,
+      "decision": "Data-rendered card, not a substitute for frontImage or documentary photo. No object illustrations produced this phase."
+    },
+    "formalTestsRun": false,
+    "activation": false,
+    "next": "Resolve canonical fullquiz IDs in separate quiz pipeline, register music card manifest after handoff and test primary and compatibility flip; acquire independently sourced place images and object illustrations."
   }
 }
