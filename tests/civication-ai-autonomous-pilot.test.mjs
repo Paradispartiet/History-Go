@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {relationship} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
-import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
+import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
@@ -539,4 +539,38 @@ test('9D-13 invalid actor, week, budget and compacted history fail closed',()=>{
  s.calendar.archive={throughMinute:360};
  assert.throws(()=>gastronomicWeek(s,'npc:0'));
  assert.equal(gastronomicWeek(s,'npc:0',{week:1}).totals.spentOre,0);
+});
+
+test('9D-13 seven continuous simulation days conserve food and weekly spending',()=>{
+ let s=pantryFixture().state;
+ for(let day=1;day<=6;day++)s=advancePilot(s,day*1440);
+ s=advancePilot(s,6*1440+1260);
+ const r=gastronomicWeek(s,'npc:0',{weeklyBudgetOre:50000});
+ assert.equal(r.totals.completedMeals,21);assert.equal(r.totals.completedShopping,7);
+ assert.equal(r.totals.spentOre,49000);assert.equal(r.totals.foodOre,42000);assert.equal(r.totals.transportOre,7000);
+ assert.equal(r.budget.remainingOre,1000);assert.equal(r.budget.currentBalanceOre,1000);
+ assert.equal(r.pantry.grain,1);assert.ok(r.days.every(d=>d.completedMeals===3&&d.completedShopping===1));
+ assert.ok(reconcileEconomy(s,'npc:0').ok);
+});
+test('9D-13 work appears on the week plan without charging wages or inventing a lunch',()=>{
+ const {c,profiles}=rhythmFixture(1);
+ c.catalog.work={id:'work',kind:'work',placeId:'home',durationMinutes:120,priceOre:0};
+ profiles['npc:0'].economyPolicy.work={eventId:'work',weekdays:[0],startMinute:600,endMinute:960,wageOrePerHour:20000};
+ const s=advancePilot(startPilot(c,profiles,{synthetic:true}),1260),r=gastronomicWeek(s,'npc:0');
+ assert.equal(r.days[0].activities.filter(a=>a.kind==='work').length,3);
+ assert.equal(r.days[0].mealWindows.find(m=>m.slot==='lunch').status,'elapsed-unfilled');
+ assert.equal(r.totals.completedMeals,2);assert.equal(r.totals.spentOre,6000);
+ assert.equal(reconcileEconomy(s,'npc:0').earnedOre,120000);
+});
+test('9D-13 cancelled meal is absent, pending nonfood commitments affect only cash headroom',()=>{
+ const s=rhythmFixture(1).state,id='npc:0';
+ s.calendar.catalog.study={id:'study',kind:'study',placeId:'home',durationMinutes:60,priceOre:7000};
+ let r=reserve(s.calendar,{bookingId:'future-study',eventId:'study',start:900,members:[id],accepted:[id]});
+ assert.ok(r.ok);s.calendar=r.world;
+ r=reserve(s.calendar,{bookingId:'cancelled-dinner',eventId:'dinner-home',start:1020,members:[id],accepted:[id]});
+ assert.ok(r.ok);s.calendar=cancel(r.world,'cancelled-dinner').world;
+ const w=gastronomicWeek(s,id,{weeklyBudgetOre:10000});
+ assert.equal(w.totals.reservedOre,0);assert.equal(w.budget.allPendingOre,7000);assert.equal(w.budget.uncommittedBalanceOre,43000);
+ assert.equal(w.days[0].mealWindows.find(m=>m.slot==='dinner').status,'possible');
+ assert.ok(w.days[0].activities.every(a=>a.bookingId!=='cancelled-dinner'));
 });
