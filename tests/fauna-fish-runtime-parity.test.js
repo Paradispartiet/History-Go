@@ -1,0 +1,53 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
+const stable = value => Array.isArray(value) ? value.map(stable) : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])])) : value;
+test("Finn Fauna runtime includes all manifest rows exactly once", () => {
+ const manifest = read("data/natur/fauna/manifest.json");
+ const source = manifest.files.flatMap(file => {
+  const data = read("data/natur/fauna/" + file);
+  return Array.isArray(data) ? data : Array.isArray(data.fauna) ? data.fauna : data.id || data.place_id ? [data] : [];
+ });
+ const canonical = new Map();
+ for (const row of source) if (row.id && !canonical.has(String(row.id).trim())) canonical.set(String(row.id).trim(), row);
+ const files = read("data/runtime/nature-all.json").groups.fauna;
+ const actual = files.flatMap(file => read(file));
+ assert.equal(new Set(actual.map(row => String(row.id).trim())).size, actual.length);
+ assert.deepEqual(actual.map(row => String(row.id).trim()), [...canonical.keys()]);
+ for (const row of actual) assert.deepEqual(stable(row), stable(canonical.get(String(row.id).trim())));
+});
+test("Pulse 6 fish remain individually available in nature runtime", () => {
+ const source = read("data/natur/fauna/fisk_norske_vann_pulje6.json");
+ const runtime = read("data/runtime/nature-all.json").groups.fauna.flatMap(read);
+ for (const row of source) {
+  const matches = runtime.filter(x => x.id === row.id);
+  assert.equal(matches.length, 1, row.id);
+  assert.equal(matches[0].latin, row.latin);
+  assert.equal(matches[0].taxonomy.artskart_taxon_id, row.taxonomy.artskart_taxon_id);
+ }
+});
+
+test("All fish profiles match canonical runtime IDs and scientific names", () => {
+ const vm = require("node:vm");
+ const js = fs.readFileSync("js/ui/nature-explorer.js","utf8");
+ const start = js.indexOf("const faunaFactProfiles=");
+ const end = js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0 && end>start);
+ const profiles = vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ const fishClasses = new Set(["Actinopterygii","Elasmobranchii","Holocephali","Myxini","Petromyzontida","Cephalaspidomorphi","Hyperoartia"]);
+ const fish=read("data/runtime/nature-all.json").groups.fauna.flatMap(read)
+  .flatMap(row=>row.kind==="emne_pack"?row.items:[row]).filter(row=>fishClasses.has(row.taxonomy?.klasse));
+ const ids=fish.map(row=>row.id);
+ assert.equal(ids.length,new Set(ids).size);
+ assert.ok(ids.length>=159);
+ assert.deepEqual(Object.keys(profiles).sort(),ids.slice().sort());
+ const declarations=[...js.slice(start,end).matchAll(/(?:^|\n)\s*"?((?:emne_fauna_)[a-z_]+)"?\s*:\s*\{/g)].map(m=>m[1]);
+ assert.equal(declarations.length,new Set(declarations).size);
+ for(const row of fish){
+  const p=profiles[row.id];
+  assert.equal(p.latin,row.latin||row.taxonomy?.latin_navn,row.id);
+  assert.ok(typeof p.distribution==="string"&&p.distribution.trim().length,row.id);
+  assert.match(p.distributionSource,/^https:\/\//);
+ }
+});
