@@ -96,3 +96,29 @@ test('local HTTP register enforces session and origin, persists decisions and bl
   assert.equal((await fetch(reopened.origin+'/api/worklist',{headers})).status,403);
  }finally{if(server)await new Promise(ok=>server.close(ok));rmSync(dir,{recursive:true,force:true})}
 });
+
+import {exportRegister,restoreRegister} from '../scripts/portable-fagverk-register.mjs';
+test('portable editorial archive preserves both chains and prevents overwrites or tampered restore',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-portable-')),database=join(dir,'source.sqlite'),dest=join(dir,'target.sqlite');
+ try{
+  const x=seal(fixture());registerExtension(x,{database});
+  const d={version:48,extensionDigest:x.extensionDigest,productId:x.products[0].id,expectedPrevious:'0'.repeat(64),reviewerId:'synthetic-portable',decision:'defer',checks:{factual:'not-reviewed',currency:'not-reviewed',originality:'not-reviewed',pedagogy:'not-reviewed'},reason:'Portable register test'};
+  const a=recordReview(database,d);
+  recordReview(database,{...d,expectedPrevious:a.eventDigest,decision:'needs-revision',reason:'Second review'});
+  const archive=exportRegister(database);
+  assert.equal(archive.receipts.length,1);assert.equal(archive.reviews.length,2);
+  const result=restoreRegister(archive,dest);
+  assert.equal(result.counts.reviewEvents,2);
+  assert.deepEqual(exportRegister(dest),archive);
+  assert.deepEqual(reviewWorklist(dest),reviewWorklist(database));
+  assert.throws(()=>restoreRegister(archive,dest),/EEXIST/);
+  const corrupted=structuredClone(archive);corrupted.reviews[0].decision_json='{}';
+  assert.throws(()=>restoreRegister(corrupted,join(dir,'corrupt.sqlite')),/digest/);
+  const {archiveDigest,...body}=corrupted;
+  assert.notEqual(archiveDigest,hash(body));
+  assert.throws(()=>restoreRegister({...body,archiveDigest:hash(body)},join(dir,'corrupt.sqlite')),/Unknown|unknown|Invalid|references/);
+  restoreRegister(archive,join(dir,'corrupt.sqlite')); // failed import removed its empty target
+  const fresh=join(dir,'fresh.sqlite');registerExtension(x,{database:fresh});
+  assert.equal(restoreRegister(exportRegister(fresh),join(dir,'fresh-copy.sqlite')).counts.pending,1);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
