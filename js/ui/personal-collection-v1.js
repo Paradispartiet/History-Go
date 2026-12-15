@@ -2413,6 +2413,18 @@
     const places = dataRows("PLACES");
     return {places: places.length ? places : collectorPlaces || [], visited, groundVisits};
   }
+  const COLLECTOR_FAVORITES_KEY = "hg_collector_favorites_v1";
+  function collectorFavorites() {
+    const raw=readJson(COLLECTOR_FAVORITES_KEY,[]);
+    const valid=new Set(COLLECTORS.map(def=>def.id));
+    return new Set((Array.isArray(raw)?raw:[]).filter(id=>typeof id==="string"&&valid.has(id)));
+  }
+  function toggleCollectorFavorite(id) {
+    if(!COLLECTORS.some(def=>def.id===id))return false;
+    const favorites=collectorFavorites();
+    if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+    try {global.localStorage?.setItem(COLLECTOR_FAVORITES_KEY,JSON.stringify([...favorites]));return true;} catch {return false;}
+  }
   function collectorProgress(rows) {
     return rows.reduce((n,row)=>n+Number(row.visited),0);
   }
@@ -2421,6 +2433,7 @@
     return def.target ? rows.length+" av "+def.target+" steder tilgjengelig i History Go" : "Pilotregister · "+rows.length+" steder";
   }
   function collectorCards(state, personal = false) {
+    const favorites=collectorFavorites();
     return COLLECTORS.map(def => {
       const rows = collectorRows(def,state.places,state.visited,state.groundVisits);
       const done = collectorProgress(rows);
@@ -2430,7 +2443,7 @@
       const cover=displayRows.map(({place})=>s(place.cardImage||place.frontImage||place.image)).find(Boolean);
       const names=displayRows.slice(0,3).map(row=>row.place.name||row.place.id).join(" · ");
       const preview=names+(displayRows.length>3?" · +"+(displayRows.length-3):"");
-      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}" data-collector-group="${esc(def.group)}" data-collector-done="${done}" data-collector-target="${target}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
+      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}" data-collector-group="${esc(def.group)}" data-collector-done="${done}" data-collector-target="${target}" data-collector-favorite="${favorites.has(def.id)}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}${favorites.has(def.id)?" ★":""}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
     }).join("");
   }
   function removeCollectorMap() {
@@ -2469,13 +2482,28 @@
       collectorDialog.addEventListener("click",navigateExplorePlace);
       document.body.append(collectorDialog);
     }
-    collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${personal ? done+(done===1?" sted i din samling":" steder i din samling") : esc(def.description)+" · "+done+" av "+goal+" steder besøkt · "+esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
+    collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${personal ? done+(done===1?" sted i din samling":" steder i din samling") : esc(def.description)+" · "+done+" av "+goal+" steder besøkt · "+esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><button type="button" class="collection-action" data-toggle-collector-favorite aria-pressed="false"></button><p data-collector-favorite-status role="status"></p><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
     if(personal){
       collectorDialog.querySelector("progress")?.remove();
       collectorDialog.querySelector(".hg-collector-filters")?.remove();
       const legend=collectorDialog.querySelector(".muted");
       if(legend) legend.textContent="Kart og liste viser bare dine besøkte steder.";
     }
+    const favoriteButton=collectorDialog.querySelector("[data-toggle-collector-favorite]");
+    const favoriteStatus=collectorDialog.querySelector("[data-collector-favorite-status]");
+    function updateFavoriteButton(){
+      const selected=collectorFavorites().has(def.id);
+      favoriteButton.setAttribute("aria-pressed",String(selected));
+      favoriteButton.textContent=selected?"★ Fjern favoritt":"☆ Legg til favoritt";
+    }
+    updateFavoriteButton();
+    favoriteButton.addEventListener("click",()=>{
+      if(!toggleCollectorFavorite(def.id)){favoriteStatus.textContent="Favoritten kunne ikke lagres.";return;}
+      updateFavoriteButton();
+      favoriteStatus.textContent=collectorFavorites().has(def.id)?"Samlingen er lagt til i favorittene.":"Samlingen er fjernet fra favorittene.";
+      renderExploreDirectory();
+      renderThemedCollectors();
+    });
     const target=collectorDialog.querySelector("[data-collector-list]");
     const map=collectorDialog.querySelector(".hg-collector-map");
     function filter(mode) {
@@ -2551,8 +2579,23 @@
     const query=s(search?.value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
     const status=directory.querySelector("[data-directory-progress]")?.value || "all";
     const sort=directory.querySelector("[data-directory-sort]")?.value || "default";
+    const favoritesOnly=Boolean(directory.querySelector("[data-directory-favorites]")?.checked);
     let count=0;
     const cards=Array.from(grid.querySelectorAll("[data-collector-id]")).filter(node=>node instanceof HTMLElement);
+    const favorites=collectorFavorites();
+    const personal=directory.querySelector("[data-directory-personal]");
+    if(personal){
+      const records=cards.map(node=>{
+        const def=COLLECTORS.find(item=>item.id===node.dataset.collectorId);
+        const done=Number(node.dataset.collectorDone),target=Number(node.dataset.collectorTarget);
+        return {def,done,target,remaining:target-done};
+      }).filter(row=>row.def);
+      const started=records.filter(row=>row.done>0&&row.remaining>0);
+      const complete=records.filter(row=>row.target>0&&row.remaining<=0);
+      const next=started.filter(row=>collectorRows(row.def,state.places,state.visited,state.groundVisits).length===row.target).sort((a,b)=>a.remaining-b.remaining || b.done/b.target-a.done/a.target || a.def.label.localeCompare(b.def.label,"nb")).slice(0,3);
+      const summary=state.places.length? `<p><strong>Din samlingsoversikt</strong> · ${favorites.size} favoritter · ${started.length} påbegynte · ${complete.length} fullførte</p><p><strong>Nærmest fullføring</strong></p>${next.length?next.map(row=>`<button type="button" class="collection-action" data-recommend-collector="${esc(row.def.id)}">${esc(row.def.label)} · ${row.remaining} gjenstår</button>`).join(" "):'<p>Ingen påbegynte samlinger med alle mål tilgjengelige ennå.</p>'}`:"";
+      if(collectorRendered.get(personal)!==summary){personal.innerHTML=summary;collectorRendered.set(personal,summary);}
+    }
     const order=new Map(COLLECTORS.map((def,index)=>[def.id,index]));
     const ratio=node=>Number(node.dataset.collectorTarget)>0?Number(node.dataset.collectorDone)/Number(node.dataset.collectorTarget):0;
     for(const node of cards){
@@ -2561,7 +2604,7 @@
       const target=Number(node.dataset.collectorTarget);
       const complete=target>0 && done>=target;
       const statusMatch=status==="all" || (status==="started" && done>0 && !complete) || (status==="unstarted" && done===0) || (status==="complete" && complete);
-      node.hidden=(directoryGroup!=="all" && node.dataset.collectorGroup!==directoryGroup)||(Boolean(query)&&!content.includes(query))||!statusMatch;
+      node.hidden=(directoryGroup!=="all" && node.dataset.collectorGroup!==directoryGroup)||(Boolean(query)&&!content.includes(query))||!statusMatch||(favoritesOnly&&!favorites.has(node.dataset.collectorId));
       if(!node.hidden) count++;
     }
     const alphabetical=(a,b)=>s(a.querySelector("strong")?.textContent).localeCompare(s(b.querySelector("strong")?.textContent),"nb");
@@ -2577,19 +2620,19 @@
       directory=document.createElement("dialog");
       directory.className="hg-collector-dialog hg-explore-directory";
       directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
-      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
       const groups=directory.querySelector(".hg-directory-groups");
       if(groups)groups.innerHTML=COLLECTOR_GROUPS.map(group=>`<button type="button" data-directory-group="${esc(group.id)}" aria-pressed="${group.id==="all"}">${esc(group.label)}</button>`).join("");
       directory.addEventListener("input",renderExploreDirectory);
       directory.addEventListener("change",renderExploreDirectory);
       directory.addEventListener("error",hideBrokenCollectorCover,true);
       directory.addEventListener("click",event=>{
-        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group]") : null;
+        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group], [data-recommend-collector]") : null;
         if(!button)return;
         if(button.hasAttribute("data-directory-group")){directoryGroup=button.getAttribute("data-directory-group")||"all";renderExploreDirectory();return;}
         if(button.hasAttribute("data-close-directory")){directory.close();return;}
         if(button.hasAttribute("data-retry-collections")){collectorPlaces=null;openExploreDirectory();return;}
-        const def=COLLECTORS.find(item=>item.id===button.getAttribute("data-collector-id"));
+        const def=COLLECTORS.find(item=>item.id===(button.getAttribute("data-collector-id")||button.getAttribute("data-recommend-collector")));
         if(def) openCollector(def,false);
       });
       document.body.append(directory);
