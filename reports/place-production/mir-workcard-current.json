@@ -38,7 +38,7 @@
     "runtime_i18n": "PÅVENTER integrasjonstrinn etter tekst; eksisterende en/es/pt-oversettelser må synkroniseres.",
     "ui": "IKKE KONTROLLERT: ingen app-/mobil-/desktop- eller flip-QA er gjennomført."
   },
-  "active_phase": "Fagverk, språk, historisk bilde og avledet integrasjon",
+  "active_phase": "Samlet integrering etter ferdig redaksjonelt innhold",
   "active_filescope": [
     "data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json",
     "data/places/production/mir_grunerlokka_lufthavn.json",
@@ -48,7 +48,7 @@
   "active_merge_boundary": "integration",
   "branch_status": "local stacked branch; parent PR 7978",
   "live_status": "not_live",
-  "next_phase": "Separate integration: Fagverk, language, licensed images and collections, chronology/runtime/i18n; source-led quiz loop and real app QA remain required.",
+  "next_phase": "Én samlet relevant sluttkontroll etter materialisering og kandidatbackup",
   "completion": "NOT_COMPLETE",
   "last_reviewed_checkpoint": "Claim-first stedsartikkel og Subkultur-rapport bestod GitHubs beskrivelses-/READ-FIRST-gater på 378b520033e34bc76b597ff6875fa839b5c75e4f.",
   "production_profile": "standard",
@@ -63,12 +63,12 @@
     "status": "PASS",
     "place_id": "mir_grunerlokka_lufthavn",
     "category": "subkultur",
-    "recorded_at": "2026-12-14T13:33:21.466Z",
+    "recorded_at": "2026-12-15T12:40:59.728Z",
     "rule": "Files must be read in full before this evidence is recorded; hashes prove freshness, not comprehension.",
     "files": [
       {
         "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
-        "sha256": "eacaec225d5a1c61e43ed6cbe9754bc007ecff3818dfd630940dd4f4870ba7f5"
+        "sha256": "4b4b2f135c974706e2e48320b0448e921079d56b4ca9eb3fb64bdb86a3f04550"
       },
       {
         "path": "docs/PLACE_PRODUCTION_CHECKLIST_REFERENCE_V1.md",
@@ -80,7 +80,7 @@
       },
       {
         "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
-        "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd"
+        "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213"
       },
       {
         "path": "data/places/README_place_rounds.md",
@@ -129,17 +129,14 @@
     }
   },
   "checks": {
-    "description_packet": "PASS: 25 claims; 2 ingress sentences and 24 article sentences covered",
-    "subculture_report": "PASS: 1 report; 0 failures",
-    "rule_preflight": "PASS: current hashes",
-    "json_and_diff": "PASS",
-    "app_ui": "NOT_RUN",
-    "github_ci": "NOT_RUN",
-    "merge": "NOT_DONE",
-    "repository_description_gate": "GitHub Place description governance PASS on parent head; eldre lokal all-katalogvalidator har 466 andre katalogavvik og er ikke identisk med aktiv changed-policy."
+    "editorial_scope": "Gjennomgått: se mir-content-ready-20261215.json",
+    "final_technical_matrix": "NOT_RUN",
+    "app_ui": "NOT_RUN for current candidate",
+    "github_ci": "NOT_RUN for current candidate",
+    "merge": "NOT_DONE"
   },
   "quality_review": {
-    "scope": "Full Place production remains incomplete; scores are not rounded up from description checks.",
+    "scope": "Tidligere baselinescore bevart; ny kvalitetsvurdering avventer full sluttkontroll.",
     "scores": {
       "correctness_evidence": 4,
       "coverage_completion": 2,
@@ -152,15 +149,44 @@
     "conclusion": "NOT_COMPLETE; no final quality approval"
   },
   "blockers": [
-    "Eget stående frontImage og ferdige samlinger mangler.",
-    "Fullquiz, Knowledge og dedikert QuizCard mangler.",
-    "Faktisk samlet app-, flip- og slutt-QA gjenstår."
+    "Samlet teknisk sluttkontroll og faktisk visning av alle nye flater gjenstår.",
+    "Grensamordning med gjeldende main og publiseringsporter gjenstår."
   ],
   "current_content": {
-    "fagverk": "Place-eid standard: fire avsnitt, tre linser, fire spørsmål, tre begreper og ett kildebundet observasjonsspor. Browser-QA gjenstår.",
-    "language": "Tre navnespor, manifestkoblet; vanlig språk, ikke dialekt.",
-    "image": "Roy Olsens bygningsfoto fra 2015, CC BY-SA 3.0; historisk merking og motiv visuelt kontrollert.",
-    "frontImage": "MANGLER: ingen gjenbruk av hovedfoto som falsk separat original.",
-    "runtime": "Skal regenereres før kontroll."
+    "fagverk": "Fem avsnitt, tre linser, fire spørsmål, tre begreper og ett observasjonsspor.",
+    "language": "Tre navnespor, manifest-loadet.",
+    "image": "Lokalt Roy Olsen-foto fra 2015, CC BY-SA 3.0.",
+    "frontImage": "Selvstendig stående illustrasjon med kilde, lisens og synlig illustrasjonsmerking.",
+    "objects": "To kildebelagte objekter med egne modellillustrasjoner.",
+    "quiz": "28 spørsmål og 28 kanoniske Knowledge-enheter; QuizCard med ti eksakte leveranser.",
+    "story": "Én episode-v1-fortelling med fire eksterne kilder.",
+    "lesespor": "Tre åpne, gjennomgåtte kildetekster som link_only.",
+    "runtime": "Samles nå; ikke sluttgodkjent."
+  },
+  "historical_checkpoint_before_final_integration": {
+    "checks": {
+      "description_packet": "PASS: 25 claims; 2 ingress sentences and 24 article sentences covered",
+      "subculture_report": "PASS: 1 report; 0 failures",
+      "rule_preflight": "PASS: current hashes",
+      "json_and_diff": "PASS",
+      "app_ui": "NOT_RUN",
+      "github_ci": "NOT_RUN",
+      "merge": "NOT_DONE",
+      "repository_description_gate": "GitHub Place description governance PASS on parent head; eldre lokal all-katalogvalidator har 466 andre katalogavvik og er ikke identisk med aktiv changed-policy."
+    },
+    "quality_review": {
+      "scope": "Tidligere baselinescore bevart; ny kvalitetsvurdering avventer full sluttkontroll.",
+      "scores": {
+        "correctness_evidence": 4,
+        "coverage_completion": 2,
+        "editorial_quality": 4,
+        "technical_integrity": 3,
+        "safety_responsibility": 5,
+        "maintainability_traceability": 4
+      },
+      "total": 22,
+      "conclusion": "NOT_COMPLETE; no final quality approval"
+    },
+    "note": "Historisk evidens; ikke en godkjenning av den nye fullstendige kandidaten."
   }
 }

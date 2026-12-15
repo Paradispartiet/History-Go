@@ -3,6 +3,16 @@ on:
   pull_request:
     paths:
       - 'tests/mir-fagverk-browser.mjs'
+      - 'tests/mir-place-completion-browser.mjs'
+      - 'js/fagverk-sted.js'
+      - 'js/ui/place-popup-tabs.js'
+      - 'tests/r2-place-photo-credits.test.mjs'
+      - 'tests/mir-quizcard-knowledge-integration.test.mjs'
+      - 'bilder/places/mir_grunerlokka_lufthavn/**'
+      - 'bilder/kort/objects/mir_*'
+      - 'data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json'
+      - 'data/quizcards/subkultur/mir_grunerlokka_lufthavn_quizcard_v1.json'
+      - 'data/stories/stories_mir_grunerlokka_lufthavn.json'
       - '.github/workflows/mir-fagverk-browser.yml'
       - 'data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json'
       - 'data/runtime/place-open/mir_grunerlokka_lufthavn.json'
@@ -27,7 +37,9 @@ jobs:
       - run: npm ci
       - run: npm run build:web
       - run: npx playwright install --with-deps chromium
+      - run: node --test tests/mir-quizcard-knowledge-integration.test.mjs tests/r2-place-photo-credits.test.mjs
       - run: node tests/mir-fagverk-browser.mjs
+      - run: node tests/mir-place-completion-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

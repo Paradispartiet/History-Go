@@ -45,8 +45,8 @@
     },
     "quizStandard": {
       "path": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
-      "bytes": 18213,
-      "sha256": "1a6f55b419891503b6d402b66d115c0c9cdf8abdd35d30b0bd4d4fd3fb9d6ecd",
+      "bytes": 18790,
+      "sha256": "62845db0f41cb11f71c2063cc4f78112f79cc608f7eb8db2ef9002e8861c2213",
       "format": "text"
     },
     "quizQuestionSchema": {
@@ -73,17 +73,24 @@
     },
     "target": {
       "path": "data/places/subkultur/oslo/places_subkultur/mir_grunerlokka_lufthavn.json",
-      "bytes": 11464,
-      "sha256": "0e48b4edbf8f94273dc1de8742dfd90d26d963ae78f7e0f80b8f8ef8b3abd4fe"
+      "bytes": 19181,
+      "sha256": "cfdee8efc6bb01f9bc956935514f46e231c80b7bbfe0dd45abef590555fcd0ab"
     },
     "target_index": {
       "path": "data/places/places_index.json",
       "matches": 1,
-      "selection_bytes": 1307,
-      "selection_sha256": "c503d85dd57e43fe40e95be614d1499174ef0d5eec9cfedb75de5037734dc322"
+      "selection_bytes": 1391,
+      "selection_sha256": "24c6c32e5855297032eeac271701df1be564362a627e372ab091be4f99cc5aa9"
     },
     "relations": [],
-    "stories": []
+    "stories": [
+      {
+        "path": "data/stories/stories_mir_grunerlokka_lufthavn.json",
+        "matches": 1,
+        "selection_bytes": 3586,
+        "selection_sha256": "9c2ec20a3a7754ebdbff60e02e1ae9257425cff1d76b7a59612906e0c6ab9135"
+      }
+    ]
   },
   "planned_quiz_file": "data/quiz/subkultur/mir_grunerlokka_lufthavn_sets.json",
   "source_registry": {
@@ -600,7 +607,14 @@
       ]
     }
   ],
-  "story_units": [],
+  "story_units": [
+    {
+      "type": "story",
+      "id": "st_mir_tilbake_til_et_nytt_hus",
+      "source_file": "data/stories/stories_mir_grunerlokka_lufthavn.json",
+      "summary": "Lufthavna flyttet tilbake etter rehabiliteringen, og MIR fikk et annet scenerom. Men veien fra tilpassede lokaler til forutsigbar drift var ikke avsluttet: i 2025 ba organisasjonen om økonomisk hjelp."
+    }
+  ],
   "set_plan": [
     {
       "set_id": "subkultur_mir_grunerlokka_lufthavn_set_1",

@@ -1,10 +1,14 @@
-# History GO — Place Production Checklist v2.6
+# History GO — Place Production Checklist v2.7
 
 Status: **canonical produksjonsarbeidsflyt**  
 Eier: `place_by_place_production_workflow`  
-Sist kontrollert: **2026-09-16**
+Sist kontrollert: **2026-12-15**
 
 Denne sjekklisten eier arbeidsrekkefølge, Badge-gate, produksjonsprofil, review-checkpoints og mergekadens for ordinær sted-for-sted-produksjon.
+
+## Aktiv produksjonskadens fra 2026-12-15
+
+Følg [`PRODUCTION_AND_TESTING_WORKFLOW.md`](PRODUCTION_AND_TESTING_WORKFLOW.md). Legg inn alt avtalt innhold for stedet før samlet teknisk sluttkontroll. Bevar kildearbeid og redaksjonell vurdering underveis. Lagre versjonerte backuper på Google Drive etter vesentlige innholdsbolker; ikke kjør nye tekniske test-/nettleser-/CI-runder ved hvert checkpoint. Samle alle generatorer og avhengige filer før sluttkontrollen. Etter feilretting kjøres bare feilede og faktisk berørte kontroller på nytt, i tillegg til obligatoriske gates. Denne kadensen overstyrer eldre formuleringer om test, push eller merge mellom delproduksjoner; canonical innholdskrav og sluttevidens består.
 
 Detaljkravene fra tidligere full checklist består gjennom:
 
@@ -732,7 +736,7 @@ Grønn CI kan aldri overstyre et dokumentert stygt, kunstig eller ufullstendig P
 11. hvert ordinært fullprodusert Place har et eget operativt QuizCard som flip-bakside til `frontImage`; eksisterende QuizCards auditeres og gjenbrukes før ny produksjon, og `bilder/QuizCards/**` brukes aldri som ordinært Place-bilde.
 12. selve quizsettene produseres og forbedres i separat quizløp; stedschecklisten beholder quizstatus, identitets-/koblingskontroll og fullført brukeropplevelse som closeout-gate.
 
-Ved konflikt med eldre formulering om fast firefelts-fullness, universell Brands/People/Objects-/kategoriuttrykk-plikt, separat senere Fagverk-produksjon eller obligatorisk materialisering av et irrelevant subsystem gjelder denne v2.6-sjekklisten.
+Ved konflikt med eldre formulering om fast firefelts-fullness, universell Brands/People/Objects-/kategoriuttrykk-plikt, separat senere Fagverk-produksjon eller obligatorisk materialisering av et irrelevant subsystem gjelder denne v2.7-sjekklisten.
 
 ---
 
