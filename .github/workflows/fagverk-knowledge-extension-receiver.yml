@@ -12,6 +12,7 @@ on:
       - 'backend/sql/fagverk_editorial_v53.sql'
       - 'backend/sql/fagverk_editorial_v55.sql'
       - 'backend/tests/fagverk_online_rehearsal.py'
+      - 'tests/fagverk-continuation-fixture.mjs'
       - 'backend/app/domains/fagverk_*.py'
       - 'backend/app/api/routes/fagverk_editorial.py'
       - 'backend/tests/fagverk_postgres_rehearsal.py'
@@ -150,7 +151,8 @@ jobs:
         run: |
           set -euo pipefail
           psql -h localhost -U postgres -d editorial_test -v ON_ERROR_STOP=1 -f backend/sql/fagverk_editorial_v55.sql
-          python backend/tests/fagverk_online_rehearsal.py "$RUNNER_TEMP/kg-initial-archive.json" "$RUNNER_TEMP/kg-archive.json" "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/kg-panel/online-report.json"
+          node tests/fagverk-continuation-fixture.mjs "$RUNNER_TEMP/kg-archive.json" "$RUNNER_TEMP/kg-continuation.sqlite" "$RUNNER_TEMP/kg-continuation.json"
+          python backend/tests/fagverk_online_rehearsal.py "$RUNNER_TEMP/kg-initial-archive.json" "$RUNNER_TEMP/kg-archive.json" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/kg-continuation.json" > "$RUNNER_TEMP/kg-panel/online-report.json"
           cat "$RUNNER_TEMP/kg-panel/online-report.json"
       - uses: actions/upload-artifact@v4
         if: always()

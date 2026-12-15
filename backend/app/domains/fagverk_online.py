@@ -42,7 +42,9 @@ def _product(worklist: dict[str, Any], decision: dict[str, Any]) -> dict[str, An
         if package["extensionDigest"] == decision["extensionDigest"]:
             for product in package["products"]:
                 if product["id"] == decision["productId"]:
-                    return product  # type: ignore[no-any-return]
+                    if not isinstance(product, dict):
+                        raise InvalidReview("Invalid product")
+                    return product
     raise InvalidReview("Unknown product")
 
 
@@ -96,6 +98,11 @@ def _load(
     events: list[dict[str, Any]] = []
     previous = worklist["reviewHead"]
     if online_table_exists(connection):
+        snapshots = connection.execute(
+            text("select archive_digest, sequence from hg_editorial_private.register_snapshots")
+        ).all()
+        snapshot_order = {str(row[0]): int(row[1]) for row in snapshots}
+        last_snapshot = 0
         rows = connection.execute(
             text(
                 "select sequence, snapshot_digest, decision_digest, event_digest, "
@@ -110,12 +117,21 @@ def _load(
             OnlineReview.model_validate(body)
             UUID(decision["reviewerId"])
             seq = len(events) + 1
+            event_anchor = event["snapshot_digest"]
+            anchor_sequence = snapshot_order.get(event_anchor, 0)
             expected = digest(
-                {"snapshot": anchor, "sequence": seq, "previous": previous, "decision": decision}
+                {
+                    "snapshot": event_anchor,
+                    "sequence": seq,
+                    "previous": previous,
+                    "decision": decision,
+                }
             )
             if (
                 event["sequence"] != seq
-                or event["snapshot_digest"] != anchor
+                or not anchor_sequence
+                or anchor_sequence < last_snapshot
+                or anchor_sequence > snapshot_order[anchor]
                 or event["previous"] != previous
                 or event["decision_digest"] != digest(decision)
                 or event["event_digest"] != expected
@@ -123,6 +139,7 @@ def _load(
                 raise ValueError("Online review chain mismatch")
             apply_event(worklist, decision, expected, seq)
             previous = expected
+            last_snapshot = anchor_sequence
             events.append(event)
     return worklist, anchor, events
 
@@ -168,7 +185,8 @@ def record_online_review(
         connection.execute(
             text(
                 "insert into hg_editorial_private.online_reviews "
-                "(sequence, snapshot_digest, decision_digest, event_digest, previous, decision_text) "
+                "(sequence, snapshot_digest, decision_digest, event_digest, "
+                "previous, decision_text) "
                 "values (:sequence, :anchor, :decision, :event, :previous, :body)"
             ),
             {

@@ -21,7 +21,7 @@ from app.domains.fagverk_import import import_archive
 from app.main import create_app
 
 
-def run(initial: Path, final: Path, root: Path) -> None:
+def run(initial: Path, final: Path, root: Path, extended: Path) -> None:
     settings = Settings(
         environment="test",
         database_url=os.environ["EDITORIAL_TEST_BACKEND_URL"],
@@ -54,10 +54,12 @@ def run(initial: Path, final: Path, root: Path) -> None:
                 ),
                 "reason": "Online integration test only",
             }
-            assert client.post(base + "/reviews", json={**d, "reviewerId": "forged"}).status_code == 422
-            assert client.post(
+            forged = client.post(base + "/reviews", json={**d, "reviewerId": "forged"})
+            assert forged.status_code == 422
+            unresolved = client.post(
                 base + "/reviews", json={**d, "decision": "recommend-for-further-review"}
-            ).status_code == 422
+            )
+            assert unresolved.status_code == 422
             saved = client.post(base + "/reviews", json=d)
             assert saved.status_code == 200, saved.text
             result = saved.json()
@@ -68,9 +70,8 @@ def run(initial: Path, final: Path, root: Path) -> None:
             assert client.post(base + "/reviews", json=d).json()["receipt"]["status"] == (
                 "already-recorded"
             )
-            assert client.post(
-                base + "/reviews", json={**d, "reason": "Stale tab"}
-            ).status_code == 409
+            stale = client.post(base + "/reviews", json={**d, "reason": "Stale tab"})
+            assert stale.status_code == 409
             read = client.get(base + "/worklist").json()
             latest = next(
                 p for p in read["packages"][0]["products"] if p["id"] == product["id"]
@@ -85,9 +86,32 @@ def run(initial: Path, final: Path, root: Path) -> None:
         try:
             import_archive(operator, initial, root)
         except ValueError as exc:
-            assert "frozen" in str(exc)
+            assert "diverged" in str(exc)
         else:
             raise AssertionError("Offline archive accepted after online cutover")
+        assert import_archive(operator, extended, root) == "imported"
+        with TestClient(app) as client:
+            after = client.get(base + "/worklist").json()
+            assert after["counts"]["packages"] == 2
+            assert after["counts"]["reviewEvents"] == 3
+            assert after["counts"]["products"] == 34
+            assert after["reviewHead"] == event
+            settings.fagverk_editorial_write_enabled = True
+            pkg = after["packages"][1]
+            item = pkg["products"][0]
+            second = client.post(
+                base + "/reviews",
+                json={
+                    **d,
+                    "extensionDigest": pkg["extensionDigest"],
+                    "productId": item["id"],
+                    "expectedPrevious": item["expectedPrevious"],
+                    "reason": "Review after new import",
+                },
+            )
+            assert second.status_code == 200
+            assert second.json()["worklist"]["counts"]["reviewEvents"] == 4
+            assert client.get(base + "/worklist").json() == second.json()["worklist"]
         for command in ("update", "delete", "truncate"):
             sql = {
                 "update": "update hg_editorial_private.online_reviews set previous = 'bad'",
@@ -102,14 +126,15 @@ def run(initial: Path, final: Path, root: Path) -> None:
             else:
                 raise AssertionError("Append-only role permitted mutation")
         with backend.engine.connect() as connection:
-            assert connection.execute(
+            count = connection.execute(
                 text("select count(*) from hg_editorial_private.online_reviews")
-            ).scalar_one() == 1
-        print(json.dumps({"onlineEvents": 1, "reviewEvents": 3, "publicationReady": 0}))
+            ).scalar_one()
+            assert count == 2
+        print(json.dumps({"onlineEvents": 2, "reviewEvents": 4, "publicationReady": 0}))
     finally:
         backend.dispose()
         operator.dispose()
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+    run(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]))

@@ -48,9 +48,12 @@ def run(initial: Path, final: Path, root: Path) -> None:
         else:
             raise AssertionError("Earlier snapshot was incorrectly accepted")
         with operator.engine.connect() as connection:
-            assert connection.execute(
-                text("select count(*) from hg_editorial_private.register_snapshots")
-            ).scalar_one() == 2
+            assert (
+                connection.execute(
+                    text("select count(*) from hg_editorial_private.register_snapshots")
+                ).scalar_one()
+                == 2
+            )
             for role in ("anon", "authenticated", "service_role"):
                 assert not connection.execute(
                     text("select has_schema_privilege(:role, 'hg_editorial_private', 'USAGE')"),
