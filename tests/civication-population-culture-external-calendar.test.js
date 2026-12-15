@@ -84,3 +84,31 @@ test("PlaceCard refuses unfiltered producer register",()=>{
  const f=fixture();f.events[0].publicationStatus="review-required";
  assert.throws(()=>api.linkPlaceCards(f,[placeBinding],placePayloads),/editorial event field/);
 });
+
+test("PlaceCard preview preserves unknown time and price and never schedules",()=>{
+ const rows=api.linkPlaceCards(fixture(),[placeBinding],placePayloads);
+ const [card]=api.placeCardPreview(rows,"litteraturhuset","2026-12-15");
+ assert.equal(card.timeLabel,"Klokkeslett hos arrangør");assert.equal(card.priceLabel,"Pris ikke oppgitt");
+ assert.equal(card.previewOnly,true);assert.equal(card.appointmentAllowed,false);assert.equal(card.sourceUrl,"https://example.org/event");
+});
+test("PlaceCard preview distinguishes prices, times and sold out",()=>{
+ const f=fixture();Object.assign(f.events[0],{time:"19:00",endTime:"20:00",priceFrom:295,status:"utsolgt"});
+ const [card]=api.placeCardPreview(api.linkPlaceCards(f,[placeBinding],placePayloads),"litteraturhuset","2026-12-15");
+ assert.equal(card.timeLabel,"19:00–20:00");assert.equal(card.priceLabel,"Fra 295 kr");assert.equal(card.statusLabel,"Utsolgt ved kildekontroll");
+});
+test("PlaceCard preview omits past, cancelled, unrelated and duplicate entries",()=>{
+ const f=fixture(),rows=api.linkPlaceCards(f,[placeBinding],placePayloads);
+ assert.equal(api.placeCardPreview([...rows,...rows],"litteraturhuset","2026-12-15").length,1);
+ assert.deepEqual(api.placeCardPreview(rows,"elsewhere","2026-12-15"),[]);
+ assert.deepEqual(api.placeCardPreview(rows,"litteraturhuset","2026-12-17"),[]);
+ assert.deepEqual(api.placeCardPreview([{...rows[0],event_status:"avlyst"}],"litteraturhuset","2026-12-15"),[]);
+});
+test("phase 116 registry refers to real existing place payloads",()=>{
+ const doc=require("../docs/civication/external-culture-place-candidates-20261215.json");
+ assert.equal(new Set(doc.bindings.map(b=>b.city+"|"+b.venue)).size,doc.bindings.length);
+ assert.equal(new Set(doc.bindings.map(b=>b.place_id)).size,doc.counts.places);
+ assert.equal(doc.bindings.reduce((s,b)=>s+b.event_count,0),doc.counts.candidates);
+ assert.equal(doc.counts.candidates+doc.counts.unmapped,doc.counts.total_source);
+ for(const b of doc.bindings){const p=require("../"+b.place_payload).place;assert.equal(p.id,b.place_id);assert.equal(p.name,b.place_name);assert.equal(p.address.city,b.city);assert.ok(p.address.street&&p.address.number);}
+ assert.equal(doc.runtime_enabled,false);assert.equal(doc.canonical_event_creation,false);
+});
