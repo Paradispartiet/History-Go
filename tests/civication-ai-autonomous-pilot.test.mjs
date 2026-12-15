@@ -150,3 +150,29 @@ test('9D-8 108 separate pantries balance purchases, consumption and accounts',()
  assert.ok(ids.every(id=>t.profiles[id].pantry.stock.grain===1&&reconcileEconomy(t,id).ok));
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),756000);
 });
+
+test('9D-8 two-day food inventory conserves portions and resets daily grocery ceiling',()=>{
+ const a=advancePilot(pantryFixture().state,1440),b=advancePilot(a,2700),id='npc:0';
+ const bought=groceryMem(b,id),used=consumedMem(b,id);
+ assert.equal(bought.length,2);assert.deepEqual(bought.map(m=>m.day),[0,1]);
+ assert.equal(used.length,6);assert.equal(b.profiles[id].pantry.stock.grain,1);
+ assert.equal(1+bought.reduce((n,m)=>n+m.units.grain,0)-used.reduce((n,m)=>n+m.units.grain,0),b.profiles[id].pantry.stock.grain);
+ assert.equal(reconcileEconomy(b,id).spentOre,14000);assert.ok(reconcileEconomy(b,id).ok);
+});
+test('9D-8 households with different opening stock do not share purchases or debit',()=>{
+ const {c,profiles}=pantryFixture(2),a='npc:0',b='npc:1';
+ profiles[b].pantryPolicy.openingStock.grain=5;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(groceryMem(t,a).length,1);assert.equal(groceryMem(t,b).length,0);
+ assert.equal(t.profiles[a].pantry.stock.grain,1);assert.equal(t.profiles[b].pantry.stock.grain,2);
+ assert.equal(reconcileEconomy(t,a).spentOre,7000);assert.equal(reconcileEconomy(t,b).spentOre,0);
+ assert.ok(reconcileEconomy(t,a).ok&&reconcileEconomy(t,b).ok);
+});
+test('9D-8 oversized and unknown ingredient baskets fail closed',()=>{
+ for(const basket of [{grain:7},{unknown:3}]){
+  const {c,profiles}=pantryFixture(),id='npc:0';c.catalog.shop.groceryBasket.units=basket;
+  const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+  assert.equal(groceryMem(t,id).length,0);assert.equal(t.profiles[id].pantry.stock.grain,0);
+  assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
