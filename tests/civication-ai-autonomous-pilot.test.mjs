@@ -451,3 +451,41 @@ test('9D-12 54 weekly customs yield 108 completed recurring-dinner memories and 
  assert.equal(ids.flatMap(id=>hostedMem(t,id)).filter(m=>m.traditionWeekday===4).length,108);
  assert.ok(ids.every(id=>weeklyDinnerTraditions(t,id)[0].completedWeeks===3&&reconcileEconomy(t,id).ok));
 });
+
+function competingGuest(s){
+ const host='host:0',guest='guest:0',other='alternate:0',place='alternate-home:0';
+ s.calendar.places[place]={opening:[[0,10080]],capacity:1};
+ s.calendar.agents[other]={...s.calendar.agents[guest],homeId:place,placeId:place,memory:[]};
+ s.profiles[other]=JSON.parse(JSON.stringify(s.profiles[guest]));
+ s.economy.accounts[other]=JSON.parse(JSON.stringify(s.economy.accounts[guest]));
+ s.calendar.routes.push({id:'alternate-out',from:place,to:'home:0',mode:'walk',minutes:10,costOre:500},{id:'alternate-back',from:'home:0',to:place,mode:'walk',minutes:10,costOre:500});
+ for(const [a,b] of [[host,other],[other,host]])s.social.edges[JSON.stringify([a,b])]={from:a,to:b,events:[{id:'alternate-prior',minute:s.calendar.minute-1440,step:.5}]};
+ return other;
+}
+test('9D-12 due bilateral weekly custom takes precedence over a stronger alternate acquaintance',()=>{
+ const s=traditionFixture(),other=competingGuest(s),n=s.calendar.minute;
+ assert.ok(relationship(s,'host:0',other).trust>relationship(s,'host:0','guest:0').trust);
+ const t=advancePilot(s,n+120);
+ assert.ok(t.calendar.bookings[0].members.includes('guest:0'));
+ assert.ok(!t.calendar.bookings[0].members.includes(other));
+ assert.equal(hostedMem(t,'host:0').at(-1).traditionWeekday,4);
+ const u=traditionFixture(),alt=competingGuest(u);
+ delete u.profiles['guest:0'].hostingPolicy.autonomous.weeklyTraditions;
+ const v=advancePilot(u,n+120);
+ assert.ok(v.calendar.bookings[0].members.includes(alt));
+});
+test('9D-12 stale weekly memories expire without creating a future commitment',()=>{
+ const s=traditionFixture();
+ for(const a of Object.values(s.calendar.agents))for(const m of a.memory)m.minute-=35*1440;
+ assert.equal(weeklyDinnerTraditions(s,'host:0').length,0);
+ assert.equal(s.calendar.bookings.length,0);
+});
+test('9D-11 reciprocal hosting history wins over trust alone when no tradition is due',()=>{
+ const s=traditionFixture(),alt=competingGuest(s),host='host:0',guest='guest:0';
+ for(const p of Object.values(s.profiles))delete p.hostingPolicy.autonomous.weeklyTraditions;
+ s.calendar.agents[host].memory=[{eventId:'reciprocal-host',kind:'hosted-dinner',role:'guest',hostId:guest,participants:[guest],recipeId:'shared-dinner',placeId:'guest-home:0',minute:s.calendar.minute-7*1440,outcome:'completed'}];
+ s.calendar.agents[guest].memory=[{eventId:'reciprocal-guest',kind:'hosted-dinner',role:'host',hostId:guest,participants:[host],recipeId:'shared-dinner',placeId:'guest-home:0',minute:s.calendar.minute-7*1440,outcome:'completed'}];
+ const t=advancePilot(s,s.calendar.minute+120);
+ assert.ok(t.calendar.bookings[0].members.includes(guest));
+ assert.ok(!t.calendar.bookings[0].members.includes(alt));
+});
