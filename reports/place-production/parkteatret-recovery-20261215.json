@@ -11009,5 +11009,58 @@
     "activation": false,
     "formalTestsRun": false,
     "next": "Verify actual chapter registry and QuizCard asset mapping, stage local lexicon entries after semantic term ownership review, resolve media transfer and register canonical place only after gates."
+  },
+  "phase167": {
+    "date": "2026-12-15",
+    "status": "language_owner_materialized_unregistered",
+    "baseBlob": "febfd211e580515d5816adc24517759327723e57",
+    "lexicon": {
+      "path": "data/leksikon/sprak/places/europe/norway/oslo/parkteatret.json",
+      "commit": "9ab83fb2d7748d9c49685be076ea5f8cf5250824",
+      "blob": "53fdb221399395c54a83535f7dec41a8fe484659",
+      "readbackIdentical": true,
+      "entryCount": 18,
+      "uniqueLocalIds": 18,
+      "uniqueLabels": 18,
+      "unresolvedClaimReferences": 0,
+      "sourceReferences": 30,
+      "additionalLexicalAuthorityReferences": 5,
+      "manualSchemaChecksPassed": true,
+      "formalSchemaValidationRun": false,
+      "globalTermIdsAllocated": 0,
+      "canonicalKnowledgeIdsAllocated": 0,
+      "verificationNote": "Definitions and contextual evidence inherited from phase160; five additional lexical authority references reviewed this turn; remaining source-by-source definition review pending. No new verified_at assertion.",
+      "localScopeAudit": {
+        "manifestPaths": 121,
+        "selectedFilesRead": 12,
+        "entriesInspected": 57,
+        "exactLabelMatches": 0,
+        "scope": "selected relevant Oslo place files only; not exhaustive"
+      },
+      "globalTermAudit": {
+        "registers": 6,
+        "totalRows": 827,
+        "exactLabelMatches": 0,
+        "scope": "exact NFC case-folded labels only; not synonym or exhaustive semantic review"
+      },
+      "registration": {
+        "manifest": "data/leksikon/sprak/manifest.json",
+        "manifestSha": "eb8dd2ba48fdd0529603ac4dbe41247c488a22eb",
+        "registered": false,
+        "reason": "Hold manifest activation until place is registered; do not expose orphaned entries."
+      }
+    },
+    "chapter": {
+      "status": "unresolved",
+      "decision": "No guessed chapter ID added."
+    },
+    "collections": {
+      "status": "unchanged_pending_media_and_identity",
+      "trackCandidates": 20,
+      "releaseCandidates": 9
+    },
+    "formalTestsRun": false,
+    "activation": false,
+    "next": "Resolve remaining lexical source checks, chapter registry, image acquisition and collection identities; register place and lexicon manifests together with generated payload synchronization."
   }
 }
