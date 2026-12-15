@@ -25,6 +25,11 @@ function housingContracts(s){
   const mealIds=pantry?.mealEventIds;
   if(mealIds!==undefined&&(!Array.isArray(mealIds)||mealIds.length>40||new Set(mealIds).size!==mealIds.length||!mealIds.every(id=>typeof id==='string'&&id.trim())))throw Error('Invalid household meal consent');
   const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,...(food?{sharedFood:{weeklyBudgetOre:food.weeklyBudgetOre,...(pantry?{sharedPantry:{custodianId:pantry.custodianId,...(mealIds!==undefined?{mealEventIds:[...mealIds].sort(cmp)}:{})}}:{})}}:{})};
+  const chores=h.chores;
+  if(chores!==undefined){
+   if(chores?.synthetic!==true||!Array.isArray(chores.eventIds)||chores.eventIds.length>40||new Set(chores.eventIds).size!==chores.eventIds.length||!chores.eventIds.every(x=>typeof x==='string'&&x.trim())||!Array.isArray(chores.acceptedEventIds)||new Set(chores.acceptedEventIds).size!==chores.acceptedEventIds.length||!chores.acceptedEventIds.every(x=>chores.eventIds.includes(x))||!money(chores.maxDailyMinutes)||chores.maxDailyMinutes>240||!money(chores.maxWeeklyMinutes)||chores.maxWeeklyMinutes>1680)throw Error('Invalid household chore policy');
+   record.chores={eventIds:[...chores.eventIds].sort(cmp)};
+  }
   const existing=groups.get(h.householdId);
   if(existing&&JSON.stringify(existing)!==JSON.stringify(record))throw Error('Inconsistent shared housing contract');
   groups.set(h.householdId,record);
@@ -52,6 +57,10 @@ function housingContracts(s){
     h.sharedFood.sharedPantry.shelfLifeMinutes=Object.fromEntries(keys.map(k=>[k,p.cookingPolicy.shelfLifeMinutes[k]]));
    }
   }
+  if(h.chores)h.chores.preferences=h.members.map(actorId=>{
+   const q=s.profiles[actorId].economyPolicy.sharedHousing.chores;
+   return {actorId,acceptedEventIds:[...q.acceptedEventIds].sort(cmp),maxDailyMinutes:q.maxDailyMinutes,maxWeeklyMinutes:q.maxWeeklyMinutes};
+  });
   h.shares=shares;
  }
  return result;
