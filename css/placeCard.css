@@ -2493,3 +2493,23 @@ body.hg-app #placeCard #pcPeopleList .pc-person-image-kind{
   font-weight: 800;
   letter-spacing: .015em;
 }
+
+
+/* Dark Contrast V4 — rendered QuizCard only; never recolor bitmap cards. */
+#placeCard .pc-rendered-quiz-card{
+  background:linear-gradient(165deg,#101010,#080808 45%,#080808);
+}
+#placeCard .pc-rendered-quiz-head{
+  border-bottom-color:#f1c84b;
+}
+#placeCard .pc-rendered-quiz-kicker{color:#f1c84b;}
+#placeCard .pc-rendered-quiz-option{
+  background:#101010;border-color:#666;
+}
+#placeCard .pc-rendered-quiz-option-label{
+  background:#f2f0ec;color:#151515;border-color:#f2f0ec;
+}
+#placeCard .pc-rendered-quiz-answer-key{
+  border-top-color:#8797d8;
+}
+#placeCard .pc-rendered-quiz-answer-key strong{color:#b8c7ff;}
