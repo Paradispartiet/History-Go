@@ -10,10 +10,11 @@ test('Sentrum Scene curated Fagverk and source history',()=>{
  assert.ok(place.fagverk.emne_ids.every(x=>x.startsWith('em_musikk_vit_')));assert.ok(place.fagverk.article.every(x=>x.length>350));
  assert.deepEqual(stable(runtime.place.fagverk),stable(place.fagverk));assert.equal(registry.placeLinks.sentrum_scene.status,'curated');assert.equal(place.frontImage,runtime.place.frontImage);
 });
-test('Two historically documented People, no unrelated Rockefeller concert ties',()=>{
- const expected=['ove_bang','inger_sitter'];assert.deepEqual(runtime.people.map(x=>x.id).sort(),expected.slice().sort());
- for(const id of expected){const p=[...byPeople,...artPeople,...people].find(x=>x.id===id);assert.ok(p&&p.places.includes('sentrum_scene')&&p.links?.length);assert.ok(p.links.every(x=>x.url.startsWith('https://')));assert.deepEqual(stable(runtime.people.find(x=>x.id===id)),stable(p));}
- for(const id of ['mari_boine','morten_harket']){const p=people.find(x=>x.id===id);assert.ok(p&&p.places.includes('rockefeller'));assert.ok(!p.places.includes('sentrum_scene'));assert.ok(!runtime.people.some(x=>x.id===id));}
+test('Three documented People, no unrelated Rockefeller concert ties',()=>{
+ const expected=['ove_bang','inger_sitter','aurora'];assert.deepEqual(runtime.people.map(x=>x.id).sort(),expected.slice().sort());
+ for(const id of expected){const p=[...byPeople,...artPeople,...people].find(x=>x.id===id);assert.ok(p&&p.places.includes('sentrum_scene'));const urls=[...(p.links??[]).map(x=>x.url),...(p.source_urls??[])];assert.ok(urls.length>0);assert.ok(urls.every(x=>x.startsWith('https://')));assert.deepEqual(stable(runtime.people.find(x=>x.id===id)),stable(p));}
+ const aurora=people.find(x=>x.id==='aurora');assert.equal(aurora.placeId,'sentrum_scene');assert.match(aurora.popupDesc,/2015.*2019/s);assert.ok(aurora.source_urls.some(u=>u.includes('aftenposten.no/')));assert.ok(aurora.source_urls.some(u=>u.includes('dagsavisen.no/')));
+ for(const id of ['mari_boine','morten_harket','sigrid']){const p=people.find(x=>x.id===id);assert.ok(p&&p.places.includes('rockefeller'));assert.ok(!p.places.includes('sentrum_scene'));assert.ok(!runtime.people.some(x=>x.id===id));}
 });
 test('Fullquiz 30, original ten QuizCards and generated Knowledge links',()=>{
  const qs=quiz.sets.flatMap(x=>x.questions);assert.equal(quiz.sets.length,5);assert.equal(qs.length,30);assert.equal(new Set(qs.map(x=>x.id)).size,30);

@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadNearbyPlacesList", () => loadScriptOnce("dist/web/nearbyPlacesList.js?v=20261127-mobile1"));
     await safeRun("loadNearbyPeopleList", () => loadScriptOnce("dist/web/nearbyPeopleList.js"));
     await safeRun("loadLists", () => loadScriptOnce("js/ui/lists.js"));
-    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20260912-live-surfaces2"));
+    await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20261214-area-v13"));
 
     // persistence.js etter lists.js: saveVisited() kaller renderCollection() (lists.js)
     // og bruker state.js-globalene (personDialogs/peopleCollected/merits). Må være
@@ -122,12 +122,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     // rendres synkront når et sted åpnes, mens Fortellinger har egen async init.
     await safeRun("loadStories", () => loadScriptOnce("js/stories/stories_loader.js"));
     await safeRun("loadBrands", () => loadScriptOnce("js/brands/brands_loader.js"));
-    await safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js"));
+    await Promise.all([
+      safeRun("loadPeoplePortraits", () => loadScriptOnce("js/data/people-portraits.js?v=20261212-people-portraits17")),
+      safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js"))
+    ]);
     await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js"));
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
-    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1"));
+    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261027-about-image-inset1"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
@@ -184,7 +187,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Disse lastes fra app-entry for å slippe å gjøre index.html mer skjør.
     await safeRun("loadBootFast", () => loadScriptOnce("js/boot-fast.js"));
-    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261111-map-clickthrough1"));
+    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1"));
     await safeRun("loadAppRouter", () => loadScriptOnce("js/router/AppRouter.js"));
 
     // Critical boot gjør bare index brukbar: kart + places_index + markører.
@@ -248,7 +251,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadHGDebates", () => loadScriptOnce("js/hgDebates.js"));
     await safeRun("loadHGReads", () => loadScriptOnce("js/hgReads.js"));
     await safeRun("loadQuizAnswerShuffle", () => loadScriptOnce("js/quiz/answer-shuffle.js"));
-    await safeRun("loadQuizzes", () => loadScriptOnce("js/quizzes.js"));
+    await safeRun("loadQuizzes", () => loadScriptOnce("js/quizzes.js?v=20261214-quiz-target1"));
 
     // QuizEngine må bindes til det ekte app-API-et (window.PLACES) FØR routeren
     // kan route til #/quiz; ellers bruker QuizEngine fortsatt default null-API
@@ -307,6 +310,20 @@ function loadScriptOnce(src) {
   if (window.__HG_SCRIPT_PROMISES__[url]) return window.__HG_SCRIPT_PROMISES__[url];
 
   window.__HG_SCRIPT_PROMISES__[url] = new Promise((resolve, reject) => {
+    let settled = false;
+    let timer;
+    const finish = (error, script) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (error) reject(error);
+      else resolve(script);
+    };
+    const fail = () => finish(new Error(`Kunne ikke laste script: ${url}`));
+    timer = setTimeout(() => {
+      finish(new Error(`Tidsavbrudd ved lasting av script: ${url}`));
+    }, 30000);
+
     const existing = Array.from(document.scripts || []).find(script => {
       const attr = script.getAttribute("src") || "";
       if (!attr) return false;
@@ -317,25 +334,30 @@ function loadScriptOnce(src) {
       }
     });
 
+    const loaded = script => {
+      script.dataset.hgLoaded = "1";
+      finish(null, script);
+    };
     if (existing) {
       if (existing.dataset.hgLoaded === "1") {
-        resolve(existing);
+        finish(null, existing);
         return;
       }
-      existing.addEventListener("load", () => resolve(existing), { once: true });
-      existing.addEventListener("error", () => reject(new Error(`Kunne ikke laste script: ${url}`)), { once: true });
+      existing.addEventListener("load", () => loaded(existing), { once: true });
+      existing.addEventListener("error", fail, { once: true });
       return;
     }
 
     const script = document.createElement("script");
     script.src = url;
     script.defer = true;
-    script.onload = () => {
-      script.dataset.hgLoaded = "1";
-      resolve(script);
-    };
-    script.onerror = () => reject(new Error(`Kunne ikke laste script: ${url}`));
-    document.head.appendChild(script);
+    script.onload = () => loaded(script);
+    script.onerror = fail;
+    try {
+      document.head.appendChild(script);
+    } catch (error) {
+      finish(error);
+    }
   });
 
   return window.__HG_SCRIPT_PROMISES__[url];

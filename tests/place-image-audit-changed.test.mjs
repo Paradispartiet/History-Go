@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isImageOptionalMicroPlace, isPlaceImageNeutralJsonChange, isPlaceScopeOnlyJsonChange } from '../scripts/lib/place-image-change-classifier.mjs';
+import { isImageOptionalMicroPlace, isPlaceGeographyOnlyJsonChange as geo, isPlaceImageNeutralJsonChange, isPlaceScopeOnlyJsonChange } from '../scripts/lib/place-image-change-classifier.mjs';
 
 test('ren top-level placeScope-metadata klassifiseres som scope-only', () => {
   assert.equal(isPlaceScopeOnlyJsonChange(
@@ -77,4 +77,34 @@ test('bare canonical Micro Places kan mangle bilde i changed-porten', () => {
     placeTier: 'standard',
     micro_place_profile: { schema: 'history_go_micro_place_profile_v1' },
   }), false);
+});
+
+const a = { id:'x',lat:59,lon:10,title:'Sted',image:'card.webp' };
+const b = { ...a,lon:10.1,coordSource:'Kartverket',sourceProvider:'official_address',sourceObjectId:'123',coordType:'address_point' };
+const addr = { city:'Oslo',country:'NO',number:'1',postcode:'0150',street:'Gata' };
+const options = { allowNewAddress:true };
+test('bare geografisk flytting, med gyldig par og kilde', () => {
+  assert.equal(geo(a,b),true);
+  for (const c of [a,{...b,lon:181},{...b,lat:'59'},{...b,sourceObjectId:''},{...b,coordSource:''}])
+    assert.equal(geo(a,c),false);
+});
+test('ingen innholds-, identitets-, radius- eller bildeendringer', () => {
+  for (const extra of [{title:'Nytt'},{desc:'Ny tekst'},{image:undefined},{image:'new.webp'},{cardImage:'replace.webp'},{id:'ny'},{r:5},{city:'Oslo'}])
+    assert.equal(geo(a,{...b,...extra}, options),false);
+  assert.equal(geo(undefined,b),false);
+  assert.equal(geo(null,b),false);
+});
+test('batch med uendret søsken godtas, men ikke ny plass eller endret søsken', () => {
+  const sibling={...a,id:'s'};
+  assert.equal(geo([a,sibling],[b,sibling]),true);
+  assert.equal(geo([a,sibling],[b,{...sibling,desc:'Endret'}]),false);
+  assert.equal(geo([a],[b,sibling]),false);
+  assert.equal(geo({places:[a],v:1},{places:[b],v:2}),false);
+});
+test('besøksadresse er eget valg; ikke erstatning, vilkårlig kilde eller ekstranøkler', () => {
+  assert.equal(geo(a,{...b,address:addr}),false);
+  assert.equal(geo(a,{...b,address:addr},options),true);
+  assert.equal(geo(a,{...b,address:{...addr,image:'hidden.webp'}},options),false);
+  assert.equal(geo(a,{...b,address:addr,sourceProvider:'manual_research'},options),false);
+  assert.equal(geo({...a,address:{...addr,number:'2'}},{...b,address:addr},options),false);
 });

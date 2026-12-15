@@ -98,6 +98,19 @@ function renderPlaceCardPhotoCaption(host, metadata) {
  */
 
 
+/**
+ * Lighten the canonical badge's primary color for dark editorial surfaces.
+ * Reject arbitrary CSS and use the stylesheet's neutral gold for unknown badges.
+ * @param {unknown} raw
+ * @returns {string}
+ */
+function placeCardEditorialBadgeAccent(raw) {
+  const match = /^#([0-9a-f]{6})$/i.exec(String(raw ?? "").trim());
+  if (!match) return "";
+  const rgb = match[1].match(/.{2}/g) || [];
+  return "#" + rgb.map(part => Math.round(153 + .4 * parseInt(part, 16)).toString(16).padStart(2, "0")).join("");
+}
+
 function escapePlaceCardHTML(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -371,7 +384,8 @@ function mergePlaceIntoPlaces(placeId, patch) {
   if (!patch || typeof patch !== "object") return null;
   const placesArr = Array.isArray(window.PLACES) ? window.PLACES : [];
   const idx = placesArr.findIndex((p) => String(p?.id || "").trim() === String(placeId || "").trim());
-  const merged = idx >= 0 ? ({ ...placesArr[idx], ...patch }) : patch;
+  const payload = idx >= 0 ? (window.HGPlaceOpen?.mergeIndexedGeography?.(patch) || patch) : patch;
+  const merged = idx >= 0 ? ({ ...placesArr[idx], ...payload }) : payload;
   if (idx >= 0) placesArr[idx] = merged;
   return merged;
 }
@@ -1653,6 +1667,13 @@ if (!card) return;
     : (typeof window.HGMap?.getCoordinateTrust === "function" ? window.HGMap.getCoordinateTrust(place) : (place.coordinateTrust || "unknown"));
   place.coordinateTrust = coordinateTrust;
   if (card) card.dataset.coordinateTrust = String(coordinateTrust || "unknown");
+
+  // The reused card must never retain the preceding place's badge color.
+  if (card) {
+    const editorialAccent = placeCardEditorialBadgeAccent(getBadgeForPlace(place, getBadgesSource())?.color);
+    if (editorialAccent) card.style.setProperty("--pc-editorial-badge-accent", editorialAccent);
+    else card.style.removeProperty("--pc-editorial-badge-accent");
+  }
 
   const categoryLabel = (window.CATEGORY_LIST || []).find(c => String(c?.id || "").trim() === String(place.category || "").trim())?.name || place.category || "";
   const sportProfile = /** @type {any} */ ((place?.category === "sport" && place?.sport_profile && typeof place.sport_profile === "object") ? place.sport_profile : null);
