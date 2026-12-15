@@ -1,0 +1,454 @@
+{
+  "schema": "akerselva_coordinate_radius_preflight_v1",
+  "date": "2026-12-15",
+  "baseline": "8400ef09d181cea7f215edef63f708210b7b6de3",
+  "classification": "K0 numerical preflight; no verified status or radius edits",
+  "sources": [
+    "docs/coordinates/coordinate-source-contract-v1.md",
+    "docs/coordinates/coordinate-control-protocol.md",
+    "docs/research/akerselva-nine-sites-20261210/geometry.json",
+    "data/places/places_index.json",
+    "js/visits/physicalVisits.ts"
+  ],
+  "indexRows": 1538,
+  "method": "Exact source geometry comparison, ray-cast marker containment, Haversine distance with R=6371000m. Marker-to-marker distances only, not runtime geometry targets or path distance. Typed gate has 150m fallback unless target overrides. Proposed radii follow local comparison values, not approved. Nearby marker overlap alone does not imply wrong identity or a security defect.",
+  "rows": [
+    {
+      "id": "sagene_kirke",
+      "sourceObjectId": "geonorge-adresser-v1:0301:11225:17",
+      "sourceGeometryId": "osm-way:113519280",
+      "coordStatus": "needs_manual_visual_qa",
+      "marker": {
+        "lat": 59.937711002027385,
+        "lon": 10.75279567660794
+      },
+      "sourceGeometryEqual": true,
+      "markerInsidePolygon": true,
+      "markerToCentroidM": 19.3,
+      "maxVertexDistanceM": 44,
+      "explicitRadiusM": null,
+      "typedGateFallbackM": 150,
+      "proposedRadiusM": 60,
+      "proposedScope": "Address-marker vicinity; verify publicly accessible approach.",
+      "nearestActive": [
+        {
+          "id": "lesekiosk_71_sagene_kirke",
+          "name": "Lesekiosk 71 – Sagene kirke",
+          "distanceM": 42.2,
+          "radiusM": 45
+        },
+        {
+          "id": "lesekiosk_70_sagene_kirke",
+          "name": "Lesekiosk 70 – Sagene kirke",
+          "distanceM": 42.8,
+          "radiusM": 45
+        },
+        {
+          "id": "sagene",
+          "name": "Sagene",
+          "distanceM": 192.5,
+          "radiusM": 550
+        },
+        {
+          "id": "myralokka",
+          "name": "Myraløkka",
+          "distanceM": 366.6,
+          "radiusM": 200
+        },
+        {
+          "id": "bjoelsenparken_elvenaer",
+          "name": "Advokat Dehlis plass – grøntarealet",
+          "distanceM": 375.8,
+          "radiusM": 160
+        }
+      ],
+      "neighborMarkersWithinFallback": [
+        "lesekiosk_71_sagene_kirke",
+        "lesekiosk_70_sagene_kirke"
+      ],
+      "neighborMarkersWithinProposal": [
+        "lesekiosk_71_sagene_kirke",
+        "lesekiosk_70_sagene_kirke"
+      ],
+      "nearestOtherCandidate": {
+        "id": "bjoelsen_skole",
+        "distanceM": 329.2
+      },
+      "decision": "proposal_only_pending_visual_and_runtime_check"
+    },
+    {
+      "id": "bentsebrua",
+      "sourceObjectId": "osm-way:381743815",
+      "sourceGeometryId": "osm-way:381743815",
+      "coordStatus": "needs_manual_visual_qa",
+      "marker": {
+        "lat": 59.93664524394711,
+        "lon": 10.761292162547496
+      },
+      "sourceGeometryEqual": true,
+      "markerInsidePolygon": true,
+      "markerToCentroidM": 0,
+      "maxVertexDistanceM": 21,
+      "explicitRadiusM": null,
+      "typedGateFallbackM": 150,
+      "proposedRadiusM": 45,
+      "proposedScope": "Bridge marker; verify accessible pedestrian path; never require entering traffic.",
+      "nearestActive": [
+        {
+          "id": "myrens_verksted",
+          "name": "Myrens Verksted",
+          "distanceM": 245.6,
+          "radiusM": 180
+        },
+        {
+          "id": "lilleborg_fabrikker",
+          "name": "Lilleborg Fabrikker",
+          "distanceM": 262.4,
+          "radiusM": 140
+        },
+        {
+          "id": "det_andre_teatret_intimscenen",
+          "name": "Det Andre Teatret – Intimscenen",
+          "distanceM": 281.9,
+          "radiusM": 60
+        },
+        {
+          "id": "myralokka",
+          "name": "Myraløkka",
+          "distanceM": 293.5,
+          "radiusM": 200
+        },
+        {
+          "id": "sagene",
+          "name": "Sagene",
+          "distanceM": 295.6,
+          "radiusM": 550
+        }
+      ],
+      "neighborMarkersWithinFallback": [],
+      "neighborMarkersWithinProposal": [],
+      "nearestOtherCandidate": {
+        "id": "bjoelsen_skole",
+        "distanceM": 343
+      },
+      "decision": "proposal_only_pending_visual_and_runtime_check"
+    },
+    {
+      "id": "grunerbrua",
+      "sourceObjectId": "osm-way:381749950",
+      "sourceGeometryId": "osm-way:381749950",
+      "coordStatus": "needs_manual_visual_qa",
+      "marker": {
+        "lat": 59.921144659142755,
+        "lon": 10.753954691060494
+      },
+      "sourceGeometryEqual": true,
+      "markerInsidePolygon": true,
+      "markerToCentroidM": 0,
+      "maxVertexDistanceM": 17,
+      "explicitRadiusM": null,
+      "typedGateFallbackM": 150,
+      "proposedRadiusM": 45,
+      "proposedScope": "Bridge marker; verify accessible pedestrian path; never require entering traffic.",
+      "nearestActive": [
+        {
+          "id": "dansens_hus_oslo",
+          "name": "Dansens Hus",
+          "distanceM": 82.5,
+          "radiusM": 60
+        },
+        {
+          "id": "bitraf",
+          "name": "Bitraf",
+          "distanceM": 109.4,
+          "radiusM": 70
+        },
+        {
+          "id": "blaa",
+          "name": "Blå",
+          "distanceM": 125.9,
+          "radiusM": 90
+        },
+        {
+          "id": "elvestrekning_bla_brenneriveien",
+          "name": "Elvestrekning ved Blå (Brenneriveien)",
+          "distanceM": 133.6,
+          "radiusM": 130
+        },
+        {
+          "id": "xray_ungdomskulturhus",
+          "name": "X-Ray Ungdomskulturhus",
+          "distanceM": 142.1,
+          "radiusM": 60
+        }
+      ],
+      "neighborMarkersWithinFallback": [
+        "dansens_hus_oslo",
+        "bitraf",
+        "blaa",
+        "elvestrekning_bla_brenneriveien",
+        "xray_ungdomskulturhus",
+        "snublestein_rebekka_blatt_nordre_gate_13"
+      ],
+      "neighborMarkersWithinProposal": [],
+      "nearestOtherCandidate": {
+        "id": "sagene_folkebad",
+        "distanceM": 1177.9
+      },
+      "decision": "proposal_only_pending_visual_and_runtime_check"
+    },
+    {
+      "id": "voyenbrua",
+      "sourceObjectId": "osm-way:381743821",
+      "sourceGeometryId": "osm-way:381743821",
+      "coordStatus": "needs_manual_visual_qa",
+      "marker": {
+        "lat": 59.93329249695834,
+        "lon": 10.757323827471751
+      },
+      "sourceGeometryEqual": true,
+      "markerInsidePolygon": true,
+      "markerToCentroidM": 0,
+      "maxVertexDistanceM": 28,
+      "explicitRadiusM": null,
+      "typedGateFallbackM": 150,
+      "proposedRadiusM": 45,
+      "proposedScope": "Bridge marker; verify accessible pedestrian path; never require entering traffic.",
+      "nearestActive": [
+        {
+          "id": "glads_molle",
+          "name": "Glads mølle",
+          "distanceM": 163.3,
+          "radiusM": 60
+        },
+        {
+          "id": "myrens_verksted",
+          "name": "Myrens Verksted",
+          "distanceM": 190.5,
+          "radiusM": 180
+        },
+        {
+          "id": "voienvolden",
+          "name": "Voienvolden",
+          "distanceM": 191.1,
+          "radiusM": 60
+        },
+        {
+          "id": "voien_gard_voienvolden",
+          "name": "Vøienvolden gård",
+          "distanceM": 191.1,
+          "radiusM": 60
+        },
+        {
+          "id": "myralokka",
+          "name": "Myraløkka",
+          "distanceM": 207.9,
+          "radiusM": 200
+        }
+      ],
+      "neighborMarkersWithinFallback": [],
+      "neighborMarkersWithinProposal": [],
+      "nearestOtherCandidate": {
+        "id": "sagene_folkebad",
+        "distanceM": 236
+      },
+      "decision": "proposal_only_pending_visual_and_runtime_check"
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "sourceObjectId": "geonorge-adresser-v1:0301:16161:58A",
+      "sourceGeometryId": "osm-way:93760504",
+      "coordStatus": "needs_manual_visual_qa",
+      "marker": {
+        "lat": 59.93852350287825,
+        "lon": 10.767490956666187
+      },
+      "sourceGeometryEqual": true,
+      "markerInsidePolygon": true,
+      "markerToCentroidM": 11.3,
+      "maxVertexDistanceM": 32,
+      "explicitRadiusM": null,
+      "typedGateFallbackM": 150,
+      "proposedRadiusM": 60,
+      "proposedScope": "Address-marker vicinity; verify publicly accessible approach.",
+      "nearestActive": [
+        {
+          "id": "det_andre_teatret",
+          "name": "Det Andre Teatret",
+          "distanceM": 121.2,
+          "radiusM": 60
+        },
+        {
+          "id": "det_andre_teatret_intimscenen",
+          "name": "Det Andre Teatret – Intimscenen",
+          "distanceM": 133.4,
+          "radiusM": 60
+        },
+        {
+          "id": "lilleborg_fabrikker",
+          "name": "Lilleborg Fabrikker",
+          "distanceM": 165.3,
+          "radiusM": 140
+        },
+        {
+          "id": "bjoelsenfossen",
+          "name": "Bjølsenfossen",
+          "distanceM": 275.9,
+          "radiusM": 150
+        },
+        {
+          "id": "torshovparken",
+          "name": "Torshovparken",
+          "distanceM": 394,
+          "radiusM": 190
+        }
+      ],
+      "neighborMarkersWithinFallback": [
+        "det_andre_teatret",
+        "det_andre_teatret_intimscenen"
+      ],
+      "neighborMarkersWithinProposal": [],
+      "nearestOtherCandidate": {
+        "id": "bentsebrua",
+        "distanceM": 403.5
+      },
+      "decision": "proposal_only_pending_visual_and_runtime_check"
+    },
+    {
+      "id": "bjoelsen_skole",
+      "sourceObjectId": "geonorge-adresser-v1:0301:14622:172",
+      "sourceGeometryId": "osm-way:609820918",
+      "coordStatus": "needs_manual_visual_qa",
+      "marker": {
+        "lat": 59.9392149946785,
+        "lon": 10.757886974915783
+      },
+      "sourceGeometryEqual": true,
+      "markerInsidePolygon": true,
+      "markerToCentroidM": 47.8,
+      "maxVertexDistanceM": 120,
+      "explicitRadiusM": null,
+      "typedGateFallbackM": 150,
+      "proposedRadiusM": 60,
+      "proposedScope": "Public-facing address point only, not whole school grounds; verify public accessibility before activation.",
+      "nearestActive": [
+        {
+          "id": "bjoelsenparken_elvenaer",
+          "name": "Advokat Dehlis plass – grøntarealet",
+          "distanceM": 57.6,
+          "radiusM": 160
+        },
+        {
+          "id": "sagene",
+          "name": "Sagene",
+          "distanceM": 242.7,
+          "radiusM": 550
+        },
+        {
+          "id": "lesekiosk_76_hjemmets_kolonihager",
+          "name": "Lesekiosk 76 – Hjemmets kolonihager",
+          "distanceM": 270,
+          "radiusM": 45
+        },
+        {
+          "id": "lesekiosk_70_sagene_kirke",
+          "name": "Lesekiosk 70 – Sagene kirke",
+          "distanceM": 322.9,
+          "radiusM": 45
+        },
+        {
+          "id": "lesekiosk_71_sagene_kirke",
+          "name": "Lesekiosk 71 – Sagene kirke",
+          "distanceM": 324.2,
+          "radiusM": 45
+        }
+      ],
+      "neighborMarkersWithinFallback": [
+        "bjoelsenparken_elvenaer"
+      ],
+      "neighborMarkersWithinProposal": [
+        "bjoelsenparken_elvenaer"
+      ],
+      "nearestOtherCandidate": {
+        "id": "sagene_kirke",
+        "distanceM": 329.2
+      },
+      "decision": "proposal_only_pending_visual_and_runtime_check"
+    },
+    {
+      "id": "sagene_folkebad",
+      "sourceObjectId": "geonorge-adresser-v1:0301:16161:3",
+      "sourceGeometryId": "osm-way:113509471",
+      "coordStatus": "needs_manual_visual_qa",
+      "marker": {
+        "lat": 59.9314009804829,
+        "lon": 10.759245082930647
+      },
+      "sourceGeometryEqual": true,
+      "markerInsidePolygon": true,
+      "markerToCentroidM": 4.2,
+      "maxVertexDistanceM": 22,
+      "explicitRadiusM": null,
+      "typedGateFallbackM": 150,
+      "proposedRadiusM": 45,
+      "proposedScope": "Address-marker vicinity; verify publicly accessible approach.",
+      "nearestActive": [
+        {
+          "id": "sagene_skole",
+          "name": "Sagene skole",
+          "distanceM": 68,
+          "radiusM": 60
+        },
+        {
+          "id": "oscar_braaten_statuen",
+          "name": "Oskar Braaten-bysten",
+          "distanceM": 88.9,
+          "radiusM": 45
+        },
+        {
+          "id": "sagene_festivitetshus",
+          "name": "Sagene festivitetshus",
+          "distanceM": 89.7,
+          "radiusM": 60
+        },
+        {
+          "id": "glads_molle",
+          "name": "Glads mølle",
+          "distanceM": 91.3,
+          "radiusM": 60
+        },
+        {
+          "id": "voienfossen",
+          "name": "Vøyenfallene",
+          "distanceM": 96.6,
+          "radiusM": 180
+        }
+      ],
+      "neighborMarkersWithinFallback": [
+        "sagene_skole",
+        "oscar_braaten_statuen",
+        "sagene_festivitetshus",
+        "glads_molle",
+        "voienfossen",
+        "honse_lovisas_hus",
+        "beierbrua",
+        "ovre_foss",
+        "ringnes_bryggeri"
+      ],
+      "neighborMarkersWithinProposal": [],
+      "nearestOtherCandidate": {
+        "id": "voyenbrua",
+        "distanceM": 236
+      },
+      "decision": "proposal_only_pending_visual_and_runtime_check"
+    }
+  ],
+  "limits": [
+    "No new external source or satellite visual inspection; stored source evidence used.",
+    "No live GPS/check-in or runtime distance-target verification. No canonical radius or coordinate status changed.",
+    "School boundary extends beyond proposed radius intentionally; inspect public-facing approach, do not require accessing school grounds.",
+    "Existing neighboring place radii may overlap even with tighter candidates; manual scope check remains.",
+    "Current disposable CI continues without interruption."
+  ],
+  "publicationAllowed": false
+}
