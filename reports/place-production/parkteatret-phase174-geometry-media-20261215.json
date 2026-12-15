@@ -1,0 +1,83 @@
+{
+  "schema": "parkteatret_geometry_media_review_v1",
+  "phase": 174,
+  "date": "2026-12-15",
+  "baseCommit": "9aeb60b6f8c98a996eb70780441b18c74440bb0d",
+  "place": {
+    "path": "data/places/musikk/oslo/places_musikk/parkteatret.json",
+    "baseBlob": "8635d7801958c106319aea9cd0b8850538aa48ca",
+    "old": {
+      "lat": 59.9238,
+      "lon": 10.7585
+    },
+    "new": {
+      "lat": 59.9236202,
+      "lon": 10.7583527
+    },
+    "displacementMeters": 21.612301253938647,
+    "visitRadiusUnchanged": 100,
+    "source": {
+      "url": "https://www.openstreetmap.org/node/838853686",
+      "id": "838853686",
+      "version": 6,
+      "checkDate": "2026-10-12",
+      "name": "Parkteatret Scene",
+      "tag": "amenity=theatre"
+    },
+    "address": {
+      "source": "https://www.parkteatret.no/s",
+      "value": "Olaf Ryes plass 11, 0552 Oslo",
+      "note": "English page differs on postcode (0562); selected Norwegian venue page postcode. Official address coordinate API not accessible."
+    },
+    "crossChecks": [
+      {
+        "source": "https://www.wikidata.org/wiki/Q7138730",
+        "coordinate": {
+          "lat": 59.92352777777778,
+          "lon": 10.758330555555556
+        },
+        "deltaMeters": 10.350705740609728,
+        "note": "Imported from English Wikipedia; secondary comparison, not independent ground survey."
+      },
+      {
+        "source": "https://commons.wikimedia.org/wiki/Category:Parkteatret,_Oslo",
+        "coordinate": {
+          "lat": 59.923488,
+          "lon": 10.756133
+        },
+        "deltaMeters": 124.56518870642111,
+        "decision": "Reject discrepant category object coordinate as place marker."
+      }
+    ],
+    "heritageIdentifier": {
+      "id": "166075",
+      "url": "https://www.kulturminnesok.no/kart/?id=166075",
+      "note": "Map interface retrieved; heritage geometry not extracted."
+    },
+    "validation": "Direct source read; no field survey or formal runtime tests."
+  },
+  "media": {
+    "downloadAttempt": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
+      "result": "curl exit 6: could not resolve host",
+      "filesImported": 0
+    },
+    "newIndependentCandidate": {
+      "file": "Parkteatret.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Parkteatret.jpg",
+      "creator": "Jan-Tore Egge",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dateTaken": "2009-12-13",
+      "width": 3072,
+      "height": 2304,
+      "reportedBytes": 1282354,
+      "reportedSha1": "5c3dccc25ddaa3f4528f7b85e59d616d29ead4f7",
+      "status": "metadata_reviewed_bytes_not_imported",
+      "intendedUse": "Independent documentary image candidate; inspect subject/framing before assigning hero or portrait."
+    },
+    "decision": "Do not use missing local asset paths or fabricate documentary images."
+  },
+  "activation": false,
+  "formalTestsRun": false
+}
