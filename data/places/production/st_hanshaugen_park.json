@@ -25,8 +25,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "82675bd9a92b7f7993feedf420e7d460cb448dc7f255dcda33ba679d05a6ab22",
-    "popupDesc": "b2f1462d63cc520002e031fc3adff6fee49c7e77adcaabde9390fe2f29f8899a"
+    "desc": "9dbcf3c1cd5efe5e02706cc897fb423cadb4c09b085f395a33296d36b8de8da9",
+    "popupDesc": "326e6d9089e0d318727c58cbc6c70a8a08a978e7e472421e905f10e4af0b1d57"
   },
   "claims": [
     {
@@ -38,19 +38,19 @@
       ],
       "sourceLocation": "Om St. Hanshaugen og Oslos første kommunale park",
       "sourceType": "primary",
-      "verifiedAt": "2026-08-23",
+      "verifiedAt": "2026-12-01",
       "status": "verified",
       "claimKind": "strong",
       "evidenceMode": "explicit",
-      "temporalStatus": "current"
+      "temporalStatus": "historical"
     },
     {
       "id": "claim_sth_chronology",
-      "claim": "Mærrahaugen, feiringen, Frølich, treplantingen og kommunens overtakelse dokumenterer den trinnvise overgangen til park.",
+      "claim": "Haugen var en naken fjellknaus i Christianias bymark, brukt til eksersis og hestebeite; hestegraven ga navnet Mærrahaugen. Sankthansfeiringen ble flyttet fra Ruseløkkbakken i 1817 for å beskytte trebebyggelsen; navnet kom på bykart i 1830-årene. Inngjerding og planting ble bestemt i 1855, Frølich plantet først, Christiania Byes Vel plantet 1275 trær i 1865 og kommunen overtok i 1867.",
       "sourceUrl": "https://oslobyleksikon.no/side/Sankt_Hanshaugen",
       "sourceLocation": "Historikk fram til kommunal parklegging",
       "sourceType": "institutional",
-      "verifiedAt": "2026-08-23",
+      "verifiedAt": "2026-12-01",
       "status": "verified",
       "claimKind": "ordinary",
       "evidenceMode": "explicit",
@@ -58,11 +58,11 @@
     },
     {
       "id": "claim_sth_infrastructure",
-      "claim": "Reservoaret, speilbassenget og tårnhuset med geometrisk værvarsling er dokumenterte anlegg på toppen.",
+      "claim": "Reservoaret ble anlagt 1872–75, oppsynsmannsboligen med 14 meter høyt tårn stod ferdig i 1875, og værtegnene viste pent vær med trekant og regn med firkant. Reservoaret ble overdekket i 1960-årene med speilbasseng over.",
       "sourceUrl": "https://oslobyleksikon.no/side/Sankt_Hanshaugen",
       "sourceLocation": "Avsnittene om reservoar og oppsynsmannsbolig",
       "sourceType": "institutional",
-      "verifiedAt": "2026-08-23",
+      "verifiedAt": "2026-12-01",
       "status": "verified",
       "claimKind": "ordinary",
       "evidenceMode": "explicit",
@@ -70,17 +70,40 @@
     },
     {
       "id": "claim_sth_attraction",
-      "claim": "Hasselbakken, underholdning og dyr gjorde parken til attraksjon; restaurantbygningen brant i 1936.",
-      "sourceUrl": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/st-hanshaugen/",
+      "claim": "Parken ble et utfartssted med servering, musikk og dyrehold. Hasselbakken brant i 1936 og ble ikke gjenreist.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Sankt_Hanshaugen",
       "independentSourceUrls": [
-        "https://oslobyleksikon.no/side/Parker_og_gr%C3%B8ntanlegg",
-        "https://oslobyleksikon.no/side/Branner"
+        "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/st-hanshaugen/"
       ],
-      "sourceLocation": "Parkhistorie og kontroll mot park-/brannoppslag",
-      "sourceType": "primary",
-      "verifiedAt": "2026-08-23",
+      "sourceLocation": "Avsnittene om musikkpaviljong, Hasselbakken og menasjeri",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-01",
       "status": "verified",
       "claimKind": "strong",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_sth_medallion",
+      "claim": "Gustav Lærum utførte medaljongen av stadsingeniør Oluf Martin Andersen ved speilbassenget.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Sankt_Hanshaugen",
+      "sourceLocation": "Avsnittet om reservoaret og inntaksbygningen",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-01",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "explicit",
+      "temporalStatus": "historical"
+    },
+    {
+      "id": "claim_sth_monument",
+      "claim": "Brynjulf Bergsliens statue av Peter Christen Asbjørnsen er plassert nedenfor bassenget.",
+      "sourceUrl": "https://oslobyleksikon.no/side/Sankt_Hanshaugen",
+      "sourceLocation": "Avsnittet om parkens skulpturer",
+      "sourceType": "institutional",
+      "verifiedAt": "2026-12-01",
+      "status": "verified",
+      "claimKind": "ordinary",
       "evidenceMode": "explicit",
       "temporalStatus": "historical"
     }
@@ -90,14 +113,27 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_sth_infrastructure"
+          "claim_sth_chronology"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_sth_identity",
+          "claim_sth_chronology"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claimIds": [
+          "claim_sth_identity",
+          "claim_sth_chronology"
         ]
       }
     ],
@@ -105,87 +141,79 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 3,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 4,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 5,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 6,
         "claimIds": [
-          "claim_sth_infrastructure"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 7,
         "claimIds": [
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 8,
         "claimIds": [
-          "claim_sth_identity"
+          "claim_sth_chronology"
         ]
       },
       {
         "sentence": 9,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_infrastructure"
         ]
       },
       {
         "sentence": 10,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_infrastructure"
         ]
       },
       {
         "sentence": 11,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_infrastructure"
         ]
       },
       {
         "sentence": 12,
         "claimIds": [
-          "claim_sth_chronology",
-          "claim_sth_identity"
+          "claim_sth_attraction"
         ]
       },
       {
         "sentence": 13,
         "claimIds": [
-          "claim_sth_infrastructure"
+          "claim_sth_attraction"
         ]
       },
       {
@@ -197,109 +225,13 @@
       {
         "sentence": 15,
         "claimIds": [
-          "claim_sth_infrastructure"
+          "claim_sth_medallion"
         ]
       },
       {
         "sentence": 16,
         "claimIds": [
-          "claim_sth_infrastructure"
-        ]
-      },
-      {
-        "sentence": 17,
-        "claimIds": [
-          "claim_sth_infrastructure"
-        ]
-      },
-      {
-        "sentence": 18,
-        "claimIds": [
-          "claim_sth_infrastructure"
-        ]
-      },
-      {
-        "sentence": 19,
-        "claimIds": [
-          "claim_sth_infrastructure"
-        ]
-      },
-      {
-        "sentence": 20,
-        "claimIds": [
-          "claim_sth_infrastructure"
-        ]
-      },
-      {
-        "sentence": 21,
-        "claimIds": [
-          "claim_sth_identity"
-        ]
-      },
-      {
-        "sentence": 22,
-        "claimIds": [
-          "claim_sth_attraction"
-        ]
-      },
-      {
-        "sentence": 23,
-        "claimIds": [
-          "claim_sth_identity"
-        ]
-      },
-      {
-        "sentence": 24,
-        "claimIds": [
-          "claim_sth_attraction"
-        ]
-      },
-      {
-        "sentence": 25,
-        "claimIds": [
-          "claim_sth_attraction"
-        ]
-      },
-      {
-        "sentence": 26,
-        "claimIds": [
-          "claim_sth_attraction"
-        ]
-      },
-      {
-        "sentence": 27,
-        "claimIds": [
-          "claim_sth_identity"
-        ]
-      },
-      {
-        "sentence": 28,
-        "claimIds": [
-          "claim_sth_identity"
-        ]
-      },
-      {
-        "sentence": 29,
-        "claimIds": [
-          "claim_sth_identity"
-        ]
-      },
-      {
-        "sentence": 30,
-        "claimIds": [
-          "claim_sth_identity"
-        ]
-      },
-      {
-        "sentence": 31,
-        "claimIds": [
-          "claim_sth_identity"
-        ]
-      },
-      {
-        "sentence": 32,
-        "claimIds": [
-          "claim_sth_infrastructure"
+          "claim_sth_monument"
         ]
       }
     ]
@@ -307,21 +239,23 @@
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-08-23",
-      "reviewer": "History Go kildekontroll"
+      "reviewedAt": "2026-12-01",
+      "reviewer": "History Go kildekontroll",
+      "notes": "Kontrollert mot Oslo byleksikon og Oslo kommune. Skiller reservoarets anleggstid fra overdekning og speilbasseng."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-08-23",
-      "reviewer": "History Go redaksjonell kontroll",
+      "reviewedAt": "2026-12-01",
+      "reviewer": "History Go historieskriving",
       "introducedNewFacts": false,
       "ingressReview": {
-        "controllingIdea": "En røff bymarkshøyde ble kommunal park, teknisk infrastruktur og felles utsiktspunkt.",
+        "controllingIdea": "Fra bymark til kommunal park.",
         "chronologyInventoryRemoved": true,
         "nameAndYearPileupRemoved": true,
         "knownNewFlowPassed": true,
         "readAloudPassed": true
-      }
+      },
+      "notes": "Fjernet omvisningsinstruksjoner. Nye detaljer om medaljong og statue ble kildebelagt før redaksjonell passering."
     },
     "onsite": {
       "status": "passed_with_accessibility_note",
@@ -349,7 +283,7 @@
         ]
       },
       {
-        "question": "Hvem var den første som plantet på haugen etter parkbeslutningen?",
+        "question": "Hvem begynte å beplante haugen etter parkbeslutningen?",
         "answer": "Fritz Heinrich Frølich.",
         "type": "hvem",
         "normalKnowledgeQuestion": true,
@@ -432,10 +366,10 @@
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-08-23",
+    "sourceVerifiedAt": "2026-12-01",
     "claimsVerified": {
-      "verified": 4,
-      "total": 4
+      "verified": 6,
+      "total": 6
     },
     "factualReview": "passed",
     "editorialReview": "passed",
