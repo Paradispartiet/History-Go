@@ -528,6 +528,13 @@ export function advancePilot(state,target){
   for(const l of s.calendar.legs){
    if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
+  // A shared pantry must settle at each stock operation's end before
+  // another resident's clock advancement can expire or reorder its lots.
+  for(const l of s.calendar.legs){
+   if(l.type!=='event'||!['active','pending'].includes(l.status)||l.end<=s.calendar.minute||l.end>=boundary||!sharedPantryContract(s,l.actorId))continue;
+   const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId];
+   if(e?.kind==='grocery'||e?.dailyMeal?.setting==='home'&&e.pantryRecipe!==undefined)boundary=l.end;
+  }
   // Settle introduction bookings when their final travel leg completes, so
   // replay across several group outings preserves the order of social memories.
   for(const b of s.calendar.bookings){
