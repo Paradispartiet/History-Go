@@ -425,3 +425,85 @@ export function maintenancePriority(s,a,b,minute=s.calendar.minute){
  const gap=Math.floor((minute-h.last)/DAY);
  return Math.min(2,Math.max(0,gap/p.preferredGapDays-1))+.5*Math.min(2,Math.max(0,gap/q.preferredGapDays-1));
 }
+
+// 9D-26: explicitly authored adult kinship, independent of friendship.
+export function validateFamily(s){
+ const ids=Object.keys(s.profiles),pol=id=>s.profiles[id]?.familyPolicy;
+ for(const id of ids){
+  const p=pol(id);if(p==null)continue;
+  if(p.synthetic!==true||p.adult!==true||!['parentIds','visitEventIds','blockedIds'].every(k=>Array.isArray(p[k])&&new Set(p[k]).size===p[k].length&&p[k].every(x=>typeof x==='string'&&x.trim()))||p.parentIds.some(x=>x===id||!ids.includes(x)||pol(x)?.synthetic!==true||pol(x)?.adult!==true)||p.blockedIds.some(x=>x===id||!ids.includes(x))||!unit(p.initiative)||!unit(p.willingness)||!Number.isSafeInteger(p.maxTripOre)||p.maxTripOre<0)throw Error('Invalid adult family policy');
+ }
+ const visiting=new Set(),done=new Set();
+ function visit(id){
+  if(visiting.has(id))throw Error('Cyclic family parentage');
+  if(done.has(id))return;
+  visiting.add(id);for(const p of pol(id)?.parentIds??[])visit(p);
+  visiting.delete(id);done.add(id);
+ }
+ for(const id of ids)visit(id);
+}
+function kinship(s,a,b){
+ const p=s.profiles[a]?.familyPolicy,q=s.profiles[b]?.familyPolicy;
+ if(a===b||!p||!q)return [];
+ const kinds=[];
+ if(p.parentIds.includes(b))kinds.push('parent');
+ if(q.parentIds.includes(a))kinds.push('adult-child');
+ if(p.parentIds.some(x=>q.parentIds.includes(x)))kinds.push('sibling');
+ return kinds;
+}
+function familyContactAllowed(s,a,b){
+ const p=s.profiles[a],q=s.profiles[b];
+ return kinship(s,a,b).length>0&&!p.familyPolicy.blockedIds.includes(b)&&!q.familyPolicy.blockedIds.includes(a)&&!(p.socialPolicy?.blockedIds??[]).includes(b)&&!(q.socialPolicy?.blockedIds??[]).includes(a);
+}
+export function familyNetwork(s,id){
+ requireSocial(s);validateFamily(s);
+ if(!s.profiles[id]?.familyPolicy)return [];
+ return Object.keys(s.profiles).sort(cmp).flatMap(other=>{
+  const relations=kinship(s,id,other);
+  if(!relations.length)return [];
+  const visits=s.calendar.agents[id].memory.filter(m=>m.kind==='family-visit'&&m.partnerId===other&&m.outcome==='completed'&&m.minute<=s.calendar.minute);
+  return [{partnerId:other,relations,contactAllowed:familyContactAllowed(s,id,other),completedVisits:new Set(visits.map(m=>m.bookingId)).size,lastVisitMinute:visits.length?Math.max(...visits.map(m=>m.minute)):null}];
+ });
+}
+export function planFamilyVisits(s,limit=120){
+ requireSocial(s);
+ const now=s.calendar.minute,day=Math.floor(now/DAY),w=s.calendar;
+ const events=Object.values(w.catalog).filter(e=>e.kind==='family-visit'&&e.familyVisit?.synthetic===true&&Number.isSafeInteger(e.durationMinutes)&&e.durationMinutes>=15&&e.durationMinutes<=limit&&Number.isSafeInteger(e.priceOre)&&e.priceOre>=0).sort((a,b)=>cmp(a.id,b.id));
+ const used=new Set();
+ for(const e of events){
+  const {hostId:h,guestId:g}=e.familyVisit,p=s.profiles[h],q=s.profiles[g],host=s.calendar.agents[h],guest=s.calendar.agents[g];
+  if(!p?.familyPolicy||!q?.familyPolicy||!host||!guest||h===g||used.has(h)||used.has(g)||!familyContactAllowed(s,h,g)||p.familyPolicy.initiative<.5||q.familyPolicy.willingness<.5||p.familyPolicy.willingness<.5||!p.familyPolicy.visitEventIds.includes(e.id)||!q.familyPolicy.visitEventIds.includes(e.id)||e.placeId!==host.homeId)continue;
+  if([h,g].some(id=>s.profiles[id].needs.fatigue>=80||s.profiles[id].needs.hunger>=80||s.calendar.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status))))continue;
+  if(s.calendar.bookings.some(b=>b.id.startsWith('["9d26-family",')&&b.members.includes(h)&&b.members.includes(g)&&b.status!=='cancelled'&&Math.floor(b.start/DAY)===day))continue;
+  const travel={},routes={};let valid=true;
+  for(const id of [h,g]){
+   const a=s.calendar.agents[id],out=a.placeId===e.placeId?null:coworkerRoute(s.calendar,id,a.placeId,e.placeId),back=a.homeId===e.placeId?null:coworkerRoute(s.calendar,id,e.placeId,a.homeId);
+   if(a.placeId===null||a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back){valid=false;break;}
+   const total=e.priceOre+(out?.costOre??0)+(back?.costOre??0);
+   if(!Number.isSafeInteger(total)||total>s.profiles[id].familyPolicy.maxTripOre||!canSpendDiscretionary(s,id,total)){valid=false;break;}
+   routes[id]={out,back};travel[id]={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
+  }
+  if(!valid)continue;
+  const start=e.startMinute??now+Math.max(...[h,g].map(id=>routes[id].out?.minutes??0)),end=start+e.durationMinutes;
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||end>Math.min(now+limit,(day+1)*DAY)||[h,g].some(id=>{
+   const depart=start-(routes[id].out?.minutes??0),finish=end+(routes[id].back?.minutes??0),job=s.profiles[id].economyPolicy?.work;
+   return depart<now||finish>Math.min(now+limit,(day+1)*DAY)||job&&job.weekdays.includes(day%7)&&depart<day*DAY+job.endMinute&&finish>day*DAY+job.startMinute;
+  }))continue;
+  const bookingId=JSON.stringify(['9d26-family',day,e.id,h,g]);
+  const r=reserve(s.calendar,{bookingId,eventId:e.id,start,members:[h,g],accepted:[h,g],travel});
+  if(r.ok){s.calendar=r.world;used.add(h);used.add(g);}
+ }
+}
+export function observeFamilyVisits(s){
+ requireSocial(s);
+ for(const b of s.calendar.bookings){
+  if(b.status!=='completed'||!b.id.startsWith('["9d26-family",')||b.members.length!==2)continue;
+  const e=s.calendar.catalog[b.eventId],q=e?.familyVisit;
+  if(e?.kind!=='family-visit'||q?.synthetic!==true||!b.members.includes(q.hostId)||!b.members.includes(q.guestId)||!kinship(s,q.hostId,q.guestId).length||!b.members.every(id=>s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===b.end)))continue;
+  for(const id of b.members){
+   const a=s.calendar.agents[id],partnerId=b.members.find(x=>x!==id);
+   if(a.memory.some(m=>m.kind==='family-visit'&&m.bookingId===b.id))continue;
+   a.memory.push({eventId:JSON.stringify([b.id,id,'family-visit']),bookingId:b.id,minute:b.end,kind:'family-visit',partnerId,relations:kinship(s,id,partnerId),placeId:b.placeId,outcome:'completed'});
+  }
+ }
+}
