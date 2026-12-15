@@ -1,4 +1,4 @@
-// One focused actual-app preview, in the disposable PR checkout only.
+// Actual-app church and six-site collection previews, in the disposable PR checkout only.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -62,6 +62,30 @@ try{
  registry.placeLinks[id]={sourceFile:file,field:"fagverk",schema:place.fagverk.schema,level:place.fagverk.level,status:"curated"};
  save("data/fagverk/fagverk_registry.json",registry);
  save("data/"+file,place);
+ // Existing embedded members only: this is not a confirmed production profile.
+ // Missing front photographs and withheld People/Brands stay explicitly unresolved.
+ const targets=[
+  ["by","bentsebrua",1901,["objects"]],
+  ["by","grunerbrua",1953,["objects"]],
+  ["by","voyenbrua",1950,["objects"]],
+  ["by","sagene_brannstasjon",1914,["objects"]],
+  ["utdanning","bjoelsen_skole",1886,["objects","productions"]],
+  ["historie","sagene_folkebad",1900,["historical_events"]]
+ ].map(([cat,targetId,year,kinds])=>{
+  const relative="places/"+cat+"/oslo/"+targetId+"/"+targetId+".json";
+  const p=read("data/"+relative);
+  assert.equal(p.id,targetId);assert.equal(p.year,year);
+  assert.equal(p.place_card_profile,undefined);
+  assert.ok(!manifest.files.includes(relative));
+  for(const k of kinds){
+   assert.ok(Array.isArray(p[k])&&p[k].length>0,targetId+":"+k);
+   for(const member of p[k])assert.ok(member.id&&member.name&&member.image&&fs.existsSync(member.image),targetId+":"+member.id);
+  }
+  p.place_card_profile={schema:"history_go_place_card_profile_v2",collection_ids:kinds,reason:"Midlertidig prøve av eksisterende samlingsmedlemmer; ingen redaksjonell godkjenning.",verifiedAt:"2026-12-14"};
+  append(manifest.files,relative);save("data/"+relative,p);
+  return {id:targetId,year,kinds,place:p};
+ });
+ save("data/places/manifest.json",manifest);
  build("places:index:build");build("epoker:places:build");build("place-open:build");
  const payload=read("data/runtime/place-open/"+id+".json");
  assert.deepEqual(payload.place.place_card_profile.collection_ids,collections);
@@ -114,6 +138,54 @@ try{
    report.screens.push({width:view.width,collections:state,epoch,ritualPopupMembers:place.productions.length,pageErrors:errors});
   }finally{await context.close()}
  }
+ // Same real app, same server, same three widths; independently open each
+ // source-owned collection. Keep going if one target fails so the artifact
+ // reports all observed blockers rather than only the first.
+ report.additionalSites=[];
+ const selectorsByKind={objects:"pcObjectsIcon",productions:"pcCategoryCollectionIcon",historical_events:"pcCategoryCollectionIcon"};
+ for(const target of targets){
+  const result={id:target.id,expectedYear:target.year,frontSourcePresent:Boolean(target.place.frontImage),screens:[]};
+  report.additionalSites.push(result);
+  const p=read("data/runtime/place-open/"+target.id+".json").place;
+  assert.deepEqual(p.place_card_profile.collection_ids,target.kinds);
+  for(const k of target.kinds)assert.deepEqual(p[k].map(x=>x.id),target.place[k].map(x=>x.id));
+  for(const view of [{width:390,height:844,mobile:true},{width:1024,height:768,mobile:true},{width:1440,height:960,mobile:false}]){
+   const screen={width:view.width,collections:[],errors:[]};result.screens.push(screen);
+   const context=await browser.newContext({viewport:{width:view.width,height:view.height},isMobile:view.mobile,hasTouch:view.mobile,locale:"nb-NO"});
+   await context.addInitScript(()=>{localStorage.setItem("hg_onboarding_shown_v1","1");localStorage.setItem("HG_TEST_MODE","1");localStorage.setItem("hg_lang","nb")});
+   try{
+    for(const kind of target.kinds){
+     const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+     const members=target.place[kind],sourceId=selectorsByKind[kind],tag=target.id+"-"+view.width+"-"+kind;
+     try{
+      await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?hgTest=1#/place/"+target.id,{waitUntil:"domcontentloaded",timeout:90000});
+      await page.waitForFunction(({id,count,sourceId,images,memberCount})=>{
+       const card=document.querySelector("#placeCard"),el=document.getElementById(sourceId),img=el?.querySelector("img");
+       return window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&card?.dataset.currentPlaceId===id&&Number(card.dataset.collectionCount)===count&&/^place_card_profile_v2/.test(card.dataset.collectionProfileSource||"")&&el&&!el.hidden&&Number(el.dataset.collectionItemCount)===memberCount&&img?.complete&&img.naturalWidth>0&&images.some(x=>decodeURIComponent(img.currentSrc).endsWith("/"+x));
+      },{id:target.id,count:target.kinds.length,sourceId,images:members.map(m=>m.image),memberCount:members.length},{timeout:90000});
+      const epoch=await page.evaluate(id=>window.HGTimeResolver?.resolvePlaceTime(window.PLACES?.find(p=>p.id===id)||{}),target.id);
+      assert.ok(epoch?.year===target.year||(target.id==="voyenbrua"&&epoch?.year===1949),"epoch "+JSON.stringify(epoch));
+      if(target.id==="voyenbrua"){assert.equal(p.start_year,1949);assert.equal(p.end_year,1950)}
+      const gallery=page.locator('[data-pc-round-gallery-item="'+sourceId+'"]');
+      await gallery.waitFor({state:"visible",timeout:30000});await gallery.scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(out,tag+"-gallery.png"),fullPage:false});
+      await page.evaluate(()=>{const orig=window.showPlaceCardRoundPopup;window.showPlaceCardRoundPopup=payload=>{window.__sitePopup={kind:payload.kind,html:payload.html};return orig?.(payload)}});
+      await gallery.click({timeout:20000});
+      await page.waitForFunction(kind=>window.__sitePopup?.kind===kind,kind,{timeout:30000});
+      const actual=await page.evaluate(()=>{const d=new DOMParser().parseFromString(window.__sitePopup.html,"text/html");return {text:d.body.textContent,images:[...d.querySelectorAll("img")].map(x=>x.getAttribute("src"))}});
+      for(const member of members){assert.ok(actual.text.includes(member.name),"missing member "+member.id);assert.ok(actual.images.some(x=>x&&(x===member.image||x.endsWith("/"+member.image))),"missing image "+member.id)}
+      await page.screenshot({path:path.join(out,tag+"-popup.png"),fullPage:false});
+      assert.equal(errors.length,0,errors.join("; "));
+      screen.collections.push({kind,count:members.length,epoch,passed:true});
+     }catch(e){screen.errors.push({kind,error:e.stack||String(e),pageErrors:errors});await page.screenshot({path:path.join(out,tag+"-failure.png"),fullPage:false}).catch(()=>{})}
+     finally{await page.close()}
+    }
+   }finally{await context.close()}
+   screen.passed=screen.errors.length===0&&screen.collections.length===target.kinds.length;
+  }
+ }
+ report.additionalSitesPassed=report.additionalSites.length===6&&report.additionalSites.every(x=>x.screens.length===3&&x.screens.every(y=>y.passed));
+ assert.ok(report.additionalSitesPassed,"one or more six-site collection previews failed; inspect retained result.json");
  report.passed=true;
 }catch(e){report.passed=false;report.error=e.stack||String(e);process.exitCode=1}
 finally{
