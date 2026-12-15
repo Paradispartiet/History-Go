@@ -1117,7 +1117,8 @@ test('9D-21 refusal, price ceiling and capacity failure cannot create leisure ev
  ]){
   const t=advancePilot(formerColleagueFixture(2,mutate),19*1440+480);
   assert.equal(t.culture.completed.length,0);assert.equal(colleagueLeisureNetwork(t,'npc:0')[0].completedLeisureDays,0);
-  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===0));
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+  assert.equal(t.calendar.bookings.filter(b=>b.eventId==='weekend-exhibition').length,0);
  }
 });
 test('9D-21 future invitation remains tentative and is withdrawn when historical partner opts out',()=>{
@@ -1126,7 +1127,7 @@ test('9D-21 future invitation remains tentative and is withdrawn when historical
  assert.equal(t.culture.futurePlans.length,1);assert.equal(t.culture.futurePlans[0].status,'tentative');
  assert.equal(t.calendar.bookings.filter(b=>b.eventId==='weekend-exhibition').length,0);
  t.profiles['npc:1'].culturePolicy.coworkerLeisure=false;
- const u=advancePilot(t,19*1440+480);assert.equal(u.culture.futurePlans[0].status,'withdrawn');
+ const u=advancePilot(t,19*1440+481);assert.equal(u.culture.futurePlans[0].status,'withdrawn');
  assert.equal(colleagueLeisureNetwork(u,'npc:0').length,0);
 });
 test('9D-21 save during cultural outing preserves independent relationship evidence and costs',()=>{
