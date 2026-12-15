@@ -1,0 +1,415 @@
+{
+  "schema": "akerselva_marker_circle_overlap_v1",
+  "date": "2026-12-15",
+  "classification": "K0 numerical audit only",
+  "baseline": "8400ef09d181cea7f215edef63f708210b7b6de3",
+  "priorEvidence": "cae6920c2bac45e05cf2308b2d68c0bd0fe555dd",
+  "indexBlob": "46733310770976a3d3ea0143bd6ba29fd2b7b249",
+  "indexRows": 1538,
+  "eligibleIndexRows": 1538,
+  "method": "Haversine marker distances R=6371000 m; circles overlap when distance <= sum of radii. Uses positive explicit index radii only; no polygon, access, runtime anchors or live GPS claims.",
+  "rows": [
+    {
+      "id": "sagene_kirke",
+      "proposedRadiusM": 60,
+      "fallbackOverlapCount": 3,
+      "proposedOverlapCount": 3,
+      "proposedOverlaps": [
+        {
+          "id": "lesekiosk_71_sagene_kirke",
+          "distanceM": 42.2,
+          "neighborRadiusM": 45,
+          "overlapMarginM": 62.8,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "lesekiosk_70_sagene_kirke",
+          "distanceM": 42.8,
+          "neighborRadiusM": 45,
+          "overlapMarginM": 62.2,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "sagene",
+          "distanceM": 192.5,
+          "neighborRadiusM": 550,
+          "overlapMarginM": 417.5,
+          "candidateCenterInsideNeighbor": true
+        }
+      ]
+    },
+    {
+      "id": "bentsebrua",
+      "proposedRadiusM": 45,
+      "fallbackOverlapCount": 6,
+      "proposedOverlapCount": 2,
+      "proposedOverlaps": [
+        {
+          "id": "sagene",
+          "distanceM": 295.6,
+          "neighborRadiusM": 550,
+          "overlapMarginM": 299.4,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "torshov",
+          "distanceM": 373.5,
+          "neighborRadiusM": 450,
+          "overlapMarginM": 121.5,
+          "candidateCenterInsideNeighbor": true
+        }
+      ]
+    },
+    {
+      "id": "grunerbrua",
+      "proposedRadiusM": 45,
+      "fallbackOverlapCount": 14,
+      "proposedOverlapCount": 5,
+      "proposedOverlaps": [
+        {
+          "id": "dansens_hus_oslo",
+          "distanceM": 82.5,
+          "neighborRadiusM": 60,
+          "overlapMarginM": 22.5,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "bitraf",
+          "distanceM": 109.4,
+          "neighborRadiusM": 70,
+          "overlapMarginM": 5.6,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "blaa",
+          "distanceM": 125.9,
+          "neighborRadiusM": 90,
+          "overlapMarginM": 9.1,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "elvestrekning_bla_brenneriveien",
+          "distanceM": 133.6,
+          "neighborRadiusM": 130,
+          "overlapMarginM": 41.4,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "akerselva",
+          "distanceM": 235.4,
+          "neighborRadiusM": 420,
+          "overlapMarginM": 229.6,
+          "candidateCenterInsideNeighbor": true
+        }
+      ]
+    },
+    {
+      "id": "voyenbrua",
+      "proposedRadiusM": 45,
+      "fallbackOverlapCount": 10,
+      "proposedOverlapCount": 5,
+      "proposedOverlaps": [
+        {
+          "id": "myrens_verksted",
+          "distanceM": 190.5,
+          "neighborRadiusM": 180,
+          "overlapMarginM": 34.5,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "myralokka",
+          "distanceM": 207.9,
+          "neighborRadiusM": 200,
+          "overlapMarginM": 37.1,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "ovre_foss",
+          "distanceM": 220.4,
+          "neighborRadiusM": 180,
+          "overlapMarginM": 4.6,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "torshov",
+          "distanceM": 382.9,
+          "neighborRadiusM": 450,
+          "overlapMarginM": 112.1,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "sagene",
+          "distanceM": 442.1,
+          "neighborRadiusM": 550,
+          "overlapMarginM": 152.9,
+          "candidateCenterInsideNeighbor": true
+        }
+      ]
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "proposedRadiusM": 60,
+      "fallbackOverlapCount": 6,
+      "proposedOverlapCount": 1,
+      "proposedOverlaps": [
+        {
+          "id": "lilleborg_fabrikker",
+          "distanceM": 165.3,
+          "neighborRadiusM": 140,
+          "overlapMarginM": 34.7,
+          "candidateCenterInsideNeighbor": false
+        }
+      ]
+    },
+    {
+      "id": "bjoelsen_skole",
+      "proposedRadiusM": 60,
+      "fallbackOverlapCount": 2,
+      "proposedOverlapCount": 2,
+      "proposedOverlaps": [
+        {
+          "id": "bjoelsenparken_elvenaer",
+          "distanceM": 57.6,
+          "neighborRadiusM": 160,
+          "overlapMarginM": 162.4,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "sagene",
+          "distanceM": 242.7,
+          "neighborRadiusM": 550,
+          "overlapMarginM": 367.3,
+          "candidateCenterInsideNeighbor": true
+        }
+      ]
+    },
+    {
+      "id": "sagene_folkebad",
+      "proposedRadiusM": 45,
+      "fallbackOverlapCount": 12,
+      "proposedOverlapCount": 9,
+      "proposedOverlaps": [
+        {
+          "id": "sagene_skole",
+          "distanceM": 68,
+          "neighborRadiusM": 60,
+          "overlapMarginM": 37,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "oscar_braaten_statuen",
+          "distanceM": 88.9,
+          "neighborRadiusM": 45,
+          "overlapMarginM": 1.1,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "sagene_festivitetshus",
+          "distanceM": 89.7,
+          "neighborRadiusM": 60,
+          "overlapMarginM": 15.3,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "glads_molle",
+          "distanceM": 91.3,
+          "neighborRadiusM": 60,
+          "overlapMarginM": 13.7,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "voienfossen",
+          "distanceM": 96.6,
+          "neighborRadiusM": 180,
+          "overlapMarginM": 128.4,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "beierbrua",
+          "distanceM": 121.9,
+          "neighborRadiusM": 120,
+          "overlapMarginM": 43.1,
+          "candidateCenterInsideNeighbor": false
+        },
+        {
+          "id": "ovre_foss",
+          "distanceM": 125.8,
+          "neighborRadiusM": 180,
+          "overlapMarginM": 99.2,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "ringnes_bryggeri",
+          "distanceM": 135.8,
+          "neighborRadiusM": 160,
+          "overlapMarginM": 69.2,
+          "candidateCenterInsideNeighbor": true
+        },
+        {
+          "id": "torshov",
+          "distanceM": 368.2,
+          "neighborRadiusM": 450,
+          "overlapMarginM": 126.8,
+          "candidateCenterInsideNeighbor": true
+        }
+      ]
+    }
+  ],
+  "candidatePairs": [
+    {
+      "a": "sagene_kirke",
+      "b": "bentsebrua",
+      "distanceM": 487.9,
+      "overlap": false
+    },
+    {
+      "a": "sagene_kirke",
+      "b": "grunerbrua",
+      "distanceM": 1843.2,
+      "overlap": false
+    },
+    {
+      "a": "sagene_kirke",
+      "b": "voyenbrua",
+      "distanceM": 552.3,
+      "overlap": false
+    },
+    {
+      "a": "sagene_kirke",
+      "b": "sagene_brannstasjon",
+      "distanceM": 823.5,
+      "overlap": false
+    },
+    {
+      "a": "sagene_kirke",
+      "b": "bjoelsen_skole",
+      "distanceM": 329.2,
+      "overlap": false
+    },
+    {
+      "a": "sagene_kirke",
+      "b": "sagene_folkebad",
+      "distanceM": 788.3,
+      "overlap": false
+    },
+    {
+      "a": "bentsebrua",
+      "b": "grunerbrua",
+      "distanceM": 1771.4,
+      "overlap": false
+    },
+    {
+      "a": "bentsebrua",
+      "b": "voyenbrua",
+      "distanceM": 433.4,
+      "overlap": false
+    },
+    {
+      "a": "bentsebrua",
+      "b": "sagene_brannstasjon",
+      "distanceM": 403.5,
+      "overlap": false
+    },
+    {
+      "a": "bentsebrua",
+      "b": "bjoelsen_skole",
+      "distanceM": 343,
+      "overlap": false
+    },
+    {
+      "a": "bentsebrua",
+      "b": "sagene_folkebad",
+      "distanceM": 594.2,
+      "overlap": false
+    },
+    {
+      "a": "grunerbrua",
+      "b": "voyenbrua",
+      "distanceM": 1363.8,
+      "overlap": false
+    },
+    {
+      "a": "grunerbrua",
+      "b": "sagene_brannstasjon",
+      "distanceM": 2074.4,
+      "overlap": false
+    },
+    {
+      "a": "grunerbrua",
+      "b": "bjoelsen_skole",
+      "distanceM": 2021.2,
+      "overlap": false
+    },
+    {
+      "a": "grunerbrua",
+      "b": "sagene_folkebad",
+      "distanceM": 1177.9,
+      "overlap": false
+    },
+    {
+      "a": "voyenbrua",
+      "b": "sagene_brannstasjon",
+      "distanceM": 811.8,
+      "overlap": false
+    },
+    {
+      "a": "voyenbrua",
+      "b": "bjoelsen_skole",
+      "distanceM": 659.3,
+      "overlap": false
+    },
+    {
+      "a": "voyenbrua",
+      "b": "sagene_folkebad",
+      "distanceM": 236,
+      "overlap": false
+    },
+    {
+      "a": "sagene_brannstasjon",
+      "b": "bjoelsen_skole",
+      "distanceM": 540.4,
+      "overlap": false
+    },
+    {
+      "a": "sagene_brannstasjon",
+      "b": "sagene_folkebad",
+      "distanceM": 915.6,
+      "overlap": false
+    },
+    {
+      "a": "bjoelsen_skole",
+      "b": "sagene_folkebad",
+      "distanceM": 872.2,
+      "overlap": false
+    }
+  ],
+  "totals": {
+    "fallback": 53,
+    "proposed": 27,
+    "candidatePairOverlaps": 0
+  },
+  "staticFindings": [
+    "All seven source records lack r and anchors on baseline; map.ts getCoordinateTrust returns invalid when radius is missing, if passed unchanged.",
+    "physicalVisits.ts falls back to 150 m and accepts any resolved target within its own radius. Actual generated targets not yet verified.",
+    "Overlapping circles can represent separate legitimate places; do not infer incorrect unlock or identity from geometric overlap alone."
+  ],
+  "ci": {
+    "head": "8400ef09d181cea7f215edef63f708210b7b6de3",
+    "success": 30,
+    "failure": 2,
+    "failedRuns": [
+      49532972632,
+      49532972715
+    ],
+    "findings": [
+      "failed image fallback must not disable rendered quiz",
+      "pcQuizExpandBtn invisible in disposable browser preview"
+    ]
+  },
+  "limits": [
+    "No canonical source, runtime, manifest, coordinate status or radius change.",
+    "No live GPS, access-path or visual validation. Circle counts are not runtime gate counts.",
+    "No additional full CI requested."
+  ],
+  "publicationAllowed": false
+}
