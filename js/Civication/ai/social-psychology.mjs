@@ -529,10 +529,10 @@ export function observeFamilyVisits(s){
 
 // 9D-28: voluntary, non-medical practical assistance at an adult relative's
 // home. A joint booking is not a legal duty or an inferred dependency.
-export function planFamilySupport(s,limit=120){
+export function planFamilySupport(s,limit=120,foodTransferEligible=()=>false){
  requireSocial(s);
  const now=s.calendar.minute,day=Math.floor(now/DAY),used=new Set();
- const events=Object.values(s.calendar.catalog).filter(e=>e.kind==='family-support'&&e.familySupport?.synthetic===true&&['household-help','practical-errand','companionship'].includes(e.familySupport.task)&&Number.isSafeInteger(e.durationMinutes)&&e.durationMinutes>=15&&e.durationMinutes<=limit&&e.priceOre===0).sort((a,b)=>cmp(a.id,b.id));
+ const events=Object.values(s.calendar.catalog).filter(e=>e.kind==='family-support'&&e.familySupport?.synthetic===true&&['household-help','practical-errand','companionship','food-delivery'].includes(e.familySupport.task)&&Number.isSafeInteger(e.durationMinutes)&&e.durationMinutes>=15&&e.durationMinutes<=limit&&e.priceOre===0).sort((a,b)=>cmp(a.id,b.id));
  for(const e of events){
   const w=s.calendar,{helperId:h,recipientId:g}=e.familySupport,p=s.profiles[h],q=s.profiles[g],helper=w.agents[h],recipient=w.agents[g],hp=p?.familyPolicy, gp=q?.familyPolicy;
   if(!hp?.support||!gp?.support||!helper||!recipient||h===g||used.has(h)||used.has(g)||!familyContactAllowed(s,h,g)||hp.willingness<.5||gp.willingness<.5||hp.initiative<.5||!hp.support.offerEventIds.includes(e.id)||!gp.support.requestEventIds.includes(e.id)||e.placeId!==recipient.homeId)continue;
@@ -552,6 +552,7 @@ export function planFamilySupport(s,limit=120){
    const depart=start-(trips[id].out?.minutes??0),finish=end+(trips[id].back?.minutes??0),job=s.profiles[id].economyPolicy?.work;
    return depart<now||finish>Math.min(now+limit,(day+1)*DAY)||job&&job.weekdays.includes(day%7)&&depart<day*DAY+job.endMinute&&finish>day*DAY+job.startMinute;
   }))continue;
+  if(e.familySupport.task==='food-delivery'&&!foodTransferEligible(s,e,end))continue;
   const bookingId=JSON.stringify(['9d28-support',day,e.id,h,g]);
   const r=reserve(w,{bookingId,eventId:e.id,start,members:[h,g],accepted:[h,g],travel});
   if(r.ok){s.calendar=r.world;used.add(h);used.add(g);}
