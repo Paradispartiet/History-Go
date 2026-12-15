@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -1339,4 +1339,72 @@ test('9D-23 108 participants produce 36 independent pairs through real introduct
  assert.equal(t.groups.completed.length,36);assert.equal(t.culture.completed.filter(q=>q.eventId.startsWith('independent:')).length,36);
  assert.equal(ids.filter(id=>independentSocialNetwork(t,id).some(r=>r.completedIndependentDays===1)).length,72);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function maintenanceFixture(count=3,mutate=()=>{}){
+ return independentFixture(count,(c,p)=>{
+  for(const x of Object.values(p))x.culturePolicy.friendshipMaintenance={synthetic:true,preferredGapDays:3,minGapDays:1};
+  c.catalog.rest={id:'rest',kind:'rest',placeId:'home',durationMinutes:60,priceOre:0,relief:60};
+  c.catalog['maintenance:23']={id:'maintenance:23',kind:'culture',topicId:'literature',placeId:'cafe',startMinute:23*1440+420,durationMinutes:30,priceOre:5000,admission:true,syntheticAdmission:true,syntheticExactPrice:true,syntheticIndependentMeeting:true,syntheticFriendshipMaintenance:true};
+  mutate(c,p);
+ });
+}
+test('9D-24 maintenance derives current contact gap from actual independent meetings',()=>{
+ const t=advanceTo(maintenanceFixture(),22*1440+480),before=JSON.stringify(t);
+ const r=friendshipMaintenanceNetwork(t,'npc:1')[0];
+ assert.equal(r.completedIndependentDays,3);assert.equal(r.status,'developing-friendship');assert.equal(r.gapDays,0);assert.equal(r.contactDue,false);assert.equal(r.mutualContactWindow,false);
+ assert.equal(JSON.stringify(t),before);
+});
+test('9D-24 both individual minimum contact intervals are respected',()=>{
+ const s=advanceTo(maintenanceFixture(),22*1440+480);
+ s.profiles['npc:2'].culturePolicy.friendshipMaintenance.minGapDays=3;
+ const t=advanceTo(s,23*1440+480);
+ assert.equal(t.culture.completed.filter(q=>q.eventId==='maintenance:23').length,0);
+ assert.equal(friendshipMaintenanceNetwork(t,'npc:1')[0].mutualContactWindow,false);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-24 maintenance event completes through existing independent meeting observer',()=>{
+ const t=advanceTo(maintenanceFixture(),23*1440+480);
+ assert.equal(t.culture.completed.filter(q=>q.eventId==='maintenance:23').length,1);
+ assert.equal(friendshipMaintenanceNetwork(t,'npc:1')[0].completedIndependentDays,4);
+ assert.equal(friendshipMaintenanceNetwork(t,'npc:1')[0].gapDays,0);
+ assert.equal(t.calendar.agents['npc:1'].memory.filter(m=>m.kind==='independent-meeting').length,4);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+function quietMaintenance(){
+ const t=advanceTo(maintenanceFixture(),22*1440+480);
+ delete t.calendar.catalog['maintenance:23'];
+ for(const id of Object.keys(t.profiles)){
+  t.calendar.agents[id].balanceOre+=500000;
+  t.economy.accounts[id].openingBalanceOre+=500000;
+ }
+ return t;
+}
+test('9D-24 inactivity weakens trust and makes a historically established connection dormant',()=>{
+ const s=quietMaintenance(),prior=friendshipMaintenanceNetwork(s,'npc:1')[0];
+ const t=advanceTo(s,39*1440+480),r=friendshipMaintenanceNetwork(t,'npc:1')[0];
+ assert.equal(r.completedIndependentDays,3);assert.equal(r.status,'dormant');assert.equal(r.contactDue,true);assert.ok(r.mutualTrust<prior.mutualTrust);
+ assert.equal(r.lastContactMinute,prior.lastContactMinute);assert.ok(r.gapDays>=14);
+});
+test('9D-24 dormant relationship can reconnect without discarding its prior history',()=>{
+ const s=advanceTo(quietMaintenance(),39*1440+360),prior=friendshipMaintenanceNetwork(s,'npc:1')[0];
+ s.calendar.catalog.reconnect={id:'reconnect',kind:'culture',topicId:'literature',placeId:'cafe',startMinute:39*1440+420,durationMinutes:30,priceOre:5000,admission:true,syntheticAdmission:true,syntheticExactPrice:true,syntheticIndependentMeeting:true,syntheticFriendshipMaintenance:true};
+ const t=advanceTo(s,39*1440+480),r=friendshipMaintenanceNetwork(t,'npc:1')[0];
+ assert.equal(t.culture.completed.filter(q=>q.eventId==='reconnect').length,1);
+ assert.equal(r.completedIndependentDays,4);assert.ok(r.mutualTrust>prior.mutualTrust);assert.equal(r.gapDays,0);assert.equal(r.contactDue,false);assert.ok(r.status!=='dormant');
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-24 contact preference is directional and overdue contact never overrides blocking',()=>{
+ const s=advanceTo(quietMaintenance(),26*1440+480);
+ s.profiles['npc:2'].culturePolicy.friendshipMaintenance.preferredGapDays=10;
+ assert.equal(friendshipMaintenanceNetwork(s,'npc:1')[0].contactDue,true);
+ assert.equal(friendshipMaintenanceNetwork(s,'npc:2')[0].contactDue,false);
+ s.profiles['npc:2'].socialPolicy.blockedIds=['npc:1'];
+ assert.equal(friendshipMaintenanceNetwork(s,'npc:1').length,0);
+ assert.equal(friendshipMaintenanceNetwork(s,'npc:2').length,0);
+});
+test('9D-24 maintenance decisions and social history survive reload mid-outing',()=>{
+ const s=advanceTo(maintenanceFixture(),22*1440+480),a=advanceTo(s,23*1440+480);
+ const b=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,23*1440+430))),23*1440+480);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.culture,b.culture);assert.deepEqual(a.economy,b.economy);
 });
