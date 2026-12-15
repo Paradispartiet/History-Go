@@ -1779,10 +1779,10 @@ function practiceQuiz(a){
  });
  s.appendChild(group);s.appendChild(feedback);detailTarget.appendChild(s);
 }
-function openArt(a){
+function openArt(a,trigger){
  details.replaceChildren();
  detailTarget=details;
- returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+ returnFocus=trigger instanceof HTMLElement?trigger:document.activeElement instanceof HTMLElement?document.activeElement:null;
  setExpanded(false);
  details.appendChild(node("div","ne-detail-kicker",kind==="fauna"?"FINN FAUNA · ARTSKORT":icon));
  const h=node("h2","",name(a));h.id="natureDetailTitle";details.appendChild(h);
@@ -1816,10 +1816,13 @@ function openArt(a){
  section("Observasjonstips",a.observasjonstips);
  section("Når kan du se arten?",(kind==="fauna" ? [a.fenologi?.flytid,a.fenologi?.aktiv,a.fenologi?.blomstring,a.fenologi?.sesong] : [a.fenologi?.blomstring,a.fenologi?.sesong]).find(v=>list(v).length));
  section("Økologisk rolle",a.økologi?.rolle);
- section("I Oslo",a.bykontekst?.typiske_steder);
  if(expandButton){
-  section("Lokale forekomster",a.bykontekst?.oslo_observert_typisk);
- }else section("Familie",a.taxonomy?.familie);
+  section("Typiske steder og miljøer",a.bykontekst?.typiske_steder);
+  section("Regional merknad",a.bykontekst?.oslo_observert_typisk);
+ }else{
+  section("I Oslo",a.bykontekst?.typiske_steder);
+  section("Familie",a.taxonomy?.familie);
+ }
  const source=list(a.source_urls).find(v=>v.startsWith("https://"));
  if(source){const s=node("section","ne-detail-section");s.appendChild(node("h3","","Kilde"));
   const aLink=node("a","","Se artskilde ↗");aLink.href=source;aLink.target="_blank";aLink.rel="noopener noreferrer";s.appendChild(aLink);detailTarget.appendChild(s);}
@@ -1848,7 +1851,7 @@ function card(a,have){
  if(imageInfo?.exampleLabel)body.appendChild(node("span","ne-latin",imageInfo.exampleLabel));
  body.appendChild(node("span","ne-status"+(have?" collected":""),have?"✓ Samlet":"Ikke samlet"));
  if(expandButton)body.appendChild(node("span","ne-card-open","Åpne artskort ↗"));
- b.appendChild(body);b.addEventListener("click",()=>openArt(a));return b;
+ b.appendChild(body);b.addEventListener("click",()=>openArt(a,b));return b;
 }
 function render(){
  const unlocked=collected();
