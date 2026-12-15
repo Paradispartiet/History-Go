@@ -313,7 +313,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_mort": {
     "latin": "Rutilus rutilus",
-    "size": "Vanligvis under 25–30 cm; enkelte over 50 cm",
+    "size": "Sjelden over 25–30 cm; enkelte over 50 cm og 1 kg",
+    "diet": "Insektlarver, dyreplankton og alger; også snegler og muslinger.",
     "distribution": "Innsjøer og langsomt rennende elver; blant annet på Østlandet.",
     "biologySource": "https://snl.no/mort",
     "distributionSource": "https://snl.no/mort",
@@ -450,6 +451,7 @@ const faunaFactProfiles={
   },
   "emne_fauna_lake": {
     "latin": "Lota lota",
+    "size": "I Norge 6 kg eller mer",
     "distribution": "Nordlige Eurasia og Nord-Amerika; i Norge østafjells og deler av Trøndelag og Nord-Norge.",
     "diet": "Bunnlevende krepsdyr og småfisk.",
     "biologySource": "https://snl.no/lake_-_fiskeart",
@@ -687,7 +689,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_gullbust": {
     "latin": "Leuciscus leuciscus",
-    "size": "Vanligvis 15–25 cm",
+    "size": "Rapportert opptil 40 cm",
+    "diet": "Hovedsakelig vanninsekter og krepsdyr.",
     "distribution": "Europa og Asia; i Norge særlig vassdragene rundt Oslofjorden.",
     "biologySource": "https://snl.no/gullbust",
     "distributionSource": "https://snl.no/gullbust",
@@ -1072,7 +1075,7 @@ const faunaFactProfiles={
   },
   "emne_fauna_vederbuk": {
     "latin": "Leuciscus idus",
-    "size": "Vanligvis 30–40 cm i Norge; opptil 1 m",
+    "size": "Vanligvis 30–40 cm i Norge; opptil 1 m / 8 kg",
     "distribution": "Eurasia; naturlig i sørøstlige norske vassdrag, også utsatt andre steder.",
     "diet": "Insekter, krepsdyr, bløtdyr, fiskeyngel og planter.",
     "biologySource": "https://snl.no/vederbuk",
@@ -1090,6 +1093,7 @@ const faunaFactProfiles={
   "emne_fauna_karpe": {
     "latin": "Cyprinus carpio",
     "size": "Over 1 m og opptil omkring 40 kg; vanligvis ca. 30 cm",
+    "lifespan": "Kan bli over 50 år",
     "distribution": "Forekommer som innført ferskvannsfisk i Norge.",
     "biologySource": "https://snl.no/karpe_-_fisk",
     "distributionSource": "https://snl.no/karpe_-_fisk",
