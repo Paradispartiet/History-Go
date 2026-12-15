@@ -14,7 +14,7 @@ const out=path.resolve(process.env.RUNNER_TEMP,"sagene-kirke-placecard-preview")
 assert.ok(!out.startsWith(root+path.sep)&&out!==root);
 fs.mkdirSync(out,{recursive:true});
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
-const backups=new Map(),created=new Set(),quizCards=new Map();
+const backups=new Map(),created=new Set(),quizCards=new Map(),fullQuizzes=new Map();
 function save(p,v){
  if(!backups.has(p))backups.set(p,fs.readFileSync(path.join(root,p)));
  fs.writeFileSync(path.join(root,p),JSON.stringify(v,null,2)+"\n");
@@ -159,6 +159,13 @@ try{
   assert.equal(createHash("sha256").update(fullBytes).digest("hex"),hashes.get(fullPath));
   const full=JSON.parse(fullBytes);
   assert.equal(full.targetId,p.id);assert.equal(full.categoryId,p.category);
+  // The prior disposable generator writes fullquizzes and Knowledge to this
+  // checkout. Verify these exact bytes and manifest binding before gameplay.
+  assert.equal(createHash("sha256").update(fs.readFileSync(path.join(root,fullPath))).digest("hex"),hashes.get(fullPath));
+  const quizManifest=read("data/quiz/manifest.json");
+  assert.equal(quizManifest.sets.filter(x=>x.targetId===p.id&&x.categoryId===p.category&&x.file===fullPath).length,1);
+  assert.equal(full.sets.length,3);assert.ok(full.sets.every(x=>x.questions.length===7));
+  fullQuizzes.set(p.id,full);
   const qById=new Map(full.sets.flatMap(set=>set.questions).map(q=>[q.id,q]));
   assert.equal(qById.size,21);
   for(const q of card.questions){const actual=qById.get(q.sourceQuestionId);assert.ok(actual);assert.equal(q.question,actual.question);assert.deepEqual(q.options,actual.options);assert.equal(q.answer,actual.answer)}
@@ -385,6 +392,62 @@ try{
  }
  report.fagverkPagesPassed=report.fagverkPages.length===7&&report.fagverkPages.every(p=>p.screens.length===3&&p.screens.every(s=>s.passed));
  assert.ok(report.fagverkPagesPassed,"Fagverk browser evidence incomplete; inspect result.json");
+ // Complete each three-set quiz by ordinary answer clicks in a fresh,
+ // isolated browser context. No auto-complete hook, fabricated progress,
+ // shortened feedback or intercepted data. Use one tablet-size screen per site.
+ report.fullQuizGameplay=[];
+ for(const p of [place,...targets.map(t=>t.place)]){
+  const full=fullQuizzes.get(p.id),result={id:p.id,width:1024,sets:[],passed:false};
+  report.fullQuizGameplay.push(result);
+  const context=await browser.newContext({viewport:{width:1024,height:768},isMobile:true,hasTouch:true,locale:"nb-NO"});
+  await context.addInitScript(()=>{
+   localStorage.setItem("hg_onboarding_shown_v1","1");
+   localStorage.setItem("HG_TEST_MODE","1");localStorage.setItem("hg_lang","nb");
+   window.__akerselvaQuizCompletions=[];
+   window.addEventListener("hg:quizCompleted",e=>window.__akerselvaQuizCompletions.push(e.detail));
+  });
+  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+  try{
+   await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?hgTest=1#/place/"+p.id,{waitUntil:"domcontentloaded",timeout:90000});
+   await page.waitForFunction(id=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&document.getElementById("placeCard")?.dataset.currentPlaceId===id&&window.QuizEngine?.getTargetSummary,p.id,{timeout:90000});
+   const before=await page.evaluate(id=>window.QuizEngine.getTargetSummary(id),p.id);
+   assert.equal(before.mode,"sets");assert.equal(before.totalSets,3);assert.equal(before.completedSets,0);
+   await page.locator("#pcQuiz").click();
+   for(const [si,set] of full.sets.entries()){
+    const expected=new Map(set.questions.map(q=>[q.question.trim(),q]));
+    assert.equal(expected.size,7);
+    const seen=new Set(),answers=[];
+    for(let i=0;i<7;i++){
+     await page.waitForFunction(({n,setId})=>document.getElementById("quizModal")?.style.display==="flex"&&localStorage.getItem("hg_active_set")===setId&&document.getElementById("quizProgress")?.textContent.trim().endsWith(n+"/7")&&document.querySelectorAll("#quizChoices button:not([disabled])").length===4,{n:i+1,setId:set.set_id},{timeout:30000});
+     const observed=await page.locator("#quizQuestion").innerText(),q=expected.get(observed.trim());
+     assert.ok(q,"unknown runtime question "+observed);assert.ok(!seen.has(q.id),"repeated question "+q.id);seen.add(q.id);
+     const options=await page.locator("#quizChoices button").allTextContents();
+     assert.deepEqual(options.map(x=>x.trim()).sort(),q.options.map(x=>x.trim()).sort(),"answer option set "+q.id);
+     assert.equal(options.filter(x=>x.trim()===q.answer.trim()).length,1);
+     await page.locator("#quizChoices").getByRole("button",{name:q.answer,exact:true}).click();
+     answers.push({id:q.id,answer:q.answer});
+    }
+    await page.waitForFunction(({setId,n})=>{
+     const progress=JSON.parse(localStorage.getItem("hg_quiz_sets_v1")||"{}");
+     return progress[setId]?.completed===true&&window.__akerselvaQuizCompletions.length===n&&document.getElementById("quizSummaryModal")?.style.display==="flex"&&!document.getElementById("quizSummaryModal")?.classList.contains("fade-out");
+    },{setId:set.set_id,n:si+1},{timeout:30000});
+    const stored=await page.evaluate(setId=>({progress:JSON.parse(localStorage.getItem("hg_quiz_sets_v1"))[setId],completion:window.__akerselvaQuizCompletions.at(-1)}),set.set_id);
+    assert.equal(stored.progress.score,7);assert.equal(stored.progress.total,7);
+    assert.equal(stored.completion.targetId,p.id);assert.equal(stored.completion.correct,7);assert.equal(stored.completion.total,7);
+    const summary=await page.evaluate(id=>window.QuizEngine.getTargetSummary(id),p.id);
+    assert.equal(summary.completedSets,si+1);assert.equal(summary.remainingSets,2-si);
+    result.sets.push({setId:set.set_id,answers,score:stored.progress.score,completion:stored.completion,summary});
+    await page.screenshot({path:path.join(out,p.id+"-fullquiz-set-"+(si+1)+".png"),fullPage:false});
+    if(si<2)await page.locator("#quizSummaryPrimary").click();
+   }
+   assert.equal(result.sets.flatMap(x=>x.answers).length,21);
+   assert.equal(result.sets.at(-1).summary.isComplete,true);
+   assert.equal(errors.length,0,errors.join("; "));result.passed=true;
+  }catch(e){result.error=e.stack||String(e);result.pageErrors=errors;await page.screenshot({path:path.join(out,p.id+"-fullquiz-failure.png"),fullPage:false}).catch(()=>{})}
+  finally{await context.close()}
+ }
+ report.fullQuizGameplayPassed=report.fullQuizGameplay.length===7&&report.fullQuizGameplay.every(p=>p.passed);
+ assert.ok(report.fullQuizGameplayPassed,"Interactive fullquiz evidence incomplete; inspect result.json");
  report.passed=true;
 }catch(e){report.passed=false;report.error=e.stack||String(e);process.exitCode=1}
 finally{
