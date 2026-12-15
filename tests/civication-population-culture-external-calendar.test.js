@@ -55,3 +55,32 @@ test("no fuzzy, duplicate, unreviewed or unregistered venue bindings",()=>{
  const d=api.validateSnapshot(fixture());
  for(const b of [[],[{...binding,venue:"Litteraturhuset Oslo"}],[{...binding,city:"Bergen"}],[{...binding,reviewed:false}],[{...binding,place_id:"missing"}],[binding,{...binding}],[{...binding,evidence_url:"http://example.org"}]])assert.deepEqual(api.linkPlaces(d,b,manifest),[]);
 });
+
+const placePayloads={litteraturhuset:{place:{id:"litteraturhuset",name:"Litteraturhuset",address:{city:"Oslo",street:"Wergelandsveien",number:"29"}}}};
+const placeBinding={city:"Oslo",venue:"Litteraturhuset",place_id:"litteraturhuset",place_name:"Litteraturhuset",status:"venue_candidate",match_kind:"exact_name",basis:"Exact fixture"};
+test("PlaceCard candidate layer preserves source data without scheduling or event creation",()=>{
+ const f=fixture(),before=JSON.stringify(f);
+ const rows=api.linkPlaceCards(f,[placeBinding],placePayloads);
+ assert.equal(rows.length,1);const e=rows[0];
+ assert.equal(e.external_event_id,"paradisavisa:event-a");assert.equal(e.place_id,"litteraturhuset");
+ assert.equal(e.price,null);assert.equal(e.time,null);assert.equal(e.endTime,null);assert.equal(e.priceNote,"Ukjent");
+ assert.equal(e.canonical_event_id,null);assert.equal(e.status,"venue_candidate_only");
+ for(const k of ["visible_on_map","appointment_allowed","send_invitation","charge_player"])assert.equal(e[k],false);
+ assert.equal(JSON.stringify(f),before);assert.ok(Object.isFrozen(e));
+});
+test("PlaceCard rejects duplicate, wrong city, absent or mismatched canonical payload",()=>{
+ const f=fixture();
+ for(const [b,p] of [[[placeBinding,placeBinding],placePayloads],[[{...placeBinding,city:"Bergen"}],placePayloads],[[placeBinding],{}],[[placeBinding],{litteraturhuset:{place:{...placePayloads.litteraturhuset.place,id:"wrong"}}}],[[placeBinding],{litteraturhuset:{place:{...placePayloads.litteraturhuset.place,address:{city:"Bergen",street:"Test",number:"1"}}}}],[[{...placeBinding,place_name:"Wrong"}],placePayloads]])assert.deepEqual(api.linkPlaceCards(f,b,p),[]);
+});
+test("PlaceCard named subvenue requires explicit binding and remains a candidate",()=>{
+ const f=fixture();f.events[0].venue="Litteraturhuset, Sal A";
+ assert.deepEqual(api.linkPlaceCards(f,[placeBinding],placePayloads),[]);
+ const b={...placeBinding,venue:f.events[0].venue};
+ assert.deepEqual(api.linkPlaceCards(f,[b],placePayloads),[]);
+ const rows=api.linkPlaceCards(f,[{...b,match_kind:"named_subvenue"}],placePayloads);
+ assert.equal(rows.length,1);assert.equal(rows[0].venue,f.events[0].venue);assert.equal(rows[0].canonical_event_id,null);
+});
+test("PlaceCard refuses unfiltered producer register",()=>{
+ const f=fixture();f.events[0].publicationStatus="review-required";
+ assert.throws(()=>api.linkPlaceCards(f,[placeBinding],placePayloads),/editorial event field/);
+});
