@@ -41,6 +41,7 @@ function planDailyMeal(s,id,limit){
  for(const e of Object.values(w.catalog)){
   if(!mealDefinition(e))continue;
   const m=e.dailyMeal,window=mealWindows[m.slot];
+  if(m.setting==='home'&&(p.pantryPolicy?!pantryRecipe(p,e):e.pantryRecipe!==undefined)||m.setting!=='home'&&e.pantryRecipe!==undefined)continue;
   if(already.has(m.slot)||m.foodTags.some(t=>q.avoidTags.includes(t)))continue;
   if(m.setting==='home'&&e.placeId!==a.homeId||m.setting!=='home'&&e.placeId===a.homeId||m.setting==='workplace'&&e.placeId!==q.workplaceId)continue;
   const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
@@ -63,6 +64,76 @@ function planDailyMeal(s,id,limit){
  return false;
 }
 
+
+// 9D-8: opt-in synthetic household food inventory. Integer recipe portions, not nutrition data.
+// The calendar charges a grocery basket once; a pantry-backed meal consumes stock at completion.
+const pantryKey=k=>/^[a-z][a-z0-9_-]{0,39}$/.test(k);
+function units(row,keys,positive=false){
+ return row&&typeof row==='object'&&!Array.isArray(row)&&Object.keys(row).length>0&&Object.entries(row).every(([k,n])=>pantryKey(k)&&keys.includes(k)&&int(n)&&(!positive||n>0))&&int(Object.values(row).reduce((a,b)=>a+b,0));
+}
+function stockTotal(row){return Object.values(row).reduce((a,b)=>a+b,0);}
+function validatePantry(p,initial=false){
+ const q=p.pantryPolicy;
+ if(q==null){if(p.pantry!=null)throw Error('Pantry without policy');return;}
+ const keys=Object.keys(q.openingStock??{});
+ if(q.synthetic!==true||!p.mealRhythm||!units(q.openingStock,keys)||!int(q.maxUnits)||q.maxUnits===0||stockTotal(q.openingStock)>q.maxUnits||!int(q.reorderUnits)||q.reorderUnits>=q.maxUnits||!int(q.maxTripOre)||!int(q.dailyBudgetOre))throw Error('Invalid pantry policy');
+ if(initial)p.pantry={stock:{...q.openingStock}};
+ if(!units(p.pantry?.stock,keys)||Object.keys(p.pantry.stock).length!==keys.length||stockTotal(p.pantry.stock)>q.maxUnits)throw Error('Invalid pantry stock');
+}
+function pantryRecipe(p,e){
+ const r=e.pantryRecipe;
+ return p.pantryPolicy&&e.dailyMeal?.setting==='home'&&e.priceOre===0&&r?.synthetic===true&&units(r.units,Object.keys(p.pantry.stock),true)&&Object.entries(r.units).every(([k,n])=>p.pantry.stock[k]>=n);
+}
+function groceryDefinition(p,e){
+ const g=e.groceryBasket;
+ return p.pantryPolicy&&e.kind==='grocery'&&g?.synthetic===true&&int(e.priceOre)&&e.priceOre>0&&int(e.durationMinutes)&&e.durationMinutes>0&&units(g.units,Object.keys(p.pantry.stock),true);
+}
+function planGroceries(s,id,limit){
+ const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.pantryPolicy;
+ if(!q||a.placeId===null||!own(s.economy.accounts,id))return false;
+ const day=Math.floor(w.minute/1440),dayEnd=(day+1)*1440;
+ const stock=p.pantry.stock,shortage=Object.values(w.catalog).some(e=>mealDefinition(e)&&e.placeId===a.homeId&&e.dailyMeal.setting==='home'&&e.pantryRecipe?.synthetic===true&&units(e.pantryRecipe.units,Object.keys(stock),true)&&!e.dailyMeal.foodTags.some(t=>p.mealRhythm.avoidTags.includes(t))&&!pantryRecipe(p,e));
+ if(stockTotal(stock)>q.reorderUnits&&!shortage)return false;
+ const spent=a.memory.filter(m=>m.kind==='grocery-purchase'&&m.outcome==='completed'&&m.day===day).reduce((n,m)=>n+m.tripOre,0);
+ if(!int(spent))throw Error('Invalid grocery spending');
+ const candidates=[];
+ for(const e of Object.values(w.catalog)){
+  if(!groceryDefinition(p,e)||e.placeId===a.homeId||stockTotal(stock)+stockTotal(e.groceryBasket.units)>q.maxUnits)continue;
+  const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=route(w,a,e.placeId,a.homeId);
+  if(a.placeId!==e.placeId&&!out||!back)continue;
+  const start=Math.max(w.minute+(out?.minutes??0),e.startMinute??0),end=start+e.durationMinutes;
+  if(end+back.minutes>Math.min(w.minute+limit,dayEnd)||e.endMinute!=null&&end>e.endMinute)continue;
+  const total=e.priceOre+(out?.costOre??0)+back.costOre;
+  if(!int(total)||total>a.balanceOre||total>q.maxTripOre||total>q.dailyBudgetOre-spent)continue;
+  // A basket must replenish at least one low or missing ingredient used by an allowed recipe.
+  const useful=Object.values(w.catalog).some(m=>mealDefinition(m)&&m.placeId===a.homeId&&m.dailyMeal.setting==='home'&&m.priceOre===0&&m.pantryRecipe?.synthetic===true&&units(m.pantryRecipe.units,Object.keys(stock),true)&&!m.dailyMeal.foodTags.some(t=>p.mealRhythm.avoidTags.includes(t))&&Object.keys(m.pantryRecipe.units).some(k=>own(e.groceryBasket.units,k)&&(stock[k]<m.pantryRecipe.units[k]||stockTotal(stock)<=q.reorderUnits)));
+  if(!useful)continue;
+  candidates.push({e,start,out,back,total});
+ }
+ candidates.sort((a,b)=>a.total-b.total||cmp(a.e.id,b.e.id));
+ for(const {e,start,out,back} of candidates){
+  const travel={...(out?{outRoute:out.id}:{}),returnRoute:back.id};
+  const r=reserve(w,{bookingId:JSON.stringify(['9d8-grocery',w.minute,id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:travel}});
+  if(r.ok){s.calendar=r.world;return true;}
+ }
+ return false;
+}
+function settlePantry(s,id,p,e,l){
+ if(!p.pantryPolicy)return;
+ const stock=p.pantry.stock,a=s.calendar.agents[id];
+ if(e.kind==='grocery'){
+  if(!groceryDefinition(p,e)||stockTotal(stock)+stockTotal(e.groceryBasket.units)>p.pantryPolicy.maxUnits)throw Error('Invalid completed basket');
+  for(const [k,n] of Object.entries(e.groceryBasket.units))stock[k]+=n;
+  const tripOre=s.calendar.legs.filter(q=>q.bookingId===l.bookingId&&q.actorId===id).reduce((n,q)=>n+q.priceOre,0);
+  a.memory.push({eventId:JSON.stringify([l.id,'grocery']),kind:'grocery-purchase',day:Math.floor(l.start/1440),minute:l.end,placeId:e.placeId,units:{...e.groceryBasket.units},priceOre:l.priceOre,tripOre,outcome:'completed'});
+ }
+ if(mealDefinition(e)&&e.dailyMeal.setting==='home'){
+  if(!pantryRecipe(p,e))throw Error('Missing purchased recipe portions');
+  for(const [k,n] of Object.entries(e.pantryRecipe.units))stock[k]-=n;
+  a.memory.push({eventId:JSON.stringify([l.id,'pantry']),kind:'pantry-consumption',minute:l.end,units:{...e.pantryRecipe.units},priceOre:0,outcome:'completed'});
+ }
+}
+
 export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null}={}){
  if(!synthetic||calendar?.version!==1||!int(calendar.minute)||calendar.minute%STEP||calendar.legs.length||calendar.bookings.length||Object.keys(calendar.agents).length!==Object.keys(profiles).length)throw Error('Settled synthetic pilot required');
  const copy=structuredClone(profiles);
@@ -70,6 +141,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   const p=own(copy,id)?copy[id]:null;
   if(a.kind!=='npc'||!p||!Array.isArray(p.interests)||!['hunger','fatigue'].every(k=>Number.isFinite(p.needs?.[k])&&p.needs[k]>=0&&p.needs[k]<=100))throw Error('Invalid pilot actor');
   validateMealPolicy(p);
+  validatePantry(p,true);
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
@@ -96,7 +168,7 @@ function choose(s){
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
   const a=s.calendar.agents[id],p=s.profiles[id];
   if(s.calendar.legs.some(l=>l.actorId===id&&['active','pending'].includes(l.status)))continue;
-  if(planDailyMeal(s,id,STEP))continue;
+  if(planDailyMeal(s,id,STEP)||planGroceries(s,id,STEP))continue;
   const candidates=Object.values(w.catalog).filter(e=>e.dailyMeal===undefined&&(!p.mealRhythm||e.kind!=='meal')&&allowed.has(e.kind)&&int(e.priceOre)&&int(e.durationMinutes)&&e.durationMinutes>0&&(!['meal','rest'].includes(e.kind)||Number.isFinite(e.relief)&&e.relief>=0)).sort((a,b)=>score(p,b)-score(p,a)||cmp(a.id,b.id));
   for(const e of candidates){
    const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId);
@@ -123,6 +195,7 @@ function settle(s,target){
   for(const l of events.filter(l=>l.actorId===id).sort((a,b)=>a.end-b.end)){
    grow(p,l.end-t);t=l.end;
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
+   settlePantry(s,id,p,e,l);
    let signal=.1;
    if(e.kind==='meal'||e.kind==='culture-meal'||e.kind==='rest'){
     const k=e.kind==='rest'?'fatigue':'hunger',prev=p.needs[k];
@@ -146,7 +219,7 @@ export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
- for(const p of Object.values(s.profiles))validateMealPolicy(p);
+ for(const p of Object.values(s.profiles)){validateMealPolicy(p);validatePantry(p);}
  if(!s.social)initializeSocial(s);
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);
  while(s.calendar.minute<target){
