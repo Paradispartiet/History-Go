@@ -1,0 +1,94 @@
+name: Fagverk knowledge extension receiver
+on:
+  pull_request:
+    paths:
+      - 'scripts/inspect-fagverk-knowledge-extension.mjs'
+      - 'scripts/register-fagverk-knowledge-extension.mjs'
+      - 'scripts/review-fagverk-knowledge-extension.mjs'
+      - 'tools/fagverk-knowledge-review.html'
+      - 'scripts/serve-fagverk-knowledge-review.mjs'
+      - 'tests/fagverk-knowledge-review-browser.mjs'
+      - 'data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/**'
+      - 'tests/fagverk-knowledge-extension-receiver.test.mjs'
+      - '.github/workflows/fagverk-knowledge-extension-receiver.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  receiver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            tools
+            data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --check scripts/inspect-fagverk-knowledge-extension.mjs
+      - run: node --check scripts/register-fagverk-knowledge-extension.mjs
+      - run: node --check scripts/review-fagverk-knowledge-extension.mjs
+      - run: node --check scripts/serve-fagverk-knowledge-review.mjs
+      - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
+  panel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            tools
+            data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/checkout@v5
+        with:
+          repository: EchoNetAHA/AHA-EchoNet
+          ref: 0e2111e5be525b0c6f97b29d224d17a72c4008e7
+          path: aha-generator
+          persist-credentials: false
+      - name: Build actual AHA extension and register it in a disposable database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/kg-cycle"
+          mkdir -p "$RUNNER_TEMP/kg-panel"
+          node aha-generator/scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/kg-seed.json"
+          for W in 1 2 3 4 5; do
+            node aha-generator/scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/kg-first.json"
+          done
+          node aha-generator/scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/kg-second.json"
+          node aha-generator/scripts/knowledge-generator-history-go-extension.cjs "$D" "$RUNNER_TEMP/kg-stage" > "$RUNNER_TEMP/kg-extension.json"
+          EXT="$(node -e 'process.stdout.write(require(process.argv[1]).staged.filename)' "$RUNNER_TEMP/kg-extension.json")"
+          node scripts/register-fagverk-knowledge-extension.mjs "$EXT" "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/receipt.json"
+          node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/worklist.json"
+          node -e 'const x=require(process.argv[1]);if(x.counts.products!==17||x.counts.pending!==17||x.counts.publicationReady!==0)process.exit(1);console.log(JSON.stringify(x.counts))' "$RUNNER_TEMP/kg-panel/worklist.json"
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kg-browser" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/kg-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Test actual worklist in desktop, iPad and phone viewports
+        run: |
+          set -euo pipefail
+          KG_BROWSER_MODULES="$RUNNER_TEMP/kg-browser" node tests/fagverk-knowledge-review-browser.mjs "$RUNNER_TEMP/kg-panel/worklist.json" "$RUNNER_TEMP/kg-panel" "$RUNNER_TEMP/kg-review.sqlite"
+          node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" "$RUNNER_TEMP/kg-panel/webkit-ipad-decision.json" > "$RUNNER_TEMP/kg-panel/test-decision-receipt.json"
+          node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
+          node -e 'const x=require(process.argv[1]);if(x.counts.needsRevision!==1||x.counts.pending!==15||x.counts.deferred!==1||x.counts.reviewEvents!==2||x.counts.publicationReady!==0)process.exit(1);console.log(JSON.stringify(x.counts))' "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fagverk-knowledge-review-panel-test
+          path: ${{ runner.temp }}/kg-panel/
+          retention-days: 14

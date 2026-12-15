@@ -11,6 +11,9 @@ export function concertDetailUrl(s){
  const m=s.match(/^(?:https:\/\/www\.rockefeller\.no)?\/events\/([a-z0-9-]+)\/([A-Za-z0-9]{5,64})\/?$/);
  return m?root+"events/"+m[1]+"/"+m[2]:null;
 }
+const MAX_CONCERT_LINKS=240;
+const MAX_INDEX_ROUNDS=20;
+const MAX_DETAIL_MILLISECONDS=8*60*1000;
 export function concertLinks(links){
  const ids=new Set(),out=[];
  for(const link of links){
@@ -20,7 +23,19 @@ export function concertLinks(links){
   if(ids.has(id))continue;
   ids.add(id);out.push(url);
  }
- return out.slice(0,60);
+ return out.slice(0,MAX_CONCERT_LINKS);
+}
+function addConcertLinks(previous,next){
+ return concertLinks([...previous,...next]);
+}
+function detailOrder(links,existing){
+ // Prefer unseen organizer IDs; still revisit existing detail pages in the same bounded run.
+ const known=new Set(existing.flatMap(e=>[e.source_url,...(Array.isArray(e.additional_source_urls)?e.additional_source_urls:[])])
+   .map(concertDetailUrl).filter(Boolean).map(u=>u.split("/").pop()));
+ return [...links.filter(u=>!known.has(u.split("/").pop())),...links.filter(u=>known.has(u.split("/").pop()))];
+}
+function indexStop(round,stable,links){
+ return links.length>=MAX_CONCERT_LINKS?"link_cap":stable>=3?"stable_index":round>=MAX_INDEX_ROUNDS?"round_cap":null;
 }
 function concertDate(value,now){
  const m=norm(value).match(/^(søndag|mandag|tirsdag|onsdag|torsdag|fredag|lørdag)\s+(\d{1,2})\.\s+([a-zæøå]+)\s+(\d{4})$/u);
@@ -111,7 +126,7 @@ export function verifyConcertAdapter(){
  run({...base,headings:[old.title,old.title]}).candidates.length===1,
  run({...base,url:"https://evil.example/events/test/Abcdef"}).candidates.length===0,
  concertLinks([url,"/events/event/oMPizb9xVC","https://evil.example/events/foo/123456","/events/event/G1mXA32bBE"]).length===2,
- concertLinks(Array.from({length:100},(_,i)=>"/events/event/abc"+String(i).padStart(4,"0"))).length===60,
+ concertLinks(Array.from({length:100},(_,i)=>"/events/event/abc"+String(i).padStart(4,"0"))).length===100,
  run({...base,lines:[old.title,"Dato","Lørdag 9. januar 2027","Scene","Rockefeller","Dører","18:00","Avlyst"]}).candidates[0]?.action==="matched",
  run(changed("Onsdag 6. januar 2027","Rockefeller"),[]).candidates[0]?.start==="2027-01-06",
  run({...base,headings:["Rockefeller",old.title,"+ support: Utlaav"],pageTitles:[old.title+" | Rockefeller"],lines:[old.title,"+ support: Utlaav",...base.lines.slice(1)]}).candidates[0]?.title===old.title,
@@ -137,13 +152,25 @@ export function verifyConcertAdapter(){
  run({...longPage,mainHeadings:["Other"]}).candidates[0]?.title===old.title,
  run({...longPage,mainHeadings:["Other"],pageTitles:[old.title]}).candidates.length===0,
  run(longPage).title_diagnostics.date_panel[0]==="Dato");
+ const many=Array.from({length:300},(_,i)=>"/events/event/abc"+String(i).padStart(4,"0"));
+ const oldUrl=root+"events/old/OldId123",newUrl=root+"events/new/NewId123";
+ checks.push(concertLinks(many).length===240,
+ addConcertLinks(concertLinks(many.slice(0,60)),many.slice(50,160)).length===160,
+ addConcertLinks([oldUrl],[newUrl,oldUrl]).length===2,
+ detailOrder([oldUrl,newUrl],[{source_url:oldUrl}])[0]===newUrl,
+ detailOrder([oldUrl,newUrl],[{additional_source_urls:[oldUrl]}])[1]===oldUrl,
+ detailOrder([oldUrl,newUrl],[{source_url:root+"events/other-slug/OldId123"}])[0]===newUrl,
+ detailOrder([oldUrl,newUrl],[{source_url:"https://evil.example/events/old/OldId123"}])[0]===oldUrl,
+ indexStop(1,0,[])===null,indexStop(3,3,[newUrl])==="stable_index",
+ indexStop(20,0,[])==="round_cap",indexStop(1,0,concertLinks(many))==="link_cap",
+ addConcertLinks([oldUrl],["https://evil.example/events/new/NewId123"]).length===1);
  if(checks.some(x=>!x))throw Error("Concert fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
 }
 export async function discoverConcerts(existing,now){
  const {chromium}=await import("playwright");
  const browser=await chromium.launch({headless:true});
- const results=[],diagnostics={links:0,details:0,accepted:0,failed:0,rejections:{},title_methods:{}};
+ const results=[],diagnostics={links:0,details:0,accepted:0,failed:0,rejections:{},title_methods:{},index_counts:[],index_rounds:0,index_stop:null,detail_stop:null,unvisited:0};
  try{
   const context=await browser.newContext({acceptDownloads:false,locale:"nb-NO",timezoneId:"Europe/Oslo"});
   const page=await context.newPage();
@@ -156,9 +183,35 @@ export async function discoverConcerts(existing,now){
   });
   await page.goto(root,{waitUntil:"domcontentloaded",timeout:25000});
   await page.waitForSelector('a[href*="/events/"]',{timeout:20000});
-  const links=concertLinks(await page.locator('a[href*="/events/"]').evaluateAll(a=>a.map(x=>x.getAttribute("href"))));
+  let links=[],stable=0,stop=null;
+  // Collect IDs across successive rendered views, including lazy/virtualized lists.
+  // Do not claim that a stable DOM proves the organizer's full programme is exhausted.
+  for(let round=1;round<=MAX_INDEX_ROUNDS;round++){
+   const next=await page.locator('a[href*="/events/"]').evaluateAll(a=>a.map(x=>x.getAttribute("href")));
+   const previous=links.length;
+   links=addConcertLinks(links,next);
+   stable=links.length===previous?stable+1:0;
+   diagnostics.index_rounds=round;
+   diagnostics.index_counts.push(links.length);
+   stop=indexStop(round,stable,links);if(stop)break;
+   await page.evaluate(()=>{
+    const root=document.scrollingElement;
+    root?.scrollTo(0,root.scrollHeight);
+    for(const e of document.querySelectorAll("main,main *,[role=main]")){
+     const style=getComputedStyle(e);
+     if(e.clientHeight>100&&e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(style.overflowY))e.scrollTop=e.scrollHeight;
+    }
+   });
+   await page.waitForTimeout(1000);
+  }
   diagnostics.links=links.length;
-  for(const url of links){
+  diagnostics.index_stop=stop;
+  diagnostics.link_cap=MAX_CONCERT_LINKS;
+  diagnostics.detail_budget_ms=MAX_DETAIL_MILLISECONDS;
+  diagnostics.coverage="bounded_observation_not_complete";
+  const started=Date.now();
+  for(const url of detailOrder(links,existing)){
+   if(Date.now()-started>=MAX_DETAIL_MILLISECONDS){diagnostics.detail_stop="time_budget";break;}
    diagnostics.details++;
    try{
     await page.goto(url,{waitUntil:"domcontentloaded",timeout:15000});
@@ -177,6 +230,8 @@ export async function discoverConcerts(existing,now){
     if(result.title_diagnostics?.method){const method=result.title_diagnostics.method;diagnostics.title_methods[method]=(diagnostics.title_methods[method]||0)+1;}
    }catch(error){diagnostics.failed++;results.push({source_url:url,place_id:null,outcome:"fetch_failed",error:String(error.message).slice(0,500),candidates:[]});}
   }
+  diagnostics.unvisited=links.length-diagnostics.details;
+  if(!diagnostics.detail_stop)diagnostics.detail_stop="observed_links_processed";
  }catch(error){diagnostics.error=String(error.message).slice(0,500);}
  finally{await browser.close();}
  return {results,diagnostics};

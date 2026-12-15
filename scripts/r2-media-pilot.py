@@ -83,6 +83,38 @@ def place_inventory(root):
 def inventory(root, category="musikk"):
     if category == "musikk-steder":
         return place_inventory(root)
+    if category == "kunst-originalillustrasjoner":
+        rows = inventory(root, "kunst")
+        review = json.loads((root / "docs/R2_KUNST_SUBSET_REVIEW_20261215.json").read_text(encoding="utf-8"))
+        expected = {"design_og_form", "fotokunst", "kunsthistorie", "samtidskunst", "street_art"}
+        if (review["schema"] != "history-go-r2-kunst-subset-review-v1"
+                or review["mode"] != "inventory_only"
+                or review["approved_for_upload"] is not False
+                or review["approved_for_pages_exclusion"] is not False
+                or len(review["files"]) != 11
+                or any(x["approved_for_upload"] is not False for x in review["files"])):
+            raise ValueError("Invalid read-only Kunst review")
+        evidence = {x["path"]: x for x in review["files"]}
+        if len(evidence) != 11 or set(evidence) != {x["path"] for x in rows}:
+            raise ValueError("Kunst review does not cover all active paths")
+        mapping = json.loads((root / "data/badges/kunst.json").read_text(encoding="utf-8"))["subBadgeImages"]
+        selected = []
+        for row in rows:
+            prior = evidence[row["path"]]
+            if row["sha256"] != prior["sha256"] or row["bytes"] != prior["bytes"]:
+                raise ValueError("Kunst review bytes changed")
+            if prior["group"] == "documented_generated_origin":
+                if mapping.get(prior["id"]) != row["path"] or not prior["origin_evidence"]:
+                    raise ValueError("Kunst review active mapping or origin changed")
+                selected.append(row)
+            elif prior["group"] != "hold_for_provenance":
+                raise ValueError("Unknown Kunst review group")
+        if ({evidence[x["path"]]["id"] for x in selected} != expected
+                or len(selected) != 5 or review["selected_count"] != 5
+                or review["held_count"] != 6
+                or sum(x["bytes"] for x in selected) != review["selected_bytes"]):
+            raise ValueError("Unexpected Kunst subset scope")
+        return selected
     if category == "litteratur-undermerker":
         rows = inventory(root, "litteratur")
         artwork = json.loads((root / "data/badges/litteratur_eight_visual_candidates_20261124.json").read_text(encoding="utf-8"))
@@ -281,7 +313,7 @@ def upload(root, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder", "litteratur-undermerker"), default="musikk")
+    parser.add_argument("--category", choices=(*SCOPES, "musikk-steder", "litteratur-undermerker", "kunst-originalillustrasjoner"), default="musikk")
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()

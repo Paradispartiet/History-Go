@@ -1,0 +1,98 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {inspectExtension,blobHash} from '../scripts/inspect-fagverk-knowledge-extension.mjs';
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const chapter='vitenskap-fra-observasjon-til-etterprovbar-kunnskap',folder='data/fagverk/vitenskap/'+chapter+'/';
+const files=['01-grunnlag.json','02-fordypning.json','03-anvendelse.json','04-metoder-maling-modeller.json','05-institusjoner-laboratorier-kunnskapssteder.json','06-samfunn-makt-etikk.json','07-teknologi-data-infrastruktur.json','08-natur-medisin-miljo.json','09-paradigmer-teorier-sannhet.json','claims.json'].map(n=>{const path=folder+n;return {path,blob:blobHash(readFileSync(path))}});
+const validators=['scripts/audit-fagverk-vitenskap-unit1.mjs','scripts/audit-fagverk-vitenskap-digital-science-data-infrastructure-coverage.mjs','scripts/build-fagverk-release-manifest.mjs'].map(path=>{const blob=blobHash(readFileSync(path));return {path,blob,observedBlob:blob,unchanged:true}});
+const digest='a'.repeat(64),id='synthetic-proposal';
+function fixture(){
+ const anchor={startLine:2,endLine:2,raw:'A synthetic source line.',anchor:'synthetic source line.'},context={startLine:1,endLine:3,raw:'Before.\nA synthetic source line.\nAfter.'};
+ const evidence={premiseId:'synthetic-premise',proposalId:id,itemDigest:digest,text:'Synthetic proposal',relation:'qualifies',limitation:'Synthetic only',sourceId:'rfc99999',sourceSha256:digest,section:'Synthetic',evidence:{...anchor,digest:hash(anchor),context:{...context,digest:hash(context)}},status:'proposed-not-active',modelEligible:false};
+ const product={id:'kg-v40:'+digest,kind:'quiz',content:{question:'Synthetic?',options:['One','Two','Three','Four'],answerIndex:0,explanation:'Synthetic explanation.',proposalIds:[id]},provenance:[{proposalId:id,itemDigest:digest,sourceId:evidence.sourceId,sourceSha256:digest,section:evidence.section,anchorDigest:evidence.evidence.digest,contextDigest:evidence.evidence.context.digest,limitation:evidence.limitation}],disposition:'proposed-extension',reason:null,reviewStatus:'awaiting-independent-review',runtimeAllowed:false};
+ return {version:44,mode:'isolated-fagverk-extension-review-only',extensionId:'vitenskap-digital-evidence-001',base:{repository:'Paradispartiet/History-Go',chapterId:chapter,sectionId:'vit1-digital-2',commit:'1'.repeat(40),snapshotDigest:digest,files:structuredClone(files),validators:structuredClone(validators)},preflightDigest:digest,importDigest:digest,dossierDigest:digest,packageDigest:digest,products:[product],evidence:[evidence],sources:[{id:evidence.sourceId,sha256:digest,proposalIds:[id]}],summary:{products:1,proposedProducts:1,heldProducts:0,articleSections:0,terms:0,quiz:1,quizOptions:4,claims:1,sources:1,canonicalWrites:0,existingRecordsRemoved:0},independentApprovals:0,runtimeAllowed:false,canonicalImportAllowed:false,publicationAllowed:false,writeEnabled:false,productionEnabled:false};
+}
+const seal=x=>({...x,extensionDigest:hash(x)});
+test('synthetic review extension binds to the actual checked-out ten files and three validators without writes',()=>{
+ const x=seal(fixture()),r=inspectExtension(x);
+ assert.equal(r.status,'received-for-editorial-review');assert.equal(r.observations.length,13);assert.equal(r.counts.quizOptions,4);assert.equal(r.canonicalWrites,0);assert.equal(r.runtimeAllowed,false);assert.deepEqual(inspectExtension(x),r);
+});
+test('reject forged digest, invalid provenance, rehashed activation, orphan evidence and unsupported paths',()=>{
+ const x=seal(fixture());x.products[0].content.question='Changed';assert.throws(()=>inspectExtension(x),/digest mismatch/);
+ const p=fixture();p.products[0].provenance[0].sourceSha256='b'.repeat(64);assert.throws(()=>inspectExtension(seal(p)),/provenance mismatch/);
+ const a=fixture();a.runtimeAllowed=true;assert.throws(()=>inspectExtension(seal(a)),/Nonruntime/);
+ const o=fixture();o.sources[0].proposalIds.push('unknown');assert.throws(()=>inspectExtension(seal(o)),/Orphan/);
+ const f=fixture();f.base.files[0].path='../outside';assert.throws(()=>inspectExtension(seal(f)),/membership mismatch/);
+});
+test('detect base drift and leave extension out of runtime',()=>{
+ const x=fixture();x.base.files[0].blob='f'.repeat(40);const r=inspectExtension(seal(x));
+ assert.equal(r.status,'base-drift-reconciliation-required');assert.equal(r.localBaseFilesMatch,false);assert.equal(r.runtimeAllowed,false);
+});
+
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
+import {registerExtension,inspectRegister} from '../scripts/register-fagverk-knowledge-extension.mjs';
+test('append-only review register deduplicates replay, retains distinct revisions and detects tampering',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-receipt-'));
+ const database=join(dir,'review.sqlite');
+ try{
+  const x=seal(fixture()),a=registerExtension(x,{database}),b=registerExtension(x,{database});
+  assert.equal(a.status,'registered-for-editorial-review');assert.equal(b.status,'already-received');assert.equal(b.head,a.head);assert.equal(b.receiptCount,1);
+  const revision=fixture();revision.packageDigest='b'.repeat(64);
+  const c=registerExtension(seal(revision),{database});assert.equal(c.sequence,2);assert.notEqual(c.head,a.head);
+  const inventory=inspectRegister(database);assert.equal(inventory.receiptCount,2);assert.equal(inventory.entries[0].extensionDigest,x.extensionDigest);assert.equal(inventory.runtimeAllowed,false);
+  const drift=fixture();drift.base.files[0].blob='f'.repeat(40);assert.throws(()=>registerExtension(seal(drift),{database}),/Target drift/);
+  const db=new DatabaseSync(database);db.exec("UPDATE receipts SET previous='broken' WHERE seq=2");db.close();
+  assert.throws(()=>inspectRegister(database),/Broken receipt chain/);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+import {reviewWorklist,recordReview} from '../scripts/review-fagverk-knowledge-extension.mjs';
+test('editorial worklist records decisions with source evidence, optimistic concurrency and no publication',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-editorial-')),database=join(dir,'review.sqlite');
+ try{
+  const x=seal(fixture());registerExtension(x,{database});
+  const w=reviewWorklist(database);assert.equal(w.counts.pending,1);assert.equal(w.counts.publicationReady,0);assert.equal(w.packages[0].products[0].sourceEvidence[0].proposalId,id);
+  const d={version:48,extensionDigest:x.extensionDigest,productId:x.products[0].id,expectedPrevious:'0'.repeat(64),reviewerId:'synthetic-reviewer',decision:'needs-revision',checks:{factual:'concern',currency:'not-reviewed',originality:'not-reviewed',pedagogy:'not-reviewed'},reason:'Synthetic example requires correction'};
+  const a=recordReview(database,d);assert.equal(a.status,'review-recorded');assert.equal(recordReview(database,d).status,'already-recorded');
+  assert.equal(reviewWorklist(database).counts.needsRevision,1);
+  assert.throws(()=>recordReview(database,{...d,reason:'Stale'}),/Stale/);
+  assert.throws(()=>recordReview(database,{...d,expectedPrevious:a.eventDigest,decision:'recommend-for-further-review'}),/Unresolved checks/);
+  const b=recordReview(database,{...d,expectedPrevious:a.eventDigest,decision:'defer',reason:'Deferred synthetic review'});
+  const w2=reviewWorklist(database);assert.equal(w2.counts.deferred,1);assert.equal(w2.counts.reviewEvents,2);assert.equal(w2.reviewHead,b.eventDigest);assert.equal(w2.publicationAllowed,false);
+  const db=new DatabaseSync(database);db.exec("UPDATE editorial_reviews SET previous='broken' WHERE seq=2");db.close();
+  assert.throws(()=>reviewWorklist(database),/Review chain/);
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+import {startReviewServer} from '../scripts/serve-fagverk-knowledge-review.mjs';
+test('local HTTP register enforces session and origin, persists decisions and blocks stale writes',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-editorial-http-')),database=join(dir,'review.sqlite');
+ let server;
+ try{
+  const x=seal(fixture());registerExtension(x,{database});
+  const started=await startReviewServer(database);server=started.server;const origin=started.origin;
+  assert.equal((await fetch(origin+'/api/worklist')).status,403);
+  const page=await fetch(origin);assert.equal(page.status,200);assert.equal(page.headers.get('cache-control'),'no-store');
+  const token=(await page.text()).match(/name="review-session" content="([a-f0-9]{64})"/)?.[1];assert.ok(token);
+  const headers={'X-Review-Session':token};
+  const w=await (await fetch(origin+'/api/worklist',{headers})).json();assert.equal(w.counts.pending,1);
+  const d={version:48,extensionDigest:x.extensionDigest,productId:x.products[0].id,expectedPrevious:'0'.repeat(64),reviewerId:'synthetic-http-review',decision:'defer',checks:{factual:'not-reviewed',currency:'not-reviewed',originality:'not-reviewed',pedagogy:'not-reviewed'},reason:'HTTP integration test'};
+  const post=(data,extra={})=>fetch(origin+'/api/reviews',{method:'POST',headers:{...headers,Origin:origin,'Content-Type':'application/json',...extra},body:JSON.stringify(data)});
+  assert.equal((await post(d,{Origin:'https://untrusted.invalid'})).status,403);
+  assert.equal((await post({...d,reason:'x'.repeat(70000)})).status,413);
+  const r=await post(d);assert.equal(r.status,200);const saved=await r.json();assert.equal(saved.receipt.status,'review-recorded');assert.equal(saved.worklist.counts.deferred,1);
+  assert.equal((await post({...d,reason:'Concurrent edit'})).status,409);
+  assert.equal((await (await post(d)).json()).receipt.status,'already-recorded');
+  assert.equal(reviewWorklist(database).counts.reviewEvents,1);
+  await new Promise(ok=>server.close(ok));server=null;
+  const reopened=await startReviewServer(database);server=reopened.server;
+  assert.equal(reviewWorklist(database).counts.deferred,1);
+  assert.equal(reviewWorklist(database).publicationAllowed,false);
+  assert.equal((await fetch(reopened.origin+'/api/worklist',{headers})).status,403);
+ }finally{if(server)await new Promise(ok=>server.close(ok));rmSync(dir,{recursive:true,force:true})}
+});

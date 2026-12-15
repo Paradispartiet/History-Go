@@ -1351,6 +1351,1042 @@
       "ringnes_bryggeri",
       "st_halvard_bryggeri"
     ]
+  },
+  {
+    "id": "kraftverk",
+    "label": "Kraftverksamler",
+    "icon": "⚡",
+    "group": "historie",
+    "description": "Kuraterte kraftverk og kraftstasjoner som dokumenterer energihistorie. Bare offentlig tilgjengelige områder.",
+    "ids": [
+      "nore_i_kraftverk",
+      "braskereidfoss_kraftverk",
+      "einunna_kraftverk_folldal",
+      "svelgfoss_kraftverk_notodden",
+      "saheim_kraftverk_rjukan",
+      "boylefoss_kraftverk_froland",
+      "tonstad_kraftverk_sirdal",
+      "laudal_kraftverk_lindesnes",
+      "brokke_kraftverk_valle",
+      "holen_kraftverk_bykle",
+      "lisbon_maat",
+      "litledalen_kraftverk",
+      "hardeland_kraftverk",
+      "frysja_33_brekke_kraftstasjon"
+    ]
+  },
+  {
+    "id": "kanaler_sluser",
+    "label": "Kanal- og slusesamler",
+    "icon": "🚢",
+    "group": "by_natur",
+    "description": "Kuraterte kanaler og sluseanlegg, opplevd fra offentlig tilgjengelige områder.",
+    "ids": [
+      "orje_sluser_haldenkanalen",
+      "brekke_sluser_haldenkanalen",
+      "stromsfoss_sluser",
+      "telemarkskanalen_vrangfoss",
+      "lunde_sluse_telemarkskanalen",
+      "kjeldal_sluse_telemarkskanalen",
+      "hogga_sluse_telemarkskanalen",
+      "spangereidkanalen_lindesnes"
+    ]
+  },
+  {
+    "id": "gruver",
+    "label": "Gruvesamler",
+    "icon": "⛏️",
+    "group": "historie",
+    "description": "Registrerte gruver og bergverkshistoriske steder. Besøk bare godkjente besøksområder, aldri avstengte gruveganger.",
+    "ids": [
+      "kongsberg_solvverk",
+      "folldal_gruver",
+      "kvikne_kobberverk",
+      "espedalen_nikkelverk",
+      "knaben_gruver_kvinesdal",
+      "flot_gruve_evje"
+    ]
+  },
+  {
+    "id": "badesteder",
+    "label": "Badestedssamler",
+    "icon": "🏊",
+    "group": "by_natur",
+    "description": "Registrerte badeanlegg, sjøbad og badestrender. Bading er ikke nødvendig for å registrere et besøk.",
+    "ids": [
+      "toyenbadet",
+      "holmlia_bad",
+      "sorenga_sjobad",
+      "operastranda",
+      "ingierstrand_bad"
+    ]
+  },
+  {
+    "id": "fosser",
+    "label": "Fossesamler",
+    "icon": "💧",
+    "group": "by_natur",
+    "description": "Kuraterte fossefall og historiske fossesteder, sett fra trygge og lovlige utsiktspunkter.",
+    "ids": [
+      "sarpsfossen",
+      "bjoelsenfossen",
+      "nedre_foss",
+      "langfoss_etne",
+      "svandalsfossen"
+    ]
+  },
+  {
+    "id": "kunstnerhjem",
+    "label": "Kunstner- og dikterhjemsamler",
+    "icon": "🎨",
+    "group": "kultur",
+    "description": "Registrerte kunstner- og forfatterhjem. Private boliger oppleves kun fra offentlig sted.",
+    "ids": [
+      "lauvlia_kittelsen",
+      "hagan_skredsvig",
+      "aulestad_bjornson",
+      "bjerkebaek_undset",
+      "grotta"
+    ]
+  },
+  {
+    "id": "medisinhistorie",
+    "label": "Medisinhistorisk samler",
+    "icon": "🏥",
+    "group": "historie",
+    "description": "Historiske helsebygg, kursteder og historiske markører. Respekter privatliv og adgangsgrenser; ingen besøk i behandlingsområder kreves.",
+    "ids": [
+      "oslo_hospital",
+      "modum_bad_st_olafs_kilde",
+      "lier_sykehus_historisk_omrade",
+      "sanderud_sykehus_historisk_omrade",
+      "sandefjord_kurbad",
+      "bla_skilt_holmenkollen_sanatorium_kongeveien_26"
+    ]
+  },
+  {
+    "id": "konsertscener",
+    "label": "Konsertsamler",
+    "icon": "🎵",
+    "group": "kultur",
+    "description": "Registrerte konsertlokaler, musikkpaviljonger og scener for musikkframføring.",
+    "ids": [
+      "operahuset",
+      "kilden_teater_konserthus_kristiansand",
+      "blaa",
+      "rockefeller",
+      "john_dee",
+      "sentrum_scene",
+      "musikkpaviljongen_doktorhagen"
+    ]
+  },
+  {
+    "id": "skolehistorie",
+    "label": "Skolehistoriesamler",
+    "icon": "🏫",
+    "group": "historie",
+    "description": "Registrerte skolehistoriske bygg og miljøer. Aktive skoler besøkes bare fra offentlig sted; ingen adgang til skoleområdet kreves.",
+    "ids": [
+      "hartvig_nissens_skole_skam",
+      "sagene_skole",
+      "elverum_folkehogskole_1940",
+      "kristiansand_katedralskole",
+      "gamlebyen_skole",
+      "den_gamle_krigsskolen",
+      "mollergata_skole"
+    ]
+  },
+  {
+    "id": "moller",
+    "label": "Møllesamler",
+    "icon": "⚙️",
+    "group": "historie",
+    "description": "Historiske korn- og papirmøller og bevarte møllemiljøer.",
+    "ids": [
+      "moss_mollebyen_industri",
+      "eggedal_molle",
+      "brumunddal_molle_industri",
+      "glads_molle"
+    ]
+  },
+  {
+    "id": "rettshistorie",
+    "label": "Rettshistoriesamler",
+    "icon": "⚖️",
+    "group": "historie",
+    "description": "Registrerte rettsbygninger og historiske rettslokaler. Ingen adgang til rettssaler kreves.",
+    "ids": [
+      "tinghuset",
+      "hoyesteretts_hus",
+      "mollergata_19"
+    ]
+  },
+  {
+    "id": "post_tele",
+    "label": "Post- og telehistoriesamler",
+    "icon": "✉️",
+    "group": "historie",
+    "description": "Historiske bygninger knyttet til post, telefoni og telegraf.",
+    "ids": [
+      "oslo_posthus",
+      "telegrafbygningen"
+    ]
+  },
+  {
+    "id": "kafehistorie",
+    "label": "Kafé- og serveringssamler",
+    "icon": "☕",
+    "group": "kultur",
+    "description": "Kuraterte serveringssteder med dokumentert kultur- eller byhistorie, også historiske lokaler. Kjøp er ikke nødvendig.",
+    "ids": [
+      "kafe_haerverk",
+      "kafe_grei",
+      "cafe_engebret",
+      "ekebergrestauranten"
+    ]
+  },
+  {
+    "id": "bokhandel",
+    "label": "Bokhandelsamler",
+    "icon": "📚",
+    "group": "kultur",
+    "description": "Registrerte bokhandelssteder med litteratur- og byhistorie.",
+    "ids": [
+      "tronsmo_bokhandel",
+      "eldorado_bokhandel"
+    ]
+  },
+  {
+    "id": "pressehistorie",
+    "label": "Pressehistoriesamler",
+    "icon": "📰",
+    "group": "kultur",
+    "description": "Historiske og nåværende redaksjonsadresser og avishus. Besøk fra offentlig sted.",
+    "ids": [
+      "aftenposten_akersgata",
+      "dagbladet_akersgata",
+      "klassekampen_redaksjon",
+      "grannar_redaksjon_etne",
+      "avisen_tiden_radhusgata_10",
+      "arbeiderbladet_youngstorget"
+    ]
+  },
+  {
+    "id": "prestegarder",
+    "label": "Prestegårdssamler",
+    "icon": "🏡",
+    "group": "historie",
+    "description": "Historiske prestegårder og embetsmiljøer. Respekter privat eiendom og adgangsgrenser.",
+    "ids": [
+      "spydeberg_prestegard_1814",
+      "rakkestad_prestegard_1814",
+      "norderhov_prestegard_1716",
+      "ullinsvin_vagaa_prestegard",
+      "ringebu_prestegard",
+      "bjorgan_prestegard_kvikne",
+      "sogne_gamle_prestegard"
+    ]
+  },
+  {
+    "id": "bla_skilt",
+    "label": "Blåskiltsamler",
+    "icon": "🔵",
+    "group": "historie",
+    "description": "Kuraterte offentlig synlige blå kulturhistoriske skilt. Ingen adgang til private boliger kreves.",
+    "ids": [
+      "bla_skilt_stein_mehren_ullevalsveien_60",
+      "bla_skilt_christopher_hornsrud_mogens_thorsens_gate_5",
+      "bla_skilt_helverschous_lokke_munkedamsveien_35",
+      "bla_skilt_enerhaugen_samfund_smedgata_34",
+      "bla_skilt_aud_schonemann_vetlandsveien_69d",
+      "bla_skilt_gartnerlokka_urtegata_50",
+      "bla_skilt_cathinka_guldberg_lovisenberggata_15a",
+      "bla_skilt_sulpen_keysers_gate_5",
+      "bla_skilt_vebjorn_tandberg_kongens_gate_15",
+      "bla_skilt_kjeglebanen_briskebyveien_21",
+      "bla_skilt_fredrikke_qvam_pilestredet_81",
+      "bla_skilt_sophie_borchgrevink_cort_adelers_gate_33",
+      "bla_skilt_universal_presentkort_lille_grensen_7",
+      "bla_skilt_inger_sitter_president_harbitz_gate_19b",
+      "bla_skilt_per_ung_jarlsborgveien_12a",
+      "bla_skilt_robert_levin_gabels_gate_46b",
+      "bla_skilt_helga_eng_waldemar_thranes_gate_42",
+      "bla_skilt_thekla_resvoll_bestum_tverrvei_1",
+      "bla_skilt_anne_cath_vestly_wergelandsveien_7",
+      "bla_skilt_eyde_birkeland_bolteloekka_alle_10",
+      "bla_skilt_holmenkollen_sanatorium_kongeveien_26",
+      "bla_skilt_kim_friele_haakon_tveters_vei_12",
+      "bla_skilt_elisabet_helsing_thor_olsens_gate_10",
+      "bla_skilt_marcus_thrane_fredriksborgveien_18",
+      "bla_skilt_anna_rogstad_henrichsens_gate_3",
+      "bla_skilt_astri_stockfleth_sofies_gate_74"
+    ]
+  },
+  {
+    "id": "oyer",
+    "label": "Øysamler",
+    "icon": "🏝️",
+    "group": "by_natur",
+    "description": "Registrerte øyer i fjord- og kystlandskap. Bruk lovlige landingssteder og respekter ferdselsforbud.",
+    "ids": [
+      "hovedoya",
+      "gressholmen",
+      "heggholmen",
+      "rambergoya",
+      "ormoya",
+      "malmoya",
+      "nakholmen",
+      "lindoya",
+      "bleikoya",
+      "ulvoya",
+      "taraldsoy"
+    ]
+  },
+  {
+    "id": "innsjoer",
+    "label": "Innsjø- og tjernsamler",
+    "icon": "🌊",
+    "group": "by_natur",
+    "description": "Registrerte innsjøer og tjern. Besøk fra tillatte stier og utsiktspunkter; respekter drikkevannsrestriksjoner.",
+    "ids": [
+      "alnsjoen_alna_kilde",
+      "ostensjovannet",
+      "maridalsvannet",
+      "skraperudtjern",
+      "stordalsvatnet_etne",
+      "suldalsvatnet",
+      "bogstadvannet",
+      "rullestadvatnet",
+      "krokavatnet_etneforkastningen",
+      "sandvikevatnet_etne"
+    ]
+  },
+  {
+    "id": "elver",
+    "label": "Elvesamler",
+    "icon": "🏞️",
+    "group": "by_natur",
+    "description": "Registrerte elver og vassdrag som hele geografiske besøksmål, ikke separate delstrekninger.",
+    "ids": [
+      "akerselva",
+      "alnaelva",
+      "ljanselva",
+      "etneelva",
+      "vikedalselva",
+      "mosneselva_etne",
+      "vaulaelva_vassdraget"
+    ]
+  },
+  {
+    "id": "glassverk",
+    "label": "Glassverksamler",
+    "icon": "🫙",
+    "group": "historie",
+    "description": "Historiske glassverk og dokumenterte produksjonsmiljøer, også nedlagte anlegg.",
+    "ids": [
+      "hurdal_verk_glassverk",
+      "hadeland_glassverk",
+      "nostetangen_glassverk",
+      "magnor_glassverk",
+      "gjovik_glassverk_historisk_miljo",
+      "biri_glassverk_historisk_sted"
+    ]
+  },
+  {
+    "id": "jernverk",
+    "label": "Jernverksamler",
+    "icon": "⚒️",
+    "group": "historie",
+    "description": "Historiske jernverk og bevarte verkssamfunn. Besøk bare tilgjengelige områder.",
+    "ids": [
+      "feiring_jernverk",
+      "moss_jernverk_konventionsgarden",
+      "hassel_jernverk",
+      "eidsfoss_jernverk",
+      "nes_jernverk_tvedestrand",
+      "eidsvoll_verk_andelva"
+    ]
+  },
+  {
+    "id": "kirkeruiner",
+    "label": "Kirkeruinsamler",
+    "icon": "🧱",
+    "group": "historie",
+    "description": "Registrerte ruiner av kirker og kapeller. Respekter vernebestemmelser.",
+    "ids": [
+      "nes_kirkeruiner",
+      "lausen_kapell_ruin",
+      "holla_kirkeruin_ulefoss",
+      "mariakirken_ruin_oslo",
+      "clemenskirken_ruin_oslo"
+    ]
+  },
+  {
+    "id": "luftfart",
+    "label": "Luftfartshistoriesamler",
+    "icon": "✈️",
+    "group": "historie",
+    "description": "Historiske flyplassmiljøer, kun fra offentlig tilgjengelige besøksområder; aldri adgang til operative eller avstengte områder.",
+    "ids": [
+      "kjeller_flyplass",
+      "lista_flystasjon_farsund",
+      "kristiansand_lufthavn_kjevik"
+    ]
+  },
+  {
+    "id": "forhistoriske_gravminner",
+    "label": "Forhistorisk gravminnesamler",
+    "icon": "🪨",
+    "group": "historie",
+    "description": "Registrerte gravhauger, gravfelt og gravrøyser. Kulturminnene skal ikke berøres eller forstyrres.",
+    "ids": [
+      "krakstad_kirke_og_gravhaug",
+      "hunnfeltet_gravfelt",
+      "molen_brunlanes_gravroysfelt",
+      "sorheimsmoen_gravfelt",
+      "grindheimsveien_nord_gravfelt",
+      "tesdal_gravfelt",
+      "varhaug_nervik",
+      "dysjanes_rivaisen_gravroys",
+      "hidlesnes_nernes_gravroys",
+      "hoyland_gravhaug_etne"
+    ]
+  },
+  {
+    "id": "kirker_1800",
+    "label": "1800-tallets kirkesamler",
+    "icon": "⛪",
+    "group": "historie",
+    "description": "Kuraterte kirkebygg registrert med bygge- eller innvielsesår på 1800-tallet. Eldre kirkesteder kan ha en ny kirke fra perioden.",
+    "ids": [
+      "kampen_kirke",
+      "sofienberg_kirke",
+      "onsøy_kirke",
+      "spydeberg_kirke",
+      "bragernes_kirke",
+      "lillehammer_kirke",
+      "romedal_kirke",
+      "tolga_kirke",
+      "grue_finnskog_kirke",
+      "alvdal_kirke",
+      "tjome_kirke_faerder",
+      "stokke_kirke_sandefjord",
+      "tonsberg_domkirke",
+      "bamble_kirke",
+      "hjartdal_kirke",
+      "atra_kirke_tinn",
+      "amli_kirke",
+      "hornnes_kirke",
+      "lyngdal_kirke",
+      "gjerstad_kirke",
+      "kvinesdal_kirke",
+      "haegebostad_kirke",
+      "vegarshei_kirke",
+      "birkenes_kirke",
+      "iveland_kirke",
+      "uranienborg_kirke",
+      "paulus_kirke",
+      "gronland_kirke"
+    ]
+  },
+  {
+    "id": "motorsport",
+    "label": "Motorsportsamler",
+    "icon": "🏁",
+    "group": "idrett",
+    "description": "Registrerte motorsportbaner og historiske banesteder. Besøk fra godkjente publikumsområder.",
+    "ids": [
+      "rudskogen_motorsenter",
+      "valerbanen",
+      "gardermoen_raceway",
+      "gardermoen_motorpark",
+      "grenland_motorsportsenter",
+      "varna_kartring",
+      "naf_gokartsenter_andebu",
+      "kongsberg_motorsenter",
+      "finnskogbanen",
+      "momarken_bilbane",
+      "lyngasbanen"
+    ]
+  },
+  {
+    "id": "skate_bmx",
+    "label": "Skate- og BMX-samler",
+    "icon": "🛹",
+    "group": "idrett",
+    "description": "Registrerte skateparker, BMX-anlegg og pumptracks. Aktivitet er ikke nødvendig for å registrere et besøk.",
+    "ids": [
+      "skur13",
+      "gamlebyen_sport_og_fritid",
+      "oslo_skatehall",
+      "etne_bmx_og_skatepark",
+      "skanevik_skatepark",
+      "etne_pumptrack",
+      "voldslokka_pumptrack",
+      "trikkestallen_skatepark_trondheim",
+      "arena_bekkestua"
+    ]
+  },
+  {
+    "id": "ski_ake",
+    "label": "Ski- og akehistoriesamler",
+    "icon": "🎿",
+    "group": "idrett",
+    "description": "Registrerte skianlegg, skihistoriske museer og akebakker.",
+    "ids": [
+      "morgedal_norsk_skieventyr",
+      "holmenkollen_nasjonalanlegg",
+      "holmenkollen_skimuseum",
+      "skimore_oslo",
+      "korketrekkeren"
+    ]
+  },
+  {
+    "id": "ishockey",
+    "label": "Ishockeysamler",
+    "icon": "🏒",
+    "group": "idrett",
+    "description": "Registrerte ishockeyhaller og baner med dokumentert hockeyhistorie.",
+    "ids": [
+      "jordal_amfi",
+      "manglerudhallen",
+      "furuset_forum",
+      "jordal_ungdomshall"
+    ]
+  },
+  {
+    "id": "friidrett",
+    "label": "Friidrettssamler",
+    "icon": "🏃",
+    "group": "idrett",
+    "description": "Registrerte friidrettsarenaer og flerbruksanlegg med dokumentert friidrettsaktivitet.",
+    "ids": [
+      "bislett_stadion",
+      "daelenenga_idrettspark",
+      "lisbon_pista_moniz_pereira",
+      "etne_idrettsanlegg",
+      "london_stadium_london"
+    ]
+  },
+  {
+    "id": "vitenskapsmuseer",
+    "label": "Vitenskapsmuseumsamler",
+    "icon": "🔬",
+    "group": "kultur",
+    "description": "Registrerte museer og formidlingssentre for vitenskap, teknologi og naturhistorie.",
+    "ids": [
+      "agder_naturmuseum_kristiansand",
+      "naturhistorisk_museum",
+      "teknisk_museum",
+      "lisbon_museu_nacional_de_historia_natural_e_da_ciencia",
+      "lisbon_pavilhao_do_conhecimento",
+      "klimahuset",
+      "setesdal_mineralpark_evje"
+    ]
+  },
+  {
+    "id": "forskningshistorie",
+    "label": "Forskningsinstitusjonssamler",
+    "icon": "🧪",
+    "group": "historie",
+    "description": "Registrerte forskningsmiljøer og institusjoner. Besøk kun fra offentlig tilgjengelige områder; ingen adgang til laboratorier kreves.",
+    "ids": [
+      "forskningsparken",
+      "meteorologisk_institutt",
+      "nobelinstituttet",
+      "lisbon_laboratorio_nacional_engenharia_civil",
+      "lisbon_instituto_ricardo_jorge",
+      "sintef_minalab"
+    ]
+  },
+  {
+    "id": "elektronikkhistorie",
+    "label": "Elektronikk- og radiohistoriesamler",
+    "icon": "📻",
+    "group": "historie",
+    "description": "Registrerte steder knyttet til radio, elektronikk og kommunikasjonsteknologi.",
+    "ids": [
+      "radionette_fodested_bygdoy_alle_67",
+      "stk_pex_kabeltarnet",
+      "tandbergs_radiofabrikk_kjelsas",
+      "bla_skilt_vebjorn_tandberg_kongens_gate_15",
+      "lisbon_antena_1_rdp"
+    ]
+  },
+  {
+    "id": "filmhistorie",
+    "label": "Filmhistoriesamler",
+    "icon": "🎞️",
+    "group": "kultur",
+    "description": "Registrerte filmarkiv, cinemateker og produksjonssteder; omfatter ikke enhver kino.",
+    "ids": [
+      "lisbon_cinemateca_portuguesa",
+      "lisbon_tobis_portuguesa",
+      "cinemateket_oslo"
+    ]
+  },
+  {
+    "id": "fado",
+    "label": "Fadosamler",
+    "icon": "🎸",
+    "group": "kultur",
+    "description": "Registrerte fadohus, museer og kulturmiljøer knyttet til portugisisk fado.",
+    "ids": [
+      "lisbon_mouraria_fado",
+      "lisbon_museu_do_fado",
+      "lisbon_clube_de_fado",
+      "lisbon_tasca_do_chico",
+      "lisbon_casa_museu_amalia_rodrigues"
+    ]
+  },
+  {
+    "id": "uavhengige_kulturhus",
+    "label": "Uavhengig kulturhussamler",
+    "icon": "🎭",
+    "group": "kultur",
+    "description": "Registrerte uavhengige og kunstnerdrevne kulturhus, historiske og nåværende. Respekter private og lukkede rom.",
+    "ids": [
+      "hausmania",
+      "blitzhuset",
+      "xray_ungdomskulturhus",
+      "uffa_huset_trondheim",
+      "hulen_bergen",
+      "bergen_kjott_kulturhus",
+      "tou_stavanger",
+      "lisbon_galeria_ze_dos_bois",
+      "lisbon_fabrica_braco_de_prata",
+      "lisbon_crew_hassan",
+      "lisbon_desterro",
+      "lisbon_anjos70"
+    ]
+  },
+  {
+    "id": "tekstilindustri",
+    "label": "Tekstilindustrisamler",
+    "icon": "🧵",
+    "group": "historie",
+    "description": "Registrerte spinnerier, veverier og tekstilfabrikker med dokumentert produksjonshistorie.",
+    "ids": [
+      "solberg_spinderi",
+      "sjolingstad_ullvarefabrikk",
+      "bomuldsfabriken_arendal",
+      "ovre_foss",
+      "christiania_seildugsfabrik",
+      "seilduksfabrikken_nydalen"
+    ]
+  },
+  {
+    "id": "grunnlovshistorie",
+    "label": "Grunnlovs- og 1814-samler",
+    "icon": "📜",
+    "group": "historie",
+    "description": "Registrerte steder med dokumentert tilknytning til grunnlovsåret 1814, valg, forhandlinger og unionshistorie.",
+    "ids": [
+      "eidsvollsbygningen",
+      "eidsvoll_verk_andelva",
+      "sorum_kirke",
+      "moss_jernverk_konventionsgarden",
+      "spydeberg_prestegard_1814",
+      "rakkestad_prestegard_1814",
+      "ringebu_stavkirke",
+      "matrand_slagsted_1814",
+      "avisen_tiden_radhusgata_10",
+      "bygdoy_kongsgard"
+    ]
+  },
+  {
+    "id": "historiske_tingsteder",
+    "label": "Tingstedsamler",
+    "icon": "⚖️",
+    "group": "historie",
+    "description": "Registrerte historiske tingsteder og rettshistoriske samlingsmiljøer.",
+    "ids": [
+      "gulatinget_flolid",
+      "frostatinget_logtun",
+      "byremo_tingsted_lyngdal",
+      "tingvatn_fornminnepark_haegebostad"
+    ]
+  },
+  {
+    "id": "bankhistorie",
+    "label": "Bank- og børshistoriesamler",
+    "icon": "🏦",
+    "group": "historie",
+    "description": "Registrerte historiske bankbygninger og børsmiljøer, ikke alle moderne bankfilialer.",
+    "ids": [
+      "grunnlovsbygget_bankplassen",
+      "centralbanken_kirkegata",
+      "borsen_oslo",
+      "norges_bank_bankplassen_4",
+      "norges_bank_bankplassen_2"
+    ]
+  },
+  {
+    "id": "arbeiderhistorie",
+    "label": "Arbeiderbevegelses- og arbeiderboligsamler",
+    "icon": "🤝",
+    "group": "historie",
+    "description": "Registrerte steder knyttet til organisert arbeiderbevegelse og historiske arbeiderboligmiljøer. Private boliger besøkes bare fra offentlig sted.",
+    "ids": [
+      "youngstorget",
+      "folkets_hus_oslo",
+      "folketeateret",
+      "ovre_verket_ulefoss",
+      "honse_lovisas_hus",
+      "bla_skilt_marcus_thrane_fredriksborgveien_18",
+      "baerums_verk_jernverk"
+    ]
+  },
+  {
+    "id": "verft",
+    "label": "Verfts- og skipsbyggingssamler",
+    "icon": "⚓",
+    "group": "historie",
+    "description": "Registrerte historiske skipsverft og fartøyvernmiljøer. Bruk kun offentlig tilgjengelige besøksområder.",
+    "ids": [
+      "isegran_fort_verft",
+      "karljohansvern_horten",
+      "fredriksvern_verft_stavern",
+      "melsomvik_verft",
+      "bredalsholmen_dokk_kristiansand",
+      "pusnes_mekaniske_verksted_arendal",
+      "oslo_mek",
+      "aker_brygge"
+    ]
+  },
+  {
+    "id": "geologi",
+    "label": "Geologisamler",
+    "icon": "🪨",
+    "group": "by_natur",
+    "description": "Registrerte geologiske lokaliteter og landskapsformasjoner samt geologiske formidlingssteder. Respekter vern og ferdselsregler.",
+    "ids": [
+      "evje_mineralsti",
+      "setesdal_mineralpark_evje",
+      "jettegrytene_rullestad",
+      "vannes_geologiske_omrade",
+      "flateskar_stordalen",
+      "terrasselandskapet_etne",
+      "moreneryggen_skanevik",
+      "krokavatnet_etneforkastningen"
+    ]
+  },
+  {
+    "id": "utsiktspunkter",
+    "label": "Utsiktspunktsamler",
+    "icon": "🔭",
+    "group": "by_natur",
+    "description": "Kuraterte utsiktspunkter og utsiktstårn. Bruk trygge og lovlige adkomstveier.",
+    "ids": [
+      "vettakollen",
+      "stovnertarnet",
+      "lisbon_miradouro_sao_pedro_de_alcantara",
+      "lisbon_miradouro_da_graca",
+      "lisbon_miradouro_da_senhora_do_monte"
+    ]
+  },
+  {
+    "id": "verneomrader",
+    "label": "Naturvernsamler",
+    "icon": "🌿",
+    "group": "by_natur",
+    "description": "Registrerte naturreservater, landskapsvernområder og nasjonalparker. Besøk bare der ferdsel er tillatt; respekter sesongvise stengninger.",
+    "ids": [
+      "langebudalen_naturreservat",
+      "saevareidberget_landskapsvernomrade",
+      "brattholmen_naturreservat_etne",
+      "skano_naturreservat_etne",
+      "folgefonnanasjonalpark_etne"
+    ]
+  },
+  {
+    "id": "botaniske_hager",
+    "label": "Botanisk hagesamler",
+    "icon": "🌱",
+    "group": "by_natur",
+    "description": "Registrerte botaniske hager med levende plantesamlinger.",
+    "ids": [
+      "botanisk_hage",
+      "lisbon_jardim_botanico",
+      "lisbon_jardim_botanico_tropical"
+    ]
+  },
+  {
+    "id": "rockklubber",
+    "label": "Rockeklubbsamler",
+    "icon": "🎸",
+    "group": "kultur",
+    "description": "Registrerte steder med dokumentert rocke- og undergrunnsmusikkhistorie, også historiske lokaler.",
+    "ids": [
+      "revolver_oslo",
+      "vaterland_bar_scene",
+      "helvete_neseblod_records",
+      "last_train_oslo",
+      "rock_in_oslo",
+      "hulen_bergen"
+    ]
+  },
+  {
+    "id": "kringkasting",
+    "label": "Kringkastingssamler",
+    "icon": "📡",
+    "group": "kultur",
+    "description": "Registrerte radio- og TV-hus, kringkastingsarkiver og historiske radiomiljøer. Ingen adgang til arbeidslokaler kreves.",
+    "ids": [
+      "nrk_huset_marienlyst",
+      "lisbon_rtp",
+      "lisbon_antena_1_rdp",
+      "lisbon_arquivo_rtp"
+    ]
+  },
+  {
+    "id": "funksjonalisme",
+    "label": "Funksjonalismesamler",
+    "icon": "📐",
+    "group": "kultur",
+    "description": "Kuraterte bygninger med dokumentert funksjonalistisk arkitektur.",
+    "ids": [
+      "villa_stenersen",
+      "saga_kino",
+      "ekebergrestauranten"
+    ]
+  },
+  {
+    "id": "kirker_1600_1700",
+    "label": "1600- og 1700-tallets kirkesamler",
+    "icon": "⛪",
+    "group": "historie",
+    "description": "Kuraterte kirkebygg med registrert bygge- eller innvielsesår 1600–1799. Eldre kirkesteder kan ha nyere bygg.",
+    "ids": [
+      "oslo_domkirke",
+      "drobak_kirke",
+      "kongsberg_kirke",
+      "lesja_kirke",
+      "dovre_kirke",
+      "faaberg_kirke",
+      "fluberg_kirke",
+      "biri_kirke",
+      "brandval_kirke",
+      "aurdal_kirke",
+      "snertingdal_kirke",
+      "asnes_kirke",
+      "bruflat_kirke_etnedal",
+      "vinger_kirke_kongsvinger",
+      "furnes_kirke_ringsaker",
+      "kvikne_kirke",
+      "oyer_kirke",
+      "tretten_kirke",
+      "larvik_kirke",
+      "holmestrand_kirke",
+      "drangedal_kirke",
+      "sogne_gamle_kirke_kristiansand",
+      "gamlebyen_kirke",
+      "akershus_slottskirke"
+    ]
+  },
+  {
+    "id": "kirker_1900",
+    "label": "1900-tallets kirkesamler",
+    "icon": "⛪",
+    "group": "historie",
+    "description": "Kuraterte kirker og kapeller med registrert bygge- eller innvielsesår på 1900-tallet.",
+    "ids": [
+      "st_hallvard_kirke_kloster",
+      "heidal_kirke",
+      "fjaera_kapell",
+      "fagerborg_kirke",
+      "frogner_kirke",
+      "valerenga_kirke",
+      "holmenkollen_kapell",
+      "frette_kapell"
+    ]
+  },
+  {
+    "id": "bygdetun",
+    "label": "Bygdetun- og folkemuseumsamler",
+    "icon": "🏚️",
+    "group": "kultur",
+    "description": "Registrerte bygdetun og folkemuseer med kulturhistoriske bygningsmiljøer.",
+    "ids": [
+      "raelingen_bygdetun",
+      "aurskog_holand_bygdetun",
+      "lier_bygdetun",
+      "hadeland_folkemuseum",
+      "valdres_folkemuseum_fagernes",
+      "gausdal_bygdetun",
+      "trysil_bygdetun",
+      "tylldalen_bygdetun",
+      "nord_odal_bygdetun_sand",
+      "etnedal_bygdetun_bruflat",
+      "norsk_folkemuseum",
+      "vest_agder_museet_kongsgard"
+    ]
+  },
+  {
+    "id": "sjofart_kystkultur",
+    "label": "Sjøfarts- og kystkultursamler",
+    "icon": "⛵",
+    "group": "historie",
+    "description": "Registrerte maritime museer, sjøfartsbygninger og kystkulturmiljøer.",
+    "ids": [
+      "hvalfangstmuseet_sandefjord",
+      "bragdoya_kystkultursenter",
+      "lillesand_by_og_sjofartsmuseum",
+      "justoy_kystkultur_lillesand",
+      "arendal_sjofartsmuseum",
+      "skjernoy_kystkultur_lindesnes",
+      "sjofartsbygningen",
+      "norsk_maritimt_museum"
+    ]
+  },
+  {
+    "id": "markeder",
+    "label": "Markeds- og markedshallsamler",
+    "icon": "🧺",
+    "group": "by_natur",
+    "description": "Registrerte markedsplasser, basarer og markedshaller. Historiske steder kan ha endret bruk.",
+    "ids": [
+      "momarken_markedsplass",
+      "vippetangen_fisketorg",
+      "lisbon_mercado_da_ribeira",
+      "lisbon_mercado_de_campo_de_ourique",
+      "kirkeristen_basarene_brannvakten"
+    ]
+  },
+  {
+    "id": "villaarkitektur",
+    "label": "Historisk villasamler",
+    "icon": "🏠",
+    "group": "kultur",
+    "description": "Registrerte villaer med dokumentert arkitektur- eller kulturhistorie. Private boliger besøkes kun fra offentlig sted.",
+    "ids": [
+      "villa_grande",
+      "villa_stenersen",
+      "villa_furulund",
+      "villa_romsli",
+      "trosterudvillaen"
+    ]
+  },
+  {
+    "id": "palasser",
+    "label": "Palassamler",
+    "icon": "🏛️",
+    "group": "historie",
+    "description": "Kuraterte palassbygninger og historiske residensmiljøer, også når de brukes av andre institusjoner.",
+    "ids": [
+      "lisbon_palacio_fronteira",
+      "lisbon_museu_de_lisboa",
+      "lisbon_palacio_ajuda",
+      "lisbon_tribunal_constitucional",
+      "lisbon_palacio_de_belem"
+    ]
+  },
+  {
+    "id": "arkiver",
+    "label": "Arkivsamler",
+    "icon": "🗃️",
+    "group": "kultur",
+    "description": "Registrerte arkivinstitusjoner og formidlingssteder med dokumenterte arkivsamlinger.",
+    "ids": [
+      "kuben_aust_agder_museum",
+      "lisbon_arquivo_rtp",
+      "lisbon_torre_do_tombo"
+    ]
+  },
+  {
+    "id": "treforedling",
+    "label": "Treforedlingssamler",
+    "icon": "🌲",
+    "group": "historie",
+    "description": "Registrerte papir-, cellulose- og tresliperimiljøer. Bruk bare offentlig tilgjengelige besøksområder.",
+    "ids": [
+      "tistedalen_saugbrugsforeningen",
+      "union_papirfabrikk_drammen",
+      "klevfos_cellulose",
+      "kistefos_traesliperi",
+      "skotfoss_bruk_skien",
+      "tinfos_industrimiljo_notodden",
+      "klosteroya_union_skien",
+      "hunsfos_fabrikker_vennesla"
+    ]
+  },
+  {
+    "id": "matindustri",
+    "label": "Matindustrihistorisk samler",
+    "icon": "🏭",
+    "group": "historie",
+    "description": "Registrerte historiske mat- og drikkevareproduksjonsmiljøer. Ingen kjøp eller konsum kreves.",
+    "ids": [
+      "atlungstad_brenneri",
+      "kapp_melkefabrikk",
+      "loiten_braenderi",
+      "skanevik_hermetikkfabrikk",
+      "freia_fabrikken"
+    ]
+  },
+  {
+    "id": "brannhistorie",
+    "label": "Brannhistoriesamler",
+    "icon": "🚒",
+    "group": "historie",
+    "description": "Registrerte brannstasjoner og brannhistoriske museer. Besøk fra offentlig sted uten å hindre beredskap.",
+    "ids": [
+      "etne_brannstasjon",
+      "skanevik_brannstasjon",
+      "kirkeristen_basarene_brannvakten",
+      "brannmuseet_oslo"
+    ]
+  },
+  {
+    "id": "fjorder",
+    "label": "Fjordsamler",
+    "icon": "🌊",
+    "group": "by_natur",
+    "description": "Registrerte fjorder som geografiske besøksmål. Bruk lovlig tilgjengelige strand- og utsiktsområder.",
+    "ids": [
+      "hafrsfjord",
+      "akrafjorden",
+      "vindafjorden"
+    ]
+  },
+  {
+    "id": "ibsenhistorie",
+    "label": "Ibsensamler",
+    "icon": "✒️",
+    "group": "kultur",
+    "description": "Registrerte steder direkte knyttet til Henrik Ibsens liv, forfatterskap eller litterære minne.",
+    "ids": [
+      "ibsen_venstop_skien",
+      "ibsen_museet_grimstad",
+      "ibsen_quotes",
+      "ibsen_museum_teater"
+    ]
+  },
+  {
+    "id": "kongsgarder",
+    "label": "Kongsgårdssamler",
+    "icon": "👑",
+    "group": "historie",
+    "description": "Registrerte historiske kongsgårder. Respekter avgrensninger og privatliv.",
+    "ids": [
+      "avaldsnes_kongsgard",
+      "jelling_kongsgard",
+      "bygdoy_kongsgard"
+    ]
+  },
+  {
+    "id": "handelsgater",
+    "label": "Handelsgatesamler",
+    "icon": "🛍️",
+    "group": "by_natur",
+    "description": "Registrerte gater med dokumentert handelshistorie, butikker og byliv.",
+    "ids": [
+      "torggata",
+      "bogstadveien",
+      "markveien",
+      "storgata",
+      "grensen_kjopesenter"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
@@ -1377,6 +2413,18 @@
     const places = dataRows("PLACES");
     return {places: places.length ? places : collectorPlaces || [], visited, groundVisits};
   }
+  const COLLECTOR_FAVORITES_KEY = "hg_collector_favorites_v1";
+  function collectorFavorites() {
+    const raw=readJson(COLLECTOR_FAVORITES_KEY,[]);
+    const valid=new Set(COLLECTORS.map(def=>def.id));
+    return new Set((Array.isArray(raw)?raw:[]).filter(id=>typeof id==="string"&&valid.has(id)));
+  }
+  function toggleCollectorFavorite(id) {
+    if(!COLLECTORS.some(def=>def.id===id))return false;
+    const favorites=collectorFavorites();
+    if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+    try {global.localStorage?.setItem(COLLECTOR_FAVORITES_KEY,JSON.stringify([...favorites]));return true;} catch {return false;}
+  }
   function collectorProgress(rows) {
     return rows.reduce((n,row)=>n+Number(row.visited),0);
   }
@@ -1385,6 +2433,7 @@
     return def.target ? rows.length+" av "+def.target+" steder tilgjengelig i History Go" : "Pilotregister · "+rows.length+" steder";
   }
   function collectorCards(state, personal = false) {
+    const favorites=collectorFavorites();
     return COLLECTORS.map(def => {
       const rows = collectorRows(def,state.places,state.visited,state.groundVisits);
       const done = collectorProgress(rows);
@@ -1394,7 +2443,7 @@
       const cover=displayRows.map(({place})=>s(place.cardImage||place.frontImage||place.image)).find(Boolean);
       const names=displayRows.slice(0,3).map(row=>row.place.name||row.place.id).join(" · ");
       const preview=names+(displayRows.length>3?" · +"+(displayRows.length-3):"");
-      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}" data-collector-group="${esc(def.group)}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
+      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}" data-collector-group="${esc(def.group)}" data-collector-done="${done}" data-collector-target="${target}" data-collector-favorite="${favorites.has(def.id)}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}${favorites.has(def.id)?" ★":""}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
     }).join("");
   }
   function removeCollectorMap() {
@@ -1433,13 +2482,28 @@
       collectorDialog.addEventListener("click",navigateExplorePlace);
       document.body.append(collectorDialog);
     }
-    collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${personal ? done+(done===1?" sted i din samling":" steder i din samling") : esc(def.description)+" · "+done+" av "+goal+" steder besøkt · "+esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
+    collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${personal ? done+(done===1?" sted i din samling":" steder i din samling") : esc(def.description)+" · "+done+" av "+goal+" steder besøkt · "+esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><button type="button" class="collection-action" data-toggle-collector-favorite aria-pressed="false"></button><p data-collector-favorite-status role="status"></p><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
     if(personal){
       collectorDialog.querySelector("progress")?.remove();
       collectorDialog.querySelector(".hg-collector-filters")?.remove();
       const legend=collectorDialog.querySelector(".muted");
       if(legend) legend.textContent="Kart og liste viser bare dine besøkte steder.";
     }
+    const favoriteButton=collectorDialog.querySelector("[data-toggle-collector-favorite]");
+    const favoriteStatus=collectorDialog.querySelector("[data-collector-favorite-status]");
+    function updateFavoriteButton(){
+      const selected=collectorFavorites().has(def.id);
+      favoriteButton.setAttribute("aria-pressed",String(selected));
+      favoriteButton.textContent=selected?"★ Fjern favoritt":"☆ Legg til favoritt";
+    }
+    updateFavoriteButton();
+    favoriteButton.addEventListener("click",()=>{
+      if(!toggleCollectorFavorite(def.id)){favoriteStatus.textContent="Favoritten kunne ikke lagres.";return;}
+      updateFavoriteButton();
+      favoriteStatus.textContent=collectorFavorites().has(def.id)?"Samlingen er lagt til i favorittene.":"Samlingen er fjernet fra favorittene.";
+      renderExploreDirectory();
+      renderThemedCollectors();
+    });
     const target=collectorDialog.querySelector("[data-collector-list]");
     const map=collectorDialog.querySelector(".hg-collector-map");
     function filter(mode) {
@@ -1513,13 +2577,40 @@
     if(collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
     const search=directory.querySelector("input");
     const query=s(search?.value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
+    const status=directory.querySelector("[data-directory-progress]")?.value || "all";
+    const sort=directory.querySelector("[data-directory-sort]")?.value || "default";
+    const favoritesOnly=Boolean(directory.querySelector("[data-directory-favorites]")?.checked);
     let count=0;
-    grid.querySelectorAll("[data-collector-id]").forEach(node=>{
-      if (!(node instanceof HTMLElement)) return;
+    const cards=Array.from(grid.querySelectorAll("[data-collector-id]")).filter(node=>node instanceof HTMLElement);
+    const favorites=collectorFavorites();
+    const personal=directory.querySelector("[data-directory-personal]");
+    if(personal){
+      const records=cards.map(node=>{
+        const def=COLLECTORS.find(item=>item.id===node.dataset.collectorId);
+        const done=Number(node.dataset.collectorDone),target=Number(node.dataset.collectorTarget);
+        return {def,done,target,remaining:target-done};
+      }).filter(row=>row.def);
+      const started=records.filter(row=>row.done>0&&row.remaining>0);
+      const complete=records.filter(row=>row.target>0&&row.remaining<=0);
+      const next=started.filter(row=>collectorRows(row.def,state.places,state.visited,state.groundVisits).length===row.target).sort((a,b)=>a.remaining-b.remaining || b.done/b.target-a.done/a.target || a.def.label.localeCompare(b.def.label,"nb")).slice(0,3);
+      const summary=state.places.length? `<p><strong>Din samlingsoversikt</strong> · ${favorites.size} favoritter · ${started.length} påbegynte · ${complete.length} fullførte</p><p><strong>Nærmest fullføring</strong></p>${next.length?next.map(row=>`<button type="button" class="collection-action" data-recommend-collector="${esc(row.def.id)}">${esc(row.def.label)} · ${row.remaining} gjenstår</button>`).join(" "):'<p>Ingen påbegynte samlinger med alle mål tilgjengelige ennå.</p>'}`:"";
+      if(collectorRendered.get(personal)!==summary){personal.innerHTML=summary;collectorRendered.set(personal,summary);}
+    }
+    const order=new Map(COLLECTORS.map((def,index)=>[def.id,index]));
+    const ratio=node=>Number(node.dataset.collectorTarget)>0?Number(node.dataset.collectorDone)/Number(node.dataset.collectorTarget):0;
+    for(const node of cards){
       const content=s(node.textContent).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
-      node.hidden=(directoryGroup!=="all" && node.dataset.collectorGroup!==directoryGroup)||(Boolean(query)&&!content.includes(query));
+      const done=Number(node.dataset.collectorDone);
+      const target=Number(node.dataset.collectorTarget);
+      const complete=target>0 && done>=target;
+      const statusMatch=status==="all" || (status==="started" && done>0 && !complete) || (status==="unstarted" && done===0) || (status==="complete" && complete);
+      node.hidden=(directoryGroup!=="all" && node.dataset.collectorGroup!==directoryGroup)||(Boolean(query)&&!content.includes(query))||!statusMatch||(favoritesOnly&&!favorites.has(node.dataset.collectorId));
       if(!node.hidden) count++;
-    });
+    }
+    const alphabetical=(a,b)=>s(a.querySelector("strong")?.textContent).localeCompare(s(b.querySelector("strong")?.textContent),"nb");
+    const original=(a,b)=>(order.get(a.dataset.collectorId)??0)-(order.get(b.dataset.collectorId)??0);
+    cards.sort((a,b)=>sort==="name"?alphabetical(a,b)||original(a,b):sort==="progress"?ratio(b)-ratio(a)||alphabetical(a,b)||original(a,b):sort==="size"?Number(b.dataset.collectorTarget)-Number(a.dataset.collectorTarget)||alphabetical(a,b)||original(a,b):original(a,b));
+    if(cards.some((node,index)=>grid.children[index]!==node)) for(const node of cards) grid.append(node);
     const result=directory.querySelector("[data-explore-collector-count]");
     if(result)result.textContent=state.places.length?(count?count+" av "+COLLECTORS.length+" samlinger":"Ingen samlinger i dette utvalget"):"";
     directory.querySelectorAll("[data-directory-group]").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("data-directory-group")===directoryGroup)));
@@ -1529,18 +2620,19 @@
       directory=document.createElement("dialog");
       directory.className="hg-collector-dialog hg-explore-directory";
       directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
-      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
       const groups=directory.querySelector(".hg-directory-groups");
       if(groups)groups.innerHTML=COLLECTOR_GROUPS.map(group=>`<button type="button" data-directory-group="${esc(group.id)}" aria-pressed="${group.id==="all"}">${esc(group.label)}</button>`).join("");
       directory.addEventListener("input",renderExploreDirectory);
+      directory.addEventListener("change",renderExploreDirectory);
       directory.addEventListener("error",hideBrokenCollectorCover,true);
       directory.addEventListener("click",event=>{
-        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group]") : null;
+        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group], [data-recommend-collector]") : null;
         if(!button)return;
         if(button.hasAttribute("data-directory-group")){directoryGroup=button.getAttribute("data-directory-group")||"all";renderExploreDirectory();return;}
         if(button.hasAttribute("data-close-directory")){directory.close();return;}
         if(button.hasAttribute("data-retry-collections")){collectorPlaces=null;openExploreDirectory();return;}
-        const def=COLLECTORS.find(item=>item.id===button.getAttribute("data-collector-id"));
+        const def=COLLECTORS.find(item=>item.id===(button.getAttribute("data-collector-id")||button.getAttribute("data-recommend-collector")));
         if(def) openCollector(def,false);
       });
       document.body.append(directory);

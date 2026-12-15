@@ -11,6 +11,13 @@ on:
       - 'tests/r2-placecard-dev-pilot-browser.mjs'
       - 'tests/r2-media-pilot-resolver.test.mjs'
       - 'tests/r2-media-pilot-browser.mjs'
+      - 'tests/r2-png-parent-browser.mjs'
+      - 'docs/R2_HISTORY_ARTWORK_EVIDENCE_20261212.json'
+      - 'docs/R2_REMAINING_PARENT_ARTWORK_EVIDENCE_20261212.json'
+      - 'bilder/merker/historie.PNG'
+      - 'bilder/merker/sport.PNG'
+      - 'bilder/merker/politikk.PNG'
+      - 'bilder/merker/Subkultur3.PNG'
       - 'tests/r2-media-offline-browser.mjs'
       - 'sw.js'
       - 'r2-media-pilot.html'
@@ -41,6 +48,7 @@ jobs:
         run: |
           node tests/r2-media-pilot-browser.mjs
           node tests/r2-media-pilot-browser.mjs --literature
+          node tests/r2-png-parent-browser.mjs
       - name: Test real PlaceCard badge renderer in isolated dev session
         run: node tests/r2-placecard-dev-pilot-browser.mjs
       - name: Test real area and detail marker R2 pilot
@@ -52,4 +60,5 @@ jobs:
         run: |
           node tests/r2-media-pilot-browser.mjs --webkit
           node tests/r2-media-pilot-browser.mjs --webkit --literature
+          node tests/r2-png-parent-browser.mjs --webkit
           node tests/r2-placecard-dev-pilot-browser.mjs --webkit
