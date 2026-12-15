@@ -134,7 +134,7 @@ export function futureCultureCalendarReview(s,id,e){
  const w=s.calendar,p=s.profiles[id];
  if(!p||w.agents[id]?.kind!=='npc'||!e||e.kind!=='culture'||!int(e.startMinute)||!int(e.durationMinutes)||!e.durationMinutes)throw Error('Invalid future culture review');
  const plan=itinerary(w,e);
- if(!plan||!int(plan.start)||!int(plan.end)||plan.end<=plan.start||plan.start<w.minute)return {status:'unreviewable',startMinute:null,endMinute:null,conflicts:[],reservationCreated:false};
+ if(!plan||!int(plan.start)||!int(plan.end)||plan.end<=plan.start||plan.start<w.minute||plan.start>w.minute+7*1440||plan.end-plan.start>360)return {status:'unreviewable',startMinute:null,endMinute:null,conflicts:[],reservationCreated:false};
  const conflicts=[];
  for(const l of w.legs){
   if(l.actorId===id&&['active','pending'].includes(l.status)&&l.start<plan.end&&l.end>plan.start)conflicts.push({kind:'calendar',id:l.id});
