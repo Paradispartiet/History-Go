@@ -8,6 +8,9 @@ on:
       - 'js/ui/nature-explorer.js'
       - 'tests/fauna-expandable-species-cards.test.js'
       - 'tests/fauna-fish-runtime-parity.test.js'
+      - 'tests/fauna-fish-cards-browser.test.mjs'
+      - 'package-lock.json'
+      - 'package.json'
       - 'data/natur/fauna/**'
       - 'data/runtime/nature-all/**'
       - 'data/runtime/nature-all.json'
@@ -26,3 +29,15 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/fauna-expandable-species-cards.test.js tests/fauna-fish-runtime-parity.test.js
+  browser-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node --test tests/fauna-fish-cards-browser.test.mjs
