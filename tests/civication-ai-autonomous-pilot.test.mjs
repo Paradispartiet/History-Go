@@ -1142,3 +1142,34 @@ test('9D-21 108 current and former colleagues complete 54 independent weekend cu
  assert.equal(t.culture.completed.length,54);
  assert.ok(ids.every(id=>colleagueLeisureNetwork(t,id).length===1&&colleagueLeisureNetwork(t,id)[0].currentCoworker===false&&colleagueLeisureNetwork(t,id)[0].completedLeisureDays===1&&reconcileEconomy(t,id).ok));
 });
+
+function staggeredCoworkerFixture(minutes=30,mutate=()=>{}){
+ return coworkerFixture(2,(c,p)=>{
+  c.agents['npc:1'].modes.push('bus');
+  c.routes.push({id:'office-restaurant-bus',from:'office',to:'restaurant',mode:'bus',minutes,costOre:500});
+  mutate(c,p);
+ });
+}
+test('different coworker transport durations synchronize dinner without additional wages or detour',()=>{
+ const t=advancePilot(advancePilot(staggeredCoworkerFixture(),1440),2700);
+ const b=coworkerMeals(t)[0];assert.ok(b);assert.equal(b.status,'completed');assert.equal(b.start,2430);
+ const legs=t.calendar.legs.filter(l=>l.bookingId===b.id&&l.type==='travel-out');
+ assert.deepEqual(legs.map(l=>[l.actorId,l.start,l.end,l.priceOre]),[['npc:0',2415,2430,1000],['npc:1',2400,2430,500]]);
+ assert.ok(b.members.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).earnedOre===220000&&dailyMeals(t,id).filter(m=>m.day===1&&m.slot==='dinner').length===1));
+ assert.equal(t.calendar.legs.filter(l=>l.from==='office'&&l.to==='home'&&l.start>=1440).length,0);
+});
+test('excessive coworker waiting or closed workplace preserves original return journeys',()=>{
+ for(const s of [staggeredCoworkerFixture(46),staggeredCoworkerFixture(30,c=>{c.places.office.opening=[[0,960],[1440,2400]];})]){
+  const t=advancePilot(advancePilot(s,1440),2700);
+  assert.equal(coworkerMeals(t).length,0);
+  assert.equal(t.calendar.legs.filter(l=>l.from==='office'&&l.to==='home'&&l.start>=1440).length,2);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('reload during staggered coworker departure preserves calendar, wages and social evidence',()=>{
+ const s=advancePilot(staggeredCoworkerFixture(),1440),a=advancePilot(s,2700);
+ for(const minute of [2405,2418,2435]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),2700);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.social,b.social);
+ }
+});
