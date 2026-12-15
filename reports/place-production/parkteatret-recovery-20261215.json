@@ -101,7 +101,14 @@
     "OSM": "https://mapcarta.com/no/N838853686",
     "PTH": "https://www.parkteatret.no/nyhet/fra-kino-til-konsertscene",
     "KINO": "https://oslobyleksikon.no/side/Kinodrift",
-    "KART": "https://ws.geonorge.no/adresser/v1/sok?sok=Olaf%20Ryes%20plass%2011%2C%20Oslo"
+    "KART": "https://ws.geonorge.no/adresser/v1/sok?sok=Olaf%20Ryes%20plass%2011%2C%20Oslo",
+    "OB_PHOTO": "https://oslobilder.no/ARB/0034582",
+    "OB_BOJANGLES": "https://www.oslobilder.no/BAR/A-10419/Ua/0002/027",
+    "OB_BOJANGLES_2": "https://www.oslobilder.no/BAR/A-10419/Ua/0002/058",
+    "DAG": "https://www.dagsavisen.no/nyheter/frigjorende-teater-i-30-ar/6885746",
+    "VISIT": "https://visitlokka.no/parkteatret-lokkas-kulturelle-episenter/",
+    "VISIT2": "https://visitlokka.no/thorvalds-byggeklosser/",
+    "SW_NBT": "https://sceneweb.no/nb/organisation/3923/Nordic_Black%20Theatre"
   },
   "claims": [
     {
@@ -259,6 +266,79 @@
         "OBL"
       ],
       "canonicalKnowledgeId": null
+    },
+    {
+      "candidateId": "pt_recovery_c19",
+      "statement": "Bojangles ble spilt på Parkteatret 14.–23. oktober 1992.",
+      "sourceIds": [
+        "OB_BOJANGLES",
+        "OB_BOJANGLES_2"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c20",
+      "statement": "Cliff A. Moustache står oppført som opphavsperson til Bojangles i arkivbeskrivelsen.",
+      "sourceIds": [
+        "OB_BOJANGLES"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c21",
+      "statement": "Cliff Moustache og Jarl Solberg var med på å starte Nordic Black Theatre i 1992.",
+      "sourceIds": [
+        "DAG"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c22",
+      "statement": "Zainab McCoy er oppført i rollen som Bojangles i forestillingen i 1992.",
+      "sourceIds": [
+        "OB_BOJANGLES"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c23",
+      "statement": "Hannah Gyasi-Adonten er oppført i rollen som Rose i forestillingen i 1992.",
+      "sourceIds": [
+        "OB_BOJANGLES"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c24",
+      "statement": "Henry Bwire er oppført som musiker i forestillingen i 1992.",
+      "sourceIds": [
+        "OB_BOJANGLES"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c25",
+      "statement": "Et arkivfotografi viser Parkteatret kino ved Olaf Ryes plass 25. april 1988.",
+      "sourceIds": [
+        "OB_PHOTO"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c26",
+      "statement": "Parkteatret Scene AS overtok driften 1. april 2002 ifølge Visit Løkka.",
+      "sourceIds": [
+        "VISIT"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
     }
   ],
   "questions": [
@@ -405,6 +485,54 @@
       ],
       "correctIndex": 2,
       "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q13",
+      "claimCandidateId": "pt_recovery_c19",
+      "prompt": "Hvilken forestilling er dokumentert på Parkteatret i oktober 1992?",
+      "options": [
+        "Bojangles",
+        "Peer Gynt",
+        "Et dukkehjem"
+      ],
+      "correctIndex": 0,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q14",
+      "claimCandidateId": "pt_recovery_c20",
+      "prompt": "Hvem står som opphavsperson til Bojangles i arkivbeskrivelsen?",
+      "options": [
+        "Jon Fosse",
+        "Cliff A. Moustache",
+        "Henrik Ibsen"
+      ],
+      "correctIndex": 1,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q15",
+      "claimCandidateId": "pt_recovery_c22",
+      "prompt": "Hvilken rolle hadde Zainab McCoy i Bojangles?",
+      "options": [
+        "Rose",
+        "Joe",
+        "Bojangles"
+      ],
+      "correctIndex": 2,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q16",
+      "claimCandidateId": "pt_recovery_c24",
+      "prompt": "Hvilken funksjon hadde Henry Bwire i Bojangles?",
+      "options": [
+        "Musiker",
+        "Arkitekt",
+        "Kinomaskinist"
+      ],
+      "correctIndex": 0,
+      "canonicalQuizId": null
     }
   ],
   "conflicts": [
@@ -536,5 +664,236 @@
       }
     ],
     "next": "Resolve independent portrait source and canonical Knowledge/quiz IDs; full production tests at end."
+  },
+  "phase141": {
+    "date": "2026-12-15",
+    "evidenceMode": "Public indexed excerpts; no image bytes or full-page rights records retrieved.",
+    "people": [
+      {
+        "name": "Erik Waldemar Glosimodt",
+        "relation": "architect_of_remodelling",
+        "claimIds": [
+          "pt_recovery_c05",
+          "pt_recovery_c06"
+        ],
+        "canonicalPersonId": null,
+        "status": "candidate_pending_alias_and_image_audit"
+      },
+      {
+        "name": "Paul Ansteinsson",
+        "relation": "artist_of_1932_decoration",
+        "claimIds": [
+          "pt_recovery_c09"
+        ],
+        "canonicalPersonId": null,
+        "status": "candidate_pending_alias_and_image_audit"
+      },
+      {
+        "name": "Cliff A. Moustache",
+        "relation": "theatre_founder_and_play_author",
+        "claimIds": [
+          "pt_recovery_c20",
+          "pt_recovery_c21"
+        ],
+        "canonicalPersonId": null,
+        "status": "candidate_pending_alias_and_image_audit"
+      },
+      {
+        "name": "Jarl Solberg",
+        "relation": "theatre_cofounder",
+        "claimIds": [
+          "pt_recovery_c21"
+        ],
+        "canonicalPersonId": null,
+        "status": "candidate_pending_alias_and_image_audit"
+      },
+      {
+        "name": "Zainab McCoy",
+        "relation": "performer_in_Bojangles",
+        "claimIds": [
+          "pt_recovery_c22"
+        ],
+        "canonicalPersonId": null,
+        "status": "candidate_pending_alias_and_image_audit"
+      },
+      {
+        "name": "Hannah Gyasi-Adonten",
+        "relation": "performer_in_Bojangles",
+        "claimIds": [
+          "pt_recovery_c23"
+        ],
+        "canonicalPersonId": null,
+        "status": "candidate_pending_alias_and_image_audit"
+      },
+      {
+        "name": "Henry Bwire",
+        "relation": "musician_in_Bojangles",
+        "claimIds": [
+          "pt_recovery_c24"
+        ],
+        "canonicalPersonId": null,
+        "status": "candidate_pending_alias_and_image_audit"
+      }
+    ],
+    "objects": [
+      {
+        "name": "Parkteatrets lysreklame",
+        "claimIds": [
+          "pt_recovery_c10"
+        ],
+        "scope": "object_candidate",
+        "imageStatus": "missing"
+      },
+      {
+        "name": "Paul Ansteinssons kinoutsmykning",
+        "claimIds": [
+          "pt_recovery_c09"
+        ],
+        "scope": "object_or_integrated_artwork_review",
+        "imageStatus": "missing",
+        "note": "Original extent and present preservation not established."
+      }
+    ],
+    "structureFeatures": [
+      {
+        "name": "Skrått kinogulv",
+        "claimIds": [
+          "pt_recovery_c16"
+        ],
+        "note": "Architectural feature, not separate collectible object."
+      },
+      {
+        "name": "Kinofoajé",
+        "claimIds": [
+          "pt_recovery_c14",
+          "pt_recovery_c15"
+        ],
+        "note": "Interior space, not separate collectible object."
+      }
+    ],
+    "productions": [
+      {
+        "title": "Bojangles",
+        "creator": "Cliff A. Moustache",
+        "venue": "Parkteatret",
+        "startDate": "1992-10-14",
+        "endDate": "1992-10-23",
+        "claimIds": [
+          "pt_recovery_c19",
+          "pt_recovery_c20",
+          "pt_recovery_c22",
+          "pt_recovery_c23",
+          "pt_recovery_c24"
+        ],
+        "canonicalProductionId": null,
+        "status": "documented_candidate",
+        "imageStatus": "rights_unresolved",
+        "sourceIds": [
+          "OB_BOJANGLES",
+          "OB_BOJANGLES_2"
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "title": "En kinosal får et nytt publikum",
+        "scope": "historical_narrative_draft",
+        "text": "Da kinodriften tok slutt i 1991, forsvant ikke den gamle salens funksjon som offentlig kulturrom. Nordic Black Theatre tok i bruk lokalene året etter. Et konkret spor etter den nye virksomheten finnes i arkivfotografier fra Bojangles, spilt 14.–23. oktober 1992. Bildenes katalogopplysninger navngir både skuespillere og musikere. Dermed viser kildene et bestemt kunstnerisk miljø, ikke bare et skifte i bygningens bruk.",
+        "claimIds": [
+          "pt_recovery_c08",
+          "pt_recovery_c11",
+          "pt_recovery_c19",
+          "pt_recovery_c22",
+          "pt_recovery_c23",
+          "pt_recovery_c24"
+        ],
+        "canonicalStoryId": null
+      },
+      {
+        "title": "Kinoen som fortsatt preger scenen",
+        "scope": "historical_narrative_draft",
+        "text": "Parkteatrets historie kan leses i selve publikumsrommet. Ombyggingen ved Erik Waldemar Glosimodt ga bygningen et nyklassisistisk preg, og Paul Ansteinsson satte sitt preg på utsmykningen i 1932. Etter at bygningen fikk ny kulturvirksomhet i 2002, ble skråningen i det gamle kinogulvet et synlig spor fra en annen tid. Den tidligere kinofoajeen har også fått en ny funksjon som bar.",
+        "claimIds": [
+          "pt_recovery_c05",
+          "pt_recovery_c06",
+          "pt_recovery_c09",
+          "pt_recovery_c13",
+          "pt_recovery_c14",
+          "pt_recovery_c16"
+        ],
+        "canonicalStoryId": null
+      }
+    ],
+    "readingTrails": [
+      {
+        "title": "Fra nabolagskino til scene",
+        "steps": [
+          {
+            "sourceId": "OBL",
+            "focus": "Kinodrift og arkitektur"
+          },
+          {
+            "sourceId": "OB_PHOTO",
+            "focus": "Bygningen i kinoåret 1988"
+          },
+          {
+            "sourceId": "OB_BOJANGLES",
+            "focus": "En dokumentert forestilling i 1992"
+          },
+          {
+            "sourceId": "PT",
+            "focus": "Virksomhetens egen historie"
+          },
+          {
+            "sourceId": "KR",
+            "focus": "Skrått gulv og dagens konsertrom"
+          }
+        ]
+      },
+      {
+        "title": "Nordic Black Theatre og den frie scenekunsten",
+        "steps": [
+          {
+            "sourceId": "DAG",
+            "focus": "Grunnlegging"
+          },
+          {
+            "sourceId": "OB_BOJANGLES",
+            "focus": "Kunstnere og konkret produksjon"
+          },
+          {
+            "sourceId": "SW_NBT",
+            "focus": "Teatrets videre institusjonshistorie"
+          }
+        ]
+      }
+    ],
+    "thenNow": {
+      "historical": {
+        "sourceId": "OB_PHOTO",
+        "date": "1988-04-25",
+        "claimIds": [
+          "pt_recovery_c25"
+        ],
+        "imageRights": "unresolved"
+      },
+      "modern": {
+        "sourceId": "COMMONS",
+        "date": "2020-04-22",
+        "imageRights": "previous license candidate; original readback pending"
+      },
+      "status": "candidate_pair_no_image_import"
+    },
+    "canonicalSearch": {
+      "queries": [
+        "erik_glosimodt",
+        "paul_ansteinsson",
+        "cliff_moustache",
+        "nordic_black_theatre",
+        "bo jangles"
+      ],
+      "matches": 0,
+      "limitation": "Default-branch GitHub search only; absence of results does not prove no canonical records."
+    }
   }
 }
