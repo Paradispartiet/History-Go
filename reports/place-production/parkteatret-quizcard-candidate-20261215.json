@@ -1,0 +1,395 @@
+{
+  "schema": "parkteatret_quizcard_candidate_v1",
+  "date": "2026-12-15",
+  "status": "staged_not_registered",
+  "sourceBlobs": {
+    "quiz": "41d7a01666974ede187e016269e5cfa5060650e7",
+    "factuality": "8c8120c9cd4af9f416d3987e62243dfd620fca8a"
+  },
+  "notes": [
+    "Reuses existing merged-set question identities, not the ambiguous flat-quiz identities; sourceQuizId and sourceQuizFile required for disambiguation.",
+    "Two questions draw on cinema origin claim c02 but test different facts. Question 4 explicitly tests later name, not disputed Parkteatret name date.",
+    "No canonical Knowledge IDs minted; exact reuse candidates for address and 1907 await generator validation.",
+    "This is a text card candidate, not a rendered image, and is outside the active manifest."
+  ],
+  "chapterAudit": {
+    "id": "framforing-praksis-samspill",
+    "source": "data/fagverk/musikk/framforing-praksis-samspill.json",
+    "blob": "6fdf01134b4719dc013bdc2b028a55b78fc86c06",
+    "confirmedTopic": "em_musikk_vit_live_rom_akustikk_spatialitet",
+    "match": true,
+    "decision": "Add exact chapter link to staged Place after coordinating concurrent changes."
+  },
+  "card": {
+    "card_id": "musikk_quizkort_parkteatret_v1_candidate",
+    "categoryId": "musikk",
+    "targetId": "parkteatret",
+    "title": "Parkteatret",
+    "subtitle": "Ti spørsmål om kinoarv og konsertscene",
+    "order": 1,
+    "format": "single_surface_top10_with_answer_key",
+    "questionCount": 10,
+    "questions": [
+      {
+        "number": 1,
+        "question": "Hvor ligger Parkteatret?",
+        "options": [
+          "Olaf Ryes plass 11 på Grünerløkka",
+          "Arbeidersamfunnets plass 1",
+          "Langkaia 1"
+        ],
+        "answer": "Olaf Ryes plass 11 på Grünerløkka",
+        "answerIndex": 0,
+        "sourceQuestionId": "parkteatret_quiz_1",
+        "sourceQuizId": "musikk_parkteatret_set_1_q1",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+        ],
+        "source_refs": [
+          "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+        ],
+        "knowledge": "Bygningen ligger ved Olaf Ryes plass 11 på Grünerløkka.",
+        "claim_id": "pt_recovery_c01",
+        "emne_id": "em_musikk_scene_klubb_livekultur",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 2,
+        "question": "Hva var Parkteatret før det ble konsertscene?",
+        "options": [
+          "Bryggeri",
+          "Kino",
+          "Svømmehall"
+        ],
+        "answer": "Kino",
+        "answerIndex": 1,
+        "sourceQuestionId": "parkteatret_quiz_2",
+        "sourceQuizId": "musikk_parkteatret_set_1_q2",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "source_refs": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "knowledge": "Kinoen åpnet i 1907.",
+        "claim_id": "pt_recovery_c02",
+        "emne_id": "em_musikk_identitet_subkultur_tilhorighet",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 3,
+        "question": "Når startet kinofortellingen til Parkteatret ifølge Parkteatrets egen historikk?",
+        "options": [
+          "1921",
+          "2002",
+          "1907"
+        ],
+        "answer": "1907",
+        "answerIndex": 2,
+        "sourceQuestionId": "parkteatret_quiz_3",
+        "sourceQuizId": "musikk_parkteatret_set_1_q3",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "source_refs": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "knowledge": "Kinoen åpnet i 1907.",
+        "claim_id": "pt_recovery_c02",
+        "emne_id": "em_musikk_identitet_subkultur_tilhorighet",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 4,
+        "question": "Hvilket senere kinonavn nevner Parkteatrets egen historikk?",
+        "options": [
+          "Grünerløkkens Verdenstheater",
+          "Sentrum kino",
+          "Folketeateret"
+        ],
+        "answer": "Grünerløkkens Verdenstheater",
+        "answerIndex": 0,
+        "sourceQuestionId": "parkteatret_quiz_4",
+        "sourceQuizId": "musikk_parkteatret_set_1_q4",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+        ],
+        "source_refs": [
+          "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+        ],
+        "knowledge": "Fra 1913 bar kinoen navnet Grünerløkkens Verdenstheater.",
+        "claim_id": "pt_recovery_c04",
+        "emne_id": "em_musikk_identitet_subkultur_tilhorighet",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 5,
+        "question": "Når gjenåpnet lokalene som teater- og konsertsal ifølge Oslo byleksikon?",
+        "options": [
+          "1991",
+          "2002",
+          "1922"
+        ],
+        "answer": "2002",
+        "answerIndex": 1,
+        "sourceQuestionId": "parkteatret_quiz_5",
+        "sourceQuizId": "musikk_parkteatret_set_1_q5",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "source_refs": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "knowledge": "Lokalene ble gjenåpnet som teater- og konsertsal i 2002.",
+        "claim_id": "pt_recovery_c13",
+        "emne_id": "em_musikk_scene_klubb_livekultur",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 6,
+        "question": "Hvilket gulvtrekk stammer fra Parkteatrets tid som kino?",
+        "options": [
+          "Et flatt arenagulv",
+          "En utendørs amfitrapp",
+          "Det karakteristiske skrågulvet"
+        ],
+        "answer": "Det karakteristiske skrågulvet",
+        "answerIndex": 2,
+        "sourceQuestionId": "parkteatret_quiz_8",
+        "sourceQuizId": "musikk_parkteatret_set_2_q2",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://www.parkteatret.no/om-parkteateret"
+        ],
+        "source_refs": [
+          "https://www.parkteatret.no/om-parkteateret"
+        ],
+        "knowledge": "Konsertsalens skrågulv stammer fra kinotiden.",
+        "claim_id": "pt_recovery_c16",
+        "emne_id": "em_musikk_teknologi_og_materialitet",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 7,
+        "question": "Hvem var arkitekt ved ombyggingen og utvidelsen som Oslo byleksikon nevner?",
+        "options": [
+          "Erik Glosimodt",
+          "Snøhetta",
+          "A/S Arkitektkontoret 4B"
+        ],
+        "answer": "Erik Glosimodt",
+        "answerIndex": 0,
+        "sourceQuestionId": "parkteatret_quiz_14",
+        "sourceQuizId": "musikk_parkteatret_set_3_q2",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+        ],
+        "source_refs": [
+          "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+        ],
+        "knowledge": "Erik Waldemar Glosimodt tegnet ombyggingen.",
+        "claim_id": "pt_recovery_c05",
+        "emne_id": "em_musikk_identitet_subkultur_tilhorighet",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 8,
+        "question": "Hvilken kunstner laget utsmykning i 1932 ifølge Oslo byleksikon?",
+        "options": [
+          "Olafur Eliasson",
+          "Paul Ansteinsson",
+          "Kirsten Flagstad"
+        ],
+        "answer": "Paul Ansteinsson",
+        "answerIndex": 1,
+        "sourceQuestionId": "parkteatret_quiz_15",
+        "sourceQuizId": "musikk_parkteatret_set_3_q3",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "source_refs": [
+          "https://oslobyleksikon.no/side/Parkteatret"
+        ],
+        "knowledge": "Paul Ansteinsson utførte kunstnerisk utsmykning i 1932.",
+        "claim_id": "pt_recovery_c09",
+        "emne_id": "em_musikk_identitet_subkultur_tilhorighet",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 9,
+        "question": "Hvilket element kom opp på 1960-tallet ifølge Parkteatrets egen historikk?",
+        "options": [
+          "Lysekronen på 8,5 tonn",
+          "Fjordbadstuen",
+          "Neonskiltet"
+        ],
+        "answer": "Neonskiltet",
+        "answerIndex": 2,
+        "sourceQuestionId": "parkteatret_quiz_16",
+        "sourceQuizId": "musikk_parkteatret_set_3_q4",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://www.parkteatret.no/om-parkteateret"
+        ],
+        "source_refs": [
+          "https://www.parkteatret.no/om-parkteateret"
+        ],
+        "knowledge": "Lysreklamen kom på 1960-tallet.",
+        "claim_id": "pt_recovery_c10",
+        "emne_id": "em_musikk_identitet_subkultur_tilhorighet",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      },
+      {
+        "number": 10,
+        "question": "Hvor ligger Parkteatret Bar ifølge Parkteatrets egen side?",
+        "options": [
+          "I den gamle kinofoajeen",
+          "I orkestergraven",
+          "På taket"
+        ],
+        "answer": "I den gamle kinofoajeen",
+        "answerIndex": 0,
+        "sourceQuestionId": "parkteatret_quiz_20",
+        "sourceQuizId": "musikk_parkteatret_set_4_q2",
+        "sourceQuizFile": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "source_urls": [
+          "https://www.parkteatret.no/om-parkteateret"
+        ],
+        "source_refs": [
+          "https://www.parkteatret.no/om-parkteateret"
+        ],
+        "knowledge": "Baren ligger i den tidligere kinofoajeen.",
+        "claim_id": "pt_recovery_c14",
+        "emne_id": "em_musikk_musikk_som_sosial_energi",
+        "difficulty": 1,
+        "tags": [
+          "musikk",
+          "parkteatret",
+          "quizcard_candidate"
+        ],
+        "knowledge_link_status": "pending_canonical_generation"
+      }
+    ],
+    "answerKey": [
+      {
+        "number": 1,
+        "answer": "Olaf Ryes plass 11 på Grünerløkka",
+        "answerIndex": 0
+      },
+      {
+        "number": 2,
+        "answer": "Kino",
+        "answerIndex": 1
+      },
+      {
+        "number": 3,
+        "answer": "1907",
+        "answerIndex": 2
+      },
+      {
+        "number": 4,
+        "answer": "Grünerløkkens Verdenstheater",
+        "answerIndex": 0
+      },
+      {
+        "number": 5,
+        "answer": "2002",
+        "answerIndex": 1
+      },
+      {
+        "number": 6,
+        "answer": "Det karakteristiske skrågulvet",
+        "answerIndex": 2
+      },
+      {
+        "number": 7,
+        "answer": "Erik Glosimodt",
+        "answerIndex": 0
+      },
+      {
+        "number": 8,
+        "answer": "Paul Ansteinsson",
+        "answerIndex": 1
+      },
+      {
+        "number": 9,
+        "answer": "Neonskiltet",
+        "answerIndex": 2
+      },
+      {
+        "number": 10,
+        "answer": "I den gamle kinofoajeen",
+        "answerIndex": 0
+      }
+    ],
+    "sourceFile": "data/quiz/musikk/parkteatret_sets_merged.json"
+  },
+  "checks": {
+    "questionCount": 10,
+    "uniqueSourceQuizIds": 10,
+    "validAnswers": true,
+    "formalTestsRun": false,
+    "activated": false
+  }
+}
