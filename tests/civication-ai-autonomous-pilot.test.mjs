@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2194,4 +2194,60 @@ test('9D-34 108 residents in 54 households share 108 meals and consume 216 porti
  assert.equal(ids.reduce((n,id)=>n+consumedMem(t,id).reduce((v,m)=>v+m.units.grain,0),0),216);
  assert.ok(ids.every(id=>dailyMeals(t,id).length===2&&commonMem(t,id).filter(m=>m.role==='cook').length===1&&reconcileEconomy(t,id).ok));
  assert.ok(t.economy.housingContracts.every(h=>sharedPantryReview(t,h.members[0]).stock.grain===0));
+});
+
+function choreFixture(count=2,mutate=()=>{}){
+ const {c,profiles}=rhythmFixture(count);c.catalog={};
+ for(const [i,task] of ['dishes','cleaning','laundry','tidying'].entries()){
+  c.catalog[task]={id:task,kind:'household-chore',placeId:'home',durationMinutes:30,priceOre:0,householdChore:{synthetic:true,task,weekdays:[0],minuteOfDay:420+120*i}};
+ }
+ for(let i=0;i<count;i++){
+  const id='npc:'+i,j=i-i%2,p=profiles[id];p.needs.hunger=0;
+  p.economyPolicy.sharedHousing={synthetic:true,householdId:'chore-household:'+j,memberIds:['npc:'+j,'npc:'+(j+1)],totalRentOre:0,totalFixedOre:0,chores:{synthetic:true,eventIds:Object.keys(c.catalog),acceptedEventIds:Object.keys(c.catalog),maxDailyMinutes:90,maxWeeklyMinutes:120}};
+ }
+ mutate(c,profiles);return startPilot(c,profiles,{synthetic:true});
+}
+const choresOf=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d35-chore",'));
+test('9D-35 four unpaid household tasks distributed by actual weekly workload',()=>{
+ const t=advancePilot(choreFixture(),840),r=householdWorkReview(t,'npc:0');
+ assert.equal(choresOf(t).length,4);assert.ok(choresOf(t).every(b=>b.status==='completed'));
+ assert.equal(r.totals.completedMinutes,120);assert.equal(r.totals.completedTasks,4);
+ assert.deepEqual(r.members.map(m=>m.completedMinutes),[60,60]);
+ for(const id of Object.keys(t.profiles)){
+  assert.equal(socialWeek(t,id).totals.houseworkMinutes,60);
+  assert.equal(reconcileEconomy(t,id).spentOre,0);assert.equal(reconcileEconomy(t,id).earnedOre,0);assert.ok(reconcileEconomy(t,id).ok);
+  assert.equal(t.calendar.agents[id].memory.filter(m=>m.kind==='household-chore').length,2);
+ }
+ assert.deepEqual(householdWorkReview(t,'npc:1'),r);
+});
+test('9D-35 reservations are not completed household work',()=>{
+ const t=advancePilot(choreFixture(),361),r=householdWorkReview(t,'npc:0');
+ assert.equal(r.totals.completedMinutes,0);assert.equal(r.totals.reservedMinutes,30);
+ assert.equal(r.totals.completedTasks,0);
+});
+test('9D-35 daily and weekly caps prevent additional assignments',()=>{
+ const t=advancePilot(choreFixture(2,(_c,p)=>{p['npc:0'].economyPolicy.sharedHousing.chores.maxDailyMinutes=30;p['npc:1'].economyPolicy.sharedHousing.chores.maxWeeklyMinutes=30;}),840);
+ assert.equal(choresOf(t).length,2);assert.equal(householdWorkReview(t,'npc:0').totals.completedMinutes,60);
+});
+test('9D-35 preference and fatigue restrict household work without creating compulsory assignments',()=>{
+ const t=advancePilot(choreFixture(2,(_c,p)=>{p['npc:0'].economyPolicy.sharedHousing.chores.acceptedEventIds=['dishes'];p['npc:1'].needs.fatigue=90;}),840);
+ assert.equal(choresOf(t).length,1);assert.equal(choresOf(t)[0].members[0],'npc:0');
+});
+test('9D-35 contract rejects missing consent and invalid limits',()=>{
+ for(const mutate of [
+  (_c,p)=>{delete p['npc:1'].economyPolicy.sharedHousing.chores;},
+  (_c,p)=>{p['npc:1'].economyPolicy.sharedHousing.chores.acceptedEventIds=['unagreed'];},
+  (_c,p)=>{p['npc:1'].economyPolicy.sharedHousing.chores.maxDailyMinutes=241;}
+ ])assert.throws(()=>choreFixture(2,mutate));
+});
+test('9D-35 saved tasks replay exactly and next week shows no completed work',()=>{
+ const s=choreFixture(),a=advancePilot(s,840),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,435))),840);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(householdWorkReview(a,'npc:0'),householdWorkReview(b,'npc:0'));
+ assert.equal(householdWorkReview(a,'npc:0',{week:1}).totals.completedMinutes,0);
+});
+test('9D-35 108 residents complete 216 chores with 6480 minutes and no duplicated payments',()=>{
+ const t=advancePilot(choreFixture(108),840),ids=Object.keys(t.profiles);
+ assert.equal(choresOf(t).filter(b=>b.status==='completed').length,216);
+ assert.equal(t.economy.housingContracts.reduce((n,h)=>n+householdWorkReview(t,h.members[0]).totals.completedMinutes,0),6480);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===0&&socialWeek(t,id).totals.houseworkMinutes===60));
 });
