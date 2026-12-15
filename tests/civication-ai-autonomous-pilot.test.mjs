@@ -1699,3 +1699,89 @@ test('9D-27 108 adults complete 54 Sunday family dinners and reconcile their own
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),54000);
  assert.equal(ids.reduce((n,id)=>n+socialWeek(t,id).totals.familyMinutes,0),4320);
 });
+
+function familySupportFixture(count=2,mutate=()=>{}){
+ return familyFixture(count,(c,p)=>{
+  for(let i=0;i<count;i++){
+   const id='npc:'+i,eventId='family:'+Math.floor(i/2),policy=p[id].familyPolicy;
+   policy.visitEventIds=[];
+   policy.support={synthetic:true,offerEventIds:i%2?[eventId]:[],requestEventIds:i%2?[]:[eventId],maxDailyHelpMinutes:60};
+   if(i%2===0&&i+1<count){
+    const e=c.catalog[eventId];
+    e.kind='family-support';delete e.familyVisit;
+    e.familySupport={synthetic:true,helperId:'npc:'+(i+1),recipientId:id,task:'household-help'};
+   }
+  }
+  mutate(c,p);
+ });
+}
+const supportBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d28-support",'));
+test('9D-28 adult offspring provides actual practical help with personal travel and directional memories',()=>{
+ const t=advancePilot(familySupportFixture(),480),h='npc:1',r='npc:0';
+ assert.equal(supportBookings(t).length,1);assert.equal(supportBookings(t)[0].status,'completed');
+ assert.equal(familyNetwork(t,h)[0].helpGivenMinutes,30);
+ assert.equal(familyNetwork(t,r)[0].helpReceivedMinutes,30);
+ assert.equal(familyNetwork(t,r)[0].completedVisits,0);
+ assert.equal(relationship(t,h,r).trust,0);
+ assert.equal(reconcileEconomy(t,h).spentOre,1200);assert.equal(reconcileEconomy(t,r).spentOre,0);
+ assert.ok([h,r].every(id=>reconcileEconomy(t,id).ok));
+ const w=socialWeek(t,h);assert.equal(w.totals.careGivenMinutes,30);assert.equal(w.totals.careReceivedMinutes,0);assert.equal(w.totals.familyMinutes,30);assert.equal(w.totals.socialMinutes,30);assert.equal(w.totals.travelMinutes,35);
+ assert.equal(socialWeek(t,r).totals.careReceivedMinutes,30);
+});
+test('9D-28 support reservation does not credit assistance before completed journey',()=>{
+ const t=advancePilot(familySupportFixture(),460);
+ assert.equal(supportBookings(t)[0].status,'in-progress');
+ assert.equal(familyNetwork(t,'npc:1')[0].helpGivenMinutes,0);
+});
+test('9D-28 family help requires explicit offer, request, willingness, budget and feasible route',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].familyPolicy.support.offerEventIds=[];},
+  (_c,p)=>{p['npc:0'].familyPolicy.support.requestEventIds=[];},
+  (_c,p)=>{p['npc:0'].familyPolicy.willingness=0;},
+  (_c,p)=>{p['npc:1'].familyPolicy.blockedIds=['npc:0'];},
+  (_c,p)=>{p['npc:1'].familyPolicy.maxTripOre=1199;},
+  (_c,p)=>{p['npc:1'].familyPolicy.support.maxDailyHelpMinutes=15;},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='family-back');},
+  c=>{c.catalog['family:0'].familySupport.task='medical-treatment';},
+  c=>{c.catalog['family:0'].priceOre=100;},
+  c=>{c.places.home.capacity=1;}
+ ]){
+  const t=advancePilot(familySupportFixture(2,mutate),480);
+  assert.equal(supportBookings(t).length,0);
+  assert.equal(familyNetwork(t,'npc:1')[0].helpGivenMinutes,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-28 invalid support policy fails closed',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].familyPolicy.support.maxDailyHelpMinutes=181;},
+  (_c,p)=>{p['npc:1'].familyPolicy.support.offerEventIds=['family:0','family:0'];},
+  (_c,p)=>{p['npc:0'].familyPolicy.support.synthetic=false;}
+ ])assert.throws(()=>familySupportFixture(2,mutate));
+});
+test('9D-28 cumulative daily assistance ceiling prevents second otherwise available task',()=>{
+ const s=familySupportFixture(2,(c,p)=>{
+  c.catalog.second={...c.catalog['family:0'],id:'second',startMinute:540,durationMinutes:45};
+  p['npc:1'].familyPolicy.support.offerEventIds.push('second');
+  p['npc:0'].familyPolicy.support.requestEventIds.push('second');
+ });
+ const t=advancePilot(s,600);
+ assert.equal(supportBookings(t).length,1);
+ assert.equal(familyNetwork(t,'npc:1')[0].helpGivenMinutes,30);
+});
+test('9D-28 replay at each trip segment preserves family support and individual accounts',()=>{
+ const s=familySupportFixture(),a=advancePilot(s,480);
+ for(const minute of [410,430,460]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),480);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+  assert.deepEqual(familyNetwork(a,'npc:1'),familyNetwork(b,'npc:1'));
+ }
+});
+test('9D-28 108 adults complete 54 support tasks and reconcile separate care roles and costs',()=>{
+ const t=advancePilot(familySupportFixture(108),480),ids=Object.keys(t.profiles);
+ assert.equal(supportBookings(t).filter(b=>b.status==='completed').length,54);
+ assert.equal(ids.reduce((n,id)=>n+socialWeek(t,id).totals.careGivenMinutes,0),1620);
+ assert.equal(ids.reduce((n,id)=>n+socialWeek(t,id).totals.careReceivedMinutes,0),1620);
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),64800);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
