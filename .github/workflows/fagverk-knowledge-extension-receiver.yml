@@ -6,6 +6,10 @@ on:
       - 'scripts/register-fagverk-knowledge-extension.mjs'
       - 'scripts/review-fagverk-knowledge-extension.mjs'
       - 'tools/fagverk-knowledge-review.html'
+      - 'tools/fagverk-knowledge-review-online.html'
+      - 'tools/fagverk-editorial-web.js'
+      - 'scripts/build-fagverk-online-panel.mjs'
+      - 'tests/fagverk-online-panel-browser.mjs'
       - 'scripts/serve-fagverk-knowledge-review.mjs'
       - 'scripts/portable-fagverk-register.mjs'
       - 'scripts/prepare-fagverk-postgres-snapshot.mjs'
@@ -45,6 +49,8 @@ jobs:
       - run: node --check scripts/review-fagverk-knowledge-extension.mjs
       - run: node --check scripts/serve-fagverk-knowledge-review.mjs
       - run: node --check scripts/portable-fagverk-register.mjs
+      - run: node scripts/build-fagverk-online-panel.mjs --check
+      - run: node --check tools/fagverk-editorial-web.js
       - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
   panel:
     runs-on: ubuntu-24.04
@@ -126,6 +132,9 @@ jobs:
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" "$RUNNER_TEMP/kg-panel/webkit-ipad-decision.json" > "$RUNNER_TEMP/kg-panel/test-decision-receipt.json"
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
           node -e 'const x=require(process.argv[1]);if(x.counts.needsRevision!==1||x.counts.pending!==15||x.counts.deferred!==1||x.counts.reviewEvents!==2||x.counts.publicationReady!==0)process.exit(1);console.log(JSON.stringify(x.counts))' "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
+      - name: Verify online panel against controlled API responses
+        run: |
+          KG_BROWSER_MODULES="$RUNNER_TEMP/kg-browser" node tests/fagverk-online-panel-browser.mjs "$RUNNER_TEMP/kg-panel/worklist.json" "$RUNNER_TEMP/kg-panel"
       - name: Rehearse portable register recovery with actual AHA package
         run: |
           set -euo pipefail
