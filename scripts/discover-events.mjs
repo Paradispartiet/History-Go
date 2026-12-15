@@ -443,10 +443,29 @@ function mergeDntObservations(before,after){
  const rows=new Map([...before.rows,...after.rows].map(x=>[x.text,x]));
  return {...after,rows:[...rows.values()].slice(0,400),samples:[...new Set([...before.samples,...after.samples])].slice(0,24)};
 }
+// Only the observed numeric programme-list URL is permitted, not ticket URLs.
+function dntProgrammeUrl(href){
+ return typeof href==="string"&&/^\/framsyningar\?id=[1-9]\d{0,11}$/.test(href)?"https://www.detnorsketeatret.no"+href:null;
+}
+function dntProgrammeTarget(labels){
+ const urls=[...new Set(labels.filter(x=>x.tag==="A"&&!x.inside_form&&dntExpansionLabel(x.text)).map(x=>dntProgrammeUrl(x.href)).filter(Boolean))];
+ return urls.length===1?urls[0]:null;
+}
+function dntProgrammeCalendar(data,source,existing,now,baseline){
+ const empty={candidates:[],issues:[{reason:"programme_card_not_corroborated"}],rows:0};
+ if(!data||data.title_confirmed!==true||data.card_count!==1||!Array.isArray(data.rows)||!baseline.candidates.length)return empty;
+ const parsed=dntRenderedCalendar({heading:source.title,rows:data.rows},source,existing,now);
+ const before=new Set(baseline.candidates.map(c=>c.start));
+ // At least two shared dates when available; a completely unrelated programme cannot pass.
+ const overlap=new Set(parsed.candidates.filter(c=>before.has(c.start)).map(c=>c.start)).size;
+ if(overlap<Math.min(2,before.size))return {...empty,rows:parsed.rows};
+ for(const c of parsed.candidates){c.evidence_kind="dnt_programme_card";c.programme_url=data.programme_url;}
+ return parsed;
+}
 async function discoverDntRendered(details,existing,now){
  const {chromium}=await import("playwright");
  const browser=await chromium.launch({headless:true});
- const results=[],diagnostics={details:0,accepted:0,rows:0,failed:0,unvisited:0,coverage:"bounded_rendered_main_document",stop:null};
+ const results=[],diagnostics={details:0,accepted:0,rows:0,failed:0,unvisited:0,coverage:"bounded_rendered_detail_and_programme_cards",stop:null,programme_attempts:0,programme_confirmed:0,programme_rows:0,programme_accepted:0};
  const began=Date.now();
  try{
   const ctx=await browser.newContext({acceptDownloads:false,locale:"nn-NO",timezoneId:"Europe/Oslo"});
@@ -458,7 +477,7 @@ async function discoverDntRendered(details,existing,now){
    return route.continue();
   });
   for(const detail of details.slice(0,30)){
-   if(Date.now()-began>=4*60*1000){diagnostics.stop="time_budget";break;}
+   if(Date.now()-began>=8*60*1000){diagnostics.stop="time_budget";break;}
    const source={...detail,index_url:dntUrl,place_id:"det_norske_teatret"};
    diagnostics.details++;
    try{
@@ -529,10 +548,31 @@ async function discoverDntRendered(details,existing,now){
       return [{index,text,tag:e.tagName,expanded:e.getAttribute("aria-expanded"),controls:e.getAttribute("aria-controls"),safe}];
      }).slice(0,20);
     });
+    // Read-only inspection of all exact date-expansion labels, including non-button
+    // elements and anchors. Do not activate or follow them; the diagnostic determines
+    // the next site-specific adapter change.
+    expansion.label_elements=await page.evaluate(()=>{
+     const norm=t=>String(t||"").replace(/\s+/g," ").trim();
+     const label=/^(?:sjå alle (?:tilgjengelege )?datoar|vis (?:alle|fleire) datoar|sjå fleire datoar|vis alle framsyningar)\s*[»›]?\s*$/i;
+     const root=document.querySelector("main")||document.body;
+     const found=[];
+     for(const e of root.querySelectorAll("a,button,[role=button],[aria-controls],[aria-label],summary,div,span")){
+      if(!e.getClientRects().length||getComputedStyle(e).visibility==="hidden")continue;
+      const text=norm(e.innerText||e.getAttribute("aria-label"));
+      if(text.length>100||!label.test(text))continue;
+      const actual=e.closest("a,button,[role=button],summary")||e;
+      const link=actual.getAttribute("href");let href=null;
+      if(link){try{const u=new URL(link,location.href);href=u.origin===location.origin?u.pathname+u.search+u.hash:"external";}catch{href="invalid";}}
+      const entry={text,tag:actual.tagName,role:actual.getAttribute("role"),href,expanded:actual.getAttribute("aria-expanded"),controls:actual.getAttribute("aria-controls"),inside_form:!!actual.closest("form"),class_name:String(actual.getAttribute("class")||"").slice(0,180),parent_tag:actual.parentElement?.tagName||null};
+      if(!found.some(x=>JSON.stringify(x)===JSON.stringify(entry)))found.push(entry);
+      if(found.length>=20)break;
+     }
+     return found;
+    });
     expansion.controls=controls;
     const eligible=controls.filter(c=>c.safe&&dntExpansionLabel(c.text));
     expansion.eligible=eligible.length;
-    if(eligible.length===1&&Date.now()-began<4*60*1000){
+    if(eligible.length===1&&Date.now()-began<8*60*1000){
      const control=page.locator("main button, main [role=button], body button").nth(eligible[0].index);
      try{
       // Locator recheck prevents clicking a different control if the document changed.
@@ -550,8 +590,70 @@ async function discoverDntRendered(details,existing,now){
     }else if(eligible.length>1)expansion.reason="ambiguous_controls";
     if(dntDetailUrl(page.url())!==source.url)throw Error("Unexpected detail redirect after render");
     const cal=dntRenderedCalendar(data,source,existing,now);
+    const target=dntProgrammeTarget(expansion.label_elements);
+    const programme={url:target,rows:0,accepted:0,reason:"no_unique_link"};
+    if(target&&cal.candidates.length&&Date.now()-began<8*60*1000){
+     diagnostics.programme_attempts++;
+     try{
+      await page.goto(target,{waitUntil:"domcontentloaded",timeout:15000});
+      if(page.url()!==target)throw Error("Unexpected programme redirect");
+      await page.waitForFunction(()=>/(?:Ledige billettar|Få billettar|Utselt|Utseld|Ikkje i sal)/i.test(document.body.innerText),{},{timeout:5000}).catch(()=>{});
+      // Bind rows to the unique card that contains the exact original detail link
+      // and exact title. Never parse dates from the whole programme document.
+      const pdata=await page.evaluate(({detail,title,target})=>{
+       const clean=s=>String(s||"").replace(/\s+/g," ").trim();
+       const norm=s=>clean(s).normalize("NFKC").replace(/[\u00ad\u200b]/g,"").replace(/^[«“"]|[»”"]$/g,"").toLowerCase();
+       const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden";
+       const root=document.querySelector("main")||document.body;
+       const isDetail=a=>{try{const u=new URL(a.href);return u.origin===location.origin&&/^\/(?:framsyningar|innsikt)\/[a-z0-9-]+\/?$/.test(u.pathname);}catch{return false;}};
+       const path=u=>new URL(u).pathname.replace(/\/$/,"");
+       const exact=a=>isDetail(a)&&path(a.href)===path(detail);
+       const headings=[...root.querySelectorAll("a[href]")].filter(a=>vis(a)&&exact(a)&&norm(a.innerText)===norm(title));
+       const pattern=/^(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./i;
+       const full=/(søndag|måndag|tysdag|onsdag|torsdag|fredag|laurdag)\s+\d{1,2}\./gi;
+       const status=/(?:Ledige billettar|Få billettar|Utselt|Utseld|Utsolgt|Ikkje i sal|Avlyst|Kansellert)(?=\s|$)/i;
+       const cards=new Set();
+       for(const heading of headings){
+        let scope=heading.parentElement;
+        for(let i=0;i<9&&scope&&scope!==root;i++,scope=scope.parentElement){
+         const links=[...scope.querySelectorAll("a[href]")].filter(isDetail);
+         if(links.some(a=>!exact(a)))break;
+         if((clean(scope.innerText).match(full)||[]).length&&links.some(exact))cards.add(scope);
+        }
+       }
+       // Choose the largest still-exclusive ancestor for each title link; distinct
+       // unrelated or duplicate visual cards are treated as ambiguous.
+       const top=[...cards].filter(a=>![...cards].some(b=>b!==a&&b.contains(a)));
+       const rows=new Map();
+       if(top.length===1){
+        const card=top[0];
+        for(const e of card.querySelectorAll("li,tr,[role=listitem],time,div,p,span")){
+         if(!vis(e))continue;
+         let t=clean(e.innerText);
+         if(!pattern.test(t)||t.length>240||(t.match(full)||[]).length!==1)continue;
+         let node=e;
+         for(let i=0;i<4&&node&&node!==card;i++,node=node.parentElement){
+          t=clean(node.innerText);
+          if(t.length>240||!pattern.test(t)||(t.match(full)||[]).length!==1)break;
+          if(!status.test(t))continue;
+          if(![...node.querySelectorAll("a[href]")].some(a=>isDetail(a)&&!exact(a)))rows.set(t,{text:t,related:false});
+          break;
+         }
+         if(rows.size>=400)break;
+        }
+       }
+       return {title_confirmed:headings.length>0,card_count:top.length,rows:[...rows.values()],programme_url:target};
+      },{detail:source.url,title:source.title,target});
+      if(page.url()!==target)throw Error("Programme redirected after rendering");
+      const extra=dntProgrammeCalendar(pdata,source,existing,now,cal);
+      programme.rows=extra.rows;programme.accepted=extra.candidates.length;programme.card_count=pdata.card_count;programme.samples=pdata.rows.slice(0,12);
+      programme.reason=extra.candidates.length?"corroborated_card":"card_not_confirmed";
+      diagnostics.programme_rows+=extra.rows;diagnostics.programme_accepted+=extra.candidates.length;
+      if(extra.candidates.length){diagnostics.programme_confirmed++;results.push({source_url:source.url,place_id:source.place_id,stage:source.stage,candidates:extra.candidates,issues:extra.issues,outcome:"html_calendar_events_found",programme_url:target});}
+     }catch(error){programme.reason="programme_fetch_failed";programme.error=String(error.message).slice(0,200);}
+    }
     diagnostics.rows+=cal.rows;diagnostics.accepted+=cal.candidates.length;
-    results.push({source_url:source.url,place_id:source.place_id,stage:source.stage,candidates:cal.candidates,issues:cal.issues,outcome:cal.candidates.length?"html_calendar_events_found":"no_html_calendar_events",rendered_diagnostics:{rows:cal.rows,accepted:cal.candidates.length,heading:data.heading.slice(0,200),samples:data.samples,frame_count:data.frame_count,body_date_lines:data.body_date_lines,expansion}});
+    results.push({source_url:source.url,place_id:source.place_id,stage:source.stage,candidates:cal.candidates,issues:cal.issues,outcome:cal.candidates.length?"html_calendar_events_found":"no_html_calendar_events",rendered_diagnostics:{rows:cal.rows,accepted:cal.candidates.length,heading:data.heading.slice(0,200),samples:data.samples,frame_count:data.frame_count,body_date_lines:data.body_date_lines,expansion,programme}});
    }catch(error){diagnostics.failed++;results.push({source_url:source.url,place_id:source.place_id,outcome:"fetch_failed",error:String(error.message).slice(0,500),candidates:[]});}
   }
  }finally{await browser.close();}
@@ -605,6 +707,15 @@ function verifyDntAdapter(){
  dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Utselt",related:false}]},s,[old],now).candidates[0]?.action==="matched",
  dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00 Avlyst",related:false}]},s,[old],now).candidates[0]?.action==="cancellation_review",
  dntRenderedCalendar({heading:"Juleroser",rows:[{text:"Søndag 20. des. 2026 / 15:00",related:false}]},s,[old],now).candidates.length===0,
+ dntProgrammeUrl("/framsyningar?id=994460")==="https://www.detnorsketeatret.no/framsyningar?id=994460",
+ dntProgrammeUrl("/framsyningar?id=994460&other=1")===null,
+ dntProgrammeUrl("https://evil.example/framsyningar?id=994460")===null,
+ dntProgrammeUrl("/billetter?id=994460")===null,
+ dntProgrammeTarget([{tag:"A",text:"Sjå alle datoar »",href:"/framsyningar?id=994460",inside_form:false}])==="https://www.detnorsketeatret.no/framsyningar?id=994460",
+ dntProgrammeTarget([{tag:"A",text:"Sjå alle datoar",href:"/framsyningar?id=994460",inside_form:false},{tag:"A",text:"Sjå alle datoar",href:"/framsyningar?id=1016415",inside_form:false}])===null,
+ dntProgrammeCalendar({title_confirmed:true,card_count:1,rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false},{text:"Søndag 20. des. 2026 / 17:30 Ledige billettar",related:false}],programme_url:"https://www.detnorsketeatret.no/framsyningar?id=711207"},s,[old],now,run()).candidates.length===2,
+ dntProgrammeCalendar({title_confirmed:true,card_count:1,rows:[{text:"Søndag 20. des. 2026 / 17:30 Ledige billettar",related:false}]},s,[old],now,run()).candidates.length===0,
+ dntProgrammeCalendar({title_confirmed:true,card_count:2,rows:[{text:"Søndag 20. des. 2026 / 15:00 Ledige billettar",related:false}]},s,[old],now,run()).candidates.length===0,
  dntExpansionLabel("Sjå alle tilgjengelege datoar »"),
  dntExpansionLabel("Vis fleire datoar"),
  !dntExpansionLabel("Kjøp billett"),
