@@ -385,3 +385,43 @@ export function observeIndependentMeeting(s,q,b,finish){
  workplaceEvidence(s,a,z,b.id,finish,'independent-meeting');
  for(const [from,to] of [[a,z],[z,a]])s.calendar.agents[from].memory.push({eventId:JSON.stringify([b.id,from,'independent-meeting']),minute:finish,kind:'independent-meeting',partnerId:to,placeId:e.placeId,outcome:'completed'});
 }
+
+// 9D-24: individual desired contact intervals are preferences, not duties.
+// Historical meetings remain recorded even when a connection becomes dormant.
+function contactPolicy(p){
+ const q=p?.culturePolicy?.friendshipMaintenance;
+ return enabled(p)&&p.culturePolicy.independentMeetings===true&&q?.synthetic===true&&Number.isSafeInteger(q.preferredGapDays)&&q.preferredGapDays>=1&&q.preferredGapDays<=30&&Number.isSafeInteger(q.minGapDays)&&q.minGapDays>=1&&q.minGapDays<=q.preferredGapDays?q:null;
+}
+function maintenanceHistory(s,a,b,minute){
+ const intro=sharedEvidence(s,a,b,'friend-introduction',minute),meetings=sharedEvidence(s,a,b,'independent-meeting',minute);
+ return {intro,meetings,days:new Set(meetings.map(e=>Math.floor(e.minute/DAY))).size,last:Math.max(-1,...intro.map(e=>e.minute),...meetings.map(e=>e.minute))};
+}
+export function friendshipMaintenanceNetwork(s,id,minute=s.calendar.minute){
+ requireSocial(s);
+ const p=contactPolicy(s.profiles[id]);
+ if(!p||!Number.isSafeInteger(minute)||minute<0||minute>s.calendar.minute)return [];
+ return Object.keys(s.profiles).sort(cmp).flatMap(other=>{
+  if(other===id||!contactPolicy(s.profiles[other])||!unblocked(s,id,other))return [];
+  const h=maintenanceHistory(s,id,other,minute);
+  if(!h.intro.length||!h.days)return [];
+  const gapDays=Math.floor((minute-h.last)/DAY),trust=Math.min(relationship(s,id,other,minute).trust,relationship(s,other,id,minute).trust);
+  const q=contactPolicy(s.profiles[other]);
+  const status=gapDays>=Math.max(14,p.preferredGapDays*2,q.preferredGapDays*2)?'dormant':h.days>=6&&trust>=.6?'close-friendship':h.days>=3&&trust>=.3?'developing-friendship':'independent-acquaintance';
+  return [{partnerId:other,completedIndependentDays:h.days,lastContactMinute:h.last,gapDays,mutualTrust:trust,status,contactDue:gapDays>=p.preferredGapDays,mutualContactWindow:gapDays>=Math.max(p.minGapDays,q.minGapDays)}];
+ });
+}
+export function maintenanceMeetEligible(s,a,b,minute=s.calendar.minute){
+ if(!independentMeetEligible(s,a,b,minute))return false;
+ const p=contactPolicy(s.profiles[a]),q=contactPolicy(s.profiles[b]);
+ if(!p||!q)return false;
+ const h=maintenanceHistory(s,a,b,minute);
+ return h.days>0&&Math.floor((minute-h.last)/DAY)>=Math.max(p.minGapDays,q.minGapDays);
+}
+export function maintenancePriority(s,a,b,minute=s.calendar.minute){
+ const p=contactPolicy(s.profiles[a]),q=contactPolicy(s.profiles[b]);
+ if(!p||!q)return 0;
+ const h=maintenanceHistory(s,a,b,minute);
+ if(!h.days)return 0;
+ const gap=Math.floor((minute-h.last)/DAY);
+ return Math.min(2,Math.max(0,gap/p.preferredGapDays-1))+.5*Math.min(2,Math.max(0,gap/q.preferredGapDays-1));
+}
