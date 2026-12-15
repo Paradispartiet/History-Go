@@ -2,7 +2,7 @@ import test from 'node:test';
 import {futureCultureCalendarReview,planFutureCulture} from '../js/Civication/ai/culture-invitations.mjs';
 import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
-import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
+import {reconcileEconomy,sharedHousingReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
@@ -1928,4 +1928,66 @@ test('9D-30 108 adults transfer 2700 kroner in 54 balanced internal gifts',()=>{
  assert.equal(ids.reduce((n,id)=>n+(reconcileEconomy(t,id).familyReceivedOre??0),0),270000);
  assert.equal(Object.keys(t.profiles).reduce((n,id)=>n+t.calendar.agents[id].balanceOre+reconcileEconomy(t,id).spentOre,0),2160000);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&giftsOf(t,id).length===1));
+});
+
+function housingFixture(count=2,mutate=()=>{}){
+ const {c,profiles}=rhythmFixture(count);
+ c.minute=29*1440+1320;c.catalog={};
+ for(let i=0;i<count;i++){
+  const id='npc:'+i,j=i-i%2,members=['npc:'+j,'npc:'+(j+1)],p=profiles[id];
+  c.agents[id].balanceOre=1000000;
+  p.economyPolicy={foodReserveOre:10000,aidDailyCapOre:0,rentOre:i%2?400000:600000,fixedOre:i%2?40000:60000,sharedHousing:{synthetic:true,householdId:'household:'+j,memberIds:members,totalRentOre:1000000,totalFixedOre:100000}};
+ }
+ mutate(c,profiles);
+ return startPilot(c,profiles,{synthetic:true});
+}
+test('9D-31 shared housing assesses one 11000 kr bill across two personal accounts',()=>{
+ const s=housingFixture(),t=advancePilot(s,30*1440),r=sharedHousingReview(t,'npc:0');
+ assert.equal(r.totals.cycleShareOre,1100000);assert.equal(r.totals.assessedOre,1100000);assert.equal(r.totals.paidOre,1100000);assert.equal(r.totals.arrearsOre,0);
+ assert.equal(t.calendar.agents['npc:0'].balanceOre,340000);assert.equal(t.calendar.agents['npc:1'].balanceOre,560000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ assert.deepEqual(sharedHousingReview(t,'npc:1'),r);
+ const before=JSON.stringify(t);sharedHousingReview(t,'npc:0');assert.equal(JSON.stringify(t),before);
+});
+test('9D-31 unpaid personal housing share does not become the other residents debt',()=>{
+ const t=advancePilot(housingFixture(2,c=>{c.agents['npc:1'].balanceOre=200000;}),30*1440),r=sharedHousingReview(t,'npc:0');
+ assert.equal(r.members[0].paidOre,660000);assert.equal(r.members[0].arrearsOre,0);
+ assert.equal(r.members[1].paidOre,190000);assert.equal(r.members[1].arrearsOre,250000);
+ assert.equal(t.calendar.agents['npc:1'].balanceOre,10000);assert.equal(r.totals.assessedOre,r.totals.paidOre+r.totals.arrearsOre);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-31 inconsistent totals, membership and home fail closed',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].economyPolicy.rentOre++;},
+  (_c,p)=>{p['npc:1'].economyPolicy.sharedHousing.totalFixedOre++;},
+  (_c,p)=>{delete p['npc:1'].economyPolicy.sharedHousing;},
+  (_c,p)=>{p['npc:0'].economyPolicy.sharedHousing.memberIds=['npc:0','npc:0'];},
+  c=>{c.agents['npc:1'].homeId='different';}
+ ])assert.throws(()=>housingFixture(2,mutate));
+});
+test('9D-31 same address alone does not infer shared housing',()=>{
+ const s=housingFixture(2,(_c,p)=>{for(const x of Object.values(p))delete x.economyPolicy.sharedHousing;});
+ assert.equal(sharedHousingReview(s,'npc:0'),null);
+});
+test('9D-31 persisted contract rejects unilateral changes and keeps exact replay',()=>{
+ const s=housingFixture(),a=advancePilot(s,30*1440);
+ const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,30*1440-1))),30*1440);
+ assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.calendar,b.calendar);
+ const c=JSON.parse(JSON.stringify(s));c.profiles['npc:0'].economyPolicy.rentOre--;
+ c.profiles['npc:1'].economyPolicy.rentOre++;
+ assert.throws(()=>advancePilot(c,30*1440));
+});
+test('9D-31 two 30-day cycles assess each housing share exactly once',()=>{
+ const s=housingFixture(2,c=>{for(const a of Object.values(c.agents))a.balanceOre=3000000;});
+ const t=advanceTo(s,60*1440),r=sharedHousingReview(t,'npc:0');
+ assert.equal(r.totals.assessedOre,2200000);assert.equal(r.totals.paidOre,2200000);
+ assert.equal(t.economy.accounts['npc:0'].entries.filter(e=>e.kind==='bills-assessed').length,2);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-31 108 residents reconcile 54 housing contracts without duplicate bills',()=>{
+ const t=advancePilot(housingFixture(108),30*1440),ids=Object.keys(t.profiles);
+ assert.equal(t.economy.housingContracts.length,54);
+ assert.equal(ids.reduce((n,id)=>n+t.economy.accounts[id].billsAssessedOre,0),59400000);
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).billsPaidOre,0),59400000);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
