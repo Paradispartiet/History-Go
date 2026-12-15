@@ -1,0 +1,3 @@
+# Fagverk V54 – PostgreSQL-verifisering før skriveaktivering
+
+V53 besto begge Python-testjobber, men formatkontrollen stoppet på én testfil før mypy. V54 retter formatet og utvider den eksisterende AHA/History Go-systemtesten med en isolert PostgreSQL 16-tjeneste. Før og etter to syntetiske vurderinger importeres to verifiserte arkiver. Testen krever at replay ikke lager duplikater, eldre arkiv avvises, direkte nettleserroller ikke har tilgang, backendrollen ikke kan slette eller skrive, og FastAPI returnerer 401/403/200 med korrekt arbeidsliste. API-autorisering i denne testen bruker injisert testidentitet, ikke live Supabase JWT. Ingen produksjonsendring. Online skriving er fortsatt av og utvikles først mot den verifiserte permanente grensen.

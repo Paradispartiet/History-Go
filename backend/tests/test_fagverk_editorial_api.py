@@ -47,9 +47,7 @@ def test_editorial_read_access(monkeypatch: pytest.MonkeyPatch) -> None:
             database_url="postgresql://test:test@localhost/test",
         )
     )
-    monkeypatch.setattr(
-        "app.api.routes.fagverk_editorial.read_worklist", lambda _db: sample()
-    )
+    monkeypatch.setattr("app.api.routes.fagverk_editorial.read_worklist", lambda _db: sample())
     url = "/api/v1/fagverk/editorial/worklist"
     with TestClient(app) as client:
         assert client.get(url).status_code == 401
