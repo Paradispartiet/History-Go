@@ -342,6 +342,7 @@ const faunaFactProfiles={
     "latin": "Gadus morhua",
     "size": "Opptil 180 cm / 55 kg; betydelig bestandsvariasjon",
     "distribution": "Nord-Atlanteren på begge sider, fra Biscaya til arktiske farvann.",
+    "diet": "Ungfisk tar særlig bunndyr; større torsk spiser mer fisk, blant annet sild og lodde.",
     "biologySource": "https://snl.no/torsk",
     "distributionSource": "https://snl.no/torsk",
     "sourceLabel": "Store norske leksikon"
@@ -367,6 +368,7 @@ const faunaFactProfiles={
   "emne_fauna_oyepal": {
     "latin": "Trisopterus esmarkii",
     "size": "Sjelden over 20 cm / 100 g",
+    "lifespan": "Sjelden eldre enn 5 år",
     "distribution": "Fra Den engelske kanal til Island og Bjørnøya; langs norskekysten til Barentshavet.",
     "diet": "Pelagiske krepsdyr, blant annet krill og hoppekreps.",
     "biologySource": "https://snl.no/%C3%B8yep%C3%A5l",
@@ -384,7 +386,7 @@ const faunaFactProfiles={
   "emne_fauna_rodspette": {
     "latin": "Pleuronectes platessa",
     "size": "Vanligvis 40–50 cm; sjeldent opptil 100 cm / 7 kg",
-    "distribution": "Østlige Atlanterhav fra Barentshavet til Middelhavet og Nordvest-Afrika.",
+    "distribution": "Nordøst-Atlanteren, fra Portugal til Barentshavet, særlig Nordsjøen; også sørlige Østersjøen, Island og Færøyene. Eldre middelhavsangivelser er trolig feilbestemmelser.",
     "biologySource": "https://snl.no/r%C3%B8dspette",
     "distributionSource": "https://snl.no/r%C3%B8dspette",
     "sourceLabel": "Store norske leksikon"

@@ -200,3 +200,13 @@ test("freshwater review displays documented metrics without inventing missing va
  assert.equal(p.emne_fauna_lake.lifespan,undefined);
  assert.equal(p.emne_fauna_roye.size,undefined);
 });
+
+test("marine fact review preserves life-stage and geographic qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.match(p.emne_fauna_torsk.diet,/Ungfisk.*større torsk/);
+ assert.equal(p.emne_fauna_oyepal.lifespan,"Sjelden eldre enn 5 år");
+ assert.match(p.emne_fauna_rodspette.distribution,/Portugal til Barentshavet/);
+ assert.match(p.emne_fauna_rodspette.distribution,/middel[h]avsangivelser er trolig feilbestemmelser/);
+ assert.equal(p.emne_fauna_rodspette.distributionSource,"https://snl.no/r%C3%B8dspette");
+});
