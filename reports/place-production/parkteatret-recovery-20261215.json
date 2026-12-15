@@ -10901,5 +10901,113 @@
     "manifestRegistered": false,
     "activation": false,
     "next": "Sync factuality metadata snapshot with externalLinks, confirm Fagverk chapter wiring, obtain media via accessible transfer, audit QuizCard path and runtime, then register and regenerate."
+  },
+  "phase166": {
+    "date": "2026-12-15",
+    "status": "fagverk_factuality_reconciled_unpublished",
+    "baseBlob": "875153948cae262c5ec3bcaa53555e64feb401c9",
+    "factuality": {
+      "path": "data/places/production/parkteatret.json",
+      "commit": "180090a6a3c2a1a9b1a5881cb5f7b66aed881473",
+      "blob": "dac27abc9f42c055f4b4a37a3396fbe53984e70a",
+      "readbackIdentical": true,
+      "previousClaims": 18,
+      "newLocalEvidenceRows": 10,
+      "totalClaims": 28,
+      "existingRecoveryCandidatesReused": 8,
+      "newLocalReferences": 2,
+      "newCanonicalKnowledgeIds": 0
+    },
+    "textHashCheck": {
+      "algorithm": "sha256",
+      "method": "Independent Python hashlib UTF-8 recomputation of exact desc and popupDesc values",
+      "desc": "130cf46ddb34bb757468b08c77310622bc7e541d0efe1f0d06b9d4555899fefe",
+      "popupDesc": "d80c03db9cb113a66af0c59b907b213449d971687ec983a8a9aa408b42bb6176",
+      "matches": 2,
+      "metadataExternalLinksMatch": true
+    },
+    "fagverk": {
+      "paragraphClaimMap": [
+        {
+          "paragraph": 1,
+          "claimIds": [
+            "pt_recovery_c02",
+            "pt_recovery_c07",
+            "pt_recovery_c08",
+            "pt_recovery_c11",
+            "pt_recovery_c12",
+            "pt_recovery_c13",
+            "pt_recovery_c39",
+            "pt_fagverk_name_source_conflict"
+          ],
+          "sourceUrls": [
+            "https://oslobyleksikon.no/side/Parkteatret",
+            "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene",
+            "https://www.parkteatret.no/om-parkteateret"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        },
+        {
+          "paragraph": 2,
+          "claimIds": [
+            "pt_recovery_c16",
+            "pt_recovery_c27",
+            "pt_recovery_c35",
+            "pt_recovery_c41"
+          ],
+          "sourceUrls": [
+            "https://www.parkteatret.no/om-parkteateret",
+            "https://www.parkteatret.no/booking-utleie"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        },
+        {
+          "paragraph": 3,
+          "claimIds": [
+            "pt_recovery_c32",
+            "pt_recovery_c33",
+            "pt_recovery_c34",
+            "pt_recovery_c36"
+          ],
+          "sourceUrls": [
+            "https://kulturrom.no/2025/11/19/parkteatret-scene/"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        },
+        {
+          "paragraph": 4,
+          "claimIds": [
+            "pt_recovery_c14",
+            "pt_recovery_c18",
+            "pt_fagverk_booking_use"
+          ],
+          "sourceUrls": [
+            "https://www.parkteatret.no/om-parkteateret",
+            "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene",
+            "https://www.parkteatret.no/booking-utleie"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        }
+      ],
+      "paragraphs": 4,
+      "referenceCount": 19,
+      "unresolvedReferences": 0,
+      "thirdChapterId": "unresolved; code search did not establish exact chapter identifier"
+    },
+    "sources": [
+      "https://oslobyleksikon.no/side/Parkteatret",
+      "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene",
+      "https://www.parkteatret.no/om-parkteateret",
+      "https://kulturrom.no/2025/11/19/parkteatret-scene/",
+      "https://www.parkteatret.no/booking-utleie"
+    ],
+    "assetAttempt": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
+      "result": "curl exit 6 could not resolve upload.wikimedia.org",
+      "imported": false
+    },
+    "activation": false,
+    "formalTestsRun": false,
+    "next": "Verify actual chapter registry and QuizCard asset mapping, stage local lexicon entries after semantic term ownership review, resolve media transfer and register canonical place only after gates."
   }
 }
