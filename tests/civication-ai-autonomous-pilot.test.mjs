@@ -99,3 +99,54 @@ test('9D-7 daily meal slots reset at day boundary without duplicating previous m
  assert.equal(new Set(meals.map(m=>m.eventId)).size,6);
  assert.ok(reconcileEconomy(b,'npc:0').ok);
 });
+
+function pantryFixture(count=1){
+ const {c,profiles}=rhythmFixture(count);
+ c.places.shop={opening:[[0,10080]],capacity:count};
+ c.routes.push({id:'shop-out',from:'home',to:'shop',mode:'walk',minutes:10,costOre:500},{id:'shop-back',from:'shop',to:'home',mode:'walk',minutes:10,costOre:500});
+ for(const p of Object.values(profiles)){
+  p.mealRhythm.preferredSettings.lunch='home';
+  p.pantryPolicy={synthetic:true,openingStock:{grain:1},maxUnits:6,reorderUnits:0,maxTripOre:7000,dailyBudgetOre:7000};
+ }
+ for(const e of Object.values(c.catalog))if(e.dailyMeal?.setting==='home'){
+  e.priceOre=0;e.pantryRecipe={synthetic:true,units:{grain:1}};
+ }
+ c.catalog.shop={id:'shop',kind:'grocery',placeId:'shop',durationMinutes:20,priceOre:6000,groceryBasket:{synthetic:true,units:{grain:3}}};
+ return {c,profiles,state:startPilot(c,profiles,{synthetic:true})};
+}
+const groceryMem=(s,id)=>s.calendar.agents[id].memory.filter(m=>m.kind==='grocery-purchase');
+const consumedMem=(s,id)=>s.calendar.agents[id].memory.filter(m=>m.kind==='pantry-consumption');
+test('9D-8 grocery basket paid once, home meals consume purchased portions without double debit',()=>{
+ const t=advancePilot(pantryFixture().state,1260),id='npc:0';
+ assert.equal(groceryMem(t,id).length,1);assert.equal(groceryMem(t,id)[0].tripOre,7000);
+ assert.equal(consumedMem(t,id).length,3);assert.equal(t.profiles[id].pantry.stock.grain,1);
+ assert.ok(dailyMeals(t,id).every(m=>m.setting==='home'&&m.priceOre===0));
+ assert.equal(t.calendar.agents[id].balanceOre,43000);assert.equal(reconcileEconomy(t,id).spentOre,7000);assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-8 stock added only at grocery completion and reloading mid-purchase preserves ledger and stock',()=>{
+ const s=pantryFixture().state,p=advancePilot(s,500),id='npc:0';
+ assert.equal(p.profiles[id].pantry.stock.grain,0);assert.equal(groceryMem(p,id).length,0);
+ const a=advancePilot(s,1260),b=advancePilot(JSON.parse(JSON.stringify(p)),1260);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.profiles[id].pantry,b.profiles[id].pantry);
+});
+test('9D-8 insufficient budget or missing return route never creates stock',()=>{
+ const {c,profiles}=pantryFixture();profiles['npc:0'].pantryPolicy.dailyBudgetOre=6999;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260),id='npc:0';
+ assert.equal(groceryMem(t,id).length,0);assert.equal(consumedMem(t,id).length,1);assert.equal(t.profiles[id].pantry.stock.grain,0);
+ profiles[id].pantryPolicy.dailyBudgetOre=7000;c.routes=c.routes.filter(r=>r.id!=='shop-back');
+ const u=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(groceryMem(u,id).length,0);assert.equal(u.profiles[id].pantry.stock.grain,0);
+});
+test('9D-8 non-opted profiles cannot eat free pantry recipes and invalid stock is rejected',()=>{
+ const {c,profiles}=pantryFixture(),id='npc:0';delete profiles[id].pantryPolicy;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(consumedMem(t,id).length,0);assert.ok(dailyMeals(t,id).every(m=>m.setting!=='home'));assert.equal(groceryMem(t,id).length,0);
+ const s=pantryFixture().state;s.profiles[id].pantry.stock.grain=-1;assert.throws(()=>advancePilot(s,361));
+});
+test('9D-8 108 separate pantries balance purchases, consumption and accounts',()=>{
+ const t=advancePilot(pantryFixture(108).state,1260),ids=Object.keys(t.profiles);
+ assert.equal(ids.flatMap(id=>groceryMem(t,id)).length,108);
+ assert.equal(ids.flatMap(id=>consumedMem(t,id)).length,324);
+ assert.ok(ids.every(id=>t.profiles[id].pantry.stock.grain===1&&reconcileEconomy(t,id).ok));
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),756000);
+});
