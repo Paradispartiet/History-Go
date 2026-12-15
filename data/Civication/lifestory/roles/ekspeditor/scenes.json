@@ -326,8 +326,28 @@
       "tekst": "Kunden har betalt 39, og kontrollen har bekreftet tilbudet for samme pakke. Kassa viser fortsatt 49 som prisgrunnlag. Lene har ansvaret for retting av butikkens oppsett. Oppgi hvem som undersøkte varen, vareidentifikasjon, beløp og kampanjeperiode.",
       "valg": [
         {
+          "id": "meld_og_ta_etterkontrollen",
+          "tekst": "Meld avviket til Lene. Ta etterkontrollen selv når hun har rettet prisen.",
+          "effekter": {
+            "flagg": {
+              "eksp_life_pris_meldt": true,
+              "eksp_life_pris_melding_venter": false,
+              "eksp_life_pris_etterkontroll_venter": true
+            },
+            "threads": {
+              "prisfeilen_i_koen": {
+                "stepDelta": 2
+              }
+            }
+          },
+          "konsekvensTekst": "Du sender Lene varenummeret, 49 i kassa, 39 på hylla og hvem som sjekket tilbudet. Du ber henne gi deg beskjed når prisen er endret. Du har ikke fått svar ennå.",
+          "laaserOpp": [
+            "prisfeil_05_sjekk_selv"
+          ]
+        },
+        {
           "id": "send_notat",
-          "tekst": "Send et konkret avviksnotat til Lene",
+          "tekst": "Meld avviket til Lene. Avklar hvem som sjekker når hun svarer.",
           "effekter": {
             "flagg": {
               "eksp_life_pris_meldt": true,
@@ -423,7 +443,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 12,
       "tittel": "Kaffens nye pris – egen etterkontroll",
-      "tekst": "Lene melder nå at butikkens prisgrunnlag for den aktuelle kaffepakken er endret til 39. Det er hennes bekreftelse på rettingen. Din etterkontroll av samme pakke er en egen handling.",
+      "tekst": "Lene legger kaffepakken ved kassa. «Jeg har satt prisen til 39. Kan du sjekke at den slår inn riktig?» Det er den samme pakken som kunden kjøpte.",
       "valg": [
         {
           "id": "kontroller_39",
@@ -433,7 +453,8 @@
               "eksp_life_pris_grunnlag_rettet": true,
               "eksp_life_pris_etterkontroll_egen": true,
               "eksp_life_pris_etterkontroll_verifisert": true,
-              "eksp_life_pris_etterkontroll_venter": false
+              "eksp_life_pris_etterkontroll_venter": false,
+              "eksp_life_pris_overtatt": true
             },
             "threads": {
               "prisfeilen_i_koen": {
@@ -449,7 +470,8 @@
           "effekter": {
             "flagg": {
               "eksp_life_pris_grunnlag_rettet": true,
-              "eksp_life_pris_etterkontroll_venter": true
+              "eksp_life_pris_etterkontroll_venter": true,
+              "eksp_life_pris_overtatt": true
             },
             "threads": {
               "prisfeilen_i_koen": {
@@ -855,6 +877,40 @@
       "tekst": "En stamkunde spør etter varen hun har ventet på. Hylla er tom, mens beholdningsbildet viser to av samme variant. Du har ennå ikke kontrollert bakrom eller siste varemottak. Kunden vil vite om hun kan få varen nå.",
       "valg": [
         {
+          "id": "sjekk_selv",
+          "tekst": "Si at hylla er tom, og tilby å sjekke bakrommet nå.",
+          "tone": "grundig",
+          "skills_practice": {
+            "skill_id": "practical_mastery",
+            "activity_type": "inspect_warehouse_stock",
+            "evidence_flag": "sjekket_lageret_selv",
+            "delta": 2
+          },
+          "effekter": {
+            "relasjoner": {
+              "stamkunde": 3
+            },
+            "meters": {
+              "energi": -4,
+              "synlighet": 2
+            },
+            "flagg": {
+              "sjekket_lageret_selv": true,
+              "lager_ett_funnet": true,
+              "lager_telling_egen": true
+            },
+            "threads": {
+              "varen_som_ikke_finnes": {
+                "stepDelta": 1
+              }
+            }
+          },
+          "konsekvensTekst": "Amir tar kassa mens du kontrollerer riktig varevariant. Hylla er tom; du finner én pakke bak en pall. Før salget viser systemet to, mens fysisk telling er én. Kunden venter fortsatt, og ingen vare er overlevert eller avvik meldt ennå.",
+          "laaserOpp": [
+            "varen_03_avklar_kunden"
+          ]
+        },
+        {
           "id": "aerlig_om_lageret",
           "tekst": "Fortell hva du vet: hylla er tom, systemet viser to – tilby å undersøke nå",
           "tone": "ærlig",
@@ -908,40 +964,6 @@
           "konsekvensTekst": "Kunden noterer seg løftet og går mot utgangen. Du har ikke kontrollert lageret eller varemottaket. Ingen levering er bekreftet, og du kan ennå rekke å korrigere beskjeden.",
           "laaserOpp": [
             "varen_02_rett_ubegrunnet_lovnad"
-          ]
-        },
-        {
-          "id": "sjekk_selv",
-          "tekst": "Avtal avløsning og kontroller både hylle og bakrom før du svarer",
-          "tone": "grundig",
-          "skills_practice": {
-            "skill_id": "practical_mastery",
-            "activity_type": "inspect_warehouse_stock",
-            "evidence_flag": "sjekket_lageret_selv",
-            "delta": 2
-          },
-          "effekter": {
-            "relasjoner": {
-              "stamkunde": 3
-            },
-            "meters": {
-              "energi": -4,
-              "synlighet": 2
-            },
-            "flagg": {
-              "sjekket_lageret_selv": true,
-              "lager_ett_funnet": true,
-              "lager_telling_egen": true
-            },
-            "threads": {
-              "varen_som_ikke_finnes": {
-                "stepDelta": 1
-              }
-            }
-          },
-          "konsekvensTekst": "Amir tar kassa mens du kontrollerer riktig varevariant. Hylla er tom; du finner én pakke bak en pall. Før salget viser systemet to, mens fysisk telling er én. Kunden venter fortsatt, og ingen vare er overlevert eller avvik meldt ennå.",
-          "laaserOpp": [
-            "varen_03_avklar_kunden"
           ]
         }
       ]
@@ -1205,8 +1227,26 @@
       "tekst": "Før kunden kjøpte varen, var registrert beholdning to, mens fysisk telling av samme variant var én. Den ene pakken er nå solgt. Lene har ansvar for beholdningskorrigeringen. Opplys både tellegrunnlag, hvem som telte og hva kunden fikk.",
       "valg": [
         {
+          "id": "meld_og_be_om_svar",
+          "tekst": "Send tellingen til Lene. Be om beskjed når beholdningen er rettet.",
+          "effekter": {
+            "flagg": {
+              "lager_avvik_meldt": true
+            },
+            "threads": {
+              "varen_som_ikke_finnes": {
+                "stepDelta": 2
+              }
+            }
+          },
+          "konsekvensTekst": "Du sender varenummeret: to i systemet, én telt før salget, ingen igjen på hylla. Du oppgir hvem som telte og at kunden fikk varen. Du ber Lene si fra når hun har rettet systemtallet.",
+          "laaserOpp": [
+            "varen_06_etterkontroll"
+          ]
+        },
+        {
           "id": "send_tellenotat",
-          "tekst": "Send Lene varenummer, fysisk antall, systemtall, salg og kontrollør",
+          "tekst": "Send tellingen og avtal hvem som kan følge opp når Lene svarer.",
           "effekter": {
             "flagg": {
               "lager_avvik_meldt": true
@@ -1300,7 +1340,7 @@
       "tilgjengelighet": "laast",
       "prioritet": 11,
       "tittel": "Oppdatert beholdning må prøves mot virkeligheten",
-      "tekst": "Lene melder at hun har korrigert telleavviket: etter salget viser beholdningsbildet null av den aktuelle varianten. En oppdatert systemverdi er ikke bevis på at hylla og bakrommet fortsatt er tomme.",
+      "tekst": "Lene svarer fra kontoret: «Jeg har satt beholdningen til null. Kan du sjekke om hylla og bakrommet faktisk er tomme for akkurat den varen?»",
       "valg": [
         {
           "id": "sjekk_null_selv",
@@ -1312,7 +1352,8 @@
             "flagg": {
               "lager_system_oppdatert": true,
               "lager_etterkontroll_egen": true,
-              "lager_etterkontroll_verifisert": true
+              "lager_etterkontroll_verifisert": true,
+              "lager_ansvar_overtatt": true
             },
             "threads": {
               "varen_som_ikke_finnes": {
@@ -1328,7 +1369,8 @@
           "effekter": {
             "flagg": {
               "lager_system_oppdatert": true,
-              "lager_etterkontroll_delegert": true
+              "lager_etterkontroll_delegert": true,
+              "lager_ansvar_overtatt": true
             },
             "threads": {
               "varen_som_ikke_finnes": {
@@ -1347,7 +1389,8 @@
           "effekter": {
             "flagg": {
               "lager_system_oppdatert": true,
-              "lager_etterkontroll_venter": true
+              "lager_etterkontroll_venter": true,
+              "lager_ansvar_overtatt": true
             },
             "threads": {
               "varen_som_ikke_finnes": {
@@ -1523,8 +1566,35 @@
       "tekst": "Når du spør, svarer kunden: «Den venstre siden spiller nesten ikke lyd. Jeg fikk dem i gave, og giveren kan sende meg ordrebekreftelsen fra denne butikken.» Dette er en opplysning om en mulig feil, ikke dokumentasjon på at varen er undersøkt eller at kjøpet allerede er bekreftet.",
       "valg": [
         {
+          "id": "registrer_og_overlever",
+          "tekst": "Be om kjøpsbeviset. Registrer lydfeilen og lever esken til Lene.",
+          "effekter": {
+            "meters": {
+              "energi": -1
+            },
+            "flagg": {
+              "retur_mulig_reklamasjon": true,
+              "retur_kjop_dokumentert": true,
+              "retur_sak_registrert": true,
+              "retur_lene_overtatt": true
+            },
+            "threads": {
+              "kunden_som_tror_du_bestemmer": {
+                "stepDelta": 2
+              }
+            },
+            "relasjoner": {
+              "butikksjef": 2
+            }
+          },
+          "konsekvensTekst": "Kunden viser ordrebekreftelsen for hodetelefonene. Du fører inn kjøpet og det hun sier om venstre side. Lene tar esken og sier hun skal teste dem. Du har ikke lovet kunden penger eller en ny vare.",
+          "laaserOpp": [
+            "retur_04_lene_undersokte_varen"
+          ]
+        },
+        {
           "id": "be_om_ordrebekreftelse",
-          "tekst": "Be om kjøpsbevis og registrer kundens opplysning om feil",
+          "tekst": "Registrer kjøpsbeviset først. Avklar overleveringen med Lene etterpå.",
           "effekter": {
             "meters": {
               "energi": -1

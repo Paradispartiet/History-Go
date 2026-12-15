@@ -106,6 +106,19 @@ const spilteFaser = new Set(state.arkiv.map((entry) => entry.fase));
 assert.deepStrictEqual([...spilteFaser].sort(), ["ettermiddag", "formiddag", "kveld", "morgen"],
   "alle fire faser ble spilt");
 const spilteScener = state.arkiv.map((e) => e.sceneId);
+// A first available-choice run keeps all customer events and the three real
+// controls, while omitting duplicate confirmation screens on the compact path.
+const roleSceneIds = new Set(raw.roleScenes.scenes.map(s => s.id));
+const playedShopScenes = state.arkiv.filter(e => roleSceneIds.has(e.sceneId));
+assert.strictEqual(playedShopScenes.length, 15);
+assert.strictEqual(playedShopScenes.filter(e => e.fase === "ettermiddag").length, 7);
+for (const id of ["prisfeil_04_lene_bekrefter", "varen_02_kontroller_beholdning", "varen_05_lene_bekrefter", "retur_03_lene_tar_saken"]) {
+  assert.ok(!spilteScener.includes(id), id + " belongs to the explicit detailed path");
+}
+for (const id of ["prisfeil_05_sjekk_selv", "varen_06_etterkontroll", "retur_04_lene_undersokte_varen"]) {
+  assert.ok(spilteScener.includes(id), id + " is still an actual decision");
+}
+
 for (const kjerne of ["apning_01_forste_okt", "prisfeil_02_koen", "ny_kollega_01_midt_i_koen", "varen_01_som_ikke_finnes", "retur_01_uten_kvittering", "lukking_01_fem_minutter"]) {
   assert.ok(spilteScener.includes(kjerne), `kjernescenen ${kjerne} ble spilt på dag 1`);
 }
@@ -194,6 +207,53 @@ function take(current, id, choiceId) {
   assert.strictEqual(current.arkiv.length, before + 1, 'one played choice yields one archive event');
 }
 function flag(current, key) { return current.tidligereValg[key] === true; }
+// Compact branches still distinguish sending, receiving and doing. A saved
+// choice may reopen directly on the next real decision, not complete its work.
+function expectAbsent(current, keys) {
+  for (const key of keys) assert.ok(!flag(current, key), key + " cannot be awarded early");
+}
+function reloadCompact(current) {
+  return State.reconcileContent(JSON.parse(JSON.stringify(current)), content);
+}
+{
+  let compact = toPriceEncounter('sjekk_plakatene');
+  take(compact, 'prisfeil_02_koen', 'rett_synlig');
+  take(compact, 'prisfeil_03_meld_avvik', 'meld_og_ta_etterkontrollen');
+  assert.ok(flag(compact, 'eksp_life_pris_meldt'));
+  expectAbsent(compact, ['eksp_life_pris_overtatt', 'eksp_life_pris_grunnlag_rettet', 'eksp_life_pris_etterkontroll_verifisert']);
+  compact = reloadCompact(compact);
+  take(compact, 'prisfeil_05_sjekk_selv', 'ikke_kontrollert');
+  assert.ok(flag(compact, 'eksp_life_pris_overtatt'));
+  assert.ok(flag(compact, 'eksp_life_pris_grunnlag_rettet'));
+  expectAbsent(compact, ['eksp_life_pris_etterkontroll_verifisert']);
+}
+{
+  let compact = toStockEncounter();
+  take(compact, 'varen_01_som_ikke_finnes', 'sjekk_selv');
+  take(compact, 'varen_03_avklar_kunden', 'gjennomfor_salget');
+  take(compact, 'varen_04_meld_telleavvik', 'meld_og_be_om_svar');
+  assert.ok(flag(compact, 'lager_avvik_meldt'));
+  expectAbsent(compact, ['lager_ansvar_overtatt', 'lager_system_oppdatert', 'lager_etterkontroll_verifisert']);
+  compact = reloadCompact(compact);
+  take(compact, 'varen_06_etterkontroll', 'be_amir_etterkontroll');
+  assert.ok(flag(compact, 'lager_ansvar_overtatt'));
+  assert.ok(flag(compact, 'lager_system_oppdatert'));
+  expectAbsent(compact, ['lager_etterkontroll_verifisert']);
+  take(compact, 'varen_07_amir_etterkontroll', 'avvent_resultat');
+  expectAbsent(compact, ['lager_etterkontroll_verifisert']);
+}
+{
+  let compact = toReturnEncounter();
+  take(compact, 'retur_01_uten_kvittering', 'hold_regelen');
+  take(compact, 'retur_02_hva_er_grunnen', 'registrer_og_overlever');
+  assert.ok(flag(compact, 'retur_kjop_dokumentert'));
+  assert.ok(flag(compact, 'retur_lene_overtatt'));
+  expectAbsent(compact, ['retur_mangel_bekreftet', 'retur_omlevering_utfort']);
+  compact = reloadCompact(compact);
+  take(compact, 'retur_04_lene_undersokte_varen', 'avvent_utlevering');
+  assert.ok(flag(compact, 'retur_mangel_bekreftet'));
+  expectAbsent(compact, ['retur_omlevering_utfort']);
+}
 let priceState = toPriceEncounter('sjekk_plakatene');
 take(priceState, 'prisfeil_02_koen', 'rett_synlig');
 assert.ok(flag(priceState, 'eksp_life_pris_handel_rettet'));
