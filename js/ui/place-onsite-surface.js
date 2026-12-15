@@ -157,7 +157,7 @@
     if (enabled !== true || !/^[a-f0-9]{40}$/.test(sourceCommit || "") || !text(placeId) || !Array.isArray(rows)) return false;
     const copy = [], seen = new Set();
     for (const row of rows) {
-      if (row?.previewOnly !== true || row.appointmentAllowed !== false || !text(row.id).startsWith("paradisavisa:") || !text(row.title) || !/^\d{4}-\d{2}-\d{2}$/.test(row.date || "") || seen.has(row.id)) return false;
+      if (row?.previewOnly !== true || row.appointmentAllowed !== false || text(row.placeId) !== text(placeId) || !text(row.id).startsWith("paradisavisa:") || !text(row.title) || !/^\d{4}-\d{2}-\d{2}$/.test(row.date || "") || seen.has(row.id)) return false;
       let url;
       try { url = new URL(row.sourceUrl); } catch { return false; }
       if (url.protocol !== "https:" || url.username || url.password) return false;
