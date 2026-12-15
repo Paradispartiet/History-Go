@@ -2545,6 +2545,82 @@
     }
     return result;
   }
+  const ACTIVE_EXPEDITION_KEY="hg_active_collector_expedition_v1";
+  function readActiveExpedition(){
+    const raw=readJson(ACTIVE_EXPEDITION_KEY,null);
+    if(!raw||!Array.isArray(raw.ids)||!Array.isArray(raw.baseline)||!raw.ids.length||raw.ids.length>EXPEDITION_LIMIT||raw.ids.some(id=>typeof id!=="string")||new Set(raw.ids).size!==raw.ids.length)return null;
+    return raw;
+  }
+  function saveActiveExpedition(session){
+    try{global.localStorage.setItem(ACTIVE_EXPEDITION_KEY,JSON.stringify(session));return true;}catch{return false;}
+  }
+  function beginExpedition(selected){
+    if(readActiveExpedition()&&!readActiveExpedition().finished)return false;
+    const state=collectorState();
+    const candidates=favoriteMissingPlaces(state,new Set(COLLECTORS.map(def=>def.id)));
+    const available=new Set(candidates.map(row=>row.place.id));
+    const ids=[...new Set(selected)].filter(id=>available.has(id)).slice(0,EXPEDITION_LIMIT);
+    if(!ids.length)return false;
+    const baseline=[];
+    for(const def of COLLECTORS){
+      const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
+      const missing=rows.filter(row=>!row.visited&&ids.includes(row.place.id)).map(row=>row.place.id);
+      if(missing.length)baseline.push({id:def.id,done:collectorProgress(rows),target:collectorTarget(def,rows),available:rows.length,missing});
+    }
+    return saveActiveExpedition({ids,baseline,startedAt:new Date().toISOString()});
+  }
+  function activeExpeditionProgress(session,state){
+    const visited=new Set();
+    const affected=[];
+    const places=new Map(state.places.map(place=>[place.id,place]));
+    for(const base of session.baseline){
+      if(!base||!Array.isArray(base.missing))continue;
+      const def=COLLECTORS.find(item=>item.id===base.id);
+      if(!def)continue;
+      const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
+      const actual=new Set(rows.filter(row=>row.visited).map(row=>row.place.id));
+      const earned=[...new Set(base.missing)].filter(id=>session.ids.includes(id)&&actual.has(id));
+      earned.forEach(id=>visited.add(id));
+      if(earned.length)affected.push({id:def.id,label:def.label,gain:earned.length,complete:base.target>0&&base.available===base.target&&base.done+earned.length===base.target&&collectorTarget(def,rows)===base.target&&collectorProgress(rows)===base.target});
+    }
+    const stops=session.ids.map(id=>({id,place:places.get(id),visited:visited.has(id)}));
+    return {stops,affected,gains:affected.reduce((n,row)=>n+row.gain,0),completed:affected.filter(row=>row.complete).length};
+  }
+  function openActiveExpedition(){
+    const dialog=ensureCollectorDialog();
+    removeCollectorMap();
+    dialog.innerHTML='<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">Aktiv samlerekspedisjon</h2><p>Fremdriften hentes fra de faktiske besøksregistrene. Å åpne et sted registrerer ikke et besøk.</p></div><button type="button" class="collection-action" data-close-collector>Lukk ✕</button></header><p data-active-message role="status"></p><section data-active-summary aria-live="polite"></section><div class="hg-collector-map" aria-label="Ekspedisjonskart"></div><div data-active-stops class="hg-collector-list"></div><button type="button" class="collection-action" data-active-refresh>Oppdater fremdrift</button><button type="button" class="collection-action" data-active-finish>Avslutt ekspedisjon</button><button type="button" class="collection-action" data-active-new>Til ekspedisjonsplanleggeren</button>';
+    const summary=dialog.querySelector("[data-active-summary]"),stopList=dialog.querySelector("[data-active-stops]"),message=dialog.querySelector("[data-active-message]"),map=dialog.querySelector(".hg-collector-map"),finish=dialog.querySelector("[data-active-finish]"),refresh=dialog.querySelector("[data-active-refresh]");
+    function render(){
+      const session=readActiveExpedition();
+      if(!session){summary.textContent="Ingen aktiv ekspedisjon. Velg besøksmål i planleggeren og start en tur.";stopList.innerHTML="";map.hidden=true;finish.disabled=true;refresh.disabled=true;return;}
+      const state=collectorState();
+      if(!state.places.length&&!session.finished){summary.textContent="Stedsregisteret er ikke tilgjengelig. Prøv å oppdatere.";finish.disabled=true;return;}
+      const result=session.finished||activeExpeditionProgress(session,state);
+      const done=result.stops.filter(row=>row.visited).length;
+      const next=result.stops.find(row=>!row.visited&&row.place);
+      summary.innerHTML=`<p><strong>${session.finished?"Avsluttet ekspedisjon":"Ekspedisjonsfremdrift"}</strong></p><p data-active-totals data-done="${done}" data-total="${result.stops.length}" data-gains="${result.gains}" data-completed="${result.completed}">${done} av ${result.stops.length} besøkt · ${result.affected.length} berørte samlinger · ${result.gains} medlemsgevinster · ${result.completed} fullførte samlinger</p><progress value="${done}" max="${result.stops.length}" aria-label="Ekspedisjonsfremdrift"></progress>${!session.finished&&next?`<p>Neste planlagte mål: <a data-active-next href="index.html?collectionPlace=${encodeURIComponent(next.id)}">${esc(next.place.name||next.id)}</a></p>`:""}${result.affected.map(row=>`<p data-active-impact="${esc(row.id)}" data-gain="${row.gain}" data-complete="${row.complete}">${esc(row.label)} · +${row.gain}${row.complete?" · Fullført":""}</p>`).join("")}`;
+      stopList.innerHTML=result.stops.map(row=>`<div class="hg-collector-place" data-active-stop="${esc(row.id)}" data-visited="${row.visited}">${row.place?`<a href="index.html?collectionPlace=${encodeURIComponent(row.id)}"><strong>${esc(row.place.name||row.id)}</strong></a>`:`<strong>${esc(row.id)}</strong>`}<span>${row.visited?"✓ Besøkt":row.place?"Gjenstår":"Sted utilgjengelig"}</span></div>`).join("");
+      drawCollectorMap(map,result.stops.filter(row=>row.place&&validCoordinates(row.place)));
+      finish.disabled=Boolean(session.finished);
+      refresh.disabled=Boolean(session.finished);
+      finish.textContent=done===result.stops.length?"Avslutt og lagre resultat":"Avslutt med registrert fremdrift";
+    }
+    refresh.addEventListener("click",render);
+    finish.addEventListener("click",()=>{
+      const session=readActiveExpedition();
+      if(!session||session.finished)return;
+      const state=collectorState();
+      if(!state.places.length)return;
+      const result=activeExpeditionProgress(session,state);
+      if(!saveActiveExpedition({...session,finished:result,finishedAt:new Date().toISOString()})){message.textContent="Kunne ikke lagre resultatet.";return;}
+      render();
+    });
+    dialog.querySelector("[data-active-new]").addEventListener("click",openExpedition);
+    dialog.querySelector("[data-close-collector]").addEventListener("click",()=>dialog.close());
+    if(!dialog.open)dialog.showModal();
+    render();
+  }
   function openExpedition(){
     const state=collectorState();
     const candidates=favoriteMissingPlaces(state,new Set(COLLECTORS.map(def=>def.id)));
@@ -2553,13 +2629,20 @@
     let selected=[...new Set(Array.isArray(raw)?raw.filter(id=>typeof id==="string"&&byId.has(id)):[])].slice(0,EXPEDITION_LIMIT);
     const dialog=ensureCollectorDialog();
     removeCollectorMap();
-    dialog.innerHTML='<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">Samlerekspedisjon</h2><p>Planlegg opptil 12 gjenstående besøksmål og se forventet samlingsgevinst. Ingen besøk registreres ved planlegging.</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk ekspedisjon">Lukk ✕</button></header><p data-expedition-save-status role="status"></p><section data-expedition-summary aria-live="polite"></section><div class="hg-collector-map" aria-label="Kart over valgte ekspedisjonsmål"></div><p class="muted">Kartet viser valgte steder, ikke en beregnet rute.</p><h3>Valgte besøksmål</h3><div data-expedition-selected class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-clear>Tøm ekspedisjon</button><h3>Automatisk ekspedisjonsforslag</h3><p>Velg et utgangspunkt. Forslagene ligger innenfor en radius i luftlinje, ikke en beregnet gangrute.</p><label class="hg-collection-search">Utgangspunkt<select data-expedition-anchor><option value="">Velg et sted</option></select></label><label class="hg-collection-search">Radius<select data-expedition-radius><option value="0.5">500 m</option><option value="1" selected>1 km</option><option value="3">3 km</option><option value="10">10 km</option></select></label><label class="hg-collection-search">Maks nye mål<select data-expedition-limit><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="12">12</option></select></label><label class="hg-collection-search">Prioriter<select data-expedition-strategy><option value="gain">Flest medlemsgevinster</option><option value="diversity">Flest ulike samlinger</option><option value="distance">Nærmest utgangspunktet</option></select></label><button type="button" class="collection-action" data-expedition-suggest>Lag forslag</button><section data-expedition-preview aria-live="polite"></section><button type="button" class="collection-action" data-expedition-accept disabled>Legg til forslag</button><h3>Legg til besøksmål</h3><label class="hg-collection-search">Søk etter sted eller samling<input type="search" data-expedition-search placeholder="Finn besøksmål …"></label><p data-expedition-candidate-count aria-live="polite"></p><div data-expedition-candidates class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-more>Vis flere</button>';
+    dialog.innerHTML='<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">Samlerekspedisjon</h2><p>Planlegg opptil 12 gjenstående besøksmål og se forventet samlingsgevinst. Ingen besøk registreres ved planlegging.</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk ekspedisjon">Lukk ✕</button></header><p data-expedition-save-status role="status"></p><section data-expedition-summary aria-live="polite"></section><div class="hg-collector-map" aria-label="Kart over valgte ekspedisjonsmål"></div><p class="muted">Kartet viser valgte steder, ikke en beregnet rute.</p><h3>Valgte besøksmål</h3><div data-expedition-selected class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-clear>Tøm ekspedisjon</button><button type="button" class="collection-action" data-expedition-start>Start ekspedisjon</button><button type="button" class="collection-action" data-expedition-resume>Åpne aktiv ekspedisjon eller siste resultat</button><h3>Automatisk ekspedisjonsforslag</h3><p>Velg et utgangspunkt. Forslagene ligger innenfor en radius i luftlinje, ikke en beregnet gangrute.</p><label class="hg-collection-search">Utgangspunkt<select data-expedition-anchor><option value="">Velg et sted</option></select></label><label class="hg-collection-search">Radius<select data-expedition-radius><option value="0.5">500 m</option><option value="1" selected>1 km</option><option value="3">3 km</option><option value="10">10 km</option></select></label><label class="hg-collection-search">Maks nye mål<select data-expedition-limit><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="12">12</option></select></label><label class="hg-collection-search">Prioriter<select data-expedition-strategy><option value="gain">Flest medlemsgevinster</option><option value="diversity">Flest ulike samlinger</option><option value="distance">Nærmest utgangspunktet</option></select></label><button type="button" class="collection-action" data-expedition-suggest>Lag forslag</button><section data-expedition-preview aria-live="polite"></section><button type="button" class="collection-action" data-expedition-accept disabled>Legg til forslag</button><h3>Legg til besøksmål</h3><label class="hg-collection-search">Søk etter sted eller samling<input type="search" data-expedition-search placeholder="Finn besøksmål …"></label><p data-expedition-candidate-count aria-live="polite"></p><div data-expedition-candidates class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-more>Vis flere</button>';
     const search=dialog.querySelector("[data-expedition-search]");
     const candidateList=dialog.querySelector("[data-expedition-candidates]");
     const selectedList=dialog.querySelector("[data-expedition-selected]");
     const summary=dialog.querySelector("[data-expedition-summary]");
     const saveStatus=dialog.querySelector("[data-expedition-save-status]");
     const clear=dialog.querySelector("[data-expedition-clear]");
+    const start=dialog.querySelector("[data-expedition-start]");
+    const resume=dialog.querySelector("[data-expedition-resume]");
+    start.addEventListener("click",()=>{
+      if(beginExpedition(selected)){openActiveExpedition();return;}
+      saveStatus.textContent="Kunne ikke starte. Kontroller at det finnes gjenstående mål og ingen aktiv ekspedisjon.";
+    });
+    resume.addEventListener("click",openActiveExpedition);
     const more=dialog.querySelector("[data-expedition-more]");
     const map=dialog.querySelector(".hg-collector-map");
     let pageSize=30;
@@ -2613,6 +2696,9 @@
       summary.innerHTML=`<p><strong>Forventet samlingsgevinst</strong></p><p data-expedition-totals data-stops="${selected.length}" data-affected="${affected.length}" data-gains="${gains}" data-completed="${completed}">${selected.length} besøksmål · ${affected.length} berørte samlinger · ${gains} samlingsmedlemskap · ${completed} mulige fullføringer</p>${affected.map(row=>`<p data-expedition-impact="${esc(row.id)}" data-gain="${row.gain}" data-complete="${row.complete}">${esc(row.label)}: ${row.done} → ${row.done+row.gain} av ${row.target}${row.complete?" · Kan fullføres":""}</p>`).join("")}`;
       selectedList.innerHTML=selected.map((id,index)=>{const row=byId.get(id);return `<div class="hg-collector-place" data-expedition-stop="${esc(id)}"><a href="index.html?collectionPlace=${encodeURIComponent(id)}"><strong>${index+1}. ${esc(row.place.name||id)}</strong></a><button type="button" class="collection-action" data-expedition-remove="${esc(id)}">Fjern</button></div>`;}).join("")||"<p>Ingen valgte besøksmål ennå.</p>";
       clear.disabled=!selected.length;
+      const active=readActiveExpedition();
+      start.disabled=!selected.length||Boolean(active&&!active.finished);
+      resume.disabled=!active;
       drawCollectorMap(map,selected.map(id=>byId.get(id)).filter(row=>validCoordinates(row.place)));
       renderCandidates();
     }
@@ -2832,18 +2918,19 @@
       directory=document.createElement("dialog");
       directory.className="hg-collector-dialog hg-explore-directory";
       directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
-      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><button type="button" class="collection-action" data-open-favorite-map>★ Favorittkart – gjenstående steder</button><button type="button" class="collection-action" data-open-collector-intelligence>Samlerintelligens – ett besøk, flere samlinger</button><button type="button" class="collection-action" data-open-expedition>Samlerekspedisjon – planlegg flere besøksmål</button><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><button type="button" class="collection-action" data-open-favorite-map>★ Favorittkart – gjenstående steder</button><button type="button" class="collection-action" data-open-collector-intelligence>Samlerintelligens – ett besøk, flere samlinger</button><button type="button" class="collection-action" data-open-expedition>Samlerekspedisjon – planlegg flere besøksmål</button><button type="button" class="collection-action" data-open-active-expedition>Aktiv ekspedisjon – følg fremdriften</button><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
       const groups=directory.querySelector(".hg-directory-groups");
       if(groups)groups.innerHTML=COLLECTOR_GROUPS.map(group=>`<button type="button" data-directory-group="${esc(group.id)}" aria-pressed="${group.id==="all"}">${esc(group.label)}</button>`).join("");
       directory.addEventListener("input",renderExploreDirectory);
       directory.addEventListener("change",renderExploreDirectory);
       directory.addEventListener("error",hideBrokenCollectorCover,true);
       directory.addEventListener("click",event=>{
-        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group], [data-recommend-collector], [data-open-favorite-map], [data-open-collector-intelligence], [data-open-expedition]") : null;
+        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group], [data-recommend-collector], [data-open-favorite-map], [data-open-collector-intelligence], [data-open-expedition], [data-open-active-expedition]") : null;
         if(!button)return;
         if(button.hasAttribute("data-open-favorite-map")){openFavoriteMap();return;}
         if(button.hasAttribute("data-open-collector-intelligence")){openFavoriteMap(true);return;}
         if(button.hasAttribute("data-open-expedition")){openExpedition();return;}
+        if(button.hasAttribute("data-open-active-expedition")){openActiveExpedition();return;}
         if(button.hasAttribute("data-directory-group")){directoryGroup=button.getAttribute("data-directory-group")||"all";renderExploreDirectory();return;}
         if(button.hasAttribute("data-close-directory")){directory.close();return;}
         if(button.hasAttribute("data-retry-collections")){collectorPlaces=null;openExploreDirectory();return;}
