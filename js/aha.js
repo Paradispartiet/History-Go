@@ -33,6 +33,17 @@ function hgAhaWriteJson(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 }
 
+// Only the pre-existing scalar profile preferences cross the AHA backup boundary.
+function hgAhaShareableLocalProfile(value) {
+  const source = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  const result = {};
+  for (const key of ["version", "aha_display_name", "display_name", "nickname", "place", "color", "updated_at"]) {
+    const field = source[key];
+    if (key === "version" ? typeof field === "number" && Number.isFinite(field) : typeof field === "string" || field === null) result[key] = field;
+  }
+  return result;
+}
+
 function hgAhaStatus(key, value) {
   const now = new Date().toISOString();
   hgAhaWriteJson(key, { ...value, updated_at: now });
@@ -250,7 +261,7 @@ function applyHistoryGoPayloadFromAha(payload, options = {}) {
   writeArray("hg_person_dialogs_v1", payload.dialogs);
 
   if (payload.local_profile && typeof payload.local_profile === "object") {
-    writeObject("hg_user_profile_v1", payload.local_profile);
+    writeObject("hg_user_profile_v1", hgAhaShareableLocalProfile(payload.local_profile));
   }
 
   if (typeof payload.hg_nextup_because === "string") {
@@ -260,7 +271,7 @@ function applyHistoryGoPayloadFromAha(payload, options = {}) {
   // Never trust the unverified profile_id inside a stored/exported payload.
   // The caller established ownership from the authenticated Supabase session.
 
-  try { localStorage.setItem("aha_import_payload_v1", JSON.stringify(payload, null, 2)); } catch {}
+  try { localStorage.setItem("aha_import_payload_v1", JSON.stringify({ ...payload, local_profile: hgAhaShareableLocalProfile(payload.local_profile) }, null, 2)); } catch {}
 
   if (window.visited && payload.visited_places && typeof payload.visited_places === "object") {
     Object.assign(window.visited, payload.visited_places);
@@ -413,7 +424,7 @@ async function syncHistoryGoPayloadToAhaInner(payloadInput) {
     return { ok: false, fallback: "localStorage", reason: "not_configured" };
   }
 
-  const localProfile = hgAhaReadJson("hg_user_profile_v1", {});
+  const localProfile = hgAhaShareableLocalProfile(hgAhaReadJson("hg_user_profile_v1", {}));
   // Re-read the current account backup before each upload. Merge collectible
   // achievements rather than replacing newer remote progress with a stale tab.
   const { data: remote, error: readError } = await client.from("aha_imports")
@@ -428,12 +439,14 @@ async function syncHistoryGoPayloadToAhaInner(payloadInput) {
     user_id: user.id,
     profile_id: user.id,
     aha_display_name: ahaProfile.data.display_name,
-    local_profile: localProfile && typeof localProfile === "object" ? localProfile : {},
+    local_profile: localProfile,
     source: "historygo",
     auth_source: "supabase",
     synced_from_historygo_at: new Date().toISOString()
   });
 
+  // Recursive merge can retain obsolete remote fields. Filter again before upsert.
+  enrichedPayload.local_profile = hgAhaShareableLocalProfile(enrichedPayload.local_profile);
   const record = {
     id: `historygo_latest_${user.id}`,
     profile_id: user.id,
@@ -681,7 +694,7 @@ function exportHistoryGoData() {
     trivia_universe: hgAhaReadJson("trivia_universe", {}),
     hg_groundhopper_stats_v1: hgAhaReadJson("hg_groundhopper_stats_v1", {}),
     hg_pc_wallet_v1: hgAhaReadJson("hg_pc_wallet_v1", {}),
-    local_profile: hgAhaReadJson("hg_user_profile_v1", {}),
+    local_profile: hgAhaShareableLocalProfile(hgAhaReadJson("hg_user_profile_v1", {})),
     aha_profile_cache: hgAhaReadJson(HG_AHA_PROFILE_CACHE_KEY, {}),
     nextup: {
       current: nextUpTri && typeof nextUpTri === "object" ? nextUpTri : {},
