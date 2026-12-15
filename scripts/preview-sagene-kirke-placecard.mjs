@@ -317,6 +317,17 @@ try{
    const context=await browser.newContext({viewport:{width:view.width,height:view.height},isMobile:view.mobile,hasTouch:view.mobile,locale:"nb-NO"});
    await context.addInitScript(()=>{localStorage.setItem("hg_onboarding_shown_v1","1");localStorage.setItem("HG_TEST_MODE","1");localStorage.setItem("hg_lang","nb")});
    const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.addInitScript(()=>{
+    window.__quizFlipTransitions=[];
+    new MutationObserver(rows=>{
+     for(const row of rows){
+      const el=row.target;
+      if(!["pcFrontCardFlip","pcQuizCardContent","placeCard","pcQuizExpanded"].includes(el.id))continue;
+      window.__quizFlipTransitions.push({id:el.id,attribute:row.attributeName,old:row.oldValue,value:el.getAttribute(row.attributeName),at:performance.now()});
+     }
+     if(window.__quizFlipTransitions.length>120)window.__quizFlipTransitions.splice(0,window.__quizFlipTransitions.length-120);
+    }).observe(document,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:["class","hidden","data-place-id","data-current-place-id","aria-label"]});
+   });
    const tag=p.id+"-quizcard-"+view.width;
    try{
     await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?hgTest=1#/place/"+p.id,{waitUntil:"domcontentloaded",timeout:90000});
@@ -336,7 +347,7 @@ try{
     await page.locator("#pcQuizExpandedClose").click();await page.locator("#pcQuizExpanded").waitFor({state:"hidden"});
     await flip.click();await page.waitForFunction(()=>!document.getElementById("pcFrontCardFlip")?.classList.contains("is-flipped"),null,{timeout:10000});
     assert.equal(errors.length,0,errors.join("; "));screen.passed=true;
-   }catch(e){screen.error=e.stack||String(e);screen.pageErrors=errors;await page.screenshot({path:path.join(out,tag+"-failure.png"),fullPage:false}).catch(()=>{})}
+   }catch(e){screen.error=e.stack||String(e);screen.pageErrors=errors;screen.flipTransitions=await page.evaluate(()=>window.__quizFlipTransitions||[]).catch(()=>[]);await page.screenshot({path:path.join(out,tag+"-failure.png"),fullPage:false}).catch(()=>{})}
    finally{await context.close()}
   }
  }

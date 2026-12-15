@@ -1,0 +1,19 @@
+{
+  "schema": "akerselva_quizcard_refresh_repair_v1",
+  "date": "2026-12-15",
+  "failedRun": 49526565941,
+  "failedJob": 152479531276,
+  "verified": {
+    "fagverkPagesPassed": true,
+    "fullQuizGameplayPassed": true,
+    "sourceRestored": true
+  },
+  "diagnosis": "Actual app test shows flip/expand disappears while UI settles. Confirmed runtime discrepancy: compiled controller renders without owner dataset used by canonical image refresh. Causal contribution not yet proven in final browser run.",
+  "changes": [
+    "Stamp data-rendered QuizCard with actual displayed place ID (not card target alias). Preserve aria label on same-place flipped render.",
+    "Clear stale card content on place identity change; fallback detection requires owner identity.",
+    "Regression test combines shipped controller with actual legacy refresh function. Retain mutation diagnostics on browser failure."
+  ],
+  "status": "implemented_not_executed",
+  "publicationAllowed": false
+}

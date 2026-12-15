@@ -187,3 +187,35 @@ test("legacy loader lists both manifests and tolerates one unavailable manifest"
     assert.deepEqual(Array.from(paths).sort(),["religion/religion-fixture.json","utdanning/education-fixture.json"]);
   }finally{dom.window.close()}
 });
+
+test("rendered quiz ownership survives same-place progressive image refresh, but not a different place", async () => {
+  const source = fs.readFileSync("js/ui/place-card.js", "utf8");
+  const start = source.indexOf("function setPlaceCardQuizImage(");
+  const end = source.indexOf("// Data-renderet quizkort", start);
+  assert.ok(start >= 0 && end > start);
+  const dom = new JSDOM('<!doctype html><body><div id="placeCard" data-current-place-id="fixture_school"><button id="pcFrontCardFlip"></button><div id="pcQuizCardContent" hidden></div><img id="pcQuizCardImage" alt=""></div></body>', {url:"https://history-go.test/",runScripts:"outside-only"});
+  try {
+    const {window}=dom;
+    window.TEST_MODE=true;window.visited={};window.HG_I18N={t:(_k,fallback)=>fallback};
+    window.openPlaceCard=async()=>true;
+    window.DataHub={loadQuizCardsCollection:async p=>p==="utdanning/manifest.json"?{collections:["fixture.json"]}:p==="utdanning/fixture.json"?{cards:[{categoryId:"utdanning",targetId:"fixture_school",title:"Fixture school",questions:[{number:1,question:"Fixture?",answer:"Yes"}]}]}:null};
+    window.resolveQuizCardImage=()=>"";window.tUI=(_key,fallback)=>fallback;
+    window.eval(source.slice(start,end));
+    window.eval(bundle);
+    const card=window.document.getElementById("pcFrontCardFlip"),content=window.document.getElementById("pcQuizCardContent"),img=window.document.getElementById("pcQuizCardImage");
+    const place={id:"fixture_school",category:"utdanning",name:"Fixture school"};
+    await window.openPlaceCard(place);
+    assert.equal(content.dataset.placeId,place.id);
+    card.dataset.currentPlaceId=place.id;
+    card.classList.add("is-flipped");
+    window.setPlaceCardQuizImage(card,img,place);
+    assert.ok(card.classList.contains("is-flipped"));
+    assert.ok(card.classList.contains("has-quiz-card"));
+    assert.equal(card.getAttribute("aria-label"),"Vis frontbilde");
+    await window.openPlaceCard(place);
+    assert.equal(card.getAttribute("aria-label"),"Vis frontbilde");
+    window.setPlaceCardQuizImage(card,img,{id:"different_place"});
+    assert.equal(card.classList.contains("is-flipped"),false);
+    assert.equal(card.classList.contains("has-quiz-card"),false);
+  } finally {dom.window.close()}
+});

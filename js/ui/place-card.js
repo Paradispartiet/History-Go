@@ -743,7 +743,7 @@ function bindPlaceCardQuizFlip(card, quizImgEl) {
 
   const hasRenderedQuizBack = () => {
     const content = document.getElementById("pcQuizCardContent");
-    return Boolean(content && !content.hidden && content.querySelector(".pc-rendered-quiz-card"));
+    return Boolean(content && content.dataset.placeId === card.dataset.currentPlaceId && !content.hidden && content.querySelector(".pc-rendered-quiz-card"));
   };
 
   const toggle = (event) => {
@@ -1133,7 +1133,9 @@ async function setPlaceCardQuizBack(card, quizImgEl, quizContentEl, place) {
       quizImgEl.style.display = "none";
     }
     card.classList.add("has-quiz-card");
-    card.setAttribute("aria-label", tUI("ui.attr.showQuizCard", "Vis quizkort"));
+    card.setAttribute("aria-label", card.classList.contains("is-flipped")
+      ? tUI("ui.place.showFrontImage", "Vis frontbilde")
+      : tUI("ui.attr.showQuizCard", "Vis quizkort"));
     return;
   }
 
@@ -1248,7 +1250,13 @@ const nextPlaceId = String(place.id || "").trim();
 const samePlace = previousPlaceId && previousPlaceId === nextPlaceId;
 if (!samePlace) {
   frontCardFlipEl?.dispatchEvent(new Event("hg:quiz-expanded-close"));
-  frontCardFlipEl?.classList.remove("is-flipped");
+  frontCardFlipEl?.classList.remove("is-flipped", "has-quiz-card");
+  if (quizCardContentEl) {
+    quizCardContentEl.hidden = true;
+    quizCardContentEl.replaceChildren();
+    delete quizCardContentEl.dataset.placeId;
+    delete quizCardContentEl.dataset.quizCardSignature;
+  }
   const scrollBody = card.querySelector(".pc-body");
   if (scrollBody instanceof HTMLElement) scrollBody.scrollTop = 0;
 }
