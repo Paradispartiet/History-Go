@@ -88,3 +88,23 @@ export function reviewOsloRestaurantArchive(snapshot,places){
  }
  return out;
 }
+
+// Compare archived item prices across restaurants without inferring that an item is a meal.
+// Explicit scenario travel quotes are required per restaurant, including a documented zero.
+// An omitted quote is unknown, not free transportation.
+export function compareHistoricalRestaurantBudgets(restaurants,{balanceOre,protectedOre,committedOre=0,maxMealOre,travelQuotes}={}){
+ if(!Array.isArray(restaurants)||![balanceOre,protectedOre,committedOre,maxMealOre].every(int)||!Array.isArray(travelQuotes))throw Error('invalid restaurant budget comparison');
+ const quotes=new Map(),seen=new Set();
+ for(const q of travelQuotes){
+  if(!text(q?.restaurantSlug)||quotes.has(q.restaurantSlug)||!int(q.priceOre)||q.synthetic!==true)throw Error('invalid scenario travel quote');
+  quotes.set(q.restaurantSlug,q.priceOre);
+ }
+ return restaurants.map(r=>{
+  if(!text(r?.slug)||seen.has(r.slug)||r.activationAllowed!==false||!Array.isArray(r.rows)||!r.rows.every(x=>x.restaurantSlug===r.slug&&x.activationAllowed===false))throw Error('invalid restaurant review');
+  seen.add(r.slug);
+  const base={restaurantSlug:r.slug,placeId:r.placeId??null,archiveItems:r.rows.length,activationAllowed:false,mealCoverage:'unknown',availability:'unknown'};
+  if(!quotes.has(r.slug))return {...base,status:'travel_quote_missing',affordableItems:null,lowestItemPriceOre:null};
+  const affordable=reviewHistoricalAffordability(r.rows,{balanceOre,protectedOre,committedOre,maxMealOre,quotedTravelOre:quotes.get(r.slug)});
+  return {...base,status:'historical_item_budget_estimate_only',affordableItems:affordable.length,lowestItemPriceOre:affordable[0]?.priceOre??null,items:affordable};
+ });
+}
