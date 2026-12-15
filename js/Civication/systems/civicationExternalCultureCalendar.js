@@ -25,6 +25,7 @@ function validateSnapshot(s){
 }
 // approvedCommit must come from a trusted, separately verified producer CI result;
 // this comparison is a caller gate, not independent authentication of GitHub.
+/** @param {any} previous @param {{snapshot?: any, sourceCommit?: string, approvedCommit?: string}} [options] */
 function refresh(previous,{snapshot,sourceCommit,approvedCommit}={}){
  try{
   if(!commit(sourceCommit)||sourceCommit!==approvedCommit)throw Error("Source commit not approved");
