@@ -10599,5 +10599,120 @@
       "formalTestsRun": false
     },
     "next": "Resolve source-level evidence metadata, asset bytes and owner migration; verify Knowledge generator cross-category binding and quiz runtime progression policy in separate quiz pipeline before materialization. Consolidate formal tests at end."
+  },
+  "phase163": {
+    "date": "2026-12-15",
+    "status": "unpublished_owner_payload_saved_and_generator_contract_read",
+    "baseBlob": "a3cdb0f30738744ab6f70f4635b726572994fd46",
+    "stagedOwnerPayload": {
+      "path": "reports/place-production/parkteatret-owner-source-staging-20261215.json",
+      "sha": "fab7ac4e3474b970181efa447ad507e21516ab3c",
+      "commit": "e890e86613d300b530a37fffbe392fa8193dd8df",
+      "sourceClaimsReviewed": 18,
+      "sourceUrls": 3,
+      "readbackVerified": true
+    },
+    "generatorAudit": {
+      "path": "scripts/knowledge-canonical-data.mts",
+      "sha": "7003e64fb297ae6775adb6cddc9c76ca7d22b814",
+      "lines": [
+        121,
+        146,
+        457,
+        462,
+        501,
+        535
+      ],
+      "finding": "Explicit knowledge_unit_ids are accepted by position, but normalization of the claim must match any previous entry for that ID. First encountered entry owns subject and base metadata; later entries union quiz_refs/emne/concepts/sources. Append new set manifest entry after existing By sources and verify no earlier duplicate path, subject metadata and preservation in actual generation.",
+      "ownerRows": [
+        {
+          "candidateId": "pt_recovery_c01",
+          "existingId": "ku_by_olaf_ryes_plass_15",
+          "ownerPath": "data/quiz/by/olaf_ryes_plass_sets.json",
+          "ownerBlob": "23acbd2a915390af9c318a6785518f4a66787fff",
+          "ownerQuizId": "by_olaf_ryes_plass_set_3_q1",
+          "ownerAllKnowledgeIds": [
+            "ku_by_olaf_ryes_plass_15"
+          ],
+          "canonicalClaim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+          "exactNormalizedMatch": true,
+          "proposedQuizFields": {
+            "canonical_claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+            "primary_knowledge_unit_id": "ku_by_olaf_ryes_plass_15",
+            "knowledge_unit_ids": [
+              "ku_by_olaf_ryes_plass_15"
+            ]
+          },
+          "status": "exact_claim_reuse_candidate",
+          "preserveSubject": "by"
+        },
+        {
+          "candidateId": "pt_recovery_c02",
+          "existingId": "ku_by_olaf_ryes_plass_16",
+          "ownerPath": "data/quiz/by/olaf_ryes_plass_sets.json",
+          "ownerBlob": "23acbd2a915390af9c318a6785518f4a66787fff",
+          "ownerQuizId": "by_olaf_ryes_plass_set_3_q2",
+          "ownerAllKnowledgeIds": [
+            "ku_by_olaf_ryes_plass_16"
+          ],
+          "canonicalClaim": "Parkteatret daterer kinohistorien i huset til 1907.",
+          "exactNormalizedMatch": true,
+          "proposedQuizFields": {
+            "canonical_claim": "Parkteatret daterer kinohistorien i huset til 1907.",
+            "primary_knowledge_unit_id": "ku_by_olaf_ryes_plass_16",
+            "knowledge_unit_ids": [
+              "ku_by_olaf_ryes_plass_16"
+            ]
+          },
+          "status": "exact_claim_reuse_candidate",
+          "preserveSubject": "by"
+        },
+        {
+          "candidateId": "pt_recovery_c08",
+          "existingId": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+          "ownerPath": "data/quiz/by/grunerlokka_sets.json",
+          "ownerBlob": "a54cfddcf6f566217e01443f554713888999b4ff",
+          "ownerQuizId": "by_grunerlokka_set_3_q6",
+          "ownerAllKnowledgeIds": [
+            "ku_by_parkteatret_hadde_et_lan_34683f93df",
+            "ku_by_i_dag_er_navnet_knyttet__ab4811a146"
+          ],
+          "canonicalClaim": "Parkteatret hadde et langt liv som kino og var ifølge SNL områdets siste gamle kino før det ble nedlagt i 1991.",
+          "exactNormalizedMatch": true,
+          "proposedQuizFields": {
+            "canonical_claim": "Parkteatret hadde et langt liv som kino og var ifølge SNL områdets siste gamle kino før det ble nedlagt i 1991.",
+            "primary_knowledge_unit_id": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+            "knowledge_unit_ids": [
+              "ku_by_parkteatret_hadde_et_lan_34683f93df"
+            ]
+          },
+          "status": "related_closure_facet_only_not_automatic_binding",
+          "preserveSubject": "by"
+        }
+      ],
+      "existingOwnersRegistered": 2,
+      "exactClaimMatches": 3,
+      "newIds": 0,
+      "formalGenerationRun": false
+    },
+    "placeManifestAudit": {
+      "path": "data/places/manifest.json",
+      "sha": "66017df472d03f72beb4793e2b6bd17b141e23b8",
+      "parkteatretRegistered": false,
+      "indexPath": "data/places/places_index.json",
+      "indexSha": "46733310770976a3d3ea0143bd6ba29fd2b7b249",
+      "indexCount": 1538,
+      "parkteatretIndexed": false,
+      "decision": "Preserve legacy source; stage new split file outside active manifest until asset and factuality gates; do not report map publication."
+    },
+    "assets": {
+      "downloadRetried": true,
+      "originalImageBytesAvailable": false,
+      "imported": false,
+      "frontImagePending": true,
+      "quizCardPending": true
+    },
+    "activation": false,
+    "next": "Complete source factuality mapping and hash contract, obtain verified independent image assets, and materialize canonical place owner plus manifest with regenerated index and Place-open. Separate quiz pipeline must review explicit KU reuse and progression; run consolidated tests at end."
   }
 }
