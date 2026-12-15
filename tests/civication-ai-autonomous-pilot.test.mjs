@@ -1624,3 +1624,78 @@ test('9D-26 108 adult characters complete 54 family visits with separate persona
  assert.ok(ids.every(id=>familyNetwork(t,id).length===1&&familyNetwork(t,id)[0].completedVisits===1&&reconcileEconomy(t,id).ok));
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),64800);
 });
+
+function familyDinnerFixture(pairs=1,mutate=()=>{},day=6){
+ const {c,profiles}=hostedFixture(pairs);c.minute=day*1440+960;
+ for(let i=0;i<pairs;i++){
+  const h='host:'+i,g='guest:'+i,eventId='hosted:'+i;
+  for(const id of [h,g])profiles[id].familyPolicy={synthetic:true,adult:true,parentIds:id===g?[h]:[],visitEventIds:[eventId],blockedIds:[],initiative:1,willingness:1,maxTripOre:1000};
+  c.catalog[eventId].hostedDinner.familyDinner={synthetic:true,weekdays:[6]};
+ }
+ mutate(c,profiles);
+ return startPilot(c,profiles,{synthetic:true});
+}
+test('9D-27 Sunday family dinner uses host portions, guest travel and one dinner per person',()=>{
+ const s=familyDinnerFixture(),t=advancePilot(s,s.calendar.minute+120),h='host:0',g='guest:0';
+ assert.equal(t.calendar.bookings.length,1);assert.equal(t.calendar.bookings[0].status,'completed');
+ assert.equal(t.profiles[h].pantry.stock.grain,1);assert.equal(t.profiles[h].cooking.skill,12);
+ assert.equal(dailyMeals(t,h).length,1);assert.equal(dailyMeals(t,g).length,1);
+ assert.equal(hostedMem(t,h)[0].familyDinner,true);assert.equal(hostedMem(t,g)[0].familyDinner,true);
+ assert.equal(familyNetwork(t,h)[0].completedDinners,1);assert.equal(familyNetwork(t,g)[0].completedDinners,1);
+ assert.equal(familyNetwork(t,h)[0].completedVisits,0);
+ assert.equal(reconcileEconomy(t,h).spentOre,0);assert.equal(reconcileEconomy(t,g).spentOre,1000);
+ const r=socialWeek(t,g);assert.equal(r.totals.familyMinutes,40);assert.equal(r.totals.socialMinutes,40);assert.equal(r.totals.travelMinutes,20);
+ assert.ok([h,g].every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-27 family dinner requires both family and existing hosting permissions and food preferences',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['guest:0'].familyPolicy.willingness=0;},
+  (_c,p)=>{p['guest:0'].familyPolicy.blockedIds=['host:0'];},
+  (_c,p)=>{p['guest:0'].familyPolicy.parentIds=[];},
+  (_c,p)=>{p['guest:0'].familyPolicy.visitEventIds=[];},
+  (_c,p)=>{p['guest:0'].hostingPolicy.acceptedHostIds=[];},
+  (_c,p)=>{p['guest:0'].mealRhythm.avoidTags=['grain'];},
+  (_c,p)=>{p['guest:0'].familyPolicy.maxTripOre=999;},
+  (_c,p)=>{p['host:0'].pantryPolicy.openingStock.grain=1;},
+  c=>{c.routes.pop();},
+  c=>{c.places['home:0'].capacity=1;}
+ ]){
+  const s=familyDinnerFixture(1,mutate),t=advancePilot(s,s.calendar.minute+120);
+  assert.equal(t.calendar.bookings.length,0);
+  assert.equal(hostedMem(t,'host:0').length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-27 authored family weekday blocks dinner on Saturday',()=>{
+ const s=familyDinnerFixture(1,()=>{},5),t=advancePilot(s,s.calendar.minute+120);
+ assert.equal(t.calendar.bookings.length,0);assert.equal(t.profiles['host:0'].pantry.stock.grain,3);
+});
+test('9D-27 family meal replay preserves portions, expenses and episodic memories',()=>{
+ const s=familyDinnerFixture(),now=s.calendar.minute,a=advancePilot(s,now+120);
+ for(const delta of [5,25,55]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,now+delta))),now+120);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.profiles['host:0'].pantry,b.profiles['host:0'].pantry);
+ }
+});
+test('9D-27 two matching family Sunday memories derive a possible third dinner, not a reservation',()=>{
+ const s=familyDinnerFixture(1,()=>{},20),h='host:0',g='guest:0';
+ for(const day of [6,13])for(const [id,other,role] of [[h,g,'host'],[g,h,'guest']])s.calendar.agents[id].memory.push({eventId:JSON.stringify(['fixture-family',day,id]),kind:'hosted-dinner',role,hostId:h,participants:[other],recipeId:'shared-dinner',placeId:'home:0',minute:day*1440+1010,priceOre:0,familyDinner:true,outcome:'completed'});
+ const before=JSON.stringify(s),r=weeklyDinnerTraditions(s,h,{familyOnly:true});
+ assert.equal(r.length,1);assert.equal(r[0].completedWeeks,2);assert.equal(r[0].due,true);
+ assert.equal(gastronomicWeek(s,h).days[6].mealWindows.find(m=>m.slot==='dinner').familyTraditions[0].partnerId,g);
+ assert.equal(JSON.stringify(s),before);assert.equal(s.calendar.bookings.length,0);
+ const t=advancePilot(s,s.calendar.minute+120);
+ assert.equal(t.calendar.bookings.length,1);assert.equal(weeklyDinnerTraditions(t,h,{familyOnly:true})[0].completedWeeks,3);
+});
+test('9D-27 ordinary dinner history does not create a family tradition',()=>{
+ const s=familyDinnerFixture(1,()=>{},20),h='host:0',g='guest:0';
+ for(const day of [6,13])for(const [id,other,role] of [[h,g,'host'],[g,h,'guest']])s.calendar.agents[id].memory.push({eventId:JSON.stringify(['fixture-ordinary',day,id]),kind:'hosted-dinner',role,hostId:h,participants:[other],recipeId:'shared-dinner',placeId:'home:0',minute:day*1440+1010,priceOre:0,outcome:'completed'});
+ assert.equal(weeklyDinnerTraditions(s,h).length,1);assert.equal(weeklyDinnerTraditions(s,h,{familyOnly:true}).length,0);
+});
+test('9D-27 108 adults complete 54 Sunday family dinners and reconcile their own expenses',()=>{
+ const s=familyDinnerFixture(54),t=advancePilot(s,s.calendar.minute+120),ids=Object.keys(t.profiles);
+ assert.equal(t.calendar.bookings.filter(b=>b.status==='completed').length,54);
+ assert.ok(ids.every(id=>dailyMeals(t,id).length===1&&familyNetwork(t,id)[0].completedDinners===1&&reconcileEconomy(t,id).ok));
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),54000);
+ assert.equal(ids.reduce((n,id)=>n+socialWeek(t,id).totals.familyMinutes,0),4320);
+});
