@@ -564,5 +564,56 @@ const registry = JSON.parse(read("data/historygo/shared/game_registry.json"));
 window.HGGameRegistry.renderGameRegistry(registry);
 assert.strictEqual(spillPanel.querySelectorAll(".profile-games-grid .profile-game-card").length, registry.games.length, "Spill renders every canonical registered game");
 
-dom.window.close();
-console.log("Min samling browser smoke passed: flush tabs, themed collectors, modal filters and Mer → Spill work.");
+// Exercise the asynchronous photo pipeline using deterministic browser API stubs.
+(async()=>{
+  const calls=[];
+  let width=4000,height=3000,decodeFails=false,encodingFails=false;
+  window.URL.createObjectURL=()=>{calls.push("create");return "blob:test-photo";};
+  window.URL.revokeObjectURL=url=>calls.push(["revoke",url]);
+  window.Image=class {
+    constructor(){this.naturalWidth=width;this.naturalHeight=height;}
+    set src(value){window.queueMicrotask(()=>decodeFails?this.onerror():this.onload());}
+  };
+  window.HTMLCanvasElement.prototype.getContext=function(){
+    return {fillRect(){},drawImage(image,...args){calls.push(["draw",...args]);}};
+  };
+  window.HTMLCanvasElement.prototype.toDataURL=function(type,quality){
+    calls.push(["encode",this.width,this.height,type,quality]);
+    return encodingFails||quality===0.9?"data:image/jpeg;base64,"+"A".repeat(500001):"data:image/jpeg;base64,AAAA";
+  };
+  const photo=new window.File(["test"],"photo.jpg",{type:"image/jpeg"});
+  assert.strictEqual(await window.HGUserProfile.preparePersonalPhoto(photo),"data:image/jpeg;base64,AAAA");
+  assert.deepStrictEqual(calls.find(row=>Array.isArray(row)&&row[0]==="draw"),["draw",500,0,3000,3000,0,0,512,512]);
+  assert(calls.some(row=>Array.isArray(row)&&row[0]==="encode"&&row[4]===0.75),"falls back to smaller JPEG");
+  assert.deepStrictEqual(calls.at(-1),["revoke","blob:test-photo"]);
+  width=100;height=200;
+  await window.HGUserProfile.preparePersonalPhoto(photo);
+  assert.deepStrictEqual(calls.filter(row=>Array.isArray(row)&&row[0]==="draw").at(-1),["draw",0,50,100,100,0,0,100,100],"small photos are not enlarged");
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(new window.File(["x"],"unsafe.svg",{type:"image/svg+xml"})));
+  decodeFails=true;
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(photo));
+  assert.deepStrictEqual(calls.at(-1),["revoke","blob:test-photo"]);
+  decodeFails=false;encodingFails=true;
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(photo));
+  assert.deepStrictEqual(calls.at(-1),["revoke","blob:test-photo"]);
+  encodingFails=false;
+  width=8000;height=8000;
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(photo));
+  width=4000;height=3000;
+  click("#hgPersonalProfileButton");
+  const popup=window.document.getElementById("hgPersonalProfileDialog");
+  const fileInput=popup.querySelector("[data-personal-photo]");
+  Object.defineProperty(fileInput,"files",{configurable:true,value:[photo]});
+  fileInput.dispatchEvent(new window.Event("change",{bubbles:true}));
+  assert(popup.querySelector('button[type="submit"]').disabled);
+  await new Promise(resolve=>window.setTimeout(resolve,0));
+  assert(!popup.querySelector('button[type="submit"]').disabled);
+  popup.querySelector("form").dispatchEvent(new window.Event("submit",{bubbles:true,cancelable:true}));
+  assert(window.document.querySelector("[data-personal-avatar] img"));
+  click("#hgPersonalProfileButton");
+  click("[data-personal-remove]");
+  window.document.querySelector("#hgPersonalProfileDialog form").dispatchEvent(new window.Event("submit",{bubbles:true,cancelable:true}));
+  assert(!window.document.querySelector("[data-personal-avatar] img"));
+  dom.window.close();
+  console.log("Min samling browser smoke passed, including profile photo pipeline.");
+})().catch(error=>{console.error(error);dom.window.close();process.exitCode=1;});
