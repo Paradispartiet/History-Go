@@ -38,13 +38,13 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const port=server.address().port;
 const report={schema:"history_go_oslo_v1_native_browser_visual_audit_v1",
  source:"Unmodified real index.html boot, real app.js and canonical place-open payloads",
- scope:"Two browser viewport sizes; photo geometry, flip and QuizCard rendering",
- date:"2026-10-18",viewports:[390,768],places:[],blockers:[],v1_approved:0};
+ scope:"Full phone/tablet media audit plus representative landscape iPad/desktop magazine geometry; photo, flip and QuizCard rendering",
+ date:"2026-10-18",viewports:[390,768,1024,1440],places:[],blockers:[],v1_approved:0};
 let browser;
 try{
  browser=await chromium.launch({headless:true});
  for(const width of report.viewports){
-  const page=await browser.newPage({viewport:{width,height:width===390?844:1024},deviceScaleFactor:1});
+  const page=await browser.newPage({viewport:{width,height:width===390?844:width===768?1024:width===1024?768:900},deviceScaleFactor:1});
   const errs=[];
   page.on("pageerror",error=>errs.push(String(error.message).slice(0,240)));
   let booted=false;
@@ -69,9 +69,11 @@ try{
    // Use its actual close control; do not hide it with test-only CSS.
    await page.evaluate(()=>document.querySelector("#hgOnboardingModal .hg-onb-close")?.click());
   }catch(e){report.blockers.push({width,reason:"Native index/app boot unavailable",error:String(e).slice(0,380),pageErrors:errs.slice(0,6)});}
-  for(const place of places){
+  // Preserve every original phone/tablet case; add one real-place wide-layout case at each wider viewport.
+  const viewportPlaces=width>768?[places.find(p=>p.id==="myralokka")||places[0]]:places;
+  for(const place of viewportPlaces){
    const problems=[],snapshots=[];
-   let open=false,media=null,flip=null;
+   let open=false,media=null,flip=null,magazine=null;
    if(!booted) problems.push("Native app was not ready");
    else{
     try{
@@ -113,6 +115,31 @@ try{
         title.left>=hero.left-1 && title.right<=hero.right+1,
        hero:get("#pcHeaderImage"),portrait:get("#pcFrontImage"),quiz:get("#pcQuizCardImage")};
      });
+     magazine=await page.evaluate(()=>{
+      const card=document.querySelector("#placeCard"), shell=card?.querySelector(".pc-sheet-shell");
+      const hero=shell?.querySelector(".pc-sheet-hero"), article=shell?.querySelector(".pc-sheet-hero-media");
+      const collections=shell?.querySelector(".pc-sheet-explore-grid");
+      const rect=node=>{if(!node)return null;const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+      const active=collections?.querySelector('.pc-collection:not([hidden]),#pcEventsBox:not([hidden])');
+      return {card:rect(card),shell:rect(shell),hero:rect(hero),article:rect(article),collections:rect(collections),
+       hasCollections:!!active,display:shell&&getComputedStyle(shell).display,
+       columns:shell&&getComputedStyle(shell).gridTemplateColumns,
+       maxWidth:card&&getComputedStyle(card).maxWidth,
+       titleFont:getComputedStyle(document.getElementById("pcTitle")).fontFamily,
+       horizontalOverflow:!!shell&&shell.scrollWidth>shell.clientWidth+2};
+     });
+     if(!magazine.card||!magazine.shell||!magazine.hero||!magazine.article)problems.push("Magazine canonical owners missing");
+     else {
+      if(magazine.horizontalOverflow)problems.push("Magazine shell has horizontal overflow");
+      if(width>=740){
+       if(magazine.display!=="grid"||magazine.maxWidth!=="1200px")problems.push("V9 magazine grid or wide-card rule not applied");
+       if(width>=1024&&magazine.card.width<Math.min(width-48,1150))problems.push("Wide PlaceCard still too narrow: "+magazine.card.width);
+       if(magazine.hasCollections&&(!magazine.collections||magazine.collections.left<magazine.article.right-2))problems.push("Collections not alongside article");
+       if(Math.abs(magazine.hero.width-magazine.shell.width)>100)problems.push("Hero does not span the magazine");
+      }else if(magazine.display==="grid")problems.push("Phone must retain single-column layout");
+      if(!/Georgia/i.test(magazine.titleFont))problems.push("Magazine title typography not applied");
+     }
+     console.log("MAGAZINE",width,place.id,JSON.stringify(magazine));
      if(!media.visible)problems.push("PlaceCard not visible");
      if(!media.heroOnScreen)problems.push("PlaceCard hero outside browser viewport");
      if(!media.titleVisible)problems.push("PlaceCard title clipped inside hero after place switch");
@@ -159,7 +186,7 @@ try{
         // Tablet's fixed app canvas can stall locator.screenshot during its
         // auto-scroll. Capture the viewport without scrolling the document.
         // The heroOnScreen assertion guards actual visual placement above.
-        if(width===768)await page.screenshot({path:imagePath,timeout:8000,animations:"disabled"});
+        if(width>=768)await page.screenshot({path:imagePath,timeout:8000,animations:"disabled"});
         else await page.locator(selector).screenshot({path:imagePath,timeout:6000});
         snapshots.push(label);
        }catch(e){problems.push("Screenshot "+label+": "+String(e).slice(0,120));}
@@ -201,14 +228,14 @@ try{
        if(flip.content&&!flip.headingVisible)problems.push("QuizCard heading clipped in compact view");
        if(flip.image&&flip.fit!=="contain")problems.push("QuizCard image cropped");
        const reversePath=TMP+"/"+place.id+"-"+width+"-reverse.png";
-       if(width===768)await page.screenshot({path:reversePath,timeout:8000,animations:"disabled"});
+       if(width>=768)await page.screenshot({path:reversePath,timeout:8000,animations:"disabled"});
        else await page.locator("#pcFrontCardFlip").screenshot({path:reversePath,timeout:6000});
        snapshots.push("reverse");
       }catch(e){problems.push("Flip: "+String(e).slice(0,200));}
      }
     }catch(e){problems.push("DOM: "+String(e).slice(0,200));}
    }
-   report.places.push({id:place.id,width,open,media,flip,problems,snapshots});
+   report.places.push({id:place.id,width,open,media,flip,magazine,problems,snapshots});
    console.log("VISUAL",width,place.id,problems.length?"BLOCKED "+problems.join(" | "):"PASS");
   }
   if(errs.length)report.blockers.push({width,reason:"App JavaScript errors",count:errs.length,samples:errs.slice(0,12)});

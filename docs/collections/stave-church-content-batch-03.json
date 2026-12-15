@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "scope": "research_only_not_live_place_data",
+  "batch": "stave_churchs_03",
+  "sourcePolicy": "Independent draft prose; revised Kvernes dating and uncertainty in Rødven building phases explicitly qualified.",
+  "candidates": [
+    {
+      "id": "grip_stavkirke",
+      "name": "Grip stavkirke",
+      "municipality": "Kristiansund",
+      "county": "Møre og Romsdal",
+      "categoryCandidate": "historie",
+      "yearApprox": null,
+      "desc": "Mellom husene på Grip ligger en liten stavkirke som vitner om fiskerienes betydning for kystsamfunnene. Bygget deler konstruksjonstrekk med Kvernes og Rødven, men har også egne løsninger.",
+      "popupDesc": "Den værutsatte kirken mangler de utvendige skråstøttene som kjennetegner de to andre Møre-kirkene. Et eldre alterskap forteller om kontakt med kontinentale kunstmiljøer. Det fremstiller Maria med barnet mellom Olav den hellige og Margareta. Veggmalerier og nyere innredning dokumenterer flere perioder av lokalsamfunnets kirkeliv.",
+      "sources": [
+        {
+          "id": "snl",
+          "url": "https://snl.no/Grip_stavkirke",
+          "role": "historical_and_architectural_reference"
+        },
+        {
+          "id": "grip",
+          "url": "https://snl.no/Grip_-_%C3%B8ygruppe_i_Kristiansund",
+          "role": "settlement_context"
+        }
+      ],
+      "claims": [
+        {
+          "id": "setting",
+          "text": "Kirken inngår i det tidligere fiskeværet Grip.",
+          "sourceId": "grip"
+        },
+        {
+          "id": "bracing",
+          "text": "I motsetning til Kvernes og Rødven har Grip ikke skorder.",
+          "sourceId": "snl"
+        },
+        {
+          "id": "art",
+          "text": "Alterskapet er sannsynligvis nederlandsk arbeid fra rundt 1500.",
+          "sourceId": "snl"
+        },
+        {
+          "id": "figures",
+          "text": "Maria med barnet står mellom Olav den hellige og Margareta i alterskapet.",
+          "sourceId": "snl"
+        },
+        {
+          "id": "layers",
+          "text": "Det nåværende interiøret inkluderer veggmalerier fra 1600-tallet og nyere innredning.",
+          "sourceId": "snl"
+        }
+      ],
+      "quizDraft": [
+        {
+          "id": "grip_stavkirke_draft_setting",
+          "claimId": "setting",
+          "question": "Hvilket næringsmiljø preget kirkestedet?",
+          "options": [
+            "Et tidligere fiskevær",
+            "En innlandsgruve",
+            "En fabrikkby"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "grip_stavkirke_draft_bracing",
+          "claimId": "bracing",
+          "question": "Hva skiller Grip fra de to andre Møre-kirkene utvendig?",
+          "options": [
+            "Den har en steinmur rundt skipet",
+            "Den mangler utvendige skråstøtter",
+            "Den har en løkkuppel av glass"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "grip_stavkirke_draft_art",
+          "claimId": "art",
+          "question": "Hva forteller alterskapet om kystens kulturhistorie?",
+          "options": [
+            "At kirkekunst bare ble produsert lokalt",
+            "At kirken var et lager for fisk",
+            "At religiøse kunstgjenstander kunne importeres"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "grip_stavkirke_draft_figures",
+          "claimId": "figures",
+          "question": "Hvem er den sentrale figuren i alterskapet?",
+          "options": [
+            "Maria med Jesusbarnet",
+            "Kong Harald Hårfagre",
+            "Apostelen Paulus"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "grip_stavkirke_draft_layers",
+          "claimId": "layers",
+          "question": "Hvordan bør interiøret forstås historisk?",
+          "options": [
+            "Som én uendret middelalderfase",
+            "Som et resultat av flere perioder med dekor og bruk",
+            "Som en nyoppført kopi"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "releaseStatus": "research_candidate_not_live",
+      "remainingGates": [
+        "building_geometry_verification",
+        "licensed_images_and_assets",
+        "canonical_knowledge_ids_and_quiz_format",
+        "manifest_index_and_place_open_generation",
+        "production_validation"
+      ]
+    },
+    {
+      "id": "kvernes_stavkirke",
+      "name": "Kvernes stavkirke",
+      "municipality": "Averøy",
+      "county": "Møre og Romsdal",
+      "categoryCandidate": "historie",
+      "yearApprox": 1633,
+      "desc": "Kvernes ligger høyt over fjorden på Averøya. De røde veggene og skråstøttene skjuler en stavkonstruksjon som nyere forskning daterer til 1633, lenge etter middelalderen.",
+      "popupDesc": "Årringsundersøkelser endret dateringen fra senmiddelalderen til 1600-tallet. Kvernes viser dermed at stavbygging ikke opphørte med reformasjonen. Mellomstavene i veggene er del av en regional konstruksjonstradisjon; de utvendige skordene bidrar til å motvirke sideveis belastning. Altertavlens eldre figurgruppe og kirkens nyere dekor viser hvordan inventar kan overleve skiftende byggefaser.",
+      "sources": [
+        {
+          "id": "snl",
+          "url": "https://snl.no/Kvernes_stavkirke",
+          "role": "historical_and_architectural_reference"
+        },
+        {
+          "id": "owner",
+          "url": "https://fortidsminneforeningen.no/museum/kvernes-stavkirke/",
+          "role": "owner_and_revised_dating"
+        },
+        {
+          "id": "research",
+          "url": "https://fortidsminneforeningen.no/aktuelt/kvernes-forskningen-hennes-endrer-stavkirkehistorien/",
+          "role": "dendrochronological_research"
+        }
+      ],
+      "claims": [
+        {
+          "id": "dating",
+          "text": "Nyere forskning daterer Kvernes stavkirke til 1633.",
+          "sourceId": "research"
+        },
+        {
+          "id": "method",
+          "text": "Dendrokronologiske undersøkelser var sentrale i den nye dateringen.",
+          "sourceId": "research"
+        },
+        {
+          "id": "bracing",
+          "text": "Utvendige skorder bidrar til å stabilisere bygningen mot sideveis trykk.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "construction",
+          "text": "Kvernes har tre par mellomstaver i skipets langvegger.",
+          "sourceId": "snl"
+        },
+        {
+          "id": "art",
+          "text": "Hovedfeltet i altertavlen inneholder Anna, Maria og Jesusbarnet.",
+          "sourceId": "snl"
+        }
+      ],
+      "quizDraft": [
+        {
+          "id": "kvernes_stavkirke_draft_dating",
+          "claimId": "dating",
+          "question": "Hvorfor endret forskningen forståelsen av norsk stavkirkehistorie?",
+          "options": [
+            "Den viste at alle stavkirker var steinkirker",
+            "Den viste at stavkirker også ble bygd etter middelalderen",
+            "Den viste at Kvernes var en moderne kopi"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "kvernes_stavkirke_draft_method",
+          "claimId": "method",
+          "question": "Hvilken metode ga forskerne nytt dateringsgrunnlag?",
+          "options": [
+            "Studier av årringer i trevirket",
+            "Måling av kirkeklokkens lyd",
+            "Analyse av dagens billettinntekter"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "kvernes_stavkirke_draft_bracing",
+          "claimId": "bracing",
+          "question": "Hvilken funksjon har skordene?",
+          "options": [
+            "De leder regnvann ned i brønner",
+            "De er benker for kirkegjengere",
+            "De avstiver konstruksjonen"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "kvernes_stavkirke_draft_construction",
+          "claimId": "construction",
+          "question": "Hva kjennetegner bæresystemet i skipet?",
+          "options": [
+            "Mellomstaver i langveggene",
+            "En massiv murkjerne",
+            "Et sammenhengende stålhvelv"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "kvernes_stavkirke_draft_art",
+          "claimId": "art",
+          "question": "Hvilke tre generasjoner inngår i motivet Anna selv tredje?",
+          "options": [
+            "Tre norske konger",
+            "Anna, Maria og Jesusbarnet",
+            "Noah, Abraham og Moses"
+          ],
+          "correctIndex": 1
+        }
+      ],
+      "releaseStatus": "research_candidate_not_live",
+      "remainingGates": [
+        "building_geometry_verification",
+        "licensed_images_and_assets",
+        "canonical_knowledge_ids_and_quiz_format",
+        "manifest_index_and_place_open_generation",
+        "production_validation"
+      ]
+    },
+    {
+      "id": "rodven_stavkirke",
+      "name": "Rødven stavkirke",
+      "municipality": "Rauma",
+      "county": "Møre og Romsdal",
+      "categoryCandidate": "historie",
+      "yearApprox": null,
+      "desc": "På vestsiden av Rødvenfjorden står en lav, langstrakt stavkirke med utvendige skråstøtter. Bygningen bærer spor etter middelalderens håndverk og omfattende senere ombygginger.",
+      "popupDesc": "Bak panelet finnes eldre veggplanker og portalrester. Deler kan stamme fra en tidligere kirke på stedet, og dateringen må skille mellom materialenes alder og dagens bygning. Et nyere kor ble reist i stavteknikk, mens interiøret fikk malte dekorasjoner. Et stort middelalderkrusifiks er et særlig viktig eksempel på tidlig gotisk skulptur.",
+      "sources": [
+        {
+          "id": "snl",
+          "url": "https://snl.no/R%C3%B8dven_stavkirke",
+          "role": "historical_and_architectural_reference"
+        },
+        {
+          "id": "owner",
+          "url": "https://fortidsminneforeningen.no/museum/rodven-stavkyrkje/",
+          "role": "building_phases_and_art"
+        }
+      ],
+      "claims": [
+        {
+          "id": "bracing",
+          "text": "Rødven har utvendige skråstøtter, kalt skorder.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "reuse",
+          "text": "Eldre portalrester og enkelte veggplanker kan være gjenbrukt fra en tidligere kirke.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "portal",
+          "text": "Sørportalens dekor har flettede stengler og bladformer.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "choir",
+          "text": "Det nyere koret ble også reist med stavteknikk.",
+          "sourceId": "owner"
+        },
+        {
+          "id": "crucifix",
+          "text": "Det store krusifikset er datert til omtrent 1250–1275 og har tidliggotiske trekk.",
+          "sourceId": "owner"
+        }
+      ],
+      "quizDraft": [
+        {
+          "id": "rodven_stavkirke_draft_bracing",
+          "claimId": "bracing",
+          "question": "Hva kalles de utvendige skråstøttene?",
+          "options": [
+            "Stavlegjer",
+            "Svalgang",
+            "Skorder"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "rodven_stavkirke_draft_reuse",
+          "claimId": "reuse",
+          "question": "Hvorfor kan en portal være eldre enn kirkens nåværende form?",
+          "options": [
+            "Bygningsdeler kan ha blitt gjenbrukt",
+            "Alle portaler er malt med falske årstall",
+            "Portalen ble laget i betong"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "rodven_stavkirke_draft_portal",
+          "claimId": "portal",
+          "question": "Hvilket motiv kjennetegner den eldre sørportalen?",
+          "options": [
+            "Et kart over moderne Romsdal",
+            "Flettede plantestengler og blader",
+            "Et geometrisk stålrelieff"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "rodven_stavkirke_draft_choir",
+          "claimId": "choir",
+          "question": "Hva viser det nyere koret om byggetradisjonen?",
+          "options": [
+            "At kirkens treverk ble erstattet med mur",
+            "At stavteknikken ble forbudt",
+            "At stavteknikken ble brukt også i senere ombygginger"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "rodven_stavkirke_draft_crucifix",
+          "claimId": "crucifix",
+          "question": "Hvilken kunsthistorisk tradisjon representerer det store krusifikset?",
+          "options": [
+            "Tidlig gotikk",
+            "Art nouveau",
+            "Abstrakt ekspresjonisme"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "releaseStatus": "research_candidate_not_live",
+      "remainingGates": [
+        "building_geometry_verification",
+        "licensed_images_and_assets",
+        "canonical_knowledge_ids_and_quiz_format",
+        "manifest_index_and_place_open_generation",
+        "production_validation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+/* PlaceCard V9: a wider museum-magazine composition, not a reskin.
+   Scope: standard unified Place Sheets only. Existing DOM, content,
+   photo pinning, flip, map, visits, collection handlers and quiz remain owners. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct {
+  --pc-magazine-rule:rgba(248,246,239,.20);
+  --pc-magazine-ink:#f8f6ef;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-heading-hero .pc-heading-content .pc-title-row #pcTitle {
+  font-family:var(--pc-editorial-display);
+  font-weight:600;
+  font-size:clamp(32px,5vw,62px);
+  line-height:1.03;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  :is(.pc-sheet-intro,.pc-sheet-canonical-about) #pcDesc {
+  font-family:var(--pc-editorial-display);
+  font-size:clamp(19px,2.3vw,25px);
+  line-height:1.48;
+  max-width:none;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-hero-media .pc-frontcard {
+  box-shadow:none;
+  border-radius:12px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+  .pc-sheet-explore-grid .pc-collection:not([hidden]):focus-visible {
+  outline:2px solid var(--pc-editorial-accent);
+  outline-offset:4px;
+}
+
+/* The real card, not the viewport alone, gets more usable room. Preserve the
+   original fixed top/bottom, safe areas, scroll owner and sticky photo. */
+@media (min-width:740px) {
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct {
+    max-width:1200px;
+    border-radius:18px;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell {
+    display:grid;
+    grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+    grid-template-areas:
+      "hero hero"
+      "intro collections"
+      "media collections";
+    column-gap:clamp(20px,3vw,36px);
+    row-gap:16px;
+    align-items:start;
+    padding:clamp(14px,2vw,26px);
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell > * {
+    grid-column:1/-1;
+    min-width:0;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell > .pc-sheet-hero {
+    grid-area:hero;
+    align-self:start;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell > .pc-sheet-intro {
+    grid-area:intro;
+    margin:0;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell > .pc-sheet-hero-media {
+    grid-area:media;
+    margin:0;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell > .pc-sheet-explore-grid {
+    grid-area:collections;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:0 0 12px 18px;
+    border-left:1px solid var(--pc-magazine-rule);
+  }
+  /* No empty magazine sidebar if the canonical collection owner has nothing. */
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell:not(:has(.pc-sheet-explore-grid .pc-collection:not([hidden]),.pc-sheet-explore-grid #pcEventsBox:not([hidden]))) {
+    grid-template-areas:"hero hero" "intro intro" "media media";
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell:not(:has(.pc-sheet-explore-grid .pc-collection:not([hidden]),.pc-sheet-explore-grid #pcEventsBox:not([hidden]))) > .pc-sheet-explore-grid {
+    grid-area:auto;
+    grid-column:1/-1;
+    border-left:0;
+    padding:0;
+  }
+  /* The existing collection visuals are clickable and retain their images;
+     only their footprint is reduced. People/Merker in the photo are untouched. */
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-explore-grid .pc-icons-quad {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:14px 10px;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-explore-grid .pc-collection[data-collection-shape="rectangle"]:not([hidden]) {
+    height:clamp(98px,12vw,140px);
+    min-height:clamp(98px,12vw,140px);
+    border-radius:10px;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-explore-grid .pc-collection[data-collection-shape="circle"]:not([hidden]) {
+    width:min(100%,112px);
+    height:auto;
+    aspect-ratio:1;
+    min-width:0;
+    min-height:0;
+    max-width:112px;
+    max-height:none;
+    margin-bottom:22px;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-explore-grid .pc-collection[data-collection-shape="circle"]::after {
+    width:min(140px,115%);
+    bottom:-22px;
+    font-size:11px;
+    overflow-wrap:anywhere;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-explore-grid .pc-collection[data-collection-shape="rectangle"]::after {
+    left:8px;
+    right:8px;
+    bottom:8px;
+    font-size:12px;
+    overflow-wrap:anywhere;
+    text-shadow:0 1px 5px #000,0 1px 8px #000;
+  }
+  /* Use genuine adjacent historical sections as a spread only when both
+     exist. Hidden owners stay hidden; other sections retain full width. */
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell:has(> .pc-sheet-history:not([hidden])):has(> .pc-sheet-stories:not([hidden])) > .pc-sheet-history:not([hidden]) {
+    grid-column:1;
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell:has(> .pc-sheet-history:not([hidden])):has(> .pc-sheet-stories:not([hidden])) > .pc-sheet-stories:not([hidden]) {
+    grid-column:2;
+    padding-left:18px;
+    border-left:1px solid var(--pc-magazine-rule);
+  }
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    .pc-sheet-shell > :is(.pc-sheet-history,.pc-sheet-stories,.pc-sheet-before-after,.pc-sheet-news,.pc-sheet-reading,.pc-sheet-language,.pc-sheet-learning,.pc-sheet-sources):not([hidden]) {
+    min-width:0;
+    margin-top:10px;
+    padding-top:18px;
+  }
+}
+/* Wider covers must gain height rather than crop away documentary context.
+   The sticky controller measures this natural geometry before pinning.
+   Preserve the canonical focal point and cover policy, and the pinned height. */
+@media (min-width:900px) {
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct:not(.is-original-photo-pinned)
+    .pc-heading-hero.has-photo-source:not(.is-collapsed) {
+    aspect-ratio:5 / 2;
+    height:auto;
+  }
+}
+/* Compact one-column reading on phones, preserving the original media order. */
+@media (max-width:739px) {
+  body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct
+    :is(.pc-sheet-intro,.pc-sheet-canonical-about) #pcDesc {
+    font-size:19px;
+    line-height:1.5;
+  }
+}

@@ -37,3 +37,62 @@ test('eleven historical By fullquizzes have loadable set_id and exact QuizCard r
   }
  }
 });
+
+test('canonical quiz startup and summaries do not await unrelated set files; legacy fallback survives', async () => {
+ const source = fs.readFileSync('js/quizzes.js','utf8');
+ const calls = [];
+ const payloads = {
+  'data/quiz/manifest.json': {files:['legacy.json'],sets:[
+   {targetId:'selected',file:'selected.json',set_id:'s2',order:2},
+   {targetId:'selected',file:'selected.json',set_id:'s2',order:99},
+   {targetId:'selected',file:'selected.json',set_id:'s1',order:1},
+   {targetId:'compact',file:'compact.json'},
+   {targetId:'unrelated',file:'unrelated.json'}
+  ]},
+  'compact.json': {sets:[{set_id:'c1'},{set_id:'c2'}]},
+  'unrelated.json': {sets:[{set_id:'u1'}]},
+  'legacy.json': [{targetId:'old',question:'Legacy'}]
+ };
+ const win = {};
+ const storage = {getItem:key=>key==='hg_quiz_sets_v1' ? JSON.stringify({s1:{completed:true}}) : null};
+ const fetchMock = async url => {
+  const file = new URL(url).pathname.slice(1);
+  calls.push(file);
+  assert.ok(Object.hasOwn(payloads,file),'Unexpected request '+file);
+  return {ok:true,json:async()=>payloads[file]};
+ };
+ new Function('window','document','localStorage','fetch',source)(win,{baseURI:'https://example.test/'},storage,fetchMock);
+ const engine=win.QuizEngine;
+ assert.equal(await engine.hasManifestTarget('selected'),true);
+ const [selected,compact] = await Promise.all([engine.getTargetSummary('selected'),engine.getTargetSummary('compact')]);
+ assert.equal(selected.mode,'sets');
+ assert.equal(selected.totalSets,2);
+ assert.equal(selected.completedSets,1);
+ assert.equal(compact.totalSets,2);
+ assert.deepEqual(calls,['data/quiz/manifest.json','compact.json']);
+ const messages=[];
+ engine.init({getPlaceById:id=>({id,name:id}),getVisited:()=>({}),showToast:m=>messages.push(m)});
+ await engine.start('selected');
+ assert.match(messages[0],/Lås opp/);
+ assert.deepEqual(calls,['data/quiz/manifest.json','compact.json']);
+ assert.equal(await engine.hasManifestTarget('old'),false);
+ assert.equal((await engine.getTargetSummary('old')).mode,'legacy');
+ assert.equal(calls.filter(x=>x==='data/quiz/manifest.json').length,1);
+ assert.equal(calls.filter(x=>x==='compact.json').length,1);
+ assert.ok(calls.includes('unrelated.json'));
+});
+
+test('MapView starts canonical set target without global warmup', async () => {
+ const source=fs.readFileSync('js/views/MapView.js','utf8');
+ let resolveStarted;
+ const started=new Promise(resolve=>{resolveStarted=resolve;});
+ const requests=[];
+ const win={
+  fetch:async input=>{requests.push(input);throw Error('Unexpected global warmup');},
+  QuizEngine:{hasManifestTarget:async id=>id==='selected',start:async id=>resolveStarted(id)}
+ };
+ new Function('window','document',source)(win,{body:{classList:{add(){},remove(){}}}});
+ assert.equal(win.HGMapView.openQuiz('selected'),true);
+ assert.equal(await started,'selected');
+ assert.deepEqual(requests,[]);
+});
