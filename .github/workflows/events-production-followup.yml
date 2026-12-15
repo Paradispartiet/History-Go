@@ -1,0 +1,60 @@
+name: Events production follow-up
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/runtime/events-all.json'
+      - 'data/events/**'
+      - 'scripts/verify-events-production.mjs'
+      - '.github/workflows/events-production-followup.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/events-production-followup.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: events-production-followup-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-events-production.mjs
+      - name: Recheck public data after publication
+        run: |
+          set -euo pipefail
+          mkdir -p events-production-attempts
+          for attempt in 1 2 3; do
+            node scripts/verify-events-production.mjs --live
+            cp events-production-review.json "events-production-attempts/attempt-${attempt}.json"
+            if node -e 'process.exit(JSON.parse(require("fs").readFileSync("events-production-review.json","utf8")).status === "exact" ? 0 : 1)'; then
+              echo "Public data matches the checked-out snapshot."
+              break
+            fi
+            if [ "$attempt" != 3 ] && [ "${{ github.event_name }}" != "pull_request" ]; then sleep 90; else break; fi
+          done
+      - name: Summarize result
+        if: always()
+        run: |
+          node --input-type=module -e '
+            import {readFileSync,appendFileSync} from "node:fs";
+            const r=JSON.parse(readFileSync("events-production-review.json","utf8"));
+            const a=r.checks[0];
+            const summary=["## Events public data","", "Status: **"+r.status+"**", "", "Expected: "+r.expected_events, "Public: "+(a.actual??"unavailable"), "Exact places: "+r.exact_places+"/"+r.expected_places, "", "Snapshot: "+r.expected_commit].join("\n");
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+"\n");
+            if(r.status!=="exact")console.log("::warning::Public data has not yet been verified against this snapshot.");
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: events-production-followup
+          path: |
+            events-production-review.json
+            events-production-attempts/*.json
+          retention-days: 30
