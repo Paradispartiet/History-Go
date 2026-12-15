@@ -525,7 +525,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
  if(!own(w.agents,actorId)||w.agents[actorId].kind!=='npc'||!int(week)||!int((week+1)*10080))throw Error('Invalid social week');
  const from=week*10080,to=from+10080;
  if(w.archive&&from<w.archive.throughMinute)throw Error('Restore archived calendar history before reviewing this week');
- const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],tentative:[],occupiedMinutes:0,socialMinutes:0,workMinutes:0,restMinutes:0,travelMinutes:0,unallocatedMinutes:1440,spentOre:0,reservedOre:0}));
+ const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],tentative:[],occupiedMinutes:0,socialMinutes:0,familyMinutes:0,workMinutes:0,restMinutes:0,travelMinutes:0,unallocatedMinutes:1440,spentOre:0,reservedOre:0}));
  const bookings=new Map(w.bookings.map(b=>[b.id,b]));
  const people=new Map();
  function person(id){
@@ -547,6 +547,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
    else if(e.kind==='rest'||e.kind==='work-break')day.restMinutes+=minutes;
    if(social){
     day.socialMinutes+=minutes;
+    if(e.kind==='family-visit')day.familyMinutes+=minutes;
     for(const id of participants){const p=context(id,e.kind);if(l.status==='completed')p.completedSharedMinutes+=minutes;else p.bookedSharedMinutes+=minutes;}
    }
    const priceOre=start===l.start?l.priceOre:0;
@@ -570,7 +571,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
   if(day.occupiedMinutes>1440||!int(day.occupiedMinutes))throw Error('Overlapping personal calendar');
   day.unallocatedMinutes=1440-day.occupiedMinutes;
  }
- const keys=['occupiedMinutes','socialMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
+ const keys=['occupiedMinutes','socialMinutes','familyMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
  const totals=Object.fromEntries(keys.map(k=>[k,days.reduce((n,d)=>n+d[k],0)]));
  if(!Object.values(totals).every(int))throw Error('Unsafe social week totals');
  return {synthetic:true,actorId,week,asOfMinute:now,days,network,family:familyNetwork(s,actorId),totals,scope:'calendar-derived time and personal debits; unallocated time is not inferred to be solitude; tentative invitations are not bookings'};
