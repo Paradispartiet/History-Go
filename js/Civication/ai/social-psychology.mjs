@@ -165,7 +165,7 @@ export function observeHostedDinner(s,actorId,event,leg){
 // simulated willingness and its own independently affordable reservation.
 function workplacePolicy(p){
  const q=p?.socialPolicy?.workplace;
- return enabled(p)&&q?.synthetic===true&&typeof q.teamId==='string'&&q.teamId.trim()&&Array.isArray(q.dinnerEventIds)&&q.dinnerEventIds.every(x=>typeof x==='string'&&x.trim())&&new Set(q.dinnerEventIds).size===q.dinnerEventIds.length&&p.economyPolicy?.work?.continuousShift===true?q:null;
+ return enabled(p)&&q?.synthetic===true&&typeof q.teamId==='string'&&q.teamId.trim()&&Array.isArray(q.dinnerEventIds)&&q.dinnerEventIds.every(x=>typeof x==='string'&&x.trim())&&new Set(q.dinnerEventIds).size===q.dinnerEventIds.length&&(q.dinnerWeekdays===undefined||Array.isArray(q.dinnerWeekdays)&&q.dinnerWeekdays.length>0&&new Set(q.dinnerWeekdays).size===q.dinnerWeekdays.length&&q.dinnerWeekdays.every(d=>Number.isSafeInteger(d)&&d>=0&&d<7))&&(q.weeklyTraditions===undefined||typeof q.weeklyTraditions==='boolean')&&p.economyPolicy?.work?.continuousShift===true?q:null;
 }
 function coworkers(s,a,b){
  const p=s.profiles[a],q=s.profiles[b],x=workplacePolicy(p),y=workplacePolicy(q);
@@ -202,6 +202,32 @@ export function observeCoworkers(s){
  }
 }
 
+// 9D-20: derive a weekday custom from matching completed directional evidence.
+// A custom is a preference, not a future reservation or friendship status.
+export function weeklyColleagueTraditions(s,id){
+ requireSocial(s);
+ const p=workplacePolicy(s.profiles[id]),now=s.calendar.minute,day=Math.floor(now/DAY),week=Math.floor(day/7);
+ if(!p||p.weeklyTraditions!==true)return [];
+ const rows=[];
+ for(const other of Object.keys(s.profiles).sort(cmp)){
+  if(other===id||!coworkers(s,id,other)||workplacePolicy(s.profiles[other]).weeklyTraditions!==true)continue;
+  const reciprocal=new Set((s.social.edges[pair(other,id)]?.events??[]).filter(e=>e.kind==='colleague-dinner').map(e=>JSON.stringify([e.id,e.minute])));
+  const days=new Map();
+  for(const e of s.social.edges[pair(id,other)]?.events??[]){
+   if(e.kind!=='colleague-dinner'||!Number.isSafeInteger(e.minute)||e.minute<0||e.minute>now||e.minute<now-28*DAY||!reciprocal.has(JSON.stringify([e.id,e.minute])))continue;
+   const d=Math.floor(e.minute/DAY);
+   days.set(d,Math.max(days.get(d)??0,e.minute));
+  }
+  for(let weekday=0;weekday<7;weekday++){
+   if(p.dinnerWeekdays&&!p.dinnerWeekdays.includes(weekday)||workplacePolicy(s.profiles[other]).dinnerWeekdays&&!workplacePolicy(s.profiles[other]).dinnerWeekdays.includes(weekday))continue;
+   const matching=[...days.keys()].filter(d=>d%7===weekday).sort((a,b)=>b-a),last=matching[0];
+   if(last===undefined||!days.has(last-7)||week-Math.floor(last/7)>1)continue;
+   let completedWeeks=2;while(days.has(last-completedWeeks*7))completedWeeks++;
+   rows.push({partnerId:other,weekday,completedWeeks,lastMinute:days.get(last),due:day===last+7,status:'possible-not-reserved'});
+  }
+ }
+ return rows;
+}
 function coworkerRoute(w,id,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&w.agents[id].modes.includes(r.mode)&&Number.isSafeInteger(r.minutes)&&r.minutes>0&&Number.isSafeInteger(r.costOre)&&r.costOre>=0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
 }
@@ -214,8 +240,9 @@ export function planColleagueDinners(s){
  }
  for(const a of ids){
   const x=returns.get(a),p=s.profiles[a];
-  if(!x||used.has(a))continue;
-  const partners=ids.filter(b=>b!==a&&!used.has(b)&&coworkers(s,a,b)&&returns.get(b)?.from===x.from&&returns.get(b)?.start===x.start&&(s.social.edges[pair(a,b)]?.events??[]).some(e=>e.kind==='coworker'&&e.minute<day*DAY)&&(s.social.edges[pair(b,a)]?.events??[]).some(e=>e.kind==='coworker'&&e.minute<day*DAY)&&!(s.social.edges[pair(a,b)]?.events??[]).some(e=>e.kind==='colleague-dinner'&&e.minute>=(day-1)*DAY)&&rating(s,a,b,'initiate')>=p.socialPolicy.threshold&&rating(s,b,a,'reply')>=s.profiles[b].socialPolicy.threshold).sort((b,c)=>relationship(s,a,c).trust-relationship(s,a,b).trust||cmp(b,c));
+  if(!x||used.has(a)||workplacePolicy(p).dinnerWeekdays&&!workplacePolicy(p).dinnerWeekdays.includes(day%7))continue;
+  const due=new Set(weeklyColleagueTraditions(s,a).filter(t=>t.due).map(t=>t.partnerId));
+  const partners=ids.filter(b=>b!==a&&!used.has(b)&&coworkers(s,a,b)&&(!workplacePolicy(s.profiles[b]).dinnerWeekdays||workplacePolicy(s.profiles[b]).dinnerWeekdays.includes(day%7))&&returns.get(b)?.from===x.from&&returns.get(b)?.start===x.start&&(s.social.edges[pair(a,b)]?.events??[]).some(e=>e.kind==='coworker'&&e.minute<day*DAY)&&(s.social.edges[pair(b,a)]?.events??[]).some(e=>e.kind==='coworker'&&e.minute<day*DAY)&&!(s.social.edges[pair(a,b)]?.events??[]).some(e=>e.kind==='colleague-dinner'&&e.minute>=(day-1)*DAY)&&rating(s,a,b,'initiate')>=p.socialPolicy.threshold&&rating(s,b,a,'reply')>=s.profiles[b].socialPolicy.threshold).sort((b,c)=>Number(due.has(c))-Number(due.has(b))||relationship(s,a,c).trust-relationship(s,a,b).trust||cmp(b,c));
   for(const b of partners){
    const y=returns.get(b),q=s.profiles[b],base={...s.calendar,legs:s.calendar.legs.filter(l=>l.id!==x.id&&l.id!==y.id)};
    const options=workplacePolicy(p).dinnerEventIds.filter(e=>workplacePolicy(q).dinnerEventIds.includes(e)).sort(cmp);
