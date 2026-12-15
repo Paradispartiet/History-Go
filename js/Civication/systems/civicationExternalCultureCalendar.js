@@ -80,7 +80,7 @@ function placeCardPreview(rows,placeId,today){
  for(const e of rows){
   if(!e||e.place_id!==placeId||e.status!=="venue_candidate_only"||e.canonical_event_id!==null||e.appointment_allowed!==false||!text(e.external_event_id)||seen.has(e.external_event_id)||!text(e.title)||!day(e.date)||e.date<today||!https(e.source_url)||!["planlagt","utsolgt"].includes(e.event_status))continue;
   seen.add(e.external_event_id);
-  out.push(Object.freeze({id:e.external_event_id,title:e.title,venue:e.venue,date:e.date,timeLabel:clock(e.time)?e.time+(clock(e.endTime)&&e.endTime>e.time?"–"+e.endTime:""):"Klokkeslett hos arrangør",priceLabel:priceLabel(e),statusLabel:e.event_status==="utsolgt"?"Utsolgt ved kildekontroll":"Billettstatus ikke kontrollert",sourceUrl:e.source_url,sourceChecked:e.source_checked,priceNote:e.priceNote??null,timeNote:e.timeNote??null,previewOnly:true,appointmentAllowed:false}));
+  out.push(Object.freeze({id:e.external_event_id,placeId:e.place_id,title:e.title,venue:e.venue,date:e.date,timeLabel:clock(e.time)?e.time+(clock(e.endTime)&&e.endTime>e.time?"–"+e.endTime:""):"Klokkeslett hos arrangør",priceLabel:priceLabel(e),statusLabel:e.event_status==="utsolgt"?"Utsolgt ved kildekontroll":"Billettstatus ikke kontrollert",sourceUrl:e.source_url,sourceChecked:e.source_checked,priceNote:e.priceNote??null,timeNote:e.timeNote??null,previewOnly:true,appointmentAllowed:false}));
  }
  return Object.freeze(out.sort((a,b)=>a.date.localeCompare(b.date)||a.timeLabel.localeCompare(b.timeLabel)||a.id.localeCompare(b.id)));
 }
