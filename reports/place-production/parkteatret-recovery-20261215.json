@@ -10758,5 +10758,148 @@
     "activation": false,
     "readbackIdentical": true,
     "next": "Obtain licensed image bytes and independent frontImage; audit existing QuizCard and source coordinate authority; materialize remaining content, then register manifest and regenerate derived data before consolidated testing."
+  },
+  "phase165": {
+    "date": "2026-12-15",
+    "status": "fagverk_materialized_in_unregistered_place_owner",
+    "baseBlob": "731c8f307118c7dad7e1bd78d2e7e7b25edc911b",
+    "placeSource": {
+      "path": "data/places/musikk/oslo/places_musikk/parkteatret.json",
+      "commit": "c9a47c748d27eca3c53dac4c49354823e4fb6cfa",
+      "blob": "55a7ea4b6fdbbc9054cc1291f8bfa0f1628c141f",
+      "readbackIdentical": true
+    },
+    "fagverk": {
+      "level": "standard",
+      "sections": 4,
+      "lenses": 4,
+      "questions": 5,
+      "concepts": 7,
+      "observableTraces": 2,
+      "sourceCount": 5,
+      "legacyPlaceTopicIds": [
+        "em_musikk_scene_klubb_livekultur",
+        "em_musikk_rom_akustikk_lydlandskap",
+        "em_musikk_publikum_fellesskap"
+      ],
+      "scientificTopicIds": [
+        "em_musikk_vit_kildekritikk_musikkhistorie",
+        "em_musikk_vit_live_rom_akustikk_spatialitet",
+        "em_musikk_vit_scener_festivaler_okologi"
+      ],
+      "chapterIds": [
+        "historisk-musikkvitenskap-historiografi",
+        "institusjoner-okonomi-politikk-offentlighet"
+      ],
+      "chapterNote": "Two chapter IDs copied from existing Rockefeller and Blå references; exact third chapter ID not inferred. Formal Fagverk audit pending.",
+      "paragraphClaimMap": [
+        {
+          "paragraph": 1,
+          "claimIds": [
+            "pt_recovery_c02",
+            "pt_recovery_c07",
+            "pt_recovery_c08",
+            "pt_recovery_c11",
+            "pt_recovery_c12",
+            "pt_recovery_c13",
+            "pt_recovery_c39"
+          ],
+          "sourceUrls": [
+            "https://oslobyleksikon.no/side/Parkteatret",
+            "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene",
+            "https://www.parkteatret.no/om-parkteateret"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        },
+        {
+          "paragraph": 2,
+          "claimIds": [
+            "pt_recovery_c16",
+            "pt_recovery_c27",
+            "pt_recovery_c35",
+            "pt_recovery_c41"
+          ],
+          "sourceUrls": [
+            "https://www.parkteatret.no/om-parkteateret",
+            "https://www.parkteatret.no/booking-utleie"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        },
+        {
+          "paragraph": 3,
+          "claimIds": [
+            "pt_recovery_c32",
+            "pt_recovery_c33",
+            "pt_recovery_c34",
+            "pt_recovery_c36"
+          ],
+          "sourceUrls": [
+            "https://kulturrom.no/2025/11/19/parkteatret-scene/"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        },
+        {
+          "paragraph": 4,
+          "claimIds": [
+            "pt_recovery_c14",
+            "pt_recovery_c18"
+          ],
+          "sourceUrls": [
+            "https://www.parkteatret.no/om-parkteateret",
+            "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene",
+            "https://www.parkteatret.no/booking-utleie"
+          ],
+          "analysisBoundary": "Methods and questions are analysis, not observed or measured outcomes."
+        }
+      ],
+      "sourceModules": [
+        {
+          "name": "historisk_musikkvitenskap_historiografi",
+          "sha": "1404f2546e2c392741488aab2a24e466743eee8a"
+        },
+        {
+          "name": "framforing_praksis_samspill",
+          "sha": "f37fd11f2d7dd0a1c374c05720299009e18efed2"
+        },
+        {
+          "name": "institusjoner_okonomi_politikk_offentlighet",
+          "sha": "52c3a7126b297f8b99906d70c7343e311440e941"
+        }
+      ]
+    },
+    "sourceReadback": [
+      "https://oslobyleksikon.no/side/Parkteatret",
+      "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene",
+      "https://www.parkteatret.no/om-parkteateret",
+      "https://kulturrom.no/2025/11/19/parkteatret-scene/",
+      "https://www.parkteatret.no/booking-utleie"
+    ],
+    "assets": {
+      "downloadAttempt": "curl exit 6 DNS failure",
+      "imageImported": false,
+      "additionalLandscapeCandidate": {
+        "source": "https://commons.wikimedia.org/wiki/File:Parkteatret-oslo.jpg",
+        "creator": "GAD",
+        "license": "CC BY-SA 3.0",
+        "dimensions": [
+          700,
+          467
+        ],
+        "sha1": "8f2dc7be845f8013ab4cbd8949230e10bcf6a367",
+        "bytesVerified": false
+      },
+      "frontImage": "independent source pending",
+      "quizCard": "default branch code search returned no hits; absence not proven; full asset tree/runtime mapping required"
+    },
+    "collections": {
+      "people": "hold existing identities and portrait evidence",
+      "brands": "reuse parkteatret; logo bytes and relation still unverified",
+      "objects": "hold inventory identity and images",
+      "productions": "20 track and 9 release text candidates retained; no new IDs or images"
+    },
+    "formalTestsRun": false,
+    "manifestRegistered": false,
+    "activation": false,
+    "next": "Sync factuality metadata snapshot with externalLinks, confirm Fagverk chapter wiring, obtain media via accessible transfer, audit QuizCard path and runtime, then register and regenerate."
   }
 }
