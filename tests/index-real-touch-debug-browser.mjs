@@ -46,9 +46,9 @@ async function exerciseOverviewLayer(page) {
      api.setMarkerMode(mode);
      api.getMap().jumpTo({center:[10.7522,59.921],zoom,pitch:0,bearing:0});
     },{mode,zoom});
-    // setMarkerMode redraws the GeoJSON source asynchronously. Measure only
-    // after its tiles are loaded, and return the successful sample itself:
-    // a separate evaluate can otherwise land in an intervening worker update.
+    // setMarkerMode redraws the GeoJSON source asynchronously. Require two
+    // consecutive nonempty rendered samples at the requested mode and zoom.
+    // Global source loading is diagnostic only: unrelated tile work can remain pending.
     // page.evaluate awaits the entire async polling loop. An async predicate
     // in waitForFunction can be treated as a truthy Promise before it resolves.
     const rendered=await page.evaluate(async ({layer,zoom,mode})=>{
@@ -61,7 +61,7 @@ async function exerciseOverviewLayer(page) {
       const layerExists=!!map.getLayer(layer),moving=map.isMoving();
       try{
        loaded=!!map.getSource('hg-places')&&map.isSourceLoaded('hg-places');
-       if(activeMode===mode&&layerExists&&loaded&&!moving&&Math.abs(actualZoom-zoom)<=0.01){
+       if(activeMode===mode&&layerExists&&!moving&&Math.abs(actualZoom-zoom)<=0.01){
         count=map.queryRenderedFeatures(undefined,{layers:[layer]}).filter(f=>Boolean(f.properties?.id)).length;
        }
       }catch(error){last.error=String(error);}
