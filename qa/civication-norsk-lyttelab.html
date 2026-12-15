@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Civication – norsk lyttelaboratorium</title>
+<style>
+:root{color-scheme:dark;background:#111;color:#eee;font:17px/1.55 system-ui,sans-serif}body{max-width:850px;margin:0 auto;padding:24px}h1{font-size:1.6rem}h2{font-size:1.1rem}p{margin:.6em 0}button,select{font:inherit;color:inherit;background:#262626;border:1px solid #666;border-radius:8px;padding:10px;min-height:44px}button:disabled{opacity:.45}button:focus-visible,select:focus-visible{outline:2px solid #fff}label{display:block;margin:12px 0}select{max-width:100%}.sample{border-top:1px solid #555;padding:16px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}small{color:#bbb}#status{min-height:1.5em}textarea{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:#222;border:1px solid #666;min-height:6em}
+</style>
+</head>
+<body>
+<h1>Norsk lyttelaboratorium</h1>
+<p>Prøvelytt samme tekst med forskjellige norske systemstemmer. Dette er en avgrenset QA-side, ikke en ny talesyntesemodell eller en publisert lydbok.</p>
+<p><small>Ingen mikrofon, konto eller lydfil. Ingen automatisk tale. Nettleseren kan bruke en ekstern taletjeneste dersom en ikke-lokal stemme velges. Velg lokal stemme for enhetsbasert prøve.</small></p>
+<label>Fortellerstemme <select id="voice"><option value="">Automatisk bokmål</option></select></label>
+<label>Tempo <select id="rate"><option value="0.95">0,95×</option><option value="1.15" selected>1,15×</option><option value="1.35">1,35×</option></select></label>
+<div class="actions"><button id="stop" type="button">Stopp</button><button id="refresh" type="button">Oppdater stemmeliste</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="samples"></div>
+<h2>Notater til neste forbedring</h2>
+<label>Hvilken stemme og hvilke uttalefeil hørte du?<textarea id="notes" placeholder="For eksempel: for lys u, svak d, tykk L, fallende setningsmelodi."></textarea></label>
+<button id="export" type="button">Lagre lokal lytterapport</button>
+<p><small>Vurderingene blir liggende i denne siden til du eksporterer dem. Ingen rapport sendes automatisk.</small></p>
+<script>
+"use strict";
+const corpus = [
+ {id:"u",focus:"U-lyd og kontrast",text:"Ute i gangen står en gul stol. Du snur deg mot døren. Det er fullt i rommet, men ute er det rolig."},
+ {id:"d",focus:"D og tydelige konsonanter",text:"Du hadde en avtale med David. Det var din tur til å rydde bordet. Deretter gikk dere videre til neste oppgave."},
+ {id:"l",focus:"L og naturlig østnorsk klang",text:"Lene legger en liten lapp på bordet. Hun løfter blikket. Klokka er snart halv elleve, og alle er klare."},
+ {id:"lukt",focus:"Lukt eller lokt – A/B",text:"Det er en svak lukt i rommet. Du kjenner lukten igjen, men vet ikke hvor den kommer fra.",alternative:"Det er en svak lokt i rommet. Du kjenner lokten igjen, men vet ikke hvor den kommer fra."},
+ {id:"melodi",focus:"Spørsmål, påstand og betoning",text:"Kommer du inn et øyeblikk? Det er ikke noe alvorlig. Men vi må snakke om det som skjedde i går. Hva synes du vi skal gjøre?"},
+ {id:"dialog",focus:"Sammenhengende fortelling",text:"Du kommer inn på arbeidsplassen litt før ni. Kari står ved vinduet. Hun snur seg og sier: «God morgen. Har du tid til en prat?» Du setter fra deg vesken og går bort til henne."},
+ {id:"valg",focus:"Presise svaralternativer",text:"Alternativ A. Du spør hva som har skjedd. Alternativ B. Du ber om å få snakke senere. Alternativ C. Du går rett videre til arbeidsoppgaven."},
+ {id:"tall",focus:"Tall, klokkeslett og navn",text:"Klokka er 08.45. Du skal møte Mariam på Deichman klokka 12.30. Du har 275 kroner igjen og må være tilbake før klokka 15."}
+];
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+const supported=!!synth && typeof window.SpeechSynthesisUtterance==="function";
+let generation=0,active=null;
+const trials=[];
+function rank(v){return /^nb(?:[-_]|$)/i.test(v.lang)?0:/^no(?:[-_]|$)/i.test(v.lang)?1:2;}
+function voices(){
+ const seen=new Set();
+ return (synth?.getVoices()||[]).filter(v=>v.voiceURI&&/^(nb|no|nn)(?:[-_]|$)/i.test(v.lang))
+ .sort((a,b)=>rank(a)-rank(b)||Number(!!b.localService)-Number(!!a.localService)||Number(!!b.default)-Number(!!a.default)||a.voiceURI.localeCompare(b.voiceURI))
+ .filter(v=>{if(seen.has(v.voiceURI))return false;seen.add(v.voiceURI);return true;});
+}
+function refresh(){
+ const previous=$("voice").value;
+ $("voice").replaceChildren(new Option("Automatisk bokmål",""));
+ for(const v of voices())$("voice").add(new Option(v.name+" · "+v.lang+" · "+(v.localService?"lokal":"ikke-lokal"),v.voiceURI));
+ if(voices().some(v=>v.voiceURI===previous))$("voice").value=previous;
+ if(!active)$("status").textContent=!supported?"Talesyntese er ikke tilgjengelig.":voices().length+" norske stemmer tilgjengelig.";
+}
+function stop(){
+ generation++; active=null;
+ if(supported)synth.cancel();
+ $("status").textContent="Stoppet.";
+}
+function play(sample,variant){
+ if(!supported)return;
+ stop();
+ const token=generation;
+ const list=voices(),voice=list.find(v=>v.voiceURI===$("voice").value)||list[0];
+ const text=variant==="B"?sample.alternative:sample.text;
+ if(!text)return;
+ const u=new SpeechSynthesisUtterance(text);
+ if(voice)u.voice=voice;
+ u.lang=voice?.lang||"nb-NO";u.rate=Number($("rate").value);u.pitch=1;
+ const trial={sample:sample.id,variant,voice:voice?.name||"Systemstandard",voiceURI:voice?.voiceURI||"",language:u.lang,local:voice?!!voice.localService:null,rate:u.rate,completed:false,rating:null};
+ active=u;
+ $("status").textContent="Leser: "+sample.focus+" · "+trial.voice+" · "+u.rate+"×";
+ u.onend=()=>{if(token!==generation)return;active=null;trial.completed=true;trials.push(trial);$("status").textContent="Ferdig. Vurder prøven under.";};
+ u.onerror=()=>{if(token!==generation)return;active=null;$("status").textContent="Kunne ikke lese prøven. Velg en annen stemme.";};
+ try{synth.speak(u);}catch{active=null;$("status").textContent="Kunne ikke starte talesyntese.";}
+}
+for(const sample of corpus){
+ const section=document.createElement("section");section.className="sample";
+ const title=document.createElement("h2");title.textContent=sample.focus;
+ const text=document.createElement("p");text.textContent=sample.text;
+ const actions=document.createElement("div");actions.className="actions";
+ for(const [variant,label] of sample.alternative?[["A","A · original"],["B","B · uttalekorreksjon"]]:[["A","Lytt"]]){
+  const button=document.createElement("button");button.type="button";button.textContent=label;button.disabled=!supported;button.addEventListener("click",()=>play(sample,variant));actions.append(button);
+ }
+ const rating=document.createElement("div");rating.className="actions";
+ for(const [score,label] of [[1,"1 · unaturlig"],[2,"2"],[3,"3"],[4,"4"],[5,"5 · naturlig"]]){
+  const button=document.createElement("button");button.type="button";button.textContent=label;
+  button.addEventListener("click",()=>{const trial=[...trials].reverse().find(t=>t.sample===sample.id);if(!trial){$("status").textContent="Lytt til hele prøven først.";return;}trial.rating=score;$("status").textContent="Vurdering "+score+"/5 lagret lokalt for "+sample.focus+" ("+trial.variant+").";});
+  rating.append(button);
+ }
+ section.append(title,text,actions,rating);$("samples").append(section);
+}
+$("stop").addEventListener("click",stop);
+$("refresh").addEventListener("click",refresh);
+$("export").addEventListener("click",()=>{
+ const data={schemaVersion:1,source:"browser-system-voice",trials,notes:$("notes").value};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download="civication-lytterapport.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+synth?.addEventListener("voiceschanged",refresh);
+window.addEventListener("pagehide",stop);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+refresh();
+</script>
+</body>
+</html>
