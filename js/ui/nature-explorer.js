@@ -147,6 +147,7 @@ const faunaFactProfiles={
   },
   "emne_fauna_sandflyndre": {
     "latin": "Limanda limanda",
+    "size": "Opptil 40 cm / ca. 1 kg; sjelden over 30 cm",
     "distribution": "Fra Biscaya til Kvitsjøen, særlig grunne områder med sand- eller bløtbunn.",
     "biologySource": "https://snl.no/sandflyndre",
     "distributionSource": "https://snl.no/sandflyndre",
@@ -154,6 +155,7 @@ const faunaFactProfiles={
   },
   "emne_fauna_skrubbe": {
     "latin": "Platichthys flesus",
+    "size": "Opptil 60 cm / 4 kg; sjelden over 30 cm",
     "distribution": "Østlige atlantiske farvann fra Svartehavet til Kvitsjøen. Unge fisk kan oppholde seg i elver.",
     "biologySource": "https://snl.no/skrubbe",
     "distributionSource": "https://snl.no/skrubbe",
@@ -220,7 +222,7 @@ const faunaFactProfiles={
   },
   "emne_fauna_makrell": {
     "latin": "Scomber scombrus",
-    "size": "Ca. 65–70 cm / 3,5 kg",
+    "size": "Opptil 65 cm / 3,5 kg (HI)",
     "lifespan": "Sjelden over 25 år",
     "distribution": "Nordøst-Atlanteren; beitevandring til Norskehavet og nordlige farvann.",
     "diet": "Dyreplankton, krill og fiskelarver samt småfisk.",
