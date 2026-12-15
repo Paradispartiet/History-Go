@@ -122,6 +122,11 @@
       profileName.style.color = profile.color;
     }
 
+    const openPersonal = document.getElementById("hgPersonalProfileDialog");
+    if (openPersonal && openPersonal.dataset.personalOwner !== personalOwner()) {
+      if (openPersonal.open) openPersonal.close();
+      else openPersonal.remove();
+    }
     renderPersonalButton(profile);
     const sub = document.querySelector(".profile-sub");
     if (sub) {
@@ -237,11 +242,13 @@
     const dialog = document.createElement("dialog");
     dialog.id = "hgPersonalProfileDialog";
     dialog.className = "hg-personal-profile-dialog";
+    dialog.dataset.personalOwner = owner;
     dialog.setAttribute("aria-labelledby", "hgPersonalProfileTitle");
     dialog.innerHTML = `
       <header class="hg-personal-popup-head"><h2 id="hgPersonalProfileTitle"></h2><button type="button" data-personal-close aria-label="Lukk profil">×</button></header>
       <div class="hg-personal-popup-avatar"><span class="hg-personal-avatar" data-popup-avatar aria-hidden="true"></span><span data-popup-subtitle></span></div>
-      <form data-personal-form>
+      <section data-personal-view><p data-view-bio></p><p data-view-interests></p><div data-view-badges class="hg-personal-view-badges"></div><button type="button" class="hg-profile-save" data-personal-edit>Rediger profil</button></section>
+      <form data-personal-form hidden>
         <label class="hg-profile-field">Profilbilde<input type="file" accept="image/png,image/jpeg,image/webp" data-personal-photo></label>
         <button type="button" data-personal-remove>Fjern bilde</button>
         <label class="hg-profile-field">Om meg<textarea data-personal-bio maxlength="280" rows="3"></textarea></label>
@@ -263,6 +270,34 @@
     const status = dialog.querySelector("[data-personal-status]");
     bio.value = current.bio;
     interests.value = current.interests;
+    const view = /** @type {HTMLElement} */ (dialog.querySelector("[data-personal-view]"));
+    const form = /** @type {HTMLFormElement} */ (dialog.querySelector("[data-personal-form]"));
+    const bioView = /** @type {HTMLElement} */ (dialog.querySelector("[data-view-bio]"));
+    const interestsView = /** @type {HTMLElement} */ (dialog.querySelector("[data-view-interests]"));
+    bioView.textContent = current.bio;
+    bioView.hidden = !current.bio;
+    interestsView.textContent = current.interests;
+    interestsView.hidden = !current.interests;
+    const viewBadges = dialog.querySelector("[data-view-badges]");
+    for (const id of current.featured) {
+      const badge = earned.find(row => row.id === id);
+      if (!badge) continue;
+      const item = document.createElement("span");
+      if (badge.image) {
+        const img = document.createElement("img");
+        img.src = badge.image; img.alt = "";
+        img.addEventListener("error", () => img.remove(), {once:true});
+        item.appendChild(img);
+      }
+      const label = document.createElement("span"); label.textContent = badge.name; item.appendChild(label);
+      viewBadges.appendChild(item);
+    }
+    dialog.querySelector("[data-personal-edit]").addEventListener("click", () => {
+      if (owner !== personalOwner()) { dialog.close(); return; }
+      view.hidden = true;
+      form.hidden = false;
+      bio.focus();
+    });
     const featuredRoot = dialog.querySelector("[data-personal-featured]");
     function renderFeatured() {
       featuredRoot.replaceChildren();
@@ -323,7 +358,7 @@
     });
     dialog.querySelector("[data-personal-form]").addEventListener("submit", event => {
       event.preventDefault();
-      if (save.disabled) return;
+      if (save.disabled || form.hidden) return;
       if (owner !== personalOwner()) {
         status.textContent = "Brukeren er endret. Lukk profilen og åpne den på nytt.";
         return;
@@ -356,6 +391,7 @@
       .hg-personal-popup-avatar{display:flex;align-items:center;gap:12px;margin:14px 0}.hg-personal-popup-avatar .hg-personal-avatar{width:90px;height:90px;font-size:1.5rem}
       .hg-personal-profile-dialog textarea{box-sizing:border-box;width:100%;border:1px solid #777;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;padding:10px;font:inherit;resize:vertical}
       .hg-personal-featured{border:0;padding:0;margin:16px 0}.hg-personal-featured legend{font-weight:700;margin-bottom:8px}.hg-personal-featured [data-personal-featured]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto}.hg-personal-featured label{display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;font-size:.85rem}.hg-personal-featured img,[data-personal-featured-strip] img{width:28px;height:28px;object-fit:contain}[data-personal-featured-strip]{display:flex;gap:5px;flex-wrap:wrap}[data-personal-featured-strip]:empty{display:none}
+      .hg-personal-profile-dialog [hidden]{display:none!important}.hg-personal-profile-dialog [data-personal-view] p{overflow-wrap:anywhere;white-space:pre-wrap}.hg-personal-view-badges{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.hg-personal-view-badges:empty{display:none}.hg-personal-view-badges>span{display:grid;justify-items:center;gap:4px;font-size:.75rem;max-width:100px;text-align:center;overflow-wrap:anywhere}.hg-personal-view-badges img{width:44px;height:44px;object-fit:contain}.hg-personal-profile-dialog [data-personal-edit]{border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
       .hg-personal-local-note{font-size:.8rem;color:#c9cdd6}.hg-personal-profile-dialog [data-personal-status]:empty{display:none}
       .hg-profile-editor-backdrop{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(10px)}
       .hg-profile-editor{width:min(520px,100%);border:1px solid rgba(255,255,255,.16);border-radius:28px;background:rgba(15,18,28,.96);box-shadow:0 30px 90px rgba(0,0,0,.45);color:#fff;padding:22px;font-family:inherit}
