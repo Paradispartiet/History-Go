@@ -65,5 +65,24 @@ function linkPlaceCards(snapshot,bindings,placePayloads){
  }
  return Object.freeze(out);
 }
-return Object.freeze({validateSnapshot,refresh,linkPlaces,linkPlaceCards});
+// Read-only PlaceCard presentation model, explicitly a preview until production
+// source approval and UI integration. Never feeds the appointment engine.
+function placeCardPreview(rows,placeId,today){
+ if(!Array.isArray(rows)||!text(placeId)||!day(today))return Object.freeze([]);
+ const priceLabel=e=>{
+  if(e.price===0)return e.priceBasis==="restricted-free"?"Gratis for angitt målgruppe":"Gratis";
+  if(money(e.price))return e.price+" kr";
+  if(money(e.priceFrom)&&money(e.priceTo)&&e.priceTo>=e.priceFrom)return e.priceFrom===e.priceTo?e.priceFrom+" kr":e.priceFrom+"–"+e.priceTo+" kr"+(e.priceFrom===0?" · avhenger av billettkategori":"");
+  if(money(e.priceFrom)&&e.priceFrom>0)return (e.priceBasis==="adult-from"?"Voksen fra ":"Fra ")+e.priceFrom+" kr";
+  return "Pris ikke oppgitt";
+ };
+ const seen=new Set(),out=[];
+ for(const e of rows){
+  if(!e||e.place_id!==placeId||e.status!=="venue_candidate_only"||e.canonical_event_id!==null||e.appointment_allowed!==false||!text(e.external_event_id)||seen.has(e.external_event_id)||!text(e.title)||!day(e.date)||e.date<today||!https(e.source_url)||!["planlagt","utsolgt"].includes(e.event_status))continue;
+  seen.add(e.external_event_id);
+  out.push(Object.freeze({id:e.external_event_id,title:e.title,venue:e.venue,date:e.date,timeLabel:clock(e.time)?e.time+(clock(e.endTime)&&e.endTime>e.time?"–"+e.endTime:""):"Klokkeslett hos arrangør",priceLabel:priceLabel(e),statusLabel:e.event_status==="utsolgt"?"Utsolgt ved kildekontroll":"Billettstatus ikke kontrollert",sourceUrl:e.source_url,sourceChecked:e.source_checked,priceNote:e.priceNote??null,timeNote:e.timeNote??null,previewOnly:true,appointmentAllowed:false}));
+ }
+ return Object.freeze(out.sort((a,b)=>a.date.localeCompare(b.date)||a.timeLabel.localeCompare(b.timeLabel)||a.id.localeCompare(b.id)));
+}
+return Object.freeze({validateSnapshot,refresh,linkPlaces,linkPlaceCards,placeCardPreview});
 });
