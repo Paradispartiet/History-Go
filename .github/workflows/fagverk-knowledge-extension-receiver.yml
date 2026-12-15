@@ -6,8 +6,20 @@ on:
       - 'scripts/register-fagverk-knowledge-extension.mjs'
       - 'scripts/review-fagverk-knowledge-extension.mjs'
       - 'tools/fagverk-knowledge-review.html'
+      - 'tools/fagverk-knowledge-review-online.html'
+      - 'tools/fagverk-editorial-web.js'
+      - 'scripts/build-fagverk-online-panel.mjs'
+      - 'tests/fagverk-online-panel-browser.mjs'
       - 'scripts/serve-fagverk-knowledge-review.mjs'
       - 'scripts/portable-fagverk-register.mjs'
+      - 'scripts/prepare-fagverk-postgres-snapshot.mjs'
+      - 'backend/sql/fagverk_editorial_v53.sql'
+      - 'backend/sql/fagverk_editorial_v55.sql'
+      - 'backend/tests/fagverk_online_rehearsal.py'
+      - 'tests/fagverk-continuation-fixture.mjs'
+      - 'backend/app/domains/fagverk_*.py'
+      - 'backend/app/api/routes/fagverk_editorial.py'
+      - 'backend/tests/fagverk_postgres_rehearsal.py'
       - 'tests/fagverk-knowledge-review-browser.mjs'
       - 'data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/**'
       - 'tests/fagverk-knowledge-extension-receiver.test.mjs'
@@ -38,10 +50,25 @@ jobs:
       - run: node --check scripts/review-fagverk-knowledge-extension.mjs
       - run: node --check scripts/serve-fagverk-knowledge-review.mjs
       - run: node --check scripts/portable-fagverk-register.mjs
+      - run: node scripts/build-fagverk-online-panel.mjs --check
+      - run: node --check tools/fagverk-editorial-web.js
       - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
   panel:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: editorial_test_only
+          POSTGRES_DB: editorial_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d editorial_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v5
         with:
@@ -50,6 +77,7 @@ jobs:
             tests
             tools
             data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
+            backend
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -59,6 +87,22 @@ jobs:
           ref: 0e2111e5be525b0c6f97b29d224d17a72c4008e7
           path: aha-generator
           persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install existing backend and prepare isolated PostgreSQL roles
+        env:
+          PGPASSWORD: editorial_test_only
+        run: |
+          set -euo pipefail
+          python -m pip install -e './backend[dev]'
+          psql -h localhost -U postgres -d editorial_test -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN;
+          CREATE ROLE history_go_backend LOGIN PASSWORD 'editorial_backend_test_only' NOINHERIT;
+          SQL
+          psql -h localhost -U postgres -d editorial_test -v ON_ERROR_STOP=1 -f backend/sql/fagverk_editorial_v53.sql
       - name: Build actual AHA extension and register it in a disposable database
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,6 +121,7 @@ jobs:
           node scripts/register-fagverk-knowledge-extension.mjs "$EXT" "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/receipt.json"
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/worklist.json"
           node -e 'const x=require(process.argv[1]);if(x.counts.products!==17||x.counts.pending!==17||x.counts.publicationReady!==0)process.exit(1);console.log(JSON.stringify(x.counts))' "$RUNNER_TEMP/kg-panel/worklist.json"
+          node scripts/portable-fagverk-register.mjs export "$RUNNER_TEMP/kg-review.sqlite" "$RUNNER_TEMP/kg-initial-archive.json"
       - name: Install isolated browser test dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/kg-browser" --no-audit --no-fund playwright@1.56.1
@@ -88,6 +133,9 @@ jobs:
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" "$RUNNER_TEMP/kg-panel/webkit-ipad-decision.json" > "$RUNNER_TEMP/kg-panel/test-decision-receipt.json"
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-review.sqlite" > "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
           node -e 'const x=require(process.argv[1]);if(x.counts.needsRevision!==1||x.counts.pending!==15||x.counts.deferred!==1||x.counts.reviewEvents!==2||x.counts.publicationReady!==0)process.exit(1);console.log(JSON.stringify(x.counts))' "$RUNNER_TEMP/kg-panel/test-worklist-after.json"
+      - name: Verify online panel against controlled API responses
+        run: |
+          KG_BROWSER_MODULES="$RUNNER_TEMP/kg-browser" node tests/fagverk-online-panel-browser.mjs "$RUNNER_TEMP/kg-panel/worklist.json" "$RUNNER_TEMP/kg-panel"
       - name: Rehearse portable register recovery with actual AHA package
         run: |
           set -euo pipefail
@@ -96,6 +144,25 @@ jobs:
           node scripts/portable-fagverk-register.mjs restore "$RUNNER_TEMP/kg-archive.json" "$RUNNER_TEMP/kg-restored.sqlite" > "$RUNNER_TEMP/kg-panel/recovery-report.json"
           node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/kg-restored.sqlite" > "$RUNNER_TEMP/kg-restored-worklist.json"
           cmp "$RUNNER_TEMP/kg-panel/test-worklist-after.json" "$RUNNER_TEMP/kg-restored-worklist.json"
+      - name: Verify actual register in PostgreSQL and FastAPI
+        env:
+          EDITORIAL_TEST_OPERATOR_URL: postgresql://postgres:editorial_test_only@localhost:5432/editorial_test
+          EDITORIAL_TEST_BACKEND_URL: postgresql://history_go_backend:editorial_backend_test_only@localhost:5432/editorial_test
+        run: |
+          set -euo pipefail
+          python backend/tests/fagverk_postgres_rehearsal.py "$RUNNER_TEMP/kg-initial-archive.json" "$RUNNER_TEMP/kg-archive.json" "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/kg-panel/postgres-report.json"
+          cat "$RUNNER_TEMP/kg-panel/postgres-report.json"
+      - name: Verify authenticated online review append against PostgreSQL
+        env:
+          PGPASSWORD: editorial_test_only
+          EDITORIAL_TEST_OPERATOR_URL: postgresql://postgres:editorial_test_only@localhost:5432/editorial_test
+          EDITORIAL_TEST_BACKEND_URL: postgresql://history_go_backend:editorial_backend_test_only@localhost:5432/editorial_test
+        run: |
+          set -euo pipefail
+          psql -h localhost -U postgres -d editorial_test -v ON_ERROR_STOP=1 -f backend/sql/fagverk_editorial_v55.sql
+          node tests/fagverk-continuation-fixture.mjs "$RUNNER_TEMP/kg-archive.json" "$RUNNER_TEMP/kg-continuation.sqlite" "$RUNNER_TEMP/kg-continuation.json"
+          python backend/tests/fagverk_online_rehearsal.py "$RUNNER_TEMP/kg-initial-archive.json" "$RUNNER_TEMP/kg-archive.json" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/kg-continuation.json" > "$RUNNER_TEMP/kg-panel/online-report.json"
+          cat "$RUNNER_TEMP/kg-panel/online-report.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
