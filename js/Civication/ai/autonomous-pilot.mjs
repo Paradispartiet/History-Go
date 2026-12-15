@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
-import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions} from './social-psychology.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
@@ -510,4 +510,64 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
  const totals=days.reduce((r,d)=>({spentOre:r.spentOre+d.spentOre,reservedOre:r.reservedOre+d.reservedOre,foodOre:r.foodOre+d.foodOre,transportOre:r.transportOre+d.transportOre,completedMeals:r.completedMeals+d.completedMeals,completedShopping:r.completedShopping+d.completedShopping}),{spentOre:0,reservedOre:0,foodOre:0,transportOre:0,completedMeals:0,completedShopping:0});
  if(!Object.values(totals).every(int)||!int(allPendingOre))throw Error('Unsafe gastronomic totals');
  return {synthetic:true,actorId,week,asOfMinute:now,days,totals,budget:{weeklyBudgetOre,remainingOre:weeklyBudgetOre===null?null:weeklyBudgetOre-totals.spentOre-totals.reservedOre,currentBalanceOre:a.balanceOre,allPendingOre,uncommittedBalanceOre:a.balanceOre-allPendingOre},pantry:p.pantry?structuredClone(p.pantry.stock):null,scope:'direct food bookings and their own transport legs; no allocated shared culture travel or cost of opening stock'};
+}
+
+// 9D-25: a read-only personal social week. Calendar legs remain the sole
+// authority for booked time and debits. Tentative plans and contact preferences
+// are not appointments. Unallocated minutes are not inferred to be solitude.
+export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}={}){
+ validate(s);
+ const w=s.calendar,now=w.minute;
+ if(!own(w.agents,actorId)||w.agents[actorId].kind!=='npc'||!int(week)||!int((week+1)*10080))throw Error('Invalid social week');
+ const from=week*10080,to=from+10080;
+ if(w.archive&&from<w.archive.throughMinute)throw Error('Restore archived calendar history before reviewing this week');
+ const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],tentative:[],occupiedMinutes:0,socialMinutes:0,workMinutes:0,restMinutes:0,travelMinutes:0,unallocatedMinutes:1440,spentOre:0,reservedOre:0}));
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const people=new Map();
+ function person(id){
+  if(!people.has(id))people.set(id,{partnerId:id,contexts:[],completedSharedMinutes:0,bookedSharedMinutes:0});
+  return people.get(id);
+ }
+ function context(id,kind){const p=person(id);if(!p.contexts.includes(kind))p.contexts.push(kind);return p;}
+ const socialKinds=new Set(['social','group','culture','culture-meal','hosted-dinner','meal']);
+ for(const l of w.legs){
+  if(l.actorId!==actorId||l.status==='cancelled'||l.start>=to||l.end<=from)continue;
+  const b=bookings.get(l.bookingId),e=b&&w.catalog[b.eventId];
+  if(!e)throw Error('Missing calendar event for social week');
+  const participants=b.members.filter(id=>id!==actorId),social=l.type==='event'&&participants.length>0&&socialKinds.has(e.kind);
+  for(let d=Math.floor(Math.max(l.start,from)/1440);d<=Math.floor((Math.min(l.end,to)-1)/1440);d++){
+   const day=days[d-week*7],start=Math.max(l.start,d*1440),end=Math.min(l.end,(d+1)*1440),minutes=end-start;
+   day.occupiedMinutes+=minutes;
+   if(l.type!=='event')day.travelMinutes+=minutes;
+   else if(e.kind==='work'||e.kind==='study')day.workMinutes+=minutes;
+   else if(e.kind==='rest'||e.kind==='work-break')day.restMinutes+=minutes;
+   if(social){
+    day.socialMinutes+=minutes;
+    for(const id of participants){const p=context(id,e.kind);if(l.status==='completed')p.completedSharedMinutes+=minutes;else p.bookedSharedMinutes+=minutes;}
+   }
+   const priceOre=start===l.start?l.priceOre:0;
+   if(l.status==='pending')day.reservedOre+=priceOre;
+   else if(l.status==='active'||l.status==='completed')day.spentOre+=priceOre;
+   day.activities.push({legId:l.id,bookingId:b.id,eventId:e.id,kind:l.type==='event'?e.kind:'travel',start,end,status:l.status,participants:[...participants],priceOre,placeId:l.type==='event'?e.placeId:null,social});
+  }
+ }
+ for(const q of s.culture.futurePlans??[]){
+  if(q.status!=='tentative'||!q.members.includes(actorId)||!int(q.startMinute)||q.startMinute<Math.max(now,from)||q.startMinute>=to)continue;
+  const d=days[Math.floor((q.startMinute-from)/1440)];
+  d.tentative.push({id:q.id,eventId:q.eventId,startMinute:q.startMinute,participants:q.members.filter(id=>id!==actorId),status:'tentative-not-reserved'});
+ }
+ for(const r of colleagueLeisureNetwork(s,actorId)){const p=context(r.partnerId,'colleague');p.colleagueStatus=r.status;}
+ for(const r of independentSocialNetwork(s,actorId)){const p=context(r.partnerId,'independent');p.status=r.status;p.mutualTrust=r.mutualTrust;}
+ for(const r of friendshipMaintenanceNetwork(s,actorId)){const p=person(r.partnerId);p.status=r.status;p.mutualTrust=r.mutualTrust;p.contactDue=r.contactDue;p.mutualContactWindow=r.mutualContactWindow;p.lastContactMinute=r.lastContactMinute;}
+ const blocked=new Set(s.profiles[actorId].socialPolicy?.blockedIds??[]);
+ const network=[...people.values()].filter(p=>!blocked.has(p.partnerId)&&!(s.profiles[p.partnerId]?.socialPolicy?.blockedIds??[]).includes(actorId)).map(p=>({...p,contexts:p.contexts.sort(cmp),mutualTrust:p.mutualTrust??Math.min(relationship(s,actorId,p.partnerId).trust,relationship(s,p.partnerId,actorId).trust),status:p.status??p.colleagueStatus??'shared-activity'})).sort((a,b)=>b.mutualTrust-a.mutualTrust||cmp(a.partnerId,b.partnerId));
+ for(const day of days){
+  day.activities.sort((a,b)=>a.start-b.start||cmp(a.legId,b.legId));day.tentative.sort((a,b)=>a.startMinute-b.startMinute||cmp(a.id,b.id));
+  if(day.occupiedMinutes>1440||!int(day.occupiedMinutes))throw Error('Overlapping personal calendar');
+  day.unallocatedMinutes=1440-day.occupiedMinutes;
+ }
+ const keys=['occupiedMinutes','socialMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
+ const totals=Object.fromEntries(keys.map(k=>[k,days.reduce((n,d)=>n+d[k],0)]));
+ if(!Object.values(totals).every(int))throw Error('Unsafe social week totals');
+ return {synthetic:true,actorId,week,asOfMinute:now,days,network,totals,scope:'calendar-derived time and personal debits; unallocated time is not inferred to be solitude; tentative invitations are not bookings'};
 }
