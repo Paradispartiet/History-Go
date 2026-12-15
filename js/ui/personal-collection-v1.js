@@ -2150,6 +2150,243 @@
       "saga_kino",
       "ekebergrestauranten"
     ]
+  },
+  {
+    "id": "kirker_1600_1700",
+    "label": "1600- og 1700-tallets kirkesamler",
+    "icon": "⛪",
+    "group": "historie",
+    "description": "Kuraterte kirkebygg med registrert bygge- eller innvielsesår 1600–1799. Eldre kirkesteder kan ha nyere bygg.",
+    "ids": [
+      "oslo_domkirke",
+      "drobak_kirke",
+      "kongsberg_kirke",
+      "lesja_kirke",
+      "dovre_kirke",
+      "faaberg_kirke",
+      "fluberg_kirke",
+      "biri_kirke",
+      "brandval_kirke",
+      "aurdal_kirke",
+      "snertingdal_kirke",
+      "asnes_kirke",
+      "bruflat_kirke_etnedal",
+      "vinger_kirke_kongsvinger",
+      "furnes_kirke_ringsaker",
+      "kvikne_kirke",
+      "oyer_kirke",
+      "tretten_kirke",
+      "larvik_kirke",
+      "holmestrand_kirke",
+      "drangedal_kirke",
+      "sogne_gamle_kirke_kristiansand",
+      "gamlebyen_kirke",
+      "akershus_slottskirke"
+    ]
+  },
+  {
+    "id": "kirker_1900",
+    "label": "1900-tallets kirkesamler",
+    "icon": "⛪",
+    "group": "historie",
+    "description": "Kuraterte kirker og kapeller med registrert bygge- eller innvielsesår på 1900-tallet.",
+    "ids": [
+      "st_hallvard_kirke_kloster",
+      "heidal_kirke",
+      "fjaera_kapell",
+      "fagerborg_kirke",
+      "frogner_kirke",
+      "valerenga_kirke",
+      "holmenkollen_kapell",
+      "frette_kapell"
+    ]
+  },
+  {
+    "id": "bygdetun",
+    "label": "Bygdetun- og folkemuseumsamler",
+    "icon": "🏚️",
+    "group": "kultur",
+    "description": "Registrerte bygdetun og folkemuseer med kulturhistoriske bygningsmiljøer.",
+    "ids": [
+      "raelingen_bygdetun",
+      "aurskog_holand_bygdetun",
+      "lier_bygdetun",
+      "hadeland_folkemuseum",
+      "valdres_folkemuseum_fagernes",
+      "gausdal_bygdetun",
+      "trysil_bygdetun",
+      "tylldalen_bygdetun",
+      "nord_odal_bygdetun_sand",
+      "etnedal_bygdetun_bruflat",
+      "norsk_folkemuseum",
+      "vest_agder_museet_kongsgard"
+    ]
+  },
+  {
+    "id": "sjofart_kystkultur",
+    "label": "Sjøfarts- og kystkultursamler",
+    "icon": "⛵",
+    "group": "historie",
+    "description": "Registrerte maritime museer, sjøfartsbygninger og kystkulturmiljøer.",
+    "ids": [
+      "hvalfangstmuseet_sandefjord",
+      "bragdoya_kystkultursenter",
+      "lillesand_by_og_sjofartsmuseum",
+      "justoy_kystkultur_lillesand",
+      "arendal_sjofartsmuseum",
+      "skjernoy_kystkultur_lindesnes",
+      "sjofartsbygningen",
+      "norsk_maritimt_museum"
+    ]
+  },
+  {
+    "id": "markeder",
+    "label": "Markeds- og markedshallsamler",
+    "icon": "🧺",
+    "group": "by_natur",
+    "description": "Registrerte markedsplasser, basarer og markedshaller. Historiske steder kan ha endret bruk.",
+    "ids": [
+      "momarken_markedsplass",
+      "vippetangen_fisketorg",
+      "lisbon_mercado_da_ribeira",
+      "lisbon_mercado_de_campo_de_ourique",
+      "kirkeristen_basarene_brannvakten"
+    ]
+  },
+  {
+    "id": "villaarkitektur",
+    "label": "Historisk villasamler",
+    "icon": "🏠",
+    "group": "kultur",
+    "description": "Registrerte villaer med dokumentert arkitektur- eller kulturhistorie. Private boliger besøkes kun fra offentlig sted.",
+    "ids": [
+      "villa_grande",
+      "villa_stenersen",
+      "villa_furulund",
+      "villa_romsli",
+      "trosterudvillaen"
+    ]
+  },
+  {
+    "id": "palasser",
+    "label": "Palassamler",
+    "icon": "🏛️",
+    "group": "historie",
+    "description": "Kuraterte palassbygninger og historiske residensmiljøer, også når de brukes av andre institusjoner.",
+    "ids": [
+      "lisbon_palacio_fronteira",
+      "lisbon_museu_de_lisboa",
+      "lisbon_palacio_ajuda",
+      "lisbon_tribunal_constitucional",
+      "lisbon_palacio_de_belem"
+    ]
+  },
+  {
+    "id": "arkiver",
+    "label": "Arkivsamler",
+    "icon": "🗃️",
+    "group": "kultur",
+    "description": "Registrerte arkivinstitusjoner og formidlingssteder med dokumenterte arkivsamlinger.",
+    "ids": [
+      "kuben_aust_agder_museum",
+      "lisbon_arquivo_rtp",
+      "lisbon_torre_do_tombo"
+    ]
+  },
+  {
+    "id": "treforedling",
+    "label": "Treforedlingssamler",
+    "icon": "🌲",
+    "group": "historie",
+    "description": "Registrerte papir-, cellulose- og tresliperimiljøer. Bruk bare offentlig tilgjengelige besøksområder.",
+    "ids": [
+      "tistedalen_saugbrugsforeningen",
+      "union_papirfabrikk_drammen",
+      "klevfos_cellulose",
+      "kistefos_traesliperi",
+      "skotfoss_bruk_skien",
+      "tinfos_industrimiljo_notodden",
+      "klosteroya_union_skien",
+      "hunsfos_fabrikker_vennesla"
+    ]
+  },
+  {
+    "id": "matindustri",
+    "label": "Matindustrihistorisk samler",
+    "icon": "🏭",
+    "group": "historie",
+    "description": "Registrerte historiske mat- og drikkevareproduksjonsmiljøer. Ingen kjøp eller konsum kreves.",
+    "ids": [
+      "atlungstad_brenneri",
+      "kapp_melkefabrikk",
+      "loiten_braenderi",
+      "skanevik_hermetikkfabrikk",
+      "freia_fabrikken"
+    ]
+  },
+  {
+    "id": "brannhistorie",
+    "label": "Brannhistoriesamler",
+    "icon": "🚒",
+    "group": "historie",
+    "description": "Registrerte brannstasjoner og brannhistoriske museer. Besøk fra offentlig sted uten å hindre beredskap.",
+    "ids": [
+      "etne_brannstasjon",
+      "skanevik_brannstasjon",
+      "kirkeristen_basarene_brannvakten",
+      "brannmuseet_oslo"
+    ]
+  },
+  {
+    "id": "fjorder",
+    "label": "Fjordsamler",
+    "icon": "🌊",
+    "group": "by_natur",
+    "description": "Registrerte fjorder som geografiske besøksmål. Bruk lovlig tilgjengelige strand- og utsiktsområder.",
+    "ids": [
+      "hafrsfjord",
+      "akrafjorden",
+      "vindafjorden"
+    ]
+  },
+  {
+    "id": "ibsenhistorie",
+    "label": "Ibsensamler",
+    "icon": "✒️",
+    "group": "kultur",
+    "description": "Registrerte steder direkte knyttet til Henrik Ibsens liv, forfatterskap eller litterære minne.",
+    "ids": [
+      "ibsen_venstop_skien",
+      "ibsen_museet_grimstad",
+      "ibsen_quotes",
+      "ibsen_museum_teater"
+    ]
+  },
+  {
+    "id": "kongsgarder",
+    "label": "Kongsgårdssamler",
+    "icon": "👑",
+    "group": "historie",
+    "description": "Registrerte historiske kongsgårder. Respekter avgrensninger og privatliv.",
+    "ids": [
+      "avaldsnes_kongsgard",
+      "jelling_kongsgard",
+      "bygdoy_kongsgard"
+    ]
+  },
+  {
+    "id": "handelsgater",
+    "label": "Handelsgatesamler",
+    "icon": "🛍️",
+    "group": "by_natur",
+    "description": "Registrerte gater med dokumentert handelshistorie, butikker og byliv.",
+    "ids": [
+      "torggata",
+      "bogstadveien",
+      "markveien",
+      "storgata",
+      "grensen_kjopesenter"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
