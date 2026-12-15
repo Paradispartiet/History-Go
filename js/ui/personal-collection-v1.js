@@ -2467,14 +2467,31 @@
       collectorMap.invalidateSize();
     } catch { removeCollectorMap(); container.hidden=true; }
   }
-  function openCollector(def, personal = false) {
-    const state=collectorState();
-    const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
-    const done=collectorProgress(rows);
-    const goal=collectorTarget(def,rows);
-    const available = new Set(rows.map(row=>row.place.id));
-    const pending=personal ? [] : (def.pendingEntries || []).filter(entry=>!available.has(entry.id));
-    if (!collectorDialog) {
+  function favoriteMissingPlaces(state, favorites) {
+    const byId=new Map();
+    for(const def of COLLECTORS){
+      if(!favorites.has(def.id))continue;
+      for(const row of collectorRows(def,state.places,state.visited,state.groundVisits)){
+        if(row.visited)continue;
+        const id=row.place.id;
+        if(!byId.has(id))byId.set(id,{place:row.place,visited:false,collections:[]});
+        byId.get(id).collections.push(def.label);
+      }
+    }
+    return [...byId.values()].sort((a,b)=>s(a.place.name||a.place.id).localeCompare(s(b.place.name||b.place.id),"nb"));
+  }
+  function validCoordinates(p){
+    return p?.lat!=null&&p?.lon!=null&&s(p.lat)!==""&&s(p.lon)!==""&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180;
+  }
+  function distanceKm(a,b){
+    if(!validCoordinates(a)||!validCoordinates(b))return null;
+    const rad=x=>Number(x)*Math.PI/180;
+    const dLat=rad(b.lat)-rad(a.lat),dLon=rad(b.lon)-rad(a.lon);
+    const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
+    return 6371*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))));
+  }
+  function ensureCollectorDialog(){
+    if(!collectorDialog){
       collectorDialog=document.createElement("dialog");
       collectorDialog.className="hg-collector-dialog";
       collectorDialog.setAttribute("aria-labelledby","hgCollectorTitle");
@@ -2482,6 +2499,58 @@
       collectorDialog.addEventListener("click",navigateExplorePlace);
       document.body.append(collectorDialog);
     }
+    return collectorDialog;
+  }
+  function openFavoriteMap(){
+    const state=collectorState();
+    const favorites=collectorFavorites();
+    const rows=favoriteMissingPlaces(state,favorites);
+    const mapped=rows.filter(row=>validCoordinates(row.place));
+    const dialog=ensureCollectorDialog();
+    removeCollectorMap();
+    dialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">★ Favorittkart</h2><p>${rows.length} unike gjenstående besøksmål i ${favorites.size} favorittsamlinger</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk favorittkart">Lukk ✕</button></header><div class="hg-collector-map" aria-label="Kart over gjenstående favorittsteder"></div><p class="muted">${mapped.length} steder med kartposisjon. Samme sted vises bare én gang, med alle relevante samlinger.</p><button type="button" class="collection-action" data-favorite-distance>Sorter etter avstand fra meg</button><p data-favorite-distance-status role="status"></p><div data-collector-list class="hg-collector-list"></div>`;
+    const target=dialog.querySelector("[data-collector-list]");
+    const distanceButton=dialog.querySelector("[data-favorite-distance]");
+    const status=dialog.querySelector("[data-favorite-distance-status]");
+    let origin=null;
+    function render(){
+      const ranked=rows.map(row=>({...row,distance:origin?distanceKm(origin,row.place):null}));
+      if(origin)ranked.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)||s(a.place.name||a.place.id).localeCompare(s(b.place.name||b.place.id),"nb"));
+      target.innerHTML=ranked.map(row=>`<a class="hg-collector-place" data-favorite-place="${esc(row.place.id)}" href="index.html?collectionPlace=${encodeURIComponent(row.place.id)}"><strong>${esc(row.place.name||row.place.id)}</strong><span>${esc(row.collections.join(" · "))}</span>${row.distance!==null?`<span data-favorite-distance-km="${row.distance}">${row.distance.toLocaleString("nb",{maximumFractionDigits:1})} km i luftlinje</span>`:origin?"<span>Avstand ukjent</span>":""}</a>`).join("")||"<p>Ingen gjenstående registrerte steder. Legg til en favorittsamling eller utforsk flere samlinger.</p>";
+    }
+    distanceButton.disabled=!mapped.length;
+    distanceButton.addEventListener("click",()=>{
+      if(!global.navigator?.geolocation){status.textContent="Posisjon er ikke tilgjengelig i denne nettleseren.";return;}
+      distanceButton.disabled=true;
+      status.textContent="Henter posisjon …";
+      const active=()=>dialog.open&&dialog.contains(distanceButton);
+      const fail=()=>{if(active()){distanceButton.disabled=false;status.textContent="Kunne ikke hente posisjon. Kartet og listen kan fortsatt brukes.";}};
+      try{
+        global.navigator.geolocation.getCurrentPosition(position=>{
+          if(!active())return;
+          const point={lat:position.coords.latitude,lon:position.coords.longitude};
+          if(!validCoordinates(point)){fail();return;}
+          origin=point;
+          render();
+          distanceButton.disabled=false;
+          status.textContent="Sortert etter luftlinjeavstand, ikke reisevei. Posisjonen lagres ikke.";
+        },fail,{enableHighAccuracy:false,timeout:10000,maximumAge:0});
+      }catch{fail();}
+    });
+    dialog.querySelector("[data-close-collector]").addEventListener("click",()=>dialog.close());
+    if(!dialog.open)dialog.showModal();
+    render();
+    drawCollectorMap(dialog.querySelector(".hg-collector-map"),mapped);
+  }
+  function openCollector(def, personal = false) {
+    const state=collectorState();
+    const rows=collectorRows(def,state.places,state.visited,state.groundVisits);
+    const done=collectorProgress(rows);
+    const goal=collectorTarget(def,rows);
+    const available = new Set(rows.map(row=>row.place.id));
+    const pending=personal ? [] : (def.pendingEntries || []).filter(entry=>!available.has(entry.id));
+    ensureCollectorDialog();
+    removeCollectorMap();
     collectorDialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${esc(def.icon)} ${esc(def.label)}</h2><p>${personal ? done+(done===1?" sted i din samling":" steder i din samling") : esc(def.description)+" · "+done+" av "+goal+" steder besøkt · "+esc(collectorCoverage(def,rows))}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk samling">Lukk ✕</button></header><button type="button" class="collection-action" data-toggle-collector-favorite aria-pressed="false"></button><p data-collector-favorite-status role="status"></p><progress value="${done}" max="${goal||1}" aria-label="Besøksfremdrift"></progress><div class="hg-collector-map" aria-label="Samlingskart"></div><p class="muted">Grønt: besøkt · Grått: ikke besøkt. Listen viser alle registrerte medlemmer.</p><div class="hg-collector-filters" role="group" aria-label="Filtrer steder"><button type="button" data-collector-filter="all" aria-pressed="true">Alle (${goal})</button><button type="button" data-collector-filter="visited" aria-pressed="false">Besøkte (${done})</button><button type="button" data-collector-filter="missing" aria-pressed="false">Gjenstår (${goal-done})</button></div><div data-collector-list class="hg-collector-list"></div>`;
     if(personal){
       collectorDialog.querySelector("progress")?.remove();
@@ -2620,15 +2689,16 @@
       directory=document.createElement("dialog");
       directory.className="hg-collector-dialog hg-explore-directory";
       directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
-      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><label><input type="checkbox" data-directory-favorites> Bare favoritter</label><section data-directory-personal aria-label="Din samlingsoversikt"></section><button type="button" class="collection-action" data-open-favorite-map>★ Favorittkart – gjenstående steder</button><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
       const groups=directory.querySelector(".hg-directory-groups");
       if(groups)groups.innerHTML=COLLECTOR_GROUPS.map(group=>`<button type="button" data-directory-group="${esc(group.id)}" aria-pressed="${group.id==="all"}">${esc(group.label)}</button>`).join("");
       directory.addEventListener("input",renderExploreDirectory);
       directory.addEventListener("change",renderExploreDirectory);
       directory.addEventListener("error",hideBrokenCollectorCover,true);
       directory.addEventListener("click",event=>{
-        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group], [data-recommend-collector]") : null;
+        const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group], [data-recommend-collector], [data-open-favorite-map]") : null;
         if(!button)return;
+        if(button.hasAttribute("data-open-favorite-map")){openFavoriteMap();return;}
         if(button.hasAttribute("data-directory-group")){directoryGroup=button.getAttribute("data-directory-group")||"all";renderExploreDirectory();return;}
         if(button.hasAttribute("data-close-directory")){directory.close();return;}
         if(button.hasAttribute("data-retry-collections")){collectorPlaces=null;openExploreDirectory();return;}
