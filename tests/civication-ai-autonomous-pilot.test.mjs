@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {relationship,weeklyColleagueTraditions} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -1061,4 +1061,83 @@ test('9D-20 108 coworkers with authored prior evidence complete 54 independent F
  const t=advancePilot(s,18*1440+1260);
  assert.equal(coworkerMeals(t).filter(b=>b.status==='completed').length,54);
  assert.ok(ids.every(id=>weeklyColleagueTraditions(t,id)[0].completedWeeks===3&&reconcileEconomy(t,id).ok));
+});
+
+function formerColleagueFixture(count=2,mutate=()=>{}){
+ const day=19;
+ const s=coworkerFixture(count,(c,p)=>{
+  c.minute=day*1440+360;
+  c.places.cafe.socialAllowed=true;
+  c.catalog['weekend-exhibition']={id:'weekend-exhibition',kind:'culture',topicId:'literature',placeId:'cafe',startMinute:day*1440+420,durationMinutes:30,priceOre:5000,admission:true,syntheticAdmission:true,syntheticExactPrice:true,syntheticCoworkerLeisure:true};
+  for(const [id,x] of Object.entries(p)){
+   x.interests=['literature'];x.culturePolicy={enabled:true,initiative:1,willingness:1,threshold:.2,maxPriceOre:10000,coworkerLeisure:true,advancePlanning:true};
+   if(Number(id.split(':')[1])%2===1){delete x.economyPolicy.work;x.socialPolicy.workplace.teamId='new-team:'+id;}
+  }
+  mutate(c,p);
+ });
+ for(let i=0;i<count;i+=2)if(i+1<count)seedColleagueHistory(s,'npc:'+i,'npc:'+(i+1));
+ return s;
+}
+const leisureInvites=s=>s.culture.invitations.filter(q=>q.eventId==='weekend-exhibition');
+test('9D-21 former colleagues remain eligible after leaving their common workplace',()=>{
+ const s=formerColleagueFixture(),before=JSON.stringify(s);
+ assert.equal(colleagueLeisureNetwork(s,'npc:0')[0].currentCoworker,false);
+ assert.equal(colleagueLeisureNetwork(s,'npc:0')[0].status,'established-acquaintance');
+ assert.equal(JSON.stringify(s),before);
+ const t=advancePilot(s,19*1440+480);
+ assert.equal(leisureInvites(t).length,1);assert.equal(leisureInvites(t)[0].status,'accepted');
+ assert.equal(t.culture.completed.length,1);
+ assert.equal(colleagueLeisureNetwork(t,'npc:0')[0].status,'outside-work-connection');
+ assert.equal(colleagueLeisureNetwork(t,'npc:1')[0].completedLeisureDays,1);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).workMinutes===0&&reconcileEconomy(t,id).spentOre===6000));
+});
+test('9D-21 accepted reservation alone does not increase relationship evidence',()=>{
+ const s=formerColleagueFixture(),t=advancePilot(s,19*1440+430);
+ assert.equal(leisureInvites(t)[0].status,'accepted');assert.equal(t.culture.completed.length,0);
+ assert.equal(colleagueLeisureNetwork(t,'npc:0')[0].completedLeisureDays,0);
+ assert.equal(relationship(t,'npc:0','npc:1').encounters,relationship(s,'npc:0','npc:1').encounters);
+});
+test('9D-21 bilateral history, opt-in, shared interests and no blocking are required',()=>{
+ for(const mutate of [
+  s=>{delete s.social.edges[JSON.stringify(['npc:1','npc:0'])];},
+  s=>{s.profiles['npc:1'].culturePolicy.coworkerLeisure=false;},
+  s=>{s.profiles['npc:1'].socialPolicy.blockedIds=['npc:0'];},
+  s=>{s.profiles['npc:1'].interests=[];},
+  s=>{for(const e of Object.values(s.social.edges))e.events=e.events.filter(x=>x.kind!=='colleague-dinner');}
+ ]){
+  const s=formerColleagueFixture();mutate(s);const t=advancePilot(s,19*1440+480);
+  assert.equal(leisureInvites(t).length,0);assert.equal(t.culture.completed.length,0);
+ }
+});
+test('9D-21 refusal, price ceiling and capacity failure cannot create leisure evidence',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].culturePolicy.willingness=0;p['npc:1'].culturePolicy.initiative=0;},
+  (_c,p)=>{p['npc:1'].culturePolicy.maxPriceOre=5999;},
+  c=>{c.places.cafe.capacity=1;}
+ ]){
+  const t=advancePilot(formerColleagueFixture(2,mutate),19*1440+480);
+  assert.equal(t.culture.completed.length,0);assert.equal(colleagueLeisureNetwork(t,'npc:0')[0].completedLeisureDays,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===0));
+ }
+});
+test('9D-21 future invitation remains tentative and is withdrawn when historical partner opts out',()=>{
+ const s=formerColleagueFixture(2,c=>{c.catalog['weekend-exhibition'].startMinute=20*1440+420;});
+ const t=advancePilot(s,19*1440+361);
+ assert.equal(t.culture.futurePlans.length,1);assert.equal(t.culture.futurePlans[0].status,'tentative');
+ assert.equal(t.calendar.bookings.filter(b=>b.eventId==='weekend-exhibition').length,0);
+ t.profiles['npc:1'].culturePolicy.coworkerLeisure=false;
+ const u=advancePilot(t,19*1440+480);assert.equal(u.culture.futurePlans[0].status,'withdrawn');
+ assert.equal(colleagueLeisureNetwork(u,'npc:0').length,0);
+});
+test('9D-21 save during cultural outing preserves independent relationship evidence and costs',()=>{
+ const s=formerColleagueFixture(),a=advancePilot(s,19*1440+480);
+ for(const minute of [415,430,455]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,19*1440+minute))),19*1440+480);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.culture,b.culture);assert.deepEqual(a.economy,b.economy);
+ }
+});
+test('9D-21 108 current and former colleagues complete 54 independent weekend culture outings',()=>{
+ const s=formerColleagueFixture(108),t=advancePilot(s,19*1440+480),ids=Object.keys(t.profiles);
+ assert.equal(t.culture.completed.length,54);
+ assert.ok(ids.every(id=>colleagueLeisureNetwork(t,id).length===1&&colleagueLeisureNetwork(t,id)[0].currentCoworker===false&&colleagueLeisureNetwork(t,id)[0].completedLeisureDays===1&&reconcileEconomy(t,id).ok));
 });
