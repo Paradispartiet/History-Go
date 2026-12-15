@@ -176,3 +176,44 @@ test('9D-8 oversized and unknown ingredient baskets fail closed',()=>{
   assert.ok(reconcileEconomy(t,id).ok);
  }
 });
+
+function cookingFixture(count=1){
+ const {c,profiles}=pantryFixture(count);
+ for(const p of Object.values(profiles))p.cookingPolicy={synthetic:true,initialSkill:10,skillGain:2,shelfLifeMinutes:{grain:1440}};
+ for(const e of Object.values(c.catalog))if(e.pantryRecipe)e.cookingRecipe={synthetic:true,id:e.dailyMeal.slot,minimumSkill:10};
+ return {c,profiles,state:startPilot(c,profiles,{synthetic:true})};
+}
+const cookingMem=(s,id)=>s.calendar.agents[id].memory.filter(m=>m.kind==='cooking');
+test('9D-9 completed home cooking improves skill and records repertoire without extra cost',()=>{
+ const t=advancePilot(cookingFixture().state,1260),id='npc:0',c=t.profiles[id].cooking;
+ assert.equal(c.skill,16);assert.deepEqual(c.recipes,{breakfast:1,lunch:1,dinner:1});
+ assert.equal(cookingMem(t,id).length,3);assert.equal(c.lots.reduce((n,l)=>n+l.units,0),1);
+ assert.equal(reconcileEconomy(t,id).spentOre,7000);assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-9 expired opening portions are wasted once and cannot authorize a later meal',()=>{
+ const {c,profiles}=cookingFixture(),id='npc:0';profiles[id].cookingPolicy.shelfLifeMinutes.grain=20;
+ const s=startPilot(c,profiles,{synthetic:true}),t=advancePilot(s,390);
+ assert.equal(t.profiles[id].pantry.stock.grain,0);assert.equal(t.profiles[id].cooking.wastedUnits,1);
+ assert.equal(cookingMem(t,id).length,0);
+ const u=advancePilot(JSON.parse(JSON.stringify(t)),400);
+ assert.equal(u.calendar.agents[id].memory.filter(m=>m.kind==='food-waste').length,1);
+});
+test('9D-9 skill thresholds exclude advanced recipes until practice unlocks them',()=>{
+ const {c,profiles}=cookingFixture();c.catalog['lunch-home'].cookingRecipe.minimumSkill=12;c.catalog['dinner-home'].cookingRecipe.minimumSkill=14;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.deepEqual(cookingMem(t,'npc:0').map(m=>m.skillAfter),[12,14,16]);
+ c.catalog['lunch-home'].cookingRecipe.minimumSkill=90;
+ const u=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.ok(!cookingMem(u,'npc:0').some(m=>m.recipeId==='lunch'));
+});
+test('9D-9 108 individual cooking repertoires and ingredient balances reconcile',()=>{
+ const t=advancePilot(cookingFixture(108).state,1260),ids=Object.keys(t.profiles);
+ assert.equal(ids.flatMap(id=>cookingMem(t,id)).length,324);
+ assert.ok(ids.every(id=>t.profiles[id].cooking.skill===16&&t.profiles[id].pantry.stock.grain===1&&reconcileEconomy(t,id).ok));
+});
+test('9D-9 cooking skill and stock survive reload, invalid inventory rejected',()=>{
+ const s=cookingFixture().state,a=advancePilot(s,1260),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,375))),1260);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.profiles['npc:0'].cooking,b.profiles['npc:0'].cooking);
+ const broken=cookingFixture().state;broken.profiles['npc:0'].cooking.lots[0].units=2;
+ assert.throws(()=>advancePilot(broken,361));
+});
