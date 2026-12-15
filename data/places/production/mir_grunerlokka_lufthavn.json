@@ -336,6 +336,54 @@
       "claimKind": "ordinary",
       "evidenceMode": "direct",
       "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_object_keyboard",
+      "claim": "Nord Stage 3 88: Keyboard oppført med ben, notestativ, veske og sustainpedal; bruk må avtales på forhånd.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "TECH. SPECS. (oppdatert 01.09.26), Keyboards, linje 86–93",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-15",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_object_dj_turntables",
+      "claim": "Technics SL-1210MK2: To platespillere oppført blant MIRs DJ-utstyr.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "TECH. SPECS. (oppdatert 01.09.26), DJ equipment, linje 188–200",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-15",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_object_mixer",
+      "claim": "Midas M32: Mikser med interne effekter og dynamikk oppført i MIRs tekniske spesifikasjon.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "TECH. SPECS. (oppdatert 01.09.26), Mixer, linje 61",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-15",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
+    },
+    {
+      "id": "claim_mir_object_drum_kit",
+      "claim": "Yamaha SBP8F3NW Bop Kit: Trommesett med 18-tommers basstromme, 12-tommers tam og 14-tommers gulvtam.",
+      "sourceUrl": "https://www.lufthavna.no/booking-faq-tech-specs",
+      "sourceLocation": "TECH. SPECS. (oppdatert 01.09.26), Drums, linje 95–99",
+      "sourceType": "primary",
+      "verifiedAt": "2026-12-15",
+      "status": "verified",
+      "claimKind": "ordinary",
+      "evidenceMode": "direct",
+      "temporalStatus": "current"
     }
   ],
   "sentenceCoverage": {
@@ -556,15 +604,6 @@
         ]
       },
       {
-        "question": "Hva måtte kulturvirksomheten gjøre under rehabiliteringen?",
-        "answer": "Flytte midlertidig til Markveien 61.",
-        "type": "hva_skjedde",
-        "normalKnowledgeQuestion": true,
-        "claimIds": [
-          "claim_mir_exile"
-        ]
-      },
-      {
         "question": "Når markerte MIR gjenåpningen i Toftes gate?",
         "answer": "5. november 2021.",
         "type": "når",
@@ -599,6 +638,123 @@
         "claimIds": [
           "claim_mir_neighbours"
         ]
+      },
+      {
+        "question": "Hva slags kulturarena er MIR?",
+        "answer": "En ikke-kommersiell scene for band, DJ-er og kulturarrangementer.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_scene"
+        ]
+      },
+      {
+        "question": "Hvilket galleri driver Lufthavna sammen med MIR?",
+        "answer": "Galleri 69.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_organisation"
+        ]
+      },
+      {
+        "question": "Hva slags lokaler tilbyr Lufthavna i tillegg til scenen?",
+        "answer": "Arbeidsrom, atelierer, lydstudioer og bandrom.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_rooms"
+        ]
+      },
+      {
+        "question": "Hvordan brukes bandrommene vanligvis av flere band?",
+        "answer": "Som regel deler tre band ett rom.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_shared_rooms"
+        ]
+      },
+      {
+        "question": "Hvem eier eiendommen der Lufthavna driver MIR?",
+        "answer": "Oslo kommune ved Kulturetaten.",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_landlord"
+        ]
+      },
+      {
+        "question": "Hvem vurderer søknader om arbeidslokaler i Lufthavna?",
+        "answer": "Stiftelsens styre.",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_allocation"
+        ]
+      },
+      {
+        "question": "Hvilket krav stilles til musikkrommenes fremleietakere?",
+        "answer": "De må være profesjonelle musikere eller ha musikkproduksjon som hovedbeskjeftigelse og bo og virke i Oslo.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_musician_terms"
+        ]
+      },
+      {
+        "question": "Hvordan skal høyttalere brukes i musikkarbeidsrommene?",
+        "answer": "På lavt volum; hodetelefoner er et annet alternativ.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_quiet_rooms"
+        ]
+      },
+      {
+        "question": "Hvilke utgifter trekkes fra før artistene får billettinntektene?",
+        "answer": "Utgifter til tekniker og billettør.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_income"
+        ]
+      },
+      {
+        "question": "Hvem lager arrangementssidene for konsertene på MIR?",
+        "answer": "Arrangørene selv; MIR deler dem videre.",
+        "type": "hvem",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_promotion"
+        ]
+      },
+      {
+        "question": "Hva kan MIR-lokalet brukes til på dagtid når lydsjekken tillater det?",
+        "answer": "Det kan leies til kulturarrangementer selv om kafeen er stengt.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_daytime"
+        ]
+      },
+      {
+        "question": "Hvilke undervisningstilbud flyttet inn i bygningen i 1902?",
+        "answer": "Maskinistskolen og Den Elementær-tekniske dagskole.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_school"
+        ]
+      },
+      {
+        "question": "Hvilket eldre navn er knyttet til bygningen i Toftes gate 69?",
+        "answer": "Musikkens hus.",
+        "type": "hva",
+        "normalKnowledgeQuestion": true,
+        "claimIds": [
+          "claim_mir_old_name"
+        ]
       }
     ]
   },
@@ -607,8 +763,8 @@
     "currentStatus": "current",
     "sourceVerifiedAt": "2026-12-14",
     "claimsVerified": {
-      "verified": 25,
-      "total": 25
+      "verified": 29,
+      "total": 29
     },
     "factualReview": "passed",
     "editorialReview": "passed",
