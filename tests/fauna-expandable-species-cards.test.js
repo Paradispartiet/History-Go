@@ -49,7 +49,7 @@ test("interactive species dialog expands, answers and closes without writing col
  const ids=["natureGrid","natureStats","natureCount","natureSearch","natureMessage","natureMore","natureDialog","natureDetails","natureExpand","natureClose","natureMenuToggle","natureMenu"];
  const elements=Object.fromEntries(ids.map(x=>[x,new Element()]));
  document={body:{dataset:{natureKind:"fauna"}},activeElement:null,getElementById:k=>elements[k]||null,createElement:t=>new Element(t),createDocumentFragment:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
- const fish=[{id:"emne_fauna_storskate",title:"Storskate",latin:"Dipturus intermedius",taxonomy:{familie:"Rajidae"}},{id:"emne_fauna_gulringskate",title:"Gulringskate",latin:"Dipturus batis",taxonomy:{familie:"Rajidae"}},{id:"emne_fauna_kveite",title:"Kveite",latin:"Hippoglossus hippoglossus",taxonomy:{familie:"Pleuronectidae"}},{id:"emne_fauna_polartorsk",title:"Polartorsk",latin:"Boreogadus saida",taxonomy:{familie:"Gadidae"}},{id:"emne_fauna_regnbueorret",title:"Regnbueørret",latin:"Oncorhynchus mykiss",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_pukkellaks",title:"Pukkellaks",latin:"Oncorhynchus gorbuscha",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_kanadaroye",title:"Kanadarøye",latin:"Salvelinus namaycush",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_suter",title:"Suter",latin:"Tinca tinca",taxonomy:{familie:"Tincidae"}},{id:"emne_fauna_havsil",title:"Havsil",latin:"Ammodytes marinus",taxonomy:{familie:"Ammodytidae"}},{id:"emne_fauna_lake",title:"Lake",latin:"Lota lota",taxonomy:{familie:"Lotidae"}},{id:"emne_fauna_al",title:"Ål",latin:"Anguilla anguilla",taxonomy:{familie:"Anguillidae"}},{id:"emne_fauna_roye",title:"Røye",latin:"Salvelinus alpinus",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
+ const fish=[{id:"emne_fauna_ansjos",title:"Ansjos (artsprofil)",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"}},{id:"emne_fauna_skolest",title:"Skolest",latin:"Coryphaenoides rupestris",taxonomy:{familie:"Macrouridae"}},{id:"emne_fauna_krystallkutling",title:"Krystallkutling",latin:"Crystallogobius linearis",taxonomy:{familie:"Gobiidae"}},{id:"emne_fauna_storskate",title:"Storskate",latin:"Dipturus intermedius",taxonomy:{familie:"Rajidae"}},{id:"emne_fauna_gulringskate",title:"Gulringskate",latin:"Dipturus batis",taxonomy:{familie:"Rajidae"}},{id:"emne_fauna_kveite",title:"Kveite",latin:"Hippoglossus hippoglossus",taxonomy:{familie:"Pleuronectidae"}},{id:"emne_fauna_polartorsk",title:"Polartorsk",latin:"Boreogadus saida",taxonomy:{familie:"Gadidae"}},{id:"emne_fauna_regnbueorret",title:"Regnbueørret",latin:"Oncorhynchus mykiss",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_pukkellaks",title:"Pukkellaks",latin:"Oncorhynchus gorbuscha",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_kanadaroye",title:"Kanadarøye",latin:"Salvelinus namaycush",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_suter",title:"Suter",latin:"Tinca tinca",taxonomy:{familie:"Tincidae"}},{id:"emne_fauna_havsil",title:"Havsil",latin:"Ammodytes marinus",taxonomy:{familie:"Ammodytidae"}},{id:"emne_fauna_lake",title:"Lake",latin:"Lota lota",taxonomy:{familie:"Lotidae"}},{id:"emne_fauna_al",title:"Ål",latin:"Anguilla anguilla",taxonomy:{familie:"Anguillidae"}},{id:"emne_fauna_roye",title:"Røye",latin:"Salvelinus alpinus",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
  const storage={getItem:()=>JSON.stringify({collected:{fauna:["anchovy"]}}),setItem:()=>{throw Error("collection write");}};
  const ctx={document,window:{addEventListener(){}},localStorage:storage,Element,HTMLElement:Element,console,fetch:async p=>({ok:true,json:async()=>p==="data/runtime/nature-all.json"?{groups:{fauna:["data/runtime/nature-all/test.json"]}}:fish})};
  vm.runInNewContext(js,ctx);
@@ -149,6 +149,23 @@ test("interactive species dialog expands, answers and closes without writing col
  assert.ok(find(elements.natureDetails,x=>x.textContent==="NA"));
  assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/34844"));
  assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+
+ elements.natureClose.emit("click");
+ const anchovyProfile=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ansjos (artsprofil), ikke samlet");
+ assert.ok(anchovyProfile);anchovyProfile.emit("click");
+ const regional=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-local-evidence");
+ assert.ok(regional);
+ assert.ok(find(regional,x=>x.textContent?.includes("desember 2024")));
+ assert.ok(find(regional,x=>x.textContent?.includes("8–276 tonn")));
+ assert.ok(find(regional,x=>x.href==="https://www.hi.no/hi/nettrapporter/toktrapport-2025-5"));
+ elements.natureClose.emit("click");
+ const grenadier=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Skolest, ikke samlet");
+ assert.ok(grenadier);grenadier.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 70 år i Skagerrak"));
+ elements.natureClose.emit("click");
+ const crystal=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Krystallkutling, ikke samlet");
+ assert.ok(crystal);crystal.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Litt over 1 år"));
 
 
 
