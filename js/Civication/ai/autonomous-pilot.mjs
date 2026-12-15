@@ -47,6 +47,7 @@ function planDailyMeal(s,id,limit){
   const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
   if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)continue;
   const start=Math.max(w.minute+(out?.minutes??0),base+window[0],e.startMinute??0),end=start+e.durationMinutes;
+  if(m.setting==='home'&&!cookingEligible(p,e,end)||m.setting!=='home'&&e.cookingRecipe!==undefined)continue;
   if(end>base+window[1]||end+(back?.minutes??0)>w.minute+limit||e.endMinute!=null&&end>e.endMinute)continue;
   const total=e.priceOre+(out?.costOre??0)+(back?.costOre??0);
   if(!int(total)||total>a.balanceOre||total>(m.setting==='home'?q.maxHomeMealOre:q.maxOutsideMealOre))continue;
@@ -123,15 +124,65 @@ function settlePantry(s,id,p,e,l){
  const stock=p.pantry.stock,a=s.calendar.agents[id];
  if(e.kind==='grocery'){
   if(!groceryDefinition(p,e)||stockTotal(stock)+stockTotal(e.groceryBasket.units)>p.pantryPolicy.maxUnits)throw Error('Invalid completed basket');
-  for(const [k,n] of Object.entries(e.groceryBasket.units))stock[k]+=n;
+  for(const [k,n] of Object.entries(e.groceryBasket.units)){
+   stock[k]+=n;
+   if(p.cooking)p.cooking.lots.push({ingredient:k,units:n,expires:l.end+p.cookingPolicy.shelfLifeMinutes[k]});
+  }
   const tripOre=s.calendar.legs.filter(q=>q.bookingId===l.bookingId&&q.actorId===id).reduce((n,q)=>n+q.priceOre,0);
   a.memory.push({eventId:JSON.stringify([l.id,'grocery']),kind:'grocery-purchase',day:Math.floor(l.start/1440),minute:l.end,placeId:e.placeId,units:{...e.groceryBasket.units},priceOre:l.priceOre,tripOre,outcome:'completed'});
  }
  if(mealDefinition(e)&&e.dailyMeal.setting==='home'){
   if(!pantryRecipe(p,e))throw Error('Missing purchased recipe portions');
+  consumeCookingLots(p,e,l,a);
   for(const [k,n] of Object.entries(e.pantryRecipe.units))stock[k]-=n;
   a.memory.push({eventId:JSON.stringify([l.id,'pantry']),kind:'pantry-consumption',minute:l.end,units:{...e.pantryRecipe.units},priceOre:0,outcome:'completed'});
  }
+}
+
+
+// 9D-9: optional synthetic cooking skill and dated inventory lots.
+// Shelf life is authored simulation data, not real food safety advice.
+function validateCooking(p,now,initial=false){
+ const q=p.cookingPolicy;
+ if(q==null){if(p.cooking!=null)throw Error('Cooking without policy');return;}
+ if(!p.pantryPolicy||q.synthetic!==true||!int(q.initialSkill)||q.initialSkill>100||!int(q.skillGain)||q.skillGain===0||q.skillGain>10||!q.shelfLifeMinutes||Object.keys(q.shelfLifeMinutes).length!==Object.keys(p.pantry.stock).length||!Object.keys(p.pantry.stock).every(k=>own(q.shelfLifeMinutes,k)&&int(q.shelfLifeMinutes[k])&&q.shelfLifeMinutes[k]>0&&q.shelfLifeMinutes[k]<=43200))throw Error('Invalid cooking policy');
+ if(initial)p.cooking={skill:q.initialSkill,lots:Object.entries(p.pantry.stock).filter(([,n])=>n>0).map(([ingredient,units])=>({ingredient,units,expires:now+q.shelfLifeMinutes[ingredient]})),recipes:{},wastedUnits:0};
+ const c=p.cooking;
+ if(!c||!int(c.skill)||c.skill>100||!int(c.wastedUnits)||!c.recipes||!Array.isArray(c.lots)||!c.lots.every(l=>own(p.pantry.stock,l.ingredient)&&int(l.units)&&l.units>0&&int(l.expires)&&l.expires>now)||!Object.keys(p.pantry.stock).every(k=>c.lots.filter(l=>l.ingredient===k).reduce((n,l)=>n+l.units,0)===p.pantry.stock[k]))throw Error('Invalid cooking inventory');
+}
+function expireFood(p,a,minute){
+ if(!p.cooking)return;
+ const expired=p.cooking.lots.filter(l=>l.expires<=minute);
+ if(!expired.length)return;
+ const byTime=new Map();
+ for(const l of expired){
+  p.pantry.stock[l.ingredient]-=l.units;p.cooking.wastedUnits+=l.units;
+  if(!byTime.has(l.expires))byTime.set(l.expires,{});
+  const row=byTime.get(l.expires);row[l.ingredient]=(row[l.ingredient]??0)+l.units;
+ }
+ p.cooking.lots=p.cooking.lots.filter(l=>l.expires>minute);
+ for(const [time,units] of [...byTime].sort((a,b)=>a[0]-b[0]))a.memory.push({eventId:JSON.stringify(['food-expiry',time]),kind:'food-waste',minute:time,units,outcome:'expired'});
+}
+function cookingEligible(p,e,end){
+ if(!p.cooking)return e.cookingRecipe===undefined;
+ const r=e.cookingRecipe;
+ return r?.synthetic===true&&pantryKey(r.id)&&int(r.minimumSkill)&&r.minimumSkill<=p.cooking.skill&&Object.entries(e.pantryRecipe.units).every(([k,n])=>p.cooking.lots.filter(l=>l.ingredient===k&&l.expires>end).reduce((s,l)=>s+l.units,0)>=n);
+}
+function consumeCookingLots(p,e,l,a){
+ if(!p.cooking)return;
+ if(!cookingEligible(p,e,l.end))throw Error('Invalid completed cooking recipe');
+ for(const [ingredient,count] of Object.entries(e.pantryRecipe.units)){
+  let remaining=count;
+  for(const lot of p.cooking.lots.filter(x=>x.ingredient===ingredient).sort((a,b)=>a.expires-b.expires)){
+   const used=Math.min(remaining,lot.units);lot.units-=used;remaining-=used;
+  }
+  if(remaining)throw Error('Missing cooking lots');
+ }
+ p.cooking.lots=p.cooking.lots.filter(l=>l.units>0);
+ const id=e.cookingRecipe.id,previous=p.cooking.skill;
+ p.cooking.skill=Math.min(100,previous+p.cookingPolicy.skillGain);
+ p.cooking.recipes[id]=(own(p.cooking.recipes,id)?p.cooking.recipes[id]:0)+1;
+ a.memory.push({eventId:JSON.stringify([l.id,'cooking']),kind:'cooking',recipeId:id,minute:l.end,skillBefore:previous,skillAfter:p.cooking.skill,outcome:'completed'});
 }
 
 export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null}={}){
@@ -142,6 +193,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   if(a.kind!=='npc'||!p||!Array.isArray(p.interests)||!['hunger','fatigue'].every(k=>Number.isFinite(p.needs?.[k])&&p.needs[k]>=0&&p.needs[k]<=100))throw Error('Invalid pilot actor');
   validateMealPolicy(p);
   validatePantry(p,true);
+  validateCooking(p,calendar.minute,true);
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
@@ -195,6 +247,7 @@ function settle(s,target){
   for(const l of events.filter(l=>l.actorId===id).sort((a,b)=>a.end-b.end)){
    grow(p,l.end-t);t=l.end;
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
+   expireFood(p,s.calendar.agents[id],l.end);
    settlePantry(s,id,p,e,l);
    let signal=.1;
    if(e.kind==='meal'||e.kind==='culture-meal'||e.kind==='rest'){
@@ -208,6 +261,7 @@ function settle(s,target){
    observeInterest(s,id,e,l);
   }
   grow(p,target-t);
+  expireFood(p,s.calendar.agents[id],target);
  }
  observeSocial(s);
  observeGroups(s);
@@ -219,7 +273,7 @@ export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
- for(const p of Object.values(s.profiles)){validateMealPolicy(p);validatePantry(p);}
+ for(const p of Object.values(s.profiles)){validateMealPolicy(p);validatePantry(p);validateCooking(p,s.calendar.minute);}
  if(!s.social)initializeSocial(s);
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);
  while(s.calendar.minute<target){
