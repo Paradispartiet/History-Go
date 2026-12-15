@@ -7,12 +7,12 @@
   "individually_approved_events": 0,
   "counts": {
     "total_source": 1027,
-    "venues": 30,
-    "places": 21,
-    "candidates": 495,
-    "exact_name_events": 353,
-    "explicit_alias_or_subvenue_events": 142,
-    "unmapped": 532
+    "venues": 43,
+    "places": 32,
+    "candidates": 588,
+    "exact_name_events": 436,
+    "explicit_alias_or_subvenue_events": 152,
+    "unmapped": 439
   },
   "bindings": [
     {
@@ -344,6 +344,149 @@
       "basis": "Kildens navngitte sal eller etasje foreslås koblet til institusjonens eksisterende steds-ID. Salens plassering er ikke individuelt verifisert.",
       "place_payload": "data/runtime/place-open/cinemateket_oslo.json",
       "event_count": 17
+    },
+    {
+      "city": "Oslo",
+      "venue": "Revolver",
+      "place_id": "revolver_oslo",
+      "place_name": "Revolver",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/revolver_oslo.json",
+      "event_count": 14
+    },
+    {
+      "city": "Oslo",
+      "venue": "Norsk Teknisk Museum",
+      "place_id": "teknisk_museum",
+      "place_name": "Norsk Teknisk Museum",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/teknisk_museum.json",
+      "event_count": 29
+    },
+    {
+      "city": "Oslo",
+      "venue": "Astrup Fearnley Museet",
+      "place_id": "astrup_fearnley",
+      "place_name": "Astrup Fearnley Museet",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/astrup_fearnley.json",
+      "event_count": 7
+    },
+    {
+      "city": "Oslo",
+      "venue": "Kon-Tiki Museet",
+      "place_id": "kon_tiki_museet",
+      "place_name": "Kon-Tiki Museet",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/kon_tiki_museet.json",
+      "event_count": 6
+    },
+    {
+      "city": "Oslo",
+      "venue": "Nasjonalbiblioteket",
+      "place_id": "nasjonalbiblioteket",
+      "place_name": "Nasjonalbiblioteket",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/nasjonalbiblioteket.json",
+      "event_count": 4
+    },
+    {
+      "city": "Oslo",
+      "venue": "Oslo ladegård, Oslo gate 13",
+      "place_id": "oslo_ladegard",
+      "place_name": "Oslo ladegård",
+      "status": "venue_candidate",
+      "match_kind": "explicit_name_variant",
+      "basis": "Kildens navn og gateadresse samsvarer med eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/oslo_ladegard.json",
+      "event_count": 1
+    },
+    {
+      "city": "Oslo",
+      "venue": "Det Norske Teatret, Scene 3",
+      "place_id": "det_norske_teatret",
+      "place_name": "Det Norske Teatret",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Eksplisitt salnavn under Det Norske Teatret; individuell salplassering ikke verifisert.",
+      "place_payload": "data/runtime/place-open/det_norske_teatret.json",
+      "event_count": 4
+    },
+    {
+      "city": "Oslo",
+      "venue": "Det Norske Teatret, Hovudscenen",
+      "place_id": "det_norske_teatret",
+      "place_name": "Det Norske Teatret",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Eksplisitt salnavn under Det Norske Teatret; individuell salplassering ikke verifisert.",
+      "place_payload": "data/runtime/place-open/det_norske_teatret.json",
+      "event_count": 2
+    },
+    {
+      "city": "Oslo",
+      "venue": "Det Norske Teatret, Scene 2",
+      "place_id": "det_norske_teatret",
+      "place_name": "Det Norske Teatret",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Eksplisitt salnavn under Det Norske Teatret; individuell salplassering ikke verifisert.",
+      "place_payload": "data/runtime/place-open/det_norske_teatret.json",
+      "event_count": 3
+    },
+    {
+      "city": "Oslo",
+      "venue": "Naturhistorisk museum",
+      "place_id": "naturhistorisk_museum",
+      "place_name": "Naturhistorisk museum",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/naturhistorisk_museum.json",
+      "event_count": 1
+    },
+    {
+      "city": "Oslo",
+      "venue": "Kunstnerforbundet",
+      "place_id": "kunstnerforbundet",
+      "place_name": "Kunstnerforbundet",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/kunstnerforbundet.json",
+      "event_count": 8
+    },
+    {
+      "city": "Oslo",
+      "venue": "Chat Noir",
+      "place_id": "chat_noir",
+      "place_name": "Chat Noir",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/chat_noir.json",
+      "event_count": 2
+    },
+    {
+      "city": "Oslo",
+      "venue": "Frogner hovedgård",
+      "place_id": "frogner_hovedgard",
+      "place_name": "Frogner hovedgård",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/frogner_hovedgard.json",
+      "event_count": 12
     }
   ]
 }
