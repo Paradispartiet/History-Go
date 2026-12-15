@@ -35,6 +35,11 @@ function housingContracts(s){
     const fields=['opening','dailyIncrease','threshold','relief','openingSupplies','suppliesPerTask'];
     if(needs?.synthetic!==true||!fields.every(k=>needs[k]&&Object.keys(needs[k]).length===tasks.length&&tasks.every(t=>own(needs[k],t)&&money(needs[k][t])&&needs[k][t]<=100000))||tasks.some(t=>needs.threshold[t]===0||needs.relief[t]===0)||!money(needs.dishesPerHomeMeal)||needs.dishesPerHomeMeal>100)throw Error('Invalid household needs policy');
     record.chores.needs={...Object.fromEntries(fields.map(k=>[k,Object.fromEntries(tasks.map(t=>[t,needs[k][t]]))])),dishesPerHomeMeal:needs.dishesPerHomeMeal};
+    const shopping=needs.shopping;
+    if(shopping!==undefined){
+     if(shopping?.synthetic!==true||!Array.isArray(shopping.eventIds)||!shopping.eventIds.length||shopping.eventIds.length>40||new Set(shopping.eventIds).size!==shopping.eventIds.length||!shopping.eventIds.every(x=>typeof x==='string'&&x.trim())||!Array.isArray(shopping.acceptedEventIds)||new Set(shopping.acceptedEventIds).size!==shopping.acceptedEventIds.length||!shopping.acceptedEventIds.every(x=>shopping.eventIds.includes(x))||!money(shopping.weeklyBudgetOre)||!money(shopping.personalWeeklyBudgetOre)||!money(shopping.maxTripOre)||!['reorderUnits','capacity'].every(k=>shopping[k]&&Object.keys(shopping[k]).length===tasks.length&&tasks.every(t=>own(shopping[k],t)&&money(shopping[k][t])&&shopping[k][t]<=100000))||tasks.some(t=>shopping.capacity[t]<needs.openingSupplies[t]||shopping.reorderUnits[t]>=shopping.capacity[t]))throw Error('Invalid household supply shopping policy');
+     record.chores.needs.shopping={eventIds:[...shopping.eventIds].sort(cmp),weeklyBudgetOre:shopping.weeklyBudgetOre,reorderUnits:Object.fromEntries(tasks.map(t=>[t,shopping.reorderUnits[t]])),capacity:Object.fromEntries(tasks.map(t=>[t,shopping.capacity[t]]))};
+    }
    }
   }
   const existing=groups.get(h.householdId);
@@ -68,6 +73,14 @@ function housingContracts(s){
    const q=s.profiles[actorId].economyPolicy.sharedHousing.chores;
    return {actorId,acceptedEventIds:[...q.acceptedEventIds].sort(cmp),maxDailyMinutes:q.maxDailyMinutes,maxWeeklyMinutes:q.maxWeeklyMinutes};
   });
+  if(h.chores?.needs?.shopping){
+   const q=h.chores.needs.shopping;
+   q.preferences=h.members.map(actorId=>{
+    const p=s.profiles[actorId].economyPolicy.sharedHousing.chores.needs.shopping;
+    return {actorId,acceptedEventIds:[...p.acceptedEventIds].sort(cmp),personalWeeklyBudgetOre:p.personalWeeklyBudgetOre,maxTripOre:p.maxTripOre};
+   });
+   if(q.preferences.reduce((n,x)=>sum(n,x.personalWeeklyBudgetOre),0)!==q.weeklyBudgetOre)throw Error('Household supply budgets must equal shares');
+  }
   h.shares=shares;
  }
  return result;
