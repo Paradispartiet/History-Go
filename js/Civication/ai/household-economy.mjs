@@ -8,7 +8,7 @@ const sum=(a,b)=>{const n=a+b;if(!money(n))throw Error('Unsafe ledger amount');r
 function valid(p){
  if(!p||!['foodReserveOre','aidDailyCapOre','rentOre','fixedOre'].every(k=>money(p[k])))return false;
  const w=p.work;
- return w==null||typeof w.eventId==='string'&&money(w.wageOrePerHour)&&Array.isArray(w.weekdays)&&w.weekdays.length>0&&new Set(w.weekdays).size===w.weekdays.length&&w.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<7)&&Number.isInteger(w.startMinute)&&Number.isInteger(w.endMinute)&&w.startMinute>=0&&w.startMinute<w.endMinute&&w.endMinute<=DAY&&validBreak(w)&&(w.continuousShift===undefined||w.continuousShift===false||w.continuousShift===true&&w.lunchBreak!==undefined);
+ return w==null||typeof w.eventId==='string'&&money(w.wageOrePerHour)&&Array.isArray(w.weekdays)&&w.weekdays.length>0&&new Set(w.weekdays).size===w.weekdays.length&&w.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<7)&&Number.isInteger(w.startMinute)&&Number.isInteger(w.endMinute)&&w.startMinute>=0&&w.startMinute<w.endMinute&&w.endMinute<=DAY&&validBreak(w)&&validAfterWork(w)&&(w.continuousShift===undefined||w.continuousShift===false||w.continuousShift===true&&w.lunchBreak!==undefined);
 }
 export function initializeEconomy(s){
  if(s.synthetic!==true)throw Error('Synthetic economy only');
@@ -38,6 +38,48 @@ function route(w,a,from,to){
 function validBreak(w){
  const b=w.lunchBreak;
  return b===undefined||b?.synthetic===true&&Number.isSafeInteger(b.startMinute)&&Number.isSafeInteger(b.endMinute)&&b.startMinute>=660&&b.endMinute<=840&&b.startMinute>=w.startMinute&&b.endMinute<=w.endMinute&&b.endMinute-b.startMinute>=15&&b.endMinute-b.startMinute<=60;
+}
+// 9D-17: optional authored individual stop on the way home. Plan at shift
+// reservation, not as proof of a spontaneous choice at the end of work.
+function validAfterWork(w){
+ const q=w.afterWork;
+ return q===undefined||w.continuousShift===true&&q?.synthetic===true&&Array.isArray(q.eventIds)&&q.eventIds.length>0&&q.eventIds.length<=30&&q.eventIds.every(x=>typeof x==='string'&&x.trim())&&new Set(q.eventIds).size===q.eventIds.length&&money(q.maxSpendOre)&&Number.isSafeInteger(q.maxMinutes)&&q.maxMinutes>=15&&q.maxMinutes<=240&&Number.isFinite(q.maxFatigue)&&q.maxFatigue>=0&&q.maxFatigue<=100;
+}
+function afterWorkStop(s,id,w,planned,day,place,end,lastBookingId){
+ const q=w.afterWork,p=s.profiles[id],a=planned.agents[id],m=p.mealRhythm;
+ if(!q||!validAfterWork(w)||Math.min(100,p.needs.fatigue+(end-planned.minute)/60*2)>q.maxFatigue)return planned;
+ // The original complete shift (including home trip) is a safe fallback.
+ const ret=planned.legs.find(l=>l.bookingId===lastBookingId&&l.actorId===id&&l.type==='travel-home'&&l.status==='pending'&&l.start===end&&l.from===place&&l.to===a.homeId);
+ if(!ret)return planned;
+ const base={...planned,legs:planned.legs.filter(l=>l.id!==ret.id)};
+ const options=[];
+ for(const eventId of q.eventIds){
+  const e=own(base.catalog,eventId)?base.catalog[eventId]:null;
+  if(!e||e.placeId===place||e.placeId===a.homeId||!money(e.priceOre)||!money(e.durationMinutes)||!e.durationMinutes)continue;
+  const out=route(base,a,place,e.placeId),back=route(base,a,e.placeId,a.homeId);
+  if(!out||!back)continue;
+  const start=end+out.minutes,finish=start+e.durationMinutes,home=finish+back.minutes;
+  if(home>end+q.maxMinutes||home>(day+1)*DAY||e.startMinute!=null&&e.startMinute!==start||e.endMinute!=null&&finish>e.endMinute)continue;
+  const total=e.priceOre+out.costOre+back.costOre;
+  if(!money(total)||total>q.maxSpendOre||!canSpendDiscretionary({...s,calendar:base},id,total))continue;
+  let priority=0;
+  if(e.kind==='meal'){
+   const d=e.dailyMeal;
+   if(!m||d?.synthetic!==true||d.slot!=='dinner'||!['restaurant','cafe'].includes(d.setting)||e.pantryRecipe!==undefined||e.cookingRecipe!==undefined||!Array.isArray(d.foodTags)||d.foodTags.some(t=>typeof t!=='string'||!t.trim()||m.avoidTags.includes(t))||new Set(d.foodTags).size!==d.foodTags.length||d.weekdays!==undefined&&(!Array.isArray(d.weekdays)||!d.weekdays.length||new Set(d.weekdays).size!==d.weekdays.length||!d.weekdays.every(x=>money(x)&&x<7)||!d.weekdays.includes(day%7))||!Number.isFinite(e.relief)||e.relief<=0||e.relief>100||start<day*DAY+960||finish>day*DAY+1260||total>m.maxOutsideMealOre||a.memory.some(x=>x.kind==='daily-meal'&&x.outcome==='completed'&&x.day===day&&x.slot==='dinner'))continue;
+   const setting=(day%7>=5?m.weekendPreferredSettings?.dinner:null)??m.preferredSettings.dinner;
+   priority=30+d.foodTags.filter(t=>m.preferredTags.includes(t)).length*12+(setting===d.setting?25:0);
+  }else if(e.kind==='interest'&&e.dailyMeal===undefined&&e.groceryBasket===undefined&&typeof e.topicId==='string'&&p.interests.includes(e.topicId)){
+   priority=20;
+  }else continue;
+  priority-=Math.ceil(total/1000)*2+Math.ceil((out.minutes+back.minutes)/5);
+  options.push({e,start,out,back,total,priority});
+ }
+ options.sort((a,b)=>b.priority-a.priority||a.total-b.total||cmp(a.e.id,b.e.id));
+ for(const {e,start,out,back} of options){
+  const r=reserve(base,{bookingId:JSON.stringify(['9d17-after-work',day,id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:{outRoute:out.id,returnRoute:back.id}}});
+  if(r.ok)return r.world;
+ }
+ return planned;
 }
 function workWithLunch(s,id,w,e,limit){
  const world=s.calendar,a=world.agents[id],p=s.profiles[id],q=p.mealRhythm,now=world.minute,day=Math.floor(now/DAY),base=day*DAY;
@@ -97,7 +139,10 @@ function workWithLunch(s,id,w,e,limit){
     wages.push({bookingId,eventId:event.id,wageOre:Math.floor(gross/60),minutes:duration,credited:false});
    }
   }
-  if(ok){s.calendar=next;account(s,id).reservations.push(...wages);return true;}
+  if(ok){
+   if(continuous&&w.afterWork)next=afterWorkStop(s,id,w,next,day,e.placeId,end,JSON.stringify(['9d16-shift',id,day,pieces.length-1]));
+   s.calendar=next;account(s,id).reservations.push(...wages);return true;
+  }
  }
  return false;
 }
