@@ -201,6 +201,21 @@ test("voice cast prefers Norwegian voices, uses stable assignments and falls bac
   assert.equal(pick([...voices].reverse(), "kollega-1").voiceURI, chosen.voiceURI);
   assert.equal(pick([voices[1]], "kollega-1").voiceURI, "A");
   assert.equal(pick([voices[0]], "kollega-1"), null);
+  const mixed = [
+    {lang:"nn-NO",voiceURI:"0-Nynorsk",localService:true,default:true},
+    {lang:"no-NO",voiceURI:"0-Generic",localService:true},
+    {lang:"nb-NO",voiceURI:"0-Remote",localService:false,default:true},
+    {lang:"nb-NO",voiceURI:"B",localService:true,default:true},
+    {lang:"nb_NO",voiceURI:"A",localService:true},
+    {lang:"nb_NO",voiceURI:"A",localService:true}
+  ];
+  assert.equal(pick(mixed, "").voiceURI, "B");
+  assert.equal(pick(mixed, "Kari").voiceURI, "A");
+  assert.equal(pick([...mixed].reverse(), "Kari").voiceURI, "A");
+  assert.equal(pick(mixed.slice(0, 3), "").voiceURI, "0-Remote");
+  assert.equal(pick(mixed.slice(0, 2), "").voiceURI, "0-Generic");
+  assert.equal(pick(mixed.slice(0, 1), "").voiceURI, "0-Nynorsk");
+  assert.equal(pick([mixed[0], mixed[3]], "Kari").voiceURI, "B");
 });
 test("rate preference is applied to speech without changing game choices", () => {
   assert.match(source, /const AUDIO_RATES = \[0\.75, 0\.95, 1\.15, 1\.35\]/);
