@@ -10,16 +10,45 @@ function valid(p){
  const w=p.work;
  return w==null||typeof w.eventId==='string'&&money(w.wageOrePerHour)&&Array.isArray(w.weekdays)&&w.weekdays.length>0&&new Set(w.weekdays).size===w.weekdays.length&&w.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<7)&&Number.isInteger(w.startMinute)&&Number.isInteger(w.endMinute)&&w.startMinute>=0&&w.startMinute<w.endMinute&&w.endMinute<=DAY&&validBreak(w)&&validAfterWork(w)&&(w.continuousShift===undefined||w.continuousShift===false||w.continuousShift===true&&w.lunchBreak!==undefined);
 }
+// 9D-31: explicit co-residence contract. Existing personal rentOre/fixedOre
+// are the agreed shares, not additional charges on top of the household bill.
+function housingContracts(s){
+ const groups=new Map();
+ for(const [id,p] of Object.entries(s.profiles)){
+  const e=p.economyPolicy,h=e?.sharedHousing;if(h===undefined)continue;
+  if(!valid(e)||h?.synthetic!==true||typeof h.householdId!=='string'||!h.householdId.trim()||!Array.isArray(h.memberIds)||h.memberIds.length<2||h.memberIds.length>8||new Set(h.memberIds).size!==h.memberIds.length||!h.memberIds.includes(id)||!h.memberIds.every(x=>typeof x==='string'&&own(s.profiles,x))||!money(h.totalRentOre)||!money(h.totalFixedOre)||s.calendar.agents[id]?.kind!=='npc')throw Error('Invalid shared housing contract');
+  const members=[...h.memberIds].sort(cmp),homeId=s.calendar.agents[id].homeId;
+  const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre};
+  const existing=groups.get(h.householdId);
+  if(existing&&JSON.stringify(existing)!==JSON.stringify(record))throw Error('Inconsistent shared housing contract');
+  groups.set(h.householdId,record);
+ }
+ const result=[...groups.values()].sort((a,b)=>cmp(a.householdId,b.householdId));
+ for(const h of result){
+  const shares=h.members.map(id=>{
+   const p=s.profiles[id].economyPolicy;
+   if(p?.sharedHousing?.householdId!==h.householdId||s.calendar.agents[id]?.homeId!==h.homeId)throw Error('Unconfirmed shared housing member');
+   return {actorId:id,rentOre:p.rentOre,fixedOre:p.fixedOre};
+  });
+  if(shares.reduce((n,x)=>sum(n,x.rentOre),0)!==h.totalRentOre||shares.reduce((n,x)=>sum(n,x.fixedOre),0)!==h.totalFixedOre)throw Error('Shared housing shares must equal totals');
+  h.shares=shares;
+ }
+ return result;
+}
 export function initializeEconomy(s){
  if(s.synthetic!==true)throw Error('Synthetic economy only');
- if(s.economy)return;
+ const contracts=housingContracts(s);
+ if(s.economy){
+  if(JSON.stringify(contracts)!==JSON.stringify(s.economy.housingContracts??[]))throw Error('Shared housing contract changes require a new pilot');
+  return;
+ }
  const accounts=Object.create(null);
  for(const [id,p] of Object.entries(s.profiles)){
   if(p.economyPolicy==null)continue;
   if(!valid(p.economyPolicy)||!money(s.calendar.agents[id].balanceOre))throw Error('Invalid economy policy');
   accounts[id]={openingBalanceOre:s.calendar.agents[id].balanceOre,earnedOre:0,unpaidOre:0,paidWagesOre:0,aidOre:0,billsAssessedOre:0,billsPaidOre:0,arrearsOre:0,workMinutes:0,reservations:[],entries:[]};
  }
- s.economy={version:1,lastDay:Math.floor(s.calendar.minute/DAY),accounts};
+ s.economy={version:1,lastDay:Math.floor(s.calendar.minute/DAY),accounts,...(contracts.length?{housingContracts:contracts}:{})};
 }
 function account(s,id){return own(s.economy?.accounts??{},id)?s.economy.accounts[id]:null;}
 function pending(w,id){return w.legs.filter(l=>l.actorId===id&&l.status==='pending').reduce((n,l)=>sum(n,l.priceOre),0);}
@@ -194,7 +223,7 @@ export function observeEconomy(s){
   const support=Math.min(p.aidDailyCapOre,Math.max(0,p.foodReserveOre+committed-a.balanceOre));
   if(support){a.balanceOre=sum(a.balanceOre,support);l.aidOre=sum(l.aidOre,support);entry(l,'assistance',now,support);}
   if(day%30===0){
-   const due=sum(p.rentOre,p.fixedOre);l.billsAssessedOre=sum(l.billsAssessedOre,due);l.arrearsOre=sum(l.arrearsOre,due);entry(l,'bills-assessed',now,due);
+   const due=sum(p.rentOre,p.fixedOre);l.billsAssessedOre=sum(l.billsAssessedOre,due);l.arrearsOre=sum(l.arrearsOre,due);entry(l,'bills-assessed',now,due,p.sharedHousing?JSON.stringify(['9d31-housing',p.sharedHousing.householdId,day]):null);
   }
   const paid=Math.min(l.arrearsOre,Math.max(0,a.balanceOre-p.foodReserveOre-committed));
   if(paid){a.balanceOre-=paid;l.billsPaidOre=sum(l.billsPaidOre,paid);l.arrearsOre-=paid;entry(l,'bills-paid',now,paid);}
@@ -240,4 +269,17 @@ export function reconcileEconomy(s,id){
  const paired=gifts.every(e=>typeof e.ref==='string'&&e.partnerId!==id&&money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&account(s,e.partnerId)?.entries.filter(x=>x.ref===e.ref&&x.partnerId===id&&x.minute===e.minute&&x.amountOre===e.amountOre&&x.kind===(e.kind==='family-gift-given'?'family-gift-received':'family-gift-given')).length===1);
  const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre-totalSpentOre-l.billsPaidOre;
  return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),ok:paired&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+}
+
+// A view of the single agreed bill and separate personal contributions.
+// Unpaid shares remain with their own actor; no implicit joint liability.
+export function sharedHousingReview(s,id){
+ const h=(s.economy?.housingContracts??[]).find(x=>x.members.includes(id));
+ if(!h)return null;
+ const members=h.shares.map(x=>{
+  const l=account(s,x.actorId);
+  return {...x,cycleShareOre:sum(x.rentOre,x.fixedOre),assessedOre:l.billsAssessedOre,paidOre:l.billsPaidOre,arrearsOre:l.arrearsOre};
+ });
+ const totals=Object.fromEntries(['cycleShareOre','assessedOre','paidOre','arrearsOre'].map(k=>[k,members.reduce((n,m)=>sum(n,m[k]),0)]));
+ return {synthetic:true,householdId:h.householdId,homeId:h.homeId,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,members,totals,scope:'separate balances; 30-day housing costs; no joint liability'};
 }
