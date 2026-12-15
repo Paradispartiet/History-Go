@@ -49,3 +49,19 @@ test('politikkmerket er integrert i Progresjon og gammel URL er compatibility-on
   assert.doesNotMatch(subjectHtml,/Politikkmerket/);
   assert.doesNotMatch(subjectHtml,/js\/politikk-fag-model\.js/);
 });
+
+
+test('portal contrast pilot uses canonical subject accents and preserves a black reading surface',()=>{
+  const css=read('css/fagverk-forside.css');
+  const theme=json('data/fagverk/category_place_design.json');
+  const pilot=css.split('/* Dark Contrast pilot: portal only.')[1];
+  assert.ok(pilot);
+  for(const id of contract.fagSubjects){
+    const d=theme.categories[id]||theme.categories[theme.aliases[id]];
+    if(d) assert.ok(pilot.includes(`[data-subject="${id}"]{--portal-accent:${d.accent};--portal-icon-field:${d.surface};}`),id);
+  }
+  assert.match(pilot,/\.fagverk-portal-card\{[^}]*background:#080808/);
+  assert.match(pilot,/\.fagverk-portal-action\.is-primary\{background:#f2f0ec;color:#151515/);
+  assert.match(pilot,/\.fagverk-portal-action\.is-primary:focus-visible/);
+  assert.match(pilot,/min\(100%,280px\)/);
+});
