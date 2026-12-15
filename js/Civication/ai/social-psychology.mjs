@@ -455,6 +455,18 @@ function familyContactAllowed(s,a,b){
  const p=s.profiles[a],q=s.profiles[b];
  return kinship(s,a,b).length>0&&!p.familyPolicy.blockedIds.includes(b)&&!q.familyPolicy.blockedIds.includes(a)&&!(p.socialPolicy?.blockedIds??[]).includes(b)&&!(q.socialPolicy?.blockedIds??[]).includes(a);
 }
+// 9D-27: family meals use the existing hosted-dinner planner, with additional
+// explicit family authorization and per-person travel ceilings.
+export function familyDinnerAllowed(s,e,day){
+ const h=e.hostedDinner,f=h?.familyDinner;
+ if(f?.synthetic!==true||h.autonomousGenerated===true||!Array.isArray(h.guestIds)||!h.guestIds.length||!Array.isArray(f.weekdays)||!f.weekdays.length||new Set(f.weekdays).size!==f.weekdays.length||!f.weekdays.every(d=>Number.isSafeInteger(d)&&d>=0&&d<7)||!f.weekdays.includes(day%7))return false;
+ const members=[h.hostId,...h.guestIds],host=s.profiles[h.hostId]?.familyPolicy;
+ if(!host||host.initiative<.5)return false;
+ return members.every(id=>{
+  const p=s.profiles[id]?.familyPolicy;
+  return p?.synthetic===true&&p.adult===true&&p.willingness>=.5&&p.visitEventIds.includes(e.id)&&members.every(other=>other===id||familyContactAllowed(s,id,other));
+ });
+}
 export function familyNetwork(s,id){
  requireSocial(s);validateFamily(s);
  if(!s.profiles[id]?.familyPolicy)return [];
@@ -462,7 +474,8 @@ export function familyNetwork(s,id){
   const relations=kinship(s,id,other);
   if(!relations.length)return [];
   const visits=s.calendar.agents[id].memory.filter(m=>m.kind==='family-visit'&&m.partnerId===other&&m.outcome==='completed'&&m.minute<=s.calendar.minute);
-  return [{partnerId:other,relations,contactAllowed:familyContactAllowed(s,id,other),completedVisits:new Set(visits.map(m=>m.bookingId)).size,lastVisitMinute:visits.length?Math.max(...visits.map(m=>m.minute)):null}];
+  const dinners=s.calendar.agents[id].memory.filter(m=>m.kind==='hosted-dinner'&&m.familyDinner===true&&m.outcome==='completed'&&m.participants.includes(other)&&m.minute<=s.calendar.minute);
+  return [{partnerId:other,relations,contactAllowed:familyContactAllowed(s,id,other),completedVisits:new Set(visits.map(m=>m.bookingId)).size,lastVisitMinute:visits.length?Math.max(...visits.map(m=>m.minute)):null,completedDinners:new Set(dinners.map(m=>m.eventId)).size,lastDinnerMinute:dinners.length?Math.max(...dinners.map(m=>m.minute)):null}];
  });
 }
 export function planFamilyVisits(s,limit=120){
