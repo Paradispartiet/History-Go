@@ -157,3 +157,45 @@ export function observeHostedDinner(s,actorId,event,leg){
   edge.events.push({id:b.id,minute:leg.end,step:.02+.06*s.profiles[actorId].socialPolicy.receptivity});
  }
 }
+
+// 9D-19: explicitly authored coworkers, not inferred employment from geography.
+// Shared completed work is acquaintance evidence; a meal requires bilateral
+// simulated willingness and its own independently affordable reservation.
+function workplacePolicy(p){
+ const q=p?.socialPolicy?.workplace;
+ return enabled(p)&&q?.synthetic===true&&typeof q.teamId==='string'&&q.teamId.trim()&&Array.isArray(q.dinnerEventIds)&&q.dinnerEventIds.every(x=>typeof x==='string'&&x.trim())&&new Set(q.dinnerEventIds).size===q.dinnerEventIds.length&&p.economyPolicy?.work?.continuousShift===true?q:null;
+}
+function coworkers(s,a,b){
+ const p=s.profiles[a],q=s.profiles[b],x=workplacePolicy(p),y=workplacePolicy(q);
+ return x&&y&&x.teamId===y.teamId&&!p.socialPolicy.blockedIds.includes(b)&&!q.socialPolicy.blockedIds.includes(a);
+}
+function workplaceEvidence(s,a,b,key,minute,kind){
+ for(const [from,to] of [[a,b],[b,a]]){
+  const k=pair(from,to),edge=s.social.edges[k]??={from,to,events:[]};
+  if(!edge.events.some(e=>e.id===key))edge.events.push({id:key,minute,kind,step:.02+.06*s.profiles[from].socialPolicy.receptivity});
+ }
+}
+export function observeCoworkers(s){
+ requireSocial(s);
+ const day=Math.floor(s.calendar.minute/DAY),from=day*DAY,ids=Object.keys(s.profiles).filter(id=>workplacePolicy(s.profiles[id])).sort(cmp);
+ if(ids.length<2)return;
+ const byActor=new Map(ids.map(id=>[id,[]]));
+ const bookings=new Map(s.calendar.bookings.map(b=>[b.id,b]));
+ for(const l of s.calendar.legs){
+  if(l.type!=='event'||l.status!=='completed'||l.start<from||!byActor.has(l.actorId))continue;
+  const e=s.calendar.catalog[bookings.get(l.bookingId)?.eventId];
+  if(e?.kind==='work'&&e.sourceWorkEventId===s.profiles[l.actorId].economyPolicy.work.eventId)byActor.get(l.actorId).push(l);
+ }
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+  const a=ids[i],b=ids[j];if(!coworkers(s,a,b))continue;
+  const key=JSON.stringify(['9d19-workplace',day,a,b]);
+  const times=byActor.get(a).flatMap(x=>byActor.get(b).filter(y=>x.to===y.to&&Math.min(x.end,y.end)-Math.max(x.start,y.start)>=30).map(y=>Math.max(x.end,y.end)));
+  if(times.length)workplaceEvidence(s,a,b,key,Math.min(...times),'coworker');
+ }
+ for(const b of s.calendar.bookings){
+  if(!b.id.startsWith('["9d19-colleague-dinner",')||b.members.length!==2||!coworkers(s,...b.members))continue;
+  const e=s.calendar.catalog[b.eventId];
+  if(e?.colleagueDinner?.synthetic!==true)continue;
+  if(b.members.every(id=>s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===b.end)))workplaceEvidence(s,...b.members,b.id,b.end,'colleague-dinner');
+ }
+}
