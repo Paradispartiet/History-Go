@@ -8,7 +8,7 @@ const sum=(a,b)=>{const n=a+b;if(!money(n))throw Error('Unsafe ledger amount');r
 function valid(p){
  if(!p||!['foodReserveOre','aidDailyCapOre','rentOre','fixedOre'].every(k=>money(p[k])))return false;
  const w=p.work;
- return w==null||typeof w.eventId==='string'&&money(w.wageOrePerHour)&&Array.isArray(w.weekdays)&&w.weekdays.length>0&&new Set(w.weekdays).size===w.weekdays.length&&w.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<7)&&Number.isInteger(w.startMinute)&&Number.isInteger(w.endMinute)&&w.startMinute>=0&&w.startMinute<w.endMinute&&w.endMinute<=DAY;
+ return w==null||typeof w.eventId==='string'&&money(w.wageOrePerHour)&&Array.isArray(w.weekdays)&&w.weekdays.length>0&&new Set(w.weekdays).size===w.weekdays.length&&w.weekdays.every(d=>Number.isInteger(d)&&d>=0&&d<7)&&Number.isInteger(w.startMinute)&&Number.isInteger(w.endMinute)&&w.startMinute>=0&&w.startMinute<w.endMinute&&w.endMinute<=DAY&&validBreak(w);
 }
 export function initializeEconomy(s){
  if(s.synthetic!==true)throw Error('Synthetic economy only');
@@ -32,6 +32,61 @@ export function canSpendDiscretionary(s,id,extraOre){
 function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&money(r.costOre)&&Number.isSafeInteger(r.minutes)&&r.minutes>0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
 }
+
+// 9D-15: optional authored unpaid lunch break. Work, lunch and commute share
+// one atomic calendar chain per decision block. No wages accrue for the break.
+function validBreak(w){
+ const b=w.lunchBreak;
+ return b===undefined||b?.synthetic===true&&Number.isSafeInteger(b.startMinute)&&Number.isSafeInteger(b.endMinute)&&b.startMinute>=660&&b.endMinute<=840&&b.startMinute>=w.startMinute&&b.endMinute<=w.endMinute&&b.endMinute-b.startMinute>=15&&b.endMinute-b.startMinute<=60;
+}
+function workWithLunch(s,id,w,e,limit){
+ const world=s.calendar,a=world.agents[id],p=s.profiles[id],q=p.mealRhythm,now=world.minute,day=Math.floor(now/DAY),base=day*DAY;
+ if(!validBreak(w)||!q||q.workplaceId!==e.placeId||e.startMinute!=null||e.endMinute!=null)return false;
+ const out=a.placeId===e.placeId?null:route(world,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(world,a,e.placeId,a.homeId);
+ if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)return false;
+ const start=Math.max(now+(out?.minutes??0),base+w.startMinute),end=Math.min(now+limit-(back?.minutes??0),base+w.endMinute);
+ if(start>=end)return false;
+ const bs=base+w.lunchBreak.startMinute,be=base+w.lunchBreak.endMinute;
+ const intervals=[[start,Math.min(end,bs)],[Math.max(start,be),end]].filter(([x,y])=>y>x);
+ const mealStart=Math.max(start,bs),mealEnd=Math.min(end,be);
+ const already=a.memory.some(m=>m.kind==='daily-meal'&&m.outcome==='completed'&&m.day===day&&m.slot==='lunch');
+ const tags=x=>Array.isArray(x)&&x.every(t=>typeof t==='string'&&t.trim())&&new Set(x).size===x.length;
+ const lunchOptions=already||mealEnd<=mealStart?[]:Object.values(world.catalog).filter(m=>{
+  const d=m.dailyMeal;
+  return m.kind==='meal'&&d?.synthetic===true&&d.slot==='lunch'&&d.setting==='workplace'&&m.placeId===e.placeId&&m.pantryRecipe===undefined&&m.cookingRecipe===undefined&&tags(d.foodTags)&&!d.foodTags.some(t=>q.avoidTags.includes(t))&&(d.weekdays===undefined||Array.isArray(d.weekdays)&&d.weekdays.length>0&&new Set(d.weekdays).size===d.weekdays.length&&d.weekdays.every(x=>money(x)&&x<7)&&d.weekdays.includes(day%7))&&money(m.priceOre)&&m.priceOre<=q.maxOutsideMealOre&&money(m.durationMinutes)&&m.durationMinutes>0&&Number.isFinite(m.relief)&&m.relief>0&&m.relief<=100&&(m.startMinute==null||m.startMinute===mealStart)&&mealStart+m.durationMinutes<=Math.min(mealEnd,m.endMinute??mealEnd)&&canSpendDiscretionary(s,id,m.priceOre+(out?.costOre??0)+(back?.costOre??0));
+ }).sort((x,y)=>y.dailyMeal.foodTags.filter(t=>q.preferredTags.includes(t)).length-x.dailyMeal.foodTags.filter(t=>q.preferredTags.includes(t)).length||x.priceOre-y.priceOre||cmp(x.id,y.id));
+ for(const lunch of [...lunchOptions,null]){
+  const pieces=intervals.map(([x,y])=>({start:x,end:y,work:true}));
+  if(lunch)pieces.push({start:mealStart,end:mealStart+lunch.durationMinutes,event:lunch,work:false});
+  pieces.sort((x,y)=>x.start-y.start);
+  if(!pieces.length)continue;
+  let next=world;const wages=[];let ok=true;
+  for(let i=0;i<pieces.length;i++){
+   const z=pieces[i],duration=z.end-z.start;
+   let event=z.event;
+   if(z.work){
+    const variant=JSON.stringify(['9d15-work',e.id,duration]);
+    event={...e,id:variant,durationMinutes:duration,sourceWorkEventId:e.id};
+    const prior=next.catalog[variant];
+    if(prior&&(prior.kind!=='work'||prior.sourceWorkEventId!==e.id||prior.placeId!==e.placeId||prior.durationMinutes!==duration||prior.priceOre!==0)){ok=false;break;}
+    if(!prior)next={...next,catalog:{...next.catalog,[variant]:event}};
+   }
+   const bookingId=JSON.stringify(['9d15-shift',id,now,i]);
+   const travel={...(i===0&&out?{outRoute:out.id}:{}),...(i===pieces.length-1&&back?{returnRoute:back.id}:{})};
+   const result=reserve(next,{bookingId,eventId:event.id,start:z.start,members:[id],accepted:[id],travel:{[id]:travel}});
+   if(!result.ok){ok=false;break;}
+   next=result.world;
+   if(z.work){
+    const gross=w.wageOrePerHour*duration;
+    if(!money(gross))throw Error('Unsafe wage');
+    wages.push({bookingId,eventId:event.id,wageOre:Math.floor(gross/60),minutes:duration,credited:false});
+   }
+  }
+  if(ok){s.calendar=next;account(s,id).reservations.push(...wages);return true;}
+ }
+ return false;
+}
+
 export function planWork(s,limit=120){
  const now=s.calendar.minute,minute=now%DAY,weekday=Math.floor(now/DAY)%7;
  const ids=Object.keys(s.economy.accounts).sort(cmp),offset=s.decisions%Math.max(1,ids.length);
@@ -40,6 +95,7 @@ export function planWork(s,limit=120){
   if(!w||!w.weekdays.includes(weekday)||minute<w.startMinute||minute>=w.endMinute||a.placeId===null||s.calendar.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
   const e=own(s.calendar.catalog,w.eventId)?s.calendar.catalog[w.eventId]:null;
   if(!e||e.kind!=='work'||e.priceOre!==0||!Number.isSafeInteger(e.durationMinutes)||e.durationMinutes<=0)continue;
+  if(w.lunchBreak!==undefined){workWithLunch(s,id,w,e,limit);continue;}
   const out=a.placeId===e.placeId?null:route(s.calendar,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(s.calendar,a,e.placeId,a.homeId);
   if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)continue;
   const start=now+(out?.minutes??0);
