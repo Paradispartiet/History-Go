@@ -1,0 +1,58 @@
+name: Fagverk source intake candidate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/fagverk-source-intake.yml'
+      - 'data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/**'
+permissions:
+  contents: read
+concurrency:
+  group: fagverk-source-intake-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: EchoNetAHA/AHA-EchoNet
+          ref: f68c2fd56bc1af1c5fbb127de95428fc1c434016
+          path: aha-generator
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Collect public sources and create editorial candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$RUNNER_TEMP/fagverk-intake-cycle"
+          O="$RUNNER_TEMP/fagverk-intake-output"
+          mkdir -p "$O"
+          node aha-generator/scripts/knowledge-generator-coordinated-cycle.cjs "$D" 3 > "$RUNNER_TEMP/intake-seed.json"
+          for W in 1 2 3 4 5; do
+            node aha-generator/scripts/knowledge-generator-research-continuation.cjs "$D" 3 > "$RUNNER_TEMP/intake-first.json"
+          done
+          node aha-generator/scripts/knowledge-generator-recursive-discovery.cjs "$D" 3 > "$RUNNER_TEMP/intake-second.json"
+          node aha-generator/scripts/knowledge-generator-history-go-extension.cjs "$D" "$RUNNER_TEMP/intake-stage" > "$RUNNER_TEMP/intake-extension.json"
+          EXT="$(node -e 'process.stdout.write(require(process.argv[1]).staged.filename)' "$RUNNER_TEMP/intake-extension.json")"
+          cp "$EXT" "$O/extension.json"
+          node scripts/register-fagverk-knowledge-extension.mjs "$O/extension.json" "$RUNNER_TEMP/intake-register.sqlite" > "$O/receipt.json"
+          node scripts/review-fagverk-knowledge-extension.mjs "$RUNNER_TEMP/intake-register.sqlite" > "$O/worklist.json"
+          node scripts/portable-fagverk-register.mjs export "$RUNNER_TEMP/intake-register.sqlite" "$O/archive.json"
+          node scripts/prepare-fagverk-postgres-snapshot.mjs "$O/archive.json" "$O/verified-snapshot.json"
+          node -e 'const fs=require("node:fs"),p=process.argv[1],e=require(p+"/extension.json"),w=require(p+"/worklist.json"),a=require(p+"/archive.json");if(w.counts.packages!==1||w.counts.products!==e.summary.products||w.counts.pending!==w.counts.products||w.counts.reviewEvents!==0||w.counts.publicationReady!==0||a.reviews.length!==0||e.publicationAllowed!==false||e.runtimeAllowed!==false||e.independentApprovals!==0)throw Error("Candidate is not unreviewed");const report={mode:"public-source-editorial-candidate",ahaCommit:"f68c2fd56bc1af1c5fbb127de95428fc1c434016",extensionDigest:e.extensionDigest,archiveDigest:a.archiveDigest,counts:w.counts,productionImported:false,modelGenerated:false};fs.writeFileSync(p+"/intake-report.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report))' "$O"
+          (cd "$O" && sha256sum extension.json receipt.json worklist.json archive.json verified-snapshot.json intake-report.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fagverk-unreviewed-public-source-candidate
+          path: ${{ runner.temp }}/fagverk-intake-output/
+          retention-days: 30
+          if-no-files-found: error
