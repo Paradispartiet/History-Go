@@ -49,21 +49,29 @@ async function exerciseOverviewLayer(page) {
     // setMarkerMode redraws the GeoJSON source asynchronously. Measure only
     // after its tiles are loaded, and return the successful sample itself:
     // a separate evaluate can otherwise land in an intervening worker update.
-    const sample=await page.waitForFunction(async ({layer,zoom,mode})=>{
+    // page.evaluate awaits the entire async polling loop. An async predicate
+    // in waitForFunction can be treated as a truthy Promise before it resolves.
+    const rendered=await page.evaluate(async ({layer,zoom,mode})=>{
      const api=window.HGMap,map=api.getMap();
-     const read=()=>{
-      if(api.getMarkerMode()!==mode||!map.getLayer(layer)||Math.abs(map.getZoom()-zoom)>0.01||map.isMoving())return 0;
+     const deadline=performance.now()+30000;
+     let previousPositive=false,last={};
+     while(performance.now()<deadline){
+      let count=0,loaded=false;
+      const activeMode=api.getMarkerMode(),actualZoom=map.getZoom();
+      const layerExists=!!map.getLayer(layer),moving=map.isMoving();
       try{
-       if(!map.isSourceLoaded('hg-places'))return 0;
-       return map.queryRenderedFeatures(undefined,{layers:[layer]}).filter(f=>Boolean(f.properties?.id)).length;
-      }catch{return 0;}
-     };
-     if(!read())return false;
-     await new Promise(resolve=>setTimeout(resolve,250));
-     return read()||false;
-    },{layer,zoom,mode},{polling:300,timeout:30000});
-    const rendered=await sample.jsonValue();
-    await sample.dispose();
+       loaded=!!map.getSource('hg-places')&&map.isSourceLoaded('hg-places');
+       if(activeMode===mode&&layerExists&&loaded&&!moving&&Math.abs(actualZoom-zoom)<=0.01){
+        count=map.queryRenderedFeatures(undefined,{layers:[layer]}).filter(f=>Boolean(f.properties?.id)).length;
+       }
+      }catch(error){last.error=String(error);}
+      last={...last,activeMode,actualZoom,layerExists,moving,loaded,count};
+      if(count>0&&previousPositive)return count;
+      previousPositive=count>0;
+      await new Promise(resolve=>setTimeout(resolve,250));
+     }
+     throw new Error('Overview did not stabilize: '+JSON.stringify({mode,zoom,...last}));
+    },{layer,zoom,mode});
     assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
     console.log('REAL OVERVIEW '+JSON.stringify({mode,zoom,rendered}));
    }

@@ -321,6 +321,21 @@ assert.strictEqual(new Set(favoritePlaces().map(node=>node.dataset.favoritePlace
 assert(!favoritePlaces().some(node=>node.dataset.favoritePlace==="heddal_stavkirke"));
 const globalImpact=favoritePlaces().map(node=>Number(node.dataset.collectionImpact));
 assert.deepStrictEqual(globalImpact,globalImpact.slice().sort((a,b)=>b-a));
+const initialGlobalCount=favoritePlaces().length;
+const initialGlobalMarkers=exploreMap.activeMap.markers.length;
+const globalFilter=ex.document.querySelector("[data-favorite-multiple]");
+assert(globalFilter.checked);
+globalFilter.click();
+assert(favoritePlaces().length>initialGlobalCount,"clearing the global filter restores single-collection places");
+assert(favoritePlaces().some(node=>Number(node.dataset.collectionImpact)===1));
+assert.strictEqual(new Set(favoritePlaces().map(node=>node.dataset.favoritePlace)).size,favoritePlaces().length);
+assert(ex.document.querySelector("[data-favorite-result-count]").textContent.startsWith(favoritePlaces().length+" besøksmål"));
+assert(ex.document.querySelector("[data-favorite-map-count]").textContent.startsWith(exploreMap.activeMap.markers.length+" steder"));
+assert(exploreMap.activeMap.markers.length>=initialGlobalMarkers);
+globalFilter.click();
+assert.strictEqual(favoritePlaces().length,initialGlobalCount);
+assert.strictEqual(exploreMap.activeMap.markers.length,initialGlobalMarkers);
+assert(favoritePlaces().every(node=>Number(node.dataset.collectionImpact)>1));
 exClick(".hg-collector-dialog [data-close-collector]");
 const beforeVisits=ex.localStorage.getItem("visited_places");
 const beforeGround=ex.localStorage.getItem("hg_groundhopper_stats_v1");
@@ -564,5 +579,56 @@ const registry = JSON.parse(read("data/historygo/shared/game_registry.json"));
 window.HGGameRegistry.renderGameRegistry(registry);
 assert.strictEqual(spillPanel.querySelectorAll(".profile-games-grid .profile-game-card").length, registry.games.length, "Spill renders every canonical registered game");
 
-dom.window.close();
-console.log("Min samling browser smoke passed: flush tabs, themed collectors, modal filters and Mer → Spill work.");
+// Exercise the asynchronous photo pipeline using deterministic browser API stubs.
+(async()=>{
+  const calls=[];
+  let width=4000,height=3000,decodeFails=false,encodingFails=false;
+  window.URL.createObjectURL=()=>{calls.push("create");return "blob:test-photo";};
+  window.URL.revokeObjectURL=url=>calls.push(["revoke",url]);
+  window.Image=class {
+    constructor(){this.naturalWidth=width;this.naturalHeight=height;}
+    set src(value){window.queueMicrotask(()=>decodeFails?this.onerror():this.onload());}
+  };
+  window.HTMLCanvasElement.prototype.getContext=function(){
+    return {fillRect(){},drawImage(image,...args){calls.push(["draw",...args]);}};
+  };
+  window.HTMLCanvasElement.prototype.toDataURL=function(type,quality){
+    calls.push(["encode",this.width,this.height,type,quality]);
+    return encodingFails||quality===0.9?"data:image/jpeg;base64,"+"A".repeat(500001):"data:image/jpeg;base64,AAAA";
+  };
+  const photo=new window.File(["test"],"photo.jpg",{type:"image/jpeg"});
+  assert.strictEqual(await window.HGUserProfile.preparePersonalPhoto(photo),"data:image/jpeg;base64,AAAA");
+  assert.deepStrictEqual(calls.find(row=>Array.isArray(row)&&row[0]==="draw"),["draw",500,0,3000,3000,0,0,512,512]);
+  assert(calls.some(row=>Array.isArray(row)&&row[0]==="encode"&&row[4]===0.75),"falls back to smaller JPEG");
+  assert.deepStrictEqual(calls.at(-1),["revoke","blob:test-photo"]);
+  width=100;height=200;
+  await window.HGUserProfile.preparePersonalPhoto(photo);
+  assert.deepStrictEqual(calls.filter(row=>Array.isArray(row)&&row[0]==="draw").at(-1),["draw",0,50,100,100,0,0,100,100],"small photos are not enlarged");
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(new window.File(["x"],"unsafe.svg",{type:"image/svg+xml"})));
+  decodeFails=true;
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(photo));
+  assert.deepStrictEqual(calls.at(-1),["revoke","blob:test-photo"]);
+  decodeFails=false;encodingFails=true;
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(photo));
+  assert.deepStrictEqual(calls.at(-1),["revoke","blob:test-photo"]);
+  encodingFails=false;
+  width=8000;height=8000;
+  await assert.rejects(window.HGUserProfile.preparePersonalPhoto(photo));
+  width=4000;height=3000;
+  click("#hgPersonalProfileButton");
+  const popup=window.document.getElementById("hgPersonalProfileDialog");
+  const fileInput=popup.querySelector("[data-personal-photo]");
+  Object.defineProperty(fileInput,"files",{configurable:true,value:[photo]});
+  fileInput.dispatchEvent(new window.Event("change",{bubbles:true}));
+  assert(popup.querySelector('button[type="submit"]').disabled);
+  await new Promise(resolve=>window.setTimeout(resolve,0));
+  assert(!popup.querySelector('button[type="submit"]').disabled);
+  popup.querySelector("form").dispatchEvent(new window.Event("submit",{bubbles:true,cancelable:true}));
+  assert(window.document.querySelector("[data-personal-avatar] img"));
+  click("#hgPersonalProfileButton");
+  click("[data-personal-remove]");
+  window.document.querySelector("#hgPersonalProfileDialog form").dispatchEvent(new window.Event("submit",{bubbles:true,cancelable:true}));
+  assert(!window.document.querySelector("[data-personal-avatar] img"));
+  dom.window.close();
+  console.log("Min samling browser smoke passed, including profile photo pipeline.");
+})().catch(error=>{console.error(error);dom.window.close();process.exitCode=1;});
