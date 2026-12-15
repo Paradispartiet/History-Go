@@ -1233,6 +1233,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_elvenioye": {
     "latin": "Lampetra fluviatilis",
+    "size": "Voksne 20–50 cm",
+    "sizeSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7071",
     "distribution": "Sørøstlige Norge vest til Bergenstraktene; bekker, elver, innsjøer og kystområder.",
     "diet": "Voksne suger blod og kroppsvæske fra fisk.",
     "biologySource": "https://snl.no/elveni%C3%B8ye",
@@ -1257,7 +1259,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_arktisk_nioye": {
     "latin": "Lethenteron camtschaticum",
-    "size": "Opptil 30 cm vest i utbredelsesområdet; over 60 cm ved Japan",
+    "size": "Opptil 63 cm og 200 g (oppgitt i rødlistevurderingen)",
+    "sizeSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11973",
     "distribution": "Nordlige områder; i Norge kjent fra Pasvikelva.",
     "diet": "Havvandrende individer lever parasittisk på fisk.",
     "biologySource": "https://snl.no/arktisk_ni%C3%B8ye",
@@ -1563,7 +1566,8 @@ const faunaFactProfiles={
 
   "emne_fauna_liten_laksetobis": {
     "latin": "Arctozenus risso",
-    "size": "Opptil 30 cm",
+    "size": "6–33 cm registrert i Barentshavet",
+    "sizeSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/3852",
     "distribution": "Tempererte og tropiske hav; fra overflaten til 700 m. Yngel kan føres nordover til Lofoten og Vesterålen.",
     "biologySource": "https://snl.no/laksetobiser",
     "distributionSource": "https://snl.no/laksetobiser",
