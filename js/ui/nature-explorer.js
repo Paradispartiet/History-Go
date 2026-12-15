@@ -1308,6 +1308,257 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26070"
     }
   }
+,
+
+  "emne_fauna_svartkutling": {
+    "latin": "Gobius niger",
+    "lifespan": "4–5 år",
+    "distribution": "Kysten av det østlige Atlanterhavet fra Nord-Afrika til minst Trondheimsfjorden, også Middelhavet, Svartehavet og Østersjøen.",
+    "diet": "Krepsdyr, bløtdyr, børstemark og av og til småfisk.",
+    "biologySource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
+    "distributionSource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
+    "sourceLabel": "Artsdatabanken"
+  },
+  "emne_fauna_mudderkutling": {
+    "latin": "Pomatoschistus norvegicus",
+    "size": "Ca. 6 cm; opptil 8 cm",
+    "distribution": "Øst-Atlanteren fra De britiske øyer til Troms, med enkelte funn i nordlige Middelhavet. Lever typisk på 30–300 m dyp.",
+    "diet": "Små krepsdyr, blant annet tanglopper og reker.",
+    "biologySource": "https://artsdatabanken.no/arter/takson/26587/beskrivelse",
+    "distributionSource": "https://artsdatabanken.no/arter/takson/26587/beskrivelse",
+    "sourceLabel": "Artsdatabanken"
+  },
+  "emne_fauna_tangkutling": {
+    "latin": "Pomatoschistus flavescens",
+    "size": "Opptil 6 cm",
+    "lifespan": "Vanligvis ca. 1 år; opptil 2 år lengst nord",
+    "distribution": "Kystfarvann fra Portugal til Troms samt deler av Østersjøen; ofte blant tare og over ålegress.",
+    "diet": "Dyreplankton, særlig hoppekreps.",
+    "biologySource": "https://artsdatabanken.no/arter/takson/161542/beskrivelse",
+    "distributionSource": "https://artsdatabanken.no/arter/takson/161542/beskrivelse",
+    "sourceLabel": "Artsdatabanken"
+  },
+  "emne_fauna_leirkutling": {
+    "latin": "Pomatoschistus microps",
+    "distribution": "Fra Middelhavet til Sørvestlandet, også Østersjøen; ofte i fjæra og i brakkvann.",
+    "diet": "Små krepsdyr.",
+    "biologySource": "https://snl.no/leirkutling",
+    "distributionSource": "https://snl.no/leirkutling",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_glasskutling": {
+    "latin": "Aphia minuta",
+    "distribution": "Fra Marokko til Troms, samt Middelhavet og Svartehavet; nær kysten ned til omkring 80 m.",
+    "diet": "Dyreplankton, særlig hoppekreps, mysider og virvelløse larver.",
+    "biologySource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
+    "distributionSource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
+    "sourceLabel": "Artsdatabanken"
+  },
+  "emne_fauna_spisshalet_kutling": {
+    "latin": "Lesueurigobius friesii",
+    "size": "Omtrent 10 cm",
+    "lifespan": "Opptil 11 år",
+    "distribution": "Skagerrak, Kattegat, vest for De britiske øyer til Spania og Middelhavet; lever i mudder.",
+    "diet": "Børstemark og andre virvelløse bunndyr.",
+    "biologySource": "https://artsdatabanken.no/arter/takson/26599/beskrivelse",
+    "distributionSource": "https://artsdatabanken.no/arter/takson/26599/beskrivelse",
+    "sourceLabel": "Artsdatabanken"
+  },
+  "emne_fauna_krystallkutling": {
+    "latin": "Crystallogobius linearis",
+    "size": "Hanner ca. 5 cm; hunner ca. 4 cm",
+    "lifespan": "Litt over 1 år",
+    "distribution": "Nordøstlige Atlanterhav fra Gibraltar til Lofoten samt nordlige Middelhavet; i frie vannmasser ned til 400 m.",
+    "diet": "Dyreplankton.",
+    "biologySource": "https://artsdatabanken.no/arter/takson/26582/beskrivelse",
+    "distributionSource": "https://artsdatabanken.no/arter/takson/26582/beskrivelse",
+    "sourceLabel": "Artsdatabanken"
+  },
+  "emne_fauna_skolest": {
+    "latin": "Coryphaenoides rupestris",
+    "lifespan": "Opptil 70 år i Skagerrak",
+    "distribution": "Begge sider av Nord-Atlanteren; i Norge særlig Norskerenna, dype fjorder og sokkelområder sør for Vestfjorden.",
+    "biologySource": "https://www.hi.no/hi/temasider/arter/skolest",
+    "distributionSource": "https://www.hi.no/hi/temasider/arter/skolest",
+    "sourceLabel": "Havforskningsinstituttet"
+  },
+  "emne_fauna_isgalt": {
+    "latin": "Macrourus berglax",
+    "size": "Opptil 110 cm",
+    "distribution": "Kaldt vann på begge sider av Nord-Atlanteren; fra Svalbard og Barentshavet til Bergen, gjerne 100–1000 m dyp.",
+    "diet": "Hovedsakelig reker.",
+    "biologySource": "https://snl.no/isgalt",
+    "distributionSource": "https://snl.no/isgalt",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_vassild": {
+    "latin": "Argentina silus",
+    "size": "Opptil ca. 60 cm",
+    "distribution": "Dype vannmasser utenfor norskekysten og i fjordene.",
+    "biologySource": "https://snl.no/vassild",
+    "distributionSource": "https://snl.no/vassild",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_laksesild": {
+    "latin": "Maurolicus muelleri",
+    "size": "Vanligvis opptil 7 cm",
+    "distribution": "Fra ekvator og Middelhavet til Norskehavet; også lokale gytebestander i norske dype fjorder.",
+    "biologySource": "https://snl.no/laksesild",
+    "distributionSource": "https://snl.no/laksesild",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_nordlig_lysprikkfisk": {
+    "latin": "Benthosema glaciale",
+    "size": "Opptil 10 cm",
+    "distribution": "Nord-Atlanteren, inkludert norske fjorder og åpent hav; genetiske hovedgrupper er også påvist i Middelhavet.",
+    "biologySource": "https://www.hi.no/hi/nyheter/2026/juni/undersjoiske-dorstokker-pavirker-genmiksen-hos-tussmorkets-herskarer",
+    "distributionSource": "https://www.hi.no/hi/nyheter/2026/juni/undersjoiske-dorstokker-pavirker-genmiksen-hos-tussmorkets-herskarer",
+    "sourceLabel": "Havforskningsinstituttet",
+    "sizeSource": "https://snl.no/prikkfisker"
+  },
+  "emne_fauna_solvkveite": {
+    "latin": "Trachipterus arcticus",
+    "distribution": "Østlige Nord-Atlanteren; sjelden, men funnet langs hele norskekysten.",
+    "biologySource": "https://snl.no/s%C3%B8lvkveite",
+    "distributionSource": "https://snl.no/s%C3%B8lvkveite",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_svart_ringbuk": {
+    "latin": "Paraliparis bathybius",
+    "size": "Opptil 25 cm",
+    "distribution": "Forekommer i norske saltvann; nærmere geografisk utbredelse er ikke avklart i denne profilen.",
+    "biologySource": "https://snl.no/svart_ringbuk",
+    "distributionSource": "https://artsdatabanken.no/arter/takson/26414",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_vanlig_ringbuk": {
+    "latin": "Liparis liparis",
+    "size": "Opptil 15 cm",
+    "distribution": "Reproduserer i norske havområder; detaljert geografisk utbredelse er mangelfullt kjent.",
+    "diet": "Alger, bunndyr og fiskeyngel.",
+    "biologySource": "https://snl.no/vanlig_ringbuk",
+    "distributionSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11423",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11423"
+    }
+  },
+  "emne_fauna_aalekvabbe": {
+    "latin": "Zoarces viviparus",
+    "size": "Opptil 50 cm; sjelden over 30 cm",
+    "distribution": "Fra Den engelske kanal rundt Skandinavia til Kvitsjøen, også Østersjøen; særlig blant tang og ålegress ned til 40 m.",
+    "biologySource": "https://snl.no/%C3%A5lekvabbe",
+    "distributionSource": "https://snl.no/%C3%A5lekvabbe",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_vanlig_aalebrosme": {
+    "latin": "Lycodes gracilis",
+    "distribution": "Nordlige Atlanterhav, særlig omkring Grønland og Canada, på omtrent 65–1200 m dyp.",
+    "diet": "Krepsdyr, blant annet reker og krill.",
+    "biologySource": "https://snl.no/vanlig_%C3%A5lebrosme",
+    "distributionSource": "https://snl.no/vanlig_%C3%A5lebrosme",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_blaakjeft": {
+    "latin": "Helicolenus dactylopterus",
+    "distribution": "Fra Vest-Afrika til Nord-Norge, særlig på 200–800 m dyp. Lokal reproduksjon i norske farvann er ikke endelig avklart.",
+    "biologySource": "https://snl.no/bl%C3%A5kjeft",
+    "distributionSource": "https://snl.no/bl%C3%A5kjeft",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7935"
+    }
+  },
+  "emne_fauna_ansjos": {
+    "latin": "Engraulis encrasicolus",
+    "size": "Opptil 20 cm",
+    "distribution": "Fra De britiske øyer til Sør-Afrika, også Middelhavet og Svartehavet.",
+    "biologySource": "https://snl.no/ansjos",
+    "distributionSource": "https://snl.no/ansjos",
+    "sourceLabel": "Store norske leksikon",
+    "localEvidence": {
+      "text": "Tokt i desember 2024: anslått biomasse 129 tonn i Oslofjorden (90 % konfidensintervall: 8–276 tonn). Funn i de indre delene av fjorden. Dette er et historisk toktestimat, ikke dagens bestand eller en bestemt besøkslokalitet.",
+      "source": "https://www.hi.no/hi/nettrapporter/toktrapport-2025-5"
+    }
+  },
+  "emne_fauna_sardin": {
+    "latin": "Sardina pilchardus",
+    "size": "Rundt 25 cm",
+    "distribution": "Østlige Atlanterhav og Middelhavet, som vist i artens utbredelseskart; lever pelagisk i stimer.",
+    "diet": "Dyreplankton.",
+    "biologySource": "https://snl.no/sardin",
+    "distributionSource": "https://snl.no/sardin",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_lusuer": {
+    "latin": "Sebastes viviparus",
+    "distribution": "Vanlig langs norskekysten ned til 450 m dyp.",
+    "biologySource": "https://snl.no/lusuer",
+    "distributionSource": "https://snl.no/lusuer",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20155"
+    }
+  },
+  "emne_fauna_mulle": {
+    "latin": "Mullus surmuletus",
+    "size": "Opptil 40 cm / ca. 1 kg",
+    "distribution": "Middelhavet og farvann fra Kanariøyene til Nordsjøen; jevnlig registrert fra svenskegrensen til Vestland.",
+    "biologySource": "https://snl.no/mulle",
+    "distributionSource": "https://snl.no/mulle",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_sorlig_aalebrosme": {
+    "latin": "Lycenchelys sarsii",
+    "size": "Opptil 20 cm",
+    "distribution": "Kystområder fra Skagerrak til Kolahalvøya samt ved Newfoundland; særlig bløtbunn.",
+    "diet": "Børstemark, krepsdyr og muslinger.",
+    "biologySource": "https://snl.no/s%C3%B8rlig_%C3%A5lebrosme",
+    "distributionSource": "https://snl.no/s%C3%B8rlig_%C3%A5lebrosme",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_skjellbrosme": {
+    "latin": "Phycis blennoides",
+    "size": "Opptil 110 cm",
+    "distribution": "Middelhavet og langs atlanterhavskysten til Færøyene, Island og Norge; bunnlevende på 100–1000 m.",
+    "biologySource": "https://snl.no/skjellbrosme",
+    "distributionSource": "https://snl.no/skjellbrosme",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6342"
+    }
+  },
+  "emne_fauna_hvitskate": {
+    "latin": "Rajella lintea",
+    "size": "Opptil 120 cm",
+    "distribution": "Fra Island og Sør-Norge til Middelhavet; bløtbunn på 150–640 m, særlig Norskerenna.",
+    "biologySource": "https://snl.no/hvitskate",
+    "distributionSource": "https://snl.no/hvitskate",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21507"
+    }
+  }
 
 };
 function factLink(parent,label,url){
@@ -1348,7 +1599,13 @@ function speciesFacts(a){
  if(p.distribution){
   const s=node("section","ne-detail-section");
   s.appendChild(node("h3","","Utbredelse"));s.appendChild(node("p","",p.distribution));
-  factLink(s,"Utbredelse: "+sourceLabel,p.distributionSource);detailTarget.appendChild(s);
+  factLink(s,"Utbredelse: "+(p.distributionSource?.includes("artsdatabanken.no")?"Artsdatabanken":sourceLabel),p.distributionSource);detailTarget.appendChild(s);
+ }
+ if(p.localEvidence){
+  const s=node("section","ne-detail-section ne-local-evidence");
+  s.appendChild(node("h3","","Dokumentert regional forekomst"));
+  s.appendChild(node("p","",p.localEvidence.text));
+  factLink(s,"Kilde: Havforskningsinstituttet",p.localEvidence.source);detailTarget.appendChild(s);
  }
  if(p.diet){
   const s=node("section","ne-detail-section");s.appendChild(node("h3","","Føde"));s.appendChild(node("p","",p.diet));
