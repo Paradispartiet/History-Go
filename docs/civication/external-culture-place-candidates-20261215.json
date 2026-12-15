@@ -1,18 +1,18 @@
 {
   "schema": "external_culture_place_candidates_v1",
   "source_commit": "b48e57c5bde8115ed57304749c74a42a02807c68",
-  "place_payload_commit": "37d2a249698ef414d18a9d7fdf62261fcbf54c00",
+  "place_payload_commit": "6cad4229cef5f953791c2287d1b38e35911068d2",
   "runtime_enabled": false,
   "canonical_event_creation": false,
   "individually_approved_events": 0,
   "counts": {
     "total_source": 1027,
-    "venues": 43,
-    "places": 32,
-    "candidates": 588,
-    "exact_name_events": 436,
-    "explicit_alias_or_subvenue_events": 152,
-    "unmapped": 439
+    "venues": 54,
+    "places": 37,
+    "candidates": 700,
+    "exact_name_events": 460,
+    "explicit_alias_or_subvenue_events": 240,
+    "unmapped": 327
   },
   "bindings": [
     {
@@ -487,6 +487,127 @@
       "basis": "Samsvarende arenanavn og Oslo i kildefil og eksisterende Place-open-payload.",
       "place_payload": "data/runtime/place-open/frogner_hovedgard.json",
       "event_count": 12
+    },
+    {
+      "city": "Oslo",
+      "venue": "Operaen – Hovedscenen",
+      "place_id": "operahuset",
+      "place_name": "Operahuset",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/operahuset.json",
+      "event_count": 9
+    },
+    {
+      "city": "Oslo",
+      "venue": "Operaen – Formidlingssenteret",
+      "place_id": "operahuset",
+      "place_name": "Operahuset",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/operahuset.json",
+      "event_count": 1
+    },
+    {
+      "city": "Oslo",
+      "venue": "Operaen, Hovedscenen",
+      "place_id": "operahuset",
+      "place_name": "Operahuset",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/operahuset.json",
+      "event_count": 25
+    },
+    {
+      "city": "Oslo",
+      "venue": "Operaen, Scene 2",
+      "place_id": "operahuset",
+      "place_name": "Operahuset",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/operahuset.json",
+      "event_count": 3
+    },
+    {
+      "city": "Oslo",
+      "venue": "Fagerborg kirke",
+      "place_id": "fagerborg_kirke",
+      "place_name": "Fagerborg kirke",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende navn og Oslo i kilde og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/fagerborg_kirke.json",
+      "event_count": 2
+    },
+    {
+      "city": "Oslo",
+      "venue": "Arbeidermuseet, Sagveien 28",
+      "place_id": "arbeidermuseet",
+      "place_name": "Arbeidermuseet",
+      "status": "venue_candidate",
+      "match_kind": "explicit_name_variant",
+      "basis": "Kildens navn og gateadresse samsvarer med Place-open-payload.",
+      "place_payload": "data/runtime/place-open/arbeidermuseet.json",
+      "event_count": 12
+    },
+    {
+      "city": "Oslo",
+      "venue": "Grusomhetens Teater",
+      "place_id": "grusomhetens_teater",
+      "place_name": "Grusomhetens Teater",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende navn og Oslo i kilde og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/grusomhetens_teater.json",
+      "event_count": 5
+    },
+    {
+      "city": "Oslo",
+      "venue": "Det Andre Teatret",
+      "place_id": "det_andre_teatret",
+      "place_name": "Det Andre Teatret",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Samsvarende navn og Oslo i kilde og eksisterende Place-open-payload.",
+      "place_payload": "data/runtime/place-open/det_andre_teatret.json",
+      "event_count": 17
+    },
+    {
+      "city": "Oslo",
+      "venue": "Vega Kino TRE",
+      "place_id": "vega_scene",
+      "place_name": "Vega Scene",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/vega_scene.json",
+      "event_count": 5
+    },
+    {
+      "city": "Oslo",
+      "venue": "Vega Kino TO",
+      "place_id": "vega_scene",
+      "place_name": "Vega Scene",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/vega_scene.json",
+      "event_count": 26
+    },
+    {
+      "city": "Oslo",
+      "venue": "Vega Kino EN",
+      "place_id": "vega_scene",
+      "place_name": "Vega Scene",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/vega_scene.json",
+      "event_count": 7
     }
   ]
 }
