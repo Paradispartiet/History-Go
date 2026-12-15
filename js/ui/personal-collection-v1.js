@@ -2803,11 +2803,11 @@
   function openFavoriteMap(allCollections=false){
     const state=collectorState();
     const favorites=allCollections?new Set(COLLECTORS.map(def=>def.id)):collectorFavorites();
-    const rows=favoriteMissingPlaces(state,favorites).filter(row=>!allCollections||row.collectionIds.length>1);
+    const rows=favoriteMissingPlaces(state,favorites);
     const mapped=rows.filter(row=>validCoordinates(row.place));
     const dialog=ensureCollectorDialog();
     removeCollectorMap();
-    dialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${allCollections?"Samlerintelligens":"★ Favorittkart"}</h2><p>${rows.length} unike gjenstående besøksmål i ${favorites.size} ${allCollections?"samlinger":"favorittsamlinger"}</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk favorittkart">Lukk ✕</button></header><div class="hg-collector-map" aria-label="Kart over gjenstående favorittsteder"></div><p class="muted">${mapped.length} steder med kartposisjon. Samme sted vises bare én gang, med alle relevante samlinger.</p><label class="hg-collection-search">Prioriter besøksmål<select data-favorite-priority><option value="name">Navn (A–Å)</option><option value="impact">Flest samlinger per besøk</option><option value="completion">Flest mulige fullføringer</option><option value="distance">Kortest luftlinjeavstand</option></select></label><label><input type="checkbox" data-favorite-multiple ${allCollections?"checked":""}> Bare mål som gir fremdrift i flere samlinger</label><button type="button" class="collection-action" data-favorite-distance>Sorter etter avstand fra meg</button><p data-favorite-distance-status role="status"></p><div data-collector-list class="hg-collector-list"></div>`;
+    dialog.innerHTML=`<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">${allCollections?"Samlerintelligens":"★ Favorittkart"}</h2><p data-favorite-result-count aria-live="polite"></p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk favorittkart">Lukk ✕</button></header><div class="hg-collector-map" aria-label="Kart over gjenstående favorittsteder"></div><p class="muted" data-favorite-map-count></p><label class="hg-collection-search">Prioriter besøksmål<select data-favorite-priority><option value="name">Navn (A–Å)</option><option value="impact">Flest samlinger per besøk</option><option value="completion">Flest mulige fullføringer</option><option value="distance">Kortest luftlinjeavstand</option></select></label><label><input type="checkbox" data-favorite-multiple ${allCollections?"checked":""}> Bare mål som gir fremdrift i flere samlinger</label><button type="button" class="collection-action" data-favorite-distance>Sorter etter avstand fra meg</button><p data-favorite-distance-status role="status"></p><div data-collector-list class="hg-collector-list"></div>`;
     const target=dialog.querySelector("[data-collector-list]");
     const distanceButton=dialog.querySelector("[data-favorite-distance]");
     const status=dialog.querySelector("[data-favorite-distance-status]");
@@ -2822,7 +2822,10 @@
       const impact=(a,b)=>b.collectionIds.length-a.collectionIds.length;
       const completion=(a,b)=>b.completionIds.length-a.completionIds.length;
       ranked.sort((a,b)=>priority.value==="impact"?impact(a,b)||completion(a,b)||alpha(a,b):priority.value==="completion"?completion(a,b)||impact(a,b)||alpha(a,b):priority.value==="distance"&&origin?(a.distance??Infinity)-(b.distance??Infinity)||alpha(a,b):alpha(a,b));
-      if(redraw)drawCollectorMap(map,ranked.filter(row=>validCoordinates(row.place)));
+      const visibleMapped=ranked.filter(row=>validCoordinates(row.place));
+      dialog.querySelector("[data-favorite-result-count]").textContent=ranked.length+" besøksmål · "+favorites.size+" "+(allCollections?"samlinger":"favorittsamlinger");
+      dialog.querySelector("[data-favorite-map-count]").textContent=visibleMapped.length+" steder på kartet";
+      if(redraw)drawCollectorMap(map,visibleMapped);
       target.innerHTML=ranked.map(row=>`<a class="hg-collector-place" data-favorite-place="${esc(row.place.id)}" data-collection-impact="${row.collectionIds.length}" data-collection-completions="${row.completionIds.length}" href="index.html?collectionPlace=${encodeURIComponent(row.place.id)}"><strong>${esc(row.place.name||row.place.id)}</strong><span>${esc(row.collections.join(" · "))}</span><span>${row.collectionIds.length} ${row.collectionIds.length===1?"samling":"samlinger"} får fremdrift${row.completionIds.length?" · "+row.completionIds.length+" kan fullføres":""}</span>${row.distance!==null?`<span data-favorite-distance-km="${row.distance}">${row.distance.toLocaleString("nb",{maximumFractionDigits:1})} km i luftlinje</span>`:origin?"<span>Avstand ukjent</span>":""}</a>`).join("")||"<p>Ingen gjenstående registrerte steder i dette utvalget.</p>";
     }
     priority.addEventListener("change",()=>{if(priority.value==="distance"&&!origin){status.textContent="Velg avstand fra meg for å hente posisjon."; }render();});
