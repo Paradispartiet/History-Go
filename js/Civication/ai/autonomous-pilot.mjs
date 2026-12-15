@@ -109,6 +109,22 @@ function groceryDefinition(p,e){
  const g=e.groceryBasket;
  return p.pantryPolicy&&e.kind==='grocery'&&g?.synthetic===true&&int(e.priceOre)&&e.priceOre>0&&int(e.durationMinutes)&&e.durationMinutes>0&&units(g.units,Object.keys(p.pantry.stock),true);
 }
+// 9D-18: evaluate an authored after-work basket against the same inventory
+// and daily spending rules. Only expiry during the reserved shift is forecast;
+// no unobserved purchase or meal is credited to stock.
+function afterWorkGroceryEligible(s,id,e,{day,finish,total}){
+ const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.pantryPolicy;
+ if(!q||!groceryDefinition(p,e)||e.placeId===a.homeId)return false;
+ const stock=p.cooking?Object.fromEntries(Object.keys(p.pantry.stock).map(k=>[k,p.cooking.lots.filter(l=>l.ingredient===k&&l.expires>finish).reduce((n,l)=>n+l.units,0)])):p.pantry.stock;
+ if(stockTotal(stock)+stockTotal(e.groceryBasket.units)>q.maxUnits)return false;
+ const recipes=Object.values(w.catalog).filter(m=>mealDefinition(m)&&m.placeId===a.homeId&&m.dailyMeal.setting==='home'&&m.priceOre===0&&m.pantryRecipe?.synthetic===true&&units(m.pantryRecipe.units,Object.keys(stock),true)&&!m.dailyMeal.foodTags.some(t=>p.mealRhythm.avoidTags.includes(t))&&(!p.cooking||m.cookingRecipe?.synthetic===true&&int(m.cookingRecipe.minimumSkill)&&m.cookingRecipe.minimumSkill<=p.cooking.skill));
+ const shortage=recipes.some(m=>Object.entries(m.pantryRecipe.units).some(([k,n])=>stock[k]<n));
+ if(stockTotal(stock)>q.reorderUnits&&!shortage)return false;
+ if(!recipes.some(m=>Object.keys(m.pantryRecipe.units).some(k=>own(e.groceryBasket.units,k)&&(stock[k]<m.pantryRecipe.units[k]||stockTotal(stock)<=q.reorderUnits))))return false;
+ const spent=a.memory.filter(m=>m.kind==='grocery-purchase'&&m.outcome==='completed'&&m.day===day).reduce((n,m)=>n+m.tripOre,0);
+ if(!int(spent))throw Error('Invalid grocery spending');
+ return int(total)&&total<=a.balanceOre&&total<=q.maxTripOre&&total<=q.dailyBudgetOre-spent;
+}
 function planGroceries(s,id,limit){
  const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.pantryPolicy;
  if(!q||a.placeId===null||!own(s.economy.accounts,id))return false;
@@ -346,7 +362,7 @@ function score(p,e){
 }
 function choose(s){
  runLaborMarket(s);
- planWork(s,STEP);
+ planWork(s,STEP,afterWorkGroceryEligible);
  planStudy(s,STEP);
  planCulture(s,STEP);
  settleFutureCulture(s,STEP);
