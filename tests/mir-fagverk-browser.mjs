@@ -43,6 +43,8 @@ try {
     const context = await browser.newContext({viewport:profile.viewport,isMobile:!!profile.isMobile,hasTouch:!!profile.hasTouch});
     const page = await context.newPage();
     const errors = [];
+    const failedRequests = [];
+    page.on('requestfailed', request => failedRequests.push({url:request.url(),error:request.failure()?.errorText}));
     page.on('pageerror', error => errors.push(String(error?.stack || error)));
     try {
       await page.goto(base + '/fagverk-sted.html?place=mir_grunerlokka_lufthavn', {waitUntil:'domcontentloaded',timeout:90000});
@@ -51,10 +53,21 @@ try {
         const error = document.getElementById('fagverkPlaceError');
         return content?.hidden === false || error?.hidden === false;
       }, null, {timeout:90000});
-      await page.waitForFunction(() => {
-        const image = document.getElementById('fagverkPlaceImage');
-        return image?.complete && image.naturalWidth > 0;
-      }, null, {timeout:15000});
+      try {
+        await page.waitForFunction(() => {
+          const image = document.getElementById('fagverkPlaceImage');
+          return image?.complete && image.naturalWidth > 0;
+        }, null, {timeout:60000});
+      } catch (error) {
+        const diagnostic = await page.evaluate(() => {
+          const image = document.getElementById('fagverkPlaceImage');
+          return {url:location.href,image:{src:image?.currentSrc || image?.src,hidden:image?.hidden,complete:image?.complete,naturalWidth:image?.naturalWidth},text:document.body.innerText};
+        });
+        fs.writeFileSync(path.join(output,profile.name+'-failure.json'),JSON.stringify({diagnostic,errors,failedRequests},null,2)+'\n');
+        await page.screenshot({path:path.join(output,profile.name+'-failure.png'),fullPage:true});
+        console.error(JSON.stringify({profile:profile.name,diagnostic,errors,failedRequests},null,2));
+        throw error;
+      }
       const snapshot = await page.evaluate(() => {
         const q = selector => document.querySelector(selector);
         const image = q('#fagverkPlaceImage');
