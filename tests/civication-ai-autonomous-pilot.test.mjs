@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {relationship} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -405,4 +405,49 @@ test('9D-11 bilateral acquaintance is required; recent dinners inhibit repetitio
  assert.equal(hostedMem(day2,host).length,2);
  assert.equal(day2.profiles[host].pantry.stock.grain,2);
  assert.ok(reconcileEconomy(day2,host).ok);
+});
+
+function traditionFixture(pairs=1){
+ const seed=spontaneousFixture(pairs),s=startPilot({...seed.calendar,minute:18*1440+960},seed.profiles,{synthetic:true});
+ for(const p of Object.values(s.profiles))p.hostingPolicy.autonomous.weeklyTraditions=true;
+ for(let i=0;i<pairs;i++){
+  const a='host:'+i,b='guest:'+i,place='home:'+i;
+  for(const [x,y] of [[a,b],[b,a]])s.social.edges[JSON.stringify([x,y])]={from:x,to:y,events:[{id:'prior:'+i,minute:11*1440,step:.08}]};
+  for(const day of [4,11])for(const [id,other,role] of [[a,b,'host'],[b,a,'guest']])s.calendar.agents[id].memory.push({eventId:JSON.stringify(['fixture-dinner',day,id]),kind:'hosted-dinner',role,hostId:a,participants:[other],recipeId:'shared-dinner',placeId:place,minute:day*1440+1010,priceOre:0,outcome:'completed'});
+ }
+ return s;
+}
+test('9D-12 matching completed dinners on two consecutive Fridays derive a due weekly custom',()=>{
+ const s=traditionFixture(),a='host:0',b='guest:0',now=s.calendar.minute;
+ const before=JSON.stringify(s),r=weeklyDinnerTraditions(s,a);
+ assert.equal(r.length,1);assert.equal(r[0].weekday,4);assert.equal(r[0].partnerId,b);assert.equal(r[0].completedWeeks,2);assert.equal(r[0].due,true);
+ assert.equal(JSON.stringify(s),before);
+ const t=advancePilot(s,now+120);
+ assert.equal(t.calendar.bookings.length,1);assert.equal(hostedMem(t,a).at(-1).traditionWeekday,4);assert.equal(hostedMem(t,b).at(-1).traditionWeekday,4);
+ assert.equal(weeklyDinnerTraditions(t,a)[0].completedWeeks,3);assert.equal(weeklyDinnerTraditions(t,a)[0].due,false);
+ assert.ok(reconcileEconomy(t,a).ok&&reconcileEconomy(t,b).ok);
+});
+test('9D-12 duplicate, unilateral, future or mismatched memories cannot invent a custom',()=>{
+ for(const change of [s=>s.calendar.agents['guest:0'].memory.pop(),s=>{s.calendar.agents['host:0'].memory[1].minute=s.calendar.minute+1;},s=>{s.calendar.agents['guest:0'].memory[1].recipeId='other';},s=>{for(const id of ['host:0','guest:0'])s.calendar.agents[id].memory[1].minute=s.calendar.agents[id].memory[0].minute;}]){
+  const s=traditionFixture();change(s);assert.equal(weeklyDinnerTraditions(s,'host:0').length,0);
+ }
+});
+test('9D-12 a tradition does not override current willingness or valid food inventory',()=>{
+ for(const change of [s=>s.profiles['guest:0'].hostingPolicy.autonomous.willingness=0,s=>s.profiles['guest:0'].mealRhythm.avoidTags=['grain'],s=>s.profiles['guest:0'].socialPolicy.blockedIds=['host:0']]){
+  const s=traditionFixture();change(s);const t=advancePilot(s,s.calendar.minute+120);
+  assert.equal(t.calendar.bookings.length,0);assert.equal(weeklyDinnerTraditions(t,'host:0')[0].due,true);
+  assert.equal(t.profiles['host:0'].pantry.stock.grain,3);
+ }
+});
+test('9D-12 only bilateral tradition opt-in labels a recurring invitation; reload is exact',()=>{
+ const s=traditionFixture(),n=s.calendar.minute,a=advancePilot(s,n+120),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,n+30))),n+120);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);
+ const c=traditionFixture();delete c.profiles['guest:0'].hostingPolicy.autonomous.weeklyTraditions;
+ const t=advancePilot(c,n+120);assert.equal(t.calendar.bookings.length,1);assert.equal(hostedMem(t,'host:0').at(-1).traditionWeekday,undefined);
+});
+test('9D-12 54 weekly customs yield 108 completed recurring-dinner memories and reconciled accounts',()=>{
+ const s=traditionFixture(54),t=advancePilot(s,s.calendar.minute+120),ids=Object.keys(t.profiles);
+ assert.equal(t.calendar.bookings.length,54);
+ assert.equal(ids.flatMap(id=>hostedMem(t,id)).filter(m=>m.traditionWeekday===4).length,108);
+ assert.ok(ids.every(id=>weeklyDinnerTraditions(t,id)[0].completedWeeks===3&&reconcileEconomy(t,id).ok));
 });
