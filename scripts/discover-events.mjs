@@ -90,7 +90,7 @@ const venueHosts = {
   munch_museet:"www.munch.no", operahuset:"www.operaen.no",
   nationaltheatret:"www.nationaltheatret.no", det_norske_teatret:"www.detnorsketeatret.no",
   rockefeller:"www.rockefeller.no", john_dee:"www.rockefeller.no", sentrum_scene:"www.rockefeller.no",
-  litteraturhuset:"www.litteraturhuset.no", kunstnernes_hus:"kunstnerneshus.no", astrup_fearnley:"www.afmuseet.no"
+  litteraturhuset:"www.litteraturhuset.no", kunstnernes_hus:"kunstnerneshus.no", astrup_fearnley:"www.afmuseet.no", nasjonalmuseet:"www.nasjonalmuseet.no"
 };
 function validatedUrl(source,places){
   const url=new URL(source.url);
@@ -890,7 +890,71 @@ function verifyCultureAdapter(){
  if(checks.some(x=>!x))throw Error("Culture fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
  return checks.length;
 }
-const checks=verifyCulturalDetailAdapter()+verifyCultureAdapter()+verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
+// Museum schedules omit the year. Existing reviewed programme dates provide
+// the only year anchors. Missing rows are review signals, never cancellations.
+function museumProgrammeUrl(url){
+ return typeof url==="string"&&/^https:\/\/www\.nasjonalmuseet\.no\/utstillinger-og-arrangementer\/nasjonalmuseet\/arrangementer\/20\d{2}\/[a-z0-9-]+\/[a-z0-9.-]+\/$/.test(url);
+}
+function museumTitle(s){return s.normalize("NFKC").replace(/[\u0336\u200b\u00ad]/g,"").replace(/[–—]/g,"-").replace(/\s+/g," ").trim().toLowerCase().replace(/\s+-\s+omvisning$/,"");}
+function museumProgramme(html,source,existing,now){
+ const candidates=[],issues=[],seen=new Set(),observed=new Set();let rows=0;
+ const empty=()=>({candidates,issues,rows,matched:0,missing_ids:[]});
+ if(source.place_id!=="nasjonalmuseet"||!museumProgrammeUrl(source.url)||typeof source.programme_title!=="string")return empty();
+ const anchors=existing.filter(e=>e.place_id===source.place_id&&e.source_url===source.url&&e.category==="omvisning"&&museumTitle(e.title)===museumTitle(source.programme_title)&&/^\d{4}-\d\d-\d\dT/.test(e.start));
+ if(!anchors.length){issues.push({reason:"no_reviewed_programme_anchor"});return empty();}
+ const body=html.replace(/<!--[\s\S]*?-->|<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+ const heading=[...body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)];
+ if(heading.length!==1||museumTitle(operaText(heading[0][1]))!==museumTitle(source.programme_title)){issues.push({reason:"programme_title_unconfirmed"});return empty();}
+ const text=operaText(body.slice(heading[0].index+heading[0][0].length));
+ const venue=/^Nasjonalmuseet(?:\s*[-–—]\s*Lyshall(?:en|\s+1)?)?$/i;
+ const month=["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+ const pattern=/(\d{1,2})\.\s*(januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\s+(\d{2})[.:](\d{2})\s*[-–—]\s*(\d{2})[.:](\d{2})/gi;
+ // Locate the schedule list, followed by a museum venue. Do not consume
+ // dates in related exhibitions or general page prose.
+ const list=[...body.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li\s*>/gi)].filter(x=>x.index>heading[0].index);
+ const blocks=[];
+ for(let i=0;i<list.length;i++){
+  const t=operaText(list[i][1]),matches=[...t.matchAll(pattern)];
+  if(!matches.length||t.replace(pattern,"").trim())continue;
+  if(venue.test(operaText(list[i+1]?.[1]||""))&&/^Nasjonalmuseet\b/i.test(operaText(list[i+1]?.[1]||"")))blocks.push(t);
+ }
+ if(blocks.length!==1){issues.push({reason:"programme_schedule_block_unconfirmed",blocks:blocks.length,visible_date_rows:[...text.matchAll(pattern)].length});return empty();}
+ const dates=anchors.map(e=>e.start.slice(0,10)).sort(),first=dates[0],last=dates.at(-1),years=[...new Set(dates.map(x=>+x.slice(0,4)))],today=osloDate.format(new Date(now));
+ for(const m of blocks[0].matchAll(pattern)){
+  rows++;
+  const mm=month.indexOf(m[2].toLowerCase())+1,dd=+m[1],days=[];
+  for(const y of years){const dt=new Date(Date.UTC(y,mm-1,dd,12));if(dt.getUTCMonth()!==mm-1||dt.getUTCDate()!==dd)continue;const day=dt.toISOString().slice(0,10);if(day>=first&&day<=last)days.push(day);}
+  if(days.length!==1){issues.push({reason:"year_outside_reviewed_window",row:m[0]});continue;}
+  const day=days[0],start=operaStart(day,m[3]+":"+m[4]),end=operaStart(day,m[5]+":"+m[6]);
+  if(!start||!end||Date.parse(start)>=Date.parse(end)){issues.push({reason:"invalid_museum_time",row:m[0]});continue;}
+  const key=start+"|"+end;if(seen.has(key))continue;seen.add(key);
+  const same=anchors.filter(e=>Date.parse(e.start)===Date.parse(start));
+  if(same.length===1)observed.add(same[0].id);
+  if(day<today)continue;
+  const action=same.length>1?"ambiguous_match":same.length===1?(Date.parse(same[0].end)===Date.parse(end)?"matched":"end_change_review"):"html_calendar_review";
+  candidates.push({action,existing_id:same.length===1?same[0].id:null,place_id:source.place_id,title:source.programme_title,start,end,source_url:source.url,structured_status:"",event_type:"Event",evidence_kind:"museum_programme_anchor",year_inferred:true});
+ }
+ return {candidates,issues,rows,matched:candidates.filter(c=>c.action==="matched").length,missing_ids:anchors.filter(e=>e.start.slice(0,10)>=today&&!observed.has(e.id)).map(e=>e.id)};
+}
+function verifyMuseumProgramme(){
+ const url="https://www.nasjonalmuseet.no/utstillinger-og-arrangementer/nasjonalmuseet/arrangementer/2026/110/malerinne/",source={url,place_id:"nasjonalmuseet",programme_title:"Malerinne – omvisning"},now="2026-12-15T08:00:00Z";
+ const old=[{id:"a",place_id:source.place_id,title:source.programme_title,source_url:url,category:"omvisning",start:"2026-12-15T14:00:00+01:00",end:"2026-12-15T14:45:00+01:00"},{id:"b",place_id:source.place_id,title:source.programme_title,source_url:url,category:"omvisning",start:"2027-04-04T12:00:00+02:00",end:"2027-04-04T12:45:00+02:00"}];
+ const page=(rows="15. desember 14.00–14.45 15. desember 14.00–14.45 4. april 12.00–12.45",venue="Nasjonalmuseet – Lyshallen",title="Maleri̶n̶n̶e̶")=>"<h1>"+title+"</h1><ul><li>"+rows+"</li><li>"+venue+"</li></ul><h2>Les mer</h2><p>5. april 14.00–15.00</p>";
+ const run=(html=page(),src=source,entries=old)=>museumProgramme(html,src,entries,now),a=run();
+ const checks=[a.rows===3,a.matched===2,a.candidates.length===2,a.missing_ids.length===0,a.candidates[1]?.start==="2027-04-04T12:00:00+02:00",
+ run(page("15. desember 14.00–15.00")).candidates[0]?.action==="end_change_review",
+ run(page("15. desember 14.00–14.45")).missing_ids.includes("b"),
+ run(page("10. januar 14.00–14.45")).candidates[0]?.action==="html_calendar_review",
+ run(page("10. juni 14.00–14.45")).candidates.length===0,
+ run(page("10. januar 15.00–14.45")).candidates.length===0,
+ run(page(undefined,"Nasjonalmuseet – Arkitektur")).candidates.length===0,
+ run(page(undefined,undefined,"Annet program")).candidates.length===0,
+ run(page(),source,[]).candidates.length===0,
+ run(page(),{...source,url:url+"?x=1"}).candidates.length===0];
+ if(checks.some(x=>!x))throw Error("Museum programme fixture failure "+checks.map((x,i)=>!x?i+1:null).filter(Boolean));
+ return checks.length;
+}
+const checks=verifyMuseumProgramme()+verifyCulturalDetailAdapter()+verifyCultureAdapter()+verifyExtractor()+verifyMultiSource()+verifySourcePolicy()+verifyMunchAdapter()+verifyOperaAdapter()+verifyNationalAdapter()+verifyDntAdapter()+verifyConcertAdapter();
 console.log("Source discovery fixtures passed:",checks);
 if(process.argv.includes("--live")){
  const config=JSON.parse(readFileSync(new URL("../data/events/source-registry.json",import.meta.url),"utf8"));
@@ -922,6 +986,12 @@ if(process.argv.includes("--live")){
      // HTML records are editorial review only, even if a structured record also exists.
      result.candidates.push(...calendar.candidates);result.issues.push(...calendar.issues);
      if(calendar.candidates.length&&!result.structured)result.outcome="html_calendar_events_found";
+   }
+   if(source.place_id==="nasjonalmuseet"&&source.programme_title){
+     const calendar=museumProgramme(html,source,existing,new Date().toISOString());
+     result.candidates=calendar.candidates;result.issues.push(...calendar.issues);
+     result.calendar_diagnostics={rows:calendar.rows,accepted:calendar.candidates.length,matched:calendar.matched,missing_ids:calendar.missing_ids};
+     result.outcome=calendar.candidates.length?"html_calendar_events_found":"no_html_calendar_events";
    }
    if(culturalDetails[source.place_id]?.index===source.url)result.cultural_links=culturalDetailLinks(html,source);
    if(source.url===dntUrl&&source.place_id==="det_norske_teatret")result.dnt_links=dntLinks(html,source);
