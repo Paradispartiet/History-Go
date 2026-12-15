@@ -1,0 +1,59 @@
+name: Editorial public deployment preflight
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/editorial-public-deployment-preflight.yml'
+      - 'render.yaml'
+permissions:
+  contents: read
+concurrency:
+  group: editorial-public-deployment-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify deployed panel and backend without authentication
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          D="$(mktemp -d)"
+          trap 'rm -rf "$D"' EXIT
+          PANEL="https://paradispartiet.github.io/History-Go/tools/fagverk-knowledge-review-online.html"
+          BRIDGE="https://paradispartiet.github.io/History-Go/tools/fagverk-editorial-web.js"
+          API="https://history-go-backend.onrender.com/api/v1"
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 --retry-all-errors --max-time 90 "$PANEL" -o "$D/panel"
+          grep -Eq 'name="editorial-online" content="true"' "$D/panel"
+          grep -Fq 'fagverk-editorial-web.js' "$D/panel"
+          grep -Fq 'noindex' "$D/panel"
+          curl --fail --silent --show-error --retry 2 --retry-all-errors --max-time 60 "$BRIDGE" -o "$D/bridge"
+          grep -Fq 'history-go-backend.onrender.com' "$D/bridge"
+          grep -Fq 'HGFagverkEditorial' "$D/bridge"
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 --retry-all-errors --max-time 90 "$API/health/ready" -o "$D/ready"
+          python - "$D/ready" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as f:
+              value = json.load(f)
+          assert value["status"] == "ok", "backend not ready"
+          assert value["checks"]["database"]["status"] == "ok", "database not ready"
+          assert value["checks"]["auth"]["status"] == "ok", "auth not ready"
+          PY
+          for MODE in anonymous invalid; do
+            if [ "$MODE" = anonymous ]; then
+              CODE="$(curl --silent --show-error --max-time 45 -o "$D/rejected" -w '%{http_code}' "$API/fagverk/editorial/worklist")"
+            else
+              CODE="$(curl --silent --show-error --max-time 45 -H 'Authorization: Bearer invalid-editorial-preflight-token' -o "$D/rejected" -w '%{http_code}' "$API/fagverk/editorial/worklist")"
+            fi
+            test "$CODE" = 401
+            python - "$D/rejected" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as f:
+              value = json.load(f)
+          assert set(value) == {"detail"}, "unexpected public response"
+          PY
+            echo "Protected worklist: $MODE rejected (401)"
+          done
+          echo "Public panel, bridge, backend readiness and anonymous access checks passed."
