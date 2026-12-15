@@ -1,6 +1,8 @@
 // Minute-native adaptation of 7I personality, social initiative and directional trust.
 // Synthetic pilot only. Never accesses the existing player relationship store.
 import {reserve} from './calendar-engine.mjs';
+import {validSyntheticMenu,chooseSyntheticDish} from './restaurant-intelligence.mjs';
+import {canSpendDiscretionary} from './household-economy.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const clamp=n=>Math.max(0,Math.min(1,n));
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
@@ -197,5 +199,57 @@ export function observeCoworkers(s){
   const e=s.calendar.catalog[b.eventId];
   if(e?.colleagueDinner?.synthetic!==true)continue;
   if(b.members.every(id=>s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===b.end)))workplaceEvidence(s,...b.members,b.id,b.end,'colleague-dinner');
+ }
+}
+
+function coworkerRoute(w,id,from,to){
+ return w.routes.filter(r=>r.from===from&&r.to===to&&w.agents[id].modes.includes(r.mode)&&Number.isSafeInteger(r.minutes)&&r.minutes>0&&Number.isSafeInteger(r.costOre)&&r.costOre>=0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
+}
+export function planColleagueDinners(s){
+ requireSocial(s);
+ const now=s.calendar.minute,day=Math.floor(now/DAY),ids=Object.keys(s.profiles).filter(id=>workplacePolicy(s.profiles[id])).sort(cmp),used=new Set();
+ const returns=new Map();
+ for(const l of s.calendar.legs){
+  if(l.type==='travel-home'&&l.status==='pending'&&l.bookingId.startsWith('["9d16-shift",')&&Math.floor(l.start/DAY)===day)returns.set(l.actorId,l);
+ }
+ for(const a of ids){
+  const x=returns.get(a),p=s.profiles[a];
+  if(!x||used.has(a))continue;
+  const partners=ids.filter(b=>b!==a&&!used.has(b)&&coworkers(s,a,b)&&returns.get(b)?.from===x.from&&returns.get(b)?.start===x.start&&relationship(s,a,b).days>0&&relationship(s,b,a).days>0&&rating(s,a,b,'initiate')>=p.socialPolicy.threshold&&rating(s,b,a,'reply')>=s.profiles[b].socialPolicy.threshold).sort((b,c)=>relationship(s,a,c).trust-relationship(s,a,b).trust||cmp(b,c));
+  for(const b of partners){
+   const y=returns.get(b),q=s.profiles[b],base={...s.calendar,legs:s.calendar.legs.filter(l=>l.id!==x.id&&l.id!==y.id)};
+   const options=workplacePolicy(p).dinnerEventIds.filter(e=>workplacePolicy(q).dinnerEventIds.includes(e)).sort(cmp);
+   let booked=false;
+   for(const eventId of options){
+    const e=base.catalog[eventId];
+    if(e?.colleagueDinner?.synthetic!==true||!validSyntheticMenu(e)||e.placeId===x.from||!Number.isSafeInteger(e.durationMinutes)||e.durationMinutes<=0||!Number.isFinite(e.relief)||e.relief<=0||e.relief>100)continue;
+    const members=[a,b],routes={},choices={};let valid=true;
+    for(const id of members){
+     const profile=s.profiles[id],m=profile.mealRhythm,actor=base.agents[id],out=coworkerRoute(base,id,x.from,e.placeId),back=coworkerRoute(base,id,e.placeId,actor.homeId);
+     if(!m||!out||!back||e.placeId===actor.homeId||Math.min(100,profile.needs.fatigue+(x.start-now)/60*2)>80||actor.memory.some(z=>z.kind==='daily-meal'&&z.day===day&&z.slot==='dinner'&&z.outcome==='completed')){valid=false;break;}
+     routes[id]={out,back};
+    }
+    if(!valid)continue;
+    // Both depart at shift end; unequal routes are not yet supported.
+    if(routes[a].out.minutes!==routes[b].out.minutes)continue;
+    const start=x.start+routes[a].out.minutes,end=start+e.durationMinutes;
+    if(start<day*DAY+960||end>day*DAY+1260||members.some(id=>end+routes[id].back.minutes>x.start+240||end+routes[id].back.minutes>=(day+1)*DAY))continue;
+    for(const id of members){
+     const actor=base.agents[id],m=s.profiles[id].mealRhythm,{out,back}=routes[id],cost=out.costOre+back.costOre;
+     const pending=base.legs.filter(l=>l.actorId===id&&l.status==='pending').reduce((n,l)=>n+l.priceOre,0);
+     const cap=Math.min(m.maxOutsideMealOre,actor.balanceOre-pending-s.profiles[id].economyPolicy.foodReserveOre)-cost;
+     const dish=chooseSyntheticDish(e,m,cap,actor.memory);
+     if(!dish||!canSpendDiscretionary({...s,calendar:base},id,cost+dish.priceOre)){valid=false;break;}
+     choices[id]=dish.id;
+    }
+    if(!valid)continue;
+    const id=JSON.stringify(['9d19-colleague-dinner',day,a,b]);
+    const travel=Object.fromEntries(members.map(id=>[id,{outRoute:routes[id].out.id,returnRoute:routes[id].back.id}]));
+    const r=reserve(base,{bookingId:id,eventId,start,members,accepted:members,travel,dishChoices:choices});
+    if(!r.ok)continue;
+    s.calendar=r.world;used.add(a);used.add(b);booked=true;break;
+   }
+   if(booked)break;
+  }
  }
 }
