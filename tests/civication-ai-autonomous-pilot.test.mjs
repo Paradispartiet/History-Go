@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2250,4 +2250,85 @@ test('9D-35 108 residents complete 216 chores with 6480 minutes and no duplicate
  assert.equal(choresOf(t).filter(b=>b.status==='completed').length,216);
  assert.equal(t.economy.housingContracts.reduce((n,h)=>n+householdWorkReview(t,h.members[0]).totals.completedMinutes,0),6480);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===0&&socialWeek(t,id).totals.houseworkMinutes===60));
+});
+
+function needsFixture(count=2,mutate=()=>{}){
+ return choreFixture(count,(c,p)=>{
+  const row=n=>Object.fromEntries(['cleaning','dishes','laundry','tidying'].map(k=>[k,n]));
+  for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs={synthetic:true,opening:row(3),dailyIncrease:row(2),threshold:row(3),relief:row(3),openingSupplies:row(2),suppliesPerTask:row(1),dishesPerHomeMeal:1};
+  mutate(c,p);
+ });
+}
+const needTask=(s,id,task)=>householdNeedsReview(s,id).tasks.find(x=>x.task===task);
+test('9D-36 completed chores reduce need and supplies exactly once, not at reservation',()=>{
+ const s=needsFixture(),pending=advancePilot(s,361);
+ assert.equal(needTask(pending,'npc:0','dishes').needUnits,3);
+ assert.equal(needTask(pending,'npc:0','dishes').supplies,2);
+ assert.equal(needTask(pending,'npc:0','dishes').reservedTasks,1);
+ const t=advancePilot(pending,840);
+ assert.equal(choresOf(t).length,4);
+ for(const q of householdNeedsReview(t,'npc:1').tasks){
+  assert.equal(q.needUnits,0);assert.equal(q.supplies,1);assert.equal(q.due,false);
+ }
+ assert.deepEqual(householdNeedsReview(t,'npc:0'),householdNeedsReview(t,'npc:1'));
+});
+test('9D-36 clean household skips scheduled opportunities when needs are below thresholds',()=>{
+ const s=needsFixture(2,(_c,p)=>{for(const q of Object.values(p))for(const k of Object.keys(q.economyPolicy.sharedHousing.chores.needs.opening))q.economyPolicy.sharedHousing.chores.needs.opening[k]=0;});
+ const t=advancePilot(s,840);
+ assert.equal(choresOf(t).length,0);
+ assert.ok(householdNeedsReview(t,'npc:0').tasks.every(q=>q.supplies===2&&!q.due));
+ const u=advanceTo(t,2*1440);
+ assert.ok(householdNeedsReview(u,'npc:0').tasks.every(q=>q.needUnits===4&&q.due));
+});
+test('9D-36 missing consumables prevent otherwise due chores without phantom spending',()=>{
+ const t=advancePilot(needsFixture(2,(_c,p)=>{for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs.openingSupplies.dishes=0;}),840);
+ assert.equal(choresOf(t).length,3);
+ assert.equal(needTask(t,'npc:0','dishes').needUnits,3);
+ assert.equal(needTask(t,'npc:0','dishes').suppliesAvailable,false);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===0));
+});
+test('9D-36 two task opportunities cannot reserve the same household need simultaneously',()=>{
+ const s=needsFixture(2,(c,p)=>{
+  c.catalog['dishes-second']={...c.catalog.dishes,id:'dishes-second',householdChore:{...c.catalog.dishes.householdChore,minuteOfDay:425}};
+  for(const q of Object.values(p)){q.economyPolicy.sharedHousing.chores.eventIds.push('dishes-second');q.economyPolicy.sharedHousing.chores.acceptedEventIds.push('dishes-second');}
+ });
+ const t=advancePilot(s,840);
+ assert.equal(choresOf(t).filter(b=>b.eventId.startsWith('dishes')).length,1);
+ assert.equal(needTask(t,'npc:0','dishes').supplies,1);
+});
+test('9D-36 home meal completions create dishwashing need without counting reservations',()=>{
+ const s=needsFixture(2,(c,p)=>{
+  c.catalog={breakfast:{id:'breakfast',kind:'meal',placeId:'home',durationMinutes:30,priceOre:0,relief:50,dailyMeal:{synthetic:true,slot:'breakfast',setting:'home',foodTags:['grain']}}};
+  for(const q of Object.values(p)){
+   const policy=q.economyPolicy.sharedHousing.chores;
+   policy.eventIds=[];policy.acceptedEventIds=[];policy.needs.opening.dishes=0;q.needs.hunger=60;
+  }
+ });
+ const t=advancePilot(s,361);
+ assert.equal(needTask(t,'npc:0','dishes').needUnits,0);
+ const u=advancePilot(t,390);
+ assert.equal(dailyMeals(u,'npc:0').length+dailyMeals(u,'npc:1').length,2);
+ assert.equal(needTask(u,'npc:0','dishes').needUnits,2);
+});
+test('9D-36 needs policy rejects inconsistent household consent and invalid thresholds',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:0'].economyPolicy.sharedHousing.chores.needs.threshold.dishes=4;},
+  (_c,p)=>{for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs.threshold.dishes=0;},
+  (_c,p)=>{for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs.openingSupplies.dishes=-1;}
+ ])assert.throws(()=>needsFixture(2,mutate));
+});
+test('9D-36 saved state preserves household needs and supplies, review is read only',()=>{
+ const s=needsFixture(),a=advancePilot(s,840),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,435))),840);
+ const before=JSON.stringify(a);
+ assert.deepEqual(householdNeedsReview(a,'npc:0'),householdNeedsReview(b,'npc:0'));
+ assert.equal(JSON.stringify(a),before);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+});
+test('9D-36 54 households complete 216 needed tasks with 216 consumed supply units',()=>{
+ const t=advancePilot(needsFixture(108),840);
+ assert.equal(choresOf(t).filter(b=>b.status==='completed').length,216);
+ const reviews=t.economy.housingContracts.map(h=>householdNeedsReview(t,h.members[0]));
+ assert.equal(reviews.length,54);
+ assert.ok(reviews.every(r=>r.tasks.every(q=>q.needUnits===0&&q.supplies===1)));
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
