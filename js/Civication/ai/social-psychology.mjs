@@ -215,7 +215,7 @@ export function planColleagueDinners(s){
  for(const a of ids){
   const x=returns.get(a),p=s.profiles[a];
   if(!x||used.has(a))continue;
-  const partners=ids.filter(b=>b!==a&&!used.has(b)&&coworkers(s,a,b)&&returns.get(b)?.from===x.from&&returns.get(b)?.start===x.start&&relationship(s,a,b).days>0&&relationship(s,b,a).days>0&&rating(s,a,b,'initiate')>=p.socialPolicy.threshold&&rating(s,b,a,'reply')>=s.profiles[b].socialPolicy.threshold).sort((b,c)=>relationship(s,a,c).trust-relationship(s,a,b).trust||cmp(b,c));
+  const partners=ids.filter(b=>b!==a&&!used.has(b)&&coworkers(s,a,b)&&returns.get(b)?.from===x.from&&returns.get(b)?.start===x.start&&(s.social.edges[pair(a,b)]?.events??[]).some(e=>e.kind==='coworker'&&e.minute<day*DAY)&&(s.social.edges[pair(b,a)]?.events??[]).some(e=>e.kind==='coworker'&&e.minute<day*DAY)&&!(s.social.edges[pair(a,b)]?.events??[]).some(e=>e.kind==='colleague-dinner'&&e.minute>=(day-1)*DAY)&&rating(s,a,b,'initiate')>=p.socialPolicy.threshold&&rating(s,b,a,'reply')>=s.profiles[b].socialPolicy.threshold).sort((b,c)=>relationship(s,a,c).trust-relationship(s,a,b).trust||cmp(b,c));
   for(const b of partners){
    const y=returns.get(b),q=s.profiles[b],base={...s.calendar,legs:s.calendar.legs.filter(l=>l.id!==x.id&&l.id!==y.id)};
    const options=workplacePolicy(p).dinnerEventIds.filter(e=>workplacePolicy(q).dinnerEventIds.includes(e)).sort(cmp);
