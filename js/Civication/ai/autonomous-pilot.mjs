@@ -75,13 +75,45 @@ export function sharedPantryReview(s,id){
  const p=s.profiles[h.sharedFood.sharedPantry.custodianId];
  return {synthetic:true,householdId:h.householdId,custodianId:h.sharedFood.sharedPantry.custodianId,members:[...h.members],stock:structuredClone(p.pantry.stock),lots:structuredClone(p.cooking.lots),capacity:p.pantryPolicy.maxUnits,wastedUnits:p.cooking.wastedUnits,pendingOperation:pantryBusy(s,id)};
 }
+// 9D-34: a common meal is one atomic group booking with one cook.
+// The authored pantry recipe describes ONE portion; only the cook consumes
+// the multiplied recipe and earns cooking skill, all diners get meal credit.
+function householdMealRecipe(e,count){
+ if(e.householdMeal?.synthetic!==true||!mealDefinition(e)||e.dailyMeal.setting!=='home'||!['breakfast','dinner'].includes(e.dailyMeal.slot)||e.priceOre!==0||e.pantryRecipe?.synthetic!==true||!e.pantryRecipe.units)return null;
+ const portions=e.pantryRecipe.units,keys=Object.keys(portions);
+ if(!units(portions,keys,true))return null;
+ const total=Object.fromEntries(Object.entries(portions).map(([k,n])=>[k,n*count]));
+ return units(total,keys,true)?{...e,pantryRecipe:{synthetic:true,units:total}}:null;
+}
+function planHouseholdMeals(s,limit){
+ const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440;
+ for(const h of s.economy.housingContracts??[]){
+  const ids=h.sharedFood?.sharedPantry?.mealEventIds;if(!ids?.length||pantryBusy(s,h.members[0]))continue;
+  const w=s.calendar,members=h.members;
+  for(const eventId of ids){
+   const e=w.catalog[eventId];if(!e)continue;
+   const recipe=householdMealRecipe(e,members.length);if(!recipe||e.placeId!==h.homeId||!mealWeekdayAllowed(e,day))continue;
+   const m=e.dailyMeal,window=mealWindows[m.slot],start=Math.max(now,base+window[0],e.startMinute??0),end=start+e.durationMinutes;
+   if(end>Math.min(now+limit,base+window[1])||e.endMinute!=null&&end>e.endMinute)continue;
+   if(members.some(id=>{
+    const p=s.profiles[id],a=w.agents[id],job=p.economyPolicy.work;
+    return a.placeId!==h.homeId||p.needs.hunger<20||p.needs.fatigue>=80||m.foodTags.some(t=>p.mealRhythm.avoidTags.includes(t))||p.socialPolicy?.blockedIds?.some(other=>members.includes(other))||a.memory.some(x=>x.kind==='daily-meal'&&x.day===day&&x.slot===m.slot&&x.outcome==='completed')||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status))||job&&job.weekdays.includes(day%7)&&start<base+job.endMinute&&end>base+job.startMinute;
+   }))continue;
+   const cooks=members.filter(id=>{const p=pantryView(s,id);return pantryRecipe(p,recipe)&&cookingEligible(p,recipe,end);}).sort((a,b)=>w.agents[a].memory.filter(x=>x.kind==='household-meal'&&x.role==='cook').length-w.agents[b].memory.filter(x=>x.kind==='household-meal'&&x.role==='cook').length||cmp(a,b));
+   if(!cooks.length)continue;
+   const cook=cooks[0],bookingId=JSON.stringify(['9d34-household-meal',day,h.householdId,m.slot,cook]);
+   const r=reserve(w,{bookingId,eventId:e.id,start,members,accepted:members});
+   if(r.ok){s.calendar=r.world;break;}
+  }
+ }
+}
 function planDailyMeal(s,id,limit){
  const w=s.calendar,a=w.agents[id],p=pantryView(s,id),q=p.mealRhythm;
  if(!q||a.placeId===null||p.needs.hunger<20||!own(s.economy.accounts,id))return false;
  const day=Math.floor(w.minute/1440),base=day*1440,candidates=[];
  const already=new Set(a.memory.filter(m=>m.kind==='daily-meal'&&m.outcome==='completed'&&m.day===day).map(m=>m.slot));
  for(const e of Object.values(w.catalog)){
-  if(!mealDefinition(e)||!mealWeekdayAllowed(e,day))continue;
+  if(e.householdMeal!==undefined||!mealDefinition(e)||!mealWeekdayAllowed(e,day))continue;
   const m=e.dailyMeal,window=mealWindows[m.slot];
   const work=p.economyPolicy?.work;
   if(m.slot==='lunch'&&m.setting==='workplace'&&work?.lunchBreak&&work.weekdays.includes(day%7))continue;
@@ -204,6 +236,15 @@ function settlePersonalPantry(s,id,p,e,l){
 // stock and dated lots on the custodian and each cook's learning on their profile.
 function settlePantry(s,id,p,e,l){
  const h=sharedPantryContract(s,id);
+ if(e.householdMeal!==undefined){
+  const b=s.calendar.bookings.find(b=>b.id===l.bookingId);
+  const recipe=householdMealRecipe(e,b?.members.length??0);
+  if(!h||!recipe||!b.id.startsWith('["9d34-household-meal",')||b.members.length!==h.members.length||!h.members.every(i=>b.members.includes(i)&&s.calendar.legs.some(x=>x.bookingId===b.id&&x.actorId===i&&x.type==='event'&&x.status==='completed'&&x.end===l.end)))throw Error('Invalid completed household meal');
+  const cook=JSON.parse(b.id)[4];if(!h.members.includes(cook))throw Error('Invalid household cook');
+  s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'household-meal']),kind:'household-meal',role:id===cook?'cook':'diner',cookId:cook,participants:b.members.filter(i=>i!==id),minute:l.end,slot:e.dailyMeal.slot,outcome:'completed'});
+  if(id!==cook)return;
+  e=recipe;
+ }
  if(!h)return settlePersonalPantry(s,id,p,e,l);
  if(e.kind!=='grocery'&&!(mealDefinition(e)&&e.dailyMeal.setting==='home'))return;
  const ownerId=h.sharedFood.sharedPantry.custodianId,owner=s.profiles[ownerId];
@@ -414,6 +455,7 @@ function choose(s){
  planFamilyVisits(s,STEP);
  planGroups(s,STEP);
  planSocial(s,STEP);
+ planHouseholdMeals(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
  const offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
