@@ -100,3 +100,50 @@ test("progress and metadata runtimes load before router and not post-ready", () 
   assert.doesNotMatch(indexSource, /"js\/progress\/profileProgressReader\.js"/);
   assert.doesNotMatch(indexSource, /"js\/ui\/place-card-status-surface\.js"/);
 });
+
+test("documented religion and education years show labelled historical context, not a fabricated subject epoch", async () => {
+  const dom = new JSDOM('<div id="placeCard"></div><div id="pcMeta"></div>', { url: "https://history-go.test/", runScripts: "outside-only" });
+  const w = dom.window;
+  const data = JSON.parse(fs.readFileSync("data/epoker/epoker_historie.json", "utf8"));
+  const list = data.epoker.map(ep => ({ ...ep, start_year: ep.years.from, end_year: ep.years.to }));
+  w.EPOKER_INDEX = { byDomain: { historie: { list, byId: Object.fromEntries(list.map(ep => [ep.id, ep])) } } };
+  w.eval(fs.readFileSync("js/time-resolver.js", "utf8"));
+  w.HGEpokerRuntime = { ready: Promise.resolve() };
+  w.openPlaceCard = async () => true;
+  let opened;
+  w.HGEpokeViewer = { open: payload => { opened = payload; } };
+  w.eval(epokeSource);
+  for (const [id, category, year] of [["sagene_kirke", "religion", 1891], ["bjoelsen_skole", "utdanning", 1886]]) {
+    const place = { id, category, year };
+    const original = w.HGTimeResolver.resolvePlaceTime(place);
+    assert.equal(original.epokeId, null);
+    w.document.getElementById("placeCard").dataset.currentPlaceId = id;
+    w.document.getElementById("pcMeta").innerHTML = "<button>Fagkategori</button>";
+    await w.openPlaceCard(place);
+    const line = w.document.querySelector(".pc-epoke");
+    assert.equal(line.textContent, "Historisk samtid: Revolusjoner, industri og demokratisering");
+    assert.equal(line.dataset.epokeStatus, "historical_context");
+    assert.match(w.document.querySelector("#pcMeta > button").textContent, new RegExp(String(year)));
+    line.click();
+    assert.equal(opened.place.category, category);
+    assert.equal(opened.resolution.domain, "historie");
+    assert.equal(opened.resolution.epokeId, "historie_revolusjoner_industri_og_demokratisering");
+    assert.equal(w.HGTimeResolver.resolvePlaceTime(place).domain, category);
+    assert.equal(w.HGTimeResolver.resolvePlaceTime(place).epokeId, null);
+  }
+  const undated = { id: "undated", category: "religion" };
+  w.document.getElementById("placeCard").dataset.currentPlaceId = undated.id;
+  w.document.getElementById("pcMeta").innerHTML = "<button>Religion</button>";
+  await w.openPlaceCard(undated);
+  assert.equal(w.document.querySelector(".pc-epoke").dataset.epokeStatus, "unknown");
+  // A real domain-specific epoch always wins; no hidden fallback.
+  const own = { id: "test_religion", label: "Testfagets epoke", start_year: 1800, end_year: 1900 };
+  w.EPOKER_INDEX.byDomain.religion = { list: [own], byId: { [own.id]: own } };
+  const dated = { id: "dated", category: "religion", year: 1891 };
+  w.document.getElementById("placeCard").dataset.currentPlaceId = dated.id;
+  w.document.getElementById("pcMeta").innerHTML = "<button>Religion</button>";
+  await w.openPlaceCard(dated);
+  assert.equal(w.document.querySelector(".pc-epoke").textContent, "Epoke: Testfagets epoke");
+  assert.equal(w.document.querySelector(".pc-epoke").dataset.epokeStatus, "resolved");
+  dom.window.close();
+});

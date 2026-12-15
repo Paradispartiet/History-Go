@@ -120,8 +120,23 @@
 
     const res = resolvePlaceTime(place);
     const resolvedLabel = txt(res?.epokeLabel);
-    const label = resolvedLabel || "Ikke registrert";
+    // Religion and education do not yet have their own epoch catalogues.
+    // Use a labelled historical context only when there is a documented year
+    // and the actual historical catalogue can resolve it. Keep the category
+    // and the common time resolver's original result unchanged.
+    let historicalContext = null;
     const domain = txt(res?.domain);
+    if (!resolvedLabel && ["religion", "utdanning"].includes(domain)
+        && res?.confidence === "year_only"
+        && num(res?.year) != null && !res?.epokeId
+        && !window.EPOKER_INDEX?.byDomain?.[domain]?.list?.length) {
+      const context = window.HGTimeResolver.resolvePlaceTime(place, { domain: "historie" });
+      if (context?.epokeLabel && context?.epokeId && context?.confidence === "year_match") {
+        historicalContext = context;
+      }
+    }
+    const label = resolvedLabel || txt(historicalContext?.epokeLabel) || "Ikke registrert";
+    const prefix = historicalContext ? "Historisk samtid" : "Epoke";
     const epoke = res?.epokeId && window.EPOKER_INDEX?.byDomain?.[domain]?.byId?.[res.epokeId]
       ? window.EPOKER_INDEX.byDomain[domain].byId[res.epokeId]
       : null;
@@ -138,14 +153,14 @@
     const line = document.createElement("button");
     line.type = "button";
     line.className = "pc-epoke";
-    line.textContent = `Epoke: ${label}`;
-    line.dataset.epokeStatus = resolvedLabel ? "resolved" : "unknown";
-    line.setAttribute("aria-label", `Åpne epoketidslinje: ${label}`);
+    line.textContent = `${prefix}: ${label}`;
+    line.dataset.epokeStatus = historicalContext ? "historical_context" : resolvedLabel ? "resolved" : "unknown";
+    line.setAttribute("aria-label", `Åpne ${historicalContext ? "historisk tidslinje" : "epoketidslinje"}: ${label}`);
     line.title = "Åpne epoketidslinje";
     line.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      void openEpokeViewer(place, res);
+      void openEpokeViewer(place, historicalContext || res);
     });
     metaEl.appendChild(line);
     return line;
