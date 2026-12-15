@@ -1345,7 +1345,7 @@ function maintenanceFixture(count=3,mutate=()=>{}){
  return independentFixture(count,(c,p)=>{
   for(const x of Object.values(p))x.culturePolicy.friendshipMaintenance={synthetic:true,preferredGapDays:3,minGapDays:1};
   c.catalog.rest={id:'rest',kind:'rest',placeId:'home',durationMinutes:60,priceOre:0,relief:60};
-  c.catalog['maintenance:23']={id:'maintenance:23',kind:'culture',topicId:'literature',placeId:'cafe',startMinute:23*1440+420,durationMinutes:30,priceOre:5000,admission:true,syntheticAdmission:true,syntheticExactPrice:true,syntheticIndependentMeeting:true,syntheticFriendshipMaintenance:true};
+  c.catalog['maintenance:23']={id:'maintenance:23',kind:'culture',topicId:'literature',placeId:'cafe',startMinute:23*1440+540,durationMinutes:30,priceOre:5000,admission:true,syntheticAdmission:true,syntheticExactPrice:true,syntheticIndependentMeeting:true,syntheticFriendshipMaintenance:true};
   mutate(c,p);
  });
 }
@@ -1358,13 +1358,13 @@ test('9D-24 maintenance derives current contact gap from actual independent meet
 test('9D-24 both individual minimum contact intervals are respected',()=>{
  const s=advanceTo(maintenanceFixture(),22*1440+480);
  s.profiles['npc:2'].culturePolicy.friendshipMaintenance.minGapDays=3;
- const t=advanceTo(s,23*1440+480);
+ const t=advanceTo(s,23*1440+600);
  assert.equal(t.culture.completed.filter(q=>q.eventId==='maintenance:23').length,0);
  assert.equal(friendshipMaintenanceNetwork(t,'npc:1')[0].mutualContactWindow,false);
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
 test('9D-24 maintenance event completes through existing independent meeting observer',()=>{
- const t=advanceTo(maintenanceFixture(),23*1440+480);
+ const t=advanceTo(maintenanceFixture(),23*1440+600);
  assert.equal(t.culture.completed.filter(q=>q.eventId==='maintenance:23').length,1);
  assert.equal(friendshipMaintenanceNetwork(t,'npc:1')[0].completedIndependentDays,4);
  assert.equal(friendshipMaintenanceNetwork(t,'npc:1')[0].gapDays,0);
@@ -1404,7 +1404,7 @@ test('9D-24 contact preference is directional and overdue contact never override
  assert.equal(friendshipMaintenanceNetwork(s,'npc:2').length,0);
 });
 test('9D-24 maintenance decisions and social history survive reload mid-outing',()=>{
- const s=advanceTo(maintenanceFixture(),22*1440+480),a=advanceTo(s,23*1440+480);
- const b=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,23*1440+430))),23*1440+480);
+ const s=advanceTo(maintenanceFixture(),22*1440+480),a=advanceTo(s,23*1440+600);
+ const b=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,23*1440+550))),23*1440+600);
  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.culture,b.culture);assert.deepEqual(a.economy,b.economy);
 });
