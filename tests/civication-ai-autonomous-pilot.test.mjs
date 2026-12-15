@@ -719,3 +719,57 @@ test('9D-15 108 workplace lunch calendars preserve independent wages and balance
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).workMinutes===270));
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).earnedOre,0),9719784);
 });
+
+function continuousShiftFixture(count=1,mutate=()=>{}){
+ const {c,profiles}=workLunchFixture(count);
+ for(const p of Object.values(profiles))p.economyPolicy.work.continuousShift=true;
+ mutate(c,profiles);
+ return startPilot(c,profiles,{synthetic:true});
+}
+test('9D-16 full workplace shift has one commute each way, exact work minutes and unpaid meal',()=>{
+ const id='npc:0',t=advancePilot(continuousShiftFixture(),1260),r=gastronomicWeek(t,id);
+ const work=r.days[0].activities.filter(e=>e.kind==='work');
+ assert.deepEqual(work.map(e=>[e.start,e.end]),[[600,750],[780,960]]);
+ const travel=t.calendar.legs.filter(l=>l.actorId===id&&l.type!=='event'&&(l.from==='office'||l.to==='office'));
+ assert.deepEqual(travel.map(l=>[l.from,l.to,l.start,l.end]),[['home','office',590,600],['office','home',960,970]]);
+ assert.equal(reconcileEconomy(t,id).workMinutes,330);assert.equal(reconcileEconomy(t,id).earnedOre,110000);
+ assert.equal(dailyMeals(t,id).filter(m=>m.setting==='workplace').length,1);
+ assert.equal(dailyMeals(t,id).length,3);assert.equal(r.totals.spentOre,10000);
+ assert.ok(reconcileEconomy(t,id).ok);assert.equal(t.calendar.agents[id].placeId,'home');
+});
+test('9D-16 no affordable lunch reserves a zero-price unpaid break without changing wages',()=>{
+ const id='npc:0',t=advancePilot(continuousShiftFixture(1,(_c,p)=>{p[id].mealRhythm.weeklyBudgetOre=3000;}),1260);
+ const r=gastronomicWeek(t,id),b=r.days[0].activities.filter(e=>e.kind==='work-break');
+ assert.deepEqual(b.map(e=>[e.start,e.end,e.priceOre]),[[750,780,0]]);
+ assert.equal(dailyMeals(t,id).filter(m=>m.slot==='lunch').length,0);
+ assert.equal(reconcileEconomy(t,id).workMinutes,330);assert.equal(reconcileEconomy(t,id).earnedOre,110000);
+ assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-16 a short lunch does not release the remainder of the unpaid break',()=>{
+ const t=advancePilot(continuousShiftFixture(1,c=>{c.catalog['office-lunch'].durationMinutes=15;}),1260),id='npc:0';
+ const r=gastronomicWeek(t,id);
+ assert.deepEqual(r.days[0].activities.filter(e=>e.kind==='work-break').map(e=>[e.start,e.end]),[[765,780]]);
+ assert.equal(reconcileEconomy(t,id).workMinutes,330);
+});
+test('9D-16 reload during commute, work, lunch and return preserves calendar and ledger',()=>{
+ const s=continuousShiftFixture(),a=advancePilot(s,1260);
+ for(const minute of [595,670,760,965]){
+  const p=advancePilot(s,minute),b=advancePilot(JSON.parse(JSON.stringify(p)),1260);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+ }
+});
+test('9D-16 missing return route or inadequate venue capacity leaves no partial shift or wage',()=>{
+ for(const mutate of [c=>{c.routes=c.routes.filter(r=>r.id!=='office-back');},c=>{c.places.office.capacity=0;}]){
+  const t=advancePilot(continuousShiftFixture(1,mutate),1260),id='npc:0';
+  assert.equal(reconcileEconomy(t,id).workMinutes,0);
+  assert.equal(t.calendar.legs.filter(l=>l.from==='office'||l.to==='office').length,0);
+  assert.equal(t.economy.accounts[id].reservations.length,0);
+  assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-16 108 full shifts retain independent accounts and eliminate block commutes',()=>{
+ const t=advancePilot(continuousShiftFixture(108),1260),ids=Object.keys(t.profiles);
+ assert.equal(ids.flatMap(id=>dailyMeals(t,id)).filter(m=>m.setting==='workplace').length,108);
+ assert.equal(t.calendar.legs.filter(l=>l.type!=='event'&&(l.from==='office'||l.to==='office')).length,216);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).workMinutes===330&&reconcileEconomy(t,id).earnedOre===110000));
+});
