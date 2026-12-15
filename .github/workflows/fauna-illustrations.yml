@@ -102,6 +102,7 @@ jobs:
       - run: node scripts/test-fauna-insects-071-072.mjs
       - run: node scripts/test-fauna-butterflies-073-074.mjs
       - run: node scripts/test-fauna-butterflies-075-078.mjs
+      - run: node scripts/test-fauna-butterflies-083-086.mjs
       - run: node scripts/test-nature-illustrations.mjs
   approved-fauna-browser:
     runs-on: ubuntu-latest
@@ -113,4 +114,11 @@ jobs:
           node-version: '20'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-fauna-butterflies-083-086-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fauna-final-candidate
+          path: artifacts/fauna-final-candidate/
+          if-no-files-found: warn
       - run: node scripts/test-fauna-approved-browser.mjs
