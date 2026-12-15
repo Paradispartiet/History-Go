@@ -18,7 +18,9 @@ function housingContracts(s){
   const e=p.economyPolicy,h=e?.sharedHousing;if(h===undefined)continue;
   if(!valid(e)||h?.synthetic!==true||typeof h.householdId!=='string'||!h.householdId.trim()||!Array.isArray(h.memberIds)||h.memberIds.length<2||h.memberIds.length>8||new Set(h.memberIds).size!==h.memberIds.length||!h.memberIds.includes(id)||!h.memberIds.every(x=>typeof x==='string'&&own(s.profiles,x))||!money(h.totalRentOre)||!money(h.totalFixedOre)||s.calendar.agents[id]?.kind!=='npc')throw Error('Invalid shared housing contract');
   const members=[...h.memberIds].sort(cmp),homeId=s.calendar.agents[id].homeId;
-  const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre};
+  const food=h.sharedFood;
+  if(food!==undefined&&(food?.synthetic!==true||!money(food.weeklyBudgetOre)||!p.mealRhythm||!money(p.mealRhythm.weeklyBudgetOre)))throw Error('Invalid shared food budget');
+  const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,...(food?{sharedFood:{weeklyBudgetOre:food.weeklyBudgetOre}}:{})};
   const existing=groups.get(h.householdId);
   if(existing&&JSON.stringify(existing)!==JSON.stringify(record))throw Error('Inconsistent shared housing contract');
   groups.set(h.householdId,record);
@@ -31,6 +33,11 @@ function housingContracts(s){
    return {actorId:id,rentOre:p.rentOre,fixedOre:p.fixedOre};
   });
   if(shares.reduce((n,x)=>sum(n,x.rentOre),0)!==h.totalRentOre||shares.reduce((n,x)=>sum(n,x.fixedOre),0)!==h.totalFixedOre)throw Error('Shared housing shares must equal totals');
+  if(h.sharedFood){
+   const contributions=h.members.map(actorId=>({actorId,weeklyBudgetOre:s.profiles[actorId].mealRhythm.weeklyBudgetOre}));
+   if(contributions.reduce((n,x)=>sum(n,x.weeklyBudgetOre),0)!==h.sharedFood.weeklyBudgetOre)throw Error('Shared food shares must equal budget');
+   h.sharedFood.contributions=contributions;
+  }
   h.shares=shares;
  }
  return result;
@@ -282,4 +289,33 @@ export function sharedHousingReview(s,id){
  });
  const totals=Object.fromEntries(['cycleShareOre','assessedOre','paidOre','arrearsOre'].map(k=>[k,members.reduce((n,m)=>sum(n,m[k]),0)]));
  return {synthetic:true,householdId:h.householdId,homeId:h.homeId,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,members,totals,scope:'separate balances; 30-day housing costs; no joint liability'};
+}
+
+// 9D-32: aggregate the actual individual food debits, not a second wallet.
+// The assigned budget is a ceiling, never a mandatory contribution.
+export function sharedFoodReview(s,id,{week=Math.floor(s.calendar.minute/(7*DAY))}={}){
+ const h=(s.economy?.housingContracts??[]).find(x=>x.members.includes(id)&&x.sharedFood);
+ if(!h)return null;
+ if(!money(week)||!money((week+1)*7*DAY))throw Error('Invalid shared food week');
+ const from=week*7*DAY,to=from+7*DAY,w=s.calendar;
+ if(w.archive&&from<w.archive.throughMinute)throw Error('Restore archived food history');
+ const kinds=new Set(['meal','culture-meal','hosted-dinner','grocery']),bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const members=h.sharedFood.contributions.map(x=>{
+  let spentOre=0,reservedOre=0,groceryOre=0,otherFoodOre=0,transportOre=0;
+  for(const l of w.legs){
+   if(l.actorId!==x.actorId||l.status==='cancelled'||l.start<from||l.start>=to)continue;
+   const e=w.catalog[bookings.get(l.bookingId)?.eventId];if(!e)throw Error('Missing shared food booking');
+   if(!kinds.has(e.kind))continue;
+   if(l.status==='pending')reservedOre=sum(reservedOre,l.priceOre);
+   else if(l.status==='active'||l.status==='completed'){
+    spentOre=sum(spentOre,l.priceOre);
+    if(l.type!=='event')transportOre=sum(transportOre,l.priceOre);
+    else if(e.kind==='grocery')groceryOre=sum(groceryOre,l.priceOre);
+    else otherFoodOre=sum(otherFoodOre,l.priceOre);
+   }
+  }
+  return {...x,spentOre,reservedOre,groceryOre,otherFoodOre,transportOre,remainingOre:x.weeklyBudgetOre-spentOre-reservedOre};
+ });
+ const totals=Object.fromEntries(['weeklyBudgetOre','spentOre','reservedOre','groceryOre','otherFoodOre','transportOre','remainingOre'].map(k=>[k,members.reduce((n,m)=>n+m[k],0)]));
+ return {synthetic:true,householdId:h.householdId,week,members,totals,scope:'individual food budget shares; direct purchases and their travel; no pooled inventory or reimbursement'};
 }
