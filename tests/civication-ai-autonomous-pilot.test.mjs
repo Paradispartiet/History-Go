@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {relationship} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,weeklyColleagueTraditions} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -995,4 +995,70 @@ test('9D-19 108 workers in 54 explicit teams complete 54 shared dinners with dis
  assert.equal(t.calendar.legs.filter(l=>l.type==='event'&&l.bookingId.startsWith('["9d19-colleague-dinner",')).length,108);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).earnedOre===220000));
  assert.equal(Object.keys(t.social.edges).length,108);
+});
+
+function fridayFixture(count=2,day=18,mutate=()=>{}){
+ const s=coworkerFixture(count,(c,p)=>{
+  c.minute=day*1440+360;
+  for(const x of Object.values(p)){x.socialPolicy.workplace.dinnerWeekdays=[4];x.socialPolicy.workplace.weeklyTraditions=true;}
+  mutate(c,p);
+ });
+ return s;
+}
+function seedColleagueHistory(s,a,b,days=[4,11]){
+ for(const [from,to] of [[a,b],[b,a]]){
+  const events=[{id:JSON.stringify(['fixture-work',a,b]),minute:3*1440+750,kind:'coworker',step:.08},...days.map(d=>({id:JSON.stringify(['fixture-dinner',d,a,b]),minute:d*1440+1020,kind:'colleague-dinner',step:.08}))];
+  s.social.edges[JSON.stringify([from,to])]={from,to,events};
+ }
+}
+test('9D-20 matching consecutive Friday dinners derive a read-only possible custom, not a booking',()=>{
+ const s=fridayFixture();seedColleagueHistory(s,'npc:0','npc:1');
+ const before=JSON.stringify(s);
+ assert.deepEqual(weeklyColleagueTraditions(s,'npc:0'),[{partnerId:'npc:1',weekday:4,completedWeeks:2,lastMinute:11*1440+1020,due:true,status:'possible-not-reserved'}]);
+ assert.equal(JSON.stringify(s),before);assert.equal(s.calendar.bookings.length,0);
+ const d=gastronomicWeek(s,'npc:0').days[4].mealWindows.find(x=>x.slot==='dinner');
+ assert.equal(d.colleagueTraditions[0].partnerId,'npc:1');assert.equal(d.status,'possible');
+});
+test('9D-20 duplicate, nonconsecutive, future and unilateral evidence cannot establish a custom',()=>{
+ for(const [days,mutate] of [
+  [[11,11],()=>{}],[[4,10],()=>{}],[[4,18],()=>{}],[[4,11],s=>{delete s.social.edges[JSON.stringify(['npc:1','npc:0'])];}],[[4,11],s=>{s.profiles['npc:1'].socialPolicy.workplace.weeklyTraditions=false;}]
+ ]){
+  const s=fridayFixture();seedColleagueHistory(s,'npc:0','npc:1',days);mutate(s);assert.equal(weeklyColleagueTraditions(s,'npc:0').length,0);
+ }
+});
+test('9D-20 due Friday custom completes a third week, with individual bills and no duplicate dinner',()=>{
+ const s=fridayFixture();seedColleagueHistory(s,'npc:0','npc:1');
+ const t=advancePilot(s,18*1440+1260);
+ assert.equal(coworkerMeals(t).length,1);
+ assert.equal(weeklyColleagueTraditions(t,'npc:0')[0].completedWeeks,3);
+ assert.equal(weeklyColleagueTraditions(t,'npc:0')[0].due,false);
+ assert.ok(Object.keys(t.profiles).every(id=>dailyMeals(t,id).filter(m=>m.day===18&&m.slot==='dinner').length===1&&reconcileEconomy(t,id).ok));
+});
+test('9D-20 weekday preferences and current consent override a previously established tradition',()=>{
+ for(const [day,mutate] of [[17,()=>{}],[18,s=>{s.profiles['npc:1'].socialPolicy.threshold=1;}],[18,s=>{s.profiles['npc:1'].socialPolicy.blockedIds=['npc:0'];}],[18,s=>{s.profiles['npc:1'].mealRhythm.weeklyBudgetOre=0;}] ]){
+  const s=fridayFixture(2,day);seedColleagueHistory(s,'npc:0','npc:1');mutate(s);
+  const t=advancePilot(s,day*1440+1260);assert.equal(coworkerMeals(t).length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-20 due custom prioritizes familiar partner over alternative with stronger trust',()=>{
+ const s=fridayFixture(3,18,(_c,p)=>{p['npc:2'].socialPolicy.workplace.teamId='team:0';});
+ seedColleagueHistory(s,'npc:0','npc:1');
+ seedColleagueHistory(s,'npc:0','npc:2',[]);
+ for(const [a,b] of [['npc:0','npc:2'],['npc:2','npc:0']])s.social.edges[JSON.stringify([a,b])].events.push(...Array.from({length:10},(_,i)=>({id:'extra:'+i,minute:(7+i)*1440+750,kind:'coworker',step:.08})));
+ assert.ok(relationship(s,'npc:0','npc:2').trust>relationship(s,'npc:0','npc:1').trust);
+ const t=advancePilot(s,18*1440+1260);
+ assert.deepEqual(coworkerMeals(t).map(b=>b.members),[['npc:0','npc:1']]);
+});
+test('9D-20 save during recurring dinner preserves social history, calendar and ledgers',()=>{
+ const s=fridayFixture();seedColleagueHistory(s,'npc:0','npc:1');
+ const a=advancePilot(s,18*1440+1260),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,18*1440+990))),18*1440+1260);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.economy,b.economy);
+});
+test('9D-20 108 coworkers with authored prior evidence complete 54 independent Friday customs',()=>{
+ const s=fridayFixture(108),ids=Object.keys(s.profiles);
+ for(let i=0;i<108;i+=2)seedColleagueHistory(s,'npc:'+i,'npc:'+(i+1));
+ const t=advancePilot(s,18*1440+1260);
+ assert.equal(coworkerMeals(t).filter(b=>b.status==='completed').length,54);
+ assert.ok(ids.every(id=>weeklyColleagueTraditions(t,id)[0].completedWeeks===3&&reconcileEconomy(t,id).ok));
 });
