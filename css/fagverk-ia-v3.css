@@ -177,3 +177,37 @@ body.fagverk-ia-v3-root .fagverk-shell{grid-template-columns:minmax(220px,280px)
   .fagverk-ia-progress-row{grid-template-columns:minmax(90px,1fr) minmax(80px,1fr) 38px;}
   .fagverk-ia-quiz-history>div{grid-template-columns:1fr;}
 }
+
+
+/* Dark Contrast V2 — subject root only; domain, emne, chapter and Place pages unchanged. */
+body.hg-fagverk-page.fagverk-ia-v3-root{background:#080808;background-attachment:scroll;}
+body.hg-fagverk-page.fagverk-ia-v3-root::before{display:none;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-sidebar,
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-hero{background:#080808;box-shadow:none;border:0;border-radius:0;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-sidebar{border-top:3px solid #f1c84b;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-hero{min-height:0;padding:clamp(22px,4vw,42px) 0;border-bottom:1px solid #404040;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-hero::after{display:none;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-hero h2{max-width:100%;font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.04;overflow-wrap:anywhere;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav{background:#080808;border:0;border-bottom:1px solid #404040;border-radius:0;gap:4px;padding:6px 0;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a{--section-accent:#f1c84b;display:inline-flex;align-items:center;min-height:44px;border-radius:8px;color:var(--section-accent);padding:8px 12px;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a[href="#fagverkIaOversikt"],body.hg-fagverk-page.fagverk-ia-v3-root #fagverkIaOversikt{--section-accent:#f1c84b;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a[href="#fagverkIaEmner"],body.hg-fagverk-page.fagverk-ia-v3-root #fagverkIaEmner{--section-accent:#72b8ff;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a[href="#fagverkIaLaerestoff"],body.hg-fagverk-page.fagverk-ia-v3-root #fagverkIaLaerestoff{--section-accent:#a989ff;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a[href="#fagverkIaUtforsk"],body.hg-fagverk-page.fagverk-ia-v3-root #fagverkIaUtforsk{--section-accent:#63bd74;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a[href="#fagverkIaProgresjon"],body.hg-fagverk-page.fagverk-ia-v3-root #fagverkIaProgresjon{--section-accent:#43c4ae;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a[aria-current="page"]{background:var(--section-accent);color:#151515;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-nav a:focus-visible{outline:2px solid #f2f0ec;outline-offset:-2px;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-section{background:#080808;border:0;border-radius:0;box-shadow:none;padding:clamp(16px,3vw,28px) 0;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-section-head{border-top:3px solid var(--section-accent,#f1c84b);padding-top:18px;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-section-head .fagverk-kicker{color:var(--section-accent,#f1c84b);}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-section-head h3{font-family:ui-serif,Georgia,"Times New Roman",serif;}
+body.hg-fagverk-page.fagverk-ia-v3-root :is(.fagverk-ia-summary,.fagverk-ia-progress-summary) article{background:#080808;border:0;border-top:2px solid var(--section-accent,#f1c84b);border-radius:0;padding:12px 4px;}
+body.hg-fagverk-page.fagverk-ia-v3-root :is(.fagverk-ia-summary,.fagverk-ia-progress-summary) strong{color:var(--section-accent,#f1c84b);font-size:clamp(1.35rem,3vw,2.1rem);}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-search input{background:#080808;border-color:#666;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-emne-group{background:#080808;border:0;border-bottom:1px solid #404040;border-radius:0;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-emne-group>summary{min-height:44px;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-emne-group>summary::after{color:var(--section-accent,#72b8ff);}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-emne{background:#080808;border:0;border-bottom:1px solid #333;border-radius:0;min-height:44px;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-start-grid>a{background:#080808;border-color:#505050;border-radius:10px;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-start-grid>a:hover{border-color:#f1c84b;}
+body.hg-fagverk-page.fagverk-ia-v3-root .fagverk-ia-root :is(a,summary,input):focus-visible{outline:2px solid var(--section-accent,#f1c84b);outline-offset:-2px;}
