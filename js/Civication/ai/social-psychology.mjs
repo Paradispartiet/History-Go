@@ -433,6 +433,11 @@ export function validateFamily(s){
   const p=pol(id);if(p==null)continue;
   if(p.synthetic!==true||p.adult!==true||!['parentIds','visitEventIds','blockedIds'].every(k=>Array.isArray(p[k])&&new Set(p[k]).size===p[k].length&&p[k].every(x=>typeof x==='string'&&x.trim()))||p.parentIds.some(x=>x===id||!ids.includes(x)||pol(x)?.synthetic!==true||pol(x)?.adult!==true)||p.blockedIds.some(x=>x===id||!ids.includes(x))||!unit(p.initiative)||!unit(p.willingness)||!Number.isSafeInteger(p.maxTripOre)||p.maxTripOre<0)throw Error('Invalid adult family policy');
  }
+ for(const id of ids){
+  const q=pol(id)?.support;
+  if(q==null)continue;
+  if(q.synthetic!==true||!['offerEventIds','requestEventIds'].every(k=>Array.isArray(q[k])&&new Set(q[k]).size===q[k].length&&q[k].every(x=>typeof x==='string'&&x.trim()))||!Number.isSafeInteger(q.maxDailyHelpMinutes)||q.maxDailyHelpMinutes<15||q.maxDailyHelpMinutes>180)throw Error('Invalid family support policy');
+ }
  const visiting=new Set(),done=new Set();
  function visit(id){
   if(visiting.has(id))throw Error('Cyclic family parentage');
@@ -475,7 +480,8 @@ export function familyNetwork(s,id){
   if(!relations.length)return [];
   const visits=s.calendar.agents[id].memory.filter(m=>m.kind==='family-visit'&&m.partnerId===other&&m.outcome==='completed'&&m.minute<=s.calendar.minute);
   const dinners=s.calendar.agents[id].memory.filter(m=>m.kind==='hosted-dinner'&&m.familyDinner===true&&m.outcome==='completed'&&m.participants.includes(other)&&m.minute<=s.calendar.minute);
-  return [{partnerId:other,relations,contactAllowed:familyContactAllowed(s,id,other),completedVisits:new Set(visits.map(m=>m.bookingId)).size,lastVisitMinute:visits.length?Math.max(...visits.map(m=>m.minute)):null,completedDinners:new Set(dinners.map(m=>m.eventId)).size,lastDinnerMinute:dinners.length?Math.max(...dinners.map(m=>m.minute)):null}];
+  const support=s.calendar.agents[id].memory.filter(m=>m.kind==='family-support'&&m.partnerId===other&&m.outcome==='completed'&&m.minute<=s.calendar.minute);
+  return [{partnerId:other,relations,helpGivenMinutes:support.filter(m=>m.role==='helper').reduce((n,m)=>n+m.durationMinutes,0),helpReceivedMinutes:support.filter(m=>m.role==='recipient').reduce((n,m)=>n+m.durationMinutes,0),contactAllowed:familyContactAllowed(s,id,other),completedVisits:new Set(visits.map(m=>m.bookingId)).size,lastVisitMinute:visits.length?Math.max(...visits.map(m=>m.minute)):null,completedDinners:new Set(dinners.map(m=>m.eventId)).size,lastDinnerMinute:dinners.length?Math.max(...dinners.map(m=>m.minute)):null}];
  });
 }
 export function planFamilyVisits(s,limit=120){
@@ -517,6 +523,50 @@ export function observeFamilyVisits(s){
    const a=s.calendar.agents[id],partnerId=b.members.find(x=>x!==id);
    if(a.memory.some(m=>m.kind==='family-visit'&&m.bookingId===b.id))continue;
    a.memory.push({eventId:JSON.stringify([b.id,id,'family-visit']),bookingId:b.id,minute:b.end,kind:'family-visit',partnerId,relations:kinship(s,id,partnerId),placeId:b.placeId,outcome:'completed'});
+  }
+ }
+}
+
+// 9D-28: voluntary, non-medical practical assistance at an adult relative's
+// home. A joint booking is not a legal duty or an inferred dependency.
+export function planFamilySupport(s,limit=120){
+ requireSocial(s);
+ const now=s.calendar.minute,day=Math.floor(now/DAY),used=new Set();
+ const events=Object.values(s.calendar.catalog).filter(e=>e.kind==='family-support'&&e.familySupport?.synthetic===true&&['household-help','practical-errand','companionship'].includes(e.familySupport.task)&&Number.isSafeInteger(e.durationMinutes)&&e.durationMinutes>=15&&e.durationMinutes<=limit&&e.priceOre===0).sort((a,b)=>cmp(a.id,b.id));
+ for(const e of events){
+  const w=s.calendar,{helperId:h,recipientId:g}=e.familySupport,p=s.profiles[h],q=s.profiles[g],helper=w.agents[h],recipient=w.agents[g],hp=p?.familyPolicy, gp=q?.familyPolicy;
+  if(!hp?.support||!gp?.support||!helper||!recipient||h===g||used.has(h)||used.has(g)||!familyContactAllowed(s,h,g)||hp.willingness<.5||gp.willingness<.5||hp.initiative<.5||!hp.support.offerEventIds.includes(e.id)||!gp.support.requestEventIds.includes(e.id)||e.placeId!==recipient.homeId)continue;
+  if([h,g].some(id=>s.profiles[id].needs.fatigue>=80||s.profiles[id].needs.hunger>=80||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status))))continue;
+  if(w.bookings.some(b=>b.eventId===e.id&&b.status!=='cancelled'&&Math.floor(b.start/DAY)===day))continue;
+  const already=w.legs.filter(l=>l.actorId===h&&l.type==='event'&&l.status!=='cancelled'&&Math.floor(l.start/DAY)===day&&w.catalog[w.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.helperId===h).reduce((n,l)=>n+l.end-l.start,0);
+  if(already+e.durationMinutes>hp.support.maxDailyHelpMinutes)continue;
+  const trips={},travel={};let valid=true;
+  for(const id of [h,g]){
+   const a=w.agents[id],out=a.placeId===e.placeId?null:coworkerRoute(w,id,a.placeId,e.placeId),back=a.homeId===e.placeId?null:coworkerRoute(w,id,e.placeId,a.homeId),total=(out?.costOre??0)+(back?.costOre??0);
+   if(a.placeId===null||a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back||!Number.isSafeInteger(total)||total>s.profiles[id].familyPolicy.maxTripOre||!canSpendDiscretionary(s,id,total)){valid=false;break;}
+   trips[id]={out,back};travel[id]={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
+  }
+  if(!valid)continue;
+  const start=e.startMinute??now+Math.max(...[h,g].map(id=>trips[id].out?.minutes??0)),end=start+e.durationMinutes;
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||end>Math.min(now+limit,(day+1)*DAY)||[h,g].some(id=>{
+   const depart=start-(trips[id].out?.minutes??0),finish=end+(trips[id].back?.minutes??0),job=s.profiles[id].economyPolicy?.work;
+   return depart<now||finish>Math.min(now+limit,(day+1)*DAY)||job&&job.weekdays.includes(day%7)&&depart<day*DAY+job.endMinute&&finish>day*DAY+job.startMinute;
+  }))continue;
+  const bookingId=JSON.stringify(['9d28-support',day,e.id,h,g]);
+  const r=reserve(w,{bookingId,eventId:e.id,start,members:[h,g],accepted:[h,g],travel});
+  if(r.ok){s.calendar=r.world;used.add(h);used.add(g);}
+ }
+}
+export function observeFamilySupport(s){
+ requireSocial(s);
+ for(const b of s.calendar.bookings){
+  if(b.status!=='completed'||!b.id.startsWith('["9d28-support",')||b.members.length!==2)continue;
+  const e=s.calendar.catalog[b.eventId],q=e?.familySupport;
+  if(e?.kind!=='family-support'||q?.synthetic!==true||!b.members.includes(q.helperId)||!b.members.includes(q.recipientId)||!kinship(s,q.helperId,q.recipientId).length||!b.members.every(id=>s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===b.end)))continue;
+  for(const id of b.members){
+   const a=s.calendar.agents[id];
+   if(a.memory.some(m=>m.kind==='family-support'&&m.bookingId===b.id))continue;
+   a.memory.push({eventId:JSON.stringify([b.id,id,'family-support']),bookingId:b.id,minute:b.end,kind:'family-support',partnerId:b.members.find(x=>x!==id),role:id===q.helperId?'helper':'recipient',task:q.task,durationMinutes:b.end-b.start,placeId:b.placeId,outcome:'completed'});
   }
  }
 }
