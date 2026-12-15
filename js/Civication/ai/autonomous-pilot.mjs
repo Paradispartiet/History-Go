@@ -59,6 +59,8 @@ function planDailyMeal(s,id,limit){
  for(const e of Object.values(w.catalog)){
   if(!mealDefinition(e)||!mealWeekdayAllowed(e,day))continue;
   const m=e.dailyMeal,window=mealWindows[m.slot];
+  const work=p.economyPolicy?.work;
+  if(m.slot==='lunch'&&m.setting==='workplace'&&work?.lunchBreak&&work.weekdays.includes(day%7))continue;
   if(m.setting==='home'&&(p.pantryPolicy?!pantryRecipe(p,e):e.pantryRecipe!==undefined)||m.setting!=='home'&&e.pantryRecipe!==undefined)continue;
   if(already.has(m.slot)||m.foodTags.some(t=>q.avoidTags.includes(t)))continue;
   if(m.setting==='home'&&e.placeId!==a.homeId||m.setting!=='home'&&e.placeId===a.homeId||m.setting==='workplace'&&e.placeId!==q.workplaceId)continue;
