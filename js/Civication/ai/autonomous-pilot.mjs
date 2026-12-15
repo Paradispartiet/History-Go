@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
-import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork} from './social-psychology.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
@@ -350,6 +350,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
+ validateFamily(s);
  syncFoodBudgets(s);
  initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);return s;
 }
@@ -369,6 +370,7 @@ function choose(s){
  settleFutureCulture(s,STEP);
  planFutureCulture(s,STEP);
  planHostedDinners(s,STEP);
+ planFamilyVisits(s,STEP);
  planGroups(s,STEP);
  planSocial(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
@@ -423,6 +425,7 @@ function settle(s,target){
  }
  observeSocial(s);
  observeCoworkers(s);
+ observeFamilyVisits(s);
  observeGroups(s);
  observeEconomy(s);
  observeCareer(s);
@@ -433,6 +436,7 @@ export function advancePilot(state,target){
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
  for(const p of Object.values(s.profiles)){validateMealPolicy(p);validateFoodLifestyle(p);validatePantry(p);validateCooking(p,s.calendar.minute);validateHosting(p);}
+ validateFamily(s);
  syncFoodBudgets(s);
  if(!s.social)initializeSocial(s);
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);
@@ -447,7 +451,7 @@ export function advancePilot(state,target){
   // Settle introduction bookings when their final travel leg completes, so
   // replay across several group outings preserves the order of social memories.
   for(const b of s.calendar.bookings){
-   if(!b.id.startsWith('["9d22-introduction",')||b.status==='completed'||b.status==='cancelled')continue;
+   if(!(b.id.startsWith('["9d22-introduction",')||b.id.startsWith('["9d26-family",'))||b.status==='completed'||b.status==='cancelled')continue;
    const finish=Math.max(b.end,...s.calendar.legs.filter(l=>l.bookingId===b.id).map(l=>l.end));
    if(finish>s.calendar.minute&&finish<boundary)boundary=finish;
   }
@@ -529,7 +533,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
   return people.get(id);
  }
  function context(id,kind){const p=person(id);if(!p.contexts.includes(kind))p.contexts.push(kind);return p;}
- const socialKinds=new Set(['social','group','culture','culture-meal','hosted-dinner','meal']);
+ const socialKinds=new Set(['social','group','culture','culture-meal','hosted-dinner','meal','family-visit']);
  for(const l of w.legs){
   if(l.actorId!==actorId||l.status==='cancelled'||l.start>=to||l.end<=from)continue;
   const b=bookings.get(l.bookingId),e=b&&w.catalog[b.eventId];
@@ -569,5 +573,5 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
  const keys=['occupiedMinutes','socialMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
  const totals=Object.fromEntries(keys.map(k=>[k,days.reduce((n,d)=>n+d[k],0)]));
  if(!Object.values(totals).every(int))throw Error('Unsafe social week totals');
- return {synthetic:true,actorId,week,asOfMinute:now,days,network,totals,scope:'calendar-derived time and personal debits; unallocated time is not inferred to be solitude; tentative invitations are not bookings'};
+ return {synthetic:true,actorId,week,asOfMinute:now,days,network,family:familyNetwork(s,actorId),totals,scope:'calendar-derived time and personal debits; unallocated time is not inferred to be solitude; tentative invitations are not bookings'};
 }
