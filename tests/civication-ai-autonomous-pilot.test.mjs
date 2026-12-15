@@ -244,3 +244,52 @@ test('9D-9 cooking policy cannot introduce unknown or nonpositive shelf lives',(
   assert.throws(()=>startPilot(c,profiles,{synthetic:true}));
  }
 });
+
+function hostedFixture(pairs=1){
+ const places={},venues={},routes=[],agents={},profiles={},events=[];
+ for(let i=0;i<pairs;i++){
+  const host='host:'+i,guest='guest:'+i,home='home:'+i,guestHome='guest-home:'+i;
+  for(const place of [home,guestHome]){places[place]={opening:[[0,168]]};venues[place]={capacity:2};}
+  routes.push({id:'out:'+i,from:guestHome,to:home,mode:'walk',minutes:10,costOre:500},{id:'back:'+i,from:home,to:guestHome,mode:'walk',minutes:10,costOre:500});
+  for(const [id,place] of [[host,home],[guest,guestHome]]){
+   agents[id]={kind:'npc',placeId:place,homeId:place,balanceOre:50000,busyUntil:16,mobilityPolicy:{modes:['walk']}};
+   profiles[id]={needs:{hunger:60,fatigue:0},interests:[],economyPolicy:{foodReserveOre:20000,aidDailyCapOre:0,rentOre:0,fixedOre:0},mealRhythm:{synthetic:true,enabled:true,maxHomeMealOre:5000,maxOutsideMealOre:15000,preferredTags:['grain'],avoidTags:[],preferredSettings:{dinner:'home'}},hostingPolicy:{synthetic:true,invitedGuestIds:id===host?[guest]:[],acceptedHostIds:id===guest?[host]:[],maxTravelOre:1000}};
+  }
+  profiles[host].pantryPolicy={synthetic:true,openingStock:{grain:3},maxUnits:6,reorderUnits:0,maxTripOre:7000,dailyBudgetOre:7000};
+  profiles[host].cookingPolicy={synthetic:true,initialSkill:10,skillGain:2,shelfLifeMinutes:{grain:1440}};
+  events.push({id:'hosted:'+i,kind:'hosted-dinner',placeId:home,durationMinutes:40,priceOre:0,relief:60,hostedDinner:{synthetic:true,hostId:host,guestIds:[guest],foodTags:['grain'],portionUnits:{grain:1},recipe:{synthetic:true,id:'shared-dinner',minimumSkill:10}}});
+ }
+ const c=buildCalendar({city:{version:1,places,routes},hour:16,agents,venues},events);
+ return {c,profiles,state:startPilot(c,profiles,{synthetic:true})};
+}
+const hostedMem=(s,id)=>s.calendar.agents[id].memory.filter(m=>m.kind==='hosted-dinner');
+test('9D-10 host cooks two portions, guest pays only round trip and both remember dinner',()=>{
+ const t=advancePilot(hostedFixture().state,1080),a='host:0',b='guest:0';
+ assert.equal(t.profiles[a].pantry.stock.grain,1);assert.equal(t.profiles[a].cooking.skill,12);
+ assert.equal(hostedMem(t,a)[0].role,'host');assert.equal(hostedMem(t,b)[0].role,'guest');
+ assert.equal(t.profiles[a].needs.hunger,t.profiles[b].needs.hunger);
+ assert.equal(dailyMeals(t,a).length,1);assert.equal(dailyMeals(t,b).length,1);
+ assert.equal(reconcileEconomy(t,a).spentOre,0);assert.equal(reconcileEconomy(t,b).spentOre,1000);
+ assert.ok(reconcileEconomy(t,a).ok&&reconcileEconomy(t,b).ok);
+ assert.equal(t.calendar.agents[b].placeId,'guest-home:0');
+});
+test('9D-10 explicit refusal, avoidance, insufficient stock, route and reserve block dinner atomically',()=>{
+ for(const change of [(c,p)=>p['guest:0'].hostingPolicy.acceptedHostIds=[],(c,p)=>p['guest:0'].mealRhythm.avoidTags=['grain'],(c,p)=>p['host:0'].pantryPolicy.openingStock.grain=1,(c,p)=>c.routes.pop(),(c,p)=>c.agents['guest:0'].balanceOre=20000,(c,p)=>p['host:0'].hostingPolicy.invitedGuestIds=[]]){
+  const {c,profiles}=hostedFixture();change(c,profiles);const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1080);
+  assert.equal(t.calendar.bookings.length,0);assert.equal(hostedMem(t,'host:0').length,0);assert.equal(reconcileEconomy(t,'guest:0').spentOre,0);
+ }
+});
+test('9D-10 mid-dinner reload conserves inventory, memories and expense without a second dinner',()=>{
+ const s=hostedFixture().state,partial=advancePilot(s,990),a=advancePilot(s,1260),b=advancePilot(JSON.parse(JSON.stringify(partial)),1260);
+ assert.equal(partial.profiles['host:0'].pantry.stock.grain,3);
+ assert.equal(hostedMem(partial,'guest:0').length,0);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.profiles['host:0'].cooking,b.profiles['host:0'].cooking);assert.deepEqual(a.economy,b.economy);
+ assert.equal(hostedMem(b,'guest:0').length,1);assert.equal(b.calendar.bookings.length,1);
+});
+test('9D-10 54 separate host households and 54 guests settle all 108 accounts',()=>{
+ const t=advancePilot(hostedFixture(54).state,1080),ids=Object.keys(t.profiles);
+ assert.equal(t.calendar.bookings.length,54);assert.equal(ids.flatMap(id=>hostedMem(t,id)).length,108);
+ assert.ok(ids.filter(id=>id.startsWith('host:')).every(id=>t.profiles[id].pantry.stock.grain===1&&t.profiles[id].cooking.skill===12));
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),54000);
+});
