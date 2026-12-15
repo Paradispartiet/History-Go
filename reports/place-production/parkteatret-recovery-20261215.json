@@ -32,8 +32,9 @@
       {
         "lat": 59.923488,
         "lon": 10.758322,
-        "source": "previous report; IbsenStage page unavailable on current read",
-        "status": "unverified"
+        "source": "IbsenStage venue 14680 search index confirms exact address and point; direct page unavailable",
+        "status": "indexed_institutional_source_candidate",
+        "sourceId": "IBSEN"
       },
       {
         "lat": 59.92352889,
@@ -48,7 +49,43 @@
         "status": "conflicting_candidate_not_accepted"
       }
     ],
-    "coordinateStatus": "address_geometry_review_required"
+    "coordinateStatus": "institutional_candidate_corrobated_by_wikipedia_pending_authoritative_geometry",
+    "routing": {
+      "category": "musikk",
+      "underbadge_ids": [
+        "konsertsteder"
+      ],
+      "profileCandidate": "standard",
+      "basis": [
+        "data/badges/musikk.json",
+        "data/badges/place_production_routing_v1.json"
+      ],
+      "profileFinal": false,
+      "researchLanes": [
+        "scene_history",
+        "concert_history",
+        "venue_identity",
+        "artists",
+        "music_works",
+        "recording_and_sound",
+        "instruments_and_equipment"
+      ],
+      "candidateCollections": [
+        "people",
+        "objects",
+        "brands",
+        "productions"
+      ]
+    },
+    "preferredCoordinate": {
+      "lat": 59.923488,
+      "lon": 10.758322,
+      "role": "venue_point_candidate",
+      "sourceId": "IBSEN",
+      "distanceToWikipediaMeters": 4.6,
+      "distanceToCommonsCategoryMeters": 122,
+      "notEntranceVerified": true
+    }
   },
   "sources": {
     "OBL": "https://oslobyleksikon.no/side/Parkteatret",
@@ -60,7 +97,11 @@
     "WIKI": "https://en.wikipedia.org/wiki/Parkteatret",
     "COMMONS": "https://commons.wikimedia.org/wiki/File:Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
     "COMMONS_CAT": "https://commons.wikimedia.org/wiki/Category:Parkteatret,_Oslo",
-    "IBSEN": "https://dh-ibsenstage.hf.uio.no/pages/venue/14680"
+    "IBSEN": "https://dh-ibsenstage.hf.uio.no/pages/venue/14680",
+    "OSM": "https://mapcarta.com/no/N838853686",
+    "PTH": "https://www.parkteatret.no/nyhet/fra-kino-til-konsertscene",
+    "KINO": "https://oslobyleksikon.no/side/Kinodrift",
+    "KART": "https://ws.geonorge.no/adresser/v1/sok?sok=Olaf%20Ryes%20plass%2011%2C%20Oslo"
   },
   "claims": [
     {
@@ -390,10 +431,13 @@
     ],
     "status": "not_imported",
     "requiredVariants": [
-      "landscape",
-      "portrait"
+      "landscape_image",
+      "independent_portrait_frontImage",
+      "separate_quizCard"
     ],
-    "brandLogoSeparate": true
+    "brandLogoSeparate": true,
+    "frontImagePolicy": "Independent source, not derived from landscape image or logo; actual height > width; no cardImage alias.",
+    "sourceReadback": "Search index confirms file and creator; direct Commons page failed, original bytes and license readback pending."
   },
   "calendar": {
     "reportedBaseline": 741,
@@ -412,5 +456,85 @@
     "calendarLinked": false,
     "fullTesting": false,
     "merge": false
+  },
+  "phase139": {
+    "date": "2026-12-15",
+    "mainIndexAudit": {
+      "parkteatretMatches": 0,
+      "scope": "branch base places_index.json; alias and other branch audit incomplete"
+    },
+    "badgeGate": {
+      "categoryVerified": true,
+      "underbadgeVerified": true
+    },
+    "sourceReview": {
+      "mode": "indexed excerpts, not full page readback",
+      "confirmedClaims": [
+        "pt_recovery_c01",
+        "pt_recovery_c07",
+        "pt_recovery_c08",
+        "pt_recovery_c09",
+        "pt_recovery_c15",
+        "pt_recovery_c16",
+        "pt_recovery_c17",
+        "pt_recovery_c18"
+      ],
+      "notes": "Other ten claims retain existing candidate status; no new blanket approval."
+    },
+    "fagverkOutline": [
+      {
+        "title": "Fra kino til konsertscene",
+        "claims": [
+          2,
+          3,
+          7,
+          8,
+          13,
+          16
+        ]
+      },
+      {
+        "title": "Kinoarkitektur og publikumsrom",
+        "claims": [
+          5,
+          6,
+          9,
+          14,
+          15,
+          16
+        ]
+      },
+      {
+        "title": "Det frie scenekunstfeltet",
+        "claims": [
+          11,
+          12,
+          17
+        ]
+      }
+    ],
+    "languageCandidates": [
+      {
+        "term": "kinofoajé",
+        "definition": "Inngangs- og oppholdsrom foran kinosalen."
+      },
+      {
+        "term": "skrågulv",
+        "definition": "Gulv med helning som blant annet kan gi bedre sikt mot lerret eller scene."
+      },
+      {
+        "term": "nyklassisisme",
+        "definition": "Stilretning inspirert av klassisk gresk og romersk arkitektur."
+      },
+      {
+        "term": "art deco",
+        "definition": "Stilretning med blant annet geometriske former og dekorative mønstre."
+      },
+      {
+        "term": "konsertscene",
+        "definition": "Arena eller scene for levende musikk."
+      }
+    ],
+    "next": "Resolve independent portrait source and canonical Knowledge/quiz IDs; full production tests at end."
   }
 }
