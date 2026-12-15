@@ -631,3 +631,33 @@ test('9D-14 compacted midweek history fails closed for positive food costs but a
  assert.equal(a.ok,false);assert.equal(a.reason,'weekly-food-budget');
  const b=reserve(s.calendar,{bookingId:'free',eventId:'breakfast-home',start:480,members:[id],accepted:[id]});assert.ok(b.ok);
 });
+
+test('9D-14 108 distinct food ceilings produce separate consumption and cash balances',()=>{
+ const {c,profiles}=pantryFixture(108),ids=Object.keys(profiles);
+ for(let i=0;i<ids.length;i++)profiles[ids[i]].mealRhythm.weeklyBudgetOre=i%2?7000:0;
+ const s=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ const rows=ids.map(id=>gastronomicWeek(s,id));
+ assert.equal(rows.reduce((n,r)=>n+r.totals.spentOre,0),378000);
+ assert.equal(rows.reduce((n,r)=>n+r.totals.completedShopping,0),54);
+ assert.equal(rows.reduce((n,r)=>n+r.totals.completedMeals,0),216);
+ assert.ok(rows.every(r=>r.budget.remainingOre===0&&reconcileEconomy(s,r.actorId).ok));
+});
+test('9D-14 nonfood reservations remain subject to ordinary cash rules, not the food cap',()=>{
+ const {c,profiles}=rhythmFixture(1),id='npc:0';profiles[id].mealRhythm.weeklyBudgetOre=0;
+ c.catalog.study={id:'study',kind:'study',placeId:'home',durationMinutes:60,priceOre:7000};
+ const s=startPilot(c,profiles,{synthetic:true});
+ const r=reserve(s.calendar,{bookingId:'study',eventId:'study',start:480,members:[id],accepted:[id]});assert.ok(r.ok);
+ assert.equal(gastronomicWeek({...s,calendar:r.world},id).totals.reservedOre,0);
+ assert.equal(gastronomicWeek({...s,calendar:r.world},id).budget.allPendingOre,7000);
+});
+test('9D-14 lowering a configured limit preserves existing commitments and rejects new paid food reservations',()=>{
+ const {c,profiles}=rhythmFixture(1),id='npc:0';profiles[id].mealRhythm.weeklyBudgetOre=6000;
+ let s=startPilot(c,profiles,{synthetic:true});
+ const a=reserve(s.calendar,{bookingId:'prior',eventId:'breakfast-home',start:480,members:[id],accepted:[id]});
+ assert.ok(a.ok);s.calendar=a.world;s.profiles[id].mealRhythm.weeklyBudgetOre=1000;
+ s=advancePilot(s,481);
+ assert.equal(s.calendar.bookings.find(b=>b.id==='prior').status,'in-progress');
+ assert.equal(gastronomicWeek(s,id).budget.remainingOre,-2000);
+ const b=reserve(s.calendar,{bookingId:'new',eventId:'lunch-home',start:720,members:[id],accepted:[id]});
+ assert.equal(b.ok,false);assert.equal(b.reason,'weekly-food-budget');
+});
