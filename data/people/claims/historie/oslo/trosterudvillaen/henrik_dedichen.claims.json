@@ -92,6 +92,39 @@
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
+    },
+    {
+      "id": "family_home",
+      "claim": "Dedichen bodde i Trosterudvillaen sammen med Antoinette Nyblin og deres tre barn.",
+      "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+      "source_location": "Innledning, avsnitt om villaens første beboere",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "clinic_location",
+      "claim": "Privatasylet lå ved siden av overlegeboligen, på samme eiendom.",
+      "source_url": "https://lokalhistoriewiki.no/wiki/Trosterudvillaen",
+      "source_location": "Innledning, avsnitt om overlegeboligen og asylet",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "authorship",
+      "claim": "Dedichen redigerte et medisinsk tidsskrift fra 1901 til 1911 og publiserte fagartikler og bøker.",
+      "source_url": "https://snl.no/Henrik_Dedichen",
+      "source_location": "Forfatterskap",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "status": "verified",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -109,6 +142,10 @@
     ],
     "image": [
       "portrait"
+    ],
+    "kindLabel": [
+      "identity",
+      "establishment"
     ]
   },
   "sentence_claim_map": {
@@ -121,14 +158,57 @@
           "home"
         ]
       }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "identity",
+          "reform"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "establishment",
+          "direction"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "home",
+          "family_home"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "home",
+          "clinic_location"
+        ]
+      },
+      {
+        "sentence": 5,
+        "claim_ids": [
+          "authorship"
+        ]
+      },
+      {
+        "sentence": 6,
+        "claim_ids": [
+          "portrait",
+          "establishment"
+        ]
+      }
     ]
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "7/7",
+    "claims_verified": "10/10",
     "fact_review": "passed",
     "editorial_review": "passed",
-    "source_verified_at": "2026-10-28",
+    "source_verified_at": "2026-12-13",
     "validator_version": "1.0.0",
     "current_status": "ready_people_v1"
   }

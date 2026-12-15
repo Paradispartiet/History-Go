@@ -81,6 +81,17 @@
       "temporal_status": "historical",
       "verified_at": "2026-10-28",
       "evidence_level": "direct"
+    },
+    {
+      "id": "symbolic_asset",
+      "claim": "Den eksisterende History Go-illustrasjonen for Lars Fiske er merket som symbolsk redaksjonell illustrasjon, ikke autentisk portrett eller fotografi. Påstanden gjelder kun illustrasjonens karakter og merking, ikke personens historiske utseende.",
+      "source_url": "https://github.com/Paradispartiet/History-Go/blob/d0ffb79020f47410f49613f821ac20d097b11316/bilder/illustrasjoner/people/lars_fiske_historygo_editorial.svg",
+      "source_location": "SVG title, desc og synlig bildetekst nederst i illustrasjonen",
+      "source_type": "original_editorial_asset",
+      "status": "verified",
+      "temporal_status": "historical",
+      "verified_at": "2026-12-13",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -96,7 +107,12 @@
     "places[tronsmo_bokhandel]": [
       "tronsmo_window"
     ],
-    "image": []
+    "image": [
+      "symbolic_asset"
+    ],
+    "cardImage": [
+      "symbolic_asset"
+    ]
   },
   "sentence_claim_map": {
     "desc": [
@@ -111,12 +127,12 @@
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "6/6",
+    "claims_verified": "7/7",
     "fact_review": "passed",
     "editorial_review": "passed",
     "source_verified_at": "2026-10-28",
     "validator_version": "1.0.0",
     "current_status": "source_curated_media_pending",
-    "pending": "Authentic portrait rights unavailable; initials only."
+    "pending": "Autentisk rettighetsavklart portrett fortsatt ikke dokumentert; eksisterende symbolillustrasjon er merket og dokumentert separat."
   }
 }
