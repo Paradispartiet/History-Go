@@ -3,7 +3,7 @@
 import {reserve} from './calendar-engine.mjs';
 import {validSyntheticMenu,chooseSyntheticDish} from './restaurant-intelligence.mjs';
 import {canSpendDiscretionary} from './household-economy.mjs';
-import {effectiveInterests,relationship,colleagueLeisureEligible,observeColleagueLeisure} from './social-psychology.mjs';
+import {effectiveInterests,relationship,colleagueLeisureEligible,observeColleagueLeisure,independentMeetEligible,observeIndependentMeeting} from './social-psychology.mjs';
 const int=n=>Number.isSafeInteger(n)&&n>=0;
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o??{},k);
@@ -89,7 +89,7 @@ function trip(s,id,e,limit){
   // A career participant must finish required studies before a multi-slot evening.
   const career=s.career?.actors?.[id];
   if(career&&s.career.catalog.courses.some(q=>effectiveInterests(s.profiles[id]).includes(q.topicId)&&!career.certificates.some(c=>c.certificate===q.certificate)))return null;
- }else if(finish>w.minute+limit||e.syntheticCoworkerLeisure===true&&(workConflict(s,id,depart,finish)||Math.floor(depart/1440)!==Math.floor((finish-1)/1440)))return null;
+ }else if(finish>w.minute+limit||(e.syntheticCoworkerLeisure===true||e.syntheticIndependentMeeting===true)&&(workConflict(s,id,depart,finish)||Math.floor(depart/1440)!==Math.floor((finish-1)/1440)))return null;
  const fixedCost=plan.events.filter(x=>x.syntheticMenu===undefined).reduce((n,x)=>n+x.priceOre,0)+(out?.costOre??0)+(back?.costOre??0)+transfers.reduce((n,r)=>n+(r?.costOre??0),0);
  const menus=plan.events.filter(x=>x.syntheticMenu!==undefined),choices={};
  const min=menus.map(m=>chooseSyntheticDish(m,{avoidTags:food?.avoidTags??[],preferredTags:[]},Number.MAX_SAFE_INTEGER));
@@ -121,6 +121,7 @@ function reserveEvening(w,e,id,members,trips){
 }
 function compatible(s,a,b,e){
  if(e?.syntheticCoworkerLeisure===true&&!colleagueLeisureEligible(s,a,b))return false;
+ if(e?.syntheticIndependentMeeting===true&&!independentMeetEligible(s,a,b))return false;
  if(s.profiles[a].socialPolicy.blockedIds.includes(b)||s.profiles[b].socialPolicy.blockedIds.includes(a))return false;
  return !s.culture.invitations.some(q=>q.status==='declined'&&q.members.includes(a)&&q.members.includes(b)&&s.calendar.minute-q.minute<2880);
 }
@@ -206,6 +207,7 @@ export function observeCulture(s){
    s.calendar.agents[id].memory.push({eventId:JSON.stringify([q.id,id,'culture']),minute:finish,kind:'culture',cultureEventId:q.eventId,partnerId:q.members.find(a=>a!==id),outcome:'completed',...details});
   }
   observeColleagueLeisure(s,q,b,finish);
+  observeIndependentMeeting(s,q,b,finish);
   s.culture.completed.push({id:q.id,eventId:q.eventId,members:[...q.members],minute:finish,simulated:true});
  }
 }
