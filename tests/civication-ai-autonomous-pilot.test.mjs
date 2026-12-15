@@ -773,3 +773,77 @@ test('9D-16 108 full shifts retain independent accounts and eliminate block comm
  assert.equal(t.calendar.legs.filter(l=>l.type!=='event'&&(l.from==='office'||l.to==='office')).length,216);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).workMinutes===330&&reconcileEconomy(t,id).earnedOre===110000));
 });
+
+function afterWorkFixture(count=1,mutate=()=>{}){
+ return continuousShiftFixture(count,(c,profiles)=>{
+  c.places.restaurant={opening:[[0,10080]],capacity:count};
+  c.routes.push({id:'office-restaurant',from:'office',to:'restaurant',mode:'walk',minutes:15,costOre:1000},{id:'restaurant-home',from:'restaurant',to:'home',mode:'walk',minutes:20,costOre:500});
+  c.catalog['after-work-dinner']={id:'after-work-dinner',kind:'meal',placeId:'restaurant',durationMinutes:45,priceOre:9000,relief:50,dailyMeal:{synthetic:true,slot:'dinner',setting:'restaurant',foodTags:['grain']}};
+  c.catalog['after-work-reading']={id:'after-work-reading',kind:'interest',topicId:'literature',placeId:'restaurant',durationMinutes:45,priceOre:2000};
+  for(const p of Object.values(profiles)){
+   p.interests=['literature'];
+   p.mealRhythm.preferredSettings.dinner='restaurant';
+   p.economyPolicy.work.afterWork={synthetic:true,eventIds:['after-work-dinner'],maxSpendOre:12000,maxMinutes:120,maxFatigue:100};
+  }
+  mutate(c,profiles);
+ });
+}
+test('9D-17 workplace to dinner to home is one continuous itinerary, not a double commute',()=>{
+ const id='npc:0',t=advancePilot(afterWorkFixture(),1260);
+ const legs=t.calendar.legs.filter(l=>l.actorId===id&&l.type!=='event');
+ assert.deepEqual(legs.map(l=>[l.from,l.to,l.start,l.end]),[['home','office',590,600],['office','restaurant',960,975],['restaurant','home',1020,1040]]);
+ assert.deepEqual(dailyMeals(t,id).map(m=>m.setting),['home','workplace','restaurant']);
+ assert.equal(reconcileEconomy(t,id).earnedOre,110000);assert.equal(reconcileEconomy(t,id).spentOre,17500);
+ assert.equal(gastronomicWeek(t,id).totals.spentOre,17500);assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-17 missing route, fatigue ceiling, closed venue and spending cap preserve the original workday',()=>{
+ const id='npc:0';
+ for(const mutate of [
+  c=>{c.routes=c.routes.filter(r=>r.id!=='office-restaurant');},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='restaurant-home');},
+  (_c,p)=>{p[id].economyPolicy.work.afterWork.maxFatigue=0;},
+  c=>{c.places.restaurant.opening=[];},
+  (_c,p)=>{p[id].economyPolicy.work.afterWork.maxSpendOre=10000;},
+  (_c,p)=>{p[id].mealRhythm.weeklyBudgetOre=10000;}
+ ]){
+  const t=advancePilot(afterWorkFixture(1,mutate),1260);
+  assert.equal(t.calendar.bookings.filter(b=>b.eventId==='after-work-dinner').length,0);
+  assert.ok(t.calendar.legs.some(l=>l.from==='office'&&l.to==='home'&&l.status==='completed'));
+  assert.equal(reconcileEconomy(t,id).earnedOre,110000);assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-17 protected cash includes committed lunch and commute; unearned wages cannot finance dinner',()=>{
+ const id='npc:0',t=advancePilot(afterWorkFixture(1,c=>{c.agents[id].balanceOre=35000;}),1260);
+ assert.equal(t.calendar.bookings.filter(b=>b.eventId==='after-work-dinner').length,0);
+ assert.ok(t.calendar.legs.some(l=>l.from==='office'&&l.to==='home'&&l.status==='completed'));
+ assert.equal(reconcileEconomy(t,id).unpaidOre,110000);assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-17 individual preference, food avoidance and interests select only authored alternatives',()=>{
+ const t=advancePilot(afterWorkFixture(2,(_c,p)=>{
+  for(const x of Object.values(p))x.economyPolicy.work.afterWork.eventIds.push('after-work-reading');
+  p['npc:1'].mealRhythm.avoidTags=['grain'];
+ }),1260);
+ const b=t.calendar.bookings.filter(x=>x.eventId.startsWith('after-work-'));
+ assert.deepEqual(b.map(x=>[x.eventId,x.members[0]]).sort(),[['after-work-dinner','npc:0'],['after-work-reading','npc:1']]);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-17 reload in transit and dinner does not duplicate spending or memories',()=>{
+ const s=afterWorkFixture(),a=advancePilot(s,1260);
+ for(const minute of [965,990,1030]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),1260);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+ }
+});
+test('9D-17 venue capacity failure keeps the original return route for other workers',()=>{
+ const t=advancePilot(afterWorkFixture(2,c=>{c.places.restaurant.capacity=1;}),1260);
+ assert.equal(t.calendar.bookings.filter(b=>b.eventId==='after-work-dinner').length,1);
+ assert.equal(t.calendar.legs.filter(l=>l.from==='office'&&l.to==='home').length,1);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-17 108 individual after-work itineraries retain wages and independent accounts',()=>{
+ const t=advancePilot(afterWorkFixture(108),1260),ids=Object.keys(t.profiles);
+ assert.equal(t.calendar.bookings.filter(b=>b.eventId==='after-work-dinner'&&b.status==='completed').length,108);
+ assert.equal(t.calendar.legs.filter(l=>l.type!=='event').length,324);
+ assert.equal(t.calendar.legs.filter(l=>l.from==='office'&&l.to==='home').length,0);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).earnedOre===110000&&reconcileEconomy(t,id).spentOre===17500));
+});
