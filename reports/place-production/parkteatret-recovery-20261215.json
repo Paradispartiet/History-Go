@@ -9343,5 +9343,494 @@
       "policy": "Text-only candidate copy; release metadata disputes retained; no implication that the recordings were made at Parkteatret. No generic image substitution."
     },
     "next": "Complete semantic Knowledge and language checks, resolve images and canonical identities, materialize source files with manifest/derived integration; consolidate tests at end."
+  },
+  "phase161": {
+    "date": "2026-12-15",
+    "status": "global_knowledge_lexical_scan_and_internal_claim_overlap_review_saved",
+    "baseBlob": "f4344ccebb55820fa09914ebcb6303ccada3c0fd",
+    "globalRegister": {
+      "path": "data/knowledge/knowledge_units.generated.json",
+      "sha": "e9c03c09fd8aea1fed04ce84f7a1b1ce1c4b07ee",
+      "count": 11793,
+      "candidateCount": 122,
+      "comparisons": 1438746,
+      "algorithm": "Lowercase Unicode letter/number tokens length >2, remove listed common Norwegian tokens, set Jaccard >=0.23 and >=2 shared tokens. Lexical triage not exhaustive semantic proof.",
+      "stopwords": [
+        "i",
+        "på",
+        "av",
+        "og",
+        "en",
+        "et",
+        "den",
+        "det",
+        "de",
+        "til",
+        "som",
+        "med",
+        "fra",
+        "for",
+        "er",
+        "var",
+        "ble",
+        "har",
+        "hadde",
+        "om",
+        "ved",
+        "at",
+        "seg",
+        "etter",
+        "før",
+        "under",
+        "ikke",
+        "også",
+        "ifølge",
+        "blant",
+        "annet",
+        "oppgir",
+        "opplyser",
+        "beskriver",
+        "dokumenterer"
+      ],
+      "pairs": [
+        {
+          "claimCandidateId": "pt_recovery_c01",
+          "knowledgeId": "ku_by_birkelunden_olaf_ryes_pl_72a6c6ba08",
+          "claim": "Birkelunden, Olaf Ryes plass og Schous plass ligger til gaten og gir den en tydelig rytme av parkrom og byliv.",
+          "score": 0.286,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c01",
+          "knowledgeId": "ku_by_langs_gata_ligger_birkel_a4c24c3799",
+          "claim": "Langs gata ligger Birkelunden, Olaf Ryes plass og Schous plass som tre tydelige pauserom i den tette bydelen.",
+          "score": 0.267,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c01",
+          "knowledgeId": "ku_by_olaf_ryes_plass_03",
+          "claim": "Plassen fikk navnet Olaf Ryes plass i 1864.",
+          "score": 0.3,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c01",
+          "knowledgeId": "ku_by_olaf_ryes_plass_15",
+          "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+          "score": 0.375,
+          "decision": "reuse_core_address",
+          "reason": "Identical core street address; district qualifier not part of original claim."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c01",
+          "knowledgeId": "ku_by_olaf_ryes_plass_ligger_t_83614cd588",
+          "claim": "Olaf Ryes plass ligger tett inntil Markveien og er en viktig grunn til at strøket ikke bare leses som handlegate.",
+          "score": 0.267,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c01",
+          "knowledgeId": "ku_historie_olaf_rye_fungerer_som_en_3980468e01",
+          "claim": "Olaf Rye fungerer som en minnefigur i byrommet gjennom navnet Olaf Ryes plass.",
+          "score": 0.25,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c02",
+          "knowledgeId": "ku_politikk_det_f_rste_folkets_hus_a_c42114c8b4",
+          "claim": "Det første Folkets Hus åpnet i 1907.",
+          "score": 0.333,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c14",
+          "knowledgeId": "ku_historie_museet_ligger_i_den_tidl_a5104e4f47",
+          "claim": "Museet ligger i den tidligere apotekergården i Sagveien 28 på Sagene.",
+          "score": 0.25,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c17",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_beskrive_dc9ec82f13",
+          "claim": "Oslo byleksikon beskriver at Black Box teater holdt til i Stranden 3–5 fra 1985 til 2003.",
+          "score": 0.333,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c25",
+          "knowledgeId": "ku_by_olaf_ryes_plass_03",
+          "claim": "Plassen fikk navnet Olaf Ryes plass i 1864.",
+          "score": 0.231,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c25",
+          "knowledgeId": "ku_by_olaf_ryes_plass_15",
+          "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+          "score": 0.273,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c27",
+          "knowledgeId": "ku_musikk_rockefellers_egen_john_d_889e4427eb",
+          "claim": "Rockefellers egen John Dee-side oppgir kapasitet på 500 stående publikummere.",
+          "score": 0.4,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c27",
+          "knowledgeId": "ku_musikk_torggata_gateforening_op_b3f9213a2a",
+          "claim": "Rockefeller oppgir at John Dee har kapasitet til 500 publikummere og egen inngang fra Mariboes gate 5A.",
+          "score": 0.25,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c60",
+          "knowledgeId": "ku_by_olaf_ryes_plass_03",
+          "claim": "Plassen fikk navnet Olaf Ryes plass i 1864.",
+          "score": 0.231,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c60",
+          "knowledgeId": "ku_by_olaf_ryes_plass_15",
+          "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+          "score": 0.273,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c102",
+          "knowledgeId": "ku_by_oslo_byleksikon_og_lokal_5607925ef3",
+          "claim": "Oslo byleksikon og Lokalhistoriewiki oppgir at området ble utvidet etter makeskifte med fengselet i 1921–23.",
+          "score": 0.231,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c102",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_beskrive_cfb00cbd65",
+          "claim": "Oslo byleksikon beskriver flytedokken fra 1937 for skip opp til 30 000 dødvekttonn.",
+          "score": 0.231,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c102",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_og_lokal_db0c57f3d7",
+          "claim": "Oslo byleksikon og Lokalhistoriewiki skriver at mineralvannfabrikken ble betydelig utvidet etter reorganiseringen.",
+          "score": 0.231,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c102",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_oppgir_a_3d6f3346aa",
+          "claim": "Oslo byleksikon oppgir at Grønliutstikkeren ble utvidet i 1949.",
+          "score": 0.3,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c102",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_skriver__3e1e361d2f",
+          "claim": "Oslo byleksikon skriver at andre trinn ble avsluttet sommeren 2010.",
+          "score": 0.231,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c103",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_beskrive_e13cc6fdee",
+          "claim": "Oslo byleksikon beskriver seks gamle verftsbygninger markert med Oslo Byes Vels blå skilt, og Stranden-artikkelen nevner skilt ved verkstedhallene.",
+          "score": 0.278,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c103",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_omtaler__c855e58030",
+          "claim": "Oslo byleksikon omtaler en eldre bevart industribygning med Oslo Byes Vels blå skilt til minne om Lilleborg Fabriker.",
+          "score": 0.294,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c103",
+          "knowledgeId": "ku_naeringsliv_oslo_byleksikon_skriver__e32655588d",
+          "claim": "Oslo byleksikon skriver at Tollboden er markert med et av Oslo Byes Vels blå skilt.",
+          "score": 0.385,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c103",
+          "knowledgeId": "ku_politikk_oslo_byes_vels_bla_skilt_6b709951e1",
+          "claim": "Oslo Byes Vels blå skilt viser til den gamle inngangen til Christiania Tivoli, ikke dagens partibyggs oppføring.",
+          "score": 0.294,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c103",
+          "knowledgeId": "ku_politikk_oslo_byes_vels_bla_skilt_6e8251a436",
+          "claim": "Oslo Byes Vels blå skilt markerer inngangen til det gamle Christiania Tivoli.",
+          "score": 0.357,
+          "decision": "not_equivalent",
+          "reason": "Different entity, event, property or historical assertion."
+        }
+      ],
+      "adjudicated": 25,
+      "reuseCore": 1,
+      "notEquivalent": 24,
+      "directNameHits": [
+        {
+          "knowledgeId": "ku_by_olaf_ryes_plass_15",
+          "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+          "quizRefs": [
+            "by_olaf_ryes_plass_set_3_q1"
+          ]
+        },
+        {
+          "knowledgeId": "ku_by_olaf_ryes_plass_16",
+          "claim": "Parkteatret daterer kinohistorien i huset til 1907.",
+          "quizRefs": [
+            "by_olaf_ryes_plass_set_3_q2"
+          ]
+        },
+        {
+          "knowledgeId": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+          "claim": "Parkteatret hadde et langt liv som kino og var ifølge SNL områdets siste gamle kino før det ble nedlagt i 1991.",
+          "quizRefs": [
+            "by_grunerlokka_set_3_q6"
+          ]
+        }
+      ]
+    },
+    "supplementalRegisters": [
+      {
+        "subject": "by",
+        "path": "data/knowledge/subjects/by/knowledge_units.generated.json",
+        "sha": "839679401637e8c7a253e2cd0bdc95a74a1768bd",
+        "count": 28,
+        "pairs": [
+          {
+            "claimCandidateId": "pt_recovery_c05",
+            "knowledgeId": "ku_by_erik_glosimodt_hadde_teg_f11bd42865",
+            "claim": "Erik Glosimodt hadde tegnet den eldre paviljongen.",
+            "score": 0.429
+          },
+          {
+            "claimCandidateId": "pt_recovery_c05",
+            "knowledgeId": "ku_by_erik_glosimodt_tegnet_ut_1968c8bc1d",
+            "claim": "Erik Glosimodt tegnet utstillingspaviljongen.",
+            "score": 0.5
+          }
+        ],
+        "directNameHits": 0
+      },
+      {
+        "subject": "historie",
+        "path": "data/knowledge/subjects/historie/knowledge_units.generated.json",
+        "sha": "3ef45dcb1e1d5d6c377be14e7f5b0de70c31248d",
+        "count": 30,
+        "pairs": [],
+        "directNameHits": 0
+      },
+      {
+        "subject": "litteratur",
+        "path": "data/knowledge/subjects/litteratur/knowledge_units.generated.json",
+        "sha": "39c1c7f1b0afcdbf7e83e0c173d0188cb3df0cb6",
+        "count": 654,
+        "pairs": [
+          {
+            "claimCandidateId": "pt_recovery_c01",
+            "knowledgeId": "ku_litteratur_deichman_grunerl_kka_lig_f7bc40615d",
+            "claim": "Deichman Grünerløkka ligger ved Schous plass på Grünerløkka.",
+            "score": 0.375
+          },
+          {
+            "claimCandidateId": "pt_recovery_c02",
+            "knowledgeId": "ku_litteratur_kinoen_stengte_i_2012_og_2e626b854f",
+            "claim": "Kinoen stengte i 2012, og den nye bokhandelen åpnet året etter.",
+            "score": 0.25
+          }
+        ],
+        "directNameHits": 0
+      },
+      {
+        "subject": "scenekunst",
+        "path": "data/knowledge/subjects/scenekunst/knowledge_units.generated.json",
+        "sha": "2e295c28c9d45f3cfb4279f5cb0416c98cc806a3",
+        "count": 28,
+        "pairs": [],
+        "directNameHits": 0
+      },
+      {
+        "subject": "subkultur",
+        "path": "data/knowledge/subjects/subkultur/knowledge_units.generated.json",
+        "sha": "f3b980fef584672a6314bf77c5260f119b85fcbe",
+        "count": 180,
+        "pairs": [],
+        "directNameHits": 0
+      }
+    ],
+    "supplementalComparisons": 112240,
+    "reusePlan": [
+      {
+        "claimCandidateId": "pt_recovery_c01",
+        "knowledgeId": "ku_by_olaf_ryes_plass_15",
+        "decision": "reuse_core_address_pending_delivery_binding"
+      },
+      {
+        "claimCandidateId": "pt_recovery_c02",
+        "knowledgeId": "ku_by_olaf_ryes_plass_16",
+        "decision": "reuse_opening_year_core_pending_delivery_binding"
+      },
+      {
+        "claimCandidateId": "pt_recovery_c08",
+        "knowledgeId": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+        "decision": "partial_overlap_preserve_existing_compound_claim; do not mint parallel closure claim until mapping approved"
+      }
+    ],
+    "internalOverlapReview": {
+      "candidateCount": 122,
+      "exactRepeatedStatements": [],
+      "relationships": [
+        {
+          "claimCandidateId": "pt_recovery_c29",
+          "relatedClaimIds": [
+            "pt_recovery_c42",
+            "pt_recovery_c49",
+            "pt_recovery_c67",
+            "pt_recovery_c76"
+          ],
+          "decision": "General event occurrence supported by more specific performance claims; preserve event identity, avoid testing occurrence repeatedly."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c76",
+          "relatedClaimIds": [
+            "pt_recovery_c49",
+            "pt_recovery_c67"
+          ],
+          "decision": "Compound statement repeats the two performed tracks; retain album grouping as relationship, not a third independent knowledge fact."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c81",
+          "relatedClaimIds": [
+            "pt_recovery_c14"
+          ],
+          "decision": "Foajé location repeats c14; spring 2003 opening is the new facet."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c109",
+          "relatedClaimIds": [
+            "pt_recovery_c42"
+          ],
+          "decision": "Album identity repeats release facet in c42; keep performance and release relations separate."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c110",
+          "relatedClaimIds": [
+            "pt_recovery_c50",
+            "pt_recovery_c73"
+          ],
+          "decision": "Release date new; concert occurrence already represented."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c93",
+          "relatedClaimIds": [
+            "pt_recovery_c37"
+          ],
+          "decision": "Technical lead identity overlaps but c93 establishes full name and dated role; c37 is attributed view."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c92",
+          "relatedClaimIds": [
+            "pt_recovery_c41"
+          ],
+          "decision": "90+240=330; breakdown distinct from aggregate, not a competing capacity."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c104",
+          "relatedClaimIds": [
+            "pt_recovery_c66"
+          ],
+          "decision": "Designer identity repeats; tram inspiration is distinct."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c95",
+          "relatedClaimIds": [
+            "pt_recovery_c60"
+          ],
+          "decision": "Two references to 1961 photographs do not establish same photo; hold photo identity pending metadata."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c115",
+          "relatedClaimIds": [
+            "pt_recovery_c122"
+          ],
+          "decision": "Distinguish song/single/album; no duplicate work allocated."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c113",
+          "relatedClaimIds": [
+            "pt_recovery_c80"
+          ],
+          "decision": "Title spelling and credits distinct from performance; resolve alias."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c117",
+          "relatedClaimIds": [
+            "pt_recovery_c116"
+          ],
+          "decision": "Release dating conflict independent from track position."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c121",
+          "relatedClaimIds": [
+            "pt_recovery_c72"
+          ],
+          "decision": "Credit disagreement independent from performance."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c51",
+          "relatedClaimIds": [
+            "pt_recovery_c50"
+          ],
+          "decision": "Lineup adds information beyond concert occurrence."
+        },
+        {
+          "claimCandidateId": "pt_recovery_c28",
+          "relatedClaimIds": [
+            "pt_recovery_c107"
+          ],
+          "decision": "Genre breadth and booking collaboration distinct aspects of same interview."
+        }
+      ],
+      "scope": "Targeted editorial relationship review; candidates retained for traceability; no canonical deletions or new IDs."
+    },
+    "integration": {
+      "canonicalIdsAllocated": 0,
+      "generatedFilesEdited": false,
+      "activation": false,
+      "fullSemanticReviewComplete": false,
+      "remaining": "Review supplemental lexical hits; confirm preserved and quiz source owner mapping, remaining semantic relations and actual images before source materialization."
+    },
+    "next": "Adjudicate supplemental matches, build owner-specific canonical source candidates and final quiz handoff without changing generated registries."
   }
 }
