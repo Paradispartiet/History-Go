@@ -1138,5 +1138,148 @@
       ],
       "note": "Three emne IDs verified against canonical music topic file; full fag package and chapter IDs pending. Article claim mapping is draft, not final schema."
     }
+  },
+  "phase144": {
+    "date": "2026-12-15",
+    "registryAudit": {
+      "mainPath": "data/knowledge/knowledge_units.generated.json",
+      "mainUnits": 11793,
+      "searchScope": "title, canonical_claim, quiz_refs; lexical scan, not complete semantic audit",
+      "directHits": 5,
+      "overlapCandidates": [
+        {
+          "claimIds": [
+            "pt_recovery_c01"
+          ],
+          "knowledgeId": "ku_by_olaf_ryes_plass_15",
+          "relation": "address_equivalent; district qualifier separate"
+        },
+        {
+          "claimIds": [
+            "pt_recovery_c02"
+          ],
+          "knowledgeId": "ku_by_olaf_ryes_plass_16",
+          "relation": "semantic_overlap; opening vs history dating"
+        },
+        {
+          "claimIds": [
+            "pt_recovery_c08"
+          ],
+          "knowledgeId": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+          "relation": "partial_equivalence; closure date contained in compound claim"
+        }
+      ],
+      "otherContextIds": [
+        "ku_by_olaf_ryes_plass_17",
+        "ku_by_olaf_ryes_plass_33"
+      ],
+      "supplemental": [
+        {
+          "subject": "by",
+          "path": "data/knowledge/subjects/by/knowledge_units.generated.json",
+          "sha": "839679401637e8c7a253e2cd0bdc95a74a1768bd",
+          "count": 28,
+          "hits": [
+            {
+              "id": "ku_by_erik_glosimodt_hadde_teg_f11bd42865",
+              "claim": "Erik Glosimodt hadde tegnet den eldre paviljongen.",
+              "refs": [
+                "by_ekebergrestauranten_set_1_q2"
+              ]
+            },
+            {
+              "id": "ku_by_erik_glosimodt_tegnet_ut_1968c8bc1d",
+              "claim": "Erik Glosimodt tegnet utstillingspaviljongen.",
+              "refs": [
+                "by_ekebergrestauranten_set_2_q5"
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "historie",
+          "path": "data/knowledge/subjects/historie/knowledge_units.generated.json",
+          "sha": "3ef45dcb1e1d5d6c377be14e7f5b0de70c31248d",
+          "count": 30,
+          "hits": []
+        },
+        {
+          "subject": "litteratur",
+          "path": "data/knowledge/subjects/litteratur/knowledge_units.generated.json",
+          "sha": "39c1c7f1b0afcdbf7e83e0c173d0188cb3df0cb6",
+          "count": 654,
+          "hits": []
+        },
+        {
+          "subject": "scenekunst",
+          "path": "data/knowledge/subjects/scenekunst/knowledge_units.generated.json",
+          "sha": "2e295c28c9d45f3cfb4279f5cb0416c98cc806a3",
+          "count": 28,
+          "hits": []
+        },
+        {
+          "subject": "subkultur",
+          "path": "data/knowledge/subjects/subkultur/knowledge_units.generated.json",
+          "sha": "f3b980fef584672a6314bf77c5260f119b85fcbe",
+          "count": 180,
+          "hits": []
+        }
+      ],
+      "decision": "Preserve existing By units; verify generator cross-subject policy before binding. No new IDs allocated. Other claims remain candidate, not certified novel."
+    },
+    "quizPlan": {
+      "proposedProfile": "normal",
+      "proposedSetCount": 4,
+      "questionsPerSet": 7,
+      "targetQuestions": 28,
+      "openingPolicy": "two sets of seven ordinary questions; no explicit theory or method binding",
+      "profileRationale": "Distinct documented venue history, architecture, theatre and live music, with room for one method/synthesis progression. More sets not justified until wider concert evidence and source review.",
+      "sets": [
+        {
+          "order": 1,
+          "title": "Kinoen og bygningen",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q01",
+            "pt_recovery_q02",
+            "pt_recovery_q03",
+            "pt_recovery_q04",
+            "pt_recovery_q05",
+            "pt_recovery_q06",
+            "pt_recovery_q07"
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Fra teater til konsertscene",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q08",
+            "pt_recovery_q09",
+            "pt_recovery_q10",
+            "pt_recovery_q11",
+            "pt_recovery_q12",
+            "pt_recovery_q13",
+            "pt_recovery_q14"
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Scene, produksjon og kilder",
+          "type": "bridge",
+          "candidateQuestions": [
+            "pt_recovery_q15",
+            "pt_recovery_q16"
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Musikkrom og publikum",
+          "type": "synthesis",
+          "candidateQuestions": []
+        }
+      ],
+      "status": "provisional; legacy revisions and missing source review must be resolved before locking sets"
+    }
   }
 }
