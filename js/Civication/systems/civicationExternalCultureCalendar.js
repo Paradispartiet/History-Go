@@ -58,7 +58,17 @@ function linkPlaceCards(snapshot,bindings,placePayloads){
   const b=candidates[0];
   if(b.status!=="venue_candidate"||!text(b.place_id)||!text(b.place_name)||!text(b.basis)||!["exact_name","explicit_name_variant","named_subvenue"].includes(b.match_kind)||!Object.prototype.hasOwnProperty.call(placePayloads,b.place_id))continue;
   const p=placePayloads[b.place_id]?.place;
-  if(!p||p.id!==b.place_id||p.name!==b.place_name||p.address?.city!==e.city||!text(p.address?.street)||!text(p.address?.number))continue;
+  if(!p||p.id!==b.place_id||p.name!==b.place_name)continue;
+  const addressMatch=p.address?.city===e.city&&text(p.address?.street)&&text(p.address?.number);
+  // Some parks, public spaces and stadiums have a verified geometry, not a street number.
+  // Only accept an explicit binding to the exact existing Oslo source and geometry.
+  const g=b.geometry;
+  const geometryMatch=e.city==="Oslo"&&g?.city==="Oslo"&&p.coordStatus==="verified_geometry"&&
+    ["site_center","building_center","area_anchor"].includes(p.coordRole)&&p.coordRole===g.coord_role&&
+    text(g.source_file)&&/(?:^|\/)oslo(?:\/|_)/.test(g.source_file)&&p.sourceFile===g.source_file&&
+    Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&p.lat===g.lat&&p.lon===g.lon&&
+    p.lat>=59.8&&p.lat<=60.1&&p.lon>=10.5&&p.lon<=11.0;
+  if(!addressMatch&&!geometryMatch)continue;
   const norm=s=>s.normalize("NFC").trim().toLocaleLowerCase("nb-NO");
   if(b.match_kind==="exact_name"&&norm(e.venue)!==norm(p.name))continue;
   out.push(Object.freeze({external_event_id:"paradisavisa:"+e.id,place_id:p.id,venue:e.venue,title:e.title,date:e.date,time:e.time,endTime:e.endTime??null,price:e.price,priceFrom:e.priceFrom??null,priceTo:e.priceTo??null,priceBasis:e.priceBasis??null,priceNote:e.priceNote??null,timeNote:e.timeNote??null,source_url:e.url,source_checked:e.checked,event_status:e.status,match_kind:b.match_kind,status:"venue_candidate_only",canonical_event_id:null,visible_on_map:false,appointment_allowed:false,send_invitation:false,charge_player:false}));
@@ -84,5 +94,19 @@ function placeCardPreview(rows,placeId,today){
  }
  return Object.freeze(out.sort((a,b)=>a.date.localeCompare(b.date)||a.timeLabel.localeCompare(b.timeLabel)||a.id.localeCompare(b.id)));
 }
-return Object.freeze({validateSnapshot,refresh,linkPlaces,linkPlaceCards,placeCardPreview});
+// Explicit preview session, with a caller-verified producer commit. No network
+// calls or mutation of HGEvents; clear stale rows on every rejected activation.
+ /** @param {{enabled?: boolean,snapshot?: any,sourceCommit?: string,approvedCommit?: string,registry?: any,placePayloads?: any,placeId?: string,today?: string,surface?: any}} [options] */
+function activatePlacePreview({enabled=false,snapshot,sourceCommit,approvedCommit,registry,placePayloads,placeId,today,surface}={}){
+ if(typeof surface?.setExternalCalendarPreview!=="function")return false;
+ surface.setExternalCalendarPreview();
+ if(enabled!==true||!commit(sourceCommit)||sourceCommit!==approvedCommit||registry?.schema!=="external_culture_place_candidates_v1"||registry.source_commit!==sourceCommit||registry.runtime_enabled!==false||!Array.isArray(registry.bindings)||!text(placeId)||!day(today))return false;
+ try{
+  const rows=linkPlaceCards(snapshot,registry.bindings.filter(b=>b.place_id===placeId),placePayloads);
+  const previews=placeCardPreview(rows,placeId,today);
+  if(!previews.length)return false;
+  return surface.setExternalCalendarPreview({enabled:true,sourceCommit,placeId,rows:previews})===true;
+ }catch(e){surface.setExternalCalendarPreview();return false}
+}
+return Object.freeze({validateSnapshot,refresh,linkPlaces,linkPlaceCards,placeCardPreview,activatePlacePreview});
 });
