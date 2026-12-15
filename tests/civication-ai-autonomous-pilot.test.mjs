@@ -374,3 +374,35 @@ test('9D-11 54 familiar pairs autonomously share dinner and reconcile 108 person
  assert.equal(Object.values(t.social.edges).filter(e=>e.events.length===2).length,108);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
+
+test('9D-11 trust grows after a shared dinner on a different day but not before completion',()=>{
+ const seed=spontaneousFixture(),a='host:0',b='guest:0';
+ const s=startPilot({...seed.calendar,minute:2400},seed.profiles,{synthetic:true});
+ s.social.edges=JSON.parse(JSON.stringify(seed.social.edges));
+ const partial=advancePilot(s,2430);
+ assert.equal(relationship(partial,a,b).trust,.08);
+ const completed=advancePilot(partial,2520);
+ for(const [x,y] of [[a,b],[b,a]]){
+  assert.ok(Math.abs(relationship(completed,x,y).trust-.16)<1e-9);
+  assert.equal(relationship(completed,x,y).days,2);
+ }
+});
+test('9D-11 bilateral acquaintance is required; recent dinners inhibit repetition',()=>{
+ const s=spontaneousFixture();
+ delete s.social.edges[JSON.stringify(['guest:0','host:0'])];
+ assert.equal(advancePilot(s,1080).calendar.bookings.length,0);
+ const seed=spontaneousFixture(),host='host:0';
+ seed.profiles[host].pantryPolicy.openingStock.grain=6;
+ seed.profiles[host].cookingPolicy.shelfLifeMinutes.grain=10080;
+ const fresh=startPilot(seed.calendar,seed.profiles,{synthetic:true});fresh.social.edges=seed.social.edges;
+ const day0=advancePilot(fresh,1440),day1=advancePilot(day0,2700);
+ assert.equal(hostedMem(day1,host).length,1);
+ assert.equal(day1.profiles[host].pantry.stock.grain,4);
+ const midnight=advancePilot(day1,2880);
+ // Isolate invitation cooldown from fatigue in this test-only setup.
+ for(const p of Object.values(midnight.profiles))p.needs.fatigue=0;
+ const day2=advancePilot(midnight,4140);
+ assert.equal(hostedMem(day2,host).length,2);
+ assert.equal(day2.profiles[host].pantry.stock.grain,2);
+ assert.ok(reconcileEconomy(day2,host).ok);
+});
