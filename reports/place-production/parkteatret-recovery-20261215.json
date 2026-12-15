@@ -370,6 +370,99 @@
       ],
       "canonicalKnowledgeId": null,
       "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c30",
+      "statement": "Anderson .Paak spilte på Parkteatret i 2016.",
+      "sourceIds": [
+        "MUSIKKONTORET"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Intervju 16.03.2022, avsnitt Et bredt tilbud og datert bilde."
+    },
+    {
+      "candidateId": "pt_recovery_c31",
+      "statement": "Konsertserien Yngling ble startet i 2013 for å gi publikum under 18 år tilgang til konserter.",
+      "sourceIds": [
+        "MUSIKKONTORET"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Avsnitt Viktig målgruppe."
+    },
+    {
+      "candidateId": "pt_recovery_c32",
+      "statement": "Da en stor bar ble fjernet fra Parkteatrets sal, oppstod problemer med gjentatte lydrefleksjoner mellom parallelle harde vegger.",
+      "sourceIds": [
+        "KR"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Avsnitt Da baren forsvant, ble ekko et problem."
+    },
+    {
+      "candidateId": "pt_recovery_c33",
+      "statement": "Nedre del av én vegg ble vinklet fire grader for å bryte de parallelle lydrefleksjonene.",
+      "sourceIds": [
+        "KR"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Avsnitt Akustikk uten å ofre identitet."
+    },
+    {
+      "candidateId": "pt_recovery_c34",
+      "statement": "Akustiske målinger av rommet kan gi grunnlag for faglige anbefalinger om utbedringer, i motsetning til kapasitetstall alene.",
+      "sourceIds": [
+        "KR",
+        "BOOKING"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "KR avsnitt En god opplevelse på scenen og i salen; BOOKING kapasitetsoversikt."
+    },
+    {
+      "candidateId": "pt_recovery_c35",
+      "statement": "Parkteatret oppgir 130 sittende publikummere som eget arrangementsoppsett.",
+      "sourceIds": [
+        "BOOKING"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Kapasitetsoversikten; ikke en måling av akustikk."
+    },
+    {
+      "candidateId": "pt_recovery_c36",
+      "statement": "Kulturroms tildelingsoversikt viser at Parkteatret fikk støtte til utbedring av lydisolasjon mot omkringliggende lokaler i 2023.",
+      "sourceIds": [
+        "KR"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Avsnitt Tilskudd fra Kulturrom; etablering av scener og øvingsrom."
+    },
+    {
+      "candidateId": "pt_recovery_c37",
+      "statement": "Teknisk ansvarlig Hilmar B. Larsen beskriver fellesskapsopplevelsen mellom scene og sal som viktig for Parkteatrets konsertopplevelse.",
+      "sourceIds": [
+        "KR"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Avsnitt Gamle bygg, nye muligheter; aktørutsagn, ikke målt effekt."
+    },
+    {
+      "candidateId": "pt_recovery_c38",
+      "statement": "En anmeldelse av en gjennomført konsert dokumenterer et bestemt arrangement, mens et intervju om programprofil beskriver arrangørens uttalte programmeringspraksis.",
+      "sourceIds": [
+        "PILBUE",
+        "MUSIKKONTORET"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate",
+      "evidenceLocator": "Kildesammenligning av konsertanmeldelsen 28.04.2024 og intervjuet 16.03.2022; metodisk slutning, ikke ny historisk hendelse.",
+      "claimType": "methodological_inference"
     }
   ],
   "questions": [
@@ -563,6 +656,152 @@
         "Musiker",
         "Arkitekt",
         "Kinomaskinist"
+      ],
+      "correctIndex": 0,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q17",
+      "claimCandidateId": "pt_recovery_c27",
+      "prompt": "Hvor mange stående publikummere oppgir Parkteatret at salen har plass til?",
+      "options": [
+        "300",
+        "500",
+        "700"
+      ],
+      "correctIndex": 1,
+      "canonicalQuizId": null,
+      "legacyReuseCandidateId": "parkteatret_quiz_4",
+      "deduplicationNote": "Clarification of existing standing capacity question; preserve legacy ID if accepted."
+    },
+    {
+      "candidateId": "pt_recovery_q18",
+      "claimCandidateId": "pt_recovery_c28",
+      "prompt": "Hvordan beskriver Linda Wiken Parkteatrets program i intervjuet med Musikkontoret?",
+      "options": [
+        "Avgrenset til klassisk kammermusikk",
+        "Forbeholdt lokale rockeband",
+        "Bredt, med blant annet indie, metal og jazz"
+      ],
+      "correctIndex": 2,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q19",
+      "claimCandidateId": "pt_recovery_c29",
+      "prompt": "Hvilket band spilte på Parkteatret i konserten Norway Rock Magazine anmeldte i april 2024?",
+      "options": [
+        "Pil & Bue",
+        "Motorpsycho",
+        "Kvelertak"
+      ],
+      "correctIndex": 0,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q20",
+      "claimCandidateId": "pt_recovery_c38",
+      "prompt": "Hvilken kildekombinasjon gir best grunnlag for å undersøke både Parkteatrets programprofil og en faktisk opptreden?",
+      "options": [
+        "Et adresseoppslag og et kapasitetskart",
+        "Et intervju med arrangøren og en anmeldelse av en gjennomført konsert",
+        "Et billettpriseksempel og et eldre fasadefoto"
+      ],
+      "correctIndex": 1,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q21",
+      "claimCandidateId": "pt_recovery_c30",
+      "prompt": "Hvilken internasjonal artist omtales i Musikkontorets intervju som gjest på Parkteatret i 2016?",
+      "options": [
+        "Frank Ocean",
+        "Kendrick Lamar",
+        "Anderson .Paak"
+      ],
+      "correctIndex": 2,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q22",
+      "claimCandidateId": "pt_recovery_c31",
+      "prompt": "Hva var hensikten med Parkteatrets konsertserie Yngling?",
+      "options": [
+        "Å gi ungdom under 18 år regelmessig tilgang til konserter",
+        "Å arrangere bransjetreff for etablerte artister",
+        "Å tilby kinovisninger for skoleklasser"
+      ],
+      "correctIndex": 0,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q23",
+      "claimCandidateId": "pt_recovery_c32",
+      "prompt": "Hvilket lydproblem oppstod da en stor bar ble fjernet fra salen?",
+      "options": [
+        "Lydlekkasje gjennom inngangsdøren",
+        "Gjentatte refleksjoner mellom parallelle harde vegger",
+        "Elektrisk støy fra lysmikseren"
+      ],
+      "correctIndex": 1,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q24",
+      "claimCandidateId": "pt_recovery_c33",
+      "prompt": "Hvordan ble veggen endret for å bryte ekkoet uten å miste det gamle kinopreget?",
+      "options": [
+        "Begge veggene ble kledd med tykke tekstiler",
+        "Taket ble senket over hele salen",
+        "Nedre del av én vegg fikk en liten helning"
+      ],
+      "correctIndex": 2,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q25",
+      "claimCandidateId": "pt_recovery_c34",
+      "prompt": "Hva bør undersøkes for å vurdere salens romakustikk faglig?",
+      "options": [
+        "Romakustiske målinger og lydrefleksjoner",
+        "Antall billetter solgt ved forrige konsert",
+        "Antallet sjangre i konsertprogrammet"
+      ],
+      "correctIndex": 0,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q26",
+      "claimCandidateId": "pt_recovery_c35",
+      "prompt": "Hva viser forskjellen mellom Parkteatrets oppgitte sitte- og ståkapasitet?",
+      "options": [
+        "Salen har samme kapasitet uansett møblering",
+        "Publikumskapasiteten avhenger av arrangementsoppsettet",
+        "Kapasitetstallet angir hvor mye etterklang salen har"
+      ],
+      "correctIndex": 1,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q27",
+      "claimCandidateId": "pt_recovery_c36",
+      "prompt": "Hva var formålet med tiltaket mot omkringliggende lokaler som Kulturrom oppgir støtte til i 2023?",
+      "options": [
+        "Å forbedre sikten fra bakerste publikumsrad",
+        "Å øke scenens areal",
+        "Å forbedre lydisolasjonen"
+      ],
+      "correctIndex": 2,
+      "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q28",
+      "claimCandidateId": "pt_recovery_c37",
+      "prompt": "Hva fremhever teknisk ansvarlig Hilmar B. Larsen som viktig for konsertopplevelsen på Parkteatret?",
+      "options": [
+        "At artist og publikum opplever musikken som et fellesskap i samme rom",
+        "At artistene skjermes visuelt fra publikum",
+        "At publikum opplever konserten fra separate rom"
       ],
       "correctIndex": 0,
       "canonicalQuizId": null
@@ -1281,5 +1520,130 @@
       ],
       "status": "provisional; legacy revisions and missing source review must be resolved before locking sets"
     }
+  },
+  "phase146": {
+    "date": "2026-12-15",
+    "status": "complete_candidate_draft_not_canonical",
+    "sourceReview": {
+      "mode": "direct public HTML text readback",
+      "sources": [
+        "BOOKING",
+        "MUSIKKONTORET",
+        "PILBUE",
+        "KR",
+        "PT"
+      ],
+      "existingClaimsReviewed": [
+        "pt_recovery_c27",
+        "pt_recovery_c28",
+        "pt_recovery_c29"
+      ],
+      "note": "No PDF technical specifications used. Source-derived and methodological claims are separated; no measured venue reverberation time asserted."
+    },
+    "newClaimCandidates": [
+      "pt_recovery_c30",
+      "pt_recovery_c31",
+      "pt_recovery_c32",
+      "pt_recovery_c33",
+      "pt_recovery_c34",
+      "pt_recovery_c35",
+      "pt_recovery_c36",
+      "pt_recovery_c37",
+      "pt_recovery_c38"
+    ],
+    "newQuestionCandidates": [
+      "pt_recovery_q17",
+      "pt_recovery_q18",
+      "pt_recovery_q19",
+      "pt_recovery_q20",
+      "pt_recovery_q21",
+      "pt_recovery_q22",
+      "pt_recovery_q23",
+      "pt_recovery_q24",
+      "pt_recovery_q25",
+      "pt_recovery_q26",
+      "pt_recovery_q27",
+      "pt_recovery_q28"
+    ],
+    "quizPlan": {
+      "proposedProfile": "normal",
+      "proposedSetCount": 4,
+      "questionsPerSet": 7,
+      "targetQuestions": 28,
+      "openingPolicy": "two sets of seven ordinary questions; no explicit theory or method binding",
+      "profileRationale": "Distinct documented venue history, architecture, theatre and live music, with room for one method/synthesis progression. More sets not justified until wider concert evidence and source review.",
+      "sets": [
+        {
+          "order": 1,
+          "title": "Kinoen og bygningen",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q01",
+            "pt_recovery_q02",
+            "pt_recovery_q03",
+            "pt_recovery_q04",
+            "pt_recovery_q05",
+            "pt_recovery_q06",
+            "pt_recovery_q07"
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Fra teater til konsertscene",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q08",
+            "pt_recovery_q09",
+            "pt_recovery_q10",
+            "pt_recovery_q11",
+            "pt_recovery_q12",
+            "pt_recovery_q13",
+            "pt_recovery_q14"
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Scene, produksjon og kilder",
+          "type": "bridge",
+          "candidateQuestions": [
+            "pt_recovery_q15",
+            "pt_recovery_q16",
+            "pt_recovery_q17",
+            "pt_recovery_q18",
+            "pt_recovery_q19",
+            "pt_recovery_q20",
+            "pt_recovery_q21"
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Musikkrom og publikum",
+          "type": "synthesis",
+          "candidateQuestions": [
+            "pt_recovery_q22",
+            "pt_recovery_q23",
+            "pt_recovery_q24",
+            "pt_recovery_q25",
+            "pt_recovery_q26",
+            "pt_recovery_q27",
+            "pt_recovery_q28"
+          ]
+        }
+      ],
+      "status": "28 provisional candidates; legacy ID disposition and semantic audit pending"
+    },
+    "legacy": {
+      "reuseCandidates": [
+        "parkteatret_quiz_1",
+        "parkteatret_quiz_4"
+      ],
+      "unplacedRevision": "parkteatret_quiz_2",
+      "heldUnverified": [
+        "parkteatret_quiz_3",
+        "parkteatret_quiz_5"
+      ],
+      "note": "Do not silently drop or overwrite any legacy ID; quiz_2 may require replacing a candidate or separate preservation policy."
+    },
+    "next": "Resolve legacy and semantic overlaps, finish remaining production content and images before consolidated production testing."
   }
 }
