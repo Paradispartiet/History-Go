@@ -4,11 +4,12 @@ on:
   pull_request:
     paths:
       - '.github/workflows/fagverk-source-intake.yml'
+      - 'data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/**'
 permissions:
   contents: read
 concurrency:
   group: fagverk-source-intake-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   intake:
     runs-on: ubuntu-24.04
