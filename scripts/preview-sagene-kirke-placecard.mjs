@@ -172,8 +172,23 @@ try{
       await page.evaluate(()=>{const orig=window.showPlaceCardRoundPopup;window.showPlaceCardRoundPopup=payload=>{window.__sitePopup={kind:payload.kind,html:payload.html};return orig?.(payload)}});
       await gallery.click({timeout:20000});
       await page.waitForFunction(kind=>window.__sitePopup?.kind===kind,kind,{timeout:30000});
-      const actual=await page.evaluate(()=>{const d=new DOMParser().parseFromString(window.__sitePopup.html,"text/html");return {text:d.body.textContent,images:[...d.querySelectorAll("img")].map(x=>x.getAttribute("src"))}});
-      for(const member of members){assert.ok(actual.text.includes(member.name),"missing member "+member.id);assert.ok(actual.images.some(x=>x&&(x===member.image||x.endsWith("/"+member.image))),"missing image "+member.id)}
+      // The canonical renderer prefers title over name. Check the exact row
+      // identity and visible title, and match the image within that same row.
+      const actual=await page.evaluate(()=>{
+       const d=new DOMParser().parseFromString(window.__sitePopup.html,"text/html");
+       return [...d.querySelectorAll("[data-visual-round-item]")].map(row=>({
+        id:row.getAttribute("data-visual-round-item"),
+        title:row.querySelector(".pc-person-name")?.textContent.trim(),
+        images:[...row.querySelectorAll("img")].map(img=>img.getAttribute("src"))
+       }));
+      });
+      assert.deepEqual(actual.map(row=>row.id).sort(),members.map(member=>member.id).sort(),"popup identity set "+target.id+":"+kind);
+      for(const member of members){
+       const row=actual.find(x=>x.id===member.id);
+       const title=String(member.title||member.name||member.label||member.id).trim();
+       assert.equal(row.title,title,"visible title for "+member.id);
+       assert.ok(row.images.some(x=>x&&(x===member.image||x.endsWith("/"+member.image))),"missing image in row "+member.id);
+      }
       await page.screenshot({path:path.join(out,tag+"-popup.png"),fullPage:false});
       assert.equal(errors.length,0,errors.join("; "));
       screen.collections.push({kind,count:members.length,epoch,passed:true});
