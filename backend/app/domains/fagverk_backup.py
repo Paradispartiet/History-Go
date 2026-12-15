@@ -116,9 +116,7 @@ def _verify_snapshots(snapshots: list[dict[str, Any]], repo_root: Path) -> None:
         old_archive = archive
 
 
-def restore_backup(
-    database: Database, source: Path, expected_digest: str, repo_root: Path
-) -> str:
+def restore_backup(database: Database, source: Path, expected_digest: str, repo_root: Path) -> str:
     if not source.is_file() or source.stat().st_size > MAX_BYTES:
         raise ValueError("Invalid backup size")
     bundle = json.loads(source.read_text(encoding="utf-8"))

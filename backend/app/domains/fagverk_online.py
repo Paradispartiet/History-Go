@@ -93,6 +93,8 @@ def _load(
     if row is None:
         raise InvalidReview("No verified register imported")
     anchor, raw, checksum = row
+    if not isinstance(anchor, str) or not isinstance(raw, str) or not isinstance(checksum, str):
+        raise ValueError("Invalid register snapshot row")
     verify_worklist(raw, checksum)
     worklist: dict[str, Any] = json.loads(raw)
     events: list[dict[str, Any]] = []
