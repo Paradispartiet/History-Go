@@ -438,6 +438,11 @@ export function validateFamily(s){
   if(q==null)continue;
   if(q.synthetic!==true||!['offerEventIds','requestEventIds'].every(k=>Array.isArray(q[k])&&new Set(q[k]).size===q[k].length&&q[k].every(x=>typeof x==='string'&&x.trim()))||!Number.isSafeInteger(q.maxDailyHelpMinutes)||q.maxDailyHelpMinutes<15||q.maxDailyHelpMinutes>180)throw Error('Invalid family support policy');
  }
+ for(const id of ids){
+  const q=pol(id)?.cashSharing;
+  if(q==null)continue;
+  if(q.synthetic!==true||!['donorIds','recipientIds'].every(k=>Array.isArray(q[k])&&new Set(q[k]).size===q[k].length&&q[k].every(x=>x!==id&&ids.includes(x)))||!['maxDailyGiftOre','maxWeeklyGiftOre','targetBalanceOre'].every(k=>Number.isSafeInteger(q[k])&&q[k]>=0))throw Error('Invalid family cash policy');
+ }
  const visiting=new Set(),done=new Set();
  function visit(id){
   if(visiting.has(id))throw Error('Cyclic family parentage');
@@ -456,7 +461,7 @@ function kinship(s,a,b){
  if(p.parentIds.some(x=>q.parentIds.includes(x)))kinds.push('sibling');
  return kinds;
 }
-function familyContactAllowed(s,a,b){
+export function familyContactAllowed(s,a,b){
  const p=s.profiles[a],q=s.profiles[b];
  return kinship(s,a,b).length>0&&!p.familyPolicy.blockedIds.includes(b)&&!q.familyPolicy.blockedIds.includes(a)&&!(p.socialPolicy?.blockedIds??[]).includes(b)&&!(q.socialPolicy?.blockedIds??[]).includes(a);
 }
@@ -481,7 +486,9 @@ export function familyNetwork(s,id){
   const visits=s.calendar.agents[id].memory.filter(m=>m.kind==='family-visit'&&m.partnerId===other&&m.outcome==='completed'&&m.minute<=s.calendar.minute);
   const dinners=s.calendar.agents[id].memory.filter(m=>m.kind==='hosted-dinner'&&m.familyDinner===true&&m.outcome==='completed'&&m.participants.includes(other)&&m.minute<=s.calendar.minute);
   const support=s.calendar.agents[id].memory.filter(m=>m.kind==='family-support'&&m.partnerId===other&&m.outcome==='completed'&&m.minute<=s.calendar.minute);
-  return [{partnerId:other,relations,helpGivenMinutes:support.filter(m=>m.role==='helper').reduce((n,m)=>n+m.durationMinutes,0),helpReceivedMinutes:support.filter(m=>m.role==='recipient').reduce((n,m)=>n+m.durationMinutes,0),contactAllowed:familyContactAllowed(s,id,other),completedVisits:new Set(visits.map(m=>m.bookingId)).size,lastVisitMinute:visits.length?Math.max(...visits.map(m=>m.minute)):null,completedDinners:new Set(dinners.map(m=>m.eventId)).size,lastDinnerMinute:dinners.length?Math.max(...dinners.map(m=>m.minute)):null}];
+  const cash=s.economy?.accounts?.[id]?.entries??[];
+  const gifts=cash.filter(e=>['family-gift-given','family-gift-received'].includes(e.kind)&&e.partnerId===other&&e.minute<=s.calendar.minute);
+  return [{partnerId:other,relations,cashGivenOre:gifts.filter(e=>e.kind==='family-gift-given').reduce((n,e)=>n+e.amountOre,0),cashReceivedOre:gifts.filter(e=>e.kind==='family-gift-received').reduce((n,e)=>n+e.amountOre,0),helpGivenMinutes:support.filter(m=>m.role==='helper').reduce((n,m)=>n+m.durationMinutes,0),helpReceivedMinutes:support.filter(m=>m.role==='recipient').reduce((n,m)=>n+m.durationMinutes,0),contactAllowed:familyContactAllowed(s,id,other),completedVisits:new Set(visits.map(m=>m.bookingId)).size,lastVisitMinute:visits.length?Math.max(...visits.map(m=>m.minute)):null,completedDinners:new Set(dinners.map(m=>m.eventId)).size,lastDinnerMinute:dinners.length?Math.max(...dinners.map(m=>m.minute)):null}];
  });
 }
 export function planFamilyVisits(s,limit=120){
