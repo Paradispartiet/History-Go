@@ -9845,5 +9845,759 @@
       "notEquivalent": 4,
       "reuse": 0
     }
+  },
+  "phase162": {
+    "date": "2026-12-15",
+    "status": "owner_specific_source_and_quiz_handoff_staged_not_activated",
+    "baseBlob": "ed29b5316002c4e82a94b25ca1a1b096a2f5a9ea",
+    "ownerAudit": {
+      "existingPlace": {
+        "path": "data/places_musikk.json",
+        "sha": "47c3f24692c798c16c5fa176b47252e5e14a0",
+        "record": {
+          "id": "parkteatret",
+          "name": "Parkteatret",
+          "lat": 59.9238,
+          "lon": 10.7585,
+          "r": 100,
+          "category": "musikk",
+          "year": 2002,
+          "desc": "Tidligere kino – nå levende scene for konserter og kultur."
+        }
+      },
+      "proposedSplitPlace": {
+        "path": "data/places/musikk/oslo/places_musikk/parkteatret.json",
+        "readResult": 404,
+        "referenceOwner": "data/places/musikk/oslo/places_musikk/rockefeller.json",
+        "referenceSha": "530214f109ea36bffebedb74ca67a57d106f7b39"
+      },
+      "factuality": {
+        "path": "data/places/production/parkteatret.json",
+        "referenceOwner": "data/places/production/rockefeller.json",
+        "referenceSha": "bf40a3237673705a2b910465b8edb37bc56236a2",
+        "schemaVersion": "4.2",
+        "validatorVersion": "4.2.1",
+        "status": "candidate_only"
+      },
+      "workflow": "legacy; no speculative workflow record",
+      "contractPaths": [
+        "docs/PLACE_PRODUCTION_CHECKLIST.md",
+        "docs/QUIZ_PRODUCTION_PIPELINE.md",
+        "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md"
+      ]
+    },
+    "placeSourceCandidate": {
+      "id": "parkteatret",
+      "name": "Parkteatret",
+      "lat": 59.9238,
+      "lon": 10.7585,
+      "r": 100,
+      "category": "musikk",
+      "year": 2002,
+      "desc": "Den gamle kinoen på Grünerløkka ble etter kommunal kinodrift og Nordic Black Theatre omformet til en konsert- og teaterscene. Kinoens skrå gulv forteller fremdeles om salens tidligere funksjon.",
+      "popupDesc": "Kinosalen ved Olaf Ryes plass åpnet i 1907 på initiativ fra Kristiania Bryggeri. Navnet Grünerløkkens Verdenstheater kom i bruk senere. Erik Waldemar Glosimodt tegnet ombyggingen som gav fasaden et nyklassisistisk preg. Fra 1926 inngikk kinoen i Oslo Kinematografer. I 1932 fikk salen utsmykning av Paul Ansteinsson, mens lysreklamen kom til på 1960-tallet. Etter nedleggelsen i 1991 etablerte Nordic Black Theatre sin første scene i lokalet. I 2002 åpnet huset på nytt som teater- og konsertsal. Den tidligere kinofoajeen rommer i dag baren, og gulvets helning er fortsatt et spor av kinodriften.",
+      "sourceCandidates": [
+        {
+          "sourceId": "OBL",
+          "url": "https://oslobyleksikon.no/side/Parkteatret"
+        },
+        {
+          "sourceId": "PT",
+          "url": "https://www.parkteatret.no/om-parkteateret"
+        },
+        {
+          "sourceId": "SW",
+          "url": "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+        },
+        {
+          "sourceId": "NBT",
+          "url": "https://oslobyleksikon.no/side/Nordic_Black_Theatre"
+        }
+      ],
+      "identityBoundary": "Venue in the former cinema at Olaf Ryes plass 11; not the public square, present Nordic Black Theatre venue, or a separate bar identity.",
+      "underbadgeCandidate": "konsertsteder",
+      "coordinatePolicy": "preserve existing point and radius pending authoritative geometry",
+      "articleSentenceClaimMap": [
+        {
+          "sentence": "Kinosalen ved Olaf Ryes plass åpnet i 1907 på initiativ fra Kristiania Bryggeri.",
+          "claimIds": [
+            "pt_recovery_c02",
+            "pt_recovery_c03"
+          ]
+        },
+        {
+          "sentence": "Navnet Grünerløkkens Verdenstheater kom i bruk senere.",
+          "claimIds": [
+            "pt_recovery_c04"
+          ]
+        },
+        {
+          "sentence": "Erik Waldemar Glosimodt tegnet ombyggingen som gav fasaden et nyklassisistisk preg.",
+          "claimIds": [
+            "pt_recovery_c05",
+            "pt_recovery_c06"
+          ]
+        },
+        {
+          "sentence": "Fra 1926 inngikk kinoen i Oslo Kinematografer.",
+          "claimIds": [
+            "pt_recovery_c07"
+          ]
+        },
+        {
+          "sentence": "I 1932 fikk salen utsmykning av Paul Ansteinsson, mens lysreklamen kom til på 1960-tallet.",
+          "claimIds": [
+            "pt_recovery_c09",
+            "pt_recovery_c10"
+          ]
+        },
+        {
+          "sentence": "Etter nedleggelsen i 1991 etablerte Nordic Black Theatre sin første scene i lokalet.",
+          "claimIds": [
+            "pt_recovery_c08",
+            "pt_recovery_c11",
+            "pt_recovery_c12"
+          ]
+        },
+        {
+          "sentence": "I 2002 åpnet huset på nytt som teater- og konsertsal.",
+          "claimIds": [
+            "pt_recovery_c13"
+          ]
+        },
+        {
+          "sentence": "Den tidligere kinofoajeen rommer i dag baren, og gulvets helning er fortsatt et spor av kinodriften.",
+          "claimIds": [
+            "pt_recovery_c14",
+            "pt_recovery_c16"
+          ]
+        }
+      ],
+      "descClaimMap": [
+        "pt_recovery_c02",
+        "pt_recovery_c08",
+        "pt_recovery_c11",
+        "pt_recovery_c12",
+        "pt_recovery_c13",
+        "pt_recovery_c16"
+      ],
+      "status": "text projection only; exact source locations, sentence evidence review, schema fields and text hashes pending; no generated or source files changed"
+    },
+    "knowledgeHandoff": [
+      {
+        "claimCandidateId": "pt_recovery_c01",
+        "knowledgeId": "ku_by_olaf_ryes_plass_15",
+        "decision": "reuse_core_address_pending_delivery_binding",
+        "claim": "Bygningen ligger ved Olaf Ryes plass 11 på Grünerløkka.",
+        "bindingStatus": "proposal_not_written",
+        "policy": "Reuse existing By ID for shared core only; cross-category binding must be verified against generator."
+      },
+      {
+        "claimCandidateId": "pt_recovery_c02",
+        "knowledgeId": "ku_by_olaf_ryes_plass_16",
+        "decision": "reuse_opening_year_core_pending_delivery_binding",
+        "claim": "Kinoen åpnet i 1907.",
+        "bindingStatus": "proposal_not_written",
+        "policy": "Reuse existing By ID for shared core only; cross-category binding must be verified against generator."
+      },
+      {
+        "claimCandidateId": "pt_recovery_c08",
+        "knowledgeId": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+        "decision": "partial_overlap_preserve_existing_compound_claim; do not mint parallel closure claim until mapping approved",
+        "claim": "Kommunal kinodrift opphørte i 1991.",
+        "bindingStatus": "proposal_not_written",
+        "policy": "Use existing compound unit as related evidence for closure facet; preserve original broader statement and quiz references. No independent closure ID unless generator and semantic audit justify it. Do not mark full equivalence."
+      }
+    ],
+    "quizHandoff": {
+      "categoryId": "musikk",
+      "targetId": "parkteatret",
+      "activeFallback": {
+        "path": "data/quiz/quiz_musikk.json",
+        "sha": "29d4685e0986d55701615cc234ed689a6067b1de",
+        "count": 5
+      },
+      "historical": {
+        "path": "data/quiz/musikk/parkteatret_sets_merged.json",
+        "sha": "41d7a01666974ede187e016269e5cfa5060650e7",
+        "count": 30
+      },
+      "manifest": {
+        "path": "data/quiz/manifest.json",
+        "sha": "ecadabeafc3b4d70a48f9b5af57b00f93920bfda",
+        "targetPresent": false
+      },
+      "migrationRows": [
+        {
+          "id": "parkteatret_quiz_1",
+          "action": "retain",
+          "candidate": "pt_recovery_q01",
+          "note": "Original function; not a date question.",
+          "original": {
+            "id": "parkteatret_quiz_1",
+            "categoryId": "musikk",
+            "placeId": "parkteatret",
+            "question": "Hva var Parkteatret før det ble konsertscene?",
+            "options": [
+              "Kino",
+              "Teater",
+              "Danselokale"
+            ],
+            "answer": "Kino"
+          },
+          "collidingHistorical": {
+            "id": "parkteatret_quiz_1",
+            "quizId": "musikk_parkteatret_set_1_q1",
+            "question": "Hvor ligger Parkteatret?",
+            "answer": "Olaf Ryes plass 11 på Grünerløkka",
+            "claimCandidates": [
+              "pt_recovery_c01"
+            ],
+            "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+          },
+          "activation": false,
+          "identityPolicy": "retain same learning identity candidate; runtime key verification required"
+        },
+        {
+          "id": "parkteatret_quiz_2",
+          "action": "correct_and_retain_id_proposed",
+          "candidate": "pt_recovery_q29",
+          "note": "Opening 1907; distinguish building erected 1871–72 and later conversion.",
+          "original": {
+            "id": "parkteatret_quiz_2",
+            "categoryId": "musikk",
+            "placeId": "parkteatret",
+            "question": "Hvilket år ble Parkteatret oppført som kino?",
+            "options": [
+              "1921",
+              "1913",
+              "1937"
+            ],
+            "answer": "1921"
+          },
+          "collidingHistorical": {
+            "id": "parkteatret_quiz_2",
+            "quizId": "musikk_parkteatret_set_1_q2",
+            "question": "Hva var Parkteatret før det ble konsertscene?",
+            "answer": "Kino",
+            "claimCandidates": [
+              "pt_recovery_c02"
+            ],
+            "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+          },
+          "activation": false,
+          "identityPolicy": "correction candidate only; answer changed, progression policy and runtime keys require validation"
+        },
+        {
+          "id": "parkteatret_quiz_3",
+          "action": "correct_and_retain_id_proposed",
+          "candidate": "pt_recovery_q30",
+          "note": "Sceneweb names Henrik E. Nielsen; Visit Løkka corroborates (possibly shared underlying sources). LPO is not supported.",
+          "original": {
+            "id": "parkteatret_quiz_3",
+            "categoryId": "musikk",
+            "placeId": "parkteatret",
+            "question": "Hvem sto for ombyggingen av Parkteatret til kulturhus på 2000-tallet?",
+            "options": [
+              "LPO arkitekter",
+              "Snøhetta",
+              "Dyrø & Moen"
+            ],
+            "answer": "LPO arkitekter"
+          },
+          "collidingHistorical": {
+            "id": "parkteatret_quiz_3",
+            "quizId": "musikk_parkteatret_set_1_q3",
+            "question": "Når startet kinofortellingen til Parkteatret ifølge Parkteatrets egen historikk?",
+            "answer": "1907",
+            "claimCandidates": [
+              "pt_recovery_c02"
+            ],
+            "reviewNote": "Date claim already present; flat quiz ID 3 refers to architect, not same question."
+          },
+          "activation": false,
+          "identityPolicy": "correction candidate only; answer changed, progression policy and runtime keys require validation"
+        },
+        {
+          "id": "parkteatret_quiz_4",
+          "action": "clarify_and_retain_id_proposed",
+          "candidate": "pt_recovery_q17",
+          "note": "500 standing, 130 seated, 330 mixed.",
+          "original": {
+            "id": "parkteatret_quiz_4",
+            "categoryId": "musikk",
+            "placeId": "parkteatret",
+            "question": "Hva er kapasiteten på konsertsalen i Parkteatret?",
+            "options": [
+              "Omtrent 500",
+              "Omtrent 700",
+              "Omtrent 300"
+            ],
+            "answer": "Omtrent 500"
+          },
+          "collidingHistorical": {
+            "id": "parkteatret_quiz_4",
+            "quizId": "musikk_parkteatret_set_1_q4",
+            "question": "Hvilket senere kinonavn nevner Parkteatrets egen historikk?",
+            "answer": "Grünerløkkens Verdenstheater",
+            "claimCandidates": [
+              "pt_recovery_c04"
+            ],
+            "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+          },
+          "activation": false,
+          "identityPolicy": "retain same learning identity candidate; runtime key verification required"
+        },
+        {
+          "id": "parkteatret_quiz_5",
+          "action": "preserve_original_record_pending_retirement_policy",
+          "candidate": null,
+          "relatedNewQuestion": "pt_recovery_q21",
+          "note": "Available concert records locate Billie Eilish at Sentrum Scene by:Larm 1 March 2018, not Parkteatret; VG reports second Norway appearance in 2025. Do not equate Anderson .Paak with the old fact or silently reuse ID.",
+          "original": {
+            "id": "parkteatret_quiz_5",
+            "categoryId": "musikk",
+            "placeId": "parkteatret",
+            "question": "Hvilken kjent internasjonal artist har opptrådt på Parkteatret i nyere tid?",
+            "options": [
+              "Adele",
+              "Billie Eilish",
+              "Bon Iver"
+            ],
+            "answer": "Billie Eilish"
+          },
+          "collidingHistorical": {
+            "id": "parkteatret_quiz_5",
+            "quizId": "musikk_parkteatret_set_1_q5",
+            "question": "Når gjenåpnet lokalene som teater- og konsertsal ifølge Oslo byleksikon?",
+            "answer": "2002",
+            "claimCandidates": [
+              "pt_recovery_c13"
+            ],
+            "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+          },
+          "activation": false,
+          "identityPolicy": "preserve archival record; no substitution"
+        }
+      ],
+      "selected": [
+        {
+          "order": 1,
+          "title": "Kinoen og bygningen",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q01",
+            "pt_recovery_q29",
+            "pt_recovery_q02",
+            "pt_recovery_q03",
+            "pt_recovery_q04",
+            "pt_recovery_q05",
+            "pt_recovery_q30"
+          ],
+          "questions": [
+            {
+              "candidateId": "pt_recovery_q01",
+              "claimCandidateId": "pt_recovery_c02",
+              "prompt": "Hva var Parkteatrets opprinnelige kulturfunksjon?",
+              "options": [
+                "Kino",
+                "Konserthus",
+                "Kunstgalleri"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q29",
+              "claimCandidateId": "pt_recovery_c02",
+              "prompt": "Når åpnet kinoen som senere fikk navnet Parkteatret?",
+              "options": [
+                "1937",
+                "1907",
+                "1921"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q02",
+              "claimCandidateId": "pt_recovery_c03",
+              "prompt": "Hvilken virksomhet stod bak den tidlige kinosalen?",
+              "options": [
+                "Oslo Sporveier",
+                "Kristiania Bryggeri",
+                "Christiania Bank"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q03",
+              "claimCandidateId": "pt_recovery_c05",
+              "prompt": "Hvem tegnet ombyggingen av kinoen?",
+              "options": [
+                "Arnstein Arneberg",
+                "Henrik Bull",
+                "Erik Waldemar Glosimodt"
+              ],
+              "correctIndex": 2,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q04",
+              "claimCandidateId": "pt_recovery_c06",
+              "prompt": "Hvilken stil preger den ombygde fasaden?",
+              "options": [
+                "Nyklassisisme",
+                "Gotikk",
+                "Brutalisme"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q05",
+              "claimCandidateId": "pt_recovery_c07",
+              "prompt": "Hvilket kommunalt selskap ble kinoen innlemmet i?",
+              "options": [
+                "Oslo Sporveier",
+                "Oslo Kinematografer",
+                "Oslo Lysverker"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q30",
+              "claimCandidateId": "pt_recovery_c39",
+              "prompt": "Hvem ledet ombyggingen av Parkteatret i perioden 2002–2005?",
+              "options": [
+                "Henrik E. Nielsen",
+                "Henrik Bull",
+                "Erik Waldemar Glosimodt"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Fra teater til konsertscene",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q07",
+            "pt_recovery_q08",
+            "pt_recovery_q10",
+            "pt_recovery_q11",
+            "pt_recovery_q12",
+            "pt_recovery_q13",
+            "pt_recovery_q14"
+          ],
+          "questions": [
+            {
+              "candidateId": "pt_recovery_q07",
+              "claimCandidateId": "pt_recovery_c11",
+              "prompt": "Hvilken teatergruppe tok i bruk den nedlagte kinoen i 1992?",
+              "options": [
+                "Nordic Black Theatre",
+                "Riksteatret",
+                "Det Norske Teatret"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q08",
+              "claimCandidateId": "pt_recovery_c13",
+              "prompt": "Hva ble lokalene gjenåpnet som i 2002?",
+              "options": [
+                "Bibliotek og lesesal",
+                "Teater- og konsertsal",
+                "Museum og arkiv"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q10",
+              "claimCandidateId": "pt_recovery_c15",
+              "prompt": "Hvilken stil ble gjenskapt i barens interiør?",
+              "options": [
+                "Art deco",
+                "Rokokko",
+                "Sveitserstil"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q11",
+              "claimCandidateId": "pt_recovery_c16",
+              "prompt": "Hvilket trekk ved dagens sal vitner om kinotiden?",
+              "options": [
+                "En roterende scene",
+                "Skrått gulv",
+                "En orkestergrav"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q12",
+              "claimCandidateId": "pt_recovery_c17",
+              "prompt": "Hvilket teater leide Parkteatret høsten 2003?",
+              "options": [
+                "Nationaltheatret",
+                "Oslo Nye Teater",
+                "Black Box teater"
+              ],
+              "correctIndex": 2,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q13",
+              "claimCandidateId": "pt_recovery_c19",
+              "prompt": "Hvilken forestilling er dokumentert på Parkteatret i oktober 1992?",
+              "options": [
+                "Bojangles",
+                "Peer Gynt",
+                "Et dukkehjem"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q14",
+              "claimCandidateId": "pt_recovery_c20",
+              "prompt": "Hvem står som opphavsperson til Bojangles i arkivbeskrivelsen?",
+              "options": [
+                "Jon Fosse",
+                "Cliff A. Moustache",
+                "Henrik Ibsen"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Scene, produksjon og kilder",
+          "type": "bridge",
+          "candidateQuestions": [
+            "pt_recovery_q15",
+            "pt_recovery_q16",
+            "pt_recovery_q17",
+            "pt_recovery_q18",
+            "pt_recovery_q19",
+            "pt_recovery_q20",
+            "pt_recovery_q21"
+          ],
+          "questions": [
+            {
+              "candidateId": "pt_recovery_q15",
+              "claimCandidateId": "pt_recovery_c22",
+              "prompt": "Hvilken rolle hadde Zainab McCoy i Bojangles?",
+              "options": [
+                "Rose",
+                "Joe",
+                "Bojangles"
+              ],
+              "correctIndex": 2,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q16",
+              "claimCandidateId": "pt_recovery_c24",
+              "prompt": "Hvilken funksjon hadde Henry Bwire i Bojangles?",
+              "options": [
+                "Musiker",
+                "Arkitekt",
+                "Kinomaskinist"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q17",
+              "claimCandidateId": "pt_recovery_c27",
+              "prompt": "Hvor mange stående publikummere oppgir Parkteatret at salen har plass til?",
+              "options": [
+                "300",
+                "500",
+                "700"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q18",
+              "claimCandidateId": "pt_recovery_c28",
+              "prompt": "Hvordan beskriver Linda Wiken Parkteatrets program i intervjuet med Musikkontoret?",
+              "options": [
+                "Avgrenset til klassisk kammermusikk",
+                "Forbeholdt lokale rockeband",
+                "Bredt, med blant annet indie, metal og jazz"
+              ],
+              "correctIndex": 2,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q19",
+              "claimCandidateId": "pt_recovery_c29",
+              "prompt": "Hvilket band spilte på Parkteatret i konserten Norway Rock Magazine anmeldte i april 2024?",
+              "options": [
+                "Pil & Bue",
+                "Motorpsycho",
+                "Kvelertak"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q20",
+              "claimCandidateId": "pt_recovery_c38",
+              "prompt": "Hvilken kildekombinasjon gir best grunnlag for å undersøke både Parkteatrets programprofil og en faktisk opptreden?",
+              "options": [
+                "Et adresseoppslag og et kapasitetskart",
+                "Et intervju med arrangøren og en anmeldelse av en gjennomført konsert",
+                "Et billettpriseksempel og et eldre fasadefoto"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q21",
+              "claimCandidateId": "pt_recovery_c30",
+              "prompt": "Hvilken internasjonal artist omtales i Musikkontorets intervju som gjest på Parkteatret i 2016?",
+              "options": [
+                "Frank Ocean",
+                "Kendrick Lamar",
+                "Anderson .Paak"
+              ],
+              "correctIndex": 2,
+              "canonicalQuizId": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Musikkrom og publikum",
+          "type": "synthesis",
+          "candidateQuestions": [
+            "pt_recovery_q22",
+            "pt_recovery_q23",
+            "pt_recovery_q24",
+            "pt_recovery_q25",
+            "pt_recovery_q26",
+            "pt_recovery_q27",
+            "pt_recovery_q28"
+          ],
+          "questions": [
+            {
+              "candidateId": "pt_recovery_q22",
+              "claimCandidateId": "pt_recovery_c31",
+              "prompt": "Hva var hensikten med Parkteatrets konsertserie Yngling?",
+              "options": [
+                "Å gi ungdom under 18 år regelmessig tilgang til konserter",
+                "Å arrangere bransjetreff for etablerte artister",
+                "Å tilby kinovisninger for skoleklasser"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q23",
+              "claimCandidateId": "pt_recovery_c32",
+              "prompt": "Hvilket lydproblem oppstod da en stor bar ble fjernet fra salen?",
+              "options": [
+                "Lydlekkasje gjennom inngangsdøren",
+                "Gjentatte refleksjoner mellom parallelle harde vegger",
+                "Elektrisk støy fra lysmikseren"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q24",
+              "claimCandidateId": "pt_recovery_c33",
+              "prompt": "Hvordan ble veggen endret for å bryte ekkoet uten å miste det gamle kinopreget?",
+              "options": [
+                "Begge veggene ble kledd med tykke tekstiler",
+                "Taket ble senket over hele salen",
+                "Nedre del av én vegg fikk en liten helning"
+              ],
+              "correctIndex": 2,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q25",
+              "claimCandidateId": "pt_recovery_c34",
+              "prompt": "Hva bør undersøkes for å vurdere salens romakustikk faglig?",
+              "options": [
+                "Romakustiske målinger og lydrefleksjoner",
+                "Antall billetter solgt ved forrige konsert",
+                "Antallet sjangre i konsertprogrammet"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q26",
+              "claimCandidateId": "pt_recovery_c35",
+              "prompt": "Hva viser forskjellen mellom Parkteatrets oppgitte sitte- og ståkapasitet?",
+              "options": [
+                "Salen har samme kapasitet uansett møblering",
+                "Publikumskapasiteten avhenger av arrangementsoppsettet",
+                "Kapasitetstallet angir hvor mye etterklang salen har"
+              ],
+              "correctIndex": 1,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q27",
+              "claimCandidateId": "pt_recovery_c36",
+              "prompt": "Hva var formålet med tiltaket mot omkringliggende lokaler som Kulturrom oppgir støtte til i 2023?",
+              "options": [
+                "Å forbedre sikten fra bakerste publikumsrad",
+                "Å øke scenens areal",
+                "Å forbedre lydisolasjonen"
+              ],
+              "correctIndex": 2,
+              "canonicalQuizId": null
+            },
+            {
+              "candidateId": "pt_recovery_q28",
+              "claimCandidateId": "pt_recovery_c37",
+              "prompt": "Hva fremhever teknisk ansvarlig Hilmar B. Larsen som viktig for konsertopplevelsen på Parkteatret?",
+              "options": [
+                "At artist og publikum opplever musikken som et fellesskap i samme rom",
+                "At artistene skjermes visuelt fra publikum",
+                "At publikum opplever konserten fra separate rom"
+              ],
+              "correctIndex": 0,
+              "canonicalQuizId": null
+            }
+          ]
+        }
+      ],
+      "historicalSetPolicy": "Preserve all 30 rows and set quiz_ids; never map by ambiguous bare id. Separate quiz PR owns final profile and progression migration.",
+      "profileStatus": "provisional 4x7; no activation"
+    },
+    "checks": {
+      "claims": 122,
+      "selectedUnique": 28,
+      "selectedResolvable": 28,
+      "articleSentenceMappings": 8,
+      "articleClaimReferencesResolvable": 14,
+      "legacyRows": 5,
+      "collisionsPreserved": 5,
+      "existingKnowledgeCandidates": 3,
+      "newCanonicalIds": 0,
+      "generatedFilesEdited": false,
+      "formalTestsRun": false
+    },
+    "next": "Resolve source-level evidence metadata, asset bytes and owner migration; verify Knowledge generator cross-category binding and quiz runtime progression policy in separate quiz pipeline before materialization. Consolidate formal tests at end."
   }
 }
