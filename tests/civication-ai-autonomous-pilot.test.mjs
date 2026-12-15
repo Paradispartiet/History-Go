@@ -2,7 +2,7 @@ import test from 'node:test';
 import {futureCultureCalendarReview,planFutureCulture} from '../js/Civication/ai/culture-invitations.mjs';
 import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
-import {reconcileEconomy,sharedHousingReview} from '../js/Civication/ai/household-economy.mjs';
+import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
@@ -1990,4 +1990,69 @@ test('9D-31 108 residents reconcile 54 housing contracts without duplicate bills
  assert.equal(ids.reduce((n,id)=>n+t.economy.accounts[id].billsAssessedOre,0),59400000);
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).billsPaidOre,0),59400000);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function sharedFoodFixture(count=2,mutate=()=>{}){
+ const {c,profiles}=pantryFixture(count);
+ for(let i=0;i<count;i++){
+  const id='npc:'+i,j=i-i%2,p=profiles[id];
+  p.economyPolicy.sharedHousing={synthetic:true,householdId:'food-household:'+j,memberIds:['npc:'+j,'npc:'+(j+1)],totalRentOre:0,totalFixedOre:0,sharedFood:{synthetic:true,weeklyBudgetOre:14000}};
+  p.mealRhythm.weeklyBudgetOre=7000;
+ }
+ mutate(c,profiles);
+ return startPilot(c,profiles,{synthetic:true});
+}
+test('9D-32 agreed food budget shares fund two separate grocery purchases without double debit',()=>{
+ const s=sharedFoodFixture(),t=advancePilot(s,1260),r=sharedFoodReview(t,'npc:0');
+ assert.equal(r.totals.weeklyBudgetOre,14000);assert.equal(r.totals.spentOre,14000);
+ assert.equal(r.totals.groceryOre,12000);assert.equal(r.totals.transportOre,2000);assert.equal(r.totals.remainingOre,0);
+ for(const m of r.members){
+  assert.equal(m.spentOre,7000);assert.equal(groceryMem(t,m.actorId).length,1);
+  assert.equal(consumedMem(t,m.actorId).length,3);assert.ok(reconcileEconomy(t,m.actorId).ok);
+ }
+ assert.deepEqual(sharedFoodReview(t,'npc:1'),r);
+ const before=JSON.stringify(t);sharedFoodReview(t,'npc:0');assert.equal(JSON.stringify(t),before);
+});
+test('9D-32 pending grocery legs use the same household food allowance as completed legs',()=>{
+ const t=advancePilot(sharedFoodFixture(),481),r=sharedFoodReview(t,'npc:0');
+ assert.equal(r.totals.spentOre+r.totals.reservedOre,14000);
+ assert.ok(r.totals.reservedOre>0);assert.equal(r.totals.remainingOre,0);
+});
+test('9D-32 unequal food shares bind independently without automatic financial liability',()=>{
+ const s=sharedFoodFixture(2,(_c,p)=>{
+  p['npc:0'].mealRhythm.weeklyBudgetOre=8000;
+  p['npc:1'].mealRhythm.weeklyBudgetOre=6000;
+ });
+ const t=advancePilot(s,1260),r=sharedFoodReview(t,'npc:1');
+ assert.equal(r.members[0].spentOre,7000);assert.equal(r.members[1].spentOre,0);
+ assert.equal(r.totals.remainingOre,7000);
+ assert.equal(groceryMem(t,'npc:1').length,0);
+ assert.ok(r.members.every(m=>reconcileEconomy(t,m.actorId).ok));
+});
+test('9D-32 shared food budget requires every resident to agree and shares sum exactly',()=>{
+ for(const mutate of [
+  (_c,p)=>{delete p['npc:1'].economyPolicy.sharedHousing.sharedFood;},
+  (_c,p)=>{p['npc:1'].economyPolicy.sharedHousing.sharedFood.weeklyBudgetOre++;},
+  (_c,p)=>{p['npc:1'].mealRhythm.weeklyBudgetOre++;},
+  (_c,p)=>{delete p['npc:1'].mealRhythm.weeklyBudgetOre;}
+ ])assert.throws(()=>sharedFoodFixture(2,mutate));
+});
+test('9D-32 food shares are immutable across saved-state reload and weekly totals replay exactly',()=>{
+ const s=sharedFoodFixture(),a=advancePilot(s,1260),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,500))),1260);
+ assert.deepEqual(sharedFoodReview(a,'npc:0'),sharedFoodReview(b,'npc:0'));
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+ const bad=JSON.parse(JSON.stringify(s));bad.profiles['npc:0'].mealRhythm.weeklyBudgetOre++;bad.profiles['npc:1'].mealRhythm.weeklyBudgetOre--;
+ assert.throws(()=>advancePilot(bad,480));
+});
+test('9D-32 shared food week resets allowance without erasing earlier purchases',()=>{
+ const s=sharedFoodFixture(),a=advancePilot(s,1260),r=sharedFoodReview(a,'npc:0',{week:1});
+ assert.equal(r.totals.spentOre,0);assert.equal(r.totals.reservedOre,0);assert.equal(r.totals.remainingOre,14000);
+ assert.equal(sharedFoodReview(a,'npc:0',{week:0}).totals.spentOre,14000);
+});
+test('9D-32 108 residents in 54 contracts reconcile separate grocery spending and household budgets',()=>{
+ const t=advancePilot(sharedFoodFixture(108),1260),ids=Object.keys(t.profiles),reviews=t.economy.housingContracts.map(h=>sharedFoodReview(t,h.members[0]));
+ assert.equal(reviews.length,54);
+ assert.equal(reviews.reduce((n,r)=>n+r.totals.spentOre,0),756000);
+ assert.equal(reviews.reduce((n,r)=>n+r.totals.remainingOre,0),0);
+ assert.ok(ids.every(id=>groceryMem(t,id).length===1&&reconcileEconomy(t,id).ok));
 });
