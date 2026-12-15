@@ -9632,13 +9632,17 @@
             "claimCandidateId": "pt_recovery_c05",
             "knowledgeId": "ku_by_erik_glosimodt_hadde_teg_f11bd42865",
             "claim": "Erik Glosimodt hadde tegnet den eldre paviljongen.",
-            "score": 0.429
+            "score": 0.429,
+            "decision": "not_equivalent",
+            "reason": "Other building: older pavilion, not Parkteatret."
           },
           {
             "claimCandidateId": "pt_recovery_c05",
             "knowledgeId": "ku_by_erik_glosimodt_tegnet_ut_1968c8bc1d",
             "claim": "Erik Glosimodt tegnet utstillingspaviljongen.",
-            "score": 0.5
+            "score": 0.5,
+            "decision": "not_equivalent",
+            "reason": "Other building: exhibition pavilion, not Parkteatret."
           }
         ],
         "directNameHits": 0
@@ -9661,13 +9665,17 @@
             "claimCandidateId": "pt_recovery_c01",
             "knowledgeId": "ku_litteratur_deichman_grunerl_kka_lig_f7bc40615d",
             "claim": "Deichman Grünerløkka ligger ved Schous plass på Grünerløkka.",
-            "score": 0.375
+            "score": 0.375,
+            "decision": "not_equivalent",
+            "reason": "Other institution and address: Deichman at Schous plass."
           },
           {
             "claimCandidateId": "pt_recovery_c02",
             "knowledgeId": "ku_litteratur_kinoen_stengte_i_2012_og_2e626b854f",
             "claim": "Kinoen stengte i 2012, og den nye bokhandelen åpnet året etter.",
-            "score": 0.25
+            "score": 0.25,
+            "decision": "not_equivalent",
+            "reason": "Different closure chronology and bookshop conversion; not the 1907 opening."
           }
         ],
         "directNameHits": 0
@@ -9829,8 +9837,13 @@
       "generatedFilesEdited": false,
       "activation": false,
       "fullSemanticReviewComplete": false,
-      "remaining": "Review supplemental lexical hits; confirm preserved and quiz source owner mapping, remaining semantic relations and actual images before source materialization."
+      "remaining": "Confirm preserved and quiz source owner mapping, remaining semantic relations and actual images before source materialization."
     },
-    "next": "Adjudicate supplemental matches, build owner-specific canonical source candidates and final quiz handoff without changing generated registries."
+    "next": "Build owner-specific canonical source candidates and final quiz handoff without changing generated registries.",
+    "supplementalAdjudication": {
+      "reviewed": 4,
+      "notEquivalent": 4,
+      "reuse": 0
+    }
   }
 }
