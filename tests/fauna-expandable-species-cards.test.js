@@ -112,7 +112,10 @@ test("interactive species dialog expands, answers and closes without writing col
  elements.natureClose.emit("click");
  const burbot=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Lake, ikke samlet");
  assert.ok(burbot);burbot.emit("click");
- assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+ const burbotMetrics=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary");
+ assert.ok(burbotMetrics,"Lake now has a documented size field");
+ assert.ok(find(burbotMetrics,x=>x.textContent==="I Norge 6 kg eller mer"));
+ assert.equal(find(burbotMetrics,x=>x.textContent==="Levealder"),undefined,"Unknown lifespan must remain omitted");
  assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/lake_-_fiskeart"));
  elements.natureClose.emit("click");
  const pink=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Pukkellaks, ikke samlet");
@@ -186,4 +189,14 @@ test("interactive species dialog expands, answers and closes without writing col
 
 
 
+});
+
+test("freshwater review displays documented metrics without inventing missing values",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ const expected=[["mort","size","Sjelden over 25–30 cm; enkelte over 50 cm og 1 kg"],["mort","diet","Insektlarver, dyreplankton og alger; også snegler og muslinger."],["lake","size","I Norge 6 kg eller mer"],["gullbust","size","Rapportert opptil 40 cm"],["gullbust","diet","Hovedsakelig vanninsekter og krepsdyr."],["vederbuk","size","Vanligvis 30–40 cm i Norge; opptil 1 m / 8 kg"],["karpe","lifespan","Kan bli over 50 år"]];
+ for(const [id,field,value] of expected){const row=p["emne_fauna_"+id];assert.equal(row[field],value,id+" "+field);assert.match(row.biologySource,/^https:\/\/snl\.no\//);}
+ assert.equal(p.emne_fauna_lake.lifespan,undefined);
+ assert.equal(p.emne_fauna_roye.size,undefined);
 });
