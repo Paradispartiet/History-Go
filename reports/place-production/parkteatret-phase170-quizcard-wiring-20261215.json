@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-15",
+  "status": "staged_runtime_wiring_and_chapter",
+  "baseCommit": "af3222d702ccfd2e1125a646162b4b7a89f96826",
+  "treeAudit": {
+    "commit": "5130ab54b69ff36ade303009fd91512fda50f6f8",
+    "entries": 33929,
+    "truncated": false,
+    "parkteatretNamedImagePaths": [
+      "bilder/kort/brands/parkteatret.webp"
+    ],
+    "limitation": "Name-based tree audit does not rule out an asset under an unrelated filename."
+  },
+  "quizCard": {
+    "resolver": "js/ui/placeQuizCards.ts",
+    "finding": "Music manifest missing from shared resolver and both JS outputs; resolver renders structured card and hides image when successful.",
+    "decision": "Add music manifest at end to preserve prior ordering. Existing registered music collections become discoverable; Parkteatret candidate remains unregistered pending Knowledge and place activation.",
+    "formalTestRun": false,
+    "regressionTest": "tests/place-quizcards-category-manifests.test.mjs"
+  },
+  "chapter": {
+    "id": "framforing-praksis-samspill",
+    "sourceBlob": "6fdf01134b4719dc013bdc2b028a55b78fc86c06",
+    "topic": "em_musikk_vit_live_rom_akustikk_spatialitet",
+    "placePath": "data/places/musikk/oslo/places_musikk/parkteatret.json",
+    "chapterCount": 3
+  },
+  "activation": false,
+  "changedPaths": [
+    "js/ui/placeQuizCards.ts",
+    "js/ui/place-card-quizcards-patch.js",
+    "dist/web/place-card-quizcards-patch.js",
+    "data/places/musikk/oslo/places_musikk/parkteatret.json",
+    "tests/place-quizcards-category-manifests.test.mjs"
+  ],
+  "pending": [
+    "formal consolidated tests and bundle regeneration verification",
+    "Parkteatret media and rights",
+    "coordinate authority",
+    "canonical quiz Knowledge bindings",
+    "manifest registration and derived index regeneration"
+  ]
+}

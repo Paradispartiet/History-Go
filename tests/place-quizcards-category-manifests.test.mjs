@@ -141,3 +141,32 @@ test("Villa Romsli loads QuizCard through the art-category manifest", async () =
   assert.equal(window.document.querySelectorAll("#pcQuizCardContent .pc-rendered-quiz-card li").length,10);
   dom.window.close();
 });
+
+test("musikkmanifestet laster eksisterende musikkort", async () => {
+  const dom = new JSDOM(`<!doctype html><body><button id="pcFrontCardFlip"></button><div id="pcQuizCardContent" hidden></div><img id="pcQuizCardImage" alt=""></body>`, { url: "https://history-go.test/", runScripts: "outside-only" });
+  const { window } = dom;
+  try {
+    const requested = [];
+    const manifest = JSON.parse(fs.readFileSync("data/quizcards/musikk/manifest.json", "utf8"));
+    const collectionPath = "musikk/topp10_musikk_oslo_v1_batch01.json";
+    const collection = JSON.parse(fs.readFileSync("data/quizcards/" + collectionPath, "utf8"));
+    window.TEST_MODE = true;
+    window.visited = {};
+    window.HG_I18N = { t: (_key, fallback) => fallback };
+    window.openPlaceCard = async () => true;
+    window.DataHub = { loadQuizCardsCollection: async path => {
+      requested.push(path);
+      if (path === "musikk/manifest.json") return manifest;
+      if (path === collectionPath) return collection;
+      return null;
+    } };
+    window.eval(bundle);
+    await window.openPlaceCard({ id: "salt", name: "SALT", category: "musikk" });
+    assert.ok(requested.includes("musikk/manifest.json"));
+    assert.ok(requested.includes(collectionPath));
+    assert.equal(window.document.getElementById("pcQuizCardContent").hidden, false);
+    assert.match(window.document.getElementById("pcQuizCardContent").textContent, /SALT/);
+  } finally {
+    dom.window.close();
+  }
+});
