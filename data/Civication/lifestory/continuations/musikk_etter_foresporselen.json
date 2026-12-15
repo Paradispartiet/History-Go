@@ -25,12 +25,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et forbehold går ut klokka tolv",
-      "tekst": "Du hadde holdt datoen fram til i dag klokka tolv. Betaling og lydansvar er fortsatt uavklart. En holdt dato er ingen booking.",
+      "tekst": "Fristen for datoen bookeren holder av, er klokka tolv i dag. Dere har fortsatt ikke avklart honorar eller hvem som skal rigge lyden.",
       "valg": [
         {
           "id": "avklar",
           "tekst": "Be om vilkårene skriftlig uten å forlenge fristen",
-          "konsekvensTekst": "Du ber bookeren oppgi omfang og honorar. Datoen holdes ikke etter fristen.",
+          "konsekvensTekst": "Du ber bookeren sende vilkårene skriftlig. Du gjør det klart at datoen ikke holdes etter klokka tolv.",
           "effekter": {
             "flagg": {
               "mira14_retning": "avklar"
@@ -70,7 +70,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et nei som endret kalenderen",
-      "tekst": "Du avslo eller frigjorde forespørselen. Det blir ikke noe sett, men du kan fortsatt ta kontakt med Mira om musikk uten å be om en spillejobb.",
+      "tekst": "Du har gitt fra deg datoen for det korte settet. Du kan skrive til Mira om musikken, eller la telefonen ligge i dag.",
       "valg": [
         {
           "id": "mira",
@@ -118,7 +118,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Datoen var aldri holdt",
-      "tekst": "Du sa ikke ja til å holde datoen. Den er derfor ikke reservert. Det er fremdeles mulig å stille et spørsmål, men ikke å hevde at det foreligger et tilbud.",
+      "tekst": "Du ba ikke bookeren holde av datoen. Du kan spørre om vilkårene for en senere spillejobb, eller la denne forespørselen ligge.",
       "valg": [
         {
           "id": "sporr",
@@ -163,7 +163,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det bookeren ennå ikke vet",
-      "tekst": "Bookeren svarer at lydansvar og honorar fortsatt ikke er fastlagt. Det kan derfor ikke bekreftes noen opptreden nå.",
+      "tekst": "Bookeren svarer: «Vi har fortsatt ikke fått avklart hvem som tar lyden, eller hva honoraret blir.» Det blir ingen bekreftet opptreden på dette grunnlaget.",
       "valg": [
         {
           "id": "noter",
@@ -208,7 +208,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Mira svarer",
-      "tekst": "Mira svarer at hun gjerne utveksler ideer senere, men ikke kan sette opp en prøve nå. Ingen øvingstid eller scene er bestilt.",
+      "tekst": "Mira svarer at hun gjerne vil utveksle ideer, men ikke har tid til å avtale en prøve nå.",
       "valg": [
         {
           "id": "kontakt",
@@ -256,7 +256,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Det som ikke ble en jobb",
-      "tekst": "Du valgte å ikke åpne noen ny forespørsel. En kveld som ikke er planlagt, kan fortsatt brukes på egen musikk eller hvile.",
+      "tekst": "Du valgte å la forespørslene ligge. I kveld kan du arbeide med egen musikk eller ta fri.",
       "valg": [
         {
           "id": "egen",
@@ -301,12 +301,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "To dager senere: den manglende kontrakten",
-      "tekst": "Du har fortsatt ingen avtale om betaling eller lydansvar. De skriftlige spørsmålene ligger der, men det finnes ingen konsert å møte til.",
+      "tekst": "Det er datoen bookeren først spurte om. Honoraret og lydansvaret er fortsatt uavklart. Du har ingen avtalt konsert i kveld.",
       "valg": [
         {
           "id": "grense",
           "tekst": "Behold kravene til neste forespørsel",
-          "konsekvensTekst": "Du har tydeligere grenser for framtidige forespørsler, uten en ny booking.",
+          "konsekvensTekst": "Du lagrer en liste over det du vil avklare før neste spillejobb: dato, spilletid, lydansvar og honorar.",
           "effekter": {
             "flagg": {
               "mira16_ending": "grense",
@@ -348,7 +348,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Et samarbeid uten scene",
-      "tekst": "To dager etter at du skrev til Mira, finnes samtalen fortsatt uten noen ny prøve. Du kan bevare samarbeidet uten å love tid du ikke har.",
+      "tekst": "Du og Mira har snakket om å utveksle ideer senere. Dere har ennå ikke avtalt tid til en ny prøve.",
       "valg": [
         {
           "id": "hold_kontakt",
@@ -398,7 +398,7 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Den private rytmen",
-      "tekst": "Du ser tilbake på notatet fra i går. Det er ingen som venter på det; du kan fortsette uten å gjøre det til en forestilling.",
+      "tekst": "Du finner fram det private musikknotatet fra i går. Du kan ta vare på det eller legge det bort.",
       "valg": [
         {
           "id": "behold",
@@ -445,12 +445,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "En kveld du ikke skylder noen",
-      "tekst": "Du har avstått fra flere avtaler. Det valget står ved lag to dager senere; ingen booker kan føre deg opp som musiker på denne datoen.",
+      "tekst": "Det er kvelden bookeren spurte om. Du har ingen bekreftet spillejobb for denne datoen.",
       "valg": [
         {
           "id": "fri",
           "tekst": "Behold kvelden din",
-          "konsekvensTekst": "Du lar den ubestilte datoen være fri.",
+          "konsekvensTekst": "Du beholder kvelden fri.",
           "effekter": {
             "flagg": {
               "mira16_ending": "avsluttet",
@@ -464,7 +464,7 @@
         {
           "id": "lare",
           "tekst": "Noter hva du vil spørre om neste gang",
-          "konsekvensTekst": "Du noterer erfaringen uten å gjenåpne avtalen.",
+          "konsekvensTekst": "Du skriver ned hvilke vilkår du vil avklare ved neste forespørsel.",
           "effekter": {
             "flagg": {
               "mira16_ending": "grense",
@@ -492,12 +492,12 @@
       "tilgjengelighet": "start",
       "prioritet": 8,
       "tittel": "Musikken fortsetter på egne vilkår",
-      "tekst": "Symposium viser hva du svarte, hva som aldri ble avtalt, og hva du selv valgte å gjøre videre.",
+      "tekst": "Du legger telefonen bort. Forespørselen fra bookeren har ikke blitt til en spillejobb.",
       "valg": [
         {
           "id": "lukk",
           "tekst": "Avslutt kapitlet",
-          "konsekvensTekst": "Du lukker historieboka uten konsert eller betaling.",
+          "konsekvensTekst": "Du avslutter kvelden uten en ny booking.",
           "effekter": {
             "flagg": {
               "mira16_kapittel_avsluttet": true
