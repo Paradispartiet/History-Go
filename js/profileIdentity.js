@@ -124,7 +124,7 @@
 
     const openPersonal = document.getElementById("hgPersonalProfileDialog");
     if (openPersonal && openPersonal.dataset.personalOwner !== personalOwner()) {
-      if (openPersonal.open) openPersonal.close();
+      if (openPersonal instanceof HTMLDialogElement && openPersonal.open) openPersonal.close();
       else openPersonal.remove();
     }
     renderPersonalButton(profile);
