@@ -444,6 +444,13 @@ export function advancePilot(state,target){
   for(const l of s.calendar.legs){
    if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",'))&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
+  // Settle introduction bookings when their final travel leg completes, so
+  // replay across several group outings preserves the order of social memories.
+  for(const b of s.calendar.bookings){
+   if(!b.id.startsWith('["9d22-introduction",')||b.status==='completed'||b.status==='cancelled')continue;
+   const finish=Math.max(b.end,...s.calendar.legs.filter(l=>l.bookingId===b.id).map(l=>l.end));
+   if(finish>s.calendar.minute&&finish<boundary)boundary=finish;
+  }
   settle(s,boundary);
  }
  return s;
