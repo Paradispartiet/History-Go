@@ -4,6 +4,11 @@ on:
     paths:
       - 'scripts/r2-media-pilot.py'
       - 'docs/R2_KUNST_SUBSET_REVIEW_20261215.json'
+      - 'docs/R2_KUNST_PUBLIC_DISTRIBUTION_APPROVAL_20261215.json'
+      - 'tests/test_r2_kunst_upload_approval.py'
+      - 'bilder/merker/kunst-brodert.webp'
+      - 'bilder/merker/kunst/undermerker/**'
+      - 'data/badges/kunst_*_candidate_*.json'
       - 'scripts/r2-badge-preflight.py'
       - 'tests/test_r2_badge_preflight.py'
       - 'docs/R2_BADGE_APPROVAL_EVIDENCE_20261210.json'
@@ -103,7 +108,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: r2-media-pilot-${{ github.event_name }}-${{ github.ref }}
+  # PR updates cancel stale validation; each manual request has its own run group.
+  group: r2-media-pilot-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 jobs:
   inventory:
@@ -120,8 +126,8 @@ jobs:
           if [ "$EVENT_NAME" = pull_request ]; then
             python3 scripts/r2-media-pilot.py --category kunst --report "$RUNNER_TEMP/r2-media-inventory-kunst.json"
             python3 scripts/r2-media-pilot.py --category kunst-originalillustrasjoner --report "$RUNNER_TEMP/r2-media-inventory-kunst-originalillustrasjoner.json"
-            if python3 scripts/r2-media-pilot.py --category kunst-originalillustrasjoner --upload --report "$RUNNER_TEMP/forbidden-kunst-originalillustrasjoner.json"; then exit 1; fi
-            test ! -e "$RUNNER_TEMP/forbidden-kunst-originalillustrasjoner.json"
+            if python3 scripts/r2-media-pilot.py --category kunst --upload --report "$RUNNER_TEMP/forbidden-kunst.json"; then exit 1; fi
+            test ! -e "$RUNNER_TEMP/forbidden-kunst.json"
             python3 scripts/r2-media-pilot.py --category religion --report "$RUNNER_TEMP/r2-media-inventory-religion.json"
             python3 scripts/r2-media-pilot.py --category scenekunst --report "$RUNNER_TEMP/r2-media-inventory-scenekunst.json"
             python3 scripts/r2-media-pilot.py --category vitenskap --report "$RUNNER_TEMP/r2-media-inventory-vitenskap.json"
@@ -191,6 +197,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           python3 tests/test_r2_badge_preflight.py
+          python3 tests/test_r2_kunst_upload_approval.py
           python3 scripts/r2-badge-preflight.py --inventory-dir "$RUNNER_TEMP" --report "$RUNNER_TEMP/r2-badge-migration-preflight.json"
           git diff --exit-code
       - uses: actions/upload-artifact@v4
@@ -200,11 +207,15 @@ jobs:
             ${{ runner.temp }}/r2-media-inventory*.json
             ${{ runner.temp }}/r2-badge-migration-preflight.json
   mirror:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && (inputs.category == 'musikk' || inputs.category == 'kunst' || inputs.category == 'litteratur-undermerker')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && (inputs.category == 'musikk' || inputs.category == 'kunst-originalillustrasjoner' || inputs.category == 'litteratur-undermerker')
     needs: inventory
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: r2-media
+    # Serialize bucket writes; never interrupt a running mirror with a new request.
+    concurrency:
+      group: r2-media-mirror-write
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - name: Mirror exact bytes and verify public copies
