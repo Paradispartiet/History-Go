@@ -154,6 +154,38 @@
     };
   }
 
+  // Decode and re-encode locally. The original file and its metadata are never stored.
+  async function preparePersonalPhoto(file) {
+    if (!file || !["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size <= 0 || file.size > 20 * 1024 * 1024) throw new Error("Unsupported photo");
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = url;
+      });
+      const width = image.naturalWidth, height = image.naturalHeight;
+      if (!width || !height || width * height > 50000000) throw new Error("Unsupported dimensions");
+      const side = Math.min(width, height);
+      const size = Math.min(512, side);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(image, (width - side) / 2, (height - side) / 2, side, side, 0, 0, size, size);
+      for (const quality of [0.9, 0.75, 0.55, 0.35]) {
+        const output = canvas.toDataURL("image/jpeg", quality);
+        if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(output) && output.length <= 500000) return output;
+      }
+      throw new Error("Photo exceeds storage limit");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
   function paintPersonalAvatar(element, name, photo) {
     if (!element) return;
     element.textContent = initialsFromName(name);
@@ -255,33 +287,31 @@
     dialog.addEventListener("close", () => { dialog.remove(); document.getElementById("hgPersonalProfileButton")?.focus(); });
     dialog.querySelector("[data-personal-close]").addEventListener("click", () => dialog.close());
     dialog.querySelector("[data-personal-cancel]").addEventListener("click", () => dialog.close());
-    fileInput.addEventListener("change", () => {
+    fileInput.addEventListener("change", async () => {
       const token = ++selection;
       const file = fileInput.files?.[0];
       save.disabled = false;
       if (!file) return;
-      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 350000) {
-        status.textContent = "Velg PNG, JPEG eller WebP under 350 kB.";
+      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 20 * 1024 * 1024 || !file.size) {
+        status.textContent = "Velg PNG, JPEG eller WebP på opptil 20 MB.";
         fileInput.value = "";
         return;
       }
       save.disabled = true;
-      const reader = new FileReader();
-      reader.onload = () => {
+      status.textContent = "Tilpasser bildet …";
+      try {
+        const result = await preparePersonalPhoto(file);
         if (token !== selection || !dialog.isConnected) return;
-        if (typeof reader.result === "string") {
-          photo = reader.result;
-          paintPersonalAvatar(avatar, profile.display_name, photo);
-          status.textContent = "";
-        }
-        save.disabled = false;
-      };
-      reader.onerror = () => {
+        photo = result;
+        paintPersonalAvatar(avatar, profile.display_name, photo);
+        status.textContent = "";
+      } catch {
         if (token !== selection || !dialog.isConnected) return;
-        status.textContent = "Bildet kunne ikke leses.";
-        save.disabled = false;
-      };
-      reader.readAsDataURL(file);
+        status.textContent = "Bildet kunne ikke behandles. Velg et annet bilde.";
+        fileInput.value = "";
+      } finally {
+        if (token === selection && dialog.isConnected) save.disabled = false;
+      }
     });
     dialog.querySelector("[data-personal-remove]").addEventListener("click", () => {
       selection++;
@@ -636,6 +666,7 @@
     getProfile,
     getDisplayName,
     refreshPersonalPresentation: renderPersonalButton,
+    preparePersonalPhoto,
     saveProfile: persistProfile,
     applyProfileToDom,
     openEditor,
