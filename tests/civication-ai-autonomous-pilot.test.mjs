@@ -1409,13 +1409,13 @@ test('9D-24 maintenance decisions and social history survive reload mid-outing',
  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.culture,b.culture);assert.deepEqual(a.economy,b.economy);
 });
 
-test('9D-24 six actual independent meeting days and mutual trust derive close friendship',()=>{
+test('9D-24 seven actual independent meeting days and mutual trust derive close friendship',()=>{
  const s=maintenanceFixture(3,(c,p)=>{
   for(const a of Object.values(c.agents))a.balanceOre=300000;
-  for(let d=24;d<=26;d++)c.catalog['maintenance:'+d]={...c.catalog['maintenance:23'],id:'maintenance:'+d,startMinute:d*1440+660};
+  for(let d=24;d<=30;d+=2)c.catalog['maintenance:'+d]={...c.catalog['maintenance:23'],id:'maintenance:'+d,startMinute:d*1440+660};
  });
- const t=advanceTo(s,26*1440+840),r=friendshipMaintenanceNetwork(t,'npc:1')[0];
- assert.ok(r.completedIndependentDays>=6);assert.ok(r.mutualTrust>=.6);assert.equal(r.status,'close-friendship');
+ const t=advanceTo(s,30*1440+840),r=friendshipMaintenanceNetwork(t,'npc:1')[0];
+ assert.ok(r.completedIndependentDays>=7);assert.ok(r.mutualTrust>=.6);assert.equal(r.status,'close-friendship');
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
 test('9D-24 overdue contact priority favors the less recently seen acquaintance without inventing trust',()=>{
