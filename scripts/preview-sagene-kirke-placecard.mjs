@@ -131,10 +131,15 @@ try{
   const profileKinds=[...new Set([...extras.map(x=>x.kind),...kinds])];
   assert.ok(profileKinds.length<=4);
   p.place_card_profile={schema:"history_go_place_card_profile_v2",collection_ids:profileKinds,reason:"Midlertidig prøve av eksisterende samlingsmedlemmer; ingen redaksjonell godkjenning.",verifiedAt:"2026-12-14"};
+  assert.equal(p.fagverk?.status,"in_production");
+  assert.ok(!registry.placeLinks[targetId]);
+  p.fagverk={...p.fagverk,status:"curated"};
+  registry.placeLinks[targetId]={sourceFile:relative,field:"fagverk",schema:p.fagverk.schema,level:p.fagverk.level,status:"curated"};
   append(manifest.files,relative);save("data/"+relative,p);
   return {id:targetId,year,kinds,profileKinds,extras,place:p};
  });
  save("data/places/manifest.json",manifest);
+ save("data/fagverk/fagverk_registry.json",registry);
  build("places:index:build");build("epoker:places:build");build("place-open:build");
  const payload=read("data/runtime/place-open/"+id+".json");
  assert.deepEqual(payload.place.place_card_profile.collection_ids,collections);
@@ -265,6 +270,59 @@ try{
  }
  report.additionalSitesPassed=report.additionalSites.length===6&&report.additionalSites.every(x=>x.screens.length===3&&x.screens.every(y=>y.passed));
  assert.ok(report.additionalSitesPassed,"one or more six-site collection previews failed; inspect retained result.json");
+ // The canonical Fagverk page is a separate entry point, not a data-only
+ // approximation. All seven curated states exist only in the disposable overlay.
+ report.fagverkPages=[];
+ for(const p of [place,...targets.map(t=>t.place)]){
+  const fv=p.fagverk;
+  const result={id:p.id,screens:[]};report.fagverkPages.push(result);
+  for(const view of [{width:390,height:844,mobile:true},{width:1024,height:768,mobile:true},{width:1440,height:960,mobile:false}]){
+   const screen={width:view.width,passed:false};result.screens.push(screen);
+   const context=await browser.newContext({viewport:{width:view.width,height:view.height},isMobile:view.mobile,hasTouch:view.mobile,locale:"nb-NO"});
+   const page=await context.newPage(),errors=[];
+   page.on("pageerror",e=>errors.push(e.message));
+   const tag=p.id+"-fagverk-"+view.width;
+   try{
+    await page.goto("http://127.0.0.1:"+server.address().port+"/fagverk-sted.html?place="+encodeURIComponent(p.id),{waitUntil:"domcontentloaded",timeout:90000});
+    await page.waitForFunction(()=>!document.getElementById("fagverkPlaceContent")?.hidden||!document.getElementById("fagverkPlaceError")?.hidden,null,{timeout:90000});
+    const actual=await page.evaluate(()=>{
+     const text=id=>document.getElementById(id)?.textContent.trim();
+     const texts=selector=>[...document.querySelectorAll(selector)].map(x=>x.textContent.trim());
+     const links=selector=>[...document.querySelectorAll(selector)].map(x=>x.href);
+     return {id:document.body.dataset.placeId,error:document.getElementById("fagverkPlaceError")?.hidden?"":text("fagverkPlaceError"),title:text("fagverkPlaceTitle"),intro:text("fagverkPlaceLead"),
+      level:document.getElementById("fagverkPlaceCoverageStatus")?.dataset.level,
+      unfinished:!document.getElementById("fagverkPlaceUnfinished")?.hidden,
+      article:texts("#fagverkPlaceArticle > p"),lenses:texts("#fagverkPlaceLenses a h3"),lensLinks:links("#fagverkPlaceLenses a"),
+      questions:texts("#fagverkPlaceQuestions li"),traces:texts("#fagverkPlaceTraces article strong"),traceLinks:links("#fagverkPlaceTraces article a"),
+      emneLinks:links("#fagverkPlaceEmner a"),chapterLinks:links("#fagverkPlaceChapters a"),sourceLinks:links("#fagverkPlaceSources a"),
+      mapLink:document.getElementById("fagverkPlaceMapLink")?.href,
+      overflow:document.documentElement.scrollWidth>innerWidth+2};
+    });
+    screen.observed=actual;
+    assert.equal(actual.error,"");assert.equal(actual.id,p.id);assert.equal(actual.title,p.name);assert.equal(actual.intro,fv.intro.trim());
+    assert.equal(actual.level,fv.level);assert.equal(actual.unfinished,false);
+    assert.deepEqual(actual.article,fv.article.map(x=>x.trim()));
+    assert.deepEqual(actual.lenses,fv.lenses.map(x=>x.title.trim()));
+    assert.deepEqual(actual.questions,fv.guiding_questions.map(x=>x.trim()));
+    assert.deepEqual(actual.traces,fv.observable_traces.map(x=>x.title.trim()));
+    const params=href=>new URL(href).searchParams;
+    for(const lens of fv.lenses)assert.ok(actual.lensLinks.some(h=>params(h).get("emne")===lens.emne_id&&params(h).get("place")===p.id),"lens route "+lens.emne_id);
+    for(const emne of fv.emne_ids)assert.ok(actual.emneLinks.some(h=>params(h).get("emne")===emne),"emne route "+emne);
+    for(const chapter of fv.chapter_ids)assert.ok(actual.chapterLinks.some(h=>params(h).get("chapter")===chapter),"chapter route "+chapter);
+    for(const source of fv.source_urls)assert.ok(actual.sourceLinks.includes(new URL(source).href),"source link "+source);
+    for(const trace of fv.observable_traces)for(const source of trace.source_urls)assert.ok(actual.traceLinks.includes(new URL(source).href),"trace source "+source);
+    assert.ok(actual.mapLink.endsWith("#/place/"+p.id));
+    await page.waitForFunction(()=>{const img=document.getElementById("fagverkPlaceImage");return img&&!img.hidden&&img.complete&&img.naturalWidth>0},null,{timeout:30000});
+    assert.equal(errors.length,0,errors.join("; "));
+    assert.equal(actual.overflow,false,"horizontal page overflow");
+    await page.screenshot({path:path.join(out,tag+".png"),fullPage:true});
+    screen.passed=true;
+   }catch(e){screen.error=e.stack||String(e);screen.pageErrors=errors;await page.screenshot({path:path.join(out,tag+"-failure.png"),fullPage:true}).catch(()=>{})}
+   finally{await context.close()}
+  }
+ }
+ report.fagverkPagesPassed=report.fagverkPages.length===7&&report.fagverkPages.every(p=>p.screens.length===3&&p.screens.every(s=>s.passed));
+ assert.ok(report.fagverkPagesPassed,"Fagverk browser evidence incomplete; inspect result.json");
  report.passed=true;
 }catch(e){report.passed=false;report.error=e.stack||String(e);process.exitCode=1}
 finally{
