@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {futureCultureCalendarReview,planFutureCulture} from '../js/Civication/ai/culture-invitations.mjs';
 import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
@@ -1489,4 +1490,60 @@ test('9D-25 personal social weeks for 108 participants never duplicate individua
  assert.equal(rows.reduce((n,r)=>n+r.totals.socialMinutes,0),5400);
  assert.equal(rows.filter(r=>r.network.some(p=>p.status==='independent-acquaintance')).length,72);
  assert.ok(rows.every(r=>r.totals.occupiedMinutes+r.totals.unallocatedMinutes===10080&&reconcileEconomy(t,r.actorId).ok));
+});
+
+function futureCalendarFixture(){
+ const w={minute:0,agents:{a:{kind:'npc'},b:{kind:'npc'}},legs:[],catalog:{},places:{cafe:{socialAllowed:true}}};
+ const profiles={a:{economyPolicy:{work:{weekdays:[1],startMinute:540,endMinute:960}}},b:{economyPolicy:{}}};
+ const e={id:'future',kind:'culture',placeId:'cafe',startMinute:1440+600,durationMinutes:30,priceOre:1000};
+ return {s:{calendar:w,profiles},e};
+}
+test('9D-26 future work conflict is directional and does not create reservations',()=>{
+ const {s,e}=futureCalendarFixture(),before=JSON.stringify(s);
+ const a=futureCultureCalendarReview(s,'a',e),b=futureCultureCalendarReview(s,'b',e);
+ assert.equal(a.status,'known-conflict');assert.deepEqual(a.conflicts,[{kind:'work',day:1}]);
+ assert.equal(b.status,'no-known-conflict');assert.equal(b.reservationCreated,false);assert.equal(JSON.stringify(s),before);
+});
+test('9D-26 pending and active calendar legs conflict, cancelled and touching legs do not',()=>{
+ const {s,e}=futureCalendarFixture();
+ s.calendar.legs=[
+  {actorId:'b',id:'pending',status:'pending',start:e.startMinute-1,end:e.startMinute+1},
+  {actorId:'b',id:'active',status:'active',start:e.startMinute,end:e.startMinute+30},
+  {actorId:'b',id:'cancelled',status:'cancelled',start:e.startMinute,end:e.startMinute+30},
+  {actorId:'b',id:'touch',status:'pending',start:e.startMinute+30,end:e.startMinute+60},
+  {actorId:'a',id:'other',status:'pending',start:e.startMinute,end:e.startMinute+30}];
+ assert.deepEqual(futureCultureCalendarReview(s,'b',e).conflicts,[{kind:'calendar',id:'active'},{kind:'calendar',id:'pending'}]);
+});
+test('9D-26 extended evening includes meal intervals in conflict review',()=>{
+ const {s,e}=futureCalendarFixture();
+ e.syntheticEvening=true;e.startMinute=1440+1000;e.mealBeforeId='dinner';
+ s.calendar.catalog.dinner={id:'dinner',kind:'culture-meal',placeId:'cafe',startMinute:1440+930,durationMinutes:30,priceOre:2000,syntheticExactPrice:true,syntheticAdmission:true,relief:40};
+ const r=futureCultureCalendarReview(s,'a',e);
+ assert.equal(r.startMinute,1440+930);assert.equal(r.endMinute,1440+1030);assert.equal(r.status,'known-conflict');
+});
+test('9D-26 past or invalid extended plan is not interpreted as free time',()=>{
+ const {s,e}=futureCalendarFixture();s.calendar.minute=e.startMinute+1;
+ assert.equal(futureCultureCalendarReview(s,'b',e).status,'unreviewable');
+ s.calendar.minute=0;e.syntheticEvening=true;e.mealBeforeId='missing';
+ assert.equal(futureCultureCalendarReview(s,'b',e).status,'unreviewable');
+});
+test('9D-26 work conflict at midnight checks the actual next weekday',()=>{
+ const {s,e}=futureCalendarFixture();s.profiles.a.economyPolicy.work={weekdays:[1],startMinute:0,endMinute:60};
+ e.startMinute=1430;e.durationMinutes=40;
+ assert.deepEqual(futureCultureCalendarReview(s,'a',e).conflicts,[{kind:'work',day:1}]);
+});
+test('9D-26 opt-in planner avoids known work conflicts without reserving money or time',()=>{
+ const s=advanceTo(maintenanceFixture(),19*1440+480);
+ const e=s.calendar.catalog['independent:20'];
+ assert.ok(e);
+ // Clear existing intentions in the test fixture, then exercise the real planner.
+ s.culture.futurePlans=[];delete s.culture.lastFuturePlanDay;
+ for(const id of ['npc:1','npc:2']){
+  const p=s.profiles[id];p.culturePolicy.advancePlanning=true;p.culturePolicy.calendarAwareAdvancePlanning=true;
+  p.economyPolicy.work={weekdays:[20%7],startMinute:0,endMinute:1440};
+ }
+ const before=JSON.stringify(s.calendar);
+ planFutureCulture(s);
+ assert.ok(!s.culture.futurePlans.some(q=>q.eventId===e.id&&q.members.includes('npc:1')));
+ assert.equal(JSON.stringify(s.calendar),before);
 });
