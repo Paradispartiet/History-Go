@@ -79,3 +79,13 @@ test("recovery exports existing data without writing, uploading, or deleting",as
   context.pagehide();
   assert.equal(revoked,true);
 });
+
+test("Civication opens standalone Psyko without loading legacy UI or changing game state",()=>{
+  const source=fs.readFileSync("js/Civication/ui/CivicationMiniSectionsUI.js","utf8");
+  assert.doesNotMatch(source,/js\/psychologyRoom\.js|css\/psychologyRoom\.css|window\.PsychologyRoom/);
+  assert.match(source,/action: "Åpne Psyko"/);
+  const body=source.match(/function openPsychologyRoom\(\) \{([\s\S]*?)\n  \}/)[1];
+  const calls=[];
+  vm.runInNewContext(body,{closePopup:()=>calls.push(["close"]),window:{open:(...args)=>calls.push(args)}});
+  assert.deepEqual(calls,[["close"],[target,"_blank","noopener,noreferrer"]]);
+});

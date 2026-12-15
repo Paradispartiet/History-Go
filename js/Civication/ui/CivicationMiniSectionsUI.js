@@ -211,7 +211,7 @@
       accent: "🧠",
       source: "psyAutonomy",
       empty: "Psykeverdier ikke beregnet ennå.",
-      action: "Åpne Psykologrommet",
+      action: "Åpne Psyko",
       openMode: "psychologyRoom",
       summary: function () {
         const auto = textOf("psyAutonomy");
@@ -232,7 +232,7 @@
           `Psykologisk kompetanse: ${competence}`,
           reductionPct > 0
             ? `Resiliens: demper negative psyke-treff med ${reductionPct}%`
-            : "Resiliens: øv i Psykologrommet for å dempe negative psyke-treff",
+            : "Resiliens: psykologisk kompetanse i spillet kan dempe negative psyke-treff",
           lastEvent ? `Sist dempet: ${lastEvent.metricLabel} ${lastEvent.originalDelta} → ${lastEvent.adjustedDelta}` : null
         ];
       }
@@ -850,46 +850,10 @@
   }
 
 
-  function ensurePsychologyRoomCss() {
-    if (document.getElementById("psychology-room-css")) return;
-    const link = document.createElement("link");
-    link.id = "psychology-room-css";
-    link.rel = "stylesheet";
-    link.href = "css/psychologyRoom.css";
-    document.head.appendChild(link);
-  }
-
-  function loadPsychologyRoomScript() {
-    return new Promise(function (resolve, reject) {
-      if (window.PsychologyRoom?.open) {
-        resolve();
-        return;
-      }
-      const existing = document.getElementById("psychology-room-script");
-      if (existing) {
-        existing.addEventListener("load", resolve, { once: true });
-        existing.addEventListener("error", reject, { once: true });
-        return;
-      }
-      const script = document.createElement("script");
-      script.id = "psychology-room-script";
-      script.src = "js/psychologyRoom.js";
-      script.onload = resolve;
-      script.onerror = reject;
-      document.body.appendChild(script);
-    });
-  }
-
-  async function openPsychologyRoom() {
-    ensurePsychologyRoomCss();
+  function openPsychologyRoom() {
     closePopup();
-    try {
-      await loadPsychologyRoomScript();
-      await window.PsychologyRoom?.open?.();
-    } catch (error) {
-      console.warn("[CivicationMiniSectionsUI.openPsychologyRoom]", error);
-      window.showToast?.("Psykologrommet kunne ikke lastes");
-    }
+    // Keep the active game tab and all game state separate from private Psyko.
+    window.open("https://aha-echonet.github.io/Psyko/", "_blank", "noopener,noreferrer");
   }
 
   function ensureModal() {

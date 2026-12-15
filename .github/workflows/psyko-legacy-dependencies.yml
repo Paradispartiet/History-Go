@@ -1,0 +1,31 @@
+name: Psyko legacy dependency inventory
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-psyko-retirement-dependencies.mjs'
+      - '.github/workflows/psyko-legacy-dependencies.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: psyko-legacy-dependencies-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scan tracked files without modifying repository
+        run: |
+          set -euo pipefail
+          node scripts/audit-psyko-retirement-dependencies.mjs > "$RUNNER_TEMP/psyko-dependencies.json"
+          node -e 'const r=require(process.env.RUNNER_TEMP+"/psyko-dependencies.json"); console.log(JSON.stringify({tracked:r.tracked,inspected:r.inspected,candidates:r.candidates,counts:r.counts,unreadable:r.unreadable},null,2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: psyko-legacy-dependency-inventory
+          path: ${{ runner.temp }}/psyko-dependencies.json
+          retention-days: 14
