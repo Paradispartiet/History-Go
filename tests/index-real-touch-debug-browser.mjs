@@ -30,6 +30,48 @@ async function cardVisible(page,id){
   return location.hash==='#/place/'+encodeURIComponent(id)&&c?.dataset.currentPlaceId===id&&r?.height>100&&getComputedStyle(c).display!=='none'&&getComputedStyle(c).visibility!=='hidden'&&getComputedStyle(c).pointerEvents!=='none'&&!document.body.classList.contains('map-only')&&!document.body.classList.contains('mode-map');
  },id,{timeout:30000});
 }
+// Exercise the actual MapLibre renderer, not the simulated map fixture.
+// Both marker modes must retain rendered detail-place features at distant zoom.
+async function exerciseOverviewLayer(page) {
+ const layer='hg-places-overview-dots';
+ const original=await page.evaluate(()=>{
+  const api=window.HGMap,map=api.getMap(),c=map.getCenter();
+  return {mode:api.getMarkerMode(),center:[c.lng,c.lat],zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing()};
+ });
+ try{
+  for(const mode of ['badges','dots']){
+   for(const zoom of [5,8]){
+    await page.evaluate(({mode,zoom})=>{
+     const api=window.HGMap;
+     api.setMarkerMode(mode);
+     api.getMap().jumpTo({center:[10.7522,59.921],zoom,pitch:0,bearing:0});
+    },{mode,zoom});
+    await page.waitForFunction(({layer,zoom})=>{
+     const map=window.HGMap.getMap();
+     if(!map.getLayer(layer)||Math.abs(map.getZoom()-zoom)>0.01)return false;
+     try{return map.queryRenderedFeatures(undefined,{layers:[layer]}).some(f=>Boolean(f.properties?.id));}catch{return false;}
+    },{layer,zoom},{timeout:30000});
+    const rendered=await page.evaluate(layer=>window.HGMap.getMap().queryRenderedFeatures(undefined,{layers:[layer]}).length,layer);
+    assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
+    console.log('REAL OVERVIEW '+JSON.stringify({mode,zoom,rendered}));
+   }
+  }
+  await page.evaluate(()=>window.HGMap.getMap().jumpTo({zoom:10}));
+  await page.waitForFunction(layer=>{
+   const map=window.HGMap.getMap();
+   if(!map.getLayer(layer)||map.getZoom()<9.8)return false;
+   try{return map.queryRenderedFeatures(undefined,{layers:[layer]}).length===0;}catch{return false;}
+  },layer,{timeout:15000});
+  console.log('REAL OVERVIEW HANDOVER PASSED');
+ }finally{
+  await page.evaluate(original=>{
+   const api=window.HGMap;
+   api.setMarkerMode(original.mode);
+   const {center,zoom,pitch,bearing}=original;
+   api.getMap().jumpTo({center,zoom,pitch,bearing});
+  },original);
+ }
+}
 async function mapHit(page,previousId){
  await page.evaluate(()=>window.HGMap.getMap().jumpTo({center:[10.759,59.922],zoom:16}));
  await page.waitForTimeout(1200);
@@ -151,6 +193,7 @@ try{
      assert.equal(await page.evaluate(()=>typeof window.HGDeviceTapTrace),'undefined');
     }
     await page.waitForFunction(()=>!!window.HGMap?.getMap());
+    if(!tracing) await exerciseOverviewLayer(page);
     let previousId;
     for(let i=0;i<2;i++){
      const id=await mapHit(page,previousId);
