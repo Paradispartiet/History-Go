@@ -30,7 +30,7 @@ function plan(report,registry,existing,now){
   const link=(report.cultural_discovered||[]).some(l=>l.place_id===old.place_id&&l.url===c.source_url&&norm(l.index_text).includes(norm(old.title)));
   const raw=report.results.filter(r=>r.place_id===old.place_id&&r.source_url===c.source_url&&r.outcome==="html_calendar_events_found").flatMap(r=>r.candidates||[]);
   const matches=raw.filter(o=>o.existing_id===old.id&&o.action===c.action&&o.source_url===c.source_url&&o.index_url===indexUrl&&o.evidence_kind===c.evidence_kind&&o.year_inferred===false&&o.structured_status===""&&norm(o.title)===norm(c.title)&&o.start===c.start&&o.end===c.end);
-  const conflicting=report.queue.some(o=>o!==c&&o.existing_id===old.id)||raw.some(o=>o.existing_id===old.id&&!matches.includes(o));
+  const conflicting=report.queue.filter(o=>o.existing_id===old.id).length!==1||raw.some(o=>o.existing_id===old.id&&!matches.includes(o));
   if(!link||matches.length!==1||conflicting||raw.length!==1){hold("conflicting_or_multisession_evidence");continue;}
   approved.push({id:old.id,expected_start:old.start,expected_end:"",expected_source_url:old.source_url,proposed_end:c.end,source_url:c.source_url,verified_at:clock.format(new Date(report.generated_at)).slice(0,10)});
  }
@@ -55,11 +55,13 @@ function fixtures(){
  assert.equal(run(c,[old],[c],[]).approved.length,0);
  assert.equal(run(c,[old],[c],[{place_id:old.place_id,url,index_text:"Other"}]).approved.length,0);
  assert.equal(run(c,[old],[c],[{place_id:old.place_id,url,index_text:"Test"}],[c,c]).approved.length,0);
+ assert.equal(run(c,[old],[c],[{place_id:old.place_id,url,index_text:"Test"}],[c,{...c}]).approved.length,0);
+ assert.equal(run(c,[old],[c],[{place_id:old.place_id,url,index_text:"Test"}],[c,{...c,action:"cancellation_review"}]).approved.length,0);
  assert.equal(run(c,[{...old,id:"evt_auto_litteraturhuset_test"}]).approved.length,0);
  assert.throws(()=>run(c,[old],[c],[],[c],"2026-12-13T10:00:00Z"),/Stale/);
  assert.equal(run(c,[old],[c,{...c,existing_id:null}]).approved.length,0);
  assert.equal(run(c,[{...old,status:"cancelled"}]).approved.length,0);
- console.log("End-time review fixtures passed: 17");
+ console.log("End-time review fixtures passed: 19");
 }
 fixtures();
 if(process.argv.includes("--preview")){

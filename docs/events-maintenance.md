@@ -131,3 +131,7 @@ V42.1 PR #8072 passed all three CI runs and was merged. Production artifact 1687
 ## V44 read-only missing end-time review
 
 V43 remains separate for its ongoing checks. Add a read-only proposal planner for future single-session Litteraturhuset events with a missing end time. Require the existing exact ID and start instant, normalized title, Oslo civil-time consistency, registered index, observed same-origin detail link, one matching raw observation and no conflicting queue entries, duration 15 minutes to 8 hours and same civil day. Never overwrite nonempty ends or import school blocks/multiday sessions. 17 synthetic assertions; no write to tracked data. The existing scheduled/manual Area portal run and V44 PR produce a separate events-end-time-review.json alongside existing append-only preview. Both museum performance candidates from V41 remain held: their official detail URLs could not be reopened in chat web lookup. All 1013 event records unchanged from V43; CI pending.
+
+## V44.1 duplicate-ID regression repair
+
+V44 Area portal run 49639169305 failed fixture at line 57: repeated references to the exact same candidate object bypassed the object-identity exclusion and produced two proposals. Require exactly one occurrence of the existing ID across the entire queue, including other actions. Add separate cloned-object and cancellation-conflict cases; 19 assertions in total. No tracked event data changed; original test retained. Re-run the existing PR rather than create another competing branch. CI and fresh live review pending.
