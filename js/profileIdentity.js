@@ -199,6 +199,7 @@
     const current = readPersonal(owner);
     let photo = current.photo;
     let selection = 0;
+    const badgeRegisterReady = Array.isArray(window.BADGES) && window.BADGES.length > 0;
     const earned = window.HGProfileEarnedBadges?.() || [];
     const featured = new Set(current.featured.filter(id => earned.some(badge => badge.id === id)));
     const dialog = document.createElement("dialog");
@@ -233,7 +234,7 @@
     const featuredRoot = dialog.querySelector("[data-personal-featured]");
     function renderFeatured() {
       featuredRoot.replaceChildren();
-      if (!earned.length) { featuredRoot.textContent = "Ingen opptjente merker ennå."; return; }
+      if (!earned.length) { featuredRoot.textContent = badgeRegisterReady ? "Ingen opptjente merker ennå." : "Merkeregisteret er ikke tilgjengelig."; return; }
       for (const badge of earned) {
         const label = document.createElement("label");
         const input = document.createElement("input");
@@ -298,7 +299,7 @@
         return;
       }
       const stored = readJson(PROFILE_KEY, {});
-      const personal = { ...stored.personal_by_owner, [owner]: { bio: cleanText(bio.value).slice(0, 280), interests: cleanText(interests.value).slice(0, 160), photo, featured: [...featured].filter(id => (window.HGProfileEarnedBadges?.() || []).some(badge => badge.id === id)).slice(0, 4) } };
+      const personal = { ...stored.personal_by_owner, [owner]: { bio: cleanText(bio.value).slice(0, 280), interests: cleanText(interests.value).slice(0, 160), photo, featured: badgeRegisterReady ? [...featured].filter(id => (window.HGProfileEarnedBadges?.() || []).some(badge => badge.id === id)).slice(0, 4) : current.featured } };
       try {
         localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...stored, personal_by_owner: personal }));
       } catch {
@@ -634,6 +635,7 @@
   window.HGUserProfile = {
     getProfile,
     getDisplayName,
+    refreshPersonalPresentation: renderPersonalButton,
     saveProfile: persistProfile,
     applyProfileToDom,
     openEditor,
