@@ -2126,3 +2126,72 @@ test('9D-33 108 residents conserve inventory across 54 separate shared pantry co
  }
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
+
+function householdMealFixture(count=2,mutate=()=>{}){
+ return sharedPantryFixture(count,(c,p)=>{
+  for(const [id,q] of Object.entries(p)){
+   q.economyPolicy.sharedHousing.sharedFood.sharedPantry.mealEventIds=['shared-breakfast','shared-dinner'];
+   if(Number(id.split(':')[1])%2===0)q.pantryPolicy.openingStock.grain=4;
+  }
+  for(const slot of ['breakfast','dinner']){
+   const id='shared-'+slot;
+   c.catalog[id]={...c.catalog[slot+'-home'],id,householdMeal:{synthetic:true}};
+  }
+  // Isolate the shared meal schedule; no individual lunch or outside food.
+  c.catalog=Object.fromEntries(Object.entries(c.catalog).filter(([id])=>id.startsWith('shared-')));
+  mutate(c,p);
+ });
+}
+const commonMeals=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d34-household-meal",'));
+const commonMem=(s,id)=>s.calendar.agents[id].memory.filter(m=>m.kind==='household-meal');
+test('9D-34 common breakfast and dinner consume four portions once and alternate the cook',()=>{
+ const t=advancePilot(householdMealFixture(),1260),ids=Object.keys(t.profiles);
+ assert.equal(commonMeals(t).length,2);assert.ok(commonMeals(t).every(b=>b.status==='completed'&&b.members.length===2));
+ assert.equal(sharedPantryReview(t,'npc:0').stock.grain,0);
+ for(const id of ids){
+  assert.deepEqual(dailyMeals(t,id).map(m=>m.slot),['breakfast','dinner']);
+  assert.equal(commonMem(t,id).filter(m=>m.role==='cook').length,1);
+  assert.equal(t.profiles[id].cooking.skill,11);
+  assert.equal(consumedMem(t,id).reduce((n,m)=>n+m.units.grain,0),2);
+  assert.ok(reconcileEconomy(t,id).ok);
+ }
+ assert.equal(socialWeek(t,'npc:0').totals.socialMinutes,60);
+});
+test('9D-34 insufficient common stock cannot produce a partial or duplicate meal',()=>{
+ const t=advancePilot(householdMealFixture(2,(_c,p)=>{p['npc:0'].pantryPolicy.openingStock.grain=1;}),1260);
+ assert.equal(commonMeals(t).length,0);assert.equal(sharedPantryReview(t,'npc:1').stock.grain,1);
+ assert.ok(Object.keys(t.profiles).every(id=>dailyMeals(t,id).length===0));
+});
+test('9D-34 all residents must authorize shared meals and respect their food preferences',()=>{
+ assert.throws(()=>householdMealFixture(2,(_c,p)=>{p['npc:1'].economyPolicy.sharedHousing.sharedFood.sharedPantry.mealEventIds=[];}));
+ const t=advancePilot(householdMealFixture(2,(_c,p)=>{p['npc:1'].mealRhythm.avoidTags=['grain'];}),1260);
+ assert.equal(commonMeals(t).length,0);assert.equal(sharedPantryReview(t,'npc:0').stock.grain,4);
+});
+test('9D-34 cooking qualification determines the cook rather than inventory custody',()=>{
+ const t=advancePilot(householdMealFixture(2,(c,p)=>{p['npc:0'].cookingPolicy.initialSkill=0;for(const e of Object.values(c.catalog))e.cookingRecipe.minimumSkill=5;}),1260);
+ assert.equal(commonMeals(t).length,2);assert.equal(commonMem(t,'npc:1').filter(m=>m.role==='cook').length,2);
+ assert.equal(t.profiles['npc:0'].cooking.skill,0);assert.equal(t.profiles['npc:1'].cooking.skill,12);
+});
+test('9D-34 shared meal reservation does not consume stock before event completion and reload is exact',()=>{
+ const s=householdMealFixture(),a=advancePilot(s,1260),mid=advancePilot(s,361);
+ assert.equal(sharedPantryReview(mid,'npc:1').stock.grain,4);assert.equal(commonMem(mid,'npc:0').length,0);
+ for(const minute of [361,380,390,970]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),1260);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(sharedPantryReview(a,'npc:0'),sharedPantryReview(b,'npc:0'));
+ }
+});
+test('9D-34 household meals cannot exceed venue capacity or use expired stock',()=>{
+ for(const mutate of [
+  c=>{c.places.home.capacity=1;},
+  (_c,p)=>{for(const q of Object.values(p))q.cookingPolicy.shelfLifeMinutes.grain=20;}
+ ]){
+  const t=advancePilot(householdMealFixture(2,mutate),1260);assert.equal(commonMeals(t).length,0);
+ }
+});
+test('9D-34 108 residents in 54 households share 108 meals and consume 216 portions once',()=>{
+ const t=advancePilot(householdMealFixture(108),1260),ids=Object.keys(t.profiles);
+ assert.equal(commonMeals(t).filter(b=>b.status==='completed').length,108);
+ assert.equal(ids.reduce((n,id)=>n+consumedMem(t,id).reduce((v,m)=>v+m.units.grain,0),0),216);
+ assert.ok(ids.every(id=>dailyMeals(t,id).length===2&&commonMem(t,id).filter(m=>m.role==='cook').length===1&&reconcileEconomy(t,id).ok));
+ assert.ok(t.economy.housingContracts.every(h=>sharedPantryReview(t,h.members[0]).stock.grain===0));
+});
