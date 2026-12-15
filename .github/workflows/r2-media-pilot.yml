@@ -108,8 +108,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: r2-media-pilot-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # PR updates cancel stale validation; each manual request has its own run group.
+  group: r2-media-pilot-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 jobs:
   inventory:
     runs-on: ubuntu-latest
@@ -211,6 +212,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: r2-media
+    # Serialize bucket writes; never interrupt a running mirror with a new request.
+    concurrency:
+      group: r2-media-mirror-write
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - name: Mirror exact bytes and verify public copies
