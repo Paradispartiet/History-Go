@@ -7092,5 +7092,815 @@
     },
     "assetDecision": "Commons venue source pages still available, but no image bytes or independent portrait approved during this phase. No image or audio rights inferred from streaming listing.",
     "next": "Canonical production schema mapping, source-only entity audit, remaining portrait and image bytes, coordinate and final Knowledge checks before activation."
+  },
+  "phase157": {
+    "date": "2026-12-15",
+    "status": "collection_projection_and_canonical_owner_audit_saved",
+    "baseBlob": "922b4d6c83750e16c6c918c243283c72cac41b2d",
+    "contractAudit": [
+      {
+        "path": "data/places/README_place_rounds.md",
+        "sha": "a07aa00523765d3149ab4deedf1cf011e89b0c51"
+      },
+      {
+        "path": "docs/PLACE_PRODUCTION_CHECKLIST.md",
+        "sha": "96bc5300fe74edb9dde5155b019109a651abebaa"
+      },
+      {
+        "path": "docs/PLACE_OBJECTS_CANONICAL.md",
+        "sha": "bcaf74d28a7f9de6140582ad8c953ac453c9edae"
+      },
+      {
+        "path": "data/brands/brand_rules_v1_1.json",
+        "sha": "fa866148f4287cfe07011c0f331fad67f6a69227"
+      },
+      {
+        "path": "data/badges/place_production_routing_v1.json",
+        "sha": "88799a8c795929ec5a560046b4a0eff2a547179f"
+      },
+      {
+        "path": "js/ui/place-rounds-visual-collections.js",
+        "sha": "1e8d519c6361110359ca2f6e1c47da6dddc48938"
+      }
+    ],
+    "canonicalOwnerAudit": {
+      "placeSource": "data/places_musikk.json",
+      "placeSourceSha": "47c3f24692c798c16c5fa176b47252e5e14a0",
+      "existingId": "parkteatret",
+      "existingRecordMinimal": true,
+      "productionRecordPath": "data/places/production/parkteatret.json",
+      "workflowRecordPath": "data/places/workflow/parkteatret.json",
+      "bothPathsReturned404": true,
+      "decision": "Do not invent V3 workflow state or edit generated projections. Check V3 onboarding contract before creating source records."
+    },
+    "productionStaging": {
+      "runtimeOwner": "js/ui/place-rounds-visual-collections.js",
+      "runtimeFunction": "productionItems",
+      "supportedFields": [
+        "works",
+        "productions",
+        "songs",
+        "albums",
+        "releases",
+        "music_profile.songs",
+        "music_profile.albums",
+        "music_profile.tracks"
+      ],
+      "preferredField": "productions",
+      "decision": "One place-owned collection input in source after ID/asset approval. No separate personal collection store. Preferred field is a staging choice, not canonical approval. Do not rely on fallback index-based IDs.",
+      "runtimeItemFields": [
+        "id",
+        "title",
+        "description",
+        "image",
+        "imageAlt",
+        "imageMeta",
+        "source_urls"
+      ],
+      "trackRecords": [
+        {
+          "candidateId": "pt_stage_track_1",
+          "canonicalId": null,
+          "title": "When You Wake Up, Do You Stop Dreaming?",
+          "artist": "Pil & Bue",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_1",
+          "trackNumber": 5,
+          "durationSeconds": null,
+          "performanceDate": "2024-04-27",
+          "claimIds": [
+            "pt_recovery_c67"
+          ],
+          "sourceIds": [
+            "DISC_PIL_SPECIAL",
+            "PILBUE"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_2",
+          "canonicalId": null,
+          "title": "Never Stop (Part 1)",
+          "artist": "Pil & Bue",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_1",
+          "trackNumber": 8,
+          "durationSeconds": 437,
+          "performanceDate": "2024-04-27",
+          "claimIds": [
+            "pt_recovery_c49"
+          ],
+          "sourceIds": [
+            "DISC_PIL_SPECIAL",
+            "PILBUE"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_3",
+          "canonicalId": null,
+          "title": "Fire",
+          "artist": "Pil & Bue",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_2",
+          "trackNumber": null,
+          "durationSeconds": null,
+          "performanceDate": "2024-04-27",
+          "claimIds": [
+            "pt_recovery_c42"
+          ],
+          "sourceIds": [
+            "DISC_PIL_FIRE",
+            "PILBUE"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_4",
+          "canonicalId": null,
+          "title": "See See Bop",
+          "artist": "Hedvig Mollestad Trio",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_3",
+          "trackNumber": 1,
+          "durationSeconds": 272,
+          "performanceDate": "2025-05-07",
+          "claimIds": [
+            "pt_recovery_c52"
+          ],
+          "sourceIds": [
+            "DISC_HMT",
+            "HMT"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_5",
+          "canonicalId": null,
+          "title": "Golden Griffin",
+          "artist": "Hedvig Mollestad Trio",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_3",
+          "trackNumber": 2,
+          "durationSeconds": 362,
+          "performanceDate": "2025-05-07",
+          "claimIds": [
+            "pt_recovery_c68"
+          ],
+          "sourceIds": [
+            "DISC_HMT",
+            "HMT"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_6",
+          "canonicalId": null,
+          "title": "Itta",
+          "artist": "Hedvig Mollestad Trio",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_3",
+          "trackNumber": 3,
+          "durationSeconds": 357,
+          "performanceDate": "2025-05-07",
+          "claimIds": [
+            "pt_recovery_c74"
+          ],
+          "sourceIds": [
+            "DISC_HMT",
+            "HMT"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_7",
+          "canonicalId": null,
+          "title": "Bob's Your Giddy Aunt",
+          "artist": "Hedvig Mollestad Trio",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_3",
+          "trackNumber": 4,
+          "durationSeconds": 364,
+          "performanceDate": "2025-05-07",
+          "claimIds": [
+            "pt_recovery_c69"
+          ],
+          "sourceIds": [
+            "DISC_HMT",
+            "HMT"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_8",
+          "canonicalId": null,
+          "title": "Lamament",
+          "artist": "Hedvig Mollestad Trio",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_3",
+          "trackNumber": 5,
+          "durationSeconds": 290,
+          "performanceDate": "2025-05-07",
+          "claimIds": [
+            "pt_recovery_c75"
+          ],
+          "sourceIds": [
+            "DISC_HMT",
+            "HMT"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_9",
+          "canonicalId": null,
+          "title": "Digging For Praise",
+          "artist": "Orango",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_4",
+          "trackNumber": 4,
+          "durationSeconds": 297,
+          "performanceDate": "2025-05-24",
+          "claimIds": [
+            "pt_recovery_c71"
+          ],
+          "sourceIds": [
+            "DISC_ORANGO",
+            "ORANGO"
+          ],
+          "reviewAlias": "Diggin’ For Praise",
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_10",
+          "canonicalId": null,
+          "title": "Still On Duty",
+          "artist": "Orango",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_4",
+          "trackNumber": 8,
+          "durationSeconds": 235,
+          "performanceDate": "2025-05-24",
+          "claimIds": [
+            "pt_recovery_c71"
+          ],
+          "sourceIds": [
+            "DISC_ORANGO",
+            "ORANGO"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_11",
+          "canonicalId": null,
+          "title": "Samme kar (ft. Ravi og mikke)",
+          "artist": "KØBER",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_5",
+          "trackNumber": 3,
+          "durationSeconds": 204,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c57"
+          ],
+          "sourceIds": [
+            "DISC_KOBER25",
+            "KOBER"
+          ],
+          "reviewAlias": "Samme kar",
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_12",
+          "canonicalId": null,
+          "title": "Mont d'Or",
+          "artist": "KØBER",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_5",
+          "trackNumber": 4,
+          "durationSeconds": 120,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c72"
+          ],
+          "sourceIds": [
+            "DISC_KOBER25",
+            "KOBER"
+          ],
+          "reviewAlias": "Mont d’Or",
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_13",
+          "canonicalId": null,
+          "title": "Disiplin",
+          "artist": "KØBER",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_5",
+          "trackNumber": 10,
+          "durationSeconds": 246,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c72",
+            "pt_recovery_c121"
+          ],
+          "sourceIds": [
+            "DISC_KOBER25",
+            "KOBER",
+            "DISC_KOBER_APPLE"
+          ],
+          "reviewAlias": "Disiplin",
+          "image": null,
+          "status": "blocked_canonical_id_and_preview",
+          "releaseTitle": "Disiplin (ft Emil Loui)",
+          "metadataNote": "Featured role unresolved; retain source variant."
+        },
+        {
+          "candidateId": "pt_stage_track_14",
+          "canonicalId": null,
+          "title": "Mr. Diskodans (ft Unge Obi og MC Magnus)",
+          "artist": "KØBER",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_5",
+          "trackNumber": 11,
+          "durationSeconds": 226,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c80"
+          ],
+          "sourceIds": [
+            "DISC_KOBER25",
+            "KOBER"
+          ],
+          "reviewAlias": "Mr. Discodans",
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_15",
+          "canonicalId": null,
+          "title": "KØBER & Tjommi ft. MC Magnus",
+          "artist": "KØBER & mikke",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_6",
+          "trackNumber": 4,
+          "durationSeconds": 174,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c106"
+          ],
+          "sourceIds": [
+            "DISC_KOBER21",
+            "KOBER"
+          ],
+          "reviewAlias": "Køber og tjommi",
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_16",
+          "canonicalId": null,
+          "title": "Tårnet til Tobias",
+          "artist": "KØBER & mikke",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_6",
+          "trackNumber": 7,
+          "durationSeconds": 180,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c59"
+          ],
+          "sourceIds": [
+            "DISC_KOBER21",
+            "KOBER"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_17",
+          "canonicalId": null,
+          "title": "Aldri ikke gassed",
+          "artist": "KØBER & mikke",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_6",
+          "trackNumber": 13,
+          "durationSeconds": 187,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c106"
+          ],
+          "sourceIds": [
+            "DISC_KOBER21",
+            "KOBER"
+          ],
+          "reviewAlias": null,
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_track_18",
+          "canonicalId": null,
+          "title": "Freedom Train",
+          "artist": "Orango",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_7",
+          "trackNumber": 1,
+          "durationSeconds": null,
+          "performanceDate": "2025-05-24",
+          "claimIds": [
+            "pt_recovery_c55",
+            "pt_recovery_c116",
+            "pt_recovery_c117"
+          ],
+          "sourceIds": [
+            "DISC_ORANGO_CONF",
+            "DISC_ORANGO_BIO",
+            "DISC_ORANGO_BT",
+            "ORANGO"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview",
+          "metadataNote": "identity_supported_release_date_conflict"
+        },
+        {
+          "candidateId": "pt_stage_track_19",
+          "canonicalId": null,
+          "title": "The Blues",
+          "artist": "KØBER, MC Magnus, Pede B",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_8",
+          "trackNumber": null,
+          "durationSeconds": null,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c58",
+            "pt_recovery_c118",
+            "pt_recovery_c119"
+          ],
+          "sourceIds": [
+            "DISC_BLUES",
+            "VIDEO_BLUES",
+            "KOBER"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview",
+          "metadataNote": "identity_supported_credit_roles_pending"
+        },
+        {
+          "candidateId": "pt_stage_track_20",
+          "canonicalId": null,
+          "title": "Førstemann",
+          "artist": "KØBER",
+          "kind": "track",
+          "releaseCandidateId": "pt_stage_release_9",
+          "trackNumber": 2,
+          "durationSeconds": 228,
+          "performanceDate": "2026-01-30",
+          "claimIds": [
+            "pt_recovery_c79",
+            "pt_recovery_c120"
+          ],
+          "sourceIds": [
+            "DISC_FORSTEMANN",
+            "KOBER"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview",
+          "metadataNote": "identity_supported"
+        }
+      ],
+      "releaseRecords": [
+        {
+          "candidateId": "pt_stage_release_1",
+          "canonicalId": null,
+          "title": "Special Agents",
+          "artist": "Pil & Bue",
+          "kind": "album",
+          "releaseDate": "2023-02-24",
+          "releaseYear": 2023,
+          "dateVariants": [],
+          "trackCandidateIds": [
+            "pt_stage_track_1",
+            "pt_stage_track_2"
+          ],
+          "sourceIds": [
+            "DISC_PIL_SPECIAL"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_2",
+          "canonicalId": null,
+          "title": "Forget the Past, Let's Worry About the Future",
+          "artist": "Pil & Bue",
+          "kind": "album",
+          "releaseDate": null,
+          "releaseYear": 2016,
+          "dateVariants": [],
+          "trackCandidateIds": [
+            "pt_stage_track_3"
+          ],
+          "sourceIds": [
+            "DISC_PIL_FIRE"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_3",
+          "canonicalId": null,
+          "title": "Bees In The Bonnet",
+          "artist": "Hedvig Mollestad Trio",
+          "kind": "album",
+          "releaseDate": "2025-05-09",
+          "releaseYear": 2025,
+          "dateVariants": [],
+          "trackCandidateIds": [
+            "pt_stage_track_4",
+            "pt_stage_track_5",
+            "pt_stage_track_6",
+            "pt_stage_track_7",
+            "pt_stage_track_8"
+          ],
+          "sourceIds": [
+            "DISC_HMT"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_4",
+          "canonicalId": null,
+          "title": "Battles",
+          "artist": "Orango",
+          "kind": "album",
+          "releaseDate": null,
+          "releaseYear": 2014,
+          "dateVariants": [
+            {
+              "date": "2014-11-16",
+              "sourceId": "DISC_ORANGO"
+            },
+            {
+              "date": "2014-10-03",
+              "sourceId": "DISC_ORANGO_APPLE"
+            }
+          ],
+          "trackCandidateIds": [
+            "pt_stage_track_9",
+            "pt_stage_track_10"
+          ],
+          "sourceIds": [
+            "DISC_ORANGO"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_5",
+          "canonicalId": null,
+          "title": "Landet av melk og honnikorn",
+          "artist": "KØBER",
+          "kind": "album",
+          "releaseDate": "2025-11-07",
+          "releaseYear": 2025,
+          "dateVariants": [],
+          "trackCandidateIds": [
+            "pt_stage_track_11",
+            "pt_stage_track_12",
+            "pt_stage_track_13",
+            "pt_stage_track_14"
+          ],
+          "sourceIds": [
+            "DISC_KOBER25"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_6",
+          "canonicalId": null,
+          "title": "Aldri ikke gassed",
+          "artist": "KØBER & mikke",
+          "kind": "album",
+          "releaseDate": "2021-10-22",
+          "releaseYear": 2021,
+          "dateVariants": [],
+          "trackCandidateIds": [
+            "pt_stage_track_15",
+            "pt_stage_track_16",
+            "pt_stage_track_17"
+          ],
+          "sourceIds": [
+            "DISC_KOBER21"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_7",
+          "canonicalId": null,
+          "title": "Confessions",
+          "artist": "Orango",
+          "kind": "album",
+          "releaseDate": null,
+          "releaseYear": 2011,
+          "dateVariants": [
+            {
+              "year": 2007,
+              "sourceId": "DISC_ORANGO_CONF"
+            },
+            {
+              "year": 2011,
+              "sourceIds": [
+                "DISC_ORANGO_BIO",
+                "DISC_ORANGO_BT"
+              ]
+            }
+          ],
+          "trackCandidateIds": [
+            "pt_stage_track_18"
+          ],
+          "sourceIds": [
+            "DISC_ORANGO_CONF",
+            "DISC_ORANGO_BIO",
+            "DISC_ORANGO_BT"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_8",
+          "canonicalId": null,
+          "title": "The Blues (feat. mikke)",
+          "artist": "KØBER",
+          "kind": "single_release",
+          "releaseDate": "2024-08-09",
+          "releaseYear": 2024,
+          "dateVariants": [],
+          "trackCandidateIds": [
+            "pt_stage_track_19"
+          ],
+          "sourceIds": [
+            "DISC_BLUES"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        },
+        {
+          "candidateId": "pt_stage_release_9",
+          "canonicalId": null,
+          "title": "Førstemann EP",
+          "artist": "KØBER",
+          "kind": "EP",
+          "releaseDate": "2020-07-10",
+          "releaseYear": 2020,
+          "dateVariants": [],
+          "trackCandidateIds": [
+            "pt_stage_track_20"
+          ],
+          "sourceIds": [
+            "DISC_FORSTEMANN"
+          ],
+          "image": null,
+          "status": "blocked_canonical_id_and_preview"
+        }
+      ],
+      "referenceIntegrity": {
+        "candidateIds": 29,
+        "uniqueCandidateIds": 29,
+        "trackToReleaseLinks": 20,
+        "releaseToTrackLinks": 20,
+        "unresolvedSourceIds": 0,
+        "danglingTrackOrClaimRefs": 0,
+        "canonicalIdsAllocated": 0
+      },
+      "activation": false
+    },
+    "peopleReusePlan": [
+      {
+        "id": "ludvig_holberg",
+        "sourcePath": "data/people/litteratur/oslo/nationaltheatret/ludvig_holberg.json",
+        "sourceSha": "af83fa3375d16a4ae05f26b80f2691c16dd9e370",
+        "existingPrimaryPlace": "nationaltheatret",
+        "proposedAdditionalPlace": "parkteatret",
+        "preservePrimaryPlace": true,
+        "role": "author_of_archival_production_not_personal_attendance",
+        "claimIds": [
+          "pt_recovery_c62"
+        ],
+        "status": "hold_archive_readback_and_primary_relevance",
+        "image": "bilder/kort/people/ludvig_holberg.webp"
+      },
+      {
+        "id": "cliff_a_moustache",
+        "sourcePath": "data/people/scenekunst/oslo/nordic_black_theatre_cafeteatret/cliff_a_moustache.json",
+        "sourceSha": "2885882c122682a67717bbf39efb1c521a96228f",
+        "existingPrimaryPlace": "nordic_black_theatre_cafeteatret",
+        "proposedAdditionalPlace": "parkteatret",
+        "preservePrimaryPlace": true,
+        "role": "Nordic Black Theatre founding leadership; first venue relation",
+        "claimIds": [
+          "pt_recovery_c11",
+          "pt_recovery_c12",
+          "pt_recovery_c21"
+        ],
+        "status": "hold_portrait_and_relation_materialization",
+        "image": null
+      },
+      {
+        "id": "jarl_solberg",
+        "sourcePath": "data/people/scenekunst/oslo/nordic_black_theatre_cafeteatret/jarl_solberg.json",
+        "sourceSha": "5fe938ee0e5b6867608eef60a8476616856a3f9c",
+        "existingPrimaryPlace": "nordic_black_theatre_cafeteatret",
+        "proposedAdditionalPlace": "parkteatret",
+        "preservePrimaryPlace": true,
+        "role": "Nordic Black Theatre founding leadership; first venue relation",
+        "claimIds": [
+          "pt_recovery_c11",
+          "pt_recovery_c12",
+          "pt_recovery_c21"
+        ],
+        "status": "hold_portrait_and_relation_materialization",
+        "image": null
+      }
+    ],
+    "coordinateAudit": {
+      "existing": {
+        "lat": 59.9238,
+        "lon": 10.7585
+      },
+      "preferred": {
+        "lat": 59.923488,
+        "lon": 10.758322
+      },
+      "wikipedia": {
+        "lat": 59.92352889,
+        "lon": 10.7583306
+      },
+      "commonsCategory": {
+        "lat": 59.923488,
+        "lon": 10.756133
+      },
+      "distanceExistingToPreferredM": 36.1,
+      "distancePreferredToWikipediaM": 4.6,
+      "distancePreferredToCommonsM": 122,
+      "sourceIds": [
+        "IBSEN",
+        "WIKI",
+        "COMMONS_CAT",
+        "CONTACT",
+        "KART"
+      ],
+      "officialAddressVerified": true,
+      "authoritativeAddressGeometry": "Geonorge endpoint not accessible via web tool",
+      "decision": "Keep existing source coordinates until official address/building point verified; preferred venue point remains candidate; reject conflicting Commons category point for import; no change to geofence radius."
+    },
+    "collectionGate": [
+      {
+        "id": "people",
+        "status": "BLOCKED",
+        "reason": "Two existing leadership profiles lack portraits; Holberg archival relation not directly verified; additional performers need source identity review."
+      },
+      {
+        "id": "objects",
+        "status": "BLOCKED",
+        "reason": "Model inventory evidence exists but local physical identity and member assets not yet approved; rental availability not ownership."
+      },
+      {
+        "id": "brands",
+        "status": "BLOCKED",
+        "reason": "Existing brand ID retained; direct place mapping and logo bytes not approved."
+      },
+      {
+        "id": "productions",
+        "status": "BLOCKED",
+        "reason": "29 candidate records projected; final canonical identity and member images pending."
+      }
+    ],
+    "next": "Read V3 onboarding, acquire/validate actual image assets and source-level identities, then materialize approved source records and run consolidated tests."
   }
 }
