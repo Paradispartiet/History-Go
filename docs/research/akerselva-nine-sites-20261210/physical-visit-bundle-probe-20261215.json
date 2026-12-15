@@ -1,0 +1,580 @@
+{
+  "schema": "akerselva_physical_visit_bundle_probe_v1",
+  "date": "2026-12-15",
+  "classification": "K0 isolated execution evidence; no runtime change",
+  "baseline": "8400ef09d181cea7f215edef63f708210b7b6de3",
+  "bundleBlob": "76673d8e09b3602dc522f9a408bc4b1b624172bc",
+  "priorEvidence": "2134497afbd4491950a147382c0f68477662997f",
+  "method": "Executed exact fetched compiled PlaceCard quiz/visit bundle in isolated JavaScript with mocked DOM, persistence, timer, position and distance target resolver; real Haversine coordinates. TEST_MODE false. No actual app/browser or hardware GPS.",
+  "cases": [
+    {
+      "id": "sagene_kirke",
+      "scenario": "center",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_kirke",
+      "scenario": "inside",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_kirke",
+      "scenario": "outside",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 2 m",
+      "success": true
+    },
+    {
+      "id": "sagene_kirke",
+      "scenario": "100m_new",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 41 m",
+      "success": true
+    },
+    {
+      "id": "sagene_kirke",
+      "scenario": "100m_fallback",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_kirke",
+      "scenario": "no_position",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Aktiver posisjon",
+      "success": true
+    },
+    {
+      "id": "sagene_kirke",
+      "scenario": "no_anchor",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Mangler kartpunkt",
+      "success": true
+    },
+    {
+      "id": "sagene_kirke",
+      "scenario": "other_place_center",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 270 m",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "center",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "inside",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "outside",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 2 m",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "100m_new",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 56 m",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "100m_fallback",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "no_position",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Aktiver posisjon",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "no_anchor",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Mangler kartpunkt",
+      "success": true
+    },
+    {
+      "id": "bentsebrua",
+      "scenario": "other_place_center",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 298 m",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "center",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "inside",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "outside",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 2 m",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "100m_new",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 56 m",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "100m_fallback",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "no_position",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Aktiver posisjon",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "no_anchor",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Mangler kartpunkt",
+      "success": true
+    },
+    {
+      "id": "grunerbrua",
+      "scenario": "other_place_center",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 1133 m",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "center",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "inside",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "outside",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 2 m",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "100m_new",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 56 m",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "100m_fallback",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "no_position",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Aktiver posisjon",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "no_anchor",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Mangler kartpunkt",
+      "success": true
+    },
+    {
+      "id": "voyenbrua",
+      "scenario": "other_place_center",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 191 m",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "center",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "inside",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "outside",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 2 m",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "100m_new",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 41 m",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "100m_fallback",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "no_position",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Aktiver posisjon",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "no_anchor",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Mangler kartpunkt",
+      "success": true
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "scenario": "other_place_center",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 344 m",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "center",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "inside",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "outside",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 2 m",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "100m_new",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 41 m",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "100m_fallback",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "no_position",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Aktiver posisjon",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "no_anchor",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Mangler kartpunkt",
+      "success": true
+    },
+    {
+      "id": "bjoelsen_skole",
+      "scenario": "other_place_center",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 270 m",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "center",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "inside",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "outside",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 2 m",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "100m_new",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 56 m",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "100m_fallback",
+      "expected": true,
+      "observed": true,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Registrer besøk",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "no_position",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Aktiver posisjon",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "no_anchor",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Mangler kartpunkt",
+      "success": true
+    },
+    {
+      "id": "sagene_folkebad",
+      "scenario": "other_place_center",
+      "expected": false,
+      "observed": false,
+      "repeatNoExtraWrite": true,
+      "digitalNoWrite": true,
+      "label": "Gå nærmere: 191 m",
+      "success": true
+    }
+  ],
+  "totals": {
+    "passed": 56,
+    "total": 56
+  },
+  "limits": [
+    "Distance target resolver is simulated, not actual app resolution; source/index/geometry transformations and browser GPS not tested.",
+    "No canonical r or manifest change; no CI dispatch, no publication."
+  ],
+  "publicationAllowed": false
+}
