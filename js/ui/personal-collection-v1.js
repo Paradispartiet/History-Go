@@ -2430,7 +2430,7 @@
       const cover=displayRows.map(({place})=>s(place.cardImage||place.frontImage||place.image)).find(Boolean);
       const names=displayRows.slice(0,3).map(row=>row.place.name||row.place.id).join(" · ");
       const preview=names+(displayRows.length>3?" · +"+(displayRows.length-3):"");
-      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}" data-collector-group="${esc(def.group)}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
+      return `<button type="button" class="hg-collector-card" data-collector-id="${esc(def.id)}" data-collector-group="${esc(def.group)}" data-collector-done="${done}" data-collector-target="${target}"><span class="hg-collector-cover"><span class="hg-collector-icon" aria-hidden="true">${esc(def.icon)}</span>${cover?`<img src="${esc(cover)}" alt="" loading="lazy" decoding="async">`:""}</span><strong>${esc(def.label)}</strong><span>${personal ? done+" samlet" : done+" av "+target+" besøkt"}</span><small>${personal ? esc(preview) : esc(def.description)}</small>${personal ? "" : `<progress max="${target || 1}" value="${done}" aria-label="${esc(def.label)}: ${done} av ${target}"></progress><small>${esc(collectorCoverage(def,rows))}</small>`}</button>`;
     }).join("");
   }
   function removeCollectorMap() {
@@ -2549,13 +2549,25 @@
     if(collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
     const search=directory.querySelector("input");
     const query=s(search?.value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
+    const status=directory.querySelector("[data-directory-progress]")?.value || "all";
+    const sort=directory.querySelector("[data-directory-sort]")?.value || "default";
     let count=0;
-    grid.querySelectorAll("[data-collector-id]").forEach(node=>{
-      if (!(node instanceof HTMLElement)) return;
+    const cards=Array.from(grid.querySelectorAll("[data-collector-id]")).filter(node=>node instanceof HTMLElement);
+    const order=new Map(COLLECTORS.map((def,index)=>[def.id,index]));
+    const ratio=node=>Number(node.dataset.collectorTarget)>0?Number(node.dataset.collectorDone)/Number(node.dataset.collectorTarget):0;
+    for(const node of cards){
       const content=s(node.textContent).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
-      node.hidden=(directoryGroup!=="all" && node.dataset.collectorGroup!==directoryGroup)||(Boolean(query)&&!content.includes(query));
+      const done=Number(node.dataset.collectorDone);
+      const target=Number(node.dataset.collectorTarget);
+      const complete=target>0 && done>=target;
+      const statusMatch=status==="all" || (status==="started" && done>0 && !complete) || (status==="unstarted" && done===0) || (status==="complete" && complete);
+      node.hidden=(directoryGroup!=="all" && node.dataset.collectorGroup!==directoryGroup)||(Boolean(query)&&!content.includes(query))||!statusMatch;
       if(!node.hidden) count++;
-    });
+    }
+    const alphabetical=(a,b)=>s(a.querySelector("strong")?.textContent).localeCompare(s(b.querySelector("strong")?.textContent),"nb");
+    const original=(a,b)=>(order.get(a.dataset.collectorId)??0)-(order.get(b.dataset.collectorId)??0);
+    cards.sort((a,b)=>sort==="name"?alphabetical(a,b)||original(a,b):sort==="progress"?ratio(b)-ratio(a)||alphabetical(a,b)||original(a,b):sort==="size"?Number(b.dataset.collectorTarget)-Number(a.dataset.collectorTarget)||alphabetical(a,b)||original(a,b):original(a,b));
+    if(cards.some((node,index)=>grid.children[index]!==node)) for(const node of cards) grid.append(node);
     const result=directory.querySelector("[data-explore-collector-count]");
     if(result)result.textContent=state.places.length?(count?count+" av "+COLLECTORS.length+" samlinger":"Ingen samlinger i dette utvalget"):"";
     directory.querySelectorAll("[data-directory-group]").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("data-directory-group")===directoryGroup)));
@@ -2565,10 +2577,11 @@
       directory=document.createElement("dialog");
       directory.className="hg-collector-dialog hg-explore-directory";
       directory.setAttribute("aria-labelledby","hgExploreCollectionsTitle");
-      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
+      directory.innerHTML='<header class="hg-collector-heading"><div><span class="hg-collection-eyebrow">Utforsk History Go</span><h2 id="hgExploreCollectionsTitle">Samlinger</h2><p>Oppdag steder med et felles tema. Velg en samling og finn ditt neste mål.</p></div><button type="button" class="hg-collection-close" data-close-directory aria-label="Lukk samlingsbiblioteket">Lukk ✕</button></header><label class="hg-collection-search">Finn en samling<input type="search" placeholder="Stavkirker, stadioner, museer …"></label><div class="hg-directory-groups" role="group" aria-label="Filtrer samlinger etter tema"></div><label class="hg-collection-search">Besøksprogresjon<select data-directory-progress><option value="all">Alle samlinger</option><option value="started">Påbegynt</option><option value="unstarted">Ikke påbegynt</option><option value="complete">Fullført</option></select></label><label class="hg-collection-search">Sorter etter<select data-directory-sort><option value="default">Opprinnelig rekkefølge</option><option value="name">Navn (A–Å)</option><option value="progress">Mest fullført</option><option value="size">Flest steder</option></select></label><p data-explore-collector-count aria-live="polite"></p><div class="hg-collector-grid" data-explore-collector-grid></div>';
       const groups=directory.querySelector(".hg-directory-groups");
       if(groups)groups.innerHTML=COLLECTOR_GROUPS.map(group=>`<button type="button" data-directory-group="${esc(group.id)}" aria-pressed="${group.id==="all"}">${esc(group.label)}</button>`).join("");
       directory.addEventListener("input",renderExploreDirectory);
+      directory.addEventListener("change",renderExploreDirectory);
       directory.addEventListener("error",hideBrokenCollectorCover,true);
       directory.addEventListener("click",event=>{
         const button=event.target instanceof Element ? event.target.closest("[data-collector-id], [data-close-directory], [data-retry-collections], [data-directory-group]") : null;
