@@ -456,7 +456,7 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
    if(l.status==='pending')d.reservedOre+=l.priceOre;
    else if(['active','completed'].includes(l.status)){d.spentOre+=l.priceOre;if(l.type==='event')d.foodOre+=l.priceOre;else d.transportOre+=l.priceOre;}
   }
-  if(l.type!=='event'||!food&&e.kind!=='work'&&e.kind!=='study')continue;
+  if(l.type!=='event'||!food&&e.kind!=='work'&&e.kind!=='study'&&e.kind!=='work-break')continue;
   const slot=e.kind==='hosted-dinner'?'dinner':e.dailyMeal?.slot??null;
   const setting=e.kind==='hosted-dinner'?(e.hostedDinner.hostId===actorId?'home':'guest-home'):e.dailyMeal?.setting??(e.kind==='culture-meal'?'restaurant':null);
   d.activities.push({bookingId:b.id,eventId:e.id,kind:e.kind,placeId:e.placeId,start:l.start,end:l.end,status:l.status,slot,setting,priceOre:l.priceOre,participants:b.members.filter(id=>id!==actorId),dish:l.dish?structuredClone(l.dish):null});
