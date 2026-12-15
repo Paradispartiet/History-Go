@@ -148,12 +148,44 @@
     return `<article class="pc-tasks-card pc-play-card"><h2 class="pc-tasks-title">${esc(profile.title || "Lek")}</h2>${text(profile.summary) ? `<p class="pc-tasks-summary">${esc(profile.summary)}</p>` : ""}${items.length ? `<ol class="pc-tasks-list">${items.map(item => `<li class="pc-task-item">${text(item?.title || item?.name) ? `<h3 class="pc-task-title">${esc(item.title || item.name)}</h3>` : ""}${text(item?.instruction || item?.desc || item?.description) ? `<p class="pc-task-instruction">${esc(item.instruction || item.desc || item.description)}</p>` : ""}</li>`).join("")}</ol>` : '<div class="pc-empty">Ingen lekeforslag registrert ennå</div>'}</article>`;
   }
 
-  function renderEventContent(events) {
-    if (!events.length) return '<div class="pc-empty">Ingen kommende events er registrert her akkurat nå.</div>';
-    return `<div class="pc-onsite-event-popup">${events.map(event => {
-      const when = formatEventDate(event?.start || event?.date || event?.start_date || event?.year);
-      return `<article class="pc-onsite-event"><strong>${esc(event?.title || event?.name || event?.id || "Event")}</strong>${when ? `<span>${esc(when)}</span>` : ""}</article>`;
-    }).join("")}</div>`;
+  // Explicit opt-in, read-only preview. No fetch, canonical event creation or
+  // automatic activation. Keep the canonical Events shortcut as the sole owner.
+  let externalPreview = null;
+
+  function setExternalCalendarPreview({ enabled = false, sourceCommit, placeId, rows } = {}) {
+    externalPreview = null;
+    if (enabled !== true || !/^[a-f0-9]{40}$/.test(sourceCommit || "") || !text(placeId) || !Array.isArray(rows)) return false;
+    const copy = [], seen = new Set();
+    for (const row of rows) {
+      if (row?.previewOnly !== true || row.appointmentAllowed !== false || !text(row.id).startsWith("paradisavisa:") || !text(row.title) || !/^\d{4}-\d{2}-\d{2}$/.test(row.date || "") || seen.has(row.id)) return false;
+      let url;
+      try { url = new URL(row.sourceUrl); } catch { return false; }
+      if (url.protocol !== "https:" || url.username || url.password) return false;
+      seen.add(row.id);
+      copy.push(Object.freeze({
+        id: text(row.id), title: text(row.title), venue: text(row.venue), date: row.date,
+        timeLabel: text(row.timeLabel), priceLabel: text(row.priceLabel), statusLabel: text(row.statusLabel),
+        priceNote: text(row.priceNote), timeNote: text(row.timeNote), sourceChecked: text(row.sourceChecked),
+        sourceUrl: url.href
+      }));
+    }
+    externalPreview = Object.freeze({ placeId: text(placeId), sourceCommit, rows: Object.freeze(copy) });
+    return true;
+  }
+
+  function renderExternalCalendarPreview(placeId) {
+    if (!externalPreview || externalPreview.placeId !== text(placeId) || !externalPreview.rows.length) return "";
+    const rows = externalPreview.rows;
+    return `<section class="pc-onsite-event-popup" data-hg-external-calendar-preview="true" aria-label="Kulturkalender – forhåndsvisning"><h3>Kulturkalender – forhåndsvisning</h3><p>Fra Paradisavisa. Kandidater, ikke godkjente avtaler. Kontroller program og billetter hos arrangøren.</p>${rows.map(row => `<article class="pc-onsite-event"><strong>${esc(row.title)}</strong><span>${esc(row.venue)} · ${esc(row.date)} · ${esc(row.timeLabel)}</span><span>${esc(row.priceLabel)} · ${esc(row.statusLabel)}</span>${row.priceNote ? `<span>${esc(row.priceNote)}</span>` : ""}${row.timeNote ? `<span>${esc(row.timeNote)}</span>` : ""}<span>Kilde kontrollert: ${esc(row.sourceChecked || "Ukjent")}</span><a href="${esc(row.sourceUrl)}" target="_blank" rel="noopener noreferrer">Program og billetter</a></article>`).join("")}</section>`;
+  }
+
+  function renderEventContent(events, placeId = "") {
+    const canonical = !events.length ? '<div class="pc-empty">Ingen kommende events er registrert her akkurat nå.</div>'
+      : `<div class="pc-onsite-event-popup">${events.map(event => {
+        const when = formatEventDate(event?.start || event?.date || event?.start_date || event?.year);
+        return `<article class="pc-onsite-event"><strong>${esc(event?.title || event?.name || event?.id || "Event")}</strong>${when ? `<span>${esc(when)}</span>` : ""}</article>`;
+      }).join("")}</div>`;
+    return canonical + renderExternalCalendarPreview(placeId);
   }
 
   function button(actionId, placeId, count = 0) {
@@ -238,12 +270,13 @@
   async function openEvents(placeId) {
     await ensureEventsReady();
     const place = currentPlace();
+    if (text(place?.id) !== text(placeId)) return;
     const events = eventsForPlace(placeId);
     if (typeof global.showPlaceCardRoundPopup === "function") {
       return global.showPlaceCardRoundPopup({
         title: "Events",
         subtitle: text(place?.name || place?.title),
-        html: renderEventContent(events),
+        html: renderEventContent(events, placeId),
         place,
         kind: "events"
       });
@@ -342,6 +375,7 @@
     renderSurface,
     renderPlayProfile,
     renderEventContent,
+    setExternalCalendarPreview,
     resolvedPolicy,
     visibleActions,
     eventsForPlace
