@@ -847,3 +847,84 @@ test('9D-17 108 individual after-work itineraries retain wages and independent a
  assert.equal(t.calendar.legs.filter(l=>l.from==='office'&&l.to==='home').length,0);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).earnedOre===110000&&reconcileEconomy(t,id).spentOre===17500));
 });
+
+function commuteGroceryFixture(count=1,mutate=()=>{}){
+ return afterWorkFixture(count,(c,profiles)=>{
+  c.places.shop={opening:[[0,10080]],capacity:count};
+  c.routes.push({id:'office-shop',from:'office',to:'shop',mode:'walk',minutes:15,costOre:1000},{id:'shop-home',from:'shop',to:'home',mode:'walk',minutes:20,costOre:500});
+  c.catalog.shop={id:'shop',kind:'grocery',placeId:'shop',durationMinutes:20,priceOre:6000,groceryBasket:{synthetic:true,units:{grain:3}}};
+  for(const p of Object.values(profiles)){
+   p.economyPolicy.work.afterWork.eventIds=['shop'];
+   p.pantryPolicy={synthetic:true,openingStock:{grain:1},maxUnits:6,reorderUnits:0,maxTripOre:8000,dailyBudgetOre:8000};
+   p.mealRhythm.preferredSettings.dinner='home';
+  }
+  for(const e of Object.values(c.catalog))if(e.dailyMeal?.setting==='home'){
+   e.priceOre=0;e.pantryRecipe={synthetic:true,units:{grain:1}};
+  }
+  mutate(c,profiles);
+ });
+}
+test('9D-18 direct grocery stop supplies prepaid dinner without home detour or duplicate charge',()=>{
+ const id='npc:0',t=advancePilot(commuteGroceryFixture(),1260);
+ assert.deepEqual(t.calendar.legs.filter(l=>l.type!=='event').map(l=>[l.from,l.to,l.start,l.end]),[['home','office',590,600],['office','shop',960,975],['shop','home',995,1015]]);
+ assert.equal(groceryMem(t,id).length,1);assert.equal(groceryMem(t,id)[0].tripOre,7500);
+ assert.equal(consumedMem(t,id).length,2);assert.equal(t.profiles[id].pantry.stock.grain,2);
+ assert.equal(dailyMeals(t,id).find(m=>m.slot==='dinner').priceOre,0);
+ assert.equal(reconcileEconomy(t,id).earnedOre,110000);assert.equal(reconcileEconomy(t,id).spentOre,11500);
+ assert.equal(gastronomicWeek(t,id).totals.spentOre,11500);assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-18 stock sufficient for allowed recipes does not trigger needless grocery stop',()=>{
+ const id='npc:0',t=advancePilot(commuteGroceryFixture(1,(_c,p)=>{p[id].pantryPolicy.openingStock.grain=5;}),1260);
+ assert.equal(groceryMem(t,id).length,0);assert.equal(t.profiles[id].pantry.stock.grain,3);
+ assert.ok(t.calendar.legs.some(l=>l.from==='office'&&l.to==='home'));assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-18 invalid basket, full pantry, daily cap, food cap and missing route preserve direct return',()=>{
+ const id='npc:0';
+ for(const mutate of [
+  c=>{c.catalog.shop.groceryBasket.units={unknown:3};},
+  c=>{c.catalog.shop.groceryBasket.units={grain:7};},
+  (_c,p)=>{p[id].pantryPolicy.dailyBudgetOre=7499;},
+  (_c,p)=>{p[id].mealRhythm.weeklyBudgetOre=11000;},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='shop-home');},
+  (_c,p)=>{delete p[id].pantryPolicy;}
+ ]){
+  const t=advancePilot(commuteGroceryFixture(1,mutate),1260);
+  assert.equal(groceryMem(t,id).length,0);assert.ok(t.calendar.legs.some(l=>l.from==='office'&&l.to==='home'));
+  assert.equal(reconcileEconomy(t,id).earnedOre,110000);assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-18 compares basket and route cost across explicitly authored shops',()=>{
+ const id='npc:0',t=advancePilot(commuteGroceryFixture(1,(c,p)=>{
+  c.places.shop2={opening:[[0,10080]],capacity:1};
+  c.routes.push({id:'office-shop2',from:'office',to:'shop2',mode:'walk',minutes:10,costOre:500},{id:'shop2-home',from:'shop2',to:'home',mode:'walk',minutes:10,costOre:500});
+  c.catalog.shop2={...c.catalog.shop,id:'shop2',placeId:'shop2',priceOre:5500};
+  p[id].economyPolicy.work.afterWork.eventIds.push('shop2');
+ }),1260);
+ assert.equal(groceryMem(t,id)[0].placeId,'shop2');assert.equal(groceryMem(t,id)[0].tripOre,6500);
+ assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-18 no inventory credited before purchase completion; reload in shop and return preserves state',()=>{
+ const s=commuteGroceryFixture(),a=advancePilot(s,1260),id='npc:0';
+ const pending=advancePilot(s,985);assert.equal(pending.profiles[id].pantry.stock.grain,0);assert.equal(groceryMem(pending,id).length,0);
+ for(const minute of [965,985,1005]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),1260);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.profiles[id].pantry,b.profiles[id].pantry);
+ }
+});
+test('9D-18 forecasts authored expiry during shift but credits stock only at completed purchase',()=>{
+ const id='npc:0',s=commuteGroceryFixture(1,(c,p)=>{
+  p[id].pantryPolicy.openingStock.grain=3;
+  p[id].cookingPolicy={synthetic:true,initialSkill:10,skillGain:2,shelfLifeMinutes:{grain:500}};
+  for(const e of Object.values(c.catalog))if(e.pantryRecipe)e.cookingRecipe={synthetic:true,id:e.id,minimumSkill:0};
+ });
+ const t=advancePilot(s,1260);
+ assert.equal(t.profiles[id].cooking.wastedUnits,2);assert.equal(groceryMem(t,id).length,1);
+ assert.equal(t.profiles[id].pantry.stock.grain,2);assert.equal(t.profiles[id].cooking.skill,14);
+ assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-18 108 commuting households independently reconcile stock, work and food budget',()=>{
+ const t=advancePilot(commuteGroceryFixture(108),1260),ids=Object.keys(t.profiles);
+ assert.equal(ids.flatMap(id=>groceryMem(t,id)).length,108);assert.equal(ids.flatMap(id=>consumedMem(t,id)).length,216);
+ assert.equal(t.calendar.legs.filter(l=>l.type!=='event').length,324);
+ assert.ok(ids.every(id=>t.profiles[id].pantry.stock.grain===2&&reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).earnedOre===110000&&reconcileEconomy(t,id).spentOre===11500));
+});
