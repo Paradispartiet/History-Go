@@ -411,3 +411,46 @@ export function publicStatus(s,id){
  const a=s.calendar.agents[id],leg=s.calendar.legs.find(l=>l.actorId===id&&l.status==='active');
  return {actorId:id,minute:s.calendar.minute,placeId:a.placeId,status:leg?(leg.type==='event'?'activity':'travelling'):'idle',simulated:true,synthetic:true};
 }
+
+
+// 9D-13: read-only weekly projection from calendar debits and reservations.
+// Costs belong to the day on which the leg starts. No forecasts are bookings.
+export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080),weeklyBudgetOre=null}={}){
+ validate(s);
+ const w=s.calendar,a=w.agents[actorId],p=s.profiles[actorId];
+ if(!own(w.agents,actorId)||a.kind!=='npc'||!int(week)||!int((week+1)*10080)||weeklyBudgetOre!==null&&!int(weeklyBudgetOre))throw Error('Invalid gastronomic week');
+ const from=week*10080,to=from+10080,now=w.minute;
+ if(w.archive&&from<w.archive.throughMinute)throw Error('Restore archived calendar history before reviewing this week');
+ const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],mealWindows:[],spentOre:0,reservedOre:0,foodOre:0,transportOre:0,completedMeals:0,completedShopping:0}));
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const foodKinds=new Set(['meal','culture-meal','hosted-dinner','grocery']);
+ const allPendingOre=w.legs.filter(l=>l.actorId===actorId&&l.status==='pending').reduce((n,l)=>n+l.priceOre,0);
+ for(const l of w.legs.filter(l=>l.actorId===actorId&&l.status!=='cancelled'&&l.start>=from&&l.start<to)){
+  const b=bookings.get(l.bookingId),e=b&&w.catalog[b.eventId];
+  if(!e)throw Error('Missing calendar event for week review');
+  const d=days[Math.floor((l.start-from)/1440)],food=foodKinds.has(e.kind);
+  if(food){
+   if(l.status==='pending')d.reservedOre+=l.priceOre;
+   else if(['active','completed'].includes(l.status)){d.spentOre+=l.priceOre;if(l.type==='event')d.foodOre+=l.priceOre;else d.transportOre+=l.priceOre;}
+  }
+  if(l.type!=='event'||!food&&e.kind!=='work'&&e.kind!=='study')continue;
+  const slot=e.kind==='hosted-dinner'?'dinner':e.dailyMeal?.slot??null;
+  const setting=e.kind==='hosted-dinner'?(e.hostedDinner.hostId===actorId?'home':'guest-home'):e.dailyMeal?.setting??(e.kind==='culture-meal'?'restaurant':null);
+  d.activities.push({bookingId:b.id,eventId:e.id,kind:e.kind,placeId:e.placeId,start:l.start,end:l.end,status:l.status,slot,setting,priceOre:l.priceOre,participants:b.members.filter(id=>id!==actorId),dish:l.dish?structuredClone(l.dish):null});
+  if(l.status==='completed'&&food){if(e.kind==='grocery')d.completedShopping++;else d.completedMeals++;}
+ }
+ const customs=p.hostingPolicy?.autonomous?.weeklyTraditions===true?weeklyDinnerTraditions(s,actorId).filter(t=>s.profiles[t.partnerId]?.hostingPolicy?.autonomous?.weeklyTraditions===true):[];
+ for(const d of days){
+  d.activities.sort((a,b)=>a.start-b.start||cmp(a.bookingId,b.bookingId));
+  if(!p.mealRhythm)continue;
+  for(const [slot,[begin,end]] of Object.entries(mealWindows)){
+   const existing=d.activities.filter(e=>e.slot===slot);
+   const status=existing.some(e=>e.status==='completed')?'completed':existing.some(e=>e.status==='active')?'active':existing.some(e=>e.status==='pending')?'reserved':d.day*1440+end<=now?'elapsed-unfilled':'possible';
+   const traditions=slot==='dinner'&&status==='possible'?customs.filter(t=>t.weekday===d.weekday&&d.day>Math.floor(t.lastMinute/1440)).map(t=>({partnerId:t.partnerId,completedWeeks:t.completedWeeks,status:'possible-not-reserved'})):[];
+   d.mealWindows.push({slot,start:d.day*1440+begin,end:d.day*1440+end,status,preferredSetting:p.mealRhythm.preferredSettings[slot]??null,traditions});
+  }
+ }
+ const totals=days.reduce((r,d)=>({spentOre:r.spentOre+d.spentOre,reservedOre:r.reservedOre+d.reservedOre,foodOre:r.foodOre+d.foodOre,transportOre:r.transportOre+d.transportOre,completedMeals:r.completedMeals+d.completedMeals,completedShopping:r.completedShopping+d.completedShopping}),{spentOre:0,reservedOre:0,foodOre:0,transportOre:0,completedMeals:0,completedShopping:0});
+ if(!Object.values(totals).every(int)||!int(allPendingOre))throw Error('Unsafe gastronomic totals');
+ return {synthetic:true,actorId,week,asOfMinute:now,days,totals,budget:{weeklyBudgetOre,remainingOre:weeklyBudgetOre===null?null:weeklyBudgetOre-totals.spentOre-totals.reservedOre,currentBalanceOre:a.balanceOre,allPendingOre,uncommittedBalanceOre:a.balanceOre-allPendingOre},pantry:p.pantry?structuredClone(p.pantry.stock):null,scope:'direct food bookings and their own transport legs; no allocated shared culture travel or cost of opening stock'};
+}
