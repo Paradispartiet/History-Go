@@ -45,5 +45,24 @@ function linkPlaces(data,bindings,manifest){
  }
  return Object.freeze(out);
 }
-return Object.freeze({validateSnapshot,refresh,linkPlaces});
+// PlaceCards are a separate, read-only candidate layer. Existing Place-open payloads
+// establish place identity, not an event manifest or individual event approval.
+function linkPlaceCards(snapshot,bindings,placePayloads){
+ const data=validateSnapshot(snapshot);
+ if(!Array.isArray(bindings)||!placePayloads||typeof placePayloads!=="object")return Object.freeze([]);
+ const out=[];
+ for(const e of data.events){
+  const candidates=bindings.filter(b=>b?.city===e.city&&b.venue===e.venue);
+  if(candidates.length!==1)continue;
+  const b=candidates[0];
+  if(b.status!=="venue_candidate"||!text(b.place_id)||!text(b.place_name)||!text(b.basis)||!["exact_name","explicit_name_variant","named_subvenue"].includes(b.match_kind)||!Object.prototype.hasOwnProperty.call(placePayloads,b.place_id))continue;
+  const p=placePayloads[b.place_id]?.place;
+  if(!p||p.id!==b.place_id||p.name!==b.place_name||p.address?.city!==e.city||!text(p.address?.street)||!text(p.address?.number))continue;
+  const norm=s=>s.normalize("NFC").trim().toLocaleLowerCase("nb-NO");
+  if(b.match_kind==="exact_name"&&norm(e.venue)!==norm(p.name))continue;
+  out.push(Object.freeze({external_event_id:"paradisavisa:"+e.id,place_id:p.id,venue:e.venue,title:e.title,date:e.date,time:e.time,endTime:e.endTime??null,price:e.price,priceFrom:e.priceFrom??null,priceTo:e.priceTo??null,priceBasis:e.priceBasis??null,priceNote:e.priceNote??null,timeNote:e.timeNote??null,source_url:e.url,source_checked:e.checked,event_status:e.status,match_kind:b.match_kind,status:"venue_candidate_only",canonical_event_id:null,visible_on_map:false,appointment_allowed:false,send_invitation:false,charge_player:false}));
+ }
+ return Object.freeze(out);
+}
+return Object.freeze({validateSnapshot,refresh,linkPlaces,linkPlaceCards});
 });
