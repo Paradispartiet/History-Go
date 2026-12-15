@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createGastronomicProfiles,gastronomicHistory,rankSyntheticRestaurants} from '../js/Civication/ai/gastronomic-habits.mjs';
-import {reviewArchivedMenu,chooseSyntheticDish,reviewRestaurantMenuPages,reviewHistoricalAffordability,reviewOsloRestaurantArchive} from '../js/Civication/ai/restaurant-intelligence.mjs';
+import {reviewArchivedMenu,chooseSyntheticDish,reviewRestaurantMenuPages,reviewHistoricalAffordability,reviewOsloRestaurantArchive,compareHistoricalRestaurantBudgets} from '../js/Civication/ai/restaurant-intelligence.mjs';
 import {buildCalendar,reserve} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
@@ -253,4 +253,45 @@ test('9D-5 separate historical affordability estimates do not fabricate routes o
  const {snapshot,places}=osloArchiveFixture(),r=reviewOsloRestaurantArchive(snapshot,places),budget={balanceOre:100000,protectedOre:40000,committedOre:10000,maxMealOre:50000,quotedTravelOre:2000};
  for(const restaurant of r){const affordable=reviewHistoricalAffordability(restaurant.rows,budget);assert.ok(affordable.every(x=>x.priceOre<=48000&&x.restaurantSlug===restaurant.slug&&!x.activationAllowed));}
  assert.throws(()=>reviewHistoricalAffordability(r[0].rows,{...budget,quotedTravelOre:undefined}));
+});
+
+function everydayArchiveFixture(){
+ const snapshot=load(prefix+'.fysen-everyday-archive.json');
+ return {snapshot,review:reviewOsloRestaurantArchive(snapshot,[])};
+}
+test('9D-6 six distinct everyday archive selections preserve all raw and exact NOK counts',()=>{
+ const {snapshot,review}=everydayArchiveFixture();
+ assert.equal(snapshot.provenance.sha256IndependentlyChecked,true);
+ assert.equal(review.length,6);assert.deepEqual(review.map(r=>r.archiveRows),[48,10,16,12,30,81]);
+ assert.deepEqual(review.map(r=>r.reviewedRows),[48,9,16,11,30,81]);
+ assert.ok(review.every(r=>r.placeId===null&&r.mapping==='canonical_place_unresolved'&&!r.activationAllowed));
+ const earlier=load(prefix+'.fysen-oslo-restaurant-archive.json');
+ const first=load(prefix+'.fysen-engebret-archive.json');
+ assert.equal(new Set([...snapshot.restaurants,...earlier.restaurants,first].map(r=>r.restaurantRow[1])).size,10);
+});
+test('9D-6 everyday prices broaden historical item affordability without asserting complete meals',()=>{
+ const {review}=everydayArchiveFixture(),travelQuotes=review.map(r=>({restaurantSlug:r.slug,priceOre:0,synthetic:true}));
+ const budget={balanceOre:30000,protectedOre:10000,committedOre:5000,maxMealOre:15000,travelQuotes};
+ const r=compareHistoricalRestaurantBudgets(review,budget);
+ assert.deepEqual(r.map(x=>x.affordableItems),[10,0,15,11,15,41]);
+ assert.equal(r.reduce((n,x)=>n+x.affordableItems,0),92);
+ assert.ok(r.every(x=>x.mealCoverage==='unknown'&&x.availability==='unknown'&&!x.activationAllowed));
+ assert.ok(r.flatMap(x=>x.items).every(x=>x.priceOre<=15000&&!x.activationAllowed));
+});
+test('9D-6 missing transport is unknown; explicit transport and reserves reduce affordability',()=>{
+ const {review}=everydayArchiveFixture(),budget={balanceOre:30000,protectedOre:10000,committedOre:5000,maxMealOre:15000,travelQuotes:[]};
+ const absent=compareHistoricalRestaurantBudgets(review,budget);
+ assert.ok(absent.every(x=>x.status==='travel_quote_missing'&&x.affordableItems===null));
+ const r=compareHistoricalRestaurantBudgets(review,{...budget,travelQuotes:[{restaurantSlug:review[2].slug,priceOre:3000,synthetic:true}]});
+ assert.equal(r[2].status,'historical_item_budget_estimate_only');
+ assert.ok(r[2].items.every(x=>x.totalEstimateOre<=15000&&x.priceOre<=12000));
+ assert.ok(r[0].affordableItems===null);
+});
+test('9D-6 duplicate quotes, mixed restaurant identities and non-synthetic transport rejected',()=>{
+ const {review}=everydayArchiveFixture(),q={restaurantSlug:review[0].slug,priceOre:0,synthetic:true},b={balanceOre:30000,protectedOre:10000,maxMealOre:15000,travelQuotes:[q]};
+ assert.throws(()=>compareHistoricalRestaurantBudgets(review,{...b,travelQuotes:[q,q]}));
+ assert.throws(()=>compareHistoricalRestaurantBudgets(review,{...b,travelQuotes:[{...q,synthetic:false}]}));
+ assert.throws(()=>compareHistoricalRestaurantBudgets([...review,review[0]],b));
+ review[0].rows[0].restaurantSlug=review[1].slug;
+ assert.throws(()=>compareHistoricalRestaurantBudgets(review,b));
 });
