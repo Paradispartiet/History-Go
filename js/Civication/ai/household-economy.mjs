@@ -22,7 +22,9 @@ function housingContracts(s){
   if(food!==undefined&&(food?.synthetic!==true||!money(food.weeklyBudgetOre)||!p.mealRhythm||!money(p.mealRhythm.weeklyBudgetOre)))throw Error('Invalid shared food budget');
   const pantry=food?.sharedPantry;
   if(pantry!==undefined&&(pantry?.synthetic!==true||!members.includes(pantry.custodianId)||!p.pantryPolicy||!p.cookingPolicy))throw Error('Invalid shared pantry policy');
-  const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,...(food?{sharedFood:{weeklyBudgetOre:food.weeklyBudgetOre,...(pantry?{sharedPantry:{custodianId:pantry.custodianId}}:{})}}:{})};
+  const mealIds=pantry?.mealEventIds;
+  if(mealIds!==undefined&&(!Array.isArray(mealIds)||mealIds.length>40||new Set(mealIds).size!==mealIds.length||!mealIds.every(id=>typeof id==='string'&&id.trim())))throw Error('Invalid household meal consent');
+  const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,...(food?{sharedFood:{weeklyBudgetOre:food.weeklyBudgetOre,...(pantry?{sharedPantry:{custodianId:pantry.custodianId,...(mealIds!==undefined?{mealEventIds:[...mealIds].sort(cmp)}:{})}}:{})}}:{})};
   const existing=groups.get(h.householdId);
   if(existing&&JSON.stringify(existing)!==JSON.stringify(record))throw Error('Inconsistent shared housing contract');
   groups.set(h.householdId,record);
