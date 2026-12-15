@@ -1587,7 +1587,7 @@ test('9D-26 actual family home visit preserves kinship, personal travel and inde
  assert.equal(familyNetwork(t,'npc:1')[0].completedVisits,1);assert.equal(familyNetwork(t,'npc:0')[0].completedVisits,1);
  assert.equal(relationship(t,'npc:0','npc:1').trust,0);
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
- const r=socialWeek(t,'npc:1');assert.equal(r.days[0].socialMinutes,30);assert.equal(r.family[0].relations[0],'parent');
+ const r=socialWeek(t,'npc:1');assert.equal(r.days[0].socialMinutes,30);assert.equal(r.days[0].familyMinutes,30);assert.equal(r.totals.familyMinutes,30);assert.equal(r.family[0].relations[0],'parent');
 });
 test('9D-26 accepted family reservation does not count as completed visit before return',()=>{
  const t=advancePilot(familyFixture(),460);
