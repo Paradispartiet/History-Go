@@ -45,7 +45,7 @@ function validAfterWork(w){
  const q=w.afterWork;
  return q===undefined||w.continuousShift===true&&q?.synthetic===true&&Array.isArray(q.eventIds)&&q.eventIds.length>0&&q.eventIds.length<=30&&q.eventIds.every(x=>typeof x==='string'&&x.trim())&&new Set(q.eventIds).size===q.eventIds.length&&money(q.maxSpendOre)&&Number.isSafeInteger(q.maxMinutes)&&q.maxMinutes>=15&&q.maxMinutes<=240&&Number.isFinite(q.maxFatigue)&&q.maxFatigue>=0&&q.maxFatigue<=100;
 }
-function afterWorkStop(s,id,w,planned,day,place,end,lastBookingId){
+function afterWorkStop(s,id,w,planned,day,place,end,lastBookingId,groceryEligible){
  const q=w.afterWork,p=s.profiles[id],a=planned.agents[id],m=p.mealRhythm;
  if(!q||!validAfterWork(w)||Math.min(100,p.needs.fatigue+(end-planned.minute)/60*2)>q.maxFatigue)return planned;
  // The original complete shift (including home trip) is a safe fallback.
@@ -61,13 +61,16 @@ function afterWorkStop(s,id,w,planned,day,place,end,lastBookingId){
   const start=end+out.minutes,finish=start+e.durationMinutes,home=finish+back.minutes;
   if(home>end+q.maxMinutes||home>(day+1)*DAY||e.startMinute!=null&&e.startMinute!==start||e.endMinute!=null&&finish>e.endMinute)continue;
   const total=e.priceOre+out.costOre+back.costOre;
-  if(!money(total)||total>q.maxSpendOre||!canSpendDiscretionary({...s,calendar:base},id,total))continue;
+  if(!money(total)||total>q.maxSpendOre||e.kind!=='grocery'&&!canSpendDiscretionary({...s,calendar:base},id,total))continue;
   let priority=0;
   if(e.kind==='meal'){
    const d=e.dailyMeal;
    if(!m||d?.synthetic!==true||d.slot!=='dinner'||!['restaurant','cafe'].includes(d.setting)||e.pantryRecipe!==undefined||e.cookingRecipe!==undefined||!Array.isArray(d.foodTags)||d.foodTags.some(t=>typeof t!=='string'||!t.trim()||m.avoidTags.includes(t))||new Set(d.foodTags).size!==d.foodTags.length||d.weekdays!==undefined&&(!Array.isArray(d.weekdays)||!d.weekdays.length||new Set(d.weekdays).size!==d.weekdays.length||!d.weekdays.every(x=>money(x)&&x<7)||!d.weekdays.includes(day%7))||!Number.isFinite(e.relief)||e.relief<=0||e.relief>100||start<day*DAY+960||finish>day*DAY+1260||total>m.maxOutsideMealOre||a.memory.some(x=>x.kind==='daily-meal'&&x.outcome==='completed'&&x.day===day&&x.slot==='dinner'))continue;
    const setting=(day%7>=5?m.weekendPreferredSettings?.dinner:null)??m.preferredSettings.dinner;
    priority=30+d.foodTags.filter(t=>m.preferredTags.includes(t)).length*12+(setting===d.setting?25:0);
+  }else if(e.kind==='grocery'){
+   if(typeof groceryEligible!=='function'||!groceryEligible({...s,calendar:base},id,e,{day,finish,total}))continue;
+   priority=45;
   }else if(e.kind==='interest'&&e.dailyMeal===undefined&&e.groceryBasket===undefined&&typeof e.topicId==='string'&&p.interests.includes(e.topicId)){
    priority=20;
   }else continue;
@@ -81,7 +84,7 @@ function afterWorkStop(s,id,w,planned,day,place,end,lastBookingId){
  }
  return planned;
 }
-function workWithLunch(s,id,w,e,limit){
+function workWithLunch(s,id,w,e,limit,groceryEligible){
  const world=s.calendar,a=world.agents[id],p=s.profiles[id],q=p.mealRhythm,now=world.minute,day=Math.floor(now/DAY),base=day*DAY;
  if(!validBreak(w)||!q||q.workplaceId!==e.placeId||e.startMinute!=null||e.endMinute!=null)return false;
  const out=a.placeId===e.placeId?null:route(world,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(world,a,e.placeId,a.homeId);
@@ -140,14 +143,14 @@ function workWithLunch(s,id,w,e,limit){
    }
   }
   if(ok){
-   if(continuous&&w.afterWork)next=afterWorkStop(s,id,w,next,day,e.placeId,end,JSON.stringify(['9d16-shift',id,day,pieces.length-1]));
+   if(continuous&&w.afterWork)next=afterWorkStop(s,id,w,next,day,e.placeId,end,JSON.stringify(['9d16-shift',id,day,pieces.length-1]),groceryEligible);
    s.calendar=next;account(s,id).reservations.push(...wages);return true;
   }
  }
  return false;
 }
 
-export function planWork(s,limit=120){
+export function planWork(s,limit=120,groceryEligible){
  const now=s.calendar.minute,minute=now%DAY,weekday=Math.floor(now/DAY)%7;
  const ids=Object.keys(s.economy.accounts).sort(cmp),offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -155,7 +158,7 @@ export function planWork(s,limit=120){
   if(!w||!w.weekdays.includes(weekday)||(w.continuousShift!==true&&minute<w.startMinute)||minute>=w.endMinute||a.placeId===null||s.calendar.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
   const e=own(s.calendar.catalog,w.eventId)?s.calendar.catalog[w.eventId]:null;
   if(!e||e.kind!=='work'||e.priceOre!==0||!Number.isSafeInteger(e.durationMinutes)||e.durationMinutes<=0)continue;
-  if(w.lunchBreak!==undefined){workWithLunch(s,id,w,e,limit);continue;}
+  if(w.lunchBreak!==undefined){workWithLunch(s,id,w,e,limit,groceryEligible);continue;}
   const out=a.placeId===e.placeId?null:route(s.calendar,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(s.calendar,a,e.placeId,a.homeId);
   if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)continue;
   const start=now+(out?.minutes??0);
