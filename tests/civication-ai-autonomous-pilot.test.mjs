@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -1257,4 +1257,84 @@ test('9D-22 108 participants complete 36 independent introductions and 72 new di
  assert.equal(ids.reduce((n,id)=>n+introductionNetwork(t,id).length,0),72);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===6000));
  assert.equal(t.calendar.bookings.filter(b=>b.eventId==='group-exhibition'&&b.status==='completed').length,36);
+});
+
+function independentFixture(count=3,mutate=()=>{}){
+ return introductionFixture(count,(c,p)=>{
+  for(const x of Object.values(p)){
+   x.culturePolicy={enabled:true,initiative:1,willingness:1,threshold:.2,maxPriceOre:10000,independentMeetings:true,advancePlanning:true};
+  }
+  for(let d=20;d<=22;d++)c.catalog['independent:'+d]={id:'independent:'+d,kind:'culture',topicId:'literature',placeId:'cafe',startMinute:d*1440+420,durationMinutes:30,priceOre:5000,admission:true,syntheticAdmission:true,syntheticExactPrice:true,syntheticIndependentMeeting:true};
+  mutate(c,p);
+ });
+}
+function advanceTo(s,target){
+ while(s.calendar.minute<target)s=advancePilot(s,Math.min(target,s.calendar.minute+1440));
+ return s;
+}
+const independentInvites=s=>s.culture.invitations.filter(q=>q.eventId.startsWith('independent:'));
+test('9D-23 actually introduced guests meet independently next day without their host',()=>{
+ const s=independentFixture(),a=advanceTo(s,19*1440+480);
+ assert.equal(independentSocialNetwork(a,'npc:1')[0].status,'introduced-acquaintance');
+ const t=advanceTo(a,20*1440+480);
+ const q=independentInvites(t);assert.equal(q.length,1);assert.equal(q[0].status,'accepted');
+ assert.deepEqual([...q[0].members].sort(),['npc:1','npc:2']);
+ assert.equal(independentSocialNetwork(t,'npc:1')[0].completedIndependentDays,1);
+ assert.equal(independentSocialNetwork(t,'npc:1')[0].status,'independent-acquaintance');
+ assert.equal(independentSocialNetwork(t,'npc:0').length,0);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-23 three real independent days and bilateral trust derive developing friendship',()=>{
+ const t=advanceTo(independentFixture(),22*1440+480);
+ assert.equal(t.culture.completed.filter(q=>q.eventId.startsWith('independent:')).length,3);
+ for(const id of ['npc:1','npc:2']){
+  const r=independentSocialNetwork(t,id)[0];
+  assert.equal(r.completedIndependentDays,3);assert.equal(r.status,'developing-friendship');assert.ok(r.mutualTrust>=.3);
+  assert.equal(t.calendar.agents[id].memory.filter(m=>m.kind==='independent-meeting').length,3);
+ }
+ assert.equal(independentSocialNetwork(t,'npc:0').length,0);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-23 pending reservation is not a completed meeting or trust gain',()=>{
+ const s=advanceTo(independentFixture(),19*1440+480),t=advanceTo(s,20*1440+430);
+ assert.equal(independentInvites(t)[0].status,'accepted');
+ assert.equal(independentSocialNetwork(t,'npc:1')[0].completedIndependentDays,0);
+ assert.equal(relationship(s,'npc:1','npc:2',19*1440+480).encounters,relationship(t,'npc:1','npc:2').encounters);
+});
+test('9D-23 individual opt-out, blocked partner and unilateral introduction disallow meetings',()=>{
+ for(const mutate of [
+  s=>{s.profiles['npc:2'].culturePolicy.independentMeetings=false;},
+  s=>{s.profiles['npc:2'].socialPolicy.blockedIds=['npc:1'];},
+  s=>{delete s.social.edges[JSON.stringify(['npc:2','npc:1'])];},
+  s=>{s.profiles['npc:2'].interests=[];}
+ ]){
+  const s=advanceTo(independentFixture(),19*1440+480);mutate(s);
+  const t=advanceTo(s,20*1440+480);assert.equal(independentInvites(t).length,0);
+ }
+});
+test('9D-23 refusal and affordability are rechecked after actual introduction',()=>{
+ for(const mutate of [
+  s=>{s.profiles['npc:2'].culturePolicy.willingness=0;s.profiles['npc:2'].culturePolicy.initiative=0;},
+  s=>{s.profiles['npc:2'].culturePolicy.maxPriceOre=5999;},
+  s=>{s.calendar.places.cafe.capacity=1;}
+ ]){
+  const s=advanceTo(independentFixture(),19*1440+480);mutate(s);
+  const t=advanceTo(s,20*1440+480);
+  assert.equal(t.culture.completed.filter(q=>q.eventId.startsWith('independent:')).length,0);
+  assert.equal(independentSocialNetwork(t,'npc:1')[0].completedIndependentDays,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-23 reload during independent outing preserves social evidence and costs',()=>{
+ const s=advanceTo(independentFixture(),19*1440+480),a=advanceTo(s,20*1440+480);
+ for(const minute of [415,430,455]){
+  const b=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,20*1440+minute))),20*1440+480);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.culture,b.culture);assert.deepEqual(a.economy,b.economy);
+ }
+});
+test('9D-23 108 participants produce 36 independent pairs through real introductions',()=>{
+ const s=advanceTo(independentFixture(108),19*1440+480),t=advanceTo(s,20*1440+480),ids=Object.keys(t.profiles);
+ assert.equal(t.groups.completed.length,36);assert.equal(t.culture.completed.filter(q=>q.eventId.startsWith('independent:')).length,36);
+ assert.equal(ids.filter(id=>independentSocialNetwork(t,id).some(r=>r.completedIndependentDays===1)).length,72);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
