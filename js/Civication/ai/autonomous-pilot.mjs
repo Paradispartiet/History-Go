@@ -370,7 +370,7 @@ function choose(s){
  settleFutureCulture(s,STEP);
  planFutureCulture(s,STEP);
  planHostedDinners(s,STEP);
- planFamilySupport(s,STEP);
+ planFamilySupport(s,STEP,familyFoodEligible);
  planFamilyVisits(s,STEP);
  planGroups(s,STEP);
  planSocial(s,STEP);
@@ -396,6 +396,43 @@ function choose(s){
  s.decisions++;s.nextDecision+=STEP;
 }
 function grow(p,n){p.needs.hunger=clamp(p.needs.hunger+n/60*4);p.needs.fatigue=clamp(p.needs.fatigue+n/60*2);}
+// 9D-29: transfer existing dated inventory, not a purchase or cash payment.
+// Require dated lots on both sides; expiry is never extended by a gift.
+function sharingPolicy(p){
+ const q=p?.familyPolicy?.support?.foodSharing;
+ return q?.synthetic===true&&int(q.minRetainedUnits)&&int(q.maxDailyGiftUnits)&&q.maxDailyGiftUnits>0&&p.pantryPolicy&&p.cooking?q:null;
+}
+function familyFoodEligible(s,e,end){
+ const f=e.familySupport,h=f?.helperId,g=f?.recipientId,p=s.profiles[h],q=s.profiles[g],a=sharingPolicy(p),b=sharingPolicy(q),gift=f?.foodUnits;
+ if(f?.task!=='food-delivery'||!a||!b||!int(end)||!units(gift,Object.keys(p.pantry.stock),true)||!units(gift,Object.keys(q.pantry.stock),true)||!mealTags(f.foodTags)||!f.foodTags.length||f.foodTags.some(t=>q.mealRhythm.avoidTags.includes(t)))return false;
+ const surviving=Object.fromEntries(Object.keys(p.pantry.stock).map(k=>[k,p.cooking.lots.filter(l=>l.ingredient===k&&l.expires>end).reduce((n,l)=>n+l.units,0)]));
+ const given=s.calendar.agents[h].memory.filter(m=>m.kind==='family-food-transfer'&&m.role==='donor'&&m.day===Math.floor(end/1440)&&m.outcome==='completed').reduce((n,m)=>n+stockTotal(m.units),0);
+ const count=stockTotal(gift);
+ return int(given)&&given+count<=a.maxDailyGiftUnits&&stockTotal(surviving)-count>=a.minRetainedUnits&&Object.entries(gift).every(([k,n])=>surviving[k]>=n)&&stockTotal(q.pantry.stock)+count<=q.pantryPolicy.maxUnits;
+}
+function settleFamilyFood(s,events){
+ const ids=new Set(events.map(l=>l.bookingId));
+ for(const b of s.calendar.bookings){
+  if(!ids.has(b.id)||!b.id.startsWith('["9d28-support",')||b.members.length!==2)continue;
+  const e=s.calendar.catalog[b.eventId],f=e?.familySupport;
+  if(e?.kind!=='family-support'||f?.task!=='food-delivery')continue;
+  const h=f.helperId,g=f.recipientId,p=s.profiles[h],q=s.profiles[g];
+  if(![h,g].every(id=>b.members.includes(id)&&events.some(l=>l.bookingId===b.id&&l.actorId===id&&l.end===b.end)))throw Error('Invalid completed family transfer');
+  if(!familyFoodEligible(s,e,b.end))throw Error('Invalid completed family food inventory');
+  const moved=[];
+  for(const [ingredient,count] of Object.entries(f.foodUnits)){
+   let remaining=count;
+   for(const lot of p.cooking.lots.filter(l=>l.ingredient===ingredient&&l.expires>b.end).sort((a,b)=>a.expires-b.expires)){
+    const n=Math.min(remaining,lot.units);if(!n)continue;
+    lot.units-=n;remaining-=n;moved.push({ingredient,units:n,expires:lot.expires});
+   }
+   if(remaining)throw Error('Missing family food lots');
+   p.pantry.stock[ingredient]-=count;q.pantry.stock[ingredient]+=count;
+  }
+  p.cooking.lots=p.cooking.lots.filter(l=>l.units>0);q.cooking.lots.push(...moved);
+  for(const [id,partnerId,role] of [[h,g,'donor'],[g,h,'recipient']])s.calendar.agents[id].memory.push({eventId:JSON.stringify([b.id,id,'family-food-transfer']),bookingId:b.id,kind:'family-food-transfer',partnerId,role,day:Math.floor(b.end/1440),minute:b.end,units:{...f.foodUnits},lots:structuredClone(moved),priceOre:0,outcome:'completed'});
+ }
+}
 function settle(s,target){
  const before=s.calendar.minute;
  const done=new Set(s.calendar.legs.filter(l=>l.status==='completed').map(l=>l.id));
@@ -424,6 +461,7 @@ function settle(s,target){
   grow(p,target-t);
   expireFood(p,s.calendar.agents[id],target);
  }
+ settleFamilyFood(s,events);
  observeSocial(s);
  observeCoworkers(s);
  observeFamilyVisits(s);
@@ -448,7 +486,7 @@ export function advancePilot(state,target){
   // keeps meal memory chronology independent of a save during the return.
   let boundary=Math.min(target,s.nextDecision);
   for(const l of s.calendar.legs){
-   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",'))&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
+   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
   // Settle introduction bookings when their final travel leg completes, so
   // replay across several group outings preserves the order of social memories.
