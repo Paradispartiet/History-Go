@@ -324,9 +324,10 @@ try{
     const flip=page.locator("#pcFrontCardFlip");await flip.scrollIntoViewIfNeeded();await flip.click();
     await page.waitForFunction(()=>document.getElementById("pcFrontCardFlip")?.classList.contains("is-flipped"),null,{timeout:10000});
     const verify=async rootSelector=>{
-     const observed=await page.locator(rootSelector).evaluate(el=>({title:el.querySelector("h3")?.textContent.trim(),questions:[...el.querySelectorAll(".pc-rendered-quiz-list li")].map(li=>({question:li.firstChild?.textContent.trim(),options:li.querySelector(".pc-rendered-quiz-options")?.textContent.trim()})),key:el.querySelector(".pc-rendered-quiz-answer-key")?.textContent.trim()}));
+     const observed=await page.locator(rootSelector).evaluate(el=>({title:el.querySelector("h3")?.textContent.trim(),questions:[...el.querySelectorAll(".pc-rendered-quiz-list li")].map(li=>({question:li.firstChild?.textContent.trim(),options:[...li.querySelectorAll(".pc-rendered-quiz-option")].map(option=>({label:option.querySelector(".pc-rendered-quiz-option-label")?.textContent.trim(),text:option.lastElementChild?.textContent.trim()}))})),key:[...(el.querySelector(".pc-rendered-quiz-answer-key")?.childNodes||[])].filter(node=>node.nodeType===3).map(node=>node.textContent).join("").trim()}));
      assert.equal(observed.title,card.title);assert.equal(observed.questions.length,10);
-     for(let i=0;i<10;i++){const q=card.questions[i];assert.equal(observed.questions[i].question,q.question);assert.equal(observed.questions[i].options,q.options.map((o,j)=>"ABCD"[j]+") "+o).join(" · "));assert.ok(observed.key.includes(q.number+". "+q.answer),"answer key "+q.number)}
+     for(let i=0;i<10;i++){const q=card.questions[i];assert.equal(observed.questions[i].question,q.question);assert.deepEqual(observed.questions[i].options,q.options.map((o,j)=>({label:"ABCD"[j],text:o})))}
+     assert.equal(observed.key,card.answerKey.map(q=>q.number+". "+q.answer).join(" · "),"complete ordered answer key");
      return observed;
     };
     screen.observed=await verify("#pcQuizCardContent");
@@ -340,7 +341,7 @@ try{
   }
  }
  report.quizCardPagesPassed=report.quizCardPages.length===7&&report.quizCardPages.every(p=>p.screens.length===3&&p.screens.every(s=>s.passed));
- assert.ok(report.quizCardPagesPassed,"QuizCard browser evidence incomplete; inspect result.json");
+ // Continue independently even if one surface fails; final verdict includes every gate.
  report.fagverkPages=[];
  for(const p of [place,...targets.map(t=>t.place)]){
   const fv=p.fagverk;
@@ -391,7 +392,7 @@ try{
   }
  }
  report.fagverkPagesPassed=report.fagverkPages.length===7&&report.fagverkPages.every(p=>p.screens.length===3&&p.screens.every(s=>s.passed));
- assert.ok(report.fagverkPagesPassed,"Fagverk browser evidence incomplete; inspect result.json");
+ // Retain independent Fagverk and gameplay results in the same run.
  // Complete each three-set quiz by ordinary answer clicks in a fresh,
  // isolated browser context. No auto-complete hook, fabricated progress,
  // shortened feedback or intercepted data. Use one tablet-size screen per site.
@@ -447,7 +448,7 @@ try{
   finally{await context.close()}
  }
  report.fullQuizGameplayPassed=report.fullQuizGameplay.length===7&&report.fullQuizGameplay.every(p=>p.passed);
- assert.ok(report.fullQuizGameplayPassed,"Interactive fullquiz evidence incomplete; inspect result.json");
+ assert.ok(report.quizCardPagesPassed&&report.fagverkPagesPassed&&report.fullQuizGameplayPassed,"QuizCard, Fagverk or interactive fullquiz evidence incomplete; inspect result.json");
  report.passed=true;
 }catch(e){report.passed=false;report.error=e.stack||String(e);process.exitCode=1}
 finally{

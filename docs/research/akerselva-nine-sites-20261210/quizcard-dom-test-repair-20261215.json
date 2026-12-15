@@ -1,0 +1,15 @@
+{
+  "schema": "akerselva_browser_test_repair_v1",
+  "date": "2026-12-15",
+  "failedHead": "d4ee2f40b765e2d87ca11410369eecfb4a62b888",
+  "failedRun": 49522749248,
+  "job": 152466285640,
+  "ci": {
+    "passed": 31,
+    "failed": 1
+  },
+  "cause": "All 21 quiz-card cases reached the flipped card. Test expected flat A) ... · B) formatting; actual app renders separate option label and text span elements. No pageErrors in those cases. Fagverk not reached.",
+  "repair": "Compare exact ordered label/value pairs from DOM plus full ordered answer key (not substring match). Keep independent Fagverk and gameplay diagnostics running even if another surface fails; final verdict requires all. Include previously staged 147 ordinary answer-click gameplay test.",
+  "publicationAllowed": false,
+  "status": "implemented_not_executed"
+}
