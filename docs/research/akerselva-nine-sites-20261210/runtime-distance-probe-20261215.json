@@ -1,0 +1,178 @@
+{
+  "schema": "akerselva_runtime_distance_probe_v1",
+  "date": "2026-12-15",
+  "classification": "K0 evidence only; isolated in-memory candidate radius overlay",
+  "method": "Executed actual fetched geo.js and exact contiguous popup-utils unlock functions in isolated window. TEST_MODE false, synthetic coordinates one meter inside/outside radius north and south. No real GPS/browser, no full catalogue regeneration. pos.js hash compared, not executed.",
+  "ref": "59199e710dbcb78757c197616954df8dc09a4345",
+  "main": "d173217448d52422b0e5731dda2b3f8f413f8846",
+  "blobs": [
+    {
+      "path": "js/core/geo.js",
+      "staged": "0d0c6ef87d61dafa03a89a104331544d5f0c21c5",
+      "main": "0d0c6ef87d61dafa03a89a104331544d5f0c21c5",
+      "same": true
+    },
+    {
+      "path": "js/ui/popup-utils.js",
+      "staged": "143f6b3955b286f3f16b532b9b3133c208572893",
+      "main": "143f6b3955b286f3f16b532b9b3133c208572893",
+      "same": true
+    },
+    {
+      "path": "js/core/pos.js",
+      "staged": "94aa52e2eaaa509e235a2f023df8899ec4b19f4d",
+      "main": "94aa52e2eaaa509e235a2f023df8899ec4b19f4d",
+      "same": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "sagene_kirke",
+      "r": 60,
+      "sourceBlob": "1e14d35adaff209ef637a94b57b88cba83cf6eb3",
+      "checks": {
+        "singleTarget": true,
+        "targetParity": true,
+        "center": true,
+        "northInside": true,
+        "northOutside": true,
+        "southInside": true,
+        "southOutside": true,
+        "noPos": true,
+        "legacyDefault": true,
+        "stillUnverified": true
+      },
+      "passed": 10,
+      "total": 10,
+      "farthestPolygonVertexM": 43.23
+    },
+    {
+      "id": "bentsebrua",
+      "r": 45,
+      "sourceBlob": "4c18850ce91a2648834638f02ce9e608f3bbd45d",
+      "checks": {
+        "singleTarget": true,
+        "targetParity": true,
+        "center": true,
+        "northInside": true,
+        "northOutside": true,
+        "southInside": true,
+        "southOutside": true,
+        "noPos": true,
+        "legacyDefault": true,
+        "stillUnverified": true
+      },
+      "passed": 10,
+      "total": 10,
+      "farthestPolygonVertexM": 20.97
+    },
+    {
+      "id": "grunerbrua",
+      "r": 45,
+      "sourceBlob": "8bc70f3eebcfa4df7e932452aaf341edfb15edac",
+      "checks": {
+        "singleTarget": true,
+        "targetParity": true,
+        "center": true,
+        "northInside": true,
+        "northOutside": true,
+        "southInside": true,
+        "southOutside": true,
+        "noPos": true,
+        "legacyDefault": true,
+        "stillUnverified": true
+      },
+      "passed": 10,
+      "total": 10,
+      "farthestPolygonVertexM": 16.39
+    },
+    {
+      "id": "voyenbrua",
+      "r": 45,
+      "sourceBlob": "5548fa4ab7e29af1c541cbba56357decbb34dad6",
+      "checks": {
+        "singleTarget": true,
+        "targetParity": true,
+        "center": true,
+        "northInside": true,
+        "northOutside": true,
+        "southInside": true,
+        "southOutside": true,
+        "noPos": true,
+        "legacyDefault": true,
+        "stillUnverified": true
+      },
+      "passed": 10,
+      "total": 10,
+      "farthestPolygonVertexM": 27.83
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "r": 60,
+      "sourceBlob": "c96e6104c0dbf62f6bc537b24e44efd6596335ac",
+      "checks": {
+        "singleTarget": true,
+        "targetParity": true,
+        "center": true,
+        "northInside": true,
+        "northOutside": true,
+        "southInside": true,
+        "southOutside": true,
+        "noPos": true,
+        "legacyDefault": true,
+        "stillUnverified": true
+      },
+      "passed": 10,
+      "total": 10,
+      "farthestPolygonVertexM": 31.62
+    },
+    {
+      "id": "bjoelsen_skole",
+      "r": 60,
+      "sourceBlob": "b82262e4bb0557a8b6eb269cd0a7177f949085ed",
+      "checks": {
+        "singleTarget": true,
+        "targetParity": true,
+        "center": true,
+        "northInside": true,
+        "northOutside": true,
+        "southInside": true,
+        "southOutside": true,
+        "noPos": true,
+        "legacyDefault": true,
+        "stillUnverified": true
+      },
+      "passed": 10,
+      "total": 10,
+      "farthestPolygonVertexM": 119.77
+    },
+    {
+      "id": "sagene_folkebad",
+      "r": 45,
+      "sourceBlob": "71a2785f7edf7b278b4dc967ac78a9259841124e",
+      "checks": {
+        "singleTarget": true,
+        "targetParity": true,
+        "center": true,
+        "northInside": true,
+        "northOutside": true,
+        "southInside": true,
+        "southOutside": true,
+        "noPos": true,
+        "legacyDefault": true,
+        "stillUnverified": true
+      },
+      "passed": 10,
+      "total": 10,
+      "farthestPolygonVertexM": 21.39
+    }
+  ],
+  "passed": 70,
+  "total": 70,
+  "findings": [
+    "The runtime uses circular point/anchor targets rather than polygon containment. Source radius is absent, resulting in default 150 m; candidate explicit radii work as expected.",
+    "Bjoelsen school farthest outer-ring vertex is 119.77 m from its documented point, outside proposed 60 m radius. Do not increase radius automatically; validate safe public access and consider explicit entrance anchors if justified. The six remaining measured farthest vertices are within the proposed radius; this is not proof of access.",
+    "Existing manual visual QA status preserved. No production source, manifest, index or generated payload modifications."
+  ],
+  "publicationAllowed": false
+}
