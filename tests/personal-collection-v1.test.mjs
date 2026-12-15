@@ -30,7 +30,7 @@ test("profile.html is the canonical Min samling home", () => {
   assert.match(profile, /<\/header>\s*<nav class="profile-tabs"/);
   assert.match(profile, /js\/ui\/personal-collection-v1\.js/);
   assert.match(profile, /css\/personal-collection-v1\.css/);
-  assert.match(profile, /Det du har oppdaget\.<br>Samlet på ett sted\./);
+  assert.doesNotMatch(profile, /Det du har oppdaget\.|Samlet på ett sted\./);
   assert.match(collectionRuntime, /visited_places/);
   assert.match(collectionRuntime, /people_collected/);
   assert.match(collectionRuntime, /hg_knowledge_entries_v2/);
@@ -87,7 +87,10 @@ test("Knowledge keeps language atlas, source and place provenance", () => {
 
 test("the collection hero owns identity, collection metrics and the three primary actions", () => {
   assert.match(profile, /data-personal-collection-hero="1"/);
-  assert.match(profile, /Min samling · <strong id="profileName"/);
+  assert.match(profile, /id="hgPersonalProfileButton"[^>]*aria-haspopup="dialog"/);
+  assert.match(profile, /id="profileName"/);
+  assert.match(profile, /data-personal-avatar/);
+  assert.doesNotMatch(profile, /data-(?:tab|panel)="meg"/);
   assert.match(profile, /data-collection-count="knowledge"/);
   assert.match(profile, /data-collection-count="people"/);
   assert.match(profile, /data-collection-count="badges"/);
