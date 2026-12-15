@@ -14,7 +14,7 @@ const out=path.resolve(process.env.RUNNER_TEMP,"sagene-kirke-placecard-preview")
 assert.ok(!out.startsWith(root+path.sep)&&out!==root);
 fs.mkdirSync(out,{recursive:true});
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
-const backups=new Map();
+const backups=new Map(),created=new Set(),quizCards=new Map();
 function save(p,v){
  if(!backups.has(p))backups.set(p,fs.readFileSync(path.join(root,p)));
  fs.writeFileSync(path.join(root,p),JSON.stringify(v,null,2)+"\n");
@@ -140,6 +140,35 @@ try{
  });
  save("data/places/manifest.json",manifest);
  save("data/fagverk/fagverk_registry.json",registry);
+ // Use only the exact generated review export from the earlier CI step.
+ const candidateRoot=path.resolve(process.env.RUNNER_TEMP,"akerselva-preview","candidate");
+ const candidateManifest=JSON.parse(fs.readFileSync(path.join(candidateRoot,"CANDIDATE_ONLY.json"),"utf8"));
+ assert.equal(candidateManifest.status,"REVIEW_CANDIDATE_NOT_ACTIVATED");
+ assert.equal(candidateManifest.publication_allowed,false);
+ assert.equal(candidateManifest.checkoutHead,spawnSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).stdout.trim());
+ const hashes=new Map(candidateManifest.files.map(f=>[f.path,f.sha256]));
+ const cardsByCategory=new Map();
+ for(const p of [place,...targets.map(t=>t.place)]){
+  const cardPath="data/quizcards/"+p.category+"/"+p.id+"_quizkort_v1.json";
+  const bytes=fs.readFileSync(path.join(candidateRoot,cardPath));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),hashes.get(cardPath));
+  const collection=JSON.parse(bytes);
+  assert.equal(collection.cards.length,1);
+  const card=collection.cards[0];assert.equal(card.targetId,p.id);assert.equal(card.categoryId,p.category);assert.equal(card.questions.length,10);
+  const fullPath=card.sourceFile,fullBytes=fs.readFileSync(path.join(candidateRoot,fullPath));
+  assert.equal(createHash("sha256").update(fullBytes).digest("hex"),hashes.get(fullPath));
+  const full=JSON.parse(fullBytes);
+  assert.equal(full.targetId,p.id);assert.equal(full.categoryId,p.category);
+  const qById=new Map(full.sets.flatMap(set=>set.questions).map(q=>[q.id,q]));
+  assert.equal(qById.size,21);
+  for(const q of card.questions){const actual=qById.get(q.sourceQuestionId);assert.ok(actual);assert.equal(q.question,actual.question);assert.deepEqual(q.options,actual.options);assert.equal(q.answer,actual.answer)}
+  const dest=path.join(root,cardPath);assert.ok(!fs.existsSync(dest));created.add(dest);fs.writeFileSync(dest,bytes);
+  const categoryManifest="data/quizcards/"+p.category+"/manifest.json";
+  if(!cardsByCategory.has(categoryManifest))cardsByCategory.set(categoryManifest,read(categoryManifest));
+  const m=cardsByCategory.get(categoryManifest);assert.ok(!m.collections.includes(path.basename(cardPath)));m.collections.push(path.basename(cardPath));
+  quizCards.set(p.id,card);
+ }
+ for(const [f,m] of cardsByCategory)save(f,m);
  build("places:index:build");build("epoker:places:build");build("place-open:build");
  const payload=read("data/runtime/place-open/"+id+".json");
  assert.deepEqual(payload.place.place_card_profile.collection_ids,collections);
@@ -272,6 +301,39 @@ try{
  assert.ok(report.additionalSitesPassed,"one or more six-site collection previews failed; inspect retained result.json");
  // The canonical Fagverk page is a separate entry point, not a data-only
  // approximation. All seven curated states exist only in the disposable overlay.
+ // Exercise the real front/back interaction and enlargement, not a DOM fixture.
+ report.quizCardPages=[];
+ for(const p of [place,...targets.map(t=>t.place)]){
+  const card=quizCards.get(p.id),result={id:p.id,screens:[]};report.quizCardPages.push(result);
+  for(const view of [{width:390,height:844,mobile:true},{width:1024,height:768,mobile:true},{width:1440,height:960,mobile:false}]){
+   const screen={width:view.width,passed:false};result.screens.push(screen);
+   const context=await browser.newContext({viewport:{width:view.width,height:view.height},isMobile:view.mobile,hasTouch:view.mobile,locale:"nb-NO"});
+   await context.addInitScript(()=>{localStorage.setItem("hg_onboarding_shown_v1","1");localStorage.setItem("HG_TEST_MODE","1");localStorage.setItem("hg_lang","nb")});
+   const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+   const tag=p.id+"-quizcard-"+view.width;
+   try{
+    await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?hgTest=1#/place/"+p.id,{waitUntil:"domcontentloaded",timeout:90000});
+    await page.waitForFunction(id=>document.getElementById("placeCard")?.dataset.currentPlaceId===id&&document.getElementById("pcFrontCardFlip")?.classList.contains("has-quiz-card")&&document.querySelectorAll("#pcQuizCardContent .pc-rendered-quiz-list li").length===10,p.id,{timeout:90000});
+    const flip=page.locator("#pcFrontCardFlip");await flip.scrollIntoViewIfNeeded();await flip.click();
+    await page.waitForFunction(()=>document.getElementById("pcFrontCardFlip")?.classList.contains("is-flipped"),null,{timeout:10000});
+    const verify=async rootSelector=>{
+     const observed=await page.locator(rootSelector).evaluate(el=>({title:el.querySelector("h3")?.textContent.trim(),questions:[...el.querySelectorAll(".pc-rendered-quiz-list li")].map(li=>({question:li.firstChild?.textContent.trim(),options:li.querySelector(".pc-rendered-quiz-options")?.textContent.trim()})),key:el.querySelector(".pc-rendered-quiz-answer-key")?.textContent.trim()}));
+     assert.equal(observed.title,card.title);assert.equal(observed.questions.length,10);
+     for(let i=0;i<10;i++){const q=card.questions[i];assert.equal(observed.questions[i].question,q.question);assert.equal(observed.questions[i].options,q.options.map((o,j)=>"ABCD"[j]+") "+o).join(" · "));assert.ok(observed.key.includes(q.number+". "+q.answer),"answer key "+q.number)}
+     return observed;
+    };
+    screen.observed=await verify("#pcQuizCardContent");
+    await page.locator("#pcQuizExpandBtn").click();await page.locator("#pcQuizExpanded").waitFor({state:"visible"});
+    await verify("#pcQuizExpandedContent");await page.screenshot({path:path.join(out,tag+".png"),fullPage:false});
+    await page.locator("#pcQuizExpandedClose").click();await page.locator("#pcQuizExpanded").waitFor({state:"hidden"});
+    await flip.click();await page.waitForFunction(()=>!document.getElementById("pcFrontCardFlip")?.classList.contains("is-flipped"),null,{timeout:10000});
+    assert.equal(errors.length,0,errors.join("; "));screen.passed=true;
+   }catch(e){screen.error=e.stack||String(e);screen.pageErrors=errors;await page.screenshot({path:path.join(out,tag+"-failure.png"),fullPage:false}).catch(()=>{})}
+   finally{await context.close()}
+  }
+ }
+ report.quizCardPagesPassed=report.quizCardPages.length===7&&report.quizCardPages.every(p=>p.screens.length===3&&p.screens.every(s=>s.passed));
+ assert.ok(report.quizCardPagesPassed,"QuizCard browser evidence incomplete; inspect result.json");
  report.fagverkPages=[];
  for(const p of [place,...targets.map(t=>t.place)]){
   const fv=p.fagverk;
@@ -329,7 +391,8 @@ finally{
  if(browser)await browser.close();
  if(server)await new Promise(resolve=>server.close(resolve));
  for(const [f,bytes] of backups)fs.writeFileSync(path.join(root,f),bytes);
- report.sourceRestored=[...backups].every(([f,bytes])=>fs.readFileSync(path.join(root,f)).equals(bytes));
+ for(const f of created)fs.rmSync(f,{force:true});
+ report.sourceRestored=[...backups].every(([f,bytes])=>fs.readFileSync(path.join(root,f)).equals(bytes))&&[...created].every(f=>!fs.existsSync(f));
  if(!report.sourceRestored)process.exitCode=1;
  fs.writeFileSync(path.join(out,"result.json"),JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify(report,null,2));
