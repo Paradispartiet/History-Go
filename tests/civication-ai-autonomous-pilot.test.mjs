@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -1407,4 +1407,27 @@ test('9D-24 maintenance decisions and social history survive reload mid-outing',
  const s=advanceTo(maintenanceFixture(),22*1440+480),a=advanceTo(s,23*1440+600);
  const b=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,23*1440+550))),23*1440+600);
  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.culture,b.culture);assert.deepEqual(a.economy,b.economy);
+});
+
+test('9D-24 six actual independent meeting days and mutual trust derive close friendship',()=>{
+ const s=maintenanceFixture(3,(c,p)=>{
+  for(const a of Object.values(c.agents))a.balanceOre=300000;
+  for(let d=24;d<=26;d++)c.catalog['maintenance:'+d]={...c.catalog['maintenance:23'],id:'maintenance:'+d,startMinute:d*1440+660};
+ });
+ const t=advanceTo(s,26*1440+840),r=friendshipMaintenanceNetwork(t,'npc:1')[0];
+ assert.ok(r.completedIndependentDays>=6);assert.ok(r.mutualTrust>=.6);assert.equal(r.status,'close-friendship');
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-24 overdue contact priority favors the less recently seen acquaintance without inventing trust',()=>{
+ const s=advanceTo(quietMaintenance(),30*1440+360);
+ // Fixture-only history for a second independent acquaintance.
+ for(const [a,b] of [['npc:1','npc:0'],['npc:0','npc:1']]){
+  s.social.edges[JSON.stringify([a,b])]={from:a,to:b,events:[
+   {id:'other-intro',kind:'friend-introduction',minute:23*1440+450,step:.08},
+   ...[24,25,26,27,28].map(d=>({id:'other:'+d,kind:'independent-meeting',minute:d*1440+450,step:.08}))
+  ]};
+ }
+ assert.ok(relationship(s,'npc:1','npc:0').trust>relationship(s,'npc:1','npc:2').trust);
+ assert.ok(maintenancePriority(s,'npc:1','npc:2')>maintenancePriority(s,'npc:1','npc:0'));
+ assert.equal(friendshipMaintenanceNetwork(s,'npc:1').find(r=>r.partnerId==='npc:2').contactDue,true);
 });
