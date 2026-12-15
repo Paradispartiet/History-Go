@@ -105,3 +105,29 @@ body[data-nature-kind="fauna"] .ne-photo.ne-art-transparent-stage{background:#00
 body[data-nature-kind="fauna"] .ne-detail-artwork.ne-art-transparent-stage{background:#000!important}
 body[data-nature-kind="fauna"] .ne-dialog-image.ne-transparent-art{background:transparent!important;object-fit:contain!important}
 body[data-nature-kind="fauna"] .ne-art-transparent-stage .ne-image-fallback{font-size:12px;color:#d6dbd6;text-align:center;background:#000}
+
+/* Finn Fauna: expandable species atlas, independent of browser Fullscreen API. */
+body[data-nature-kind="fauna"] .ne-detail-controls{display:flex;justify-content:flex-end;align-items:center;gap:10px;position:sticky;top:0;z-index:2;background:#121512;padding:5px 0 10px}
+body[data-nature-kind="fauna"] .ne-detail-controls .ne-close{float:none;flex:0 0 44px;height:44px}
+.ne-expand{min-height:44px;padding:9px 14px;border:1px solid #526457;border-radius:10px;background:#203028;color:#f3f7f4;font-weight:750}
+.ne-card-open{font-size:11px;color:#bdcbbd;margin-top:4px}
+body[data-nature-kind="fauna"] .ne-detail-kicker{font-size:11px;letter-spacing:.12em;font-weight:800;color:#d8d5a2}
+body[data-nature-kind="fauna"] .ne-dialog h2{margin-right:0}
+body[data-nature-kind="fauna"] .ne-expanded{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain}
+body[data-nature-kind="fauna"] .ne-expanded #natureDetails{max-width:1440px;margin:0 auto}
+body[data-nature-kind="fauna"] .ne-expanded .ne-detail-controls{max-width:1440px;margin:auto}
+body[data-nature-kind="fauna"] .ne-expanded .ne-dialog-image{width:100%;height:clamp(190px,42vh,460px);max-height:none;aspect-ratio:auto;object-fit:contain;margin:0}
+body[data-nature-kind="fauna"] .ne-expanded .ne-detail-artwork{background:#080908;border-radius:16px;padding:10px}
+body[data-nature-kind="fauna"] .ne-expanded .ne-fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+body[data-nature-kind="fauna"] .ne-expanded .ne-fact-grid .ne-detail-section{min-width:0;overflow-wrap:anywhere;background:#18241e;border:1px solid #3b5043;border-radius:14px;padding:18px;margin:0}
+body[data-nature-kind="fauna"] .ne-expanded .ne-fact-grid .ne-detail-section h3{color:#d9e4d4;font-size:16px}
+body[data-nature-kind="fauna"] .ne-expanded .ne-fact-grid .ne-detail-section p{margin:0}
+@media(max-width:520px){body[data-nature-kind="fauna"] .ne-expanded .ne-fact-grid{grid-template-columns:1fr}}
+
+.ne-practice-options{display:grid;gap:8px;margin:12px 0}
+.ne-practice-option{text-align:left;min-height:44px;padding:10px 12px;border:1px solid #506258;border-radius:9px;background:#202c25;color:#f4f7f4;overflow-wrap:anywhere}
+.ne-practice-option[aria-pressed=true]{border-color:#e7d247;background:#30392b}
+.ne-practice-feedback{min-height:2.8em}
+.ne-practice-feedback.ne-practice-correct{color:#a9e6aa;font-weight:700}
+
+.ne-metrics{display:grid;gap:12px;margin:12px 0}.ne-metric{display:grid;gap:3px}.ne-metric-label{font-size:12px;color:#b8c9b9}.ne-metric strong{font-size:clamp(15px,2.2vw,20px);line-height:1.3}.ne-fact-source{display:block;margin-top:12px;font-size:12px;text-underline-offset:3px}.ne-redlist-code{display:inline-block;padding:6px 10px;margin:4px 8px 12px 0;border:1px solid currentColor;border-radius:7px;font-weight:850}.ne-redlist-nt{color:#f2ce7f}.ne-redlist-lc{color:#a5e2aa}
