@@ -353,3 +353,35 @@ export function introductionNetwork(s,id){
   return [{partnerId:other,introducedAt:Math.min(...events.map(e=>e.minute)),trust:relationship(s,id,other).trust,status:'introduced-acquaintance'}];
  });
 }
+
+// 9D-23: new acquaintances may independently meet on subsequent days. A
+// completed introduction is necessary; the original host need not be present.
+export function independentMeetEligible(s,a,b,minute=s.calendar.minute){
+ requireSocial(s);
+ if(a===b||!enabled(s.profiles[a])||!enabled(s.profiles[b])||!unblocked(s,a,b))return false;
+ if(![a,b].every(id=>s.profiles[id].culturePolicy?.independentMeetings===true))return false;
+ const day=Math.floor(minute/DAY),prior=sharedEvidence(s,a,b,'friend-introduction',minute);
+ return prior.some(e=>Math.floor(e.minute/DAY)<day)&&!sharedEvidence(s,a,b,'independent-meeting',minute).some(e=>Math.floor(e.minute/DAY)===day);
+}
+export function independentSocialNetwork(s,id){
+ requireSocial(s);
+ if(!enabled(s.profiles[id])||s.profiles[id].culturePolicy?.independentMeetings!==true)return [];
+ return Object.keys(s.profiles).filter(other=>other!==id&&enabled(s.profiles[other])&&s.profiles[other].culturePolicy?.independentMeetings===true&&unblocked(s,id,other)).sort(cmp).flatMap(other=>{
+  const introduced=sharedEvidence(s,id,other,'friend-introduction');
+  if(!introduced.length)return [];
+  const meetings=sharedEvidence(s,id,other,'independent-meeting'),days=new Set(meetings.map(e=>Math.floor(e.minute/DAY))).size;
+  const mutualTrust=Math.min(relationship(s,id,other).trust,relationship(s,other,id).trust);
+  return [{partnerId:other,completedIndependentDays:days,mutualTrust,status:days>=3&&mutualTrust>=.3?'developing-friendship':days?'independent-acquaintance':'introduced-acquaintance'}];
+ });
+}
+export function observeIndependentMeeting(s,q,b,finish){
+ requireSocial(s);
+ const e=s.calendar.catalog[b.eventId];
+ if(e?.syntheticIndependentMeeting!==true||e.kind!=='culture'||q.status!=='accepted'||b.status!=='completed'||q.id!==b.id||q.eventId!==b.eventId||b.members.length!==2||q.members.length!==2||!q.members.every(id=>q.approvals.includes(id)&&b.members.includes(id))||!Number.isSafeInteger(finish)||finish>s.calendar.minute||finish<b.end)return;
+ const [a,z]=b.members;
+ if(!independentMeetEligible(s,a,z,q.minute)||!b.members.every(id=>s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===b.end)))return;
+ if(!(q.componentIds??[b.id]).every(id=>s.calendar.bookings.some(x=>x.id===id&&x.status==='completed')))return;
+ if(sharedEvidence(s,a,z,'independent-meeting').some(e=>e.id===b.id))return;
+ workplaceEvidence(s,a,z,b.id,finish,'independent-meeting');
+ for(const [from,to] of [[a,z],[z,a]])s.calendar.agents[from].memory.push({eventId:JSON.stringify([b.id,from,'independent-meeting']),minute:finish,kind:'independent-meeting',partnerId:to,placeId:e.placeId,outcome:'completed'});
+}
