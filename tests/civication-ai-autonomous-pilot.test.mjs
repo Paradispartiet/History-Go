@@ -1785,3 +1785,69 @@ test('9D-28 108 adults complete 54 support tasks and reconcile separate care rol
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),64800);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
+
+function foodSupportFixture(count=2,mutate=()=>{}){
+ return familySupportFixture(count,(c,p)=>{
+  for(let i=0;i<count;i++){
+   const id='npc:'+i,q=p[id];
+   q.pantryPolicy={synthetic:true,openingStock:{grain:i%2?5:1},maxUnits:8,reorderUnits:0,maxTripOre:1000,dailyBudgetOre:1000};
+   q.cookingPolicy={synthetic:true,initialSkill:10,skillGain:1,shelfLifeMinutes:{grain:i%2?720:1440}};
+   q.familyPolicy.support.foodSharing={synthetic:true,minRetainedUnits:2,maxDailyGiftUnits:2};
+   if(i%2===0&&i+1<count)Object.assign(c.catalog['family:'+Math.floor(i/2)].familySupport,{task:'food-delivery',foodUnits:{grain:2},foodTags:['grain']});
+  }
+  mutate(c,p);
+ });
+}
+const transfers=(s,id)=>s.calendar.agents[id].memory.filter(m=>m.kind==='family-food-transfer');
+test('9D-29 actual food delivery moves dated lots without creating stock or cash',()=>{
+ const t=advancePilot(foodSupportFixture(),480),h='npc:1',r='npc:0';
+ assert.equal(supportBookings(t).length,1);
+ assert.equal(t.profiles[h].pantry.stock.grain,3);assert.equal(t.profiles[r].pantry.stock.grain,3);
+ assert.equal(transfers(t,h).length,1);assert.equal(transfers(t,r).length,1);
+ assert.equal(transfers(t,h)[0].role,'donor');assert.equal(transfers(t,r)[0].role,'recipient');
+ assert.deepEqual(transfers(t,r)[0].lots,[{ingredient:'grain',units:2,expires:1080}]);
+ assert.equal(reconcileEconomy(t,h).spentOre,1200);assert.equal(reconcileEconomy(t,r).spentOre,0);
+ assert.ok([h,r].every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-29 food is not transferred during reservation or outward travel',()=>{
+ const t=advancePilot(foodSupportFixture(),430);
+ assert.equal(t.profiles['npc:1'].pantry.stock.grain,5);assert.equal(t.profiles['npc:0'].pantry.stock.grain,1);
+ assert.equal(transfers(t,'npc:1').length,0);
+});
+test('9D-29 retained stock, daily cap, expiry, capacity, preference and mutual permission prevent invalid gifts',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].familyPolicy.support.foodSharing.minRetainedUnits=4;},
+  (_c,p)=>{p['npc:1'].familyPolicy.support.foodSharing.maxDailyGiftUnits=1;},
+  (_c,p)=>{p['npc:1'].cookingPolicy.shelfLifeMinutes.grain=90;},
+  (_c,p)=>{p['npc:0'].pantryPolicy.maxUnits=2;},
+  (_c,p)=>{p['npc:0'].mealRhythm.avoidTags=['grain'];},
+  (_c,p)=>{delete p['npc:0'].familyPolicy.support.foodSharing;},
+  c=>{c.catalog['family:0'].familySupport.foodUnits={unknown:1};}
+ ]){
+  const t=advancePilot(foodSupportFixture(2,mutate),480);
+  assert.equal(supportBookings(t).length,0);assert.equal(transfers(t,'npc:1').length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-29 gifted inventory retains original expiry instead of resetting shelf life',()=>{
+ const t=advancePilot(foodSupportFixture(),480),u=advancePilot(t,1080);
+ assert.equal(u.profiles['npc:0'].cooking.wastedUnits,2);
+ assert.equal(u.profiles['npc:0'].pantry.stock.grain,1);
+ assert.equal(u.profiles['npc:1'].cooking.wastedUnits,3);
+});
+test('9D-29 gift replay across travel and delivery keeps both inventories and accounts identical',()=>{
+ const s=foodSupportFixture(),a=advancePilot(s,480);
+ for(const minute of [410,430,460]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),480);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+  for(const id of Object.keys(a.profiles)){assert.deepEqual(a.profiles[id].pantry,b.profiles[id].pantry);assert.deepEqual(a.profiles[id].cooking,b.profiles[id].cooking);}
+ }
+});
+test('9D-29 108 adults transfer 108 existing food units through 54 completed deliveries',()=>{
+ const t=advancePilot(foodSupportFixture(108),480),ids=Object.keys(t.profiles);
+ assert.equal(supportBookings(t).filter(b=>b.status==='completed').length,54);
+ assert.equal(ids.reduce((n,id)=>n+t.profiles[id].pantry.stock.grain,0),324);
+ assert.equal(ids.filter(id=>transfers(t,id).length===1).length,108);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),64800);
+});
