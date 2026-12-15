@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {relationship} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -488,4 +488,55 @@ test('9D-11 reciprocal hosting history wins over trust alone when no tradition i
  const t=advancePilot(s,s.calendar.minute+120);
  assert.ok(t.calendar.bookings[0].members.includes(guest));
  assert.ok(!t.calendar.bookings[0].members.includes(alt));
+});
+
+test('9D-13 weekly view counts grocery debits once and prepaid meals at zero cash cost',()=>{
+ const t=advancePilot(pantryFixture().state,1260),before=JSON.stringify(t),r=gastronomicWeek(t,'npc:0',{weeklyBudgetOre:20000});
+ assert.equal(r.days.length,7);assert.equal(r.totals.completedMeals,3);assert.equal(r.totals.completedShopping,1);
+ assert.equal(r.totals.spentOre,7000);assert.equal(r.totals.foodOre,6000);assert.equal(r.totals.transportOre,1000);
+ assert.equal(r.budget.remainingOre,13000);assert.equal(r.budget.currentBalanceOre,43000);assert.equal(r.pantry.grain,1);
+ assert.deepEqual(r.days[0].mealWindows.map(m=>m.status),['completed','completed','completed']);
+ assert.ok(r.days.slice(1).every(d=>d.activities.length===0&&d.mealWindows.every(m=>m.status==='possible')));
+ assert.equal(JSON.stringify(t),before);assert.equal(reconcileEconomy(t,'npc:0').spentOre,r.totals.spentOre);
+});
+test('9D-13 active and reserved legs distinguish paid from committed funds during a grocery trip',()=>{
+ const t=advancePilot(pantryFixture().state,495),r=gastronomicWeek(t,'npc:0',{weeklyBudgetOre:10000});
+ assert.equal(r.totals.spentOre,6500);assert.equal(r.totals.reservedOre,500);assert.equal(r.budget.remainingOre,3000);
+ assert.equal(r.totals.completedShopping,0);assert.equal(r.days[0].activities.find(a=>a.kind==='grocery').status,'active');
+ assert.equal(r.budget.allPendingOre,500);assert.equal(r.budget.uncommittedBalanceOre,43000);
+ const u=advancePilot(t,1260),v=gastronomicWeek(u,'npc:0');
+ assert.equal(v.totals.spentOre,7000);assert.equal(v.totals.reservedOre,0);assert.equal(v.budget.remainingOre,null);
+});
+test('9D-13 hosted meals appear once for each actor with only personal transport charged',()=>{
+ const t=advancePilot(hostedFixture().state,1080);
+ const a=gastronomicWeek(t,'host:0'),b=gastronomicWeek(t,'guest:0');
+ assert.equal(a.totals.completedMeals,1);assert.equal(b.totals.completedMeals,1);
+ assert.equal(a.totals.spentOre,0);assert.equal(b.totals.spentOre,1000);
+ assert.equal(a.days[0].activities[0].setting,'home');assert.equal(b.days[0].activities[0].setting,'guest-home');
+ assert.deepEqual(b.days[0].activities[0].participants,['host:0']);
+});
+test('9D-13 customary Friday remains possible until a real calendar reservation exists',()=>{
+ const s=traditionFixture(),id='host:0',n=s.calendar.minute;
+ const r=gastronomicWeek(s,id),d=r.days[4].mealWindows.find(m=>m.slot==='dinner');
+ assert.equal(d.status,'possible');assert.equal(d.traditions[0].status,'possible-not-reserved');assert.equal(r.days[4].activities.length,0);
+ const p=advancePilot(s,n+1),q=gastronomicWeek(p,id);
+ assert.equal(q.days[4].mealWindows.find(m=>m.slot==='dinner').status,'reserved');
+ const t=advancePilot(p,n+120),v=gastronomicWeek(t,id);
+ assert.equal(v.days[4].mealWindows.find(m=>m.slot==='dinner').status,'completed');
+});
+test('9D-13 108 weekly household projections reconcile without sharing balances',()=>{
+ const t=advancePilot(pantryFixture(108).state,1260),ids=Object.keys(t.profiles),rows=ids.map(id=>gastronomicWeek(t,id));
+ assert.equal(rows.reduce((n,r)=>n+r.totals.spentOre,0),756000);
+ assert.equal(rows.reduce((n,r)=>n+r.totals.completedMeals,0),324);
+ assert.equal(rows.reduce((n,r)=>n+r.totals.completedShopping,0),108);
+ assert.ok(rows.every(r=>r.totals.spentOre===reconcileEconomy(t,r.actorId).spentOre&&r.days.length===7));
+});
+test('9D-13 invalid actor, week, budget and compacted history fail closed',()=>{
+ const s=pantryFixture().state;
+ assert.throws(()=>gastronomicWeek(s,'unknown'));
+ assert.throws(()=>gastronomicWeek(s,'npc:0',{week:-1}));
+ assert.throws(()=>gastronomicWeek(s,'npc:0',{weeklyBudgetOre:-1}));
+ s.calendar.archive={throughMinute:360};
+ assert.throws(()=>gastronomicWeek(s,'npc:0'));
+ assert.equal(gastronomicWeek(s,'npc:0',{week:1}).totals.spentOre,0);
 });
