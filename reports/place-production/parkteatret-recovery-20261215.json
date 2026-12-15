@@ -8021,5 +8021,270 @@
       "assetsImported": 0
     },
     "next": "Acquire and inspect actual image bytes, resolve independent frontImage and historical license, compare canonical lexical and Knowledge registry, stage legacy factuality/content source and separate quiz migration; run consolidated tests only after materialization."
+  },
+  "phase159": {
+    "date": "2026-12-15",
+    "status": "lexicon_source_schema_staging_and_binary_acquisition_attempt",
+    "baseBlob": "b918be40d1d093631a90a86d48193b1774dc76a2",
+    "lexiconAudit": {
+      "manifestPath": "data/leksikon/sprak/manifest.json",
+      "manifestSha": "eb8dd2ba48fdd0529603ac4dbe41247c488a22eb",
+      "placeFileCount": 120,
+      "parkteatretManifestEntry": false,
+      "neighborPath": "data/leksikon/sprak/places/europe/norway/oslo/olaf_ryes_plass.json",
+      "neighborSha": "0e8ea409bd46468e9b7c41d3aa502fb4172268e3",
+      "neighborTerms": [
+        "Olaf Ryes plass",
+        "Olaf Ryes Plads",
+        "løkke"
+      ],
+      "neighborOverlap": 0,
+      "globalTermsPath": "data/knowledge/terms.generated.json",
+      "globalTermsSha": "44b0fda3f9989c7be9da83d22a74166580fc5aa0",
+      "globalTermsCount": 250,
+      "exactLabelMatches": 0,
+      "subjectRegistryAttempt": "data/knowledge/subjects/musikk/terms.generated.json returned 404; no inference of global absence from missing subject file",
+      "scope": "Exact-label comparison against generated global terms and neighboring language file only; not all 120 language files nor semantic concept registry."
+    },
+    "lexiconStaging": {
+      "schemaPath": "data/leksikon/sprak/schema_v2.json",
+      "schemaSha": "3be2d9177c6e84cb528e6cc967694d2e89cd6da2",
+      "proposedPath": "data/leksikon/sprak/places/europe/norway/oslo/parkteatret.json",
+      "place_id": "parkteatret",
+      "title": "Språkleksikon – Parkteatret",
+      "entries": [
+        {
+          "proposedId": "parkteatret_kinematograf",
+          "term": "kinematograf",
+          "type": "historisk_navn",
+          "meaning": "Historisk betegnelse for tidlige apparater for levende bilder og for lokaler der slike bilder ble vist.",
+          "context": "Parkteatret oppgir at kinoen het Grünerløkkens Kinematograf fra åpningen i 1907.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "PT",
+              "url": "https://www.parkteatret.no/om-parkteateret"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c02",
+            "pt_recovery_c04"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        },
+        {
+          "proposedId": "parkteatret_kinofoaje",
+          "term": "kinofoajé",
+          "type": "bygningsbegrep",
+          "meaning": "Inngangs- og oppholdsrom ved en kinosal.",
+          "context": "Baren ligger i den tidligere kinofoajeen.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "PT",
+              "url": "https://www.parkteatret.no/om-parkteateret"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c14"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        },
+        {
+          "proposedId": "parkteatret_skragulv",
+          "term": "skrågulv",
+          "type": "bygningsbegrep",
+          "meaning": "Gulv som heller i én retning.",
+          "context": "Parkteatret knytter salens karakteristiske gulvhelning til den tidligere kinofunksjonen.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "PT",
+              "url": "https://www.parkteatret.no/om-parkteateret"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c16"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        },
+        {
+          "proposedId": "parkteatret_art_deco",
+          "term": "art deco",
+          "type": "stilbegrep",
+          "meaning": "Stilretning preget blant annet av geometriske former og dekorative mønstre.",
+          "context": "Parkteatret beskriver barens gjenskapte interiør som art deco.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "PT",
+              "url": "https://www.parkteatret.no/om-parkteateret"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c15"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        },
+        {
+          "proposedId": "parkteatret_flutterekko",
+          "term": "flutterekko",
+          "type": "fagbegrep",
+          "meaning": "Raske gjentatte lydrefleksjoner mellom reflekterende flater.",
+          "context": "Kulturrom beskriver refleksjonsproblemet som oppstod da en bar ble fjernet fra konsertsalen.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "KR",
+              "url": "https://kulturrom.no/2025/11/19/parkteatret-scene/"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c32",
+            "pt_recovery_c33"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        },
+        {
+          "proposedId": "parkteatret_lydisolasjon",
+          "term": "lydisolasjon",
+          "type": "fagbegrep",
+          "meaning": "Tiltak som reduserer lydoverføring mellom rom eller til omgivelsene.",
+          "context": "Kulturrom oppgir støtte til forbedret lydisolasjon mot tilgrensende lokaler.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "KR",
+              "url": "https://kulturrom.no/2025/11/19/parkteatret-scene/"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c36"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        },
+        {
+          "proposedId": "parkteatret_ekstranummer",
+          "term": "ekstranummer",
+          "type": "musikkbegrep",
+          "meaning": "Et stykke som fremføres i tillegg til det ordinære konsertprogrammet.",
+          "context": "Orango avsluttet konserten 24. mai 2025 med Freedom Train som ekstranummer.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "ORANGO",
+              "url": "https://norwayrock.net/orango-parkteatret-oslo/"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c55"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        },
+        {
+          "proposedId": "parkteatret_settliste",
+          "term": "settliste",
+          "type": "musikkbegrep",
+          "meaning": "En liste over musikkstykker i et konsertprogram.",
+          "context": "Disharmonis omtale av KØBER-konserten beskriver en settliste med både eldre og nyere låter.",
+          "layer": "language",
+          "linked_to": {
+            "kind": "place",
+            "id": "parkteatret"
+          },
+          "sources": [
+            {
+              "label": "KOBER",
+              "url": "https://www.disharmoni.no/kober-pa-parkteatret/"
+            }
+          ],
+          "claimIds": [
+            "pt_recovery_c106"
+          ],
+          "canonicalTermId": null,
+          "status": "source_context_reviewed_staging_only"
+        }
+      ],
+      "remainingCandidateTerms": [
+        "nyklassisisme",
+        "konsertscene",
+        "romakustikk",
+        "etterklang",
+        "publikumskapasitet",
+        "blandingsoppsett",
+        "konsertprogrammering",
+        "backstage",
+        "aldersgrense",
+        "konsertanmeldelse"
+      ],
+      "sourceContextReadback": [
+        "PT",
+        "KR",
+        "ORANGO",
+        "KOBER"
+      ],
+      "manualStructuralChecks": {
+        "entries": 8,
+        "uniqueProposedIds": 8,
+        "unresolvedClaims": 0,
+        "httpsSources": true
+      },
+      "formalSchemaValidation": false,
+      "canonicalIdsAllocated": 0,
+      "activation": false,
+      "decision": "Stage schema-aligned content with proposed IDs only. No invented dialect ownership. Keep contextual sources distinct from general dictionary definitions; additional lexical authority and semantic registry checks required before canonical source import."
+    },
+    "assets": {
+      "landscape": {
+        "source": "https://commons.wikimedia.org/wiki/File:Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
+        "sourcePageReadback": "Commons metadata reconfirmed; 5568 x 3712, CC BY-SA 4.0, Helge Høifødt",
+        "downloadAttempt": "Container DNS failed; separate download utility failed",
+        "bytesVerified": false,
+        "imported": false
+      },
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Portrett_av_Cliff_A._Moustache_-_ca._1990_-_kunstnerisk_leder_av_Nordic_Black_Theatre_-_Oslo_byarkiv_-_A-10419Ua0079001_(cropped).jpg",
+        "sourcePageReadback": "Commons metadata reconfirmed; 738 x 724, 198256 bytes reported, CC BY-SA 3.0",
+        "bytesVerified": false,
+        "imported": false
+      }
+    },
+    "next": "Continue with actual licensed image bytes when reachable, inspect canonical concept and language sources, materialize complete place and independent quiz package on branch before consolidated testing."
   }
 }
