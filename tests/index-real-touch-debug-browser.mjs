@@ -46,12 +46,24 @@ async function exerciseOverviewLayer(page) {
      api.setMarkerMode(mode);
      api.getMap().jumpTo({center:[10.7522,59.921],zoom,pitch:0,bearing:0});
     },{mode,zoom});
-    await page.waitForFunction(({layer,zoom})=>{
-     const map=window.HGMap.getMap();
-     if(!map.getLayer(layer)||Math.abs(map.getZoom()-zoom)>0.01)return false;
-     try{return map.queryRenderedFeatures(undefined,{layers:[layer]}).some(f=>Boolean(f.properties?.id));}catch{return false;}
-    },{layer,zoom},{timeout:30000});
-    const rendered=await page.evaluate(layer=>window.HGMap.getMap().queryRenderedFeatures(undefined,{layers:[layer]}).length,layer);
+    // setMarkerMode redraws the GeoJSON source asynchronously. Measure only
+    // after its tiles are loaded, and return the successful sample itself:
+    // a separate evaluate can otherwise land in an intervening worker update.
+    const sample=await page.waitForFunction(async ({layer,zoom,mode})=>{
+     const api=window.HGMap,map=api.getMap();
+     const read=()=>{
+      if(api.getMarkerMode()!==mode||!map.getLayer(layer)||Math.abs(map.getZoom()-zoom)>0.01||map.isMoving())return 0;
+      try{
+       if(!map.isSourceLoaded('hg-places'))return 0;
+       return map.queryRenderedFeatures(undefined,{layers:[layer]}).filter(f=>Boolean(f.properties?.id)).length;
+      }catch{return 0;}
+     };
+     if(!read())return false;
+     await new Promise(resolve=>setTimeout(resolve,250));
+     return read()||false;
+    },{layer,zoom,mode},{polling:300,timeout:30000});
+    const rendered=await sample.jsonValue();
+    await sample.dispose();
     assert.ok(rendered>0,'Actual overview rendering in '+mode+' at zoom '+zoom);
     console.log('REAL OVERVIEW '+JSON.stringify({mode,zoom,rendered}));
    }
