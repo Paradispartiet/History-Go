@@ -108,7 +108,10 @@
     "DAG": "https://www.dagsavisen.no/nyheter/frigjorende-teater-i-30-ar/6885746",
     "VISIT": "https://visitlokka.no/parkteatret-lokkas-kulturelle-episenter/",
     "VISIT2": "https://visitlokka.no/thorvalds-byggeklosser/",
-    "SW_NBT": "https://sceneweb.no/nb/organisation/3923/Nordic_Black%20Theatre"
+    "SW_NBT": "https://sceneweb.no/nb/organisation/3923/Nordic_Black%20Theatre",
+    "BOOKING": "https://www.parkteatret.no/booking-utleie",
+    "MUSIKKONTORET": "https://www.musikkontoret.no/artikler/intervju-med-linda-wiken",
+    "PILBUE": "https://norwayrock.net/pil-bue-parkteatret-oslo/"
   },
   "claims": [
     {
@@ -339,6 +342,34 @@
       ],
       "canonicalKnowledgeId": null,
       "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c27",
+      "statement": "Parkteatret oppgir en kapasitet på 500 stående publikummere.",
+      "sourceIds": [
+        "BOOKING",
+        "SW"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c28",
+      "statement": "I intervju med Musikkontoret beskriver Parkteatrets Linda Wiken et program som favner blant annet indie, metal, jazz og standup.",
+      "sourceIds": [
+        "MUSIKKONTORET"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
+    },
+    {
+      "candidateId": "pt_recovery_c29",
+      "statement": "Norway Rock Magazine dokumenterer en konsert med Pil & Bue på Parkteatret.",
+      "sourceIds": [
+        "PILBUE"
+      ],
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "indexed_source_excerpt_reviewed"
     }
   ],
   "questions": [
@@ -352,7 +383,9 @@
         "Kunstgalleri"
       ],
       "correctIndex": 0,
-      "canonicalQuizId": null
+      "canonicalQuizId": null,
+      "legacyReuseCandidateId": "parkteatret_quiz_1",
+      "deduplicationNote": "Same original cinema fact; do not allocate a new ID if existing question is reused."
     },
     {
       "candidateId": "pt_recovery_q02",
@@ -894,6 +927,216 @@
       ],
       "matches": 0,
       "limitation": "Default-branch GitHub search only; absence of results does not prove no canonical records."
+    }
+  },
+  "phase142": {
+    "date": "2026-12-15",
+    "legacyAudit": {
+      "path": "data/quiz/quiz_musikk.json",
+      "manifestPath": "data/quiz/manifest.json",
+      "manifestExactParkteatretHits": 0,
+      "legacyRecords": [
+        {
+          "id": "parkteatret_quiz_1",
+          "categoryId": "musikk",
+          "placeId": "parkteatret",
+          "question": "Hva var Parkteatret før det ble konsertscene?",
+          "options": [
+            "Kino",
+            "Teater",
+            "Danselokale"
+          ],
+          "answer": "Kino"
+        },
+        {
+          "id": "parkteatret_quiz_2",
+          "categoryId": "musikk",
+          "placeId": "parkteatret",
+          "question": "Hvilket år ble Parkteatret oppført som kino?",
+          "options": [
+            "1921",
+            "1913",
+            "1937"
+          ],
+          "answer": "1921"
+        },
+        {
+          "id": "parkteatret_quiz_3",
+          "categoryId": "musikk",
+          "placeId": "parkteatret",
+          "question": "Hvem sto for ombyggingen av Parkteatret til kulturhus på 2000-tallet?",
+          "options": [
+            "LPO arkitekter",
+            "Snøhetta",
+            "Dyrø & Moen"
+          ],
+          "answer": "LPO arkitekter"
+        },
+        {
+          "id": "parkteatret_quiz_4",
+          "categoryId": "musikk",
+          "placeId": "parkteatret",
+          "question": "Hva er kapasiteten på konsertsalen i Parkteatret?",
+          "options": [
+            "Omtrent 500",
+            "Omtrent 700",
+            "Omtrent 300"
+          ],
+          "answer": "Omtrent 500"
+        },
+        {
+          "id": "parkteatret_quiz_5",
+          "categoryId": "musikk",
+          "placeId": "parkteatret",
+          "question": "Hvilken kjent internasjonal artist har opptrådt på Parkteatret i nyere tid?",
+          "options": [
+            "Adele",
+            "Billie Eilish",
+            "Bon Iver"
+          ],
+          "answer": "Billie Eilish"
+        }
+      ],
+      "decisions": [
+        {
+          "id": "parkteatret_quiz_1",
+          "action": "retain",
+          "claimIds": [
+            "pt_recovery_c02"
+          ],
+          "duplicateCandidate": "pt_recovery_q01"
+        },
+        {
+          "id": "parkteatret_quiz_2",
+          "action": "revise_existing_id",
+          "claimIds": [
+            "pt_recovery_c02"
+          ],
+          "proposed": {
+            "question": "Når åpnet kinoen som senere ble Parkteatret?",
+            "options": [
+              "1907",
+              "1921",
+              "1937"
+            ],
+            "answer": "1907"
+          },
+          "reason": "Venue and Oslo Byleksikon agree on cinema opening in 1907; original building erection is not the same question."
+        },
+        {
+          "id": "parkteatret_quiz_3",
+          "action": "hold_unverified",
+          "reason": "No direct evidence for LPO attribution; historic Glosimodt question refers to another project and cannot be substituted as equivalent."
+        },
+        {
+          "id": "parkteatret_quiz_4",
+          "action": "clarify_existing_id",
+          "claimIds": [
+            "pt_recovery_c27"
+          ],
+          "proposed": {
+            "question": "Hvor mange stående publikummere oppgir Parkteatret at salen har plass til?",
+            "options": [
+              "500",
+              "700",
+              "300"
+            ],
+            "answer": "500"
+          }
+        },
+        {
+          "id": "parkteatret_quiz_5",
+          "action": "hold_unverified",
+          "reason": "Search does not establish Billie Eilish at Parkteatret. Other documented concerts are distinct claims, not equivalent replacements."
+        }
+      ],
+      "otherLegacyMention": "vulkan_quiz_5 is a distractor mention, not a Parkteatret quiz.",
+      "canonicalKnowledgeStatus": "unresolved; no IDs assigned",
+      "note": "No canonical quiz files modified; revisions staged for Knowledge synchronization."
+    },
+    "fagverk": {
+      "schemaCandidate": "history_go_place_fagverk_v2",
+      "level": "standard",
+      "status": "draft_not_integrated",
+      "subject_ids": [
+        "musikk"
+      ],
+      "emne_ids": [
+        "em_musikk_scene_klubb_livekultur",
+        "em_musikk_rom_akustikk_lydlandskap",
+        "em_musikk_publikum_fellesskap"
+      ],
+      "intro": "Parkteatret gir et konkret utgangspunkt for å studere hvordan et historisk publikumsrom blir en moderne konsertscene. Bygningens tidligere funksjon, programmering og romlige rammer må undersøkes med forskjellige kilder.",
+      "article": [
+        {
+          "text": "Kinoen åpnet i 1907 og inngikk fra 1926 i Oslo Kinematografer. Etter kinonedleggelsen i 1991 tok Nordic Black Theatre i bruk lokalet. I 2002 ble det etablert ny scenevirksomhet. Dette er et eksempel på hvordan ulike kulturinstitusjoner kan bruke det samme rommet uten å være samme organisasjon.",
+          "claimIds": [
+            "pt_recovery_c02",
+            "pt_recovery_c07",
+            "pt_recovery_c08",
+            "pt_recovery_c11",
+            "pt_recovery_c13"
+          ]
+        },
+        {
+          "text": "Den tidligere kinoens skrå gulv og foajé viser hvordan rom for filmvisning har fått nye funksjoner. Parkteatret oppgir plass til 500 stående. Kapasitet beskriver ett arrangementsoppsett, men sier ikke alene hvordan lyden oppleves. Akustikk må undersøkes med egne observasjoner eller målinger.",
+          "claimIds": [
+            "pt_recovery_c14",
+            "pt_recovery_c16",
+            "pt_recovery_c27"
+          ]
+        },
+        {
+          "text": "I et intervju beskriver Linda Wiken en bred programprofil med blant annet indie, metal og jazz. En dokumentert konsert med Pil & Bue viser hvordan et slikt program kan undersøkes gjennom en konkret opptreden. Et enkelt arrangement viser ikke hele scenens sjangerprofil; sammenligning av flere daterte programmer kan gi et bedre grunnlag.",
+          "claimIds": [
+            "pt_recovery_c28",
+            "pt_recovery_c29"
+          ]
+        }
+      ],
+      "lenses": [
+        {
+          "emne_id": "em_musikk_scene_klubb_livekultur",
+          "title": "Scene og program",
+          "prompt": "Hvordan kan et konsertprogram vise scenens rolle i musikklivet?",
+          "evidence": "Sammenlign dokumenterte programmer og konsertanmeldelser; skill planlagt fra gjennomført."
+        },
+        {
+          "emne_id": "em_musikk_rom_akustikk_lydlandskap",
+          "title": "Rommet som ramme",
+          "prompt": "Hvordan kan et tidligere kinorom påvirke en konsertopplevelse?",
+          "evidence": "Skill observerbar gulvhelning og publikumskapasitet fra akustiske målinger."
+        },
+        {
+          "emne_id": "em_musikk_publikum_fellesskap",
+          "title": "Publikum og institusjon",
+          "prompt": "Hvordan endrer rommets funksjon seg mellom kino, teater og konsert?",
+          "evidence": "Bruk dokumenterte historiske funksjoner og daterte observasjoner av arrangementer."
+        }
+      ],
+      "guiding_questions": [
+        "Hvilke spor etter kinodriften kan observeres i lokalet?",
+        "Hva forteller ståkapasiteten, og hva forteller den ikke?",
+        "Hvordan skiller du planlagte konserter fra dokumenterte opptredener?",
+        "Hvilke kilder viser programbredde, og hvilke viser en enkelt konsert?",
+        "Hva endres når en kulturinstitusjon overtar et eksisterende publikumsrom?"
+      ],
+      "concepts": [
+        "konsertscene",
+        "programmering",
+        "akustikk",
+        "publikumskapasitet",
+        "scenehistorie"
+      ],
+      "sourceIds": [
+        "OBL",
+        "PT",
+        "SW",
+        "BOOKING",
+        "MUSIKKONTORET",
+        "PILBUE"
+      ],
+      "note": "Three emne IDs verified against canonical music topic file; full fag package and chapter IDs pending. Article claim mapping is draft, not final schema."
     }
   }
 }
