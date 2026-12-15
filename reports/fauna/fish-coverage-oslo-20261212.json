@@ -1,0 +1,397 @@
+{
+  "schema": "fish-coverage-audit-candidate-v1",
+  "date": "2026-12-12",
+  "scope": "Oslo pilot, not exhaustive national inventory",
+  "runtime_baseline": {
+    "unique_fauna_ids": 446,
+    "approved_originals": 82,
+    "identified_fish_ids": 20,
+    "approved_fish_originals": 0,
+    "shard_blob_shas": [
+      "83c05953e71b8d96b8f3f0729ecdaf4af6e91719",
+      "64b98f44d3e1409f9eb351241a6bf9050d4dbc45",
+      "fd0ebcb3983b15f34a7ad2ddfa69e9494d8c18ae"
+    ],
+    "fish_filter": "Actinopterygii, Holocephali, Elasmobranchii and known fish families"
+  },
+  "counts": {
+    "distinct_species": 25,
+    "existing_runtime_species": 8,
+    "missing_runtime_species": 17,
+    "location_evidence_rows": 26,
+    "published_species": 0,
+    "published_links": 0,
+    "approved_images_added": 0
+  },
+  "sources": {
+    "trawl": {
+      "url": "https://indreoslofjord.no/nyhet/fiskesamfunn-indre-oslofjord-toktrapport-mai-2026/",
+      "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+      "date": "2026-05-04",
+      "kind": "documented_survey_catch",
+      "depth_m": [
+        90,
+        105
+      ]
+    },
+    "bogstad": {
+      "url": "https://www.ofa.no/sak/utlan-av-utstyr-til-isfiske/",
+      "location": "Bogstadvannet",
+      "kind": "local_fisheries_authority_species_statement"
+    },
+    "akerselva": {
+      "url": "https://www.ofa.no/generelle-fiskeregler/fiskeregler-for-akerselva/",
+      "location": "Akerselva, sjøen til Øvre Foss",
+      "kind": "local_fisheries_authority_species_statement"
+    },
+    "strandnot": {
+      "url": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2023-13",
+      "location": "Indre Oslofjord",
+      "year": 2022,
+      "kind": "documented_survey_catch"
+    },
+    "berggylte": {
+      "url": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2023-13",
+      "location": "Indre Oslofjord",
+      "kind": "historical_survey_series",
+      "note": "Historical presence; not a claim of capture in the most recent survey."
+    }
+  },
+  "species": [
+    {
+      "name": "Torsk",
+      "scientific_name": "Gadus morhua",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Hyse",
+      "scientific_name": "Melanogrammus aeglefinus",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Hvitting",
+      "scientific_name": "Merlangius merlangus",
+      "runtime_id": "emne_fauna_hvitting",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Sypike",
+      "scientific_name": "Trisopterus minutus",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Øyepål",
+      "scientific_name": "Trisopterus esmarkii",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Sølvtorsk",
+      "scientific_name": "Gadiculus argenteus",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Gapeflyndre",
+      "scientific_name": "Hippoglossoides platessoides",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Rødspette",
+      "scientific_name": "Pleuronectes platessa",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Småflekket rødhai",
+      "scientific_name": "Scyliorhinus canicula",
+      "runtime_id": "emne_fauna_smaaflekket_rodhai",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Sei",
+      "scientific_name": "Pollachius virens",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Brisling",
+      "scientific_name": "Sprattus sprattus",
+      "runtime_id": "emne_fauna_brisling",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Sild",
+      "scientific_name": "Clupea harengus",
+      "runtime_id": "emne_fauna_sild",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "trawl",
+          "location": "Midtmeie, Vestfjorden, indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Abbor",
+      "scientific_name": "Perca fluviatilis",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "bogstad",
+          "location": "Bogstadvannet",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Gjedde",
+      "scientific_name": "Esox lucius",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "bogstad",
+          "location": "Bogstadvannet",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Ørret",
+      "scientific_name": "Salmo trutta",
+      "runtime_id": "emne_fauna_orret",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "bogstad",
+          "location": "Bogstadvannet",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        },
+        {
+          "source": "akerselva",
+          "location": "Akerselva, sjøen til Øvre Foss",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Mort",
+      "scientific_name": "Rutilus rutilus",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "bogstad",
+          "location": "Bogstadvannet",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Suter",
+      "scientific_name": "Tinca tinca",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "bogstad",
+          "location": "Bogstadvannet",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Sørv",
+      "scientific_name": "Scardinius erythrophthalmus",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "bogstad",
+          "location": "Bogstadvannet",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Laks",
+      "scientific_name": "Salmo salar",
+      "runtime_id": "emne_fauna_laks",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "akerselva",
+          "location": "Akerselva, sjøen til Øvre Foss",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Makrell",
+      "scientific_name": "Scomber scombrus",
+      "runtime_id": "emne_fauna_makrell",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "strandnot",
+          "location": "Indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Bergnebb",
+      "scientific_name": "Ctenolabrus rupestris",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "strandnot",
+          "location": "Indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Grønngylt",
+      "scientific_name": "Symphodus melops",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "strandnot",
+          "location": "Indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Skrubbe",
+      "scientific_name": "Platichthys flesus",
+      "runtime_id": "emne_fauna_skrubbe",
+      "proposed_action": "review_location_link",
+      "location_evidence": [
+        {
+          "source": "strandnot",
+          "location": "Indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Slettvar",
+      "scientific_name": "Scophthalmus rhombus",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "strandnot",
+          "location": "Indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    },
+    {
+      "name": "Berggylte",
+      "scientific_name": "Labrus bergylta",
+      "runtime_id": null,
+      "proposed_action": "review_new_species_and_location_link",
+      "location_evidence": [
+        {
+          "source": "berggylte",
+          "location": "Indre Oslofjord",
+          "activation_status": "pending_canonical_place_id_and_existing_link_check"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Runtime absence is not proof of absence in every source file or unmerged branch. Check source taxonomy, aliases, canonical place IDs and existing links before activation.",
+    "Location evidence describes named waters or survey areas, not exact map points or guaranteed present-day presence.",
+    "No new species cards, quizzes, runtime edits or image approvals in this audit. Preserve all existing candidates, including glassvar V1/V2."
+  ]
+}

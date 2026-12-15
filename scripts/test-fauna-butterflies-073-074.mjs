@@ -9,8 +9,13 @@ const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,82);
 const source=json("data/natur/fauna/sommerfugler_oslo.json");assert.equal(source.length,11);
 const runtime=json("data/runtime/nature-all.json").groups.fauna.flatMap(json);
 const flat=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flat(x.items):[x]);
-assert.equal(flat(runtime).length,446);
-assert.equal(new Set(flat(runtime).map(x=>x.id)).size,446);
+const runtimeRows=flat(runtime);
+const manifestRows=flat(json("data/natur/fauna/manifest.json").files.flatMap(p=>json("data/natur/fauna/"+p)));
+const runtimeIds=new Set(runtimeRows.map(x=>x.id));
+const canonicalIds=new Set(manifestRows.map(x=>x.id));
+assert.ok(canonicalIds.size>=446,"Original fauna coverage must be preserved");
+assert.equal(runtimeRows.length,runtimeIds.size,"Duplicate runtime species");
+assert.deepEqual([...runtimeIds].sort(),[...canonicalIds].sort(),"Runtime and canonical fauna IDs must match");
 const legacy=json("data/natur/fauna/insekter_sommerfugler_og_larver.json")[0].items;
 for(const [n,slug,latin,sha] of [
  [73,"neslesommerfugl","Aglais urticae","f2f68520b12f3c9241f0f2883723304fd57d4dd6"],
