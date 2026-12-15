@@ -280,3 +280,32 @@ export function planColleagueDinners(s){
   }
  }
 }
+
+// 9D-21: historical coworker connections survive a change of workplace.
+// Both directions must attest to the same prior completed encounters.
+function sharedEvidence(s,a,b,kind,minute=s.calendar.minute){
+ const other=new Set((s.social.edges[pair(b,a)]?.events??[]).filter(e=>e.kind===kind).map(e=>JSON.stringify([e.id,e.minute])));
+ return (s.social.edges[pair(a,b)]?.events??[]).filter(e=>e.kind===kind&&Number.isSafeInteger(e.minute)&&e.minute>=0&&e.minute<=minute&&other.has(JSON.stringify([e.id,e.minute])));
+}
+export function colleagueLeisureEligible(s,a,b){
+ requireSocial(s);
+ if(a===b||!enabled(s.profiles[a])||!enabled(s.profiles[b]))return false;
+ const p=s.profiles[a],q=s.profiles[b];
+ return p.culturePolicy?.coworkerLeisure===true&&q.culturePolicy?.coworkerLeisure===true&&!p.socialPolicy.blockedIds.includes(b)&&!q.socialPolicy.blockedIds.includes(a)&&sharedEvidence(s,a,b,'coworker').length>0&&sharedEvidence(s,a,b,'colleague-dinner').length>0;
+}
+export function colleagueLeisureNetwork(s,id){
+ requireSocial(s);
+ return Object.keys(s.profiles).filter(other=>colleagueLeisureEligible(s,id,other)).sort(cmp).map(other=>{
+  const dinners=sharedEvidence(s,id,other,'colleague-dinner'),leisure=sharedEvidence(s,id,other,'colleague-leisure');
+  return {partnerId:other,currentCoworker:!!coworkers(s,id,other),completedDinnerDays:new Set(dinners.map(e=>Math.floor(e.minute/DAY))).size,completedLeisureDays:new Set(leisure.map(e=>Math.floor(e.minute/DAY))).size,trust:relationship(s,id,other).trust,status:leisure.length?'outside-work-connection':'established-acquaintance'};
+ });
+}
+export function observeColleagueLeisure(s,q,b,finish){
+ requireSocial(s);
+ const e=s.calendar.catalog[b.eventId];
+ if(e?.syntheticCoworkerLeisure!==true||e.kind!=='culture'||q.status!=='accepted'||b.status!=='completed'||q.id!==b.id||q.eventId!==b.eventId||b.members.length!==2||q.members.length!==2||!q.members.every(id=>q.approvals.includes(id)&&b.members.includes(id))||!Number.isSafeInteger(finish)||finish>b.end&&e.syntheticEvening!==true||finish>s.calendar.minute||finish<b.end)return;
+ const [a,z]=b.members;
+ if(!colleagueLeisureEligible(s,a,z)||!b.members.every(id=>s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===b.end)))return;
+ if(!(q.componentIds??[b.id]).every(id=>s.calendar.bookings.some(x=>x.id===id&&x.status==='completed')))return;
+ workplaceEvidence(s,a,z,b.id,finish,'colleague-leisure');
+}
