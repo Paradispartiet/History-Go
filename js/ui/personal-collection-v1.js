@@ -2924,7 +2924,7 @@
       if(grid && collectorRendered.get(grid)!==html){grid.innerHTML=html;collectorRendered.set(grid,html);}
     }
     if(!ready && !collectorLoading && collectorPlaces===null && global.DataHub?.loadPlacesBase){
-      collectorLoading=Promise.resolve().then(()=>global.DataHub.loadPlacesBase()).then(rows=>{collectorPlaces=Array.isArray(rows)?rows:[];},()=>{collectorPlaces=[];}).finally(renderThemedCollectors);
+      collectorLoading=Promise.resolve().then(()=>global.DataHub.loadPlacesBase()).then(rows=>{collectorPlaces=Array.isArray(rows)?rows:[];},()=>{collectorPlaces=[];}).finally(()=>{renderThemedCollectors();renderProfileCollectorActions();});
     }
   }
 
@@ -3042,6 +3042,44 @@
     }
   }
 
+  function renderProfileCollectorActions() {
+    const hero=document.querySelector("[data-personal-collection-hero] .collection-home-copy");
+    const state=collectorState();
+    if(hero){
+      let summary=hero.querySelector("[data-profile-career]");
+      if(!summary){
+        summary=document.createElement("div");
+        summary.setAttribute("data-profile-career","1");
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="collection-action";
+        button.setAttribute("data-profile-career-open","1");
+        button.addEventListener("click",openCollectorCareer);
+        summary.appendChild(button);
+        hero.querySelector(".collection-home-actions")?.before(summary);
+      }
+      const button=summary.querySelector("[data-profile-career-open]");
+      if(button){
+        const career=collectorCareer(state,expeditionHistory());
+        button.textContent=state.places.length?"Nivå "+career.index+" · "+career.level.label+" ›":"Samlerkarriere ›";
+      }
+    }
+    const collection=document.querySelector('[data-panel="samling"] [data-themed-collectors]');
+    if(collection&&!collection.querySelector("[data-profile-collector-actions]")){
+      const actions=document.createElement("div");
+      actions.className="collection-home-actions";
+      actions.setAttribute("data-profile-collector-actions","1");
+      const links=[["Favoritter",()=>openFavoriteMap()],["Planlegg ekspedisjon",()=>openExpedition()],["Aktiv ekspedisjon",()=>openActiveExpedition()],["Ekspedisjonsdagbok",()=>openExpeditionHistory()]];
+      for(const [label,open] of links){
+        const button=document.createElement("button");
+        button.type="button";button.className="collection-action";button.textContent=String(label);
+        button.addEventListener("click",()=>{if(typeof open==="function")open();});
+        actions.appendChild(button);
+      }
+      collection.querySelector("[data-collector-grid]")?.before(actions);
+    }
+  }
+
   function renderAll() {
     if (!document.body?.classList.contains("profile-page")) return;
     document.title = "Min samling | History Go";
@@ -3050,6 +3088,7 @@
     renderHomeHero();
     renderCollectionOverview();
     renderThemedCollectors();
+    renderProfileCollectorActions();
     renderRecentlyCollected();
     renderRelationships();
     renderGeography();
@@ -3071,6 +3110,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
   else boot();
   global.addEventListener?.("updateProfile", () => global.setTimeout(()=>{renderAll();renderExploreDirectory();}, 0));
-  global.addEventListener?.("hg:places-ready", renderExploreDirectory);
+  global.addEventListener?.("hg:places-ready", () => {renderAll();renderExploreDirectory();});
   global.addEventListener?.("storage", renderExploreDirectory);
 })(window);
