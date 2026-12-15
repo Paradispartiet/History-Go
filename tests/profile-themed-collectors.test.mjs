@@ -486,3 +486,21 @@ test('fifteen V11 collections have canonical memberships and preserve shared vis
   assert.ok(rows('kirker_1900').every(r=>r.place.year>=1900&&r.place.year<2000));
   for(const id of ['markeder','brannhistorie'])assert.equal(rows(id,['kirkeristen_basarene_brannvakten']).filter(r=>r.visited).length,1);
 });
+
+test('Parkteatret pending membership activates only after canonical place exists',()=>{
+  const id='parkteatret';
+  const fixture=places.filter(p=>p.id!==id);
+  const selected=['konsertscener','teatre'];
+  for(const collectorId of selected){
+    const def=find(collectorId);
+    assert.ok(!def.ids.includes(id));
+    assert.equal(def.pendingEntries.filter(row=>row.id===id).length,1);
+    assert.ok(!rows(collectorId,[id],[],fixture).some(row=>row.place.id===id));
+    const candidate={id,name:'Parkteatret',category:'musikk'};
+    const result=rows(collectorId,[id],[],[...fixture,candidate,candidate]);
+    assert.equal(result.filter(row=>row.place.id===id).length,1);
+    assert.equal(result.find(row=>row.place.id===id).visited,true);
+    assert.equal(rows(collectorId,[],[],[...fixture,candidate]).find(row=>row.place.id===id).visited,false);
+  }
+  assert.deepEqual(defs.filter(def=>[...(def.ids||[]),...(def.pendingEntries||[]).map(row=>row.id)].includes(id)).map(def=>def.id).sort(),selected.sort());
+});

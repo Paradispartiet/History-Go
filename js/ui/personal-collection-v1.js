@@ -869,7 +869,16 @@
       "radstua_teaterhus",
       "hamar_teater"
     ],
-    "group": "kultur"
+    "group": "kultur",
+    "pendingEntries": [
+      {
+        "id": "parkteatret",
+        "name": "Parkteatret",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://sceneweb.no/nb/venue/3577/Parkteatret_Scene"
+      }
+    ]
   },
   {
     "id": "middelalderkirker",
@@ -1478,6 +1487,15 @@
       "john_dee",
       "sentrum_scene",
       "musikkpaviljongen_doktorhagen"
+    ],
+    "pendingEntries": [
+      {
+        "id": "parkteatret",
+        "name": "Parkteatret",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.parkteatret.no/om-parkteateret"
+      }
     ]
   },
   {
