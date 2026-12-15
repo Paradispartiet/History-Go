@@ -16,6 +16,7 @@ on:
       - 'backend/sql/fagverk_editorial_v53.sql'
       - 'backend/sql/fagverk_editorial_v55.sql'
       - 'backend/tests/fagverk_online_rehearsal.py'
+      - 'backend/tests/fagverk_backup_rehearsal.py'
       - 'tests/fagverk-continuation-fixture.mjs'
       - 'backend/app/domains/fagverk_*.py'
       - 'backend/app/api/routes/fagverk_editorial.py'
@@ -163,6 +164,14 @@ jobs:
           node tests/fagverk-continuation-fixture.mjs "$RUNNER_TEMP/kg-archive.json" "$RUNNER_TEMP/kg-continuation.sqlite" "$RUNNER_TEMP/kg-continuation.json"
           python backend/tests/fagverk_online_rehearsal.py "$RUNNER_TEMP/kg-initial-archive.json" "$RUNNER_TEMP/kg-archive.json" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/kg-continuation.json" > "$RUNNER_TEMP/kg-panel/online-report.json"
           cat "$RUNNER_TEMP/kg-panel/online-report.json"
+      - name: Verify private backup and transactional recovery
+        env:
+          EDITORIAL_TEST_OPERATOR_URL: postgresql://postgres:editorial_test_only@localhost:5432/editorial_test
+          EDITORIAL_TEST_BACKEND_URL: postgresql://history_go_backend:editorial_backend_test_only@localhost:5432/editorial_test
+        run: |
+          set -euo pipefail
+          python backend/tests/fagverk_backup_rehearsal.py "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/kg-panel/backup-report.json"
+          cat "$RUNNER_TEMP/kg-panel/backup-report.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
