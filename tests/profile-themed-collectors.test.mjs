@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('forty-three unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 43);
+test('fifty-one unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 51);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -340,7 +340,7 @@ test('four new curated collections reuse real places and exclude similarly named
   assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
 });
 test('thematic directory groups partition every collector exactly once',()=>{
-  const expected={historie:20,kultur:11,by_natur:11,idrett:1};
+  const expected={historie:25,kultur:14,by_natur:11,idrett:1};
   for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
   assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
 });
@@ -409,4 +409,20 @@ test('eight V6 collections use unique canonical memberships and exclude unrelate
   }
   for(const id of Object.keys(expected))assert.equal(rows(id,['unregistered']).filter(r=>r.visited).length,0);
   assert.equal(rows('kraftverk',['nore_i_kraftverk','nore_i_kraftverk']).filter(r=>r.visited).length,1);
+});
+
+
+test('eight V7 collections use canonical memberships and preserve shared visit progress',()=>{
+  const expected={"skolehistorie":7,"moller":4,"rettshistorie":3,"post_tele":2,"kafehistorie":4,"bokhandel":2,"pressehistorie":6,"prestegarder":7};
+  const ids=[];
+  for(const [id,count] of Object.entries(expected)){
+    const members=rows(id).map(r=>r.place.id);
+    assert.equal(members.length,count);
+    assert.equal(new Set(members).size,count);
+    ids.push(...members);
+    assert.equal(rows(id,['unregistered']).filter(r=>r.visited).length,0);
+    assert.equal(rows(id,[members[0],members[0]]).filter(r=>r.visited).length,1);
+  }
+  assert.equal(new Set(ids).size,35);
+  for(const [id,excluded] of [['moller','mollergata_19'],['rettshistorie','etne_tinghus'],['skolehistorie','ekt_rideskole_husdyrpark'],['bokhandel','lesekiosk_9_akershusstranda_3'],['kafehistorie','nordic_black_theatre_cafeteatret']])assert.ok(!rows(id).some(r=>r.place.id===excluded));
 });

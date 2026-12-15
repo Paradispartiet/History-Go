@@ -1479,6 +1479,113 @@
       "sentrum_scene",
       "musikkpaviljongen_doktorhagen"
     ]
+  },
+  {
+    "id": "skolehistorie",
+    "label": "Skolehistoriesamler",
+    "icon": "🏫",
+    "group": "historie",
+    "description": "Registrerte skolehistoriske bygg og miljøer. Aktive skoler besøkes bare fra offentlig sted; ingen adgang til skoleområdet kreves.",
+    "ids": [
+      "hartvig_nissens_skole_skam",
+      "sagene_skole",
+      "elverum_folkehogskole_1940",
+      "kristiansand_katedralskole",
+      "gamlebyen_skole",
+      "den_gamle_krigsskolen",
+      "mollergata_skole"
+    ]
+  },
+  {
+    "id": "moller",
+    "label": "Møllesamler",
+    "icon": "⚙️",
+    "group": "historie",
+    "description": "Historiske korn- og papirmøller og bevarte møllemiljøer.",
+    "ids": [
+      "moss_mollebyen_industri",
+      "eggedal_molle",
+      "brumunddal_molle_industri",
+      "glads_molle"
+    ]
+  },
+  {
+    "id": "rettshistorie",
+    "label": "Rettshistoriesamler",
+    "icon": "⚖️",
+    "group": "historie",
+    "description": "Registrerte rettsbygninger og historiske rettslokaler. Ingen adgang til rettssaler kreves.",
+    "ids": [
+      "tinghuset",
+      "hoyesteretts_hus",
+      "mollergata_19"
+    ]
+  },
+  {
+    "id": "post_tele",
+    "label": "Post- og telehistoriesamler",
+    "icon": "✉️",
+    "group": "historie",
+    "description": "Historiske bygninger knyttet til post, telefoni og telegraf.",
+    "ids": [
+      "oslo_posthus",
+      "telegrafbygningen"
+    ]
+  },
+  {
+    "id": "kafehistorie",
+    "label": "Kafé- og serveringssamler",
+    "icon": "☕",
+    "group": "kultur",
+    "description": "Kuraterte serveringssteder med dokumentert kultur- eller byhistorie, også historiske lokaler. Kjøp er ikke nødvendig.",
+    "ids": [
+      "kafe_haerverk",
+      "kafe_grei",
+      "cafe_engebret",
+      "ekebergrestauranten"
+    ]
+  },
+  {
+    "id": "bokhandel",
+    "label": "Bokhandelsamler",
+    "icon": "📚",
+    "group": "kultur",
+    "description": "Registrerte bokhandelssteder med litteratur- og byhistorie.",
+    "ids": [
+      "tronsmo_bokhandel",
+      "eldorado_bokhandel"
+    ]
+  },
+  {
+    "id": "pressehistorie",
+    "label": "Pressehistoriesamler",
+    "icon": "📰",
+    "group": "kultur",
+    "description": "Historiske og nåværende redaksjonsadresser og avishus. Besøk fra offentlig sted.",
+    "ids": [
+      "aftenposten_akersgata",
+      "dagbladet_akersgata",
+      "klassekampen_redaksjon",
+      "grannar_redaksjon_etne",
+      "avisen_tiden_radhusgata_10",
+      "arbeiderbladet_youngstorget"
+    ]
+  },
+  {
+    "id": "prestegarder",
+    "label": "Prestegårdssamler",
+    "icon": "🏡",
+    "group": "historie",
+    "description": "Historiske prestegårder og embetsmiljøer. Respekter privat eiendom og adgangsgrenser.",
+    "ids": [
+      "spydeberg_prestegard_1814",
+      "rakkestad_prestegard_1814",
+      "norderhov_prestegard_1716",
+      "ullinsvin_vagaa_prestegard",
+      "ringebu_prestegard",
+      "bjorgan_prestegard_kvikne",
+      "sogne_gamle_prestegard"
+    ]
   }
 ];
   const COLLECTOR_GROUPS = [{id:"all",label:"Alle"},{id:"historie",label:"Historie"},{id:"kultur",label:"Kultur"},{id:"by_natur",label:"By og natur"},{id:"idrett",label:"Idrett"}];
