@@ -128,9 +128,28 @@ function compatible(s,a,b,e){
 }
 // Tentative plans are not calendar reservations. They cannot spend money,
 // guarantee future availability, or displace work/study at execution time.
+// 9D-26: known conflicts are evidence, not proof of future availability.
+// Future travel, fatigue, course schedules and affordability are rechecked at execution.
+export function futureCultureCalendarReview(s,id,e){
+ const w=s.calendar,p=s.profiles[id];
+ if(!p||w.agents[id]?.kind!=='npc'||!e||e.kind!=='culture'||!int(e.startMinute)||!int(e.durationMinutes)||!e.durationMinutes)throw Error('Invalid future culture review');
+ const plan=itinerary(w,e);
+ if(!plan||!int(plan.start)||!int(plan.end)||plan.end<=plan.start||plan.start<w.minute)return {status:'unreviewable',startMinute:null,endMinute:null,conflicts:[],reservationCreated:false};
+ const conflicts=[];
+ for(const l of w.legs){
+  if(l.actorId===id&&['active','pending'].includes(l.status)&&l.start<plan.end&&l.end>plan.start)conflicts.push({kind:'calendar',id:l.id});
+ }
+ const work=p.economyPolicy?.work;
+ if(work)for(let day=Math.floor(plan.start/1440);day<=Math.floor((plan.end-1)/1440);day++){
+  const base=day*1440;
+  if(work.weekdays.includes(day%7)&&plan.start<base+work.endMinute&&plan.end>base+work.startMinute)conflicts.push({kind:'work',day});
+ }
+ conflicts.sort((a,b)=>cmp(a.kind,b.kind)||cmp(a.id??String(a.day),b.id??String(b.day)));
+ return {status:conflicts.length?'known-conflict':'no-known-conflict',startMinute:plan.start,endMinute:plan.end,conflicts,reservationCreated:false};
+}
 function futureEligible(s,id,e){
  const p=s.profiles[id],q=p?.culturePolicy,t=p?.socialPolicy;
- return s.calendar.agents[id]?.kind==='npc'&&q?.enabled===true&&q.advancePlanning===true&&unit(q.initiative)&&unit(q.willingness)&&unit(q.threshold)&&int(q.maxPriceOre)&&t?.enabled===true&&Array.isArray(t.blockedIds)&&own(s.economy?.accounts,id)&&effectiveInterests(p).includes(e.topicId)&&e.priceOre<=q.maxPriceOre&&(e.syntheticEvening!==true||q.extendedEvening===true)&&(e.syntheticCityEvening!==true||q.cityEvening===true);
+ return s.calendar.agents[id]?.kind==='npc'&&q?.enabled===true&&q.advancePlanning===true&&unit(q.initiative)&&unit(q.willingness)&&unit(q.threshold)&&int(q.maxPriceOre)&&t?.enabled===true&&Array.isArray(t.blockedIds)&&own(s.economy?.accounts,id)&&effectiveInterests(p).includes(e.topicId)&&e.priceOre<=q.maxPriceOre&&(e.syntheticEvening!==true||q.extendedEvening===true)&&(e.syntheticCityEvening!==true||q.cityEvening===true)&&(q.calendarAwareAdvancePlanning!==true||futureCultureCalendarReview(s,id,e).status==='no-known-conflict');
 }
 export function planFutureCulture(s,limit=120){
  initializeCulture(s);
