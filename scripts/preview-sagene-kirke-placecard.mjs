@@ -20,6 +20,25 @@ function save(p,v){
  fs.writeFileSync(path.join(root,p),JSON.stringify(v,null,2)+"\n");
 }
 function append(a,v){if(!a.includes(v))a.push(v)}
+function frontDimensions(p){
+ if(!p.frontImage)return null;
+ const meta=p.frontImageMeta;
+ assert.ok(meta?.sourcePage&&meta.credit&&meta.license&&meta.sourceSha256&&p.imageMeta?.sourceSha256,p.id+": front provenance");
+ assert.notEqual(meta.sourceSha256,p.imageMeta.sourceSha256,p.id+": independent original");
+ assert.notEqual(meta.sourcePage,p.imageMeta.sourcePage,p.id+": independent source");
+ assert.notEqual(p.frontImage,p.image,p.id+": independent asset");
+ const dims=String(meta.outputDimensions||"").split("x").map(Number);
+ assert.ok(dims.length===2&&dims.every(n=>Number.isInteger(n)&&n>0)&&dims[1]>dims[0],p.id+": declared portrait dimensions");
+ return dims;
+}
+async function verifyFront(page,p){
+ const expected=frontDimensions(p);
+ if(!expected)return null;
+ const actual=await page.locator("#pcFrontImage").evaluate(img=>({width:img.naturalWidth,height:img.naturalHeight,src:decodeURIComponent(img.currentSrc)}));
+ assert.deepEqual([actual.width,actual.height],expected,p.id+": decoded front dimensions");
+ assert.ok(actual.src.endsWith("/"+p.frontImage),p.id+": decoded front source");
+ return actual;
+}
 function build(name){
  const x=spawnSync("npm",["run",name],{cwd:root,stdio:"inherit"});
  assert.equal(x.status,0,name);
@@ -148,6 +167,7 @@ try{
      return el&&!el.hidden&&Number(el.dataset.collectionItemCount)>0&&img?.complete&&img.naturalWidth>0&&expected[k].some(p=>decodeURIComponent(img.currentSrc).endsWith("/"+p));
     })&&["#pcFrontImage","#pcHeaderImage"].every(s=>{const img=document.querySelector(s);return img?.complete&&img.naturalWidth>0});
    },{selectors,expected},{timeout:60000});
+   const decodedFront=await verifyFront(page,place);
    const state=await page.evaluate(selectors=>Object.fromEntries(Object.entries(selectors).map(([k,s])=>{const el=document.querySelector(s),img=el.querySelector("img");return [k,{count:Number(el.dataset.collectionItemCount),image:img.currentSrc,loaded:img.naturalWidth>0}]})),selectors);
    assert.equal(state.objects.count,2);assert.equal(state.productions.count,3);
    await page.locator("#placeCard").screenshot({path:path.join(out,tag+".png"),timeout:20000});
@@ -165,7 +185,7 @@ try{
    for(const item of place.productions)assert.ok(popup.html.includes(item.name)&&popup.html.includes(item.image),"missing ritual member "+item.id);
    await page.screenshot({path:path.join(out,tag+"-rituals.png"),fullPage:false});
    assert.equal(errors.length,0,"browser errors "+errors.join("; "));
-   report.screens.push({width:view.width,collections:state,epoch,ritualPopupMembers:place.productions.length,pageErrors:errors});
+   report.screens.push({width:view.width,collections:state,decodedFront,epoch,ritualPopupMembers:place.productions.length,pageErrors:errors});
   }finally{await context.close()}
  }
  // Same real app, same server, same three widths; independently open each
@@ -206,6 +226,7 @@ try{
       },{extras:target.extras,hero:target.place.image,front:target.place.frontImage||null},{timeout:60000});
       screen.externalPreviews=target.extras.map(item=>({...item,loaded:true}));
       screen.heroLoaded=true;screen.frontLoaded=Boolean(target.place.frontImage);
+      screen.decodedFront=await verifyFront(page,target.place);
       const epoch=await page.evaluate(id=>window.HGTimeResolver?.resolvePlaceTime(window.PLACES?.find(p=>p.id===id)||{}),target.id);
       assert.ok(epoch?.year===target.year||(target.id==="voyenbrua"&&epoch?.year===1949),"epoch "+JSON.stringify(epoch));
       if(target.id==="voyenbrua"){assert.equal(p.start_year,1949);assert.equal(p.end_year,1950)}
