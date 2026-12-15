@@ -111,7 +111,9 @@
     "SW_NBT": "https://sceneweb.no/nb/organisation/3923/Nordic_Black%20Theatre",
     "BOOKING": "https://www.parkteatret.no/booking-utleie",
     "MUSIKKONTORET": "https://www.musikkontoret.no/artikler/intervju-med-linda-wiken",
-    "PILBUE": "https://norwayrock.net/pil-bue-parkteatret-oslo/"
+    "PILBUE": "https://norwayrock.net/pil-bue-parkteatret-oslo/",
+    "BILLIE_VG": "https://www.vg.no/rampelys/i/lngJ4G/billie-eilish-kommer-med-konsertfilm-i-2026",
+    "BILLIE_SETLIST": "https://www.setlist.fm/setlist/billie-eilish/2018/sentrum-scene-oslo-norway-33efe881.html"
   },
   "claims": [
     {
@@ -463,6 +465,47 @@
       "evidenceStatus": "direct_web_text_reviewed_candidate",
       "evidenceLocator": "Kildesammenligning av konsertanmeldelsen 28.04.2024 og intervjuet 16.03.2022; metodisk slutning, ikke ny historisk hendelse.",
       "claimType": "methodological_inference"
+    },
+    {
+      "candidateId": "pt_recovery_c39",
+      "statement": "Henrik E. Nielsen ledet ombyggingen av Parkteatret i perioden 2002–2005.",
+      "sourceIds": [
+        "SW",
+        "VISIT"
+      ],
+      "evidenceLocator": "Sceneweb historikk; Visit Løkka, Slik vi kjenner det i dag.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c40",
+      "statement": "Servicebygget som åpnet i desember 2005 rommer blant annet sceneinngang, backstage og kontorer.",
+      "sourceIds": [
+        "SW"
+      ],
+      "evidenceLocator": "Sceneweb historikk.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c41",
+      "statement": "Parkteatret oppgir et blandingsoppsett med kapasitet til 330 publikummere.",
+      "sourceIds": [
+        "BOOKING"
+      ],
+      "evidenceLocator": "Booking / Utleie, kapasitetsoversikt.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c42",
+      "statement": "Pil & Bue åpnet konserten på Parkteatret 27. april 2024 med låten Fire fra albumet Forget The Past, Let’s Worry About The Future, ifølge Norway Rock Magazine.",
+      "sourceIds": [
+        "PILBUE"
+      ],
+      "evidenceLocator": "Konsertanmeldelse publisert 28.04.2024, konsertdato 27.04.2024.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
     }
   ],
   "questions": [
@@ -805,6 +848,34 @@
       ],
       "correctIndex": 0,
       "canonicalQuizId": null
+    },
+    {
+      "candidateId": "pt_recovery_q29",
+      "claimCandidateId": "pt_recovery_c02",
+      "prompt": "Når åpnet kinoen som senere fikk navnet Parkteatret?",
+      "options": [
+        "1937",
+        "1907",
+        "1921"
+      ],
+      "correctIndex": 1,
+      "canonicalQuizId": null,
+      "legacyReuseCandidateId": "parkteatret_quiz_2",
+      "deduplicationNote": "Correction to existing legacy item; preserve ID only after canonical migration review."
+    },
+    {
+      "candidateId": "pt_recovery_q30",
+      "claimCandidateId": "pt_recovery_c39",
+      "prompt": "Hvem ledet ombyggingen av Parkteatret i perioden 2002–2005?",
+      "options": [
+        "Henrik E. Nielsen",
+        "Henrik Bull",
+        "Erik Waldemar Glosimodt"
+      ],
+      "correctIndex": 0,
+      "canonicalQuizId": null,
+      "legacyReuseCandidateId": "parkteatret_quiz_3",
+      "deduplicationNote": "Correction to existing legacy item; preserve ID only after canonical migration review."
     }
   ],
   "conflicts": [
@@ -1645,5 +1716,420 @@
       "note": "Do not silently drop or overwrite any legacy ID; quiz_2 may require replacing a candidate or separate preservation policy."
     },
     "next": "Resolve legacy and semantic overlaps, finish remaining production content and images before consolidated production testing."
+  },
+  "phase147": {
+    "date": "2026-12-15",
+    "status": "candidate_reconciliation_and_fagverk_expansion_saved",
+    "registryScan": {
+      "main": 11793,
+      "supplemental": {
+        "by": 28,
+        "historie": 30,
+        "litteratur": 654,
+        "scenekunst": 28,
+        "subkultur": 180
+      },
+      "total": 12713,
+      "scope": "Expanded lexical scan of titles, claims and IDs; not full semantic comparison.",
+      "musicSubjectPath": "404 at queried conventional path; main register contains music units; actual supplementary path if any remains unresolved.",
+      "reuse": [
+        {
+          "claimId": "pt_recovery_c01",
+          "id": "ku_by_olaf_ryes_plass_15",
+          "relation": "address core equivalent; district extra"
+        },
+        {
+          "claimId": "pt_recovery_c02",
+          "id": "ku_by_olaf_ryes_plass_16",
+          "relation": "dating overlap; q01 tests function and q29 tests date; avoid treating as identical assessments"
+        },
+        {
+          "claimId": "pt_recovery_c08",
+          "id": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+          "relation": "closure within compound claim"
+        }
+      ],
+      "canonicalIdsAllocated": 0
+    },
+    "legacyDecisions": [
+      {
+        "id": "parkteatret_quiz_1",
+        "action": "retain",
+        "candidate": "pt_recovery_q01",
+        "note": "Original function; not a date question."
+      },
+      {
+        "id": "parkteatret_quiz_2",
+        "action": "correct_and_retain_id_proposed",
+        "candidate": "pt_recovery_q29",
+        "note": "Opening 1907; distinguish building erected 1871–72 and later conversion."
+      },
+      {
+        "id": "parkteatret_quiz_3",
+        "action": "correct_and_retain_id_proposed",
+        "candidate": "pt_recovery_q30",
+        "note": "Sceneweb names Henrik E. Nielsen; Visit Løkka corroborates (possibly shared underlying sources). LPO is not supported."
+      },
+      {
+        "id": "parkteatret_quiz_4",
+        "action": "clarify_and_retain_id_proposed",
+        "candidate": "pt_recovery_q17",
+        "note": "500 standing, 130 seated, 330 mixed."
+      },
+      {
+        "id": "parkteatret_quiz_5",
+        "action": "preserve_original_record_pending_retirement_policy",
+        "candidate": null,
+        "relatedNewQuestion": "pt_recovery_q21",
+        "note": "Available concert records locate Billie Eilish at Sentrum Scene by:Larm 1 March 2018, not Parkteatret; VG reports second Norway appearance in 2025. Do not equate Anderson .Paak with the old fact or silently reuse ID."
+      }
+    ],
+    "legacyEvidenceSources": [
+      "SW",
+      "VISIT",
+      "PT",
+      "BOOKING",
+      "BILLIE_VG",
+      "BILLIE_SETLIST",
+      "MUSIKKONTORET"
+    ],
+    "quizPlan": {
+      "proposedProfile": "normal",
+      "proposedSetCount": 4,
+      "questionsPerSet": 7,
+      "targetQuestions": 28,
+      "openingPolicy": "two sets of seven ordinary questions; no explicit theory or method binding",
+      "profileRationale": "Distinct documented venue history, architecture, theatre and live music, with room for one method/synthesis progression. More sets not justified until wider concert evidence and source review.",
+      "sets": [
+        {
+          "order": 1,
+          "title": "Kinoen og bygningen",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q01",
+            "pt_recovery_q29",
+            "pt_recovery_q02",
+            "pt_recovery_q03",
+            "pt_recovery_q04",
+            "pt_recovery_q05",
+            "pt_recovery_q30"
+          ]
+        },
+        {
+          "order": 2,
+          "title": "Fra teater til konsertscene",
+          "type": "normal",
+          "candidateQuestions": [
+            "pt_recovery_q07",
+            "pt_recovery_q08",
+            "pt_recovery_q10",
+            "pt_recovery_q11",
+            "pt_recovery_q12",
+            "pt_recovery_q13",
+            "pt_recovery_q14"
+          ]
+        },
+        {
+          "order": 3,
+          "title": "Scene, produksjon og kilder",
+          "type": "bridge",
+          "candidateQuestions": [
+            "pt_recovery_q15",
+            "pt_recovery_q16",
+            "pt_recovery_q17",
+            "pt_recovery_q18",
+            "pt_recovery_q19",
+            "pt_recovery_q20",
+            "pt_recovery_q21"
+          ]
+        },
+        {
+          "order": 4,
+          "title": "Musikkrom og publikum",
+          "type": "synthesis",
+          "candidateQuestions": [
+            "pt_recovery_q22",
+            "pt_recovery_q23",
+            "pt_recovery_q24",
+            "pt_recovery_q25",
+            "pt_recovery_q26",
+            "pt_recovery_q27",
+            "pt_recovery_q28"
+          ]
+        }
+      ],
+      "status": "28 selected candidates, 2 retained reserve candidates; migration and dedup pending",
+      "reserveCandidates": [
+        "pt_recovery_q06",
+        "pt_recovery_q09"
+      ],
+      "decision": "Retain all 30 candidate records. Prioritize the two documented legacy corrections; retain Paul Ansteinsson and foyer questions as reserve. No canonical quizzes modified."
+    },
+    "fagverk": {
+      "schemaCandidate": "history_go_place_fagverk_v2",
+      "level": "standard",
+      "status": "expanded_draft_not_integrated",
+      "subject_ids": [
+        "musikk"
+      ],
+      "emne_ids": [
+        "em_musikk_scene_klubb_livekultur",
+        "em_musikk_rom_akustikk_lydlandskap",
+        "em_musikk_publikum_fellesskap"
+      ],
+      "intro": "Parkteatret gir et konkret utgangspunkt for å studere hvordan et historisk publikumsrom blir en moderne konsertscene. Bygningens tidligere funksjon, programmering og romlige rammer må undersøkes med forskjellige kilder.",
+      "article": [
+        {
+          "text": "Kinoen åpnet i 1907 og inngikk fra 1926 i Oslo Kinematografer. Etter kinonedleggelsen i 1991 tok Nordic Black Theatre i bruk lokalet. I 2002 ble det etablert ny scenevirksomhet. Dette er et eksempel på hvordan ulike kulturinstitusjoner kan bruke det samme rommet uten å være samme organisasjon.",
+          "claimIds": [
+            "pt_recovery_c02",
+            "pt_recovery_c07",
+            "pt_recovery_c08",
+            "pt_recovery_c11",
+            "pt_recovery_c13"
+          ]
+        },
+        {
+          "text": "Den tidligere kinoens skrå gulv og foajé viser hvordan rom for filmvisning har fått nye funksjoner. Parkteatret oppgir plass til 500 stående. Kapasitet beskriver ett arrangementsoppsett, men sier ikke alene hvordan lyden oppleves. Akustikk må undersøkes med egne observasjoner eller målinger.",
+          "claimIds": [
+            "pt_recovery_c14",
+            "pt_recovery_c16",
+            "pt_recovery_c27"
+          ]
+        },
+        {
+          "text": "I et intervju beskriver Linda Wiken en bred programprofil med blant annet indie, metal og jazz. En dokumentert konsert med Pil & Bue viser hvordan et slikt program kan undersøkes gjennom en konkret opptreden. Et enkelt arrangement viser ikke hele scenens sjangerprofil; sammenligning av flere daterte programmer kan gi et bedre grunnlag.",
+          "claimIds": [
+            "pt_recovery_c28",
+            "pt_recovery_c29"
+          ]
+        }
+      ],
+      "lenses": [
+        {
+          "emne_id": "em_musikk_scene_klubb_livekultur",
+          "title": "Scene og program",
+          "prompt": "Hvordan kan et konsertprogram vise scenens rolle i musikklivet?",
+          "evidence": "Sammenlign dokumenterte programmer og konsertanmeldelser; skill planlagt fra gjennomført."
+        },
+        {
+          "emne_id": "em_musikk_rom_akustikk_lydlandskap",
+          "title": "Rommet som ramme",
+          "prompt": "Hvordan kan et tidligere kinorom påvirke en konsertopplevelse?",
+          "evidence": "Skill observerbar gulvhelning og publikumskapasitet fra akustiske målinger."
+        },
+        {
+          "emne_id": "em_musikk_publikum_fellesskap",
+          "title": "Publikum og institusjon",
+          "prompt": "Hvordan endrer rommets funksjon seg mellom kino, teater og konsert?",
+          "evidence": "Bruk dokumenterte historiske funksjoner og daterte observasjoner av arrangementer."
+        }
+      ],
+      "guiding_questions": [
+        "Hvilke spor etter kinodriften kan observeres i lokalet?",
+        "Hva forteller ståkapasiteten, og hva forteller den ikke?",
+        "Hvordan skiller du planlagte konserter fra dokumenterte opptredener?",
+        "Hvilke kilder viser programbredde, og hvilke viser en enkelt konsert?",
+        "Hva endres når en kulturinstitusjon overtar et eksisterende publikumsrom?"
+      ],
+      "concepts": [
+        "konsertscene",
+        "programmering",
+        "akustikk",
+        "publikumskapasitet",
+        "scenehistorie"
+      ],
+      "sourceIds": [
+        "OBL",
+        "PT",
+        "SW",
+        "BOOKING",
+        "MUSIKKONTORET",
+        "PILBUE",
+        "KR",
+        "VISIT"
+      ],
+      "note": "Chapter IDs and lexicon IDs not allocated; no technical measurements invented.",
+      "chapters": [
+        {
+          "title": "Kinoens rom og kulturhistorie",
+          "emne_id": "em_musikk_scene_klubb_livekultur",
+          "text": "Kinoen ved Olaf Ryes plass åpnet i 1907. Etter kommunal kinodrift og en periode med Nordic Black Theatre fikk huset ny scenevirksomhet i 2002. Ombyggingen i 2002–2005 ble ledet av Henrik E. Nielsen. Institusjon, eier, bygning og driftsform må holdes fra hverandre når historien beskrives.",
+          "claimIds": [
+            "pt_recovery_c02",
+            "pt_recovery_c07",
+            "pt_recovery_c08",
+            "pt_recovery_c11",
+            "pt_recovery_c13",
+            "pt_recovery_c39"
+          ],
+          "sourceIds": [
+            "SW",
+            "OBL",
+            "VISIT"
+          ]
+        },
+        {
+          "title": "Programmering og konsertdokumentasjon",
+          "emne_id": "em_musikk_scene_klubb_livekultur",
+          "text": "Intervjuet med Linda Wiken beskriver en scene som kombinerer ulike musikksjangre og samarbeid med eksterne arrangører. Anderson .Paak i 2016 og Pil & Bue 27. april 2024 er konkrete eksempler. Anmeldelsen dokumenterer også åpningslåten Fire. Et enkelt konsertbesøk kan ikke alene beskrive programmet over tid.",
+          "claimIds": [
+            "pt_recovery_c28",
+            "pt_recovery_c29",
+            "pt_recovery_c30",
+            "pt_recovery_c38",
+            "pt_recovery_c42"
+          ],
+          "sourceIds": [
+            "MUSIKKONTORET",
+            "PILBUE"
+          ]
+        },
+        {
+          "title": "Romakustikk og lydteknikk",
+          "emne_id": "em_musikk_rom_akustikk_lydlandskap",
+          "text": "Da en innvendig bar ble fjernet, oppstod gjentatte refleksjoner mellom harde parallelle flater. Kulturrom beskriver hvordan en svak helning i den nedre veggflaten ble brukt for å bryte refleksjonene uten omfattende endringer av rommets uttrykk. Lydisolasjon mot andre lokaler er et eget problem, forskjellig fra refleksjoner inne i salen. Faglige målinger er nødvendige for å tallfeste virkningen.",
+          "claimIds": [
+            "pt_recovery_c32",
+            "pt_recovery_c33",
+            "pt_recovery_c34",
+            "pt_recovery_c36"
+          ],
+          "sourceIds": [
+            "KR"
+          ]
+        },
+        {
+          "title": "Publikumsrom og tilgjengelighet",
+          "emne_id": "em_musikk_publikum_fellesskap",
+          "text": "Parkteatret oppgir 500 stående, 130 sittende og 330 i blandet oppsett. Oppsettene gir ulike rammer for publikum, men tallene er ikke en akustisk kvalitetsmåling. Yngling ble etablert for å gi ungdom under 18 tilgang til konserter. Teknisk ansvarlig beskriver nærhet mellom artist og publikum som viktig for opplevelsen; dette er et faglig aktørutsagn, ikke en effektmåling.",
+          "claimIds": [
+            "pt_recovery_c27",
+            "pt_recovery_c31",
+            "pt_recovery_c35",
+            "pt_recovery_c37",
+            "pt_recovery_c41"
+          ],
+          "sourceIds": [
+            "BOOKING",
+            "MUSIKKONTORET",
+            "KR"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "flutterekko",
+          "definition": "Gjentatte raske refleksjoner mellom harde flater, ofte parallelle.",
+          "claimIds": [
+            "pt_recovery_c32",
+            "pt_recovery_c33"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "romakustikk",
+          "definition": "Hvordan lyd forplanter seg, reflekteres og avtar i et avgrenset rom.",
+          "claimIds": [
+            "pt_recovery_c32",
+            "pt_recovery_c34"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "lydisolasjon",
+          "definition": "Tiltak som begrenser lydtransmisjon mellom rom eller til omgivelsene.",
+          "claimIds": [
+            "pt_recovery_c36"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "etterklang",
+          "definition": "Lydens gradvise avklinging i et rom etter at lydkilden har stanset.",
+          "claimIds": [
+            "pt_recovery_c34"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "publikumskapasitet",
+          "definition": "Antall publikummere et bestemt arrangementsoppsett er beregnet for.",
+          "claimIds": [
+            "pt_recovery_c27",
+            "pt_recovery_c35",
+            "pt_recovery_c41"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "blandingsoppsett",
+          "definition": "Arrangementsoppsett med både sittende og stående publikumsplasser.",
+          "claimIds": [
+            "pt_recovery_c41"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "konsertprogrammering",
+          "definition": "Valg og sammensetning av konserter og andre arrangementer over tid.",
+          "claimIds": [
+            "pt_recovery_c28",
+            "pt_recovery_c38"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "backstage",
+          "definition": "Områder bak eller ved scenen som brukes av utøvere og produksjonsstab.",
+          "claimIds": [
+            "pt_recovery_c40"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "aldersgrense",
+          "definition": "Aldersvilkår for adgang til et arrangement; konserter med fri alder kan gi yngre publikum tilgang.",
+          "claimIds": [
+            "pt_recovery_c31"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        },
+        {
+          "term": "konsertanmeldelse",
+          "definition": "Publisert vurdering av en konsert som kan dokumentere konkrete hendelser, men også inneholder subjektive vurderinger.",
+          "claimIds": [
+            "pt_recovery_c38",
+            "pt_recovery_c42"
+          ],
+          "canonicalTermId": null,
+          "status": "candidate_pending_lexicon_deduplication"
+        }
+      ]
+    },
+    "newClaimCandidates": [
+      "pt_recovery_c39",
+      "pt_recovery_c40",
+      "pt_recovery_c41",
+      "pt_recovery_c42"
+    ],
+    "newQuestionCandidates": [
+      "pt_recovery_q29",
+      "pt_recovery_q30"
+    ],
+    "additionalConflict": {
+      "claimId": "pt_recovery_c16",
+      "note": "Parkteatret/Musikkontoret call sloped floor a cinema-era feature; Visit Løkka describes constructing a sloped floor in the 2002 conversion. Preserve observable design continuity, not claim of unchanged original floor material."
+    },
+    "next": "Canonical schema and term/person/production mapping; resolve fifth legacy ID and original branch; images and calendar before consolidated testing."
   }
 }
