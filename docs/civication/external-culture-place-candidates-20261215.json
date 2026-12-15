@@ -1,18 +1,18 @@
 {
   "schema": "external_culture_place_candidates_v1",
   "source_commit": "b48e57c5bde8115ed57304749c74a42a02807c68",
-  "place_payload_commit": "6cad4229cef5f953791c2287d1b38e35911068d2",
+  "place_payload_commit": "250b2e1b349848b30c1faacbdfc6df858841322f",
   "runtime_enabled": false,
   "canonical_event_creation": false,
   "individually_approved_events": 0,
   "counts": {
     "total_source": 1027,
-    "venues": 54,
-    "places": 37,
-    "candidates": 700,
-    "exact_name_events": 460,
-    "explicit_alias_or_subvenue_events": 240,
-    "unmapped": 327
+    "venues": 60,
+    "places": 43,
+    "candidates": 730,
+    "exact_name_events": 479,
+    "explicit_alias_or_subvenue_events": 251,
+    "unmapped": 297
   },
   "bindings": [
     {
@@ -608,6 +608,93 @@
       "basis": "Navngitt scene/sal foreslås koblet til institusjonen, som har dokumentert besøksadresse i Place-open; ingen individuell salverifikasjon.",
       "place_payload": "data/runtime/place-open/vega_scene.json",
       "event_count": 7
+    },
+    {
+      "city": "Oslo",
+      "venue": "Spikersuppa",
+      "place_id": "spikersuppa",
+      "place_name": "Spikersuppa",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Eksplisitt kobling til eksisterende Oslo-sted med verifisert geometri, ikke gateadresse eller arrangementsinngang.",
+      "place_payload": "data/runtime/place-open/spikersuppa.json",
+      "event_count": 7,
+      "geometry": {
+        "city": "Oslo",
+        "source_file": "places/by/oslo/places/spikersuppa.json",
+        "coord_role": "site_center",
+        "lat": 59.9138411,
+        "lon": 10.7372086
+      }
+    },
+    {
+      "city": "Oslo",
+      "venue": "Jordal Amfi",
+      "place_id": "jordal_amfi",
+      "place_name": "Jordal Amfi",
+      "status": "venue_candidate",
+      "match_kind": "exact_name",
+      "basis": "Eksplisitt kobling til eksisterende Oslo-sted med verifisert geometri, ikke gateadresse eller arrangementsinngang.",
+      "place_payload": "data/runtime/place-open/jordal_amfi.json",
+      "event_count": 12,
+      "geometry": {
+        "city": "Oslo",
+        "source_file": "places/sport/europa/norway/oslo_sport/jordal_amfi.json",
+        "coord_role": "building_center",
+        "lat": 59.911175554956145,
+        "lon": 10.78395381712928
+      }
+    },
+    {
+      "city": "Oslo",
+      "venue": "Ekebergparken",
+      "place_id": "ekebergparken",
+      "place_name": "Ekebergparken skulpturpark",
+      "status": "venue_candidate",
+      "match_kind": "explicit_name_variant",
+      "basis": "Eksplisitt kobling til eksisterende Oslo-sted med verifisert geometri, ikke gateadresse eller arrangementsinngang.",
+      "place_payload": "data/runtime/place-open/ekebergparken.json",
+      "event_count": 7,
+      "geometry": {
+        "city": "Oslo",
+        "source_file": "places/kunst/oslo/places_kunst/ekebergparken.json",
+        "coord_role": "area_anchor",
+        "lat": 59.8997,
+        "lon": 10.7753
+      }
+    },
+    {
+      "city": "Oslo",
+      "venue": "Oslo Nye Centralteatret",
+      "place_id": "centralteatret",
+      "place_name": "Centralteatret",
+      "status": "venue_candidate",
+      "match_kind": "explicit_name_variant",
+      "basis": "Navnevariant registrert i eksisterende stedsoppføring; individuell arrangementsadresse ikke verifisert.",
+      "place_payload": "data/runtime/place-open/centralteatret.json",
+      "event_count": 1
+    },
+    {
+      "city": "Oslo",
+      "venue": "Oslo Nye Teater",
+      "place_id": "oslo_nye_teater_hovedscenen",
+      "place_name": "Oslo Nye Teater – Hovedscenen",
+      "status": "venue_candidate",
+      "match_kind": "explicit_name_variant",
+      "basis": "Navnevariant registrert i eksisterende stedsoppføring; individuell arrangementsadresse ikke verifisert.",
+      "place_payload": "data/runtime/place-open/oslo_nye_teater_hovedscenen.json",
+      "event_count": 2
+    },
+    {
+      "city": "Oslo",
+      "venue": "Rådhushallen",
+      "place_id": "oslo_radhus",
+      "place_name": "Oslo rådhus",
+      "status": "venue_candidate",
+      "match_kind": "named_subvenue",
+      "basis": "Kommunens julekonsert i Rådhushallen; kobling til rådhusets eksisterende bygnings-ID, ikke individuell salverifikasjon.",
+      "place_payload": "data/runtime/place-open/oslo_radhus.json",
+      "event_count": 1
     }
   ]
 }
