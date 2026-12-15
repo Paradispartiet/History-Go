@@ -42,10 +42,10 @@ jobs:
       - run: node scripts/discover-events.mjs
       - run: node scripts/plan-event-import.mjs
       - name: Verify public Events data (read-only)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification' || github.head_ref == 'feature/events-v42-post-deploy-verification'
         run: node scripts/verify-events-production.mjs --live
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/events-v41-production-verification' || github.head_ref == 'feature/events-v42-post-deploy-verification'
         with:
           name: events-production-review
           path: events-production-review.json
