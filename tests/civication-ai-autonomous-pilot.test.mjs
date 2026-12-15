@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -1430,4 +1430,63 @@ test('9D-24 overdue contact priority favors the less recently seen acquaintance 
  assert.ok(relationship(s,'npc:1','npc:0').trust>relationship(s,'npc:1','npc:2').trust);
  assert.ok(maintenancePriority(s,'npc:1','npc:2')>maintenancePriority(s,'npc:1','npc:0'));
  assert.equal(friendshipMaintenanceNetwork(s,'npc:1').find(r=>r.partnerId==='npc:2').contactDue,true);
+});
+
+test('9D-25 social week combines actual introduction, independent culture and distinct personal contexts',()=>{
+ const t=advanceTo(maintenanceFixture(),20*1440+480),before=JSON.stringify(t),r=socialWeek(t,'npc:1',{week:2});
+ assert.equal(r.days.length,7);
+ assert.equal(r.days[5].socialMinutes,30);assert.equal(r.days[6].socialMinutes,30);
+ assert.equal(r.totals.socialMinutes,60);
+ assert.equal(r.network.find(p=>p.partnerId==='npc:2').completedSharedMinutes,60);
+ assert.equal(r.network.find(p=>p.partnerId==='npc:2').status,'independent-acquaintance');
+ assert.deepEqual(r.network.find(p=>p.partnerId==='npc:2').contexts,['culture','group','independent']);
+ assert.equal(r.network.find(p=>p.partnerId==='npc:0').completedSharedMinutes,30);
+ assert.equal(JSON.stringify(t),before);
+});
+test('9D-25 weekly occupation and actual debits reconcile to individual calendar legs',()=>{
+ const t=advanceTo(maintenanceFixture(),20*1440+480),id='npc:1',r=socialWeek(t,id,{week:2});
+ const legs=t.calendar.legs.filter(l=>l.actorId===id&&l.status!=='cancelled'&&l.start>=14*1440&&l.start<21*1440);
+ assert.equal(r.totals.occupiedMinutes,legs.reduce((n,l)=>n+l.end-l.start,0));
+ assert.equal(r.totals.spentOre,legs.filter(l=>l.status==='completed'||l.status==='active').reduce((n,l)=>n+l.priceOre,0));
+ assert.equal(r.totals.reservedOre,legs.filter(l=>l.status==='pending').reduce((n,l)=>n+l.priceOre,0));
+ assert.equal(r.totals.occupiedMinutes+r.totals.unallocatedMinutes,10080);
+ assert.ok(r.days.every(d=>d.occupiedMinutes+d.unallocatedMinutes===1440));
+ assert.ok(reconcileEconomy(t,id).ok);
+});
+test('9D-25 tentative culture plan occupies no minutes or budget',()=>{
+ const t=advanceTo(maintenanceFixture(),20*1440+1),id='npc:1',r=socialWeek(t,id,{week:2});
+ const q=r.days[6].tentative.find(q=>q.eventId==='independent:20');assert.ok(q);assert.equal(q.status,'tentative-not-reserved');
+ assert.equal(r.days[6].activities.filter(a=>a.eventId==='independent:20').length,0);
+ assert.equal(r.days[6].socialMinutes,0);
+});
+test('9D-25 reserved social activity is separated from completed shared time',()=>{
+ const t=advanceTo(maintenanceFixture(),20*1440+361),r=socialWeek(t,'npc:1',{week:2});
+ const p=r.network.find(p=>p.partnerId==='npc:2');
+ assert.equal(p.completedSharedMinutes,30);assert.equal(p.bookedSharedMinutes,30);
+ assert.ok(r.days[6].activities.some(a=>a.eventId==='independent:20'&&a.status==='pending'));
+});
+test('9D-25 work, travel and rest are separate from social activity and unallocated time',()=>{
+ const t=advancePilot(continuousShiftFixture(),1260),r=socialWeek(t,'npc:0');
+ assert.equal(r.days[0].workMinutes,330);assert.equal(r.days[0].travelMinutes,20);assert.equal(r.days[0].socialMinutes,0);
+ assert.equal(r.totals.occupiedMinutes+r.totals.unallocatedMinutes,10080);
+ assert.equal(r.network.length,0);
+});
+test('9D-25 blocked partner hidden from network without deleting completed calendar evidence',()=>{
+ const t=advanceTo(maintenanceFixture(),20*1440+480);
+ t.profiles['npc:2'].socialPolicy.blockedIds=['npc:1'];
+ const r=socialWeek(t,'npc:1',{week:2});
+ assert.ok(!r.network.some(p=>p.partnerId==='npc:2'));assert.equal(r.totals.socialMinutes,60);
+ assert.ok(r.days[6].activities.some(a=>a.participants.includes('npc:2')));
+});
+test('9D-25 invalid week or actor is rejected and projection survives JSON reload',()=>{
+ const t=advanceTo(maintenanceFixture(),20*1440+480);
+ assert.throws(()=>socialWeek(t,'missing'));assert.throws(()=>socialWeek(t,'npc:1',{week:-1}));
+ assert.deepEqual(socialWeek(t,'npc:1'),socialWeek(JSON.parse(JSON.stringify(t)),'npc:1'));
+});
+test('9D-25 personal social weeks for 108 participants never duplicate individual accounting',()=>{
+ const t=advanceTo(independentFixture(108),20*1440+480),ids=Object.keys(t.profiles);
+ const rows=ids.map(id=>socialWeek(t,id,{week:2}));
+ assert.equal(rows.reduce((n,r)=>n+r.totals.socialMinutes,0),5400);
+ assert.equal(rows.filter(r=>r.network.some(p=>p.status==='independent-acquaintance')).length,72);
+ assert.ok(rows.every(r=>r.totals.occupiedMinutes+r.totals.unallocatedMinutes===10080&&reconcileEconomy(t,r.actorId).ok));
 });
