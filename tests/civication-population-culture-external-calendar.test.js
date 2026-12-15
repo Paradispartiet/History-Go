@@ -1,0 +1,57 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const api=require("../js/Civication/systems/civicationExternalCultureCalendar.js");
+const manifest=require("../data/events/events_manifest.json");
+const A="a".repeat(40),B="b".repeat(40);
+const row=()=>({id:"event-a",title:"Fixture",date:"2026-12-16",time:null,venue:"Litteraturhuset",city:"Oslo",category:"Litteratur",url:"https://example.org/event",source:"Fixture",checked:"2026-12-15",status:"planlagt",price:null,district:"Frogner",priceNote:"Ukjent",timeNote:"Ukjent"});
+const fixture=()=>({version:1,coverage:"Pilot",checked:"2026-12-15",categories:["Litteratur"],events:[row()]});
+const accept=(snapshot,previous=null,sourceCommit=A,approvedCommit=A)=>api.refresh(previous,{snapshot,sourceCommit,approvedCommit});
+test("external calendar preserves unknown times, prices and source notes without mutation",()=>{
+ const f=fixture(),before=JSON.stringify(f),r=accept(f);
+ assert.equal(r.ok,true);assert.deepEqual(r.current.data.events[0],f.events[0]);assert.equal(JSON.stringify(f),before);assert.ok(Object.isFrozen(r.current.data.events[0]));assert.ok(Object.isFrozen(r.current.data.events));assert.ok(Object.isFrozen(r.current.data.categories));assert.deepEqual(r.removedIds,[]);
+});
+test("external calendar distinguishes fixed, from, interval and restricted-free pricing",()=>{
+ for(const fields of [{price:295},{price:null,priceFrom:295},{price:null,priceFrom:100,priceTo:250},{price:null,priceFrom:220,priceBasis:"adult-from"},{price:0,priceBasis:"restricted-free"}]){
+  const f=fixture();Object.assign(f.events[0],fields);assert.equal(accept(f).ok,true);
+ }
+});
+test("external refresh keeps previous copy unless producer commit is approved",()=>{
+ const first=accept(fixture()).current;assert.ok(first);
+ for(const [source,approved] of [[B,A],["main","main"],[undefined,A]]){
+  const r=accept(fixture(),first,source??"",approved);assert.equal(r.ok,false);assert.equal(r.current,first);
+ }
+});
+for(const [name,mutate] of [
+ ["wrong version",f=>f.version=2],
+ ["duplicate category",f=>f.categories.push("Litteratur")],
+ ["duplicate event",f=>f.events.push({...f.events[0]})],
+ ["internal status field",f=>f.events[0].publicationStatus="review-required"],
+ ["internal review note",f=>f.events[0].publicationNote="hidden"],
+ ["invalid date",f=>f.events[0].date="2026-02-30"],
+ ["invalid clock",f=>f.events[0].time="24:00"],
+ ["reversed duration",f=>Object.assign(f.events[0],{time:"18:00",endTime:"17:00"})],
+ ["orphan end time",f=>f.events[0].endTime="18:00"],
+ ["unsafe URL",f=>f.events[0].url="javascript:alert(1)"],
+ ["credentialed URL",f=>f.events[0].url="https://name:secret@example.org"],
+ ["unknown status",f=>f.events[0].status="unknown"],
+ ["negative price",f=>f.events[0].price=-1],
+ ["price ambiguity",f=>Object.assign(f.events[0],{price:295,priceFrom:295})],
+ ["reversed prices",f=>Object.assign(f.events[0],{priceFrom:200,priceTo:100})],
+ ["invalid adult basis",f=>f.events[0].priceBasis="adult-from"]
+])test("external calendar rejects "+name+" and retains previous copy",()=>{
+ const prior=accept(fixture()).current,f=fixture();mutate(f);const r=accept(f,prior,B,B);assert.equal(r.ok,false);assert.equal(r.current,prior);assert.deepEqual(r.removedIds,[]);
+});
+test("disappearing event is not a cancellation",()=>{
+ const prior=accept(fixture()).current,f=fixture();f.events=[];
+ const r=accept(f,prior,B,B);assert.equal(r.ok,true);assert.deepEqual(r.removedIds,["event-a"]);assert.equal(r.removalMeaning,"not_in_current_feed");assert.equal(prior.data.events[0].status,"planlagt");
+});
+const binding={city:"Oslo",venue:"Litteraturhuset",place_id:"litteraturhuset",reviewed:true,evidence_url:"https://www.litteraturhuset.no/"};
+test("explicit exact venue mapping uses existing canonical manifest and creates no event or appointment",()=>{
+ const d=api.validateSnapshot(fixture()),links=api.linkPlaces(d,[binding],manifest);assert.equal(links.length,1);assert.equal(links[0].external_event_id,"paradisavisa:event-a");assert.equal(links[0].place_id,"litteraturhuset");assert.equal(links[0].canonical_event_id,null);assert.equal(links[0].status,"venue_candidate_only");
+ for(const k of ["access_confirmed","appointment_allowed","send_invitation","charge_player"])assert.equal(links[0][k],false);
+ assert.ok(Object.isFrozen(links[0]));
+});
+test("no fuzzy, duplicate, unreviewed or unregistered venue bindings",()=>{
+ const d=api.validateSnapshot(fixture());
+ for(const b of [[],[{...binding,venue:"Litteraturhuset Oslo"}],[{...binding,city:"Bergen"}],[{...binding,reviewed:false}],[{...binding,place_id:"missing"}],[binding,{...binding}],[{...binding,evidence_url:"http://example.org"}]])assert.deepEqual(api.linkPlaces(d,b,manifest),[]);
+});
