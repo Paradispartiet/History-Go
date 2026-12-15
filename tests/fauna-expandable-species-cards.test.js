@@ -1,0 +1,189 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const read = p=>fs.readFileSync(p,"utf8");
+const js=read("js/ui/nature-explorer.js");
+const css=read("css/nature-explorer.css");
+const html=read("finn-fauna.html");
+test("species card script parses",()=>assert.doesNotThrow(()=>new vm.Script(js)));
+test("fauna has accessible expansion and close controls",()=>{
+ assert.match(html,/id="natureExpand"[^>]*aria-pressed="false"/);
+ assert.match(html,/id="natureClose"[^>]*aria-label="Lukk art"/);
+ assert.match(js,/classList\.toggle\("ne-expanded",expanded\)/);
+ assert.match(js,/setAttribute\("aria-pressed",String\(expanded\)\)/);
+ assert.match(js,/dialog\.addEventListener\("close"/);
+});
+test("viewport expansion is responsive and does not crop species",()=>{
+ assert.match(css,/\.ne-expanded\{[^}]*height:100dvh/);
+ assert.match(css,/\.ne-expanded \.ne-dialog-image\{[^}]*object-fit:contain/);
+ assert.match(css,/\.ne-expanded \.ne-fact-grid\{[^}]*grid-template-columns/);
+ assert.match(css,/env\(safe-area-inset-bottom\)/);
+});
+test("existing collection remains read-only and flora has no expansion control",()=>{
+ assert.doesNotMatch(js,/localStorage\.setItem\(/);
+ assert.doesNotMatch(read("finn-flora.html"),/id="natureExpand"/);
+ assert.match(js,/if\(!expandButton\)return/);
+ assert.match(js,/link\.href="index\.html#\/map"/);
+});
+
+test("interactive species dialog expands, answers and closes without writing collection",async()=>{
+ let document;
+ class Element {
+  constructor(tag="div"){
+   this.tagName=tag.toUpperCase();this.children=[];this.attrs={};this.events={};this.value="";this.hidden=false;this.isConnected=true;this.classes=new Set();
+   this.classList={add:x=>this.classes.add(x),contains:x=>this.classes.has(x),toggle:(x,on)=>{const flag=on===undefined?!this.classes.has(x):on;if(flag)this.classes.add(x);else this.classes.delete(x);return flag;}};
+  }
+  appendChild(x){this.children.push(x);return x;}
+  replaceChildren(...x){this.children=x;}
+  get firstChild(){return this.children[0];}
+  setAttribute(k,v){this.attrs[k]=String(v);}
+  getAttribute(k){return this.attrs[k];}
+  removeAttribute(k){delete this.attrs[k];}
+  addEventListener(k,fn){(this.events[k]??=[]).push(fn);}
+  emit(k){for(const fn of this.events[k]||[])fn({target:this});}
+  focus(){document.activeElement=this;}
+  showModal(){this.open=true;}
+  close(){this.open=false;this.emit("close");}
+ }
+ const ids=["natureGrid","natureStats","natureCount","natureSearch","natureMessage","natureMore","natureDialog","natureDetails","natureExpand","natureClose","natureMenuToggle","natureMenu"];
+ const elements=Object.fromEntries(ids.map(x=>[x,new Element()]));
+ document={body:{dataset:{natureKind:"fauna"}},activeElement:null,getElementById:k=>elements[k]||null,createElement:t=>new Element(t),createDocumentFragment:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
+ const fish=[{id:"emne_fauna_horngjel",title:"Horngjel (artsprofil)",latin:"Belone belone",taxonomy:{familie:"Belonidae"}},{id:"emne_fauna_rosa_aalebrosme",title:"Rosa ålebrosme",latin:"Lycodes luetkenii",taxonomy:{familie:"Zoarcidae"}},{id:"emne_fauna_arktisk_aalebrosme",title:"Arktisk ålebrosme",latin:"Lycodes frigidus",taxonomy:{familie:"Zoarcidae"}},{id:"emne_fauna_ansjos",title:"Ansjos (artsprofil)",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"}},{id:"emne_fauna_skolest",title:"Skolest",latin:"Coryphaenoides rupestris",taxonomy:{familie:"Macrouridae"}},{id:"emne_fauna_krystallkutling",title:"Krystallkutling",latin:"Crystallogobius linearis",taxonomy:{familie:"Gobiidae"}},{id:"emne_fauna_storskate",title:"Storskate",latin:"Dipturus intermedius",taxonomy:{familie:"Rajidae"}},{id:"emne_fauna_gulringskate",title:"Gulringskate",latin:"Dipturus batis",taxonomy:{familie:"Rajidae"}},{id:"emne_fauna_kveite",title:"Kveite",latin:"Hippoglossus hippoglossus",taxonomy:{familie:"Pleuronectidae"}},{id:"emne_fauna_polartorsk",title:"Polartorsk",latin:"Boreogadus saida",taxonomy:{familie:"Gadidae"}},{id:"emne_fauna_regnbueorret",title:"Regnbueørret",latin:"Oncorhynchus mykiss",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_pukkellaks",title:"Pukkellaks",latin:"Oncorhynchus gorbuscha",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_kanadaroye",title:"Kanadarøye",latin:"Salvelinus namaycush",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_suter",title:"Suter",latin:"Tinca tinca",taxonomy:{familie:"Tincidae"}},{id:"emne_fauna_havsil",title:"Havsil",latin:"Ammodytes marinus",taxonomy:{familie:"Ammodytidae"}},{id:"emne_fauna_lake",title:"Lake",latin:"Lota lota",taxonomy:{familie:"Lotidae"}},{id:"emne_fauna_al",title:"Ål",latin:"Anguilla anguilla",taxonomy:{familie:"Anguillidae"}},{id:"emne_fauna_roye",title:"Røye",latin:"Salvelinus alpinus",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_laks",title:"Laks",latin:"Salmo salar",taxonomy:{familie:"Salmonidae"}},{id:"emne_fauna_orret",title:"Ørret",latin:"Salmo trutta",taxonomy:{familie:"Salmonidae"}},{id:"anchovy",title:"Ansjos",latin:"Engraulis encrasicolus",taxonomy:{familie:"Engraulidae"},habitat:{biotop:["saltvann"]}},{id:"garfish",title:"Horngjel",taxonomy:{familie:"Belonidae"}},{id:"cod",title:"Torsk",taxonomy:{familie:"Gadidae"}}];
+ const storage={getItem:()=>JSON.stringify({collected:{fauna:["anchovy"]}}),setItem:()=>{throw Error("collection write");}};
+ const ctx={document,window:{addEventListener(){}},localStorage:storage,Element,HTMLElement:Element,console,fetch:async p=>({ok:true,json:async()=>p==="data/runtime/nature-all.json"?{groups:{fauna:["data/runtime/nature-all/test.json"]}}:fish})};
+ vm.runInNewContext(js,ctx);
+ await new Promise(resolve=>setImmediate(resolve));
+ const find=(n,p)=>p(n)?n:n.children.map(c=>find(c,p)).find(Boolean);
+ const card=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ansjos, samlet");
+ assert.ok(card);card.focus();card.emit("click");
+ assert.equal(elements.natureDialog.open,true);
+ elements.natureExpand.emit("click");
+ assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"true");
+ assert.ok(elements.natureDialog.classList.contains("ne-expanded"));
+ const quiz=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-practice");
+ assert.ok(quiz);
+ const correct=find(quiz,x=>x.tagName==="BUTTON"&&x.textContent==="Engraulidae");
+ const wrong=find(quiz,x=>x.tagName==="BUTTON"&&x.textContent!=="Engraulidae");
+ const feedback=find(quiz,x=>x.className==="ne-practice-feedback");
+ assert.ok(correct&&wrong&&feedback);
+ wrong.emit("click");assert.match(feedback.textContent,/Ikke riktig/);
+ correct.emit("click");assert.match(feedback.textContent,/Riktig!/);
+ assert.equal(correct.getAttribute("aria-pressed"),"true");
+ assert.equal(wrong.getAttribute("aria-pressed"),"false");
+ elements.natureExpand.emit("click");assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
+ elements.natureExpand.emit("click");elements.natureClose.emit("click");
+ assert.equal(elements.natureDialog.open,false);
+ assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
+ assert.equal(document.activeElement,card);
+ card.emit("click");assert.equal(elements.natureExpand.getAttribute("aria-pressed"),"false");
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-redlist"),undefined);
+ elements.natureClose.emit("click");
+ const salmon=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Laks, ikke samlet");
+ assert.ok(salmon);salmon.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="NT"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="2–8 år"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/8149"));
+ elements.natureClose.emit("click");
+ const trout=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ørret, ikke samlet");
+ assert.ok(trout);trout.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="LC"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Vanligvis rundt 5 år; kan bli over 30 år"));
+ elements.natureClose.emit("click");
+ const eel=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ål, ikke samlet");
+ assert.ok(eel);eel.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="EN"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Norge · Norsk rødliste 2021"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/1381"));
+ elements.natureClose.emit("click");
+ const charr=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Røye, ikke samlet");
+ assert.ok(charr);charr.emit("click");
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/r%C3%B8ye"));
+ elements.natureClose.emit("click");
+ const tench=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Suter, ikke samlet");
+ assert.ok(tench);tench.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 70 cm / 7,5 kg"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent?.includes("innført i Norge")));
+ elements.natureClose.emit("click");
+ const sandeel=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Havsil, ikke samlet");
+ assert.ok(sandeel);sandeel.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 10 år; sjelden over 2 år"));
+ elements.natureClose.emit("click");
+ const burbot=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Lake, ikke samlet");
+ assert.ok(burbot);burbot.emit("click");
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/lake_-_fiskeart"));
+ elements.natureClose.emit("click");
+ const pink=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Pukkellaks, ikke samlet");
+ assert.ok(pink);pink.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="SE – Svært høy risiko"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Fastlands-Norge med havområder · Fremmedartslista 2023"));
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-redlist"),undefined);
+ elements.natureClose.emit("click");
+ const lakeTrout=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Kanadarøye, ikke samlet");
+ assert.ok(lakeTrout);lakeTrout.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="HI – Høy risiko"));
+ elements.natureClose.emit("click");
+ const halibut=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Kveite, ikke samlet");
+ assert.ok(halibut);halibut.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Dokumentert ca. 38 år; maksimum anslått til ca. 50 år"));
+ elements.natureClose.emit("click");
+ const polarCod=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Polartorsk, ikke samlet");
+ assert.ok(polarCod);polarCod.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="EN"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/6475"));
+ elements.natureClose.emit("click");
+ const rainbow=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Regnbueørret, ikke samlet");
+ assert.ok(rainbow);rainbow.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="HI – Høy risiko"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/fremmedartslista/2023/1762"));
+ elements.natureClose.emit("click");
+ const flapper=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Storskate, ikke samlet");
+ assert.ok(flapper);flapper.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="CR"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/28490"));
+ elements.natureClose.emit("click");
+ const blue=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Gulringskate, ikke samlet");
+ assert.ok(blue);blue.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="NA"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/34844"));
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+
+ elements.natureClose.emit("click");
+ const anchovyProfile=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Ansjos (artsprofil), ikke samlet");
+ assert.ok(anchovyProfile);anchovyProfile.emit("click");
+ const regional=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-local-evidence");
+ assert.ok(regional);
+ assert.ok(find(regional,x=>x.textContent?.includes("desember 2024")));
+ assert.ok(find(regional,x=>x.textContent?.includes("8–276 tonn")));
+ assert.ok(find(regional,x=>x.href==="https://www.hi.no/hi/nettrapporter/toktrapport-2025-5"));
+ elements.natureClose.emit("click");
+ const grenadier=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Skolest, ikke samlet");
+ assert.ok(grenadier);grenadier.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 70 år i Skagerrak"));
+ elements.natureClose.emit("click");
+ const crystal=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Krystallkutling, ikke samlet");
+ assert.ok(crystal);crystal.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Litt over 1 år"));
+ elements.natureClose.emit("click");
+ const garfishProfile=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Horngjel (artsprofil), ikke samlet");
+ assert.ok(garfishProfile);garfishProfile.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 90 cm / 1,2 kg"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/20823"));
+ elements.natureClose.emit("click");
+ const rose=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Rosa ålebrosme, ikke samlet");
+ assert.ok(rose);rose.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="35,5 cm standardlengde (uten halefinne)"));
+ elements.natureClose.emit("click");
+ const arctic=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Arktisk ålebrosme, ikke samlet");
+ assert.ok(arctic);arctic.emit("click");
+ assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+
+
+
+
+
+
+
+});
