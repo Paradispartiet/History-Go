@@ -52,8 +52,17 @@ try{
  save("data/brands/brands_master.json",master);save("data/brands/brands_by_place.json",mapping);
  // Candidate overlay only: never write verifiedAt to the checked-in source.
  place.place_card_profile={schema:"history_go_place_card_profile_v2",collection_ids:collections,reason:"Midlertidig nettleserprøve av kildebelagte samlinger; ikke redaksjonell godkjenning.",verifiedAt:"2026-12-14"};
+ assert.equal(place.year,1891,"documented consecration year");
+ const lex=read("data/leksikon/manifest.json");
+ const lexFile="data/leksikon/places/oslo/religion/leksikon_oslo_religion_sagene_kirke.json";
+ assert.ok(fs.existsSync(lexFile));append(lex.files,lexFile);save("data/leksikon/manifest.json",lex);
+ const registry=read("data/fagverk/fagverk_registry.json");
+ assert.ok(!registry.placeLinks[id]);
+ place.fagverk={...place.fagverk,status:"curated"};
+ registry.placeLinks[id]={sourceFile:file,field:"fagverk",schema:place.fagverk.schema,level:place.fagverk.level,status:"curated"};
+ save("data/fagverk/fagverk_registry.json",registry);
  save("data/"+file,place);
- build("places:index:build");build("place-open:build");
+ build("places:index:build");build("epoker:places:build");build("place-open:build");
  const payload=read("data/runtime/place-open/"+id+".json");
  assert.deepEqual(payload.place.place_card_profile.collection_ids,collections);
  assert.deepEqual(payload.place.objects.map(x=>x.id),place.objects.map(x=>x.id));
@@ -88,7 +97,21 @@ try{
    const state=await page.evaluate(selectors=>Object.fromEntries(Object.entries(selectors).map(([k,s])=>{const el=document.querySelector(s),img=el.querySelector("img");return [k,{count:Number(el.dataset.collectionItemCount),image:img.currentSrc,loaded:img.naturalWidth>0}]})),selectors);
    assert.equal(state.objects.count,2);assert.equal(state.productions.count,3);
    await page.locator("#placeCard").screenshot({path:path.join(out,tag+".png"),timeout:20000});
-   report.screens.push({width:view.width,collections:state,pageErrors:errors});
+   const gallery=page.locator('[data-pc-round-gallery-item="pcCategoryCollectionIcon"]');
+   await gallery.waitFor({state:"visible",timeout:30000});
+   await gallery.scrollIntoViewIfNeeded({timeout:20000});
+   await page.screenshot({path:path.join(out,tag+"-collections.png"),fullPage:false});
+   const epoch=await page.evaluate(()=>window.HGTimeResolver?.resolvePlaceTime(window.PLACES?.find(p=>p.id==="sagene_kirke")||{}));
+   assert.equal(epoch?.year,1891,"time resolver year");
+   // Click the genuine gallery entry, not an invisible source icon.
+   await page.evaluate(()=>{const orig=window.showPlaceCardRoundPopup;window.showPlaceCardRoundPopup=payload=>{window.__sagenePopup={kind:payload.kind,html:payload.html};return orig?.(payload)}});
+   await gallery.click({timeout:20000});
+   await page.waitForFunction(()=>window.__sagenePopup?.kind==="productions",null,{timeout:30000});
+   const popup=await page.evaluate(()=>window.__sagenePopup);
+   for(const item of place.productions)assert.ok(popup.html.includes(item.name)&&popup.html.includes(item.image),"missing ritual member "+item.id);
+   await page.screenshot({path:path.join(out,tag+"-rituals.png"),fullPage:false});
+   assert.equal(errors.length,0,"browser errors "+errors.join("; "));
+   report.screens.push({width:view.width,collections:state,epoch,ritualPopupMembers:place.productions.length,pageErrors:errors});
   }finally{await context.close()}
  }
  report.passed=true;

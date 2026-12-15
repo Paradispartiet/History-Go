@@ -92,7 +92,7 @@
     "claim_bank": "docs/research/akerselva-nine-sites-20261210/claims/sagene_kirke.json",
     "preflight_method": "Connector raw Git blob bytes, independent SHA-256 implementation equivalent to recorder; CLI not executed. Rule versions matched inspected main tree. CI validation pending.",
     "source_review": "4.2 canonical packet reports 20/20 verified claims and passed factual/editorial review; final place closeout not approved.",
-    "collection_status": "2 Objects staged; remaining collections and actual runtime QA pending",
+    "collection_status": "Four candidate collections rendered in actual Chromium at 390, 1024 and 1440 px; all four preview images loaded. Full visual gallery and popup review remains open.",
     "blockers": [
       "full prior-work alias and identity review incomplete",
       "manual map and app QA pending",
@@ -104,16 +104,46 @@
     "object_collection_status": "2 source-backed objects in inactive canonical source, runtime and global duplicate check pending",
     "canonical_packet": "data/places/production/sagene_kirke.json",
     "quiz_preview": {
-      "status": "disposable candidate verified, not activated",
-      "run": 49032858352,
+      "status": "Knowledge and canonical preview passed, all 21 question source review statuses reviewed; candidate context remains partial and not activated",
+      "run": 49406425553,
       "fullQuestions": 21,
-      "cardQuestions": 10
+      "cardQuestions": 10,
+      "artifact": 16817226108
     },
     "media_v42": {
       "hero": true,
       "front": true,
       "provenance": "V41 CI passed; final actual PlaceCard QA pending"
     },
-    "portrait_report": "docs/research/akerselva-nine-sites-20261210/people-portrait-materialization-v42.json"
+    "portrait_report": "docs/research/akerselva-nine-sites-20261210/people-portrait-materialization-v42.json",
+    "actual_placecard_preview": {
+      "run": 49406425553,
+      "artifact": 16816246857,
+      "commit": "7fe25b25ba7a9b9b99302a66d703d8312f9d2af6",
+      "screens": [
+        390,
+        1024,
+        1440
+      ],
+      "collections": {
+        "people": 1,
+        "objects": 2,
+        "brands": 1,
+        "productions": 3
+      },
+      "loadedPreviews": 12,
+      "pageErrors": 0,
+      "sourceRestored": true,
+      "manualScreenshotReview": "All three screenshots inspected: top image and portrait visible; epoch displayed as unregistered and collection grid below screenshot extent. New overlay fixes staged, not tested.",
+      "excludedPeople": [
+        "christen_brun"
+      ],
+      "publicationAllowed": false
+    },
+    "yearBasis": {
+      "year": 1891,
+      "claimId": "claim_sagene_kirke_02",
+      "status": "verified source claim; staged data fix; time resolver acceptance pending"
+    }
   }
 }
