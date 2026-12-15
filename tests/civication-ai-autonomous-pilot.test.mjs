@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
@@ -20,3 +21,57 @@ test('unaffordable meal falls back without negative balance',()=>{const s=fixtur
 test('capacity prevents overlapping bookings at park',()=>{const s=fixture().state;s.profiles['npc:0'].needs.hunger=0;s.calendar.places.park.capacity=1;const t=advancePilot(s,120);assert.equal(t.calendar.bookings.filter(b=>b.eventId==='walk').length,1);});
 test('unknown actor not projected',()=>assert.equal(publicStatus(fixture().state,'missing'),null));
 test('108 synthetic agents execute and balance their own activities',()=>{const s=fixture(108).state,t=advancePilot(s,120);assert.equal(t.calendar.bookings.length,108);assert.equal(t.calendar.legs.filter(l=>l.status==='completed'&&l.type==='event').length,108);assert.equal(t.calendar.legs.filter(l=>l.status==='completed'&&l.type!=='event').length,108);for(const [id,a] of Object.entries(t.calendar.agents)){assert.equal(a.placeId,'home');assert.equal(a.balanceOre+t.calendar.legs.filter(l=>l.actorId===id).reduce((n,l)=>n+l.priceOre,0),10000);assert.equal(Object.values(t.profiles[id].learning).reduce((n,q)=>n+q.completed,0),1);}});
+
+function rhythmFixture(count=2){
+ const places={home:{opening:[[0,168]]},cafe:{opening:[[0,168]]},office:{opening:[[0,168]]}};
+ const routes=[{id:'out',from:'home',to:'cafe',mode:'walk',minutes:10,costOre:500},{id:'back',from:'cafe',to:'home',mode:'walk',minutes:10,costOre:500}];
+ const agents=Object.fromEntries(Array.from({length:count},(_,i)=>['npc:'+i,{kind:'npc',placeId:'home',homeId:'home',balanceOre:50000,busyUntil:6,mobilityPolicy:{modes:['walk']}}]));
+ const profiles=Object.fromEntries(Object.keys(agents).map((id,i)=>[id,{needs:{hunger:60,fatigue:0},interests:[],economyPolicy:{foodReserveOre:20000,aidDailyCapOre:0,rentOre:0,fixedOre:0},mealRhythm:{synthetic:true,enabled:true,maxHomeMealOre:5000,maxOutsideMealOre:15000,preferredTags:['grain'],avoidTags:[],preferredSettings:{breakfast:'home',lunch:i%2?'cafe':'home',dinner:'home'}}}]));
+ const events=['breakfast','lunch','dinner'].flatMap(slot=>['home','cafe'].map(setting=>({id:slot+'-'+setting,kind:'meal',placeId:setting,durationMinutes:30,priceOre:setting==='home'?3000:8000,relief:50,dailyMeal:{synthetic:true,slot,setting,foodTags:['grain']}})));
+ events.push({id:'generic-meal',kind:'meal',placeId:'home',durationMinutes:30,priceOre:1,relief:100});
+ const c=buildCalendar({city:{version:1,places,routes},hour:6,agents,venues:{home:{capacity:count},cafe:{capacity:count},office:{capacity:count}}},events);
+ return {c,profiles,state:startPilot(c,profiles,{synthetic:true})};
+}
+const dailyMeals=(s,id)=>s.calendar.agents[id].memory.filter(m=>m.kind==='daily-meal');
+test('9D-7 opted-in profiles choose breakfast lunch dinner within their own meal windows',()=>{
+ const t=advancePilot(rhythmFixture().state,1260);
+ for(const id of Object.keys(t.profiles)){
+  const m=dailyMeals(t,id);
+  assert.deepEqual(m.map(x=>x.slot),['breakfast','lunch','dinner']);
+  assert.ok(m[0].minute<=600&&m[1].minute<=840&&m[2].minute<=1260);
+  assert.equal(m[1].setting,id==='npc:0'?'home':'cafe');
+  assert.equal(t.calendar.agents[id].placeId,'home');
+  assert.ok(reconcileEconomy(t,id).ok);
+ }
+ assert.equal(t.calendar.agents['npc:0'].balanceOre,41000);
+ assert.equal(t.calendar.agents['npc:1'].balanceOre,35000);
+});
+test('9D-7 protected reserves constrain outside meals but home food can use the food reserve',()=>{
+ const {c,profiles}=rhythmFixture(1);c.agents['npc:0'].balanceOre=23000;profiles['npc:0'].mealRhythm.preferredSettings.lunch='cafe';
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.deepEqual(dailyMeals(t,'npc:0').map(x=>x.setting),['home','home','home']);
+ assert.equal(t.calendar.agents['npc:0'].balanceOre,14000);assert.ok(reconcileEconomy(t,'npc:0').ok);
+});
+test('9D-7 completion only and mid-meal save reload never duplicate meals or debits',()=>{
+ const s=rhythmFixture().state,a=advancePilot(s,1260),partial=advancePilot(s,370);
+ assert.equal(dailyMeals(partial,'npc:0').length,0);
+ const b=advancePilot(JSON.parse(JSON.stringify(partial)),1260);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+ for(const id of Object.keys(a.profiles))assert.equal(dailyMeals(b,id).length,3);
+});
+test('9D-7 invalid or avoided dishes and unaffordable meal caps fail closed without generic meal fallback',()=>{
+ const {c,profiles}=rhythmFixture(1);profiles['npc:0'].mealRhythm.avoidTags=['grain'];
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(dailyMeals(t,'npc:0').length,0);assert.equal(t.calendar.bookings.length,0);
+ profiles['npc:0'].mealRhythm.avoidTags=[];profiles['npc:0'].mealRhythm.maxHomeMealOre=0;profiles['npc:0'].mealRhythm.maxOutsideMealOre=0;
+ const q=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(q.calendar.bookings.length,0);
+ profiles['npc:0'].mealRhythm.synthetic=false;assert.throws(()=>startPilot(c,profiles,{synthetic:true}));
+});
+test('9D-7 108 independent daily rhythms reconcile all individual accounts',()=>{
+ const t=advancePilot(rhythmFixture(108).state,1260),ids=Object.keys(t.profiles);
+ assert.equal(ids.length,108);assert.equal(ids.flatMap(id=>dailyMeals(t,id)).length,324);
+ assert.equal(ids.flatMap(id=>dailyMeals(t,id)).filter(m=>m.setting==='cafe').length,54);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+ assert.equal(ids.reduce((sum,id)=>sum+reconcileEconomy(t,id).spentOre,0),1296000);
+});
