@@ -1,7 +1,7 @@
 import test from 'node:test';
 import {futureCultureCalendarReview,planFutureCulture} from '../js/Civication/ai/culture-invitations.mjs';
 import assert from 'node:assert/strict';
-import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -1546,4 +1546,81 @@ test('9D-26 opt-in planner avoids known work conflicts without reserving money o
  planFutureCulture(s);
  assert.ok(!s.culture.futurePlans.some(q=>q.eventId===e.id&&q.members.includes('npc:1')));
  assert.equal(JSON.stringify(s.calendar),before);
+});
+
+function familyFixture(count=2,mutate=()=>{}){
+ const {c,profiles}=rhythmFixture(count);
+ c.places.guesthome={opening:[[0,10080]],capacity:count};
+ c.routes.push({id:'family-out',from:'guesthome',to:'home',mode:'walk',minutes:15,costOre:500},{id:'family-back',from:'home',to:'guesthome',mode:'walk',minutes:20,costOre:700});
+ for(let i=0;i<count;i++){
+  const id='npc:'+i,p=profiles[id],host='npc:'+(i-i%2),eventId='family:'+Math.floor(i/2);
+  p.familyPolicy={synthetic:true,adult:true,parentIds:i%2?[host]:[],visitEventIds:[eventId],blockedIds:[],initiative:1,willingness:1,maxTripOre:5000};
+  if(i%2){c.agents[id].homeId='guesthome';c.agents[id].placeId='guesthome';}
+  else if(i+1<count)c.catalog[eventId]={id:eventId,kind:'family-visit',placeId:'home',startMinute:420,durationMinutes:30,priceOre:0,familyVisit:{synthetic:true,hostId:id,guestId:'npc:'+(i+1)}};
+ }
+ mutate(c,profiles);
+ return startPilot(c,profiles,{synthetic:true});
+}
+const familyBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d26-family",'));
+test('9D-26 adult family parent and sibling roles derive from one authored parent graph',()=>{
+ const s=familyFixture(3,(_c,p)=>{p['npc:2'].familyPolicy.parentIds=['npc:0'];});
+ const a=familyNetwork(s,'npc:0'),b=familyNetwork(s,'npc:1');
+ assert.deepEqual(a.map(r=>[r.partnerId,r.relations]),[['npc:1',['adult-child']],['npc:2',['adult-child']]]);
+ assert.deepEqual(b.map(r=>[r.partnerId,r.relations]),[['npc:0',['parent']],['npc:2',['sibling']]]);
+ assert.equal(relationship(s,'npc:0','npc:1').trust,0);
+ assert.equal(a[0].completedVisits,0);
+});
+test('9D-26 invalid or cyclic parentage, missing adult opt-in and duplicate parents fail closed',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].familyPolicy.parentIds=['npc:9'];},
+  (_c,p)=>{p['npc:0'].familyPolicy.parentIds=['npc:1'];},
+  (_c,p)=>{p['npc:1'].familyPolicy.adult=false;},
+  (_c,p)=>{p['npc:1'].familyPolicy.parentIds=['npc:0','npc:0'];}
+ ])assert.throws(()=>familyFixture(2,mutate));
+});
+test('9D-26 actual family home visit preserves kinship, personal travel and independent trust',()=>{
+ const s=familyFixture(),t=advancePilot(s,480);
+ assert.equal(familyBookings(t).length,1);assert.equal(familyBookings(t)[0].status,'completed');
+ const b=familyBookings(t)[0],legs=t.calendar.legs.filter(l=>l.bookingId===b.id&&l.actorId==='npc:1');
+ assert.deepEqual(legs.map(l=>[l.type,l.start,l.end,l.priceOre]),[['travel-out',405,420,500],['event',420,450,0],['travel-home',450,470,700]]);
+ assert.equal(t.calendar.agents['npc:1'].placeId,'guesthome');
+ assert.equal(familyNetwork(t,'npc:1')[0].completedVisits,1);assert.equal(familyNetwork(t,'npc:0')[0].completedVisits,1);
+ assert.equal(relationship(t,'npc:0','npc:1').trust,0);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ const r=socialWeek(t,'npc:1');assert.equal(r.days[0].socialMinutes,30);assert.equal(r.family[0].relations[0],'parent');
+});
+test('9D-26 accepted family reservation does not count as completed visit before return',()=>{
+ const t=advancePilot(familyFixture(),460);
+ assert.equal(familyBookings(t)[0].status,'in-progress');
+ assert.equal(familyNetwork(t,'npc:1')[0].completedVisits,0);
+});
+test('9D-26 kinship never overrides refusal, family blocking, affordability or route availability',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].familyPolicy.willingness=0;},
+  (_c,p)=>{p['npc:1'].familyPolicy.blockedIds=['npc:0'];},
+  (_c,p)=>{p['npc:1'].familyPolicy.maxTripOre=1199;},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='family-back');},
+  c=>{c.places.home.capacity=1;},
+  (_c,p)=>{p['npc:1'].familyPolicy.visitEventIds=[];}
+ ]){
+  const t=advancePilot(familyFixture(2,mutate),480);
+  assert.equal(familyBookings(t).length,0);assert.equal(familyNetwork(t,'npc:1')[0].completedVisits,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-26 family memories replay exactly and kinship survives blocked contact',()=>{
+ const s=familyFixture(),a=advancePilot(s,480);
+ for(const minute of [410,430,460]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),480);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(familyNetwork(a,'npc:1'),familyNetwork(b,'npc:1'));
+ }
+ a.profiles['npc:1'].familyPolicy.blockedIds=['npc:0'];
+ assert.equal(familyNetwork(a,'npc:1')[0].contactAllowed,false);
+ assert.equal(familyNetwork(a,'npc:1')[0].completedVisits,1);
+});
+test('9D-26 108 adult characters complete 54 family visits with separate personal accounts',()=>{
+ const t=advancePilot(familyFixture(108),480),ids=Object.keys(t.profiles);
+ assert.equal(familyBookings(t).filter(b=>b.status==='completed').length,54);
+ assert.ok(ids.every(id=>familyNetwork(t,id).length===1&&familyNetwork(t,id)[0].completedVisits===1&&reconcileEconomy(t,id).ok));
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),64800);
 });
