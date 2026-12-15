@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2331,4 +2331,82 @@ test('9D-36 54 households complete 216 needed tasks with 216 consumed supply uni
  assert.equal(reviews.length,54);
  assert.ok(reviews.every(r=>r.tasks.every(q=>q.needUnits===0&&q.supplies===1)));
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+
+function supplyFixture(count=2,mutate=()=>{}){
+ return needsFixture(count,(c,p)=>{
+  const row=n=>Object.fromEntries(['cleaning','dishes','laundry','tidying'].map(k=>[k,n]));
+  c.places.supplyshop={opening:[[0,10080]],capacity:count};
+  c.routes.push({id:'supply-out',from:'home',to:'supplyshop',mode:'walk',minutes:10,costOre:500},{id:'supply-back',from:'supplyshop',to:'home',mode:'walk',minutes:10,costOre:500});
+  c.catalog.supply={id:'supply',kind:'household-supply',placeId:'supplyshop',durationMinutes:20,priceOre:4000,householdSupply:{synthetic:true,units:{dishes:3}}};
+  c.catalog.dishes.householdChore.minuteOfDay=540;
+  // Isolate the dishwashing need and the supply shopping trip.
+  c.catalog={dishes:c.catalog.dishes,supply:c.catalog.supply};
+  for(const q of Object.values(p)){
+   const policy=q.economyPolicy.sharedHousing.chores;
+   policy.eventIds=['dishes'];policy.acceptedEventIds=['dishes'];
+   policy.needs.openingSupplies.dishes=0;
+   policy.needs.shopping={synthetic:true,eventIds:['supply'],acceptedEventIds:['supply'],weeklyBudgetOre:10000,personalWeeklyBudgetOre:5000,maxTripOre:5000,reorderUnits:row(0),capacity:row(6)};
+  }
+  mutate(c,p);
+ });
+}
+const supplyBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d37-supply",'));
+test('9D-37 actual supply purchase replenishes stock and later enables dishwashing',()=>{
+ const s=supplyFixture(),t=advancePilot(s,600),r=householdSupplyReview(t,'npc:0');
+ assert.equal(supplyBookings(t).length,1);assert.equal(supplyBookings(t)[0].status,'completed');
+ assert.equal(choresOf(t).length,1);assert.equal(choresOf(t)[0].status,'completed');
+ assert.equal(r.stock.dishes,2);assert.equal(needTask(t,'npc:0','dishes').needUnits,0);
+ assert.equal(r.totals.spentOre,5000);assert.equal(r.totals.completedPurchases,1);assert.equal(r.totals.remainingOre,5000);
+ assert.equal(r.members[0].spentOre,5000);assert.equal(r.members[1].spentOre,0);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ assert.equal(reconcileEconomy(t,'npc:0').spentOre,5000);
+ assert.equal(reconcileEconomy(t,'npc:1').spentOre,0);
+});
+test('9D-37 pending supply reservations do not create supplies and reserve the full trip cost',()=>{
+ const t=advancePilot(supplyFixture(),361),r=householdSupplyReview(t,'npc:0');
+ assert.equal(r.stock.dishes,0);assert.equal(r.totals.completedPurchases,0);
+ assert.equal(r.totals.spentOre+r.totals.reservedOre,5000);
+ assert.equal(supplyBookings(t).length,1);assert.equal(choresOf(t).length,0);
+});
+test('9D-37 trip limits, consent, route, capacity and protected cash prevent unsafe supply purchases',()=>{
+ for(const mutate of [
+  (_c,p)=>{for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs.shopping.maxTripOre=4999;},
+  (_c,p)=>{for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs.shopping.acceptedEventIds=[];},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='supply-back');},
+  (_c,p)=>{for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs.shopping.capacity.dishes=2;},
+  (c,p)=>{for(const [id,a] of Object.entries(c.agents))a.balanceOre=p[id].economyPolicy.foodReserveOre;}
+ ]){
+  const t=advancePilot(supplyFixture(2,mutate),600);
+  assert.equal(supplyBookings(t).length,0);assert.equal(choresOf(t).length,0);
+  assert.equal(householdSupplyReview(t,'npc:0').stock.dishes,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-37 sufficient household supplies prevent redundant shopping',()=>{
+ const t=advancePilot(supplyFixture(2,(_c,p)=>{for(const q of Object.values(p))q.economyPolicy.sharedHousing.chores.needs.openingSupplies.dishes=3;}),600);
+ assert.equal(supplyBookings(t).length,0);assert.equal(choresOf(t).length,1);
+ assert.equal(householdSupplyReview(t,'npc:0').stock.dishes,2);
+});
+test('9D-37 household supply contracts reject unequal totals and unilateral changes',()=>{
+ assert.throws(()=>supplyFixture(2,(_c,p)=>{p['npc:1'].economyPolicy.sharedHousing.chores.needs.shopping.personalWeeklyBudgetOre--;}));
+ const s=supplyFixture();s.profiles['npc:1'].economyPolicy.sharedHousing.chores.needs.shopping.maxTripOre--;
+ assert.throws(()=>advancePilot(s,600));
+});
+test('9D-37 replay during travel and shopping preserves stock and separate weekly ledger',()=>{
+ const s=supplyFixture(),a=advancePilot(s,600);
+ for(const minute of [361,375,390,395]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),600);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+  assert.deepEqual(householdSupplyReview(a,'npc:0'),householdSupplyReview(b,'npc:1'));
+ }
+ assert.equal(householdSupplyReview(a,'npc:0',{week:1}).totals.spentOre,0);
+});
+test('9D-37 108 residents in 54 households replenish supplies and reconcile 54 purchase trips',()=>{
+ const t=advancePilot(supplyFixture(108),600),ids=Object.keys(t.profiles),reviews=t.economy.housingContracts.map(h=>householdSupplyReview(t,h.members[0]));
+ assert.equal(supplyBookings(t).filter(b=>b.status==='completed').length,54);
+ assert.equal(choresOf(t).filter(b=>b.status==='completed').length,54);
+ assert.equal(reviews.reduce((n,r)=>n+r.totals.spentOre,0),270000);
+ assert.equal(reviews.reduce((n,r)=>n+r.stock.dishes,0),108);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
