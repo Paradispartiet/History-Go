@@ -318,3 +318,38 @@ export function observeColleagueLeisure(s,q,b,finish){
  if(!(q.componentIds??[b.id]).every(id=>s.calendar.bookings.some(x=>x.id===id&&x.status==='completed')))return;
  workplaceEvidence(s,a,z,b.id,finish,'colleague-leisure');
 }
+
+// 9D-22: introductions require bilateral completed outside-work history with
+// the host. Sharing a venue, interest or current employer alone is insufficient.
+function introductionOptIn(s,id){
+ const p=s.profiles[id];
+ return enabled(p)&&p.groupPolicy?.enabled===true&&p.groupPolicy?.introductions===true;
+}
+function unblocked(s,a,b){
+ return !s.profiles[a].socialPolicy.blockedIds.includes(b)&&!s.profiles[b].socialPolicy.blockedIds.includes(a);
+}
+export function canIntroduce(s,host,a,b,minute=s.calendar.minute){
+ requireSocial(s);
+ if(new Set([host,a,b]).size!==3||![host,a,b].every(id=>introductionOptIn(s,id)))return false;
+ if(!unblocked(s,host,a)||!unblocked(s,host,b)||!unblocked(s,a,b))return false;
+ const known=(x,y)=>sharedEvidence(s,x,y,'colleague-leisure',minute).length>0||sharedEvidence(s,x,y,'friend-introduction',minute).length>0;
+ return known(host,a)&&known(host,b)&&relationship(s,a,b,minute).encounters===0&&relationship(s,b,a,minute).encounters===0;
+}
+export function observeIntroduction(s,q,b){
+ requireSocial(s);
+ const e=s.calendar.catalog[b.eventId],members=b.members;
+ if(e?.syntheticIntroduction!==true||e.kind!=='group'||q.status!=='accepted'||b.status!=='completed'||q.id!==b.id||q.eventId!==b.eventId||members.length!==3||q.members.length!==3||q.introducedIds?.length!==2||!members.every(id=>q.members.includes(id)&&q.approvals.includes(id)&&s.calendar.legs.some(l=>l.bookingId===b.id&&l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end===b.end)))return;
+ const [a,z]=q.introducedIds,host=q.hostId;
+ if(![host,a,z].every(id=>members.includes(id))||!canIntroduce(s,host,a,z,q.minute))return;
+ workplaceEvidence(s,a,z,b.id,b.end,'friend-introduction');
+ for(const [from,to] of [[a,z],[z,a]])s.calendar.agents[from].memory.push({eventId:JSON.stringify([b.id,from,'introduction']),minute:b.end,kind:'friend-introduction',partnerId:to,introducedBy:host,placeId:e.placeId,outcome:'completed'});
+}
+export function introductionNetwork(s,id){
+ requireSocial(s);
+ if(!introductionOptIn(s,id))return [];
+ return Object.keys(s.profiles).filter(other=>other!==id&&introductionOptIn(s,other)&&unblocked(s,id,other)).sort(cmp).flatMap(other=>{
+  const events=sharedEvidence(s,id,other,'friend-introduction');
+  if(!events.length)return [];
+  return [{partnerId:other,introducedAt:Math.min(...events.map(e=>e.minute)),trust:relationship(s,id,other).trust,status:'introduced-acquaintance'}];
+ });
+}
