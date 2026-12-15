@@ -2521,6 +2521,30 @@
     }
     return affected.sort((a,b)=>Number(b.complete)-Number(a.complete)||b.gain-a.gain||a.label.localeCompare(b.label,"nb"));
   }
+  function suggestExpedition(candidates, anchorId, radius, limit, selected, strategy){
+    const anchor=candidates.find(row=>row.place.id===anchorId);
+    if(!anchor||!validCoordinates(anchor.place)||!Number.isFinite(radius)||radius<=0||!Number.isInteger(limit)||limit<=0)return [];
+    const blocked=new Set(selected);
+    const available=candidates.filter(row=>!blocked.has(row.place.id)&&validCoordinates(row.place)).map(row=>({...row,distance:distanceKm(anchor.place,row.place)})).filter(row=>row.distance!==null&&row.distance<=radius);
+    const result=[];
+    const covered=new Set(candidates.filter(row=>blocked.has(row.place.id)).flatMap(row=>row.collectionIds));
+    const take=row=>{result.push(row);blocked.add(row.place.id);row.collectionIds.forEach(id=>covered.add(id));};
+    const start=available.find(row=>row.place.id===anchorId);
+    if(start)take(start);
+    const marginal=row=>row.collectionIds.filter(id=>!covered.has(id)).length;
+    const compare=(a,b)=>{
+      const alpha=()=>s(a.place.id).localeCompare(s(b.place.id),"nb");
+      if(strategy==="distance")return a.distance-b.distance||b.collectionIds.length-a.collectionIds.length||alpha();
+      if(strategy==="diversity")return marginal(b)-marginal(a)||b.collectionIds.length-a.collectionIds.length||a.distance-b.distance||alpha();
+      return b.collectionIds.length-a.collectionIds.length||marginal(b)-marginal(a)||a.distance-b.distance||alpha();
+    };
+    while(result.length<limit){
+      const remaining=available.filter(row=>!blocked.has(row.place.id)).sort(compare);
+      if(!remaining.length)break;
+      take(remaining[0]);
+    }
+    return result;
+  }
   function openExpedition(){
     const state=collectorState();
     const candidates=favoriteMissingPlaces(state,new Set(COLLECTORS.map(def=>def.id)));
@@ -2529,7 +2553,7 @@
     let selected=[...new Set(Array.isArray(raw)?raw.filter(id=>typeof id==="string"&&byId.has(id)):[])].slice(0,EXPEDITION_LIMIT);
     const dialog=ensureCollectorDialog();
     removeCollectorMap();
-    dialog.innerHTML='<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">Samlerekspedisjon</h2><p>Planlegg opptil 12 gjenstående besøksmål og se forventet samlingsgevinst. Ingen besøk registreres ved planlegging.</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk ekspedisjon">Lukk ✕</button></header><p data-expedition-save-status role="status"></p><section data-expedition-summary aria-live="polite"></section><div class="hg-collector-map" aria-label="Kart over valgte ekspedisjonsmål"></div><p class="muted">Kartet viser valgte steder, ikke en beregnet rute.</p><h3>Valgte besøksmål</h3><div data-expedition-selected class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-clear>Tøm ekspedisjon</button><h3>Legg til besøksmål</h3><label class="hg-collection-search">Søk etter sted eller samling<input type="search" data-expedition-search placeholder="Finn besøksmål …"></label><p data-expedition-candidate-count aria-live="polite"></p><div data-expedition-candidates class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-more>Vis flere</button>';
+    dialog.innerHTML='<header class="hg-collector-heading"><div><h2 id="hgCollectorTitle">Samlerekspedisjon</h2><p>Planlegg opptil 12 gjenstående besøksmål og se forventet samlingsgevinst. Ingen besøk registreres ved planlegging.</p></div><button type="button" class="collection-action" data-close-collector aria-label="Lukk ekspedisjon">Lukk ✕</button></header><p data-expedition-save-status role="status"></p><section data-expedition-summary aria-live="polite"></section><div class="hg-collector-map" aria-label="Kart over valgte ekspedisjonsmål"></div><p class="muted">Kartet viser valgte steder, ikke en beregnet rute.</p><h3>Valgte besøksmål</h3><div data-expedition-selected class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-clear>Tøm ekspedisjon</button><h3>Automatisk ekspedisjonsforslag</h3><p>Velg et utgangspunkt. Forslagene ligger innenfor en radius i luftlinje, ikke en beregnet gangrute.</p><label class="hg-collection-search">Utgangspunkt<select data-expedition-anchor><option value="">Velg et sted</option></select></label><label class="hg-collection-search">Radius<select data-expedition-radius><option value="0.5">500 m</option><option value="1" selected>1 km</option><option value="3">3 km</option><option value="10">10 km</option></select></label><label class="hg-collection-search">Maks nye mål<select data-expedition-limit><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="12">12</option></select></label><label class="hg-collection-search">Prioriter<select data-expedition-strategy><option value="gain">Flest medlemsgevinster</option><option value="diversity">Flest ulike samlinger</option><option value="distance">Nærmest utgangspunktet</option></select></label><button type="button" class="collection-action" data-expedition-suggest>Lag forslag</button><section data-expedition-preview aria-live="polite"></section><button type="button" class="collection-action" data-expedition-accept disabled>Legg til forslag</button><h3>Legg til besøksmål</h3><label class="hg-collection-search">Søk etter sted eller samling<input type="search" data-expedition-search placeholder="Finn besøksmål …"></label><p data-expedition-candidate-count aria-live="polite"></p><div data-expedition-candidates class="hg-collector-list"></div><button type="button" class="collection-action" data-expedition-more>Vis flere</button>';
     const search=dialog.querySelector("[data-expedition-search]");
     const candidateList=dialog.querySelector("[data-expedition-candidates]");
     const selectedList=dialog.querySelector("[data-expedition-selected]");
@@ -2539,6 +2563,38 @@
     const more=dialog.querySelector("[data-expedition-more]");
     const map=dialog.querySelector(".hg-collector-map");
     let pageSize=30;
+    const anchorSelect=dialog.querySelector("[data-expedition-anchor]");
+    const radiusSelect=dialog.querySelector("[data-expedition-radius]");
+    const limitSelect=dialog.querySelector("[data-expedition-limit]");
+    const strategySelect=dialog.querySelector("[data-expedition-strategy]");
+    const preview=dialog.querySelector("[data-expedition-preview]");
+    const accept=dialog.querySelector("[data-expedition-accept]");
+    let proposal=[];
+    anchorSelect.insertAdjacentHTML("beforeend",candidates.filter(row=>validCoordinates(row.place)).map(row=>`<option value="${esc(row.place.id)}">${esc(row.place.name||row.place.id)}</option>`).join(""));
+    function resetProposal(){
+      proposal=[];
+      preview.innerHTML="";
+      accept.disabled=true;
+    }
+    for(const control of [anchorSelect,radiusSelect,limitSelect,strategySelect])control.addEventListener("change",resetProposal);
+    dialog.querySelector("[data-expedition-suggest]").addEventListener("click",()=>{
+      resetProposal();
+      if(!anchorSelect.value){preview.textContent="Velg et utgangspunkt først.";return;}
+      const capacity=EXPEDITION_LIMIT-selected.length;
+      if(capacity<=0){preview.textContent="Ekspedisjonen har allerede 12 besøksmål.";return;}
+      proposal=suggestExpedition(candidates,anchorSelect.value,Number(radiusSelect.value),Math.min(capacity,Number(limitSelect.value)),selected,strategySelect.value);
+      if(!proposal.length){preview.textContent="Ingen nye besøksmål innenfor valgt radius.";return;}
+      const combined=[...selected,...proposal.map(row=>row.place.id)];
+      const affected=expeditionImpact(state,combined);
+      const gains=affected.reduce((n,row)=>n+row.gain,0);
+      preview.innerHTML=`<p><strong>Forslag: ${proposal.length} nye mål</strong> · samlet ekspedisjon: ${affected.length} samlinger, ${gains} medlemsgevinster, ${affected.filter(row=>row.complete).length} mulige fullføringer.</p>${proposal.map(row=>`<p data-expedition-proposal="${esc(row.place.id)}" data-distance-km="${row.distance}" data-memberships="${row.collectionIds.length}">${esc(row.place.name||row.place.id)} · ${row.distance.toLocaleString("nb",{maximumFractionDigits:2})} km fra utgangspunktet · ${row.collectionIds.length} samlinger</p>`).join("")}`;
+      accept.disabled=false;
+    });
+    accept.addEventListener("click",()=>{
+      if(!proposal.length)return;
+      selected=[...new Set([...selected,...proposal.map(row=>row.place.id)])].slice(0,EXPEDITION_LIMIT);
+      resetProposal();persist();render();
+    });
     const normalize=value=>s(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("nb");
     function persist(){
       try{global.localStorage.setItem(EXPEDITION_KEY,JSON.stringify(selected));saveStatus.textContent="Ekspedisjonen er lagret på denne enheten.";}
@@ -2566,14 +2622,14 @@
       const button=event.target instanceof Element?event.target.closest("[data-expedition-add]"):null;
       const id=button?.dataset.expeditionAdd;
       if(!id||!byId.has(id)||selected.includes(id)||selected.length>=EXPEDITION_LIMIT)return;
-      selected.push(id);persist();render();
+      selected.push(id);resetProposal();persist();render();
     });
     selectedList.addEventListener("click",event=>{
       const button=event.target instanceof Element?event.target.closest("[data-expedition-remove]"):null;
       if(!button)return;
-      selected=selected.filter(id=>id!==button.dataset.expeditionRemove);persist();render();
+      selected=selected.filter(id=>id!==button.dataset.expeditionRemove);resetProposal();persist();render();
     });
-    clear.addEventListener("click",()=>{selected=[];persist();render();});
+    clear.addEventListener("click",()=>{selected=[];resetProposal();persist();render();});
     dialog.querySelector("[data-close-collector]").addEventListener("click",()=>dialog.close());
     if(!dialog.open)dialog.showModal();
     render();
