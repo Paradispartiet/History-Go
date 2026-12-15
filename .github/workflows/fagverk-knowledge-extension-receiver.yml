@@ -1,0 +1,34 @@
+name: Fagverk knowledge extension receiver
+on:
+  pull_request:
+    paths:
+      - 'scripts/inspect-fagverk-knowledge-extension.mjs'
+      - 'scripts/register-fagverk-knowledge-extension.mjs'
+      - 'scripts/review-fagverk-knowledge-extension.mjs'
+      - 'data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap/**'
+      - 'tests/fagverk-knowledge-extension-receiver.test.mjs'
+      - '.github/workflows/fagverk-knowledge-extension-receiver.yml'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  receiver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            data/fagverk/vitenskap/vitenskap-fra-observasjon-til-etterprovbar-kunnskap
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --check scripts/inspect-fagverk-knowledge-extension.mjs
+      - run: node --check scripts/register-fagverk-knowledge-extension.mjs
+      - run: node --check scripts/review-fagverk-knowledge-extension.mjs
+      - run: node --test tests/fagverk-knowledge-extension-receiver.test.mjs
