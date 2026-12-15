@@ -263,6 +263,40 @@ def inventory(root, category="musikk"):
                        "key": f"media/v1/{digest}/{p.name}", "content_type": content_type})
     return result
 
+def validate_kunst_upload_approval(rows, approval):
+    """Require the recorded authorization to match the exact inventoried bytes."""
+    expected_ids = {"design_og_form", "fotokunst", "kunsthistorie", "samtidskunst", "street_art"}
+    if (approval["schema"] != "history-go-r2-public-distribution-approval-v1"
+            or approval["category"] != "kunst-originalillustrasjoner"
+            or approval["approved_at"] != "2026-12-15"
+            or approval["user_statement"] != "Jeg godkjenner offentlig R2-distribusjon av de fem KI-genererte Kunst-illustrasjonene, med originalene bevart i GitHub."
+            or approval["approved_for_upload"] is not True
+            or approval["preserve_github_originals"] is not True
+            or approval["approved_for_pages_exclusion"] is not False
+            or approval["production_enabled"] is not False
+            or approval["physical_ipad_acceptance"] is not False):
+        raise ValueError("Missing exact Kunst distribution authorization")
+    approved = approval["images"]
+    if (len(approved) != 5 or {x["id"] for x in approved} != expected_ids
+            or len({x["path"] for x in approved}) != 5
+            or len(rows) != 5 or approval["total_bytes"] != 2673556
+            or sum(x["bytes"] for x in rows) != 2673556):
+        raise ValueError("Unexpected Kunst approved scope")
+    expected = sorted(({k: x[k] for k in ("path", "bytes", "sha256", "key", "content_type")}
+                       for x in approved), key=lambda x: x["path"])
+    if sorted(rows, key=lambda x: x["path"]) != expected:
+        raise ValueError("Kunst approval differs from current bytes")
+
+
+def authorized_upload(root, category, rows):
+    if category == "kunst-originalillustrasjoner":
+        approval = json.loads((root / "docs/R2_KUNST_PUBLIC_DISTRIBUTION_APPROVAL_20261215.json").read_text(encoding="utf-8"))
+        validate_kunst_upload_approval(rows, approval)
+    elif category not in {"musikk", "litteratur-undermerker"}:
+        raise ValueError("Selected pilot is inventory-only")
+    return upload(root, rows)
+
+
 def config():
     endpoint = os.environ["R2_ENDPOINT"].rstrip("/")
     bucket = os.environ["R2_BUCKET"]
@@ -317,11 +351,11 @@ def main():
     parser.add_argument("--upload", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    if args.upload and args.category not in {"musikk", "kunst", "litteratur-undermerker"}:
+    if args.upload and args.category not in {"musikk", "kunst-originalillustrasjoner", "litteratur-undermerker"}:
         parser.error("Selected pilot is inventory-only until provenance and runtime acceptance are approved")
     rows = inventory(ROOT, args.category)
     if args.upload:
-        upload(ROOT, rows)
+        authorized_upload(ROOT, args.category, rows)
     report = {"version": 1, "category": args.category, "mode": "verified-mirror" if args.upload else "inventory",
               "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "total_bytes": sum(x["bytes"] for x in rows), "images": rows}
