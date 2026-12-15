@@ -149,8 +149,41 @@
     return {
       bio: cleanText(entry.bio).slice(0, 280),
       interests: cleanText(entry.interests).slice(0, 160),
+      featured: Array.isArray(entry.featured) ? [...new Set(entry.featured.filter(id => typeof id === "string"))].slice(0, 4) : [],
       photo: typeof entry.photo === "string" && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(entry.photo) && entry.photo.length <= 500000 ? entry.photo : ""
     };
+  }
+
+  // Decode and re-encode locally. The original file and its metadata are never stored.
+  async function preparePersonalPhoto(file) {
+    if (!file || !["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size <= 0 || file.size > 20 * 1024 * 1024) throw new Error("Unsupported photo");
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = reject;
+        image.src = url;
+      });
+      const width = image.naturalWidth, height = image.naturalHeight;
+      if (!width || !height || width * height > 50000000) throw new Error("Unsupported dimensions");
+      const side = Math.min(width, height);
+      const size = Math.min(512, side);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas unavailable");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(image, (width - side) / 2, (height - side) / 2, side, side, 0, 0, size, size);
+      for (const quality of [0.9, 0.75, 0.55, 0.35]) {
+        const output = canvas.toDataURL("image/jpeg", quality);
+        if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(output) && output.length <= 500000) return output;
+      }
+      throw new Error("Photo exceeds storage limit");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
   }
 
   function paintPersonalAvatar(element, name, photo) {
@@ -170,6 +203,20 @@
     paintPersonalAvatar(button.querySelector("[data-personal-avatar]"), profile.display_name, readPersonal().photo);
     const subtitle = button.querySelector("[data-personal-subtitle]");
     if (subtitle) subtitle.textContent = [profile.nickname, profile.place].filter(Boolean).join(" · ");
+    const name = button.querySelector(".hg-personal-name");
+    let strip = button.querySelector("[data-personal-featured-strip]");
+    if (!strip && name) { strip = document.createElement("span"); strip.setAttribute("data-personal-featured-strip", ""); name.appendChild(strip); }
+    if (strip) {
+      strip.replaceChildren();
+      const selected = readPersonal().featured;
+      const badges = window.HGProfileEarnedBadges?.() || [];
+      for (const id of selected) {
+        const badge = badges.find(item => item.id === id);
+        if (!badge) continue;
+        if (badge.image) { const img = document.createElement("img"); img.src = badge.image; img.alt = badge.name; img.title = badge.name; img.addEventListener("error", () => { img.replaceWith(document.createTextNode(badge.name)); }, {once:true}); strip.appendChild(img); }
+        else { const text = document.createElement("span"); text.textContent = badge.name; strip.appendChild(text); }
+      }
+    }
     if (button.dataset.personalBound === "true") return;
     button.dataset.personalBound = "true";
     button.addEventListener("click", openPersonalPopup);
@@ -184,6 +231,9 @@
     const current = readPersonal(owner);
     let photo = current.photo;
     let selection = 0;
+    const badgeRegisterReady = Array.isArray(window.BADGES) && window.BADGES.length > 0;
+    const earned = window.HGProfileEarnedBadges?.() || [];
+    const featured = new Set(current.featured.filter(id => earned.some(badge => badge.id === id)));
     const dialog = document.createElement("dialog");
     dialog.id = "hgPersonalProfileDialog";
     dialog.className = "hg-personal-profile-dialog";
@@ -196,6 +246,7 @@
         <button type="button" data-personal-remove>Fjern bilde</button>
         <label class="hg-profile-field">Om meg<textarea data-personal-bio maxlength="280" rows="3"></textarea></label>
         <label class="hg-profile-field">Interesser<input data-personal-interests type="text" maxlength="160"></label>
+        <fieldset class="hg-personal-featured"><legend>Fremhevede merker (maks 4)</legend><div data-personal-featured></div></fieldset>
         <p class="hg-personal-local-note">Lagres bare på denne enheten, ikke offentlig.</p>
         <p data-personal-status role="status"></p>
         <div class="hg-profile-actions"><button type="button" class="hg-profile-cancel" data-personal-cancel>Avbryt</button><button type="submit" class="hg-profile-save">Lagre</button></div>
@@ -212,36 +263,55 @@
     const status = dialog.querySelector("[data-personal-status]");
     bio.value = current.bio;
     interests.value = current.interests;
+    const featuredRoot = dialog.querySelector("[data-personal-featured]");
+    function renderFeatured() {
+      featuredRoot.replaceChildren();
+      if (!earned.length) { featuredRoot.textContent = badgeRegisterReady ? "Ingen opptjente merker ennå." : "Merkeregisteret er ikke tilgjengelig."; return; }
+      for (const badge of earned) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox"; input.value = badge.id; input.checked = featured.has(badge.id);
+        input.disabled = !input.checked && featured.size >= 4;
+        input.addEventListener("change", () => {
+          if (input.checked && featured.size < 4) featured.add(badge.id);
+          else featured.delete(badge.id);
+          featuredRoot.querySelectorAll("input").forEach(node => { node.disabled = !node.checked && featured.size >= 4; });
+        });
+        label.appendChild(input);
+        if (badge.image) { const img = document.createElement("img"); img.src = badge.image; img.alt = ""; img.addEventListener("error", () => img.remove(), {once:true}); label.appendChild(img); }
+        const name = document.createElement("span"); name.textContent = badge.name; label.appendChild(name);
+        featuredRoot.appendChild(label);
+      }
+    }
+    renderFeatured();
     dialog.addEventListener("close", () => { dialog.remove(); document.getElementById("hgPersonalProfileButton")?.focus(); });
     dialog.querySelector("[data-personal-close]").addEventListener("click", () => dialog.close());
     dialog.querySelector("[data-personal-cancel]").addEventListener("click", () => dialog.close());
-    fileInput.addEventListener("change", () => {
+    fileInput.addEventListener("change", async () => {
       const token = ++selection;
       const file = fileInput.files?.[0];
       save.disabled = false;
       if (!file) return;
-      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 350000) {
-        status.textContent = "Velg PNG, JPEG eller WebP under 350 kB.";
+      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 20 * 1024 * 1024 || !file.size) {
+        status.textContent = "Velg PNG, JPEG eller WebP på opptil 20 MB.";
         fileInput.value = "";
         return;
       }
       save.disabled = true;
-      const reader = new FileReader();
-      reader.onload = () => {
+      status.textContent = "Tilpasser bildet …";
+      try {
+        const result = await preparePersonalPhoto(file);
         if (token !== selection || !dialog.isConnected) return;
-        if (typeof reader.result === "string") {
-          photo = reader.result;
-          paintPersonalAvatar(avatar, profile.display_name, photo);
-          status.textContent = "";
-        }
-        save.disabled = false;
-      };
-      reader.onerror = () => {
+        photo = result;
+        paintPersonalAvatar(avatar, profile.display_name, photo);
+        status.textContent = "";
+      } catch {
         if (token !== selection || !dialog.isConnected) return;
-        status.textContent = "Bildet kunne ikke leses.";
-        save.disabled = false;
-      };
-      reader.readAsDataURL(file);
+        status.textContent = "Bildet kunne ikke behandles. Velg et annet bilde.";
+        fileInput.value = "";
+      } finally {
+        if (token === selection && dialog.isConnected) save.disabled = false;
+      }
     });
     dialog.querySelector("[data-personal-remove]").addEventListener("click", () => {
       selection++;
@@ -259,7 +329,7 @@
         return;
       }
       const stored = readJson(PROFILE_KEY, {});
-      const personal = { ...stored.personal_by_owner, [owner]: { bio: cleanText(bio.value).slice(0, 280), interests: cleanText(interests.value).slice(0, 160), photo } };
+      const personal = { ...stored.personal_by_owner, [owner]: { bio: cleanText(bio.value).slice(0, 280), interests: cleanText(interests.value).slice(0, 160), photo, featured: badgeRegisterReady ? [...featured].filter(id => (window.HGProfileEarnedBadges?.() || []).some(badge => badge.id === id)).slice(0, 4) : current.featured } };
       try {
         localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...stored, personal_by_owner: personal }));
       } catch {
@@ -285,6 +355,7 @@
       .hg-personal-profile-dialog::backdrop{background:rgba(0,0,0,.65)}.hg-personal-popup-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.hg-personal-popup-head h2{margin:0;overflow-wrap:anywhere}
       .hg-personal-popup-avatar{display:flex;align-items:center;gap:12px;margin:14px 0}.hg-personal-popup-avatar .hg-personal-avatar{width:90px;height:90px;font-size:1.5rem}
       .hg-personal-profile-dialog textarea{box-sizing:border-box;width:100%;border:1px solid #777;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;padding:10px;font:inherit;resize:vertical}
+      .hg-personal-featured{border:0;padding:0;margin:16px 0}.hg-personal-featured legend{font-weight:700;margin-bottom:8px}.hg-personal-featured [data-personal-featured]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto}.hg-personal-featured label{display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;font-size:.85rem}.hg-personal-featured img,[data-personal-featured-strip] img{width:28px;height:28px;object-fit:contain}[data-personal-featured-strip]{display:flex;gap:5px;flex-wrap:wrap}[data-personal-featured-strip]:empty{display:none}
       .hg-personal-local-note{font-size:.8rem;color:#c9cdd6}.hg-personal-profile-dialog [data-personal-status]:empty{display:none}
       .hg-profile-editor-backdrop{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(10px)}
       .hg-profile-editor{width:min(520px,100%);border:1px solid rgba(255,255,255,.16);border-radius:28px;background:rgba(15,18,28,.96);box-shadow:0 30px 90px rgba(0,0,0,.45);color:#fff;padding:22px;font-family:inherit}
@@ -594,6 +665,8 @@
   window.HGUserProfile = {
     getProfile,
     getDisplayName,
+    refreshPersonalPresentation: renderPersonalButton,
+    preparePersonalPhoto,
     saveProfile: persistProfile,
     applyProfileToDom,
     openEditor,
