@@ -3,6 +3,15 @@ on:
   pull_request:
     paths:
       - 'scripts/r2-media-pilot.py'
+      - 'scripts/r2-badge-preflight.py'
+      - 'tests/test_r2_badge_preflight.py'
+      - 'docs/R2_BADGE_APPROVAL_EVIDENCE_20261210.json'
+      - 'docs/R2_SCIENCE_ARTWORK_EVIDENCE_20261210.json'
+      - 'docs/R2_HISTORY_ARTWORK_EVIDENCE_20261212.json'
+      - 'docs/R2_KUNST_ARTWORK_EVIDENCE_20261212.json'
+      - 'docs/R2_REMAINING_PARENT_ARTWORK_EVIDENCE_20261212.json'
+      - 'docs/R2_MEDIA_VERIFIED_PILOT.json'
+      - 'docs/R2_MEDIA_LITERATURE_TRANSFER_20261209.json'
       - '.github/workflows/r2-media-pilot.yml'
       - 'data/badges/musikk.json'
       - 'data/badges/kunst.json'
@@ -169,10 +178,18 @@ jobs:
               print(f"Full badge inventory: {len(active_categories)} categories, {len(rows)} references, {sum(x['bytes'] for x in rows)} bytes")
           PY
           git diff --exit-code
+      - name: Reconcile complete inventory with migration evidence (read only)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 tests/test_r2_badge_preflight.py
+          python3 scripts/r2-badge-preflight.py --inventory-dir "$RUNNER_TEMP" --report "$RUNNER_TEMP/r2-badge-migration-preflight.json"
+          git diff --exit-code
       - uses: actions/upload-artifact@v4
         with:
           name: r2-media-inventory
-          path: ${{ runner.temp }}/r2-media-inventory*.json
+          path: |
+            ${{ runner.temp }}/r2-media-inventory*.json
+            ${{ runner.temp }}/r2-badge-migration-preflight.json
   mirror:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upload && (inputs.category == 'musikk' || inputs.category == 'kunst' || inputs.category == 'litteratur-undermerker')
     needs: inventory
