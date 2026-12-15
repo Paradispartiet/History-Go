@@ -217,3 +217,30 @@ test('9D-9 cooking skill and stock survive reload, invalid inventory rejected',(
  const broken=cookingFixture().state;broken.profiles['npc:0'].cooking.lots[0].units=2;
  assert.throws(()=>advancePilot(broken,361));
 });
+
+test('9D-9 cooking skill is capped at 100 without losing repertoire history',()=>{
+ const {c,profiles}=cookingFixture(),id='npc:0';profiles[id].cookingPolicy.initialSkill=99;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(t.profiles[id].cooking.skill,100);
+ assert.equal(cookingMem(t,id).length,3);
+ assert.ok(cookingMem(t,id).every(m=>m.skillAfter===100));
+});
+test('9D-9 expiry across day boundaries conserves purchased portions and does not debit cash twice',()=>{
+ const {c,profiles}=cookingFixture(),id='npc:0';profiles[id].cookingPolicy.shelfLifeMinutes.grain=600;
+ const s=startPilot(c,profiles,{synthetic:true}),a=advancePilot(s,1440),b=advancePilot(a,2700),p=b.profiles[id];
+ const purchased=groceryMem(b,id).reduce((n,m)=>n+m.units.grain,0),consumed=consumedMem(b,id).reduce((n,m)=>n+m.units.grain,0);
+ const wasted=b.calendar.agents[id].memory.filter(m=>m.kind==='food-waste').reduce((n,m)=>n+(m.units.grain??0),0);
+ assert.ok(wasted>0);
+ assert.equal(1+purchased-consumed-wasted,p.pantry.stock.grain);
+ assert.equal(p.cooking.wastedUnits,wasted);
+ assert.ok(reconcileEconomy(b,id).ok);
+ const split=advancePilot(advancePilot(a,2000),2700);
+ assert.deepEqual(split.profiles[id].cooking,p.cooking);
+});
+test('9D-9 cooking policy cannot introduce unknown or nonpositive shelf lives',()=>{
+ const {c,profiles}=cookingFixture(),id='npc:0';
+ for(const value of [{grain:0},{grain:100,unknown:10},{grain:-1},{}]){
+  profiles[id].cookingPolicy.shelfLifeMinutes=value;
+  assert.throws(()=>startPilot(c,profiles,{synthetic:true}));
+ }
+});
