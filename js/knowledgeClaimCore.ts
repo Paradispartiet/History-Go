@@ -72,8 +72,22 @@ function splitClaims(value: unknown): string[] {
     .trim();
   if (!raw) return [];
 
-  return unique(raw
-    .split(/(?<=[.!?])\s+|;\s+(?=[A-ZÆØÅ0-9])/u)
+  const claims: string[] = [];
+  let start = 0;
+  const boundaries = /(?<=[.!?])\s+|;\s+(?=[A-ZÆØÅ0-9])/gu;
+  let boundary: RegExpExecArray | null;
+  while ((boundary = boundaries.exec(raw)) !== null) {
+    const index = boundary.index;
+    // The dot in a Norwegian ordinal date belongs to the day, not the sentence.
+    const ordinalDay = /(?:^|\D)(?:0?[1-9]|[12]\d|3[01])\.$/.test(raw.slice(0, index));
+    const month = /^(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\b/iu.test(raw.slice(index + boundary[0].length));
+    if (ordinalDay && month && /^\s/.test(boundary[0])) continue;
+    claims.push(raw.slice(start, index));
+    start = index + boundary[0].length;
+  }
+  claims.push(raw.slice(start));
+
+  return unique(claims
     .map((claim) => text(claim)
       .replace(/^[•·*-]+\s*/, "")
       .replace(/^(kunnskap|forklaring|fakta?|fact)\s*:\s*/i, "")

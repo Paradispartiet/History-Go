@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="nb"><head><meta charset="utf-8"><title>Knowledge E2E</title></head><body>
+<html lang="nb"><head><meta charset="utf-8"><base href="/"><title>Knowledge E2E</title></head><body>
 <button id="startQuiz" type="button">Start quiz</button>
 <section id="knowledgeSummary"></section><input id="knowledgeSearch"><nav id="knowledgeSubjectNav"></nav><p id="knowledgeLoading"></p><p id="knowledgeError" hidden></p><main id="knowledgeContent"></main>
 <script>
 window.DEBUG = true;
 window.PLACES = [{ id: "e2e_place", name: "E2E-sted" }]; window.PEOPLE = [];
 window.DomainRegistry = { toRuntimeCategoryId: (value) => value };
-window.DataHub = { loadEmner: async () => [{ emne_id: "em_by_e2e", title: "E2E-emne", core_concepts: ["byrom", "arkitektur"] }], loadFagManifest: async () => ({ by: {} }) };
+window.DataHub = { loadEmner: async (subject) => subject === "naeringsliv" ? [{ emne_id: "em_naering_teknologi_infrastruktur", title: "Teknologi og infrastruktur", core_concepts: ["Hovedbanen"] }] : [{ emne_id: "em_by_e2e", title: "E2E-emne", core_concepts: ["byrom", "arkitektur"] }], loadFagManifest: async () => ({ by: {}, naeringsliv: {} }) };
 window.HGCourses = { compute: async () => null };
 window.HGLearningLog = { getQuizHistory: () => [] };
 </script>

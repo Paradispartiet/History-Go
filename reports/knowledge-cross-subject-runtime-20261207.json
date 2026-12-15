@@ -1,0 +1,138 @@
+{
+  "schema": "history_go_cross_subject_runtime_validation_v1",
+  "date": "2026-12-07",
+  "status": "implemented_locally_validated_pending_ci",
+  "pr": 7758,
+  "parent_commit": "984a9a7de58e64160a7299f62ade98c0d9a1132a",
+  "base_commit": "00a2f119e2fbede4c475206494c7d10c8dc70c2f",
+  "control_level": "K4: shared runtime and personal-storage reconciliation",
+  "scope": "Preserve canonical Knowledge ownership and independent quiz evidence across subjects; includes previous ordinal-date repair.",
+  "registry_snapshot": [
+    {
+      "path": "data/knowledge/knowledge_units.generated.json",
+      "units": 11760,
+      "sha256": "a36235e1c2d2e08a7cb82b77ab43ecef5986dfedd6ae6a7fe51aac7e75b0ccdc",
+      "blob_sha": "9aef32a3d225ba6868678cc7deeccf2e6f22f943",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "data/knowledge/subjects/by/knowledge_units.generated.json",
+      "units": 28,
+      "sha256": "14fcebeb96ae0c235b3db6686dc1878d33066336c4536d63c161e5ac663b0f2c",
+      "blob_sha": "839679401637e8c7a253e2cd0bdc95a74a1768bd",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "data/knowledge/subjects/historie/knowledge_units.generated.json",
+      "units": 30,
+      "sha256": "1d04133b3136de79849fe475502055b38084b34edfd0a05fe15c2e0caf7867ec",
+      "blob_sha": "3ef45dcb1e1d5d6c377be14e7f5b0de70c31248d",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "data/knowledge/subjects/litteratur/knowledge_units.generated.json",
+      "units": 654,
+      "sha256": "905211b98c49ea9ce4b9daf4a0e90c602551d77a8ba7cac4b3580d03f464386e",
+      "blob_sha": "39c1c7f1b0afcdbf7e83e0c173d0188cb3df0cb6",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "data/knowledge/subjects/scenekunst/knowledge_units.generated.json",
+      "units": 28,
+      "sha256": "e3dd4cc290e3b00c4b0e3f3806bdd7b4a0598f01b0204e423aa72b74e70018e9",
+      "blob_sha": "2e295c28c9d45f3cfb4279f5cb0416c98cc806a3",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "data/knowledge/subjects/subkultur/knowledge_units.generated.json",
+      "units": 180,
+      "sha256": "2417cb3c4c9c0f0af606570211918fcfc8467db34fab2f306388b80fe62fbbd5",
+      "blob_sha": "f3b980fef584672a6314bf77c5260f119b85fcbe",
+      "unchanged_from_parent": true
+    }
+  ],
+  "registry_summary": {
+    "units": 12680,
+    "unique_ids": 12680,
+    "unchanged_files": 6,
+    "new_canonical_ids": 0
+  },
+  "runtime_validation": {
+    "all_units_text_subject_and_links_preserved": "12680/12680 through actual quiz-memory builder",
+    "subject_orderings": [
+      "naeringsliv then historie",
+      "historie then naeringsliv"
+    ],
+    "personal_node_identity": "canonical ID; multiple delivery contexts retained",
+    "assessment": "per bundle and question; wrong-answer evidence is not merged with another question",
+    "failures": "missing ID, conflicting metadata, malformed links, unavailable registry, partial snapshot, offline reload and later recovery covered",
+    "counts": "unique IDs, unit encounters and review questions counted separately"
+  },
+  "checks": [
+    {
+      "command": "npm run typecheck:web",
+      "result": "PASS"
+    },
+    {
+      "command": "targeted esbuild of js/knowledgeV2.ts using repository browser/iife/es2019/source-map options",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run test:knowledge-core",
+      "result": "PASS",
+      "tests": 48
+    },
+    {
+      "command": "node --test tests/knowledge-canonical-storage-contract.test.js",
+      "result": "PASS",
+      "tests": 1
+    },
+    {
+      "command": "tests/knowledge-browser-e2e.test.mjs",
+      "result": "PASS",
+      "launcher": "Only Chromium executable/args overridden in temporary copy. All committed assertions unchanged.",
+      "playwright": "1.61.1",
+      "chromium_package": "@sparticuz/chromium 158.0.1",
+      "coverage": [
+        "existing full quiz, wrong-answer review and language-view checks",
+        "real Hovedbanen ID under two subjects after reload",
+        "full date visible; canonical sources preserved in read model",
+        "cold-cache quiz completion loads canonical metadata"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "remote mandatory CI and full canonical-data audit",
+      "result": "PENDING_REMOTE_CI"
+    }
+  ],
+  "source_sha256": {
+    "js/knowledgeCanonicalRegistry.ts": "abbd9ecbe5dfbafc2f7fbac384ce8776e70e0af74e04c1b0ff1eb81b94344104",
+    "js/knowledgeQuizMemory.ts": "26c5ca6f96f0205bf38f1395a5ac3c1671bf2d5b42d45850cc768be57135a1a9",
+    "js/knowledgeV2.ts": "d9cc15360429ca91478c62a8fbce61f577e160b16d4492c514f16cc5cb5681a6",
+    "js/knowledgeClaimCore.ts": "3426207ccc91a9a047f64b0629a54a9e5f08d99ca3df4d268ec6c39f0a1fc42f",
+    "tests/knowledge-canonical-subject.test.js": "22c0d26233de91d45df12e86ea9e0d153f10f6547fb11db6c2fcb384c0d1ed66",
+    "tests/knowledge-ordinal-dates.test.js": "6c096960d2940e3fcae9cf9fe0a5973bea1a89f9e26f8a04f92b64da9d757a3a",
+    "tests/knowledge-browser-e2e.test.mjs": "be4ae09bbac4bdc9e1678e1e53929655e201d72e64c86d600938c3b1bd80829b",
+    "dist/web/knowledgeV2.js": "2af3892d0f9c13a0af60a2a36c3a4e9bd17741c9af23ddd4ebfcb75b05735bbf"
+  },
+  "limits": [
+    "No theory candidate is finally approved by this runtime work.",
+    "Research quiz production is not activated.",
+    "Real slow-network performance remains unmeasured; manifest-declared unit registries are fetched lazily and cached.",
+    "CI, merge and live deployment are separate pending gates."
+  ],
+  "quality": {
+    "correctness": 5,
+    "coverage": 4,
+    "editorial": 4,
+    "technical": 4,
+    "responsibility": 5,
+    "traceability": 5,
+    "total": 27,
+    "conclusion": "Scoped implementation validated locally; no overall production or merge approval."
+  }
+}
