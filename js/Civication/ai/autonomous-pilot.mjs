@@ -16,12 +16,60 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 function validate(s){
  if(s?.version!==1||s.authority!=='minute-calendar'||s.synthetic!==true||s.calendar?.version!==1||!int(s.calendar.minute)||!int(s.nextDecision)||s.nextDecision<s.calendar.minute||s.nextDecision-s.calendar.minute>STEP||!s.profiles)throw Error('Invalid isolated pilot');
 }
+
+// 9D-7: explicitly authored daily meal slots for the isolated synthetic pilot.
+// Home food prices are authored preparation/food costs, not a grocery inventory.
+// Historical menu rows cannot authorize bookings.
+const mealWindows={breakfast:[360,600],lunch:[660,840],dinner:[960,1260]};
+const mealSettings=['home','cafe','workplace','restaurant'];
+const mealText=x=>typeof x==='string'&&x.trim().length>0;
+const mealTags=x=>Array.isArray(x)&&x.every(mealText)&&new Set(x).size===x.length;
+function validateMealPolicy(p){
+ const q=p.mealRhythm;
+ if(q==null)return;
+ if(q.synthetic!==true||q.enabled!==true||!int(q.maxHomeMealOre)||!int(q.maxOutsideMealOre)||!mealTags(q.preferredTags)||!mealTags(q.avoidTags)||!q.preferredSettings||typeof q.preferredSettings!=='object'||Array.isArray(q.preferredSettings)||Object.keys(q.preferredSettings).some(k=>!own(mealWindows,k)||!mealSettings.includes(q.preferredSettings[k]))||q.workplaceId!=null&&!mealText(q.workplaceId)||!p.economyPolicy)throw Error('Invalid synthetic meal rhythm policy');
+}
+function mealDefinition(e){
+ const m=e.dailyMeal;
+ return e.kind==='meal'&&m?.synthetic===true&&own(mealWindows,m.slot)&&mealSettings.includes(m.setting)&&mealTags(m.foodTags)&&int(e.priceOre)&&int(e.durationMinutes)&&e.durationMinutes>0&&Number.isFinite(e.relief)&&e.relief>0;
+}
+function planDailyMeal(s,id,limit){
+ const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.mealRhythm;
+ if(!q||a.placeId===null||p.needs.hunger<20||!own(s.economy.accounts,id))return false;
+ const day=Math.floor(w.minute/1440),base=day*1440,candidates=[];
+ const already=new Set(a.memory.filter(m=>m.kind==='daily-meal'&&m.outcome==='completed'&&m.day===day).map(m=>m.slot));
+ for(const e of Object.values(w.catalog)){
+  if(!mealDefinition(e))continue;
+  const m=e.dailyMeal,window=mealWindows[m.slot];
+  if(already.has(m.slot)||m.foodTags.some(t=>q.avoidTags.includes(t)))continue;
+  if(m.setting==='home'&&e.placeId!==a.homeId||m.setting!=='home'&&e.placeId===a.homeId||m.setting==='workplace'&&e.placeId!==q.workplaceId)continue;
+  const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
+  if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)continue;
+  const start=Math.max(w.minute+(out?.minutes??0),base+window[0],e.startMinute??0),end=start+e.durationMinutes;
+  if(end>base+window[1]||end+(back?.minutes??0)>w.minute+limit||e.endMinute!=null&&end>e.endMinute)continue;
+  const total=e.priceOre+(out?.costOre??0)+(back?.costOre??0);
+  if(!int(total)||total>a.balanceOre||total>(m.setting==='home'?q.maxHomeMealOre:q.maxOutsideMealOre))continue;
+  if(m.setting!=='home'&&!canSpendDiscretionary(s,id,total))continue;
+  const taste=m.foodTags.filter(t=>q.preferredTags.includes(t)).length;
+  const priority=taste*12+(q.preferredSettings[m.slot]===m.setting?25:0)-Math.ceil(total/1000)*2-Math.ceil(((out?.minutes??0)+(back?.minutes??0))/5);
+  candidates.push({e,start,out,back,total,priority});
+ }
+ candidates.sort((a,b)=>b.priority-a.priority||a.total-b.total||cmp(a.e.id,b.e.id));
+ for(const {e,start,out,back} of candidates){
+  const travel={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
+  const r=reserve(w,{bookingId:JSON.stringify(['9d7-meal',day,id,e.dailyMeal.slot]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:travel}});
+  if(r.ok){s.calendar=r.world;return true;}
+ }
+ return false;
+}
+
 export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null}={}){
  if(!synthetic||calendar?.version!==1||!int(calendar.minute)||calendar.minute%STEP||calendar.legs.length||calendar.bookings.length||Object.keys(calendar.agents).length!==Object.keys(profiles).length)throw Error('Settled synthetic pilot required');
  const copy=structuredClone(profiles);
  for(const [id,a] of Object.entries(calendar.agents)){
   const p=own(copy,id)?copy[id]:null;
   if(a.kind!=='npc'||!p||!Array.isArray(p.interests)||!['hunger','fatigue'].every(k=>Number.isFinite(p.needs?.[k])&&p.needs[k]>=0&&p.needs[k]<=100))throw Error('Invalid pilot actor');
+  validateMealPolicy(p);
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
@@ -48,7 +96,8 @@ function choose(s){
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
   const a=s.calendar.agents[id],p=s.profiles[id];
   if(s.calendar.legs.some(l=>l.actorId===id&&['active','pending'].includes(l.status)))continue;
-  const candidates=Object.values(w.catalog).filter(e=>allowed.has(e.kind)&&int(e.priceOre)&&int(e.durationMinutes)&&e.durationMinutes>0&&(!['meal','rest'].includes(e.kind)||Number.isFinite(e.relief)&&e.relief>=0)).sort((a,b)=>score(p,b)-score(p,a)||cmp(a.id,b.id));
+  if(planDailyMeal(s,id,STEP))continue;
+  const candidates=Object.values(w.catalog).filter(e=>e.dailyMeal===undefined&&(!p.mealRhythm||e.kind!=='meal')&&allowed.has(e.kind)&&int(e.priceOre)&&int(e.durationMinutes)&&e.durationMinutes>0&&(!['meal','rest'].includes(e.kind)||Number.isFinite(e.relief)&&e.relief>=0)).sort((a,b)=>score(p,b)-score(p,a)||cmp(a.id,b.id));
   for(const e of candidates){
    const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId);
    const back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
@@ -81,6 +130,7 @@ function settle(s,target){
    }
    if(!own(p.learning,e.id))Object.defineProperty(p.learning,e.id,{value:{completed:0,value:0},enumerable:true,writable:true,configurable:true});
    const q=p.learning[e.id];q.completed++;q.value+=.2*(signal-q.value);
+   if(p.mealRhythm&&mealDefinition(e))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'daily-meal']),kind:'daily-meal',day:Math.floor(l.start/1440),slot:e.dailyMeal.slot,setting:e.dailyMeal.setting,placeId:e.placeId,minute:l.end,priceOre:l.priceOre,outcome:'completed'});
    if(e.kind==='culture-meal'&&l.dish)s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'dish']),kind:'meal-choice',dishId:l.dish.id,dishName:l.dish.name,placeId:e.placeId,minute:l.end,priceOre:l.dish.priceOre,outcome:'completed'});
    observeInterest(s,id,e,l);
   }
@@ -96,6 +146,7 @@ export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
+ for(const p of Object.values(s.profiles))validateMealPolicy(p);
  if(!s.social)initializeSocial(s);
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);
  while(s.calendar.minute<target){
