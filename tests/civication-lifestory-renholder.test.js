@@ -86,7 +86,7 @@ assert.match(result.konsekvensTekst, /Romlista:.*håndtak.*Lukten.*drift/i,
   "renholderen skal registrere utført arbeid og gi luktproblemet videre");
 
 // --- Spill resten av dag 1 deterministisk (alltid første valg) ---
-// Første valg i soel_01_krise er meld_avvik => flagget meldte_avvik settes,
+// Den korte veien for soel_01_krise setter fortsatt meldte_avvik,
 // og sølet-tråden eskalerer. Det er forgreningsgrunnlaget for dag 2.
 let guard = 0;
 while (!state.dagFerdig) {
@@ -100,6 +100,17 @@ const spilteFaser = new Set(state.arkiv.map((entry) => entry.fase));
 assert.deepStrictEqual([...spilteFaser].sort(), ["ettermiddag", "formiddag", "kveld", "morgen"],
   "alle fire faser ble spilt");
 const spilteScener = state.arkiv.map((e) => e.sceneId);
+const roleSceneIds = new Set(raw.roleScenes.scenes.map(s => s.id));
+const roleDay = state.arkiv.filter(e => roleSceneIds.has(e.sceneId));
+assert.strictEqual(roleDay.length, 13, "first-choice route has four fewer work scenes");
+assert.strictEqual(roleDay.filter(e => e.fase === "ettermiddag").length, 5);
+for (const id of ["soel_02_arbeid", "soel_04_overlevering", "rygg_02_plan", "klage2_03_mottak"]) {
+  assert.ok(!spilteScener.includes(id), id + " is only needed on a stepwise route");
+}
+for (const id of ["soel_03_kontroll", "rygg_03_transport", "rygg_04_mottak", "klage2_02_full"]) {
+  assert.ok(spilteScener.includes(id), id + " remains playable");
+}
+
 for (const kjerne of ["rommet_01_melding", "rommet_02_standard", "tidsvindu_01_telefon", "soel_01_krise", "rygg_01_vurdering", "usynlig_01_melding"]) {
   assert.ok(spilteScener.includes(kjerne), `kjernescenen ${kjerne} ble spilt på dag 1`);
 }
@@ -187,6 +198,62 @@ function reachRoom(s,id) {
     Runner.applyChoice(s,content,sc.id,sc.valg.find(v=>!v.skills_requirement).id);
   }
   assert.fail('failed to reach '+id);
+}
+// Compact and legacy paths still obey the same work, control and receipt boundaries.
+for (const initial of ['sikre_og_rengjor', 'meld_avvik']) {
+  for (const control of ['fortsatt_vaatt', 'kontroller_og_gi_status']) {
+    const s = State.createInitialState(content);
+    reachRoom(s, 'soel_01_krise');
+    chooseRoom(s, 'soel_01_krise', initial);
+    if (initial === 'meld_avvik') chooseRoom(s, 'soel_02_arbeid', 'rengjor');
+    for (const key of ['ren_soel_sikret', 'ren_soel_rengjort', 'ren_soel_kontroll_venter']) assert.ok(roomFlag(s, key));
+    for (const key of ['ren_soel_aapnet', 'ren_soel_kari_mottatt']) assert.ok(!roomFlag(s, key));
+    const loaded = State.reconcileContent(JSON.parse(JSON.stringify(s)), content);
+    chooseRoom(loaded, 'soel_03_kontroll', control);
+    if (control === 'fortsatt_vaatt') {
+      chooseRoom(loaded, 'soel_04_overlevering', 'avvent_mottak');
+      assert.ok(roomFlag(loaded, 'ren_soel_fukt_funnet'));
+      assert.ok(roomFlag(loaded, 'ren_soel_mottak_venter'));
+      assert.ok(!roomFlag(loaded, 'ren_soel_aapnet'));
+    } else {
+      assert.ok(roomFlag(loaded, 'ren_soel_kontrollert'));
+      assert.ok(roomFlag(loaded, 'ren_soel_aapnet'));
+      assert.ok(roomFlag(loaded, 'ren_soel_kari_mottatt'));
+      assert.ok(!Runner.getCandidateScenes(loaded, content).some(scene => scene.id === 'soel_04_overlevering'));
+    }
+  }
+}
+{
+  const s = State.createInitialState(content);
+  reachRoom(s, 'rygg_01_vurdering');
+  chooseRoom(s, 'rygg_01_vurdering', 'pause_og_avklar_vogn');
+  assert.ok(roomFlag(s, 'tok_pausen'));
+  assert.ok(roomFlag(s, 'ren_bel_plan_bekreftet'));
+  assert.ok(!roomFlag(s, 'ren_bel_transport_utfort'));
+  const loaded = State.reconcileContent(JSON.parse(JSON.stringify(s)), content);
+  chooseRoom(loaded, 'rygg_03_transport', 'stopp_og_meld');
+  chooseRoom(loaded, 'rygg_04_mottak', 'bekreft_mottak');
+  assert.ok(roomFlag(loaded, 'ren_bel_mottatt'));
+  assert.ok(!roomFlag(loaded, 'ren_bel_transport_utfort'));
+}
+for (const [choice, variant, words] of [
+  ['beroeringspunkter', 'full', /Jeg tok bord, avfall, håndtak og brytere/],
+  ['synlig_runde', 'delvis', /Håndtak og brytere gjenstår/],
+  ['spor_amina', 'delt', /Amina tok håndtak og brytere/],
+  ['beroeringspunkter', 'ukjent', /Lista sier ikke hvem/],
+]) {
+  const s = State.createInitialState(content);
+  reachRoom(s, 'rommet_01_melding');
+  chooseRoom(s, 'rommet_01_melding', choice);
+  reachRoom(s, 'usynlig_01_melding');
+  if (variant === 'ukjent') delete s.tidligereValg.ren_log2_egen_full; // eldre, mangelfullt rombevis
+  chooseRoom(s, 'usynlig_01_melding', 'dokumenter');
+  const answer = chooseRoom(s, 'klage2_02_'+variant, 'send_og_ring_kari');
+  assert.match(answer.konsekvensTekst, words);
+  assert.ok(roomFlag(s, 'ren_log2_sendt'));
+  assert.ok(roomFlag(s, 'ren_log2_mottatt'));
+  if (variant === 'ukjent') assert.ok(!roomFlag(s, 'ren_log2_kjent'));
+  assert.ok(!Runner.getCandidateScenes(s, content).some(scene => scene.id === 'klage2_03_mottak'));
 }
 function roomRequest(id='ta_stille') {
   const s=State.createInitialState(content);
