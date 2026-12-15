@@ -51,8 +51,32 @@ function mealDefinition(e){
  const m=e.dailyMeal;
  return e.kind==='meal'&&m?.synthetic===true&&(m.weekdays===undefined||Array.isArray(m.weekdays)&&m.weekdays.length>0&&new Set(m.weekdays).size===m.weekdays.length&&m.weekdays.every(d=>int(d)&&d<7))&&own(mealWindows,m.slot)&&mealSettings.includes(m.setting)&&mealTags(m.foodTags)&&int(e.priceOre)&&int(e.durationMinutes)&&e.durationMinutes>0&&Number.isFinite(e.relief)&&e.relief>0;
 }
+// 9D-33: one inventory, independent skills and spending. Serialize pantry
+// operations within an opted-in household; do not credit pending purchases.
+function sharedPantryContract(s,id){
+ return (s.economy?.housingContracts??[]).find(h=>h.sharedFood?.sharedPantry&&h.members.includes(id));
+}
+function pantryView(s,id){
+ const p=s.profiles[id],h=sharedPantryContract(s,id);
+ if(!h)return p;
+ const q=s.profiles[h.sharedFood.sharedPantry.custodianId];
+ return {...p,pantry:q.pantry,cooking:{...p.cooking,lots:q.cooking.lots}};
+}
+function pantryBusy(s,id){
+ const h=sharedPantryContract(s,id);
+ return !!h&&s.calendar.legs.some(l=>h.members.includes(l.actorId)&&l.type==='event'&&['pending','active'].includes(l.status)&&(()=>{
+  const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId];
+  return e?.kind==='grocery'||e?.dailyMeal?.setting==='home'&&e.pantryRecipe!==undefined;
+ })());
+}
+export function sharedPantryReview(s,id){
+ validate(s);
+ const h=sharedPantryContract(s,id);if(!h)return null;
+ const p=s.profiles[h.sharedFood.sharedPantry.custodianId];
+ return {synthetic:true,householdId:h.householdId,custodianId:h.sharedFood.sharedPantry.custodianId,members:[...h.members],stock:structuredClone(p.pantry.stock),lots:structuredClone(p.cooking.lots),capacity:p.pantryPolicy.maxUnits,wastedUnits:p.cooking.wastedUnits,pendingOperation:pantryBusy(s,id)};
+}
 function planDailyMeal(s,id,limit){
- const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.mealRhythm;
+ const w=s.calendar,a=w.agents[id],p=pantryView(s,id),q=p.mealRhythm;
  if(!q||a.placeId===null||p.needs.hunger<20||!own(s.economy.accounts,id))return false;
  const day=Math.floor(w.minute/1440),base=day*1440,candidates=[];
  const already=new Set(a.memory.filter(m=>m.kind==='daily-meal'&&m.outcome==='completed'&&m.day===day).map(m=>m.slot));
@@ -61,7 +85,7 @@ function planDailyMeal(s,id,limit){
   const m=e.dailyMeal,window=mealWindows[m.slot];
   const work=p.economyPolicy?.work;
   if(m.slot==='lunch'&&m.setting==='workplace'&&work?.lunchBreak&&work.weekdays.includes(day%7))continue;
-  if(m.setting==='home'&&(p.pantryPolicy?!pantryRecipe(p,e):e.pantryRecipe!==undefined)||m.setting!=='home'&&e.pantryRecipe!==undefined)continue;
+  if(m.setting==='home'&&(pantryBusy(s,id)||(p.pantryPolicy?!pantryRecipe(p,e):e.pantryRecipe!==undefined))||m.setting!=='home'&&e.pantryRecipe!==undefined)continue;
   if(already.has(m.slot)||m.foodTags.some(t=>q.avoidTags.includes(t)))continue;
   if(m.setting==='home'&&e.placeId!==a.homeId||m.setting!=='home'&&e.placeId===a.homeId||m.setting==='workplace'&&e.placeId!==q.workplaceId)continue;
   const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
@@ -114,7 +138,7 @@ function groceryDefinition(p,e){
 // no unobserved purchase or meal is credited to stock.
 function afterWorkGroceryEligible(s,id,e,{day,finish,total}){
  const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.pantryPolicy;
- if(!q||!groceryDefinition(p,e)||e.placeId===a.homeId)return false;
+ if(!q||sharedPantryContract(s,id)||!groceryDefinition(p,e)||e.placeId===a.homeId)return false;
  const stock=p.cooking?Object.fromEntries(Object.keys(p.pantry.stock).map(k=>[k,p.cooking.lots.filter(l=>l.ingredient===k&&l.expires>finish).reduce((n,l)=>n+l.units,0)])):p.pantry.stock;
  if(stockTotal(stock)+stockTotal(e.groceryBasket.units)>q.maxUnits)return false;
  const recipes=Object.values(w.catalog).filter(m=>mealDefinition(m)&&m.placeId===a.homeId&&m.dailyMeal.setting==='home'&&m.priceOre===0&&m.pantryRecipe?.synthetic===true&&units(m.pantryRecipe.units,Object.keys(stock),true)&&!m.dailyMeal.foodTags.some(t=>p.mealRhythm.avoidTags.includes(t))&&(!p.cooking||m.cookingRecipe?.synthetic===true&&int(m.cookingRecipe.minimumSkill)&&m.cookingRecipe.minimumSkill<=p.cooking.skill));
@@ -126,8 +150,8 @@ function afterWorkGroceryEligible(s,id,e,{day,finish,total}){
  return int(total)&&total<=a.balanceOre&&total<=q.maxTripOre&&total<=q.dailyBudgetOre-spent;
 }
 function planGroceries(s,id,limit){
- const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.pantryPolicy;
- if(!q||a.placeId===null||!own(s.economy.accounts,id))return false;
+ const w=s.calendar,a=w.agents[id],p=pantryView(s,id),q=p.pantryPolicy;
+ if(!q||pantryBusy(s,id)||a.placeId===null||!own(s.economy.accounts,id))return false;
  const day=Math.floor(w.minute/1440),dayEnd=(day+1)*1440;
  const stock=p.pantry.stock,shortage=Object.values(w.catalog).some(e=>mealDefinition(e)&&e.placeId===a.homeId&&e.dailyMeal.setting==='home'&&e.pantryRecipe?.synthetic===true&&units(e.pantryRecipe.units,Object.keys(stock),true)&&!e.dailyMeal.foodTags.some(t=>p.mealRhythm.avoidTags.includes(t))&&!pantryRecipe(p,e));
  if(stockTotal(stock)>q.reorderUnits&&!shortage)return false;
@@ -155,7 +179,7 @@ function planGroceries(s,id,limit){
  }
  return false;
 }
-function settlePantry(s,id,p,e,l){
+function settlePersonalPantry(s,id,p,e,l){
  if(!p.pantryPolicy)return;
  const stock=p.pantry.stock,a=s.calendar.agents[id];
  if(e.kind==='grocery'){
@@ -175,6 +199,21 @@ function settlePantry(s,id,p,e,l){
  }
 }
 
+
+// Settle through the existing purchase/recipe engine, keeping the common
+// stock and dated lots on the custodian and each cook's learning on their profile.
+function settlePantry(s,id,p,e,l){
+ const h=sharedPantryContract(s,id);
+ if(!h)return settlePersonalPantry(s,id,p,e,l);
+ if(e.kind!=='grocery'&&!(mealDefinition(e)&&e.dailyMeal.setting==='home'))return;
+ const ownerId=h.sharedFood.sharedPantry.custodianId,owner=s.profiles[ownerId];
+ expireFood(owner,s.calendar.agents[ownerId],l.end);
+ const v=pantryView(s,id);
+ settlePersonalPantry(s,id,v,e,l);
+ owner.cooking.lots=v.cooking.lots;
+ p.cooking.skill=v.cooking.skill;
+ p.cooking.recipes=v.cooking.recipes;
+}
 
 // 9D-9: optional synthetic cooking skill and dated inventory lots.
 // Shelf life is authored simulation data, not real food safety advice.
@@ -302,7 +341,7 @@ function planHostedDinners(s,limit){
   const recipe=dinnerRecipe(e),h=e.hostedDinner;
   if(!recipe||h.familyDinner!==undefined&&!familyDinnerAllowed(s,e,day))continue;
   const w=s.calendar,host=w.agents[h.hostId],p=s.profiles[h.hostId],members=[h.hostId,...h.guestIds];
-  if(!host||!p?.hostingPolicy||!p.cooking||host.homeId!==e.placeId||!pantryRecipe(p,recipe)||!h.guestIds.every(id=>h.autonomousGenerated===true?autonomousCompatible(s,h.hostId,id):p.hostingPolicy.invitedGuestIds.includes(id)))continue;
+  if(!host||sharedPantryContract(s,h.hostId)||!p?.hostingPolicy||!p.cooking||host.homeId!==e.placeId||!pantryRecipe(p,recipe)||!h.guestIds.every(id=>h.autonomousGenerated===true?autonomousCompatible(s,h.hostId,id):p.hostingPolicy.invitedGuestIds.includes(id)))continue;
   const trips={};let ready=true;
   for(const id of members){
    const a=w.agents[id],q=s.profiles[id],policy=q?.hostingPolicy;
@@ -405,7 +444,7 @@ function sharingPolicy(p){
 }
 function familyFoodEligible(s,e,end){
  const f=e.familySupport,h=f?.helperId,g=f?.recipientId,p=s.profiles[h],q=s.profiles[g],a=sharingPolicy(p),b=sharingPolicy(q),gift=f?.foodUnits;
- if(f?.task!=='food-delivery'||!a||!b||!int(end)||!units(gift,Object.keys(p.pantry.stock),true)||!units(gift,Object.keys(q.pantry.stock),true)||!mealTags(f.foodTags)||!f.foodTags.length||f.foodTags.some(t=>q.mealRhythm.avoidTags.includes(t)))return false;
+ if(f?.task!=='food-delivery'||sharedPantryContract(s,h)||sharedPantryContract(s,g)||!a||!b||!int(end)||!units(gift,Object.keys(p.pantry.stock),true)||!units(gift,Object.keys(q.pantry.stock),true)||!mealTags(f.foodTags)||!f.foodTags.length||f.foodTags.some(t=>q.mealRhythm.avoidTags.includes(t)))return false;
  const surviving=Object.fromEntries(Object.keys(p.pantry.stock).map(k=>[k,p.cooking.lots.filter(l=>l.ingredient===k&&l.expires>end).reduce((n,l)=>n+l.units,0)]));
  const given=s.calendar.agents[h].memory.filter(m=>m.kind==='family-food-transfer'&&m.role==='donor'&&m.day===Math.floor(end/1440)&&m.outcome==='completed').reduce((n,m)=>n+stockTotal(m.units),0);
  const count=stockTotal(gift);
@@ -556,7 +595,7 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
  }
  const totals=days.reduce((r,d)=>({spentOre:r.spentOre+d.spentOre,reservedOre:r.reservedOre+d.reservedOre,foodOre:r.foodOre+d.foodOre,transportOre:r.transportOre+d.transportOre,completedMeals:r.completedMeals+d.completedMeals,completedShopping:r.completedShopping+d.completedShopping}),{spentOre:0,reservedOre:0,foodOre:0,transportOre:0,completedMeals:0,completedShopping:0});
  if(!Object.values(totals).every(int)||!int(allPendingOre))throw Error('Unsafe gastronomic totals');
- return {synthetic:true,actorId,week,asOfMinute:now,days,totals,budget:{weeklyBudgetOre,remainingOre:weeklyBudgetOre===null?null:weeklyBudgetOre-totals.spentOre-totals.reservedOre,currentBalanceOre:a.balanceOre,allPendingOre,uncommittedBalanceOre:a.balanceOre-allPendingOre},pantry:p.pantry?structuredClone(p.pantry.stock):null,scope:'direct food bookings and their own transport legs; no allocated shared culture travel or cost of opening stock'};
+ return {synthetic:true,actorId,week,asOfMinute:now,days,totals,budget:{weeklyBudgetOre,remainingOre:weeklyBudgetOre===null?null:weeklyBudgetOre-totals.spentOre-totals.reservedOre,currentBalanceOre:a.balanceOre,allPendingOre,uncommittedBalanceOre:a.balanceOre-allPendingOre},pantry:p.pantry?structuredClone(pantryView(s,actorId).pantry.stock):null,scope:'direct food bookings and their own transport legs; no allocated shared culture travel or cost of opening stock'};
 }
 
 // 9D-25: a read-only personal social week. Calendar legs remain the sole
