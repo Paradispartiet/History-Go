@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
-import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests} from './social-psychology.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
@@ -205,17 +205,44 @@ function dinnerRecipe(e){
  if(!units(total,keys,true))return null;
  return {...e,dailyMeal:{setting:'home'},pantryRecipe:{synthetic:true,units:total},cookingRecipe:h.recipe};
 }
+
+// 9D-11: spontaneous invitations use authored host templates and explicit bilateral
+// autonomous hosting permission. Existing acquaintance evidence is required in both directions.
+function autoHosting(p){
+ const q=p?.hostingPolicy?.autonomous;
+ return q?.synthetic===true&&Number.isFinite(q.minTrust)&&q.minTrust>0&&q.minTrust<=1&&Number.isFinite(q.initiative)&&q.initiative>=0&&q.initiative<=1&&Number.isFinite(q.willingness)&&q.willingness>=0&&q.willingness<=1&&p.socialPolicy?.enabled===true;
+}
+function autonomousCompatible(s,host,guest){
+ const p=s.profiles[host],q=s.profiles[guest];
+ if(!autoHosting(p)||!autoHosting(q)||p.hostingPolicy.autonomous.initiative<.5||q.hostingPolicy.autonomous.willingness<.5||p.socialPolicy.blockedIds.includes(guest)||q.socialPolicy.blockedIds.includes(host))return false;
+ const a=relationship(s,host,guest),b=relationship(s,guest,host);
+ return a.trust>=p.hostingPolicy.autonomous.minTrust&&b.trust>=q.hostingPolicy.autonomous.minTrust&&effectiveInterests(p).some(t=>effectiveInterests(q).includes(t));
+}
+function autoDinnerCandidates(s,template){
+ const h=template.hostedDinner,host=h?.hostId,p=s.profiles[host],w=s.calendar;
+ if(template.kind!=='hosted-dinner-template'||h?.synthetic!==true||h.guestIds!==undefined||!autoHosting(p)||!w.agents[host]||w.agents[host].homeId!==template.placeId)return [];
+ const recent=(a,b)=>w.agents[a].memory.some(m=>m.kind==='hosted-dinner'&&m.outcome==='completed'&&m.participants.includes(b)&&m.minute>w.minute-2880);
+ const guests=Object.keys(w.agents).filter(id=>id!==host&&autonomousCompatible(s,host,id)&&!recent(host,id)&&!recent(id,host)).map(id=>{
+  const past=w.agents[host].memory.filter(m=>m.kind==='hosted-dinner'&&m.role==='guest'&&m.hostId===id&&m.outcome==='completed').length;
+  const offered=w.agents[host].memory.filter(m=>m.kind==='hosted-dinner'&&m.role==='host'&&m.participants.includes(id)&&m.outcome==='completed').length;
+  return {id,reciprocity:past-offered,trust:Math.min(relationship(s,host,id).trust,relationship(s,id,host).trust)};
+ }).sort((a,b)=>b.reciprocity-a.reciprocity||b.trust-a.trust||cmp(a.id,b.id));
+ return guests.map(({id})=>({...template,id:JSON.stringify(['9d11-dinner',template.id,Math.floor(w.minute/1440),id]),kind:'hosted-dinner',hostedDinner:{...h,guestIds:[id],autonomousGenerated:true}}));
+}
+
 function planHostedDinners(s,limit){
  const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440;
- for(const e of Object.values(s.calendar.catalog).sort((a,b)=>cmp(a.id,b.id))){
+ const catalog=Object.values(s.calendar.catalog).sort((a,b)=>cmp(a.id,b.id));
+ const proposals=[...catalog.filter(e=>!e.hostedDinner?.autonomousGenerated),...catalog.flatMap(e=>autoDinnerCandidates(s,e))];
+ for(const e of proposals){
   const recipe=dinnerRecipe(e),h=e.hostedDinner;
   if(!recipe)continue;
   const w=s.calendar,host=w.agents[h.hostId],p=s.profiles[h.hostId],members=[h.hostId,...h.guestIds];
-  if(!host||!p?.hostingPolicy||!p.cooking||host.homeId!==e.placeId||!pantryRecipe(p,recipe)||!h.guestIds.every(id=>p.hostingPolicy.invitedGuestIds.includes(id)))continue;
+  if(!host||!p?.hostingPolicy||!p.cooking||host.homeId!==e.placeId||!pantryRecipe(p,recipe)||!h.guestIds.every(id=>h.autonomousGenerated===true?autonomousCompatible(s,h.hostId,id):p.hostingPolicy.invitedGuestIds.includes(id)))continue;
   const trips={};let ready=true;
   for(const id of members){
    const a=w.agents[id],q=s.profiles[id],policy=q?.hostingPolicy;
-   if(a?.kind!=='npc'||!policy||a.placeId===null||!own(s.economy.accounts,id)||dinnerAlready(a,day)||q.needs.hunger<20||q.needs.fatigue>=80||w.legs.some(l=>l.actorId===id&&['active','pending'].includes(l.status))||h.foodTags.some(t=>q.mealRhythm.avoidTags.includes(t))||id!==h.hostId&&(!policy.acceptedHostIds.includes(h.hostId)||a.homeId===host.homeId)||q.socialPolicy?.blockedIds?.some(other=>other!==id&&members.includes(other))){ready=false;break;}
+   if(a?.kind!=='npc'||!policy||a.placeId===null||!own(s.economy.accounts,id)||dinnerAlready(a,day)||q.needs.hunger<20||q.needs.fatigue>=80||w.legs.some(l=>l.actorId===id&&['active','pending'].includes(l.status))||h.foodTags.some(t=>q.mealRhythm.avoidTags.includes(t))||id!==h.hostId&&(!(h.autonomousGenerated===true?autonomousCompatible(s,h.hostId,id):policy.acceptedHostIds.includes(h.hostId))||a.homeId===host.homeId)||q.socialPolicy?.blockedIds?.some(other=>other!==id&&members.includes(other))){ready=false;break;}
    const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
    const total=(out?.costOre??0)+(back?.costOre??0);
    if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back||!int(total)||total>policy.maxTravelOre||!canSpendDiscretionary(s,id,total)){ready=false;break;}
@@ -226,7 +253,9 @@ function planHostedDinners(s,limit){
   const start=Math.max(earliest,base+960,e.startMinute??0),end=start+e.durationMinutes;
   if(end>base+1260||end+Math.max(...members.map(id=>trips[id].back?.minutes??0))>now+limit||e.endMinute!=null&&end>e.endMinute||!cookingEligible(p,recipe,end))continue;
   const travel=Object.fromEntries(members.map(id=>[id,{...(trips[id].out?{outRoute:trips[id].out.id}:{}),...(trips[id].back?{returnRoute:trips[id].back.id}:{})}]));
-  const result=reserve(w,{bookingId:JSON.stringify(['9d10-hosted',day,e.id]),eventId:e.id,start,members,accepted:members,travel});
+  const bookingWorld=h.autonomousGenerated===true?{...w,catalog:{...w.catalog,[e.id]:e}}:w;
+  if(h.autonomousGenerated===true&&own(w.catalog,e.id))continue;
+  const result=reserve(bookingWorld,{bookingId:JSON.stringify(['9d10-hosted',day,e.id]),eventId:e.id,start,members,accepted:members,travel});
   if(result.ok)s.calendar=result.world;
  }
 }
@@ -309,7 +338,7 @@ function settle(s,target){
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
    expireFood(p,s.calendar.agents[id],l.end);
    settlePantry(s,id,p,e,l);
-   if(e.kind==='hosted-dinner')settleHostedDinner(s,id,p,e,l);
+   if(e.kind==='hosted-dinner'){settleHostedDinner(s,id,p,e,l);observeHostedDinner(s,id,e,l);}
    let signal=.1;
    if(e.kind==='meal'||e.kind==='culture-meal'||e.kind==='hosted-dinner'||e.kind==='rest'){
     const k=e.kind==='rest'?'fatigue':'hunger',prev=p.needs[k];
