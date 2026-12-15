@@ -5,7 +5,7 @@
  const endpoints={'/api/worklist':'/worklist','/api/reviews':'/reviews'};
  let clientPromise=null,client=null,identity=null,epoch=0;
  const listeners=new Set();
- function lost(){epoch++;identity=null;for(const callback of listeners)callback()}
+ function lost(message){epoch++;identity=null;for(const callback of listeners)callback(message)}
  async function getClient(){
   if(!clientPromise)clientPromise=(async()=>{
    const resolved=await window.HistoryGoAHAAuth?.getClient?.();
@@ -24,7 +24,7 @@
   const before=epoch,auth=await getClient();
   const result=await auth.auth.getSession(),session=result.data?.session;
   if(result.error||!session?.access_token||!session.user?.id||session.user.is_anonymous){
-   lost();throw Error('Logg inn med History Go-kontoen.');
+   lost('Logg inn med History Go-kontoen.');throw Error('Logg inn med History Go-kontoen.');
   }
   if(before!==epoch||(identity&&identity!==session.user.id)){
    lost();throw Error('Innloggingen er endret. Oppdater arbeidslisten.');

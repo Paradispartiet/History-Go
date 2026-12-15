@@ -93,7 +93,7 @@ if(online){
   finally{if(current===generation)reload.disabled=false}
  }
  reload.addEventListener('click',refresh);
- bridge.onIdentityLost(()=>{generation++;clearPrivate('Innloggingen er endret. Oppdater arbeidslisten.');reload.disabled=false});
+ bridge.onIdentityLost(message=>{generation++;clearPrivate(message||'Innloggingen er endret. Oppdater arbeidslisten.');reload.disabled=false});
  window.addEventListener('pagehide',()=>{generation++;clearPrivate('Oppdater arbeidslisten.')});
  window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
  refresh();
