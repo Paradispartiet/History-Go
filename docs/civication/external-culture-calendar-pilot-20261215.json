@@ -1,0 +1,41 @@
+{
+  "schema": "civication_external_culture_calendar_pilot_v1",
+  "source": {
+    "repository": "Paradispartiet/Paradisavisa",
+    "pull_request": 456,
+    "path": "data/kulturkalender-offentlig.json",
+    "candidate_commit": "b48e57c5bde8115ed57304749c74a42a02807c68",
+    "production_approved": false,
+    "trust_rule": "Consumer caller must independently verify producer commit and CI; a matching SHA argument is not authentication."
+  },
+  "consumer": {
+    "runtime_enabled": false,
+    "canonical_event_creation": false,
+    "appointment_enabled": false,
+    "invitation_enabled": false,
+    "charge_enabled": false,
+    "missing_event_policy": "not_in_current_feed; not proof of cancellation; retain user history",
+    "unknown_price_policy": "preserve null",
+    "unknown_time_policy": "preserve null"
+  },
+  "venue_binding_candidates": [
+    {
+      "city": "Oslo",
+      "venue": "Litteraturhuset",
+      "place_id": "litteraturhuset",
+      "reviewed": true,
+      "evidence_url": "https://www.litteraturhuset.no/",
+      "basis": "Exact venue name in the candidate source and existing canonical place ID in data/events/events_manifest.json. Venue-level candidate only; no individual event identity, source freshness, admission or appointment verified."
+    }
+  ],
+  "candidate_diagnostics": {
+    "events": 1027,
+    "unknown_start": 156,
+    "unknown_end": 614,
+    "unknown_price": 340,
+    "exact_venue_matches": 24,
+    "canonical_event_bindings": 0,
+    "appointments": 0
+  },
+  "validation": "22/22 isolated JS regressions and candidate data validation using simplified URL parser; Node CI pending. No production import."
+}

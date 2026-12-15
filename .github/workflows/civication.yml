@@ -90,6 +90,8 @@ jobs:
           node scripts/build-civication-scene-registry.mjs --check
           node scripts/audit-civication-career-gameplay.mjs --check
           node scripts/audit-civication-role-world-rollout-readiness.mjs --check
+      - name: Verify population culture contracts
+        run: node --test tests/civication-population-culture-*.test.js tests/civication-population-first-culture-activity.test.js
       - name: Run focused tests for the changed role
         shell: bash
         env:

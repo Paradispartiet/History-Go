@@ -1,0 +1,40 @@
+{
+  "schema": "civication_agent_architecture_v1",
+  "status": "phase_3b_internal_action_feedback_rehearsal",
+  "design": "One individual agent per canonical fictional character; shared deterministic engine, isolated per-character identity, observations and choices.",
+  "phases": [
+    {
+      "id": 1,
+      "scope": "identity, current observed needs, existing relation and meal journals, cash and routines, ranked intents",
+      "status": "implemented_in_rehearsal"
+    },
+    {
+      "id": 2,
+      "scope": "isolated browser episodic memory from existing social and meal journals; stable event IDs, idempotent reload, rewind visibility and three-day contact cooldown after decline or ignore",
+      "status": "implemented_in_rehearsal"
+    },
+    {
+      "id": 3,
+      "scope": "Bounded autonomous plan decisions and replayable completed internal notebook tasks; prior-period action feedback rotates goal, interest and finance reviews. External physical and social execution still requires clearance.",
+      "status": "partially_implemented_in_rehearsal"
+    },
+    {
+      "id": 4,
+      "scope": "dialogue and negotiation grounded in character memory, optional language model only for selected interactions",
+      "status": "planned"
+    },
+    {
+      "id": 5,
+      "scope": "bounded scheduling, save/load, conflict resolution and population-wide long-run simulation tests",
+      "status": "planned"
+    }
+  ],
+  "guards": [
+    "No fabricated observations, income, relationships or consent",
+    "No autonomous player-wallet debits",
+    "No unverified activity promoted to completed event",
+    "No LLM call per character per tick",
+    "Keep existing canonical character IDs and source data"
+  ],
+  "activation": false
+}

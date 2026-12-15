@@ -29,12 +29,20 @@
     };
   }
 
+  function notifyCultureRehearsalClock() {
+    if (typeof window.dispatchEvent === "function" && typeof Event === "function" &&
+        new URLSearchParams(window.location?.search || "").get("cultureRehearsal") === "1") {
+      window.dispatchEvent(new Event("civi:cultureRehearsalClockChanged"));
+    }
+  }
+
   function setClock(patch) {
     const next = {
       ...getClock(),
       ...(patch || {})
     };
     localStorage.setItem(LS_CLOCK, JSON.stringify(next));
+    notifyCultureRehearsalClock();
     return next;
   }
 
@@ -92,6 +100,7 @@
     };
 
     localStorage.setItem(LS_CLOCK, JSON.stringify(next));
+    notifyCultureRehearsalClock();
     return next;
   }
 

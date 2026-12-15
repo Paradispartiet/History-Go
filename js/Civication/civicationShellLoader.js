@@ -446,7 +446,47 @@
       const data=Object.fromEntries(await Promise.all(Object.entries(entries).map(async ([key,url])=>{
         const response=await w.fetch(url);if(!response.ok)throw Error("Pilot data: "+key);return [key,await response.json()];
       })));
-      w.CivicationPopulationRuntimeAdapter=w.CivicationPopulationRuntimeAdapterFactory.create(w,data);
+      // Culture remains an optional review layer; a failed fetch must not disable the existing pilot.
+      let cultureReviewData=null;
+      try {
+        await loadScripts([
+          "js/Civication/systems/civicationPopulationCultureCalendar.js",
+          "js/Civication/systems/civicationPopulationCultureFlex.js",
+          "js/Civication/systems/civicationPopulationCultureChoice.js",
+          "js/Civication/systems/civicationPopulationCultureSharedIntentions.js"
+        ]);
+        const readCulture=async url=>{const response=await w.fetch(url);if(!response.ok)throw Error("Culture review: "+url);return response.json();};
+        const [review,manifest,observations]=await Promise.all([
+          readCulture("docs/civication/population-culture-event-review-20261213.json"),
+          readCulture("data/events/events_manifest.json"),
+          readCulture("docs/civication/population-culture-source-observations-20261213.json")
+        ]);
+        if(!Array.isArray(manifest?.files)||manifest.files.some(f=>typeof f?.path!=="string"||!/^data\/events\/[a-zA-Z0-9_/-]+\.json$/.test(f.path)||f.path.split("/").includes(".."))||new Set(manifest.files.map(f=>f.path)).size!==manifest.files.length)throw Error("Invalid event manifest");
+        const eventFiles=Object.fromEntries(await Promise.all(manifest.files.map(async f=>[f.path,await readCulture(f.path)])));
+        cultureReviewData={review,manifest,observations,eventFiles};
+      }catch(error){console.warn("[CivicationShellLoader] culture review unavailable",error);}
+      let cultureRehearsal=null;
+      if(new URLSearchParams(w.location?.search||"").get("cultureRehearsal")==="1"&&cultureReviewData){
+        try{
+          await loadScripts([
+            "js/Civication/systems/civicationPopulationCultureExecution.js",
+            "js/Civication/systems/civicationPopulationCultureRehearsalStore.js",
+            "js/Civication/systems/civicationPopulationCultureSocialRehearsal.js",
+            "js/Civication/systems/civicationPopulationSocialNetwork.js"
+          ]);
+          const response=await w.fetch("docs/civication/population-first-culture-activity-review-20261213.json");
+          if(!response.ok)throw Error("Culture rehearsal data unavailable");
+          cultureRehearsal=await response.json();
+        }catch(error){console.warn("[CivicationShellLoader] culture rehearsal unavailable",error);}
+      }
+      let householdConfig=null;
+      if(cultureRehearsal){
+        try{
+          const response=await w.fetch("data/Civication/economy/nok-budget-prototype-2026.json");
+          if(response.ok)householdConfig=await response.json();
+        }catch(error){console.warn("[CivicationShellLoader] household references unavailable",error);}
+      }
+      w.CivicationPopulationRuntimeAdapter=w.CivicationPopulationRuntimeAdapterFactory.create(w,{...data,cultureReviewData,cultureRehearsal,householdConfig});
       w.CIVICATION_POPULATION_INVITATIONS_ENABLED=true;
       w.CivicationPopulationPilotUI.start();
       return true;
