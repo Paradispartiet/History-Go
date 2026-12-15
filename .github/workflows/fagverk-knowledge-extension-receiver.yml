@@ -10,6 +10,8 @@ on:
       - 'scripts/portable-fagverk-register.mjs'
       - 'scripts/prepare-fagverk-postgres-snapshot.mjs'
       - 'backend/sql/fagverk_editorial_v53.sql'
+      - 'backend/sql/fagverk_editorial_v55.sql'
+      - 'backend/tests/fagverk_online_rehearsal.py'
       - 'backend/app/domains/fagverk_*.py'
       - 'backend/app/api/routes/fagverk_editorial.py'
       - 'backend/tests/fagverk_postgres_rehearsal.py'
@@ -140,6 +142,16 @@ jobs:
           set -euo pipefail
           python backend/tests/fagverk_postgres_rehearsal.py "$RUNNER_TEMP/kg-initial-archive.json" "$RUNNER_TEMP/kg-archive.json" "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/kg-panel/postgres-report.json"
           cat "$RUNNER_TEMP/kg-panel/postgres-report.json"
+      - name: Verify authenticated online review append against PostgreSQL
+        env:
+          PGPASSWORD: editorial_test_only
+          EDITORIAL_TEST_OPERATOR_URL: postgresql://postgres:editorial_test_only@localhost:5432/editorial_test
+          EDITORIAL_TEST_BACKEND_URL: postgresql://history_go_backend:editorial_backend_test_only@localhost:5432/editorial_test
+        run: |
+          set -euo pipefail
+          psql -h localhost -U postgres -d editorial_test -v ON_ERROR_STOP=1 -f backend/sql/fagverk_editorial_v55.sql
+          python backend/tests/fagverk_online_rehearsal.py "$RUNNER_TEMP/kg-initial-archive.json" "$RUNNER_TEMP/kg-archive.json" "$GITHUB_WORKSPACE" > "$RUNNER_TEMP/kg-panel/online-report.json"
+          cat "$RUNNER_TEMP/kg-panel/online-report.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

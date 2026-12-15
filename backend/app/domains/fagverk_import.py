@@ -14,6 +14,7 @@ from sqlalchemy import text
 from app.core.config import get_settings
 from app.core.database import Database
 from app.domains.fagverk_editorial import verify_worklist
+from app.domains.fagverk_online import LOCK, online_table_exists
 
 
 def import_archive(database: Database, archive_path: Path, repo_root: Path) -> str:
@@ -34,6 +35,7 @@ def import_archive(database: Database, archive_path: Path, repo_root: Path) -> s
     verify_worklist(bundle["worklistText"], bundle["worklistSha256"])
     new_archive = json.loads(bundle["archiveText"])
     with database.engine.begin() as connection:
+        connection.execute(text(LOCK))
         connection.execute(
             text("lock table hg_editorial_private.register_snapshots in exclusive mode")
         )
@@ -47,6 +49,10 @@ def import_archive(database: Database, archive_path: Path, repo_root: Path) -> s
         if previous is not None:
             if previous.archive_digest == bundle["archiveDigest"]:
                 return "already-imported"
+            if online_table_exists(connection) and connection.execute(
+                text("select exists(select 1 from hg_editorial_private.online_reviews)")
+            ).scalar_one():
+                raise ValueError("Online review history active; offline import frozen")
             sequence = previous.sequence + 1
             old_archive = json.loads(previous.archive_text)
             for key in ("receipts", "reviews"):

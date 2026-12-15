@@ -27,7 +27,10 @@ def verify_worklist(raw: str, digest: str) -> None:
 
 
 def read_worklist(database: Database) -> str | None:
-    with database.engine.connect() as connection:
+    from app.domains.fagverk_online import LOCK, _load, encode, online_table_exists
+
+    with database.engine.begin() as connection:
+        connection.execute(text(LOCK))
         row = connection.execute(
             text(
                 "select worklist_text, worklist_sha256 "
@@ -35,6 +38,9 @@ def read_worklist(database: Database) -> str | None:
                 "order by sequence desc limit 1"
             )
         ).one_or_none()
+        if row is not None and online_table_exists(connection):
+            worklist, _, _ = _load(connection)
+            return encode(worklist)
     if row is None:
         return None
     raw, digest = row
