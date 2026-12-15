@@ -29,9 +29,27 @@ function validateMealPolicy(p){
  if(q==null)return;
  if(q.synthetic!==true||q.enabled!==true||!int(q.maxHomeMealOre)||!int(q.maxOutsideMealOre)||!mealTags(q.preferredTags)||!mealTags(q.avoidTags)||!q.preferredSettings||typeof q.preferredSettings!=='object'||Array.isArray(q.preferredSettings)||Object.keys(q.preferredSettings).some(k=>!own(mealWindows,k)||!mealSettings.includes(q.preferredSettings[k]))||q.workplaceId!=null&&!mealText(q.workplaceId)||!p.economyPolicy)throw Error('Invalid synthetic meal rhythm policy');
 }
+
+function validateFoodLifestyle(p){
+ const q=p.mealRhythm;
+ if(!q)return;
+ if(q.weeklyBudgetOre!==undefined&&!int(q.weeklyBudgetOre))throw Error('Invalid weekly food budget');
+ if(q.weekendPreferredSettings!==undefined&&(!q.weekendPreferredSettings||typeof q.weekendPreferredSettings!=='object'||Array.isArray(q.weekendPreferredSettings)||Object.keys(q.weekendPreferredSettings).some(k=>!own(mealWindows,k)||!mealSettings.includes(q.weekendPreferredSettings[k]))))throw Error('Invalid weekend preferences');
+}
+function syncFoodBudgets(s){
+ const caps=Object.fromEntries(Object.entries(s.profiles).filter(([,p])=>p.mealRhythm?.weeklyBudgetOre!==undefined).map(([id,p])=>[id,p.mealRhythm.weeklyBudgetOre]));
+ if(Object.keys(caps).length)s.calendar.foodBudgetOre=caps;
+ else delete s.calendar.foodBudgetOre;
+}
+function preferredMealSetting(p,slot,day){
+ const q=p.mealRhythm;
+ return (day%7>=5?q.weekendPreferredSettings?.[slot]:null)??q.preferredSettings[slot]??null;
+}
+function mealWeekdayAllowed(e,day){return e.dailyMeal.weekdays===undefined||e.dailyMeal.weekdays.includes(day%7);}
+
 function mealDefinition(e){
  const m=e.dailyMeal;
- return e.kind==='meal'&&m?.synthetic===true&&own(mealWindows,m.slot)&&mealSettings.includes(m.setting)&&mealTags(m.foodTags)&&int(e.priceOre)&&int(e.durationMinutes)&&e.durationMinutes>0&&Number.isFinite(e.relief)&&e.relief>0;
+ return e.kind==='meal'&&m?.synthetic===true&&(m.weekdays===undefined||Array.isArray(m.weekdays)&&m.weekdays.length>0&&new Set(m.weekdays).size===m.weekdays.length&&m.weekdays.every(d=>int(d)&&d<7))&&own(mealWindows,m.slot)&&mealSettings.includes(m.setting)&&mealTags(m.foodTags)&&int(e.priceOre)&&int(e.durationMinutes)&&e.durationMinutes>0&&Number.isFinite(e.relief)&&e.relief>0;
 }
 function planDailyMeal(s,id,limit){
  const w=s.calendar,a=w.agents[id],p=s.profiles[id],q=p.mealRhythm;
@@ -39,7 +57,7 @@ function planDailyMeal(s,id,limit){
  const day=Math.floor(w.minute/1440),base=day*1440,candidates=[];
  const already=new Set(a.memory.filter(m=>m.kind==='daily-meal'&&m.outcome==='completed'&&m.day===day).map(m=>m.slot));
  for(const e of Object.values(w.catalog)){
-  if(!mealDefinition(e))continue;
+  if(!mealDefinition(e)||!mealWeekdayAllowed(e,day))continue;
   const m=e.dailyMeal,window=mealWindows[m.slot];
   if(m.setting==='home'&&(p.pantryPolicy?!pantryRecipe(p,e):e.pantryRecipe!==undefined)||m.setting!=='home'&&e.pantryRecipe!==undefined)continue;
   if(already.has(m.slot)||m.foodTags.some(t=>q.avoidTags.includes(t)))continue;
@@ -53,7 +71,7 @@ function planDailyMeal(s,id,limit){
   if(!int(total)||total>a.balanceOre||total>(m.setting==='home'?q.maxHomeMealOre:q.maxOutsideMealOre))continue;
   if(m.setting!=='home'&&!canSpendDiscretionary(s,id,total))continue;
   const taste=m.foodTags.filter(t=>q.preferredTags.includes(t)).length;
-  const priority=taste*12+(q.preferredSettings[m.slot]===m.setting?25:0)-Math.ceil(total/1000)*2-Math.ceil(((out?.minutes??0)+(back?.minutes??0))/5);
+  const priority=taste*12+(preferredMealSetting(p,m.slot,day)===m.setting?25:0)-Math.ceil(total/1000)*2-Math.ceil(((out?.minutes??0)+(back?.minutes??0))/5);
   candidates.push({e,start,out,back,total,priority});
  }
  candidates.sort((a,b)=>b.priority-a.priority||a.total-b.total||cmp(a.e.id,b.e.id));
@@ -307,12 +325,14 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   const p=own(copy,id)?copy[id]:null;
   if(a.kind!=='npc'||!p||!Array.isArray(p.interests)||!['hunger','fatigue'].every(k=>Number.isFinite(p.needs?.[k])&&p.needs[k]>=0&&p.needs[k]<=100))throw Error('Invalid pilot actor');
   validateMealPolicy(p);
+  validateFoodLifestyle(p);
   validatePantry(p,true);
   validateCooking(p,calendar.minute,true);
   validateHosting(p);
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
+ syncFoodBudgets(s);
  initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);return s;
 }
 function route(w,a,from,to){
@@ -391,7 +411,8 @@ export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
- for(const p of Object.values(s.profiles)){validateMealPolicy(p);validatePantry(p);validateCooking(p,s.calendar.minute);validateHosting(p);}
+ for(const p of Object.values(s.profiles)){validateMealPolicy(p);validateFoodLifestyle(p);validatePantry(p);validateCooking(p,s.calendar.minute);validateHosting(p);}
+ syncFoodBudgets(s);
  if(!s.social)initializeSocial(s);
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);
  while(s.calendar.minute<target){
@@ -415,7 +436,7 @@ export function publicStatus(s,id){
 
 // 9D-13: read-only weekly projection from calendar debits and reservations.
 // Costs belong to the day on which the leg starts. No forecasts are bookings.
-export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080),weeklyBudgetOre=null}={}){
+export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080),weeklyBudgetOre=s.profiles[actorId]?.mealRhythm?.weeklyBudgetOre??null}={}){
  validate(s);
  const w=s.calendar,a=w.agents[actorId],p=s.profiles[actorId];
  if(!own(w.agents,actorId)||a.kind!=='npc'||!int(week)||!int((week+1)*10080)||weeklyBudgetOre!==null&&!int(weeklyBudgetOre))throw Error('Invalid gastronomic week');
@@ -447,7 +468,7 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
    const existing=d.activities.filter(e=>e.slot===slot);
    const status=existing.some(e=>e.status==='completed')?'completed':existing.some(e=>e.status==='active')?'active':existing.some(e=>e.status==='pending')?'reserved':d.day*1440+end<=now?'elapsed-unfilled':'possible';
    const traditions=slot==='dinner'&&status==='possible'?customs.filter(t=>t.weekday===d.weekday&&d.day>Math.floor(t.lastMinute/1440)).map(t=>({partnerId:t.partnerId,completedWeeks:t.completedWeeks,status:'possible-not-reserved'})):[];
-   d.mealWindows.push({slot,start:d.day*1440+begin,end:d.day*1440+end,status,preferredSetting:p.mealRhythm.preferredSettings[slot]??null,traditions});
+   d.mealWindows.push({slot,start:d.day*1440+begin,end:d.day*1440+end,status,preferredSetting:preferredMealSetting(p,slot,d.day),traditions});
   }
  }
  const totals=days.reduce((r,d)=>({spentOre:r.spentOre+d.spentOre,reservedOre:r.reservedOre+d.reservedOre,foodOre:r.foodOre+d.foodOre,transportOre:r.transportOre+d.transportOre,completedMeals:r.completedMeals+d.completedMeals,completedShopping:r.completedShopping+d.completedShopping}),{spentOre:0,reservedOre:0,foodOre:0,transportOre:0,completedMeals:0,completedShopping:0});
