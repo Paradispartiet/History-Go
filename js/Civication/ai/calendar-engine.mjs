@@ -48,6 +48,33 @@ function fitsCapacity(w,place,start,end,count){
 }
 // A booking is atomic, including all outward and optional return legs.
 // Every participant must explicitly accept; players are never automatically booked.
+
+// Optional weekly food cash ceiling, charged by leg start, including pending
+// commitments. Existing reservations are never cancelled to enforce a new cap.
+const foodKinds=new Set(['meal','culture-meal','hosted-dinner','grocery']);
+function fitsFoodBudget(w,actorId,event,legs){
+ if(!foodKinds.has(event.kind)||!own(w.foodBudgetOre,actorId))return true;
+ const limit=w.foodBudgetOre[actorId];if(!int(limit))return false;
+ const added=new Map();
+ for(const l of legs){const k=Math.floor(l.start/week);added.set(k,(added.get(k)??0)+l.priceOre);}
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ for(const [k,cost] of added){
+  if(!int(cost))return false;
+  if(cost===0)continue;
+  // Compacted midweek history has no food-specific subtotal; fail closed.
+  if(w.archive&&k*week<w.archive.throughMinute)return false;
+  let used=0;
+  for(const l of w.legs){
+   if(l.actorId!==actorId||l.status==='cancelled'||Math.floor(l.start/week)!==k)continue;
+   const b=bookings.get(l.bookingId),e=b&&w.catalog[b.eventId];
+   if(!e)return false;
+   if(foodKinds.has(e.kind)){used+=l.priceOre;if(!int(used))return false;}
+  }
+  if(cost>limit-used)return false;
+ }
+ return true;
+}
+
 export function reserve(w,request){
  const {bookingId,eventId,start,members,travel={},accepted=[],dishChoices}=request??{};
  if(!key(bookingId)||!key(eventId)||!int(start)||start<w.minute||!Array.isArray(members)||!members.length||new Set(members).size!==members.length||!Array.isArray(accepted))return fail(w,'invalid-request');
@@ -74,6 +101,7 @@ export function reserve(w,request){
   if(d)eventLeg.dish={id:d.id,name:d.name,priceOre:d.priceOre};
   legs.push(eventLeg);
   if(t.returnRoute){const r=findRoute(w,a,t.returnRoute,e.placeId,a.homeId);if(!r||!int(end+r.minutes))return fail(w,'invalid-return');legs.push(make('travel-home',end,end+r.minutes,r.from,r.to,r.costOre));}
+  if(!fitsFoodBudget(w,actorId,e,legs))return fail(w,'weekly-food-budget');
   if(!project(w,actorId,legs))return fail(w,'schedule-location-or-budget');
   newLegs.push(...legs);
  }
