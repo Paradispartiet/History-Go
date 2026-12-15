@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
-import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits} from './social-psychology.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
@@ -257,10 +257,10 @@ function autonomousCompatible(s,host,guest){
 
 // 9D-12: derive weekly dinner customs from matching completed memories in both
 // participants. No permanent appointment, new clock, or automatic acceptance.
-export function weeklyDinnerTraditions(s,actorId){
+export function weeklyDinnerTraditions(s,actorId,{familyOnly=false}={}){
  if(s.synthetic!==true||!int(s.calendar?.minute)||!own(s.calendar.agents,actorId))throw Error('Invalid tradition review');
  const now=s.calendar.minute,day=Math.floor(now/1440),week=Math.floor(day/7),a=s.calendar.agents[actorId],groups=new Map();
- const valid=m=>m?.kind==='hosted-dinner'&&m.outcome==='completed'&&int(m.minute)&&m.minute<=now&&m.minute>=now-28*1440&&Array.isArray(m.participants)&&m.participants.length===1&&mealText(m.hostId)&&mealText(m.recipeId)&&mealText(m.placeId);
+ const valid=m=>m?.kind==='hosted-dinner'&&(!familyOnly||m.familyDinner===true)&&m.outcome==='completed'&&int(m.minute)&&m.minute<=now&&m.minute>=now-28*1440&&Array.isArray(m.participants)&&m.participants.length===1&&mealText(m.hostId)&&mealText(m.recipeId)&&mealText(m.placeId);
  for(const m of a.memory.filter(valid)){
   const other=m.participants[0],b=s.calendar.agents[other];
   if(!b||other===actorId||![actorId,other].includes(m.hostId)||m.role!==(m.hostId===actorId?'host':'guest')||s.calendar.agents[m.hostId].homeId!==m.placeId)continue;
@@ -300,7 +300,7 @@ function planHostedDinners(s,limit){
  const proposals=[...catalog.filter(e=>!e.hostedDinner?.autonomousGenerated),...catalog.flatMap(e=>autoDinnerCandidates(s,e))];
  for(const e of proposals){
   const recipe=dinnerRecipe(e),h=e.hostedDinner;
-  if(!recipe)continue;
+  if(!recipe||h.familyDinner!==undefined&&!familyDinnerAllowed(s,e,day))continue;
   const w=s.calendar,host=w.agents[h.hostId],p=s.profiles[h.hostId],members=[h.hostId,...h.guestIds];
   if(!host||!p?.hostingPolicy||!p.cooking||host.homeId!==e.placeId||!pantryRecipe(p,recipe)||!h.guestIds.every(id=>h.autonomousGenerated===true?autonomousCompatible(s,h.hostId,id):p.hostingPolicy.invitedGuestIds.includes(id)))continue;
   const trips={};let ready=true;
@@ -309,7 +309,7 @@ function planHostedDinners(s,limit){
    if(a?.kind!=='npc'||!policy||a.placeId===null||!own(s.economy.accounts,id)||dinnerAlready(a,day)||q.needs.hunger<20||q.needs.fatigue>=80||w.legs.some(l=>l.actorId===id&&['active','pending'].includes(l.status))||h.foodTags.some(t=>q.mealRhythm.avoidTags.includes(t))||id!==h.hostId&&(!(h.autonomousGenerated===true?autonomousCompatible(s,h.hostId,id):policy.acceptedHostIds.includes(h.hostId))||a.homeId===host.homeId)||q.socialPolicy?.blockedIds?.some(other=>other!==id&&members.includes(other))){ready=false;break;}
    const out=a.placeId===e.placeId?null:route(w,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(w,a,e.placeId,a.homeId);
    const total=(out?.costOre??0)+(back?.costOre??0);
-   if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back||!int(total)||total>policy.maxTravelOre||!canSpendDiscretionary(s,id,total)){ready=false;break;}
+   if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back||!int(total)||total>policy.maxTravelOre||h.familyDinner?.synthetic===true&&total>q.familyPolicy.maxTripOre||!canSpendDiscretionary(s,id,total)){ready=false;break;}
    trips[id]={out,back};
   }
   if(!ready)continue;
@@ -332,7 +332,7 @@ function settleHostedDinner(s,id,p,e,l){
   for(const [k,n] of Object.entries(recipe.pantryRecipe.units))p.pantry.stock[k]-=n;
   a.memory.push({eventId:JSON.stringify([l.id,'host-stock']),kind:'pantry-consumption',minute:l.end,units:{...recipe.pantryRecipe.units},priceOre:0,outcome:'completed'});
  }
- a.memory.push({eventId:JSON.stringify([l.id,'hosted-dinner']),kind:'hosted-dinner',role:id===h.hostId?'host':'guest',hostId:h.hostId,participants:b.members.filter(i=>i!==id),recipeId:h.recipe.id,placeId:e.placeId,minute:l.end,priceOre:0,...(h.autonomousGenerated===true&&int(h.traditionWeekday)?{traditionWeekday:h.traditionWeekday}:{}),outcome:'completed'});
+ a.memory.push({eventId:JSON.stringify([l.id,'hosted-dinner']),kind:'hosted-dinner',role:id===h.hostId?'host':'guest',hostId:h.hostId,participants:b.members.filter(i=>i!==id),recipeId:h.recipe.id,placeId:e.placeId,minute:l.end,priceOre:0,...(h.familyDinner?.synthetic===true?{familyDinner:true}:{}),...(h.autonomousGenerated===true&&int(h.traditionWeekday)?{traditionWeekday:h.traditionWeekday}:{}),outcome:'completed'});
  a.memory.push({eventId:JSON.stringify([l.id,'daily-meal']),kind:'daily-meal',day:Math.floor(l.start/1440),slot:'dinner',setting:id===h.hostId?'home':'guest-home',placeId:e.placeId,minute:l.end,priceOre:0,outcome:'completed'});
 }
 
@@ -500,6 +500,7 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
  }
  const customs=p.hostingPolicy?.autonomous?.weeklyTraditions===true?weeklyDinnerTraditions(s,actorId).filter(t=>s.profiles[t.partnerId]?.hostingPolicy?.autonomous?.weeklyTraditions===true):[];
  const colleagueCustoms=weeklyColleagueTraditions(s,actorId);
+ const familyCustoms=weeklyDinnerTraditions(s,actorId,{familyOnly:true});
  for(const d of days){
   d.activities.sort((a,b)=>a.start-b.start||cmp(a.bookingId,b.bookingId));
   if(!p.mealRhythm)continue;
@@ -508,7 +509,8 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
    const status=existing.some(e=>e.status==='completed')?'completed':existing.some(e=>e.status==='active')?'active':existing.some(e=>e.status==='pending')?'reserved':d.day*1440+end<=now?'elapsed-unfilled':'possible';
    const traditions=slot==='dinner'&&status==='possible'?customs.filter(t=>t.weekday===d.weekday&&d.day>Math.floor(t.lastMinute/1440)).map(t=>({partnerId:t.partnerId,completedWeeks:t.completedWeeks,status:'possible-not-reserved'})):[];
    const colleagueTraditions=slot==='dinner'&&status==='possible'?colleagueCustoms.filter(t=>d.day===Math.floor(t.lastMinute/1440)+7).map(t=>({partnerId:t.partnerId,completedWeeks:t.completedWeeks,status:'possible-not-reserved'})):[];
-   d.mealWindows.push({slot,start:d.day*1440+begin,end:d.day*1440+end,status,preferredSetting:preferredMealSetting(p,slot,d.day),traditions,...(colleagueTraditions.length?{colleagueTraditions}:{})});
+   const familyTraditions=slot==='dinner'&&status==='possible'?familyCustoms.filter(t=>d.day===Math.floor(t.lastMinute/1440)+7&&Object.values(s.calendar.catalog).some(e=>e.kind==='hosted-dinner'&&[e.hostedDinner?.hostId,...(e.hostedDinner?.guestIds??[])].includes(actorId)&&[e.hostedDinner?.hostId,...(e.hostedDinner?.guestIds??[])].includes(t.partnerId)&&familyDinnerAllowed(s,e,d.day))).map(t=>({partnerId:t.partnerId,completedWeeks:t.completedWeeks,status:'possible-not-reserved'})):[];
+   d.mealWindows.push({slot,start:d.day*1440+begin,end:d.day*1440+end,status,preferredSetting:preferredMealSetting(p,slot,d.day),traditions,...(colleagueTraditions.length?{colleagueTraditions}:{}),...(familyTraditions.length?{familyTraditions}:{})});
   }
  }
  const totals=days.reduce((r,d)=>({spentOre:r.spentOre+d.spentOre,reservedOre:r.reservedOre+d.reservedOre,foodOre:r.foodOre+d.foodOre,transportOre:r.transportOre+d.transportOre,completedMeals:r.completedMeals+d.completedMeals,completedShopping:r.completedShopping+d.completedShopping}),{spentOre:0,reservedOre:0,foodOre:0,transportOre:0,completedMeals:0,completedShopping:0});
@@ -547,7 +549,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
    else if(e.kind==='rest'||e.kind==='work-break')day.restMinutes+=minutes;
    if(social){
     day.socialMinutes+=minutes;
-    if(e.kind==='family-visit')day.familyMinutes+=minutes;
+    if(e.kind==='family-visit'||e.kind==='hosted-dinner'&&e.hostedDinner?.familyDinner?.synthetic===true)day.familyMinutes+=minutes;
     for(const id of participants){const p=context(id,e.kind);if(l.status==='completed')p.completedSharedMinutes+=minutes;else p.bookedSharedMinutes+=minutes;}
    }
    const priceOre=start===l.start?l.priceOre:0;
