@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
-import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner} from './social-psychology.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
@@ -363,6 +363,7 @@ function score(p,e){
 function choose(s){
  runLaborMarket(s);
  planWork(s,STEP,afterWorkGroceryEligible);
+ planColleagueDinners(s);
  planStudy(s,STEP);
  planCulture(s,STEP);
  settleFutureCulture(s,STEP);
@@ -413,6 +414,7 @@ function settle(s,target){
    if(!own(p.learning,e.id))Object.defineProperty(p.learning,e.id,{value:{completed:0,value:0},enumerable:true,writable:true,configurable:true});
    const q=p.learning[e.id];q.completed++;q.value+=.2*(signal-q.value);
    if(p.mealRhythm&&mealDefinition(e))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'daily-meal']),kind:'daily-meal',day:Math.floor(l.start/1440),slot:e.dailyMeal.slot,setting:e.dailyMeal.setting,placeId:e.placeId,minute:l.end,priceOre:l.priceOre,outcome:'completed'});
+   if(e.kind==='culture-meal'&&e.colleagueDinner?.synthetic===true&&l.bookingId.startsWith('["9d19-colleague-dinner",'))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'daily-meal']),kind:'daily-meal',day:Math.floor(l.start/1440),slot:'dinner',setting:'restaurant',placeId:e.placeId,minute:l.end,priceOre:l.priceOre,outcome:'completed'});
    if(e.kind==='culture-meal'&&l.dish)s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'dish']),kind:'meal-choice',dishId:l.dish.id,dishName:l.dish.name,placeId:e.placeId,minute:l.end,priceOre:l.dish.priceOre,outcome:'completed'});
    observeInterest(s,id,e,l);
   }
@@ -420,6 +422,7 @@ function settle(s,target){
   expireFood(p,s.calendar.agents[id],target);
  }
  observeSocial(s);
+ observeCoworkers(s);
  observeGroups(s);
  observeEconomy(s);
  observeCareer(s);
@@ -439,7 +442,7 @@ export function advancePilot(state,target){
   // keeps meal memory chronology independent of a save during the return.
   let boundary=Math.min(target,s.nextDecision);
   for(const l of s.calendar.legs){
-   if(l.type==='event'&&['active','pending'].includes(l.status)&&l.bookingId.startsWith('["9d17-after-work",')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
+   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",'))&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
   settle(s,boundary);
  }
