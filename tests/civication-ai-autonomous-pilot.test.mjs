@@ -574,3 +574,60 @@ test('9D-13 cancelled meal is absent, pending nonfood commitments affect only ca
  assert.equal(w.days[0].mealWindows.find(m=>m.slot==='dinner').status,'possible');
  assert.ok(w.days[0].activities.every(a=>a.bookingId!=='cancelled-dinner'));
 });
+
+test('9D-14 weekly ceiling limits new grocery costs while already paid pantry meals remain free',()=>{
+ const {c,profiles}=pantryFixture(),id='npc:0';profiles[id].mealRhythm.weeklyBudgetOre=7000;
+ let s=startPilot(c,profiles,{synthetic:true});s=advancePilot(s,1440);s=advancePilot(s,2700);
+ const r=gastronomicWeek(s,id);
+ assert.equal(r.totals.spentOre,7000);assert.equal(r.budget.remainingOre,0);assert.equal(r.totals.completedMeals,4);
+ assert.equal(groceryMem(s,id).length,1);assert.equal(s.profiles[id].pantry.stock.grain,0);
+ assert.ok(reconcileEconomy(s,id).ok);
+});
+test('9D-14 pending food commitments count toward weekly ceiling; cancellation releases them',()=>{
+ const {c,profiles}=rhythmFixture(1),id='npc:0';profiles[id].mealRhythm.weeklyBudgetOre=3000;
+ const s=startPilot(c,profiles,{synthetic:true}),req={eventId:'breakfast-home',start:480,members:[id],accepted:[id]};
+ const a=reserve(s.calendar,{...req,bookingId:'first'});assert.ok(a.ok);
+ const b=reserve(a.world,{...req,bookingId:'second',eventId:'lunch-home',start:720});
+ assert.equal(b.ok,false);assert.equal(b.reason,'weekly-food-budget');
+ const released=cancel(a.world,'first');assert.ok(released.ok);
+ assert.ok(reserve(released.world,{...req,bookingId:'second',eventId:'lunch-home',start:720}).ok);
+});
+test('9D-14 a new simulation week resets food ceiling but preserves old cash debits',()=>{
+ const {c,profiles}=rhythmFixture(1),id='npc:0';profiles[id].mealRhythm.weeklyBudgetOre=3000;
+ const s=startPilot(c,profiles,{synthetic:true}),a=reserve(s.calendar,{bookingId:'week0',eventId:'breakfast-home',start:480,members:[id],accepted:[id]});
+ assert.ok(a.ok);
+ const b=reserve(a.world,{bookingId:'week1',eventId:'breakfast-home',start:10080+480,members:[id],accepted:[id]});assert.ok(b.ok);
+ assert.equal(gastronomicWeek({...s,calendar:b.world},id,{week:0}).totals.reservedOre,3000);
+ assert.equal(gastronomicWeek({...s,calendar:b.world},id,{week:1}).totals.reservedOre,3000);
+});
+test('9D-14 culture meal individual dish price is included in weekly food cap',()=>{
+ const {c,profiles}=rhythmFixture(1),id='npc:0';profiles[id].mealRhythm.weeklyBudgetOre=5000;
+ c.catalog['show-meal']={id:'show-meal',kind:'culture-meal',placeId:'home',durationMinutes:30,priceOre:0,relief:40,syntheticAdmission:true,syntheticExactPrice:true,syntheticMenu:[{id:'dish',name:'Test dish',priceOre:6000,syntheticExactPrice:true}]};
+ const s=startPilot(c,profiles,{synthetic:true});
+ const a=reserve(s.calendar,{bookingId:'culture-meal',eventId:'show-meal',start:480,members:[id],accepted:[id],dishChoices:{[id]:'dish'}});
+ assert.equal(a.ok,false);assert.equal(a.reason,'weekly-food-budget');
+});
+test('9D-14 weekend cafe preference and Sunday-only lunch option do not affect weekdays',()=>{
+ const {c,profiles}=rhythmFixture(1),id='npc:0';
+ profiles[id].mealRhythm.weekendPreferredSettings={lunch:'cafe'};
+ c.catalog['lunch-cafe'].dailyMeal.weekdays=[6];
+ const weekday=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(dailyMeals(weekday,id).find(m=>m.slot==='lunch').setting,'home');
+ const saturday=advancePilot(startPilot({...c,minute:5*1440+360},profiles,{synthetic:true}),5*1440+1260);
+ assert.equal(dailyMeals(saturday,id).find(m=>m.slot==='lunch').setting,'home');
+ const sunday=advancePilot(startPilot({...c,minute:6*1440+360},profiles,{synthetic:true}),6*1440+1260);
+ assert.equal(dailyMeals(sunday,id).find(m=>m.slot==='lunch').setting,'cafe');
+ assert.equal(gastronomicWeek(sunday,id).days[6].mealWindows.find(m=>m.slot==='lunch').preferredSetting,'cafe');
+});
+test('9D-14 household food cap blocks guest transport atomically and does not change host stock',()=>{
+ const {c,profiles}=hostedFixture();profiles['guest:0'].mealRhythm.weeklyBudgetOre=999;
+ const s=advancePilot(startPilot(c,profiles,{synthetic:true}),1080);
+ assert.equal(s.calendar.bookings.length,0);assert.equal(s.profiles['host:0'].pantry.stock.grain,3);
+});
+test('9D-14 compacted midweek history fails closed for positive food costs but allows zero cost meals',()=>{
+ const {c,profiles}=pantryFixture(),id='npc:0';profiles[id].mealRhythm.weeklyBudgetOre=7000;
+ const s=startPilot(c,profiles,{synthetic:true});s.calendar.archive={throughMinute:360,bookingIds:[]};
+ const a=reserve(s.calendar,{bookingId:'paid',eventId:'lunch-cafe',start:720,members:[id],accepted:[id],travel:{[id]:{outRoute:'out',returnRoute:'back'}}});
+ assert.equal(a.ok,false);assert.equal(a.reason,'weekly-food-budget');
+ const b=reserve(s.calendar,{bookingId:'free',eventId:'breakfast-home',start:480,members:[id],accepted:[id]});assert.ok(b.ok);
+});
