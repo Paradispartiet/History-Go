@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork} from '../js/Civication/ai/social-psychology.mjs';
+import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -1172,4 +1172,89 @@ test('reload during staggered coworker departure preserves calendar, wages and s
   const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),2700);
   assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.social,b.social);
  }
+});
+
+function introductionFixture(count=3,mutate=()=>{}){
+ const day=19;
+ const s=coworkerFixture(count,(c,p)=>{
+  c.minute=day*1440+360;
+  c.places.cafe.socialAllowed=true;
+  c.catalog['group-exhibition']={id:'group-exhibition',kind:'group',groupKind:'culture',topicId:'literature',placeId:'cafe',startMinute:day*1440+420,durationMinutes:30,priceOre:5000,admission:true,syntheticAdmission:true,syntheticExactPrice:true,syntheticIntroduction:true};
+  for(const [id,x] of Object.entries(p)){
+   delete x.economyPolicy.work;
+   x.interests=['literature'];x.groupPolicy={enabled:true,willingness:1,assertiveness:.4,repair:1,maxPriceOre:10000,introductions:true};
+   x.socialPolicy.workplace.teamId='separate:'+id;
+  }
+  mutate(c,p);
+ });
+ for(let i=0;i+2<count;i+=3)for(const j of [i+1,i+2]){
+  const host='npc:'+i,guest='npc:'+j,minute=18*1440+450,id=JSON.stringify(['fixture-leisure',host,guest]);
+  for(const [from,to] of [[host,guest],[guest,host]])s.social.edges[JSON.stringify([from,to])]={from,to,events:[{id,minute,kind:'colleague-leisure',step:.08}]};
+ }
+ return s;
+}
+const introductions=s=>s.groups.invitations.filter(q=>q.eventId==='group-exhibition');
+test('9D-22 common host introduces two strangers only after actual three-person outing',()=>{
+ const s=introductionFixture(),before=JSON.stringify(s);
+ assert.equal(introductionNetwork(s,'npc:1').length,0);
+ const p=advancePilot(s,19*1440+430);
+ assert.equal(introductions(p).length,1);assert.equal(introductions(p)[0].status,'accepted');
+ assert.equal(introductionNetwork(p,'npc:1').length,0);
+ assert.equal(JSON.stringify(s),before);
+ const t=advancePilot(p,19*1440+480);
+ assert.equal(t.groups.completed.length,1);assert.equal(introductions(t)[0].hostId,'npc:0');
+ assert.deepEqual(introductions(t)[0].introducedIds,['npc:1','npc:2']);
+ assert.deepEqual(introductionNetwork(t,'npc:1'),[{partnerId:'npc:2',introducedAt:19*1440+450,trust:.08,status:'introduced-acquaintance'}]);
+ assert.equal(introductionNetwork(t,'npc:2')[0].partnerId,'npc:1');
+ assert.equal(introductionNetwork(t,'npc:0').length,0);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===6000));
+});
+test('9D-22 missing reciprocal history, opt-out, blocks or prior acquaintance prevent introduction',()=>{
+ for(const mutate of [
+  s=>{delete s.social.edges[JSON.stringify(['npc:2','npc:0'])];},
+  s=>{s.profiles['npc:2'].groupPolicy.introductions=false;},
+  s=>{s.profiles['npc:2'].socialPolicy.blockedIds=['npc:1'];},
+  s=>{s.profiles['npc:2'].interests=[];},
+  s=>{s.social.edges[JSON.stringify(['npc:1','npc:2'])]={from:'npc:1',to:'npc:2',events:[{id:'already-met',minute:18*1440+750,step:.08}]};}
+ ]){
+  const s=introductionFixture();mutate(s);const t=advancePilot(s,19*1440+480);
+  assert.equal(introductions(t).length,0);assert.equal(t.groups.completed.length,0);
+  assert.equal(introductionNetwork(t,'npc:1').length,0);
+ }
+});
+test('9D-22 refusal, trip ceiling, capacity and missing return preserve independent accounts',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:2'].groupPolicy.willingness=0;},
+  (_c,p)=>{p['npc:2'].groupPolicy.maxPriceOre=5999;},
+  c=>{c.places.cafe.capacity=2;},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='back');}
+ ]){
+  const t=advancePilot(introductionFixture(3,mutate),19*1440+480);
+  assert.equal(t.groups.completed.length,0);assert.equal(introductionNetwork(t,'npc:1').length,0);
+  assert.equal(t.calendar.bookings.filter(b=>b.eventId==='group-exhibition').length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-22 introduction evidence is idempotent and records the actual host in guest memories',()=>{
+ const t=advancePilot(introductionFixture(),19*1440+480),u=advancePilot(t,19*1440+600);
+ for(const [id,partner] of [['npc:1','npc:2'],['npc:2','npc:1']]){
+  const m=u.calendar.agents[id].memory.filter(m=>m.kind==='friend-introduction');
+  assert.equal(m.length,1);assert.equal(m[0].introducedBy,'npc:0');assert.equal(m[0].partnerId,partner);
+  assert.equal(relationship(u,id,partner).encounters,1);
+ }
+ assert.equal(u.groups.completed.length,1);
+});
+test('9D-22 reload during trip, event and return preserves calendar, social and group evidence',()=>{
+ const s=introductionFixture(),a=advancePilot(s,19*1440+480);
+ for(const minute of [415,430,455]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,19*1440+minute))),19*1440+480);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);assert.deepEqual(a.groups,b.groups);assert.deepEqual(a.economy,b.economy);
+ }
+});
+test('9D-22 108 participants complete 36 independent introductions and 72 new directional edges',()=>{
+ const s=introductionFixture(108),t=advancePilot(s,19*1440+480),ids=Object.keys(t.profiles);
+ assert.equal(t.groups.completed.length,36);
+ assert.equal(ids.reduce((n,id)=>n+introductionNetwork(t,id).length,0),72);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).spentOre===6000));
+ assert.equal(t.calendar.bookings.filter(b=>b.eventId==='group-exhibition'&&b.status==='completed').length,36);
 });
