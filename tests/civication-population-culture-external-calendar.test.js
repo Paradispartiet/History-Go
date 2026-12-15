@@ -109,6 +109,24 @@ test("phase 116 registry refers to real existing place payloads",()=>{
  assert.equal(new Set(doc.bindings.map(b=>b.place_id)).size,doc.counts.places);
  assert.equal(doc.bindings.reduce((s,b)=>s+b.event_count,0),doc.counts.candidates);
  assert.equal(doc.counts.candidates+doc.counts.unmapped,doc.counts.total_source);
- for(const b of doc.bindings){const p=require("../"+b.place_payload).place;assert.equal(p.id,b.place_id);assert.equal(p.name,b.place_name);assert.equal(p.address.city,b.city);assert.ok(p.address.street&&p.address.number);}
+ for(const b of doc.bindings){const p=require("../"+b.place_payload).place;assert.equal(p.id,b.place_id);assert.equal(p.name,b.place_name);if(b.geometry){assert.equal(p.coordStatus,"verified_geometry");assert.equal(p.coordRole,b.geometry.coord_role);assert.equal(p.sourceFile,b.geometry.source_file);assert.equal(p.lat,b.geometry.lat);assert.equal(p.lon,b.geometry.lon);}else{assert.equal(p.address.city,b.city);assert.ok(p.address.street&&p.address.number);}}
  assert.equal(doc.runtime_enabled,false);assert.equal(doc.canonical_event_creation,false);
+});
+
+test("explicit verified geometry permits place candidate without a street number",()=>{
+ const f=fixture(),p={id:"spikersuppa",name:"Spikersuppa",coordStatus:"verified_geometry",coordRole:"site_center",sourceFile:"places/by/oslo/places/spikersuppa.json",lat:59.9138411,lon:10.7372086};
+ f.events[0].venue=p.name;
+ const b={...placeBinding,venue:p.name,place_id:p.id,place_name:p.name,geometry:{city:"Oslo",source_file:p.sourceFile,coord_role:p.coordRole,lat:p.lat,lon:p.lon}};
+ assert.equal(api.linkPlaceCards(f,[b],{[p.id]:{place:p}}).length,1);
+ for(const changed of [{...p,lat:p.lat+0.001},{...p,coordStatus:"unknown"},{...p,sourceFile:"places/by/bergen/spikersuppa.json"},{...p,coordRole:"line_anchor"}])assert.deepEqual(api.linkPlaceCards(f,[b],{[p.id]:{place:changed}}),[]);
+ assert.deepEqual(api.linkPlaceCards(f,[{...b,geometry:null}],{[p.id]:{place:p}}),[]);
+});
+test("preview activation requires explicit opt-in, matching approved commit and registry",()=>{
+ const calls=[],surface={setExternalCalendarPreview(options){calls.push(options);return Boolean(options?.enabled)}};
+ const options={enabled:true,snapshot:fixture(),sourceCommit:A,approvedCommit:A,registry:{schema:"external_culture_place_candidates_v1",source_commit:A,runtime_enabled:false,bindings:[placeBinding]},placePayloads,placeId:"litteraturhuset",today:"2026-12-15",surface};
+ assert.equal(api.activatePlacePreview(options),true);
+ assert.equal(calls[0],undefined);assert.equal(calls[1].rows.length,1);assert.equal(calls[1].rows[0].placeId,options.placeId);
+ for(const override of [{enabled:false},{approvedCommit:B},{registry:{...options.registry,source_commit:B}},{placeId:"elsewhere"},{today:"2026-12-17"},{registry:{...options.registry,runtime_enabled:true}}]){
+  assert.equal(api.activatePlacePreview({...options,...override}),false);assert.equal(calls.at(-1),undefined);
+ }
 });
