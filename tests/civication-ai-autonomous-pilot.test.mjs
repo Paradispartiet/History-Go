@@ -1285,7 +1285,9 @@ test('9D-23 actually introduced guests meet independently next day without their
  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
 test('9D-23 three real independent days and bilateral trust derive developing friendship',()=>{
- const t=advanceTo(independentFixture(),22*1440+480);
+ const s=independentFixture(3,c=>{c.catalog.rest={id:'rest',kind:'rest',placeId:'home',durationMinutes:60,priceOre:0,relief:60};});
+ const t=advanceTo(s,22*1440+480);
+ assert.ok(t.calendar.bookings.some(b=>b.eventId==='rest'&&b.status==='completed'));
  assert.equal(t.culture.completed.filter(q=>q.eventId.startsWith('independent:')).length,3);
  for(const id of ['npc:1','npc:2']){
   const r=independentSocialNetwork(t,id)[0];
