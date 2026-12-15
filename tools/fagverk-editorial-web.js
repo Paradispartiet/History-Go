@@ -41,7 +41,7 @@
   try{response=await fetch(origin+'/api/v1/fagverk/editorial'+endpoints[path],options)}
   catch{throw Error('Kunne ikke kontakte registeret. Oppdater før nytt forsøk.')}
   if(before!==epoch)throw Error('Innloggingen er endret. Oppdater arbeidslisten.');
-  if(response.status===401||response.status===403){lost();throw Error('Ingen redaksjonstilgang. Logg inn med godkjent administratorkonto.')}
+  if(response.status===401||response.status===403){const message='Ingen redaksjonstilgang. Logg inn med godkjent administratorkonto.';lost(message);throw Error(message)}
   if(response.status===409)throw Error('Arbeidslisten er utdatert. Oppdater før ny vurdering.');
   if(response.status===503)throw Error('Registeret er ikke aktivert eller midlertidig utilgjengelig.');
   if(!response.ok)throw Error('Vurderingen ble ikke bekreftet av registeret.');

@@ -49,16 +49,20 @@ def import_archive(database: Database, archive_path: Path, repo_root: Path) -> s
         if previous is not None:
             if previous.archive_digest == bundle["archiveDigest"]:
                 return "already-imported"
-            if online_table_exists(connection) and connection.execute(
-                text("select exists(select 1 from hg_editorial_private.online_reviews)")
-            ).scalar_one():
-                raise ValueError("Online review history active; offline import frozen")
             sequence = previous.sequence + 1
             old_archive = json.loads(previous.archive_text)
             for key in ("receipts", "reviews"):
                 old: list[Any] = old_archive[key]
                 if new_archive[key][: len(old)] != old:
                     raise ValueError("Archive history diverged; no snapshot written")
+            if (
+                online_table_exists(connection)
+                and connection.execute(
+                    text("select exists(select 1 from hg_editorial_private.online_reviews)")
+                ).scalar_one()
+                and new_archive["reviews"] != old_archive["reviews"]
+            ):
+                raise ValueError("Offline reviews frozen after online cutover")
         connection.execute(
             text(
                 "insert into hg_editorial_private.register_snapshots "

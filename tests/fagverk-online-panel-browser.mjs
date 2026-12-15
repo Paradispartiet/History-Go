@@ -57,7 +57,7 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.screenshot({path:resolve(process.argv[3],'online-webkit-'+width+'.png'),fullPage:true});
   denied=true;await page.getByRole('button',{name:'Oppdater arbeidsliste'}).click();
-  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Ingen redaksjonstilgang'));
+  try{await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Ingen redaksjonstilgang'))}catch(e){console.error('Denied status:',await page.locator('#status').textContent());throw e}
   assert.equal(await page.locator('#list button').count(),0);
   assert.equal(await page.locator('#evidence').textContent(),'');
   assert.deepEqual(errors,[]);await page.close();console.log('online WebKit '+width+' passed');
