@@ -7902,5 +7902,124 @@
       }
     ],
     "next": "Read V3 onboarding, acquire/validate actual image assets and source-level identities, then materialize approved source records and run consolidated tests."
+  },
+  "phase158": {
+    "date": "2026-12-15",
+    "status": "legacy_onboarding_license_and_candidate_integrity_audit_saved",
+    "baseBlob": "0ba1603dc45f9ad5a3c86f196e3914295777c2cc",
+    "workflowDecision": {
+      "source": "docs/PLACE_PRODUCTION_V3.md",
+      "sha": "141207052f519fb20418203b434b9f2c4cb72e7e",
+      "section": "Legacy og migrering",
+      "decision": "Parkteatret has no workflow record; retain legacy production flow. No speculative V3 state or generated projection edits. Factuality source still required before integration.",
+      "quizOwnership": "Separate quiz production pipeline; preserve both existing quiz files and active progression."
+    },
+    "assetReadback": [
+      {
+        "target": "landscape",
+        "source": "https://commons.wikimedia.org/wiki/File:Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
+        "author": "Helge Høifødt",
+        "date": "2020-04-22",
+        "dimensions": [
+          5568,
+          3712
+        ],
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Helge Høifødt / Wikimedia Commons, CC BY-SA 4.0; disclose any modification",
+        "sourcePageVerified": true,
+        "bytesVerified": false,
+        "imported": false
+      },
+      {
+        "target": "person:cliff_a_moustache",
+        "source": "https://commons.wikimedia.org/wiki/File:Portrett_av_Cliff_A._Moustache_-_ca._1990_-_kunstnerisk_leder_av_Nordic_Black_Theatre_-_Oslo_byarkiv_-_A-10419Ua0079001_(cropped).jpg",
+        "author": "Unknown photographer; Oslo byarkiv / Nordic Black Theatre, A-10419/Ua/0079/001; crop Anne-Sophie Ofrim",
+        "date": "ca. 1990",
+        "dimensions": [
+          738,
+          724
+        ],
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "publishedFileSha1": "b17d1d399c5859e0dfbb21fab055c4ce6f39bb82",
+        "sourcePageVerified": true,
+        "bytesVerified": false,
+        "imported": false
+      }
+    ],
+    "archiveReadback": [
+      {
+        "source": "https://oslobilder.no/ARB/0034582",
+        "catalogDescription": "Parkteatret kino i Grünersgate og Olaf Ryes plass, 25 April 1988",
+        "status": "indexed_candidate_direct_page_inaccessible_rights_unverified"
+      },
+      {
+        "source": "https://oslobilder.no/OMU/OB.A7815",
+        "catalogDescription": "Lek på fortauet ved Parkteatret kino",
+        "status": "indexed_candidate_direct_page_inaccessible_rights_unverified"
+      }
+    ],
+    "quizAudit": {
+      "candidateCount": 46,
+      "uniqueCandidateIds": 46,
+      "claimCount": 122,
+      "invalidCandidateIds": [],
+      "selectedCount": 28,
+      "uniqueSelectedCount": 28,
+      "missingSelectedIds": [],
+      "reserveCount": 18,
+      "selectedClaimOverlap": [
+        {
+          "ids": [
+            "pt_recovery_q01",
+            "pt_recovery_q29"
+          ],
+          "claim": "pt_recovery_c02",
+          "decision": "Distinct function and opening-date facets; retain provisionally due to active legacy learning identity; final semantic review required."
+        }
+      ],
+      "legacyPolicy": "Phase151 static fallback decision supersedes phase147 assumption of safe ID remapping. Do not assign old merged-set IDs to different claims. Preserve active flat IDs 1–4 as migration candidates, hold 5; preserve all 30 historical set records until progression mapping reviewed.",
+      "status": "structural_only_not_full_semantic_or_runtime_QA"
+    },
+    "lexiconStaging": {
+      "existingCandidateCount": 15,
+      "additionalCandidates": [
+        {
+          "term": "kinematograf",
+          "definition": "Historisk betegnelse for et apparat for opptak og visning av levende bilder, også brukt om tidlige kinoer.",
+          "claimIds": [
+            "pt_recovery_c04"
+          ],
+          "status": "candidate_pending_canonical_term_review"
+        },
+        {
+          "term": "ekstranummer",
+          "definition": "Musikkstykke fremført etter det ordinære konsertprogrammet.",
+          "claimIds": [
+            "pt_recovery_c55"
+          ],
+          "status": "candidate_pending_canonical_term_review"
+        },
+        {
+          "term": "settlist",
+          "preferredTerm": "settliste",
+          "definition": "Oversikt over musikkstykkene som inngår i en konsert, vanligvis i fremføringsrekkefølge.",
+          "claimIds": [
+            "pt_recovery_c106"
+          ],
+          "status": "candidate_pending_canonical_term_review"
+        }
+      ],
+      "activation": false
+    },
+    "collectionAudit": {
+      "trackCount": 20,
+      "releaseCount": 9,
+      "unresolvedTrackReleaseLinks": 0,
+      "canonicalIdsAllocated": 0,
+      "assetsImported": 0
+    },
+    "next": "Acquire and inspect actual image bytes, resolve independent frontImage and historical license, compare canonical lexical and Knowledge registry, stage legacy factuality/content source and separate quiz migration; run consolidated tests only after materialization."
   }
 }
