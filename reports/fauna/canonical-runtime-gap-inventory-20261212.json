@@ -1,0 +1,816 @@
+{
+  "schema": "fauna-canonical-runtime-gap-inventory-v1",
+  "date": "2026-12-12",
+  "controlLevel": "K0; evidence only",
+  "baseline": "551008dd4c7096ee96091cdedead4b5bf6b0048c",
+  "canonicalManifest": {
+    "path": "data/natur/fauna/manifest.json",
+    "sha": "2c5b3459b54bdf28c5303e939cc05dd5ca4616eb",
+    "files": 28,
+    "rawItemCount": 447,
+    "uniqueIdCount": 446,
+    "duplicateId": "emne_fauna_munk",
+    "duplicateFiles": [
+      "extra_missing_fauna_ids.json",
+      "fugler_etne_stordalen.json"
+    ]
+  },
+  "sourceFileCounts": {
+    "insekter_biller.json": 34,
+    "insekter_humler_og_veps.json": 20,
+    "insekter_maur.json": 17,
+    "insekter_resten.json": 78,
+    "insekter_tusenbein_og_skrukketroll.json": 4,
+    "fugler_by.json": 10,
+    "fugler_vatmark_og_skog.json": 16,
+    "artsdatabanken_oslo_fauna.json": 12,
+    "extra_missing_fauna_ids.json": 4,
+    "fisk_etne.json": 5,
+    "fugler_etne_vann.json": 4,
+    "fugler_etne_stordalen.json": 9,
+    "fugler_etne_brattholmen.json": 2,
+    "fugler_etne_skano.json": 5,
+    "oyenstikkere_etne_langfoss.json": 1,
+    "sommerfugler_etne_jettegrytene.json": 1,
+    "marine_akrafjorden_batch_1.json": 20,
+    "marine_akrafjorden_batch_2.json": 20,
+    "marine_akrafjorden_batch_3.json": 20,
+    "marine_akrafjorden_batch_4.json": 20,
+    "marine_akrafjorden_batch_5.json": 20,
+    "marine_akrafjorden_batch_6.json": 20,
+    "marine_akrafjorden_batch_7.json": 20,
+    "marine_akrafjorden_batch_8.json": 20,
+    "marine_akrafjorden_batch_9.json": 20,
+    "marine_akrafjorden_batch_10.json": 20,
+    "marine_akrafjorden_batch_11.json": 14,
+    "sommerfugler_oslo.json": 11
+  },
+  "comparison": {
+    "runtimeUnique": 372,
+    "canonicalUnique": 446,
+    "canonicalMissingRuntime": 78,
+    "canonicalAndRuntimeIntersection": 368,
+    "runtimeOnlyCountDerived": 4,
+    "runtimeOnlyIds": "not yet individually reconciled",
+    "netGap": 74
+  },
+  "missingSource": {
+    "path": "data/natur/fauna/insekter_resten.json",
+    "sha": "8763a46e4d44d4908c1950ca235b6d6bfd41a0af",
+    "validJson": true,
+    "packages": [
+      {
+        "id": "emner_fauna_diptera_blomsterfluer_oslo",
+        "title": "Diptera – blomsterfluer (Oslo / Østlandet)",
+        "count": 55,
+        "items": [
+          {
+            "id": "emne_fauna_blomsterflue_vanlig",
+            "title": "Vanlig blomsterflue",
+            "latin": "Episyrphus balteatus",
+            "quizIds": [
+              "quiz_fauna_diptera_blomsterflue_vanlig"
+            ],
+            "relatedFaunaId": "fauna_blomsterflue_vanlig"
+          },
+          {
+            "id": "emne_fauna_blomsterflue_stor",
+            "title": "Stor blomsterflue",
+            "latin": "Syrphus spp.",
+            "quizIds": [
+              "quiz_fauna_diptera_blomsterflue_stor"
+            ],
+            "relatedFaunaId": "fauna_blomsterflue_stor"
+          },
+          {
+            "id": "emne_fauna_baandblomsterfluer",
+            "title": "Båndblomsterfluer",
+            "latin": "Eupeodes spp.",
+            "quizIds": [
+              "quiz_fauna_diptera_baandblomsterfluer"
+            ],
+            "relatedFaunaId": "fauna_baandblomsterfluer"
+          },
+          {
+            "id": "emne_fauna_humleblomsterfluer",
+            "title": "Humleblomsterfluer",
+            "latin": "Volucella spp.",
+            "quizIds": [
+              "quiz_fauna_diptera_humleblomsterfluer"
+            ],
+            "relatedFaunaId": "fauna_humleblomsterfluer"
+          },
+          {
+            "id": "emne_fauna_blomsterfluer",
+            "title": "Blomsterfluer",
+            "latin": "Syrphidae",
+            "quizIds": [
+              "quiz_fauna_diptera_blomsterfluer"
+            ],
+            "relatedFaunaId": "fauna_blomsterfluer"
+          },
+          {
+            "id": "emne_fauna_mygg",
+            "title": "Mygg",
+            "latin": "Culicidae (m.fl.)",
+            "quizIds": [
+              "quiz_fauna_diptera_mygg"
+            ],
+            "relatedFaunaId": "fauna_mygg"
+          },
+          {
+            "id": "emne_fauna_knott",
+            "title": "Knott / småmygg",
+            "latin": "Simuliidae / Ceratopogonidae",
+            "quizIds": [
+              "quiz_fauna_diptera_knott"
+            ],
+            "relatedFaunaId": "fauna_knott"
+          },
+          {
+            "id": "emne_fauna_stikkmygg",
+            "title": "Stikkmygg",
+            "latin": "Culex / Aedes-gruppen",
+            "quizIds": [
+              "quiz_fauna_diptera_stikkmygg"
+            ],
+            "relatedFaunaId": "fauna_stikkmygg"
+          },
+          {
+            "id": "emne_fauna_husflue",
+            "title": "Husflue",
+            "latin": "Musca domestica",
+            "quizIds": [
+              "quiz_fauna_diptera_husflue"
+            ],
+            "relatedFaunaId": "fauna_husflue"
+          },
+          {
+            "id": "emne_fauna_spyflue",
+            "title": "Spyflue",
+            "latin": "Calliphoridae",
+            "quizIds": [
+              "quiz_fauna_diptera_spyflue"
+            ],
+            "relatedFaunaId": "fauna_spyflue"
+          },
+          {
+            "id": "emne_fauna_kjottfluer",
+            "title": "Kjøttfluer",
+            "latin": "Sarcophagidae",
+            "quizIds": [
+              "quiz_fauna_diptera_kjottfluer"
+            ],
+            "relatedFaunaId": "fauna_kjottfluer"
+          },
+          {
+            "id": "emne_fauna_fruktfluer",
+            "title": "Fruktfluer",
+            "latin": "Drosophila",
+            "quizIds": [
+              "quiz_fauna_diptera_fruktfluer"
+            ],
+            "relatedFaunaId": "fauna_fruktfluer"
+          },
+          {
+            "id": "emne_fauna_avlopsfluer",
+            "title": "Avløpsfluer",
+            "latin": "Psychodidae",
+            "quizIds": [
+              "quiz_fauna_diptera_avlopsfluer"
+            ],
+            "relatedFaunaId": "fauna_avlopsfluer"
+          },
+          {
+            "id": "emne_fauna_byfluer",
+            "title": "Byfluer",
+            "latin": "Diptera (samle)",
+            "quizIds": [
+              "quiz_fauna_diptera_byfluer"
+            ],
+            "relatedFaunaId": "fauna_byfluer"
+          },
+          {
+            "id": "emne_fauna_innendorsfluer",
+            "title": "Innendørsfluer",
+            "latin": "Diptera (samle)",
+            "quizIds": [
+              "quiz_fauna_diptera_innendorsfluer"
+            ],
+            "relatedFaunaId": "fauna_innendorsfluer"
+          },
+          {
+            "id": "emne_fauna_klegg",
+            "title": "Klegg",
+            "latin": "Tabanidae",
+            "quizIds": [
+              "quiz_fauna_diptera_klegg"
+            ],
+            "relatedFaunaId": "fauna_klegg"
+          },
+          {
+            "id": "emne_fauna_hjortelusflue",
+            "title": "Hjortelusflue",
+            "latin": "Lipoptena cervi",
+            "quizIds": [
+              "quiz_fauna_diptera_hjortelusflue"
+            ],
+            "relatedFaunaId": "fauna_hjortelusflue"
+          },
+          {
+            "id": "emne_fauna_stankelbein",
+            "title": "Stor stankelbein",
+            "latin": "Tipula",
+            "quizIds": [
+              "quiz_fauna_diptera_stankelbein"
+            ],
+            "relatedFaunaId": "fauna_stankelbein"
+          },
+          {
+            "id": "emne_fauna_snyltefluer",
+            "title": "Snyltefluer",
+            "latin": "Tachinidae",
+            "quizIds": [
+              "quiz_fauna_diptera_snyltefluer"
+            ],
+            "relatedFaunaId": "fauna_snyltefluer"
+          },
+          {
+            "id": "emne_fauna_soppmygg",
+            "title": "Soppmygg",
+            "latin": "Mycetophilidae",
+            "quizIds": [
+              "quiz_fauna_diptera_soppmygg"
+            ],
+            "relatedFaunaId": "fauna_soppmygg"
+          },
+          {
+            "id": "emne_fauna_engfluer",
+            "title": "Engfluer",
+            "latin": "Empididae",
+            "quizIds": [
+              "quiz_fauna_diptera_engfluer"
+            ],
+            "relatedFaunaId": "fauna_engfluer"
+          },
+          {
+            "id": "emne_fauna_stankelbein_samle",
+            "title": "Stankelbein",
+            "latin": "Tipulidae",
+            "quizIds": [
+              "quiz_fauna_diptera_stankelbein_samle"
+            ],
+            "relatedFaunaId": "fauna_stankelbein"
+          },
+          {
+            "id": "emne_fauna_fjaermygg",
+            "title": "Fjærmygg",
+            "latin": "Chironomidae",
+            "quizIds": [
+              "quiz_fauna_diptera_fjaermygg"
+            ],
+            "relatedFaunaId": "fauna_fjaermygg"
+          },
+          {
+            "id": "emne_fauna_vannmygg",
+            "title": "Vannmygg",
+            "latin": "Diptera (vannlevende grupper)",
+            "quizIds": [
+              "quiz_fauna_diptera_vannmygg"
+            ],
+            "relatedFaunaId": "fauna_vannmygg"
+          },
+          {
+            "id": "emne_fauna_mudderfluer",
+            "title": "Mudderfluer",
+            "latin": "samlegruppe",
+            "quizIds": [
+              "quiz_fauna_diptera_mudderfluer"
+            ],
+            "relatedFaunaId": "fauna_mudderfluer"
+          },
+          {
+            "id": "emne_fauna_fluer_samle",
+            "title": "Fluer",
+            "latin": "Diptera",
+            "quizIds": [
+              "quiz_fauna_diptera_fluer_samle"
+            ],
+            "relatedFaunaId": "fauna_fluer"
+          },
+          {
+            "id": "emne_fauna_mygg_samle",
+            "title": "Mygg",
+            "latin": "Culicidae m.fl.",
+            "quizIds": [
+              "quiz_fauna_diptera_mygg_samle"
+            ],
+            "relatedFaunaId": "fauna_mygg"
+          },
+          {
+            "id": "emne_fauna_byfluer_samle",
+            "title": "Byfluer",
+            "latin": "samlegruppe",
+            "quizIds": [
+              "quiz_fauna_diptera_byfluer_samle"
+            ],
+            "relatedFaunaId": "fauna_byfluer"
+          },
+          {
+            "id": "emne_fauna_park_og_engfluer_samle",
+            "title": "Park- og engfluer",
+            "latin": "samlegruppe",
+            "quizIds": [
+              "quiz_fauna_diptera_park_og_engfluer_samle"
+            ],
+            "relatedFaunaId": "fauna_park_og_engfluer"
+          },
+          {
+            "id": "emne_fauna_blomsterfluer_samle",
+            "title": "Blomsterfluer",
+            "latin": "Syrphidae",
+            "quizIds": [
+              "quiz_fauna_diptera_blomsterfluer_samle"
+            ],
+            "relatedFaunaId": "fauna_blomsterfluer"
+          },
+          {
+            "id": "emne_fauna_bitende_fluer_samle",
+            "title": "Bitende fluer",
+            "latin": "samlegruppe",
+            "quizIds": [
+              "quiz_fauna_diptera_bitende_fluer_samle"
+            ],
+            "relatedFaunaId": "fauna_bitende_fluer"
+          },
+          {
+            "id": "emne_fauna_bladlus",
+            "title": "Bladlus",
+            "latin": "Aphidoidea",
+            "quizIds": [
+              "quiz_fauna_bladlus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_rosenbladlus",
+            "title": "Rosenbladlus",
+            "latin": "Macrosiphum rosae",
+            "quizIds": [
+              "quiz_fauna_rosenbladlus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_gronn_bladlus",
+            "title": "Grønn bladlus",
+            "latin": "Aphididae (grønn type)",
+            "quizIds": [
+              "quiz_fauna_gronn_bladlus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_svart_bladlus",
+            "title": "Svart bladlus",
+            "latin": "Aphis fabae-gruppen",
+            "quizIds": [
+              "quiz_fauna_svart_bladlus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_lindebladlus",
+            "title": "Lindebladlus",
+            "latin": "Eucallipterus tiliae",
+            "quizIds": [
+              "quiz_fauna_lindebladlus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_fruktbladlus",
+            "title": "Fruktbladlus",
+            "latin": "Aphididae (frukttrær)",
+            "quizIds": [
+              "quiz_fauna_fruktbladlus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_gressbladlus",
+            "title": "Gressbladlus",
+            "latin": "Aphididae (gress)",
+            "quizIds": [
+              "quiz_fauna_gressbladlus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_ullus",
+            "title": "Ullus (melbladlus)",
+            "latin": "Pseudococcidae",
+            "quizIds": [
+              "quiz_fauna_ullus"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_bladlus_og_maur",
+            "title": "Bladlus og maur",
+            "latin": "Aphidoidea + Formicidae",
+            "quizIds": [
+              "quiz_fauna_bladlus_maur"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_tege_skogsteger",
+            "title": "Skogsteger (skjoldteger)",
+            "latin": "Pentatomidae (samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_tege_skogsteger"
+            ],
+            "relatedFaunaId": "fauna_tege_skogsteger"
+          },
+          {
+            "id": "emne_fauna_tege_gronn_stinktege",
+            "title": "Grønn stinktege",
+            "latin": "Palomena prasina",
+            "quizIds": [
+              "quiz_fauna_tege_gronn_stinktege"
+            ],
+            "relatedFaunaId": "fauna_tege_gronn_stinktege"
+          },
+          {
+            "id": "emne_fauna_tege_hosttege",
+            "title": "Brun tege / høsttege",
+            "latin": "Pentatoma / Rhaphigaster (typer)",
+            "quizIds": [
+              "quiz_fauna_tege_hosttege"
+            ],
+            "relatedFaunaId": "fauna_tege_hosttege"
+          },
+          {
+            "id": "emne_fauna_tege_baerfis",
+            "title": "Bærfis",
+            "latin": "Pentatomidae (folkebegrep / samlepost)",
+            "quizIds": [
+              "quiz_fauna_tege_baerfis"
+            ],
+            "relatedFaunaId": "fauna_tege_baerfis"
+          },
+          {
+            "id": "emne_fauna_tege_bladteger",
+            "title": "Bladteger",
+            "latin": "Miridae (samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_tege_bladteger"
+            ],
+            "relatedFaunaId": "fauna_tege_bladteger"
+          },
+          {
+            "id": "emne_fauna_tege_nesletege",
+            "title": "Nesletege",
+            "latin": "Liocoris tripustulatus",
+            "quizIds": [
+              "quiz_fauna_tege_nesletege"
+            ],
+            "relatedFaunaId": "fauna_tege_nesletege"
+          },
+          {
+            "id": "emne_fauna_tege_lonntege",
+            "title": "Lønntege",
+            "latin": "Arocatus longiceps (type)",
+            "quizIds": [
+              "quiz_fauna_tege_lonntege"
+            ],
+            "relatedFaunaId": "fauna_tege_lonntege"
+          },
+          {
+            "id": "emne_fauna_tege_bjorketege",
+            "title": "Bjørketege",
+            "latin": "(samlepost)",
+            "quizIds": [
+              "quiz_fauna_tege_bjorketege"
+            ],
+            "relatedFaunaId": "fauna_tege_bjorketege"
+          },
+          {
+            "id": "emne_fauna_tege_engteger",
+            "title": "Engteger",
+            "latin": "(samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_tege_engteger"
+            ],
+            "relatedFaunaId": "fauna_tege_engteger"
+          },
+          {
+            "id": "emne_fauna_tege_froteger",
+            "title": "Frøteger",
+            "latin": "Lygaeidae (samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_tege_froteger"
+            ],
+            "relatedFaunaId": "fauna_tege_froteger"
+          },
+          {
+            "id": "emne_fauna_tege_jordteger",
+            "title": "Jordteger",
+            "latin": "(samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_tege_jordteger"
+            ],
+            "relatedFaunaId": "fauna_tege_jordteger"
+          },
+          {
+            "id": "emne_fauna_sikade_sikader",
+            "title": "Sikader",
+            "latin": "Cicadidae / Auchenorrhyncha (samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_sikade_sikader"
+            ],
+            "relatedFaunaId": "fauna_sikade_sikader"
+          },
+          {
+            "id": "emne_fauna_sikade_gressikader",
+            "title": "Gressikader",
+            "latin": "Cicadellidae (samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_sikade_gressikader"
+            ],
+            "relatedFaunaId": "fauna_sikade_gressikader"
+          },
+          {
+            "id": "emne_fauna_sikade_tresikader",
+            "title": "Tresikader",
+            "latin": "Cicadidae (europeiske typer)",
+            "quizIds": [
+              "quiz_fauna_sikade_tresikader"
+            ],
+            "relatedFaunaId": "fauna_sikade_tresikader"
+          },
+          {
+            "id": "emne_fauna_sikade_skumsikader",
+            "title": "Skumsikader",
+            "latin": "Aphrophoridae (samlegruppe)",
+            "quizIds": [
+              "quiz_fauna_sikade_skumsikader"
+            ],
+            "relatedFaunaId": "fauna_sikade_skumsikader"
+          }
+        ]
+      },
+      {
+        "id": "emner_fauna_odonata_oyenstikkere_oslo",
+        "title": "Øyenstikkere – Oslo / Østlandet (folk-nært)",
+        "count": 13,
+        "items": [
+          {
+            "id": "emne_fauna_odonata",
+            "title": "Øyenstikkere",
+            "latin": "Odonata",
+            "quizIds": [
+              "quiz_fauna_odonata_intro"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_libeller",
+            "title": "Libeller (ekte øyenstikkere)",
+            "latin": "Anisoptera",
+            "quizIds": [
+              "quiz_fauna_odonata_libeller"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_vannymfer",
+            "title": "Vannymfer",
+            "latin": "Zygoptera",
+            "quizIds": [
+              "quiz_fauna_odonata_vannymfer"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_store",
+            "title": "Store øyenstikkere (store libeller)",
+            "latin": "Anisoptera (stor-type)",
+            "quizIds": [
+              "quiz_fauna_odonata_store"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_bla_libeller",
+            "title": "Blå libeller (samlegruppe)",
+            "latin": "Libellulidae (blå typer)",
+            "quizIds": [
+              "quiz_fauna_odonata_bla"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_rode_libeller",
+            "title": "Røde libeller (samlegruppe)",
+            "latin": "Libellulidae (røde typer)",
+            "quizIds": [
+              "quiz_fauna_odonata_rode"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_gule_libeller",
+            "title": "Gule libeller (samlegruppe)",
+            "latin": "Libellulidae (gule/oransje typer)",
+            "quizIds": [
+              "quiz_fauna_odonata_gule"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_parklibeller",
+            "title": "Park- og damlibeller (samlegruppe)",
+            "latin": "Odonata (park/dam-typer)",
+            "quizIds": [
+              "quiz_fauna_odonata_parkdam"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_bla_vannymfer",
+            "title": "Blå vannymfer (samlegruppe)",
+            "latin": "Zygoptera (blå typer)",
+            "quizIds": [
+              "quiz_fauna_odonata_bla_vannymfer"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_gronne_vannymfer",
+            "title": "Grønne/metalliske vannymfer (samlegruppe)",
+            "latin": "Zygoptera (metalliske typer)",
+            "quizIds": [
+              "quiz_fauna_odonata_gronne_vannymfer"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_sma_vannymfer",
+            "title": "Små vannymfer ved bekker og grøntdrag (samlegruppe)",
+            "latin": "Zygoptera (små bekk-typer)",
+            "quizIds": [
+              "quiz_fauna_odonata_sma_bekk"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_rovinsekter",
+            "title": "Rovinsekter ved vann (kontekst)",
+            "latin": "Odonata (økologi-kontekst)",
+            "quizIds": [
+              "quiz_fauna_odonata_okologi_rovinsekt"
+            ],
+            "relatedFaunaId": null
+          },
+          {
+            "id": "emne_fauna_odonata_indikator_vannkvalitet",
+            "title": "Indikator på vannnære naturtyper (kontekst)",
+            "latin": "Odonata (indikator-kontekst)",
+            "quizIds": [
+              "quiz_fauna_odonata_indikator"
+            ],
+            "relatedFaunaId": null
+          }
+        ]
+      },
+      {
+        "id": "emner_fauna_insekter_vannflate_oslo",
+        "title": "Insekter – vannflate (folk ser dem)",
+        "count": 8,
+        "items": [
+          {
+            "id": "emne_fauna_vannloper",
+            "title": "Vannløper",
+            "latin": "Gerris spp.",
+            "quizIds": [
+              "quiz_fauna_vannloper"
+            ],
+            "relatedFaunaId": "fauna_vannloper"
+          },
+          {
+            "id": "emne_fauna_baksvommer",
+            "title": "Ryggsvømmer",
+            "latin": "Notonecta spp.",
+            "quizIds": [
+              "quiz_fauna_baksvommer"
+            ],
+            "relatedFaunaId": "fauna_baksvommer"
+          },
+          {
+            "id": "emne_fauna_vanntupper",
+            "title": "Vanntupper (vannteger)",
+            "latin": "Corixidae spp.",
+            "quizIds": [
+              "quiz_fauna_vanntupper"
+            ],
+            "relatedFaunaId": "fauna_vanntupper"
+          },
+          {
+            "id": "emne_fauna_dykkerbiller",
+            "title": "Dykkerbiller (vannkalver)",
+            "latin": "Dytiscidae spp.",
+            "quizIds": [
+              "quiz_fauna_dykkerbiller"
+            ],
+            "relatedFaunaId": "fauna_dykkerbiller"
+          },
+          {
+            "id": "emne_fauna_skomaker",
+            "title": "Skomaker (stankelbein på vann? – folkebegrep)",
+            "latin": "—",
+            "quizIds": [
+              "quiz_fauna_skomaker_folkenavn"
+            ],
+            "relatedFaunaId": "fauna_skomaker"
+          },
+          {
+            "id": "emne_fauna_vannoverflate_insekter",
+            "title": "Vannoverflate-insekter",
+            "latin": "—",
+            "quizIds": [
+              "quiz_fauna_vannoverflate_samle"
+            ],
+            "relatedFaunaId": "fauna_vannoverflate_insekter"
+          },
+          {
+            "id": "emne_fauna_vannflate",
+            "title": "Vannflate (samlegruppe)",
+            "latin": "—",
+            "quizIds": [
+              "quiz_fauna_vannflate_samle"
+            ],
+            "relatedFaunaId": "fauna_vannflate"
+          },
+          {
+            "id": "emne_fauna_vannkant",
+            "title": "Vannkant-insekter (samlegruppe)",
+            "latin": "—",
+            "quizIds": [
+              "quiz_fauna_vannkant_samle"
+            ],
+            "relatedFaunaId": "fauna_vannkant"
+          }
+        ]
+      },
+      {
+        "id": "emner_fauna_insekter_zygentoma_oslo",
+        "title": "Insekter – sølvkre & skjeggkre",
+        "count": 2,
+        "items": [
+          {
+            "id": "emne_fauna_solvkre",
+            "title": "Sølvkre",
+            "latin": "Lepisma saccharinum",
+            "quizIds": [
+              "quiz_fauna_solvkre"
+            ],
+            "relatedFaunaId": "fauna_solvkre"
+          },
+          {
+            "id": "emne_fauna_skjeggkre",
+            "title": "Skjeggkre",
+            "latin": "Ctenolepisma longicaudata",
+            "quizIds": [
+              "quiz_fauna_skjeggkre"
+            ],
+            "relatedFaunaId": "fauna_skjeggkre"
+          }
+        ]
+      }
+    ]
+  },
+  "birdCanonicalCheck": {
+    "checkedManifestFiles": 28,
+    "exactScientificNameMatchesForNineUnmatchedBirds": 0,
+    "latinNames": [
+      "Gulosus aristotelis",
+      "Phalacrocorax aristotelis",
+      "Morus bassanus",
+      "Uria aalge",
+      "Alca torda",
+      "Fratercula arctica",
+      "Cepphus grylle",
+      "Alle alle",
+      "Fulmarus glacialis",
+      "Rissa tridactyla"
+    ],
+    "limitation": "Exact scientific-name checks of manifest rows, including toppskarv synonym; not evidence of absence in inactive archives or aliases outside this manifest."
+  },
+  "limitations": [
+    "Cause of omission and four runtime-only IDs not yet established.",
+    "Do not activate 78 mixed species/group/context entries en bloc before checking generator, duplicates, taxonomy and quiz links.",
+    "No canonical numbering, images, runtime, or publishing changes."
+  ]
+}
