@@ -11323,5 +11323,87 @@
     "formalTestsRun": false,
     "activation": false,
     "next": "Visual review of schematic assets; resolve local object identity and card schema, canonical fullquiz binding and place image acquisition."
+  },
+  "phase172": {
+    "date": "2026-12-15",
+    "status": "two_documented_objects_materialized_in_unregistered_place",
+    "baseBlob": "481e2557c7928797c50a05bed48bfab8c0ff5d98",
+    "place": {
+      "path": "data/places/musikk/oslo/places_musikk/parkteatret.json",
+      "commit": "bcad453fb3e70bd8a006b46a6a9b9ce92a29ebc0",
+      "blob": "8635d7801958c106319aea9cd0b8850538aa48ca",
+      "readbackIdentical": true,
+      "objectIds": [
+        "parkteatret_lydmikser_yamaha_cl5_2024",
+        "parkteatret_lyskonsoll_grandma2_2024"
+      ],
+      "collectionProfileNotActivated": true
+    },
+    "factuality": {
+      "path": "data/places/production/parkteatret.json",
+      "commit": "17926088e8c9e247c4736f80290acfd25296b6b3",
+      "blob": "b6f78d47fb4c5d5d1bbf2961ead4e24b1a1b2fba",
+      "readbackIdentical": true,
+      "claims": 31,
+      "addedEquipmentClaims": 3
+    },
+    "assetChecks": [
+      {
+        "key": "yamaha_cl5",
+        "blob": "02c36c747e7a34865d1b43b66c9268cae8a3e542",
+        "checks": {
+          "sameBlob": true,
+          "viewBox": true,
+          "disclosure": true,
+          "closed": true,
+          "noExternalRefs": true
+        }
+      },
+      {
+        "key": "grandma2_ultralight",
+        "blob": "2ee3e951161956dd2829dbcec827ec199dfe5af1",
+        "checks": {
+          "sameBlob": true,
+          "viewBox": true,
+          "disclosure": true,
+          "closed": true,
+          "noExternalRefs": true
+        }
+      },
+      {
+        "key": "shure_sm58",
+        "blob": "c10c895528668c830c33a789d071504b085a31c6",
+        "checks": {
+          "sameBlob": true,
+          "viewBox": true,
+          "disclosure": true,
+          "closed": true,
+          "noExternalRefs": true
+        }
+      }
+    ],
+    "source": {
+      "url": "https://parkteatret.b-cdn.net/uploads/Venue-specs/Parkteatret-venuetech-spec-2024.pdf",
+      "pagesVisuallyInspected": [
+        1,
+        2
+      ],
+      "year": 2024
+    },
+    "deduplication": {
+      "musicManifestSourcesRead": 14,
+      "existingObjectRows": 0,
+      "scope": "14 listed music source files only, not exhaustive cross-category audit"
+    },
+    "holdback": {
+      "shure": "Documented group of eight, not independently identified exemplars; preserve illustration and candidate.",
+      "rental": 3,
+      "historical": 2
+    },
+    "visualRenderReview": false,
+    "formalTestsRun": false,
+    "manifestRegistered": false,
+    "activation": false,
+    "next": "Render and inspect SVGs; review collection profile, card asset policy and actual fullquiz handoff; preserve source date and object identity limits."
   }
 }
