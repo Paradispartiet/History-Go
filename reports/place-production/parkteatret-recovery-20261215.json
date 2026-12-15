@@ -11116,5 +11116,52 @@
     "activation": false,
     "formalTestsRun": false,
     "next": "Resolve person portrait rights, work image rights and exact identities; confirm chapter and QuizCard mapping; materialize approved production arrays only after gates."
+  },
+  "phase169": {
+    "date": "2026-12-15",
+    "status": "visual_collection_and_object_audit_saved_unpublished",
+    "baseBlob": "f9798334a499cfa7898f3718e11b103b2c6c0d76",
+    "collectionFile": {
+      "path": "reports/place-production/parkteatret-collections-staging-20261215.json",
+      "commit": "5daf93ea5feaea1d48ac310625872a1f3e553591",
+      "blob": "1115ef291f37552d3034f8a0621e0152068bbff6",
+      "readbackIdentical": true
+    },
+    "brandLogo": {
+      "sha": "21eef8fbcd3f32e2d0958b459802ae6eb59ffd05",
+      "bytes": 3210,
+      "format": "RIFF WEBP VP8",
+      "dimensions": [
+        900,
+        520
+      ],
+      "scope": "Binary read and header dimension check; not full image decode or new rights approval."
+    },
+    "objects": {
+      "source": "https://parkteatret.b-cdn.net/uploads/Venue-specs/Parkteatret-venuetech-spec-2024.pdf",
+      "documentPagesReviewed": 3,
+      "confirmed": 6,
+      "priority": 3,
+      "reserve": 3,
+      "canonicalIdsAllocated": 0,
+      "imagesImported": 0
+    },
+    "quizCardAudit": {
+      "checkedPaths": [
+        "bilder/QuizCards/parkteatret.webp",
+        "bilder/QuizCards/parkteatret.png",
+        "bilder/QuizCards/parkteatret.jpg",
+        "bilder/QuizCards/musikk/parkteatret.webp",
+        "bilder/QuizCards/musikk/parkteatret.png",
+        "bilder/QuizCards/musikk/parkteatret.jpg",
+        "bilder/QuizCards/manifest.json"
+      ],
+      "allReturned404": true,
+      "fullTreeAuditedThisPhase": false,
+      "decision": "Do not create replacement until full path/resolver audit establishes absence."
+    },
+    "activation": false,
+    "formalTestsRun": false,
+    "next": "Find actual QuizCard resolver and repository tree paths; acquire or produce approved independent images, resolve object identity and register place only after gates."
   }
 }
