@@ -7,6 +7,10 @@ on:
       - 'css/nature-explorer.css'
       - 'js/ui/nature-explorer.js'
       - 'tests/fauna-expandable-species-cards.test.js'
+      - 'tests/fauna-fish-runtime-parity.test.js'
+      - 'data/natur/fauna/**'
+      - 'data/runtime/nature-all/**'
+      - 'data/runtime/nature-all.json'
       - '.github/workflows/fauna-expandable-species-cards.yml'
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -21,4 +25,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/fauna-expandable-species-cards.test.js
+      - run: node --test tests/fauna-expandable-species-cards.test.js tests/fauna-fish-runtime-parity.test.js
