@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {relationship} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar} from '../js/Civication/ai/calendar-engine.mjs';
 import {startPilot,advancePilot,advanceFromGameClock,publicStatus} from '../js/Civication/ai/autonomous-pilot.mjs';
@@ -331,4 +332,45 @@ test('9D-10 expiry before shared dinner completion and a blocked participant pre
  profiles[guest].socialPolicy={enabled:true,initiative:0,openness:0,threshold:1,receptivity:0,blockedIds:[host]};
  const u=advancePilot(startPilot(c,profiles,{synthetic:true}),1080);
  assert.equal(u.calendar.bookings.length,0);assert.equal(u.profiles[host].pantry.stock.grain,3);
+});
+
+function spontaneousFixture(pairs=1){
+ const {c,profiles}=hostedFixture(pairs);
+ for(const [id,p] of Object.entries(profiles)){
+  p.hostingPolicy.invitedGuestIds=[];p.hostingPolicy.acceptedHostIds=[];
+  p.hostingPolicy.autonomous={synthetic:true,minTrust:.05,initiative:1,willingness:1};
+  p.socialPolicy={enabled:true,initiative:0,openness:0,threshold:1,receptivity:1,blockedIds:[]};
+  p.interests=['food'];
+ }
+ for(const e of Object.values(c.catalog)){e.kind='hosted-dinner-template';delete e.hostedDinner.guestIds;}
+ const s=startPilot(c,profiles,{synthetic:true});
+ // Authored prior acquaintance evidence, not a claim that the earlier encounter was simulated here.
+ for(let i=0;i<pairs;i++)for(const [a,b] of [['host:'+i,'guest:'+i],['guest:'+i,'host:'+i]])s.social.edges[JSON.stringify([a,b])]={from:a,to:b,events:[{id:'prior:'+i,minute:0,step:.08}]};
+ return s;
+}
+test('9D-11 spontaneous home dinner selects a mutually familiar willing guest and learns only after completion',()=>{
+ const s=spontaneousFixture(),a='host:0',b='guest:0',p=advancePilot(s,990);
+ assert.equal(p.calendar.bookings.length,1);assert.equal(hostedMem(p,a).length,0);assert.equal(relationship(p,a,b).trust,.08);
+ const t=advancePilot(p,1080);
+ assert.equal(hostedMem(t,b).length,1);assert.equal(relationship(t,a,b).encounters,2);
+ assert.equal(relationship(t,b,a).trust,.08); // prior meeting and dinner same simulation day
+ assert.equal(t.calendar.bookings.length,1);assert.ok(reconcileEconomy(t,a).ok&&reconcileEconomy(t,b).ok);
+});
+test('9D-11 unknown or unwilling guests and absent shared interests are never automatically invited',()=>{
+ for(const mutate of [s=>s.social.edges={},s=>s.profiles['guest:0'].hostingPolicy.autonomous.willingness=0,s=>s.profiles['guest:0'].interests=['film'],s=>s.profiles['guest:0'].socialPolicy.blockedIds=['host:0'],s=>delete s.profiles['guest:0'].hostingPolicy.autonomous]){
+  const s=spontaneousFixture();mutate(s);const t=advancePilot(s,1080);
+  assert.equal(t.calendar.bookings.length,0);assert.equal(Object.values(t.calendar.catalog).length,1);
+ }
+});
+test('9D-11 spontaneous dinner reload preserves generated event and directional encounter once',()=>{
+ const s=spontaneousFixture(),a=advancePilot(s,1080),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,990))),1080);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.social,b.social);
+ assert.equal(relationship(b,'host:0','guest:0').encounters,2);
+ assert.equal(Object.values(b.calendar.catalog).filter(e=>e.hostedDinner?.autonomousGenerated).length,1);
+});
+test('9D-11 54 familiar pairs autonomously share dinner and reconcile 108 personal accounts',()=>{
+ const t=advancePilot(spontaneousFixture(54),1080),ids=Object.keys(t.profiles);
+ assert.equal(t.calendar.bookings.length,54);assert.equal(ids.flatMap(id=>hostedMem(t,id)).length,108);
+ assert.equal(Object.values(t.social.edges).filter(e=>e.events.length===2).length,108);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
