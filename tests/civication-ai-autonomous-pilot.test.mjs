@@ -661,3 +661,61 @@ test('9D-14 lowering a configured limit preserves existing commitments and rejec
  const b=reserve(s.calendar,{bookingId:'new',eventId:'lunch-home',start:720,members:[id],accepted:[id]});
  assert.equal(b.ok,false);assert.equal(b.reason,'weekly-food-budget');
 });
+
+function workLunchFixture(count=1){
+ const {c,profiles}=rhythmFixture(count);
+ c.routes.push({id:'office-out',from:'home',to:'office',mode:'walk',minutes:10,costOre:0},{id:'office-back',from:'office',to:'home',mode:'walk',minutes:10,costOre:0});
+ c.catalog.work={id:'work',kind:'work',placeId:'office',durationMinutes:120,priceOre:0};
+ c.catalog['office-lunch']={id:'office-lunch',kind:'meal',placeId:'office',durationMinutes:30,priceOre:4000,relief:50,dailyMeal:{synthetic:true,slot:'lunch',setting:'workplace',foodTags:['grain'],weekdays:[0,1,2,3,4]}};
+ for(const p of Object.values(profiles)){
+  p.mealRhythm.workplaceId='office';p.mealRhythm.preferredSettings.lunch='workplace';
+  p.economyPolicy.work={eventId:'work',weekdays:[0,1,2,3,4],startMinute:600,endMinute:960,wageOrePerHour:20000,lunchBreak:{synthetic:true,startMinute:750,endMinute:780}};
+ }
+ return {c,profiles,state:startPilot(c,profiles,{synthetic:true})};
+}
+test('9D-15 real unpaid workplace lunch between two work segments with no intervening commute',()=>{
+ const t=advancePilot(workLunchFixture().state,1260),id='npc:0',r=gastronomicWeek(t,id);
+ const lunch=r.days[0].activities.find(e=>e.eventId==='office-lunch');
+ assert.equal(lunch.start,750);assert.equal(lunch.end,780);assert.equal(lunch.setting,'workplace');
+ assert.equal(r.days[0].mealWindows.find(m=>m.slot==='lunch').status,'completed');
+ const mid=r.days[0].activities.filter(e=>e.kind==='work'&&e.start>=720&&e.end<=840);
+ assert.deepEqual(mid.map(e=>[e.start,e.end]),[[730,750],[780,830]]);
+ assert.equal(t.calendar.legs.filter(l=>l.actorId===id&&l.type!=='event'&&l.start>=730&&l.end<=830).length,0);
+ assert.equal(reconcileEconomy(t,id).workMinutes,270);assert.equal(reconcileEconomy(t,id).earnedOre,89998);assert.ok(reconcileEconomy(t,id).ok);
+ assert.equal(t.calendar.agents[id].placeId,'home');
+ assert.equal(dailyMeals(t,id).length,3);assert.equal(r.totals.spentOre,10000);
+});
+test('9D-15 unaffordable or avoided lunch preserves unpaid break and paid work',()=>{
+ for(const mutate of [p=>p.mealRhythm.weeklyBudgetOre=3000,p=>p.mealRhythm.avoidTags=['grain']]){
+  const {c,profiles}=workLunchFixture();mutate(profiles['npc:0']);
+  const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260),id='npc:0';
+  assert.equal(dailyMeals(t,id).filter(m=>m.slot==='lunch').length,0);
+  assert.equal(reconcileEconomy(t,id).workMinutes,270);assert.equal(reconcileEconomy(t,id).earnedOre,89998);assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-15 reload during lunch keeps wages, meal debit and calendar exact',()=>{
+ const s=workLunchFixture().state,a=advancePilot(s,1260),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,760))),1260);
+ assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+ assert.equal(dailyMeals(b,'npc:0').filter(m=>m.setting==='workplace').length,1);
+});
+test('9D-15 no scheduled shift or workplace lunch on Sunday',()=>{
+ const {c,profiles}=workLunchFixture(),t=advancePilot(startPilot({...c,minute:6*1440+360},profiles,{synthetic:true}),6*1440+1260);
+ assert.equal(reconcileEconomy(t,'npc:0').workMinutes,0);
+ assert.equal(dailyMeals(t,'npc:0').find(m=>m.slot==='lunch').setting,'home');
+});
+test('9D-15 invalid lunch breaks fail closed and existing work policies retain old scheduling',()=>{
+ const {c,profiles}=workLunchFixture();
+ profiles['npc:0'].economyPolicy.work.lunchBreak.endMinute=900;
+ assert.throws(()=>startPilot(c,profiles,{synthetic:true}));
+ const {c:legacy,profiles:old}=rhythmFixture(1);
+ legacy.catalog.work={id:'work',kind:'work',placeId:'home',durationMinutes:120,priceOre:0};
+ old['npc:0'].economyPolicy.work={eventId:'work',weekdays:[0],startMinute:600,endMinute:960,wageOrePerHour:20000};
+ const t=advancePilot(startPilot(legacy,old,{synthetic:true}),1260);
+ assert.equal(reconcileEconomy(t,'npc:0').workMinutes,360);
+});
+test('9D-15 108 workplace lunch calendars preserve independent wages and balances',()=>{
+ const t=advancePilot(workLunchFixture(108).state,1260),ids=Object.keys(t.profiles);
+ assert.equal(ids.flatMap(id=>dailyMeals(t,id)).filter(m=>m.setting==='workplace').length,108);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).workMinutes===270));
+ assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).earnedOre,0),9719784);
+});
