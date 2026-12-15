@@ -419,7 +419,13 @@ export function advancePilot(state,target){
  initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);
  while(s.calendar.minute<target){
   if(s.calendar.minute===s.nextDecision)choose(s);
-  settle(s,Math.min(target,s.nextDecision));
+  // Settle a planned after-work stop before later transport completes. This
+  // keeps meal memory chronology independent of a save during the return.
+  let boundary=Math.min(target,s.nextDecision);
+  for(const l of s.calendar.legs){
+   if(l.type==='event'&&['active','pending'].includes(l.status)&&l.bookingId.startsWith('["9d17-after-work",')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
+  }
+  settle(s,boundary);
  }
  return s;
 }
