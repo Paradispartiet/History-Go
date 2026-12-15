@@ -7,12 +7,12 @@
   "individually_approved_events": 0,
   "counts": {
     "total_source": 1027,
-    "venues": 60,
-    "places": 43,
-    "candidates": 730,
+    "venues": 61,
+    "places": 44,
+    "candidates": 741,
     "exact_name_events": 479,
-    "explicit_alias_or_subvenue_events": 251,
-    "unmapped": 297
+    "explicit_alias_or_subvenue_events": 262,
+    "unmapped": 286
   },
   "bindings": [
     {
@@ -695,6 +695,17 @@
       "basis": "Kommunens julekonsert i Rådhushallen; kobling til rådhusets eksisterende bygnings-ID, ikke individuell salverifikasjon.",
       "place_payload": "data/runtime/place-open/oslo_radhus.json",
       "event_count": 1
+    },
+    {
+      "city": "Oslo",
+      "venue": "MIR",
+      "place_id": "mir_grunerlokka_lufthavn",
+      "place_name": "MIR / Grünerløkka Lufthavn",
+      "status": "venue_candidate",
+      "match_kind": "explicit_name_variant",
+      "basis": "Grünerløkka Lufthavns egen MIR-side bekrefter scenen og adressen Toftes gate 69: https://www.lufthavna.no/om-mir. Oslo kommune bekrefter samlokalisering: https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/musikkens-hus. Individuelle arrangementer forblir kandidater.",
+      "place_payload": "data/runtime/place-open/mir_grunerlokka_lufthavn.json",
+      "event_count": 11
     }
   ]
 }
