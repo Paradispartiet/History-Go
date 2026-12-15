@@ -1,6 +1,6 @@
 // 8F: synthetic NPC groups. No player invitations, real reservations or payments.
 import {reserve} from './calendar-engine.mjs';
-import {effectiveInterests,relationship} from './social-psychology.mjs';
+import {effectiveInterests,relationship,canIntroduce,observeIntroduction} from './social-psychology.mjs';
 import {canSpendDiscretionary} from './household-economy.mjs';
 const DAY=1440,cmp=(a,b)=>a<b?-1:a>b?1:0,unit=n=>Number.isFinite(n)&&n>=0&&n<=1;
 const key=(a,b)=>JSON.stringify([a,b].sort(cmp));
@@ -25,23 +25,39 @@ export function planGroups(s,limit=120){
    if(!available(s,host,e)||!accepted(s,host,[host]))continue;
    const h=travel(s.calendar,host,e.placeId);if(!h)continue;
    const members=[host],routes={[host]:h};
-   for(const id of ids){
+   if(e.syntheticIntroduction===true){
+    // Introductions are exactly three people: host plus two strangers.
+    if(e.admission!==true||e.syntheticAdmission!==true||e.syntheticExactPrice!==true||!['discussion','culture','cooperate'].includes(e.groupKind))continue;
+    const candidates=ids.filter(id=>id!==host&&!used.has(id)&&available(s,id,e)&&!recent(s,host,id)).map(id=>({id,r:travel(s.calendar,id,e.placeId)})).filter(x=>x.r);
+    let selected=null;
+    for(let i=0;i<candidates.length&&!selected;i++)for(let j=i+1;j<candidates.length;j++){
+     const a=candidates[i],b=candidates[j];
+     if(!recent(s,a.id,b.id)&&canIntroduce(s,host,a.id,b.id)){selected=[a,b];break;}
+    }
+    if(!selected)continue;
+    for(const {id,r} of selected){members.push(id);routes[id]=r;}
+   }else for(const id of ids){
     if(members.length===4)break;
     if(id===host||used.has(id)||!available(s,id,e)||!members.every(b=>compatible(s,id,b)&&!recent(s,id,b)))continue;
     const r=travel(s.calendar,id,e.placeId);if(!r)continue;
     members.push(id);routes[id]=r;
    }
    if(members.length<3)continue;
-   const id=JSON.stringify(['group8f',now,host,e.id]);
+   const id=JSON.stringify([e.syntheticIntroduction===true?'9d22-introduction':'group8f',now,host,e.id]);
+   const introduction=e.syntheticIntroduction===true?{hostId:host,introducedIds:members.slice(1)}:{};
    const approvals=members.filter(a=>accepted(s,a,members));
    members.forEach(a=>used.add(a));
-   if(approvals.length!==members.length){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:'declined'});break;}
+   if(approvals.length!==members.length){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,...introduction,status:'declined'});break;}
    const earliest=now+Math.max(...members.map(a=>routes[a].out?.minutes??0)),start=e.startMinute??earliest;
-   if(start<earliest||start+e.durationMinutes+Math.max(...members.map(a=>routes[a].back?.minutes??0))>now+limit){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:'unavailable'});break;}
-   if(!members.every(a=>canSpendDiscretionary(s,a,e.priceOre+(routes[a].out?.costOre??0)+(routes[a].back?.costOre??0)))){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:'unavailable',reason:'protected-food-reserve'});break;}
+   if(start<earliest||start+e.durationMinutes+Math.max(...members.map(a=>routes[a].back?.minutes??0))>now+limit){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,...introduction,status:'unavailable'});break;}
+   if(e.syntheticIntroduction===true&&members.some(a=>{
+    const p=s.profiles[a],w=p.economyPolicy?.work,depart=start-(routes[a].out?.minutes??0),finish=start+e.durationMinutes+(routes[a].back?.minutes??0),day=Math.floor(depart/DAY);
+    return Math.floor((finish-1)/DAY)!==day||e.priceOre+(routes[a].out?.costOre??0)+(routes[a].back?.costOre??0)>p.groupPolicy.maxPriceOre||w&&w.weekdays.includes(day%7)&&depart<day*DAY+w.endMinute&&finish>day*DAY+w.startMinute;
+   })){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,...introduction,status:'unavailable',reason:'schedule-or-trip-budget'});break;}
+   if(!members.every(a=>canSpendDiscretionary(s,a,e.priceOre+(routes[a].out?.costOre??0)+(routes[a].back?.costOre??0)))){s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,...introduction,status:'unavailable',reason:'protected-food-reserve'});break;}
    const travelSpec=Object.fromEntries(members.map(a=>[a,{...(routes[a].out?{outRoute:routes[a].out.id}:{}),...(routes[a].back?{returnRoute:routes[a].back.id}:{})}]));
    const r=reserve(s.calendar,{bookingId:id,eventId:e.id,start,members,accepted:approvals,travel:travelSpec});
-   s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,status:r.ok?'accepted':'unavailable',...(r.ok?{}:{reason:r.reason})});
+   s.groups.invitations.push({id,minute:now,eventId:e.id,members,approvals,...introduction,status:r.ok?'accepted':'unavailable',...(r.ok?{}:{reason:r.reason})});
    if(r.ok)s.calendar=r.world;
    break;
   }
@@ -64,7 +80,8 @@ export function observeGroups(s){
    outcomes.push({a,z,outcome});
   }
   for(const a of b.members)s.calendar.agents[a].memory.push({eventId:JSON.stringify([q.id,a,'group']),minute:b.end,kind:'group',groupId:q.id,participants:b.members.filter(z=>z!==a),topicId:e.topicId,outcome:'completed'});
-  s.groups.completed.push({id:q.id,minute:b.end,members:[...b.members],placeId:b.placeId,kind:e.groupKind,outcomes});
+  if(e.syntheticIntroduction===true)observeIntroduction(s,q,b);
+  s.groups.completed.push({id:q.id,minute:b.end,members:[...b.members],placeId:b.placeId,kind:e.groupKind,outcomes,...(q.introducedIds?{hostId:q.hostId,introducedIds:[...q.introducedIds]}:{})});
  }
 }
 export function socialNetwork(s){check(s);return Object.entries(s.groups.pairs).map(([id,p])=>({members:JSON.parse(id),...p})).sort((a,b)=>cmp(key(...a.members),key(...b.members)));}
