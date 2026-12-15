@@ -47,3 +47,37 @@ Consolidates the CI-approved V22 event stack (702 records) with main at 3359e581
 ## V25 concert evidence window repair
 
 V24 merged into main (74ef9259976e6116de168cd46c3d3c1479297972), 33 CI checks passed and one skipped. V23 live run 49257827181 obtained 11 detail pages and rejected all for unconfirmed_page_title. The actual artifact shows no H1, a cookie settings heading, two identical page title values, and lengthy programme text before the date panel. Carry forward V23 corroboration and search all visible lines preceding Dato, rather than the last 14. Exclude the actual cookie heading, require exact visible title and corroborating metadata/heading; reject conflicting page titles. Add bounded page-start and date-panel diagnostics. 44 synthetic checks passed; live acceptance still pending. No event data changes. No inferred concert start from door time.
+
+## V26 reviewed Auditorium import
+
+V25 merged to main at 64ce86516f336f44b7ffbfba64d373be5ae8b2db. Live run [49264153704](https://github.com/Paradispartiet/History-Go/actions/runs/49264153704), artifact 16739107415, verified 60 of 60 detail pages, 32 matched and 28 new review rows. Editorially checked the 28 source observations against the artifact's matching visible date/scene panel and two matching page-title metadata values. Every new row is on a date outside the prior registry for its place; check unique organizer event IDs and existing source URL collisions. Store only the date, not door time; general event category because the parser did not verify genre. Direct official detail URLs, 702 existing records unchanged, 730 unique IDs total. Append to existing canonical files and synchronized runtime/payloads. CI must independently verify generator parity. This is a one-off reviewed batch, not general unattended HTML approval.
+
+## V27 bounded expanded concert discovery
+
+The V25 live run confirmed 60/60 detail pages; the V26 import is still under CI. Replace the arbitrary 60-link cap with a 240-link cap, up to 20 rendered-index observations and a three-round stability stop. Accumulate distinct organizer IDs across scroll rounds; do not infer missing dates or claim complete calendar coverage. Prefer previously unseen organizer detail IDs, then revisit known IDs, within an eight-minute detail-fetch budget (one in-flight request may run past the deadline). Record index growth, stop reason, unvisited links, acceptance and failures. No clicking arbitrary buttons, no signup or ticket interaction, no automatic HTML imports. Existing date/venue/title corroboration remains unchanged. 56 direct synthetic adapter assertions passed, including 12 new coverage/order/cap tests; actual expanded live yield remains unverified. No canonical data changes.
+
+## V28 integration against main
+
+V26/V27 passed ten and four CI checks (one skipped). V27 live run 49266513876 read 240 concert details, 238 accepted, two conflicting/invalid date-scene rejected, 106 new review candidates. Preserve 730 canonical events and expanded adapter. Main at c292f595bc02118b17bd01d025068750b152697e has three changed files since the prior base; no overlap with the ten event paths. Verify exact blob reuse and preservation of unrelated main paths. The 106 candidates remain in artifact 16738869812 for a subsequent reviewed import, including same-scene same-date ambiguities. No additional records in this integration. DNT still requires rendered date discovery.
+
+## V29 reviewed expanded Auditorium import
+
+Reviewed 106 concert candidates in run [49266513876](https://github.com/Paradispartiet/History-Go/actions/runs/49266513876), artifact 16738869812, ZIP SHA-256 59d11ee2f14a09b3064316e70e594ef3252a9c70cd9a413e0556a3708ac64989. All 106 have matching date/weekday, venue and two matching title metadata values. Append 102 unique organizer IDs (40 Rockefeller, 29 John Dee, 33 Sentrum Scene); 730 originals unchanged, 832 total. Date-only and generic event category remain deliberate. Runtime and per-place payloads synchronized; CI must independently confirm. Integrate against main b812593b2d7353d7e2f94209d515273d40348a59; seven intervening main paths do not overlap V28's ten paths. No automatic HTML approval.
+
+Four held candidates (same venue/date identity requires further evidence):
+- Bernth, 2027-02-21, John Dee: https://www.rockefeller.no/events/bernth/AXBxzwfwto
+- Afterparty - Nordic Eurovision Party, 2027-04-17, John Dee: https://www.rockefeller.no/events/afterparty-nordic-eurovision-party/3pfeZGOSvH
+- Gjenfødt Kultur – Fri alder, 2027-10-15, Sentrum Scene: https://www.rockefeller.no/events/gjenfodt-kultur--fri-alder/G6jHh1mZ0J
+- Gjenfødt Kultur, 2027-10-15, Sentrum Scene: https://www.rockefeller.no/events/gjenfodt-kultur/0lszJMcaDW
+
+## V30 rendered DNT programme probe
+
+V29 passed eleven workflow runs (one skipped); 832 records remain unchanged. V27 artifact 16738869812 shows 24 DNT details, only one raw date row, an unrelated free Cabaret introduction, plus a duplicated quoted Gutta heading rejected by normalization. The official Cabaret page confirms the introduction is a separately linked event. Keep Gratis outside general performance status. Fix repeated quoted titles, reuse the date/weekday/time/status validator for bounded rendered main-document observations, reject rows with related-production links, record samples and frame counts, and cap the browser at 30 details/four minutes between navigations. No ticket interaction, no assumed start or end, no automatic import. Ten additional synthetic assertions; live rendering and actual yield still require CI. Scheduled/manual runs include the rendered DNT probe alongside concert discovery.
+
+## V31 reviewed DNT import and language repair
+
+V30 live run [49281247400](https://github.com/Paradispartiet/History-Go/actions/runs/49281247400), artifact 16748906070, SHA-256 9bbcb240c0b39436bc6e71aadc8a10fe7f4b0989489ee28d7d19d972cb45fb6b: 195 fixture assertions, 26 rendered details, 78 rows, 62 accepted, no fetch failures; 41 matched and 21 new. All 21 reviewed candidates match visible date/time and stage, no duplicate normalized title/time or ID. Append 19 theatre performances and two creative workshop sessions, keeping 129 existing DNT records and all 832 originals; 853 total. No inferred end times. New March/June aliases and Utseld status repair are grounded in the same report; add three synthetic assertions. No import of rejected rows until a new live review. Full CI and rendered probe pending.
+
+## V32 reviewed DNT intake and bounded date-list expansion
+
+V31 passed 14 workflow runs (one skipped). Live run [49282018830](https://github.com/Paradispartiet/History-Go/actions/runs/49282018830), artifact 16749012042, SHA-256 a247c041aadf73e0188a8e902830b0d0b3d2235ec91ebe3106fb131181b95a53: 198 fixtures, 26 details, 85 rows accepted, zero failed, 66 matches and 19 review candidates. Append all 19 verified rows after normalized title/time and ID checks; preserve all 853 originals (169 DNT, 872 overall). Sold-out rows remain events, not cancellations. Many details show exactly five rows. Add bounded read-only date-list expansion: exact visible label, actual button outside forms, one unambiguous local multi-date scope without linked other productions; never follow ticket links. Compare heading, retain baseline observations, verify unchanged detail URL, expose eligible controls and before/after yield. Six new synthetic assertions; actual DOM compatibility and extra dates are unverified until live CI. Preserve two unrelated main changes since V31 base.
