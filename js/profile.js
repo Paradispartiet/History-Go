@@ -477,14 +477,6 @@ window.HG_renderGroundhopperProfilePanel = renderGroundhopperProfilePanel;
 // MERKER – GRID + MODAL (STRICT)
 // ------------------------------------------------------------
 
-async function renderMerits() {
-
-  const box = document.getElementById("merits");
-  if (!box) return;
-
-  const merits = ls("merits_by_category", {});
-  const keys = Object.keys(merits);
-
   // STRICT: vi prøver først badge.id som key (canonical).
   // Backward-compat: hvis noen gamle keys er badge.name, støtter vi det også – men uten "includes".
   function getBadgeForMeritKey(key) {
@@ -512,6 +504,30 @@ async function renderMerits() {
 
   return null;
 }
+// Read-only projection of the existing earned merit register.
+window.HGProfileEarnedBadges = function () {
+  if (!Array.isArray(window.BADGES) && typeof BADGES === "undefined") return [];
+  const result = new Map();
+  for (const [key, merit] of Object.entries(ls("merits_by_category", {}))) {
+    const points = Number(merit?.points || 0);
+    if (!Number.isFinite(points) || points <= 0) continue;
+    const badge = getBadgeForMeritKey(key);
+    if (!badge?.id) continue;
+    const previous = result.get(badge.id);
+    if (previous && previous.points >= points) continue;
+    result.set(badge.id,{id:badge.id,name:badge.name||badge.id,image:badge.image||badge.icon||badge.img||badge.imageCard||"",points});
+  }
+  return [...result.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name),"nb"));
+};
+
+async function renderMerits() {
+
+  const box = document.getElementById("merits");
+  if (!box) return;
+
+  const merits = ls("merits_by_category", {});
+  const keys = Object.keys(merits);
+
   box.innerHTML = keys
     .map((k) => {
 const badge = getBadgeForMeritKey(k);
