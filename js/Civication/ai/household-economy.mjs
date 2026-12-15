@@ -20,7 +20,9 @@ function housingContracts(s){
   const members=[...h.memberIds].sort(cmp),homeId=s.calendar.agents[id].homeId;
   const food=h.sharedFood;
   if(food!==undefined&&(food?.synthetic!==true||!money(food.weeklyBudgetOre)||!p.mealRhythm||!money(p.mealRhythm.weeklyBudgetOre)))throw Error('Invalid shared food budget');
-  const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,...(food?{sharedFood:{weeklyBudgetOre:food.weeklyBudgetOre}}:{})};
+  const pantry=food?.sharedPantry;
+  if(pantry!==undefined&&(pantry?.synthetic!==true||!members.includes(pantry.custodianId)||!p.pantryPolicy||!p.cookingPolicy))throw Error('Invalid shared pantry policy');
+  const record={householdId:h.householdId,homeId,members,totalRentOre:h.totalRentOre,totalFixedOre:h.totalFixedOre,...(food?{sharedFood:{weeklyBudgetOre:food.weeklyBudgetOre,...(pantry?{sharedPantry:{custodianId:pantry.custodianId}}:{})}}:{})};
   const existing=groups.get(h.householdId);
   if(existing&&JSON.stringify(existing)!==JSON.stringify(record))throw Error('Inconsistent shared housing contract');
   groups.set(h.householdId,record);
@@ -37,6 +39,16 @@ function housingContracts(s){
    const contributions=h.members.map(actorId=>({actorId,weeklyBudgetOre:s.profiles[actorId].mealRhythm.weeklyBudgetOre}));
    if(contributions.reduce((n,x)=>sum(n,x.weeklyBudgetOre),0)!==h.sharedFood.weeklyBudgetOre)throw Error('Shared food shares must equal budget');
    h.sharedFood.contributions=contributions;
+   if(h.sharedFood.sharedPantry){
+    const owner=h.sharedFood.sharedPantry.custodianId,p=s.profiles[owner],keys=Object.keys(p.pantryPolicy.openingStock).sort(cmp);
+    for(const id of h.members){
+     const q=s.profiles[id];
+     if(JSON.stringify(Object.keys(q.pantryPolicy.openingStock).sort(cmp))!==JSON.stringify(keys)||q.pantryPolicy.maxUnits!==p.pantryPolicy.maxUnits||q.pantryPolicy.reorderUnits!==p.pantryPolicy.reorderUnits||keys.some(k=>q.cookingPolicy.shelfLifeMinutes[k]!==p.cookingPolicy.shelfLifeMinutes[k])||id!==owner&&Object.values(q.pantryPolicy.openingStock).some(n=>n!==0)||id!==owner&&Object.values(q.pantry.stock).some(n=>n!==0))throw Error('Inconsistent shared pantry inventory');
+    }
+    h.sharedFood.sharedPantry.capacity=p.pantryPolicy.maxUnits;
+    h.sharedFood.sharedPantry.reorderUnits=p.pantryPolicy.reorderUnits;
+    h.sharedFood.sharedPantry.shelfLifeMinutes=Object.fromEntries(keys.map(k=>[k,p.cookingPolicy.shelfLifeMinutes[k]]));
+   }
   }
   h.shares=shares;
  }
