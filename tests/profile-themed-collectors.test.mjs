@@ -12,8 +12,8 @@ const places = JSON.parse(read('data/places/places_index.json'));
 const find = id => defs.find(def => def.id === id);
 const rows = (id, visited = [], grounds = [], data = places) => api.collectorRows(find(id), data, new Set(visited), new Set(grounds));
 
-test('seventy-three unique thematic collectors and canonical membership', () => {
-  assert.equal(defs.length, 73);
+test('eighty-five unique thematic collectors and canonical membership', () => {
+  assert.equal(defs.length, 85);
   assert.equal(new Set(defs.map(d=>d.id)).size, defs.length);
   for (const def of defs) {
     assert.ok(rows(def.id).length > 0);
@@ -340,7 +340,7 @@ test('four new curated collections reuse real places and exclude similarly named
   assert.equal(rows('parker',['slottsparken']).filter(row=>row.visited).length,1);
 });
 test('thematic directory groups partition every collector exactly once',()=>{
-  const expected={historie:35,kultur:18,by_natur:14,idrett:6};
+  const expected={historie:40,kultur:21,by_natur:18,idrett:6};
   for(const [group,count] of Object.entries(expected))assert.equal(defs.filter(def=>def.group===group).length,count);
   assert.ok(defs.every(def=>Object.hasOwn(expected,def.group)));
 });
@@ -455,4 +455,18 @@ test('twelve V9 collections have canonical memberships and preserve shared visit
     assert.equal(rows(id,[members[0],members[0]]).filter(r=>r.visited).length,1);
   }
   for(const [id,excluded] of [['filmhistorie','colosseum_kino'],['forskningshistorie','rikshospitalet'],['motorsport','momarken_markedsplass'],['ski_ake','holmenkollen_kapell'],['uavhengige_kulturhus','kafe_x_tromso']])assert.ok(!rows(id).some(r=>r.place.id===excluded));
+});
+
+
+test('twelve V10 collections have canonical memberships and shared visit progression',()=>{
+  const expected={"grunnlovshistorie":10,"historiske_tingsteder":4,"bankhistorie":5,"arbeiderhistorie":7,"verft":8,"geologi":8,"utsiktspunkter":5,"verneomrader":5,"botaniske_hager":3,"rockklubber":6,"kringkasting":4,"funksjonalisme":3};
+  for(const [id,count] of Object.entries(expected)){
+    const members=rows(id).map(r=>r.place.id);
+    assert.equal(members.length,count);
+    assert.equal(new Set(members).size,count);
+    assert.equal(rows(id,['unregistered']).filter(r=>r.visited).length,0);
+    assert.equal(rows(id,[members[0],members[0]]).filter(r=>r.visited).length,1);
+  }
+  for(const [id,excluded] of [['bankhistorie','bankplassen'],['grunnlovshistorie','raelingen_bygdetun'],['geologi','grotta'],['kringkasting','aftenposten_akersgata'],['verft','schous_bryggeri']])assert.ok(!rows(id).some(r=>r.place.id===excluded));
+  for(const id of ['verft','havner'])assert.equal(rows(id).filter(r=>r.visited).length,0);
 });
