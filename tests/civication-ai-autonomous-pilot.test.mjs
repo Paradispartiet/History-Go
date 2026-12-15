@@ -1874,7 +1874,7 @@ test('9D-30 family gift is a paired internal transfer and not wage or public ass
  assert.equal(reconcileEconomy(t,g).aidOre,0);assert.equal(reconcileEconomy(t,g).earnedOre,0);
  assert.equal(familyNetwork(t,h)[0].cashGivenOre,5000);assert.equal(familyNetwork(t,g)[0].cashReceivedOre,5000);
  assert.ok([h,g].every(id=>reconcileEconomy(t,id).ok));
- assert.equal(Object.values(t.calendar.agents).reduce((n,a)=>n+a.balanceOre,0),40000);
+ assert.equal(Object.keys(t.profiles).reduce((n,id)=>n+t.calendar.agents[id].balanceOre+reconcileEconomy(t,id).spentOre,0),40000);
 });
 test('9D-30 donor protects food floor, arrears and next fixed-cost cycle',()=>{
  const s=cashFamilyFixture(2,c=>{c.agents['npc:1'].balanceOre=19000;});
@@ -1926,6 +1926,6 @@ test('9D-30 108 adults transfer 2700 kroner in 54 balanced internal gifts',()=>{
  const s=cashFamilyFixture(108),t=advancePilot(s,s.calendar.minute+1),ids=Object.keys(t.profiles);
  assert.equal(ids.reduce((n,id)=>n+(reconcileEconomy(t,id).familyGivenOre??0),0),270000);
  assert.equal(ids.reduce((n,id)=>n+(reconcileEconomy(t,id).familyReceivedOre??0),0),270000);
- assert.equal(Object.values(t.calendar.agents).reduce((n,a)=>n+a.balanceOre,0),2160000);
+ assert.equal(Object.keys(t.profiles).reduce((n,id)=>n+t.calendar.agents[id].balanceOre+reconcileEconomy(t,id).spentOre,0),2160000);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&giftsOf(t,id).length===1));
 });
