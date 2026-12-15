@@ -1,6 +1,7 @@
 // Actual-app church and six-site collection previews, in the disposable PR checkout only.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import {createHash} from "node:crypto";
 import path from "node:path";
 import http from "node:http";
 import {spawnSync} from "node:child_process";
@@ -49,6 +50,32 @@ try{
  append(brand.place_ids,id);
  append(brand.source_urls,"https://www.kirken.no/nb-NO/fellesrad/kirkeneioslo/menigheter/sageneogiladalen/omoss/om-sagene-kirke/");
  mapping[id]=[brand.id];
+ // Reviewed assets in disposable overlay only; no canonical approval.
+ const extraByPlace=new Map();
+ function addExtra(placeId,kind,item,image){
+  const rows=extraByPlace.get(placeId)||[];
+  rows.push({kind,id:item.id,image});extraByPlace.set(placeId,rows);
+ }
+ for(const [placeId,relative,personId] of [
+  ["sagene_brannstasjon","people/by/oslo/sagene_brannstasjon/balthazar_lange.json","balthazar_lange"],
+  ["bjoelsen_skole","people/utdanning/oslo/bjoelsen_skole/ove_ekman.json","ove_ekman"]
+ ]){
+  const item=read("data/"+relative);
+  assert.equal(item.id,personId);assert.equal(item.imageMeta.reviewStatus,"manually_approved");
+  assert.ok(item.places.includes(placeId)&&fs.existsSync(item.image)&&!people.files.includes(relative));
+  append(people.files,relative);addExtra(placeId,"people",item,item.image);
+ }
+ save("data/people/manifest.json",people);
+ const plan=read("docs/research/akerselva-nine-sites-20261210/brand-materialization-v84.json");
+ assert.deepEqual(plan.recordCandidates.map(x=>x.id).sort(),["bjoelsen_skoles_musikkorps","oslo_badstuforening"]);
+ for(const item of plan.recordCandidates){
+  assert.equal(item.imageMeta.reviewStatus,"visually_reviewed_pending_runtime");
+  assert.ok(item.imageMeta.noEndorsement&&item.imageMeta.usageContext==="referential_identification"&&fs.existsSync(item.logo));
+  assert.equal(createHash("sha256").update(fs.readFileSync(item.logo)).digest("hex"),item.imageMeta.sha256);
+  const placeId=item.place_ids[0];assert.ok(!mapping[placeId]&&!master.some(x=>x.id===item.id));
+  master.push({...item,state:"catalog",status:"active",verification:"verified",verified_at:"2026-12-14"});
+  mapping[placeId]=[item.id];addExtra(placeId,"brands",item,item.logo);
+ }
  save("data/brands/brands_master.json",master);save("data/brands/brands_by_place.json",mapping);
  // Candidate overlay only: never write verifiedAt to the checked-in source.
  place.place_card_profile={schema:"history_go_place_card_profile_v2",collection_ids:collections,reason:"Midlertidig nettleserprøve av kildebelagte samlinger; ikke redaksjonell godkjenning.",verifiedAt:"2026-12-14"};
@@ -62,8 +89,8 @@ try{
  registry.placeLinks[id]={sourceFile:file,field:"fagverk",schema:place.fagverk.schema,level:place.fagverk.level,status:"curated"};
  save("data/fagverk/fagverk_registry.json",registry);
  save("data/"+file,place);
- // Existing embedded members only: this is not a confirmed production profile.
- // Missing front photographs and withheld People/Brands stay explicitly unresolved.
+ // Test existing embedded members and selected reviewed external previews only.
+ // Missing fronts and withheld People/Brands remain unresolved; no final profile.
  const targets=[
   ["by","bentsebrua",1901,["objects"]],
   ["by","grunerbrua",1953,["objects"]],
@@ -81,9 +108,12 @@ try{
    assert.ok(Array.isArray(p[k])&&p[k].length>0,targetId+":"+k);
    for(const member of p[k])assert.ok(member.id&&member.name&&member.image&&fs.existsSync(member.image),targetId+":"+member.id);
   }
-  p.place_card_profile={schema:"history_go_place_card_profile_v2",collection_ids:kinds,reason:"Midlertidig prøve av eksisterende samlingsmedlemmer; ingen redaksjonell godkjenning.",verifiedAt:"2026-12-14"};
+  const extras=extraByPlace.get(targetId)||[];
+  const profileKinds=[...new Set([...extras.map(x=>x.kind),...kinds])];
+  assert.ok(profileKinds.length<=4);
+  p.place_card_profile={schema:"history_go_place_card_profile_v2",collection_ids:profileKinds,reason:"Midlertidig prøve av eksisterende samlingsmedlemmer; ingen redaksjonell godkjenning.",verifiedAt:"2026-12-14"};
   append(manifest.files,relative);save("data/"+relative,p);
-  return {id:targetId,year,kinds,place:p};
+  return {id:targetId,year,kinds,profileKinds,extras,place:p};
  });
  save("data/places/manifest.json",manifest);
  build("places:index:build");build("epoker:places:build");build("place-open:build");
@@ -146,8 +176,12 @@ try{
  for(const target of targets){
   const result={id:target.id,expectedYear:target.year,frontSourcePresent:Boolean(target.place.frontImage),screens:[]};
   report.additionalSites.push(result);
-  const p=read("data/runtime/place-open/"+target.id+".json").place;
-  assert.deepEqual(p.place_card_profile.collection_ids,target.kinds);
+  const targetPayload=read("data/runtime/place-open/"+target.id+".json"),p=targetPayload.place;
+  assert.deepEqual(p.place_card_profile.collection_ids,target.profileKinds);
+  for(const item of target.extras){
+   const rows=targetPayload[item.kind]||[];
+   assert.ok(rows.some(row=>row.id===item.id&&(item.kind==="brands"?row.logo:row.image)===item.image),"extra runtime identity "+item.id);
+  }
   for(const k of target.kinds)assert.deepEqual(p[k].map(x=>x.id),target.place[k].map(x=>x.id));
   for(const view of [{width:390,height:844,mobile:true},{width:1024,height:768,mobile:true},{width:1440,height:960,mobile:false}]){
    const screen={width:view.width,collections:[],errors:[]};result.screens.push(screen);
@@ -162,7 +196,16 @@ try{
       await page.waitForFunction(({id,count,sourceId,images,memberCount})=>{
        const card=document.querySelector("#placeCard"),el=document.getElementById(sourceId),img=el?.querySelector("img");
        return window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true&&card?.dataset.currentPlaceId===id&&Number(card.dataset.collectionCount)===count&&/^place_card_profile_v2/.test(card.dataset.collectionProfileSource||"")&&el&&!el.hidden&&Number(el.dataset.collectionItemCount)===memberCount&&img?.complete&&img.naturalWidth>0&&images.some(x=>decodeURIComponent(img.currentSrc).endsWith("/"+x));
-      },{id:target.id,count:target.kinds.length,sourceId,images:members.map(m=>m.image),memberCount:members.length},{timeout:90000});
+      },{id:target.id,count:target.profileKinds.length,sourceId,images:members.map(m=>m.image),memberCount:members.length},{timeout:90000});
+      await page.waitForFunction(({extras,hero,front})=>{
+       const matches=(img,image)=>Boolean(img?.complete&&img.naturalWidth>0&&decodeURIComponent(img.currentSrc).endsWith("/"+image));
+       return extras.every(item=>{
+        const el=document.getElementById(item.kind==="people"?"pcPeopleIcon":"pcBrandsIcon");
+        return el&&!el.hidden&&matches(el.querySelector("img"),item.image);
+       })&&matches(document.querySelector("#pcHeaderImage"),hero)&&(!front||matches(document.querySelector("#pcFrontImage"),front));
+      },{extras:target.extras,hero:target.place.image,front:target.place.frontImage||null},{timeout:60000});
+      screen.externalPreviews=target.extras.map(item=>({...item,loaded:true}));
+      screen.heroLoaded=true;screen.frontLoaded=Boolean(target.place.frontImage);
       const epoch=await page.evaluate(id=>window.HGTimeResolver?.resolvePlaceTime(window.PLACES?.find(p=>p.id===id)||{}),target.id);
       assert.ok(epoch?.year===target.year||(target.id==="voyenbrua"&&epoch?.year===1949),"epoch "+JSON.stringify(epoch));
       if(target.id==="voyenbrua"){assert.equal(p.start_year,1949);assert.equal(p.end_year,1950)}
