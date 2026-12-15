@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2055,4 +2055,74 @@ test('9D-32 108 residents in 54 contracts reconcile separate grocery spending an
  assert.equal(reviews.reduce((n,r)=>n+r.totals.spentOre,0),756000);
  assert.equal(reviews.reduce((n,r)=>n+r.totals.remainingOre,0),0);
  assert.ok(ids.every(id=>groceryMem(t,id).length===1&&reconcileEconomy(t,id).ok));
+});
+
+function sharedPantryFixture(count=2,mutate=()=>{}){
+ const {c,profiles}=pantryFixture(count);
+ for(let i=0;i<count;i++){
+  const id='npc:'+i,j=i-i%2,p=profiles[id];
+  p.economyPolicy.sharedHousing={synthetic:true,householdId:'pantry-household:'+j,memberIds:['npc:'+j,'npc:'+(j+1)],totalRentOre:0,totalFixedOre:0,sharedFood:{synthetic:true,weeklyBudgetOre:14000,sharedPantry:{synthetic:true,custodianId:'npc:'+j}}};
+  p.mealRhythm.weeklyBudgetOre=7000;
+  p.pantryPolicy.openingStock={grain:i%2?0:1};
+  p.cookingPolicy={synthetic:true,initialSkill:10,skillGain:1,shelfLifeMinutes:{grain:2880}};
+ }
+ for(const e of Object.values(c.catalog))if(e.pantryRecipe)e.cookingRecipe={synthetic:true,id:'grain-meal',minimumSkill:0};
+ mutate(c,profiles);
+ return startPilot(c,profiles,{synthetic:true});
+}
+test('9D-33 shared pantry has one canonical opening stock and identical read-only resident views',()=>{
+ const s=sharedPantryFixture(),a=sharedPantryReview(s,'npc:0'),b=sharedPantryReview(s,'npc:1');
+ assert.deepEqual(a,b);assert.equal(a.stock.grain,1);assert.equal(s.profiles['npc:1'].pantry.stock.grain,0);
+ a.stock.grain=999;assert.equal(sharedPantryReview(s,'npc:0').stock.grain,1);
+});
+test('9D-33 one opening portion cannot be simultaneously consumed by two residents',()=>{
+ const s=sharedPantryFixture(),t=advancePilot(s,361);
+ assert.equal(t.calendar.legs.filter(l=>l.type==='event'&&l.bookingId.includes('9d7-meal')&&l.priceOre===0).length,1);
+ assert.equal(sharedPantryReview(t,'npc:1').pendingOperation,true);
+ assert.equal(sharedPantryReview(t,'npc:1').stock.grain,1);
+ const u=advancePilot(t,390);assert.equal(sharedPantryReview(u,'npc:1').stock.grain,0);
+});
+test('9D-33 actual resident purchases and meals conserve common stock and preserve individual skill and charges',()=>{
+ const s=sharedPantryFixture(),t=advancePilot(s,1260),ids=Object.keys(t.profiles);
+ const bought=ids.reduce((n,id)=>n+groceryMem(t,id).reduce((v,m)=>v+m.units.grain,0),0);
+ const eaten=ids.reduce((n,id)=>n+consumedMem(t,id).reduce((v,m)=>v+m.units.grain,0),0);
+ const r=sharedPantryReview(t,'npc:1');
+ assert.ok(bought>0&&eaten>1);assert.equal(r.stock.grain,1+bought-eaten);
+ assert.equal(t.profiles['npc:1'].pantry.stock.grain,0);
+ assert.equal(r.lots.reduce((n,l)=>n+l.units,0),r.stock.grain);
+ for(const id of ids){assert.equal(t.profiles[id].cooking.skill,10+consumedMem(t,id).length);assert.ok(reconcileEconomy(t,id).ok);}
+ assert.equal(gastronomicWeek(t,'npc:1').pantry.grain,r.stock.grain);
+});
+test('9D-33 shared pantry requires unanimous designation, one opening inventory and matching lot policies',()=>{
+ for(const mutate of [
+  (_c,p)=>{delete p['npc:1'].economyPolicy.sharedHousing.sharedFood.sharedPantry;},
+  (_c,p)=>{p['npc:1'].economyPolicy.sharedHousing.sharedFood.sharedPantry.custodianId='npc:1';},
+  (_c,p)=>{p['npc:1'].pantryPolicy.openingStock.grain=1;},
+  (_c,p)=>{p['npc:1'].pantryPolicy.maxUnits=7;},
+  (_c,p)=>{p['npc:1'].cookingPolicy.shelfLifeMinutes.grain=100;}
+ ])assert.throws(()=>sharedPantryFixture(2,mutate));
+});
+test('9D-33 shared pantry survives serialized reload with exact inventory and personal accounts',()=>{
+ const s=sharedPantryFixture(),a=advancePilot(s,1260);
+ for(const minute of [361,390,500,750]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),1260);
+  assert.deepEqual(sharedPantryReview(a,'npc:0'),sharedPantryReview(b,'npc:0'));
+  assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.calendar,b.calendar);
+ }
+});
+test('9D-33 expired shared inventory is counted once for the entire household',()=>{
+ const s=sharedPantryFixture(2,(c,p)=>{c.catalog={};for(const q of Object.values(p))q.cookingPolicy.shelfLifeMinutes.grain=60;});
+ const t=advancePilot(s,480),a=sharedPantryReview(t,'npc:0');
+ assert.equal(a.stock.grain,0);assert.equal(a.wastedUnits,1);
+ assert.equal(t.profiles['npc:1'].cooking.wastedUnits,0);
+});
+test('9D-33 108 residents conserve inventory across 54 separate shared pantry contracts',()=>{
+ const t=advancePilot(sharedPantryFixture(108),1260),ids=Object.keys(t.profiles);
+ assert.equal(t.economy.housingContracts.length,54);
+ for(const h of t.economy.housingContracts){
+  const bought=h.members.reduce((n,id)=>n+groceryMem(t,id).reduce((v,m)=>v+m.units.grain,0),0);
+  const eaten=h.members.reduce((n,id)=>n+consumedMem(t,id).reduce((v,m)=>v+m.units.grain,0),0);
+  assert.equal(sharedPantryReview(t,h.members[0]).stock.grain,1+bought-eaten);
+ }
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
