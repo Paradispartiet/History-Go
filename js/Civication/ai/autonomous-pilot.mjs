@@ -451,12 +451,54 @@ function choreLegs(s,h,id,from,to){
  const w=s.calendar;
  return w.legs.filter(l=>l.actorId===id&&l.type==='event'&&l.status!=='cancelled'&&l.start>=from&&l.start<to&&l.bookingId.startsWith('["9d35-chore",')&&JSON.parse(l.bookingId)[2]===h.householdId);
 }
+// 9D-36: derive material need from elapsed days and completed activities.
+// Replaying calendar evidence avoids duplicate growth or supply consumption.
+function householdNeeds(s,h){
+ const p=h.chores?.needs;if(!p)return null;
+ const w=s.calendar,start=s.economy.householdNeedsStartedMinute;
+ if(!int(start)||start>w.minute||w.archive&&w.archive.throughMinute>start)throw Error('Restore household needs history');
+ const needs={...p.opening},supplies={...p.openingSupplies},tasks=Object.keys(needs),bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ let day=Math.floor(start/1440);
+ function growTo(t){
+  const next=Math.floor(t/1440);
+  for(const k of tasks){needs[k]+=(next-day)*p.dailyIncrease[k];if(!int(needs[k]))throw Error('Unsafe household need');}
+  day=next;
+ }
+ const events=w.legs.filter(l=>h.members.includes(l.actorId)&&l.type==='event'&&l.status==='completed'&&l.end>start&&l.end<=w.minute).sort((a,b)=>a.end-b.end||cmp(a.id,b.id));
+ for(const l of events){
+  growTo(l.end);
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId];if(!e)throw Error('Missing household needs event');
+  if(e.placeId===h.homeId&&e.kind==='meal'&&e.dailyMeal?.setting==='home'){needs.dishes+=p.dishesPerHomeMeal;if(!int(needs.dishes))throw Error('Unsafe dishes need');}
+  if(l.bookingId.startsWith('["9d35-chore",')&&JSON.parse(l.bookingId)[2]===h.householdId&&choreDefinition(e)){
+   const k=e.householdChore.task;
+   if(supplies[k]<p.suppliesPerTask[k])throw Error('Completed chore exceeds supplies');
+   needs[k]=Math.max(0,needs[k]-p.relief[k]);supplies[k]-=p.suppliesPerTask[k];
+  }
+ }
+ growTo(w.minute);
+ const reserved=Object.fromEntries(tasks.map(k=>[k,0]));
+ for(const l of w.legs){
+  if(l.type!=='event'||!['pending','active'].includes(l.status)||!l.bookingId.startsWith('["9d35-chore",')||JSON.parse(l.bookingId)[2]!==h.householdId)continue;
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId];if(!choreDefinition(e))throw Error('Missing reserved chore');
+  reserved[e.householdChore.task]++;
+ }
+ return {needs,supplies,reserved};
+}
+export function householdNeedsReview(s,id){
+ validate(s);
+ const h=(s.economy?.housingContracts??[]).find(x=>x.chores?.needs&&x.members.includes(id));
+ if(!h)return null;
+ const state=householdNeeds(s,h),p=h.chores.needs;
+ return {synthetic:true,householdId:h.householdId,asOfMinute:s.calendar.minute,tasks:Object.keys(state.needs).map(task=>({task,needUnits:state.needs[task],threshold:p.threshold[task],supplies:state.supplies[task],reservedTasks:state.reserved[task],due:state.needs[task]>=p.threshold[task],suppliesAvailable:state.supplies[task]>=p.suppliesPerTask[task]})),scope:'synthetic needs and consumables; daily accumulation and completed home meals'};
+}
 function planHouseholdChores(s,limit){
  const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440,week=Math.floor(day/7)*10080;
  for(const h of s.economy.housingContracts??[]){
   if(!h.chores)continue;
   for(const eventId of h.chores.eventIds){
    const w=s.calendar,e=w.catalog[eventId];if(!choreDefinition(e)||e.placeId!==h.homeId||!e.householdChore.weekdays.includes(day%7))continue;
+   const state=h.chores.needs?householdNeeds(s,h):null,k=e.householdChore.task;
+   if(state&&(state.needs[k]<h.chores.needs.threshold[k]||state.reserved[k]>0||state.supplies[k]<h.chores.needs.suppliesPerTask[k]))continue;
    const start=base+e.householdChore.minuteOfDay,end=start+e.durationMinutes,bookingId=JSON.stringify(['9d35-chore',day,h.householdId,eventId]);
    if(start<now||end>now+limit||w.bookings.some(b=>b.id===bookingId)||w.archive?.bookingIds.includes(bookingId)||w.archive&&week<w.archive.throughMinute)continue;
    const candidates=h.chores.preferences.flatMap(q=>{
