@@ -812,6 +812,106 @@
       "evidenceLocator": "Konsertanmeldelsen, settliste.",
       "canonicalKnowledgeId": null,
       "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c73",
+      "statement": "Hedvig Mollestad Trio turnerte med albumet Bees in the Bonnet da de spilte på Parkteatret 7. mai 2025.",
+      "sourceIds": [
+        "HMT"
+      ],
+      "evidenceLocator": "Review, paragraph beginning Hedvig Mollestad Thomassen.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c74",
+      "statement": "Hedvig Mollestad Trio fremførte Itta på Parkteatret 7. mai 2025.",
+      "sourceIds": [
+        "HMT"
+      ],
+      "evidenceLocator": "Review, final repertoire paragraph.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c75",
+      "statement": "Hedvig Mollestad Trio fremførte Lamament på Parkteatret 7. mai 2025.",
+      "sourceIds": [
+        "HMT"
+      ],
+      "evidenceLocator": "Review, final repertoire paragraph; preserve source spelling pending discography.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c76",
+      "statement": "Pil & Bue fremførte to låter fra Special Agents på Parkteatret 27. april 2024: When You Wake Up, Do You Stop Dreaming? og Never Stop (Part 1).",
+      "sourceIds": [
+        "PILBUE"
+      ],
+      "evidenceLocator": "Review, repertoire paragraph.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c77",
+      "statement": "Matthew’s MBA & Endre varmet opp for KØBER på Parkteatret 30. januar 2026.",
+      "sourceIds": [
+        "KOBER"
+      ],
+      "evidenceLocator": "Review, paragraph before main concert.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c78",
+      "statement": "KØBER spilte med bandet Usving på Parkteatret 30. januar 2026.",
+      "sourceIds": [
+        "KOBER"
+      ],
+      "evidenceLocator": "Review, main concert paragraph.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c79",
+      "statement": "KØBER fremførte Førstemann under konserten på Parkteatret 30. januar 2026.",
+      "sourceIds": [
+        "KOBER"
+      ],
+      "evidenceLocator": "Review, main concert paragraph and setlist.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c80",
+      "statement": "KØBER fremførte Mr. Discodans under konserten på Parkteatret 30. januar 2026.",
+      "sourceIds": [
+        "KOBER"
+      ],
+      "evidenceLocator": "Review, audience participation paragraph.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c81",
+      "statement": "Parkteatrets bar åpnet våren 2003 i den tidligere kinofoajeen, ifølge Musikkontoret.",
+      "sourceIds": [
+        "MUSIKKONTORET"
+      ],
+      "evidenceLocator": "Final photo caption.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
+    },
+    {
+      "candidateId": "pt_recovery_c82",
+      "statement": "Linda Wiken beskriver at Yngling særlig retter seg mot ungdom mellom 14 og 16 år i intervjuet fra 2022.",
+      "sourceIds": [
+        "MUSIKKONTORET"
+      ],
+      "evidenceLocator": "Yngling section, target group paragraph.",
+      "canonicalKnowledgeId": null,
+      "evidenceStatus": "direct_web_text_reviewed_candidate"
     }
   ],
   "questions": [
@@ -3509,5 +3609,516 @@
       "place": "existing ID; physical visit and perfect quiz policy retained"
     },
     "next": "Resolve music registry and aliases, archive rights, independent portrait; then integrate and run consolidated tests."
+  },
+  "phase150": {
+    "date": "2026-12-15",
+    "status": "candidate_quiz_collision_and_collection_audit_saved",
+    "treeAudit": {
+      "branch": "main",
+      "entries": 33950,
+      "truncated": false,
+      "conclusion": "No standalone music-work register located by path-name scan; canonical music collection label is Sanger og album under Productions. A path-name search does not establish absence of embedded records."
+    },
+    "quizAudit": {
+      "setPath": "data/quiz/musikk/parkteatret_sets_merged.json",
+      "setSha": "41d7a01666974ede187e016269e5cfa5060650e7",
+      "setCount": 5,
+      "questionCount": 30,
+      "manifestParkteatretMatches": 0,
+      "flatPath": "data/quiz/quiz_musikk.json",
+      "collidingFlatIds": [
+        "parkteatret_quiz_1",
+        "parkteatret_quiz_2",
+        "parkteatret_quiz_3",
+        "parkteatret_quiz_4",
+        "parkteatret_quiz_5"
+      ],
+      "collisionDecision": "Suspend phase147 legacy ID remapping: flat and merged sets reuse IDs with different claims. Preserve both source files; determine active runtime precedence and canonical quiz references before migration.",
+      "setRows": [
+        {
+          "id": "parkteatret_quiz_1",
+          "quizId": "musikk_parkteatret_set_1_q1",
+          "question": "Hvor ligger Parkteatret?",
+          "answer": "Olaf Ryes plass 11 på Grünerløkka",
+          "claimCandidates": [
+            "pt_recovery_c01"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_2",
+          "quizId": "musikk_parkteatret_set_1_q2",
+          "question": "Hva var Parkteatret før det ble konsertscene?",
+          "answer": "Kino",
+          "claimCandidates": [
+            "pt_recovery_c02"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_3",
+          "quizId": "musikk_parkteatret_set_1_q3",
+          "question": "Når startet kinofortellingen til Parkteatret ifølge Parkteatrets egen historikk?",
+          "answer": "1907",
+          "claimCandidates": [
+            "pt_recovery_c02"
+          ],
+          "reviewNote": "Date claim already present; flat quiz ID 3 refers to architect, not same question."
+        },
+        {
+          "id": "parkteatret_quiz_4",
+          "quizId": "musikk_parkteatret_set_1_q4",
+          "question": "Hvilket senere kinonavn nevner Parkteatrets egen historikk?",
+          "answer": "Grünerløkkens Verdenstheater",
+          "claimCandidates": [
+            "pt_recovery_c04"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_5",
+          "quizId": "musikk_parkteatret_set_1_q5",
+          "question": "Når gjenåpnet lokalene som teater- og konsertsal ifølge Oslo byleksikon?",
+          "answer": "2002",
+          "claimCandidates": [
+            "pt_recovery_c13"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_6",
+          "quizId": "musikk_parkteatret_set_1_q6",
+          "question": "Hvilken musikkfaglig lesning passer best for Parkteatret?",
+          "answer": "En tidligere kino som ble intim konsertscene der romform, skrågulv, publikum og bydelsscene henger sammen",
+          "claimCandidates": [
+            "pt_recovery_c13",
+            "pt_recovery_c16",
+            "pt_recovery_c37"
+          ],
+          "reviewNote": "Broad synthesis; rewrite only if learning identity preservation is resolved."
+        },
+        {
+          "id": "parkteatret_quiz_7",
+          "quizId": "musikk_parkteatret_set_2_q1",
+          "question": "Hva framhever Parkteatrets egen side som særtrekk ved scenen?",
+          "answer": "God lyd og nærhet til scenen",
+          "claimCandidates": [
+            "pt_recovery_c37"
+          ],
+          "reviewNote": "Actor assessment, not measured sound quality."
+        },
+        {
+          "id": "parkteatret_quiz_8",
+          "quizId": "musikk_parkteatret_set_2_q2",
+          "question": "Hvilket gulvtrekk stammer fra Parkteatrets tid som kino?",
+          "answer": "Det karakteristiske skrågulvet",
+          "claimCandidates": [
+            "pt_recovery_c16"
+          ],
+          "reviewNote": "Design continuity, original floor material disputed."
+        },
+        {
+          "id": "parkteatret_quiz_9",
+          "quizId": "musikk_parkteatret_set_2_q3",
+          "question": "Hvilken publikumsfordel gir skrågulvet ifølge Oslo World?",
+          "answer": "Alle i rommet kan se godt",
+          "claimCandidates": [
+            "pt_recovery_c16"
+          ],
+          "reviewNote": "Absolute sightline claim requires source readback; avoid universal guarantee."
+        },
+        {
+          "id": "parkteatret_quiz_10",
+          "quizId": "musikk_parkteatret_set_2_q4",
+          "question": "Hvilken kapasitet oppgir Parkteatrets engelske side?",
+          "answer": "500",
+          "claimCandidates": [
+            "pt_recovery_c27"
+          ],
+          "reviewNote": "Clarify standing capacity."
+        },
+        {
+          "id": "parkteatret_quiz_11",
+          "quizId": "musikk_parkteatret_set_2_q5",
+          "question": "Hvilken sceneopplevelse passer best til Parkteatrets rom?",
+          "answer": "Tett kontakt mellom artist og publikum i et mindre rom",
+          "claimCandidates": [
+            "pt_recovery_c37"
+          ],
+          "reviewNote": "Overlaps 7 and 12."
+        },
+        {
+          "id": "parkteatret_quiz_12",
+          "quizId": "musikk_parkteatret_set_2_q6",
+          "question": "Hvilken romlogikk forklarer Parkteatrets styrke som konsertscene?",
+          "answer": "Kinoarven gir sikt, skrågulv og nærhet som fungerer godt for live-musikk",
+          "claimCandidates": [
+            "pt_recovery_c16",
+            "pt_recovery_c37"
+          ],
+          "reviewNote": "Overlaps 6,8,9,11."
+        },
+        {
+          "id": "parkteatret_quiz_13",
+          "quizId": "musikk_parkteatret_set_3_q1",
+          "question": "Hvilket navn fikk stedet etter ombygging ifølge Oslo byleksikon?",
+          "answer": "Parkteatret",
+          "claimCandidates": [
+            "pt_recovery_c05",
+            "pt_recovery_c06"
+          ],
+          "reviewNote": "Name dating conflict; exact year not tested."
+        },
+        {
+          "id": "parkteatret_quiz_14",
+          "quizId": "musikk_parkteatret_set_3_q2",
+          "question": "Hvem var arkitekt ved ombyggingen og utvidelsen som Oslo byleksikon nevner?",
+          "answer": "Erik Glosimodt",
+          "claimCandidates": [
+            "pt_recovery_c05"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_15",
+          "quizId": "musikk_parkteatret_set_3_q3",
+          "question": "Hvilken kunstner laget utsmykning i 1932 ifølge Oslo byleksikon?",
+          "answer": "Paul Ansteinsson",
+          "claimCandidates": [
+            "pt_recovery_c09"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_16",
+          "quizId": "musikk_parkteatret_set_3_q4",
+          "question": "Hvilket element kom opp på 1960-tallet ifølge Parkteatrets egen historikk?",
+          "answer": "Neonskiltet",
+          "claimCandidates": [
+            "pt_recovery_c10"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_17",
+          "quizId": "musikk_parkteatret_set_3_q5",
+          "question": "Hvem brukte lokalene som scene fra 1992 til 2001 ifølge Oslo byleksikon?",
+          "answer": "Nordic Black Theatre",
+          "claimCandidates": [
+            "pt_recovery_c11",
+            "pt_recovery_c12"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_18",
+          "quizId": "musikk_parkteatret_set_3_q6",
+          "question": "Hvilken transformasjon forklarer Parkteatrets historie best?",
+          "answer": "Kino → teaterscene → konsertscene og kulturrom",
+          "claimCandidates": [
+            "pt_recovery_c02",
+            "pt_recovery_c08",
+            "pt_recovery_c11",
+            "pt_recovery_c13"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_19",
+          "quizId": "musikk_parkteatret_set_4_q1",
+          "question": "Hvilke arrangementer nevner Oslo World når det ikke er konserter på Parkteatret?",
+          "answer": "Filmarrangementer, debatter, standup og klubbkvelder",
+          "claimCandidates": [
+            "pt_recovery_c18",
+            "pt_recovery_c28"
+          ],
+          "reviewNote": "Separate source for full list needed."
+        },
+        {
+          "id": "parkteatret_quiz_20",
+          "quizId": "musikk_parkteatret_set_4_q2",
+          "question": "Hvor ligger Parkteatret Bar ifølge Parkteatrets egen side?",
+          "answer": "I den gamle kinofoajeen",
+          "claimCandidates": [
+            "pt_recovery_c14"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_21",
+          "quizId": "musikk_parkteatret_set_4_q3",
+          "question": "Hvilken stil beskriver Parkteatret for det gjenskapte interiøret i baren?",
+          "answer": "Klassisk art deco-stil",
+          "claimCandidates": [
+            "pt_recovery_c15"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_22",
+          "quizId": "musikk_parkteatret_set_4_q4",
+          "question": "Hvilken bydel er Parkteatret tydelig knyttet til?",
+          "answer": "Grünerløkka",
+          "claimCandidates": [
+            "pt_recovery_c01"
+          ],
+          "reviewNote": "Candidate lexical/semantic overlap, not final Knowledge binding."
+        },
+        {
+          "id": "parkteatret_quiz_23",
+          "quizId": "musikk_parkteatret_set_4_q5",
+          "question": "Hvilken publikumsfunksjon får baren og foajeen rundt konserter?",
+          "answer": "De fungerer som sosialt forrom før og etter konserter",
+          "claimCandidates": [
+            "pt_recovery_c14"
+          ],
+          "reviewNote": "Interpretation, not observed audience behavior."
+        },
+        {
+          "id": "parkteatret_quiz_24",
+          "quizId": "musikk_parkteatret_set_4_q6",
+          "question": "Hvilken bydelsscene-logikk passer best for Parkteatret?",
+          "answer": "Konsertrom, bar, foajé, parkplass og Grünerløkka-miljø virker sammen rundt livekvelden",
+          "claimCandidates": [
+            "pt_recovery_c01",
+            "pt_recovery_c14",
+            "pt_recovery_c28"
+          ],
+          "reviewNote": "Broad synthesis with overlap."
+        },
+        {
+          "id": "parkteatret_quiz_25",
+          "quizId": "musikk_parkteatret_set_5_q1",
+          "question": "Hvilket flatquiz-årstall bør ikke brukes ukritisk for Parkteatret?",
+          "answer": "1921",
+          "claimCandidates": [
+            "pt_recovery_c02"
+          ],
+          "reviewNote": "Meta-question about outdated quiz, not substantive new fact; preserve historical ID until retirement policy."
+        },
+        {
+          "id": "parkteatret_quiz_26",
+          "quizId": "musikk_parkteatret_set_5_q2",
+          "question": "Hvilket flatquiz-punkt kan beholdes når det forankres eksternt?",
+          "answer": "Kapasitet rundt 500",
+          "claimCandidates": [
+            "pt_recovery_c27"
+          ],
+          "reviewNote": "Duplicate capacity assessment with 10; meta-question."
+        },
+        {
+          "id": "parkteatret_quiz_27",
+          "quizId": "musikk_parkteatret_set_5_q3",
+          "question": "Hva skiller Parkteatret fra Rockefeller?",
+          "answer": "Parkteatret er mindre bydelsscene i gammel kino; Rockefeller er større sentrumsinstitusjon i Torggata Bad",
+          "claimCandidates": [],
+          "reviewNote": "Comparative claim needs venue-specific source review."
+        },
+        {
+          "id": "parkteatret_quiz_28",
+          "quizId": "musikk_parkteatret_set_5_q4",
+          "question": "Hva skiller Parkteatret fra Blå?",
+          "answer": "Parkteatret er gammel kino ved Olaf Ryes plass; Blå er elvenær klubb- og konsertscene ved Akerselva",
+          "claimCandidates": [],
+          "reviewNote": "Comparative claim needs venue-specific source review."
+        },
+        {
+          "id": "parkteatret_quiz_29",
+          "quizId": "musikk_parkteatret_set_5_q5",
+          "question": "Hvilken metode passer best for å analysere Parkteatret som musikksted?",
+          "answer": "met_musikk_felt_og_bransjeanalyse",
+          "claimCandidates": [
+            "pt_recovery_c38"
+          ],
+          "reviewNote": "Answer is internal method ID, not user-facing wording."
+        },
+        {
+          "id": "parkteatret_quiz_30",
+          "quizId": "musikk_parkteatret_set_5_q6",
+          "question": "Hvilken samlet analyse passer best for `parkteatret`?",
+          "answer": "En tidligere kino på Grünerløkka der skrågulv, god lyd, 500-kapasitet, foajé, bar, bydelspublikum og variert program danner en intim liveøkologi",
+          "claimCandidates": [
+            "pt_recovery_c01",
+            "pt_recovery_c13",
+            "pt_recovery_c16",
+            "pt_recovery_c27",
+            "pt_recovery_c28"
+          ],
+          "reviewNote": "Broad synthesis, overlaps 6 and 24."
+        }
+      ],
+      "candidateQuizCount": 30,
+      "finalSetProfile": "not locked"
+    },
+    "additionalPersonAudit": {
+      "runtimeCount": 1457,
+      "scope": "normalized names and selected aliases in eight runtime shards",
+      "results": [
+        {
+          "name": "girl in red",
+          "aliases": [
+            "Marie Ulven",
+            "Marie Ulven Ringheim"
+          ],
+          "matches": []
+        },
+        {
+          "name": "Jan Vardøen",
+          "aliases": [
+            "Jan Vardoen"
+          ],
+          "matches": []
+        },
+        {
+          "name": "Audun Berntsen",
+          "aliases": [],
+          "matches": []
+        }
+      ],
+      "decision": "No new ID based solely on negative runtime scan."
+    },
+    "collectionAudit": {
+      "rules": {
+        "routing": "data/badges/place_production_routing_v1.json",
+        "contract": "data/places/README_place_rounds.md",
+        "objects": "docs/PLACE_OBJECTS_CANONICAL.md",
+        "brand": "data/brands/brand_rules_v1_1.json"
+      },
+      "category": "musikk",
+      "underbadge": "konsertsteder",
+      "candidateCollections": [
+        {
+          "id": "people",
+          "status": "BLOCKED",
+          "reason": "Three existing IDs identified; venue relations and portrait assets pending."
+        },
+        {
+          "id": "objects",
+          "status": "BLOCKED",
+          "reason": "Neon sign has physical identity but verify identity continuity and independent image; historical photographs are documentation rather than automatically canonical physical objects; equipment research pending."
+        },
+        {
+          "id": "brands",
+          "status": "BLOCKED",
+          "reason": "Venue identity is a candidate; existing brand registry and entity policy must be checked."
+        },
+        {
+          "id": "productions",
+          "label": "Sanger og album",
+          "status": "BLOCKED",
+          "reason": "Work and album candidates require canonical identity and usable preview; past events are evidence, not duplicate work cards."
+        }
+      ],
+      "noNewPersonalCollectionStore": true,
+      "activatedCollections": []
+    },
+    "sourceReview": {
+      "directReadback": [
+        "MUSIKKONTORET",
+        "PILBUE",
+        "HMT",
+        "ORANGO",
+        "KOBER"
+      ],
+      "note": "Previous phase 148/149 concert and repertoire claims read back; archive claims 60–62 remain unresolved. New titles are source spelling, not independent discography certification."
+    },
+    "newClaimCandidates": [
+      "pt_recovery_c73",
+      "pt_recovery_c74",
+      "pt_recovery_c75",
+      "pt_recovery_c76",
+      "pt_recovery_c77",
+      "pt_recovery_c78",
+      "pt_recovery_c79",
+      "pt_recovery_c80",
+      "pt_recovery_c81",
+      "pt_recovery_c82"
+    ],
+    "newWorks": [
+      {
+        "title": "Bees in the Bonnet",
+        "artist": "Hedvig Mollestad Trio",
+        "kind": "album",
+        "eventCandidateId": "pt_event_7",
+        "claimIds": [
+          "pt_recovery_c73"
+        ],
+        "relation": "tour_support_album",
+        "canonicalWorkId": null,
+        "status": "candidate_pending_discography_and_registry_check"
+      },
+      {
+        "title": "Itta",
+        "artist": "Hedvig Mollestad Trio",
+        "kind": "composition",
+        "eventCandidateId": "pt_event_7",
+        "claimIds": [
+          "pt_recovery_c74"
+        ],
+        "relation": "documented_performance",
+        "canonicalWorkId": null,
+        "status": "candidate_pending_discography_and_registry_check"
+      },
+      {
+        "title": "Lamament",
+        "artist": "Hedvig Mollestad Trio",
+        "kind": "composition",
+        "eventCandidateId": "pt_event_7",
+        "claimIds": [
+          "pt_recovery_c75"
+        ],
+        "relation": "documented_performance",
+        "canonicalWorkId": null,
+        "status": "candidate_pending_discography_and_registry_check"
+      },
+      {
+        "title": "Special Agents",
+        "artist": "Pil & Bue",
+        "kind": "album",
+        "eventCandidateId": "pt_event_6",
+        "claimIds": [
+          "pt_recovery_c76"
+        ],
+        "relation": "documented_album_material",
+        "canonicalWorkId": null,
+        "status": "candidate_pending_discography_and_registry_check"
+      },
+      {
+        "title": "Førstemann",
+        "artist": "KØBER",
+        "kind": "song",
+        "eventCandidateId": "pt_event_9",
+        "claimIds": [
+          "pt_recovery_c79"
+        ],
+        "relation": "documented_performance",
+        "canonicalWorkId": null,
+        "status": "candidate_pending_discography_and_registry_check"
+      },
+      {
+        "title": "Mr. Discodans",
+        "artist": "KØBER",
+        "kind": "song",
+        "eventCandidateId": "pt_event_9",
+        "claimIds": [
+          "pt_recovery_c80"
+        ],
+        "relation": "documented_performance",
+        "canonicalWorkId": null,
+        "status": "candidate_pending_discography_and_registry_check"
+      }
+    ],
+    "story": {
+      "title": "Yngling åpner døren til konserter",
+      "text": "Parkteatret startet Yngling i 2013 for å gi ungdom adgang til konserter. I 2019 arrangerte scenen 32 konserter med fri alder, ifølge Linda Wiken. Da hun ble intervjuet i 2022, beskrev hun tenåringer mellom 14 og 16 år som en særlig viktig målgruppe. En konsertscene må derfor arbeide med både program og adgangsvilkår: hvem som får komme inn, har betydning for hvem som kan oppleve musikken.",
+      "claimIds": [
+        "pt_recovery_c31",
+        "pt_recovery_c63",
+        "pt_recovery_c82"
+      ],
+      "canonicalStoryId": null,
+      "status": "historical_narrative_draft"
+    },
+    "next": "Resolve runtime quiz precedence and Knowledge aliases; source-level collection evidence and assets; calendar; consolidated tests. No production activation."
   }
 }
