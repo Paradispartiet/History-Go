@@ -27,6 +27,8 @@
   let placeDetailMarkerEventsBound = false;
   let nativeLabelLayoutPending = false;
   let lastPlaceMarkerFeatures = [];
+  let appliedPlaceSource = null;
+  let appliedPlaceSourceData = "";
   const MAX_TOUCH_DETAIL_MARKERS = 240;
   const placeBadgeImages = new Map();
   let r2MapPilotPromise: Promise<any> | null = null;
@@ -1485,7 +1487,12 @@
     if (!styleReady) return;
     const src = MAP.getSource(SRC);
     if (src && REQUIRED_PLACE_LAYERS.every(id => MAP.getLayer(id))) {
-      src.setData(fc);
+      const serialized = JSON.stringify(fc);
+      if (src !== appliedPlaceSource || serialized !== appliedPlaceSourceData) {
+        src.setData(fc);
+        appliedPlaceSource = src;
+        appliedPlaceSourceData = serialized;
+      }
       if (typeof MAP.setLayoutProperty === "function") MAP.setLayoutProperty(L_OVERVIEW_DOTS, "visibility", favoriteSymbolMode() ? "none" : "visible");
       updateNativeDetailDotSizes();
       for (const layer of [L_DOTS, L_GLOW, L_LAB, L_AREA_LAB]) {
@@ -1500,6 +1507,8 @@
     // cannot restore any missing layers, so rebuild the whole marker stack.
     removeIfExists();
     MAP.addSource(SRC, { type: "geojson", data: fc, promoteId: "id" });
+    appliedPlaceSource = MAP.getSource(SRC);
+    appliedPlaceSourceData = JSON.stringify(fc);
     updateNativeDetailDotSizes();
 
     MAP.addLayer({

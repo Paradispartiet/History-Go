@@ -177,7 +177,7 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
     getZoom() { return 10; }
     getSource(id) { return sources.get(id); }
     addSource(id, source) {
-      sources.set(id, { ...source, setData(data) { this.data = data; } });
+      sources.set(id, { ...source, writes: 0, setData(data) { this.writes++; this.data = data; } });
     }
     removeSource(id) { sources.delete(id); }
     getLayer(id) { return layers.get(id); }
@@ -234,6 +234,26 @@ test("runtime lager en synlig DOM-firkant over kartcanvaset", () => {
   assert.equal(marker.element.style.borderWidth, "2px");
   assert.equal(marker.element.style.zIndex, "12");
   assert.equal(layers.has("hg-place-areas-dots"), false, "det gamle symbollaget skal ikke finnes");
+
+  const placeSource = sources.get("hg-places");
+  assert.ok(placeSource);
+  const before = placeSource.writes;
+  context.HGMap.refreshMarkers();
+  context.HGMap.refreshMarkers();
+  assert.equal(placeSource.writes, before, "identiske markørdata skal ikke restarte GeoJSON-kilden");
+  context.HGMap.setVisited({ "runtime-area": true });
+  assert.equal(placeSource.writes, before + 1, "reell endring skal oppdatere kilden");
+  assert.equal(placeSource.data.features[0].properties.visited, 1);
+  context.HGMap.refreshMarkers();
+  assert.equal(placeSource.writes, before + 1);
+  sources.delete("hg-places");
+  context.HGMap.refreshMarkers();
+  const rebuilt = sources.get("hg-places");
+  assert.notEqual(rebuilt, placeSource);
+  assert.equal(rebuilt.data.features[0].properties.visited, 1);
+  context.HGMap.setVisited({});
+  assert.equal(rebuilt.writes, 1, "ny kilde må fortsatt motta endringer");
+  assert.equal(rebuilt.data.features[0].properties.visited, 0);
 });
 
 

@@ -197,7 +197,29 @@
     element.replaceChildren(img);
   }
 
+  function renderMiniAvatar(profile) {
+    const mini = document.getElementById("miniProfile");
+    const name = document.getElementById("miniName");
+    if (!mini || !name || !mini.contains(name) || mini.tagName !== "A") return;
+    const photo = readPersonal().photo;
+    let avatar = mini.querySelector("[data-mini-personal-avatar]");
+    if (!photo) {
+      avatar?.remove();
+      mini.classList.remove("has-personal-avatar");
+      return;
+    }
+    if (!avatar) {
+      avatar = document.createElement("span");
+      avatar.setAttribute("data-mini-personal-avatar", "");
+      avatar.setAttribute("aria-hidden", "true");
+      name.before(avatar);
+    }
+    paintPersonalAvatar(avatar, profile.display_name, photo);
+    mini.classList.add("has-personal-avatar");
+  }
+
   function renderPersonalButton(profile = getProfile()) {
+    renderMiniAvatar(profile);
     const button = document.getElementById("hgPersonalProfileButton");
     if (!button) return;
     paintPersonalAvatar(button.querySelector("[data-personal-avatar]"), profile.display_name, readPersonal().photo);
