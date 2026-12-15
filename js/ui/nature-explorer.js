@@ -1559,6 +1559,146 @@ const faunaFactProfiles={
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21507"
     }
   }
+,
+
+  "emne_fauna_liten_laksetobis": {
+    "latin": "Arctozenus risso",
+    "size": "Opptil 30 cm",
+    "distribution": "Tempererte og tropiske hav; fra overflaten til 700 m. Yngel kan føres nordover til Lofoten og Vesterålen.",
+    "biologySource": "https://snl.no/laksetobiser",
+    "distributionSource": "https://snl.no/laksetobiser",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/3852"
+    }
+  },
+  "emne_fauna_krokulke": {
+    "latin": "Artediellus atlanticus",
+    "size": "Opptil 15 cm",
+    "distribution": "Nord-Atlanteren, blant annet Island, Grønland, Barentshavet og skandinaviske kystfarvann til Skagerrak.",
+    "biologySource": "https://snl.no/krokulke",
+    "distributionSource": "https://www.fishbase.se/summary/Artediellus-atlanticus.html",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_villsvinfisk": {
+    "latin": "Capros aper",
+    "size": "Opptil 30 cm",
+    "distribution": "Atlanterhavet og Middelhavet. Enkeltindivider forekommer jevnlig i norske farvann.",
+    "biologySource": "https://snl.no/villsvinfisk",
+    "distributionSource": "https://snl.no/villsvinfisk",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_horngjel": {
+    "latin": "Belone belone",
+    "size": "Opptil 90 cm / 1,2 kg",
+    "distribution": "Middelhavet til Trøndelag; sjeldnere lenger nord.",
+    "diet": "Plankton og småfisk.",
+    "biologySource": "https://snl.no/horngjel",
+    "distributionSource": "https://snl.no/horngjel",
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20823"
+    }
+  },
+  "emne_fauna_langhalet_langebarn": {
+    "latin": "Lumpenus lampretaeformis",
+    "size": "Opptil 50 cm",
+    "distribution": "Store deler av Nord-Atlanteren, også hele norskekysten; vanligvis 50–200 m dyp.",
+    "biologySource": "https://snl.no/langebarn",
+    "distributionSource": "https://snl.no/langebarn",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_fireflekket_var": {
+    "latin": "Lepidorhombus boscii",
+    "size": "Opptil 50 cm",
+    "distribution": "Langs norskekysten til nord for polarsirkelen; oftest bløtbunn på 200–650 m dyp, registrert ned til 1000 m.",
+    "biologySource": "https://snl.no/fireflekket_var",
+    "distributionSource": "https://snl.no/fireflekket_var",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_tverrhalet_langebarn": {
+    "latin": "Leptoclinus maculatus",
+    "size": "Opptil 20 cm",
+    "distribution": "Nord-Atlanteren og nordlige Stillehavet, inkludert norskekysten; fra strandsonen til 600 m.",
+    "biologySource": "https://snl.no/langebarn",
+    "distributionSource": "https://snl.no/langebarn",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_arktisk_aalebrosme": {
+    "latin": "Lycodes frigidus",
+    "distribution": "Det sentrale polhavet og kalde, dype deler av Norskehavet; 500–3000 m ved omkring −1 til −2 °C.",
+    "diet": "Krepsdyr, slangestjerner og andre bunndyr.",
+    "biologySource": "https://snl.no/arktisk_%C3%A5lebrosme",
+    "distributionSource": "https://snl.no/arktisk_%C3%A5lebrosme",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_ulvefisk": {
+    "latin": "Lycodes esmarkii",
+    "size": "Opptil 75 cm",
+    "distribution": "Varangerfjorden og Troms, Norskehavet, Island, Sør-Grønland og Newfoundland.",
+    "biologySource": "https://snl.no/ulvefisk",
+    "distributionSource": "https://snl.no/ulvefisk",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_halvnaken_aalebrosme": {
+    "latin": "Lycodes seminudus",
+    "size": "Opptil 52 cm",
+    "distribution": "Arktiske farvann fra Alaska og Canada til Norskehavet, Barentshavet og Karahavet; 350–1400 m.",
+    "diet": "Krepsdyr og muslinger.",
+    "biologySource": "https://snl.no/halvnaken_%C3%A5lebrosme",
+    "distributionSource": "https://snl.no/halvnaken_%C3%A5lebrosme",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_rosa_aalebrosme": {
+    "latin": "Lycodes luetkenii",
+    "size": "35,5 cm standardlengde (uten halefinne)",
+    "distribution": "Reproduserer i norske farvann. Nærmere utbredelse og bestandsutvikling er mangelfullt kjent i den norske vurderingen.",
+    "diet": "Virvelløse dyr og fisk.",
+    "biologySource": "https://www.fishbase.se/summary/Lycodes-luetkenii.html",
+    "distributionSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21224",
+    "sourceLabel": "FishBase",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21224"
+    }
+  },
+  "emne_fauna_blek_aalebrosme": {
+    "latin": "Lycodes pallidus",
+    "size": "Opptil 26 cm totallengde",
+    "distribution": "Arktiske hav, på mudderbunn ned til 1500 m.",
+    "diet": "Muslinger, børstemark og andre sedimentlevende dyr.",
+    "biologySource": "https://snl.no/blek_%C3%A5lebrosme",
+    "distributionSource": "https://snl.no/blek_%C3%A5lebrosme",
+    "sourceLabel": "Store norske leksikon",
+    "sizeSource": "https://www.fishbase.se/summary/lycodes-pallidus.html"
+  },
+  "emne_fauna_skjellaalebrosme": {
+    "latin": "Lycodes squamiventer",
+    "size": "Opptil 26 cm",
+    "distribution": "Norskehavet, Karahavet og Alaska, på 350–1800 m og omkring −1 til 0 °C.",
+    "biologySource": "https://snl.no/skjell%C3%A5lebrosme",
+    "distributionSource": "https://snl.no/skjell%C3%A5lebrosme",
+    "sourceLabel": "Store norske leksikon"
+  },
+  "emne_fauna_vortekjeks": {
+    "latin": "Eumicrotremus spinosus",
+    "size": "Opptil 13 cm",
+    "distribution": "Arktis og nordlige Atlanterhav, blant annet Barentshavet, Svalbard, Island, Norge og Grønland.",
+    "biologySource": "https://snl.no/vortekjeks",
+    "distributionSource": "https://www.fishbase.org/summary/Eumicrotremus_spinosus.html",
+    "sourceLabel": "Store norske leksikon"
+  }
 
 };
 function factLink(parent,label,url){
@@ -1599,7 +1739,7 @@ function speciesFacts(a){
  if(p.distribution){
   const s=node("section","ne-detail-section");
   s.appendChild(node("h3","","Utbredelse"));s.appendChild(node("p","",p.distribution));
-  factLink(s,"Utbredelse: "+(p.distributionSource?.includes("artsdatabanken.no")?"Artsdatabanken":sourceLabel),p.distributionSource);detailTarget.appendChild(s);
+  factLink(s,"Utbredelse: "+(p.distributionSource?.includes("artsdatabanken.no")?"Artsdatabanken":p.distributionSource?.includes("fishbase.")?"FishBase":sourceLabel),p.distributionSource);detailTarget.appendChild(s);
  }
  if(p.localEvidence){
   const s=node("section","ne-detail-section ne-local-evidence");
