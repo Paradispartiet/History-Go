@@ -28,8 +28,10 @@ export async function startReviewServer(database,{port=0}={}){
    if(req.method==='GET'&&req.url==='/api/worklist')return json(200,reviewWorklist(database));
    if(req.method!=='POST'||req.url!=='/api/reviews')return json(405,{error:'Method not allowed'});
    if(req.headers.origin!==origin||req.headers['content-type']!=='application/json')return json(403,{error:'Invalid origin or content type'});
+   if(Number(req.headers['content-length'])>65536){req.resume();return json(413,{error:'Decision too large'})}
    let size=0;const parts=[];
-   for await(const chunk of req){size+=chunk.length;if(size>65536)return json(413,{error:'Decision too large'});parts.push(chunk)}
+   for await(const chunk of req){size+=chunk.length;if(size<=65536)parts.push(chunk)}
+   if(size>65536)return json(413,{error:'Decision too large'});
    let decision;try{decision=JSON.parse(Buffer.concat(parts).toString('utf8'))}catch{return json(400,{error:'Invalid JSON'})}
    try{
     const receipt=recordReview(database,decision);

@@ -29,7 +29,9 @@ for(const [name,engine,viewport] of [['chromium',chromium,{width:1440,height:900
  await download.saveAs(resolve(out,name+'-decision.json'));
  const d=JSON.parse(readFileSync(resolve(out,name+'-decision.json'),'utf8'));
  assert.equal(d.version,48);assert.equal(d.decision,'needs-revision');assert.equal(d.reviewerId,'synthetic-browser-review');
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+ const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.id,width:e.getBoundingClientRect().width}))}));
+ if(overflow.scroll>overflow.width){await page.screenshot({path:resolve(out,name+'-overflow.png'),fullPage:true});console.error(JSON.stringify(overflow))}
+ assert.ok(overflow.scroll<=overflow.width,JSON.stringify(overflow));
  await page.screenshot({path:resolve(out,name+'.png'),fullPage:true});
  assert.deepEqual(errors,[]);console.log(name+' passed: 17 items, 6 quiz, source context, review guard, decision export and no horizontal overflow');
  }finally{await browser.close()}
@@ -58,6 +60,7 @@ if(database){
    assert.ok((await page.locator('#previous').textContent()).includes('Utsett'));
    await stale.locator('#save').click();
    await stale.waitForFunction(()=>document.querySelector('#status').textContent.includes('utdatert'));
+   assert.equal(await stale.locator('#save').isDisabled(),true);
    await page.reload();
    await page.waitForFunction(()=>document.querySelectorAll('#list button').length===17);
    await page.locator('#filter').selectOption('article');
@@ -66,6 +69,7 @@ if(database){
    await page.screenshot({path:resolve(out,'webkit-ipad-direct.png'),fullPage:true});
    assert.deepEqual(errors,[]);
    await context.close();
+   console.log('webkit direct register passed: persist after reload and stale tab rejected');
   }finally{await browser.close()}
  }finally{await new Promise(ok=>server.close(ok))}
 }

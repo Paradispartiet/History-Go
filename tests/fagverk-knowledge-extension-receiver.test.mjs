@@ -68,3 +68,31 @@ test('editorial worklist records decisions with source evidence, optimistic conc
   assert.throws(()=>reviewWorklist(database),/Review chain/);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+import {startReviewServer} from '../scripts/serve-fagverk-knowledge-review.mjs';
+test('local HTTP register enforces session and origin, persists decisions and blocks stale writes',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hg-editorial-http-')),database=join(dir,'review.sqlite');
+ let server;
+ try{
+  const x=seal(fixture());registerExtension(x,{database});
+  const started=await startReviewServer(database);server=started.server;const origin=started.origin;
+  assert.equal((await fetch(origin+'/api/worklist')).status,403);
+  const page=await fetch(origin);assert.equal(page.status,200);assert.equal(page.headers.get('cache-control'),'no-store');
+  const token=(await page.text()).match(/name="review-session" content="([a-f0-9]{64})"/)?.[1];assert.ok(token);
+  const headers={'X-Review-Session':token};
+  const w=await (await fetch(origin+'/api/worklist',{headers})).json();assert.equal(w.counts.pending,1);
+  const d={version:48,extensionDigest:x.extensionDigest,productId:x.products[0].id,expectedPrevious:'0'.repeat(64),reviewerId:'synthetic-http-review',decision:'defer',checks:{factual:'not-reviewed',currency:'not-reviewed',originality:'not-reviewed',pedagogy:'not-reviewed'},reason:'HTTP integration test'};
+  const post=(data,extra={})=>fetch(origin+'/api/reviews',{method:'POST',headers:{...headers,Origin:origin,'Content-Type':'application/json',...extra},body:JSON.stringify(data)});
+  assert.equal((await post(d,{Origin:'https://untrusted.invalid'})).status,403);
+  assert.equal((await post({...d,reason:'x'.repeat(70000)})).status,413);
+  const r=await post(d);assert.equal(r.status,200);const saved=await r.json();assert.equal(saved.receipt.status,'review-recorded');assert.equal(saved.worklist.counts.deferred,1);
+  assert.equal((await post({...d,reason:'Concurrent edit'})).status,409);
+  assert.equal((await (await post(d)).json()).receipt.status,'already-recorded');
+  assert.equal(reviewWorklist(database).counts.reviewEvents,1);
+  await new Promise(ok=>server.close(ok));server=null;
+  const reopened=await startReviewServer(database);server=reopened.server;
+  assert.equal(reviewWorklist(database).counts.deferred,1);
+  assert.equal(reviewWorklist(database).publicationAllowed,false);
+  assert.equal((await fetch(reopened.origin+'/api/worklist',{headers})).status,403);
+ }finally{if(server)await new Promise(ok=>server.close(ok));rmSync(dir,{recursive:true,force:true})}
+});
