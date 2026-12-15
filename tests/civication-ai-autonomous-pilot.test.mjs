@@ -293,3 +293,42 @@ test('9D-10 54 separate host households and 54 guests settle all 108 accounts',(
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),54000);
 });
+
+test('9D-10 four-person dinner consumes four portions at the host only and respects room capacity',()=>{
+ const {c,profiles}=hostedFixture(),host='host:0',home='home:0',e=c.catalog['hosted:0'];
+ for(let i=1;i<=2;i++){
+  const id='extra:'+i,place='extra-home:'+i;
+  c.places[place]={opening:[[0,10080]],capacity:1};
+  c.agents[id]={...c.agents['guest:0'],placeId:place,homeId:place,memory:[]};
+  profiles[id]=JSON.parse(JSON.stringify(profiles['guest:0']));
+  e.hostedDinner.guestIds.push(id);profiles[host].hostingPolicy.invitedGuestIds.push(id);
+  c.routes.push({id:'extra-out:'+i,from:place,to:home,mode:'walk',minutes:10,costOre:500},{id:'extra-back:'+i,from:home,to:place,mode:'walk',minutes:10,costOre:500});
+ }
+ profiles[host].pantryPolicy.openingStock.grain=5;c.places[home].capacity=4;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1080);
+ assert.equal(t.calendar.bookings[0].members.length,4);
+ assert.equal(t.profiles[host].pantry.stock.grain,1);
+ assert.equal(consumedMem(t,host)[0].units.grain,4);
+ assert.ok(Object.keys(t.profiles).every(id=>hostedMem(t,id).length===1&&reconcileEconomy(t,id).ok));
+ c.places[home].capacity=3;
+ const u=advancePilot(startPilot(c,profiles,{synthetic:true}),1080);
+ assert.equal(u.calendar.bookings.length,0);assert.equal(u.profiles[host].pantry.stock.grain,5);
+});
+test('9D-10 hosted dinner occupies the regular daily dinner slot for both participants',()=>{
+ const {c,profiles}=hostedFixture();
+ c.catalog['guest-ordinary']={id:'guest-ordinary',kind:'meal',placeId:'guest-home:0',durationMinutes:30,priceOre:3000,relief:50,dailyMeal:{synthetic:true,slot:'dinner',setting:'home',foodTags:['grain']}};
+ c.catalog['host-ordinary']={id:'host-ordinary',kind:'meal',placeId:'home:0',durationMinutes:30,priceOre:0,relief:50,dailyMeal:{synthetic:true,slot:'dinner',setting:'home',foodTags:['grain']},pantryRecipe:{synthetic:true,units:{grain:1}},cookingRecipe:{synthetic:true,id:'ordinary-dinner',minimumSkill:10}};
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1260);
+ assert.equal(t.calendar.bookings.length,1);
+ assert.ok(Object.keys(t.profiles).every(id=>dailyMeals(t,id).length===1));
+});
+test('9D-10 expiry before shared dinner completion and a blocked participant prevent the invitation',()=>{
+ const {c,profiles}=hostedFixture(),host='host:0',guest='guest:0';
+ profiles[host].cookingPolicy.shelfLifeMinutes.grain=40;
+ const t=advancePilot(startPilot(c,profiles,{synthetic:true}),1080);
+ assert.equal(t.calendar.bookings.length,0);assert.equal(t.profiles[host].cooking.wastedUnits,3);
+ profiles[host].cookingPolicy.shelfLifeMinutes.grain=1440;
+ profiles[guest].socialPolicy={enabled:true,initiative:0,openness:0,threshold:1,receptivity:0,blockedIds:[host]};
+ const u=advancePilot(startPilot(c,profiles,{synthetic:true}),1080);
+ assert.equal(u.calendar.bookings.length,0);assert.equal(u.profiles[host].pantry.stock.grain,3);
+});
