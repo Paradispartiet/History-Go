@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
-import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners} from './social-psychology.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
@@ -488,6 +488,7 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
   if(l.status==='completed'&&food){if(e.kind==='grocery')d.completedShopping++;else d.completedMeals++;}
  }
  const customs=p.hostingPolicy?.autonomous?.weeklyTraditions===true?weeklyDinnerTraditions(s,actorId).filter(t=>s.profiles[t.partnerId]?.hostingPolicy?.autonomous?.weeklyTraditions===true):[];
+ const colleagueCustoms=weeklyColleagueTraditions(s,actorId);
  for(const d of days){
   d.activities.sort((a,b)=>a.start-b.start||cmp(a.bookingId,b.bookingId));
   if(!p.mealRhythm)continue;
@@ -495,7 +496,8 @@ export function gastronomicWeek(s,actorId,{week=Math.floor(s.calendar.minute/100
    const existing=d.activities.filter(e=>e.slot===slot);
    const status=existing.some(e=>e.status==='completed')?'completed':existing.some(e=>e.status==='active')?'active':existing.some(e=>e.status==='pending')?'reserved':d.day*1440+end<=now?'elapsed-unfilled':'possible';
    const traditions=slot==='dinner'&&status==='possible'?customs.filter(t=>t.weekday===d.weekday&&d.day>Math.floor(t.lastMinute/1440)).map(t=>({partnerId:t.partnerId,completedWeeks:t.completedWeeks,status:'possible-not-reserved'})):[];
-   d.mealWindows.push({slot,start:d.day*1440+begin,end:d.day*1440+end,status,preferredSetting:preferredMealSetting(p,slot,d.day),traditions});
+   const colleagueTraditions=slot==='dinner'&&status==='possible'?colleagueCustoms.filter(t=>d.day===Math.floor(t.lastMinute/1440)+7).map(t=>({partnerId:t.partnerId,completedWeeks:t.completedWeeks,status:'possible-not-reserved'})):[];
+   d.mealWindows.push({slot,start:d.day*1440+begin,end:d.day*1440+end,status,preferredSetting:preferredMealSetting(p,slot,d.day),traditions,...(colleagueTraditions.length?{colleagueTraditions}:{})});
   }
  }
  const totals=days.reduce((r,d)=>({spentOre:r.spentOre+d.spentOre,reservedOre:r.reservedOre+d.reservedOre,foodOre:r.foodOre+d.foodOre,transportOre:r.transportOre+d.transportOre,completedMeals:r.completedMeals+d.completedMeals,completedShopping:r.completedShopping+d.completedShopping}),{spentOre:0,reservedOre:0,foodOre:0,transportOre:0,completedMeals:0,completedShopping:0});
