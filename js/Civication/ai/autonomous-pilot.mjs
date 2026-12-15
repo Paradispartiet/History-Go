@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
-import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed} from './social-psychology.mjs';
+import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
 import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
@@ -370,6 +370,7 @@ function choose(s){
  settleFutureCulture(s,STEP);
  planFutureCulture(s,STEP);
  planHostedDinners(s,STEP);
+ planFamilySupport(s,STEP);
  planFamilyVisits(s,STEP);
  planGroups(s,STEP);
  planSocial(s,STEP);
@@ -426,6 +427,7 @@ function settle(s,target){
  observeSocial(s);
  observeCoworkers(s);
  observeFamilyVisits(s);
+ observeFamilySupport(s);
  observeGroups(s);
  observeEconomy(s);
  observeCareer(s);
@@ -451,7 +453,7 @@ export function advancePilot(state,target){
   // Settle introduction bookings when their final travel leg completes, so
   // replay across several group outings preserves the order of social memories.
   for(const b of s.calendar.bookings){
-   if(!(b.id.startsWith('["9d22-introduction",')||b.id.startsWith('["9d26-family",'))||b.status==='completed'||b.status==='cancelled')continue;
+   if(!(b.id.startsWith('["9d22-introduction",')||b.id.startsWith('["9d26-family",')||b.id.startsWith('["9d28-support",'))||b.status==='completed'||b.status==='cancelled')continue;
    const finish=Math.max(b.end,...s.calendar.legs.filter(l=>l.bookingId===b.id).map(l=>l.end));
    if(finish>s.calendar.minute&&finish<boundary)boundary=finish;
   }
@@ -527,7 +529,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
  if(!own(w.agents,actorId)||w.agents[actorId].kind!=='npc'||!int(week)||!int((week+1)*10080))throw Error('Invalid social week');
  const from=week*10080,to=from+10080;
  if(w.archive&&from<w.archive.throughMinute)throw Error('Restore archived calendar history before reviewing this week');
- const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],tentative:[],occupiedMinutes:0,socialMinutes:0,familyMinutes:0,workMinutes:0,restMinutes:0,travelMinutes:0,unallocatedMinutes:1440,spentOre:0,reservedOre:0}));
+ const days=Array.from({length:7},(_,i)=>({day:week*7+i,weekday:i,activities:[],tentative:[],occupiedMinutes:0,socialMinutes:0,familyMinutes:0,careGivenMinutes:0,careReceivedMinutes:0,workMinutes:0,restMinutes:0,travelMinutes:0,unallocatedMinutes:1440,spentOre:0,reservedOre:0}));
  const bookings=new Map(w.bookings.map(b=>[b.id,b]));
  const people=new Map();
  function person(id){
@@ -535,7 +537,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
   return people.get(id);
  }
  function context(id,kind){const p=person(id);if(!p.contexts.includes(kind))p.contexts.push(kind);return p;}
- const socialKinds=new Set(['social','group','culture','culture-meal','hosted-dinner','meal','family-visit']);
+ const socialKinds=new Set(['social','group','culture','culture-meal','hosted-dinner','meal','family-visit','family-support']);
  for(const l of w.legs){
   if(l.actorId!==actorId||l.status==='cancelled'||l.start>=to||l.end<=from)continue;
   const b=bookings.get(l.bookingId),e=b&&w.catalog[b.eventId];
@@ -549,7 +551,11 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
    else if(e.kind==='rest'||e.kind==='work-break')day.restMinutes+=minutes;
    if(social){
     day.socialMinutes+=minutes;
-    if(e.kind==='family-visit'||e.kind==='hosted-dinner'&&e.hostedDinner?.familyDinner?.synthetic===true)day.familyMinutes+=minutes;
+    if(e.kind==='family-support'){
+     if(e.familySupport?.helperId===actorId)day.careGivenMinutes+=minutes;
+     else if(e.familySupport?.recipientId===actorId)day.careReceivedMinutes+=minutes;
+    }
+    if(e.kind==='family-support'||e.kind==='family-visit'||e.kind==='hosted-dinner'&&e.hostedDinner?.familyDinner?.synthetic===true)day.familyMinutes+=minutes;
     for(const id of participants){const p=context(id,e.kind);if(l.status==='completed')p.completedSharedMinutes+=minutes;else p.bookedSharedMinutes+=minutes;}
    }
    const priceOre=start===l.start?l.priceOre:0;
@@ -573,7 +579,7 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
   if(day.occupiedMinutes>1440||!int(day.occupiedMinutes))throw Error('Overlapping personal calendar');
   day.unallocatedMinutes=1440-day.occupiedMinutes;
  }
- const keys=['occupiedMinutes','socialMinutes','familyMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
+ const keys=['occupiedMinutes','socialMinutes','familyMinutes','careGivenMinutes','careReceivedMinutes','workMinutes','restMinutes','travelMinutes','unallocatedMinutes','spentOre','reservedOre'];
  const totals=Object.fromEntries(keys.map(k=>[k,days.reduce((n,d)=>n+d[k],0)]));
  if(!Object.values(totals).every(int))throw Error('Unsafe social week totals');
  return {synthetic:true,actorId,week,asOfMinute:now,days,network,family:familyNetwork(s,actorId),totals,scope:'calendar-derived time and personal debits; unallocated time is not inferred to be solitude; tentative invitations are not bookings'};
