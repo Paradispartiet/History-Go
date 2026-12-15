@@ -928,3 +928,71 @@ test('9D-18 108 commuting households independently reconcile stock, work and foo
  assert.equal(t.calendar.legs.filter(l=>l.type!=='event').length,324);
  assert.ok(ids.every(id=>t.profiles[id].pantry.stock.grain===2&&reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).earnedOre===110000&&reconcileEconomy(t,id).spentOre===11500));
 });
+
+function coworkerFixture(count=2,mutate=()=>{}){
+ return afterWorkFixture(count,(c,profiles)=>{
+  c.catalog['colleague-dinner']={id:'colleague-dinner',kind:'culture-meal',placeId:'restaurant',durationMinutes:45,priceOre:0,relief:50,syntheticAdmission:true,syntheticExactPrice:true,colleagueDinner:{synthetic:true},syntheticMenu:[
+   {id:'fish',name:'Fish',priceOre:6000,foodTags:['fish'],syntheticExactPrice:true},
+   {id:'grain',name:'Grain',priceOre:4000,foodTags:['grain'],syntheticExactPrice:true}]};
+  Object.entries(profiles).forEach(([id,p],i)=>{
+   delete p.economyPolicy.work.afterWork;
+   p.socialPolicy={enabled:true,initiative:1,openness:1,threshold:.1,receptivity:1,blockedIds:[],workplace:{synthetic:true,teamId:'team:'+Math.floor(i/2),dinnerEventIds:['colleague-dinner']}};
+   p.mealRhythm.preferredTags=[i%2?'fish':'grain'];
+   c.agents[id].balanceOre=100000;
+  });
+  mutate(c,profiles);
+ });
+}
+const coworkerMeals=s=>s.calendar.bookings.filter(b=>b.eventId==='colleague-dinner');
+test('9D-19 coworker acquaintance requires completed overlapping shifts and shared team',()=>{
+ const s=coworkerFixture(4),a=advancePilot(s,650),b=advancePilot(s,760);
+ assert.equal(relationship(a,'npc:0','npc:1').days,0);
+ assert.equal(relationship(b,'npc:0','npc:1').days,1);
+ assert.equal(relationship(b,'npc:0','npc:2').days,0);
+ assert.equal(coworkerMeals(b).length,0);
+});
+test('9D-19 familiar coworkers travel together after the next shift and choose individual dishes',()=>{
+ const s=advancePilot(coworkerFixture(),1440),t=advancePilot(s,2700);
+ const b=coworkerMeals(t);assert.equal(b.length,1);assert.equal(b[0].status,'completed');
+ const legs=t.calendar.legs.filter(l=>l.bookingId===b[0].id&&l.type==='event');
+ assert.deepEqual(legs.map(l=>[l.actorId,l.dish.id,l.priceOre]),[['npc:0','grain',4000],['npc:1','fish',6000]]);
+ assert.ok(b[0].members.every(id=>dailyMeals(t,id).filter(m=>m.day===1&&m.slot==='dinner').length===1&&reconcileEconomy(t,id).earnedOre===220000&&reconcileEconomy(t,id).ok));
+ assert.equal(t.calendar.legs.filter(l=>l.bookingId===b[0].id&&l.type!=='event').length,4);
+ assert.ok(t.social.edges[JSON.stringify(['npc:0','npc:1'])].events.some(e=>e.kind==='colleague-dinner'));
+});
+test('9D-19 refusal, blocking and separate teams prevent shared dinner',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].socialPolicy.threshold=1;},
+  (_c,p)=>{p['npc:1'].socialPolicy.blockedIds=['npc:0'];},
+  (_c,p)=>{p['npc:1'].socialPolicy.workplace.teamId='other';}
+ ]){
+  const t=advancePilot(advancePilot(coworkerFixture(2,mutate),1440),2700);
+  assert.equal(coworkerMeals(t).length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-19 unaffordable dish or insufficient restaurant capacity retains both home journeys',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:1'].mealRhythm.maxOutsideMealOre=4000;},
+  c=>{c.places.restaurant.capacity=1;}
+ ]){
+  const t=advancePilot(advancePilot(coworkerFixture(2,mutate),1440),2700);
+  assert.equal(coworkerMeals(t).length,0);
+  assert.equal(t.calendar.legs.filter(l=>l.from==='office'&&l.to==='home'&&l.start>=1440).length,2);
+  assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-19 save during second-day meal or return preserves calendar and directional evidence',()=>{
+ const s=advancePilot(coworkerFixture(),1440),a=advancePilot(s,2700);
+ for(const minute of [2405,2430,2470]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),2700);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(a.social,b.social);
+ }
+});
+test('9D-19 108 workers in 54 explicit teams complete 54 shared dinners with distinct bills',()=>{
+ const t=advancePilot(advancePilot(coworkerFixture(108),1440),2700),ids=Object.keys(t.profiles);
+ assert.equal(coworkerMeals(t).filter(b=>b.status==='completed').length,54);
+ assert.equal(t.calendar.legs.filter(l=>l.type==='event'&&l.bookingId.startsWith('["9d19-colleague-dinner",')).length,108);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&reconcileEconomy(t,id).earnedOre===220000));
+ assert.equal(Object.keys(t.social.edges).length,108);
+});
