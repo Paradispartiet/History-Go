@@ -5000,5 +5000,910 @@
     },
     "calendarPolicy": "Separate distinct event sessions even for the same artist/date; doors are not concert start; no inferred duration; ticket fees excluded; revalidate before publication; historical advertisement is not evidence of completion.",
     "next": "Resolve canonical identities, asset rights and bytes, Knowledge deduplication, and event schema mapping; consolidated production tests at end."
+  },
+  "phase153": {
+    "date": "2026-12-15",
+    "status": "knowledge_lexical_triage_and_asset_provenance_saved",
+    "concurrency": {
+      "readBaseBlob": "7e5967dd2e162b98512a696c7efc8ed18921ff9d",
+      "decision": "Preserve parallel phase152 and its calendar/artist candidates; append phase153 only."
+    },
+    "knowledgeAudit": {
+      "path": "data/knowledge/knowledge_units.generated.json",
+      "sha": "e9c03c09fd8aea1fed04ce84f7a1b1ce1c4b07ee",
+      "total": 11793,
+      "musicCount": 508,
+      "poolCount": 513,
+      "claimCount": 101,
+      "comparisonCount": 51813,
+      "method": "Normalized word overlap Jaccard; top 3 with >=2 shared tokens and score >=0.15. No semantic equivalence inferred; no new IDs allocated.",
+      "comparisons": [
+        {
+          "claimCandidateId": "pt_recovery_c01",
+          "candidates": [
+            {
+              "id": "ku_by_olaf_ryes_plass_15",
+              "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+              "overlap": [
+                "olaf",
+                "ryes",
+                "plass"
+              ],
+              "score": 0.429
+            },
+            {
+              "id": "ku_musikk_rockefeller_b_r_forstas__a8a3e88569",
+              "claim": "Sentrum Scene ligger på Arbeidersamfunnets plass og drives av Auditorium AS, men holder ikke til i den samme bygningen som Rockefeller og John Dee.",
+              "overlap": [
+                "bygningen",
+                "ligger",
+                "plass"
+              ],
+              "score": 0.176
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c02",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c03",
+          "candidates": [
+            {
+              "id": "ku_musikk_dj_en_og_produsenten_jon_b30d315e56",
+              "claim": "DJ-en og produsenten Jon Rundell stod bak The Villas omtale i The Guardian.",
+              "overlap": [
+                "stod",
+                "bak"
+              ],
+              "score": 0.154
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c04",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c05",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c06",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c07",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c08",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c09",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c10",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c11",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c12",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c13",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c14",
+          "candidates": [
+            {
+              "id": "ku_musikk_john_dee_ligger_i_kjelle_04ac27bd4f",
+              "claim": "John Dee ligger i kjelleren til Rockefeller, som holder til i det tidligere Torggata Bad.",
+              "overlap": [
+                "ligger",
+                "tidligere"
+              ],
+              "score": 0.182
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c15",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c16",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c17",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c18",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c19",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c20",
+          "candidates": [
+            {
+              "id": "ku_musikk_i_jubileumsreportasjen_s_4e28b358e9",
+              "claim": "I jubileumsreportasjen står Ole Øvstedal oppført som barsjef.",
+              "overlap": [
+                "står",
+                "oppført"
+              ],
+              "score": 0.182
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c21",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c22",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c23",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c24",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c25",
+          "candidates": [
+            {
+              "id": "ku_by_olaf_ryes_plass_15",
+              "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+              "overlap": [
+                "olaf",
+                "ryes",
+                "plass"
+              ],
+              "score": 0.333
+            },
+            {
+              "id": "ku_musikk_sentrum_scene_videref_re_acbfe8bb16",
+              "claim": "Sentrum Scene viderefører tidligere Sentrum kino ved Arbeidersamfunnets plass.",
+              "overlap": [
+                "kino",
+                "plass"
+              ],
+              "score": 0.167
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c26",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c27",
+          "candidates": [
+            {
+              "id": "ku_musikk_rockefellers_egen_john_d_889e4427eb",
+              "claim": "Rockefellers egen John Dee-side oppgir kapasitet på 500 stående publikummere.",
+              "overlap": [
+                "kapasitet",
+                "500",
+                "stående",
+                "publikummere"
+              ],
+              "score": 0.444
+            },
+            {
+              "id": "ku_musikk_torggata_gateforening_op_b3f9213a2a",
+              "claim": "Rockefeller oppgir at John Dee har kapasitet til 500 publikummere og egen inngang fra Mariboes gate 5A.",
+              "overlap": [
+                "kapasitet",
+                "500",
+                "publikummere"
+              ],
+              "score": 0.273
+            },
+            {
+              "id": "ku_musikk_rockefellers_egen_side_o_6199459639",
+              "claim": "Rockefellers egen side oppgir kapasitet på 1750 publikummere.",
+              "overlap": [
+                "kapasitet",
+                "publikummere"
+              ],
+              "score": 0.25
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c28",
+          "candidates": [
+            {
+              "id": "ku_musikk_rockefellers_egen_utleie_4b245d7b24",
+              "claim": "Rockefellers egen utleieside beskriver et bredt program med blant annet standup, podkaster, film og litteraturkvelder.",
+              "overlap": [
+                "beskriver",
+                "program",
+                "blant",
+                "annet",
+                "standup"
+              ],
+              "score": 0.25
+            },
+            {
+              "id": "ku_musikk_i_jubileumsintervjuet_ne_a00e254a0b",
+              "claim": "I jubileumsintervjuet nevnte Sand blant annet metal og noise i sitt bookingsyn.",
+              "overlap": [
+                "blant",
+                "annet",
+                "metal"
+              ],
+              "score": 0.158
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c29",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c30",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c31",
+          "candidates": [
+            {
+              "id": "ku_musikk_ombruken_av_bygningen_gj_0996384b00",
+              "claim": "Ombruken av bygningen gjorde et eldre industrirom til scene for konserter, klubbkvelder og publikum.",
+              "overlap": [
+                "publikum",
+                "konserter"
+              ],
+              "score": 0.154
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c32",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c33",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c34",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c35",
+          "candidates": [
+            {
+              "id": "ku_musikk_rockefellers_egen_john_d_9de52c27b7",
+              "claim": "Rockefellers egen John Dee-side oppgir kapasitet på 200 sittende publikummere.",
+              "overlap": [
+                "sittende",
+                "publikummere"
+              ],
+              "score": 0.167
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c36",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c37",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c38",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c39",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c40",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c41",
+          "candidates": [
+            {
+              "id": "ku_musikk_rockefellers_egen_side_o_6199459639",
+              "claim": "Rockefellers egen side oppgir kapasitet på 1750 publikummere.",
+              "overlap": [
+                "kapasitet",
+                "publikummere"
+              ],
+              "score": 0.25
+            },
+            {
+              "id": "ku_musikk_rockefeller_er_hovedscen_b6d7c7a1df",
+              "claim": "Rockefeller er hovedscenen i det gamle bassengrommet, med kapasitet til 1 300 publikummere.",
+              "overlap": [
+                "kapasitet",
+                "publikummere"
+              ],
+              "score": 0.222
+            },
+            {
+              "id": "ku_musikk_rockefellers_egen_john_d_889e4427eb",
+              "claim": "Rockefellers egen John Dee-side oppgir kapasitet på 500 stående publikummere.",
+              "overlap": [
+                "kapasitet",
+                "publikummere"
+              ],
+              "score": 0.182
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c42",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c43",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c44",
+          "candidates": [
+            {
+              "id": "ku_musikk_aftenposten_dokumenterer_c424f9f531",
+              "claim": "Aftenposten dokumenterer at The Villa stengte i 2010.",
+              "overlap": [
+                "dokumenterer",
+                "the"
+              ],
+              "score": 0.182
+            },
+            {
+              "id": "ku_musikk_en_reportasje_fra_februa_3a9bd2b4fa",
+              "claim": "En reportasje fra februar 2017 dokumenterer det fysiske anlegget på Langkaia.",
+              "overlap": [
+                "dokumenterer",
+                "2017"
+              ],
+              "score": 0.167
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c45",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c46",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c47",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c48",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c49",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c50",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c51",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c52",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c53",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c54",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c55",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c56",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c57",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c58",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c59",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c60",
+          "candidates": [
+            {
+              "id": "ku_by_olaf_ryes_plass_15",
+              "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+              "overlap": [
+                "olaf",
+                "ryes",
+                "plass"
+              ],
+              "score": 0.333
+            },
+            {
+              "id": "ku_musikk_sentrum_scene_videref_re_acbfe8bb16",
+              "claim": "Sentrum Scene viderefører tidligere Sentrum kino ved Arbeidersamfunnets plass.",
+              "overlap": [
+                "kino",
+                "plass"
+              ],
+              "score": 0.167
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c61",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c62",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c63",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c64",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c65",
+          "candidates": [
+            {
+              "id": "ku_musikk_place_filen_kobler_john__1a5f2f8214",
+              "claim": "Ballades jubileumsintervju fra 2007 nevner Queens of the Stone Age blant navnene som hadde spilt på John Dee før et større gjennombrudd.",
+              "overlap": [
+                "nevner",
+                "blant",
+                "spilt"
+              ],
+              "score": 0.158
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c66",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c67",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c68",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c69",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c70",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c71",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c72",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c73",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c74",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c75",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c76",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c77",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c78",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c79",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c80",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c81",
+          "candidates": [
+            {
+              "id": "ku_musikk_bla_apnet_i_en_tidligere_12014c9c80",
+              "claim": "Blå åpnet i en tidligere fabrikkbygning fra 1913 ved Akerselva.",
+              "overlap": [
+                "åpnet",
+                "tidligere"
+              ],
+              "score": 0.182
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c82",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c83",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c84",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c85",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c86",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c87",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c88",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c89",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c90",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c91",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c92",
+          "candidates": [
+            {
+              "id": "ku_musikk_publikumsomradene_kan_br_2df05e0a01",
+              "claim": "Publikumsområdene kan brukes til både stående og sittende arrangementer.",
+              "overlap": [
+                "sittende",
+                "stående"
+              ],
+              "score": 0.154
+            },
+            {
+              "id": "ku_musikk_sentrum_scene_kan_innred_7826fb1c2a",
+              "claim": "Sentrum Scene kan innredes for både stående og sittende publikum.",
+              "overlap": [
+                "sittende",
+                "stående"
+              ],
+              "score": 0.154
+            }
+          ],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c93",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c94",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c95",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c96",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c97",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c98",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c99",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c100",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        },
+        {
+          "claimCandidateId": "pt_recovery_c101",
+          "candidates": [],
+          "disposition": "lexical_triage_only"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "id": "ku_by_olaf_ryes_plass_15",
+          "claim": "Parkteatrets primærside oppgir Olaf Ryes plass 11.",
+          "quizRefs": [
+            "by_olaf_ryes_plass_set_3_q1"
+          ],
+          "relation": "c01 address core equivalent"
+        },
+        {
+          "id": "ku_by_olaf_ryes_plass_16",
+          "claim": "Parkteatret daterer kinohistorien i huset til 1907.",
+          "quizRefs": [
+            "by_olaf_ryes_plass_set_3_q2"
+          ],
+          "relation": "c02 dating overlap"
+        },
+        {
+          "id": "ku_by_parkteatret_hadde_et_lan_34683f93df",
+          "claim": "Parkteatret hadde et langt liv som kino og var ifølge SNL områdets siste gamle kino før det ble nedlagt i 1991.",
+          "quizRefs": [
+            "by_grunerlokka_set_3_q6"
+          ],
+          "relation": "c08 closure embedded in compound claim"
+        }
+      ],
+      "musicSupplement": "No dedicated music subject file found; 508 music units in main register. Supplemental subject files from phase147 not rerun in this phase."
+    },
+    "existingAssets": [
+      {
+        "target": "brand:parkteatret",
+        "path": "bilder/kort/brands/parkteatret.webp",
+        "gitBlobSha": "21eef8fbcd3f32e2d0958b459802ae6eb59ffd05",
+        "bytes": 3210,
+        "status": "main tree existence verified, bytes not inspected"
+      },
+      {
+        "target": "person:ludvig_holberg",
+        "path": "bilder/kort/people/ludvig_holberg.webp",
+        "gitBlobSha": "770b5f086a185f671d2492dd86df6daffd3cd39d",
+        "bytes": 562502,
+        "status": "main tree existence verified; place relation held pending archive readback"
+      }
+    ],
+    "imageSourceCandidates": [
+      {
+        "target": "landscape",
+        "source": "https://commons.wikimedia.org/wiki/File:Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
+        "author": "Helge Høifødt",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "dimensions": [
+          5568,
+          3712
+        ],
+        "date": "2020-04-22",
+        "status": "source_page_readback_verified_original_not_imported"
+      },
+      {
+        "target": "independent_frontImage_source_candidate",
+        "source": "https://commons.wikimedia.org/wiki/File:Parkteatret-oslo.jpg",
+        "author": "GAD",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dimensions": [
+          700,
+          467
+        ],
+        "date": "2008-12-08 as summary; upload history says 2007-12-22, conflict unresolved",
+        "status": "independent landscape source; insufficient portrait resolution and date discrepancy; not approved"
+      },
+      {
+        "target": "person:cliff_a_moustache",
+        "source": "https://commons.wikimedia.org/wiki/File:Portrett_av_Cliff_A._Moustache_-_ca._1990_-_kunstnerisk_leder_av_Nordic_Black_Theatre_-_Oslo_byarkiv_-_A-10419Ua0079001_(cropped).jpg",
+        "author": "Unknown photographer; Oslo byarkiv/Nordic Black Theatre A-10419/Ua/0079/001; crop Anne-Sophie Ofrim",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dimensions": [
+          738,
+          724
+        ],
+        "date": "ca. 1990",
+        "status": "license page readback; original bytes and portrait suitability pending"
+      },
+      {
+        "target": "object:Shure SM58",
+        "source": "https://commons.wikimedia.org/wiki/File:Shure_SM58.jpg",
+        "author": "Iain Fergusson; derivative Binksternet",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          469,
+          1351
+        ],
+        "status": "source page verified; model reference only, not photograph of Parkteatret's own microphones; original bytes not imported"
+      },
+      {
+        "target": "then_now_historical_candidate",
+        "source": "https://commons.wikimedia.org/wiki/File:Oslo,_Gr%C3%BCnerl%C3%B8kka_-_no-nb_digifoto_20151113_00220_NB_MIT_FNR_12824.jpg",
+        "author": "Unknown; Nasjonalbiblioteket NB MIT FNR 12824",
+        "license": "Commons states public domain in Norway",
+        "dimensions": [
+          6880,
+          5000
+        ],
+        "date": "unknown; upload log mentions 1953",
+        "status": "hold: verify image actually depicts venue, archive date and rights before use"
+      }
+    ],
+    "rejectedModelImages": [
+      {
+        "target": "grandMA2 ultra-light",
+        "source": "https://commons.wikimedia.org/wiki/File:GrandMA2_Full_Size.png",
+        "reason": "Full Size is different console model; not usable as exact model photo"
+      },
+      {
+        "target": "Nord Stage 88EX",
+        "source": "https://commons.wikimedia.org/wiki/File:Nord_Stage_88_controllers_%26_the_Autumn_Film_set_list..jpg",
+        "reason": "Different or unverified generation; no exact model claim"
+      }
+    ],
+    "imageStatus": {
+      "newBinaryFiles": 0,
+      "originalBytesVerified": 0,
+      "portraitApproved": false,
+      "quizCardApproved": false,
+      "thenNowApproved": false
+    },
+    "next": "Resolve actual portrait and archive photo, model-specific object assets, manually review lexical candidates and quiz migration; no runtime activation."
   }
 }
