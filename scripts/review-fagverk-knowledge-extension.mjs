@@ -19,7 +19,7 @@ function validateDecision(x,extension){
  if(x.decision==='recommend-for-further-review')assert(categories.every(k=>x.checks[k]==='reviewer-reports-checked')&&extension.products.find(p=>p.id===x.productId).disposition==='proposed-extension','Unresolved checks or held product');
  return x;
 }
-function load(db){
+export function loadReviewRegister(db){
  const {rows,head}=verifyRows(db);
  const packages=rows.map(r=>({sequence:r.seq,extension:JSON.parse(r.extension_json),receipt:JSON.parse(r.receipt_json)}));
  const map=new Map(packages.map(p=>[p.extension.extensionDigest,p]));
@@ -44,7 +44,7 @@ export function reviewWorklist(database){
  const db=new DatabaseSync(database,{readOnly:true});
  try{
   db.exec('BEGIN');
-  const s=load(db),packages=s.packages.map(({sequence,extension:e})=>({sequence,extensionId:e.extensionId,extensionDigest:e.extensionDigest,title:e.title||e.extensionId,target:e.base,products:e.products.map(p=>({id:p.id,kind:p.kind,content:p.content,disposition:p.disposition,reason:p.reason,sourceEvidence:p.content.proposalIds.map(id=>e.evidence.find(x=>x.proposalId===id)),latestReview:s.latest.get(e.extensionDigest+':'+p.id)||null,expectedPrevious:s.latest.get(e.extensionDigest+':'+p.id)?.eventDigest||ZERO,reviewStatus:s.latest.get(e.extensionDigest+':'+p.id)?.decision||'pending'}))}));
+  const s=loadReviewRegister(db),packages=s.packages.map(({sequence,extension:e})=>({sequence,extensionId:e.extensionId,extensionDigest:e.extensionDigest,title:e.title||e.extensionId,target:e.base,products:e.products.map(p=>({id:p.id,kind:p.kind,content:p.content,disposition:p.disposition,reason:p.reason,sourceEvidence:p.content.proposalIds.map(id=>e.evidence.find(x=>x.proposalId===id)),latestReview:s.latest.get(e.extensionDigest+':'+p.id)||null,expectedPrevious:s.latest.get(e.extensionDigest+':'+p.id)?.eventDigest||ZERO,reviewStatus:s.latest.get(e.extensionDigest+':'+p.id)?.decision||'pending'}))}));
   const items=packages.flatMap(p=>p.products),counts={packages:packages.length,products:items.length,pending:items.filter(p=>p.reviewStatus==='pending').length,needsRevision:items.filter(p=>p.reviewStatus==='needs-revision').length,deferred:items.filter(p=>p.reviewStatus==='defer').length,recommendedForFurtherReview:items.filter(p=>p.reviewStatus==='recommend-for-further-review').length,rejected:items.filter(p=>p.reviewStatus==='reject').length,reviewEvents:s.events.length,publicationReady:0};
   db.exec('COMMIT');
   return {version:48,mode:'editorial-worklist-not-publication-approval',receiptHead:s.receiptHead,reviewHead:s.reviewHead,counts,packages,reviewerIdentityVerified:false,independentApprovals:0,publicationAllowed:false,runtimeAllowed:false};
@@ -59,7 +59,7 @@ export function recordReview(database,decision){
   db.exec('PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL; BEGIN IMMEDIATE');
   try{
    db.exec('CREATE TABLE IF NOT EXISTS editorial_reviews(seq INTEGER PRIMARY KEY,previous TEXT NOT NULL,event_digest TEXT NOT NULL UNIQUE,decision_digest TEXT NOT NULL UNIQUE,decision_json TEXT NOT NULL)');
-   const s=load(db),p=s.map.get(decision?.extensionDigest);
+   const s=loadReviewRegister(db),p=s.map.get(decision?.extensionDigest);
    assert(p,'Unknown received extension');
    validateDecision(decision,p.extension);
    const digest=hash(decision),existing=s.events.find(e=>e.decision_digest===digest);
