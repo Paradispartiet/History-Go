@@ -1,0 +1,57 @@
+{
+  "schema": "fish-pulse-2-freshwater-integration-v1",
+  "status": "branch_integration_pending_ci",
+  "species": [
+    {
+      "id": "emne_fauna_krokle",
+      "latin": "Osmerus eperlanus",
+      "taxon_id": 26159
+    },
+    {
+      "id": "emne_fauna_lake",
+      "latin": "Lota lota",
+      "taxon_id": 26265
+    }
+  ],
+  "place_id": "noklevann",
+  "source_url": "https://www.ofa.no/sak/utlansbat-i-noklevann/",
+  "quiz_candidates": [
+    {
+      "proposed_id": "quiz_fauna_krokle",
+      "art_id": "emne_fauna_krokle",
+      "question": "Hvilken rolle har krøkle ofte i innsjøenes næringsnett?",
+      "options": [
+        "Byttefisk for større rovfisk",
+        "Nedbryter av dødt trevirke",
+        "Fotosyntetiserende produsent"
+      ],
+      "correct_index": 0,
+      "source_url": "https://snl.no/kr%C3%B8kle"
+    },
+    {
+      "proposed_id": "quiz_fauna_lake",
+      "art_id": "emne_fauna_lake",
+      "question": "Hva er spesielt med lake blant torskefiskene?",
+      "options": [
+        "Den har begge øynene på samme side",
+        "Den lever i ferskvann",
+        "Den mangler alle finner"
+      ],
+      "correct_index": 1,
+      "source_url": "https://snl.no/lake_-_fiskeart"
+    }
+  ],
+  "counts": {
+    "new_species": 2,
+    "new_place_links": 2,
+    "quiz_drafts": 2,
+    "pulse_2_integrated": 2,
+    "pulse_2_remaining": 23,
+    "approved_images_added": 0
+  },
+  "limitations": [
+    "Quiz drafts are not yet wired to runtime.",
+    "No new approved artwork.",
+    "Full CI and latest-main reconciliation pending."
+  ]
+}

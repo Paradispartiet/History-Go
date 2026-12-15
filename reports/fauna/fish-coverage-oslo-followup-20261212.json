@@ -1,0 +1,101 @@
+{
+  "schema": "fish-coverage-followup-v1",
+  "date": "2026-12-12",
+  "parent": "reports/fauna/fish-coverage-oslo-20261212.json",
+  "status": "candidate_only",
+  "canonical_scan": {
+    "files": [
+      "artsdatabanken_oslo_fauna.json",
+      "extra_missing_fauna_ids.json",
+      "fisk_etne.json",
+      "marine_akrafjorden_batch_1.json",
+      "marine_akrafjorden_batch_2.json",
+      "marine_akrafjorden_batch_3.json",
+      "marine_akrafjorden_batch_4.json",
+      "marine_akrafjorden_batch_5.json",
+      "marine_akrafjorden_batch_6.json",
+      "marine_akrafjorden_batch_7.json",
+      "marine_akrafjorden_batch_8.json",
+      "marine_akrafjorden_batch_9.json",
+      "marine_akrafjorden_batch_10.json",
+      "marine_akrafjorden_batch_11.json"
+    ],
+    "target_scientific_names": 17,
+    "exact_latin_matches": 0,
+    "remaining_manifest_files": 14,
+    "limitations": "Exact scientific-name matching only; alias and remaining manifest checks required."
+  },
+  "source_recheck": {
+    "trawl": {
+      "url": "https://indreoslofjord.no/nyhet/fiskesamfunn-indre-oslofjord-toktrapport-mai-2026/",
+      "date": "2026-05-04",
+      "confirmed_species": 12
+    },
+    "ofa": {
+      "url": "https://www.ofa.no/sak/utlan-av-utstyr-til-isfiske/",
+      "confirmed_bogstadvannet_species": 6
+    },
+    "akerselva": {
+      "url": "https://www.ofa.no/generelle-fiskeregler/fiskeregler-for-akerselva/",
+      "confirmed_species": 2
+    },
+    "strandnot": {
+      "url": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2023-13",
+      "survey_year": 2022,
+      "confirmed_original_current_catch_species": 5,
+      "confirmed_historical_species": 1
+    }
+  },
+  "additional_evidence": [
+    {
+      "location": "Østernvann",
+      "source": "ofa",
+      "species": [
+        "Salmo trutta",
+        "Perca fluviatilis",
+        "Esox lucius",
+        "Rutilus rutilus"
+      ]
+    },
+    {
+      "location": "Øvresetertjern",
+      "source": "ofa",
+      "species": [
+        "Salmo trutta",
+        "Perca fluviatilis",
+        "Carassius carassius"
+      ]
+    },
+    {
+      "location": "Indre Oslofjord",
+      "source": "strandnot",
+      "survey_year": 2022,
+      "species": [
+        "Merlangius merlangus",
+        "Sprattus sprattus",
+        "Pleuronectes platessa",
+        "Salmo trutta"
+      ]
+    }
+  ],
+  "taxonomy_note": {
+    "name": "Sølvtorsk",
+    "official_norwegian_catalog": "Gadiculus argenteus",
+    "source": "https://artsdatabanken.no/arter/takson/26273",
+    "alternative": "Gadiculus thori",
+    "alternative_source": "https://snl.no/s%C3%B8lvtorsk",
+    "action": "Retain source taxon concept pending identification; no duplicate species card or narrow-sense claim."
+  },
+  "counts": {
+    "additional_location_evidence_rows": 11,
+    "additional_distinct_species_candidates": 1,
+    "activated_species": 0,
+    "activated_links": 0,
+    "approved_images_added": 0
+  },
+  "activation_blockers": [
+    "Confirm canonical place IDs and existing relations; do not attach region-level catches to arbitrary shoreline points.",
+    "Check Carassius carassius against full canonical inventory.",
+    "Complete remaining manifest and parallel-branch checks."
+  ]
+}
