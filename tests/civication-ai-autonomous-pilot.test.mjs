@@ -4186,3 +4186,41 @@ test('9D-51B new business appears in real observations without backdated invento
  assert.equal(b.enterpriseResults.find(x=>x.businessId==='new-store').operatingResultOre,4000);
  assert.equal(b.enterpriseResults.find(x=>x.businessId==='new-store').formationExpenseOre,15000);
 });
+
+import {enableProductionResponse,productionResponseReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const responseTerms=(overrides={})=>({synthetic:true,accepted:true,businessId:'reuse-store',productId:'repaired-kit',periodDays:1,coverPeriods:1,bootstrapUnits:1,minimumStockUnits:0,maximumStockUnits:1,maximumProductionUnits:1,...overrides});
+test('9D-51C production admission counts pending output and caps new funded work',()=>{
+ const s=productionFixture(),before=JSON.stringify(s),t=enableProductionResponse(s,responseTerms()),a=advanceTo(t,9001),r=productionResponseReview(a,'reuse-store').products[0];
+ assert.equal(r.pendingProductionUnits,1);assert.equal(r.committedProductionUnits,1);assert.equal(r.allowNextBlock,false);
+ const u=advanceTo(a,10080),b=businessEconomyReview(u,'reuse-store'),p=productionResponseReview(u,'reuse-store').products[0];
+ assert.equal(b.production[0].produced,1);assert.equal(b.production[0].sold,1);assert.equal(b.payroll.paidWageOre,12000);
+ assert.equal(p.committedProductionUnits,1);assert.equal(p.reason,'period-capacity');assert.equal(JSON.stringify(s),before);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+ const next=advanceTo(u,10440),q=productionResponseReview(next,'reuse-store').products[0];
+ assert.equal(q.observed,true);assert.equal(q.priorRetailUnits,1);assert.equal(q.targetStockUnits,1);assert.equal(q.committedProductionUnits,0);assert.equal(q.allowNextBlock,true);
+});
+test('9D-51C absent completed demand reduces target without cancelling existing work or employment',()=>{
+ const s=productionFixture(4,(_c,p)=>{for(const q of Object.values(p))delete q.businessDemand;}),a=advanceTo(s,9001),before=JSON.stringify(a);
+ const t=enableProductionResponse(a,responseTerms()),r=productionResponseReview(t,'reuse-store').products[0];
+ assert.equal(r.pendingProductionUnits,2);assert.equal(r.allowNextBlock,false);assert.equal(r.committedProductionUnits,0);
+ const u=advanceTo(t,10440),q=productionResponseReview(u,'reuse-store').products[0];
+ assert.equal(q.priorSalesUnits,0);assert.equal(q.targetStockUnits,0);assert.equal(q.availableUnits,2);assert.equal(q.allowNextBlock,false);
+ assert.equal(businessEconomyReview(u,'reuse-store').payroll.paidWageOre,24000);
+ assert.equal(u.businessEmployees.length,2);assert.equal(JSON.stringify(a),before);
+ assert.deepEqual(productionResponseReview(JSON.parse(JSON.stringify(u)),'reuse-store'),productionResponseReview(u,'reuse-store'));
+});
+test('9D-51C production response measures real wholesale demand separately from retail in 108-person chain',()=>{
+ const s=supplyChainFixture(108),a=enableProductionResponse(s,responseTerms({businessId:'supplier',productId:'raw-material',bootstrapUnits:27,maximumStockUnits:27,maximumProductionUnits:27})),b=enableProductionResponse(a,responseTerms({bootstrapUnits:27,maximumStockUnits:27,maximumProductionUnits:27}));
+ const t=advanceTo(b,10440),r=productionResponseReview(t,'supplier').products[0],q=productionResponseReview(t,'reuse-store').products[0];
+ assert.equal(r.priorWholesaleUnits,27);assert.equal(r.priorRetailUnits,0);assert.equal(q.priorRetailUnits,27);assert.equal(q.priorWholesaleUnits,0);
+ assert.equal(r.targetStockUnits,27);assert.equal(q.targetStockUnits,27);
+ assert.equal(businessSupplyReview(t).paidOre,135000);assert.ok(businessSupplyReview(t).ok);
+ assert.equal(societyMacroReview(t).flows.householdRetailOre,486000);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-51C production response requires explicit bounded policies and rejects duplicates',()=>{
+ const s=productionFixture(),before=JSON.stringify(s);
+ for(const p of [{accepted:false},{productId:'unknown'},{periodDays:0},{minimumStockUnits:2},{maximumProductionUnits:0},{bootstrapUnits:2}])assert.throws(()=>enableProductionResponse(s,responseTerms(p)));
+ const t=enableProductionResponse(s,responseTerms());assert.throws(()=>enableProductionResponse(t,responseTerms()));
+ assert.equal(JSON.stringify(s),before);const a=structuredClone(t);a.calendar.productionResponsePolicies[0].periodDays=0;assert.throws(()=>productionResponseReview(a,'reuse-store'));
+});
