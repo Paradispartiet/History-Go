@@ -706,3 +706,33 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_isskate.latin,"Amblyraja hyperborea");
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_isskate.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/30506"});
  });
+
+ test("redlist extension nine preserves official Norwegian assessments",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_svartkutling.latin,"Gobius niger");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_svartkutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/17714"});
+ assert.equal(p.emne_fauna_mudderkutling.latin,"Pomatoschistus norvegicus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_mudderkutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/13562"});
+ assert.equal(p.emne_fauna_tangkutling.latin,"Pomatoschistus flavescens");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_tangkutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/18498"});
+ assert.equal(p.emne_fauna_leirkutling.latin,"Pomatoschistus microps");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_leirkutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/8456"});
+ assert.equal(p.emne_fauna_glasskutling.latin,"Aphia minuta");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_glasskutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/18562"});
+ assert.equal(p.emne_fauna_spisshalet_kutling.latin,"Lesueurigobius friesii");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_spisshalet_kutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/4724"});
+ assert.equal(p.emne_fauna_krystallkutling.latin,"Crystallogobius linearis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_krystallkutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/11826"});
+ assert.equal(p.emne_fauna_skolest.latin,"Coryphaenoides rupestris");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_skolest.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/29880"});
+ assert.equal(p.emne_fauna_isgalt.latin,"Macrourus berglax");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_isgalt.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/27796"});
+ assert.equal(p.emne_fauna_vassild.latin,"Argentina silus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_vassild.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/9052"});
+ assert.equal(p.emne_fauna_laksesild.latin,"Maurolicus muelleri");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_laksesild.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1640"});
+ assert.equal(p.emne_fauna_nordlig_lysprikkfisk.latin,"Benthosema glaciale");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_nordlig_lysprikkfisk.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/4748"});
+ });
