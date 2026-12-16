@@ -1,6 +1,7 @@
 // Read-only, deterministic longitudinal metrics for the synthetic pilot.
 import {reconcileEconomy} from './household-economy.mjs';
 import {jobCapacity} from './career-education.mjs';
+import {settleBusinessShareTrade,businessOwnershipReview} from './autonomous-pilot.mjs';
 export function societySnapshot(s){
  if(s.synthetic!==true||s.authority!=='minute-calendar')throw Error('Synthetic pilot required');
  const day=Math.floor(s.calendar.minute/1440);
@@ -90,4 +91,70 @@ export function societyWealthReview(s,{maxMarkAgeMinutes=30*1440}={}){
  const sum=k=>people.reduce((n,p)=>safe(n+p[k]),0);
  const gini=values=>{const a=[...values].sort((a,b)=>a-b),total=a.reduce((n,x)=>safe(n+x),0);if(!total)return 0;return a.reduce((n,x,i)=>n+(2*(i+1)-a.length-1)*x,0)/(a.length*total);};
  return {synthetic:true,authority:'read-only',minute:now,people,companies,totals:{cashOre:sum('cashOre'),markedAssetsOre:sum('markedAssetsOre'),unpricedCostOre:sum('unpricedCostOre'),realizedGainOre:sum('realizedGainOre'),unrealizedGainOre:sum('unrealizedGainOre'),dividendsReceivedOre:sum('dividendsReceivedOre'),paidWagesOre:sum('paidWagesOre'),observedFinancialAssetsOre:sum('observedFinancialAssetsOre')},cashGini:gini(people.map(p=>p.cashOre)),observedAssetsGini:people.some(p=>p.unpricedHoldings)?null:gini(people.map(p=>p.observedFinancialAssetsOre)),scope:'Personal cash and priced paid-in-capital units only; excludes property, pensions, unpriced assets and other liabilities; last-trade marks are indicative and illiquid'};
+}
+
+// 9D-50P: explicitly opted-in synthetic investor clearing.
+// Existing settlement remains the money and ownership authority.
+// Limits use historical acquisition cost, not speculative market values.
+export function runInvestmentMarket(s,policies,offers){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0, pos=n=>nat(n)&&n>0;
+ const id=x=>typeof x==='string'&&x.trim()===x&&x.length>0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(nat(n),'Unsafe investment amount');return n};
+ const cmp=(a,b)=>a<b?-1:a>b?1:0;
+ req(s?.synthetic===true&&s.authority==='minute-calendar'&&!s.calendar.archive&&Array.isArray(policies)&&Array.isArray(offers),'Invalid investment market');
+ let state=structuredClone(s);
+ const now=state.calendar.minute,weekStart=Math.floor(now/10080)*10080;
+ const initial=societyWealthReview(state),rules=new Map(),headroom=new Map(),seen=new Set(),results=[];
+ const cost=p=>p.holdings.reduce((n,h)=>safe(n+h.costOre),0);
+ function householdHeadroom(st,actorId,rule){
+  const l=st.economy.accounts[actorId],p=st.profiles[actorId]?.economyPolicy,a=st.calendar.agents[actorId];
+  req(a?.kind==='npc'&&l&&p&&['foodReserveOre','rentOre','fixedOre'].every(k=>nat(p[k]))&&reconcileEconomy(st,actorId)?.ok,'Invalid investor account');
+  const pending=st.calendar.legs.filter(q=>q.actorId===actorId&&q.status==='pending').reduce((n,q)=>safe(n+safe(q.priceOre)),0);
+  const gifts=l.entries.filter(e=>e.kind==='family-gift-received'&&e.minute>=Math.floor(now/1440)*1440).reduce((n,e)=>safe(n+safe(e.amountOre)),0);
+  const required=safe(pending+gifts+p.foodReserveOre+p.rentOre+p.fixedOre+l.arrearsOre+rule.savingsGoalOre);
+  return {required,free:Math.max(0,a.balanceOre-required)};
+ }
+ for(const p of policies){
+  req(p?.synthetic===true&&id(p.actorId)&&!rules.has(p.actorId)&&typeof p.enabled==='boolean'&&nat(p.savingsGoalOre)&&nat(p.maxWeeklySpendOre)&&nat(p.maxSinglePurchaseOre)&&nat(p.maxExposureBps)&&p.maxExposureBps<=10000&&pos(p.maxUnitPriceBps)&&Array.isArray(p.preferredBusinessIds)&&new Set(p.preferredBusinessIds).size===p.preferredBusinessIds.length&&p.preferredBusinessIds.every(id)&&typeof p.allowUnpriced==='boolean','Invalid investor policy');
+  rules.set(p.actorId,p);
+  const row=initial.people.find(x=>x.actorId===p.actorId);req(row,'Missing investor portfolio');
+  const used=(state.calendar.businessShareTrades??[]).filter(x=>x.buyerId===p.actorId&&x.minute>=weekStart).reduce((n,x)=>safe(n+x.priceOre),0);
+  const {free,required}=householdHeadroom(state,p.actorId,p);
+  headroom.set(p.actorId,{initialFreeOre:free,protectedOre:required,remainingOre:free,weekRemainingOre:Math.max(0,p.maxWeeklySpendOre-used)});
+ }
+ for(const o of offers){
+  req(o?.synthetic===true&&id(o.offerId)&&!seen.has(o.offerId)&&id(o.businessId)&&id(o.sellerId)&&pos(o.units)&&pos(o.priceOre)&&nat(o.minRetainedUnits)&&nat(o.validThroughMinute)&&typeof o.sellerAccepted==='boolean','Invalid investor offer');
+  seen.add(o.offerId);
+ }
+ const occupied=new Set();
+ for(const o of [...offers].sort((a,b)=>cmp(a.offerId,b.offerId))){
+  const reject=reason=>results.push({offerId:o.offerId,status:'unfilled',reason});
+  if(!o.sellerAccepted||o.validThroughMinute<now){reject('unaccepted-or-expired');continue;}
+  if(occupied.has(o.businessId)||(state.calendar.businessCapital??[]).some(e=>e.businessId===o.businessId&&e.minute===now)||(state.calendar.businessDividends??[]).some(e=>e.businessId===o.businessId&&e.minute===now)||(state.calendar.businessShareTrades??[]).some(e=>e.businessId===o.businessId&&e.minute===now)){reject('ownership-minute-occupied');continue;}
+  const ownership=businessOwnershipReview(state,o.businessId);
+  const sellerUnits=ownership?.owners.find(x=>x.actorId===o.sellerId)?.units??0;
+  if(!ownership?.ok||sellerUnits-o.units<o.minRetainedUnits){reject('insufficient-seller-units');continue;}
+  const wealth=societyWealthReview(state),company=wealth.companies.find(x=>x.businessId===o.businessId);
+  const candidates=[];
+  for(const [actorId,p] of rules){
+   if(!p.enabled||actorId===o.sellerId||!p.preferredBusinessIds.includes(o.businessId)||!p.allowUnpriced&&company?.markStatus!=='last-trade')continue;
+   const h=headroom.get(actorId),row=wealth.people.find(x=>x.actorId===actorId);
+   if(o.priceOre>Math.min(h.remainingOre,h.weekRemainingOre,p.maxSinglePurchaseOre,householdHeadroom(state,actorId,p).free))continue;
+   if(BigInt(o.priceOre)*10000n>BigInt(o.units)*BigInt(p.maxUnitPriceBps))continue;
+   const existing=cost(row),total=safe(existing+row.cashOre);
+   if(BigInt(safe(existing+o.priceOre))*10000n>BigInt(total)*BigInt(p.maxExposureBps))continue;
+   candidates.push({actorId,rank:p.preferredBusinessIds.indexOf(o.businessId),existing});
+  }
+  candidates.sort((a,b)=>a.rank-b.rank||a.existing-b.existing||cmp(a.actorId,b.actorId));
+  if(!candidates.length){reject('no-eligible-investor');continue;}
+  const buyerId=candidates[0].actorId,tradeId=JSON.stringify(['9d50-auto-invest',now,o.offerId]);
+  state=settleBusinessShareTrade(state,{synthetic:true,businessId:o.businessId,tradeId,buyerId,sellerId:o.sellerId,units:o.units,priceOre:o.priceOre,buyerAccepted:true,sellerAccepted:true});
+  const h=headroom.get(buyerId);h.remainingOre-=o.priceOre;h.weekRemainingOre-=o.priceOre;
+  occupied.add(o.businessId);
+  results.push({offerId:o.offerId,status:'settled',businessId:o.businessId,tradeId,buyerId,sellerId:o.sellerId,units:o.units,priceOre:o.priceOre});
+ }
+ const final=societyWealthReview(state);
+ req(initial.totals.cashOre===final.totals.cashOre,'Investment market created or destroyed personal cash');
+ return {synthetic:true,authority:'settled-secondary-market',minute:now,state,results,investors:[...headroom].sort(([a],[b])=>cmp(a,b)).map(([actorId,h])=>({actorId,...h})),cashConserved:true};
 }
