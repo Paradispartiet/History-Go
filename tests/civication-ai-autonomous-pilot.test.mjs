@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview,wardrobeSaleReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview,wardrobeSaleReview,businessEconomyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2954,4 +2954,73 @@ test('9D-43 54 funded acquisitions and resales conserve inventory and reconcile 
  assert.equal(r.merchant.payoutOre,432000);assert.equal(r.merchant.receiptsOre,648000);assert.equal(r.merchant.balanceOre,648000);
  assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),378);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function businessFixture(count=4,mutate=()=>{}){
+ return saleFixture(count,(c,p)=>{
+  const listing=c.catalog['used-work'],q=listing.outfitPurchase.secondhand;
+  delete q.openingCashOre;
+  q.business={synthetic:true,id:'reuse-store',openingCashOre:count/2*8000};
+  c.catalog['used-work-b']={...structuredClone(listing),id:'used-work-b'};
+  c.catalog['sell-b']={...structuredClone(c.catalog.sell),id:'sell-b',outfitSale:{synthetic:true,listingId:'used-work-b',payoutOre:8000}};
+  for(const [id,r] of Object.entries(p)){
+   const n=Number(id.split(':')[1]);
+   if(Math.floor(n/2)%2===1){
+    if(n%2===0)r.wardrobePolicy.sale.eventIds=['sell-b'];
+    else r.wardrobePolicy.shopping.eventIds=['used-work-b'];
+   }
+  }
+  mutate(c,p);
+ });
+}
+test('9D-44 two listings share one opening balance and reconcile aggregate inventory and trading cash',()=>{
+ const t=advancePilot(businessFixture(),900),r=businessEconomyReview(t,'reuse-store');
+ assert.equal(r.openingCashOre,16000);assert.equal(r.payoutOre,16000);assert.equal(r.receiptsOre,24000);
+ assert.equal(r.balanceOre,24000);assert.equal(r.availableOre,24000);assert.equal(r.netTradingCashOre,8000);
+ assert.deepEqual(r.inventory,{openingStock:0,donated:0,sold:2,reserved:0,available:0,acquired:2});assert.equal(r.ok,true);
+ assert.equal(r.listingIds.length,2);assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-44 pending acquisitions across separate listings cannot double reserve shared cash',()=>{
+ const s=businessFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=8000;});
+ const a=advancePilot(s,601),r=businessEconomyReview(a,'reuse-store');
+ assert.equal(saleBookings(a).length,1);assert.equal(r.reservedPayoutOre,8000);assert.equal(r.availableOre,0);assert.equal(r.inventory.acquired,0);
+ assert.equal(wardrobeSaleReview(a,'npc:0').proceedsOre+wardrobeSaleReview(a,'npc:2').proceedsOre,0);
+});
+test('9D-44 receipts from one listing finance later acquisition in another without new capital',()=>{
+ const s=businessFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=8000;});
+ const t=advancePilot(s,1140),r=businessEconomyReview(t,'reuse-store');
+ assert.equal(r.openingCashOre,8000);assert.equal(r.payoutOre,16000);assert.equal(r.receiptsOre,24000);
+ assert.equal(r.balanceOre,16000);assert.equal(r.inventory.sold,2);assert.ok(r.ok);
+ const sales=saleBookings(t);assert.equal(sales.length,2);
+ const firstResale=outfitBookings(t).find(b=>b.eventId==='used-work');
+ const laterSale=sales.find(b=>b.eventId==='sell-b');
+ assert.ok(firstResale&&laterSale&&firstResale.end<=laterSale.start);
+});
+test('9D-44 businesses at the same location do not share cash without explicit identity',()=>{
+ const t=advancePilot(businessFixture(4,c=>{
+  c.catalog['used-work'].outfitPurchase.secondhand.business.openingCashOre=8000;
+  c.catalog['used-work-b'].outfitPurchase.secondhand.business={synthetic:true,id:'separate-store',openingCashOre:0};
+ }),1140);
+ const a=businessEconomyReview(t,'reuse-store'),b=businessEconomyReview(t,'separate-store');
+ assert.equal(a.inventory.sold,1);assert.equal(b.inventory.sold,0);assert.equal(b.balanceOre,0);assert.equal(b.payoutOre,0);
+ assert.equal(businessEconomyReview(t,'unknown'),null);
+});
+test('9D-44 inconsistent duplicate capital and contract changes fail closed',()=>{
+ assert.throws(()=>businessFixture(4,c=>{c.catalog['used-work-b'].outfitPurchase.secondhand.business.openingCashOre++;}));
+ assert.throws(()=>businessFixture(4,c=>{c.catalog['used-work-b'].outfitPurchase.secondhand.openingCashOre=8000;}));
+ const s=businessFixture();s.calendar.catalog['used-work'].outfitPurchase.secondhand.business.openingCashOre++;
+ assert.throws(()=>advancePilot(s,600));
+});
+test('9D-44 shared cash and all accounts replay exactly across saved transactions',()=>{
+ const s=businessFixture(),a=advancePilot(s,900);
+ for(const minute of [601,615,630,635,725]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),900);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(businessEconomyReview(a,'reuse-store'),businessEconomyReview(b,'reuse-store'));
+ }
+});
+test('9D-44 108 residents trade across two listings with one shared merchant account',()=>{
+ const t=advancePilot(businessFixture(108),900),r=businessEconomyReview(t,'reuse-store'),ids=Object.keys(t.profiles);
+ assert.equal(r.openingCashOre,432000);assert.equal(r.payoutOre,432000);assert.equal(r.receiptsOre,648000);assert.equal(r.balanceOre,648000);
+ assert.equal(r.inventory.acquired,54);assert.equal(r.inventory.sold,54);assert.equal(r.inventory.available,0);assert.ok(r.ok);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),378);assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
