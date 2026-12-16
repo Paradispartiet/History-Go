@@ -430,7 +430,11 @@ const faunaFactProfiles={
     },
     "diet": "Virvelløse bunndyr.",
     "dietSource": "https://www.fishbase.se/summary/7633",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "reproduction": "Reproduksjonen er lite kartlagt. En studie fra 2018 fant ikke tilstrekkelig belegg for å fastslå om bestanden i svensk Skagerrak reproduserer lokalt. Ungfisk er registrert, men kan ha kommet med havstrømmer. Gyteperiode ikke fastslått av studien.",
+    "reproductionSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6225840/",
+    "reproductionSourceLabel": "PeerJ (2018)",
+    "reproductionSource2": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109590"
   },
   "emne_fauna_blaastaal": {
     "latin": "Labrus mixtus",
@@ -837,7 +841,11 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 6 år (internasjonale data).",
     "lifespanSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=724&id=529",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Porsjonsgyter med modning og frigjøring av egg over en lengre periode. En studie fra Irlands vestkyst estimerte klekking fra februar til mai ved otolittanalyse.",
+    "reproductionSource": "https://onlinelibrary.wiley.com/doi/full/10.1111/eva.13139",
+    "reproductionSourceLabel": "Evolutionary Applications",
+    "reproductionSource2": "https://pubmed.ncbi.nlm.nih.gov/24383806/"
   },
   "emne_fauna_berggylt": {
     "latin": "Labrus bergylta",
@@ -1125,7 +1133,10 @@ const faunaFactProfiles={
     },
     "diet": "Småfisk og små virvelløse dyr.",
     "dietSource": "https://nrm-fishbaselinux01.nrm.se/summary/2360",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "reproduction": "Gyting fra april til august ifølge Barentshavets fiskeatlas. Egg og larver er pelagiske.",
+    "reproductionSource": "https://www.academia.edu/50139143/Atlas_of_the_Barents_Sea_Fishes",
+    "reproductionSourceLabel": "IMR/PINRO, Barentshavets fiskeatlas, s. 243"
   },
   "emne_fauna_smorflyndre": {
     "latin": "Glyptocephalus cynoglossus",
@@ -3053,7 +3064,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Kjønnsmodning ved omkring 14 år er rapportert i FishBase. Dette er alder ved kjønnsmodning, ikke maksimal levealder.",
     "lifespanSource": "https://www.fishbase.se/summary/Trachipterus-arcticus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Reproduksjonen er lite kartlagt. Naturalis oppgir at egg, larver og ungfisk lever pelagisk.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?epi=141&id=109260",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_svart_ringbuk": {
     "latin": "Paraliparis bathybius",
@@ -3071,7 +3085,10 @@ const faunaFactProfiles={
     },
     "diet": "Pelagiske tanglopper, bunnlevende snegler og mysider.",
     "dietSource": "https://fishbase.se/Ecology/Paraliparis_bathybius",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "reproduction": "Gyting fra juni til september er rapportert; hunner kan produsere opptil 435 egg med diameter omkring 4 mm.",
+    "reproductionSource": "https://www.academia.edu/50139143/Atlas_of_the_Barents_Sea_Fishes",
+    "reproductionSourceLabel": "IMR/PINRO, Barentshavets fiskeatlas, s. 180"
   },
   "emne_fauna_vanlig_ringbuk": {
     "latin": "Liparis liparis",
@@ -3136,7 +3153,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Opptil 7 år ifølge Atlas of the Barents Sea Fishes based on the winter survey.",
     "lifespanSource": "https://www.academia.edu/50139134/Atlas_of_the_Barents_Sea_Fishes_based_on_the_winter_survey",
-    "lifespanSourceLabel": "Barentshavets fiskeatlas (s. 156)"
+    "lifespanSourceLabel": "Barentshavets fiskeatlas (s. 156)",
+    "reproduction": "Gyter på sensommeren og tidlig om høsten; 50–120 egg med diameter omkring 4,5 mm er rapportert.",
+    "reproductionSource": "https://www.academia.edu/50139143/Atlas_of_the_Barents_Sea_Fishes",
+    "reproductionSourceLabel": "IMR/PINRO, Barentshavets fiskeatlas, s. 198"
   },
   "emne_fauna_blaakjeft": {
     "latin": "Helicolenus dactylopterus",
@@ -3352,7 +3372,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Aldersdata mangler ifølge det arktiske fiskeatlaset; maksimal levealder er ikke angitt.",
     "lifespanSource": "https://oaarchive.arctic-council.org/bitstreams/a6c8df1b-73a8-4df8-834f-1d0d70422eea/download#page=108",
-    "lifespanSourceLabel": "Arktisk fiskeatlas, s. 98"
+    "lifespanSourceLabel": "Arktisk fiskeatlas, s. 98",
+    "reproduction": "En studie av to voksne individer fanget ved Flemish Cap i 2016 påviste både modnende eggstokker og testikler hos begge individene, som bekrefter samtidig hermafroditisme.",
+    "reproductionSource": "https://pubmed.ncbi.nlm.nih.gov/32985683/",
+    "reproductionSourceLabel": "Devine og Van Guelpen (2021), Journal of Fish Biology"
   },
   "emne_fauna_krokulke": {
     "latin": "Artediellus atlanticus",
@@ -3564,7 +3587,10 @@ const faunaFactProfiles={
     },
     "lifespan": "I en undersøkelse fra 2020 ble individer i Beaufort-havet aldersbestemt til opptil 24 år. Regionalt aldersestimat.",
     "lifespanSource": "https://www.sciencedirect.com/science/article/pii/S0967064519302668",
-    "lifespanSourceLabel": "Forster mfl. (2020), Deep-Sea Research Part II"
+    "lifespanSourceLabel": "Forster mfl. (2020), Deep-Sea Research Part II",
+    "reproduction": "Gytemodne hunner er registrert i juni og september–oktober. Opptil 380 bunnlevende egg med diameter 5–6 mm er rapportert.",
+    "reproductionSource": "https://www.academia.edu/50139143/Atlas_of_the_Barents_Sea_Fishes",
+    "reproductionSourceLabel": "IMR/PINRO, Barentshavets fiskeatlas, s. 212"
   },
   "emne_fauna_rosa_aalebrosme": {
     "latin": "Lycodes luetkenii",
@@ -3580,7 +3606,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21224"
-    }
+    },
+    "reproduction": "En studie av materiale fra grønlandske og islandske farvann rapporterte høy eggproduksjon; eggstørrelsen tydet på gyting sent om høsten. Gyteperioden er en tolkning, ikke direkte observert gyting.",
+    "reproductionSource": "https://www.academia.edu/55730007/New_data_on_the_rare_eelpout_Lycodes_luetkeni_Zoarcidae_from_Greenlandic_and_Icelandic_waters",
+    "reproductionSourceLabel": "New data on the rare eelpout Lycodes luetkeni (1996)"
   },
   "emne_fauna_blek_aalebrosme": {
     "latin": "Lycodes pallidus",
@@ -3624,7 +3653,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Alfred Wegener Institute (foreløpige forskningsresultater)",
     "lifespan": "En studie fra 2011 vest for Svalbard og ved Håkon Mosby-muddervulkanen anslo maksimalalderen til 21 år ved otolittanalyse. Vekst og alder varierte mellom lokalitetene.",
     "lifespanSource": "https://www.researchgate.net/publication/248563487_Systematics_of_Polar_Fishes",
-    "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology"
+    "lifespanSourceLabel": "Hildebrandt, Bergmann og Knust (2011), Polar Biology",
+    "reproduction": "Høstgyting med 50–60 bunnlevende egg er rapportert; gytemodne hunner er også funnet i juni.",
+    "reproductionSource": "https://www.academia.edu/50139143/Atlas_of_the_Barents_Sea_Fishes",
+    "reproductionSourceLabel": "IMR/PINRO, Barentshavets fiskeatlas, s. 214"
   },
   "emne_fauna_vortekjeks": {
     "latin": "Eumicrotremus spinosus",
