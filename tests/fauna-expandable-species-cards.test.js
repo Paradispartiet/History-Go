@@ -307,3 +307,21 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_polartorsk.diet,undefined);
  assert.equal(p.emne_fauna_piggha.redlist.code,"VU");
  });
+
+ test("pulse twelve preserves sourced ecological qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_svartha.distribution,"Øst-Atlanteren fra Senegal til Island og Nord-Norge, også deler av Middelhavet; norske fjorder og bløtbunn på 150–2500 m. Trekker gjerne dypere om sommeren.");
+ assert.equal(p.emne_fauna_snabeluer.distribution,"Barentshavet, Svalbard og kontinentalskråningen mot Norskehavet på 400–600 m; pelagiske næringsvandringer i Norskehavet på 300–450 m.");
+ assert.equal(p.emne_fauna_harr.distribution,"Europa øst til Ural; naturlig i blant annet Trysil- og Glommavassdraget, samt vassdrag i Trøndelag, Nordland og Finnmark.");
+ assert.equal(p.emne_fauna_lagesild.distribution,"Nord- og Mellom-Europa samt Asia; i Norge særlig sørøstlige vassdrag. Spredt til Pasvik fra utsatt bestand i Finland. Beiter gjerne nær overflaten om natten og trekker dypere om dagen om sommeren.");
+ assert.equal(p.emne_fauna_gjors.diet,"Dyreplankton som yngel; senere særlig små, slanke fisk som krøkle, lagesild og laue.");
+ assert.equal(p.emne_fauna_hork.distribution,"Europa og Sibir; i Norge særlig vassdrag på Østlandet, også brakkvann. Lever hovedsakelig på bløtbunn.");
+ assert.equal(p.emne_fauna_steinsmett.distribution,"Eurasia; i Norge blant annet Glomma med sidevassdrag samt Signaldals- og Reisavassdraget. Søker skjul under steiner i rennende vann og langs bredden.");
+ assert.equal(p.emne_fauna_nipigget_stingsild.distribution,"Trolig vanlig i store deler av Norge; ferskvann, brakkvann og sjø, særlig vegetasjonsrike småvann med få andre fiskearter. Mer knyttet til ferskvann enn trepigget stingsild.");
+ assert.equal(p.emne_fauna_regnbueorret.diet,"Generalist med bredt fødevalg; kan konkurrere om næring med stedegne laksefisk.");
+ assert.equal(p.emne_fauna_sik.latin,"Coregonus lavaretus");
+ assert.equal(p.emne_fauna_sik.size,undefined);
+ assert.equal(p.emne_fauna_regnbueorret.alien.code,"HI");
+ });
