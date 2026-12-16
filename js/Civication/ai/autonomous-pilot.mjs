@@ -715,6 +715,7 @@ function initializeBusinesses(s,initial=false){
  for(const [id,p] of Object.entries(s.profiles)){
   const q=p.businessDemand;if(q===undefined)continue;
   if(q?.synthetic!==true||!s.economy.accounts[id]||!Array.isArray(q.eventIds)||q.eventIds.length>40||new Set(q.eventIds).size!==q.eventIds.length||!q.eventIds.every(x=>contracts.some(h=>h.products?.some(e=>e.eventId===x)))||!int(q.weeklyBudgetOre)||!int(q.maxTripOre)||!int(q.maxWeeklyPurchases)||q.maxWeeklyPurchases>20)throw Error('Invalid business demand');
+  validateRetailChoice(q,contracts);
   customers.push({actorId:id,policy:structuredClone(q)});
  }
  customers.sort((a,b)=>cmp(a.actorId,b.actorId));
@@ -1322,9 +1323,11 @@ function planBusinessDemand(s,limit){
    const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
    const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=retailPriceAt(w,eventId,now)+out.costOre+back.costOre;
    if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute||!int(total)||total>q.maxTripOre||total>q.weeklyBudgetOre-used||!canSpendDiscretionary(s,id,total))continue;
-   options.push({e,start,out,back,total});
+   const preference=retailChoiceScore(w,id,q,eventId,h.businessId,total,out.minutes+back.minutes);
+   if(!preference.willing)continue;
+   options.push({e,start,out,back,total,score:preference.score});
   }
-  options.sort((a,b)=>a.total-b.total||cmp(a.e.id,b.e.id));
+  options.sort((a,b)=>a.score-b.score||a.total-b.total||cmp(a.e.id,b.e.id));
   for(const {e,start,out,back} of options){
    const r=reserve(w,{bookingId:JSON.stringify(['9d48-product',now,id,e.id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:{outRoute:out.id,returnRoute:back.id}}});
    if(r.ok){s.calendar=r.world;break;}
@@ -2319,11 +2322,38 @@ export function retailCompetitionReview(s,{synthetic,productIds,windowDays=7,act
    if(r.deliveredPriceOre!==null&&!int(r.deliveredPriceOre))throw Error('Unsafe delivered price');
    const used=productPurchaseLegs(w,actorId,Math.floor(w.minute/10080)).reduce((n,l)=>n+l.priceOre,0);
    r.withinBudget=r.available&&q.eventIds.includes(r.productId)&&r.deliveredPriceOre!==null&&r.deliveredPriceOre<=q.maxTripOre&&r.deliveredPriceOre<=q.weeklyBudgetOre-used&&canSpendDiscretionary(next,actorId,r.deliveredPriceOre);
+   if(q.choicePolicy&&q.eventIds.includes(r.productId)&&r.deliveredPriceOre!==null){
+    const preference=retailChoiceScore(w,actorId,q,r.productId,r.businessId,r.deliveredPriceOre,out.minutes+back.minutes);
+    r.preferenceScore=preference.score;r.withinWillingness=preference.willing;r.loyalty=preference.loyalty;
+   }
   }
  }
  const totalUnits=rows.reduce((n,r)=>n+r.soldUnits,0),totalSalesOre=rows.reduce((n,r)=>n+r.salesOre,0);
  if(!int(totalUnits)||!int(totalSalesOre))throw Error('Unsafe retail market totals');
  for(const r of rows)r.unitShareBps=totalUnits?Number(BigInt(r.soldUnits)*10000n/BigInt(totalUnits)):null;
  const options=rows.filter(r=>a?r.withinBudget:r.available).sort((a,b)=>(a.deliveredPriceOre??a.priceOre)-(b.deliveredPriceOre??b.priceOre)||cmp(a.productId,b.productId));
- return {synthetic:true,authority:'review-only',minute:w.minute,sinceMinute:since,actorId,totalUnits,totalSalesOre,products:rows.sort((a,b)=>cmp(a.productId,b.productId)),lowestPriceProductId:options[0]?.productId??null,scope:'Authored equal-pack substitutes; completed retail sales only; affordability is not a calendar reservation'};
+ const preferred=options.filter(r=>r.withinWillingness!==false).sort((a,b)=>(a.preferenceScore??a.deliveredPriceOre??a.priceOre)-(b.preferenceScore??b.deliveredPriceOre??b.priceOre)||(a.deliveredPriceOre??a.priceOre)-(b.deliveredPriceOre??b.priceOre)||cmp(a.productId,b.productId));
+ return {synthetic:true,authority:'review-only',minute:w.minute,sinceMinute:since,actorId,totalUnits,totalSalesOre,products:rows.sort((a,b)=>cmp(a.productId,b.productId)),lowestPriceProductId:options[0]?.productId??null,...(q?.choicePolicy?{preferredProductId:preferred[0]?.productId??null}:{}),scope:'Authored equal-pack substitutes; completed retail sales only; affordability is not a calendar reservation'};
+}
+
+
+// 9D-51D4: authored preference weights, distinct from money or actual quality.
+// A bounded loyalty credit comes only from a completed purchase in the last 28 days.
+// Lower score is preferred; all budget, stock and calendar guards still apply.
+function validateRetailChoice(q,contracts){
+ const p=q.choicePolicy;if(p===undefined)return;
+ if(p?.synthetic!==true||!int(p.priceSensitivityBps)||p.priceSensitivityBps<1000||p.priceSensitivityBps>20000||!int(p.qualityPremiumOre)||p.qualityPremiumOre>10000000||!int(p.loyaltyPremiumOre)||p.loyaltyPremiumOre>10000000||!int(p.travelMinuteOre)||p.travelMinuteOre>100000||!Array.isArray(p.products)||p.products.length!==q.eventIds.length||new Set(p.products.map(x=>x?.productId)).size!==p.products.length||p.products.some(x=>!q.eventIds.includes(x?.productId)||!int(x.quality)||x.quality>100||!int(x.willingnessOre)||x.willingnessOre<1||x.willingnessOre>100000000))throw Error('Invalid retail choice policy');
+ const packs=q.eventIds.map(id=>contracts.flatMap(h=>h.products??[]).find(x=>x.eventId===id)?.units);
+ if(packs.some(n=>!int(n)||n!==packs[0]))throw Error('Retail preferences require equal pack sizes');
+}
+function retailChoiceScore(w,id,q,productId,businessId,total,travelMinutes){
+ const p=q.choicePolicy;
+ if(!p)return {willing:true,score:total,loyalty:false};
+ const x=p.products.find(x=>x.productId===productId);
+ if(!x||!int(total)||!int(travelMinutes)||w.archive)throw Error('Invalid retail preference evidence');
+ const since=Math.max(0,w.minute-28*1440),bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const loyal=w.legs.some(l=>l.actorId===id&&l.type==='event'&&l.status==='completed'&&l.end>since&&l.end<=w.minute&&l.bookingId.startsWith('["9d48-product",')&&w.catalog[bookings.get(l.bookingId)?.eventId]?.businessProduct?.businessId===businessId);
+ const score=Number(BigInt(total)*BigInt(p.priceSensitivityBps)/10000n)+travelMinutes*p.travelMinuteOre-Math.floor(x.quality*p.qualityPremiumOre/100)-(loyal?p.loyaltyPremiumOre:0);
+ if(!Number.isSafeInteger(score))throw Error('Unsafe retail preference score');
+ return {willing:total<=x.willingnessOre,score,loyalty:loyal};
 }

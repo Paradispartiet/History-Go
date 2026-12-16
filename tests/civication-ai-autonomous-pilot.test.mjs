@@ -4305,3 +4305,42 @@ test('9D-51D3 competitor pressure reduces proposed retail price only within cost
  assert.equal(t.calendar.retailPriceHistory[0].priceOre,17500);
  assert.throws(()=>publishRetailPrice(b,{...retailTerms,competitorProductIds:['missing']}));
 });
+
+const retailChoice=(patch={})=>({synthetic:true,priceSensitivityBps:10000,qualityPremiumOre:1500,loyaltyPremiumOre:2000,travelMinuteOre:0,products:[{productId:'repaired-kit',quality:100,willingnessOre:19000},{productId:'raw-material',quality:0,willingnessOre:19000}],...patch});
+test('9D-51D4 quality-oriented customer chooses premium while price-sensitive customer chooses cheaper',()=>{
+ const s=competitiveRetailFixture(8,(_c,p)=>{
+  p['npc:1'].businessDemand.choicePolicy=retailChoice();
+  p['npc:3'].businessDemand.choicePolicy=retailChoice({priceSensitivityBps:20000});
+  delete p['npc:5'].businessDemand;delete p['npc:7'].businessDemand;
+ });
+ const a=advanceTo(s,9070),review=id=>retailCompetitionReview(a,{synthetic:true,productIds:substituteIds,actorId:id});
+ assert.equal(review('npc:1').lowestPriceProductId,'raw-material');assert.equal(review('npc:1').preferredProductId,'repaired-kit');assert.equal(review('npc:3').preferredProductId,'raw-material');
+ const t=advanceTo(a,10080),orders=productBookings(t);
+ assert.equal(orders.length,2);assert.equal(orders.find(b=>b.members.includes('npc:1')).eventId,'repaired-kit');assert.equal(orders.find(b=>b.members.includes('npc:3')).eventId,'raw-material');
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ const r=retailCompetitionReview(t,{synthetic:true,productIds:substituteIds,actorId:'npc:1'});
+ assert.equal(r.products.find(x=>x.productId==='repaired-kit').loyalty,true);
+ assert.equal(r.products.find(x=>x.productId==='raw-material').loyalty,false);
+ assert.deepEqual(retailCompetitionReview(JSON.parse(JSON.stringify(t)),{synthetic:true,productIds:substituteIds,actorId:'npc:1'}),r);
+});
+test('9D-51D4 willingness and protected budgets override preference',()=>{
+ const s=competitiveRetailFixture(8,(_c,p)=>{
+  p['npc:1'].businessDemand.choicePolicy=retailChoice({products:[{productId:'repaired-kit',quality:100,willingnessOre:18500},{productId:'raw-material',quality:0,willingnessOre:18000}]});
+  p['npc:3'].businessDemand.choicePolicy=retailChoice();
+  p['npc:3'].businessDemand.maxTripOre=17999;
+  delete p['npc:5'].businessDemand;delete p['npc:7'].businessDemand;
+ });
+ const a=advanceTo(s,9070),r=retailCompetitionReview(a,{synthetic:true,productIds:substituteIds,actorId:'npc:1'});
+ assert.equal(r.preferredProductId,'raw-material');assert.equal(r.products.find(x=>x.productId==='repaired-kit').withinWillingness,false);
+ const t=advanceTo(a,10080),orders=productBookings(t);
+ assert.equal(orders.length,1);assert.equal(orders[0].eventId,'raw-material');assert.deepEqual(orders[0].members,['npc:1']);
+});
+test('9D-51D4 invalid preference policy cannot enter pilot',()=>{
+ assert.throws(()=>competitiveRetailFixture(4,(_c,p)=>{p['npc:1'].businessDemand.choicePolicy=retailChoice({priceSensitivityBps:0});}));
+ assert.throws(()=>competitiveRetailFixture(4,(_c,p)=>{p['npc:1'].businessDemand.choicePolicy=retailChoice({products:[{productId:'raw-material',quality:100,willingnessOre:19000}]});}));
+});
+test('9D-51D4 pending reservation alone does not earn loyalty',()=>{
+ const s=competitiveRetailFixture(4,(_c,p)=>{p['npc:1'].businessDemand.choicePolicy=retailChoice();});
+ const t=advanceTo(s,9121),r=retailCompetitionReview(t,{synthetic:true,productIds:substituteIds,actorId:'npc:1'});
+ assert.ok(productBookings(t).some(b=>b.members.includes('npc:1')));assert.ok(r.products.every(x=>!x.loyalty));
+});
