@@ -527,12 +527,12 @@ function bankReplay(s){
    if(funded)for(const a of awards){v.accounts.set(a.actorId,sum(v.accounts.get(a.actorId),a.amountOre));v.depositOre=sum(v.depositOre,a.amountOre);v.interestOre=sum(v.interestOre,a.amountOre);}
    else v.skippedWeeks++;
    v.floor=new Map(v.accounts);v.nextClose=sum(v.nextClose,10080);
-  }else if(e.kind==='loan-open'){
-   if(e.minute>=v.nextClose||typeof e.loanId!=='string'||!e.loanId.trim()||v.loans.has(e.loanId)||e.borrowerId===v.b.founderId||!account(s,e.borrowerId)||w.agents[e.borrowerId]?.kind!=='npc'||!money(e.weeks)||e.weeks<1||e.weeks>52||!money(e.principalOre)||e.principalOre<e.weeks||!money(e.weeklyRateBps)||e.weeklyRateBps>100||e.principalOre>v.cashOre-v.depositOre)throw Error('Invalid or unfunded bank loan');
-   v.loans.set(e.loanId,{q:e,schedule:creditSchedule(e),payments:[]});v.cashOre-=e.principalOre;actors.add(e.borrowerId);
-  }else if(e.kind==='loan-payment'){
+  }else if(e.kind==='loan-open'||e.kind==='business-loan-open'){
+   if(e.minute>=v.nextClose||typeof e.loanId!=='string'||!e.loanId.trim()||v.loans.has(e.loanId)||(e.kind==='loan-open'?(e.borrowerId===v.b.founderId||!account(s,e.borrowerId)||w.agents[e.borrowerId]?.kind!=='npc'||e.businessId!==undefined):(!s.businessContracts?.some(h=>h.businessId===e.businessId&&h.operations)||e.borrowerId!==undefined))||!money(e.weeks)||e.weeks<1||e.weeks>52||!money(e.principalOre)||e.principalOre<e.weeks||!money(e.weeklyRateBps)||e.weeklyRateBps>100||e.principalOre>v.cashOre-v.depositOre)throw Error('Invalid or unfunded bank loan');
+   v.loans.set(e.loanId,{q:e,schedule:creditSchedule(e),payments:[]});v.cashOre-=e.principalOre;if(e.kind==='loan-open')actors.add(e.borrowerId);
+  }else if(e.kind==='loan-payment'||e.kind==='business-loan-payment'){
    const l=v.loans.get(e.loanId),term=l?.schedule[l.payments.length];
-   if(e.minute>=v.nextClose||!term||e.borrowerId!==l.q.borrowerId||e.installment!==term.installment||e.minute<term.dueMinute||['principalOre','interestOre','amountOre'].some(k=>e[k]!==term[k]))throw Error('Invalid bank loan repayment');
+   if(e.minute>=v.nextClose||!term||e.kind!==(l.q.kind==='business-loan-open'?'business-loan-payment':'loan-payment')||e.borrowerId!==l.q.borrowerId||e.businessId!==l.q.businessId||e.installment!==term.installment||e.minute<term.dueMinute||['principalOre','interestOre','amountOre'].some(k=>e[k]!==term[k]))throw Error('Invalid bank loan repayment');
    l.payments.push(e);v.cashOre=sum(v.cashOre,e.amountOre);v.loanInterestOre=sum(v.loanInterestOre,e.interestOre);
   }else{
    if(!['deposit','withdrawal'].includes(e.kind)||typeof e.transferId!=='string'||!e.transferId.trim()||!account(s,e.actorId)||w.agents[e.actorId]?.kind!=='npc'||!money(e.amountOre)||!e.amountOre||e.minute>=v.nextClose)throw Error('Invalid savings transfer');
@@ -618,7 +618,7 @@ export function settleBankLoan(s,terms){
 }
 function payDueBankLoans(s){
  const review=savingsBankReview(s),w=s.calendar,due=[],blocked=new Set();
- for(const q of review.loans)for(const t of q.installments)if(t.paidMinute===null&&t.dueMinute<=w.minute)due.push({q,t});
+ for(const q of review.loans.filter(q=>q.kind==='loan-open'))for(const t of q.installments)if(t.paidMinute===null&&t.dueMinute<=w.minute)due.push({q,t});
  due.sort((a,b)=>a.t.dueMinute-b.t.dueMinute||cmp(a.q.bankId,b.q.bankId)||cmp(a.q.loanId,b.q.loanId)||a.t.installment-b.t.installment);
  for(const {q,t} of due){
   const key=JSON.stringify([q.bankId,q.loanId]);
@@ -630,3 +630,7 @@ function payDueBankLoans(s){
  }
  validateSavingsBanks(s);
 }
+
+// 9D-50T: shared bank journal, validated by the existing bank replay.
+// Business cash is independently replayed by the authoritative operating ledger.
+export function validateBankBusinessJournal(s){validateSavingsBanks(s);}
