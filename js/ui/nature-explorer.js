@@ -785,7 +785,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5697"
-    }
+    },
+    "diet": "Plankton.",
+    "dietSource": "https://www.fishbase.se/summary/Gymnammodytes-semisquamatus.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_havsil": {
     "latin": "Ammodytes marinus",
@@ -923,7 +926,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1952"
-    }
+    },
+    "diet": "Små krepsdyr og fiskeyngel.",
+    "dietSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=752&genusname=Entelurus&speciesname=aequoreus",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_storsil": {
     "latin": "Hyperoplus lanceolatus",
@@ -955,7 +961,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10344"
-    }
+    },
+    "diet": "Børstemark, bløtdyr og krepsdyr ved bunnen; også pelagiske virvelløse dyr og fisk.",
+    "dietSource": "https://www.fishbase.se/summary/Argentina-sphyraena.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_tangsnelle": {
     "latin": "Syngnathus typhle",
@@ -1004,7 +1013,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14344"
-    }
+    },
+    "diet": "Reker, krabber, isopoder, småfisk, bløtdyr og børstemark.",
+    "dietSource": "https://www.fishbase.se/summary/Gaidropsarus_vulgaris.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_uflekket_storsil": {
     "latin": "Hyperoplus immaculatus",
@@ -1068,7 +1080,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17473"
-    }
+    },
+    "diet": "Flatfisk og krepsdyr, blant annet tanglopper, hoppekreps, mysider og reker.",
+    "dietSource": "https://fishbase.se/summary/Enchelyopus-cimbrius.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_flekket_floyfisk": {
     "latin": "Callionymus maculatus",
@@ -1099,7 +1114,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11836"
-    }
+    },
+    "diet": "Bunndyr, særlig små krepsdyr, muslinger og børstemark.",
+    "dietSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=724&genusname=Buglossidium&speciesname=luteum",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_gressgylte": {
     "latin": "Centrolabrus exoletus",
@@ -1115,7 +1133,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5888"
-    }
+    },
+    "diet": "Små virvelløse dyr.",
+    "dietSource": "https://fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=250&genusname=Centrolabrus&speciesname=exoletus",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_orekyt": {
     "latin": "Phoxinus phoxinus",
@@ -1517,7 +1538,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/23384"
-    }
+    },
+    "diet": "Krill, særlig storkrill, samt fisk, blekksprut og andre krepsdyr. Fødesammensetningen endres med alder og størrelse.",
+    "dietSource": "https://www.sciencedirect.com/science/article/pii/S0967063722000218",
+    "dietSourceLabel": "Deep-Sea Research Part I"
   },
   "emne_fauna_snabeluer": {
     "latin": "Sebastes mentella",
@@ -1824,7 +1848,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1883"
-    }
+    },
+    "diet": "Bunndyr, særlig virvelløse dyr som hoppekreps, tanglopper og mysider.",
+    "dietSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=826B&genusname=Rajella&speciesname=fyllae",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_spisskate": {
     "latin": "Dipturus oxyrinchus",
@@ -1839,7 +1866,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1505"
-    }
+    },
+    "diet": "Bunndyr, særlig blekksprut og krepsdyr.",
+    "dietSource": "https://www.fishbase.se/summary/Dipturus_oxyrinchus.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_svartskate": {
     "latin": "Dipturus nidarosiensis",
@@ -1854,7 +1884,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8661"
-    }
+    },
+    "diet": "Bunndyr, særlig virvelløse dyr og småfisk.",
+    "dietSource": "https://www.fishbase.se/summary/Dipturus_nidarosiensis.html",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_gulringskate": {
     "latin": "Dipturus batis",
@@ -1918,7 +1951,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7937"
-    }
+    },
+    "diet": "Hovedsakelig krepsdyr, men også bløtdyr, fisk og børstemark.",
+    "dietSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9587380/",
+    "dietSourceLabel": "Wellcome Open Research"
   },
   "emne_fauna_hornulke": {
     "latin": "Myoxocephalus quadricornis",
@@ -2063,7 +2099,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22391"
-    }
+    },
+    "diet": "Ulike bunndyr; trolig med preferanse for fisk.",
+    "dietSource": "https://fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Leucoraja&SpeciesName=fullonica&print=&sps=",
+    "dietSourceLabel": "FishBase"
   },
   "emne_fauna_isskate": {
     "latin": "Amblyraja hyperborea",
