@@ -25,3 +25,54 @@ function checks(api,assert){
  ];
 }
 for(const [name,fn] of checks({reserveFreightBatch,projectFreightBatch,advanceCalendar,cancel},assert))test('9D-50C '+name,fn);
+
+import {allocateFreightMarket} from '../js/Civication/ai/freight-batch.mjs';
+function marketFixture(count=2){
+ const place={opening:[[0,10080]],capacity:108};
+ const agent={kind:'npc',placeId:'a',homeId:'a',balanceOre:10000,modes:['truck'],memory:[],interests:[]};
+ const w={version:1,minute:0,places:{a:place,b:place},agents:Object.fromEntries(Array.from({length:108},(_,i)=>['d'+i,structuredClone(agent)])),catalog:{},routes:[{id:'ab',from:'a',to:'b',mode:'truck',minutes:30,costOre:0},{id:'ba',from:'b',to:'a',mode:'truck',minutes:30,costOre:0}],bookings:[],legs:[]};
+ const offers=Array.from({length:count},(_,i)=>{
+  const carrierId='c'+i,driverId='d'+i,unloadEventId='u'+i;
+  w.catalog[unloadEventId]={id:unloadEventId,kind:'freight-unload',freight:{synthetic:true,carrierId},placeId:'b',priceOre:0,durationMinutes:5};
+  return {synthetic:true,id:'offer'+String(i).padStart(3,'0'),markupBps:1000+i,contract:{synthetic:true,carrierId,driverId,routeId:'ab',returnRouteId:'ba',unloadEventId,departMinute:10},terms:{synthetic:true,carrierId,driverId,routeId:'ab',returnRouteId:'ba',capacityUnits:27,outDistanceMeters:5000,returnDistanceMeters:5000,fuelOrePerKm:250,wageOrePerHour:12000}};
+ });
+ const demands=Array.from({length:count},(_,i)=>({synthetic:true,id:'s'+String(i).padStart(3,'0'),supplierId:'supplier',buyerId:'buyer',productId:'raw',originPlaceId:'a',destinationPlaceId:'b',units:27,goodsOre:135000,maxFreightOre:20000,deadlineMinute:45}));
+ const opening=[{businessId:'supplier',productId:'raw',units:27*count}];
+ const reviews=['supplier','buyer',...offers.map(o=>o.contract.carrierId)].map(businessId=>({synthetic:true,ok:true,businessId,availableOre:10000000}));
+ return {w,offers,demands,opening,reviews};
+}
+const runMarket=f=>allocateFreightMarket(f.w,f.opening,f.demands,f.offers,f.reviews);
+test('9D-50D cheapest feasible markup wins deterministically',()=>{
+ const f=marketFixture(),r=runMarket(f);assert.equal(r.accepted.length,2);assert.equal(r.accepted[0].offerId,'offer000');assert.equal(r.orders[0].freightOre,17050);assert.equal(r.accepted[0].quote.contributionOre,1550);
+ f.offers.reverse();f.demands.reverse();assert.deepEqual(runMarket(f),r);
+});
+test('9D-50D buyer headroom cannot be reused across bookings',()=>{
+ const f=marketFixture();f.reviews.find(x=>x.businessId==='buyer').availableOre=152050;
+ const r=runMarket(f);assert.equal(r.accepted.length,1);assert.equal(r.unfilled.length,1);assert.equal(r.remainingHeadroomOre.buyer,0);assert.equal(f.w.bookings.length,0);
+});
+test('9D-50D carrier headroom cannot fund multiple trips at once',()=>{
+ const f=marketFixture();const o=f.offers[1];o.contract.carrierId='c0';o.terms.carrierId='c0';f.w.catalog.u1.freight.carrierId='c0';f.reviews.find(x=>x.businessId==='c0').availableOre=15500;
+ const r=runMarket(f);assert.equal(r.accepted.length,1);assert.equal(r.remainingHeadroomOre.c0,0);
+});
+test('9D-50D deadlines, capacity and price ceiling independently reject offers',()=>{
+ for(const mutate of [f=>f.demands.forEach(d=>d.deadlineMinute=44),f=>f.offers.forEach(o=>o.terms.capacityUnits=26),f=>f.demands.forEach(d=>d.maxFreightOre=17049)]){
+  const f=marketFixture();mutate(f);const r=runMarket(f);assert.equal(r.accepted.length,0);assert.equal(r.unfilled.length,2);
+ }
+});
+test('9D-50D stock and driver conflicts do not double book',()=>{
+ const f=marketFixture();f.opening[0].units=27;assert.equal(runMarket(f).accepted.length,1);
+ const g=marketFixture();g.offers[1].contract.driverId='d0';g.offers[1].terms.driverId='d0';assert.equal(runMarket(g).accepted.length,1);
+});
+test('9D-50D earliest deadline receives scarce stock first',()=>{
+ const f=marketFixture();f.opening[0].units=27;f.demands[0].deadlineMinute=60;
+ assert.equal(runMarket(f).accepted[0].demandId,'s001');
+});
+test('9D-50D 108 actor snapshot with 27 loads reconciles proposed trade and material flow',()=>{
+ const f=marketFixture(27),r=runMarket(f);assert.equal(Object.keys(r.world.agents).length,108);assert.equal(r.accepted.length,27);assert.equal(r.unfilled.length,0);
+ const mid=advanceCalendar(r.world,40),p=projectFreightBatch(mid,f.opening,r.orders,r.contracts);assert.equal(p.shipments.filter(s=>s.status==='delivered').length,0);
+ const end=advanceCalendar(mid,75),a=projectFreightBatch(end,f.opening,r.orders,r.contracts);
+ assert.equal(a.shipments.filter(s=>s.status==='delivered').length,27);assert.equal(a.availableStock.find(x=>x.businessId==='buyer').units,729);
+ assert.equal(a.postings.filter(x=>x.kind==='settle-request').reduce((n,x)=>n+x.amountOre,0),0);
+ assert.ok(Object.values(end.agents).every(x=>x.balanceOre===10000&&x.placeId==='a'));
+ assert.deepEqual(projectFreightBatch(advanceCalendar(JSON.parse(JSON.stringify(mid)),75),f.opening,r.orders,r.contracts),a);
+});
