@@ -394,7 +394,7 @@
     return circle;
   }
 
-  function renderPeopleGroup(group) {
+  function renderPeopleGroup(group, placeId) {
     const details = document.createElement("details");
     details.className = "pc-people-context-group";
     const summary = document.createElement("summary");
@@ -406,6 +406,11 @@
     const count = document.createElement("small");
     count.textContent = group.members.length + (group.members.length === 1 ? " person" : " personer");
     title.appendChild(count);
+    if (representative.illustration) {
+      const note = document.createElement("small");
+      note.textContent = "Illustrasjon";
+      title.appendChild(note);
+    }
     summary.appendChild(title);
     const members = document.createElement("div");
     members.className = "pc-people-context-members";
@@ -425,6 +430,7 @@
       }
       button.onclick = event => {
         event.stopPropagation();
+        if (card.dataset.currentPlaceId !== placeId || !button.isConnected) return;
         const current = Array.from(original("pcPeopleList")?.querySelectorAll("button[data-person]") || [])
           .find(source => source.dataset.person === row.id);
         current?.click();
@@ -437,11 +443,16 @@
 
   function syncPeopleGroups(shell, placeId) {
     const rows = peopleRows();
-    const place = Array.isArray(window.PLACES) ? window.PLACES.find(p => String(p?.id || "") === placeId) : null;
+    let opened = null;
+    try { opened = window.HGPlaceOpen?.getPlace?.(placeId); } catch { /* Use the place registry. */ }
+    const place = String(opened?.id || "") === placeId && Array.isArray(opened.people_groups)
+      ? opened : Array.isArray(window.PLACES) ? window.PLACES.find(p => String(p?.id || "") === placeId) : null;
     const groups = rows.length > 1 ? buildPeopleGroups(rows, place) : [];
     const bySection = new Map();
     for (const group of groups) {
-      const section = sectionAnchor(shell, group.section) ? group.section : "about";
+      const section = [group.section, "about", "history", ...sections]
+        .find(candidate => sectionAnchor(shell, candidate));
+      if (!section) continue;
       if (!bySection.has(section)) bySection.set(section, []);
       bySection.get(section).push(group);
     }
@@ -461,7 +472,7 @@
       host.dataset.pcPeopleContextSection = section;
       const signature = JSON.stringify([placeId, selected]);
       if (host.dataset.peopleContextSignature !== signature) {
-        host.replaceChildren(...selected.map(renderPeopleGroup));
+        host.replaceChildren(...selected.map(group => renderPeopleGroup(group, placeId)));
         host.dataset.peopleContextSignature = signature;
       }
       if (gallery.nextElementSibling !== host) gallery.insertAdjacentElement("afterend", host);
@@ -473,7 +484,10 @@
     const placeId = card.dataset.currentPlaceId || "";
     if (!card.classList.contains("is-place-sheet-direct")
         || !card.classList.contains("is-unified-place")
-        || !(shell instanceof HTMLElement) || !placeId || shell.dataset.placeId !== placeId) return;
+        || !(shell instanceof HTMLElement) || !placeId || shell.dataset.placeId !== placeId) {
+      card.querySelectorAll("[data-pc-people-context-section]").forEach(host => host.remove());
+      return;
+    }
 
     rounds.forEach(spec => {
       const source = original(spec.id);
@@ -508,7 +522,7 @@
     attributes: true,
     attributeFilter: ["class", "hidden", "src", "alt",
       "data-caption", "data-image-caption", "data-credit", "data-image-credit",
-      "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id"]
+      "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id", "data-person"]
   });
   window.addEventListener("hg:place-unified-ready", schedule);
   window.addEventListener("hg:place-selected", schedule);
