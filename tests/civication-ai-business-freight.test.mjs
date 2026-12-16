@@ -21,3 +21,62 @@ function freightCases(replayFreight) {
  ];
 }
 for(const [name,run] of freightCases(replayFreight))test('9D-50 '+name,run);
+
+import assert from 'node:assert/strict';
+import {reserve,advanceCalendar,cancel} from '../js/Civication/ai/calendar-engine.mjs';
+import {freightCalendarRequest,freightCalendarEvidence} from '../js/Civication/ai/business-freight.mjs';
+function calendarFreightFixture(){
+ const place={opening:[[0,10080]],capacity:2};
+ const w={version:1,minute:0,places:{a:place,b:place},agents:{d:{kind:'npc',placeId:'a',homeId:'a',balanceOre:10000,modes:['truck'],memory:[],interests:[]}},catalog:{u:{id:'u',kind:'freight-unload',freight:{synthetic:true,carrierId:'c'},placeId:'b',priceOre:0,durationMinutes:5},work:{id:'work',kind:'work',placeId:'a',priceOre:0,durationMinutes:30}},routes:[{id:'ab',from:'a',to:'b',mode:'truck',minutes:30,costOre:0}],bookings:[],legs:[]};
+ const order={id:'o',kind:'order',minute:0,shipmentId:'s',supplierId:'supplier',buyerId:'buyer',carrierId:'c',productId:'raw',originPlaceId:'a',destinationPlaceId:'b',units:27,goodsOre:135000,freightOre:13500,durationMinutes:30};
+ const opening=[{businessId:'supplier',productId:'raw',units:27}];
+ const shipment=replayFreight(opening,[order],0).shipments[0];
+ const contract={synthetic:true,driverId:'d',carrierId:'c',routeId:'ab',unloadEventId:'u',departMinute:10};
+ return {w,order,opening,shipment,contract};
+}
+test('9D-50B actual calendar holds driver and delays receipt until unloading completes',()=>{
+ const {w,order,opening,shipment,contract}=calendarFreightFixture();
+ const r=reserve(w,freightCalendarRequest(w,shipment,contract));assert.ok(r.ok);
+ const t=advanceCalendar(r.world,20);assert.equal(t.agents.d.placeId,null);
+ assert.equal(freightCalendarEvidence(t,shipment,contract).length,1);
+ const arriving=advanceCalendar(t,40);assert.equal(arriving.agents.d.placeId,'b');
+ const mid=replayFreight(opening,[order,...freightCalendarEvidence(arriving,shipment,contract)],40);
+ assert.equal(mid.shipments[0].status,'in-transit');
+ const end=advanceCalendar(arriving,45);
+ const result=replayFreight(opening,[order,...freightCalendarEvidence(end,shipment,contract)],45);
+ assert.equal(result.shipments[0].status,'delivered');assert.equal(result.shipments[0].deliveredMinute,45);
+ assert.equal(end.agents.d.balanceOre,10000);assert.equal(end.agents.d.placeId,'b');
+ assert.equal(result.availableStock.find(x=>x.businessId==='buyer').units,27);
+});
+test('9D-50B calendar rejects overlapping work and freight for the same driver',()=>{
+ const {w,shipment,contract}=calendarFreightFixture();
+ const work=reserve(w,{bookingId:'work',eventId:'work',start:0,members:['d'],accepted:['d']});assert.ok(work.ok);
+ assert.equal(reserve(work.world,freightCalendarRequest(work.world,shipment,contract)).ok,false);
+});
+test('9D-50B no freight evidence for pending or cancelled bookings',()=>{
+ const {w,shipment,contract}=calendarFreightFixture();
+ const request=freightCalendarRequest(w,shipment,contract),r=reserve(w,request);assert.ok(r.ok);
+ assert.deepEqual(freightCalendarEvidence(r.world,shipment,contract),[]);
+ const cancelled=cancel(r.world,request.bookingId);assert.ok(cancelled.ok);
+ assert.deepEqual(freightCalendarEvidence(advanceCalendar(cancelled.world,45),shipment,contract),[]);
+});
+test('9D-50B rejects unverified carrier, wrong route and personal transport debit',()=>{
+ for(const mutate of [f=>{f.contract.carrierId='wrong'},f=>{f.w.routes[0].to='a'},f=>{f.w.routes[0].costOre=1},f=>{f.w.catalog.u.priceOre=1},f=>{f.w.agents.d.kind='player'}]){
+  const f=calendarFreightFixture();mutate(f);assert.throws(()=>freightCalendarRequest(f.w,f.shipment,f.contract));
+ }
+});
+test('9D-50B actual calendar reload preserves dispatch and delivery evidence',()=>{
+ const {w,shipment,contract}=calendarFreightFixture(),r=reserve(w,freightCalendarRequest(w,shipment,contract));
+ assert.ok(r.ok);const full=advanceCalendar(r.world,45);
+ for(const minute of [0,10,25,40,44]){
+  const reload=advanceCalendar(JSON.parse(JSON.stringify(advanceCalendar(r.world,minute))),45);
+  assert.deepEqual(full,reload);assert.deepEqual(freightCalendarEvidence(full,shipment,contract),freightCalendarEvidence(reload,shipment,contract));
+ }
+});
+test('9D-50B rejects mismatched and fabricated calendar legs',()=>{
+ const {w,shipment,contract}=calendarFreightFixture(),r=reserve(w,freightCalendarRequest(w,shipment,contract));assert.ok(r.ok);
+ const full=advanceCalendar(r.world,45);
+ for(const change of [x=>{x.legs[0].to='a'},x=>{x.legs[1].status='pending'},x=>{x.legs[1].priceOre=1},x=>{x.bookings[0].status='in-progress'}]){
+  const tampered=structuredClone(full);change(tampered);assert.throws(()=>freightCalendarEvidence(tampered,shipment,contract));
+ }
+});
