@@ -756,6 +756,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessDividends(s,contracts);
  validateBusinessLoanAccounts(s,contracts);
  validateBusinessWindDown(s,contracts);
+ validateBusinessLiquidations(s,contracts);
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
@@ -879,7 +880,8 @@ function operatingBusinessState(w,h,origin){
    if(l.status==='completed')events.push({minute:l.end,order:1,kind:'payout',amount});
   }
  }
- const elapsed=Math.floor(w.minute/1440)-Math.floor(origin/1440),cycles=Math.floor(elapsed/q.cycleDays),cycleOre=q.rentOre+q.utilitiesOre+q.otherOre;
+ const closure=(w.businessLiquidations??[]).find(e=>e.businessId===h.businessId);
+ const elapsed=Math.floor((closure?.minute??w.minute)/1440)-Math.floor(origin/1440),cycles=Math.floor(elapsed/q.cycleDays),cycleOre=q.rentOre+q.utilitiesOre+q.otherOre;
  if(!int(cycles*cycleOre))throw Error('Unsafe operating costs');
  for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
  if(w.freight)events.push(...(freightEventPlan(w,w.freight).events[h.businessId]??[]));
@@ -888,12 +890,14 @@ function operatingBusinessState(w,h,origin){
   if(e.businessId!==h.businessId)continue;
   const loanRef=JSON.stringify(['9d50-business-loan',e.bankId,e.loanId]);
   if(e.kind==='business-loan-open')events.push({minute:e.minute,order:0,kind:'business-loan-credit',ref:loanRef,amount:e.principalOre});
+  if(e.kind==='business-loan-close')events.push({minute:e.minute,order:5,kind:'business-loan-close',loanRef,recoveryOre:e.recoveryOre,writeOffOre:e.writeOffOre});
   if(e.kind==='business-loan-payment')events.push({minute:e.minute,order:4,kind:'business-loan-debit',loanRef,ref:JSON.stringify([loanRef,e.installment]),amount:e.amountOre,principalOre:e.principalOre,interestOre:e.interestOre});
  }
  for(const e of w.businessDividends??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:4,kind:'dividend-debit',amount:e.amountOre,ref:e.ref});
- const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
+ if(closure)events.push({minute:closure.minute,order:6,kind:'liquidation-close',billsWrittenOffOre:closure.billsWrittenOffOre});
+ const {liquidation,receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre,distributableOre,dividendsPaidOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return {...(liquidation?{liquidation}:{}), ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(loanPrincipalOre!==undefined?{financing:{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}}:{}),...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-(loanInterestPaidOre??0),liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1692,6 +1696,7 @@ export function settleBusinessCapital(s,{synthetic,businessId,roundId,contributi
  initializeBusinesses(next);
  const h=(next.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);
  if(!h)throw Error('Missing authored operating business');
+ if((next.calendar.businessLiquidations??[]).some(e=>e.businessId===businessId))throw Error('Liquidated business');
  const rows=next.calendar.businessCapital??[],now=next.calendar.minute,seen=new Set();
  if(rows.some(e=>e.businessId===businessId&&e.roundId===roundId))throw Error('Capital round already settled');
  if((next.calendar.businessShareTrades??[]).some(e=>e.businessId===businessId&&e.minute===now)||(next.calendar.businessDividends??[]).some(e=>e.businessId===businessId&&e.minute===now))throw Error('Capital round requires separate decision minute');
@@ -1910,7 +1915,7 @@ export function settleBusinessBankLoan(s,terms){
 }
 function payDueBusinessLoans(s){
  const w=s.calendar,due=[],blocked=new Set();
- for(const q of savingsBankReview(s).loans.filter(q=>q.kind==='business-loan-open'))for(const t of q.installments)if(t.paidMinute===null&&t.dueMinute<=w.minute)due.push({q,t});
+ for(const q of savingsBankReview(s).loans.filter(q=>q.kind==='business-loan-open'&&q.status!=='liquidated'))for(const t of q.installments)if(t.paidMinute===null&&t.dueMinute<=w.minute)due.push({q,t});
  due.sort((a,b)=>a.t.dueMinute-b.t.dueMinute||cmp(a.q.bankId,b.q.bankId)||cmp(a.q.loanId,b.q.loanId)||a.t.installment-b.t.installment);
  for(const {q,t} of due){
   const key=JSON.stringify([q.bankId,q.loanId]);
@@ -1983,5 +1988,52 @@ export function businessWindDownReview(s,businessId){
  const fixedEmployees=(s.businessEmployees??[]).filter(e=>e.businessId===businessId).map(e=>e.actorId).sort(cmp);
  const claimOre=cash.operations.arrearsOre+(cash.payroll?.reservedWageOre??0)+cash.reservedPayoutOre+(cash.materials?.reservedOre??0)+(cash.freight?.reservedOre??0)+principalOre+loans.reduce((n,q)=>n+q.dueInterestOre,0);
  if(!int(claimOre))throw Error('Unsafe creditor claims');
- return {synthetic:true,businessId,minute:w.minute,status:decision?'winding-down':'operating',decision:decision?{...decision}:null,cashOre:cash.balanceOre,knownClaimsOre:claimOre,uncoveredClaimsOre:Math.max(0,claimOre-cash.balanceOre),remainingCareerEmployees:workforce,fixedEmployees,employmentLosses:(s.career.losses??[]).filter(e=>e.reason==='business-wind-down'&&s.businessCareer?.businessId===businessId).map(e=>({...e})),principalOre,liquidationComplete:false,scope:'Controlled admission freeze; existing obligations and operating costs remain; not statutory bankruptcy or creditor priority settlement'};
+ return {synthetic:true,businessId,minute:w.minute,status:cash.liquidation?'liquidated':decision?'winding-down':'operating',decision:decision?{...decision}:null,cashOre:cash.balanceOre,knownClaimsOre:claimOre,uncoveredClaimsOre:Math.max(0,claimOre-cash.balanceOre),remainingCareerEmployees:workforce,fixedEmployees,employmentLosses:(s.career.losses??[]).filter(e=>e.reason==='business-wind-down'&&s.businessCareer?.businessId===businessId).map(e=>({...e})),principalOre,liquidationComplete:!!cash.liquidation,...(cash.liquidation?{liquidation:cash.liquidation}:{}),scope:'Controlled admission freeze; existing obligations and operating costs remain; not statutory bankruptcy or creditor priority settlement'};
+}
+
+// 9D-50W: cash-only estate closure. Requires all physical stock and work
+// commitments already resolved. All known creditors explicitly consent;
+// residual-owner payouts and asset sales are intentionally not inferred.
+function validateBusinessLiquidations(s,contracts){
+ const w=s.calendar,rows=w.businessLiquidations??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore liquidation history');
+ for(const e of rows){
+  const h=contracts.find(h=>h.businessId===e?.businessId&&h.operations),wind=businessWindDownAt(w,e?.businessId);
+  if(e?.synthetic!==true||e.creditorsAccepted!==true||!h||!wind||seen.has(e.businessId)||typeof e.decisionId!=='string'||!e.decisionId.trim()||!int(e.minute)||e.minute<wind.minute||e.minute>w.minute||!int(e.billsWrittenOffOre)||!Array.isArray(e.bankClaims))throw Error('Invalid liquidation evidence');
+  seen.add(e.businessId);
+  const bankEvents=(w.savingsBankEvents??[]).filter(x=>x.kind==='business-loan-close'&&x.businessId===e.businessId);
+  if(bankEvents.length!==e.bankClaims.length||e.bankClaims.some(q=>bankEvents.filter(x=>x.bankId===q.bankId&&x.loanId===q.loanId&&x.decisionId===e.decisionId&&x.minute===e.minute&&['recoveryOre','writeOffOre','interestWaivedOre'].every(k=>x[k]===q[k])).length!==1))throw Error('Unpaired liquidation claims');
+  const cash=businessState(w,h,s.businessStartedMinute);
+  if(!cash.liquidation||cash.balanceOre||cash.financing?.loanPrincipalOre>0||cash.operations.arrearsOre)throw Error('Unclosed estate');
+ }
+}
+export function settleBusinessLiquidation(s,{synthetic,businessId,decisionId,creditorsAccepted}={}){
+ validate(s);
+ if(synthetic!==true||creditorsAccepted!==true||typeof decisionId!=='string'||!decisionId.trim()||s.calendar.archive)throw Error('Invalid creditor settlement consent');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);
+ if(!h||!businessWindDownAt(w,businessId)||(w.businessLiquidations??[]).some(e=>e.businessId===businessId)||w.freight)throw Error('Missing eligible cash-only estate');
+ const cash=businessEconomyReview(next,businessId),wind=businessWindDownReview(next,businessId);
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ if(!cash.ok||wind.remainingCareerEmployees.length||cash.inventory.available||cash.inventory.reserved||cash.production?.some(p=>p.available||p.reserved||p.wholesaleReserved)||cash.payroll?.reservedWageOre||cash.reservedPayoutOre||cash.materials?.reservedOre||w.legs.some(l=>{
+  if(!['active','pending'].includes(l.status))return false;
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId];
+  return e?.businessEmployment?.businessId===businessId||e?.businessProduct?.businessId===businessId||h.listingIds.includes(e?.id)||h.listingIds.includes(e?.outfitSale?.listingId)||h.listingIds.includes(e?.outfitDonation?.listingId)||materialTerms(w,e)?.supplierId===businessId;
+ }))throw Error('Estate still has inventory or commitments');
+ const banking=savingsBankReview(next),loans=banking.loans.filter(q=>q.businessId===businessId&&q.outstandingPrincipalOre>0).sort((a,b)=>cmp(a.bankId,b.bankId)||cmp(a.loanId,b.loanId));
+ const total=loans.reduce((n,q)=>n+q.outstandingPrincipalOre,0);
+ if(!int(total)||cash.balanceOre>total)throw Error('Residual assets require separate settlement');
+ const allocations=loans.map(q=>{
+  const n=BigInt(cash.balanceOre)*BigInt(q.outstandingPrincipalOre),d=BigInt(total);
+  return {q,recoveryOre:Number(n/d),remainder:n%d};
+ });
+ let left=cash.balanceOre-allocations.reduce((n,x)=>n+x.recoveryOre,0);
+ allocations.sort((a,b)=>a.remainder>b.remainder?-1:a.remainder<b.remainder?1:cmp(a.q.bankId,b.q.bankId)||cmp(a.q.loanId,b.q.loanId));
+ for(const x of allocations)if(left>0){x.recoveryOre++;left--;}
+ const bankClaims=allocations.map(({q,recoveryOre})=>({bankId:q.bankId,loanId:q.loanId,recoveryOre,writeOffOre:q.outstandingPrincipalOre-recoveryOre,interestWaivedOre:q.dueInterestOre}));
+ const record={synthetic:true,businessId,decisionId,creditorsAccepted:true,minute:w.minute,billsWrittenOffOre:cash.operations.arrearsOre,bankClaims};
+ (w.businessLiquidations??=[]).push(record);
+ for(const q of bankClaims)(w.savingsBankEvents??=[]).push({synthetic:true,kind:'business-loan-close',businessId,decisionId,minute:w.minute,...q});
+ validateBankBusinessJournal(next);validateBusinessLoanAccounts(next,next.businessContracts);validateBusinessLiquidations(next,next.businessContracts);
+ return next;
 }
