@@ -26,6 +26,15 @@ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const base="http://127.0.0.1:"+server.address().port;
 const browser=await chromium.launch({headless:true});
 const results=[];
+// Real catalog artwork; only ownership and test identity remain synthetic.
+const badgeIds=["historie","religion","vitenskap","filosofi","kunst"];
+const badgeFixtures=badgeIds.map(id=>{
+  const badge=JSON.parse(fs.readFileSync(path.join(root,"data/badges",id+".json"),"utf8"));
+  const image=badge.image||badge.icon||badge.img||badge.imageCard;
+  assert.equal(badge.id,id);
+  assert(typeof image==="string" && image.length>0 && fs.existsSync(path.resolve(root,image)),"missing real badge artwork: "+id);
+  return {id:badge.id,name:badge.name,image,points:10};
+});
 const fixture=await sharp({create:{width:1600,height:1200,channels:3,background:"#45678a"}})
   .composite([{input:Buffer.from('<svg width="1600" height="1200"><circle cx="800" cy="600" r="380" fill="#d8b24f"/><path d="M0 900L1600 300" stroke="#e6e6e6" stroke-width="70"/></svg>')}])
   .jpeg({quality:95}).toBuffer();
@@ -35,12 +44,12 @@ try{
     try{
       const page=await context.newPage();
       await page.route("**/*",route=>route.request().url().startsWith(base+"/")?route.continue():route.abort());
-      await page.addInitScript(()=>{
+      await page.addInitScript(badges=>{
         localStorage.setItem("aha_profile_id","browser-test-a");
         localStorage.setItem("aha_profile_cache_v1",JSON.stringify({display_name:"Testspiller"}));
-        window.BADGES=Array.from({length:5},(_,i)=>({id:"test_"+i,name:"Merke "+(i+1)}));
+        window.BADGES=badges;
         window.HGProfileEarnedBadges=()=>window.BADGES;
-      });
+      },badgeFixtures);
       async function mount(){
         await page.evaluate(()=>document.documentElement.classList.add("hg-auth-verified"));
         await page.addScriptTag({url:base+"/js/profileIdentity.js"});
@@ -72,6 +81,13 @@ try{
       await modal.locator("[data-personal-interests]").fill("Arkitektur og museer");
       for(let i=0;i<4;i++)await modal.locator("[data-personal-featured] input").nth(i).check();
       assert(await modal.locator("[data-personal-featured] input").nth(4).isDisabled());
+      await page.waitForFunction(()=>{
+        const images=[...document.querySelectorAll("[data-personal-featured] img")];
+        return images.length===5 && images.every(img=>img.complete&&img.naturalWidth>0);
+      });
+      await modal.locator("[data-personal-featured] input").nth(3).uncheck();
+      assert(await modal.locator("[data-personal-featured] input").nth(4).isEnabled());
+      await modal.locator("[data-personal-featured] input").nth(3).check();
       await modal.locator("[data-personal-photo]").setInputFiles({name:"fixture.jpg",mimeType:"image/jpeg",buffer:fixture});
       await page.waitForFunction(()=>{
         const img=document.querySelector("[data-popup-avatar] img");
@@ -97,6 +113,11 @@ try{
       await modal.waitFor({state:"visible"});
       assert.equal(await modal.locator("[data-view-bio]").textContent(),"Historie, kultur og byvandringer.");
       assert.equal(await modal.locator("[data-view-badges] > span").count(),4);
+      await page.waitForFunction(()=>{
+        const images=[...document.querySelectorAll("[data-view-badges] img")];
+        const strip=[...document.querySelectorAll("[data-personal-featured-strip] img")];
+        return images.length===4 && strip.length===4 && [...images,...strip].every(img=>img.complete&&img.naturalWidth>0);
+      });
       await page.waitForFunction(()=>document.querySelector("[data-popup-avatar] img")?.naturalWidth===512);
       await page.screenshot({path:path.join(out,width+"-player-card.png")});
       await page.keyboard.press("Escape");
@@ -117,7 +138,7 @@ try{
       await button.click();
       assert(await modal.locator("[data-view-bio]").isHidden());
       await modal.locator("[data-personal-close]").click();
-      results.push({width,status:"passed",checks:["profile containment","native dialog","edit mode","four badges","real JPEG processing","reload persistence","Escape","removal","account switch","edit starts at top","visible save action","focus restoration"]});
+      results.push({width,status:"passed",checks:["profile containment","native dialog","edit mode","four badges","real JPEG processing","reload persistence","Escape","removal","account switch","edit starts at top","visible save action","focus restoration","real badge artwork","badge replacement capacity"]});
       console.log("Profile Chromium acceptance passed:",width);
     }catch(error){
       results.push({width,status:"failed",error:String(error)});
@@ -128,6 +149,6 @@ try{
   }
 }finally{
   await browser.close();server.close();
-  fs.writeFileSync(path.join(out,"results.json"),JSON.stringify({head:process.env.GITHUB_SHA||null,scope:"isolated profile browser; synthetic identity and image",results},null,2));
+  fs.writeFileSync(path.join(out,"results.json"),JSON.stringify({head:process.env.GITHUB_SHA||null,scope:"isolated profile browser; synthetic identity and photo; real catalog badge artwork",results},null,2));
 }
 assert.equal(results.filter(row=>row.status==="passed").length,5,"all five profile viewports must pass");
