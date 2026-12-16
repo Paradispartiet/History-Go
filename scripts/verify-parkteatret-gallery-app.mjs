@@ -6,7 +6,7 @@ import { chromium } from "playwright";
 
 const root=process.cwd();
 const place=JSON.parse(fs.readFileSync("data/runtime/place-open/parkteatret.json","utf8")).place;
-assert.equal(place.mediaGallery.length,87);
+assert.equal(place.mediaGallery.length,89);
 const out=path.join(root,"artifacts/parkteatret-gallery-app");
 fs.mkdirSync(out,{recursive:true});
 const mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".json":"application/json",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".svg":"image/svg+xml",".woff2":"font/woff2",".woff":"font/woff"};
@@ -39,7 +39,7 @@ try{
       await page.waitForFunction(()=>document.getElementById("placeCard")?.dataset?.currentPlaceId==="parkteatret",null,{timeout:60000});
       const trigger=page.locator("#pcMediaGalleryButton");
       await trigger.waitFor({state:"visible",timeout:30000});
-      assert.equal(await trigger.innerText(),"Bilder (87)");
+      assert.equal(await trigger.innerText(),"Bilder (89)");
       await page.screenshot({path:path.join(out,width+"-placecard.png")});
       await trigger.click();
       const dialog=page.locator("#pcMediaGalleryDialog");
@@ -72,5 +72,5 @@ try{
   fs.writeFileSync(path.join(out,"report.json"),JSON.stringify({scope:"Actual app deep link, static checkout, test mode; not deployed production or final closeout",results},null,2)+"\n");
 }
 assert.equal(results.length,2);
-assert.ok(results.every(r=>r.status==="PASS"&&r.imagesVerified===87),JSON.stringify(results));
-console.log("Parkteatret full app gallery: 174/174 photo views verified");
+assert.ok(results.every(r=>r.status==="PASS"&&r.imagesVerified===89),JSON.stringify(results));
+console.log("Parkteatret full app gallery: 178/178 photo views verified");
