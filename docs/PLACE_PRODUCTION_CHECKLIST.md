@@ -213,6 +213,13 @@ For nye og fullproduserte ordinære Places gjelder:
 - gamle Places kan beholde kompatibilitetsvisningen til de faktisk fullproduseres/revideres; ny/full produksjon migrerer til den stedsavhengige samlingskontrakten;
 - ved enhver endring av Place-bilder skal source og genererte avledninger (`places_index`, `place-open` og andre relevante runtime-payloads) regenereres og kontrolleres slik at `cardImage` ikke overlever som stale generated data, og slik at `frontImage` aldri syntetiseres fra `image`.
 
+### Kilder — felles visningsregel (obligatorisk)
+
+- PlaceCard skal være en ryddig opplevelsesflate, ikke en dokumentasjonsside. Kilder skal bare presenteres med en diskret «Kilder»-tekstlenke som åpner en separat popup; ingen synlig kildeliste nederst i kortet.
+- Gjenbruk den canonicale kilde-rendereren og behold alle fagkilder, eksterne lenker, kildefotografier, krediteringer og lisensdata. Skjul inngangen dersom ingen brukerrettede kilder finnes.
+- Popupen skal kunne lukkes med en tydelig lukkeknapp og Escape uten å flytte leseposisjonen. Stedsbytte og lukking av PlaceCard skal aldri etterlate en gammel kildepopup.
+- Slutt-QA på mobil, iPad-format og desktop: kontroller at kilder ikke vises før åpning, at lenker og bildeproveniens er intakte, at popupen kan lukkes og at kildeinnhold følger riktig sted. Kontroller også et sted uten kilder og et sted med bare bildekreditering.
+
 Slutt-QA skal eksplisitt vurdere at kortet ser **pent, tilsiktet, balansert og komplett for akkurat denne typen sted og dens Badges** ut på mobil og desktop.
 
 Et valgt samlingskort uten entity eller bilde er BLOCKED. Løsningen er å ferdigstille den reelle samlingen eller, dersom kategoriuttrykket var feil valgt, avslutte den samlingen som `BEGRUNNET N/A` når dokumentert kandidataudit viser at den ikke hører til stedet. People, Objects og Brands kan alle utelates fra et ordinært Place når de er dokumentert `BEGRUNNET N/A`.
