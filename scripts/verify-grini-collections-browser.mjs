@@ -346,6 +346,17 @@ try {
       // Sticky navigation and scrollIntoView can make pointer auto-scrolling
       // oscillate on narrow viewports; exercise the actual keyboard action.
       await jump.press('Enter');
+      if(id==='sources') {
+        const dialog=page.locator('#placeCard > dialog[data-hg-place-sheet-section="sources"]');
+        await dialog.waitFor({state:'visible',timeout:15000});
+        assert.equal(await dialog.evaluate(el=>el.open),true);
+        assert.ok(await dialog.locator('a[href^="https:"]').count()>=5);
+        tabChecks.push({id,textLength:(await dialog.innerText()).length});
+        await page.screenshot({path:path.join(outDir,profile.name+'-section-'+id+'.png')});
+        await dialog.locator('[data-hg-place-sources-close]').click();
+        await dialog.waitFor({state:'hidden',timeout:10000});
+        continue;
+      }
       const panel=sheet.locator('[data-hg-place-sheet-section="'+id+'"]').first();
       await panel.waitFor({state:'visible',timeout:15000});
       await page.waitForFunction(sectionId=>{
@@ -370,7 +381,6 @@ try {
       if(id==='stories') assert.match(await panel.innerText(),/Beskjeden om frihet/);
       if(id==='news') assert.match(await panel.innerText(),/kommandanturet/i);
       if(id==='reading') assert.equal(await panel.locator('a[href*="digitalarkivet.no/view/"]').count(),2);
-      if(id==='sources') assert.ok(await panel.locator('a[href^="https:"]').count()>=5);
       if(id==='language') {
         await panel.locator('[data-language-collect]').first().click();
         assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('hg_knowledge_entries_v2')||'[]').some(x=>x.source?.type==='language_lexicon')));
