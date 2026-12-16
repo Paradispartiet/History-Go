@@ -177,3 +177,55 @@ test('9D-50F forecast excludes stale unrelated usage and rejects duplicated or f
  const r=freightDemandForecast([e,{...e,id:'other',minute:20160,businessId:'other'}],[p],20160)[0];assert.equal(r.observedUnits,0);assert.equal(r.dailyUnits,1);
  assert.throws(()=>freightDemandForecast([e,e],[p],20160));assert.throws(()=>freightDemandForecast([{...e,minute:20161}],[p],20160));
 });
+
+import {freightSupplierReliability,observedProductionDemand} from '../js/Civication/ai/freight-batch.mjs';
+function alternativeFixture(){
+ const f=marketFixture(1);
+ f.opening.push({businessId:'alternate',productId:'raw',units:27});
+ f.reviews.push({synthetic:true,ok:true,businessId:'alternate',availableOre:1000000});
+ f.demands[0].alternativeSuppliers=[{synthetic:true,supplierId:'alternate',originPlaceId:'a',goodsOre:140000}];
+ return f;
+}
+test('9D-50G unavailable preferred supplier falls back to eligible alternative',()=>{
+ const f=alternativeFixture();f.opening[0].units=0;
+ const r=runMarket(f);assert.equal(r.accepted.length,1);assert.equal(r.orders[0].supplierId,'alternate');assert.equal(r.orders[0].goodsOre,140000);
+ assert.equal(r.orders[0].productId,'raw');assert.equal(f.w.bookings.length,0);
+});
+test('9D-50G landed price selects cheaper supplier without making duplicate order',()=>{
+ const f=alternativeFixture();f.demands[0].alternativeSuppliers[0].goodsOre=120000;
+ const r=runMarket(f);assert.equal(r.orders.length,1);assert.equal(r.orders[0].supplierId,'alternate');assert.equal(r.accepted[0].quote.buyerReserveOre,137050);
+});
+test('9D-50G alternate supplier must have matching inventory, route and funding',()=>{
+ for(const change of [f=>{f.opening[1].productId='wrong'},f=>{f.demands[0].alternativeSuppliers[0].originPlaceId='unknown'},f=>{f.reviews=f.reviews.filter(x=>x.businessId!=='alternate')}]){
+  const f=alternativeFixture();f.opening[0].units=0;change(f);const r=runMarket(f);assert.equal(r.orders.length,0);assert.equal(r.unfilled.length,1);
+ }
+ const f=alternativeFixture();f.demands[0].alternativeSuppliers[0].supplierId='supplier';assert.throws(()=>runMarket(f));
+});
+test('9D-50G reliability separates late, overdue, pending and cancelled deliveries',()=>{
+ const base={supplierId:'supplier',productId:'raw',orderedMinute:0};
+ const shipments=[{...base,shipmentId:'a',status:'delivered',deliveredMinute:45},{...base,shipmentId:'b',status:'delivered',deliveredMinute:55},{...base,shipmentId:'c',status:'in-transit'},{...base,shipmentId:'d',status:'cancelled'},{...base,shipmentId:'e',status:'reserved'}];
+ const promises=shipments.map(s=>({shipmentId:s.shipmentId,promisedMinute:s.shipmentId==='e'?100:45}));
+ const projection={synthetic:true,authority:'proposal-only',throughMinute:60,shipments};
+ const r=freightSupplierReliability(projection,promises,60)[0];
+ assert.equal(r.onTime,1);assert.equal(r.late,1);assert.equal(r.overdue,1);assert.equal(r.cancelled,1);assert.equal(r.pending,1);assert.equal(r.onTimeRateBps,3333);
+ assert.equal(freightSupplierReliability({...projection,shipments:[shipments[4]]},[promises[4]],60)[0].onTimeRateBps,null);
+ assert.throws(()=>freightSupplierReliability(projection,promises.slice(1),60));
+});
+test('9D-50G actual calendar evidence distinguishes on-time delivery from pending',()=>{
+ const f=marketFixture(1),r=runMarket(f),promises=[{shipmentId:r.orders[0].shipmentId,promisedMinute:r.accepted[0].arrivalMinute}];
+ for(const t of [20,45]){
+  const p=projectFreightBatch(advanceCalendar(r.world,t),f.opening,r.orders,r.contracts),s=freightSupplierReliability(p,promises,t)[0];
+  assert.equal(s.pending,t===20?1:0);assert.equal(s.onTime,t===45?1:0);
+ }
+});
+test('9D-50G existing completed wholesale evidence feeds forecast without using pending work',()=>{
+ const transfer={bookingId:'["work8g","a",100]',buyerId:'buyer',productId:'raw',units:70,minute:10080,status:'completed'};
+ const review={synthetic:true,ok:true,completed:[transfer],pending:[{...transfer,status:'active',units:99}]};
+ const events=observedProductionDemand(review,10080);
+ assert.equal(events.length,1);assert.equal(events[0].inputs[0].units,70);
+ const p={synthetic:true,buyerId:'buyer',productId:'raw',windowDays:7,leadMinutes:2880,safetyUnits:5,baselineDailyUnits:2,reorderUnits:9,targetUnits:27};
+ assert.equal(freightDemandForecast(events,[p],10080)[0].reorderUnits,25);
+ assert.throws(()=>observedProductionDemand({...review,completed:[transfer,transfer]},10080));
+ assert.throws(()=>observedProductionDemand({...review,ok:false},10080));
+ assert.throws(()=>observedProductionDemand(review,10079));
+});
