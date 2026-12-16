@@ -8,10 +8,10 @@ test('Parkteatret canonical place fields survive generated runtime projection',(
   assert.equal(payload.place.id,place.id);
   for(const [key,value] of Object.entries(place))assert.deepEqual(payload.place[key],value,key);
 });
-test('Parkteatret gallery has 87 unique approved entries with source and license metadata',()=>{
+test('Parkteatret gallery has 89 unique approved entries with source and license metadata',()=>{
   const gallery=place.mediaGallery;
-  assert.equal(gallery.length,87);
-  assert.equal(new Set(gallery.map(x=>x.sourceId)).size,87);
+  assert.equal(gallery.length,89);
+  assert.equal(new Set(gallery.map(x=>x.sourceId)).size,89);
   for(const row of gallery){
     assert.equal(row.editorialApproved,true,row.sourceId);
     assert.ok(row.imageMeta.credit&&row.imageMeta.license&&row.imageMeta.sourcePage,row.sourceId);
