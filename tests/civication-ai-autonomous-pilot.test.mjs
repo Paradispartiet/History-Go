@@ -3885,3 +3885,45 @@ test('9D-50V fixed employment commitments remain authored but no new work or pur
  const u=advanceTo(t,20160),after=businessEconomyReview(u,'reuse-store');
  assert.equal(after.payroll.earnedWageOre,before.payroll.earnedWageOre);assert.equal(after.receiptsOre,before.receiptsOre);assert.ok(after.ok);
 });
+
+import {settleBusinessLiquidation} from '../js/Civication/ai/autonomous-pilot.mjs';
+const closeTerms=(overrides={})=>({synthetic:true,businessId:'reuse-store',decisionId:'close1',creditorsAccepted:true,...overrides});
+function cashEstateFixture(){
+ const s=advanceTo(operatingFixture(4,c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=1000;}),2880);
+ return beginBusinessWindDown(s,windDownTerms({businessId:'reuse-store'}));
+}
+function bankEstateFixture(){
+ let s=productionFixture(4,(c,p)=>{
+  for(const id of ['used-work','used-work-b']){const b=c.catalog[id].outfitPurchase.secondhand.business;b.openingCashOre=24000;b.operations.rentOre=8000;}
+  for(const id of Object.keys(p)){c.agents[id].balanceOre=100000;Object.assign(p[id].economyPolicy,{foodReserveOre:10000,rentOre:20000,fixedOre:10000,aidDailyCapOre:0});delete p[id].economyPolicy.sharedHousing;}
+ });
+ s=openSavingsBank(advanceTo(s,10080),bankTerms({founderId:'npc:0'}));
+ s=settleBusinessBankLoan(s,businessLoanTerms({principalOre:6000,weeks:8}));
+ return beginBusinessWindDown(advanceTo(s,15840),windDownTerms({businessId:'reuse-store'}));
+}
+test('9D-50W consensual zero-cash estate closes and stops new operating costs',()=>{
+ const s=cashEstateFixture(),before=JSON.stringify(s),t=settleBusinessLiquidation(s,closeTerms()),r=businessWindDownReview(t,'reuse-store');
+ assert.equal(r.status,'liquidated');assert.equal(r.liquidationComplete,true);assert.equal(r.liquidation.billsWrittenOffOre,5000);assert.equal(r.knownClaimsOre,0);
+ const u=advanceTo(t,4320),cash=businessEconomyReview(u,'reuse-store');
+ assert.equal(cash.operations.assessedOre,6000);assert.equal(cash.operations.paidOre,1000);assert.equal(cash.operations.arrearsOre,0);
+ assert.equal(JSON.stringify(s),before);assert.deepEqual(businessWindDownReview(JSON.parse(JSON.stringify(u)),'reuse-store'),businessWindDownReview(u,'reuse-store'));
+});
+test('9D-50W final bank loss reduces equity and closes debt without fabricating repayment',()=>{
+ const s=bankEstateFixture(),before=savingsBankReview(s),t=settleBusinessLiquidation(s,closeTerms()),r=savingsBankReview(t),c=businessCreditReview(t,'reuse-store');
+ assert.equal(r.cashOre,before.cashOre);assert.equal(r.equityOre,before.equityOre-6000);assert.equal(r.banks[0].realizedCreditLossOre,6000);
+ assert.equal(r.loans[0].status,'liquidated');assert.equal(r.loans[0].liquidation.recoveryOre,0);assert.equal(c.principalOutstandingOre,0);assert.equal(c.principalPaidOre,0);
+ assert.equal(businessWindDownReview(t,'reuse-store').liquidation.billsWrittenOffOre,3000);
+ const u=advanceTo(t,30240);assert.equal(savingsBankReview(u).banks[0].realizedCreditLossOre,6000);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+});
+test('9D-50W rejects missing consent, repeated closure and tampered paired loss records',()=>{
+ const s=bankEstateFixture();assert.throws(()=>settleBusinessLiquidation(s,closeTerms({creditorsAccepted:false})));
+ const t=settleBusinessLiquidation(s,closeTerms());assert.throws(()=>settleBusinessLiquidation(t,closeTerms()));
+ const u=structuredClone(t);u.calendar.businessLiquidations[0].bankClaims[0].writeOffOre++;assert.throws(()=>businessCreditReview(u,'reuse-store'));
+});
+test('9D-50W inventory remains a hard blocker to cash-only liquidation',()=>{
+ const s=settleBusinessBankLoan(businessCreditFixture(),businessLoanTerms({principalOre:6000,weeks:8}));
+ const t=beginBusinessWindDown(advanceTo(s,35*1440),windDownTerms({businessId:'reuse-store'}));
+ assert.ok(businessEconomyReview(t,'reuse-store').production[0].available>0);
+ assert.throws(()=>settleBusinessLiquidation(t,closeTerms()));
+});
