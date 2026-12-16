@@ -8,7 +8,7 @@ import {replayOperatingCash} from './operating-cash.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
-import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale} from './household-economy.mjs';
+import {initializeEconomy,planWork,observeEconomy,canSpendDiscretionary,planFamilyCash,creditOutfitSale,reconcileEconomy} from './household-economy.mjs';
 import {initializeCareer,runLaborMarket,planStudy,observeCareer} from './career-education.mjs';
 import {initializeCulture,planCulture,observeCulture,planFutureCulture,settleFutureCulture} from './culture-invitations.mjs';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -751,6 +751,7 @@ function initializeBusinesses(s,initial=false){
  if(contracts.some(h=>h.operations)){if(initial)s.calendar.businessStartedMinute=s.businessStartedMinute;if(s.calendar.businessStartedMinute!==s.businessStartedMinute)throw Error('Changed operating start');}
  if(contracts.some(h=>h.operations)&&(!int(s.businessStartedMinute)||s.businessStartedMinute>s.calendar.minute))throw Error('Invalid business operating history');
  if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
+ validateBusinessCapital(s,contracts);
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
@@ -878,9 +879,10 @@ function operatingBusinessState(w,h,origin){
  if(!int(cycles*cycleOre))throw Error('Unsafe operating costs');
  for(let i=1;i<=cycles;i++)events.push({minute:(Math.floor(origin/1440)+i*q.cycleDays)*1440,order:2,kind:'bill',amount:cycleOre});
  if(w.freight)events.push(...(freightEventPlan(w,w.freight).events[h.businessId]??[]));
- const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre}=replayOperatingCash(h,events);
+ for(const e of w.businessCapital??[])if(e.businessId===h.businessId)events.push({minute:e.minute,order:0,kind:'capital-credit',amount:e.amountOre,ref:e.ref});
+ const {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre,contributedCapitalOre}=replayOperatingCash(h,events);
  const production=h.products?.map(p=>productState(w,h,p));
- return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,...(contributedCapitalOre!==undefined?{contributedCapitalOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(w.freight?{freight:{reservedOre:freightReservedOre,paidOre:freightPaidOre,receivedOre:freightReceivedOre}}:{}),...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1652,4 +1654,61 @@ export function socialWeek(s,actorId,{week=Math.floor(s.calendar.minute/10080)}=
  const totals=Object.fromEntries(keys.map(k=>[k,days.reduce((n,d)=>n+d[k],0)]));
  if(!Object.values(totals).every(int))throw Error('Unsafe social week totals');
  return {synthetic:true,actorId,week,asOfMinute:now,days,network,family:familyNetwork(s,actorId),totals,scope:'calendar-derived time and personal debits; unallocated time is not inferred to be solitude; tentative invitations are not bookings'};
+}
+
+// 9D-50L: explicit capitalization of an existing authored operating business.
+// Calendar transfer evidence is shared by personal and business reconciliation;
+// the operating cash reducer is the sole company cash authority.
+function validateBusinessCapital(s,contracts){
+ const rows=s.calendar.businessCapital??[],seen=new Set(),actors=new Set();
+ if(!Array.isArray(rows)||rows.length&&s.calendar.archive)throw Error('Restore capital history');
+ for(const e of rows){
+  if(!e||e.synthetic!==true||typeof e.roundId!=='string'||!e.roundId.trim()||e.ref!==JSON.stringify(['9d50-capital',e.businessId,e.roundId,e.actorId])||seen.has(e.ref)||!contracts.some(h=>h.businessId===e.businessId&&h.operations)||!own(s.economy.accounts,e.actorId)||s.calendar.agents[e.actorId]?.kind!=='npc'||!int(e.amountOre)||!e.amountOre||!int(e.minute)||e.minute<s.businessStartedMinute||e.minute>s.calendar.minute)throw Error('Invalid business capital evidence');
+  seen.add(e.ref);actors.add(e.actorId);
+ }
+ for(const [id,l] of Object.entries(s.economy.accounts))if(l.entries.some(e=>e.kind==='business-capital-contribution'))actors.add(id);
+ for(const id of actors)if(!reconcileEconomy(s,id)?.ok)throw Error('Unreconciled owner capital');
+}
+export function settleBusinessCapital(s,{synthetic,businessId,roundId,contributions}={}){
+ validate(s);
+ if(synthetic!==true||typeof roundId!=='string'||!roundId.trim()||!Array.isArray(contributions)||!contributions.length||s.calendar.archive)throw Error('Invalid capital round');
+ const next=structuredClone(s);
+ initializeBusinesses(next);
+ const h=(next.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);
+ if(!h)throw Error('Missing authored operating business');
+ const rows=next.calendar.businessCapital??[],now=next.calendar.minute,seen=new Set();
+ if(rows.some(e=>e.businessId===businessId&&e.roundId===roundId))throw Error('Capital round already settled');
+ const records=[];
+ for(const f of contributions){
+  if(f?.synthetic!==true||f.accepted!==true||typeof f.actorId!=='string'||seen.has(f.actorId)||!int(f.amountOre)||!f.amountOre)throw Error('Invalid accepted contribution');
+  seen.add(f.actorId);
+  const a=next.calendar.agents[f.actorId],l=next.economy.accounts[f.actorId],p=next.profiles[f.actorId]?.economyPolicy;
+  if(a?.kind!=='npc'||!l||!p||!reconcileEconomy(next,f.actorId)?.ok)throw Error('Unreconciled owner account');
+  const pending=next.calendar.legs.filter(q=>q.actorId===f.actorId&&q.status==='pending').reduce((n,q)=>n+q.priceOre,0);
+  const gifts=l.entries.filter(e=>e.kind==='family-gift-received'&&e.minute>=Math.floor(now/1440)*1440).reduce((n,e)=>n+e.amountOre,0);
+  const protectedOre=pending+gifts+p.foodReserveOre+p.rentOre+p.fixedOre+l.arrearsOre;
+  if(!int(protectedOre)||f.amountOre>a.balanceOre-protectedOre)throw Error('Insufficient owner surplus');
+  const ref=JSON.stringify(['9d50-capital',businessId,roundId,f.actorId]);
+  records.push({synthetic:true,ref,businessId,roundId,actorId:f.actorId,amountOre:f.amountOre,minute:now});
+ }
+ const before=businessState(next.calendar,h,next.businessStartedMinute);
+ next.calendar.businessCapital=[...rows,...records];
+ for(const e of records){
+  next.calendar.agents[e.actorId].balanceOre-=e.amountOre;
+  next.economy.accounts[e.actorId].entries.push({kind:'business-capital-contribution',ref:e.ref,businessId,amountOre:e.amountOre,minute:now});
+ }
+ validateBusinessCapital(next,next.businessContracts);
+ const after=businessState(next.calendar,h,next.businessStartedMinute),amount=records.reduce((n,e)=>n+e.amountOre,0);
+ if(!int(amount)||after.contributedCapitalOre-(before.contributedCapitalOre??0)!==amount)throw Error('Unbalanced capital round');
+ return next;
+}
+export function businessCapitalReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ const h=(s.businessContracts??[]).find(h=>h.businessId===businessId&&h.operations);if(!h)return null;
+ const records=(s.calendar.businessCapital??[]).filter(e=>e.businessId===businessId),totals=new Map();
+ let totalOre=0;
+ for(const e of records){totalOre+=e.amountOre;totals.set(e.actorId,(totals.get(e.actorId)??0)+e.amountOre);}
+ if(!int(totalOre))throw Error('Unsafe owner capital');
+ const cash=businessState(s.calendar,h,s.businessStartedMinute);
+ return {synthetic:true,businessId,totalOre,contributions:records.map(e=>({...e})),owners:[...totals].sort(([a],[b])=>cmp(a,b)).map(([actorId,contributionOre])=>({actorId,contributionOre,shareNumerator:contributionOre,shareDenominator:totalOre})),ok:totalOre===(cash.contributedCapitalOre??0),scope:'Shares of newly paid-in capital only; not a valuation or legal ownership of pre-existing assets'};
 }
