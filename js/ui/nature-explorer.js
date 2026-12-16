@@ -2023,7 +2023,14 @@ const faunaFactProfiles={
     "diet": "Krepsdyr, bløtdyr, børstemark og av og til småfisk.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse",
-    "sourceLabel": "Artsdatabanken"
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17714"
+    }
   },
   "emne_fauna_mudderkutling": {
     "latin": "Pomatoschistus norvegicus",
@@ -2032,7 +2039,14 @@ const faunaFactProfiles={
     "diet": "Små krepsdyr, blant annet tanglopper og reker.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26587/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26587/beskrivelse",
-    "sourceLabel": "Artsdatabanken"
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13562"
+    }
   },
   "emne_fauna_tangkutling": {
     "latin": "Pomatoschistus flavescens",
@@ -2042,7 +2056,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton, særlig hoppekreps.",
     "biologySource": "https://artsdatabanken.no/arter/takson/161542/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/161542/beskrivelse",
-    "sourceLabel": "Artsdatabanken"
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18498"
+    }
   },
   "emne_fauna_leirkutling": {
     "latin": "Pomatoschistus microps",
@@ -2051,7 +2072,14 @@ const faunaFactProfiles={
     "size": "Opptil 9 cm",
     "biologySource": "https://snl.no/leirkutling",
     "distributionSource": "https://snl.no/leirkutling",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8456"
+    }
   },
   "emne_fauna_glasskutling": {
     "latin": "Aphia minuta",
@@ -2060,7 +2088,14 @@ const faunaFactProfiles={
     "lifespan": "Omtrent ett år; dør etter gyteperioden",
     "biologySource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse",
-    "sourceLabel": "Artsdatabanken"
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18562"
+    }
   },
   "emne_fauna_spisshalet_kutling": {
     "latin": "Lesueurigobius friesii",
@@ -2070,7 +2105,14 @@ const faunaFactProfiles={
     "diet": "Børstemark og andre virvelløse bunndyr.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26599/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26599/beskrivelse",
-    "sourceLabel": "Artsdatabanken"
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/4724"
+    }
   },
   "emne_fauna_krystallkutling": {
     "latin": "Crystallogobius linearis",
@@ -2080,7 +2122,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton.",
     "biologySource": "https://artsdatabanken.no/arter/takson/26582/beskrivelse",
     "distributionSource": "https://artsdatabanken.no/arter/takson/26582/beskrivelse",
-    "sourceLabel": "Artsdatabanken"
+    "sourceLabel": "Artsdatabanken",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11826"
+    }
   },
   "emne_fauna_skolest": {
     "latin": "Coryphaenoides rupestris",
@@ -2088,7 +2137,14 @@ const faunaFactProfiles={
     "distribution": "Begge sider av Nord-Atlanteren; i Norge særlig Norskerenna, dype fjorder og sokkelområder sør for Vestfjorden. Hovedsakelig nær bunnen, men kan finnes opptil 300 m over den.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/skolest",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/skolest",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29880"
+    }
   },
   "emne_fauna_isgalt": {
     "latin": "Macrourus berglax",
@@ -2097,7 +2153,14 @@ const faunaFactProfiles={
     "diet": "Hovedsakelig reker.",
     "biologySource": "https://snl.no/isgalt",
     "distributionSource": "https://snl.no/isgalt",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27796"
+    }
   },
   "emne_fauna_vassild": {
     "latin": "Argentina silus",
@@ -2105,7 +2168,14 @@ const faunaFactProfiles={
     "distribution": "Pelagisk på dypt vann langs hele norskekysten og inne i fjordene.",
     "biologySource": "https://snl.no/vassild",
     "distributionSource": "https://snl.no/vassild",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9052"
+    }
   },
   "emne_fauna_laksesild": {
     "latin": "Maurolicus muelleri",
@@ -2113,7 +2183,14 @@ const faunaFactProfiles={
     "distribution": "Fra ekvator og Middelhavet til Norskehavet; også lokale gytebestander i dype norske fjorder. Oppholder seg dypt om dagen, ned til 1500 m, og trekker oppover om natten.",
     "biologySource": "https://snl.no/laksesild",
     "distributionSource": "https://snl.no/laksesild",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1640"
+    }
   },
   "emne_fauna_nordlig_lysprikkfisk": {
     "latin": "Benthosema glaciale",
@@ -2122,7 +2199,14 @@ const faunaFactProfiles={
     "biologySource": "https://www.hi.no/hi/nyheter/2026/juni/undersjoiske-dorstokker-pavirker-genmiksen-hos-tussmorkets-herskarer",
     "distributionSource": "https://www.hi.no/hi/nyheter/2026/juni/undersjoiske-dorstokker-pavirker-genmiksen-hos-tussmorkets-herskarer",
     "sourceLabel": "Havforskningsinstituttet",
-    "sizeSource": "https://www.fishbase.se/summary/Benthosema-glaciale.html"
+    "sizeSource": "https://www.fishbase.se/summary/Benthosema-glaciale.html",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/4748"
+    }
   },
   "emne_fauna_solvkveite": {
     "latin": "Trachipterus arcticus",
