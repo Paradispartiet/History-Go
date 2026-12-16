@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview,wardrobeSaleReview,businessEconomyReview,businessLaborReview,businessDemandReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview,wardrobeSaleReview,businessEconomyReview,businessLaborReview,businessDemandReview,businessSupplyReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -3289,4 +3289,85 @@ test('9D-48 54 employees produce 54 purchased units for 54 customers with reconc
  assert.equal(r.production[0].produced,54);assert.equal(r.production[0].sold,54);assert.equal(r.production[0].available,0);
  assert.equal(r.receiptsOre,972000);assert.equal(r.payroll.paidWageOre,648000);assert.equal(r.balanceOre,2481000);
  assert.ok(r.ok&&ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function supplyChainFixture(count=4,mutate=()=>{}){
+ return productionFixture(count,(c,p)=>{
+  c.catalog['raw-stock']={...structuredClone(c.catalog['used-work']),id:'raw-stock'};
+  c.catalog['raw-stock'].outfitPurchase.secondhand.business={synthetic:true,id:'supplier',openingCashOre:count*20000,operations:{synthetic:true,cycleDays:1,rentOre:2000,utilitiesOre:500,otherOre:500,cashReserveOre:0}};
+  c.catalog['raw-material']={id:'raw-material',kind:'business-purchase',placeId:'clothingshop',durationMinutes:20,priceOre:5000,businessProduct:{synthetic:true,businessId:'supplier',units:1}};
+  c.catalog['supplier-work']={id:'supplier-work',kind:'work',placeId:'clothingshop',durationMinutes:60,priceOre:0,businessEmployment:{synthetic:true,businessId:'supplier',wageOrePerHour:3000,production:{synthetic:true,eventId:'raw-material',units:1}}};
+  c.catalog['store-work'].businessEmployment.production.input={synthetic:true,eventId:'raw-material',packs:1};
+  for(const [id,q] of Object.entries(p)){
+   const i=Number(id.split(':')[1]);
+   if(i%4===0){
+    q.economyPolicy.work={eventId:'supplier-work',wageOrePerHour:3000,weekdays:[6],startMinute:360,endMinute:480};
+    delete q.businessDemand;
+   }else if(i%4===2){
+    q.economyPolicy.work={eventId:'store-work',wageOrePerHour:12000,weekdays:[6],startMinute:480,endMinute:600};
+    delete q.businessDemand;
+   }else if(i%4===1)delete q.businessDemand;
+  }
+  mutate(c,p);
+ });
+}
+test('9D-49 supplier stock and buyer cash are reserved and transferred only on completed work',()=>{
+ const s=supplyChainFixture(),a=advancePilot(s,9120),b=advancePilot(a,9121),c=advancePilot(b,9190),t=advancePilot(c,10080);
+ assert.equal(businessEconomyReview(a,'supplier').production[0].available,1);
+ assert.equal(businessSupplyReview(a).completed.length,0);
+ const pending=businessSupplyReview(b);
+ assert.equal(pending.pending.length,1);assert.equal(pending.reservedOre,5000);assert.equal(pending.paidOre,0);assert.ok(pending.ok);
+ assert.equal(businessEconomyReview(b,'supplier').production[0].wholesaleReserved,1);
+ assert.equal(businessEconomyReview(b,'reuse-store').production[0].produced,0);
+ const r=businessSupplyReview(c);
+ assert.equal(r.completed.length,1);assert.equal(r.paidOre,5000);assert.equal(r.receivedOre,5000);assert.equal(r.consumedUnits,1);assert.ok(r.ok);
+ assert.equal(businessEconomyReview(c,'supplier').production[0].available,0);
+ const buyer=businessEconomyReview(t,'reuse-store'),supplier=businessEconomyReview(t,'supplier');
+ assert.equal(buyer.production[0].sold,1);assert.equal(buyer.receiptsOre,18000);assert.equal(buyer.materials.paidOre,5000);
+ assert.equal(buyer.balanceOre,78000);assert.equal(supplier.balanceOre,79000);
+ assert.ok(buyer.ok&&supplier.ok&&Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-49 scarce inputs prevent concurrent producers from consuming the same supplier stock',()=>{
+ const t=advancePilot(supplyChainFixture(4,(_c,p)=>{p['npc:1'].economyPolicy.work=structuredClone(p['npc:2'].economyPolicy.work);}),9121);
+ assert.equal(fundedWork(t).length,1);assert.equal(businessSupplyReview(t).pending.length,1);
+ assert.equal(businessEconomyReview(t,'supplier').production[0].available,0);
+});
+test('9D-49 unfunded raw production or insufficient combined wages and inputs block downstream work',()=>{
+ for(const mutate of [
+  c=>{c.catalog['raw-stock'].outfitPurchase.secondhand.business.openingCashOre=0;},
+  c=>{for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=16999;}
+ ]){
+  const t=advancePilot(supplyChainFixture(4,mutate),10080);
+  assert.equal(fundedWork(t).length,0);assert.equal(businessSupplyReview(t).paidOre,0);
+  assert.equal(businessEconomyReview(t,'reuse-store').production[0].produced,0);
+  assert.ok(businessSupplyReview(t).ok);
+ }
+});
+test('9D-49 retail and wholesale customers compete for the same finite supplier inventory',()=>{
+ const t=advancePilot(supplyChainFixture(4,(_c,p)=>{
+  delete p['npc:2'].economyPolicy.work;p['npc:2'].businessDemand={synthetic:true,eventIds:['raw-material'],weeklyBudgetOre:6000,maxTripOre:6000,maxWeeklyPurchases:1};
+ }),10080);
+ const r=businessEconomyReview(t,'supplier').production[0];
+ assert.equal(r.sold,1);assert.equal(r.wholesaleSold,0);assert.equal(r.available,0);assert.ok(businessSupplyReview(t).ok);
+});
+test('9D-49 malformed supplier dependencies and cycles are rejected',()=>{
+ assert.throws(()=>supplyChainFixture(4,c=>{c.catalog['store-work'].businessEmployment.production.input.eventId='missing';}));
+ assert.throws(()=>supplyChainFixture(4,c=>{c.catalog['store-work'].businessEmployment.production.input.eventId='repaired-kit';}));
+ assert.throws(()=>supplyChainFixture(4,c=>{c.catalog['supplier-work'].businessEmployment.production.input={synthetic:true,eventId:'repaired-kit',packs:1};}));
+ const s=supplyChainFixture();s.calendar.catalog['raw-material'].priceOre++;
+ assert.throws(()=>advancePilot(s,9001));
+});
+test('9D-49 saved state replays supply chain reservations and settlements without double payment',()=>{
+ const s=supplyChainFixture(),a=advancePilot(s,10080);
+ for(const minute of [9001,9070,9121,9189,9190,9241,10079]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),10080);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(businessSupplyReview(a),businessSupplyReview(b));
+  for(const id of ['supplier','reuse-store'])assert.deepEqual(businessEconomyReview(a,id),businessEconomyReview(b,id));
+ }
+});
+test('9D-49 population 27 supplier workers and 27 downstream workers conserve all wholesale payments and units',()=>{
+ const t=advancePilot(supplyChainFixture(108),10080),r=businessSupplyReview(t),buyer=businessEconomyReview(t,'reuse-store'),supplier=businessEconomyReview(t,'supplier');
+ assert.equal(r.completed.length,27);assert.equal(r.consumedUnits,27);assert.equal(r.wholesaleUnits,27);assert.equal(r.paidOre,135000);assert.equal(r.receivedOre,135000);assert.ok(r.ok);
+ assert.equal(supplier.production[0].produced,27);assert.equal(supplier.production[0].available,0);assert.equal(buyer.production[0].sold,27);
+ assert.equal(buyer.receiptsOre,486000);assert.ok(buyer.ok&&supplier.ok&&Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
