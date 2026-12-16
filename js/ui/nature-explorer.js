@@ -122,7 +122,14 @@ const faunaFactProfiles={
     "diet": "Varierer mellom bestander og former: dyreplankton, bunndyr eller fisk; enkelte former er kannibaler.",
     "biologySource": "https://snl.no/r%C3%B8ye",
     "distributionSource": "https://snl.no/r%C3%B8ye",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10064"
+    }
   },
   "emne_fauna_trepigget_stingsild": {
     "latin": "Gasterosteus aculeatus",
@@ -144,7 +151,14 @@ const faunaFactProfiles={
     "distribution": "Sjelden langs norskekysten nord til Lofoten; vanligere ved De britiske øyer og mot Nord-Afrika.",
     "biologySource": "https://snl.no/glassvar",
     "distributionSource": "https://snl.no/glassvar",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22077"
+    }
   },
   "emne_fauna_sandflyndre": {
     "latin": "Limanda limanda",
@@ -152,7 +166,14 @@ const faunaFactProfiles={
     "distribution": "Fra Biscaya til Kvitsjøen, særlig grunne områder med sand- eller bløtbunn.",
     "biologySource": "https://snl.no/sandflyndre",
     "distributionSource": "https://snl.no/sandflyndre",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1602"
+    }
   },
   "emne_fauna_skrubbe": {
     "latin": "Platichthys flesus",
@@ -160,7 +181,14 @@ const faunaFactProfiles={
     "distribution": "Østlige atlantiske farvann fra Svartehavet til Kvitsjøen. Unge fisk kan oppholde seg i elver.",
     "biologySource": "https://snl.no/skrubbe",
     "distributionSource": "https://snl.no/skrubbe",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/16040"
+    }
   },
   "emne_fauna_lange": {
     "latin": "Molva molva",
@@ -170,7 +198,14 @@ const faunaFactProfiles={
     "diet": "Andre fisk.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/lange",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/lange",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/284"
+    }
   },
   "emne_fauna_brisling": {
     "latin": "Sprattus sprattus",
@@ -180,7 +215,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton, særlig hoppekreps.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/brisling",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/brisling",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/878"
+    }
   },
   "emne_fauna_brosme": {
     "latin": "Brosme brosme",
@@ -190,7 +232,14 @@ const faunaFactProfiles={
     "diet": "Fisk og krepsdyr, blant annet sjøkreps, trollhummer og reker.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/brosme",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/brosme",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/15247"
+    }
   },
   "emne_fauna_sild": {
     "latin": "Clupea harengus",
@@ -200,7 +249,14 @@ const faunaFactProfiles={
     "diet": "Plankton, særlig raudåte hos norsk vårgytende sild.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/norsk-vargytende-sild",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/norsk-vargytende-sild",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21289"
+    }
   },
   "emne_fauna_havmus": {
     "latin": "Chimaera monstrosa",
@@ -209,7 +265,14 @@ const faunaFactProfiles={
     "diet": "Krepsdyr, muslinger, slangestjerner og fisk.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/havmus",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/havmus",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20772"
+    }
   },
   "emne_fauna_hvitting": {
     "latin": "Merlangius merlangus",
@@ -219,7 +282,14 @@ const faunaFactProfiles={
     "diet": "Fisk.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/hvitting",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/hvitting",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1346"
+    }
   },
   "emne_fauna_makrell": {
     "latin": "Scomber scombrus",
@@ -229,7 +299,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton, krill og fiskelarver samt småfisk.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/makrell",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/makrell",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1978"
+    }
   },
   "emne_fauna_hestmakrell": {
     "latin": "Trachurus trachurus",
@@ -239,7 +316,14 @@ const faunaFactProfiles={
     "diet": "Bunndyr om vinteren; plankton, småfisk og blekksprut om sommeren.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/hestmakrell",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/hestmakrell",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19548"
+    }
   },
   "emne_fauna_brungylte": {
     "latin": "Acantholabrus palloni",
