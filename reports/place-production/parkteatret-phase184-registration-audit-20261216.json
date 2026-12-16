@@ -1,0 +1,74 @@
+{
+  "schema": "history_go_parkteatret_registration_audit_v1",
+  "phase": 184,
+  "date": "2026-12-16",
+  "baseCommit": "fe84475f9a9ff87e84a544b92c670c037cf4d919",
+  "scope": "K1 data registration on unpublished production branch",
+  "source": {
+    "path": "data/places/musikk/oslo/places_musikk/parkteatret.json",
+    "blob": "9d28b07ae47d354327d9f03c680ed7b550f27146",
+    "id": "parkteatret",
+    "category": "musikk",
+    "coordinateStatus": "verified_geometry"
+  },
+  "manifest": {
+    "path": "data/places/manifest.json",
+    "baseBlob": "66017df472d03f72beb4793e2b6bd17b141e23b8",
+    "before": 1552,
+    "after": 1553,
+    "previousEntriesPreserved": true
+  },
+  "index": {
+    "path": "data/places/places_index.json",
+    "baseBlob": "46733310770976a3d3ea0143bd6ba29fd2b7b249",
+    "before": 1538,
+    "after": 1539,
+    "previousRowsPreserved": true,
+    "projectionFields": [
+      "id",
+      "name",
+      "lat",
+      "lon",
+      "r",
+      "category",
+      "year",
+      "desc",
+      "image",
+      "frontImage",
+      "imageMeta",
+      "locatorType",
+      "sourceProvider",
+      "sourceObjectId",
+      "address",
+      "geocodeAccuracy",
+      "coordRole",
+      "coordType",
+      "coordStatus",
+      "coordSource",
+      "coordVerifiedAt",
+      "coordNote",
+      "sourceFile"
+    ],
+    "method": "Append source projection using current tools/build_places_index.mts LIGHT_FIELDS order. No coordinate override, category override, exclusion or sibling split manifest for parkteatret at reviewed base. Full generator not executed."
+  },
+  "runtime": {
+    "placeOpenPayloadPresentBefore": false,
+    "regenerationRequired": [
+      "npm run places:index:build",
+      "npm run place-open:build",
+      "npm run epoker:places:build",
+      "npm run places:index:check",
+      "npm run place-open:check"
+    ],
+    "formalTestsRun": false
+  },
+  "activation": {
+    "musicRegistered": false,
+    "merged": false,
+    "deployed": false
+  },
+  "notes": "Registration candidate only; do not merge before full source/derived runtime generation and final QA.",
+  "integrationParent": "2466646fd83b9eb587c938ed007549564eaf718f",
+  "preparedCommit": "f6b340b58bf54eec706b1d2302c8fd1562d91d0e",
+  "concurrentCommitPreserved": true
+}
