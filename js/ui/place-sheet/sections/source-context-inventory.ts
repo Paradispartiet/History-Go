@@ -2,7 +2,7 @@
 // Do not remove existing inline sources until the integrated popup passes parity.
 type RecordLike = Record<string, unknown>;
 export type ContextSource = { label: string; url: string; detail: string };
-export type ContextSourceGroup = { kind: "story" | "chronology" | "article"; id: string; title: string; sources: ContextSource[] };
+export type ContextSourceGroup = { kind: "story" | "chronology" | "article" | "relation"; id: string; title: string; sources: ContextSource[] };
 
 const text = (v: unknown): string => typeof v === "string" || typeof v === "number" ? String(v).trim() : "";
 const records = (v: unknown): RecordLike[] => Array.isArray(v) ? v.filter((r): r is RecordLike => !!r && typeof r === "object" && !Array.isArray(r)) : [];
@@ -68,4 +68,20 @@ export function collectPlaceContextSourceGroups(placeId: string, stories: unknow
     });
   });
   return [...groups,...chronology.values()];
+}
+
+export function collectRelationSourceGroups(relations: unknown): ContextSourceGroup[] {
+  const groups: ContextSourceGroup[] = [];
+  records(relations).forEach((relation, index) => {
+    const singular = relation.sourceUrl || relation.source_url || relation.url || relation.source || relation.src;
+    const candidates = [...(Array.isArray(relation.sources) ? relation.sources : []), ...(singular ? [singular] : [])];
+    const sources = collectContextSources(candidates);
+    if (!sources.length) return;
+    const title = text(relation.label || relation.title || relation.name)
+      || [text(relation.fromId || relation.from_id), text(relation.toId || relation.to_id || relation.personId || relation.person_id || relation.placeId || relation.place_id)].filter(Boolean).join(" ↔ ")
+      || "Relasjon";
+    const kind = text(relation.type || relation.rel || relation.kind);
+    groups.push({kind:"relation",id:text(relation.id) || "relation-" + index,title:[title,kind].filter(Boolean).join(" – "),sources});
+  });
+  return groups;
 }

@@ -1,7 +1,7 @@
 import { resolvePlaceKnowledgeContext } from "../place-section-context";
 import { canonicalStoriesForPlace } from "./stories";
 import { canonicalBeforeAfterData } from "./before-after";
-import { collectPlaceContextSourceGroups } from "./source-context-inventory";
+import { collectPlaceContextSourceGroups, collectRelationSourceGroups } from "./source-context-inventory";
 
 type SourceLike = Record<string, any>;
 type PlaceLike = Record<string, any>;
@@ -14,6 +14,8 @@ type PlaceSheetSourcesApi = {
 
 type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
   PLACES?: PlaceLike[];
+  getRelationsForPlace?: (id: string) => unknown[];
+  filterCuratedRels?: (rows: unknown[]) => unknown[];
   HGPlaceOpen?: { getPlace?: (place: unknown) => PlaceLike | null };
   HGPlaceSheetSections?: Record<string, unknown> & { sources?: PlaceSheetSourcesApi };
 };
@@ -112,9 +114,19 @@ function renderPlaceImageCredits(place: PlaceLike): string {
   return credits.length ? `<section class="hg-place-image-credits"><h4>Bildekreditering</h4>${credits.join("")}</section>` : "";
 }
 
+function curatedRelationsForSources(place: PlaceLike): unknown[] {
+  const id = text(place?.id);
+  if (!id || typeof runtime.getRelationsForPlace !== "function") return [];
+  try {
+    const rows = runtime.getRelationsForPlace(id);
+    if (!Array.isArray(rows)) return [];
+    return typeof runtime.filterCuratedRels === "function" ? runtime.filterCuratedRels(rows) : rows;
+  } catch { return []; }
+}
+
 export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = []): string {
   const imageCredits = renderPlaceImageCredits(place);
-  const contextGroups = collectPlaceContextSourceGroups(text(place?.id), canonicalStoriesForPlace(place), articles);
+  const contextGroups = [...collectPlaceContextSourceGroups(text(place?.id), canonicalStoriesForPlace(place), articles), ...collectRelationSourceGroups(curatedRelationsForSources(place))];
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
     : (place?.sourceSummary || {});
@@ -158,7 +170,7 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
       </section>` : ""}
       ${labels.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder i stedprofilen</h4><ul class="hg-place-source-list">${labels.map(label => `<li>${escapeHtml(label)}</li>`).join("")}</ul></section>` : ""}
       ${links.length ? `<section class="hg-section hg-place-section hg-place-tab-section"><h4>Kilder og eksterne oppslag</h4><div class="hg-place-source-link-list">${links.map(link => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(link.label || link.url)}</strong><span>${escapeHtml(humanize(link.type))} ↗</span></a>`).join("")}</div></section>` : ""}
-      ${contextGroups.map(group => `<section class="hg-section hg-place-section hg-place-tab-section pc-context-sources" data-source-context-kind="${group.kind}" data-source-context-id="${escapeHtml(group.id)}"><h4>${group.kind === "story" ? "Fortelling" : group.kind === "chronology" ? "Kronologi" : "Artikkel og nyhet"}: ${escapeHtml(group.title)}</h4><ul class="hg-place-source-list">${group.sources.map(source => `<li>${source.url ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>` : escapeHtml(source.label)}${source.detail ? `<small> · ${escapeHtml(source.detail)}</small>` : ""}</li>`).join("")}</ul></section>`).join("")}
+      ${contextGroups.map(group => `<section class="hg-section hg-place-section hg-place-tab-section pc-context-sources" data-source-context-kind="${group.kind}" data-source-context-id="${escapeHtml(group.id)}"><h4>${group.kind === "story" ? "Fortelling" : group.kind === "chronology" ? "Kronologi" : group.kind === "relation" ? "Relasjon" : "Artikkel og nyhet"}: ${escapeHtml(group.title)}</h4><ul class="hg-place-source-list">${group.sources.map(source => `<li>${source.url ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>` : escapeHtml(source.label)}${source.detail ? `<small> · ${escapeHtml(source.detail)}</small>` : ""}</li>`).join("")}</ul></section>`).join("")}
       ${!labels.length && !links.length && !imageCredits && !contextGroups.length ? '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>' : ""}
     </section>
   `;
