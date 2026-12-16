@@ -955,7 +955,7 @@ const faunaFactProfiles={
   "emne_fauna_svartha": {
     "latin": "Etmopterus spinax",
     "size": "Sjelden over 50 cm",
-    "distribution": "Øst-Atlanteren fra Senegal til Island og Nord-Norge, også deler av Middelhavet; dype norske fjorder.",
+    "distribution": "Øst-Atlanteren fra Senegal til Island og Nord-Norge, også deler av Middelhavet; norske fjorder og bløtbunn på 150–2500 m. Trekker gjerne dypere om sommeren.",
     "biologySource": "https://snl.no/svarth%C3%A5",
     "distributionSource": "https://snl.no/svarth%C3%A5",
     "sourceLabel": "Store norske leksikon",
@@ -971,7 +971,7 @@ const faunaFactProfiles={
     "latin": "Sebastes mentella",
     "size": "Opptil 47 cm / 1,3 kg (HI: nordøstarktisk bestand)",
     "lifespan": "Over 70 år (HI)",
-    "distribution": "Barentshavet, Svalbard og kontinentalskråningen mot Norskehavet; også pelagiske næringsvandringer.",
+    "distribution": "Barentshavet, Svalbard og kontinentalskråningen mot Norskehavet på 400–600 m; pelagiske næringsvandringer i Norskehavet på 300–450 m.",
     "diet": "Smått plankton som ung; større plankton og fisk senere.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/uer/snabeluer",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/uer/snabeluer",
@@ -995,7 +995,7 @@ const faunaFactProfiles={
   "emne_fauna_harr": {
     "latin": "Thymallus thymallus",
     "size": "Kjønnsmodne individer ofte 300–400 g; sjelden over 1,5 kg",
-    "distribution": "Europa øst til Ural; naturlige bestander i flere sørøstlige og nordlige norske vassdrag.",
+    "distribution": "Europa øst til Ural; naturlig i blant annet Trysil- og Glommavassdraget, samt vassdrag i Trøndelag, Nordland og Finnmark.",
     "diet": "Insekter, bløtdyr og krepsdyr; små yngel spiser dyreplankton.",
     "biologySource": "https://snl.no/harr",
     "distributionSource": "https://snl.no/harr",
@@ -1004,7 +1004,7 @@ const faunaFactProfiles={
   "emne_fauna_lagesild": {
     "latin": "Coregonus albula",
     "size": "Vanligvis 20–25 cm ved kjønnsmodning",
-    "distribution": "Nord- og Mellom-Europa samt Asia; i Norge særlig sørøstlige vassdrag. Spredt til Pasvik fra utsatt bestand i Finland.",
+    "distribution": "Nord- og Mellom-Europa samt Asia; i Norge særlig sørøstlige vassdrag. Spredt til Pasvik fra utsatt bestand i Finland. Beiter gjerne nær overflaten om natten og trekker dypere om dagen om sommeren.",
     "diet": "Dyreplankton.",
     "biologySource": "https://snl.no/lagesild",
     "distributionSource": "https://snl.no/lagesild",
@@ -1014,7 +1014,7 @@ const faunaFactProfiles={
     "latin": "Sander lucioperca",
     "size": "Opptil 100 cm / 20 kg; i Norge mer vanlig opptil 50 cm / 3–4 kg",
     "distribution": "Øst-Europa; naturlig i Haldenvassdraget, Glomma til Øyeren og Vansjø-Hobølvassdraget. Også utsatt i andre vann.",
-    "diet": "Små, slanke byttefisk som krøkle og lagesild.",
+    "diet": "Dyreplankton som yngel; senere særlig små, slanke fisk som krøkle, lagesild og laue.",
     "biologySource": "https://snl.no/gj%C3%B8rs",
     "distributionSource": "https://snl.no/gj%C3%B8rs",
     "sourceLabel": "Store norske leksikon"
@@ -1022,7 +1022,7 @@ const faunaFactProfiles={
   "emne_fauna_hork": {
     "latin": "Gymnocephalus cernuus",
     "size": "Sjelden over 15 cm i Norge; opptil 25 cm andre steder",
-    "distribution": "Europa og Sibir; i Norge særlig vassdrag på Østlandet, også brakkvann.",
+    "distribution": "Europa og Sibir; i Norge særlig vassdrag på Østlandet, også brakkvann. Lever hovedsakelig på bløtbunn.",
     "diet": "Virvelløse bunndyr.",
     "biologySource": "https://snl.no/hork",
     "distributionSource": "https://snl.no/hork",
@@ -1031,7 +1031,7 @@ const faunaFactProfiles={
   "emne_fauna_steinsmett": {
     "latin": "Cottus poecilopus",
     "size": "Opptil 11 cm",
-    "distribution": "Eurasia; i Norge blant annet Glomma med sidevassdrag samt Signaldals- og Reisavassdraget.",
+    "distribution": "Eurasia; i Norge blant annet Glomma med sidevassdrag samt Signaldals- og Reisavassdraget. Søker skjul under steiner i rennende vann og langs bredden.",
     "diet": "Bunndyr, også egg og yngel av fisk.",
     "biologySource": "https://snl.no/steinsmett",
     "distributionSource": "https://snl.no/steinsmett",
@@ -1040,7 +1040,7 @@ const faunaFactProfiles={
   "emne_fauna_nipigget_stingsild": {
     "latin": "Pungitius pungitius",
     "size": "Oftest opptil 5 cm; sjelden 7–8 cm",
-    "distribution": "Trolig vanlig i store deler av Norge; ferskvann, brakkvann og sjø, særlig vegetasjonsrike småvann.",
+    "distribution": "Trolig vanlig i store deler av Norge; ferskvann, brakkvann og sjø, særlig vegetasjonsrike småvann med få andre fiskearter. Mer knyttet til ferskvann enn trepigget stingsild.",
     "diet": "Små krepsdyr og vanninsekter.",
     "biologySource": "https://snl.no/nipigget_stingsild",
     "distributionSource": "https://snl.no/nipigget_stingsild",
@@ -1050,6 +1050,7 @@ const faunaFactProfiles={
     "latin": "Oncorhynchus mykiss",
     "size": "Sjelden over 2 kg i norske ferskvann",
     "distribution": "Naturlig vest i Nord-Amerika; innført i Norge med få selvreproduserende bestander.",
+    "diet": "Generalist med bredt fødevalg; kan konkurrere om næring med stedegne laksefisk.",
     "biologySource": "https://lister.artsdatabanken.no/fremmedartslista/2023/1762",
     "distributionSource": "https://lister.artsdatabanken.no/fremmedartslista/2023/1762",
     "sourceLabel": "Artsdatabanken",
