@@ -25,7 +25,9 @@ for (const [name, engine] of [["Chromium", chromium], ["WebKit", webkit]]) {
         await page.addStyleTag({path:"css/placeCard.css"});
         // Isolate gallery geometry from the map/bottom-sheet controller:
         // this fixture tests the real gallery and CSS, not full app startup.
-        await page.addStyleTag({content:"#placeCard{position:relative!important;inset:auto!important;transform:none!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}body{margin:0!important} [data-hg-place-sheet-shell]{padding:16px;box-sizing:border-box;width:100%}"});
+        await page.addStyleTag({content:"#placeCard{position:relative!important;inset:auto!important;transform:none!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;box-sizing:border-box!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}body{margin:0!important} [data-hg-place-sheet-shell]{padding:16px;box-sizing:border-box;width:100%}"});
+        const baseline = await page.evaluate(() => ({actual:document.documentElement.scrollWidth,viewport:innerWidth}));
+        assert.ok(baseline.actual <= baseline.viewport + 1, "fixture must fit before adding People: " + JSON.stringify(baseline));
         await page.evaluate(picture => {
           window.PLACES = [{id:"pilot",people_groups:[
             {title:"Historisk miljø",section:"history",person_ids:["a","b","c","d","e","f","g","h"]},
@@ -67,7 +69,7 @@ for (const [name, engine] of [["Chromium", chromium], ["WebKit", webkit]]) {
         assert.equal(scrollState.overflow,"auto");
         if (width === 390) assert.ok(scrollState.scrollWidth > scrollState.width,"large group scrolls internally on phone");
         const pageWidth = await page.evaluate(() => ({actual:document.documentElement.scrollWidth,viewport:innerWidth}));
-        assert.ok(pageWidth.actual <= pageWidth.viewport + 1, "no horizontal page overflow: " + name + " " + width);
+        assert.ok(pageWidth.actual <= pageWidth.viewport + 1, "no horizontal page overflow: " + name + " " + width + " " + JSON.stringify(pageWidth));
         await learning.locator("summary").tap();
         await learning.locator('[data-pc-people-context-person="i"]').tap();
         assert.deepEqual(await page.evaluate(() => window.__opened),["a","i"]);
