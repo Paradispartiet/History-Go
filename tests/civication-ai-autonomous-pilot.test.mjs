@@ -3927,3 +3927,46 @@ test('9D-50W inventory remains a hard blocker to cash-only liquidation',()=>{
  assert.ok(businessEconomyReview(t,'reuse-store').production[0].available>0);
  assert.throws(()=>settleBusinessLiquidation(t,closeTerms()));
 });
+
+import {settleEstateStockSale,estateStockReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const estateSale=(overrides={})=>({synthetic:true,businessId:'reuse-store',saleId:'sale1',productId:'repaired-kit',buyerId:'npc:3',units:2,amountOre:3000,buyerAccepted:true,estateAccepted:true,...overrides});
+function stockEstateFixture(withCapital=false){
+ let s=productionFixture(4,(c,p)=>{
+  for(const id of ['used-work','used-work-b']){const b=c.catalog[id].outfitPurchase.secondhand.business;b.openingCashOre=24000;b.operations.rentOre=8000;}
+  for(const id of Object.keys(p)){c.agents[id].balanceOre=100000;Object.assign(p[id].economyPolicy,{foodReserveOre:10000,rentOre:20000,fixedOre:10000,aidDailyCapOre:0});delete p[id].economyPolicy.sharedHousing;delete p[id].businessDemand;}
+  c.agents['npc:3'].placeId='clothingshop';c.agents['npc:3'].homeId='clothingshop';
+ });
+ if(withCapital)s=settleBusinessCapital(s,round([1000,1000]));
+ return beginBusinessWindDown(advanceTo(s,11520),windDownTerms({businessId:'reuse-store'}));
+}
+test('9D-50X estate proceeds transfer actual cash and produced goods rather than trading revenue',()=>{
+ const s=stockEstateFixture(),before=JSON.stringify(s),b=businessEconomyReview(s,'reuse-store'),t=settleEstateStockSale(s,estateSale()),r=businessEconomyReview(t,'reuse-store');
+ assert.equal(r.production[0].estateSold,2);assert.equal(r.production[0].available,0);assert.equal(r.estateReceiptsOre,3000);
+ assert.equal(r.receiptsOre,b.receiptsOre);assert.equal(r.operations.arrearsOre,b.operations.arrearsOre-3000);
+ assert.equal(reconcileEconomy(t,'npc:3').estateSpentOre,3000);assert.equal(t.calendar.agents['npc:3'].balanceOre,s.calendar.agents['npc:3'].balanceOre-3000);
+ assert.equal(estateStockReview(t,'reuse-store').sales[0].placeId,'clothingshop');assert.equal(JSON.stringify(s),before);
+});
+test('9D-50X partial sales cannot close estate until produced inventory is resolved',()=>{
+ const s=stockEstateFixture(),t=settleEstateStockSale(s,estateSale({units:1,amountOre:1500}));
+ assert.equal(estateStockReview(t,'reuse-store').availableProducts[0].units,1);
+ assert.throws(()=>settleBusinessLiquidation(t,closeTerms()));
+ const u=settleEstateStockSale(t,estateSale({saleId:'sale2',units:1,amountOre:1500})),v=settleBusinessLiquidation(u,closeTerms());
+ assert.equal(businessWindDownReview(v,'reuse-store').status,'liquidated');assert.equal(businessWindDownReview(v,'reuse-store').liquidation.billsWrittenOffOre,15000);
+ assert.equal(estateStockReview(v,'reuse-store').proceedsOre,3000);
+ assert.deepEqual(estateStockReview(JSON.parse(JSON.stringify(v)),'reuse-store'),estateStockReview(v,'reuse-store'));
+});
+test('9D-50X stock sales reject remote buyers, excessive quantities, missing consent and duplicate sale IDs',()=>{
+ const s=stockEstateFixture(),before=JSON.stringify(s);
+ for(const q of [{buyerId:'npc:1'},{units:3},{amountOre:1000000},{buyerAccepted:false},{estateAccepted:false},{productId:'unknown'}])assert.throws(()=>settleEstateStockSale(s,estateSale(q)));
+ const t=settleEstateStockSale(s,estateSale({units:1}));assert.throws(()=>settleEstateStockSale(t,estateSale({units:1})));
+ assert.equal(JSON.stringify(s),before);
+ const a=structuredClone(t);a.calendar.businessEstateSales[0].amountOre++;assert.throws(()=>estateStockReview(a,'reuse-store'));
+});
+test('9D-50X closed estate realizes historical equity acquisition costs as losses, not unrealized marks',()=>{
+ const s=stockEstateFixture(true),t=settleEstateStockSale(s,estateSale()),u=settleBusinessLiquidation(t,closeTerms()),r=societyWealthReview(u);
+ assert.equal(r.companies.find(x=>x.businessId==='reuse-store').markStatus,'liquidated');assert.equal(r.totals.markedAssetsOre,0);assert.equal(r.totals.realizedGainOre,-2000);
+ assert.equal(r.totals.unrealizedGainOre,0);assert.equal(r.totals.unpricedCostOre,0);
+ assert.equal(r.people.find(x=>x.actorId==='npc:0').holdings[0].realizedLiquidationLossOre,1000);
+ assert.throws(()=>settleEstateStockSale(u,estateSale({saleId:'later'})));
+ assert.deepEqual(societyWealthReview(JSON.parse(JSON.stringify(u))),r);
+});
