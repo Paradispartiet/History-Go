@@ -519,6 +519,16 @@
         </article>`;
       }).join("");
     }
+    if (def.id === "productions" && items.some(item => item.imageKind === "editorial_information_graphic")) {
+      return items.map(item => {
+        const editorial = item.imageKind === "editorial_information_graphic";
+        const source = [item.imageSource, ...item.sourceUrls].find(url => /^https:\/\//i.test(url));
+        const member = `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="${esc(item.imageAlt)}">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`;
+        if (!editorial) return member;
+        const disclosure = s(item.imageDisclosure) || "Redaksjonelt informasjonskort – ikke originalomslag";
+        return `<div class="pc-structure-member" data-image-kind="editorial_information_graphic">${member}<div class="pc-structure-credit"><span class="pc-structure-context">${esc(disclosure)}</span>${item.imageCredit ? `<span>${esc(item.imageCredit)}</span>` : ""}${source ? `<a class="pc-structure-source-link" href="${esc(source)}" target="_blank" rel="noopener noreferrer">Kilde til musikkopplysninger</a>` : ""}</div></div>`;
+      }).join("");
+    }
     return items.length
       ? items.map(item => `<button type="button" class="pc-person pc-visual-round-item" data-visual-round-item="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" class="pc-person-img" alt="">` : ""}<span class="pc-person-meta"><span class="pc-person-name">${esc(item.title)}</span>${item.description ? `<span class="pc-person-desc">${esc(item.description)}</span>` : ""}</span></button>`).join("")
       : `<div class="pc-empty">Ingen ${esc(def.label.toLowerCase())} registrert ennå</div>`;
