@@ -129,7 +129,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10064"
-    }
+    },
+    "size": "Stor variasjon; normalrøye i tette bestander sjelden over 30 cm, dvergformer ofte mindre. Enkelte storvokste former kan veie omkring 10 kg.",
+    "sizeSource": "https://snl.no/r%C3%B8ye"
   },
   "emne_fauna_trepigget_stingsild": {
     "latin": "Gasterosteus aculeatus",
@@ -143,7 +145,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/300"
-    }
+    },
+    "size": "Opptil 11 cm i sjøen; ofte mindre.",
+    "sizeSource": "https://snl.no/stingsild"
   },
   "emne_fauna_glassvar": {
     "latin": "Lepidorhombus whiffiagonis",
@@ -1488,7 +1492,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22944"
-    }
+    },
+    "size": "Opptil 73 cm totallengde rapportert internasjonalt; betydelig variasjon mellom bestander.",
+    "sizeSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=246&genusname=Coregonus&speciesname=lavaretus"
   },
   "emne_fauna_harr": {
     "latin": "Thymallus thymallus",
@@ -1790,7 +1796,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/34844"
-    }
+    },
+    "size": "Minst 143 cm totallengde dokumentert for arten etter oppdelingen av det tidligere artskomplekset.",
+    "sizeSource": "https://www.fisheriesireland.ie/fish-species/common-skate-species-complex"
   },
   "emne_fauna_storskate": {
     "latin": "Dipturus intermedius",
@@ -1821,7 +1829,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13492"
-    }
+    },
+    "size": "Opptil 90 cm.",
+    "sizeSource": "https://snl.no/vanlig_ulke"
   },
   "emne_fauna_dvergulke": {
     "latin": "Taurulus bubalis",
@@ -2030,7 +2040,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17714"
-    }
+    },
+    "size": "Opptil 18 cm.",
+    "sizeSource": "https://artsdatabanken.no/arter/takson/26593/beskrivelse"
   },
   "emne_fauna_mudderkutling": {
     "latin": "Pomatoschistus norvegicus",
@@ -2095,7 +2107,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18562"
-    }
+    },
+    "size": "Omtrent 5 cm.",
+    "sizeSource": "https://artsdatabanken.no/arter/takson/26584/beskrivelse"
   },
   "emne_fauna_spisshalet_kutling": {
     "latin": "Lesueurigobius friesii",
@@ -2144,7 +2158,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29880"
-    }
+    },
+    "size": "Opptil 110 cm totallengde.",
+    "sizeSource": "https://www.hi.no/hi/temasider/arter/skolest"
   },
   "emne_fauna_isgalt": {
     "latin": "Macrourus berglax",
@@ -2297,7 +2313,9 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7935"
-    }
+    },
+    "size": "Opptil 50 cm totallengde rapportert; vanlig lengde omkring 25 cm i FishBase.",
+    "sizeSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=620B&id=76"
   },
   "emne_fauna_ansjos": {
     "latin": "Engraulis encrasicolus",
