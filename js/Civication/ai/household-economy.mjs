@@ -310,6 +310,14 @@ export function planFamilyCash(s,contactAllowed){
   }
  }
 }
+// 9D-43: settlement of a completed merchant acquisition. The caller
+// validates the stock transfer and available merchant funds before credit.
+export function creditOutfitSale(s,id,leg,listingId,amountOre){
+ const l=account(s,id),a=s.calendar.agents[id];
+ if(!l||!a||!money(amountOre)||!amountOre||leg.actorId!==id||leg.type!=='event'||leg.status!=='completed'||!leg.bookingId.startsWith('["9d43-sale",')||!s.calendar.legs.some(x=>x.id===leg.id&&x.status==='completed')||l.entries.some(e=>e.ref===leg.id)||!money(a.balanceOre+amountOre))throw Error('Invalid outfit sale settlement');
+ a.balanceOre=sum(a.balanceOre,amountOre);
+ l.entries.push({kind:'outfit-sale',minute:leg.end,amountOre,ref:leg.id,listingId});
+}
 export function reconcileEconomy(s,id){
  const l=account(s,id);if(!l)return null;
  const a=s.calendar.agents[id],spentOre=s.calendar.legs.filter(q=>q.actorId===id&&['active','completed'].includes(q.status)).reduce((n,q)=>sum(n,q.priceOre),0);
@@ -317,8 +325,14 @@ export function reconcileEconomy(s,id){
  const familyGivenOre=giftTotal(l,'family-gift-given'),familyReceivedOre=giftTotal(l,'family-gift-received');
  const gifts=l.entries.filter(e=>['family-gift-given','family-gift-received'].includes(e.kind));
  const paired=gifts.every(e=>typeof e.ref==='string'&&e.partnerId!==id&&money(e.amountOre)&&e.amountOre>0&&l.entries.filter(x=>x.ref===e.ref).length===1&&account(s,e.partnerId)?.entries.filter(x=>x.ref===e.ref&&x.partnerId===id&&x.minute===e.minute&&x.amountOre===e.amountOre&&x.kind===(e.kind==='family-gift-given'?'family-gift-received':'family-gift-given')).length===1);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre-totalSpentOre-l.billsPaidOre;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),ok:paired&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const sales=l.entries.filter(e=>e.kind==='outfit-sale'),outfitSaleOre=sales.reduce((n,e)=>sum(n,e.amountOre),0);
+ const salesValid=sales.every(e=>{
+  const leg=s.calendar.legs.find(x=>x.id===e.ref&&x.actorId===id&&x.type==='event'&&x.status==='completed'&&x.bookingId.startsWith('["9d43-sale",'));
+  const event=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===leg?.bookingId)?.eventId],q=event?.outfitSale;
+  return !!leg&&event.kind==='outfit-sale'&&q?.synthetic===true&&q.listingId===e.listingId&&q.payoutOre===e.amountOre&&leg.end===e.minute&&l.entries.filter(x=>x.ref===e.ref).length===1;
+ });
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),ok:paired&&salesValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
 
 // A view of the single agreed bill and separate personal contributions.
