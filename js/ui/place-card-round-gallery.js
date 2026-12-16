@@ -308,6 +308,89 @@
     about.appendChild(host);
   }
 
+
+  // Youngstorget is the first full-width editorial pilot. The original
+  // controls remain the sole owners of popup actions and collection state.
+  function syncEditorialRounds(shell) {
+    const about = shell.querySelector(".pc-sheet-canonical-about");
+    if (!about) return false;
+    const paragraphs = Array.from(about.querySelectorAll(".hg-place-longread > p"));
+    const grid = shell.querySelector(".pc-icons-quad");
+    const controls = [original("pcPeopleIcon"), ...Array.from(grid?.querySelectorAll(".pc-round, .pc-collection") || [])];
+    const sources = [...new Set(controls)].filter(source => source instanceof HTMLElement
+      && source.id && source.id !== "pcBadgesIcon" && !source.hidden
+      && source.getAttribute("aria-hidden") !== "true" && source.childElementCount > 0);
+    const wanted = new Set(sources.map(source => source.id));
+    shell.querySelectorAll("[data-pc-editorial-round]").forEach(slot => {
+      if (!wanted.has(slot.dataset.pcEditorialRound)) slot.remove();
+    });
+    card.querySelectorAll("[data-pc-editorial-source]").forEach(source => {
+      if (!wanted.has(source.id)) delete source.dataset.pcEditorialSource;
+    });
+    // Dispose of the earlier full-size gallery projections only in this pilot.
+    shell.querySelectorAll("[data-pc-round-gallery-section], [data-pc-round-gallery-brand]").forEach(host => host.remove());
+    sources.forEach((source, index) => {
+      const id = source.id;
+      const kind = source.dataset.collectionId || id;
+      const label = source.getAttribute("aria-label") || source.title ||
+        rounds.find(spec => spec.id === id)?.label || (id === "pcPeopleIcon" ? "Personer" : "Samling");
+      const image = source.querySelector(":scope > img");
+      const count = source.dataset.collectionItemCount || source.querySelector(".pc-round-count")?.textContent || "";
+      const emoji = source.querySelector(".pc-round-emoji")?.textContent || "●";
+      let slot = Array.from(shell.querySelectorAll("[data-pc-editorial-round]")).find(node => node.dataset.pcEditorialRound === id);
+      if (!slot) {
+        slot = document.createElement("div");
+        slot.dataset.pcEditorialRound = id;
+        slot.className = "pc-editorial-round-slot";
+        slot.dataset.side = index % 2 ? "left" : "right";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pc-editorial-round-button";
+        button.onclick = event => {
+          event.stopPropagation();
+          const current = original(id);
+          if (current && !current.hidden) current.click();
+        };
+        slot.appendChild(button);
+      }
+      const signature = JSON.stringify([label, count, emoji, image?.getAttribute("src") || "", image?.alt || ""]);
+      const button = slot.firstElementChild;
+      if (slot.dataset.signature !== signature) {
+        slot.dataset.signature = signature;
+        button.replaceChildren();
+        button.setAttribute("aria-label", "Åpne " + label + (count ? " · " + count : ""));
+        const face = document.createElement("span");
+        face.className = "pc-editorial-round-face";
+        if (image?.getAttribute("src")) {
+          const img = document.createElement("img");
+          img.src = image.getAttribute("src");
+          img.alt = image.alt || label;
+          img.addEventListener("error", () => { face.textContent = emoji; }, { once: true });
+          face.appendChild(img);
+        } else face.textContent = emoji;
+        const caption = document.createElement("span");
+        caption.className = "pc-editorial-round-caption";
+        caption.textContent = label + (count ? " · " + count : "");
+        button.append(face, caption);
+      }
+      const relevant = kind === "objects" || id === "pcObjectsIcon"
+        ? paragraphs.find(p => /Pioneren|fredsmonument|fysiske elementer/i.test(p.textContent))
+        : id === "pcPeopleIcon" || kind === "people"
+          ? paragraphs.find(p => /Jørgen Young|kjøpmann/i.test(p.textContent))
+          : null;
+      const spec = rounds.find(item => item.id === id);
+      const section = spec && spec.section !== "about" ? sectionAnchor(shell, spec.section) : null;
+      // Paragraph anchors take priority; otherwise place the item at an
+      // appropriate visible section, or at a distinct point in About.
+      const target = relevant || (section && !section.hidden ? section : null) || paragraphs[Math.min(index, paragraphs.length - 1)];
+      if (target && slot.parentElement !== target.parentElement) target.insertAdjacentElement("beforebegin", slot);
+      else if (!slot.isConnected) about.appendChild(slot);
+      source.dataset.pcEditorialSource = "1";
+    });
+    card.dataset.pcEditorialRounds = "1";
+    return true;
+  }
+
   function sync() {
     const shell = card.querySelector('[data-hg-place-sheet-shell="1"]');
     const placeId = card.dataset.currentPlaceId || "";
@@ -319,6 +402,13 @@
       const source = original(spec.id);
       if (source && !preview(spec)) delete source.dataset.pcRoundGallerySource;
     });
+    if (placeId === "youngstorget" && syncEditorialRounds(shell)) {
+      syncAerialPhoto(shell, placeId);
+      return;
+    }
+    delete card.dataset.pcEditorialRounds;
+    card.querySelectorAll("[data-pc-editorial-source]").forEach(source => delete source.dataset.pcEditorialSource);
+    shell.querySelectorAll("[data-pc-editorial-round]").forEach(slot => slot.remove());
     sections.forEach(section => syncSection(shell, section));
     syncAerialPhoto(shell, placeId);
     syncBrands(shell);
@@ -338,7 +428,7 @@
     if (mutations.some(mutation => {
       const node = mutation.target;
       return !(node instanceof Element)
-        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo]");
+        || !node.closest(".pc-round-gallery-section, .pc-round-gallery-brand, [data-pc-aerial-photo], [data-pc-editorial-round]");
     })) schedule();
   });
   observer.observe(card, {
@@ -347,7 +437,7 @@
     attributes: true,
     attributeFilter: ["class", "hidden", "src", "alt",
       "data-caption", "data-image-caption", "data-credit", "data-image-credit",
-      "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id"]
+      "data-round-ready", "data-current-place-id", "data-place-id", "data-collection-id", "data-collection-item-count", "aria-hidden"]
   });
   window.addEventListener("hg:place-unified-ready", schedule);
   window.addEventListener("hg:place-selected", schedule);
