@@ -3371,3 +3371,44 @@ test('9D-49 population 27 supplier workers and 27 downstream workers conserve al
  assert.equal(supplier.production[0].produced,27);assert.equal(supplier.production[0].available,0);assert.equal(buyer.production[0].sold,27);
  assert.equal(buyer.receiptsOre,486000);assert.ok(buyer.ok&&supplier.ok&&Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
+
+import {settleBusinessCapital,businessCapitalReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+function capitalFixture(count=2){
+ return payrollFixture(count,(c,p)=>{
+  for(const id of ['used-work','used-work-b'])c.catalog[id].outfitPurchase.secondhand.business.openingCashOre=0;
+  for(const id of Object.keys(p)){
+   c.agents[id].balanceOre=100000;
+   Object.assign(p[id].economyPolicy,{foodReserveOre:10000,rentOre:20000,fixedOre:10000,aidDailyCapOre:0});
+   delete p[id].economyPolicy.sharedHousing;
+  }
+ });
+}
+const round=(amounts=[30000,15000],roundId='r1')=>({synthetic:true,businessId:'reuse-store',roundId,contributions:amounts.map((amountOre,i)=>({synthetic:true,accepted:true,actorId:'npc:'+i,amountOre}))});
+test('9D-50L atomic capital contribution is company equity, not revenue or wages',()=>{
+ const s=capitalFixture(),before=JSON.stringify(s),t=settleBusinessCapital(s,round()),r=businessEconomyReview(t,'reuse-store'),e=businessCapitalReview(t,'reuse-store');
+ assert.equal(r.balanceOre,45000);assert.equal(r.contributedCapitalOre,45000);assert.equal(r.receiptsOre,0);assert.equal(r.operations.netCashFlowOre,0);
+ assert.equal(t.calendar.agents['npc:0'].balanceOre,70000);assert.equal(t.calendar.agents['npc:1'].balanceOre,85000);
+ assert.equal(e.totalOre,45000);assert.equal(e.owners[0].shareNumerator,30000);assert.equal(e.owners[0].shareDenominator,45000);
+ assert.ok(e.ok&&Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.equal(JSON.stringify(s),before);
+});
+test('9D-50L owner capital can actually finance existing calendar work',()=>{
+ const s=capitalFixture(),t=settleBusinessCapital(s,round([40000,20000])),end=advancePilot(t,10080),r=businessEconomyReview(end,'reuse-store');
+ assert.equal(r.contributedCapitalOre,60000);assert.ok(r.payroll.paidWageOre>0);assert.ok(fundedWork(end).length>0);
+ assert.ok(Object.keys(end.profiles).every(id=>reconcileEconomy(end,id).ok));
+});
+test('9D-50L invalid or unfunded joint round is atomic and cannot be replayed',()=>{
+ const s=capitalFixture(),before=JSON.stringify(s);
+ assert.throws(()=>settleBusinessCapital(s,round([30000,60001])));
+ const declined=round();declined.contributions[1].accepted=false;assert.throws(()=>settleBusinessCapital(s,declined));
+ assert.equal(JSON.stringify(s),before);const t=settleBusinessCapital(s,round());assert.throws(()=>settleBusinessCapital(t,round()));
+});
+test('9D-50L additional capital rounds accumulate shares and survive reload',()=>{
+ const t=settleBusinessCapital(capitalFixture(),round()),u=settleBusinessCapital(t,round([10000,10000],'r2')),r=businessCapitalReview(u,'reuse-store');
+ assert.equal(r.totalOre,65000);assert.equal(r.owners[0].contributionOre,40000);assert.equal(r.owners[1].contributionOre,25000);
+ assert.deepEqual(businessCapitalReview(JSON.parse(JSON.stringify(u)),'reuse-store'),r);
+});
+test('9D-50L forged capital receipt or missing owner debit cannot reconcile',()=>{
+ const t=settleBusinessCapital(capitalFixture(),round()),a=structuredClone(t),b=structuredClone(t);
+ a.calendar.businessCapital[0].amountOre++;assert.throws(()=>businessCapitalReview(a,'reuse-store'));
+ b.economy.accounts['npc:0'].entries=[];assert.equal(reconcileEconomy(b,'npc:0').ok,false);assert.throws(()=>advancePilot(b,b.calendar.minute+1));
+});
