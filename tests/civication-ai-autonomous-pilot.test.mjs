@@ -3520,3 +3520,47 @@ test('9D-50N altered trade evidence and missing paired payment rejected',()=>{
  a.calendar.businessShareTrades[0].units++;assert.throws(()=>businessOwnershipReview(a,'reuse-store'));
  b.economy.accounts['npc:1'].entries=b.economy.accounts['npc:1'].entries.filter(e=>e.kind!=='business-share-purchase');assert.throws(()=>businessOwnershipReview(b,'reuse-store'));
 });
+
+import {societyWealthReview} from '../js/Civication/ai/society-metrics.mjs';
+test('9D-50O capital without an observed trade is recorded at cost but not marked as wealth',()=>{
+ const s=dividendFixture(),before=JSON.stringify(s),r=societyWealthReview(s);
+ assert.equal(r.totals.unpricedCostOre,45000);assert.equal(r.totals.markedAssetsOre,0);
+ assert.equal(r.companies[0].marketValueOre,null);assert.equal(r.observedAssetsGini,null);
+ assert.equal(r.people.find(x=>x.actorId==='npc:0').holdings[0].costOre,30000);
+ assert.equal(JSON.stringify(s),before);
+});
+test('9D-50O secondary sale distinguishes realized loss, acquisition cost and unrealized loss',()=>{
+ const s=settleBusinessShareTrade(advancePilot(dividendFixture(),10080),shareTrade()),r=societyWealthReview(s);
+ const a=r.people.find(x=>x.actorId==='npc:0'),b=r.people.find(x=>x.actorId==='npc:1');
+ assert.equal(a.realizedGainOre,-5000);assert.equal(a.holdings[0].costOre,15000);assert.equal(a.markedAssetsOre,10000);assert.equal(a.unrealizedGainOre,-5000);
+ assert.equal(b.realizedGainOre,0);assert.equal(b.holdings[0].costOre,25000);assert.equal(b.markedAssetsOre,20000);assert.equal(b.unrealizedGainOre,-5000);
+ assert.equal(r.totals.markedAssetsOre,30000);assert.equal(r.totals.realizedGainOre,-5000);assert.equal(r.totals.unrealizedGainOre,-10000);
+ assert.ok(r.observedAssetsGini>=0&&r.observedAssetsGini<=1);
+});
+test('9D-50O FIFO uses original units before later acquired units',()=>{
+ const s=settleBusinessShareTrade(advancePilot(dividendFixture(),10080),shareTrade());
+ const t=settleBusinessShareTrade(advancePilot(s,10081),shareTrade({tradeId:'share2',sellerId:'npc:1',buyerId:'npc:2',units:20000,priceOre:20000}));
+ const r=societyWealthReview(t),b=r.people.find(x=>x.actorId==='npc:1');
+ assert.equal(b.holdings[0].units,10000);assert.equal(b.holdings[0].costOre,6667);assert.equal(b.realizedGainOre,1667);
+ assert.equal(r.totals.markedAssetsOre,45000);
+});
+test('9D-50O stale quotes are omitted and historical paid dividends remain separate from gain',()=>{
+ const s=settleBusinessDividend(advancePilot(dividendFixture(),10080),dividend(3000));
+ const t=settleBusinessShareTrade(advancePilot(s,10081),shareTrade()),u=advancePilot(t,10082);
+ const fresh=societyWealthReview(u),stale=societyWealthReview(u,{maxMarkAgeMinutes:0});
+ assert.equal(fresh.totals.dividendsReceivedOre,3000);assert.equal(fresh.totals.paidWagesOre,24000);
+ assert.equal(stale.companies[0].markStatus,'stale');assert.equal(stale.totals.markedAssetsOre,0);assert.equal(stale.totals.unpricedCostOre,40000);assert.equal(stale.observedAssetsGini,null);
+ assert.equal(stale.totals.realizedGainOre,-5000);
+});
+test('9D-50O quote rounding conserves aggregate valuation exactly and replay is deterministic',()=>{
+ const s=settleBusinessShareTrade(advancePilot(dividendFixture(),10080),shareTrade({units:7,priceOre:5}));
+ const r=societyWealthReview(s);
+ assert.equal(r.totals.markedAssetsOre,32142);
+ assert.equal(r.people.reduce((n,p)=>n+p.markedAssetsOre,0),r.companies[0].marketValueOre);
+ assert.deepEqual(societyWealthReview(JSON.parse(JSON.stringify(s))),r);
+});
+test('9D-50O unreconciled personal cash or altered equity records block wealth calculations',()=>{
+ const s=settleBusinessShareTrade(advancePilot(dividendFixture(),10080),shareTrade()),a=structuredClone(s),b=structuredClone(s);
+ a.calendar.agents['npc:0'].balanceOre++;assert.throws(()=>societyWealthReview(a));
+ b.calendar.businessShareTrades[0].units++;assert.throws(()=>societyWealthReview(b));
+});
