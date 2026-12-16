@@ -1,0 +1,59 @@
+name: Youngstorget Storm portrait materialization
+on:
+  push:
+    branches:
+      - agent/youngstorget-image-editorial-rounds-20261216
+    paths:
+      - '.github/workflows/youngstorget-storm-portrait-materialization.yml'
+permissions:
+  contents: read
+jobs:
+  portrait-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch licensed source and create non-publishing candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p portrait-review
+          curl --fail --location --retry 2 --max-time 60 --proto '=https' --output portrait-review/original.jpg 'https://media.snl.no/media/297005/standard_compressed_OB.A8239.jpg'
+          python -m pip install --disable-pip-version-check 'Pillow==11.3.0'
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          import hashlib, json
+          root = Path("portrait-review")
+          raw = root / "original.jpg"
+          with Image.open(raw) as source:
+              if source.format != "JPEG":
+                  raise ValueError("Expected original JPEG")
+              im = ImageOps.exif_transpose(source).convert("RGB")
+          w, h = im.size
+          if min(w, h) < 350:
+              raise ValueError("Insufficient source resolution")
+          regions = [(0.45,0.0,1.0,0.65),(0.5,0.1,1.0,0.75),(0.55,0.15,1.0,0.85),(0.45,0.0,1.0,1.0)]
+          sheet = Image.new("RGB",(900,700),"white")
+          draw = ImageDraw.Draw(sheet)
+          overview = ImageOps.contain(im,(290,310))
+          sheet.paste(overview,(0,30))
+          draw.text((8,8),"Original (right-hand subject)",fill="black")
+          records = []
+          for i, (x0,y0,x1,y1) in enumerate(regions,1):
+              box = (round(x0*w),round(y0*h),round(x1*w),round(y1*h))
+              cropped = im.crop(box)
+              target = root / f"candidate-{i}.webp"
+              cropped.save(target,"WEBP",quality=94)
+              thumb = ImageOps.contain(cropped,(280,300))
+              x,y = ((i%3)*300,(i//3)*350)
+              sheet.paste(thumb,(x,y+28))
+              draw.text((x+8,y+8),f"Candidate {i} — REVIEW REQUIRED",fill="black")
+              records.append({"file":target.name,"pixel_box":box,"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"approved":False})
+          sheet.save(root/"contact-sheet.jpg",quality=92)
+          (root/"provenance.json").write_text(json.dumps({"status":"unreviewed","person_id":"per_palle_storm","catalog_id":"OB.A8239","creator":"Henrik Ørsted","credit":"Henrik Ørsted / Oslo Museum","license":"CC BY-SA 4.0","license_url":"https://creativecommons.org/licenses/by-sa/4.0/","source_url":"https://media.snl.no/media/297005/standard_compressed_OB.A8239.jpg","source_page":"https://snl.no/billedhugger","catalog_url":"https://www.oslobilder.no/OMU/OB.A8239","source_sha256":hashlib.sha256(raw.read_bytes()).hexdigest(),"dimensions":[w,h],"candidates":records,"note":"Provisional crops only; manually verify the right-hand subject, composition and quality before use."},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youngstorget-storm-portrait-review
+          path: portrait-review/
+          retention-days: 14
