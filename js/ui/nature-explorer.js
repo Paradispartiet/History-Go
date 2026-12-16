@@ -527,7 +527,7 @@ const faunaFactProfiles={
     "latin": "Pomatoschistus minutus",
     "size": "Opptil 11 cm",
     "lifespan": "Opptil 3 år",
-    "distribution": "Grunne kystområder og brakkvann; også ned til 200 m.",
+    "distribution": "Kysten nord til Troms, Atlanterhavet til Færøyene, Østersjøen, Middelhavet og Svartehavet; grunt vann og brakkvann, også ned til 200 m.",
     "diet": "Små bunndyr.",
     "biologySource": "https://snl.no/sandkutling",
     "distributionSource": "https://snl.no/sandkutling",
@@ -550,8 +550,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_smorflyndre": {
     "latin": "Glyptocephalus cynoglossus",
-    "size": "Opptil 62 cm / 2,5 kg",
-    "distribution": "Nord-Atlanteren på begge sider; i Norge særlig på bløtbunn på 100–300 m.",
+    "size": "Vanligvis høyst 50 cm; opptil 62 cm / 2,5 kg",
+    "distribution": "Begge sider av Nord-Atlanteren, i Europa fra Portugal til Murmansk; bløtbunn på 50–1400 m, i Norge særlig 100–300 m.",
     "biologySource": "https://snl.no/sm%C3%B8rflyndre",
     "distributionSource": "https://snl.no/sm%C3%B8rflyndre",
     "sourceLabel": "Store norske leksikon"
@@ -567,7 +567,9 @@ const faunaFactProfiles={
   "emne_fauna_storsil": {
     "latin": "Hyperoplus lanceolatus",
     "size": "Vanligvis rundt 20 cm; opptil 40 cm",
-    "distribution": "Nordlige Atlanterhav.",
+    "lifespan": "Opptil 5 år",
+    "diet": "Dyreplankton og fiskelarver.",
+    "distribution": "Nordlige Atlanterhav; vanligvis i kystsonen ned til 30 m.",
     "biologySource": "https://snl.no/storsil",
     "distributionSource": "https://snl.no/storsil",
     "sourceLabel": "Store norske leksikon"
@@ -582,8 +584,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_tangsnelle": {
     "latin": "Syngnathus typhle",
-    "size": "Opptil 35 cm",
-    "distribution": "Østlige Atlanterhav fra Nord-Afrika til Nord-Norge, også Østersjøen, Middelhavet og Svartehavet.",
+    "size": "Opptil 35 cm; hunnene blir størst",
+    "distribution": "Østlige Atlanterhav fra Nord-Afrika til Nord-Norge, også Østersjøen, Middelhavet og Svartehavet; i strandsonen med ålegress og tang.",
     "diet": "Små krepsdyr og fiskeyngel.",
     "biologySource": "https://snl.no/tangsnelle",
     "distributionSource": "https://snl.no/tangsnelle",
@@ -592,7 +594,7 @@ const faunaFactProfiles={
   "emne_fauna_tangsprell": {
     "latin": "Pholis gunnellus",
     "size": "Opptil 25 cm",
-    "distribution": "Begge sider av nordlige Atlanterhav; hele norskekysten, ofte blant tang og tare.",
+    "distribution": "Begge sider av nordlige Atlanterhav; hele norskekysten, ofte blant tang og tare. Trekker gjerne dypere om vinteren.",
     "biologySource": "https://snl.no/tangsprell",
     "distributionSource": "https://snl.no/tangsprell",
     "sourceLabel": "Store norske leksikon"
