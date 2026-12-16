@@ -434,7 +434,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
  validateFamily(s);
  syncFoodBudgets(s);
- initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);return s;
+ initializeSocial(s);initializeGroups(s);initializeEconomy(s);initializeCareer(s,careerCatalog);initializeCulture(s);initializeBusinesses(s,true);return s;
 }
 function route(w,a,from,to){
  return w.routes.filter(r=>r.from===from&&r.to===to&&a.modes.includes(r.mode)&&int(r.costOre)&&Number.isSafeInteger(r.minutes)&&r.minutes>0).sort((a,b)=>a.costOre-b.costOre||a.minutes-b.minutes||cmp(a.id,b.id))[0];
@@ -646,13 +646,34 @@ function donationIndex(v,target){
 // 9D-43: listing-specific merchant account with explicit opening cash.
 function merchantListing(e){
  const q=e?.outfitPurchase?.secondhand;
- return usedListing(e)&&q.acceptsSales===true&&int(q.openingCashOre)&&e.outfitPurchase.count===1;
+ return usedListing(e)&&q.acceptsSales===true&&e.outfitPurchase.count===1&&(q.business!==undefined?validBusiness(q.business)&&q.openingCashOre===undefined:int(q.openingCashOre));
+}
+// 9D-44: each explicitly authored business owns one cash account.
+function validBusiness(q){
+ return q?.synthetic===true&&typeof q.id==='string'&&q.id.trim().length>0&&int(q.openingCashOre);
+}
+function businessContracts(w){
+ const groups=new Map();
+ for(const e of Object.values(w.catalog)){
+  const q=e.outfitPurchase?.secondhand?.business;if(q===undefined)continue;
+  if(!merchantListing(e)||e.kind!=='outfit-purchase'||!own(w.places,e.placeId))throw Error('Invalid business listing');
+  const prev=groups.get(q.id);
+  if(prev&&(prev.placeId!==e.placeId||prev.openingCashOre!==q.openingCashOre))throw Error('Inconsistent business account');
+  const h=prev??{businessId:q.id,placeId:e.placeId,openingCashOre:q.openingCashOre,listingIds:[]};
+  h.listingIds.push(e.id);groups.set(q.id,h);
+ }
+ return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp)}));
+}
+function initializeBusinesses(s,initial=false){
+ const contracts=businessContracts(s.calendar);
+ if(initial&&contracts.length)s.businessContracts=contracts;
+ if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
  return !!policy&&e?.kind==='outfit-sale'&&q?.synthetic===true&&policy.eventIds.includes(e.id)&&merchantListing(target)&&target.placeId===e.placeId&&p.wardrobePolicy.acceptedKinds.includes(target.outfitPurchase.kind)&&int(q.payoutOre)&&q.payoutOre>0&&q.payoutOre<target.priceOre&&e.priceOre===0&&int(e.durationMinutes)&&e.durationMinutes>=10&&e.durationMinutes<=90?target:null;
 }
-function merchantState(w,e){
+function merchantTrade(w,e){
  if(w.archive)throw Error('Restore merchant history');
  const b=new Map(w.bookings.map(b=>[b.id,b])),q=e.outfitPurchase.secondhand;
  let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0;
@@ -665,9 +686,36 @@ function merchantState(w,e){
    else if(['active','pending'].includes(l.status))reservedPayoutOre+=event.outfitSale.payoutOre;
   }
  }
- const balanceOre=q.openingCashOre+receiptsOre-payoutOre,availableOre=balanceOre-reservedPayoutOre;
- if(![receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired].every(int))throw Error('Merchant cash exceeded');
- return {openingCashOre:q.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired};
+ if(![receiptsOre,payoutOre,reservedPayoutOre,acquired].every(int))throw Error('Unsafe merchant trade totals');
+ return {receiptsOre,payoutOre,reservedPayoutOre,acquired};
+}
+function cashReview(openingCashOre,trade){
+ const balanceOre=openingCashOre+trade.receiptsOre-trade.payoutOre,availableOre=balanceOre-trade.reservedPayoutOre;
+ if(![openingCashOre,balanceOre,availableOre,...Object.values(trade)].every(int))throw Error('Merchant cash exceeded');
+ return {openingCashOre,...trade,balanceOre,availableOre};
+}
+function businessState(w,h){
+ const trade={receiptsOre:0,payoutOre:0,reservedPayoutOre:0,acquired:0};
+ for(const id of h.listingIds){const t=merchantTrade(w,w.catalog[id]);for(const k of Object.keys(trade))trade[k]+=t[k];}
+ return cashReview(h.openingCashOre,trade);
+}
+function merchantState(w,e){
+ const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
+ if(!q.business)return cashReview(q.openingCashOre,trade);
+ const h=businessContracts(w).find(x=>x.businessId===q.business.id);
+ if(!h)throw Error('Missing business account');
+ const cash=businessState(w,h);
+ return {...trade,businessId:h.businessId,availableOre:cash.availableOre};
+}
+export function businessEconomyReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ const h=(s.businessContracts??[]).find(x=>x.businessId===businessId);if(!h)return null;
+ const cash=businessState(s.calendar,h),listings=secondhandMarketReview(s).filter(r=>h.listingIds.includes(r.eventId));
+ const totals=Object.fromEntries(['openingStock','donated','sold','reserved','available'].map(k=>[k,listings.reduce((n,r)=>n+(r[k]??0),0)]));
+ totals.acquired=cash.acquired;
+ const inventoryOk=totals.openingStock+totals.donated+totals.acquired===totals.sold+totals.reserved+totals.available;
+ return {synthetic:true,businessId,placeId:h.placeId,listingIds:[...h.listingIds],...cash,netTradingCashOre:cash.receiptsOre-cash.payoutOre,inventory:totals,ok:inventoryOk,scope:'shared trading cash before operating expenses; no duplicate listing cash'};
+
 }
 function acquiredStock(w,e){return merchantListing(e)?merchantState(w,e).acquired:0;}
 function outfitPurchase(e,p){
@@ -1087,7 +1135,7 @@ export function advancePilot(state,target){
  validateFamily(s);
  syncFoodBudgets(s);
  if(!s.social)initializeSocial(s);
- initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);
+ initializeGroups(s);initializeEconomy(s);initializeCareer(s);initializeCulture(s);initializeBusinesses(s);
  while(s.calendar.minute<target){
   if(s.calendar.minute===s.nextDecision)choose(s);
   // Settle a planned after-work stop before later transport completes. This
