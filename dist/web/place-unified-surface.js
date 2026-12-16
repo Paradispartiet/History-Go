@@ -1066,40 +1066,44 @@
     if (document.querySelector('link[data-hg-place-sheet-sources-style="1"]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "css/place-sheet-sources.css?v=20261216-popup1";
+    link.href = "css/place-sheet-sources.css?v=20261216-popup2";
     link.setAttribute("data-hg-place-sheet-sources-style", "1");
     document.head.appendChild(link);
   }
   function ensureSlot() {
     const root2 = shell();
     if (!(root2 instanceof HTMLElement)) return null;
-    let slot2 = root2.querySelector('[data-hg-place-sheet-sources="1"]');
+    const host = root2.closest("#placeCard");
+    if (!host) return null;
+    let slot2 = host.querySelector(':scope > [data-hg-place-sheet-sources="1"]');
     if (!(slot2 instanceof HTMLElement)) {
       slot2 = document.createElement("dialog");
       slot2.className = "pc-sheet-sources";
       slot2.setAttribute("aria-label", "Kilder");
       const dialog = slot2;
       dialog.addEventListener("click", (event) => {
-        if (event.target instanceof Element && event.target.closest("[data-hg-place-sources-close]")) dialog.close();
+        if (event.target instanceof Element && event.target.closest("[data-hg-place-sources-close]")) dialog.close("close-button");
       });
       sourceCardObserver == null ? void 0 : sourceCardObserver.disconnect();
-      const card2 = root2.closest("#placeCard");
-      if (card2) {
-        sourceCardObserver = new MutationObserver(() => {
-          if (dialog.open && (card2.getAttribute("aria-hidden") === "true" || !card2.classList.contains("is-open") || text10(card2.dataset.currentPlaceId) !== text10(dialog.dataset.placeId))) dialog.close();
-        });
-        sourceCardObserver.observe(card2, { attributes: true, attributeFilter: ["aria-hidden", "class", "data-current-place-id"] });
-      }
+      let pendingClose;
+      sourceCardObserver = new MutationObserver(() => {
+        if (!dialog.open) return;
+        if (text10(host.dataset.currentPlaceId) !== text10(dialog.dataset.placeId) || host.dataset.userCollapsedPlaceId === dialog.dataset.placeId) {
+          dialog.close("place-changed-or-collapsed");
+          return;
+        }
+        if (pendingClose !== void 0) runtime10.clearTimeout(pendingClose);
+        if (host.getAttribute("aria-hidden") === "true" || !host.classList.contains("is-open")) {
+          pendingClose = runtime10.setTimeout(() => {
+            if (dialog.open && (host.getAttribute("aria-hidden") === "true" || !host.classList.contains("is-open"))) dialog.close("card-hidden");
+          }, 250);
+        }
+      });
+      sourceCardObserver.observe(host, { attributes: true, attributeFilter: ["aria-hidden", "class", "data-current-place-id", "data-user-collapsed-place-id"] });
       slot2.setAttribute("data-hg-place-sheet-sources", "1");
       slot2.setAttribute("data-hg-place-sheet-section", "sources");
       slot2.hidden = true;
-      const learning = root2.querySelector('[data-hg-place-sheet-section="learning"]');
-      const language = root2.querySelector('[data-hg-place-sheet-section="language"]');
-      const reading = root2.querySelector('[data-hg-place-sheet-section="reading"]');
-      const news = root2.querySelector('[data-hg-place-sheet-section="news"]');
-      const anchor = learning || language || reading || news;
-      if (anchor == null ? void 0 : anchor.nextSibling) root2.insertBefore(slot2, anchor.nextSibling);
-      else root2.appendChild(slot2);
+      host.appendChild(slot2);
     }
     return slot2;
   }
@@ -1115,7 +1119,7 @@
     return (Array.isArray(runtime10.PLACES) ? runtime10.PLACES : []).find((place) => text10(place == null ? void 0 : place.id) === id) || null;
   }
   function invalidate3(slot2) {
-    if (slot2 instanceof HTMLDialogElement && slot2.open) slot2.close();
+    if (slot2 instanceof HTMLDialogElement && slot2.open) slot2.close("sources-invalidated");
     slot2.replaceChildren();
     slot2.hidden = true;
     delete slot2.dataset.placeId;
@@ -1130,7 +1134,7 @@
     invalidate3(slot2);
     const context = await resolvePlaceKnowledgeContext(place);
     if (generation !== hydrationGeneration4 || !slot2.isConnected) return;
-    const shellId = text10((_a = slot2.closest('[data-hg-place-sheet-shell="1"]')) == null ? void 0 : _a.dataset.placeId);
+    const shellId = text10((_a = shell()) == null ? void 0 : _a.dataset.placeId);
     if (shellId && shellId !== id) return;
     slot2.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk \xD7</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
     slot2.dataset.placeId = id;
@@ -1936,7 +1940,10 @@
         const placeId2 = text16(shell4.dataset.placeId);
         if (!target || !placeId2) return;
         event.preventDefault();
-        if (target === "sources" && ((_b = (_a2 = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _a2.scrollToSection) == null ? void 0 : _b.call(_a2, target))) return;
+        if (target === "sources") {
+          event.stopPropagation();
+          if ((_b = (_a2 = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _a2.scrollToSection) == null ? void 0 : _b.call(_a2, target)) return;
+        }
         const open = (_c = runtime17.HGPlaceUnifiedSurface) == null ? void 0 : _c.open;
         if (typeof open === "function") {
           void Promise.resolve(open(placeId2, target));
@@ -1950,7 +1957,8 @@
     return nav;
   }
   function hasSectionContent(shell4, placeId2, sectionId) {
-    const section = shell4.querySelector(`[data-hg-place-sheet-section="${sectionId}"]`);
+    var _a;
+    const section = (_a = sectionId === "sources" ? card() : shell4) == null ? void 0 : _a.querySelector(`[data-hg-place-sheet-section="${sectionId}"]`);
     if (!(section instanceof HTMLElement) || section.hidden) return false;
     if (["news", "reading", "language", "learning", "sources"].includes(sectionId) && text16(section.dataset.placeId) !== placeId2) return false;
     if (sectionId === "sources") {
@@ -1983,7 +1991,7 @@
         });
         if (sectionsChanged) syncSectionNav(shell4);
       });
-      sectionNavObserver.observe(shell4, {
+      sectionNavObserver.observe(card() || shell4, {
         subtree: true,
         childList: true,
         attributes: true,
@@ -2015,7 +2023,7 @@
     `;
       rootBody.prepend(shell4);
     }
-    const previousSources = shell4.querySelector('dialog[data-hg-place-sheet-section="sources"]');
+    const previousSources = root2.querySelector('dialog[data-hg-place-sheet-section="sources"]');
     if ((previousSources == null ? void 0 : previousSources.open) && text16(shell4.dataset.placeId) !== text16(place.id)) previousSources.close();
     shell4.dataset.placeId = text16(place.id);
     ensureSectionNav(shell4, place);
@@ -2161,6 +2169,9 @@
     if (front instanceof HTMLElement) legacyGrid.appendChild(front);
     if (sideStack instanceof HTMLElement) legacyGrid.appendChild(sideStack);
     if (events instanceof HTMLElement) legacyGrid.appendChild(events);
+    const sources = root2.querySelector(':scope > dialog[data-hg-place-sheet-section="sources"]');
+    if (sources == null ? void 0 : sources.open) sources.close("legacy-restore");
+    sources == null ? void 0 : sources.remove();
     shell4 == null ? void 0 : shell4.remove();
     (_a = root2.querySelector(':scope > [data-hg-place-sheet-nav="1"]')) == null ? void 0 : _a.remove();
     root2.classList.remove("is-place-sheet-phase1", "is-place-sheet-direct");
