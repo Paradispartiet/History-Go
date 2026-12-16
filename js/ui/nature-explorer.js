@@ -1814,7 +1814,14 @@ const faunaFactProfiles={
     "diet": "Småfisk, krepsdyr og børstemark.",
     "biologySource": "https://snl.no/vanlig_ulke",
     "distributionSource": "https://snl.no/vanlig_ulke",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13492"
+    }
   },
   "emne_fauna_dvergulke": {
     "latin": "Taurulus bubalis",
@@ -1822,7 +1829,14 @@ const faunaFactProfiles={
     "distribution": "Fra Biscaya til Murmansk og lokalt i Middelhavet; langs hele norskekysten fra fjæra til 30 m dyp.",
     "biologySource": "https://snl.no/dvergulke",
     "distributionSource": "https://snl.no/dvergulke",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7937"
+    }
   },
   "emne_fauna_hornulke": {
     "latin": "Myoxocephalus quadricornis",
@@ -1831,7 +1845,14 @@ const faunaFactProfiles={
     "diet": "Hovedsakelig krepsdyr og fisk.",
     "biologySource": "https://snl.no/hornulke",
     "distributionSource": "https://snl.no/hornulke",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/28848"
+    }
   },
   "emne_fauna_glattulke": {
     "latin": "Gymnocanthus tricuspis",
@@ -1839,7 +1860,14 @@ const faunaFactProfiles={
     "distribution": "Sirkumpolar arktisk art; fåtallig ved Finnmark, vanlig ved Svalbard, 10–240 m dyp.",
     "biologySource": "https://snl.no/glattulke",
     "distributionSource": "https://snl.no/glattulke",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29290"
+    }
   },
   "emne_fauna_rognkjeks": {
     "latin": "Cyclopterus lumpus",
@@ -1865,7 +1893,14 @@ const faunaFactProfiles={
     "size": "Vanligvis ca. 35 cm; opptil 80 cm",
     "biologySource": "https://snl.no/slim%C3%A5l",
     "distributionSource": "https://snl.no/slim%C3%A5l",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/801"
+    }
   },
   "emne_fauna_havnioye": {
     "latin": "Petromyzon marinus",
@@ -1874,7 +1909,14 @@ const faunaFactProfiles={
     "diet": "Larver filtrerer alger, bakterier og organisk materiale; voksne lever av blod og vev fra andre fisk.",
     "biologySource": "https://snl.no/havni%C3%B8ye",
     "distributionSource": "https://snl.no/havni%C3%B8ye",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NT",
+      "label": "Nær truet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9067"
+    }
   },
   "emne_fauna_elvenioye": {
     "latin": "Lampetra fluviatilis",
@@ -1900,7 +1942,14 @@ const faunaFactProfiles={
     "diet": "Larver filtrerer mikroorganismer og organisk materiale; voksne tar ikke til seg næring.",
     "biologySource": "https://snl.no/bekkeni%C3%B8ye",
     "distributionSource": "https://snl.no/bekkeni%C3%B8ye",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7494"
+    }
   },
   "emne_fauna_arktisk_nioye": {
     "latin": "Lethenteron camtschaticum",
@@ -1940,7 +1989,14 @@ const faunaFactProfiles={
     "distribution": "Kaldt, dypt vann i blant annet Norskehavet og Barentshavet; i Norskehavet 300–2000 m.",
     "biologySource": "https://snl.no/isskate",
     "distributionSource": "https://snl.no/isskate",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/30506"
+    }
   },
   "emne_fauna_flekkskate": {
     "latin": "Raja montagui",
