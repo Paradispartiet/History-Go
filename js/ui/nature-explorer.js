@@ -331,7 +331,14 @@ const faunaFactProfiles={
     "distribution": "Middelhavet og atlantiske farvann ved Nord-Afrika. Norsk utbredelse er dårlig kjent.",
     "biologySource": "https://snl.no/brungylt",
     "distributionSource": "https://snl.no/brungylt",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12305"
+    }
   },
   "emne_fauna_blaastaal": {
     "latin": "Labrus mixtus",
@@ -340,7 +347,14 @@ const faunaFactProfiles={
     "diet": "Rur, snegler og muslinger.",
     "biologySource": "https://snl.no/bl%C3%A5st%C3%A5l",
     "distributionSource": "https://snl.no/bl%C3%A5st%C3%A5l",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9054"
+    }
   },
   "emne_fauna_smaaflekket_rodhai": {
     "latin": "Scyliorhinus canicula",
@@ -385,7 +399,14 @@ const faunaFactProfiles={
     "diet": "Småfisk og fiskeyngel hos større individer.",
     "biologySource": "https://snl.no/abbor",
     "distributionSource": "https://snl.no/abbor",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20542"
+    }
   },
   "emne_fauna_gjedde": {
     "latin": "Esox lucius",
@@ -394,7 +415,14 @@ const faunaFactProfiles={
     "diet": "Primært fisk, også artsfrender.",
     "biologySource": "https://snl.no/gjedde",
     "distributionSource": "https://snl.no/gjedde",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27354"
+    }
   },
   "emne_fauna_mort": {
     "latin": "Rutilus rutilus",
@@ -403,7 +431,14 @@ const faunaFactProfiles={
     "distribution": "Innsjøer og langsomt rennende elver; blant annet på Østlandet.",
     "biologySource": "https://snl.no/mort",
     "distributionSource": "https://snl.no/mort",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/31989"
+    }
   },
   "emne_fauna_suter": {
     "latin": "Tinca tinca",
@@ -412,7 +447,21 @@ const faunaFactProfiles={
     "diet": "Bunndyr i sedimentene.",
     "biologySource": "https://snl.no/suter",
     "distributionSource": "https://snl.no/suter",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/3952"
+    },
+    "alien": {
+      "code": "HI",
+      "label": "Høy risiko",
+      "year": 2023,
+      "area": "Fastlands-Norge med havområder",
+      "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/2197"
+    }
   },
   "emne_fauna_sorv": {
     "latin": "Scardinius erythrophthalmus",
@@ -421,7 +470,14 @@ const faunaFactProfiles={
     "diet": "Bunndyr, dyreplankton, alger og plantemateriale.",
     "biologySource": "https://snl.no/s%C3%B8rv",
     "distributionSource": "https://snl.no/s%C3%B8rv",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7852"
+    }
   },
   "emne_fauna_torsk": {
     "latin": "Gadus morhua",
@@ -430,7 +486,14 @@ const faunaFactProfiles={
     "diet": "Ungfisk tar særlig bunndyr; større torsk spiser mer fisk, blant annet sild og lodde.",
     "biologySource": "https://snl.no/torsk",
     "distributionSource": "https://snl.no/torsk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29760"
+    }
   },
   "emne_fauna_hyse": {
     "latin": "Melanogrammus aeglefinus",
@@ -440,7 +503,14 @@ const faunaFactProfiles={
     "diet": "Bunndyr; større fisk tar også småfisk.",
     "biologySource": "https://snl.no/hyse",
     "distributionSource": "https://snl.no/hyse",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11867"
+    }
   },
   "emne_fauna_sypike": {
     "latin": "Trisopterus minutus",
@@ -448,7 +518,14 @@ const faunaFactProfiles={
     "distribution": "Østlige Atlanterhav fra Den iberiske halvøy til Nord-Norge; oftest på middels dypt vann ned til 150 m. Middelhavets tilsvarende art er Trisopterus capelanus.",
     "biologySource": "https://snl.no/sypike",
     "distributionSource": "https://snl.no/sypike",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26842"
+    }
   },
   "emne_fauna_oyepal": {
     "latin": "Trisopterus esmarkii",
@@ -458,7 +535,14 @@ const faunaFactProfiles={
     "diet": "Pelagiske krepsdyr, blant annet krill og hoppekreps.",
     "biologySource": "https://snl.no/%C3%B8yep%C3%A5l",
     "distributionSource": "https://snl.no/%C3%B8yep%C3%A5l",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10423"
+    }
   },
   "emne_fauna_gapeflyndre": {
     "latin": "Hippoglossoides platessoides",
@@ -466,7 +550,14 @@ const faunaFactProfiles={
     "distribution": "Nordlige Atlanterhav; langs norskekysten, gjerne på bløtbunn på 10–500 m.",
     "biologySource": "https://snl.no/gapeflyndre",
     "distributionSource": "https://snl.no/gapeflyndre",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22381"
+    }
   },
   "emne_fauna_rodspette": {
     "latin": "Pleuronectes platessa",
