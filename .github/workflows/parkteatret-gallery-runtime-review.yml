@@ -1,0 +1,27 @@
+name: Parkteatret gallery runtime review
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-gallery-runtime-review.yml'
+      - 'tests/parkteatret-gallery-runtime.test.mjs'
+      - 'data/runtime/place-open/parkteatret.json'
+      - 'data/places/musikk/oslo/places_musikk/parkteatret.json'
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/parkteatret-gallery-runtime.test.mjs
+      - run: npm run test:place-open
+      - run: npm run place-open:check
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/place-card-media-gallery-browser.test.mjs
