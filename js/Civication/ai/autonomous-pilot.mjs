@@ -1343,7 +1343,7 @@ function planPilotFreight(s){
   const projection=freightInventory(w);
   demands.push(...freightReorderReview(projection,f.replenishment,now).demands);
  }
- for(let i=demands.length-1;i>=0;i--){const d=demands[i];if(businessWindDownAt(w,d.buyerId)||businessWindDownAt(w,d.supplierId)){demands.splice(i,1);continue;}if(d.alternativeSuppliers)d.alternativeSuppliers=d.alternativeSuppliers.filter(a=>!businessWindDownAt(w,a.supplierId));}
+ for(let i=demands.length-1;i>=0;i--){const d=demands[i];if(businessWindDownAt(w,d.buyerId)||businessWindDownAt(w,d.supplierId)){demands.splice(i,1);continue;}if(d.alternativeSuppliers)demands[i]={...d,alternativeSuppliers:d.alternativeSuppliers.filter(a=>!businessWindDownAt(w,a.supplierId))};}
  const offers=f.offers.filter(o=>!businessWindDownAt(w,o.contract.carrierId)&&o.contract.departMinute>=now&&o.contract.departMinute<now+STEP);
  if(!demands.length||!offers.length)return;
  const reviews=(s.businessContracts??[]).filter(h=>h.operations).map(h=>({synthetic:true,ok:true,businessId:h.businessId,availableOre:businessState(w,h,s.businessStartedMinute).availableOre}));
