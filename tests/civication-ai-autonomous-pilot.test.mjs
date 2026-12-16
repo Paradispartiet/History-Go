@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2576,4 +2576,81 @@ test('9D-39 108 residents conserve 324 outfits through 216 changes and 54 laundr
  assert.equal(r.reduce((n,q)=>n+q.totalOwned,0),324);assert.equal(r.reduce((n,q)=>n+q.changes,0),216);
  assert.equal(r.reduce((n,q)=>n+q.washed,0),108);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function outfitShopFixture(count=2,mutate=()=>{}){
+ return wardrobeFixture(count,(c,p)=>{
+  c.catalog={};
+  c.places.clothingshop={opening:[[0,10080]],capacity:count};
+  c.routes.push({id:'clothing-out',from:'home',to:'clothingshop',mode:'walk',minutes:10,costOre:500},{id:'clothing-back',from:'clothingshop',to:'home',mode:'walk',minutes:10,costOre:500});
+  c.catalog['buy-work']={id:'buy-work',kind:'outfit-purchase',placeId:'clothingshop',durationMinutes:20,priceOre:24000,outfitPurchase:{synthetic:true,kind:'work',count:1}};
+  for(const q of Object.values(p)){
+   const policy=q.economyPolicy.sharedHousing.chores;policy.eventIds=[];policy.acceptedEventIds=[];
+   q.personalCarePolicy.eventIds=[];
+   q.wardrobePolicy.laundryEventIds=[];
+   q.wardrobePolicy.shopping={synthetic:true,eventIds:['buy-work'],weeklyBudgetOre:25000,maxTripOre:25000,maxOwned:4,targetOwned:{casual:1,work:2,formal:1}};
+  }
+  mutate(c,p);
+ });
+}
+const outfitBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d40-outfit",'));
+test('9D-40 completed clothing purchases increase durable ownership and debit actual trip costs',()=>{
+ const t=advancePilot(outfitShopFixture(),600);
+ assert.equal(outfitBookings(t).length,2);assert.ok(outfitBookings(t).every(b=>b.status==='completed'));
+ for(const id of Object.keys(t.profiles)){
+  const r=wardrobeShoppingReview(t,id);
+  assert.equal(r.spentOre,25000);assert.equal(r.remainingOre,0);assert.equal(r.completedPurchases,1);assert.equal(r.purchasedOutfits,1);
+  assert.equal(r.ownedByKind.work,2);assert.equal(wardrobeReview(t,id).totalOwned,4);assert.equal(wardrobeReview(t,id).clean.work,2);
+  assert.equal(reconcileEconomy(t,id).spentOre,25000);assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-40 purchase reservations reserve money but create no clothes before completion',()=>{
+ const s=outfitShopFixture(),a=advancePilot(s,361);
+ assert.equal(wardrobeReview(a,'npc:0').totalOwned,3);assert.equal(wardrobeShoppingReview(a,'npc:0').completedPurchases,0);
+ assert.equal(wardrobeShoppingReview(a,'npc:0').spentOre+wardrobeShoppingReview(a,'npc:0').reservedOre,25000);
+ const b=advancePilot(a,390);assert.equal(wardrobeReview(b,'npc:0').totalOwned,4);assert.equal(wardrobeShoppingReview(b,'npc:0').completedPurchases,1);
+});
+test('9D-40 insufficient cash, weekly allowance, trip ceiling, consent and missing routes prevent purchases',()=>{
+ for(const mutate of [
+  (c,p)=>{for(const [id,a] of Object.entries(c.agents))a.balanceOre=p[id].economyPolicy.foodReserveOre;},
+  (_c,p)=>{for(const q of Object.values(p))q.wardrobePolicy.shopping.weeklyBudgetOre=24999;},
+  (_c,p)=>{for(const q of Object.values(p))q.wardrobePolicy.shopping.maxTripOre=24999;},
+  (_c,p)=>{for(const q of Object.values(p))q.wardrobePolicy.shopping.eventIds=[];},
+  c=>{c.routes=c.routes.filter(r=>r.id!=='clothing-back');},
+  c=>{c.catalog['buy-work'].outfitPurchase.count=2;}
+ ]){
+  const t=advancePilot(outfitShopFixture(2,mutate),600);assert.equal(outfitBookings(t).length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>wardrobeReview(t,id).totalOwned===3&&reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-40 ownership targets include worn outfits and do not trigger unnecessary spending',()=>{
+ const s=outfitShopFixture(2,(_c,p)=>{for(const q of Object.values(p))q.wardrobePolicy.shopping.targetOwned.work=1;});
+ const t=advancePilot(s,600);assert.equal(outfitBookings(t).length,0);
+ assert.ok(Object.keys(t.profiles).every(id=>wardrobeShoppingReview(t,id).ownedByKind.casual===1));
+});
+test('9D-40 invalid or changed wardrobe budgets fail closed',()=>{
+ for(const mutate of [
+  (_c,p)=>{p['npc:0'].wardrobePolicy.shopping.maxOwned=2;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.shopping.weeklyBudgetOre=-1;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.shopping.targetOwned.work=3;}
+ ])assert.throws(()=>outfitShopFixture(2,mutate));
+ const s=outfitShopFixture();s.profiles['npc:0'].wardrobePolicy.shopping.maxTripOre--;
+ assert.throws(()=>advancePilot(s,480));
+});
+test('9D-40 exact replay of trip and outfit ownership across saved states',()=>{
+ const s=outfitShopFixture(),a=advancePilot(s,600);
+ for(const minute of [361,375,390,395]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),600);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+  assert.deepEqual(wardrobeReview(a,'npc:0'),wardrobeReview(b,'npc:0'));
+  assert.deepEqual(wardrobeShoppingReview(a,'npc:0'),wardrobeShoppingReview(b,'npc:0'));
+ }
+ assert.equal(wardrobeShoppingReview(a,'npc:0',{week:1}).spentOre,0);
+});
+test('9D-40 108 residents purchase 108 outfits with fully reconciled individual accounts',()=>{
+ const t=advancePilot(outfitShopFixture(108),600),ids=Object.keys(t.profiles);
+ assert.equal(outfitBookings(t).filter(b=>b.status==='completed').length,108);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),432);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeShoppingReview(t,id).spentOre,0),2700000);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok&&wardrobeShoppingReview(t,id).purchasedOutfits===1));
 });
