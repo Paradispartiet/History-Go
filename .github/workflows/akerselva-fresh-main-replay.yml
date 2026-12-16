@@ -1,0 +1,68 @@
+name: Akerselva fresh-main candidate replay
+on:
+  push:
+    branches:
+      - qa/akerselva-regeneration-isolated-20261215
+    paths:
+      - '.github/workflows/akerselva-fresh-main-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3aa6ecadbbf23be5af5264f3775baeed03fb87b1
+          path: canonical
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a6a5a2c4a1084f058ce6719e82d94e2a61fdecb3
+          path: candidates
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: canonical/package-lock.json
+      - name: Overlay only seven inactive source files and the proven preview script
+        working-directory: canonical
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "3aa6ecadbbf23be5af5264f3775baeed03fb87b1"
+          test "$(git -C ../candidates rev-parse HEAD)" = "a6a5a2c4a1084f058ce6719e82d94e2a61fdecb3"
+          for file in \
+            data/places/religion/oslo/sagene_kirke/sagene_kirke.json \
+            data/places/by/oslo/bentsebrua/bentsebrua.json \
+            data/places/by/oslo/grunerbrua/grunerbrua.json \
+            data/places/by/oslo/voyenbrua/voyenbrua.json \
+            data/places/by/oslo/sagene_brannstasjon/sagene_brannstasjon.json \
+            data/places/utdanning/oslo/bjoelsen_skole/bjoelsen_skole.json \
+            data/places/historie/oslo/sagene_folkebad/sagene_folkebad.json \
+            scripts/preview-akerselva-radius-regeneration.mjs
+          do
+            test ! -e "$file"
+            mkdir -p "$(dirname "$file")"
+            cp "../candidates/$file" "$file"
+            cmp "../candidates/$file" "$file"
+            git add -- "$file"
+          done
+          git -c user.name=preview -c user.email=preview@example.invalid -c commit.gpgsign=false commit -m "Disposable seven-source overlay; not for publication"
+          git diff --name-only HEAD^ HEAD
+      - run: npm ci
+        working-directory: canonical
+      - name: Verify full regeneration against fresh main
+        working-directory: canonical
+        env:
+          AKERSELVA_DISPOSABLE_PREVIEW: '1'
+        run: node scripts/preview-akerselva-radius-regeneration.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: akerselva-fresh-main-regeneration-unapproved
+          path: ${{ runner.temp }}/akerselva-radius-regeneration.json
+          if-no-files-found: warn
+          retention-days: 14
