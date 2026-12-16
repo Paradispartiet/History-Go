@@ -1,5 +1,5 @@
 import {reserve} from './calendar-engine.mjs';
-import {replayFreight,freightCalendarRequest,freightCalendarEvidence,freightCostQuote} from './business-freight.mjs';
+import {replayFreight,freightCalendarRequest,freightCalendarEvidence,freightCostQuote,freightOperatingEvidence} from './business-freight.mjs';
 
 // 9D-50C: batch reservation and canonical calendar-derived inventory projection.
 // No business cash or driver wage is committed here. Caller must atomically
@@ -101,4 +101,73 @@ export function allocateFreightMarket(w,opening,demands,offers,businessReviews){
   accepted.push({demandId:d.id,offerId:o.id,arrivalMinute:arrival,quote,terms:structuredClone(o.terms)});
  }
  return {synthetic:true,authority:'proposal-only',world,orders,contracts,accepted,unfilled,remainingHeadroomOre:Object.fromEntries(headroom),postings:replayFreight(opening,orders,w.minute).postings};
+}
+
+// 9D-50E: canonical batch purchasing preview from inventory position.
+// In-flight units count toward replenishment but never toward usable stock.
+// Policies and prices are authored synthetic data, not a live supplier quote.
+export function freightReorderReview(projection,policies,now){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const str=x=>typeof x==='string'&&x.trim().length>0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(nat(n),'Unsafe inventory quantity');return n};
+ const cmp=(a,b)=>a<b?-1:a>b?1:0;
+ req(projection?.synthetic===true&&projection.authority==='proposal-only'&&projection.throughMinute===now&&nat(now)&&Array.isArray(projection.availableStock)&&Array.isArray(projection.shipments)&&Array.isArray(policies),'Invalid inventory projection');
+ const key=(b,p)=>JSON.stringify([b,p]),stock=new Map(),incoming=new Map(),seen=new Set(),rules=new Set();
+ for(const x of projection.availableStock){const k=key(x.businessId,x.productId);req(str(x.businessId)&&str(x.productId)&&nat(x.units)&&!stock.has(k),'Invalid stock snapshot');stock.set(k,x.units)}
+ for(const s of projection.shipments){
+  req(str(s.shipmentId)&&!seen.has(s.shipmentId)&&str(s.buyerId)&&str(s.productId)&&nat(s.units)&&s.units>0&&['reserved','in-transit','delivered','cancelled'].includes(s.status),'Invalid shipment snapshot');
+  seen.add(s.shipmentId);
+  if(s.status==='reserved'||s.status==='in-transit'){const k=key(s.buyerId,s.productId);incoming.set(k,safe((incoming.get(k)??0)+s.units))}
+ }
+ const rows=[],demands=[];
+ for(const p of [...policies].sort((a,b)=>cmp(key(a.buyerId,a.productId),key(b.buyerId,b.productId)))){
+  const k=key(p.buyerId,p.productId);
+  req(p.synthetic===true&&[p.buyerId,p.productId,p.supplierId,p.originPlaceId,p.destinationPlaceId].every(str)&&p.buyerId!==p.supplierId&&p.originPlaceId!==p.destinationPlaceId&&!rules.has(k)&&nat(p.reorderUnits)&&nat(p.targetUnits)&&p.targetUnits>p.reorderUnits&&nat(p.packUnits)&&p.packUnits>0&&nat(p.maxOrderUnits)&&p.maxOrderUnits>=p.packUnits&&nat(p.unitPriceOre)&&p.unitPriceOre>0&&nat(p.maxFreightOre)&&p.maxFreightOre>0&&nat(p.leadMinutes)&&p.leadMinutes>0,'Invalid replenishment policy');
+  rules.add(k);
+  const availableUnits=stock.get(k)??0,incomingUnits=incoming.get(k)??0,positionUnits=safe(availableUnits+incomingUnits);
+  const supplierUnits=stock.get(key(p.supplierId,p.productId))??0;
+  const needed=positionUnits<=p.reorderUnits?Math.max(0,p.targetUnits-positionUnits):0;
+  const packs=Math.min(Math.ceil(needed/p.packUnits),Math.floor(p.maxOrderUnits/p.packUnits),Math.floor(supplierUnits/p.packUnits),Math.floor((p.targetUnits-positionUnits)/p.packUnits));
+  const orderUnits=needed>0?safe(Math.max(0,packs)*p.packUnits):0;
+  const row={buyerId:p.buyerId,productId:p.productId,availableUnits,incomingUnits,positionUnits,supplierUnits,orderUnits,status:needed===0?'sufficient-position':orderUnits===0?'shortage-no-feasible-pack':orderUnits<needed?'partial-replenishment':'replenish'};
+  rows.push(row);
+  if(orderUnits){
+   const goodsOre=safe(orderUnits*p.unitPriceOre);
+   demands.push({synthetic:true,id:JSON.stringify(['9d50-reorder',now,p.buyerId,p.productId]),buyerId:p.buyerId,supplierId:p.supplierId,productId:p.productId,originPlaceId:p.originPlaceId,destinationPlaceId:p.destinationPlaceId,units:orderUnits,goodsOre,maxFreightOre:p.maxFreightOre,deadlineMinute:safe(now+p.leadMinutes)});
+  }
+ }
+ return {synthetic:true,authority:'proposal-only',minute:now,rows,demands};
+}
+
+// Reconcile the canonical shipment projection with operating proposals.
+// Freight receipts are already in the three-sided trade posting: never post
+// the duplicate receipt evidence as additional income. Payroll/fuel remain
+// distinct obligations. No authoritative balances are mutated here.
+export function freightBatchSettlementReview(w,opening,orders,contracts,accepted,cancellations=[]){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const add=(a,b)=>{const n=a+b;req(Number.isSafeInteger(n),'Unsafe batch amount');return n};
+ const projection=projectFreightBatch(w,opening,orders,contracts,cancellations),costs=[],refs=new Set();
+ req(Array.isArray(accepted)&&accepted.length===orders.length,'Missing freight operating terms');
+ for(const s of projection.shipments){
+  const matches=accepted.filter(x=>x.demandId===s.shipmentId),c=contracts.find(x=>x.shipmentId===s.shipmentId);
+  req(matches.length===1&&matches[0].terms,'Missing or duplicate operating terms');
+  const r=freightOperatingEvidence(w,s,c,matches[0].terms);
+  req(JSON.stringify(r.quote)===JSON.stringify(matches[0].quote),'Changed freight quote');
+  for(const x of r.postings){
+   if(x.kind==='freight-receipt-evidence'){
+    const settlements=projection.postings.filter(p=>p.kind==='settle-request'&&p.businessId===s.carrierId&&p.ref===JSON.stringify(['9d50-freight',s.shipmentId,c.driverId])+':deliver');
+    req(settlements.length===1&&settlements[0].amountOre===x.amountOre&&settlements[0].minute===x.minute,'Freight receipt mismatch');
+    continue;
+   }
+   req(!refs.has(x.ref)&&nat(x.amountOre),'Duplicate or invalid operating obligation');refs.add(x.ref);costs.push(x);
+  }
+ }
+ const trade=projection.postings.filter(x=>x.kind==='settle-request'),total=trade.reduce((n,x)=>add(n,x.amountOre),0);
+ req(total===0,'Unbalanced freight trade');
+ const fuelOre=costs.filter(x=>x.kind==='fuel-expense-request').reduce((n,x)=>add(n,x.amountOre),0);
+ const wageOre=costs.filter(x=>x.kind==='wage-earned-request').reduce((n,x)=>add(n,x.amountOre),0);
+ const freightOre=projection.shipments.filter(s=>s.status==='delivered').reduce((n,s)=>add(n,s.freightOre),0);
+ return {synthetic:true,authority:'proposal-only',projection,trade,operatingObligations:costs,freightOre,fuelOre,wageOre,contributionOre:freightOre-fuelOre-wageOre,tradeBalanced:true};
 }
