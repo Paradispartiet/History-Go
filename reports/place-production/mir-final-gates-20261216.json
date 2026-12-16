@@ -1,0 +1,47 @@
+{
+  "place_id": "mir_grunerlokka_lufthavn",
+  "classification": "K4",
+  "status": "FINAL_HEAD_CI_PENDING",
+  "actual_browser": {
+    "head": "1c0f48e2192ed6c0877a15a0f5a4276a73969dc8",
+    "run": 49772530952,
+    "job": 153334674049,
+    "fagverk_desktop": "PASS",
+    "fagverk_mobile": "PASS",
+    "placecard_desktop": "PASS",
+    "placecard_mobile": "PASS",
+    "knowledge_quiz_photo_tests": "10/10 PASS"
+  },
+  "local_theory_suite": {
+    "commands": 70,
+    "initial_pass": 69,
+    "initial_failure": "tests/fagverk-musikk-legacy-theory-audit.test.mjs had an obsolete corpus length snapshot (1148249 instead of 1148778).",
+    "repair": "Exact assertion retained and synchronized to the independently inspected current audit output; no threshold, ownership or archive requirements relaxed.",
+    "recheck": "4/4 tests PASS; all other 69 command checks passed."
+  },
+  "local_fagverk_suite": {
+    "commands": 21,
+    "passed": 21
+  },
+  "main_coordination": {
+    "main": "61b2508a01ec027dbdfb85a3f695dc8878804492",
+    "changed_paths": [
+      "bilder/kart/steder/gamle_aker_kirke-v1.webp",
+      "data/places/map-logos.json"
+    ],
+    "result": "Ordinary merge without conflicts; both changes preserved."
+  },
+  "editorial_closeout": "All 28 questions, ten QuizCard deliveries, full Place text, five Fagverk paragraphs, three language entries, both object illustrations, front illustration, original photo provenance and Story reviewed. Draft illustration review labels now reflect the actual completed source-bound visual review.",
+  "quality_review": {
+    "scores": {
+      "correctness_evidence": 4,
+      "coverage_completion": 4,
+      "editorial_quality": 4,
+      "technical_integrity": 3,
+      "safety_responsibility": 5,
+      "maintainability_traceability": 5
+    },
+    "total": 25,
+    "conclusion": "Await final-head CI; no final merge approval in this checkpoint."
+  }
+}
