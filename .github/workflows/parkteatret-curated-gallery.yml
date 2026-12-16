@@ -1,0 +1,61 @@
+name: Parkteatret curated gallery staging
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-curated-gallery.yml'
+      - 'scripts/stage-parkteatret-curated-gallery.py'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: parkteatret-curated-gallery
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/parkteatret-recovery-20261215
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49730880816
+          name: parkteatret-gallery-originals-and-webp
+          path: parkteatret-gallery-input/first
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49731246616
+          pattern: parkteatret-*
+          path: parkteatret-gallery-input/full
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - run: python scripts/stage-parkteatret-curated-gallery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parkteatret-curated-gallery-staging
+          path: |
+            bilder/places/galleries/parkteatret/candidates/
+            reports/place-production/parkteatret-gallery-candidates-20261216.json
+          if-no-files-found: error
+      - name: Save isolated candidate files
+        run: |
+          set -euo pipefail
+          git add -- bilder/places/galleries/parkteatret/candidates/ reports/place-production/parkteatret-gallery-candidates-20261216.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage Parkteatret curated media candidates without runtime activation"
+          for attempt in 1 2 3; do
+            git fetch origin refs/heads/production/parkteatret-recovery-20261215
+            if ! git rebase FETCH_HEAD; then git rebase --abort; exit 1; fi
+            if git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215; then exit 0; fi
+          done
+          exit 1
