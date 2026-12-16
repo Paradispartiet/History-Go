@@ -75,3 +75,41 @@ test('9D-50H closed workplace and duplicate work blocks fail safely',()=>{
 test('9D-50H forecast and production review survive serialized reload',()=>{
  const f=capacityFixture();assert.deepEqual(capacity(JSON.parse(JSON.stringify(f))),capacity(f));
 });
+
+import {businessCycleReview} from '../js/Civication/ai/production-supply-planner.mjs';
+function cycleFixture(){
+ const policy={synthetic:true,businessId:'buyer',periodMinutes:10080,minimumPeriods:3,stockCoverPeriods:1,holdingCostOrePerUnitPeriod:200,maxWorkBlocks:27,outputUnitsPerBlock:1};
+ const sales=[27,18,9];let inventory=0;
+ const periods=sales.map((soldUnits,i)=>{
+  const openingUnits=inventory,producedUnits=27;inventory+=producedUnits-soldUnits;
+  return {synthetic:true,closed:true,businessId:'buyer',start:i*10080,end:(i+1)*10080,openingUnits,producedUnits,soldUnits,closingUnits:inventory,salesOre:soldUnits*18000,costOfGoodsSoldOre:soldUnits*15000,fixedExpenseOre:20000,otherExpenseOre:0,workedBlocks:27};
+ });
+ return {policy,periods};
+}
+test('9D-50I falling sales accumulate inventory and reduce suggested work, not employment',()=>{
+ const {policy,periods}=cycleFixture(),r=businessCycleReview(periods,policy);
+ assert.equal(r.trend,'falling');assert.equal(r.averageSalesUnits,18);assert.equal(r.periods[2].closingUnits,27);
+ assert.equal(r.recommendedBlocks,9);assert.equal(r.action,'reduce-planned-blocks');assert.deepEqual(r.employmentChanges,[]);
+ assert.equal(r.totalOperatingResultOre,102000);assert.equal(r.totalHoldingEstimateOre,7200);
+});
+test('9D-50I holding estimate stays distinct from booked operating result',()=>{
+ const {policy,periods}=cycleFixture(),r=businessCycleReview(periods,policy);
+ assert.equal(r.periods[2].operatingResultOre,7000);assert.equal(r.periods[2].holdingCostOre,5400);assert.equal(r.periods[2].adjustedResultOre,1600);
+});
+test('9D-50I rising demand can recommend extra blocks within capacity',()=>{
+ const {policy,periods}=cycleFixture();let stock=0;
+ const rising=periods.map((p,i)=>{const openingUnits=stock,soldUnits=[9,12,15][i],producedUnits=soldUnits;stock+=producedUnits-soldUnits;return {...p,openingUnits,producedUnits,soldUnits,closingUnits:stock,workedBlocks:producedUnits,salesOre:soldUnits*18000,costOfGoodsSoldOre:soldUnits*15000}});
+ const r=businessCycleReview(rising,policy);assert.equal(r.trend,'rising');assert.equal(r.recommendedBlocks,24);assert.equal(r.action,'review-additional-blocks');
+});
+test('9D-50I incomplete history does not issue labor adjustment',()=>{
+ const {policy,periods}=cycleFixture(),r=businessCycleReview(periods.slice(0,1),policy);
+ assert.equal(r.trend,'insufficient-history');assert.equal(r.action,'observe');
+});
+test('9D-50I invalid inventory, open periods and discontinuities rejected',()=>{
+ const {policy,periods}=cycleFixture();
+ for(const change of [p=>p[1].closingUnits++,p=>p[1].start++,p=>p[1].closed=false,p=>p[1].workedBlocks--]){const copy=JSON.parse(JSON.stringify(periods));change(copy);assert.throws(()=>businessCycleReview(copy,policy));}
+});
+test('9D-50I review is deterministic, including negative operating result',()=>{
+ const {policy,periods}=cycleFixture();periods[2].fixedExpenseOre=30000;const before=JSON.stringify({policy,periods}),a=businessCycleReview(periods,policy);
+ assert.equal(a.periods[2].operatingResultOre,-3000);assert.deepEqual(businessCycleReview(JSON.parse(JSON.stringify(periods)),policy),a);assert.equal(JSON.stringify({policy,periods}),before);
+});
