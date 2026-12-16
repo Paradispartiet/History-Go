@@ -2214,7 +2214,14 @@ const faunaFactProfiles={
     "size": "Opptil 3 m",
     "biologySource": "https://snl.no/s%C3%B8lvkveite",
     "distributionSource": "https://snl.no/s%C3%B8lvkveite",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7348"
+    }
   },
   "emne_fauna_svart_ringbuk": {
     "latin": "Paraliparis bathybius",
@@ -2222,7 +2229,14 @@ const faunaFactProfiles={
     "distribution": "Norskehavet dypere enn 600 m og kalde arktiske farvann; både ved bunnen og i dype frie vannmasser.",
     "biologySource": "https://snl.no/svart_ringbuk",
     "distributionSource": "https://snl.no/svart_ringbuk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5223"
+    }
   },
   "emne_fauna_vanlig_ringbuk": {
     "latin": "Liparis liparis",
@@ -2246,7 +2260,14 @@ const faunaFactProfiles={
     "distribution": "Fra Den engelske kanal rundt Skandinavia til Kvitsjøen, også Østersjøen; særlig blant tang og ålegress ned til 40 m.",
     "biologySource": "https://snl.no/%C3%A5lekvabbe",
     "distributionSource": "https://snl.no/%C3%A5lekvabbe",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29213"
+    }
   },
   "emne_fauna_vanlig_aalebrosme": {
     "latin": "Lycodes gracilis",
@@ -2281,6 +2302,13 @@ const faunaFactProfiles={
     "localEvidence": {
       "text": "Tokt i desember 2024: anslått biomasse 129 tonn i Oslofjorden (90 % konfidensintervall: 8–276 tonn). Funn i de indre delene av fjorden. Dette er et historisk toktestimat, ikke dagens bestand eller en bestemt besøkslokalitet.",
       "source": "https://www.hi.no/hi/nettrapporter/toktrapport-2025-5"
+    },
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/16645"
     }
   },
   "emne_fauna_sardin": {
@@ -2290,7 +2318,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton.",
     "biologySource": "https://snl.no/sardin",
     "distributionSource": "https://snl.no/sardin",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/23243"
+    }
   },
   "emne_fauna_lusuer": {
     "latin": "Sebastes viviparus",
@@ -2313,7 +2348,14 @@ const faunaFactProfiles={
     "distribution": "Middelhavet og farvann fra Kanariøyene til Nordsjøen; jevnlig registrert fra svenskegrensen til Vestland. Bunnlevende stimfisk på sand- og leirbunn.",
     "biologySource": "https://snl.no/mulle",
     "distributionSource": "https://snl.no/mulle",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/25578"
+    }
   },
   "emne_fauna_sorlig_aalebrosme": {
     "latin": "Lycenchelys sarsii",
@@ -2386,7 +2428,14 @@ const faunaFactProfiles={
     "distribution": "Atlanterhavet og Middelhavet. Enkeltindivider forekommer jevnlig i norske farvann.",
     "biologySource": "https://snl.no/villsvinfisk",
     "distributionSource": "https://snl.no/villsvinfisk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20416"
+    }
   },
   "emne_fauna_horngjel": {
     "latin": "Belone belone",
@@ -2418,7 +2467,14 @@ const faunaFactProfiles={
     "distribution": "Langs norskekysten til nord for polarsirkelen; oftest bløtbunn på 200–650 m dyp, registrert ned til 1000 m.",
     "biologySource": "https://snl.no/fireflekket_var",
     "distributionSource": "https://snl.no/fireflekket_var",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26373"
+    }
   },
   "emne_fauna_tverrhalet_langebarn": {
     "latin": "Leptoclinus maculatus",
@@ -2494,7 +2550,14 @@ const faunaFactProfiles={
     "distribution": "Barentshavet, Norskehavet og havområdene mellom Grønland og Canada; nær bunnen på 60–400 m dyp.",
     "biologySource": "https://snl.no/vortekjeks",
     "distributionSource": "https://snl.no/vortekjeks",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/26301"
+    }
   }
 
 };
