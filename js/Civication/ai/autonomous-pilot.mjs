@@ -680,7 +680,23 @@ function businessContracts(w){
   if(!h?.operations||q.synthetic!==true||e.kind!=='business-purchase'||e.placeId!==h.placeId||!int(e.priceOre)||e.priceOre<1||!int(e.durationMinutes)||e.durationMinutes<10||e.durationMinutes>90||!int(q.units)||q.units<1||q.units>100||!h.employmentEvents?.some(j=>j.production?.eventId===e.id))throw Error('Invalid business product');
   (h.products??=[]).push({eventId:e.id,units:q.units,priceOre:e.priceOre,durationMinutes:e.durationMinutes});
  }
- for(const h of groups.values())for(const j of h.employmentEvents??[])if(j.production&&!h.products?.some(x=>x.eventId===j.production.eventId))throw Error('Missing business production target');
+ const dependencies=new Map();
+ for(const h of groups.values())for(const j of h.employmentEvents??[]){
+  if(j.production&&!h.products?.some(x=>x.eventId===j.production.eventId))throw Error('Missing business production target');
+  const input=j.production?.input;if(input===undefined)continue;
+  const e=w.catalog[input?.eventId],supplier=groups.get(e?.businessProduct?.businessId);
+  if(input?.synthetic!==true||!int(input.packs)||input.packs<1||input.packs>100||!supplier?.products?.some(p=>p.eventId===e.id)||supplier.businessId===h.businessId||!int(input.packs*e.priceOre)||!int(input.packs*e.businessProduct.units))throw Error('Invalid production input');
+  const deps=dependencies.get(j.production.eventId)??new Set();deps.add(e.id);dependencies.set(j.production.eventId,deps);
+  (h.materialInputs??=[]).push({workEventId:j.eventId,supplierId:supplier.businessId,productId:e.id,packs:input.packs,units:input.packs*e.businessProduct.units,costOre:input.packs*e.priceOre});
+ }
+ const visiting=new Set(),visited=new Set();
+ function visit(id){
+  if(visiting.has(id))throw Error('Cyclic production input');
+  if(visited.has(id))return;
+  visiting.add(id);for(const dep of dependencies.get(id)??[])visit(dep);visiting.delete(id);visited.add(id);
+ }
+ for(const id of dependencies.keys())visit(id);
+ for(const h of groups.values())h.materialInputs?.sort((a,b)=>cmp(a.workEventId,b.workEventId));
  return [...groups.values()].sort((a,b)=>cmp(a.businessId,b.businessId)).map(h=>({...h,listingIds:h.listingIds.sort(cmp),...(h.employmentEvents?{employmentEvents:h.employmentEvents.sort((a,b)=>cmp(a.eventId,b.eventId))}:{}),...(h.products?{products:h.products.sort((a,b)=>cmp(a.eventId,b.eventId))}:{})}));
 }
 function initializeBusinesses(s,initial=false){
@@ -766,13 +782,34 @@ function businessState(w,h,origin){
  // as arrears. New acquisitions cannot spend the operating reserve or arrears.
 // 9D-48: work completion produces stock, customer reservation holds it,
 // and actual purchase completion transfers it. No automatic sales revenue.
+// 9D-49: a wholesale input is reserved by an actual funded work booking.
+ // At completion the input is consumed and the supplier receives the exact
+ // buyer debit. This first model has no separate delivery or raw-stock stage.
+function materialTerms(w,e){
+ const q=e?.businessEmployment,input=q?.production?.input;
+ if(!input)return null;
+ const supplier=w.catalog[input.eventId];
+ return {buyerId:q.businessId,supplierId:supplier.businessProduct.businessId,productId:supplier.id,units:input.packs*supplier.businessProduct.units,costOre:input.packs*supplier.priceOre};
+}
+function materialWorkRef(l){
+ const ref=JSON.parse(l.bookingId);
+ if(ref[0]!=='work8g'||ref[1]!==l.actorId||!int(ref[2])||ref[2]>l.start)throw Error('Invalid material commitment');
+ return ref[2];
+}
 function productState(w,h,product){
  if(w.archive)throw Error('Restore production history');
  const bookings=new Map(w.bookings.map(b=>[b.id,b])),jobs=new Map((h.employmentEvents??[]).filter(j=>j.production?.eventId===product.eventId).map(j=>[j.eventId,j.production.units])),events=[];
- let produced=0,sold=0,reserved=0,receiptsOre=0;
+ let produced=0,sold=0,reserved=0,receiptsOre=0,wholesaleSold=0,wholesaleReserved=0,wholesaleReceiptsOre=0;
+ const wholesale=Object.values(w.catalog).some(e=>e.businessEmployment?.production?.input?.eventId===product.eventId);
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const eventId=bookings.get(l.bookingId)?.eventId;
+  const input=materialTerms(w,w.catalog[eventId]);
+  if(input?.productId===product.eventId){
+   const minute=materialWorkRef(l);if(minute>w.minute)throw Error('Future material commitment');
+   events.push({minute,order:2,kind:'wholesale-reserve',units:input.units});
+   if(l.status==='completed')events.push({minute:l.end,order:1,kind:'wholesale-sell',units:input.units,amount:input.costOre});
+  }
   if(jobs.has(eventId)&&l.status==='completed'&&l.bookingId.startsWith('["work8g",'))events.push({minute:l.end,order:0,kind:'produce',units:jobs.get(eventId)});
   if(eventId===product.eventId&&l.bookingId.startsWith('["9d48-product",')){
    const ref=JSON.parse(l.bookingId);
@@ -784,19 +821,30 @@ function productState(w,h,product){
  events.sort((a,b)=>a.minute-b.minute||a.order-b.order);
  for(const e of events){
   if(e.kind==='produce')produced+=e.units;
-  else if(e.kind==='reserve'){if(produced-sold-reserved<e.units)throw Error('Product stock exceeded');reserved+=e.units;}
+  else if(e.kind==='reserve'||e.kind==='wholesale-reserve'){
+   if(produced-sold-reserved-wholesaleSold-wholesaleReserved<e.units)throw Error('Product stock exceeded');
+   if(e.kind==='reserve')reserved+=e.units;else wholesaleReserved+=e.units;
+  }else if(e.kind==='wholesale-sell'){wholesaleReserved-=e.units;wholesaleSold+=e.units;wholesaleReceiptsOre+=e.amount;}
   else{reserved-=e.units;sold+=e.units;receiptsOre+=product.priceOre;}
-  if(![produced,sold,reserved,receiptsOre].every(int))throw Error('Unsafe production totals');
+  if(![produced,sold,reserved,receiptsOre,wholesaleSold,wholesaleReserved,wholesaleReceiptsOre].every(int))throw Error('Unsafe production totals');
  }
- return {eventId:product.eventId,produced,sold,reserved,available:produced-sold-reserved,receiptsOre};
+ return {eventId:product.eventId,produced,sold,reserved,available:produced-sold-reserved-wholesaleSold-wholesaleReserved,receiptsOre,...(wholesale?{wholesaleSold,wholesaleReserved,wholesaleReceiptsOre}:{})};
 }
 function operatingBusinessState(w,h,origin){
  if(w.archive||!int(origin)||origin>w.minute)throw Error('Restore operating business history');
  const q=h.operations,events=[],bookings=new Map(w.bookings.map(b=>[b.id,b]));
- let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0;
+ let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0,materialReservedOre=0,materialPaidOre=0,wholesaleReceiptsOre=0,consumedUnits=0;
  for(const l of w.legs){
   if(l.type!=='event'||l.status==='cancelled')continue;
   const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];
+  const input=materialTerms(w,e);
+  if(input&&(input.buyerId===h.businessId||input.supplierId===h.businessId)){
+   const minute=materialWorkRef(l);
+   if(input.buyerId===h.businessId){
+    events.push({minute,order:3,kind:'material-reserve',amount:input.costOre});
+    if(l.status==='completed')events.push({minute:l.end,order:1,kind:'material-pay',amount:input.costOre,units:input.units});
+   }else if(l.status==='completed')events.push({minute:l.end,order:0,kind:'wholesale-receipt',amount:input.costOre});
+  }
   const job=h.employmentEvents?.find(x=>x.eventId===e?.id);
   if(job){
    const ref=JSON.parse(l.bookingId),minute=ref[2],amount=Math.floor(job.wageOrePerHour*job.durationMinutes/60);
@@ -824,19 +872,20 @@ function operatingBusinessState(w,h,origin){
  events.sort((a,b)=>a.minute-b.minute||a.order-b.order);
  let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
  for(const e of events){
-  if(e.kind==='receipt'){balanceOre+=e.amount;receiptsOre+=e.amount;}
-  else if(e.kind==='reserve'||e.kind==='wage-reserve'){if(e.amount>balanceOre-reservedPayoutOre-reservedWageOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded business commitment');if(e.kind==='reserve')reservedPayoutOre+=e.amount;else reservedWageOre+=e.amount;continue;}
+  if(e.kind==='receipt'||e.kind==='wholesale-receipt'){balanceOre+=e.amount;receiptsOre+=e.amount;if(e.kind==='wholesale-receipt')wholesaleReceiptsOre+=e.amount;}
+  else if(e.kind==='reserve'||e.kind==='wage-reserve'||e.kind==='material-reserve'){if(e.amount>balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-arrearsOre-q.cashReserveOre)throw Error('Unfunded business commitment');if(e.kind==='reserve')reservedPayoutOre+=e.amount;else if(e.kind==='wage-reserve')reservedWageOre+=e.amount;else materialReservedOre+=e.amount;continue;}
+  else if(e.kind==='material-pay'){balanceOre-=e.amount;materialReservedOre-=e.amount;materialPaidOre+=e.amount;consumedUnits+=e.units;}
   else if(e.kind==='wage-earned'){earnedWageOre+=e.amount;continue;}
   else if(e.kind==='wage-pay'){balanceOre-=e.amount;reservedWageOre-=e.amount;paidWageOre+=e.amount;}
   else if(e.kind==='payout'){balanceOre-=e.amount;reservedPayoutOre-=e.amount;payoutOre+=e.amount;acquired++;}
   else{assessedOre+=e.amount;arrearsOre+=e.amount;}
-  const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre));
+  const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre));
   balanceOre-=payment;paidOre+=payment;arrearsOre-=payment;
-  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,assessedOre,paidOre,arrearsOre].every(int))throw Error('Unsafe business settlement');
+  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,assessedOre,paidOre,arrearsOre].every(int))throw Error('Unsafe business settlement');
  }
- const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-arrearsOre-q.cashReserveOre);
+ const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-arrearsOre-q.cashReserveOre);
  const production=h.products?.map(p=>productState(w,h,p));
- return { ...(production?{production}:{}),openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
+ return { ...(production?{production}:{}),...(h.materialInputs||production?.some(p=>p.wholesaleSold!==undefined)?{materials:{reservedOre:materialReservedOre,paidOre:materialPaidOre,consumedUnits,wholesaleReceiptsOre}}:{}),openingCashOre:h.openingCashOre,receiptsOre,payoutOre,reservedPayoutOre,balanceOre,availableOre,acquired,...(h.employmentEvents?{payroll:{reservedWageOre,earnedWageOre,paidWageOre,unpaidWageOre:earnedWageOre-paidWageOre,unearnedReservedOre:reservedWageOre-earnedWageOre+paidWageOre}}:{}),operations:{cycles,rentAssessedOre:cycles*q.rentOre,utilitiesAssessedOre:cycles*q.utilitiesOre,otherAssessedOre:cycles*q.otherOre,assessedOre,paidOre,arrearsOre,cashReserveOre:q.cashReserveOre,netCashFlowOre:receiptsOre-payoutOre-paidOre-paidWageOre-materialPaidOre,netTradingLessAssessedOre:receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre,liquidity:arrearsOre>0?'arrears':availableOre===0?'constrained':'available'}};
 }
 function merchantState(w,e){
  const trade=merchantTrade(w,e),q=e.outfitPurchase.secondhand;
@@ -1160,7 +1209,9 @@ function businessFunding(s,id,e,wage){
  const fixed=(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h?.businessId&&a.work.eventId===e.id);
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
  const market=s.businessCareer?.businessId===h?.businessId&&s.businessCareer?.actorIds.includes(id)&&job?.eventId===e.id;
- return !!h&&(fixed||market)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage;
+ const input=materialTerms(s.calendar,e);
+ if(input){const supplier=(s.businessContracts??[]).find(x=>x.businessId===input.supplierId),product=supplier?.products.find(p=>p.eventId===input.productId);if(!product||productState(s.calendar,supplier,product).available<input.units)return false;}
+ return !!h&&(fixed||market)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage+(input?.costOre??0);
 }
 // Admission is a conservative one-work-block affordability check, not
 // an employment guarantee. Existing contracts are never cancelled by a
@@ -1170,7 +1221,7 @@ function fundedVacancies(s,job,free){
  if(!q)return free;
  const h=(s.businessContracts??[]).find(x=>x.businessId===q.businessId);
  const cash=businessState(s.calendar,h,s.businessStartedMinute);
- const block=j=>Math.floor(j.wageOrePerHour*s.calendar.catalog[j.eventId].durationMinutes/60);
+ const block=j=>Math.floor(j.wageOrePerHour*s.calendar.catalog[j.eventId].durationMinutes/60)+(materialTerms(s.calendar,s.calendar.catalog[j.eventId])?.costOre??0);
  let occupied=0;
  for(const a of Object.values(s.career.actors)){
   const j=s.career.catalog.jobs.find(j=>j.id===a.jobId);
@@ -1190,6 +1241,19 @@ export function businessLaborReview(s,businessId){
   return {jobId:j.id,requiredCertificates:[...j.requires],employed,latestFunding:history.at(-1)??null};
  });
  return {synthetic:true,businessId,jobs,hires:s.career.hires.filter(h=>jobs.some(j=>j.jobId===h.jobId)),losses:s.career.losses.filter(h=>jobs.some(j=>j.jobId===h.jobId)),scope:'one-block admission check; actual work requires separate wage funding'};
+}
+export function businessSupplyReview(s){
+ validate(s);initializeBusinesses(s);
+ const contracts=s.businessContracts??[],w=s.calendar,bookings=new Map(w.bookings.map(b=>[b.id,b])),transfers=[];
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId],input=materialTerms(w,e);
+  if(input)transfers.push({...input,bookingId:l.bookingId,status:l.status,minute:l.end});
+ }
+ const completed=transfers.filter(t=>t.status==='completed'),pending=transfers.filter(t=>['active','pending'].includes(t.status)),states=contracts.filter(h=>h.operations).map(h=>businessState(w,h,s.businessStartedMinute));
+ const paidOre=states.reduce((n,r)=>n+(r.materials?.paidOre??0),0),receivedOre=states.reduce((n,r)=>n+(r.materials?.wholesaleReceiptsOre??0),0),reservedOre=states.reduce((n,r)=>n+(r.materials?.reservedOre??0),0),consumedUnits=states.reduce((n,r)=>n+(r.materials?.consumedUnits??0),0);
+ const wholesaleUnits=states.flatMap(r=>r.production??[]).reduce((n,p)=>n+(p.wholesaleSold??0),0);
+ return {synthetic:true,completed,pending,paidOre,receivedOre,reservedOre,consumedUnits,wholesaleUnits,ok:paidOre===receivedOre&&paidOre===completed.reduce((n,t)=>n+t.costOre,0)&&reservedOre===pending.reduce((n,t)=>n+t.costOre,0)&&consumedUnits===wholesaleUnits&&consumedUnits===completed.reduce((n,t)=>n+t.units,0)};
 }
 function productPurchaseLegs(w,id,week){
  return w.legs.filter(l=>l.actorId===id&&l.status!=='cancelled'&&l.start>=week*10080&&l.start<(week+1)*10080&&l.bookingId.startsWith('["9d48-product",'));
