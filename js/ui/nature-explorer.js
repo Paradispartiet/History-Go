@@ -2906,7 +2906,10 @@ const faunaFactProfiles={
     },
     "diet": "Fisk, reker, krill, fiskelarver og krepsdyrlarver er dokumentert i internasjonale undersøkelser.",
     "dietSource": "https://fishbase.se/TrophicEco/FoodItemsList.php?genus=Arctozenus&species=risso&vstockcode=7297",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Aldersdata mangler ifølge det arktiske fiskeatlaset; maksimal levealder er ikke angitt.",
+    "lifespanSource": "https://oaarchive.arctic-council.org/bitstreams/a6c8df1b-73a8-4df8-834f-1d0d70422eea/download#page=108",
+    "lifespanSourceLabel": "Arktisk fiskeatlas, s. 98"
   },
   "emne_fauna_krokulke": {
     "latin": "Artediellus atlanticus",
@@ -3124,7 +3127,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://artsdatabanken.no/arter/takson/26520"
-    }
+    },
+    "lifespan": "I en undersøkelse av fisk fra Barentshavet i september 2008 ble to individer aldersbestemt til henholdsvis ett og tre år. Maksimal levealder er ikke fastslått av denne undersøkelsen.",
+    "lifespanSource": "https://www.ksc.ru/docs/vestnik/vestnik-4-2013.pdf#page=94",
+    "lifespanSourceLabel": "Vestnik Kola Science Centre (2013), tabell over morfometri og alder"
   },
   "emne_fauna_skjellaalebrosme": {
     "latin": "Lycodes squamiventer",
@@ -3163,7 +3169,10 @@ const faunaFactProfiles={
     },
     "diet": "Føden er dårlig kjent; tanglopper er dokumentert.",
     "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109957",
-    "dietSourceLabel": "Naturalis"
+    "dietSourceLabel": "Naturalis",
+    "lifespan": "Barentshavets fiskeatlas (2013) oppgir opptil tre år ved kroppslengde 11–13 cm.",
+    "lifespanSource": "https://www.hi.no/resources/publikasjoner/imrpinro/2013/imr-pinro_2-2013_winteratlas.pdf#page=132",
+    "lifespanSourceLabel": "IMR/PINRO (2013), s. 132"
   }
 
 };
