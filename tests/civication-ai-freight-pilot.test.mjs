@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,enableProductionResponse,productionResponseReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 import {reconcileEconomy} from '../js/Civication/ai/household-economy.mjs';
 function cases(api,assert){
  const {startPilot,advancePilot,businessEconomyReview,pilotFreightReview,reconcileEconomy}=api;
@@ -112,4 +112,47 @@ test('9D-52 direct wholesale input and delivered input cannot overlap',()=>{
 test('9D-52 mid-production reload preserves inventory and wages',()=>{
  const s=productionFreightFixture(),a=advancePilot(s,720),b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,150))),720);
  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(pilotFreightReview(a),pilotFreightReview(b));
+});
+
+
+function demandControlledFreight(s,overrides={}){
+ return enableProductionResponse(s,{synthetic:true,accepted:true,businessId:'buyer',productId:'finished',periodDays:1,coverPeriods:1,bootstrapUnits:1,minimumStockUnits:0,maximumStockUnits:3,maximumProductionUnits:3,...overrides});
+}
+test('9D-53 finished stock target suppresses new raw purchases without cancelling accepted work',()=>{
+ const s=demandControlledFreight(productionFreightFixture()),a=advancePilot(s,121);
+ assert.equal(pilotFreightReview(a).ordered,1);
+ assert.equal(pilotFreightReview(a).materialCommitments.length,1);
+ const end=advancePilot(a,720),r=pilotFreightReview(end);
+ assert.equal(businessEconomyReview(end,'buyer').production[0].produced,1);
+ assert.equal(r.ordered,1);assert.equal(r.replenishment[0].orderUnits,9);
+ assert.equal(r.replenishment[0].effectiveOrderUnits,0);assert.ok(r.replenishment[0].productionSuspended);
+});
+test('9D-53 zero initial market target prevents speculative raw procurement',()=>{
+ const s=demandControlledFreight(productionFreightFixture(),{bootstrapUnits:0}),t=advancePilot(s,720);
+ assert.equal(pilotFreightReview(t).ordered,0);assert.equal(businessEconomyReview(t,'buyer').production[0].produced,0);
+});
+test('9D-53 previously ordered stock is retained when market target changes',()=>{
+ const s=advancePilot(productionFreightFixture(),1),t=demandControlledFreight(s,{bootstrapUnits:0}),end=advancePilot(t,720);
+ const r=pilotFreightReview(end);assert.equal(r.ordered,1);assert.equal(r.replenishment[0].availableUnits,9);
+ assert.equal(r.materialCommitments.length,0);assert.equal(businessEconomyReview(end,'buyer').freight.paidOre,62050);
+});
+test('9D-53 unregulated co-product prevents overbroad procurement suspension',()=>{
+ const s=productionFreightFixture(w=>{
+  w.catalog.make2={...structuredClone(w.catalog.make),id:'make2'};w.catalog.make2.businessEmployment.production.eventId='finished2';
+  w.catalog.finished2={...structuredClone(w.catalog.finished),id:'finished2'};
+ });
+ const t=advancePilot(demandControlledFreight(s,{bootstrapUnits:0}),120);
+ assert.equal(pilotFreightReview(t).ordered,1);assert.equal(pilotFreightReview(t).replenishment[0].productionSuspended,false);
+});
+test('9D-53 actual retail sale reopens raw procurement in the following market period',()=>{
+ const s=productionFreightFixture((w,p,c)=>{
+  p.d1.economyPolicy.work.weekdays=[0,1];
+  w.agents.d2.balanceOre=200000;p.d2.businessDemand={eventIds:['finished'],synthetic:true,weeklyBudgetOre:90000,maxTripOre:90000,maxWeeklyPurchases:1};
+  const first=c.offers[0];c.offers.push({...structuredClone(first),id:'day2',contract:{...first.contract,departMinute:1450}});
+ });
+ const a=advancePilot(demandControlledFreight(s),1440);
+ assert.equal(businessEconomyReview(a,'buyer').production[0].sold,1);
+ assert.equal(productionResponseReview(a,'buyer').products[0].priorSalesUnits,1);
+ const b=advancePilot(a,1561);assert.equal(pilotFreightReview(b).ordered,2);
+ const t=advancePilot(b,1800);assert.equal(businessEconomyReview(t,'buyer').production[0].produced,2);assert.ok(reconcileEconomy(t,'d2').ok);
 });
