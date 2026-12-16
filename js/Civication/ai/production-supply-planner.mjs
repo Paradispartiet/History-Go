@@ -138,3 +138,44 @@ export function businessCycleReview(periods,policy){
  const action=!enough?'observe':recommendedBlocks<last.workedBlocks?'reduce-planned-blocks':recommendedBlocks>last.workedBlocks?'review-additional-blocks':'maintain-planned-blocks';
  return {synthetic:true,authority:'proposal-only',businessId:policy.businessId,periods:rows,trend,averageSalesUnits,desiredStockUnits,recommendedBlocks,action,employmentChanges:[],totalOperatingResultOre:rows.reduce((n,p)=>safe(n+p.operatingResultOre),0),totalHoldingEstimateOre:rows.reduce((n,p)=>safe(n+p.holdingCostOre),0)};
 }
+
+// 9D-50J: business lifecycle advice from closed periods and the existing
+// operating-cash reducer's review. Investment is an explicitly funded
+// proposal; no new company, bankruptcy, dismissal or ledger debit occurs.
+export function businessLifecycleReview(periods,cyclePolicy,cash,policy,investments=[]){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const pos=n=>nat(n)&&n>0;
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const safe=n=>{req(Number.isSafeInteger(n),'Unsafe lifecycle amount');return n};
+ const cycle=businessCycleReview(periods,cyclePolicy),last=cycle.periods.at(-1);
+ req(policy?.synthetic===true&&policy.businessId===cycle.businessId&&pos(policy.lossPeriods)&&pos(policy.arrearsPeriods)&&pos(policy.minimumExpansionPeriods)&&nat(policy.protectedOperatingOre)&&nat(policy.currentWorkCapacity)&&policy.currentWorkCapacity<=cyclePolicy.maxWorkBlocks&&Array.isArray(investments),'Invalid lifecycle policy');
+ req(cash?.synthetic===true&&cash.businessId===cycle.businessId&&cash.ok===true&&cash.minute===last.end&&['balanceOre','availableOre','arrearsOre','reservedPayoutOre','reservedWageOre','materialReservedOre','freightReservedOre'].every(k=>nat(cash[k])),'Missing current reconciled cash review');
+ const commitmentsOre=safe(cash.reservedPayoutOre+cash.reservedWageOre+cash.materialReservedOre+cash.freightReservedOre);
+ req(safe(cash.availableOre+commitmentsOre)<=cash.balanceOre&&!(cash.arrearsOre>0&&cash.availableOre>0),'Cash review contradicts commitments');
+ // Only completed periods with explicit arrears snapshots qualify as evidence
+ // of persistence. Current liquidity is separately checked.
+ let losses=0,arrears=0,profits=0;
+ for(let i=cycle.periods.length-1;i>=0&&cycle.periods[i].operatingResultOre<0;i--)losses++;
+ for(let i=cycle.periods.length-1;i>=0&&cycle.periods[i].operatingResultOre>0;i--)profits++;
+ for(const p of cycle.periods)req(nat(p.closingArrearsOre),'Missing period closing arrears');
+ req(last.closingArrearsOre===cash.arrearsOre,'Closing arrears mismatch');
+ for(let i=cycle.periods.length-1;i>=0&&cycle.periods[i].closingArrearsOre>0;i--)arrears++;
+ const availableInvestmentOre=Math.max(0,cash.availableOre-policy.protectedOperatingOre);
+ const seen=new Set(),options=[];
+ for(const x of investments){
+  req(x?.synthetic===true&&typeof x.id==='string'&&x.id.length>0&&!seen.has(x.id)&&pos(x.costOre)&&pos(x.additionalWorkBlocks)&&nat(x.extraFixedOrePerPeriod)&&pos(x.expectedContributionOrePerBlock)&&pos(x.maxPaybackPeriods),'Invalid investment offer');
+  seen.add(x.id);
+  const newCapacity=safe(policy.currentWorkCapacity+x.additionalWorkBlocks);
+  const usableBlocks=Math.min(x.additionalWorkBlocks,Math.max(0,cycle.recommendedBlocks-policy.currentWorkCapacity));
+  const projectedIncrementOre=safe(usableBlocks*x.expectedContributionOrePerBlock-x.extraFixedOrePerPeriod);
+  const paybackPeriods=projectedIncrementOre>0?Math.ceil(x.costOre/projectedIncrementOre):null;
+  const eligible=profits>=policy.minimumExpansionPeriods&&cycle.trend==='rising'&&cash.arrearsOre===0&&newCapacity<=cyclePolicy.maxWorkBlocks&&x.costOre<=availableInvestmentOre&&paybackPeriods!==null&&paybackPeriods<=x.maxPaybackPeriods;
+  options.push({id:x.id,costOre:x.costOre,newCapacity,usableBlocks,projectedIncrementOre,paybackPeriods,eligible});
+ }
+ options.sort((a,b)=>a.costOre-b.costOre||(a.id<b.id?-1:a.id>b.id?1:0));
+ const best=options.filter(x=>x.eligible).sort((a,b)=>a.paybackPeriods-b.paybackPeriods||a.costOre-b.costOre||(a.id<b.id?-1:a.id>b.id?1:0))[0]??null;
+ const persistent=losses>=policy.lossPeriods||arrears>=policy.arrearsPeriods;
+ const action=persistent?'review-restructuring':cash.arrearsOre>0?'protect-existing-obligations':best?'review-funded-investment':cycle.action==='reduce-planned-blocks'?'reduce-uncommitted-production':'continue-monitoring';
+ const proposal=action==='review-funded-investment'?{investmentId:best.id,amountOre:best.costOre,capacityAfter:best.newCapacity}:null;
+ return {synthetic:true,authority:'proposal-only',businessId:cycle.businessId,minute:last.end,losses,arrears,profits,commitmentsOre,availableInvestmentOre,action,options,investmentProposal:proposal,employmentChanges:[],closureAuthorized:false,newBusinessAuthorized:false,cycle};
+}
