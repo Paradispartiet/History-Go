@@ -1234,7 +1234,14 @@ const faunaFactProfiles={
     "diet": "Bunnlevende næringsdyr.",
     "biologySource": "https://snl.no/knurr",
     "distributionSource": "https://snl.no/knurr",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5509"
+    }
   },
   "emne_fauna_kolmule": {
     "latin": "Micromesistius poutassou",
@@ -1243,7 +1250,14 @@ const faunaFactProfiles={
     "diet": "Krill, amfipoder og småfisk; større individer spiser mer fisk, også mindre kolmuler.",
     "biologySource": "https://snl.no/kolmule",
     "distributionSource": "https://snl.no/kolmule",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14595"
+    }
   },
   "emne_fauna_kveite": {
     "latin": "Hippoglossus hippoglossus",
@@ -1253,7 +1267,14 @@ const faunaFactProfiles={
     "diet": "Bunnfisk, stimfisk og blekksprut.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/atlantisk-kveite",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/atlantisk-kveite",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17199"
+    }
   },
   "emne_fauna_lodde": {
     "latin": "Mallotus villosus",
@@ -1263,7 +1284,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton, blant annet krill og raudåte.",
     "biologySource": "https://snl.no/lodde",
     "distributionSource": "https://snl.no/lodde",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12860"
+    }
   },
   "emne_fauna_lomre": {
     "latin": "Microstomus kitt",
@@ -1272,7 +1300,14 @@ const faunaFactProfiles={
     "diet": "Reker, mark og muslinger.",
     "biologySource": "https://snl.no/lomre",
     "distributionSource": "https://snl.no/lomre",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19753"
+    }
   },
   "emne_fauna_lyr": {
     "latin": "Pollachius pollachius",
@@ -1281,7 +1316,14 @@ const faunaFactProfiles={
     "diet": "Stimfisk og krepsdyr.",
     "biologySource": "https://snl.no/lyr",
     "distributionSource": "https://snl.no/lyr",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/3865"
+    }
   },
   "emne_fauna_lysing": {
     "latin": "Merluccius merluccius",
@@ -1291,7 +1333,14 @@ const faunaFactProfiles={
     "diet": "Fisk som sei, sild og kolmule, samt reker og krill. Spiser også artsfrender, i varierende grad.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/lysing",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/lysing",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/2589"
+    }
   },
   "emne_fauna_makrellstorje": {
     "latin": "Thunnus thynnus",
@@ -1301,7 +1350,14 @@ const faunaFactProfiles={
     "diet": "Stimfisk, blekksprut og krepsdyr.",
     "biologySource": "https://snl.no/makrellst%C3%B8rje",
     "distributionSource": "https://snl.no/makrellst%C3%B8rje",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5039"
+    }
   },
   "emne_fauna_piggha": {
     "latin": "Squalus acanthias",
@@ -1425,7 +1481,14 @@ const faunaFactProfiles={
     "diet": "Plankton eller bunndyr, avhengig av bestand.",
     "biologySource": "https://snl.no/sik",
     "distributionSource": "https://snl.no/sik",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22944"
+    }
   },
   "emne_fauna_harr": {
     "latin": "Thymallus thymallus",
@@ -1434,7 +1497,14 @@ const faunaFactProfiles={
     "diet": "Insekter, bløtdyr og krepsdyr; små yngel spiser dyreplankton.",
     "biologySource": "https://snl.no/harr",
     "distributionSource": "https://snl.no/harr",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20114"
+    }
   },
   "emne_fauna_lagesild": {
     "latin": "Coregonus albula",
@@ -1443,7 +1513,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton.",
     "biologySource": "https://snl.no/lagesild",
     "distributionSource": "https://snl.no/lagesild",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8326"
+    }
   },
   "emne_fauna_gjors": {
     "latin": "Sander lucioperca",
@@ -1452,7 +1529,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton som yngel; senere særlig små, slanke fisk som krøkle, lagesild og laue.",
     "biologySource": "https://snl.no/gj%C3%B8rs",
     "distributionSource": "https://snl.no/gj%C3%B8rs",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12165"
+    }
   },
   "emne_fauna_hork": {
     "latin": "Gymnocephalus cernuus",
