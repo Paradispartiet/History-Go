@@ -6,6 +6,7 @@ on:
       - '.github/workflows/parkteatret-phase193-knowledge.yml'
       - 'scripts/knowledge-canonical-data.mts'
       - 'tests/parkteatret-music-evidence-handoff.test.mjs'
+      - 'tests/parkteatret-runtime-handoff.test.mjs'
 permissions:
   contents: read
 jobs:
@@ -18,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - run: node --test tests/parkteatret-music-evidence-handoff.test.mjs
+      - run: node --test tests/parkteatret-music-evidence-handoff.test.mjs tests/parkteatret-runtime-handoff.test.mjs
       - name: Generate canonical units and verify reproducibility
         run: |
           npm run knowledge:canonical:write
