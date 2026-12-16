@@ -270,3 +270,20 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_gressgylte.distribution,"Europeisk kyst fra Portugal til Norge, sparsomt nord til rundt 64° N; også påvist ved Grønland.");
  assert.equal(p.emne_fauna_orekyt.distribution,"Europa og Nord-Asia; naturlig blant annet på Østlandet og i deler av Trøndelag og Nord-Norge. Menneskeskapt spredning har ført arten til alle norske fylker.");
  });
+
+ test("pulse ten preserves sourced habitat and diet qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_kanadaroye.distribution,"Naturlig i Nord-Amerika; innført i enkelte norske vassdrag. Foretrekker store, kalde innsjøer og oppholder seg ofte dypt.");
+ assert.equal(p.emne_fauna_pukkellaks.diet,"I havet blant annet tanglopper, krill og småfisk. Slutter å spise under gytevandringen i elva.");
+ assert.equal(p.emne_fauna_blaakveite.diet,"Fisk, blekksprut og reker; større individer spiser mer torsk og hyse, samt fiskeavfall.");
+ assert.equal(p.emne_fauna_blaalange.distribution,"Fra Marokko til Island, Nordsjøen, Skagerrak og sørvestlige Barentshavet; også Middelhavet og vestlige Nord-Atlanteren. Vanligst på 350–500 m dyp.");
+ assert.equal(p.emne_fauna_habrann.distribution,"Nord-Atlanteren og Middelhavet; langs norskekysten til sørøstlige Barentshavet. Jakter ofte nær overflaten, men kan trekke dypere om vinteren.");
+ assert.equal(p.emne_fauna_haagjel.distribution,"Sør- og Vestlandet, sjeldnere nordover; også sørvestlige europeiske farvann og Middelhavet. Finnes særlig ved kontinentalskråningen på 180–700 m dyp.");
+ assert.equal(p.emne_fauna_hakjerring.distribution,"Nord-Atlanteren og Arktis; langs store deler av norskekysten. Forekommer fra overflaten til 1200 m dyp.");
+ assert.equal(p.emne_fauna_knurr.distribution,"Middelhavet til Finnmark og Island; særlig vanlig i Nordsjøen. Finnes på 10–150 m dyp, ofte på mudder- og skjellbunn.");
+ assert.equal(p.emne_fauna_blaalange.latin,"Molva dypterygia");
+ assert.equal(p.emne_fauna_pukkellaks.alien.code,"SE");
+ assert.equal(p.emne_fauna_kanadaroye.alien.code,"HI");
+ });
