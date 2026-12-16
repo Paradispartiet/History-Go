@@ -124,6 +124,7 @@ async function hydrate(placeId: string): Promise<void> {
   compat.replaceChildren(panel);
   slot.dataset.placeId = id;
   slot.hidden = false;
+  runtime.dispatchEvent(new CustomEvent("hg:place-sheet-language-sources-ready", { detail: { placeId: id } }));
 }
 
 export function adoptCanonicalLanguage(placeId: string): HTMLElement | null {
