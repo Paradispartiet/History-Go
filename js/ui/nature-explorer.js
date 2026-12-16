@@ -1547,7 +1547,7 @@ const faunaFactProfiles={
   "emne_fauna_mulle": {
     "latin": "Mullus surmuletus",
     "size": "Opptil 40 cm / ca. 1 kg",
-    "distribution": "Middelhavet og farvann fra Kanariøyene til Nordsjøen; jevnlig registrert fra svenskegrensen til Vestland.",
+    "distribution": "Middelhavet og farvann fra Kanariøyene til Nordsjøen; jevnlig registrert fra svenskegrensen til Vestland. Bunnlevende stimfisk på sand- og leirbunn.",
     "biologySource": "https://snl.no/mulle",
     "distributionSource": "https://snl.no/mulle",
     "sourceLabel": "Store norske leksikon"
@@ -1564,7 +1564,7 @@ const faunaFactProfiles={
   "emne_fauna_skjellbrosme": {
     "latin": "Phycis blennoides",
     "size": "Opptil 110 cm",
-    "distribution": "Middelhavet og langs atlanterhavskysten til Færøyene, Island og Norge; bunnlevende på 100–1000 m.",
+    "distribution": "Middelhavet og langs atlanterhavskysten til Færøyene, Island og Norge; bunnlevende på 100–1000 m. Relativt fåtallig i norske farvann.",
     "biologySource": "https://snl.no/skjellbrosme",
     "distributionSource": "https://snl.no/skjellbrosme",
     "sourceLabel": "Store norske leksikon",
@@ -1612,9 +1612,9 @@ const faunaFactProfiles={
   "emne_fauna_krokulke": {
     "latin": "Artediellus atlanticus",
     "size": "Opptil 15 cm",
-    "distribution": "Nord-Atlanteren, blant annet Island, Grønland, Barentshavet og skandinaviske kystfarvann til Skagerrak.",
+    "distribution": "På begge sider av nordlige Atlanterhav, langs hele norskekysten på bløtbunn på 35–900 m dyp.",
     "biologySource": "https://snl.no/krokulke",
-    "distributionSource": "https://www.fishbase.se/summary/Artediellus-atlanticus.html",
+    "distributionSource": "https://snl.no/krokulke",
     "sourceLabel": "Store norske leksikon"
   },
   "emne_fauna_villsvinfisk": {
@@ -1644,7 +1644,7 @@ const faunaFactProfiles={
   "emne_fauna_langhalet_langebarn": {
     "latin": "Lumpenus lampretaeformis",
     "size": "Opptil 50 cm",
-    "distribution": "Store deler av Nord-Atlanteren, også hele norskekysten; vanligvis 50–200 m dyp.",
+    "distribution": "Store deler av Nord-Atlanteren, også hele norskekysten; vanligvis 50–200 m dyp. Oppholder seg ofte nedgravd i sedimentet.",
     "biologySource": "https://snl.no/langebarn",
     "distributionSource": "https://snl.no/langebarn",
     "sourceLabel": "Store norske leksikon"
@@ -1669,6 +1669,7 @@ const faunaFactProfiles={
     "latin": "Lycodes frigidus",
     "distribution": "Det sentrale polhavet og kalde, dype deler av Norskehavet; 500–3000 m ved omkring −1 til −2 °C.",
     "diet": "Krepsdyr, slangestjerner og andre bunndyr.",
+    "size": "Opptil 70 cm",
     "biologySource": "https://snl.no/arktisk_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/arktisk_%C3%A5lebrosme",
     "sourceLabel": "Store norske leksikon"
@@ -1676,7 +1677,7 @@ const faunaFactProfiles={
   "emne_fauna_ulvefisk": {
     "latin": "Lycodes esmarkii",
     "size": "Opptil 75 cm",
-    "distribution": "Varangerfjorden og Troms, Norskehavet, Island, Sør-Grønland og Newfoundland.",
+    "distribution": "Varangerfjorden og sørover mot Troms på 100–400 m dyp; også Norskehavet, Island, Sør-Grønland og Newfoundland.",
     "biologySource": "https://snl.no/ulvefisk",
     "distributionSource": "https://snl.no/ulvefisk",
     "sourceLabel": "Store norske leksikon"
@@ -1684,7 +1685,7 @@ const faunaFactProfiles={
   "emne_fauna_halvnaken_aalebrosme": {
     "latin": "Lycodes seminudus",
     "size": "Opptil 52 cm",
-    "distribution": "Arktiske farvann fra Alaska og Canada til Norskehavet, Barentshavet og Karahavet; 350–1400 m.",
+    "distribution": "Arktiske farvann fra Alaska og Canada via Grønland og Island til Norskehavet, Barentshavet og Karahavet; hovedsakelig mudderbunn på 350–1400 m.",
     "diet": "Krepsdyr og muslinger.",
     "biologySource": "https://snl.no/halvnaken_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/halvnaken_%C3%A5lebrosme",
@@ -1693,10 +1694,10 @@ const faunaFactProfiles={
   "emne_fauna_rosa_aalebrosme": {
     "latin": "Lycodes luetkenii",
     "size": "35,5 cm standardlengde (uten halefinne)",
-    "distribution": "Reproduserer i norske farvann. Nærmere utbredelse og bestandsutvikling er mangelfullt kjent i den norske vurderingen.",
+    "distribution": "Arktis og Nordøst-Atlanteren, fra Nunavut og Grønland til Spitsbergen; bunnlevende på 112–1463 m. Norsk rødlistevurdering fra 2021 bekrefter reproduksjon, men beskriver bestandsutviklingen som dårlig kjent.",
     "diet": "Virvelløse dyr og fisk.",
     "biologySource": "https://www.fishbase.se/summary/Lycodes-luetkenii.html",
-    "distributionSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21224",
+    "distributionSource": "https://www.fishbase.se/summary/Lycodes-luetkenii.html",
     "sourceLabel": "FishBase",
     "redlist": {
       "code": "LC",
@@ -1727,9 +1728,9 @@ const faunaFactProfiles={
   "emne_fauna_vortekjeks": {
     "latin": "Eumicrotremus spinosus",
     "size": "Opptil 13 cm",
-    "distribution": "Arktis og nordlige Atlanterhav, blant annet Barentshavet, Svalbard, Island, Norge og Grønland.",
+    "distribution": "Barentshavet, Norskehavet og havområdene mellom Grønland og Canada; nær bunnen på 60–400 m dyp.",
     "biologySource": "https://snl.no/vortekjeks",
-    "distributionSource": "https://www.fishbase.org/summary/Eumicrotremus_spinosus.html",
+    "distributionSource": "https://snl.no/vortekjeks",
     "sourceLabel": "Store norske leksikon"
   }
 
