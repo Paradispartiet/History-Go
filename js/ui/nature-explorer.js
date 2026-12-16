@@ -408,7 +408,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19548"
-    }
+    },
+    "reproduction": "Tre europeiske bestander har ulike gyteområder: utenfor Spania og Portugal, fra Biscaya til farvann vest for De britiske øyer, og i sørlige Nordsjøen. Arten er porsjonsgyter.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/hestmakrell",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=620&genusname=Trachurus&speciesname=trachurus"
   },
   "emne_fauna_brungylte": {
     "latin": "Acantholabrus palloni",
@@ -965,7 +969,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13842"
-    }
+    },
+    "reproduction": "Eggene frigjøres i lange, geléaktige bånd som driver i vannmassene. Gyting er dokumentert i norske farvann, men omfanget er ikke godt kartlagt.",
+    "reproductionSource": "https://www.hi.no/hi/nyheter/2025/mars/sei-fra-om-du-ser-dette",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_glattsil": {
     "latin": "Gymnammodytes semisquamatus",
@@ -1005,7 +1012,10 @@ const faunaFactProfiles={
     },
     "diet": "Små planktoniske krepsdyr, blant annet raudåte, samt fiskeegg og yngel. Havsilen er hovedarten omtalt på kilden om tobis.",
     "dietSource": "https://www.hi.no/hi/temasider/arter/tobis",
-    "dietSourceLabel": "Havforskningsinstituttet"
+    "dietSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "I Nordsjøen graver voksne individer seg ned etter beitesesongen og blir i stor grad i sanden frem til gytingen i desember–januar.",
+    "reproductionSource": "https://www.hi.no/en/hi/nettrapporter/rapport-fra-havforskningen-2021-33",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hornkvabbe": {
     "latin": "Chirolophis ascanii",
@@ -1236,7 +1246,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 5 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Pholis-gunnellus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Eggene legges i en samlet klump på bunnen og voktes til klekking. Både hannen og hunnen er rapportert å kveile kroppen rundt eggmassen.",
+    "reproductionSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=578&id=3804&lang=English",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_tretradet_tangbrosme": {
     "latin": "Gaidropsarus vulgaris",
@@ -1273,7 +1286,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/24023"
-    }
+    },
+    "reproduction": "Havforskningsinstituttets kysttobistokt i slutten av mars 2024 dokumenterte gytende individer nordvest for Godøya og i Giskesundet. Dette er en lokal observasjon, ikke en fullstendig gytesesong.",
+    "reproductionSource": "https://www.hi.no/hi/nettrapporter/toktrapport-2026-14",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_ulkekutling": {
     "latin": "Lebetus scorpioides",
@@ -1316,7 +1332,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 7 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/callionymus-lyra",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gytingen innledes med kurtise og pardannelse. Paret stiger opp i vannmassene og frigjør egg og melke.",
+    "reproductionSource": "https://www.fishbase.se/Reproduction/23",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_firetradet_tangbrosme": {
     "latin": "Enchelyopus cimbrius",
@@ -1377,7 +1396,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 13 år (FishBase).",
     "lifespanSource": "https://fishbase.se/summary/Buglossidium-luteum",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyting er rapportert i februar i Middelhavet, om våren i Biscayabukta og i juli–august i Nordsjøen, vestlige Engelske kanal og vest for Irland.",
+    "reproductionSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?epi=141&id=109770",
+    "reproductionSourceLabel": "Naturalis"
   },
   "emne_fauna_gressgylte": {
     "latin": "Centrolabrus exoletus",
@@ -1631,7 +1653,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimal alder er estimert til 15–16 år i franske atlanterhavsområder; lavere aldersestimater er rapportert fra Middelhavet.",
     "lifespanSource": "https://cris.unibo.it/handle/11585/597996",
-    "lifespanSourceLabel": "Vallisneri mfl. (2017)"
+    "lifespanSourceLabel": "Vallisneri mfl. (2017)",
+    "reproduction": "Gyting fra februar til juni og forekomst av egg fra mars til august er rapportert i FishBases artsoversikt. Sesongen kan variere geografisk.",
+    "reproductionSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=833&genusname=Eutrigla&speciesname=gurnardus",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_kolmule": {
     "latin": "Micromesistius poutassou",
@@ -1734,7 +1759,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Levetid opptil 13 år ifølge Havforskningsinstituttet.",
     "lifespanSource": "https://www.hi.no/hi/temasider/arter/lyr",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "I norske farvann og Nordsjøen foregår gytingen i mars–april.",
+    "reproductionSource": "https://www.hi.no/hi/nettrapporter/rapport-fra-havforskningen-2020-20",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_lysing": {
     "latin": "Merluccius merluccius",
@@ -1751,7 +1779,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/2589"
-    }
+    },
+    "reproduction": "Gyteområder finnes langs sokkelen vest for De britiske øyer og Frankrike, i nordlige Nordsjøen og i fjorder langs Sør- og Vestlandet.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/lysing",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_makrellstorje": {
     "latin": "Thunnus thynnus",
@@ -1768,7 +1799,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5039"
-    }
+    },
+    "reproduction": "Den østlige bestanden gyter i mai–juni hovedsakelig i Middelhavet. Den vestlige bestanden har gyteområder blant annet i Mexicogolfen.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/makrellstorje",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_piggha": {
     "latin": "Squalus acanthias",
@@ -3031,7 +3065,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Naturalis",
     "lifespan": "Maksimalt rapportert alder: 10 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Zoarces-viviparus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Føder levende unger i stedet for å legge egg, en uvanlig reproduksjonsstrategi blant strålefinnefisk.",
+    "reproductionSource": "https://snl.no/%C3%A5lekvabbe",
+    "reproductionSourceLabel": "Store norske leksikon"
   },
   "emne_fauna_vanlig_aalebrosme": {
     "latin": "Lycodes gracilis",
@@ -3097,7 +3134,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Acta Adriatica",
     "lifespan": "Maksimalt rapportert alder: 5 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=246&genusname=Engraulis&lang=English&speciesname=encrasicolus",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyteaktiviteten er vanligvis størst i de varmere månedene om våren og sommeren.",
+    "reproductionSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=191&id=66",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_sardin": {
     "latin": "Sardina pilchardus",
@@ -3116,7 +3156,11 @@ const faunaFactProfiles={
     },
     "lifespan": "Maksimalt rapportert alder: 15 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=760&id=1350",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Porsjonsgyter. En studie av bestanden langs Portugal fant gytesesonger på fem–sju måneder med størst aktivitet mellom desember og februar; perioden varierer geografisk og mellom år.",
+    "reproductionSource": "https://academic.oup.com/mcf/article/3/1/127/7827976",
+    "reproductionSourceLabel": "Marine and Coastal Fisheries (2011)",
+    "reproductionSource2": "https://link.springer.com/article/10.1186/s13002-017-0181-8"
   },
   "emne_fauna_lusuer": {
     "latin": "Sebastes viviparus",
@@ -3158,7 +3202,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Maksimalt rapportert alder: 11 år (FishBase).",
     "lifespanSource": "https://www.fishbase.se/summary/Mullus_surmuletus.html",
-    "lifespanSourceLabel": "FishBase"
+    "lifespanSourceLabel": "FishBase",
+    "reproduction": "Gyting fra mai til juli er rapportert i FishBase. Egg og larver lever i de frie vannmassene.",
+    "reproductionSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=792&genusname=Mullus&speciesname=surmuletus",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_sorlig_aalebrosme": {
     "latin": "Lycenchelys sarsii",
@@ -3305,7 +3352,10 @@ const faunaFactProfiles={
     },
     "lifespan": "I en studie av 3393 individer fra østlige Adriaterhavet ble alder bestemt ved otolitter til 1+–8+ år. Ikke en absolutt artsgrense.",
     "lifespanSource": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/age-growth-and-mortality-of-the-garfish-belone-belone-l-1761-in-the-adriatic-sea/A2BC41D786B5FAAF4C7C4A15C58B3F5C",
-    "lifespanSourceLabel": "Journal of the Marine Biological Association of the United Kingdom"
+    "lifespanSourceLabel": "Journal of the Marine Biological Association of the United Kingdom",
+    "reproduction": "Eggene har trådlignende utvekster som kan feste dem til gjenstander i vannet.",
+    "reproductionSource": "https://www.fishbase.se/Summary/Belone-belone",
+    "reproductionSourceLabel": "FishBase"
   },
   "emne_fauna_langhalet_langebarn": {
     "latin": "Lumpenus lampretaeformis",
