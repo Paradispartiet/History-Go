@@ -973,7 +973,14 @@ const faunaFactProfiles={
     "distribution": "Fra Den engelske kanal til Island og Vest-Norge; trolig vanlig nord til Lofoten. Lever på 30–375 m dyp; utbredelsen er ufullstendig kjent.",
     "biologySource": "https://snl.no/ulkekutling",
     "distributionSource": "https://snl.no/ulkekutling",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10419"
+    }
   },
   "emne_fauna_vanlig_floyfisk": {
     "latin": "Callionymus lyra",
@@ -981,7 +988,14 @@ const faunaFactProfiles={
     "distribution": "Fra Lofoten til Marokko og Azorene, også Middelhavet og Svartehavet; fra strandsonen til 400 m dyp, særlig 20–100 m.",
     "biologySource": "https://snl.no/vanlig_fl%C3%B8yfisk",
     "distributionSource": "https://snl.no/vanlig_fl%C3%B8yfisk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/24181"
+    }
   },
   "emne_fauna_firetradet_tangbrosme": {
     "latin": "Enchelyopus cimbrius",
@@ -989,7 +1003,14 @@ const faunaFactProfiles={
     "distribution": "Nordlige Atlanterhav og Østersjøen, på 50–550 m dyp.",
     "biologySource": "https://snl.no/tangbrosmer",
     "distributionSource": "https://snl.no/tangbrosmer",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17473"
+    }
   },
   "emne_fauna_flekket_floyfisk": {
     "latin": "Callionymus maculatus",
@@ -998,7 +1019,14 @@ const faunaFactProfiles={
     "diet": "Virvelløse bunndyr.",
     "biologySource": "https://snl.no/flekket_fl%C3%B8yfisk",
     "distributionSource": "https://snl.no/flekket_fl%C3%B8yfisk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29969"
+    }
   },
   "emne_fauna_glasstunge": {
     "latin": "Buglossidium luteum",
@@ -1006,7 +1034,14 @@ const faunaFactProfiles={
     "distribution": "Kystfarvann fra Angola til Kattegat og Middelhavet; sjelden i Norge.",
     "biologySource": "https://snl.no/glasstunge",
     "distributionSource": "https://snl.no/glasstunge",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11836"
+    }
   },
   "emne_fauna_gressgylte": {
     "latin": "Centrolabrus exoletus",
@@ -1015,7 +1050,14 @@ const faunaFactProfiles={
     "distribution": "Europeisk kyst fra Portugal til Norge, sparsomt nord til rundt 64° N; også påvist ved Grønland.",
     "biologySource": "https://snl.no/gressgylt",
     "distributionSource": "https://snl.no/gressgylt",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/5888"
+    }
   },
   "emne_fauna_orekyt": {
     "latin": "Phoxinus phoxinus",
@@ -1025,7 +1067,14 @@ const faunaFactProfiles={
     "biologySource": "https://snl.no/%C3%B8rekyt",
     "distributionSource": "https://snl.no/%C3%B8rekyt",
     "sourceLabel": "Store norske leksikon",
-    "sizeSource": "https://lille.snl.no/%C3%B8rekyt"
+    "sizeSource": "https://lille.snl.no/%C3%B8rekyt",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18721"
+    }
   },
   "emne_fauna_brasme": {
     "latin": "Abramis brama",
@@ -1100,7 +1149,14 @@ const faunaFactProfiles={
     "diet": "Fisk, blekksprut og reker; større individer spiser mer torsk og hyse, samt fiskeavfall.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/nordostarktisk-blakveite",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/nordostarktisk-blakveite",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21334"
+    }
   },
   "emne_fauna_blaalange": {
     "latin": "Molva dypterygia",
@@ -1110,7 +1166,14 @@ const faunaFactProfiles={
     "diet": "Fisk.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/blalange",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/blalange",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "EN",
+      "label": "Sterkt truet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10651"
+    }
   },
   "emne_fauna_habrann": {
     "latin": "Lamna nasus",
@@ -1120,7 +1183,14 @@ const faunaFactProfiles={
     "diet": "Stimfisk, andre fisker og blekksprut.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/habrann",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/habrann",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "VU",
+      "label": "Sårbar",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8463"
+    }
   }
 ,
 
@@ -1131,7 +1201,14 @@ const faunaFactProfiles={
     "diet": "Småfisk og bunndyr.",
     "biologySource": "https://snl.no/h%C3%A5gjel",
     "distributionSource": "https://snl.no/h%C3%A5gjel",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19812"
+    }
   },
   "emne_fauna_hakjerring": {
     "latin": "Somniosus microcephalus",
@@ -1141,7 +1218,14 @@ const faunaFactProfiles={
     "diet": "Fisk og andre dyr, også åtsler.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/hakjerring",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/hakjerring",
-    "sourceLabel": "Havforskningsinstituttet"
+    "sourceLabel": "Havforskningsinstituttet",
+    "redlist": {
+      "code": "NT",
+      "label": "Nær truet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/31034"
+    }
   },
   "emne_fauna_knurr": {
     "latin": "Eutrigla gurnardus",
