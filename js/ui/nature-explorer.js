@@ -473,7 +473,7 @@ const faunaFactProfiles={
     "latin": "Lophius piscatorius",
     "size": "Vanligvis rundt 1 m; opptil 2 m",
     "lifespan": "Opptil 25 år",
-    "distribution": "Marine bunnområder fra fjæra til mer enn 2000 meters dyp.",
+    "distribution": "Fra Island og Finnmark til Middelhavet; vanlig i norske fjorder og på kontinentalsokkelen, fra grunt vann til over 2000 m dyp.",
     "diet": "Mest fisk; også krepsdyr og blekksprut.",
     "biologySource": "https://snl.no/breiflabb",
     "distributionSource": "https://snl.no/breiflabb",
@@ -499,7 +499,7 @@ const faunaFactProfiles={
   "emne_fauna_hornkvabbe": {
     "latin": "Chirolophis ascanii",
     "size": "Opptil 25 cm",
-    "distribution": "Nordøst-Atlanteren; hele norskekysten til Barentshavet, særlig på hardbunn.",
+    "distribution": "Nordøst-Atlanteren; langs norskekysten til Barentshavet, særlig på hardbunn og i tareområder på 10–400 m dyp.",
     "diet": "Bunnlevende virvelløse dyr.",
     "biologySource": "https://snl.no/hornkvabbe",
     "distributionSource": "https://snl.no/hornkvabbe",
