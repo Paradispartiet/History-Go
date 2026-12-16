@@ -2270,9 +2270,60 @@ export function productionResponseReview(s,businessId){
   const product=h.products.find(x=>x.eventId===p.productId),e=productionResponseRow(next,h,p,0);
   const previousPriceOre=retailPriceAt(w,p.productId,w.minute);
   const q=reviewMarketPrice({...e,synthetic:true},{...terms,currentPriceOre:previousPriceOre,unitsPerPack:product.units});
+  // A cheaper stocked competitor can justify a bounded price reduction, never a sale below the authored cost floor.
+  if(terms.competitorProductIds!==undefined){
+   if(!Array.isArray(terms.competitorProductIds)||terms.competitorProductIds.includes(p.productId))throw Error('Invalid competitor list');
+   const rivals=comparableRetailProducts(next,[p.productId,...terms.competitorProductIds]).filter(r=>r.productId!==p.productId&&r.available);
+   const cheapest=Math.min(...rivals.map(r=>r.priceOre));
+   if(q.proposedPriceOre!==null&&cheapest<q.proposedPriceOre){
+    const lower=Math.max(terms.minPriceOre,q.costFloorOre,previousPriceOre-Math.floor(previousPriceOre*terms.stepBps/10000));
+    q.proposedPriceOre=Math.max(lower,cheapest);
+   }
+  }
   if(!e.observed||q.proposedPriceOre===null)throw Error('No observed feasible retail price');
   const prior=(w.retailPriceHistory??[]).filter(x=>x.productId===p.productId).at(-1);
   if(prior&&(prior.periodStart>=e.periodStart||prior.effectiveMinute>w.minute))throw Error('Retail price already published for period');
   (w.retailPriceHistory??=[]).push({synthetic:true,businessId:h.businessId,productId:p.productId,publishedMinute:w.minute,effectiveMinute:w.minute+1,periodStart:e.periodStart,previousPriceOre,priceOre:q.proposedPriceOre});
   validateRetailPrices(w);return next;
  }
+
+
+// 9D-51D3: explicit equal-pack substitute groups; no inferred equivalence.
+// The same retail price, stock and route data are used by the purchase planner.
+function comparableRetailProducts(s,ids){
+ const w=s.calendar;
+ if(!Array.isArray(ids)||ids.length<2||ids.length>40||new Set(ids).size!==ids.length||w.archive)throw Error('Invalid substitute group');
+ const rows=ids.map(id=>{
+  const h=(s.businessContracts??[]).find(h=>h.products?.some(p=>p.eventId===id)),p=h?.products.find(p=>p.eventId===id);
+  if(!p)throw Error('Unknown substitute product');
+  const stock=productState(w,h,p);
+  return {productId:id,businessId:h.businessId,placeId:h.placeId,unitsPerPack:p.units,priceOre:retailPriceAt(w,id,w.minute),availableUnits:stock.available,available:stock.available>=p.units&&!businessWindDownAt(w,h.businessId)};
+ });
+ if(new Set(rows.map(r=>r.businessId)).size!==rows.length||rows.some(r=>r.unitsPerPack!==rows[0].unitsPerPack))throw Error('Substitutes require independent firms and equal packs');
+ return rows;
+}
+export function retailCompetitionReview(s,{synthetic,productIds,windowDays=7,actorId=null}={}){
+ validate(s);if(synthetic!==true||!int(windowDays)||windowDays<1||windowDays>90)throw Error('Invalid retail competition review');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,rows=comparableRetailProducts(next,productIds),since=Math.max(0,w.minute-windowDays*1440),bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ const a=actorId===null?null:w.agents[actorId],q=actorId===null?null:next.profiles[actorId]?.businessDemand;
+ if(actorId!==null&&(!a||!q))throw Error('Missing retail customer');
+ for(const r of rows){
+  const sales=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&l.end>since&&l.end<=w.minute&&l.bookingId.startsWith('["9d48-product",')&&bookings.get(l.bookingId)?.eventId===r.productId);
+  r.soldUnits=sales.length*r.unitsPerPack;r.salesOre=sales.reduce((n,l)=>n+l.priceOre,0);
+  if(!int(r.soldUnits)||!int(r.salesOre))throw Error('Unsafe retail sales');
+  if(a){
+   const out=route(w,a,a.homeId,r.placeId),back=route(w,a,r.placeId,a.homeId);
+   r.tripOre=out&&back?out.costOre+back.costOre:null;
+   r.deliveredPriceOre=r.tripOre===null?null:r.tripOre+r.priceOre;
+   if(r.deliveredPriceOre!==null&&!int(r.deliveredPriceOre))throw Error('Unsafe delivered price');
+   const used=productPurchaseLegs(w,actorId,Math.floor(w.minute/10080)).reduce((n,l)=>n+l.priceOre,0);
+   r.withinBudget=r.available&&q.eventIds.includes(r.productId)&&r.deliveredPriceOre!==null&&r.deliveredPriceOre<=q.maxTripOre&&r.deliveredPriceOre<=q.weeklyBudgetOre-used&&canSpendDiscretionary(next,actorId,r.deliveredPriceOre);
+  }
+ }
+ const totalUnits=rows.reduce((n,r)=>n+r.soldUnits,0),totalSalesOre=rows.reduce((n,r)=>n+r.salesOre,0);
+ if(!int(totalUnits)||!int(totalSalesOre))throw Error('Unsafe retail market totals');
+ for(const r of rows)r.unitShareBps=totalUnits?Number(BigInt(r.soldUnits)*10000n/BigInt(totalUnits)):null;
+ const options=rows.filter(r=>a?r.withinBudget:r.available).sort((a,b)=>(a.deliveredPriceOre??a.priceOre)-(b.deliveredPriceOre??b.priceOre)||cmp(a.productId,b.productId));
+ return {synthetic:true,authority:'review-only',minute:w.minute,sinceMinute:since,actorId,totalUnits,totalSalesOre,products:rows.sort((a,b)=>cmp(a.productId,b.productId)),lowestPriceProductId:options[0]?.productId??null,scope:'Authored equal-pack substitutes; completed retail sales only; affordability is not a calendar reservation'};
+}

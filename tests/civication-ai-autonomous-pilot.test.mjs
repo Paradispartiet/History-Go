@@ -4265,3 +4265,43 @@ test('9D-51D2 requires consent, observed production history and feasible costs',
  assert.throws(()=>publishRetailPrice(t,{...retailTerms,accepted:false}));
  assert.throws(()=>publishRetailPrice(t,{...retailTerms,unitCostOre:25000}));
 });
+
+import {retailCompetitionReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const substituteIds=['repaired-kit','raw-material'];
+function competitiveRetailFixture(count=108,mutate=()=>{}){
+ return supplyChainFixture(count,(c,p)=>{
+  delete c.catalog['store-work'].businessEmployment.production.input;
+  c.catalog['raw-material'].priceOre=17000;
+  for(const [id,q] of Object.entries(p)){
+   const i=Number(id.split(':')[1]);
+   if(i%2===0){q.economyPolicy.work.startMinute=360;q.economyPolicy.work.endMinute=480;}
+   else q.businessDemand={synthetic:true,eventIds:substituteIds.slice(),weeklyBudgetOre:19000,maxTripOre:19000,maxWeeklyPurchases:1};
+  }
+  mutate(c,p);
+ });
+}
+test('9D-51D3 actual competing firms divide finite stock and reconcile 108 accounts',()=>{
+ const s=competitiveRetailFixture(),a=advanceTo(s,9070);
+ const r=retailCompetitionReview(a,{synthetic:true,productIds:substituteIds,actorId:'npc:1'});
+ assert.equal(r.lowestPriceProductId,'raw-material');assert.equal(r.totalUnits,0);
+ assert.equal(r.products.find(x=>x.productId==='raw-material').deliveredPriceOre,18000);
+ const t=advanceTo(a,10080),x=retailCompetitionReview(t,{synthetic:true,productIds:substituteIds});
+ assert.equal(x.totalUnits,54);assert.equal(x.totalSalesOre,945000);
+ assert.ok(x.products.every(p=>p.soldUnits===27&&p.unitShareBps===5000&&p.availableUnits===0));
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+ assert.ok(businessSupplyReview(t).ok);
+});
+test('9D-51D3 no inferred substitutes, no fictional market share, no unavailable cheap recommendation',()=>{
+ const s=competitiveRetailFixture(4),before=JSON.stringify(s);
+ assert.throws(()=>retailCompetitionReview(s,{synthetic:true,productIds:['repaired-kit','missing']}));
+ assert.throws(()=>retailCompetitionReview(s,{synthetic:true,productIds:['repaired-kit','repaired-kit']}));
+ const r=retailCompetitionReview(s,{synthetic:true,productIds:substituteIds,actorId:'npc:1'});
+ assert.equal(r.lowestPriceProductId,null);assert.ok(r.products.every(x=>x.unitShareBps===null));assert.equal(JSON.stringify(s),before);
+});
+test('9D-51D3 competitor pressure reduces proposed retail price only within cost and step limits',()=>{
+ const s=competitiveRetailFixture(4,(_c,p)=>{for(const q of Object.values(p))delete q.businessDemand;});
+ const a=enableProductionResponse(s,responseTerms()),b=advanceTo(a,10440);
+ const t=publishRetailPrice(b,{...retailTerms,unitCostOre:17500,competitorProductIds:['raw-material']});
+ assert.equal(t.calendar.retailPriceHistory[0].priceOre,17500);
+ assert.throws(()=>publishRetailPrice(b,{...retailTerms,competitorProductIds:['missing']}));
+});
