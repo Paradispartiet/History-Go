@@ -1886,7 +1886,7 @@ export function settleBusinessBankLoan(s,terms){
  const before=businessState(w,h,next.businessStartedMinute),now=w.minute;
  const banking=savingsBankReview(next),active=banking.loans.filter(q=>q.businessId===h.businessId&&q.outstandingPrincipalOre>0);
  const periods=Math.floor(now/10080)-Math.floor(next.businessStartedMinute/10080);
- if(periods<1||before.operations.arrearsOre>0||before.operations.netTradingLessAssessedOre<=0||active.some(q=>q.status==='overdue'))throw Error('Insufficient observed business repayment capacity');
+ if(periods<1||before.operations.arrearsOre>0||before.operations.netTradingLessAssessedOre<=0||active.some(q=>q.status==='overdue'||q.restructure))throw Error('Insufficient observed business repayment capacity');
  if((w.businessDividends??[]).some(e=>e.businessId===h.businessId&&e.minute===now))throw Error('Loan and dividend require separate decision minutes');
  const q={synthetic:true,kind:'business-loan-open',bankId:terms.bankId,loanId:terms.loanId,businessId:h.businessId,principalOre:terms.principalOre,weeks:terms.weeks,weeklyRateBps:terms.weeklyRateBps,minute:now};
  (w.savingsBankEvents??=[]).push(q);validateBankBusinessJournal(next);
