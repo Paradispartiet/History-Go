@@ -17,6 +17,7 @@ type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
 
 const runtime = window as PlaceSheetSourcesRuntime;
 let hydrationGeneration = 0;
+let sourceCardObserver: MutationObserver | null = null;
 
 function text(value: unknown): string {
   return String(value == null ? "" : value).trim();
@@ -110,7 +111,8 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
     : (place?.sourceSummary || {});
-  const labels = uniqueBy(strings(sourceProfile?.safe_sources || sourceProfile?.sources), value => value);
+  const comparisonSources = strings(place?.for_na?.sources || place?.for_na?.kilder || place?.for_na?.source);
+  const labels = uniqueBy([...strings(sourceProfile?.safe_sources || sourceProfile?.sources), ...comparisonSources.filter(value => !/^https:\/\//i.test(value))], value => value);
   const configuredLinks: SourceLink[] = [place, ...list(articles)].flatMap(value => list(value?.externalLinks)).map(link => ({
     type: text(link?.type || "source"),
     label: text(link?.label || link?.title),
@@ -121,9 +123,9 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
     license: text(link?.license)
   }));
   const beforeAfterLinks: SourceLink[] = [
-    ...strings(place?.for_na?.sources || place?.for_na?.kilder || place?.for_na?.source),
-    text(place?.for_na?.beforeImageMeta?.sourcePage || place?.for_na?.before_image_meta?.sourcePage),
-    text(place?.for_na?.nowImageMeta?.sourcePage || place?.for_na?.now_image_meta?.sourcePage)
+    ...comparisonSources.filter(value => /^https:\/\//i.test(value)),
+    text(place?.for_na?.beforeImageMeta?.sourcePage || place?.for_na?.beforeImageMeta?.sourceUrl || place?.for_na?.before_image_meta?.sourcePage || place?.for_na?.before_image_meta?.sourceUrl),
+    text(place?.for_na?.nowImageMeta?.sourcePage || place?.for_na?.nowImageMeta?.sourceUrl || place?.for_na?.now_image_meta?.sourcePage || place?.for_na?.now_image_meta?.sourceUrl)
   ].map(url => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl(url) }));
   const links: SourceLink[] = uniqueBy([...configuredLinks, ...beforeAfterLinks].filter(link => link.url), link => link.url);
   const photos = links.filter(link =>
@@ -161,7 +163,7 @@ function ensureStylesheet(): void {
   if (document.querySelector('link[data-hg-place-sheet-sources-style="1"]')) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "css/place-sheet-sources.css";
+  link.href = "css/place-sheet-sources.css?v=20261216-popup2";
   link.setAttribute("data-hg-place-sheet-sources-style", "1");
   document.head.appendChild(link);
 }
@@ -169,20 +171,40 @@ function ensureStylesheet(): void {
 function ensureSlot(): HTMLElement | null {
   const root = shell();
   if (!(root instanceof HTMLElement)) return null;
-  let slot = root.querySelector<HTMLElement>('[data-hg-place-sheet-sources="1"]');
+  const host = root.closest<HTMLElement>("#placeCard");
+  if (!host) return null;
+  let slot = host.querySelector<HTMLElement>(':scope > [data-hg-place-sheet-sources="1"]');
   if (!(slot instanceof HTMLElement)) {
-    slot = document.createElement("section");
+    slot = document.createElement("dialog");
     slot.className = "pc-sheet-sources";
+    slot.setAttribute("aria-label", "Kilder");
+    const dialog = slot as HTMLDialogElement;
+    dialog.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("[data-hg-place-sources-close]")) dialog.close("close-button");
+    });
+    sourceCardObserver?.disconnect();
+    // The dialog belongs to the persistent card frame, not the scrolling/repainted sheet.
+    // A transient bottom-sheet layout change must not close a live modal.
+    let pendingClose: number | undefined;
+    sourceCardObserver = new MutationObserver(() => {
+      if (!dialog.open) return;
+      if (text(host.dataset.currentPlaceId) !== text(dialog.dataset.placeId)
+          || host.dataset.userCollapsedPlaceId === dialog.dataset.placeId) {
+        dialog.close("place-changed-or-collapsed");
+        return;
+      }
+      if (pendingClose !== undefined) runtime.clearTimeout(pendingClose);
+      if (host.getAttribute("aria-hidden") === "true" || !host.classList.contains("is-open")) {
+        pendingClose = runtime.setTimeout(() => {
+          if (dialog.open && (host.getAttribute("aria-hidden") === "true" || !host.classList.contains("is-open"))) dialog.close("card-hidden");
+        }, 250);
+      }
+    });
+    sourceCardObserver.observe(host, { attributes: true, attributeFilter: ["aria-hidden", "class", "data-current-place-id", "data-user-collapsed-place-id"] });
     slot.setAttribute("data-hg-place-sheet-sources", "1");
     slot.setAttribute("data-hg-place-sheet-section", "sources");
     slot.hidden = true;
-    const learning = root.querySelector<HTMLElement>('[data-hg-place-sheet-section="learning"]');
-    const language = root.querySelector<HTMLElement>('[data-hg-place-sheet-section="language"]');
-    const reading = root.querySelector<HTMLElement>('[data-hg-place-sheet-section="reading"]');
-    const news = root.querySelector<HTMLElement>('[data-hg-place-sheet-section="news"]');
-    const anchor = learning || language || reading || news;
-    if (anchor?.nextSibling) root.insertBefore(slot, anchor.nextSibling);
-    else root.appendChild(slot);
+    host.appendChild(slot);
   }
   return slot;
 }
@@ -198,6 +220,7 @@ function placeFor(placeId: string): PlaceLike | null {
 }
 
 function invalidate(slot: HTMLElement): void {
+  if (slot instanceof HTMLDialogElement && slot.open) slot.close("sources-invalidated");
   slot.replaceChildren();
   slot.hidden = true;
   delete slot.dataset.placeId;
@@ -212,9 +235,9 @@ async function hydrate(placeId: string): Promise<void> {
   invalidate(slot);
   const context = await resolvePlaceKnowledgeContext(place);
   if (generation !== hydrationGeneration || !slot.isConnected) return;
-  const shellId = text(slot.closest<HTMLElement>('[data-hg-place-sheet-shell="1"]')?.dataset.placeId);
+  const shellId = text(shell()?.dataset.placeId);
   if (shellId && shellId !== id) return;
-  slot.innerHTML = renderCanonicalSourcesHtml(place, context.visibleArticles);
+  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
   slot.dataset.placeId = id;
   slot.hidden = false;
 }
