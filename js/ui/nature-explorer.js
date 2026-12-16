@@ -1221,6 +1221,8 @@ const faunaFactProfiles={
     "latin": "Cyclopterus lumpus",
     "size": "Hunner opptil 60 cm / 10 kg; hanner opptil 30 cm",
     "distribution": "Begge sider av Nord-Atlanteren og Østersjøen; langs hele norskekysten.",
+    "lifespan": "Vanligvis 7–8 år",
+    "diet": "Plankton, inkludert maneter; ungfisk oppholder seg i tarebeltet det første året.",
     "biologySource": "https://snl.no/rognkjeks",
     "distributionSource": "https://snl.no/rognkjeks",
     "sourceLabel": "Store norske leksikon",
@@ -1236,6 +1238,7 @@ const faunaFactProfiles={
     "latin": "Myxine glutinosa",
     "distribution": "Nordlige Atlanterhav; vanlig langs norskekysten på mudderbunn fra ca. 30 til 1200 m.",
     "diet": "Blant annet døde og svekkede fisk.",
+    "size": "Vanligvis ca. 35 cm; opptil 80 cm",
     "biologySource": "https://snl.no/slim%C3%A5l",
     "distributionSource": "https://snl.no/slim%C3%A5l",
     "sourceLabel": "Store norske leksikon"
@@ -1243,6 +1246,8 @@ const faunaFactProfiles={
   "emne_fauna_havnioye": {
     "latin": "Petromyzon marinus",
     "distribution": "Større norske elver, særlig fra svenskegrensen til Midt-Norge; vandrer mellom ferskvann og hav.",
+    "size": "Opptil 1 m / ca. 2,5 kg",
+    "diet": "Larver filtrerer alger, bakterier og organisk materiale; voksne lever av blod og vev fra andre fisk.",
     "biologySource": "https://snl.no/havni%C3%B8ye",
     "distributionSource": "https://snl.no/havni%C3%B8ye",
     "sourceLabel": "Store norske leksikon"
@@ -1252,7 +1257,7 @@ const faunaFactProfiles={
     "size": "Voksne 20–50 cm",
     "sizeSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7071",
     "distribution": "Sørøstlige Norge vest til Bergenstraktene; bekker, elver, innsjøer og kystområder.",
-    "diet": "Voksne suger blod og kroppsvæske fra fisk.",
+    "diet": "Larver filtrerer bakterier og organiske partikler; voksne suger blod og kroppsvæske fra fisk.",
     "biologySource": "https://snl.no/elveni%C3%B8ye",
     "distributionSource": "https://snl.no/elveni%C3%B8ye",
     "sourceLabel": "Store norske leksikon",
@@ -1267,7 +1272,7 @@ const faunaFactProfiles={
   "emne_fauna_bekkenioye": {
     "latin": "Lampetra planeri",
     "size": "Vanligvis 10–20 cm",
-    "distribution": "Lever i bekker og øvre elvepartier; gjennomfører hele livssyklusen i ferskvann.",
+    "distribution": "Store deler av Europa; i Norge på Østlandet, Sørlandet og Sørvestlandet. Hele livssyklusen i bekker og øvre elvepartier.",
     "diet": "Larver filtrerer mikroorganismer og organisk materiale; voksne tar ikke til seg næring.",
     "biologySource": "https://snl.no/bekkeni%C3%B8ye",
     "distributionSource": "https://snl.no/bekkeni%C3%B8ye",
@@ -1277,7 +1282,7 @@ const faunaFactProfiles={
     "latin": "Lethenteron camtschaticum",
     "size": "Opptil 63 cm og 200 g (oppgitt i rødlistevurderingen)",
     "sizeSource": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11973",
-    "distribution": "Nordlige områder; i Norge kjent fra Pasvikelva.",
+    "distribution": "Nordlige områder; i Norge dokumentert fra Pasvikelva. Nyere, upubliserte larveobservasjoner fra andre elver i Finnmark er omtalt i SNL; også registrert i Barentshavet.",
     "diet": "Havvandrende individer lever parasittisk på fisk.",
     "biologySource": "https://snl.no/arktisk_ni%C3%B8ye",
     "distributionSource": "https://snl.no/arktisk_ni%C3%B8ye",
@@ -1292,7 +1297,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_nebbskate": {
     "latin": "Leucoraja fullonica",
-    "distribution": "Historisk fra Madeira og Marokko til Murmanskkysten; nå svært sjelden i norske farvann.",
+    "distribution": "Historisk fra Madeira og Marokko til nordlige farvann; nå svært sjelden i Norge, trolig ikke nord for Trondheimsfjorden. Vanligvis dypere enn 200 m.",
+    "size": "Opptil 1,2 m",
     "biologySource": "https://snl.no/nebbskate",
     "distributionSource": "https://snl.no/nebbskate",
     "sourceLabel": "Store norske leksikon",
@@ -1314,8 +1320,9 @@ const faunaFactProfiles={
   },
   "emne_fauna_flekkskate": {
     "latin": "Raja montagui",
-    "distribution": "Kystnære havområder; kan finnes ned til omkring 500 m. Ikke egnet for norsk rødlistevurdering i 2021.",
+    "distribution": "Nordøst-Atlanteren, vanlig utbredelse nord til Shetland; sjelden i norske farvann. Kystnært, ned til ca. 500 m. Ikke egnet for norsk rødlistevurdering i 2021.",
     "diet": "Krepsdyr.",
+    "size": "Opptil 100 cm",
     "biologySource": "https://snl.no/flekkskate",
     "distributionSource": "https://snl.no/flekkskate",
     "sourceLabel": "Store norske leksikon",
