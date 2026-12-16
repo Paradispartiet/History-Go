@@ -4053,7 +4053,9 @@ function formationFixture(){
  const s=businessCareerFixture(4,(c,p)=>{
   c.places.office={opening:[[0,10080]],capacity:4};
   c.routes.push({id:'new-office-out',from:'home',to:'office',mode:'walk',minutes:10,costOre:500},{id:'new-office-back',from:'office',to:'home',mode:'walk',minutes:10,costOre:500});
-  for(const id of Object.keys(p)){c.agents[id].balanceOre=150000;p[id].economyPolicy.foodReserveOre=10000;}
+  for(const slot of ['breakfast','lunch','dinner'])c.catalog['formation-'+slot]={id:'formation-'+slot,kind:'meal',placeId:'home',durationMinutes:30,priceOre:2000,relief:100,dailyMeal:{synthetic:true,slot,setting:'home',foodTags:['grain']}};
+  c.catalog['formation-rest']={id:'formation-rest',kind:'rest',placeId:'home',durationMinutes:30,priceOre:0,relief:100};
+  for(const id of Object.keys(p)){c.agents[id].balanceOre=200000;p[id].economyPolicy.foodReserveOre=10000;}
  });
  return beginBusinessWindDown(advanceTo(s,11520),windDownTerms());
 }
