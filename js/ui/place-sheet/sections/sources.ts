@@ -331,7 +331,7 @@ function observeInlinePresentation(): void {
   sourcePresentationObserver = new MutationObserver(() => {
     if (!root.isConnected) { sourcePresentationObserver?.disconnect(); observedPresentationRoot = null; return; }
     const id = text(root.dataset.placeId);
-    const dialog = root.closest("#placeCard")?.querySelector<HTMLElement>(\'dialog[data-hg-place-sheet-sources="1"]\');
+    const dialog = root.closest("#placeCard")?.querySelector<HTMLElement>('dialog[data-hg-place-sheet-sources="1"]');
     if (!dialog || text(dialog.dataset.placeId) !== id) { restoreInlineSourcePresentation(root); return; }
     syncLanguageSources();
   });
