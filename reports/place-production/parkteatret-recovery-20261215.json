@@ -11589,5 +11589,64 @@
     "visualApproval": false,
     "formalTestsRun": false,
     "next": "Verify repaired workflow run and read committed candidate provenance before canonical image binding."
+  },
+  "phase176": {
+    "date": "2026-12-16",
+    "status": "three_licensed_images_visually_reviewed_and_bound_on_recovery_branch",
+    "baseCommit": "00c87d24d7ab247181e32b7282dc427bf43358b3",
+    "run": {
+      "id": 49730528020,
+      "conclusion": "success"
+    },
+    "sourceProvenance": "bilder/kort/candidates/parkteatret-licensed/provenance.json",
+    "images": [
+      {
+        "id": "cliff_a_moustache",
+        "path": "bilder/kort/people/cliff_a_moustache.webp",
+        "blob": "1c027427fd182d0746077a450e53686c1f57be3a",
+        "dimensions": [
+          738,
+          724
+        ],
+        "license": "CC BY-SA 3.0",
+        "visualReview": "pass",
+        "canonicalOwnerBinding": true
+      },
+      {
+        "id": "jarl_solberg",
+        "path": "bilder/kort/people/jarl_solberg.webp",
+        "blob": "6de6de34bd5b8366ea05d4b4c58d04f1fdd4c261",
+        "dimensions": [
+          1149,
+          1328
+        ],
+        "license": "CC BY-SA 3.0 NO",
+        "visualReview": "pass",
+        "canonicalOwnerBinding": true
+      },
+      {
+        "id": "parkteatret_facade_2020",
+        "path": "bilder/places/parkteatret_hero.webp",
+        "blob": "d5223a354490cf987b38f825ddb0ee0d93fb1db2",
+        "dimensions": [
+          1400,
+          933
+        ],
+        "license": "CC BY-SA 4.0",
+        "visualReview": "pass",
+        "canonicalOwnerBinding": true
+      }
+    ],
+    "attributionRowsAdded": 2,
+    "peoplePrimaryPlacesPreserved": 2,
+    "frontImage": {
+      "status": "blocked",
+      "reason": "Independent portrait-oriented source not acquired"
+    },
+    "generatedRuntimeBuilt": false,
+    "formalTestsRun": false,
+    "placeManifestRegistered": false,
+    "activation": false,
+    "next": "Acquire independent standing frontImage; review object assets and canonical quiz references; regenerate runtime only after all owners complete."
   }
 }
