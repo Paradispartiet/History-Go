@@ -2,7 +2,7 @@
 // Scores, need growth and completion-based learning adapted from phase 7D.
 // Only synthetic venues and actors may be supplied. Never writes player state.
 import {freightEventPlan,recordFreightWages} from './freight-ledger.mjs';
-import {allocateFreightMarket,projectFreightBatch} from './freight-batch.mjs';
+import {allocateFreightMarket,projectFreightBatch,freightReorderReview} from './freight-batch.mjs';
 import {replayFreight} from './business-freight.mjs';
 import {replayOperatingCash} from './operating-cash.mjs';
 import {advanceCalendar,reserve} from './calendar-engine.mjs';
@@ -1286,8 +1286,16 @@ function initializeFreightPilot(s,config){
  const validStock=(businessId,productId)=>businesses.has(businessId)&&typeof productId==='string'&&productId.startsWith('freight:')&&!Object.hasOwn(w.catalog,productId);
  for(const x of config.opening)if(!validStock(x.businessId,x.productId)||!int(x.units))throw Error('Freight stock must be distinct from ordinary production');
  replayFreight(config.opening,[],w.minute);
- const ids=new Set();
+ const ids=new Set(),replenishment=config.replenishment??[];
+ const stockKey=(b,p)=>JSON.stringify([b,p]);
+ const reorderKeys=new Set();
+ for(const r of replenishment){
+  if(!validStock(r.buyerId,r.productId)||!validStock(r.supplierId,r.productId)||businesses.get(r.supplierId).placeId!==r.originPlaceId||businesses.get(r.buyerId).placeId!==r.destinationPlaceId)throw Error('Invalid replenishment business or place');
+  reorderKeys.add(stockKey(r.buyerId,r.productId));
+ }
+ freightReorderReview(replayFreight(config.opening,[],w.minute),replenishment,w.minute);
  for(const d of config.demands){
+  if(reorderKeys.has(stockKey(d.buyerId,d.productId)))throw Error('Fixed demand and replenishment overlap');
   if(d.synthetic!==true||typeof d.id!=='string'||!d.id||ids.has(d.id)||!validStock(d.buyerId,d.productId)||!validStock(d.supplierId,d.productId)||businesses.get(d.supplierId).placeId!==d.originPlaceId||businesses.get(d.buyerId).placeId!==d.destinationPlaceId||!int(d.deadlineMinute)||d.deadlineMinute<w.minute||d.earliestMinute!==undefined&&(!int(d.earliestMinute)||d.earliestMinute>d.deadlineMinute))throw Error('Invalid freight demand contract');
   for(const a of d.alternativeSuppliers??[])if(!validStock(a.supplierId,d.productId)||businesses.get(a.supplierId).placeId!==a.originPlaceId)throw Error('Invalid alternative supplier place');
   ids.add(d.id);
@@ -1296,12 +1304,16 @@ function initializeFreightPilot(s,config){
   const p=s.profiles[o.contract?.driverId];
   if(o.synthetic!==true||!businesses.has(o.contract?.carrierId)||!p?.economyPolicy||p.economyPolicy.work!=null||p.careerPolicy!=null||p.freightEmployment?.synthetic!==true||p.freightEmployment.carrierId!==o.contract.carrierId)throw Error('Freight driver needs exclusive authored employment');
  }
- w.freight={synthetic:true,opening:structuredClone(config.opening),demands:structuredClone(config.demands),offers:structuredClone(config.offers),orders:[],contracts:[],accepted:[],cancellations:[]};
+ w.freight={synthetic:true,opening:structuredClone(config.opening),demands:structuredClone(config.demands),offers:structuredClone(config.offers),...(replenishment.length?{replenishment:structuredClone(replenishment)}:{}),orders:[],contracts:[],accepted:[],cancellations:[]};
 }
 function planPilotFreight(s){
  const w=s.calendar,f=w.freight;if(!f)return;
  const old=new Set(f.orders.map(o=>o.shipmentId)),now=w.minute;
  const demands=f.demands.filter(d=>!old.has(d.id)&&(d.earliestMinute??0)<=now&&d.deadlineMinute>=now);
+ if(f.replenishment?.length){
+  const projection=f.orders.length?projectFreightBatch(w,f.opening,f.orders,f.contracts,f.cancellations):replayFreight(f.opening,[],now);
+  demands.push(...freightReorderReview(projection,f.replenishment,now).demands);
+ }
  const offers=f.offers.filter(o=>o.contract.departMinute>=now&&o.contract.departMinute<now+STEP);
  if(!demands.length||!offers.length)return;
  const reviews=(s.businessContracts??[]).filter(h=>h.operations).map(h=>({synthetic:true,ok:true,businessId:h.businessId,availableOre:businessState(w,h,s.businessStartedMinute).availableOre}));
@@ -1326,7 +1338,7 @@ export function pilotFreightReview(s){
  if(!s.calendar.freight)return null;
  const w=s.calendar,f=w.freight,plan=freightEventPlan(w,f);
  const projection=f.orders.length?projectFreightBatch(w,f.opening,f.orders,f.contracts,f.cancellations):replayFreight(f.opening,[],w.minute);
- return {synthetic:true,projection,ordered:f.orders.length,wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
+ return {synthetic:true,projection,ordered:f.orders.length,...(f.replenishment?.length?{replenishment:freightReorderReview(projection,f.replenishment,w.minute).rows}:{}),wages:plan.wages,tradeBalanced:plan.tradeBalanced,paidWageOre:plan.wages.filter(x=>x.payday<=w.minute).reduce((n,x)=>n+x.amountOre,0)};
 }
 function choose(s){
  planPilotFreight(s);
