@@ -68,6 +68,7 @@ function ensureSectionNav(shell: HTMLElement, place: PlaceSheetPlace): HTMLEleme
     nav.setAttribute("data-hg-place-sheet-nav", "1");
     nav.setAttribute("aria-label", "Hopp til del av stedet");
     nav.innerHTML = NAV_ITEMS.map(([id, label]) => `<button type="button" data-hg-place-sheet-jump="${id}" hidden>${label}</button>`).join("");
+    nav.querySelector('[data-hg-place-sheet-jump="sources"]')?.setAttribute("aria-haspopup", "dialog");
     nav.addEventListener("click", event => {
       const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-hg-place-sheet-jump]") : null;
       if (!(button instanceof HTMLElement) || !nav?.contains(button)) return;
@@ -101,7 +102,7 @@ function hasSectionContent(shell: HTMLElement, placeId: string, sectionId: strin
 
   if (sectionId === "sources") {
     // The Sources owner can render an empty-state message; that is not content.
-    return Boolean(section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a"));
+    return Boolean(section.querySelector(".hg-place-source-list li, .hg-place-source-link-list a, .hg-place-image-credit"));
   }
 
   const owner = section.querySelector<HTMLElement>(
@@ -169,6 +170,8 @@ function ensureShell(place: PlaceSheetPlace): HTMLElement | null {
     rootBody.prepend(shell);
   }
 
+  const previousSources = shell.querySelector<HTMLDialogElement>('dialog[data-hg-place-sheet-section="sources"]');
+  if (previousSources?.open && text(shell.dataset.placeId) !== text(place.id)) previousSources.close();
   shell.dataset.placeId = text(place.id);
   ensureSectionNav(shell, place);
   root.dataset.hgPlaceSheetPhase = "6";
