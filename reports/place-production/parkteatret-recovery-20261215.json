@@ -11499,5 +11499,60 @@
     "formalTestsRun": false,
     "activation": false,
     "next": "Acquire licensed portrait binary files; inspect SVG rendering; resolve primary place images and fullquiz handoff before profile activation."
+  },
+  "phase174": {
+    "date": "2026-12-16",
+    "status": "licensed_image_intake_workflow_queued",
+    "baseBlob": "6154a58e7a81fed61085f20fe58240a0a5a56401",
+    "sourceReview": [
+      {
+        "id": "cliff_a_moustache",
+        "page": "https://commons.wikimedia.org/wiki/File:Portrett_av_Cliff_A._Moustache_-_ca._1990_-_kunstnerisk_leder_av_Nordic_Black_Theatre_-_Oslo_byarkiv_-_A-10419Ua0079001_(cropped).jpg",
+        "license": "CC BY-SA 3.0",
+        "originalImageVisuallyInspected": true
+      },
+      {
+        "id": "jarl_solberg",
+        "page": "https://sceneweb.no/nb/multimedia/56136",
+        "license": "CC BY-SA 3.0 NO",
+        "originalImageVisuallyInspected": false,
+        "downloadUrl": "https://sceneweb.no/media2/56136/original"
+      },
+      {
+        "id": "parkteatret_facade_2020",
+        "page": "https://commons.wikimedia.org/wiki/File:Parkteatret_Olaf_Ryes_plass_11_Gr%C3%BCnerl%C3%B8kka_Oslo.jpg",
+        "license": "CC BY-SA 4.0",
+        "originalImageVisuallyInspected": true
+      }
+    ],
+    "localDownload": {
+      "status": "failed",
+      "curlExit": 6,
+      "reason": "DNS resolution failure"
+    },
+    "existingPeopleImageCandidates": {
+      "rows": 178,
+      "matches": 0
+    },
+    "script": {
+      "path": "scripts/prepare-parkteatret-licensed-image-candidates.py",
+      "commit": "22089b69a35bb4028b1acf540b0ac691f0b3d38a",
+      "blob": "7bd8f05b5666ce8520827706f52ce2fdcf34b8b1"
+    },
+    "workflow": {
+      "path": ".github/workflows/parkteatret-licensed-image-staging.yml",
+      "commit": "65e13a72b6980e11f95ec7a1f9ed37a12cc74695",
+      "runId": 49730157093,
+      "observedStatus": "queued",
+      "scope": "exact recovery branch; staged candidate binaries and provenance only; no force push; no canonical image binding"
+    },
+    "frontImage": {
+      "status": "blocked",
+      "reason": "No approved independent portrait-oriented source acquired; do not derive from selected landscape asset."
+    },
+    "imagesImportedAtReportTime": 0,
+    "activation": false,
+    "formalTestsRun": false,
+    "next": "Read workflow results and candidate bytes; review output images, attribution and hashes; independently source frontImage."
   }
 }
