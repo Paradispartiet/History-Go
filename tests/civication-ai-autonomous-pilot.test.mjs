@@ -4023,3 +4023,27 @@ test('9D-50Y historical payroll is attributed to the correct employer after a jo
  const t=advanceTo(s,20160),x=businessEconomyReview(t,'career-store'),y=businessEconomyReview(t,'recovery-store');
  assert.ok(x.payrollOk&&y.payrollOk);assert.equal(y.payroll.paidWageOre,26000);
 });
+
+test('9D-50Y two employers in one pay week reconcile a single combined household payment',()=>{
+ const s=businessCareerFixture(4,(c,p,k)=>{
+  c.minute=4*1440+360;
+  k.jobs[0].opensDay=5;k.jobs[0].weekdays=[5];
+  c.catalog['recovery-stock']=structuredClone(c.catalog['used-stock']);c.catalog['recovery-stock'].id='recovery-stock';
+  const b=c.catalog['recovery-stock'].outfitPurchase.secondhand.business;b.id='recovery-store';b.openingCashOre=120000;b.operations.rentOre=500;
+  c.catalog['recovery-work']={...structuredClone(c.catalog['retail-work']),id:'recovery-work',businessEmployment:{synthetic:true,businessId:'recovery-store',wageOrePerHour:13000}};
+  k.jobs.push({...structuredClone(k.jobs[0]),id:'recovery-job',eventId:'recovery-work',positions:2,opensDay:6,weekdays:[6],wageOrePerHour:13000});
+ });
+ const before=advanceTo(s,10079),a=businessEconomyReview(before,'career-store'),b=businessEconomyReview(before,'recovery-store');
+ assert.equal(a.payroll.unpaidWageOre,48000);assert.equal(b.payroll.unpaidWageOre,26000);assert.ok(a.payrollOk&&b.payrollOk);
+ const t=advancePilot(before,10080),x=businessEconomyReview(t,'career-store'),y=businessEconomyReview(t,'recovery-store');
+ assert.equal(x.payroll.paidWageOre,48000);assert.equal(y.payroll.paidWageOre,26000);assert.ok(x.payrollOk&&y.payrollOk);
+ const hired=businessLaborReview(t,'recovery-store').jobs[0].employed;
+ for(const id of Object.keys(t.profiles)){
+  const l=t.economy.accounts[id],amount=hired.includes(id)?25000:12000;
+  assert.equal(l.entries.filter(e=>e.kind==='payroll').length,1);
+  assert.equal(l.paidWagesOre,amount);assert.ok(reconcileEconomy(t,id).ok);
+ }
+ const bad=structuredClone(t),id=hired[0];bad.economy.accounts[id].entries.find(e=>e.kind==='payroll').amountOre++;
+ assert.equal(businessEconomyReview(bad,'career-store').payrollOk,false);
+ assert.equal(businessEconomyReview(bad,'recovery-store').payrollOk,false);
+});
