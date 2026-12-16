@@ -7,6 +7,14 @@ on:
       - 'scripts/knowledge-canonical-data.mts'
       - 'tests/parkteatret-music-evidence-handoff.test.mjs'
       - 'tests/parkteatret-runtime-handoff.test.mjs'
+      - 'data/places/production/parkteatret.json'
+      - 'reports/place-production/parkteatret-phase188-music-evidence-handoff-20261216.json'
+      - 'reports/place-production/parkteatret-phase190-source-review-20261216.json'
+      - 'reports/place-production/parkteatret-phase186-music-profile-candidate-20261216.json'
+      - 'data/places/musikk/oslo/places_musikk/parkteatret.json'
+      - 'data/runtime/place-open/parkteatret.json'
+      - 'data/events/musikk/events_parkteatret.json'
+      - 'reports/place-production/parkteatret-phase172-calendar-handoff-20261215.json'
 permissions:
   contents: read
 jobs:
@@ -36,12 +44,16 @@ jobs:
           const all=paths.flatMap(p=>read(root+p).units);
           const links=read('reports/place-production/parkteatret-phase193-knowledge-links.json');
           const facts=read('data/places/production/parkteatret.json');
+          const handoff=read('reports/place-production/parkteatret-phase188-music-evidence-handoff-20261216.json');
           const place=read('data/places/musikk/oslo/places_musikk/parkteatret.json');
           assert.equal(links.claims.length,32);
           assert.equal(links.cards.length,29);
           assert.equal(links.quiz_reserves.length,6);
           const ids=new Set(links.claims.map(x=>x.knowledge_unit_id));
           assert.equal(ids.size,32);
+          const claimMap=new Map(links.claims.map(x=>[x.claim_id,x.knowledge_unit_id]));
+          assert.equal(claimMap.size,32);
+          assert.deepEqual([...claimMap.keys()].sort(),[...new Set(handoff.cards.flatMap(x=>x.proposedClaimIds))].sort());
           for(const link of links.claims){
             const hits=all.filter(x=>x.knowledge_unit_id===link.knowledge_unit_id);
             assert.equal(hits.length,1,link.knowledge_unit_id);
@@ -49,12 +61,27 @@ jobs:
               const fact=facts.claims.find(x=>x.id===link.claim_id);
               assert.equal(hits[0].canonical_claim,fact.claim.trim());
               assert.equal(hits[0].status,'reviewed');
+              assert.equal(hits[0].subject_id,'musikk');
+              assert.ok(hits[0].targets.place_ids.includes('parkteatret'));
               assert.ok(hits[0].sources.some(x=>x.url===fact.sourceUrl));
               assert.deepEqual(hits[0].quiz_refs,[]);
             }
           }
-          for(const card of links.cards)assert.ok(card.knowledge_unit_ids.length && card.knowledge_unit_ids.every(id=>ids.has(id)));
-          for(const quiz of links.quiz_reserves)assert.ok(ids.has(quiz.knowledge_unit_id)&&quiz.status==='reserve_not_playable');
+          assert.equal(new Set(links.cards.map(x=>x.candidate_id)).size,29);
+          for(const source of handoff.cards){
+            const card=links.cards.find(x=>x.candidate_id===source.candidateId);
+            assert.ok(card,source.candidateId);
+            assert.equal(card.proposed_id,source.proposedId);
+            assert.deepEqual(card.knowledge_unit_ids,source.proposedClaimIds.map(id=>claimMap.get(id)),source.candidateId);
+            assert.ok(card.knowledge_unit_ids.every(id=>ids.has(id)));
+          }
+          assert.equal(new Set(links.quiz_reserves.map(x=>x.candidate_id)).size,6);
+          for(const source of handoff.quizReserveLinks){
+            const quiz=links.quiz_reserves.find(x=>x.candidate_id===source.candidateId);
+            assert.ok(quiz,source.candidateId);
+            assert.equal(quiz.knowledge_unit_id,claimMap.get(source.claimId));
+            assert.equal(quiz.status,'reserve_not_playable');
+          }
           assert.equal(place.music_profile,undefined);
           console.log(JSON.stringify({claims:32,cards:29,reserves:6,newUnits:links.claims.filter(x=>x.resolution==='generated_from_verified_factuality').length,reusedUnits:links.claims.filter(x=>x.resolution==='reuse_exact_claim').length},null,2));
           NODE
