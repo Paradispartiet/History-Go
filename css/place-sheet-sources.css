@@ -142,3 +142,13 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 .pc-sheet-section-
 body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 .pc-sheet-section-nav button[data-hg-place-sheet-jump="sources"]:focus-visible {
   outline:2px solid #f6c800; outline-offset:-3px;
 }
+
+/* The modal is a sibling of the reading scroller, independent of magazine layout. */
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1 > dialog.pc-sheet-sources[open] {
+  margin:auto !important; padding:16px !important; max-height:82dvh;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="sources"]:not([hidden]) {
+  border-color:transparent; background:transparent; box-shadow:none;
+  font-weight:400; text-decoration:underline; text-underline-offset:3px;
+}
+body.hg-app #placeCard.is-unified-place.is-place-sheet-phase1.is-place-sheet-direct > .pc-sheet-section-nav button[data-hg-place-sheet-jump="sources"]:not([hidden])::before { display:none; }
