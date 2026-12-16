@@ -551,7 +551,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Kysttorsk nord for 62° N kan bli 20 år, men sjelden over 15 år. Levealderen varierer mellom bestander.",
     "lifespanSource": "https://www.hi.no/hi/temasider/arter/kysttorsk-nord-for-62n",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "Nordøstarktisk torsk gyter i de frie vannmassene i mars–april, særlig ved Lofoten og Vesterålen. Egg og larver føres med havstrømmer mot Barentshavet.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/torsk-nordaustarktisk-skrei",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hyse": {
     "latin": "Melanogrammus aeglefinus",
@@ -568,7 +571,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11867"
-    }
+    },
+    "reproduction": "Nordøstarktisk hyse gyter om våren. Gyteperioden som beskrives her gjelder denne bestanden.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/hyse/nordostarktisk-hyse",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_sypike": {
     "latin": "Trisopterus minutus",
@@ -648,7 +654,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "Store norske leksikon",
     "lifespan": "Kan leve i over 20 år.",
     "lifespanSource": "https://www.hi.no/hi/temasider/arter/rodspette",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "I Nordsjøen vandrer voksne fisk årlig til gyteområder i sentrale og sørlige deler av havområdet. Larvene driver med strømmen og ungfisken etablerer seg på grunne sandbunner.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/rodspette",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_sei": {
     "latin": "Pollachius virens",
@@ -668,7 +677,11 @@ const faunaFactProfiles={
     "lifespan": "Opptil 30 år i nordøstarktiske bestander; opptil 20 år i Nordsjøen.",
     "lifespanSource": "https://www.hi.no/hi/temasider/arter/nordaustarktisk-sei",
     "lifespanSourceLabel": "Havforskningsinstituttet",
-    "lifespanSource2": "https://www.hi.no/hi/temasider/arter/sei-i-nordsjoen"
+    "lifespanSource2": "https://www.hi.no/hi/temasider/arter/sei-i-nordsjoen",
+    "reproduction": "Nordsjøbestanden gyter fra januar til mars, på 150–300 meters dyp langs sokkelkanten fra Shetland til Vikingbanken. Egg og larver hos nordøstarktisk sei spres med havstrømmene.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/sei-i-nordsjoen",
+    "reproductionSourceLabel": "Havforskningsinstituttet",
+    "reproductionSource2": "https://www.hi.no/hi/temasider/arter/nordaustarktisk-sei"
   },
   "emne_fauna_bergnebb": {
     "latin": "Ctenolabrus rupestris",
@@ -944,7 +957,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Kan leve i over 25 år.",
     "lifespanSource": "https://www.hi.no/hi/temasider/arter/piggvar",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "Gyteklare individer fra omkring fire–fem års alder oppholder seg som regel dypere enn ungfisken, ned mot 80 meter.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/piggvar",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_sandkutling": {
     "latin": "Pomatoschistus minutus",
@@ -1480,7 +1496,10 @@ const faunaFactProfiles={
     },
     "lifespan": "Opptil 20 år, men sjelden mer enn 10 år.",
     "lifespanSource": "https://www.hi.no/hi/temasider/arter/kolmule",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "Voksne fisk vandrer om vinteren til gyteområder vest for De britiske øyer. Larvene kan transporteres både nordover mot Norskehavet og sørover til Biscayabukta.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/kolmule",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_kveite": {
     "latin": "Hippoglossus hippoglossus",
@@ -1622,7 +1641,10 @@ const faunaFactProfiles={
     },
     "diet": "Hovedsakelig større dyreplankton; unge individer spiser blant annet hoppekreps.",
     "dietSource": "https://www.hi.no/hi/temasider/arter/polartorsk",
-    "dietSourceLabel": "Havforskningsinstituttet"
+    "dietSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "Gyter om vinteren under havisen, særlig i sørøstlige Barentshavet; gyting øst for Svalbard antas også å forekomme.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/polartorsk",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_grasteinbit": {
     "latin": "Anarhichas lupus",
@@ -2350,7 +2372,10 @@ const faunaFactProfiles={
     },
     "diet": "Ulike bunndyr; trolig med preferanse for fisk.",
     "dietSource": "https://fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Leucoraja&SpeciesName=fullonica&print=&sps=",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "reproduction": "Eggleggende art med rektangulære eggkapsler og spisse hjørneutvekster. Kapslene avsettes på sand- eller mudderbunn.",
+    "reproductionSource": "https://ciesm.org/marine/programs/skatesandrays/leucoraja-fullonica/",
+    "reproductionSourceLabel": "CIESM"
   },
   "emne_fauna_isskate": {
     "latin": "Amblyraja hyperborea",
@@ -2578,7 +2603,10 @@ const faunaFactProfiles={
     "dietSourceLabel": "FishBase",
     "lifespan": "Kan bli over 40 år gammel.",
     "lifespanSource": "https://www.hi.no/hi/temasider/arter/vassild",
-    "lifespanSourceLabel": "Havforskningsinstituttet"
+    "lifespanSourceLabel": "Havforskningsinstituttet",
+    "reproduction": "Gytingen skjer i dypere deler av utbredelsesområdet, hovedsakelig om våren, men er registrert over en lengre periode.",
+    "reproductionSource": "https://www.hi.no/hi/temasider/arter/vassild",
+    "reproductionSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_laksesild": {
     "latin": "Maurolicus muelleri",
@@ -2885,7 +2913,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunnlevende virvelløse dyr og fisk.",
     "dietSource": "https://fishbase.se/summary/Rajella-lintea",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "reproduction": "Eggleggende art. Eggkapslene har avlange hjørneutvekster og legges på sand- eller mudderbunn. Hannene blir kjønnsmodne ved omtrent 90 cm totallengde ifølge FishBase.",
+    "reproductionSource": "https://www.fishbase.org/summary/SpeciesSummary.php?id=6422&lang=English",
+    "reproductionSourceLabel": "FishBase"
   }
 ,
 
@@ -3225,6 +3256,10 @@ function speciesFacts(a){
  if(p.diet){
   const s=node("section","ne-detail-section");s.appendChild(node("h3","","Føde"));s.appendChild(node("p","",p.diet));
   factLink(s,"Kilde: "+(p.dietSourceLabel||sourceLabel),p.dietSource||p.biologySource);detailTarget.appendChild(s);
+ }
+ if(p.reproduction){
+  const s=node("section","ne-detail-section ne-reproduction");s.appendChild(node("h3","","Reproduksjon"));s.appendChild(node("p","",p.reproduction));
+  factLink(s,"Kilde: "+(p.reproductionSourceLabel||sourceLabel),p.reproductionSource);if(p.reproductionSource2&&p.reproductionSource2!==p.reproductionSource)factLink(s,"Supplerende reproduksjonskilde",p.reproductionSource2);detailTarget.appendChild(s);
  }
 }
 function practiceQuiz(a){
