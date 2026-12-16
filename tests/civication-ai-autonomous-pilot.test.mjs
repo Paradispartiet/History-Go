@@ -3813,3 +3813,38 @@ test('9D-50U risk review is read-only and exposes realized bank interest margin'
  const s=advanceTo(settleBankLoan(savingsFixture(),bankLoanTerms()),30240),before=JSON.stringify(s),r=savingsBankReview(s);
  assert.equal(r.banks[0].netInterestOre,-33);assert.equal(r.banks[0].creditRisk[0].riskClass,'repaid');assert.equal(JSON.stringify(s),before);
 });
+
+import {restructureBankLoan} from '../js/Civication/ai/household-economy.mjs';
+const workoutTerms=(overrides={})=>({synthetic:true,bankId:'bank1',loanId:'bl1',deferWeeks:1,borrowerAccepted:true,bankAccepted:true,...overrides});
+test('9D-50U agreed workout defers due dates without changing cash, debt or contractual interest',()=>{
+ const s=advanceTo(distressedBankFixture(),20160+7*1440),before=JSON.stringify(s),b=savingsBankReview(s);
+ const t=restructureBankLoan(s,workoutTerms()),r=savingsBankReview(t),q=r.loans[0];
+ assert.equal(q.status,'current');assert.equal(q.outstandingPrincipalOre,2000);
+ assert.equal(q.installments[0].dueMinute,s.calendar.minute+10080);assert.equal(q.installments[1].dueMinute,s.calendar.minute+20160);
+ assert.deepEqual(q.installments.map(x=>x.amountOre),[1005,1002]);
+ assert.equal(r.cashOre,b.cashOre);assert.equal(r.depositLiabilityOre,b.depositLiabilityOre);assert.equal(r.equityOre,b.equityOre);
+ assert.equal(r.banks[0].creditRisk[0].riskClass,'restructured');assert.equal(r.banks[0].lossAllowanceOre,500);
+ assert.equal(JSON.stringify(s),before);
+ assert.throws(()=>settleBankLoan(t,bankLoanTerms({loanId:'after-workout',principalOre:100})));
+});
+test('9D-50U restructured installment uses the normal daily settlement and reverses allowance after repayment',()=>{
+ const s=restructureBankLoan(advanceTo(distressedBankFixture(),30240),workoutTerms());
+ s.profiles['npc:1'].economyPolicy.foodReserveOre=0;s.profiles['npc:1'].economyPolicy.rentOre=0;s.profiles['npc:1'].economyPolicy.fixedOre=0;
+ const a=advanceTo(s,40319);assert.equal(savingsBankReview(a).loans[0].outstandingPrincipalOre,2000);
+ const b=advancePilot(a,40320);assert.equal(savingsBankReview(b).loans[0].outstandingPrincipalOre,1000);assert.equal(savingsBankReview(b).banks[0].lossAllowanceOre,250);
+ const t=advanceTo(b,50400),r=savingsBankReview(t);
+ assert.equal(r.loans[0].status,'repaid');assert.equal(r.banks[0].lossAllowanceOre,0);assert.equal(r.loans[0].interestPaidOre,7);
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));assert.deepEqual(savingsBankReview(JSON.parse(JSON.stringify(t))),r);
+});
+test('9D-50U workout cannot disguise nonperforming credit or reopen bank lending',()=>{
+ const s=advanceTo(distressedBankFixture(),20160+30*1440),t=restructureBankLoan(s,workoutTerms()),r=savingsBankReview(t);
+ assert.equal(r.loans[0].status,'current');assert.equal(r.banks[0].creditRisk[0].riskClass,'nonperforming');assert.equal(r.banks[0].lossAllowanceOre,2000);assert.equal(r.banks[0].creditRestricted,true);
+ assert.throws(()=>settleBankLoan(t,bankLoanTerms({loanId:'new',principalOre:100})));
+});
+test('9D-50U workout rejects premature, repeated or unaccepted deferral',()=>{
+ const early=advanceTo(distressedBankFixture(),20160+6*1440);assert.throws(()=>restructureBankLoan(early,workoutTerms()));
+ const s=advanceTo(early,30240),before=JSON.stringify(s);
+ for(const q of [{borrowerAccepted:false},{bankAccepted:false},{deferWeeks:0},{deferWeeks:5}])assert.throws(()=>restructureBankLoan(s,workoutTerms(q)));
+ const t=restructureBankLoan(s,workoutTerms());assert.throws(()=>restructureBankLoan(t,workoutTerms()));assert.equal(JSON.stringify(s),before);
+ const u=structuredClone(t);u.calendar.savingsBankEvents.find(x=>x.kind==='loan-restructure').deferWeeks=5;assert.throws(()=>savingsBankReview(u));
+});
