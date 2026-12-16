@@ -1,0 +1,72 @@
+name: Parkteatret materialize registered place and music review payload
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-phase186-materialize.yml'
+      - 'reports/place-production/parkteatret-phase186-music-profile-candidate-20261216.json'
+permissions:
+  contents: write
+concurrency:
+  group: parkteatret-phase186-materialize
+  cancel-in-progress: false
+jobs:
+  materialize:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate from exact branch snapshot
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run places:index:build
+          npm run place-open:build
+          npm run epoker:places:build
+      - name: Preserve inactive music preview and generated scope
+        run: |
+          set -euo pipefail
+          mkdir -p parkteatret-phase186
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const payload=read('data/runtime/place-open/parkteatret.json');
+          const candidate=read('reports/place-production/parkteatret-phase186-music-profile-candidate-20261216.json');
+          assert.equal(payload.place.id,'parkteatret');
+          assert.equal(candidate.status,'unpublished_review_candidate');
+          assert.equal(candidate.music_profile.tracks.length,20);
+          assert.equal(candidate.music_profile.releases.length,9);
+          assert.equal(payload.place.music_profile,undefined);
+          fs.writeFileSync('parkteatret-phase186/parkteatret-music-preview.json',JSON.stringify({...payload,place:{...payload.place,music_profile:candidate.music_profile},reviewOnly:true},null,2)+'\n');
+          NODE
+          git status --short -- data/places/places_index.json data/runtime data/epoker/epoke-place-index.json | tee parkteatret-phase186/generated-status.txt
+          git diff --binary -- data/places/places_index.json data/runtime data/epoker/epoke-place-index.json > parkteatret-phase186/generated.patch
+          cp data/runtime/place-open/parkteatret.json parkteatret-phase186/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parkteatret-phase186-materialized-candidates
+          path: parkteatret-phase186/
+          retention-days: 30
+      - name: Save generated files only when branch head is unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/production/parkteatret-recovery-20261215
+          if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
+            echo 'Branch advanced; artifacts preserved, no write attempted.'
+            exit 1
+          fi
+          git add -- data/places/places_index.json data/runtime data/epoker/epoke-place-index.json
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --name-only
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Parkteatret: materialize canonical generated registration files'
+          git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215
