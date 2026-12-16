@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2736,5 +2736,93 @@ test('9D-41 population repairs 108 outfits and accounts for 108 retired outfits 
  assert.equal(r.reduce((n,v)=>n+v.lifecycle.retired,0),108);
  assert.equal(r.reduce((n,v)=>n+v.totalOwned,0),216);
  assert.equal(r.reduce((n,v)=>n+v.totalOwned+v.lifecycle.retired,0),324);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function secondhandFixture(count=2,mutate=()=>{}){
+ return outfitShopFixture(count,(c,p)=>{
+  c.catalog['used-work']={...c.catalog['buy-work'],id:'used-work',priceOre:12000,outfitPurchase:{synthetic:true,kind:'work',count:1,secondhand:{synthetic:true,stock:count,conditionPercent:60,referencePriceOre:24000}}};
+  for(const q of Object.values(p)){
+   q.wardrobePolicy.lifecycle={synthetic:true,maximumCondition:10,openingWornCondition:10,minutesPerWearUnit:1440,repairThreshold:3,repairGain:4,repairEventIds:[]};
+   q.wardrobePolicy.shopping.eventIds=['buy-work','used-work'];
+   q.wardrobePolicy.shopping.secondhand={synthetic:true,minimumConditionPercent:50,preferUsed:true};
+  }
+  mutate(c,p);
+ });
+}
+test('9D-42 completed used purchases retain condition, reduce finite stock and debit lower price',()=>{
+ const t=advancePilot(secondhandFixture(),600),market=secondhandMarketReview(t);
+ assert.equal(market.length,1);assert.equal(market[0].sold,2);assert.equal(market[0].available,0);
+ for(const id of Object.keys(t.profiles)){
+  const v=wardrobeReview(t,id),r=wardrobeShoppingReview(t,id);
+  assert.equal(v.totalOwned,4);assert.deepEqual(v.lifecycle.cleanCondition.work,[10,6]);
+  assert.equal(r.purchasedUsedOutfits,1);assert.equal(r.spentOre,13000);assert.equal(r.remainingOre,12000);
+  assert.ok(reconcileEconomy(t,id).ok);
+ }
+});
+test('9D-42 reservations hold finite stock without creating outfits or duplicate sales',()=>{
+ const s=secondhandFixture(2,c=>{c.catalog['used-work'].outfitPurchase.secondhand.stock=1;});
+ const a=advancePilot(s,361),r=secondhandMarketReview(a)[0];
+ assert.equal(r.reserved,1);assert.equal(r.sold,0);assert.equal(r.available,0);
+ assert.ok(Object.keys(a.profiles).every(id=>wardrobeReview(a,id).totalOwned===3));
+ const b=advancePilot(a,600);
+ assert.equal(secondhandMarketReview(b)[0].sold,1);
+ assert.equal(Object.keys(b.profiles).reduce((n,id)=>n+wardrobeShoppingReview(b,id).purchasedUsedOutfits,0),1);
+ assert.equal(outfitBookings(b).length,2);
+ assert.ok(Object.keys(b.profiles).every(id=>wardrobeReview(b,id).totalOwned===4&&reconcileEconomy(b,id).ok));
+});
+test('9D-42 individual minimum condition and opt-in govern purchase choice',()=>{
+ const t=advancePilot(secondhandFixture(2,(_c,p)=>{
+  p['npc:0'].wardrobePolicy.shopping.secondhand.minimumConditionPercent=80;
+  delete p['npc:1'].wardrobePolicy.shopping.secondhand;
+ }),600);
+ assert.equal(secondhandMarketReview(t)[0].sold,0);
+ assert.ok(Object.keys(t.profiles).every(id=>wardrobeReview(t,id).lifecycle.cleanCondition.work.every(n=>n===10)&&reconcileEconomy(t,id).spentOre===25000));
+});
+test('9D-42 invalid condition, excess reference price and zero inventory prevent used sales',()=>{
+ for(const mutate of [
+  e=>{e.outfitPurchase.secondhand.conditionPercent=100;},
+  e=>{e.priceOre=14401;},
+  e=>{e.outfitPurchase.secondhand.stock=0;}
+ ]){
+  const t=advancePilot(secondhandFixture(2,c=>mutate(c.catalog['used-work'])),600);
+  assert.equal(secondhandMarketReview(t).length,0);
+  assert.ok(Object.keys(t.profiles).every(id=>wardrobeShoppingReview(t,id).purchasedUsedOutfits===0&&reconcileEconomy(t,id).ok));
+ }
+});
+test('9D-42 reuse preference can prioritize a used listing within individual budget',()=>{
+ const t=advancePilot(secondhandFixture(2,(c,p)=>{
+  c.catalog['buy-work'].priceOre=10000;
+  p['npc:1'].wardrobePolicy.shopping.secondhand.preferUsed=false;
+ }),600);
+ assert.equal(wardrobeShoppingReview(t,'npc:0').purchasedUsedOutfits,1);
+ assert.equal(wardrobeShoppingReview(t,'npc:1').purchasedUsedOutfits,0);
+ assert.equal(reconcileEconomy(t,'npc:1').spentOre,11000);
+});
+test('9D-42 invalid secondhand preferences or changed policy fail closed',()=>{
+ for(const mutate of [
+  p=>{p.wardrobePolicy.shopping.secondhand.minimumConditionPercent=0;},
+  p=>{delete p.wardrobePolicy.lifecycle;},
+  p=>{p.wardrobePolicy.shopping.secondhand.preferUsed='yes';}
+ ])assert.throws(()=>secondhandFixture(2,(_c,p)=>mutate(p['npc:0'])));
+ const s=secondhandFixture();s.profiles['npc:0'].wardrobePolicy.shopping.secondhand.minimumConditionPercent++;
+ assert.throws(()=>advancePilot(s,600));
+});
+test('9D-42 exact secondhand inventory, ownership and accounts after saved-state reload',()=>{
+ const s=secondhandFixture(),a=advancePilot(s,600);
+ for(const minute of [361,375,390,395]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),600);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);
+  assert.deepEqual(secondhandMarketReview(a),secondhandMarketReview(b));
+  assert.deepEqual(wardrobeReview(a,'npc:0'),wardrobeReview(b,'npc:0'));
+ }
+});
+test('9D-42 108 residents compete for 54 used outfits, remaining purchases new, stock and accounts reconcile',()=>{
+ const t=advancePilot(secondhandFixture(108,c=>{c.catalog['used-work'].outfitPurchase.secondhand.stock=54;}),600),ids=Object.keys(t.profiles);
+ assert.equal(secondhandMarketReview(t)[0].sold,54);assert.equal(secondhandMarketReview(t)[0].available,0);
+ assert.equal(outfitBookings(t).length,108);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeShoppingReview(t,id).purchasedUsedOutfits,0),54);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeShoppingReview(t,id).spentOre,0),2052000);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),432);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
