@@ -2276,7 +2276,14 @@ const faunaFactProfiles={
     "size": "Vanligvis 25–30 cm; opptil 52 cm",
     "biologySource": "https://snl.no/vanlig_%C3%A5lebrosme",
     "distributionSource": "https://snl.no/vanlig_%C3%A5lebrosme",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9397"
+    }
   },
   "emne_fauna_blaakjeft": {
     "latin": "Helicolenus dactylopterus",
@@ -2420,7 +2427,14 @@ const faunaFactProfiles={
     "distribution": "På begge sider av nordlige Atlanterhav, langs hele norskekysten på bløtbunn på 35–900 m dyp.",
     "biologySource": "https://snl.no/krokulke",
     "distributionSource": "https://snl.no/krokulke",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/27537"
+    }
   },
   "emne_fauna_villsvinfisk": {
     "latin": "Capros aper",
@@ -2482,7 +2496,14 @@ const faunaFactProfiles={
     "distribution": "Nord-Atlanteren og nordlige Stillehavet, inkludert norskekysten; fra strandsonen til 600 m.",
     "biologySource": "https://snl.no/langebarn",
     "distributionSource": "https://snl.no/langebarn",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/28147"
+    }
   },
   "emne_fauna_arktisk_aalebrosme": {
     "latin": "Lycodes frigidus",
@@ -2499,7 +2520,14 @@ const faunaFactProfiles={
     "distribution": "Varangerfjorden og sørover mot Troms på 100–400 m dyp; også Norskehavet, Island, Sør-Grønland og Newfoundland.",
     "biologySource": "https://snl.no/ulvefisk",
     "distributionSource": "https://snl.no/ulvefisk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/22215"
+    }
   },
   "emne_fauna_halvnaken_aalebrosme": {
     "latin": "Lycodes seminudus",
