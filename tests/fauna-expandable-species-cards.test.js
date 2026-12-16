@@ -233,3 +233,14 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_kolmule.distributionSource,"https://snl.no/kolmule");
  assert.equal(p.emne_fauna_krokle.distributionSource,"https://snl.no/kr%C3%B8kle");
  });
+
+ test("marine pulse seven preserves geographic and depth qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.match(p.emne_fauna_breiflabb.distribution,/Island og Finnmark til Middelhavet.*2000 m/);
+ assert.match(p.emne_fauna_hornkvabbe.distribution,/tareområder på 10–400 m/);
+ assert.equal(p.emne_fauna_breiflabb.distributionSource,"https://snl.no/breiflabb");
+ assert.equal(p.emne_fauna_hornkvabbe.distributionSource,"https://snl.no/hornkvabbe");
+ assert.equal(p.emne_fauna_glattsil.diet,undefined);
+ });
