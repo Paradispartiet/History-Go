@@ -2357,3 +2357,59 @@ function retailChoiceScore(w,id,q,productId,businessId,total,travelMinutes){
  if(!Number.isSafeInteger(score))throw Error('Unsafe retail preference score');
  return {willing:total<=x.willingnessOre,score,loyalty:loyal};
 }
+
+
+// 9D-51E1: bounded, read-only wage negotiation for existing certified roles.
+// Offers are not employment contracts; historical rates remain untouched.
+export function businessWageNegotiationReview(s,{synthetic,businessId,jobId,minimumWageOrePerHour,maximumWageOrePerHour,stepBps,priceIndexBps,reservationWageOrePerHour}={}){
+ validate(s);
+ if(synthetic!==true||!int(minimumWageOrePerHour)||minimumWageOrePerHour<1||!int(maximumWageOrePerHour)||maximumWageOrePerHour<minimumWageOrePerHour||!int(stepBps)||stepBps<1||stepBps>2000||!int(priceIndexBps)||priceIndexBps<5000||priceIndexBps>20000||!int(reservationWageOrePerHour)||reservationWageOrePerHour<1||s.calendar.archive)throw Error('Invalid synthetic wage negotiation');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,h=(next.businessContracts??[]).find(h=>h.businessId===businessId),job=businessCareerJobs(next,businessId).find(j=>j.id===jobId);
+ if(!h||!job||businessWindDownAt(w,businessId))throw Error('Missing active employer role');
+ const current=job.wageOrePerHour,day=Math.floor(w.minute/1440),duration=w.catalog[job.eventId].durationMinutes,ceil=(a,b)=>Number((BigInt(a)+BigInt(b)-1n)/BigInt(b)),safe=n=>{if(!int(n))throw Error('Unsafe wage negotiation amount');return n};
+ if(current<minimumWageOrePerHour||current>maximumWageOrePerHour)throw Error('Existing wage outside negotiation bounds');
+ const step=Number(BigInt(current)*BigInt(stepBps)/10000n),lower=Math.max(minimumWageOrePerHour,current-step),upper=Math.min(maximumWageOrePerHour,safe(current+step));
+ const purchasingPowerTargetOrePerHour=ceil(BigInt(current)*BigInt(priceIndexBps),10000);
+ const qualified=[],incumbents=[],rivals=[];
+ for(const [actorId,a] of Object.entries(next.career.actors)){
+  const p=next.profiles[actorId],eligible=job.requires.every(cert=>a.certificates.some(x=>x.certificate===cert))&&effectiveInterests(p).includes(job.topicId);
+  if(a.jobId===jobId)incumbents.push(actorId);
+  else if(eligible&&job.opensDay<=day&&!w.legs.some(l=>l.actorId===actorId&&['pending','active'].includes(l.status)))qualified.push(actorId);
+ }
+ for(const j of next.career.catalog.jobs){
+  const e=w.catalog[j.eventId],owner=e?.businessEmployment?.businessId;
+  if(!owner||owner===businessId||businessWindDownAt(w,owner)||j.opensDay>day||j.topicId!==job.topicId||JSON.stringify([...j.requires].sort())!==JSON.stringify([...job.requires].sort()))continue;
+  const other=(next.businessContracts??[]).find(x=>x.businessId===owner);
+  const vacant=Math.max(0,jobCapacityForNegotiation(next,j,day)-Object.values(next.career.actors).filter(a=>a.jobId===j.id).length);
+  if(!vacant||!other)continue;
+  const block=safe(Math.floor(j.wageOrePerHour*e.durationMinutes/60)+(materialTerms(w,e)?.costOre??0));
+  const available=businessState(w,other,next.businessStartedMinute).availableOre,existing=negotiationExistingBlockCost(next,other,null);
+  if(block>0&&available-existing>=block)rivals.push({jobId:j.id,businessId:owner,wageOrePerHour:j.wageOrePerHour});
+ }
+ const competitorWageOrePerHour=rivals.length?Math.max(...rivals.map(x=>x.wageOrePerHour)):null;
+ const requestedWageOrePerHour=Math.max(reservationWageOrePerHour,purchasingPowerTargetOrePerHour,competitorWageOrePerHour??0);
+ const availableOre=businessState(w,h,next.businessStartedMinute).availableOre,otherBlockCostOre=negotiationExistingBlockCost(next,h,job.id);
+ const capacity=jobCapacityForNegotiation(next,job,day),openPositions=Math.max(0,capacity-incumbents.length);
+ const candidateCount=qualified.filter(id=>{const old=next.career.catalog.jobs.find(j=>j.id===next.career.actors[id].jobId);return !old||old.wageOrePerHour<requestedWageOrePerHour;}).length;
+ const plannedPositions=incumbents.length+Math.min(openPositions,candidateCount),materialPerBlock=materialTerms(w,w.catalog[job.eventId])?.costOre??0;
+ const wageFundsOre=Math.max(0,availableOre-otherBlockCostOre-safe(plannedPositions*materialPerBlock));
+ const maxFundedWageOrePerHour=plannedPositions?Number((BigInt(Math.floor(wageFundsOre/plannedPositions)+1)*60n-1n)/BigInt(duration)):null;
+ const candidate=Math.min(upper,requestedWageOrePerHour,maxFundedWageOrePerHour??upper);
+ const proposedWageOrePerHour=plannedPositions&&capacity>0&&candidate>=lower&&candidate>=reservationWageOrePerHour?Math.max(lower,candidate):null;
+ return {synthetic:true,authority:'proposal-only',minute:w.minute,businessId,jobId,currentWageOrePerHour:current,purchasingPowerTargetOrePerHour,requestedWageOrePerHour,competitorWageOrePerHour,qualifiedApplicants:qualified.sort(cmp),incumbents:incumbents.sort(cmp),rivals,capacity,openPositions,plannedPositions,availableOre,otherBlockCostOre,maxFundedWageOrePerHour,proposedWageOrePerHour,workerTargetMet:proposedWageOrePerHour!==null&&proposedWageOrePerHour>=requestedWageOrePerHour,changesExistingContracts:false,scope:'Explicit price-index and reservation-wage scenario; one-block financing, no binding offer or wage change'};
+}
+function jobCapacityForNegotiation(s,j,day){
+ if(day<j.opensDay)return 0;
+ return (s.career.catalog.marketChanges??[]).filter(x=>x.jobId===j.id&&x.day<=day).sort((a,b)=>a.day-b.day).at(-1)?.positions??j.positions;
+}
+function negotiationExistingBlockCost(s,h,excludedJob){
+ const w=s.calendar,block=j=>Math.floor(j.wageOrePerHour*w.catalog[j.eventId].durationMinutes/60)+(materialTerms(w,w.catalog[j.eventId])?.costOre??0);
+ let cost=0;
+ for(const a of Object.values(s.career.actors)){
+  const j=s.career.catalog.jobs.find(j=>j.id===a.jobId);
+  if(j&&j.id!==excludedJob&&w.catalog[j.eventId].businessEmployment?.businessId===h.businessId)cost+=block(j);
+ }
+ for(const a of s.businessEmployees??[])if(a.businessId===h.businessId)cost+=block(a.work);
+ if(!int(cost))throw Error('Unsafe existing wage commitments');return cost;
+}

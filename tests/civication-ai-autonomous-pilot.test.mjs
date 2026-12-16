@@ -4372,3 +4372,30 @@ test('9D-51D5 rejects invalid basket, unequal periods, changed historical prices
  const bad=structuredClone(c);bad.calendar.retailPriceHistory[0].publishedMinute=10439;bad.calendar.retailPriceHistory[0].effectiveMinute=10440;
  assert.throws(()=>retailPurchasingPowerReview(a,b,bad,purchasingBasket));
 });
+
+import {businessWageNegotiationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+const wageNegotiationTerms={synthetic:true,businessId:'career-store',jobId:'retail-job',minimumWageOrePerHour:10000,maximumWageOrePerHour:16000,stepBps:1000,priceIndexBps:10500,reservationWageOrePerHour:12000};
+test('9D-51E1 certified applicants and price rise generate bounded funded wage proposal without changing contracts',()=>{
+ const s=advanceTo(businessCareerFixture(4,c=>{c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=100000;}),8640),before=JSON.stringify(s),r=businessWageNegotiationReview(s,wageNegotiationTerms);
+ assert.equal(r.qualifiedApplicants.length,4);assert.equal(r.plannedPositions,4);assert.equal(r.currentWageOrePerHour,12000);
+ assert.equal(r.purchasingPowerTargetOrePerHour,12600);assert.equal(r.proposedWageOrePerHour,12600);assert.equal(r.workerTargetMet,true);
+ assert.equal(JSON.stringify(s),before);assert.deepEqual(businessWageNegotiationReview(JSON.parse(before),wageNegotiationTerms),r);
+ const t=advanceTo(s,10080);assert.equal(businessEconomyReview(t,'career-store').payroll.paidWageOre,48000);
+});
+test('9D-51E1 one-block finance and reservation wage reject unaffordable agreement',()=>{
+ const s=advanceTo(businessCareerFixture(4,c=>{c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=27000;}),8640);
+ const r=businessWageNegotiationReview(s,wageNegotiationTerms);assert.equal(r.plannedPositions,4);assert.equal(r.proposedWageOrePerHour,null);
+ assert.equal(r.workerTargetMet,false);assert.equal(r.changesExistingContracts,false);
+});
+test('9D-51E1 wage adjustment cap and qualifications are independent of desired nominal wage',()=>{
+ const s=advanceTo(businessCareerFixture(4,(c,p)=>{c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=100000;p['npc:0'].interests=[];}),8640);
+ const r=businessWageNegotiationReview(s,{...wageNegotiationTerms,priceIndexBps:12000});
+ assert.equal(r.qualifiedApplicants.length,3);assert.equal(r.requestedWageOrePerHour,14400);assert.equal(r.proposedWageOrePerHour,13200);assert.equal(r.workerTargetMet,false);
+ assert.throws(()=>businessWageNegotiationReview(s,{...wageNegotiationTerms,stepBps:2001}));
+});
+test('9D-51E1 108 certified participants retain unchanged contracts during wage review',()=>{
+ const s=advanceTo(businessCareerFixture(108,(c,_p,k)=>{k.jobs[0].positions=54;c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=2000000;}),8640);
+ const r=businessWageNegotiationReview(s,wageNegotiationTerms);
+ assert.equal(r.qualifiedApplicants.length,108);assert.equal(r.plannedPositions,54);assert.equal(r.proposedWageOrePerHour,12600);
+ assert.equal(s.career.hires.length,0);assert.ok(Object.keys(s.profiles).every(id=>reconcileEconomy(s,id).ok));
+});
