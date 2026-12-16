@@ -5,7 +5,8 @@ export function replayOperatingCash(h,events){
  if(!q||!int(h.openingCashOre)||!int(q.cashReserveOre)||!Array.isArray(events))throw Error('Invalid operating account');
  let receiptsOre=0,payoutOre=0,reservedPayoutOre=0,acquired=0,reservedWageOre=0,earnedWageOre=0,paidWageOre=0,materialReservedOre=0,materialPaidOre=0,wholesaleReceiptsOre=0,consumedUnits=0;
  let freightReservedOre=0,freightPaidOre=0,freightReceivedOre=0;
- const freightRefs=new Map(),freightCredits=new Set();
+ const freightRefs=new Map(),freightCredits=new Set(),capitalRefs=new Set();
+ let contributedCapitalOre=0;
  events=[...events].sort((a,b)=>a.minute-b.minute||a.order-b.order);
  let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
  for(const e of events){
@@ -27,6 +28,11 @@ export function replayOperatingCash(h,events){
    if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||freightCredits.has(e.ref))throw Error('Invalid or duplicate freight receipt');
    freightCredits.add(e.ref);balanceOre+=e.amount;freightReceivedOre+=e.amount;
   }
+  else if(e.kind==='capital-credit'){
+   if(!int(e.amount)||e.amount===0||typeof e.ref!=='string'||capitalRefs.has(e.ref))throw Error('Invalid or duplicate capital contribution');
+   capitalRefs.add(e.ref);balanceOre+=e.amount;contributedCapitalOre+=e.amount;
+   if(!int(contributedCapitalOre))throw Error('Unsafe contributed capital');
+  }
   else if(e.kind==='material-pay'){balanceOre-=e.amount;materialReservedOre-=e.amount;materialPaidOre+=e.amount;consumedUnits+=e.units;}
   else if(e.kind==='wage-earned'){earnedWageOre+=e.amount;continue;}
   else if(e.kind==='wage-pay'){balanceOre-=e.amount;reservedWageOre-=e.amount;paidWageOre+=e.amount;}
@@ -38,5 +44,5 @@ export function replayOperatingCash(h,events){
  }
  const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
 
- return {receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
+ return {...(capitalRefs.size?{contributedCapitalOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
 }
