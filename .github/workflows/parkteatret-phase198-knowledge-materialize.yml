@@ -18,13 +18,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts
-      - name: Generate against checked-out branch and validate reproducibility
+      - name: Materialize with bounded fast-forward retry and full integrity gate
+        shell: bash
         run: |
-          npm run knowledge:canonical:write
-          npm run knowledge:canonical:check
-      - name: Verify strictly additive materialization
-        run: |
+          set -euo pipefail
+          branch=production/parkteatret-recovery-20261215
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin "refs/heads/$branch"
+            git reset --hard FETCH_HEAD
+            base=$(git rev-parse HEAD)
+            npm ci --ignore-scripts
+            npm run knowledge:canonical:write
+            npm run knowledge:canonical:check
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
@@ -81,11 +88,16 @@ jobs:
           assert.ok(changed.every(x=>allowed.has(x)),JSON.stringify(changed));
           console.log(JSON.stringify({before:old.size,after:now.size,added:added.length,preserved:old.size,changed}));
           NODE
-      - name: Commit only approved generated files; never force push
-        run: |
-          git add data/knowledge/knowledge_units.generated.json reports/knowledge-id-backfill.json reports/place-production/parkteatret-phase193-knowledge-links.json
-          if git diff --cached --quiet; then echo "Already materialized"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Parkteatret: materialize verified canonical Knowledge units"
-          git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215
+            git add data/knowledge/knowledge_units.generated.json reports/knowledge-id-backfill.json reports/place-production/parkteatret-phase193-knowledge-links.json
+            if git diff --cached --quiet; then echo "Already materialized"; exit 0; fi
+            git commit -m "Parkteatret: materialize verified canonical Knowledge units"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            git fetch --no-tags origin "refs/heads/$branch"
+            if [ "$(git rev-parse FETCH_HEAD)" = "$base" ]; then
+              echo "Push rejected without remote advancement; stop for permission or policy review"
+              exit 1
+            fi
+            echo "Remote branch advanced; regenerate and revalidate from latest snapshot"
+          done
+          echo "Branch continued advancing; no force push performed"
+          exit 1
