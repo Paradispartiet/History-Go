@@ -619,7 +619,7 @@ const faunaFactProfiles={
   "emne_fauna_ulkekutling": {
     "latin": "Lebetus scorpioides",
     "size": "Sjelden over 4 cm",
-    "distribution": "Fra Den engelske kanal til Island og Vest-Norge; trolig vanlig nord til Lofoten. Utbredelsen er ufullstendig kjent.",
+    "distribution": "Fra Den engelske kanal til Island og Vest-Norge; trolig vanlig nord til Lofoten. Lever på 30–375 m dyp; utbredelsen er ufullstendig kjent.",
     "biologySource": "https://snl.no/ulkekutling",
     "distributionSource": "https://snl.no/ulkekutling",
     "sourceLabel": "Store norske leksikon"
@@ -627,7 +627,7 @@ const faunaFactProfiles={
   "emne_fauna_vanlig_floyfisk": {
     "latin": "Callionymus lyra",
     "size": "Hann opptil 30 cm; hunn mindre",
-    "distribution": "Fra Lofoten til Marokko og Azorene, også Middelhavet og Svartehavet.",
+    "distribution": "Fra Lofoten til Marokko og Azorene, også Middelhavet og Svartehavet; fra strandsonen til 400 m dyp, særlig 20–100 m.",
     "biologySource": "https://snl.no/vanlig_fl%C3%B8yfisk",
     "distributionSource": "https://snl.no/vanlig_fl%C3%B8yfisk",
     "sourceLabel": "Store norske leksikon"
@@ -643,7 +643,7 @@ const faunaFactProfiles={
   "emne_fauna_flekket_floyfisk": {
     "latin": "Callionymus maculatus",
     "size": "Hann rundt 15 cm; hunn opptil 11 cm",
-    "distribution": "Fra Middelhavet til Trøndelag og Island; sand- og mudderbunn.",
+    "distribution": "Fra Middelhavet til Trøndelag og Island; sand- og mudderbunn på 70–300 m.",
     "diet": "Virvelløse bunndyr.",
     "biologySource": "https://snl.no/flekket_fl%C3%B8yfisk",
     "distributionSource": "https://snl.no/flekket_fl%C3%B8yfisk",
@@ -661,7 +661,7 @@ const faunaFactProfiles={
     "latin": "Centrolabrus exoletus",
     "size": "Opptil 18 cm",
     "lifespan": "Opptil 8 år",
-    "distribution": "Europeisk kyst fra Portugal til Norge, sparsomt nord til rundt 64° N.",
+    "distribution": "Europeisk kyst fra Portugal til Norge, sparsomt nord til rundt 64° N; også påvist ved Grønland.",
     "biologySource": "https://snl.no/gressgylt",
     "distributionSource": "https://snl.no/gressgylt",
     "sourceLabel": "Store norske leksikon"
@@ -669,7 +669,7 @@ const faunaFactProfiles={
   "emne_fauna_orekyt": {
     "latin": "Phoxinus phoxinus",
     "size": "Vanligvis 8–10 cm; opptil 12 cm",
-    "distribution": "Europa og Nord-Asia; naturlig i deler av Norge, men menneskeskapt spredning har utvidet området.",
+    "distribution": "Europa og Nord-Asia; naturlig blant annet på Østlandet og i deler av Trøndelag og Nord-Norge. Menneskeskapt spredning har ført arten til alle norske fylker.",
     "diet": "Insektlarver og krepsdyr.",
     "biologySource": "https://snl.no/%C3%B8rekyt",
     "distributionSource": "https://snl.no/%C3%B8rekyt",
