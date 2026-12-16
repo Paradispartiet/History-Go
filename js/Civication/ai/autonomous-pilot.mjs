@@ -755,6 +755,7 @@ function initializeBusinesses(s,initial=false){
  if(contracts.some(h=>h.operations)){if(initial)s.calendar.businessStartedMinute=s.businessStartedMinute;if(s.calendar.businessStartedMinute!==s.businessStartedMinute)throw Error('Changed operating start');}
  if(contracts.some(h=>h.operations)&&(!int(s.businessStartedMinute)||s.businessStartedMinute>s.calendar.minute))throw Error('Invalid business operating history');
  if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
+ validateBusinessWageOffers(s,contracts);
  validateBusinessWageAgreements(s,contracts);
  validateBusinessFormations(s,contracts);
  validateBusinessCapital(s,contracts);
@@ -1274,8 +1275,9 @@ function fundedVacancies(s,job,free){
   if(j&&s.calendar.catalog[j.eventId].businessEmployment?.businessId===q.businessId)occupied+=block(j,id);
  }
  for(const a of s.businessEmployees??[])if(a.businessId===q.businessId)occupied+=block(a.work,a.actorId);
- const funded=Math.min(free,Math.max(0,Math.floor((cash.availableOre-occupied)/block(job))));
- (s.career.fundingHistory??=[]).push({day:Math.floor(s.calendar.minute/1440),jobId:job.id,businessId:q.businessId,openPositions:free,fundedPositions:funded,availableOre:cash.availableOre,existingBlockCostOre:occupied,blockCostOre:block(job)});
+ const offered=advertisedBusinessWage(s,job),blockCost=Math.floor(offered*e.durationMinutes/60)+(materialTerms(s.calendar,e)?.costOre??0);
+ const funded=Math.min(free,Math.max(0,Math.floor((cash.availableOre-occupied)/blockCost)));
+ (s.career.fundingHistory??=[]).push({day:Math.floor(s.calendar.minute/1440),jobId:job.id,businessId:q.businessId,openPositions:free,fundedPositions:funded,availableOre:cash.availableOre,existingBlockCostOre:occupied,blockCostOre:blockCost});
  return funded;
 }
 export function businessLaborReview(s,businessId){
@@ -1422,7 +1424,7 @@ export function pilotFreightReview(s){
 function choose(s){
  settleWindDownEmployment(s);
  planPilotFreight(s);
- runLaborMarket(s,fundedVacancies);
+ runLaborMarket(s,fundedVacancies,advertisedBusinessWage,acceptAdvertisedWage,mayApplyForBusinessWage);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
  planColleagueDinners(s);
  planStudy(s,STEP);
@@ -2440,7 +2442,8 @@ function validateBusinessWageAgreements(s,contracts){
  if(!rows.length)return;
  for(const q of rows){
   const h=contracts.find(h=>h.businessId===q?.businessId),e=h?.employmentEvents?.find(e=>e.eventId===q.eventId),j=s.career.catalog.jobs.find(j=>j.id===q?.jobId),a=s.career.actors[q?.actorId],key=JSON.stringify([q?.actorId,q?.eventId]);
-  if(q?.synthetic!==true||q.employerAccepted!==true||q.workerAccepted!==true||!e||e.production!==undefined||!j||j.eventId!==e.eventId||!a||!s.economy.accounts[q.actorId]||seen.has(key)||!int(q.publishedMinute)||q.publishedMinute<s.businessStartedMinute||q.publishedMinute>w.minute||!int(q.effectiveMinute)||q.effectiveMinute!==q.publishedMinute+1||q.baseWageOrePerHour!==j.wageOrePerHour||!int(q.wageOrePerHour)||q.wageOrePerHour<=q.baseWageOrePerHour||q.wageOrePerHour>Math.floor(q.baseWageOrePerHour*1.2)||!int(q.wageOrePerHour*e.durationMinutes)||!int(q.hireDay)||q.hireDay>Math.floor(q.publishedMinute/1440)||!s.career.hires.some(x=>x.actorId===q.actorId&&x.jobId===q.jobId&&x.day===q.hireDay))throw Error('Invalid business wage agreement');
+  if(q?.synthetic!==true||q.employerAccepted!==true||q.workerAccepted!==true||!e||e.production!==undefined||!j||j.eventId!==e.eventId||!a||!s.economy.accounts[q.actorId]||seen.has(key)||!int(q.publishedMinute)||q.publishedMinute<s.businessStartedMinute||q.publishedMinute>w.minute||!int(q.effectiveMinute)||q.effectiveMinute!==q.publishedMinute+(q.offerId?0:1)||q.baseWageOrePerHour!==j.wageOrePerHour||!int(q.wageOrePerHour)||q.wageOrePerHour<=q.baseWageOrePerHour||q.wageOrePerHour>Math.floor(q.baseWageOrePerHour*1.2)||!int(q.wageOrePerHour*e.durationMinutes)||!int(q.hireDay)||q.hireDay>Math.floor(q.publishedMinute/1440)||!s.career.hires.some(x=>x.actorId===q.actorId&&x.jobId===q.jobId&&x.day===q.hireDay))throw Error('Invalid business wage agreement');
+  if(q.offerId&&!((w.businessWageOffers??[]).some(o=>o.offerId===q.offerId&&o.jobId===q.jobId&&o.wageOrePerHour===q.wageOrePerHour&&o.effectiveMinute<=q.publishedMinute&&q.publishedMinute<o.expiresMinute&&q.hireDay*1440===q.publishedMinute)))throw Error('Invalid accepted advertised wage');
   seen.add(key);
  }
  const bookings=new Map(w.bookings.map(b=>[b.id,b]));
@@ -2470,4 +2473,50 @@ export function settleBusinessWageAgreements(s,{synthetic,employerAccepted,accep
   (w.businessWageAgreements??=[]).push({synthetic:true,employerAccepted:true,workerAccepted:true,actorId,businessId:h.businessId,jobId:j.id,eventId:e.id,hireDay:hire.day,publishedMinute:w.minute,effectiveMinute:w.minute+1,baseWageOrePerHour:j.wageOrePerHour,wageOrePerHour:rate});
  }
  validateBusinessWageAgreements(next,next.businessContracts);return next;
+}
+
+
+// 9D-51E3: finite-lived employer offers, accepted only at a funded hire.
+// Advertised rates do not alter incumbents' contracts or base catalogs.
+function validateBusinessWageOffers(s,contracts){
+ const w=s.calendar,rows=w.businessWageOffers??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore wage offer history');
+ for(const p of Object.values(s.profiles)){
+  const n=p.careerPolicy?.reservationWageOrePerHour;
+  if(n!==undefined&&(!int(n)||n<1||n>100000000))throw Error('Invalid worker reservation wage');
+ }
+ for(const q of rows){
+  const h=contracts.find(h=>h.businessId===q?.businessId),j=s.career.catalog.jobs.find(j=>j.id===q?.jobId),e=h?.employmentEvents?.find(e=>e.eventId===j?.eventId);
+  if(q?.synthetic!==true||q.employerAccepted!==true||typeof q.offerId!=='string'||!q.offerId.length||seen.has(q.offerId)||!e||e.production!==undefined||!int(q.publishedMinute)||q.publishedMinute<s.businessStartedMinute||q.publishedMinute>w.minute||q.effectiveMinute!==q.publishedMinute+1||!int(q.expiresMinute)||q.expiresMinute<=q.effectiveMinute||q.expiresMinute-q.effectiveMinute>30*1440||!int(q.wageOrePerHour)||q.wageOrePerHour<=j.wageOrePerHour||q.wageOrePerHour>Math.floor(j.wageOrePerHour*1.2)||!int(q.wageOrePerHour*e.durationMinutes))throw Error('Invalid advertised wage');
+  if(rows.some(o=>o!==q&&o.jobId===q.jobId&&o.effectiveMinute<q.expiresMinute&&q.effectiveMinute<o.expiresMinute))throw Error('Overlapping advertised wages');
+  seen.add(q.offerId);
+ }
+}
+function activeBusinessWageOffer(s,j){
+ return (s.calendar.businessWageOffers??[]).find(o=>o.jobId===j.id&&o.effectiveMinute<=s.calendar.minute&&s.calendar.minute<o.expiresMinute);
+}
+function advertisedBusinessWage(s,j){return activeBusinessWageOffer(s,j)?.wageOrePerHour??j.wageOrePerHour;}
+function mayApplyForBusinessWage(s,j,id){
+ // Rehiring into a previously supplemented role needs explicit new terms.
+ return !(s.calendar.businessWageAgreements??[]).some(q=>q.actorId===id&&q.eventId===j.eventId);
+}
+function acceptAdvertisedWage(s,j,id,offered){
+ const o=activeBusinessWageOffer(s,j);
+ if(!o)return;
+ const rows=s.calendar.businessWageAgreements??[],prior=rows.find(q=>q.actorId===id&&q.eventId===j.eventId);
+ // First-generation standing supplements cannot be replaced implicitly.
+ if(prior)throw Error('Existing standing wage requires separate rehire negotiation');
+ if(offered!==o.wageOrePerHour)throw Error('Changed advertised wage at hire');
+ (s.calendar.businessWageAgreements??=[]).push({synthetic:true,employerAccepted:true,workerAccepted:true,actorId:id,businessId:o.businessId,jobId:j.id,eventId:j.eventId,hireDay:Math.floor(s.calendar.minute/1440),publishedMinute:s.calendar.minute,effectiveMinute:s.calendar.minute,baseWageOrePerHour:j.wageOrePerHour,wageOrePerHour:offered,offerId:o.offerId});
+}
+export function publishBusinessWageOffer(s,{synthetic,employerAccepted,offerId,validDays=7,terms}={}){
+ validate(s);
+ if(synthetic!==true||employerAccepted!==true||typeof offerId!=='string'||!offerId.length||!int(validDays)||validDays<1||validDays>30||s.calendar.archive)throw Error('Invalid wage offer consent');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,r=businessWageNegotiationReview(next,terms),j=next.career.catalog.jobs.find(j=>j.id===r.jobId),e=w.catalog[j.eventId],rate=r.proposedWageOrePerHour;
+ if(e.businessEmployment.production!==undefined||!r.openPositions||rate===null||rate<=j.wageOrePerHour)throw Error('No funded higher vacancy offer');
+ const existing=negotiationExistingBlockCost(next,next.businessContracts.find(h=>h.businessId===r.businessId),null);
+ if(r.availableOre-existing<Math.floor(rate*e.durationMinutes/60))throw Error('No funded vacancy at offered wage');
+ (w.businessWageOffers??=[]).push({synthetic:true,employerAccepted:true,offerId,businessId:r.businessId,jobId:r.jobId,publishedMinute:w.minute,effectiveMinute:w.minute+1,expiresMinute:w.minute+1+validDays*1440,wageOrePerHour:rate});
+ validateBusinessWageOffers(next,next.businessContracts);return next;
 }

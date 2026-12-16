@@ -1,5 +1,5 @@
 // 8G-2: synthetic education and labor market. No external employment actions.
-import {reserve} from './calendar-engine.mjs';
+import {reserve,employmentWageAt} from './calendar-engine.mjs';
 import {effectiveInterests} from './social-psychology.mjs';
 const DAY=1440, own=(o,k)=>Object.prototype.hasOwnProperty.call(o??{},k),int=n=>Number.isSafeInteger(n)&&n>=0,cmp=(a,b)=>a<b?-1:a>b?1:0;
 const str=x=>typeof x==='string'&&x.length>0;
@@ -57,7 +57,7 @@ export function jobCapacity(c,job,day){
  const changes=(c.catalog.marketChanges??[]).filter(x=>x.jobId===job.id&&x.day<=day).sort((a,b)=>a.day-b.day);
  return changes.at(-1)?.positions??job.positions;
 }
-export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free){
+export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free,offerRate=(_s,j)=>j.wageOrePerHour,onHire=()=>{},mayApply=()=>true){
  const now=s.calendar.minute,day=Math.floor(now/DAY),c=s.career;
  if(now%DAY!==0||c.lastMarketDay===day)return;
  c.lastMarketDay=day;
@@ -77,7 +77,8 @@ export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free){
    s.calendar.agents[id].memory.push({eventId:JSON.stringify(['job-loss',job.id,id,day]),minute:now,kind:'job-loss',jobId:job.id,outcome:'completed'});
   }
  }
- const jobs=c.catalog.jobs.filter(j=>j.opensDay<=day).sort((a,b)=>b.wageOrePerHour-a.wageOrePerHour||cmp(a.id,b.id));
+ const rate=j=>offerRate(s,j);
+ const jobs=c.catalog.jobs.filter(j=>j.opensDay<=day).sort((a,b)=>rate(b)-rate(a)||cmp(a.id,b.id));
  const moved=new Set();
  for(const job of jobs){
   let free=jobCapacity(c,job,day)-Object.values(c.actors).filter(a=>a.jobId===job.id).length;
@@ -86,9 +87,10 @@ export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free){
   check(int(funded)&&funded<=free,'Invalid funded vacancy count');
   free=funded;
   if(free===0)continue;
+  const offered=rate(job);
   const applicants=Object.keys(c.actors).filter(id=>{
    const a=c.actors[id],p=s.profiles[id],old=c.catalog.jobs.find(j=>j.id===a.jobId);
-   return !moved.has(id)&&available(s,id)&&effectiveInterests(p).includes(job.topicId)&&has(a,job.requires)&&(!old||job.wageOrePerHour>old.wageOrePerHour);
+   return !moved.has(id)&&mayApply(s,job,id)&&available(s,id)&&effectiveInterests(p).includes(job.topicId)&&has(a,job.requires)&&(!old||offered>employmentWageAt(s.calendar,old.eventId,id,now,old.wageOrePerHour))&&offered>=(p.careerPolicy.reservationWageOrePerHour??0);
   }).sort((x,y)=>c.actors[y].certificates.length-c.actors[x].certificates.length||s.profiles[y].careerPolicy.aptitude-s.profiles[x].careerPolicy.aptitude||cmp(x,y));
   for(const id of applicants){
    const a=c.actors[id],p=s.profiles[id];
@@ -97,6 +99,7 @@ export function runLaborMarket(s,hiringCapacity=(_s,_job,free)=>free){
    const previous=a.jobId;a.jobId=job.id;free--;moved.add(id);
    p.economyPolicy.work={eventId:job.eventId,wageOrePerHour:job.wageOrePerHour,weekdays:[...job.weekdays],startMinute:job.startMinute,endMinute:job.endMinute};
    c.hires.push({actorId:id,jobId:job.id,previousJobId:previous,day,wageOrePerHour:job.wageOrePerHour});
+   onHire(s,job,id,offered);
    s.calendar.agents[id].memory.push({eventId:JSON.stringify(['hire',job.id,id,day]),minute:now,kind:previous?'promotion':'employment',jobId:job.id,outcome:'completed'});
   }
  }

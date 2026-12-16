@@ -3972,7 +3972,7 @@ test('9D-50X closed estate realizes historical equity acquisition costs as losse
 });
 
 import {businessRecoveryReview} from '../js/Civication/ai/autonomous-pilot.mjs';
-function recoveryFixture(count=4,positions=2,opensDay=9){
+function recoveryFixture(count=4,positions=2,opensDay=9,mutate=()=>{}){
  return businessCareerFixture(count,(c,p,k)=>{
   c.catalog['recovery-stock']=structuredClone(c.catalog['used-stock']);
   c.catalog['recovery-stock'].id='recovery-stock';
@@ -3980,6 +3980,7 @@ function recoveryFixture(count=4,positions=2,opensDay=9){
   b.id='recovery-store';b.openingCashOre=count*30000;b.operations.rentOre=500;
   c.catalog['recovery-work']={...structuredClone(c.catalog['retail-work']),id:'recovery-work',businessEmployment:{synthetic:true,businessId:'recovery-store',wageOrePerHour:13000}};
   k.jobs.push({...structuredClone(k.jobs[0]),id:'recovery-job',eventId:'recovery-work',positions,opensDay,wageOrePerHour:13000});
+  mutate(c,p,k);
  });
 }
 test('9D-50Y workers move to distinct funded employers after controlled wind-down',()=>{
@@ -4425,4 +4426,38 @@ test('9D-51E2 rejects absent consent, duplicate agreements, nonincumbents and al
  assert.throws(()=>settleBusinessWageAgreements(b,acceptedWages(['npc:0'])));
  const t=advanceTo(b,9001);t.economy.accounts['npc:0'].reservations[0].wageOre++;
  assert.throws(()=>advanceTo(t,9002));
+});
+
+import {publishBusinessWageOffer} from '../js/Civication/ai/autonomous-pilot.mjs';
+const competitionOfferTerms={...wageNegotiationTerms,businessId:'recovery-store',jobId:'recovery-job',priceIndexBps:11000,maximumWageOrePerHour:18000};
+const vacancyOffer=(terms=competitionOfferTerms)=>({synthetic:true,employerAccepted:true,offerId:'recovery-offer-1',terms});
+test('9D-51E3 funded advertised wages attract qualified workers without overwriting existing payroll',()=>{
+ const a=advanceTo(recoveryFixture(4,2,7,(c)=>{c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=200000;}),10080);
+ for(const p of Object.values(a.profiles))p.careerPolicy.reservationWageOrePerHour=14000;
+ const b=publishBusinessWageOffer(a,vacancyOffer()),c=advanceTo(b,20160);
+ assert.equal(b.calendar.businessWageOffers[0].wageOrePerHour,14300);
+ assert.equal(c.career.hires.filter(h=>h.jobId==='recovery-job').length,2);
+ assert.equal(c.calendar.businessWageAgreements.filter(x=>x.offerId==='recovery-offer-1').length,2);
+ assert.equal(businessEconomyReview(c,'career-store').payroll.paidWageOre,72000);
+ assert.equal(businessEconomyReview(c,'recovery-store').payroll.paidWageOre,28600);
+ assert.ok(businessEconomyReview(c,'career-store').ok&&businessEconomyReview(c,'recovery-store').ok);
+ assert.ok(Object.keys(c.profiles).every(id=>reconcileEconomy(c,id).ok));
+});
+test('9D-51E3 higher individual reservation wage prevents an otherwise eligible hire',()=>{
+ const a=advanceTo(recoveryFixture(4,2,7),10080);
+ for(const p of Object.values(a.profiles))p.careerPolicy.reservationWageOrePerHour=15000;
+ const b=publishBusinessWageOffer(a,vacancyOffer()),c=advanceTo(b,20160);
+ assert.equal(c.career.hires.filter(h=>h.jobId==='recovery-job').length,0);
+ assert.equal(businessEconomyReview(c,'recovery-store').payroll.paidWageOre,0);
+});
+test('9D-51E3 existing individual wage is respected in job comparison and offers cannot overlap',()=>{
+ const a=advanceTo(recoveryFixture(4,2,7,c=>{c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=200000;}),8641),b=settleBusinessWageAgreements(a,acceptedWages(['npc:0','npc:1'],{...wageNegotiationTerms,stepBps:2000,priceIndexBps:12000}));
+ const c=advanceTo(b,10080);
+ for(const id of ['npc:2','npc:3'])c.profiles[id].careerPolicy.reservationWageOrePerHour=14000;
+ const d=publishBusinessWageOffer(c,vacancyOffer());
+ assert.throws(()=>publishBusinessWageOffer(d,{...vacancyOffer(),offerId:'overlap'}));
+ const t=advanceTo(d,20160);
+ assert.equal(t.career.actors['npc:0'].jobId,'retail-job');assert.equal(t.career.actors['npc:1'].jobId,'retail-job');
+ assert.equal(t.career.actors['npc:2'].jobId,'recovery-job');assert.equal(t.career.actors['npc:3'].jobId,'recovery-job');
+ assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
 });
