@@ -529,3 +529,33 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_gapeflyndre.latin,"Hippoglossoides platessoides");
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_gapeflyndre.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/22381"});
  });
+
+ test("redlist extension three preserves official Norwegian assessments",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_rodspette.latin,"Pleuronectes platessa");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_rodspette.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/10436"});
+ assert.equal(p.emne_fauna_sei.latin,"Pollachius virens");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_sei.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/29106"});
+ assert.equal(p.emne_fauna_bergnebb.latin,"Ctenolabrus rupestris");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_bergnebb.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/14070"});
+ assert.equal(p.emne_fauna_gronngylt.latin,"Symphodus melops");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_gronngylt.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/6180"});
+ assert.equal(p.emne_fauna_slettvar.latin,"Scophthalmus rhombus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_slettvar.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/20657"});
+ assert.equal(p.emne_fauna_berggylt.latin,"Labrus bergylta");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_berggylt.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/29377"});
+ assert.equal(p.emne_fauna_karuss.latin,"Carassius carassius");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_karuss.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/9374"});
+ assert.equal(p.emne_fauna_krokle.latin,"Osmerus eperlanus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_krokle.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/9165"});
+ assert.equal(p.emne_fauna_lake.latin,"Lota lota");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_lake.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/27864"});
+ assert.equal(p.emne_fauna_bergkutling.latin,"Pomatoschistus pictus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_bergkutling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/19646"});
+ assert.equal(p.emne_fauna_breiflabb.latin,"Lophius piscatorius");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_breiflabb.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/13842"});
+ assert.equal(p.emne_fauna_glattsil.latin,"Gymnammodytes semisquamatus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_glattsil.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/5697"});
+ });
