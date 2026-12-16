@@ -5,7 +5,7 @@ const DAY=1440, own=(o,k)=>Object.prototype.hasOwnProperty.call(o??{},k),int=n=>
 const str=x=>typeof x==='string'&&x.length>0;
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
 function eligibleProfile(p){return p?.careerPolicy?.enabled===true;}
-function validateCatalog(calendar,c){
+export function validateCareerCatalog(calendar,c){
  check(c&&Array.isArray(c.courses)&&Array.isArray(c.jobs),'Invalid career catalog');
  const ids=new Set(),certs=new Set();
  for(const q of c.courses){
@@ -29,7 +29,7 @@ export function initializeCareer(s,catalog=null){
  if(s.career)return;
  const active=Object.entries(s.profiles).filter(([,p])=>eligibleProfile(p));
  if(!active.length){s.career={version:1,catalog:{courses:[],jobs:[]},actors:{},lastMarketDay:-1,hires:[],losses:[],marketHistory:[]};return;}
- check(s.synthetic===true,'Synthetic career only');validateCatalog(s.calendar,catalog);
+ check(s.synthetic===true,'Synthetic career only');validateCareerCatalog(s.calendar,catalog);
  const actors={};
  for(const [id,p] of active){
   check(own(s.economy.accounts,id)&&p.economyPolicy.work==null,'Career pilot requires initially unassigned household account');
