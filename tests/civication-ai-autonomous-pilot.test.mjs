@@ -3564,3 +3564,46 @@ test('9D-50O unreconciled personal cash or altered equity records block wealth c
  a.calendar.agents['npc:0'].balanceOre++;assert.throws(()=>societyWealthReview(a));
  b.calendar.businessShareTrades[0].units++;assert.throws(()=>societyWealthReview(b));
 });
+
+import {runInvestmentMarket} from '../js/Civication/ai/society-metrics.mjs';
+const investorRule=(actorId='npc:1',overrides={})=>({synthetic:true,actorId,enabled:true,savingsGoalOre:5000,maxWeeklySpendOre:20000,maxSinglePurchaseOre:15000,maxExposureBps:6000,maxUnitPriceBps:10000,preferredBusinessIds:['reuse-store'],allowUnpriced:true,...overrides});
+const investorOffer=(overrides={})=>({synthetic:true,offerId:'offer1',businessId:'reuse-store',sellerId:'npc:0',units:15000,priceOre:10000,minRetainedUnits:10000,validThroughMinute:10080,sellerAccepted:true,...overrides});
+test('9D-50P opted-in investor settles trade with conserved cash and savings',()=>{
+ const s=advancePilot(dividendFixture(),10080),before=JSON.stringify(s),r=runInvestmentMarket(s,[investorRule()],[investorOffer()]);
+ assert.equal(r.results[0].status,'settled');assert.equal(r.results[0].buyerId,'npc:1');assert.equal(r.cashConserved,true);
+ assert.equal(r.investors[0].weekRemainingOre,10000);assert.equal(businessOwnershipReview(r.state,'reuse-store').owners[1].units,30000);
+ assert.ok(r.state.calendar.agents['npc:1'].balanceOre>=r.investors[0].protectedOre);assert.equal(JSON.stringify(s),before);
+});
+test('9D-50P savings goal, exposure, price, budget and opt-in independently prevent purchase',()=>{
+ const s=advancePilot(dividendFixture(),10080);
+ for(const change of [{savingsGoalOre:1000000},{maxExposureBps:1},{maxUnitPriceBps:100},{maxWeeklySpendOre:9999},{maxSinglePurchaseOre:9999},{enabled:false},{preferredBusinessIds:[]},{allowUnpriced:false}]){
+  const r=runInvestmentMarket(s,[investorRule('npc:1',change)],[investorOffer()]);
+  assert.equal(r.results[0].status,'unfilled');assert.equal(JSON.stringify(r.state),JSON.stringify(s));
+ }
+});
+test('9D-50P seller consent, expiry and retained units gate the market',()=>{
+ const s=advancePilot(dividendFixture(),10080);
+ for(const change of [{sellerAccepted:false},{validThroughMinute:10079},{minRetainedUnits:16000}]){
+  const r=runInvestmentMarket(s,[investorRule()],[investorOffer(change)]);assert.equal(r.results[0].status,'unfilled');
+ }
+});
+test('9D-50P deterministic matching prefers lower existing exposure and prevents repeat fills',()=>{
+ const s=advancePilot(dividendFixture(),10080),p=[investorRule('npc:1'),investorRule('npc:2')],o=[investorOffer(),investorOffer({offerId:'offer2'})];
+ const a=runInvestmentMarket(s,p,o),b=runInvestmentMarket(s,[...p].reverse(),[...o].reverse());
+ assert.equal(a.results[0].buyerId,'npc:2');assert.equal(a.results[1].reason,'ownership-minute-occupied');
+ assert.deepEqual(a.results,b.results);assert.deepEqual(a.state,b.state);
+ const again=runInvestmentMarket(a.state,p,o);assert.ok(again.results.every(x=>x.status==='unfilled'));
+});
+test('9D-50P existing weekly purchases reduce subsequent budget and fresh price permits opted-in buyer',()=>{
+ const s=runInvestmentMarket(advancePilot(dividendFixture(),10080),[investorRule()],[investorOffer()]).state;
+ const t=advancePilot(s,10081),offer=investorOffer({offerId:'offer2',units:5000,priceOre:4000,minRetainedUnits:5000,validThroughMinute:10081});
+ const blocked=runInvestmentMarket(t,[investorRule('npc:1',{maxWeeklySpendOre:13000,allowUnpriced:false})],[offer]);
+ assert.equal(blocked.results[0].status,'unfilled');
+ const r=runInvestmentMarket(t,[investorRule('npc:1',{maxWeeklySpendOre:14000,allowUnpriced:false})],[offer]);
+ assert.equal(r.results[0].status,'settled');assert.equal(r.investors[0].weekRemainingOre,0);
+});
+test('9D-50P duplicate policies and offers are rejected before settlement',()=>{
+ const s=advancePilot(dividendFixture(),10080);
+ assert.throws(()=>runInvestmentMarket(s,[investorRule(),investorRule()],[investorOffer()]));
+ assert.throws(()=>runInvestmentMarket(s,[investorRule()],[investorOffer(),investorOffer()]));
+});
