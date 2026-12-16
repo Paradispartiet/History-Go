@@ -222,3 +222,14 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_slettvar.biologySource,"https://snl.no/slettvar");
  assert.equal(p.emne_fauna_bergnebb.distributionSource,"https://snl.no/bergnebb");
  });
+
+ test("source review pulse six preserves geographic and feeding qualifications",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.match(p.emne_fauna_kolmule.distribution,/Atlanterhav og Middelhavet/);
+ assert.match(p.emne_fauna_kolmule.diet,/større individer.*mindre kolmuler/);
+ assert.match(p.emne_fauna_krokle.distribution,/Vegårvassdraget.*ferskvann og sjø/);
+ assert.equal(p.emne_fauna_kolmule.distributionSource,"https://snl.no/kolmule");
+ assert.equal(p.emne_fauna_krokle.distributionSource,"https://snl.no/kr%C3%B8kle");
+ });

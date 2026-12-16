@@ -447,7 +447,7 @@ const faunaFactProfiles={
   "emne_fauna_krokle": {
     "latin": "Osmerus eperlanus",
     "size": "Vandrende former opptil 35 cm; ferskvannsformer sjelden over 20 cm",
-    "distribution": "Innsjøer og store elver på Østlandet; enkelte bestander vandrer til sjøen.",
+    "distribution": "I Norge innsjøer og større elver på Østlandet, sørover til Vegårvassdraget; enkelte bestander vandrer mellom ferskvann og sjø.",
     "biologySource": "https://snl.no/kr%C3%B8kle",
     "distributionSource": "https://snl.no/kr%C3%B8kle",
     "sourceLabel": "Store norske leksikon"
@@ -801,8 +801,8 @@ const faunaFactProfiles={
   "emne_fauna_kolmule": {
     "latin": "Micromesistius poutassou",
     "size": "Sjelden over 50 cm eller 800 g",
-    "distribution": "Nordøst-Atlanteren, inkludert norske fjorder; særlig 100–600 m dyp.",
-    "diet": "Krill, amfipoder og småfisk.",
+    "distribution": "Nordlige Atlanterhav og Middelhavet; vanlig i norske fjorder, særlig på 100–600 m dyp.",
+    "diet": "Krill, amfipoder og småfisk; større individer spiser mer fisk, også mindre kolmuler.",
     "biologySource": "https://snl.no/kolmule",
     "distributionSource": "https://snl.no/kolmule",
     "sourceLabel": "Store norske leksikon"
