@@ -3970,3 +3970,56 @@ test('9D-50X closed estate realizes historical equity acquisition costs as losse
  assert.throws(()=>settleEstateStockSale(u,estateSale({saleId:'later'})));
  assert.deepEqual(societyWealthReview(JSON.parse(JSON.stringify(u))),r);
 });
+
+import {businessRecoveryReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+function recoveryFixture(count=4,positions=2,opensDay=9){
+ return businessCareerFixture(count,(c,p,k)=>{
+  c.catalog['recovery-stock']=structuredClone(c.catalog['used-stock']);
+  c.catalog['recovery-stock'].id='recovery-stock';
+  const b=c.catalog['recovery-stock'].outfitPurchase.secondhand.business;
+  b.id='recovery-store';b.openingCashOre=count*30000;b.operations.rentOre=500;
+  c.catalog['recovery-work']={...structuredClone(c.catalog['retail-work']),id:'recovery-work',businessEmployment:{synthetic:true,businessId:'recovery-store',wageOrePerHour:13000}};
+  k.jobs.push({...structuredClone(k.jobs[0]),id:'recovery-job',eventId:'recovery-work',positions,opensDay,wageOrePerHour:13000});
+ });
+}
+test('9D-50Y workers move to distinct funded employers after controlled wind-down',()=>{
+ const s=advanceTo(recoveryFixture(),11520),t=beginBusinessWindDown(s,windDownTerms()),r=businessRecoveryReview(t);
+ assert.equal(r.affected,4);assert.equal(r.reemployed,0);assert.equal(r.seekingWork,4);
+ const u=advanceTo(t,9*1440+1),v=businessRecoveryReview(u);
+ assert.equal(v.reemployed,2);assert.equal(v.seekingWork,2);
+ assert.ok(v.rows.filter(x=>x.status==='reemployed').every(x=>x.oldBusinessId==='career-store'&&x.businessId==='recovery-store'&&x.daysToReemployment===1&&x.certificates.includes('retail-cert')));
+ assert.equal(businessLaborReview(u,'career-store').jobs[0].employed.length,0);
+ assert.equal(businessLaborReview(u,'recovery-store').jobs[0].employed.length,2);
+ const end=advanceTo(u,20160),e=businessRecoveryReview(end);
+ assert.equal(e.rows.reduce((n,x)=>n+x.recoveryPaidOre,0),26000);
+ assert.equal(businessEconomyReview(end,'career-store').payroll.paidWageOre,48000);
+ assert.equal(businessEconomyReview(end,'recovery-store').payroll.paidWageOre,26000);
+ assert.ok(businessEconomyReview(end,'career-store').payrollOk&&businessEconomyReview(end,'recovery-store').payrollOk);
+ assert.ok(Object.keys(end.profiles).every(id=>reconcileEconomy(end,id).ok));
+});
+test('9D-50Y reemployment capacity scales and leaves no duplicate assignments',()=>{
+ const s=advanceTo(recoveryFixture(12,6),11520),t=beginBusinessWindDown(s,windDownTerms()),u=advanceTo(t,20160),r=businessRecoveryReview(u);
+ assert.equal(r.affected,12);assert.equal(r.reemployed,6);assert.equal(r.seekingWork,6);
+ assert.equal(r.rows.reduce((n,x)=>n+x.recoveryPaidOre,0),78000);
+ assert.equal(businessEconomyReview(u,'career-store').payroll.paidWageOre,144000);
+ assert.equal(businessEconomyReview(u,'recovery-store').payroll.paidWageOre,78000);
+ assert.equal(businessLaborReview(u,'career-store').jobs[0].employed.length,0);
+ assert.ok(Object.keys(u.profiles).every(id=>reconcileEconomy(u,id).ok));
+});
+test('9D-50Y reemployment preserves closed employer history across reload and repeated decisions',()=>{
+ const s=beginBusinessWindDown(advanceTo(recoveryFixture(),11520),windDownTerms());
+ const t=advanceTo(s,20160),u=advanceTo(JSON.parse(JSON.stringify(advanceTo(s,13000))),20160);
+ assert.deepEqual(businessRecoveryReview(t),businessRecoveryReview(u));
+ assert.deepEqual(businessLaborReview(t,'career-store'),businessLaborReview(u,'career-store'));
+ assert.deepEqual(businessLaborReview(t,'recovery-store'),businessLaborReview(u,'recovery-store'));
+ assert.equal(businessRecoveryReview(t).rows.length,4);
+ assert.equal(t.career.losses.filter(x=>x.reason==='business-wind-down').length,4);
+});
+test('9D-50Y historical payroll is attributed to the correct employer after a job change',()=>{
+ const s=advanceTo(recoveryFixture(4,2,7),10081),a=businessEconomyReview(s,'career-store'),b=businessEconomyReview(s,'recovery-store');
+ assert.equal(a.payroll.paidWageOre,48000);assert.equal(b.payroll.paidWageOre,0);
+ assert.equal(businessLaborReview(s,'recovery-store').jobs[0].employed.length,2);
+ assert.ok(a.payrollOk&&b.payrollOk);
+ const t=advanceTo(s,20160),x=businessEconomyReview(t,'career-store'),y=businessEconomyReview(t,'recovery-store');
+ assert.ok(x.payrollOk&&y.payrollOk);assert.equal(y.payroll.paidWageOre,26000);
+});
