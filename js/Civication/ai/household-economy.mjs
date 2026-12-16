@@ -229,7 +229,7 @@ function workWithLunch(s,id,w,e,limit,groceryEligible){
  return false;
 }
 
-export function planWork(s,limit=120,groceryEligible){
+export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false){
  const now=s.calendar.minute,minute=now%DAY,weekday=Math.floor(now/DAY)%7;
  const ids=Object.keys(s.economy.accounts).sort(cmp),offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -237,13 +237,14 @@ export function planWork(s,limit=120,groceryEligible){
   if(!w||!w.weekdays.includes(weekday)||(w.continuousShift!==true&&minute<w.startMinute)||minute>=w.endMinute||a.placeId===null||s.calendar.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status)))continue;
   const e=own(s.calendar.catalog,w.eventId)?s.calendar.catalog[w.eventId]:null;
   if(!e||e.kind!=='work'||e.priceOre!==0||!Number.isSafeInteger(e.durationMinutes)||e.durationMinutes<=0)continue;
-  if(w.lunchBreak!==undefined){workWithLunch(s,id,w,e,limit,groceryEligible);continue;}
+  if(w.lunchBreak!==undefined){if(e.businessEmployment===undefined)workWithLunch(s,id,w,e,limit,groceryEligible);continue;}
   const out=a.placeId===e.placeId?null:route(s.calendar,a,a.placeId,e.placeId),back=a.homeId===e.placeId?null:route(s.calendar,a,e.placeId,a.homeId);
   if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)continue;
   const start=now+(out?.minutes??0);
   if(start+e.durationMinutes>now-minute+w.endMinute||start+e.durationMinutes+(back?.minutes??0)>now+limit)continue;
   const wage=Math.floor(w.wageOrePerHour*e.durationMinutes/60);
   if(!money(wage)||!Number.isSafeInteger(w.wageOrePerHour*e.durationMinutes))throw Error('Unsafe wage');
+  if(e.businessEmployment!==undefined&&!businessFunding(s,id,e,wage))continue;
   const bookingId=JSON.stringify(['work8g',id,now]);
   const spec={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
   const result=reserve(s.calendar,{bookingId,eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:spec}});
