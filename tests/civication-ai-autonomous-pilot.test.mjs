@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {relationship,weeklyColleagueTraditions,colleagueLeisureNetwork,introductionNetwork,independentSocialNetwork,friendshipMaintenanceNetwork,maintenancePriority,familyNetwork} from '../js/Civication/ai/social-psychology.mjs';
 import {reconcileEconomy,sharedHousingReview,sharedFoodReview} from '../js/Civication/ai/household-economy.mjs';
 import {buildCalendar,reserve,cancel} from '../js/Civication/ai/calendar-engine.mjs';
-import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview} from '../js/Civication/ai/autonomous-pilot.mjs';
+import {startPilot,advancePilot,advanceFromGameClock,publicStatus,weeklyDinnerTraditions,gastronomicWeek,socialWeek,sharedPantryReview,householdWorkReview,householdNeedsReview,householdSupplyReview,personalCareReview,wardrobeReview,wardrobeShoppingReview,secondhandMarketReview,wardrobeDonationReview,wardrobeSaleReview} from '../js/Civication/ai/autonomous-pilot.mjs';
 function fixture(count=2){
  const places={home:{opening:[[0,168]]},park:{opening:[[0,168]]}};
  const routes=[{id:'out',from:'home',to:'park',mode:'walk',minutes:10,costOre:0},{id:'back',from:'park',to:'home',mode:'walk',minutes:15,costOre:0}];
@@ -2894,5 +2894,64 @@ test('9D-42B 54 donated outfits circulate to 54 buyers while total ownership and
  assert.equal(r.donated,54);assert.equal(r.sold,54);assert.equal(r.available,0);
  assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),378);
  assert.equal(ids.reduce((n,id)=>n+reconcileEconomy(t,id).spentOre,0),756000);
+ assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
+});
+
+function saleFixture(count=2,mutate=()=>{}){
+ return donationFixture(count,(c,p)=>{
+  const listing=c.catalog['used-work'].outfitPurchase.secondhand;
+  listing.acceptsSales=true;listing.openingCashOre=count/2*8000;
+  c.catalog.sell={...c.catalog.donate,id:'sell',kind:'outfit-sale',outfitSale:{synthetic:true,listingId:'used-work',payoutOre:8000}};
+  delete c.catalog.sell.outfitDonation;
+  for(const q of Object.values(p))if(q.wardrobePolicy.donation){
+   const d=q.wardrobePolicy.donation;
+   q.wardrobePolicy.sale={synthetic:true,eventIds:['sell'],maxTripOre:d.maxTripOre,maxWeeklySales:1,minRetained:{...d.minRetained}};
+   delete q.wardrobePolicy.donation;
+  }
+  mutate(c,p);
+ });
+}
+const saleBookings=s=>s.calendar.bookings.filter(b=>b.id.startsWith('["9d43-sale",'));
+test('9D-43 completed sale and resale preserve condition and reconcile merchant and seller cash',()=>{
+ const t=advancePilot(saleFixture(),900),r=secondhandMarketReview(t)[0],v=wardrobeSaleReview(t,'npc:0');
+ assert.equal(r.merchant.acquired,1);assert.equal(r.sold,1);assert.equal(r.available,0);
+ assert.equal(r.merchant.openingCashOre,8000);assert.equal(r.merchant.payoutOre,8000);assert.equal(r.merchant.receiptsOre,12000);assert.equal(r.merchant.balanceOre,12000);
+ assert.equal(v.soldOutfits,1);assert.equal(v.proceedsOre,8000);assert.equal(v.travelSpentOre,1000);
+ assert.equal(wardrobeReview(t,'npc:0').totalOwned,3);assert.deepEqual(wardrobeReview(t,'npc:1').lifecycle.cleanCondition.work,[10,6]);
+ assert.equal(reconcileEconomy(t,'npc:0').outfitSaleOre,8000);assert.ok(Object.keys(t.profiles).every(id=>reconcileEconomy(t,id).ok));
+});
+test('9D-43 pending acquisition reserves merchant cash without paying seller or creating stock',()=>{
+ const s=saleFixture(),a=advancePilot(s,601),r=secondhandMarketReview(a)[0];
+ assert.equal(saleBookings(a).length,1);assert.equal(r.merchant.reservedPayoutOre,8000);assert.equal(r.merchant.availableOre,0);assert.equal(r.available,0);
+ assert.equal(wardrobeSaleReview(a,'npc:0').proceedsOre,0);assert.equal(wardrobeReview(a,'npc:0').totalOwned,4);
+ const b=advancePilot(a,630);assert.equal(wardrobeSaleReview(b,'npc:0').proceedsOre,8000);assert.equal(secondhandMarketReview(b)[0].available,1);
+});
+test('9D-43 insufficient merchant cash and invalid margins prevent sale reservations',()=>{
+ for(const mutate of [
+  c=>{c.catalog['used-work'].outfitPurchase.secondhand.openingCashOre=7999;},
+  c=>{c.catalog.sell.outfitSale.payoutOre=12000;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.sale.minRetained.work=2;},
+  (_c,p)=>{p['npc:0'].wardrobePolicy.sale.eventIds=[];}
+ ]){
+  const t=advancePilot(saleFixture(2,mutate),900);assert.equal(saleBookings(t).length,0);assert.equal(outfitBookings(t).length,0);assert.ok(reconcileEconomy(t,'npc:0').ok);
+ }
+});
+test('9D-43 simultaneous sellers cannot reserve the same merchant funds',()=>{
+ const t=advancePilot(saleFixture(4,c=>{c.catalog['used-work'].outfitPurchase.secondhand.openingCashOre=8000;}),601);
+ assert.equal(saleBookings(t).length,1);assert.equal(secondhandMarketReview(t)[0].merchant.availableOre,0);
+});
+test('9D-43 reload across sale settlement cannot duplicate seller income',()=>{
+ const s=saleFixture(),a=advancePilot(s,900);
+ for(const minute of [601,615,630,635,725]){
+  const b=advancePilot(JSON.parse(JSON.stringify(advancePilot(s,minute))),900);
+  assert.deepEqual(a.calendar,b.calendar);assert.deepEqual(a.economy,b.economy);assert.deepEqual(secondhandMarketReview(a),secondhandMarketReview(b));
+  assert.deepEqual(wardrobeSaleReview(a,'npc:0'),wardrobeSaleReview(b,'npc:0'));
+ }
+});
+test('9D-43 54 funded acquisitions and resales conserve inventory and reconcile 108 personal accounts',()=>{
+ const t=advancePilot(saleFixture(108),900),ids=Object.keys(t.profiles),r=secondhandMarketReview(t)[0];
+ assert.equal(r.merchant.acquired,54);assert.equal(r.sold,54);assert.equal(r.available,0);
+ assert.equal(r.merchant.payoutOre,432000);assert.equal(r.merchant.receiptsOre,648000);assert.equal(r.merchant.balanceOre,648000);
+ assert.equal(ids.reduce((n,id)=>n+wardrobeReview(t,id).totalOwned,0),378);
  assert.ok(ids.every(id=>reconcileEconomy(t,id).ok));
 });
