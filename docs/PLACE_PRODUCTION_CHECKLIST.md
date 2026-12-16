@@ -1,4 +1,4 @@
-# History GO — Place Production Checklist v2.6
+# History GO — Place Production Checklist v2.7
 
 Status: **canonical produksjonsarbeidsflyt**  
 Eier: `place_by_place_production_workflow`  
@@ -197,7 +197,10 @@ For nye og fullproduserte ordinære Places gjelder:
 - hver valgt samling har et validert, lastbart previewbilde av et medlem;
 - en samling med en kvalifisert kandidat, men manglende nødvendig evidens eller asset, er `BLOCKED`; en samling uten kvalifiserte kandidater etter reell audit er `BEGRUNNET N/A` og skal ikke vises som tom flate;
 - **ingen tomme PlaceCard-kort er tillatt ved closeout**;
-- PlaceCard-layouten tilpasser seg antall valgte samlinger; 1, 2, 3 og 4 samlinger skal alle kunne presenteres som balanserte, tilsiktede komposisjoner uten tomme reservefelter;
+- PlaceCard bruker en sammenhengende redaksjonell innholdsflate i full bredde. Samlingsrundingene plasseres **enkeltvis** i relevante avsnitt eller seksjoner, fordelt gjennom kortet; ingen separat høyrekolonne, vertikal skillelinje, samlet samlingsrad eller erstatningspanel. Dette overstyrer eldre grid-/sidekolonneregler for den ordinære Place Sheet-visningen.
+- Behold de eksisterende samlingsikonene, tellerne, popupfunksjonene og tastatur-/touch-tilgangen. Bruk faglig relevant plassering, med vekslende venstre/høyre flyt der det er plass, og trygg enkeltvis plassering på smale skjermer. Ingen duplikater eller tomme reservefelter.
+- Visuelle sluttporter skal kontrollere faktiske 1–4 samlinger, at hver synlig samling er individuelt integrert, at teksten bruker tilgjengelig bredde, og at popupene virker etter stedsbytte på mobil, nettbrett og desktop.
+- Et bilde er ikke godkjent bare fordi URL-feltet er utfylt. Kontroller korrekt kilde-URL, faktisk lastet bilde (HTTP/dekoding og naturalWidth/naturalHeight > 0 i nettleseren), kilde/lisens og samsvar i canonical data og genererte payloads. En tom bildeflate gjenåpner en tidligere godkjent produksjon; gjenbruk originalbildet når det kan repareres.
 - People/Flora/Fauna beholder sirkelform; øvrige samlinger er avrundede rektangler;
 - `frontImage` er den stående hovedflaten og er **alltid** en faktisk stående fil/variant (`height > width`) når feltet finnes, aldri bare en liggende fil beskåret eller maskert av CSS; dette gjelder også legacy-steder når bildefeltet berøres;
 - hvert nytt eller fullproduserte ordinært Place skal ha et dedikert QuizCard som PlaceCard-bakside og kunne flippe fra `frontImage` til quizkortet gjennom den canonicale PlaceCard-runtimeflyten;
