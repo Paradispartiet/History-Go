@@ -111,7 +111,8 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
     : (place?.sourceSummary || {});
-  const labels = uniqueBy(strings(sourceProfile?.safe_sources || sourceProfile?.sources), value => value);
+  const comparisonSources = strings(place?.for_na?.sources || place?.for_na?.kilder || place?.for_na?.source);
+  const labels = uniqueBy([...strings(sourceProfile?.safe_sources || sourceProfile?.sources), ...comparisonSources.filter(value => !/^https:\/\//i.test(value))], value => value);
   const configuredLinks: SourceLink[] = [place, ...list(articles)].flatMap(value => list(value?.externalLinks)).map(link => ({
     type: text(link?.type || "source"),
     label: text(link?.label || link?.title),
@@ -122,9 +123,9 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
     license: text(link?.license)
   }));
   const beforeAfterLinks: SourceLink[] = [
-    ...strings(place?.for_na?.sources || place?.for_na?.kilder || place?.for_na?.source),
-    text(place?.for_na?.beforeImageMeta?.sourcePage || place?.for_na?.before_image_meta?.sourcePage),
-    text(place?.for_na?.nowImageMeta?.sourcePage || place?.for_na?.now_image_meta?.sourcePage)
+    ...comparisonSources.filter(value => /^https:\/\//i.test(value)),
+    text(place?.for_na?.beforeImageMeta?.sourcePage || place?.for_na?.beforeImageMeta?.sourceUrl || place?.for_na?.before_image_meta?.sourcePage || place?.for_na?.before_image_meta?.sourceUrl),
+    text(place?.for_na?.nowImageMeta?.sourcePage || place?.for_na?.nowImageMeta?.sourceUrl || place?.for_na?.now_image_meta?.sourcePage || place?.for_na?.now_image_meta?.sourceUrl)
   ].map(url => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl(url) }));
   const links: SourceLink[] = uniqueBy([...configuredLinks, ...beforeAfterLinks].filter(link => link.url), link => link.url);
   const photos = links.filter(link =>
@@ -162,7 +163,7 @@ function ensureStylesheet(): void {
   if (document.querySelector('link[data-hg-place-sheet-sources-style="1"]')) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "css/place-sheet-sources.css";
+  link.href = "css/place-sheet-sources.css?v=20261216-popup1";
   link.setAttribute("data-hg-place-sheet-sources-style", "1");
   document.head.appendChild(link);
 }
