@@ -91,6 +91,7 @@ export function initializeEconomy(s){
  if(s.economy){
   if(JSON.stringify(contracts)!==JSON.stringify(s.economy.housingContracts??[]))throw Error('Shared housing contract changes require a new pilot');
   validatePersonalCredit(s);
+  validateSavingsBanks(s);
   return;
  }
  const accounts=Object.create(null);
@@ -281,6 +282,7 @@ export function observeEconomy(s){
   if(paid){a.balanceOre-=paid;l.billsPaidOre=sum(l.billsPaidOre,paid);l.arrearsOre-=paid;entry(l,'bills-paid',now,paid);}
  }
  if(Math.floor(now/DAY)>s.economy.lastDay&&s.calendar.personalLoans?.length)payDuePersonalLoans(s);
+ if(Math.floor(now/DAY)>s.economy.lastDay&&now%10080===0&&s.calendar.savingsBanks?.length)closeSavingsBankWeek(s);
  s.economy.lastDay=Math.floor(now/DAY);
 }
 // 9D-30: gifts are internal transfers, never wages, public assistance or
@@ -351,8 +353,12 @@ export function reconcileEconomy(s,id){
  const creditValid=credit.length===expectedCredit.length&&credit.every(e=>l.entries.filter(x=>x.ref===e.ref).length===1&&expectedCredit.filter(x=>['kind','ref','partnerId','minute','amountOre','principalOre','interestOre'].every(k=>x[k]===e[k])).length===1);
  const received=credit.filter(e=>e.kind==='loan-principal-received').reduce((n,e)=>sum(n,e.amountOre),0),lent=credit.filter(e=>e.kind==='loan-principal-lent').reduce((n,e)=>sum(n,e.amountOre),0);
  const repaid=credit.filter(e=>e.kind==='loan-payment-given').reduce((n,e)=>sum(n,e.amountOre),0),collected=credit.filter(e=>e.kind==='loan-payment-received').reduce((n,e)=>sum(n,e.amountOre),0);
- const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre+received-lent-repaid+collected;
- return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),...(credit.length?{loanReceivedOre:received,loanLentOre:lent,loanRepaidOre:repaid,loanCollectedOre:collected}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&creditValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
+ const bank=l.entries.filter(e=>['bank-capital-given','bank-deposit','bank-withdrawal'].includes(e.kind));
+ const expectedBank=bankEntries(s.calendar,id);
+ const bankValid=bank.length===expectedBank.length&&bank.every(e=>l.entries.filter(x=>x.ref===e.ref).length===1&&expectedBank.filter(x=>['kind','ref','bankId','minute','amountOre'].every(k=>x[k]===e[k])).length===1);
+ const bankCapital=bank.filter(e=>e.kind==='bank-capital-given').reduce((n,e)=>sum(n,e.amountOre),0),deposited=bank.filter(e=>e.kind==='bank-deposit').reduce((n,e)=>sum(n,e.amountOre),0),withdrawn=bank.filter(e=>e.kind==='bank-withdrawal').reduce((n,e)=>sum(n,e.amountOre),0);
+ const expected=l.openingBalanceOre+l.paidWagesOre+l.aidOre+familyReceivedOre-familyGivenOre+outfitSaleOre-totalSpentOre-l.billsPaidOre-capitalGivenOre+dividendsReceivedOre-sharesPurchasedOre+sharesSoldOre+received-lent-repaid+collected-bankCapital-deposited+withdrawn;
+ return {balanceOre:a.balanceOre,spentOre:totalSpentOre,expectedBalanceOre:expected,earnedOre:l.earnedOre,paidWagesOre:l.paidWagesOre,unpaidOre:l.unpaidOre,aidOre:l.aidOre,arrearsOre:l.arrearsOre,billsPaidOre:l.billsPaidOre,workMinutes:l.workMinutes,...(gifts.length?{familyGivenOre,familyReceivedOre}:{}),...(sales.length?{outfitSaleOre}:{}),...(capital.length?{capitalGivenOre}:{}),...(dividends.length?{dividendsReceivedOre}:{}),...(equity.length?{sharesPurchasedOre,sharesSoldOre}:{}),...(credit.length?{loanReceivedOre:received,loanLentOre:lent,loanRepaidOre:repaid,loanCollectedOre:collected}:{}),...(bank.length?{bankCapitalOre:bankCapital,bankDepositedOre:deposited,bankWithdrawnOre:withdrawn}:{}),ok:paired&&salesValid&&capitalValid&&dividendsValid&&equityValid&&creditValid&&bankValid&&expected===a.balanceOre&&l.earnedOre===l.paidWagesOre+l.unpaidOre&&l.billsAssessedOre===l.billsPaidOre+l.arrearsOre};
 }
 
 // A view of the single agreed bill and separate personal contributions.
@@ -488,4 +494,89 @@ function payDuePersonalLoans(s){
   for(const id of [q.borrowerId,q.lenderId])account(s,id).entries.push(creditEntries(w,id).find(e=>e.ref===JSON.stringify(['9d50-loan-pay',q.loanId,t.installment])));
  }
  validatePersonalCredit(s);
+}
+
+// 9D-50R: a fully cash-backed savings institution. Founder funding and
+// deposits are real transfers; deposits are liabilities, not bank income.
+// Weekly interest is conditional on available bank equity, not guaranteed.
+// Only the minimum balance held throughout the completed week earns interest.
+function bankEntries(w,id){
+ return (w.savingsBanks??[]).filter(b=>b.founderId===id).map(b=>({kind:'bank-capital-given',ref:JSON.stringify(['9d50-bank',b.bankId]),bankId:b.bankId,minute:b.minute,amountOre:b.capitalOre})).concat((w.savingsBankEvents??[]).filter(e=>e.actorId===id&&['deposit','withdrawal'].includes(e.kind)).map(e=>({kind:e.kind==='deposit'?'bank-deposit':'bank-withdrawal',ref:JSON.stringify(['9d50-bank-transfer',e.bankId,e.transferId]),bankId:e.bankId,minute:e.minute,amountOre:e.amountOre})));
+}
+function bankReplay(s){
+ const w=s.calendar,banks=w.savingsBanks??[],events=w.savingsBankEvents??[],states=new Map(),refs=new Set(),actors=new Set();
+ if(!Array.isArray(banks)||!Array.isArray(events)||(banks.length||events.length)&&w.archive)throw Error('Restore bank history');
+ for(const b of banks){
+  if(b?.synthetic!==true||typeof b.bankId!=='string'||!b.bankId.trim()||states.has(b.bankId)||!account(s,b.founderId)||w.agents[b.founderId]?.kind!=='npc'||!money(b.capitalOre)||!b.capitalOre||!money(b.minute)||b.minute>w.minute||!money(b.weeklyRateBps)||b.weeklyRateBps>20)throw Error('Invalid savings institution');
+  states.set(b.bankId,{b,cashOre:b.capitalOre,depositOre:0,interestOre:0,accounts:new Map(),floor:new Map(),lastMinute:b.minute,nextClose:Math.floor(b.minute/10080)*10080+10080,skippedWeeks:0});actors.add(b.founderId);
+ }
+ for(const e of events){
+  const v=states.get(e?.bankId);
+  if(!v||e.synthetic!==true||!money(e.minute)||e.minute<v.lastMinute||e.minute>w.minute)throw Error('Invalid bank chronology');
+  if(e.kind==='week-close'){
+   if(e.minute!==v.nextClose)throw Error('Invalid bank weekly close');
+   let due=0;const awards=[];
+   for(const [actorId,minimum] of [...v.floor].sort(([a],[b])=>cmp(a,b))){
+    const amountOre=Number(BigInt(minimum)*BigInt(v.b.weeklyRateBps)/10000n);
+    if(amountOre){due=sum(due,amountOre);awards.push({actorId,amountOre});}
+   }
+   const funded=due<=v.cashOre-v.depositOre;
+   if(e.funded!==funded||JSON.stringify(e.awards)!==JSON.stringify(funded?awards:[]))throw Error('Invalid bank interest evidence');
+   if(funded)for(const a of awards){v.accounts.set(a.actorId,sum(v.accounts.get(a.actorId),a.amountOre));v.depositOre=sum(v.depositOre,a.amountOre);v.interestOre=sum(v.interestOre,a.amountOre);}
+   else v.skippedWeeks++;
+   v.floor=new Map(v.accounts);v.nextClose=sum(v.nextClose,10080);
+  }else{
+   if(!['deposit','withdrawal'].includes(e.kind)||typeof e.transferId!=='string'||!e.transferId.trim()||!account(s,e.actorId)||w.agents[e.actorId]?.kind!=='npc'||!money(e.amountOre)||!e.amountOre||e.minute>=v.nextClose)throw Error('Invalid savings transfer');
+   const ref=JSON.stringify([e.bankId,e.transferId]);if(refs.has(ref))throw Error('Duplicate savings transfer');refs.add(ref);actors.add(e.actorId);
+   const current=v.accounts.get(e.actorId)??0;
+   if(e.kind==='deposit'){v.accounts.set(e.actorId,sum(current,e.amountOre));v.cashOre=sum(v.cashOre,e.amountOre);v.depositOre=sum(v.depositOre,e.amountOre);if(!v.floor.has(e.actorId))v.floor.set(e.actorId,0);}
+   else {if(e.amountOre>current||e.amountOre>v.cashOre)throw Error('Insufficient savings');const remaining=current-e.amountOre;v.accounts.set(e.actorId,remaining);v.floor.set(e.actorId,Math.min(v.floor.get(e.actorId)??0,remaining));v.cashOre-=e.amountOre;v.depositOre-=e.amountOre;}
+  }
+  if(v.cashOre<v.depositOre||!money(v.cashOre)||!money(v.depositOre))throw Error('Unbacked deposits');
+  v.lastMinute=e.minute;
+ }
+ return {states,actors};
+}
+function validateSavingsBanks(s){
+ const r=bankReplay(s);
+ for(const [id,l] of Object.entries(s.economy.accounts))if(l.entries.some(e=>['bank-capital-given','bank-deposit','bank-withdrawal'].includes(e.kind)))r.actors.add(id);
+ for(const id of r.actors)if(!reconcileEconomy(s,id)?.ok)throw Error('Unreconciled savings transfer');
+ return r;
+}
+export function savingsBankReview(s){
+ if(s?.synthetic!==true||s.authority!=='minute-calendar')throw Error('Synthetic pilot required');
+ const {states}=validateSavingsBanks(s);
+ const banks=[...states.values()].map(v=>({bankId:v.b.bankId,founderId:v.b.founderId,cashOre:v.cashOre,depositLiabilityOre:v.depositOre,equityOre:v.cashOre-v.depositOre,interestCreditedOre:v.interestOre,weeklyRateBps:v.b.weeklyRateBps,skippedWeeks:v.skippedWeeks,nextCloseMinute:v.nextClose,accounts:[...v.accounts].sort(([a],[b])=>cmp(a,b)).map(([actorId,balanceOre])=>({actorId,balanceOre})),ok:true}));
+ return {synthetic:true,minute:s.calendar.minute,banks,cashOre:banks.reduce((n,b)=>sum(n,b.cashOre),0),depositLiabilityOre:banks.reduce((n,b)=>sum(n,b.depositLiabilityOre),0),equityOre:banks.reduce((n,b)=>sum(n,b.equityOre),0),ok:true,scope:'Fully funded savings; conditional interest from founder equity; no bank lending or deposit creation'};
+}
+export function openSavingsBank(s,terms){
+ if(s?.synthetic!==true||s.authority!=='minute-calendar'||terms?.synthetic!==true||terms.accepted!==true)throw Error('Invalid accepted bank opening');
+ const next=structuredClone(s),w=next.calendar,b={synthetic:true,bankId:terms.bankId,founderId:terms.founderId,capitalOre:terms.capitalOre,weeklyRateBps:terms.weeklyRateBps,minute:w.minute};
+ validateSavingsBanks(next);w.savingsBanks=[...(w.savingsBanks??[]),b];bankReplay(next);
+ if(b.capitalOre>creditFree(next,b.founderId))throw Error('Insufficient founder surplus');
+ w.agents[b.founderId].balanceOre-=b.capitalOre;
+ account(next,b.founderId).entries.push(bankEntries(w,b.founderId).find(x=>x.ref===JSON.stringify(['9d50-bank',b.bankId])));
+ validateSavingsBanks(next);return next;
+}
+export function settleSavingsTransfer(s,terms){
+ if(s?.synthetic!==true||s.authority!=='minute-calendar'||terms?.synthetic!==true||terms.accepted!==true)throw Error('Invalid accepted savings transfer');
+ const next=structuredClone(s),w=next.calendar;
+ validateSavingsBanks(next);
+ const e={synthetic:true,bankId:terms.bankId,transferId:terms.transferId,actorId:terms.actorId,kind:terms.kind,amountOre:terms.amountOre,minute:w.minute};
+ w.savingsBankEvents=[...(w.savingsBankEvents??[]),e];bankReplay(next);
+ const a=w.agents[e.actorId];
+ if(e.kind==='deposit'){if(e.amountOre>creditFree(next,e.actorId))throw Error('Insufficient depositor surplus');a.balanceOre-=e.amountOre;}
+ else a.balanceOre=sum(a.balanceOre,e.amountOre);
+ account(next,e.actorId).entries.push(bankEntries(w,e.actorId).find(x=>x.ref===JSON.stringify(['9d50-bank-transfer',e.bankId,e.transferId])));
+ validateSavingsBanks(next);return next;
+}
+function closeSavingsBankWeek(s){
+ const {states}=validateSavingsBanks(s),w=s.calendar;
+ for(const v of states.values()){
+  if(v.nextClose!==w.minute)throw Error('Missing bank weekly boundary');
+  const awards=[...v.floor].sort(([a],[b])=>cmp(a,b)).map(([actorId,minimum])=>({actorId,amountOre:Number(BigInt(minimum)*BigInt(v.b.weeklyRateBps)/10000n)})).filter(a=>a.amountOre>0);
+  const due=awards.reduce((n,a)=>sum(n,a.amountOre),0),funded=due<=v.cashOre-v.depositOre;
+  (w.savingsBankEvents??=[]).push({synthetic:true,bankId:v.b.bankId,kind:'week-close',minute:w.minute,funded,awards:funded?awards:[]});
+ }
+ validateSavingsBanks(s);
 }
