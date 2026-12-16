@@ -1,5 +1,5 @@
 // Read-only, deterministic longitudinal metrics for the synthetic pilot.
-import {reconcileEconomy} from './household-economy.mjs';
+import {reconcileEconomy,personalCreditReview,savingsBankReview} from './household-economy.mjs';
 import {jobCapacity} from './career-education.mjs';
 import {settleBusinessShareTrade,businessOwnershipReview} from './autonomous-pilot.mjs';
 export function societySnapshot(s){
@@ -83,14 +83,20 @@ export function societyWealthReview(s,{maxMarkAgeMinutes=30*1440}={}){
   for(const x of allocations)x.row.holdings.push({businessId,units:x.units,costOre:x.costOre,marketValueOre:x.marketValueOre,unrealizedGainOre:fresh?safe(x.marketValueOre-x.costOre):null,markStatus:fresh?'last-trade':mark?'stale':'unpriced'});
   companies.push({businessId,totalUnits,marketValueOre:totalMarkOre,markMinute:mark?.minute??null,markStatus:fresh?'last-trade':mark?'stale':'unpriced'});
  }
+ const credit=personalCreditReview(s),banking=savingsBankReview(s);
  const people=[...rows.values()].map(r=>{
   const priced=r.holdings.filter(h=>h.marketValueOre!==null),unpriced=r.holdings.filter(h=>h.marketValueOre===null);
   const markedAssetsOre=priced.reduce((n,h)=>safe(n+h.marketValueOre),0);
-  return {...r,markedAssetsOre,unpricedCostOre:unpriced.reduce((n,h)=>safe(n+h.costOre),0),unpricedHoldings:unpriced.length,unrealizedGainOre:priced.reduce((n,h)=>safe(n+h.unrealizedGainOre),0),observedFinancialAssetsOre:safe(r.cashOre+markedAssetsOre),observedNetFinancialPositionOre:safe(r.cashOre+markedAssetsOre-r.arrearsOre)};
+  const savingsDepositsOre=banking.banks.reduce((n,b)=>safe(n+(b.accounts.find(a=>a.actorId===r.actorId)?.balanceOre??0)),0);
+  const savingsBankEquityOre=banking.banks.filter(b=>b.founderId===r.actorId).reduce((n,b)=>safe(n+b.equityOre),0);
+  const receivablesOre=credit.loans.filter(q=>q.lenderId===r.actorId).reduce((n,q)=>safe(n+q.outstandingPrincipalOre+q.dueInterestOre),0);
+  const loanDebtOre=credit.loans.filter(q=>q.borrowerId===r.actorId).reduce((n,q)=>safe(n+q.outstandingPrincipalOre+q.dueInterestOre),0);
+  const assetsOre=safe(r.cashOre+markedAssetsOre+savingsDepositsOre+savingsBankEquityOre+receivablesOre);
+  return {...r,savingsDepositsOre,savingsBankEquityOre,receivablesOre,loanDebtOre,markedAssetsOre,unpricedCostOre:unpriced.reduce((n,h)=>safe(n+h.costOre),0),unpricedHoldings:unpriced.length,unrealizedGainOre:priced.reduce((n,h)=>safe(n+h.unrealizedGainOre),0),observedFinancialAssetsOre:assetsOre,observedNetFinancialPositionOre:safe(assetsOre-r.arrearsOre-loanDebtOre)};
  });
  const sum=k=>people.reduce((n,p)=>safe(n+p[k]),0);
  const gini=values=>{const a=[...values].sort((a,b)=>a-b),total=a.reduce((n,x)=>safe(n+x),0);if(!total)return 0;return a.reduce((n,x,i)=>n+(2*(i+1)-a.length-1)*x,0)/(a.length*total);};
- return {synthetic:true,authority:'read-only',minute:now,people,companies,totals:{cashOre:sum('cashOre'),markedAssetsOre:sum('markedAssetsOre'),unpricedCostOre:sum('unpricedCostOre'),realizedGainOre:sum('realizedGainOre'),unrealizedGainOre:sum('unrealizedGainOre'),dividendsReceivedOre:sum('dividendsReceivedOre'),paidWagesOre:sum('paidWagesOre'),observedFinancialAssetsOre:sum('observedFinancialAssetsOre')},cashGini:gini(people.map(p=>p.cashOre)),observedAssetsGini:people.some(p=>p.unpricedHoldings)?null:gini(people.map(p=>p.observedFinancialAssetsOre)),scope:'Personal cash and priced paid-in-capital units only; excludes property, pensions, unpriced assets and other liabilities; last-trade marks are indicative and illiquid'};
+ return {synthetic:true,authority:'read-only',minute:now,people,companies,totals:{cashOre:sum('cashOre'),savingsDepositsOre:sum('savingsDepositsOre'),savingsBankEquityOre:sum('savingsBankEquityOre'),receivablesOre:sum('receivablesOre'),loanDebtOre:sum('loanDebtOre'),observedNetFinancialPositionOre:sum('observedNetFinancialPositionOre'),markedAssetsOre:sum('markedAssetsOre'),unpricedCostOre:sum('unpricedCostOre'),realizedGainOre:sum('realizedGainOre'),unrealizedGainOre:sum('unrealizedGainOre'),dividendsReceivedOre:sum('dividendsReceivedOre'),paidWagesOre:sum('paidWagesOre'),observedFinancialAssetsOre:sum('observedFinancialAssetsOre')},cashGini:gini(people.map(p=>p.cashOre)),observedAssetsGini:people.some(p=>p.unpricedHoldings)?null:gini(people.map(p=>p.observedFinancialAssetsOre)),scope:'Personal cash, priced ownership units, cash-backed deposits, bank book equity and loan claims at contractual face value; excludes property, pensions, unpriced assets and other liabilities; last-trade marks and loan claims may be illiquid'};
 }
 
 // 9D-50P: explicitly opted-in synthetic investor clearing.
