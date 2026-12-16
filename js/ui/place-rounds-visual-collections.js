@@ -183,7 +183,12 @@
       || arr(person?.places).some(id => s(id) === placeId)
       || arr(person?.place_ids).some(id => s(id) === placeId)
     );
-    return flattenSources([[hydrated, "place_open_people"], [direct, "people"]]);
+    const items = flattenSources([[hydrated, "place_open_people"], [direct, "people"]]);
+    if (placeId === "youngstorget" && Array.isArray(place.related_people_ids)) {
+      const allowed = new Set(place.related_people_ids.map(s));
+      return items.filter(item => allowed.has(s(item.id)));
+    }
+    return items;
   }
 
   function brandItems(place) {
