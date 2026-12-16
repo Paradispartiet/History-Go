@@ -102,8 +102,8 @@ const faunaFactProfiles={
   "emne_fauna_al": {
     "latin": "Anguilla anguilla",
     "size": "Opptil 133 cm / 6,6 kg",
-    "lifespan": "5–30 år",
-    "distribution": "Europeiske og nordafrikanske farvann, elver og innsjøer; gyter i Sargassohavet.",
+    "lifespan": "5–30 år, avhengig av kjønn og levevilkår",
+    "distribution": "Fra nordvestlige Afrika og Kanariøyene til Murmansk, i ferskvann og sjø; gyter i Sargassohavet.",
     "diet": "Animalsk føde; bredt kosthold.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/al",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/al",
@@ -119,6 +119,7 @@ const faunaFactProfiles={
   "emne_fauna_roye": {
     "latin": "Salvelinus alpinus",
     "distribution": "Hele Norge, inkludert Svalbard og Bjørnøya. Sjøvandrende former finnes fra Nordland og nordover.",
+    "diet": "Varierer mellom bestander og former: dyreplankton, bunndyr eller fisk; enkelte former er kannibaler.",
     "biologySource": "https://snl.no/r%C3%B8ye",
     "distributionSource": "https://snl.no/r%C3%B8ye",
     "sourceLabel": "Store norske leksikon"
@@ -175,7 +176,7 @@ const faunaFactProfiles={
     "latin": "Sprattus sprattus",
     "size": "Opptil 19,5 cm / 54 g",
     "lifespan": "Sjelden over 4–5 år",
-    "distribution": "Europeiske kystfarvann, inkludert Østersjøen og Nordsjøen; sjelden nord for Helgeland.",
+    "distribution": "Fra Svartehavet og Middelhavet til norske kystfarvann og Østersjøen; sjelden nord for Helgeland. Pelagisk stimfisk, sjelden dypere enn 150 m.",
     "diet": "Dyreplankton, særlig hoppekreps.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/brisling",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/brisling",
@@ -185,8 +186,8 @@ const faunaFactProfiles={
     "latin": "Brosme brosme",
     "size": "Ca. 1,1 m / 15 kg",
     "lifespan": "Trolig over 20 år",
-    "distribution": "Nord-Atlanteren, på kontinentalsokkel, skråninger og i fjorder.",
-    "diet": "Fisk og krepsdyr, blant annet reker.",
+    "distribution": "Nord-Atlanteren, fra Irland til Island, Skagerrak, Kattegat og vestlige Barentshavet, også Nordvest-Atlanteren; på sokkel, skråninger og i fjorder.",
+    "diet": "Fisk og krepsdyr, blant annet sjøkreps, trollhummer og reker.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/brosme",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/brosme",
     "sourceLabel": "Havforskningsinstituttet"
@@ -204,7 +205,7 @@ const faunaFactProfiles={
   "emne_fauna_havmus": {
     "latin": "Chimaera monstrosa",
     "size": "Opptil 1,5 m med hale / 3 kg",
-    "distribution": "Nordøstlige og østlige Atlanterhav samt vestlige Middelhavet, oftest på flere hundre meters dyp.",
+    "distribution": "Nordøstlige og østlige Atlanterhav samt vestlige Middelhavet; vanligvis 200–500 m, ned til 1000 m dyp.",
     "diet": "Krepsdyr, muslinger, slangestjerner og fisk.",
     "biologySource": "https://www.hi.no/hi/temasider/arter/havmus",
     "distributionSource": "https://www.hi.no/hi/temasider/arter/havmus",
