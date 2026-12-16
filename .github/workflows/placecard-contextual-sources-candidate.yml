@@ -1,0 +1,45 @@
+name: PlaceCard contextual sources candidate QA
+on:
+  push:
+    branches: ['placecard/sources-context-integration-20261216']
+permissions:
+  contents: write
+concurrency:
+  group: placecard-contextual-sources-candidate
+  cancel-in-progress: false
+jobs:
+  build-and-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: placecard/sources-context-integration-20261216
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck:web
+      - run: npm run build:web
+      - name: Verify contextual sources and existing source dialog contracts
+        run: node --test tests/place-source-context-inventory.test.mjs tests/place-source-inline-presentation.test.mjs tests/place-sheet-sources-renderer.test.mjs tests/place-sheet-direct-routing.test.mjs tests/place-sheet-content-aware-nav.test.mjs tests/place-unified-surface.test.mjs
+      - name: Commit deterministic bundle only after unit controls pass
+        run: |
+          git add dist/web/place-unified-surface.js dist/web/place-unified-surface.js.map
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Build contextual PlaceCard source dialog runtime'
+            git push origin HEAD:placecard/sources-context-integration-20261216
+          fi
+      - run: npm run build:web:check
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/det-norske-teatret-real-placecard-sources-c44.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contextual-sources-browser-evidence
+          path: artifacts/dnt-c44/
+          if-no-files-found: warn
+          retention-days: 10

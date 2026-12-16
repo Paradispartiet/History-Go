@@ -127,9 +127,10 @@ function curatedRelationsForSources(place: PlaceLike): unknown[] {
   } catch { return []; }
 }
 
-export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = []): string {
+export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLike[] = [], chronologyArticles: SourceLike[] = articles): string {
   const imageCredits = renderPlaceImageCredits(place);
-  const contextGroups = [...collectPlaceContextSourceGroups(text(place?.id), canonicalStoriesForPlace(place), articles), ...collectRelationSourceGroups(curatedRelationsForSources(place))];
+  const id = text(place?.id);
+  const contextGroups = [...collectPlaceContextSourceGroups(id, canonicalStoriesForPlace(place), articles).filter(group => group.kind !== "chronology"), ...collectPlaceContextSourceGroups(id, [], chronologyArticles).filter(group => group.kind === "chronology"), ...collectRelationSourceGroups(curatedRelationsForSources(place))];
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
     : (place?.sourceSummary || {});
@@ -263,7 +264,7 @@ async function hydrate(placeId: string): Promise<void> {
   if (generation !== hydrationGeneration || !slot.isConnected) return;
   const shellId = text(shell()?.dataset.placeId);
   if (shellId && shellId !== id) return;
-  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles);
+  slot.innerHTML = `<button type="button" class="pc-sources-close" data-hg-place-sources-close autofocus aria-label="Lukk kilder">Lukk ×</button>` + renderCanonicalSourcesHtml(place, context.visibleArticles, context.articles);
   slot.dataset.placeId = id;
   slot.hidden = false;
   syncLanguageSources();
