@@ -1,0 +1,107 @@
+{
+  "schema": "akerselva_public_access_review_v1",
+  "date": "2026-12-16",
+  "classification": "K0 source review; no visual or field approval",
+  "candidateHead": "f4e90faa49a9ef27ed91c41a49af3b89c986f017",
+  "queuedReplay": {
+    "runId": 49763001895,
+    "baseline": "3aa6ecadbbf23be5af5264f3775baeed03fb87b1",
+    "status": "queued"
+  },
+  "main": "1f22d6a77037ec7e3284d475442f310fd3db0da7",
+  "mainDelta": {
+    "commits": 3,
+    "files": [
+      ".github/workflows/area-portal.yml",
+      "docs/events-maintenance.md",
+      "scripts/plan-event-end-times.mjs"
+    ],
+    "identicalBlobs": [
+      "data/places/places_index.json",
+      "data/places/manifest.json",
+      "scripts/build-place-open-payloads.mjs",
+      "tools/build_places_index.mts",
+      "package-lock.json",
+      "package.json"
+    ]
+  },
+  "rows": [
+    {
+      "id": "sagene_kirke",
+      "radiusM": 60,
+      "source": "https://skjerikirken.no/arrangement/apen-kirke-52ff445041bc",
+      "finding": "Church advertises public opening and Dannevigsveien 17. Does not prove an exterior coordinate.",
+      "required": "Verify publicly accessible exterior approach independent of opening hours.",
+      "anchorApproval": "pending_visual_qa",
+      "publicationAllowed": false
+    },
+    {
+      "id": "bjoelsen_skole",
+      "radiusM": 60,
+      "sources": [
+        "https://bjolsen.osloskolen.no/kontakt-oss/",
+        "https://www.oslo.kommune.no/skole-og-utdanning/skoleoversikt-og-skolekrets/skoler-i-oslo/"
+      ],
+      "finding": "Official address confirmed; separate public exterior point not established. Prior polygon extent reaches about 120 m from marker.",
+      "required": "Verify public sidewalk outside school grounds, no entry into school required. Do not enlarge radius automatically.",
+      "anchorApproval": "pending_visual_qa",
+      "publicationAllowed": false
+    },
+    {
+      "id": "sagene_brannstasjon",
+      "radiusM": 60,
+      "source": "https://www.oslo.kommune.no/etater-foretak-og-ombud/brann-og-redningsetaten/",
+      "finding": "Active fire station confirmed, no public approach coordinate established.",
+      "required": "Verify public sidewalk away from operational vehicle access; never direct players into station property or emergency vehicle access.",
+      "anchorApproval": "pending_visual_qa",
+      "publicationAllowed": false
+    },
+    {
+      "id": "bentsebrua",
+      "radiusM": 45,
+      "sources": [
+        "https://oslobyleksikon.no/side/Bentsebrua",
+        "https://lokalhistoriewiki.no/wiki/Bentsebrua"
+      ],
+      "finding": "Bridge identity confirmed; source describes foot/cycle path beneath western span. Vertical separation and exact safe point unresolved.",
+      "required": "Verify bridge-level pedestrian access or an appropriate public approach, not traffic lane or river.",
+      "anchorApproval": "pending_visual_qa",
+      "publicationAllowed": false
+    },
+    {
+      "id": "grunerbrua",
+      "radiusM": 45,
+      "source": "https://www.openstreetmap.org/way/381749950",
+      "finding": "Existing source geometry identifies bridge footprint; does not establish sidewalk access.",
+      "required": "Verify public pedestrian surface and approach.",
+      "anchorApproval": "pending_visual_qa",
+      "publicationAllowed": false
+    },
+    {
+      "id": "voyenbrua",
+      "radiusM": 45,
+      "source": "https://www.openstreetmap.org/way/381743821",
+      "finding": "Existing source geometry identifies bridge footprint; does not establish sidewalk access.",
+      "required": "Verify public pedestrian surface and approach.",
+      "anchorApproval": "pending_visual_qa",
+      "publicationAllowed": false
+    },
+    {
+      "id": "sagene_folkebad",
+      "radiusM": 45,
+      "sources": [
+        "https://oslobadstuforening.no/lokasjon-sagene-folkebad/",
+        "https://oslobyleksikon.no/side/Sagene_bad"
+      ],
+      "finding": "Operator confirms public bath at Sandakerveien 3; independent public outdoor point unresolved.",
+      "required": "Verify public exterior approach without ticket or entry.",
+      "anchorApproval": "pending_visual_qa",
+      "publicationAllowed": false
+    }
+  ],
+  "limits": [
+    "Source review only. No street-level visual inspection, actual GPS or route confirmation.",
+    "Existing runtime and candidate sources untouched. No new CI triggered while replay is queued."
+  ],
+  "publicationAllowed": false
+}
