@@ -110,3 +110,11 @@ Workflowen tillater ikke vilkårlige shell-kommandoer fra request-filen. Suite-n
 ### Om manuell `git remote add origin ...`
 
 Manuell `git remote add origin https://github.com/Paradispartiet/History-Go.git` kan brukes lokalt eller diagnostisk, men er ikke nødvendig for connector-basert repoarbeid og løser ikke en blokkert proxy.
+
+
+## Grensesnitt: tekst og visuell prioritering
+
+- Ikke bruk slagord, tekstplakater eller forklaringer av selvforklarende funksjoner.
+- Bruk korte, presise overskrifter; prioriter innhold, bilder, statistikk og handlinger.
+- Behold nødvendig informasjon om personvern, konsekvenser, feil, tomme tilstander og funksjoner som ellers er vanskelige å forstå.
+- Bevar tilgjengelighetsnavn, dynamiske statusfelt og eksisterende funksjonskontrakter ved opprydding.
