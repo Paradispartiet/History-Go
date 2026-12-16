@@ -2,6 +2,7 @@ import { resolvePlaceKnowledgeContext } from "../place-section-context";
 import { canonicalStoriesForPlace } from "./stories";
 import { canonicalBeforeAfterData } from "./before-after";
 import { collectPlaceContextSourceGroups, collectRelationSourceGroups } from "./source-context-inventory";
+import { restoreInlineSourcePresentation, syncInlineSourcePresentation } from "./source-inline-presentation";
 
 type SourceLike = Record<string, any>;
 type PlaceLike = Record<string, any>;
@@ -23,6 +24,8 @@ type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
 const runtime = window as PlaceSheetSourcesRuntime;
 let hydrationGeneration = 0;
 let sourceCardObserver: MutationObserver | null = null;
+let sourcePresentationObserver: MutationObserver | null = null;
+let observedPresentationRoot: HTMLElement | null = null;
 
 function text(value: unknown): string {
   return String(value == null ? "" : value).trim();
@@ -184,7 +187,7 @@ function ensureStylesheet(): void {
   if (document.querySelector('link[data-hg-place-sheet-sources-style="1"]')) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "css/place-sheet-sources.css?v=20261216-popup2";
+  link.href = "css/place-sheet-sources.css?v=20261216-context1";
   link.setAttribute("data-hg-place-sheet-sources-style", "1");
   document.head.appendChild(link);
 }
@@ -253,6 +256,8 @@ async function hydrate(placeId: string): Promise<void> {
   const slot = ensureSlot();
   if (!id || !place || !(slot instanceof HTMLElement)) return;
   const generation = ++hydrationGeneration;
+  const previousRoot = shell();
+  if (previousRoot) restoreInlineSourcePresentation(previousRoot);
   invalidate(slot);
   const context = await resolvePlaceKnowledgeContext(place);
   if (generation !== hydrationGeneration || !slot.isConnected) return;
@@ -262,6 +267,7 @@ async function hydrate(placeId: string): Promise<void> {
   slot.dataset.placeId = id;
   slot.hidden = false;
   syncLanguageSources();
+  observeInlinePresentation();
 }
 
 export function adoptCanonicalSources(placeId: string): HTMLElement | null {
@@ -269,14 +275,18 @@ export function adoptCanonicalSources(placeId: string): HTMLElement | null {
   const slot = ensureSlot();
   if (!id || !(slot instanceof HTMLElement)) return null;
   const owner = slot.querySelector<HTMLElement>('[data-hg-place-sheet-owner="sources"]');
-  if (!slot.hidden && text(slot.dataset.placeId) === id && owner instanceof HTMLElement) return slot;
+  if (!slot.hidden && text(slot.dataset.placeId) === id && owner instanceof HTMLElement) {
+    syncLanguageSources();
+    observeInlinePresentation();
+    return slot;
+  }
   void hydrate(id);
   return null;
 }
 
 // Language is loaded asynchronously by its own canonical owner. Copy only its
 // rendered documentation references, not atlas navigation or other links.
-// Retain the inline originals until the source-parity tests pass.
+// Only hide an inline reference after confirming that its exact destination is present.
 function syncLanguageSources(): void {
   const root = shell();
   const id = text(root?.dataset.placeId);
@@ -308,6 +318,23 @@ function syncLanguageSources(): void {
       owner.insertAdjacentHTML("beforeend", '<div class="hg-place-tab-empty">Ingen brukerrettede kilder er registrert for dette stedet ennå.</div>');
     }
   }
+  syncInlineSourcePresentation(root!, owner, id);
+}
+
+function observeInlinePresentation(): void {
+  const root = shell();
+  if (!root) return;
+  if (observedPresentationRoot === root) return;
+  sourcePresentationObserver?.disconnect();
+  observedPresentationRoot = root;
+  sourcePresentationObserver = new MutationObserver(() => {
+    if (!root.isConnected) { sourcePresentationObserver?.disconnect(); observedPresentationRoot = null; return; }
+    const id = text(root.dataset.placeId);
+    const dialog = root.closest("#placeCard")?.querySelector<HTMLElement>(\'dialog[data-hg-place-sheet-sources="1"]\');
+    if (!dialog || text(dialog.dataset.placeId) !== id) { restoreInlineSourcePresentation(root); return; }
+    syncLanguageSources();
+  });
+  sourcePresentationObserver.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-place-id", "hidden"] });
 }
 
 function onUnifiedReady(event: Event): void {

@@ -77,7 +77,7 @@ window.HG_NATURTRO_STYLE_ID = "streets-v4";
     "js/ui/psychology-room-entry.js",
     "js/ui/badges.js?v=20261112-place-underbadge-v1",
     "js/ui/personal-collection-map-bridge.js",
-    "dist/web/place-unified-surface.js?v=20261216-sources-popup2"
+    "dist/web/place-unified-surface.js?v=20261216-sources-context1"
   ];
 
   const placeholderType = "application/x-history-go-deferred";
