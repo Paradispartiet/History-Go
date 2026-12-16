@@ -192,7 +192,10 @@ const faunaFactProfiles={
     },
     "diet": "Blant annet krepsdyr og småfisk.",
     "dietSource": "https://www.fishbase.se/summary/Limanda_limanda.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 12 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=724&genusname=Limanda&speciesname=limanda",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_skrubbe": {
     "latin": "Platichthys flesus",
@@ -210,7 +213,10 @@ const faunaFactProfiles={
     },
     "diet": "Første leveår plankton og insektlarver; eldre ungfisk og voksne spiser bunndyr, blant annet virvelløse dyr og småfisk.",
     "dietSource": "https://www.fishbase.se/summary/platichthys-flesus.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 15 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Platichthys-flesus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_lange": {
     "latin": "Molva molva",
@@ -606,7 +612,10 @@ const faunaFactProfiles={
     },
     "diet": "Virvelløse dyr og småfisk.",
     "dietSource": "https://www.fishbase.se/summary/Hippoglossoides-platessoides",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 30 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Hippoglossoides-platessoides",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_rodspette": {
     "latin": "Pleuronectes platessa",
@@ -704,7 +713,10 @@ const faunaFactProfiles={
     },
     "diet": "Bunnlevende fisk og større krepsdyr.",
     "dietSource": "https://fishbase.se/summary/Scophthalmus-rhombus",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 6 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/Country/CountrySpeciesSummary.php?c_code=724&id=529",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_berggylt": {
     "latin": "Labrus bergylta",
@@ -739,7 +751,10 @@ const faunaFactProfiles={
     },
     "diet": "Plankton, virvelløse bunndyr, plantemateriale og dødt organisk materiale (detritus).",
     "dietSource": "https://www.fishbase.se/summary/Carassius-carassius.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Carassius-carassius.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_krokle": {
     "latin": "Osmerus eperlanus",
@@ -757,7 +772,10 @@ const faunaFactProfiles={
     },
     "diet": "Små krepsdyr og reker; større individer tar også småfisk.",
     "dietSource": "https://www.fishbase.se/summary/Osmerus_eperlanus.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 10 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/Osmerus_eperlanus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_lake": {
     "latin": "Lota lota",
@@ -902,7 +920,10 @@ const faunaFactProfiles={
     },
     "diet": "Hovedsakelig bunnlevende fisk som sil og kutlinger; i mindre grad større krepsdyr og muslinger.",
     "dietSource": "https://www.fishbase.se/summary/scophthalmus-maximus.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Kan leve i over 25 år.",
+    "lifespanSource": "https://www.hi.no/hi/temasider/arter/piggvar",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_sandkutling": {
     "latin": "Pomatoschistus minutus",
@@ -1216,7 +1237,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13695"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 23 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=795&genusname=Abramis&speciesname=brama",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_gullbust": {
     "latin": "Leuciscus leuciscus",
@@ -1232,7 +1256,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6885"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 16 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Leuciscus&SpeciesName=leuciscus&print=&sps=",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_kanadaroye": {
     "latin": "Salvelinus namaycush",
@@ -1455,7 +1482,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/3865"
-    }
+    },
+    "lifespan": "Levetid opptil 13 år ifølge Havforskningsinstituttet.",
+    "lifespanSource": "https://www.hi.no/hi/temasider/arter/lyr",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_lysing": {
     "latin": "Merluccius merluccius",
@@ -1644,7 +1674,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20114"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 14 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=208&genusname=Thymallus&speciesname=thymallus",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_lagesild": {
     "latin": "Coregonus albula",
@@ -1676,7 +1709,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12165"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 17 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=276&genusname=Sander&speciesname=lucioperca",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_hork": {
     "latin": "Gymnocephalus cernuus",
@@ -1767,7 +1803,10 @@ const faunaFactProfiles={
     },
     "diet": "Variert animalsk føde, blant annet insekter, mark, krepsdyr, bløtdyr og fisk.",
     "dietSource": "https://www.fishbase.org/summary/Salvelinus_fontinalis.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Maksimalt rapportert alder: 24 år (internasjonale data).",
+    "lifespanSource": "https://www.fishbase.se/summary/salvelinus-fontinalis.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_sandkryper": {
     "latin": "Gobio gobio",
