@@ -190,6 +190,8 @@ type HistoryGoUnifiedRuntime = Window & typeof globalThis & {
     }
 
     const id = canonicalSection(target);
+    const currentRoot = card();
+    if (id === "sources" && text(currentRoot?.dataset.currentPlaceId || currentRoot?.dataset.hgUnifiedPlaceId) === placeId(place) && scrollToSection(id)) return true;
     const promotion = promoteAutomaticPlaceSheetSection(placeId(place), id);
     const root = card();
     const samePlace = text(root?.dataset?.currentPlaceId || root?.dataset?.hgUnifiedPlaceId) === placeId(place);
