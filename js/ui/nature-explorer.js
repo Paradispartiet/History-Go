@@ -1015,7 +1015,10 @@ const faunaFactProfiles={
     },
     "diet": "Små krepsdyr og fiskeyngel.",
     "dietSource": "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=752&genusname=Entelurus&speciesname=aequoreus",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Levealder oppgitt til 2–3 år av Macduff Aquarium; ikke en fastslått maksimalalder.",
+    "lifespanSource": "https://www.macduff-aquarium.org.uk/explore/fish-finder/snake-pipefish",
+    "lifespanSourceLabel": "Macduff Aquarium"
   },
   "emne_fauna_storsil": {
     "latin": "Hyperoplus lanceolatus",
@@ -1069,7 +1072,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29063"
-    }
+    },
+    "lifespan": "To år eller mer ifølge en fagfellevurdert studie fra 2012; maksimalalder ikke angitt.",
+    "lifespanSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3267741/",
+    "lifespanSourceLabel": "PLOS ONE (2012)"
   },
   "emne_fauna_tangsprell": {
     "latin": "Pholis gunnellus",
@@ -1108,7 +1114,10 @@ const faunaFactProfiles={
     },
     "diet": "Reker, krabber, isopoder, småfisk, bløtdyr og børstemark.",
     "dietSource": "https://www.fishbase.se/summary/Gaidropsarus_vulgaris.html",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Seks år rapportert for Nordøst-Atlanteren i FishBases populasjonsregister.",
+    "lifespanSource": "https://www.fishbase.se/popdyn/PopCharList.php?GenusName=Gaidropsarus&ID=1876&SpeciesName=vulgaris&fc=778",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_uflekket_storsil": {
     "latin": "Hyperoplus immaculatus",
@@ -1142,7 +1151,11 @@ const faunaFactProfiles={
     },
     "diet": "Små krepsdyr, blant annet tanglopper og tifotkreps, samt børstemark og muslinger.",
     "dietSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109391",
-    "dietSourceLabel": "Naturalis"
+    "dietSourceLabel": "Naturalis",
+    "lifespan": "Minst to år ifølge Naturalis; FishBase oppgir to år som rapportert maksimalalder.",
+    "lifespanSource": "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=109391",
+    "lifespanSourceLabel": "Naturalis",
+    "lifespanSource2": "https://www.fishbase.org/summary/456"
   },
   "emne_fauna_vanlig_floyfisk": {
     "latin": "Callionymus lyra",
@@ -1200,7 +1213,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29969"
-    }
+    },
+    "lifespan": "En skotsk studie (1979) anslo minst tre år for hanner og minst fem år for hunner. Otolitter og radiale knokler viste seg uegnet til aldersbestemmelse, så estimatene bygger på indirekte data.",
+    "lifespanSource": "https://www.researchgate.net/publication/230182818_Aspects_of_the_biology_of_the_Spotted_Dragnet_Callionymus_maculatus_Rafinesque_Schmaltz_from_the_West_Coast_of_Scotland",
+    "lifespanSourceLabel": "Gibson og Ezzi (1979), Journal of Fish Biology"
   },
   "emne_fauna_glasstunge": {
     "latin": "Buglossidium luteum",
@@ -2146,7 +2162,10 @@ const faunaFactProfiles={
     },
     "diet": "Hovedsakelig krepsdyr, men også bløtdyr, fisk og børstemark.",
     "dietSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9587380/",
-    "dietSourceLabel": "Wellcome Open Research"
+    "dietSourceLabel": "Wellcome Open Research",
+    "lifespan": "Levealder oppgitt til fire år i Sussex IFCAs artsveileder fra 2021 (s. 49); ikke angitt som absolutt artsmaksimum.",
+    "lifespanSource": "https://secure.toolkitfiles.co.uk/clients/34087/sitedata/files/Conservation-Research/SFS-ID-Guide.pdf#page=49",
+    "lifespanSourceLabel": "Sussex IFCA"
   },
   "emne_fauna_hornulke": {
     "latin": "Myoxocephalus quadricornis",
@@ -2340,7 +2359,10 @@ const faunaFactProfiles={
     },
     "diet": "Fødesammensetningen er ikke fullt kartlagt. Arten antas å spise ulike bunnlevende organismer.",
     "dietSource": "https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/arcticskate-raieboreale-eng.html",
-    "dietSourceLabel": "Fisheries and Oceans Canada"
+    "dietSourceLabel": "Fisheries and Oceans Canada",
+    "lifespan": "Maksimal levealder er ukjent ifølge den australske fiskerifaglige artsrapporten. Ingen tallfestet maksimalalder registrert.",
+    "lifespanSource": "https://www.fish.gov.au/docs/SharkReport/2023_FRDC_Amblyraja_hyperborea_Final.pdf#page=2",
+    "lifespanSourceLabel": "Fisheries Research and Development Corporation"
   },
   "emne_fauna_flekkskate": {
     "latin": "Raja montagui",
@@ -2395,7 +2417,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13562"
-    }
+    },
+    "lifespan": "En skotsk studie (1981) dokumenterte individer som overlevde til sin tredje sommer. Maksimal levealder ikke angitt i sammendraget.",
+    "lifespanSource": "https://onlinelibrary.wiley.com/doi/10.1111/j.1095-8649.1981.tb03836.x",
+    "lifespanSourceLabel": "Gibson og Ezzi (1981), Journal of Fish Biology"
   },
   "emne_fauna_tangkutling": {
     "latin": "Pomatoschistus flavescens",
@@ -2605,7 +2630,10 @@ const faunaFactProfiles={
     },
     "diet": "Småfisk og blekksprut.",
     "dietSource": "https://www.fishbase.org/summary/3265",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Kjønnsmodning ved omkring 14 år er rapportert i FishBase. Dette er alder ved kjønnsmodning, ikke maksimal levealder.",
+    "lifespanSource": "https://www.fishbase.se/summary/Trachipterus-arcticus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_svart_ringbuk": {
     "latin": "Paraliparis bathybius",
