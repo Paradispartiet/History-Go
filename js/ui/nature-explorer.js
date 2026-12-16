@@ -754,7 +754,14 @@ const faunaFactProfiles={
     "distribution": "Kystfarvann i nordlige Atlanterhav og Østersjøen; 10–40 m dyp.",
     "biologySource": "https://snl.no/havsil",
     "distributionSource": "https://snl.no/havsil",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/18191"
+    }
   },
   "emne_fauna_hornkvabbe": {
     "latin": "Chirolophis ascanii",
@@ -763,7 +770,14 @@ const faunaFactProfiles={
     "diet": "Bunnlevende virvelløse dyr.",
     "biologySource": "https://snl.no/hornkvabbe",
     "distributionSource": "https://snl.no/hornkvabbe",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/17624"
+    }
   },
   "emne_fauna_panserulke": {
     "latin": "Agonus cataphractus",
@@ -771,7 +785,14 @@ const faunaFactProfiles={
     "distribution": "Fra Den engelske kanal til Kvitsjøen; bunnfisk ned til 300 m.",
     "biologySource": "https://snl.no/panserulke",
     "distributionSource": "https://snl.no/panserulke",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10645"
+    }
   }
 ,
 
@@ -781,7 +802,14 @@ const faunaFactProfiles={
     "distribution": "Fra Svartehavet og Middelhavet til Helgeland.",
     "biologySource": "https://snl.no/piggvar",
     "distributionSource": "https://snl.no/piggvar",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/21425"
+    }
   },
   "emne_fauna_sandkutling": {
     "latin": "Pomatoschistus minutus",
@@ -806,7 +834,14 @@ const faunaFactProfiles={
     "distribution": "Fra Irland og Island til Murmansk; langs hele norskekysten.",
     "biologySource": "https://snl.no/sm%C3%A5var",
     "distributionSource": "https://snl.no/sm%C3%A5var",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/11200"
+    }
   },
   "emne_fauna_smorflyndre": {
     "latin": "Glyptocephalus cynoglossus",
@@ -814,7 +849,14 @@ const faunaFactProfiles={
     "distribution": "Begge sider av Nord-Atlanteren, i Europa fra Portugal til Murmansk; bløtbunn på 50–1400 m, i Norge særlig 100–300 m.",
     "biologySource": "https://snl.no/sm%C3%B8rflyndre",
     "distributionSource": "https://snl.no/sm%C3%B8rflyndre",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1304"
+    }
   },
   "emne_fauna_stor_havnaal": {
     "latin": "Entelurus aequoreus",
@@ -822,7 +864,14 @@ const faunaFactProfiles={
     "distribution": "Fra Azorene til Island og Norge, blant marin vegetasjon.",
     "biologySource": "https://snl.no/stor_havn%C3%A5l",
     "distributionSource": "https://snl.no/stor_havn%C3%A5l",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1952"
+    }
   },
   "emne_fauna_storsil": {
     "latin": "Hyperoplus lanceolatus",
@@ -832,7 +881,14 @@ const faunaFactProfiles={
     "distribution": "Nordlige Atlanterhav; vanligvis i kystsonen ned til 30 m.",
     "biologySource": "https://snl.no/storsil",
     "distributionSource": "https://snl.no/storsil",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/6975"
+    }
   },
   "emne_fauna_stromsild": {
     "latin": "Argentina sphyraena",
@@ -840,7 +896,14 @@ const faunaFactProfiles={
     "distribution": "Dypere kystvann til Nordland; østlige Atlanterhav sør til Gibraltar og Middelhavet.",
     "biologySource": "https://snl.no/str%C3%B8msild",
     "distributionSource": "https://snl.no/str%C3%B8msild",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10344"
+    }
   },
   "emne_fauna_tangsnelle": {
     "latin": "Syngnathus typhle",
@@ -849,7 +912,14 @@ const faunaFactProfiles={
     "diet": "Små krepsdyr og fiskeyngel.",
     "biologySource": "https://snl.no/tangsnelle",
     "distributionSource": "https://snl.no/tangsnelle",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29063"
+    }
   },
   "emne_fauna_tangsprell": {
     "latin": "Pholis gunnellus",
@@ -857,7 +927,14 @@ const faunaFactProfiles={
     "distribution": "Begge sider av nordlige Atlanterhav; hele norskekysten, ofte blant tang og tare. Trekker gjerne dypere om vinteren.",
     "biologySource": "https://snl.no/tangsprell",
     "distributionSource": "https://snl.no/tangsprell",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9141"
+    }
   },
   "emne_fauna_tretradet_tangbrosme": {
     "latin": "Gaidropsarus vulgaris",
@@ -865,7 +942,14 @@ const faunaFactProfiles={
     "distribution": "Fra Gibraltar til Norge og i Middelhavet; vanligvis 10–150 m dyp.",
     "biologySource": "https://snl.no/tangbrosmer",
     "distributionSource": "https://snl.no/tangbrosmer",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/14344"
+    }
   },
   "emne_fauna_uflekket_storsil": {
     "latin": "Hyperoplus immaculatus",
@@ -874,7 +958,14 @@ const faunaFactProfiles={
     "diet": "Dyreplankton og småfisk.",
     "biologySource": "https://snl.no/uflekket_storsil",
     "distributionSource": "https://snl.no/uflekket_storsil",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/24023"
+    }
   },
   "emne_fauna_ulkekutling": {
     "latin": "Lebetus scorpioides",
