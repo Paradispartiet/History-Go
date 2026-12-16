@@ -416,3 +416,24 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_laksesild.distribution,"Fra ekvator og Middelhavet til Norskehavet; også lokale gytebestander i dype norske fjorder. Oppholder seg dypt om dagen, ned til 1500 m, og trekker oppover om natten.");
  assert.equal(p.emne_fauna_sypike.latin,"Trisopterus minutus");
  });
+
+ test("pulse eighteen preserves sourced deep-sea and coastal facts",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_nordlig_lysprikkfisk.distribution,"Mesopelagisk i Nord-Atlanteren, inkludert norske fjorder og åpent hav, samt Middelhavet. Genetiske forskjeller mellom fjordbestandene kan henge sammen med fjordtersklenes dybde.");
+ assert.equal(p.emne_fauna_nordlig_lysprikkfisk.size,"Opptil 10,3 cm standardlengde (FishBase)");
+ assert.equal(p.emne_fauna_nordlig_lysprikkfisk.sizeSource,"https://www.fishbase.se/summary/Benthosema-glaciale.html");
+ assert.equal(p.emne_fauna_solvkveite.size,"Opptil 3 m");
+ assert.equal(p.emne_fauna_svart_ringbuk.distribution,"Norskehavet dypere enn 600 m og kalde arktiske farvann; både ved bunnen og i dype frie vannmasser.");
+ assert.equal(p.emne_fauna_svart_ringbuk.distributionSource,"https://snl.no/svart_ringbuk");
+ assert.equal(p.emne_fauna_vanlig_ringbuk.distribution,"Langs hele norskekysten og Europas kyster; blant tang og tare og ned til 300 m.");
+ assert.equal(p.emne_fauna_vanlig_ringbuk.distributionSource,"https://snl.no/vanlig_ringbuk");
+ assert.equal(p.emne_fauna_vanlig_aalebrosme.size,"Vanligvis 25–30 cm; opptil 52 cm");
+ assert.equal(p.emne_fauna_ansjos.distribution,"Fra De britiske øyer til Sør-Afrika, også Middelhavet og Svartehavet. Registrert i Suezkanalen og mot Rødehavet.");
+ assert.equal(p.emne_fauna_lusuer.size,"Opptil omkring 35 cm");
+ assert.equal(p.emne_fauna_lusuer.distribution,"Nordøst-Atlanteren fra Kattegat til Finnmark, rundt Færøyene og Island; vanlig langs norskekysten ned til 450 m.");
+ assert.equal(p.emne_fauna_lusuer.distributionSource,"https://www.fishbase.se/summary/Sebastes_viviparus.html");
+ assert.equal(p.emne_fauna_ansjos.localEvidence.source,"https://www.hi.no/hi/nettrapporter/toktrapport-2025-5");
+ assert.equal(p.emne_fauna_lusuer.redlist.code,"LC");
+ });
