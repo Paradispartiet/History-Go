@@ -676,9 +676,27 @@ function businessContracts(w){
 }
 function initializeBusinesses(s,initial=false){
  const contracts=businessContracts(s.calendar);
+ const careerJobs=s.career.catalog.jobs;
+ const linked=careerJobs.filter(j=>s.calendar.catalog[j.eventId]?.businessEmployment!==undefined);
+ const careerEmployer=linked.length?s.calendar.catalog[linked[0].eventId].businessEmployment.businessId:null;
+ if(linked.length&&(linked.length!==careerJobs.length||linked.some(j=>{
+  const e=s.calendar.catalog[j.eventId],q=e.businessEmployment;
+  return q.businessId!==careerEmployer||j.wageOrePerHour!==q.wageOrePerHour;
+ })||new Set(linked.map(j=>j.eventId)).size!==linked.length))throw Error('Business career pilot requires one employer and distinct funded roles');
+ const marketContract=careerEmployer?{businessId:careerEmployer,jobs:structuredClone(careerJobs),marketChanges:structuredClone(s.career.catalog.marketChanges??[]),actorIds:Object.keys(s.career.actors).sort(cmp)}:null;
+ if(initial&&marketContract)s.businessCareer=marketContract;
+ if(JSON.stringify(s.businessCareer??null)!==JSON.stringify(marketContract))throw Error('Changed business career contract');
  const employees=[];
  for(const [id,p] of Object.entries(s.profiles)){
   const work=p.economyPolicy?.work,e=s.calendar.catalog[work?.eventId],q=e?.businessEmployment;
+  if(own(s.career.actors,id)&&careerEmployer){
+   const job=careerJobs.find(j=>j.id===s.career.actors[id].jobId);
+   if(job){
+    const expected={eventId:job.eventId,wageOrePerHour:job.wageOrePerHour,weekdays:job.weekdays,startMinute:job.startMinute,endMinute:job.endMinute};
+    if(JSON.stringify(work)!==JSON.stringify(expected)||!s.career.hires.some(h=>h.actorId===id&&h.jobId===job.id))throw Error('Invalid market employment');
+   }else if(work!=null)throw Error('Unassigned market actor has work');
+   continue;
+  }
   if(q===undefined)continue;
   if(!s.economy?.accounts[id]||p.careerPolicy!=null||work.lunchBreak!==undefined||work.continuousShift===true||work.wageOrePerHour!==q.wageOrePerHour)throw Error('Business employment requires fixed ordinary work contract');
   employees.push({actorId:id,businessId:q.businessId,work:structuredClone(work)});
@@ -798,6 +816,9 @@ export function businessEconomyReview(s,businessId){
  });
  const payoutsOk=matched&&entries.length===acquisitions.length&&entries.reduce((n,e)=>n+e.amountOre,0)===cash.payoutOre;
  const employees=(s.businessEmployees??[]).filter(e=>e.businessId===businessId);
+ if(s.businessCareer?.businessId===businessId){
+  for(const id of s.businessCareer.actorIds)if(s.career.hires.some(h=>h.actorId===id))employees.push({actorId:id,businessId});
+ }
  const payrollOk=!cash.payroll||(()=>{
   const jobs=new Map(h.employmentEvents.map(j=>[j.eventId,j])),legs=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&jobs.has(bookings.get(l.bookingId)?.eventId));
   const ledgers=employees.map(e=>s.economy.accounts[e.actorId]);
@@ -1090,10 +1111,42 @@ function planOutfitRepairs(s,limit){
 }
 function businessFunding(s,id,e,wage){
  const q=e.businessEmployment,h=(s.businessContracts??[]).find(h=>h.businessId===q?.businessId);
- return !!h&&(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h.businessId&&a.work.eventId===e.id)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage;
+ const fixed=(s.businessEmployees??[]).some(a=>a.actorId===id&&a.businessId===h?.businessId&&a.work.eventId===e.id);
+ const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
+ const market=s.businessCareer?.businessId===h?.businessId&&s.businessCareer?.actorIds.includes(id)&&job?.eventId===e.id;
+ return !!h&&(fixed||market)&&businessState(s.calendar,h,s.businessStartedMinute).availableOre>=wage;
+}
+// Admission is a conservative one-work-block affordability check, not
+// an employment guarantee. Existing contracts are never cancelled by a
+// temporary cash shortage; the actual work planner still checks every wage.
+function fundedVacancies(s,job,free){
+ const e=s.calendar.catalog[job.eventId],q=e.businessEmployment;
+ if(!q)return free;
+ const h=(s.businessContracts??[]).find(x=>x.businessId===q.businessId);
+ const cash=businessState(s.calendar,h,s.businessStartedMinute);
+ const block=j=>Math.floor(j.wageOrePerHour*s.calendar.catalog[j.eventId].durationMinutes/60);
+ let occupied=0;
+ for(const a of Object.values(s.career.actors)){
+  const j=s.career.catalog.jobs.find(j=>j.id===a.jobId);
+  if(j&&s.calendar.catalog[j.eventId].businessEmployment?.businessId===q.businessId)occupied+=block(j);
+ }
+ for(const a of s.businessEmployees??[])if(a.businessId===q.businessId)occupied+=block(a.work);
+ const funded=Math.min(free,Math.max(0,Math.floor((cash.availableOre-occupied)/block(job))));
+ (s.career.fundingHistory??=[]).push({day:Math.floor(s.calendar.minute/1440),jobId:job.id,businessId:q.businessId,openPositions:free,fundedPositions:funded,availableOre:cash.availableOre,existingBlockCostOre:occupied,blockCostOre:block(job)});
+ return funded;
+}
+export function businessLaborReview(s,businessId){
+ validate(s);initializeBusinesses(s);
+ if(s.businessCareer?.businessId!==businessId)return null;
+ const jobs=s.businessCareer.jobs.map(j=>{
+  const employed=Object.keys(s.career.actors).filter(id=>s.career.actors[id].jobId===j.id).sort(cmp);
+  const history=(s.career.fundingHistory??[]).filter(x=>x.jobId===j.id);
+  return {jobId:j.id,requiredCertificates:[...j.requires],employed,latestFunding:history.at(-1)??null};
+ });
+ return {synthetic:true,businessId,jobs,hires:s.career.hires.filter(h=>jobs.some(j=>j.jobId===h.jobId)),losses:s.career.losses.filter(h=>jobs.some(j=>j.jobId===h.jobId)),scope:'one-block admission check; actual work requires separate wage funding'};
 }
 function choose(s){
- runLaborMarket(s);
+ runLaborMarket(s,fundedVacancies);
  planWork(s,STEP,afterWorkGroceryEligible,businessFunding);
  planColleagueDinners(s);
  planStudy(s,STEP);
