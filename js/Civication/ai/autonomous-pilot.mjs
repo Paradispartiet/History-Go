@@ -598,6 +598,8 @@ function validateWardrobe(p,now,initial=false){
  const q=p.wardrobePolicy;
  if(q===undefined){if(p.wardrobe!==undefined)throw Error('Wardrobe without policy');return;}
  if(q?.synthetic!==true||!p.personalCarePolicy||p.personalCarePolicy.unitsPerUse.clothes!==0||p.personalCarePolicy.openingSupplies.clothes!==0||!q.openingClean||Object.keys(q.openingClean).length!==outfitKinds.length||!outfitKinds.every(k=>own(q.openingClean,k)&&int(q.openingClean[k])&&q.openingClean[k]<=1000)||!outfitKinds.includes(q.openingWorn)||!Array.isArray(q.laundryEventIds)||new Set(q.laundryEventIds).size!==q.laundryEventIds.length||!q.laundryEventIds.every(x=>typeof x==='string'&&x.trim())||!Array.isArray(q.acceptedKinds)||!q.acceptedKinds.length||new Set(q.acceptedKinds).size!==q.acceptedKinds.length||!q.acceptedKinds.every(x=>outfitKinds.includes(x)))throw Error('Invalid wardrobe policy');
+ const shop=q.shopping;
+ if(shop!==undefined&&(!p.economyPolicy||shop?.synthetic!==true||!Array.isArray(shop.eventIds)||shop.eventIds.length>40||new Set(shop.eventIds).size!==shop.eventIds.length||!shop.eventIds.every(x=>typeof x==='string'&&x.trim())||!int(shop.weeklyBudgetOre)||!int(shop.maxTripOre)||!int(shop.maxOwned)||shop.maxOwned>1000||shop.maxOwned<1+Object.values(q.openingClean).reduce((n,x)=>n+x,0)||!shop.targetOwned||Object.keys(shop.targetOwned).length!==outfitKinds.length||!outfitKinds.every(k=>own(shop.targetOwned,k)&&int(shop.targetOwned[k])&&shop.targetOwned[k]<=shop.maxOwned&&(q.acceptedKinds.includes(k)||shop.targetOwned[k]===0))||Object.values(shop.targetOwned).reduce((n,x)=>n+x,0)>shop.maxOwned))throw Error('Invalid wardrobe shopping policy');
  if(initial)p.wardrobe={startedMinute:now,policy:structuredClone(q)};
  if(!p.wardrobe||!int(p.wardrobe.startedMinute)||p.wardrobe.startedMinute>now||JSON.stringify(q)!==JSON.stringify(p.wardrobe.policy))throw Error('Invalid wardrobe history or changed policy');
 }
@@ -606,18 +608,29 @@ function laundryDefinition(e){
  return choreDefinition(e)&&e.householdChore.task==='laundry'&&q?.synthetic===true&&int(q.capacity)&&q.capacity>0&&q.capacity<=40;
 }
 function wardrobeHousehold(s,id){return (s.economy?.housingContracts??[]).find(h=>h.members.includes(id));}
+// 9D-40: wardrobe purchases are ordinary calendar expenses, not gifts or
+// a second wallet. Dirty and worn clothes count towards ownership targets.
+function outfitPurchase(e,p){
+ const q=e?.outfitPurchase,shop=p?.wardrobePolicy?.shopping;
+ return !!shop&&e?.kind==='outfit-purchase'&&q?.synthetic===true&&p.wardrobePolicy.acceptedKinds.includes(q.kind)&&int(q.count)&&q.count>=1&&q.count<=10&&int(e.priceOre)&&e.priceOre>0&&int(e.durationMinutes)&&e.durationMinutes>=10&&e.durationMinutes<=90&&shop.eventIds.includes(e.id);
+}
+function outfitOwned(v,k){return v.clean[k]+v.dirty.filter(x=>x.kind===k).length+(v.worn===k?1:0);}
 function wardrobeStates(s,ids){
  const w=s.calendar,states=new Map(),bookings=new Map(w.bookings.map(b=>[b.id,b]));
  for(const id of ids){
   const p=s.profiles[id],q=p?.wardrobePolicy;if(!q)continue;
   const origin=p.wardrobe.startedMinute;
   if(w.archive&&w.archive.throughMinute>origin)throw Error('Restore wardrobe history');
-  states.set(id,{clean:{...q.openingClean},worn:q.openingWorn,dirty:[],changes:0,washed:0});
+  states.set(id,{clean:{...q.openingClean},worn:q.openingWorn,dirty:[],changes:0,washed:0,purchased:0});
  }
- const events=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&(states.has(l.actorId)&&l.bookingId.startsWith('["9d38-care",')||l.bookingId.startsWith('["9d35-chore",'))).sort((a,b)=>a.end-b.end||cmp(a.id,b.id));
+ const events=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&(states.has(l.actorId)&&(l.bookingId.startsWith('["9d38-care",')||l.bookingId.startsWith('["9d40-outfit",'))||l.bookingId.startsWith('["9d35-chore",'))).sort((a,b)=>a.end-b.end||cmp(a.id,b.id));
  for(const l of events){
   const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];if(!e)throw Error('Missing wardrobe event');
-  if(l.bookingId.startsWith('["9d38-care",')&&e.personalCare?.task==='clothes'){
+  if(l.bookingId.startsWith('["9d40-outfit",')){
+   const p=s.profiles[l.actorId],v=states.get(l.actorId),q=e.outfitPurchase,shop=p.wardrobePolicy.shopping;
+   if(!outfitPurchase(e,p)||l.priceOre!==e.priceOre||e.placeId===w.agents[l.actorId].homeId||outfitOwned(v,q.kind)+q.count>shop.targetOwned[q.kind]||outfitKinds.reduce((n,k)=>n+outfitOwned(v,k),0)+q.count>shop.maxOwned)throw Error('Invalid completed outfit purchase');
+   v.clean[q.kind]+=q.count;v.purchased+=q.count;
+  }else if(l.bookingId.startsWith('["9d38-care",')&&e.personalCare?.task==='clothes'){
    const id=l.actorId,p=s.profiles[id],v=states.get(id),k=e.personalCare.outfitKind;
    if(!v||!careDefinition(e)||!p.personalCarePolicy.eventIds.includes(e.id)||!p.wardrobePolicy.acceptedKinds.includes(k)||v.clean[k]<1)throw Error('Invalid completed outfit change');
    v.clean[k]--;v.dirty.push({kind:v.worn,minute:l.end});v.worn=k;v.changes++;
@@ -709,6 +722,39 @@ function planPersonalCare(s,limit){
   }
  }
 }
+function outfitShoppingLegs(s,id,week){
+ return s.calendar.legs.filter(l=>l.actorId===id&&l.status!=='cancelled'&&l.start>=week*10080&&l.start<(week+1)*10080&&l.bookingId.startsWith('["9d40-outfit",'));
+}
+export function wardrobeShoppingReview(s,id,{week=Math.floor(s.calendar.minute/10080)}={}){
+ validate(s);const p=s.profiles[id],shop=p?.wardrobePolicy?.shopping;
+ if(!shop)return null;
+ if(!int(week)||!int((week+1)*10080)||s.calendar.archive&&week*10080<s.calendar.archive.throughMinute)throw Error('Invalid or archived wardrobe week');
+ validateWardrobe(p,s.calendar.minute);
+ const legs=outfitShoppingLegs(s,id,week),spentOre=legs.filter(l=>['active','completed'].includes(l.status)).reduce((n,l)=>n+l.priceOre,0),reservedOre=legs.filter(l=>l.status==='pending').reduce((n,l)=>n+l.priceOre,0),v=wardrobeState(s,id);
+ return {synthetic:true,actorId:id,week,weeklyBudgetOre:shop.weeklyBudgetOre,spentOre,reservedOre,remainingOre:shop.weeklyBudgetOre-spentOre-reservedOre,completedPurchases:legs.filter(l=>l.type==='event'&&l.status==='completed').length,purchasedOutfits:v.purchased,ownedByKind:Object.fromEntries(outfitKinds.map(k=>[k,outfitOwned(v,k)])),targetOwned:{...shop.targetOwned}};
+}
+function planOutfitShopping(s,limit){
+ const now=s.calendar.minute,day=Math.floor(now/1440),base=day*1440,week=Math.floor(now/10080);
+ for(const id of Object.keys(s.profiles).sort(cmp)){
+  const p=s.profiles[id],shop=p.wardrobePolicy?.shopping,w=s.calendar,a=w.agents[id],job=p.economyPolicy?.work;
+  if(!shop||a.placeId!==a.homeId||p.needs.hunger>=65||p.needs.fatigue>=75||w.legs.some(l=>l.actorId===id&&['pending','active'].includes(l.status))||w.archive&&week*10080<w.archive.throughMinute)continue;
+  const v=wardrobeState(s,id),owned=outfitKinds.reduce((n,k)=>n+outfitOwned(v,k),0),used=outfitShoppingLegs(s,id,week).reduce((n,l)=>n+l.priceOre,0),options=[];
+  for(const eventId of shop.eventIds){
+   const e=w.catalog[eventId];if(!outfitPurchase(e,p)||e.placeId===a.homeId)continue;
+   const q=e.outfitPurchase,deficit=shop.targetOwned[q.kind]-outfitOwned(v,q.kind);
+   if(q.count>deficit||owned+q.count>shop.maxOwned)continue;
+   const out=route(w,a,a.homeId,e.placeId),back=route(w,a,e.placeId,a.homeId);if(!out||!back)continue;
+   const start=Math.max(now+out.minutes,e.startMinute??0),end=start+e.durationMinutes,finish=end+back.minutes,total=e.priceOre+out.costOre+back.costOre;
+   if(finish>Math.min(now+limit,base+1440)||e.endMinute!=null&&end>e.endMinute||job&&job.weekdays.includes(day%7)&&start-out.minutes<base+job.endMinute&&finish>base+job.startMinute||!int(total)||total>shop.maxTripOre||total>shop.weeklyBudgetOre-used||!canSpendDiscretionary(s,id,total))continue;
+   options.push({e,start,out,back,total,deficit});
+  }
+  options.sort((a,b)=>b.deficit-a.deficit||a.total-b.total||cmp(a.e.id,b.e.id));
+  for(const {e,start,out,back} of options){
+   const r=reserve(w,{bookingId:JSON.stringify(['9d40-outfit',now,id,e.id]),eventId:e.id,start,members:[id],accepted:[id],travel:{[id]:{outRoute:out.id,returnRoute:back.id}}});
+   if(r.ok){s.calendar=r.world;break;}
+  }
+ }
+}
 function choose(s){
  runLaborMarket(s);
  planWork(s,STEP,afterWorkGroceryEligible);
@@ -727,6 +773,7 @@ function choose(s){
  planPersonalCare(s,STEP);
  planHouseholdChores(s,STEP);
  planHouseholdSupplies(s,STEP);
+ planOutfitShopping(s,STEP);
  const w=s.calendar,ids=Object.keys(w.agents).sort(cmp);
  const offset=s.decisions%Math.max(1,ids.length);
  for(const id of [...ids.slice(offset),...ids.slice(0,offset)]){
@@ -798,6 +845,7 @@ function settle(s,target){
    const e=s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId).eventId];
    expireFood(p,s.calendar.agents[id],l.end);
    settlePantry(s,id,p,e,l);
+   if(e.kind==='outfit-purchase'&&l.bookingId.startsWith('["9d40-outfit",')&&outfitPurchase(e,p))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'outfit-purchase']),kind:'outfit-purchase',bookingId:l.bookingId,minute:l.end,outfitKind:e.outfitPurchase.kind,count:e.outfitPurchase.count,priceOre:l.priceOre,outcome:'completed'});
    if(e.kind==='personal-care'&&l.bookingId.startsWith('["9d38-care",')&&careDefinition(e))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'personal-care']),kind:'personal-care',task:e.personalCare.task,slot:e.personalCare.slot,bookingId:l.bookingId,minute:l.end,durationMinutes:l.end-l.start,outcome:'completed'});
    if(e.kind==='household-supply'&&l.bookingId.startsWith('["9d37-supply",'))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'household-supply']),kind:'household-supply',bookingId:l.bookingId,minute:l.end,units:{...e.householdSupply.units},priceOre:l.priceOre,outcome:'completed'});
    if(e.kind==='household-chore'&&l.bookingId.startsWith('["9d35-chore",')&&choreDefinition(e))s.calendar.agents[id].memory.push({eventId:JSON.stringify([l.id,'household-chore']),kind:'household-chore',task:e.householdChore.task,bookingId:l.bookingId,minute:l.end,durationMinutes:l.end-l.start,outcome:'completed'});
@@ -842,7 +890,7 @@ export function advancePilot(state,target){
   // keeps meal memory chronology independent of a save during the return.
   let boundary=Math.min(target,s.nextDecision);
   for(const l of s.calendar.legs){
-   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d37-supply",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
+   if(l.type==='event'&&['active','pending'].includes(l.status)&&(l.bookingId.startsWith('["9d17-after-work",')||l.bookingId.startsWith('["9d19-colleague-dinner",')||l.bookingId.startsWith('["9d10-hosted",')||l.bookingId.startsWith('["9d37-supply",')||l.bookingId.startsWith('["9d40-outfit",')||l.bookingId.startsWith('["9d28-support",')&&s.calendar.catalog[s.calendar.bookings.find(b=>b.id===l.bookingId)?.eventId]?.familySupport?.task==='food-delivery')&&l.end>s.calendar.minute&&l.end<boundary)boundary=l.end;
   }
   // A shared pantry must settle at each stock operation's end before
   // another resident's clock advancement can expire or reorder its lots.
