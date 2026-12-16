@@ -1,5 +1,6 @@
 import { resolvePlaceKnowledgeContext } from "../place-section-context";
 import { canonicalStoriesForPlace } from "./stories";
+import { canonicalBeforeAfterData } from "./before-after";
 import { collectPlaceContextSourceGroups } from "./source-context-inventory";
 
 type SourceLike = Record<string, any>;
@@ -79,16 +80,19 @@ function humanize(value: unknown): string {
 
 function renderPlaceImageCredits(place: PlaceLike): string {
   // Keep each asset's attribution separate: the portrait may be a different work.
+  const comparison = canonicalBeforeAfterData(place) || {};
   const assets = [
-    { label: "Hovedbilde", image: place?.image, meta: place?.imageMeta, flat: true },
-    { label: "Portrettbilde", image: place?.frontImage, meta: place?.frontImageMeta, flat: false }
+    { key: "image", label: "Hovedbilde", image: place?.image, meta: place?.imageMeta, flat: true },
+    { key: "frontImage", label: "Portrettbilde", image: place?.frontImage, meta: place?.frontImageMeta, flat: false },
+    { key: "beforeImage", label: "Før/etter – " + text(comparison.beforeImageLabel || comparison.before_image_label || "Før"), image: comparison.beforeImage || comparison.before_image || comparison.imageBefore, meta: comparison.beforeImageMeta || comparison.before_image_meta, flat: false },
+    { key: "nowImage", label: "Før/etter – " + text(comparison.nowImageLabel || comparison.now_image_label || "Nå"), image: comparison.nowImage || comparison.now_image || comparison.imageNow, meta: comparison.nowImageMeta || comparison.now_image_meta, flat: false }
   ];
   const credits = assets.flatMap(asset => {
     if (!text(asset.image)) return [];
     const meta = asset.meta && typeof asset.meta === "object" ? asset.meta : {};
-    const credit = text(meta.credit || meta.creator || (asset.flat ? place.imageCredit : ""));
+    const credit = text(meta.credit || meta.creator || meta.author || (asset.flat ? place.imageCredit : ""));
     const license = text(meta.license || (asset.flat ? place.imageLicense : ""));
-    const sourceUrl = safeHttpsUrl(meta.sourcePage || (asset.flat ? place.imageSourceUrl : ""));
+    const sourceUrl = safeHttpsUrl(meta.sourcePage || meta.sourceUrl || (asset.flat ? place.imageSourceUrl : ""));
     const transformation = text(meta.transformation);
     if (!credit && !license && !sourceUrl && !transformation) return [];
     // Only exact, versioned labels can supply a missing license URL.
@@ -97,8 +101,8 @@ function renderPlaceImageCredits(place: PlaceLike): string {
       ? `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/${cc[3] ? "no/" : ""}`
       : license === "CC0 1.0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : "");
     const versionMissing = /^CC (?:BY|BY-SA)$/.test(license);
-    return [`<article class="hg-place-image-credit" data-image-credit="${asset.flat ? "image" : "frontImage"}">
-      <h5>${asset.label}</h5>
+    return [`<article class="hg-place-image-credit" data-image-credit="${escapeHtml(asset.key)}">
+      <h5>${escapeHtml(asset.label)}</h5>
       ${credit ? `<p>${escapeHtml(credit)}</p>` : ""}
       ${license ? `<p>Lisens: ${licenseUrl ? `<a href="${escapeHtml(licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(license)}</a>` : escapeHtml(license)}${versionMissing ? " (versjon ikke oppgitt i kilden)" : ""}</p>` : ""}
       ${sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Åpne originalkilde ↗</a>` : ""}
@@ -114,7 +118,8 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
   const sourceProfile = place?.source_summary && typeof place.source_summary === "object"
     ? place.source_summary
     : (place?.sourceSummary || {});
-  const comparisonSources = strings(place?.for_na?.sources || place?.for_na?.kilder || place?.for_na?.source);
+  const comparison = canonicalBeforeAfterData(place) || {};
+  const comparisonSources = strings(comparison.sources || comparison.kilder || comparison.source);
   const labels = uniqueBy([...strings(sourceProfile?.safe_sources || sourceProfile?.sources), ...comparisonSources.filter(value => !/^https:\/\//i.test(value))], value => value);
   const configuredLinks: SourceLink[] = [place, ...list(articles)].flatMap(value => list(value?.externalLinks)).map(link => ({
     type: text(link?.type || "source"),
@@ -127,8 +132,8 @@ export function renderCanonicalSourcesHtml(place: PlaceLike, articles: SourceLik
   }));
   const beforeAfterLinks: SourceLink[] = [
     ...comparisonSources.filter(value => /^https:\/\//i.test(value)),
-    text(place?.for_na?.beforeImageMeta?.sourcePage || place?.for_na?.beforeImageMeta?.sourceUrl || place?.for_na?.before_image_meta?.sourcePage || place?.for_na?.before_image_meta?.sourceUrl),
-    text(place?.for_na?.nowImageMeta?.sourcePage || place?.for_na?.nowImageMeta?.sourceUrl || place?.for_na?.now_image_meta?.sourcePage || place?.for_na?.now_image_meta?.sourceUrl)
+    text(comparison?.beforeImageMeta?.sourcePage || comparison?.beforeImageMeta?.sourceUrl || comparison?.before_image_meta?.sourcePage || comparison?.before_image_meta?.sourceUrl),
+    text(comparison?.nowImageMeta?.sourcePage || comparison?.nowImageMeta?.sourceUrl || comparison?.now_image_meta?.sourcePage || comparison?.now_image_meta?.sourceUrl)
   ].map(url => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl(url) }));
   const links: SourceLink[] = uniqueBy([...configuredLinks, ...beforeAfterLinks].filter(link => link.url), link => link.url);
   const photos = links.filter(link =>
