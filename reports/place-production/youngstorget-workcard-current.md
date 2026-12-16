@@ -80,3 +80,18 @@ Neste gate: test av eksakt PR-head, korrekt lastet bildeflate og faktiske popup�
 - Gjenstående: tre egne objektbilder, reell nettlesertest og grønn CI på nyeste PR-head. Ingen ny sluttgodkjenning.
 
 PR: https://github.com/Paradispartiet/History-Go/pull/8164
+
+
+## Illustrasjonskontroll – 2026-12-16
+
+Checklist v2.8 åpner for naturtro redaksjonelle illustrasjoner ved manglende rettighetsklarert foto, men krever kildebasert utforming, synlig merking og rettighetsvurdering også av avbildet kunstverk.
+
+Tre første AI-kandidater: **0/3 godkjent; ingen lagt inn i runtime**.
+
+| Medlem | Avvik | Korrekt visuelt grunnlag |
+|---|---|---|
+| Pioneren | Kandidat viser arbeider med lue, stav, fot på stein og relieffsokkel. | Rank, marsjerende bronsearbeider, verktøy over skulderen, jakke over motsatt skulder, enkel steinsokkel foran Folkets Hus. Se [Oslobilder ARB/0035318](https://www.oslobilder.no/ARB/0035318), [Norsk biografisk leksikon](https://nbl.snl.no/Per_Palle_Storm) og [Fagforbundet](https://www.fagforbundet.no/a/382899/fagforeninger/oslo/aktuelt/lo-kongressen-2025-her-blir-fremtiden-smidd-for-de-neste-fire-arene/). |
+| Fredsmonumentet | Kandidat viser oppdiktet figurgruppe i bronse. | Sju meter høyt abstrakt granittmonument med to ytre vertikale steinpartier, buet åpning og polert mørk indre søyle; liten Hiroshima-stein ved foten. Se [SNL](https://snl.no/Hagbart_Soll%C3%B8s), [VisitOSLO](https://www.visitoslo.com/no/attraksjon/youngstorget) og [VårtOslo](https://www.vartoslo.no/hagbart-sollos-kulturetaten-oslo/risikovurderer-alle-installasjoner-hadde-aldri-forestilt-meg-at-noe-sant-kunne-skje/476616). |
+| Fotoutstillingen | Kandidat viser oppdiktet plassrom og ikke-verifiserte arkivmotiver. | Høye, stående mørke utstillingspaneler på Youngstorget med historiske foto og tekstfelt, dokumentert i [FriFagbevegelse](https://www.frifagbevegelse.no/lo-aktuelt/apnet-historisk-fotoutstilling-pa-youngstorget/945093). Ny illustrasjon skal ikke etterligne et bestemt arkivfoto eller presentere oppdiktede fotografier som kilder. |
+
+Nettlesergate for forrige PR-head df779ad: [4/4 skjermbredder bestått](https://github.com/Paradispartiet/History-Go/actions/runs/49777118654), med [skjermbildebevis](https://github.com/Paradispartiet/History-Go/actions/runs/49777118654/artifacts/16989292520). Gjelder tidligere head, ikke automatisk senere commits. Tre objektbilder gjenstår.
