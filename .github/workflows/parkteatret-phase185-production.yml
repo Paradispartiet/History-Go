@@ -1,0 +1,45 @@
+name: Parkteatret production generation and identity audit
+on:
+  push:
+    branches: [production/parkteatret-recovery-20261215]
+    paths:
+      - '.github/workflows/parkteatret-phase185-production.yml'
+      - 'scripts/audit-parkteatret-phase185.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: parkteatret-phase185-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'Paradispartiet/History-Go' && github.ref == 'refs/heads/production/parkteatret-recovery-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Whole manifest identity and graphic provenance audit
+        run: node scripts/audit-parkteatret-phase185.mjs
+      - name: Generate canonical index and runtime files
+        run: |
+          npm ci --ignore-scripts
+          npm run places:index:build
+          npm run place-open:build
+          npm run epoker:places:build
+      - name: Preserve generated candidate and scope
+        run: |
+          set -euo pipefail
+          mkdir -p parkteatret-phase185
+          cp data/runtime/place-open/parkteatret.json parkteatret-phase185/
+          git diff --binary -- data/places/places_index.json data/runtime data/epoker/epoke-place-index.json > parkteatret-phase185/generated.patch
+          git status --short -- data/places/places_index.json data/runtime data/epoker/epoke-place-index.json > parkteatret-phase185/generated-status.txt
+          git rev-parse HEAD > parkteatret-phase185/base-head.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parkteatret-phase185-production-candidates
+          path: parkteatret-phase185/
+          if-no-files-found: error
+          retention-days: 30
