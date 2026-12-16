@@ -26,7 +26,7 @@ test("Place Sheet Kilder renders from canonical Place/Leksikon context without p
   assert.match(adapterSource, /resolvePlaceKnowledgeContext/);
   assert.match(adapterSource, /source_summary|sourceSummary/);
   assert.match(adapterSource, /externalLinks/);
-  assert.match(adapterSource, /for_na/);
+  assert.match(adapterSource, /canonicalBeforeAfterData/);
   assert.match(adapterSource, /data-hg-place-sheet-owner="sources"/);
   assert.doesNotMatch(adapterSource, /pcUnifiedKnowledgeHost/);
   assert.match(contextSource, /LEKSIKON_BY_PLACE/);
@@ -147,5 +147,22 @@ test("image credits reject unsafe links, escape text and never reuse main attrib
   dom.window.document.body.innerHTML = render({ image: "main.webp", imageMeta: { credit: "Author", license: "Unspecified", licenseUrl: "javascript:alert(1)", sourcePage: "data:text/html,bad" } });
   assert.equal(dom.window.document.querySelector("a"), null);
   assert.doesNotMatch(dom.window.document.body.textContent, /Ingen brukerrettede kilder/);
+  dom.window.close();
+});
+
+test("contextual sources and before/after credit are rendered together with preserved provenance",()=>{
+  const dom=new JSDOM("<!doctype html><head></head><body></body>",{url:"https://history-go.test/",runScripts:"outside-only"});
+  const {window}=dom;
+  window.HGStories={getByPlace:()=>[{id:"story",title:"Fortelling",sources:["Bok 1","Bok 2","Bok 3","Bok 4"]}]};
+  window.getRelationsForPlace=()=>[{id:"relation",label:"Arkitekt",source:"Arkiv"}];
+  window.eval(runtimeSource);
+  window.document.body.innerHTML=window.HGPlaceSheetSections.sources.renderHtml({id:"p",for_na:{beforeImage:"bilder/a.webp",beforeImageMeta:{author:"Fotograf A",license:"CC BY 4.0",sourceUrl:"https://example.org/photo"}}},[{id:"article",title:"Nyhet",sources:["https://example.org/article"],chronology:[{year:1900,title:"Åpning",sources:["Byarkivet"]}]}]);
+  const d=window.document;
+  assert.equal(d.querySelectorAll('[data-source-context-kind="story"] li').length,4);
+  assert.match(d.querySelector('[data-source-context-kind="chronology"]').textContent,/Byarkivet/);
+  assert.match(d.querySelector('[data-source-context-kind="relation"]').textContent,/Arkiv/);
+  assert.ok(d.querySelector('[data-source-context-kind="article"] a[href="https://example.org/article"]'));
+  assert.match(d.querySelector('[data-image-credit="beforeImage"]').textContent,/Fotograf A/);
+  assert.ok(d.querySelector('[data-image-credit="beforeImage"] a[href="https://example.org/photo"]'));
   dom.window.close();
 });
