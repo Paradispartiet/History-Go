@@ -98,6 +98,8 @@ test("interactive species dialog expands, answers and closes without writing col
  elements.natureClose.emit("click");
  const charr=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Røye, ikke samlet");
  assert.ok(charr);charr.emit("click");
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="LC"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/10064"));
  assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
  assert.ok(find(elements.natureDetails,x=>x.href==="https://snl.no/r%C3%B8ye"));
  elements.natureClose.emit("click");
@@ -130,7 +132,7 @@ test("interactive species dialog expands, answers and closes without writing col
  elements.natureClose.emit("click");
  const halibut=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Kveite, ikke samlet");
  assert.ok(halibut);halibut.emit("click");
- assert.ok(find(elements.natureDetails,x=>x.textContent==="Dokumentert ca. 38 år; maksimum anslått til ca. 50 år"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Dokumentert opptil ca. 38 år; anslått maksimum ca. 50 år. Hunner lever lenger enn hanner."));
  elements.natureClose.emit("click");
  const polarCod=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Polartorsk, ikke samlet");
  assert.ok(polarCod);polarCod.emit("click");
@@ -168,7 +170,7 @@ test("interactive species dialog expands, answers and closes without writing col
  elements.natureClose.emit("click");
  const crystal=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Krystallkutling, ikke samlet");
  assert.ok(crystal);crystal.emit("click");
- assert.ok(find(elements.natureDetails,x=>x.textContent==="Litt over 1 år"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="Litt over ett år; dør etter én reproduksjonsrunde"));
  elements.natureClose.emit("click");
  const garfishProfile=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Horngjel (artsprofil), ikke samlet");
  assert.ok(garfishProfile);garfishProfile.emit("click");
@@ -181,7 +183,10 @@ test("interactive species dialog expands, answers and closes without writing col
  elements.natureClose.emit("click");
  const arctic=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Arktisk ålebrosme, ikke samlet");
  assert.ok(arctic);arctic.emit("click");
- assert.equal(find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary"),undefined);
+ const arcticMetrics=find(elements.natureDetails,x=>x.className==="ne-detail-section ne-species-summary");
+ assert.ok(arcticMetrics);
+ assert.ok(find(arcticMetrics,x=>x.textContent==="Opptil 70 cm"));
+ assert.equal(find(arcticMetrics,x=>x.textContent==="Levealder"),undefined);
 
 
 
@@ -458,4 +463,34 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_liten_laksetobis.redlist.code,"LC");
  assert.equal(p.emne_fauna_rosa_aalebrosme.redlist.code,"LC");
  assert.equal(p.emne_fauna_fireflekket_var.latin,"Lepidorhombus boscii");
+ });
+
+ test("redlist extension one preserves official Norwegian assessments",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_roye.latin,"Salvelinus alpinus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_roye.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/10064"});
+ assert.equal(p.emne_fauna_glassvar.latin,"Lepidorhombus whiffiagonis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_glassvar.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/22077"});
+ assert.equal(p.emne_fauna_sandflyndre.latin,"Limanda limanda");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_sandflyndre.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1602"});
+ assert.equal(p.emne_fauna_skrubbe.latin,"Platichthys flesus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_skrubbe.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/16040"});
+ assert.equal(p.emne_fauna_lange.latin,"Molva molva");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_lange.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/284"});
+ assert.equal(p.emne_fauna_brisling.latin,"Sprattus sprattus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_brisling.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/878"});
+ assert.equal(p.emne_fauna_brosme.latin,"Brosme brosme");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_brosme.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/15247"});
+ assert.equal(p.emne_fauna_sild.latin,"Clupea harengus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_sild.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/21289"});
+ assert.equal(p.emne_fauna_havmus.latin,"Chimaera monstrosa");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_havmus.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/20772"});
+ assert.equal(p.emne_fauna_hvitting.latin,"Merlangius merlangus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hvitting.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1346"});
+ assert.equal(p.emne_fauna_makrell.latin,"Scomber scombrus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_makrell.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1978"});
+ assert.equal(p.emne_fauna_hestmakrell.latin,"Trachurus trachurus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hestmakrell.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/19548"});
  });
