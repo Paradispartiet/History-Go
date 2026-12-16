@@ -8,7 +8,8 @@ export function replayOperatingCash(h,events){
  const freightRefs=new Map(),freightCredits=new Set(),capitalRefs=new Set(),dividendRefs=new Set();
  let contributedCapitalOre=0,dividendsPaidOre=0,loanPrincipalOre=0,loanInterestPaidOre=0,loanPrincipalPaidOre=0,loanReceivedOre=0;
  const loanRefs=new Map(),loanPayments=new Set();
- let loanWrittenOffOre=0,billsWrittenOffOre=0,liquidated=false;
+ let loanWrittenOffOre=0,billsWrittenOffOre=0,liquidated=false,estateReceiptsOre=0;
+ const estateRefs=new Set();
  events=[...events].sort((a,b)=>a.minute-b.minute||a.order-b.order);
  let balanceOre=h.openingCashOre,assessedOre=0,paidOre=0,arrearsOre=0;
  for(const e of events){
@@ -45,6 +46,10 @@ export function replayOperatingCash(h,events){
    if(!int(remaining)||!int(e.principalOre)||!e.principalOre||e.principalOre>remaining||!int(e.interestOre)||!int(e.amount)||e.amount!==e.principalOre+e.interestOre||typeof e.ref!=='string'||loanPayments.has(e.ref)||e.amount>free)throw Error('Unfunded or duplicate business loan repayment');
    loanPayments.add(e.ref);loanRefs.set(e.loanRef,remaining-e.principalOre);balanceOre-=e.amount;loanPrincipalOre-=e.principalOre;loanPrincipalPaidOre+=e.principalOre;loanInterestPaidOre+=e.interestOre;
   }
+  else if(e.kind==='estate-receipt'){
+   if(!int(e.amount)||!e.amount||typeof e.ref!=='string'||estateRefs.has(e.ref))throw Error('Invalid estate proceeds');
+   estateRefs.add(e.ref);balanceOre+=e.amount;estateReceiptsOre+=e.amount;
+  }
   else if(e.kind==='business-loan-close'){
    const remaining=loanRefs.get(e.loanRef);
    if(!int(remaining)||!remaining||!int(e.recoveryOre)||!int(e.writeOffOre)||e.recoveryOre+e.writeOffOre!==remaining||e.recoveryOre>balanceOre||reservedPayoutOre||reservedWageOre||materialReservedOre||freightReservedOre||arrearsOre&&e.recoveryOre)throw Error('Invalid liquidation loan settlement');
@@ -71,11 +76,11 @@ export function replayOperatingCash(h,events){
   else if(e.kind==='bill'){assessedOre+=e.amount;arrearsOre+=e.amount;}else throw Error('Unknown operating ledger event');
   const payment=Math.min(arrearsOre,Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre));
   balanceOre-=payment;paidOre+=payment;arrearsOre-=payment;
-  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,assessedOre,paidOre,arrearsOre,freightReservedOre,freightPaidOre,freightReceivedOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre,loanWrittenOffOre,billsWrittenOffOre].every(int))throw Error('Unsafe business settlement');
+  if(![balanceOre,reservedPayoutOre,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,assessedOre,paidOre,arrearsOre,freightReservedOre,freightPaidOre,freightReceivedOre,loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre,loanWrittenOffOre,billsWrittenOffOre,estateReceiptsOre].every(int))throw Error('Unsafe business settlement');
  }
  const availableOre=Math.max(0,balanceOre-reservedPayoutOre-reservedWageOre-materialReservedOre-freightReservedOre-arrearsOre-q.cashReserveOre);
 
  const distributableOre=liquidated||arrearsOre>0||loanPrincipalOre>0?0:Math.max(0,Math.min(availableOre,balanceOre-h.openingCashOre-contributedCapitalOre,receiptsOre-payoutOre-assessedOre-earnedWageOre-materialPaidOre+freightReceivedOre-freightPaidOre-freightReservedOre-dividendsPaidOre-loanInterestPaidOre));
  if(!int(distributableOre))throw Error('Unsafe dividend headroom');
- return {...(liquidated?{liquidation:{loanWrittenOffOre,billsWrittenOffOre}}:{}),...(loanRefs.size?{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}:{}),...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
+ return {...(estateRefs.size?{estateReceiptsOre}:{}),...(liquidated?{liquidation:{loanWrittenOffOre,billsWrittenOffOre}}:{}),...(loanRefs.size?{loanPrincipalOre,loanInterestPaidOre,loanPrincipalPaidOre,loanReceivedOre}:{}),...(capitalRefs.size?{contributedCapitalOre,distributableOre,dividendsPaidOre}:{}),receiptsOre,payoutOre,reservedPayoutOre,acquired,reservedWageOre,earnedWageOre,paidWageOre,materialReservedOre,materialPaidOre,wholesaleReceiptsOre,consumedUnits,balanceOre,assessedOre,paidOre,arrearsOre,availableOre,freightReservedOre,freightPaidOre,freightReceivedOre};
 }
