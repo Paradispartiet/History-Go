@@ -85,6 +85,8 @@ try{
         const images=[...document.querySelectorAll("[data-personal-featured] img")];
         return images.length===5 && images.every(img=>img.complete&&img.naturalWidth>0);
       });
+      const columns=await modal.locator("[data-personal-featured]").evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+      assert.equal(columns,width<=350?1:2,"responsive badge columns");
       await modal.locator("[data-personal-featured] input").nth(3).uncheck();
       assert(await modal.locator("[data-personal-featured] input").nth(4).isEnabled());
       await modal.locator("[data-personal-featured] input").nth(3).check();
@@ -138,7 +140,7 @@ try{
       await button.click();
       assert(await modal.locator("[data-view-bio]").isHidden());
       await modal.locator("[data-personal-close]").click();
-      results.push({width,status:"passed",checks:["profile containment","native dialog","edit mode","four badges","real JPEG processing","reload persistence","Escape","removal","account switch","edit starts at top","visible save action","focus restoration","real badge artwork","badge replacement capacity"]});
+      results.push({width,status:"passed",checks:["profile containment","native dialog","edit mode","four badges","real JPEG processing","reload persistence","Escape","removal","account switch","edit starts at top","visible save action","focus restoration","real badge artwork","badge replacement capacity","responsive badge columns"]});
       console.log("Profile Chromium acceptance passed:",width);
     }catch(error){
       results.push({width,status:"failed",error:String(error)});
