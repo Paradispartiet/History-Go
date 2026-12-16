@@ -156,3 +156,48 @@ test('9D-53 actual retail sale reopens raw procurement in the following market p
  const b=advancePilot(a,1561);assert.equal(pilotFreightReview(b).ordered,2);
  const t=advancePilot(b,1800);assert.equal(businessEconomyReview(t,'buyer').production[0].produced,2);assert.ok(reconcileEconomy(t,'d2').ok);
 });
+
+
+function longMarketFixture(){
+ const s=productionFreightFixture((w,p,c)=>{
+  for(const id of Object.keys(p))if(!['d0','d1','d2'].includes(id)){delete p[id];delete w.agents[id];}
+  p.d1.economyPolicy.work.weekdays=[0,1,2,3,4,5,6];
+  w.agents.d2.balanceOre=200000;p.d2.businessDemand={eventIds:['finished'],synthetic:true,weeklyBudgetOre:90000,maxTripOre:90000,maxWeeklyPurchases:1};
+  c.opening[0].units=9*90;
+  const first=c.offers[0];c.offers=Array.from({length:90},(_,day)=>({...structuredClone(first),id:'day'+day,contract:{...first.contract,departMinute:day*1440+10}}));
+  for(const [id,listing] of Object.entries(w.catalog))if(id.startsWith('listing-'))listing.outfitPurchase.secondhand.business.operations.rentOre=1000;
+ });
+ return demandControlledFreight(s);
+}
+function advanceLongMarket(s,days,{reload=false}={}){
+ const checkpoints=[];
+ for(let day=1;day<=days;day++){
+  s=advancePilot(s,day*1440);
+  if(reload&&day%7===0)s=JSON.parse(JSON.stringify(s));
+  if([1,2,7,30,60,90].includes(day)){
+   const f=pilotFreightReview(s),b=businessEconomyReview(s,'buyer'),c=businessEconomyReview(s,'c0'),supplier=businessEconomyReview(s,'supplier');
+   checkpoints.push({day,ordered:f.ordered,produced:b.production[0].produced,sold:b.production[0].sold,stock:b.production[0].available,buyerBalance:b.balanceOre,carrierBalance:c.balanceOre,supplierBalance:supplier.balanceOre,paidFreightWages:f.paidWageOre,ordinaryWages:s.economy.accounts.d1.paidWagesOre,rawStock:f.replenishment[0].availableUnits,materialCommitments:f.materialCommitments.length});
+   assert.ok(b.ok&&c.ok&&supplier.ok&&f.tradeBalanced);
+   assert.ok(Object.keys(s.profiles).every(id=>reconcileEconomy(s,id).ok));
+   assert.equal(b.production[0].produced,b.production[0].sold+b.production[0].reserved+b.production[0].available);
+   assert.equal(f.projection.shipments.filter(x=>x.status==='delivered').reduce((n,x)=>n+x.units,0),f.materialCommitments.reduce((n,x)=>n+x.inputs[0].units,0)+f.replenishment[0].availableUnits);
+  }
+ }
+ return {s,checkpoints};
+}
+test('9D-54 30 and 90 day integrated market stays balanced after demand falls',()=>{
+ const {s,checkpoints}=advanceLongMarket(longMarketFixture(),90);
+ const d30=checkpoints.find(x=>x.day===30),d90=checkpoints.find(x=>x.day===90);
+ assert.equal(d30.ordered,2);assert.equal(d30.produced,2);assert.equal(d30.sold,1);assert.equal(d30.stock,1);
+ assert.equal(d90.ordered,d30.ordered);assert.equal(d90.produced,d30.produced);assert.equal(d90.sold,d30.sold);assert.equal(d90.stock,1);
+ assert.equal(d90.rawStock,0);assert.equal(d90.materialCommitments,2);
+ assert.equal(d90.paidFreightWages,26000);assert.equal(d90.ordinaryWages,24000);
+ assert.equal(d30.buyerBalance-d90.buyerBalance,60000);
+ assert.equal(d30.carrierBalance-d90.carrierBalance,60000);
+ assert.equal(d30.supplierBalance-d90.supplierBalance,60000);
+ assert.equal(s.calendar.minute,129600);
+});
+test('9D-54 30 day weekly reload preserves every account and stock checkpoint',()=>{
+ const a=advanceLongMarket(longMarketFixture(),30),b=advanceLongMarket(longMarketFixture(),30,{reload:true});
+ assert.deepEqual(a.checkpoints,b.checkpoints);assert.deepEqual(a.s.calendar,b.s.calendar);assert.deepEqual(a.s.economy,b.s.economy);
+});
