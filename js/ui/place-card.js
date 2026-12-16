@@ -3,7 +3,11 @@ function renderPlaceCardGallery(host, gallery, placeId = "") {
   const doc = host?.ownerDocument || document;
   const oldDialog = doc.getElementById("pcMediaGalleryDialog");
   const oldButton = doc.getElementById("pcMediaGalleryButton");
+  const sameOpenPlace = Boolean(placeId && oldDialog?.dataset.placeId === placeId && oldDialog instanceof HTMLDialogElement && oldDialog.open);
+  // An incomplete progressive repaint is not an explicit close or a new place.
+  // An authoritative empty array still removes the gallery below.
   if (!host || !Array.isArray(gallery)) {
+    if (sameOpenPlace) return;
     oldDialog?.remove(); oldButton?.remove(); return;
   }
   const seen = new Set();
@@ -50,6 +54,11 @@ function renderPlaceCardGallery(host, gallery, placeId = "") {
     const dialog = doc.createElement("dialog");
     dialog.id = "pcMediaGalleryDialog";
     dialog.dataset.galleryKey = galleryKey;
+    dialog.dataset.placeId = placeId;
+    // Gallery interaction is not a tap on the map or an outside PlaceCard click.
+    for (const type of ["click", "pointerdown", "pointerup", "touchstart", "touchend"]) {
+      dialog.addEventListener(type, event => event.stopPropagation());
+    }
     dialog.setAttribute("aria-label","Bildegalleri");
     Object.assign(dialog.style,{width:"min(92vw, 900px)",maxHeight:"85dvh",overflow:"auto",borderRadius:"12px",padding:"16px",boxSizing:"border-box",color:"CanvasText",background:"Canvas"});
     const close = makeButton("Lukk");
@@ -1332,6 +1341,8 @@ window.openPlaceCard = async function (place) {
   }
 
   if (!isPlaceCardPlaceComplete(place)) {
+    const galleryDialog = document.getElementById("pcMediaGalleryDialog");
+    if (isCurrentPlaceCard(placeId) && galleryDialog instanceof HTMLDialogElement && galleryDialog.open && galleryDialog.dataset.placeId === placeId) return false;
     hidePlaceCardUntilReady();
     return false;
   }
@@ -3074,7 +3085,9 @@ function requestMapResize() {}
  * @returns {void}
  */
 function collapsePlaceCard(explicitUserAction = true) {
-  document.getElementById("pcMediaGalleryDialog")?.remove();
+  const galleryDialog = document.getElementById("pcMediaGalleryDialog");
+  if (explicitUserAction) galleryDialog?.remove();
+  else if (galleryDialog instanceof HTMLDialogElement && galleryDialog.open && galleryDialog.dataset.placeId === getPlaceCardEl()?.dataset.currentPlaceId) return;
   const pc = getPlaceCardEl();
   if (!pc) return;
   // Only user clicks, not init-time restored collapse, prevent late same-place repaints.

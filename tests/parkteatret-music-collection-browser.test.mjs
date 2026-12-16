@@ -2,10 +2,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-const candidate = JSON.parse(fs.readFileSync('reports/place-production/parkteatret-phase186-music-profile-candidate-20261216.json','utf8'));
+const payload = JSON.parse(fs.readFileSync('data/runtime/place-open/parkteatret.json','utf8'));
 const source = JSON.parse(fs.readFileSync('data/places/musikk/oslo/places_musikk/parkteatret.json','utf8'));
-const place = {...source,music_profile:candidate.music_profile,place_card_profile:{schema:'history_go_place_card_profile_v2',collection_ids:['productions'],reason:'Isolated unpublished music review fixture'}};
-const rows=[...candidate.music_profile.tracks,...candidate.music_profile.releases];
+const place = payload.place;
+assert.deepEqual(place.music_profile,source.music_profile);
+assert.deepEqual(place.place_card_profile,source.place_card_profile);
+const rows=[...place.music_profile.tracks,...place.music_profile.releases];
+assert.equal(rows.length,29);
+assert.equal(rows.reduce((n,r)=>n+r.knowledge_unit_ids.length,0),59);
+assert.equal(new Set(rows.flatMap(r=>r.knowledge_unit_ids)).size,32);
 const browser=await chromium.launch({headless:true});
 try {
  for(const width of [375,1440]){
@@ -37,6 +42,6 @@ try {
   fs.mkdirSync('parkteatret-music-browser-review',{recursive:true});
   await page.screenshot({path:'parkteatret-music-browser-review/music-'+width+'.png',fullPage:true});
   await page.close();
-  console.log('Unpublished collection renderer review passed at '+width+'px: 29 images, IDs, disclosures and source links');
+  console.log('PR-runtime collection renderer review passed at '+width+'px: 29 images, IDs, disclosures and source links');
  }
 }finally{await browser.close()}

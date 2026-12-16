@@ -33,7 +33,18 @@ try{
     results.push(result);
     page.on("pageerror",e=>errors.push(String(e)));
     try{
-      await page.addInitScript(()=>{try{localStorage.setItem("hg_onboarding_shown_v1","1");localStorage.setItem("HG_TEST_MODE","1");}catch{}});
+      await page.addInitScript(()=>{
+        try{localStorage.setItem("hg_onboarding_shown_v1","1");localStorage.setItem("HG_TEST_MODE","1");}catch{}
+        const audit=[];
+        Object.defineProperty(window,"__parkteatretGalleryAudit",{value:audit});
+        const record=(action,node)=>{
+          if(node?.id==="pcMediaGalleryDialog")audit.push({action,placeId:document.getElementById("placeCard")?.dataset.currentPlaceId,stack:new Error().stack});
+        };
+        const remove=Element.prototype.remove;
+        Element.prototype.remove=function(){record("remove",this);return remove.call(this);};
+        const close=HTMLDialogElement.prototype.close;
+        HTMLDialogElement.prototype.close=function(...args){record("close",this);return close.apply(this,args);};
+      });
       await page.goto(base+"/index.html?hgTest=1#/place/parkteatret",{waitUntil:"domcontentloaded",timeout:60000});
       await page.waitForFunction(()=>window.__HG_APP_READY__===true&&window.__HG_ROUTER_STARTED__===true,null,{timeout:90000});
       await page.waitForFunction(()=>document.getElementById("placeCard")?.dataset?.currentPlaceId==="parkteatret",null,{timeout:60000});
@@ -64,7 +75,7 @@ try{
       assert.equal(await trigger.isVisible(),true);
       result.status="PASS";
     }catch(e){result.error=String(e);await page.screenshot({path:path.join(out,width+"-failure.png")}).catch(()=>{});}
-    finally{await context.close();}
+    finally{result.dialogAudit=await page.evaluate(()=>window.__parkteatretGalleryAudit||[]).catch(()=>[]);await context.close();}
   }
 }finally{
   await browser?.close();

@@ -40,7 +40,7 @@ for (const width of [375,1440]) {
       });
       await page.goto("https://gallery.test/");
       await page.addScriptTag({content:renderer});
-      await page.evaluate(rows=>window.renderPlaceCardGallery(document.getElementById("host"),rows),[...fixtures,...invalid]);
+      await page.evaluate(rows=>window.renderPlaceCardGallery(document.getElementById("host"),rows,"testplace"),[...fixtures,...invalid]);
       const trigger=page.locator("#pcMediaGalleryButton");
       assert.equal(await trigger.textContent(),"Bilder (28)");
       assert.equal(await page.locator("#pcMediaGalleryDialog").count(),0);
@@ -55,7 +55,7 @@ for (const width of [375,1440]) {
       await dialog.getByText("Bildet kunne ikke lastes. Velg et annet bilde.").waitFor({state:"visible"});
       await page.keyboard.press("ArrowRight");
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2");
-      await page.evaluate(rows=>window.renderPlaceCardGallery(document.getElementById("host"),structuredClone(rows)),fixtures);
+      await page.evaluate(rows=>window.renderPlaceCardGallery(document.getElementById("host"),structuredClone(rows),"testplace"),fixtures);
       assert.equal(await dialog.evaluate(d=>d.open),true,"same gallery redraw preserves modal");
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2","same gallery redraw preserves selection");
       await page.evaluate(rows=>{
@@ -63,10 +63,13 @@ for (const width of [375,1440]) {
         const host=document.createElement("div");
         document.getElementById("host").replaceWith(host);
         host.id="host";
-        window.renderPlaceCardGallery(host,reorder(rows));
+        window.renderPlaceCardGallery(host,reorder(rows),"testplace");
       },fixtures);
       assert.equal(await dialog.evaluate(d=>d.open),true,"equivalent runtime projection preserves modal across host replacement");
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2","key order cannot reset selection");
+      await page.evaluate(()=>{window.renderPlaceCardGallery(null,undefined,"testplace");window.renderPlaceCardGallery(document.getElementById("host"),undefined,"testplace");});
+      assert.equal(await dialog.evaluate(d=>d.open),true,"incomplete same-place hydration keeps dialog");
+      assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2");
       await dialog.getByRole("button",{name:"Neste side",exact:true}).click();
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 12");
       await dialog.getByRole("combobox",{name:"Velg bildeserie"}).selectOption("standup2017");
@@ -78,7 +81,7 @@ for (const width of [375,1440]) {
       await dialog.waitFor({state:"detached"});
       assert.equal(await trigger.evaluate(b=>document.activeElement===b),true);
       await trigger.click();
-      await page.evaluate(()=>window.renderPlaceCardGallery(document.getElementById("host"),[]));
+      await page.evaluate(()=>window.renderPlaceCardGallery(document.getElementById("host"),[],"testplace"));
       assert.equal(await page.locator("#pcMediaGalleryDialog").count(),0);
       assert.equal(await trigger.count(),0);
       assert.equal(await page.locator("#quiz").innerText(),"Quiz");
@@ -87,7 +90,7 @@ for (const width of [375,1440]) {
   });
 }
 test("Canonical PlaceCard includes gallery cleanup and renderer hook",()=>{
-  assert.match(source,/function collapsePlaceCard\([^)]*\) \{\s*document\.getElementById\("pcMediaGalleryDialog"\)\?\.remove\(\)/);
+  assert.match(source,/function collapsePlaceCard\([^)]*\) \{\s*const galleryDialog = document\.getElementById\("pcMediaGalleryDialog"\);\s*if \(explicitUserAction\) galleryDialog\?\.remove\(\)/);
   assert.match(source,/function hidePlaceCardUntilReady\(\) \{\s*document\.getElementById\("pcMediaGalleryDialog"\)\?\.remove\(\)/);
   assert.match(source,/renderPlaceCardGallery\(headerHeroEl\?\.querySelector\("\.pc-heading-content"\) \|\| null, place\.mediaGallery, nextPlaceId\)/);
 });
