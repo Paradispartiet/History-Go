@@ -4399,3 +4399,30 @@ test('9D-51E1 108 certified participants retain unchanged contracts during wage 
  assert.equal(r.qualifiedApplicants.length,108);assert.equal(r.plannedPositions,54);assert.equal(r.proposedWageOrePerHour,12600);
  assert.equal(s.career.hires.length,0);assert.ok(Object.keys(s.profiles).every(id=>reconcileEconomy(s,id).ok));
 });
+
+import {settleBusinessWageAgreements} from '../js/Civication/ai/autonomous-pilot.mjs';
+const acceptedWages=(ids,terms=wageNegotiationTerms)=>({synthetic:true,employerAccepted:true,acceptedActorIds:ids,terms});
+const richCareer=()=>businessCareerFixture(4,c=>{c.catalog['used-stock'].outfitPurchase.secondhand.business.openingCashOre=200000;});
+test('9D-51E2 individual agreements pay new wages to consenting incumbents and leave base role unchanged',()=>{
+ const a=advanceTo(richCareer(),8641),before=JSON.stringify(a),b=settleBusinessWageAgreements(a,acceptedWages(['npc:0','npc:2']));
+ assert.equal(b.calendar.businessWageAgreements.length,2);assert.equal(b.calendar.businessWageAgreements[0].effectiveMinute,8642);
+ assert.equal(b.career.catalog.jobs[0].wageOrePerHour,12000);assert.equal(JSON.stringify(a),before);
+ const t=advanceTo(JSON.parse(JSON.stringify(b)),10080),r=businessEconomyReview(t,'career-store');
+ assert.equal(r.payroll.paidWageOre,49200);assert.ok(r.payrollOk&&r.ok);
+ for(const id of Object.keys(t.profiles)){const q=reconcileEconomy(t,id);assert.ok(q.ok);assert.equal(q.paidWagesOre,['npc:0','npc:2'].includes(id)?12600:12000);}
+});
+test('9D-51E2 pending work retains original wage and subsequent work uses agreed rate',()=>{
+ const a=advanceTo(richCareer(),9001),b=settleBusinessWageAgreements(a,acceptedWages(['npc:0'])),c=advanceTo(b,10080);
+ assert.equal(reconcileEconomy(c,'npc:0').paidWagesOre,12000);assert.equal(businessEconomyReview(c,'career-store').payroll.paidWageOre,48000);
+ const t=advanceTo(JSON.parse(JSON.stringify(c)),20160),r=businessEconomyReview(t,'career-store');
+ assert.equal(reconcileEconomy(t,'npc:0').paidWagesOre,24600);assert.equal(r.payroll.paidWageOre,96600);assert.ok(r.payrollOk);
+});
+test('9D-51E2 rejects absent consent, duplicate agreements, nonincumbents and altered reservation amounts',()=>{
+ const s=advanceTo(richCareer(),8641);
+ assert.throws(()=>settleBusinessWageAgreements(s,{...acceptedWages(['npc:0']),employerAccepted:false}));
+ assert.throws(()=>settleBusinessWageAgreements(s,acceptedWages(['missing'])));
+ const b=settleBusinessWageAgreements(s,acceptedWages(['npc:0']));
+ assert.throws(()=>settleBusinessWageAgreements(b,acceptedWages(['npc:0'])));
+ const t=advanceTo(b,9001);t.economy.accounts['npc:0'].reservations[0].wageOre++;
+ assert.throws(()=>advanceTo(t,9002));
+});

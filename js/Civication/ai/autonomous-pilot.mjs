@@ -6,7 +6,7 @@ import {allocateFreightMarket,projectFreightBatch,freightReorderReview,freightWo
 import {replayFreight} from './business-freight.mjs';
 import {replayOperatingCash} from './operating-cash.mjs';
 import {enterpriseFormationReview} from './production-supply-planner.mjs';
-import {advanceCalendar,reserve,retailPriceAt,validateRetailPrices} from './calendar-engine.mjs';
+import {advanceCalendar,reserve,retailPriceAt,validateRetailPrices,employmentWageAt} from './calendar-engine.mjs';
 import {reviewMarketPrice} from './market-price-review.mjs';
 import {initializeSocial,planSocial,observeSocial,observeInterest,effectiveInterests,relationship,observeHostedDinner,observeCoworkers,planColleagueDinners,weeklyColleagueTraditions,friendshipMaintenanceNetwork,independentSocialNetwork,colleagueLeisureNetwork,validateFamily,familyNetwork,planFamilyVisits,observeFamilyVisits,familyDinnerAllowed,planFamilySupport,observeFamilySupport,familyContactAllowed} from './social-psychology.mjs';
 import {initializeGroups,planGroups,observeGroups} from './group-dynamics.mjs';
@@ -755,6 +755,7 @@ function initializeBusinesses(s,initial=false){
  if(contracts.some(h=>h.operations)){if(initial)s.calendar.businessStartedMinute=s.businessStartedMinute;if(s.calendar.businessStartedMinute!==s.businessStartedMinute)throw Error('Changed operating start');}
  if(contracts.some(h=>h.operations)&&(!int(s.businessStartedMinute)||s.businessStartedMinute>s.calendar.minute))throw Error('Invalid business operating history');
  if(JSON.stringify(s.businessContracts??[])!==JSON.stringify(contracts))throw Error('Changed business account requires a new pilot');
+ validateBusinessWageAgreements(s,contracts);
  validateBusinessFormations(s,contracts);
  validateBusinessCapital(s,contracts);
  validateBusinessShareTrades(s,contracts);
@@ -871,7 +872,7 @@ function operatingBusinessState(w,h,origin){
   }
   const job=h.employmentEvents?.find(x=>x.eventId===e?.id);
   if(job){
-   const ref=JSON.parse(l.bookingId),minute=ref[2],amount=Math.floor(job.wageOrePerHour*job.durationMinutes/60);
+   const ref=JSON.parse(l.bookingId),minute=ref[2],amount=Math.floor(employmentWageAt(w,job.eventId,l.actorId,minute,job.wageOrePerHour)*job.durationMinutes/60);
    if(ref[0]!=='work8g'||ref[1]!==l.actorId||!int(minute)||minute<origin||minute>w.minute||l.end-l.start!==job.durationMinutes||!int(amount)||amount<1)throw Error('Invalid employer wage commitment');
    events.push({minute,order:3,kind:'wage-reserve',amount});
    if(l.status==='completed'){
@@ -943,7 +944,7 @@ export function businessEconomyReview(s,businessId){
   const ledgers=employees.map(e=>s.economy.accounts[e.actorId]),dueBy=minute=>Math.ceil(minute/10080)*10080;
   let earned=0,paid=0;
   const matched=legs.every(l=>{
-   const j=jobs.get(bookings.get(l.bookingId).eventId),a=s.economy.accounts[l.actorId],amount=Math.floor(j.wageOrePerHour*j.durationMinutes/60);
+   const j=jobs.get(bookings.get(l.bookingId).eventId),a=s.economy.accounts[l.actorId],amount=Math.floor(employmentWageAt(w,j.eventId,l.actorId,JSON.parse(l.bookingId)[2],j.wageOrePerHour)*j.durationMinutes/60);
    earned+=amount;if(dueBy(l.end)<=w.minute)paid+=amount;
    return employees.some(e=>e.actorId===l.actorId)&&a?.entries.filter(e=>e.ref===l.bookingId).length===1&&a.entries.some(e=>e.kind==='wage-earned'&&e.ref===l.bookingId&&e.amountOre===amount&&e.minute===l.end);
   });
@@ -1266,13 +1267,13 @@ function fundedVacancies(s,job,free){
  const h=(s.businessContracts??[]).find(x=>x.businessId===q.businessId);
  const cash=businessState(s.calendar,h,s.businessStartedMinute);
  if(businessWindDownAt(s.calendar,h.businessId))return 0;
- const block=j=>Math.floor(j.wageOrePerHour*s.calendar.catalog[j.eventId].durationMinutes/60)+(materialTerms(s.calendar,s.calendar.catalog[j.eventId])?.costOre??0);
+ const block=(j,id)=>Math.floor((id?employmentWageAt(s.calendar,j.eventId,id,s.calendar.minute,j.wageOrePerHour):j.wageOrePerHour)*s.calendar.catalog[j.eventId].durationMinutes/60)+(materialTerms(s.calendar,s.calendar.catalog[j.eventId])?.costOre??0);
  let occupied=0;
- for(const a of Object.values(s.career.actors)){
+ for(const [id,a] of Object.entries(s.career.actors)){
   const j=s.career.catalog.jobs.find(j=>j.id===a.jobId);
-  if(j&&s.calendar.catalog[j.eventId].businessEmployment?.businessId===q.businessId)occupied+=block(j);
+  if(j&&s.calendar.catalog[j.eventId].businessEmployment?.businessId===q.businessId)occupied+=block(j,id);
  }
- for(const a of s.businessEmployees??[])if(a.businessId===q.businessId)occupied+=block(a.work);
+ for(const a of s.businessEmployees??[])if(a.businessId===q.businessId)occupied+=block(a.work,a.actorId);
  const funded=Math.min(free,Math.max(0,Math.floor((cash.availableOre-occupied)/block(job))));
  (s.career.fundingHistory??=[]).push({day:Math.floor(s.calendar.minute/1440),jobId:job.id,businessId:q.businessId,openPositions:free,fundedPositions:funded,availableOre:cash.availableOre,existingBlockCostOre:occupied,blockCostOre:block(job)});
  return funded;
@@ -2418,12 +2419,55 @@ function jobCapacityForNegotiation(s,j,day){
  return (s.career.catalog.marketChanges??[]).filter(x=>x.jobId===j.id&&x.day<=day).sort((a,b)=>a.day-b.day).at(-1)?.positions??j.positions;
 }
 function negotiationExistingBlockCost(s,h,excludedJob){
- const w=s.calendar,block=j=>Math.floor(j.wageOrePerHour*w.catalog[j.eventId].durationMinutes/60)+(materialTerms(w,w.catalog[j.eventId])?.costOre??0);
+ const w=s.calendar,block=(j,id)=>Math.floor(employmentWageAt(w,j.eventId,id,w.minute,j.wageOrePerHour)*w.catalog[j.eventId].durationMinutes/60)+(materialTerms(w,w.catalog[j.eventId])?.costOre??0);
  let cost=0;
- for(const a of Object.values(s.career.actors)){
+ for(const [id,a] of Object.entries(s.career.actors)){
   const j=s.career.catalog.jobs.find(j=>j.id===a.jobId);
-  if(j&&j.id!==excludedJob&&w.catalog[j.eventId].businessEmployment?.businessId===h.businessId)cost+=block(j);
+  if(j&&j.id!==excludedJob&&w.catalog[j.eventId].businessEmployment?.businessId===h.businessId)cost+=block(j,id);
  }
- for(const a of s.businessEmployees??[])if(a.businessId===h.businessId)cost+=block(a.work);
+ for(const a of s.businessEmployees??[])if(a.businessId===h.businessId)cost+=block(a.work,a.actorId);
  if(!int(cost))throw Error('Unsafe existing wage commitments');return cost;
+}
+
+
+// 9D-51E2: one individually accepted standing supplement per actor/role.
+// No changes to base role, certification, advertised wage or past reservations.
+// Production roles are excluded until their separate capacity cost model
+// can consume individual wage agreements.
+function validateBusinessWageAgreements(s,contracts){
+ const w=s.calendar,rows=w.businessWageAgreements??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore wage agreement history');
+ if(!rows.length)return;
+ for(const q of rows){
+  const h=contracts.find(h=>h.businessId===q?.businessId),e=h?.employmentEvents?.find(e=>e.eventId===q.eventId),j=s.career.catalog.jobs.find(j=>j.id===q?.jobId),a=s.career.actors[q?.actorId],key=JSON.stringify([q?.actorId,q?.eventId]);
+  if(q?.synthetic!==true||q.employerAccepted!==true||q.workerAccepted!==true||!e||e.production!==undefined||!j||j.eventId!==e.eventId||!a||!s.economy.accounts[q.actorId]||seen.has(key)||!int(q.publishedMinute)||q.publishedMinute<s.businessStartedMinute||q.publishedMinute>w.minute||!int(q.effectiveMinute)||q.effectiveMinute!==q.publishedMinute+1||q.baseWageOrePerHour!==j.wageOrePerHour||!int(q.wageOrePerHour)||q.wageOrePerHour<=q.baseWageOrePerHour||q.wageOrePerHour>Math.floor(q.baseWageOrePerHour*1.2)||!int(q.wageOrePerHour*e.durationMinutes)||!int(q.hireDay)||q.hireDay>Math.floor(q.publishedMinute/1440)||!s.career.hires.some(x=>x.actorId===q.actorId&&x.jobId===q.jobId&&x.day===q.hireDay))throw Error('Invalid business wage agreement');
+  seen.add(key);
+ }
+ const bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId];
+  if(!e?.businessEmployment||!seen.has(JSON.stringify([l.actorId,e.id])))continue;
+  const ref=JSON.parse(l.bookingId),rate=employmentWageAt(w,e.id,l.actorId,ref[2],e.businessEmployment.wageOrePerHour),amount=Math.floor(rate*e.durationMinutes/60);
+  const reservations=s.economy.accounts[l.actorId]?.reservations.filter(r=>r.bookingId===l.bookingId)??[];
+  if(ref[0]!=='work8g'||ref[1]!==l.actorId||ref[2]>l.start||reservations.length!==1||reservations[0].eventId!==e.id||reservations[0].minutes!==e.durationMinutes||reservations[0].wageOre!==amount)throw Error('Changed agreed wage reservation');
+ }
+}
+export function settleBusinessWageAgreements(s,{synthetic,employerAccepted,acceptedActorIds,terms}={}){
+ validate(s);
+ if(synthetic!==true||employerAccepted!==true||!Array.isArray(acceptedActorIds)||!acceptedActorIds.length||new Set(acceptedActorIds).size!==acceptedActorIds.length||s.calendar.archive)throw Error('Explicit individual wage consent required');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar,r=businessWageNegotiationReview(next,terms),h=next.businessContracts.find(h=>h.businessId===r.businessId),j=next.career.catalog.jobs.find(j=>j.id===r.jobId),e=w.catalog[j.eventId];
+ if(e.businessEmployment.production!==undefined||r.proposedWageOrePerHour===null||r.proposedWageOrePerHour<=r.currentWageOrePerHour||acceptedActorIds.some(id=>!r.incumbents.includes(id)||(w.businessWageAgreements??[]).some(q=>q.actorId===id&&q.eventId===e.id)))throw Error('Missing eligible new wage agreement');
+ // Independently fund all current incumbents using the already agreed
+ // rate (including a same-minute prospective agreement) or the new rate.
+ const all=w.businessWageAgreements??[],selected=new Set(acceptedActorIds),rate=r.proposedWageOrePerHour;
+ const blockCost=r.incumbents.reduce((n,id)=>n+Math.floor((selected.has(id)?rate:all.find(q=>q.actorId===id&&q.eventId===e.id)?.wageOrePerHour??j.wageOrePerHour)*e.durationMinutes/60),r.otherBlockCostOre);
+ if(!int(blockCost)||blockCost>r.availableOre)throw Error('Insufficient funds for agreed wage blocks');
+ for(const actorId of [...acceptedActorIds].sort(cmp)){
+  const hire=next.career.hires.filter(x=>x.actorId===actorId&&x.jobId===j.id).at(-1);
+  if(!hire)throw Error('Missing employment evidence');
+  (w.businessWageAgreements??=[]).push({synthetic:true,employerAccepted:true,workerAccepted:true,actorId,businessId:h.businessId,jobId:j.id,eventId:e.id,hireDay:hire.day,publishedMinute:w.minute,effectiveMinute:w.minute+1,baseWageOrePerHour:j.wageOrePerHour,wageOrePerHour:rate});
+ }
+ validateBusinessWageAgreements(next,next.businessContracts);return next;
 }

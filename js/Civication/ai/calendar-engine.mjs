@@ -158,3 +158,14 @@ export function retailPriceAt(w,eventId,minute){
  for(const q of w.retailPriceHistory??[])if(q.productId===eventId&&q.effectiveMinute<=minute)price=q.priceOre;
  return price;
 }
+
+
+// 9D-51E2: individually accepted prospective wage terms for ordinary
+// career roles. Lookup at the reservation minute, not completion or payday.
+export function employmentWageAt(w,eventId,actorId,minute,baseWageOrePerHour){
+ if(!int(minute)||minute>w.minute||!int(baseWageOrePerHour))throw Error('Invalid wage lookup');
+ const rows=w.businessWageAgreements??[];
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore wage agreement history');
+ const q=rows.find(x=>x.eventId===eventId&&x.actorId===actorId&&x.effectiveMinute<=minute);
+ return q?q.wageOrePerHour:baseWageOrePerHour;
+}

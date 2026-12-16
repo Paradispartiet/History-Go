@@ -1,6 +1,6 @@
 // 8G-1: synthetic household ledger, wages and assistance; not Norwegian benefit rules.
 // All amounts are integer ore. The isolated calendar remains the balance authority.
-import {reserve} from './calendar-engine.mjs';
+import {reserve,employmentWageAt} from './calendar-engine.mjs';
 const DAY=1440, own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const money=n=>Number.isSafeInteger(n)&&n>=0;
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
@@ -244,8 +244,9 @@ export function planWork(s,limit=120,groceryEligible,businessFunding=()=>false){
   if(a.placeId!==e.placeId&&!out||a.homeId!==e.placeId&&!back)continue;
   const start=now+(out?.minutes??0);
   if(start+e.durationMinutes>now-minute+w.endMinute||start+e.durationMinutes+(back?.minutes??0)>now+limit)continue;
-  const wage=Math.floor(w.wageOrePerHour*e.durationMinutes/60);
-  if(!money(wage)||!Number.isSafeInteger(w.wageOrePerHour*e.durationMinutes))throw Error('Unsafe wage');
+  const rate=e.businessEmployment?employmentWageAt(s.calendar,e.id,id,now,w.wageOrePerHour):w.wageOrePerHour;
+  const wage=Math.floor(rate*e.durationMinutes/60);
+  if(!money(wage)||!Number.isSafeInteger(rate*e.durationMinutes))throw Error('Unsafe wage');
   if(e.businessEmployment!==undefined&&!businessFunding(s,id,e,wage))continue;
   const bookingId=JSON.stringify(['work8g',id,now]);
   const spec={...(out?{outRoute:out.id}:{}),...(back?{returnRoute:back.id}:{})};
