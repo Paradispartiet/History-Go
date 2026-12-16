@@ -27,7 +27,7 @@ export function reserveFreightBatch(w,opening,requests,availableCashOre){
 export function projectFreightBatch(w,opening,orders,contracts,cancellations=[],consumption=[]){
  const nat=n=>Number.isSafeInteger(n)&&n>=0;
  const req=(ok,msg)=>{if(!ok)throw Error(msg)};
- req(w?.version===1&&!w.archive&&Array.isArray(orders)&&orders.length>0&&Array.isArray(contracts)&&Array.isArray(cancellations)&&Array.isArray(consumption),'Invalid freight batch history');
+ req(w?.version===1&&!w.archive&&Array.isArray(orders)&&Array.isArray(contracts)&&Array.isArray(cancellations)&&Array.isArray(consumption),'Invalid freight batch history');
  // All historical orders share the original opening stock and are replayed
  // chronologically with calendar evidence. Consumption is explicit synthetic
  // evidence supplied by the caller, not inferred from ordinary work.
@@ -160,11 +160,11 @@ export function freightReorderReview(projection,policies,now){
 // Freight receipts are already in the three-sided trade posting: never post
 // the duplicate receipt evidence as additional income. Payroll/fuel remain
 // distinct obligations. No authoritative balances are mutated here.
-export function freightBatchSettlementReview(w,opening,orders,contracts,accepted,cancellations=[]){
+export function freightBatchSettlementReview(w,opening,orders,contracts,accepted,cancellations=[],consumption=[]){
  const nat=n=>Number.isSafeInteger(n)&&n>=0;
  const req=(ok,msg)=>{if(!ok)throw Error(msg)};
  const add=(a,b)=>{const n=a+b;req(Number.isSafeInteger(n),'Unsafe batch amount');return n};
- const projection=projectFreightBatch(w,opening,orders,contracts,cancellations),costs=[],refs=new Set();
+ const projection=projectFreightBatch(w,opening,orders,contracts,cancellations,consumption),costs=[],refs=new Set();
  req(Array.isArray(accepted)&&accepted.length===orders.length,'Missing freight operating terms');
  for(const s of projection.shipments){
   const matches=accepted.filter(x=>x.demandId===s.shipmentId),c=contracts.find(x=>x.shipmentId===s.shipmentId);
@@ -264,4 +264,21 @@ export function observedProductionDemand(supplyReview,now){
   seen.add(t.bookingId);events.push({id:JSON.stringify(['9d49-observed',t.bookingId]),kind:'consume',minute:t.minute,businessId:t.buyerId,inputs:[{productId:t.productId,units:t.units}]});
  }
  return events.sort((a,b)=>a.minute-b.minute||(a.id<b.id?-1:a.id>b.id?1:0));
+}
+
+// 9D-52: canonical work bookings reserve inputs at the decision minute.
+// Completed output remains the responsibility of the ordinary production engine.
+export function freightWorkCommitments(w){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0;
+ const bookings=new Map(w.bookings.map(b=>[b.id,b])),seen=new Set(),rows=[];
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId],q=e?.businessEmployment,recipe=q?.production?.freightInputs;
+  if(recipe===undefined)continue;
+  const ref=JSON.parse(l.bookingId);
+  if(ref[0]!=='work8g'||ref[1]!==l.actorId||!nat(ref[2])||ref[2]>l.start||ref[2]>w.minute||seen.has(l.bookingId)||!Array.isArray(recipe)||!recipe.length||q.production.input!==undefined)throw Error('Invalid freight production commitment');
+  seen.add(l.bookingId);
+  rows.push({id:JSON.stringify(['9d52-material',l.bookingId]),kind:'consume',minute:ref[2],businessId:q.businessId,inputs:recipe.map(x=>({productId:x.productId,units:x.units})),status:l.status,completedMinute:l.status==='completed'?l.end:null});
+ }
+ return rows.sort((a,b)=>a.minute-b.minute||(a.id<b.id?-1:a.id>b.id?1:0));
 }
