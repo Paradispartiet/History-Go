@@ -761,6 +761,7 @@ function initializeBusinesses(s,initial=false){
  validateBusinessWindDown(s,contracts);
  validateBusinessEstateSales(s,contracts);
  validateBusinessLiquidations(s,contracts);
+ validateProductionResponsePolicies(s,contracts);
 }
 function saleDefinition(w,e,p){
  const q=e?.outfitSale,policy=p?.wardrobePolicy?.sale,target=w.catalog[q?.listingId];
@@ -1242,6 +1243,7 @@ function businessFunding(s,id,e,wage){
  const actor=s.career.actors[id],job=s.career.catalog.jobs.find(j=>j.id===actor?.jobId);
  const market=!!h&&s.businessCareer?.actorIds.includes(id)&&businessCareerJobs(s,h.businessId).some(j=>j.id===job?.id&&j.eventId===e.id);
  if(h&&businessWindDownAt(s.calendar,h.businessId))return false;
+ if(h&&q.production){const p=(s.calendar.productionResponsePolicies??[]).find(x=>x.businessId===h.businessId&&x.productId===q.production.eventId);if(p&&!productionResponseRow(s,h,p,q.production.units).allowNextBlock)return false;}
  const recipe=q?.production?.freightInputs;
  if(recipe){
   if(!s.calendar.freight)return false;
@@ -2197,4 +2199,60 @@ export function enterpriseEstablishmentReview(s){
   const cash=businessState(s.calendar,s.businessContracts.find(h=>h.businessId===e.businessId),s.businessStartedMinute);
   return {businessId:e.businessId,placeId:e.placeId,establishedMinute:e.minute,capitalOre:e.capitalOre,openingCostOre:e.openingCostOre,cashOre:cash.balanceOre,receiptsOre:cash.receiptsOre,observedDemandUnits:e.observedDemandUnits,jobId:e.job.id,employed:Object.values(s.career.actors).filter(a=>a.jobId===e.job.id).length};
  }),scope:'Accepted authored formation plans; demand input is supplied by the plan, not discovered automatically; equipment and setup are cash expenses, not tracked physical assets'};
+}
+
+// 9D-51C: opted-in production admission responds to observed commercial
+// demand and uncommitted inventory. It does not cancel work, dismiss people,
+// alter wages, set prices, or bypass ordinary cash/material/location checks.
+function validateProductionResponsePolicies(s,contracts){
+ const w=s.calendar,rows=w.productionResponsePolicies??[],seen=new Set();
+ if(!Array.isArray(rows)||rows.length&&w.archive)throw Error('Restore production response history');
+ for(const p of rows){
+  const h=contracts.find(x=>x.businessId===p?.businessId),key=JSON.stringify([p?.businessId,p?.productId]);
+  if(p?.synthetic!==true||p.accepted!==true||!h?.operations||!h.products?.some(x=>x.eventId===p.productId)||seen.has(key)||!int(p.minute)||p.minute<businessOrigin(w,h.businessId,s.businessStartedMinute)||p.minute>w.minute||!int(p.periodDays)||p.periodDays<1||p.periodDays>90||!int(p.coverPeriods)||p.coverPeriods<1||p.coverPeriods>12||!int(p.bootstrapUnits)||!int(p.minimumStockUnits)||!int(p.maximumStockUnits)||p.maximumStockUnits<1||p.minimumStockUnits>p.maximumStockUnits||p.bootstrapUnits>p.maximumStockUnits||!int(p.maximumProductionUnits)||p.maximumProductionUnits<1||!int(p.maximumStockUnits+p.maximumProductionUnits))throw Error('Invalid production response policy');
+  seen.add(key);
+ }
+}
+export function enableProductionResponse(s,terms){
+ validate(s);
+ if(terms?.synthetic!==true||terms.accepted!==true||s.calendar.archive)throw Error('Accepted synthetic production policy required');
+ const next=structuredClone(s);initializeBusinesses(next);
+ const w=next.calendar;
+ if(businessWindDownAt(w,terms.businessId))throw Error('Business winding down');
+ const p={synthetic:true,accepted:true,businessId:terms.businessId,productId:terms.productId,minute:w.minute,periodDays:terms.periodDays,coverPeriods:terms.coverPeriods,bootstrapUnits:terms.bootstrapUnits,minimumStockUnits:terms.minimumStockUnits,maximumStockUnits:terms.maximumStockUnits,maximumProductionUnits:terms.maximumProductionUnits};
+ (w.productionResponsePolicies??=[]).push(p);
+ validateProductionResponsePolicies(next,next.businessContracts??[]);
+ return next;
+}
+function productionResponseRow(s,h,p,nextUnits){
+ const w=s.calendar,now=w.minute,origin=businessOrigin(w,h.businessId,s.businessStartedMinute),period=p.periodDays*1440;
+ const elapsedPeriods=Math.floor((now-origin)/period),periodStart=origin+elapsedPeriods*period,priorStart=periodStart-period;
+ const product=h.products.find(x=>x.eventId===p.productId),stock=productState(w,h,product),bookings=new Map(w.bookings.map(b=>[b.id,b])),jobs=new Map(h.employmentEvents.filter(j=>j.production?.eventId===p.productId).map(j=>[j.eventId,j.production.units]));
+ let priorRetailUnits=0,priorWholesaleUnits=0,committedProductionUnits=0,pendingProductionUnits=0;
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status==='cancelled')continue;
+  const eventId=bookings.get(l.bookingId)?.eventId;
+  if(l.status==='completed'&&elapsedPeriods>0&&l.end>priorStart&&l.end<=periodStart){
+   if(eventId===p.productId&&l.bookingId.startsWith('["9d48-product",'))priorRetailUnits+=product.units;
+   const input=materialTerms(w,w.catalog[eventId]);if(input?.productId===p.productId)priorWholesaleUnits+=input.units;
+  }
+  if(jobs.has(eventId)&&l.bookingId.startsWith('["work8g",')){
+   const decision=JSON.parse(l.bookingId)[2],units=jobs.get(eventId);
+   if(!int(decision)||decision>now)throw Error('Invalid production decision history');
+   if(decision>=Math.max(periodStart,p.minute))committedProductionUnits+=units;
+   if(['pending','active'].includes(l.status))pendingProductionUnits+=units;
+  }
+ }
+ const observed=elapsedPeriods>0,priorSalesUnits=priorRetailUnits+priorWholesaleUnits;
+ const requested=observed?Math.max(p.minimumStockUnits,priorSalesUnits*p.coverPeriods):Math.max(p.minimumStockUnits,p.bootstrapUnits);
+ const targetStockUnits=Math.min(p.maximumStockUnits,requested),projectedStockUnits=stock.available+pendingProductionUnits;
+ if(![priorRetailUnits,priorWholesaleUnits,priorSalesUnits,requested,committedProductionUnits,pendingProductionUnits,projectedStockUnits,projectedStockUnits+nextUnits,committedProductionUnits+nextUnits].every(int))throw Error('Unsafe production response quantities');
+ const reason=businessWindDownAt(w,h.businessId)?'winding-down':committedProductionUnits+nextUnits>p.maximumProductionUnits?'period-capacity':projectedStockUnits>=targetStockUnits?'stock-target-met':projectedStockUnits+nextUnits>p.maximumStockUnits?'stock-capacity':'within-target';
+ return {businessId:h.businessId,productId:p.productId,minute:now,periodStart,periodEnd:periodStart+period,observed,priorRetailUnits,priorWholesaleUnits,priorSalesUnits,targetStockUnits,availableUnits:stock.available,pendingProductionUnits,projectedStockUnits,committedProductionUnits,maximumProductionUnits:p.maximumProductionUnits,nextUnits,allowNextBlock:reason==='within-target',reason};
+}
+export function productionResponseReview(s,businessId){
+ validate(s);const next=structuredClone(s);initializeBusinesses(next);
+ const h=(next.businessContracts??[]).find(x=>x.businessId===businessId);if(!h)return null;
+ const policies=(next.calendar.productionResponsePolicies??[]).filter(p=>p.businessId===businessId);
+ return {synthetic:true,businessId,minute:next.calendar.minute,products:policies.map(p=>productionResponseRow(next,h,p,Math.min(...h.employmentEvents.filter(j=>j.production?.eventId===p.productId).map(j=>j.production.units)))),scope:'Prior complete commercial sales and stock-based admission of new work; no cancellation, wage changes or automatic hiring decisions'};
 }
