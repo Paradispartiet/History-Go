@@ -1109,14 +1109,15 @@ const faunaFactProfiles={
   "emne_fauna_piggskate": {
     "latin": "Raja clavata",
     "distribution": "Fra Svartehavet og Middelhavet til Island og Kvitsjøen; norskekysten, på bløtbunn 20–300 m.",
+    "size": "Hanner opptil 90 cm; hunner opptil 120 cm",
     "biologySource": "https://snl.no/piggskate",
     "distributionSource": "https://snl.no/piggskate",
     "sourceLabel": "Store norske leksikon"
   },
   "emne_fauna_kloskate": {
     "latin": "Amblyraja radiata",
-    "size": "Opptil 100 cm / 17 kg",
-    "distribution": "Nordlige Atlanterhav; vanlig langs norskekysten på 20–400 m dyp.",
+    "size": "Opptil 100 cm / 17 kg; hunnene blir størst",
+    "distribution": "Nordlige Atlanterhav; vanlig langs norskekysten på sand- og mudderbunn på 20–400 m. Kan også finnes i brakkvann.",
     "diet": "Fisk og krepsdyr.",
     "biologySource": "https://snl.no/kloskate",
     "distributionSource": "https://snl.no/kloskate",
@@ -1125,14 +1126,15 @@ const faunaFactProfiles={
   "emne_fauna_rundskate": {
     "latin": "Rajella fyllae",
     "distribution": "Kontinentalskråningen i Nord-Atlanteren fra Nova Scotia via Grønland til Barentshavet og sørover til Skagerrak.",
+    "size": "Opptil 60 cm",
     "biologySource": "https://snl.no/rundskate",
     "distributionSource": "https://snl.no/rundskate",
     "sourceLabel": "Store norske leksikon"
   },
   "emne_fauna_spisskate": {
     "latin": "Dipturus oxyrinchus",
-    "size": "Opptil 1,5 m",
-    "distribution": "Fra Middelhavet og Nord-Afrika til Færøyene og Finnmark; ofte dypere enn 200 m.",
+    "size": "Opptil 1,5 m; hunnene blir størst",
+    "distribution": "Fra Middelhavet og Nord-Afrika til Færøyene og Finnmark; på bløtbunn, vanligvis dypere enn 200 m.",
     "biologySource": "https://snl.no/spisskate",
     "distributionSource": "https://snl.no/spisskate",
     "sourceLabel": "Store norske leksikon",
@@ -1146,8 +1148,8 @@ const faunaFactProfiles={
   },
   "emne_fauna_svartskate": {
     "latin": "Dipturus nidarosiensis",
-    "size": "Opptil 2 m",
-    "distribution": "Dypt vann i nordlige Atlanterhav; kjent fra blant annet Trondheimsfjorden. Utbredelsen er ufullstendig kjent.",
+    "size": "Opptil 2 m; hunnene blir størst",
+    "distribution": "Dypt vann i nordlige Atlanterhav; kjent fra blant annet Trondheimsfjorden. Utbredelsen er dårlig kartlagt; rapporter fra Middelhavet er usikre.",
     "biologySource": "https://snl.no/svartskate",
     "distributionSource": "https://snl.no/svartskate",
     "sourceLabel": "Store norske leksikon"
@@ -1169,7 +1171,7 @@ const faunaFactProfiles={
   "emne_fauna_storskate": {
     "latin": "Dipturus intermedius",
     "size": "Opptil 2,4 m / 100 kg",
-    "distribution": "Nordøstlige Atlanterhav; svært sjelden i norske farvann.",
+    "distribution": "Nordøstlige Atlanterhav; svært sjelden i norske farvann. Forekommer på bløtbunn omkring 100–200 m dyp.",
     "diet": "Hovedsakelig fisk, også andre skater.",
     "biologySource": "https://snl.no/storskate",
     "distributionSource": "https://snl.no/storskate",
@@ -1184,7 +1186,7 @@ const faunaFactProfiles={
   },
   "emne_fauna_vanlig_ulke": {
     "latin": "Myoxocephalus scorpius",
-    "distribution": "Norske kystfarvann; ofte 0–25 m, i nord også dypere.",
+    "distribution": "Nordlige Atlanterhav fra Biscaya til Svalbard og Karahavet; langs norskekysten ofte 0–25 m, i nord ned til 250 m. Forekommer på ulike bunntyper.",
     "diet": "Småfisk, krepsdyr og børstemark.",
     "biologySource": "https://snl.no/vanlig_ulke",
     "distributionSource": "https://snl.no/vanlig_ulke",
@@ -1193,7 +1195,7 @@ const faunaFactProfiles={
   "emne_fauna_dvergulke": {
     "latin": "Taurulus bubalis",
     "size": "Opptil 17 cm",
-    "distribution": "Fra Biscaya til Murmansk og lokalt i Middelhavet; langs hele norskekysten på grunt vann.",
+    "distribution": "Fra Biscaya til Murmansk og lokalt i Middelhavet; langs hele norskekysten fra fjæra til 30 m dyp.",
     "biologySource": "https://snl.no/dvergulke",
     "distributionSource": "https://snl.no/dvergulke",
     "sourceLabel": "Store norske leksikon"
@@ -1202,6 +1204,7 @@ const faunaFactProfiles={
     "latin": "Myoxocephalus quadricornis",
     "size": "Opptil 10 cm i Mjøsa, 35 cm i Østersjøen og 60 cm ved Alaska",
     "distribution": "Arktiske kyststrøk, nordlige Østersjøen og enkelte innsjøer; i Norge Mjøsa og Store Le.",
+    "diet": "Hovedsakelig krepsdyr og fisk.",
     "biologySource": "https://snl.no/hornulke",
     "distributionSource": "https://snl.no/hornulke",
     "sourceLabel": "Store norske leksikon"
