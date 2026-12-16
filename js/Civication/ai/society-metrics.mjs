@@ -1,7 +1,7 @@
 // Read-only, deterministic longitudinal metrics for the synthetic pilot.
 import {reconcileEconomy,personalCreditReview,savingsBankReview} from './household-economy.mjs';
 import {jobCapacity} from './career-education.mjs';
-import {settleBusinessShareTrade,businessOwnershipReview} from './autonomous-pilot.mjs';
+import {settleBusinessShareTrade,businessOwnershipReview,businessEconomyReview,businessSupplyReview} from './autonomous-pilot.mjs';
 export function societySnapshot(s){
  if(s.synthetic!==true||s.authority!=='minute-calendar')throw Error('Synthetic pilot required');
  const day=Math.floor(s.calendar.minute/1440);
@@ -175,4 +175,77 @@ export function runInvestmentMarket(s,policies,offers){
  const final=societyWealthReview(state);
  req(initial.totals.cashOre===final.totals.cashOre,'Investment market created or destroyed personal cash');
  return {synthetic:true,authority:'settled-secondary-market',minute:now,state,results,investors:[...headroom].sort(([a],[b])=>cmp(a,b)).map(([actorId,h])=>({actorId,...h})),cashConserved:true};
+}
+
+// 9D-51A: measured sector accounts. No fictitious GDP, cash creation
+// or extrapolation from retail prices to unsold inventory.
+export function societyMacroReview(s){
+ const nat=n=>Number.isSafeInteger(n)&&n>=0,req=(ok,msg)=>{if(!ok)throw Error(msg)},safe=n=>{req(Number.isSafeInteger(n),'Unsafe macro aggregate');return n},sum=(xs,f)=>xs.reduce((n,x)=>safe(n+f(x)),0),cmp=(a,b)=>a<b?-1:a>b?1:0;
+ req(s?.synthetic===true&&s.authority==='minute-calendar'&&!s.calendar.archive&&nat(s.calendar.minute)&&s.economy?.accounts&&s.career,'Invalid macro context');
+ const st=structuredClone(s),w=st.calendar,now=w.minute,people=Object.keys(st.economy.accounts).sort(cmp),accounts=people.map(id=>reconcileEconomy(st,id));
+ req(accounts.every(a=>a?.ok),'Unreconciled household account');
+ const contracts=st.businessContracts??[],firms=contracts.map(h=>businessEconomyReview(st,h.businessId));
+ req(firms.every(x=>x?.ok),'Unreconciled business account');
+ const supply=businessSupplyReview(st),banking=savingsBankReview(st),credit=personalCreditReview(st);
+ req(supply.ok&&banking.ok&&credit.ok,'Unreconciled intersector account');
+ const closed=new Set((w.businessLiquidations??[]).map(e=>e.businessId)),winding=new Set((w.businessWindDowns??[]).map(e=>e.businessId));
+ const bookings=new Map(w.bookings.map(b=>[b.id,b])),sales=[];
+ for(const l of w.legs){
+  if(l.type!=='event'||l.status!=='completed')continue;
+  const e=w.catalog[bookings.get(l.bookingId)?.eventId];
+  if(!e)throw Error('Missing macro event');
+  const isProduct=l.bookingId.startsWith('["9d48-product",'),isUsed=l.bookingId.startsWith('["9d40-outfit",')&&e.outfitPurchase?.secondhand?.business;
+  if(!isProduct&&!isUsed)continue;
+  const businessId=isProduct?e.businessProduct?.businessId:e.outfitPurchase.secondhand.business.id,units=isProduct?e.businessProduct?.units:e.outfitPurchase.count;
+  req(contracts.some(h=>h.businessId===businessId&&(isProduct?h.products?.some(p=>p.eventId===e.id):h.listingIds.includes(e.id)))&&nat(units)&&units>0&&nat(l.priceOre)&&l.priceOre===e.priceOre&&nat(l.end)&&l.end<=now,'Invalid completed retail transaction');
+  sales.push({ref:l.id,actorId:l.actorId,businessId,productId:e.id,kind:isProduct?'produced':'secondhand',units,amountOre:l.priceOre,minute:l.end});
+ }
+ req(new Set(sales.map(x=>x.ref)).size===sales.length,'Duplicate retail evidence');
+ const retail=sum(sales,x=>x.amountOre),gross=sum(firms,x=>x.receiptsOre),wholesale=supply.paidOre;
+ req(gross-wholesale===retail,'Retail and wholesale receipts do not reconcile');
+ const freightPaid=sum(firms,x=>x.freight?.paidOre??0),freightReceived=sum(firms,x=>x.freight?.receivedOre??0);
+ req(freightPaid===freightReceived,'Unreconciled freight transfers');
+ const producedSales=sum(sales.filter(x=>x.kind==='produced'),x=>x.amountOre),usedSales=retail-producedSales;
+ const acquisition=sum(firms,x=>x.payoutOre),estate=sum(firms,x=>x.estateReceiptsOre??0);
+ const capital=sum(firms,x=>x.contributedCapitalOre??0),dividends=sum(firms,x=>x.dividendsPaidOre??0),formation=sum(firms,x=>x.formationCostOre??0);
+ req(capital===sum(w.businessCapital??[],x=>x.amountOre)&&dividends===sum(w.businessDividends??[],x=>x.amountOre)&&estate===sum(accounts,x=>x.estateSpentOre??0),'Unreconciled capital or estate flows');
+ const wages=sum(firms,x=>x.payroll?.paidWageOre??0),earned=sum(firms,x=>x.payroll?.earnedWageOre??0);
+ const householdWages=sum(accounts,x=>x.paidWagesOre),householdEarned=sum(accounts,x=>x.earnedOre);
+ req(wages<=householdWages&&earned<=householdEarned,'Unreconciled sector wages');
+ const cash=sum(accounts,x=>x.balanceOre),firmCash=sum(firms,x=>x.balanceOre),bankCash=banking.cashOre;
+ const activeCareer=new Set(Object.entries(st.career.actors).filter(([,a])=>a.jobId!==null).map(([id])=>id));
+ const fixed=new Set(people.filter(id=>{const work=st.profiles[id]?.economyPolicy?.work,b=w.catalog[work?.eventId]?.businessEmployment?.businessId;return !!work&&!Object.hasOwn(st.career.actors,id)&&!winding.has(b);}));
+ const drivers=new Set(people.filter(id=>{const f=st.profiles[id]?.freightEmployment;return f?.synthetic===true&&!winding.has(f.carrierId);}));
+ const employed=new Set([...activeCareer,...fixed,...drivers]),careerParticipants=Object.keys(st.career.actors).length,unemployed=careerParticipants-activeCareer.size;
+ const outputs=firms.flatMap(f=>(f.production??[]).map(p=>({businessId:f.businessId,productId:p.eventId,produced:p.produced,retailSold:p.sold,wholesaleSold:p.wholesaleSold??0,estateSold:p.estateSold??0,available:p.available,reserved:p.reserved+(p.wholesaleReserved??0)})));
+ req(outputs.every(p=>[p.produced,p.retailSold,p.wholesaleSold,p.estateSold,p.available,p.reserved].every(nat)&&p.produced===p.retailSold+p.wholesaleSold+p.estateSold+p.available+p.reserved),'Unreconciled output quantities');
+ const householdSpent=sum(accounts,x=>x.spentOre),totalCash=safe(cash+firmCash+bankCash);
+ return {synthetic:true,authority:'read-only',minute:now,population:Object.keys(w.agents).length,
+  labor:{careerParticipants,careerEmployed:activeCareer.size,careerUnemployed:unemployed,careerUnemploymentRate:careerParticipants?unemployed/careerParticipants:null,observedEmployed:employed.size,fixedJobs:fixed.size,freightContracts:drivers.size,paidWorkMinutes:sum(accounts,x=>x.workMinutes)},
+  businesses:{total:firms.length,operating:firms.filter(f=>!winding.has(f.businessId)).length,windingDown:firms.filter(f=>winding.has(f.businessId)&&!closed.has(f.businessId)).length,liquidated:closed.size,newlyEstablished:(w.businessFormations??[]).length},
+  stocks:{householdCashOre:cash,businessCashOre:firmCash,bankCashOre:bankCash,observedCashOre:totalCash,bankDepositsOre:banking.depositLiabilityOre,bankEquityOre:banking.equityOre,bankLoanPrincipalOre:sum(banking.loans,x=>x.outstandingPrincipalOre),personalLoanPrincipalOre:credit.principalOutstandingOre,householdArrearsOre:sum(accounts,x=>x.arrearsOre),businessArrearsOre:sum(firms,x=>x.operations?.arrearsOre??0)},
+  flows:{grossBusinessSalesOre:gross,intermediateWholesaleOre:wholesale,householdRetailOre:retail,producedRetailOre:producedSales,secondhandRetailOre:usedSales,intermediateFreightOre:freightPaid,usedGoodsAcquisitionOre:acquisition,estateProceedsOre:estate,householdCalendarDebitsOre:householdSpent,householdWagesOre:householdWages,householdEarnedOre:householdEarned,businessWagesOre:wages,businessEarnedOre:earned,aidOre:sum(accounts,x=>x.aidOre),paidInCapitalOre:capital,dividendsOre:dividends,formationExpenseOre:formation,businessBillsPaidOre:sum(firms,x=>x.operations?.paidOre??0),householdBillsPaidOre:sum(accounts,x=>x.billsPaidOre)},
+  outputs,sales:sales.sort((a,b)=>a.minute-b.minute||cmp(a.ref,b.ref)),ok:true,scope:'Observed synthetic sector stocks and cumulative flows; retail turnover net of intermediate sales is not GDP; excludes unpriced inventory, external sectors and unobserved services. Career unemployment is not a population-wide official rate.'};
+}
+// Compare equal length, consecutive observed periods using three snapshots.
+// Growth is measured retail turnover growth, never a GDP growth claim.
+export function societyMacroPeriods(a,b,c){
+ const req=(ok,msg)=>{if(!ok)throw Error(msg)},safe=n=>{req(Number.isSafeInteger(n),'Unsafe period delta');return n};
+ req([a,b,c].every(x=>x?.synthetic===true&&x.authority==='read-only'&&x.ok&&Number.isSafeInteger(x.minute)&&x.flows&&Array.isArray(x.sales))&&a.minute<b.minute&&b.minute<c.minute&&b.minute-a.minute===c.minute-b.minute,'Equal consecutive observed periods required');
+ const period=(start,end)=>{
+  const old=new Map(start.sales.map(x=>[x.ref,x]));
+  req(old.size===start.sales.length&&end.sales.filter(x=>old.has(x.ref)).length===old.size&&end.sales.every(x=>!old.has(x.ref)||JSON.stringify(old.get(x.ref))===JSON.stringify(x)),'Changed prior retail history');
+  const rows=end.sales.filter(x=>!old.has(x.ref));
+  req(rows.every(x=>x.minute>start.minute&&x.minute<=end.minute),'Invalid period retail chronology');
+  const flows=Object.fromEntries(Object.keys(start.flows).map(k=>{const v=safe(end.flows[k]-start.flows[k]);req(v>=0,'Reversed cumulative flow');return [k,v];}));
+  req(rows.reduce((n,x)=>safe(n+x.amountOre),0)===flows.householdRetailOre,'Unreconciled period retail');
+  return {fromMinute:start.minute,toMinute:end.minute,flows,sales:rows,employmentChange:end.labor.observedEmployed-start.labor.observedEmployed};
+ };
+ const first=period(a,b),second=period(b,c);
+ const basket=rows=>{const m=new Map();for(const r of rows.filter(x=>x.kind==='produced')){const key=JSON.stringify([r.businessId,r.productId]),v=m.get(key)??{units:0,amountOre:0};v.units=safe(v.units+r.units);v.amountOre=safe(v.amountOre+r.amountOre);m.set(key,v);}return m;};
+ const p=basket(first.sales),q=basket(second.sales);
+ let baseValue=0,currentValue=0,baseAll=0,matched=0;
+ for(const [key,v] of p){baseAll=safe(baseAll+v.amountOre);const w=q.get(key);if(!w||!w.units||!v.units)continue;matched++;baseValue=safe(baseValue+v.amountOre);currentValue+=v.units*w.amountOre/w.units;}
+ const index=baseValue?100*currentValue/baseValue:null;
+ return {synthetic:true,authority:'read-only',first,second,retailTurnoverGrowth:first.flows.householdRetailOre?second.flows.householdRetailOre/first.flows.householdRetailOre-1:null,matchedProducedPriceIndex:index,matchedPriceChange:index===null?null:index/100-1,matchedProducts:matched,baseBasketCoverage:baseAll?baseValue/baseAll:null,scope:'Matched produced-goods transaction prices weighted by first-period quantities; not a consumer price index. No observed common basket means no price-change estimate.'};
 }
