@@ -684,3 +684,25 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_svartskate.latin,"Dipturus nidarosiensis");
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_svartskate.redlist)),{"code":"VU","label":"Sårbar","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/8661"});
  });
+
+ test("redlist extension eight preserves official Norwegian assessments",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_vanlig_ulke.latin,"Myoxocephalus scorpius");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_vanlig_ulke.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/13492"});
+ assert.equal(p.emne_fauna_dvergulke.latin,"Taurulus bubalis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_dvergulke.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/7937"});
+ assert.equal(p.emne_fauna_hornulke.latin,"Myoxocephalus quadricornis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hornulke.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/28848"});
+ assert.equal(p.emne_fauna_glattulke.latin,"Gymnocanthus tricuspis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_glattulke.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/29290"});
+ assert.equal(p.emne_fauna_slimaal.latin,"Myxine glutinosa");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_slimaal.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/801"});
+ assert.equal(p.emne_fauna_havnioye.latin,"Petromyzon marinus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_havnioye.redlist)),{"code":"NT","label":"Nær truet","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/9067"});
+ assert.equal(p.emne_fauna_bekkenioye.latin,"Lampetra planeri");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_bekkenioye.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/7494"});
+ assert.equal(p.emne_fauna_isskate.latin,"Amblyraja hyperborea");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_isskate.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/30506"});
+ });
