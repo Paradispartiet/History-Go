@@ -370,3 +370,20 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.equal(p.emne_fauna_arktisk_nioye.redlist.code,"VU");
  assert.equal(p.emne_fauna_flekkskate.redlist.code,"NA");
  });
+
+ test("pulse fifteen preserves goby and deep-water ecology",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_svartkutling.distribution,"Kysten av det østlige Atlanterhavet fra Nord-Afrika til minst Trondheimsfjorden, også Middelhavet, Svartehavet og Østersjøen. På grunt vann over sand, mudder eller stein med alger.");
+ assert.equal(p.emne_fauna_mudderkutling.distribution,"Øst-Atlanteren fra De britiske øyer til Troms, med enkelte funn i nordlige Middelhavet. Lever typisk på 30–300 m dyp, på mudder, grov sand eller skjellsand.");
+ assert.equal(p.emne_fauna_tangkutling.distribution,"Kystfarvann fra Portugal til Troms, unntatt Nordsjøen, samt Østersjøen til Åland. Stimer i vannsøylen ved tare og ålegress ned til 20 m; trekker dypere om vinteren.");
+ assert.equal(p.emne_fauna_leirkutling.size,"Opptil 9 cm");
+ assert.equal(p.emne_fauna_glasskutling.lifespan,"Omtrent ett år; dør etter gyteperioden");
+ assert.equal(p.emne_fauna_spisshalet_kutling.distribution,"Skagerrak, Kattegat, vest for De britiske øyer til Spania og Middelhavet; graver ganger i mudder på 10 til over 100 m dyp.");
+ assert.equal(p.emne_fauna_krystallkutling.lifespan,"Litt over ett år; dør etter én reproduksjonsrunde");
+ assert.equal(p.emne_fauna_skolest.distribution,"Begge sider av Nord-Atlanteren; i Norge særlig Norskerenna, dype fjorder og sokkelområder sør for Vestfjorden. Hovedsakelig nær bunnen, men kan finnes opptil 300 m over den.");
+ assert.equal(p.emne_fauna_vassild.distribution,"Pelagisk på dypt vann langs hele norskekysten og inne i fjordene.");
+ assert.equal(p.emne_fauna_tangkutling.latin,"Pomatoschistus flavescens");
+ assert.equal(p.emne_fauna_isgalt.size,"Opptil 110 cm");
+ });
