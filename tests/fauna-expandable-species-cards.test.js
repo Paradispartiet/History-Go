@@ -107,6 +107,10 @@ test("interactive species dialog expands, answers and closes without writing col
  assert.ok(tench);tench.emit("click");
  assert.ok(find(elements.natureDetails,x=>x.textContent==="Opptil 70 cm / 7,5 kg"));
  assert.ok(find(elements.natureDetails,x=>x.textContent?.includes("innført i Norge")));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="NA"));
+ assert.ok(find(elements.natureDetails,x=>x.textContent==="HI – Høy risiko"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/rodlisteforarter/2021/3952"));
+ assert.ok(find(elements.natureDetails,x=>x.href==="https://lister.artsdatabanken.no/fremmedartslista/2023/2197"));
  elements.natureClose.emit("click");
  const sandeel=find(elements.natureGrid,x=>x.getAttribute("aria-label")==="Havsil, ikke samlet");
  assert.ok(sandeel);sandeel.emit("click");
@@ -493,4 +497,35 @@ test("marine fact review preserves life-stage and geographic qualifications",()=
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_makrell.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/1978"});
  assert.equal(p.emne_fauna_hestmakrell.latin,"Trachurus trachurus");
  assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hestmakrell.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/19548"});
+ });
+
+ test("redlist extension two preserves official Norwegian assessments",()=>{
+ const start=js.indexOf("const faunaFactProfiles="),end=js.indexOf("\nfunction factLink",start);
+ assert.ok(start>=0&&end>start);
+ const p=vm.runInNewContext(js.slice(start,end)+"\nfaunaFactProfiles;");
+ assert.equal(p.emne_fauna_brungylte.latin,"Acantholabrus palloni");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_brungylte.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/12305"});
+ assert.equal(p.emne_fauna_blaastaal.latin,"Labrus mixtus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_blaastaal.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/9054"});
+ assert.equal(p.emne_fauna_abbor.latin,"Perca fluviatilis");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_abbor.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/20542"});
+ assert.equal(p.emne_fauna_gjedde.latin,"Esox lucius");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_gjedde.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/27354"});
+ assert.equal(p.emne_fauna_mort.latin,"Rutilus rutilus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_mort.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/31989"});
+ assert.equal(p.emne_fauna_suter.latin,"Tinca tinca");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_suter.redlist)),{"code":"NA","label":"Ikke egnet","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/3952"});
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_suter.alien)),{"code":"HI","label":"Høy risiko","year":2023,"area":"Fastlands-Norge med havområder","source":"https://lister.artsdatabanken.no/fremmedartslista/2023/2197"});
+ assert.equal(p.emne_fauna_sorv.latin,"Scardinius erythrophthalmus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_sorv.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/7852"});
+ assert.equal(p.emne_fauna_torsk.latin,"Gadus morhua");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_torsk.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/29760"});
+ assert.equal(p.emne_fauna_hyse.latin,"Melanogrammus aeglefinus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_hyse.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/11867"});
+ assert.equal(p.emne_fauna_sypike.latin,"Trisopterus minutus");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_sypike.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/26842"});
+ assert.equal(p.emne_fauna_oyepal.latin,"Trisopterus esmarkii");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_oyepal.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/10423"});
+ assert.equal(p.emne_fauna_gapeflyndre.latin,"Hippoglossoides platessoides");
+ assert.deepEqual(JSON.parse(JSON.stringify(p.emne_fauna_gapeflyndre.redlist)),{"code":"LC","label":"Livskraftig","year":2021,"area":"Norge","source":"https://lister.artsdatabanken.no/rodlisteforarter/2021/22381"});
  });
