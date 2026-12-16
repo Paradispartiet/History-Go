@@ -428,6 +428,7 @@ export function startPilot(calendar,profiles,{synthetic=false,careerCatalog=null
   validateCooking(p,calendar.minute,true);
   validateHosting(p);
   validatePersonalCare(p,calendar.minute,true);
+  validateWardrobe(p,calendar.minute,true);
   p.learning={};
  }
  const s={version:1,authority:'minute-calendar',synthetic:true,calendar:structuredClone(calendar),profiles:copy,nextDecision:calendar.minute,decisions:0};
@@ -479,6 +480,7 @@ function householdNeeds(s,h){
   growTo(l.end);
   const e=w.catalog[bookings.get(l.bookingId)?.eventId];if(!e)throw Error('Missing household needs event');
   if(e.placeId===h.homeId&&e.kind==='meal'&&e.dailyMeal?.setting==='home'){needs.dishes+=p.dishesPerHomeMeal;if(!int(needs.dishes))throw Error('Unsafe dishes need');}
+  if(l.bookingId.startsWith('["9d38-care",')&&e.personalCare?.task==='clothes'&&s.profiles[l.actorId].wardrobePolicy){needs.laundry++;if(!int(needs.laundry))throw Error('Unsafe laundry need');}
   if(l.bookingId.startsWith('["9d37-supply",')&&JSON.parse(l.bookingId)[2]===h.householdId&&supplyDefinition(e,h)){
    for(const [k,n] of Object.entries(e.householdSupply.units)){
     supplies[k]+=n;if(!int(supplies[k])||supplies[k]>p.shopping.capacity[k])throw Error('Completed supply purchase exceeds capacity');
@@ -555,6 +557,7 @@ function planHouseholdChores(s,limit){
   for(const eventId of h.chores.eventIds){
    const w=s.calendar,e=w.catalog[eventId];if(!choreDefinition(e)||e.placeId!==h.homeId||!e.householdChore.weekdays.includes(day%7))continue;
    const state=h.chores.needs?householdNeeds(s,h):null,k=e.householdChore.task;
+   if(e.householdChore.wardrobeLaundry!==undefined&&(!state||!laundryDefinition(e)||!h.members.some(id=>s.profiles[id].wardrobePolicy?.laundryEventIds.includes(eventId)&&wardrobeState(s,id).dirty.length>0)))continue;
    if(state&&(state.needs[k]<h.chores.needs.threshold[k]||state.reserved[k]>0||state.supplies[k]<h.chores.needs.suppliesPerTask[k]))continue;
    const start=base+e.householdChore.minuteOfDay,end=start+e.durationMinutes,bookingId=JSON.stringify(['9d35-chore',day,h.householdId,eventId]);
    if(start<now||end>now+limit||w.bookings.some(b=>b.id===bookingId)||w.archive?.bookingIds.includes(bookingId)||w.archive&&week<w.archive.throughMinute)continue;
@@ -588,6 +591,61 @@ export function householdWorkReview(s,id,{week=Math.floor(s.calendar.minute/1008
 // 9D-38: personal hygiene is a private, opt-in synthetic routine. The
 // state is reconstructed from completed events, never from a public rating.
 const careTasks=['shower','teeth','clothes'];
+// 9D-39: durable, individually owned outfit units. The wardrobe ledger is
+// derived from completed changes and explicitly accepted shared laundry.
+const outfitKinds=['casual','work','formal'];
+function validateWardrobe(p,now,initial=false){
+ const q=p.wardrobePolicy;
+ if(q===undefined){if(p.wardrobe!==undefined)throw Error('Wardrobe without policy');return;}
+ if(q?.synthetic!==true||!p.personalCarePolicy||p.personalCarePolicy.unitsPerUse.clothes!==0||p.personalCarePolicy.openingSupplies.clothes!==0||!q.openingClean||Object.keys(q.openingClean).length!==outfitKinds.length||!outfitKinds.every(k=>own(q.openingClean,k)&&int(q.openingClean[k])&&q.openingClean[k]<=1000)||!outfitKinds.includes(q.openingWorn)||!Array.isArray(q.laundryEventIds)||new Set(q.laundryEventIds).size!==q.laundryEventIds.length||!q.laundryEventIds.every(x=>typeof x==='string'&&x.trim())||!Array.isArray(q.acceptedKinds)||!q.acceptedKinds.length||new Set(q.acceptedKinds).size!==q.acceptedKinds.length||!q.acceptedKinds.every(x=>outfitKinds.includes(x)))throw Error('Invalid wardrobe policy');
+ if(initial)p.wardrobe={startedMinute:now,policy:structuredClone(q)};
+ if(!p.wardrobe||!int(p.wardrobe.startedMinute)||p.wardrobe.startedMinute>now||JSON.stringify(q)!==JSON.stringify(p.wardrobe.policy))throw Error('Invalid wardrobe history or changed policy');
+}
+function laundryDefinition(e){
+ const q=e?.householdChore?.wardrobeLaundry;
+ return choreDefinition(e)&&e.householdChore.task==='laundry'&&q?.synthetic===true&&int(q.capacity)&&q.capacity>0&&q.capacity<=40;
+}
+function wardrobeHousehold(s,id){return (s.economy?.housingContracts??[]).find(h=>h.members.includes(id));}
+function wardrobeStates(s,ids){
+ const w=s.calendar,states=new Map(),bookings=new Map(w.bookings.map(b=>[b.id,b]));
+ for(const id of ids){
+  const p=s.profiles[id],q=p?.wardrobePolicy;if(!q)continue;
+  const origin=p.wardrobe.startedMinute;
+  if(w.archive&&w.archive.throughMinute>origin)throw Error('Restore wardrobe history');
+  states.set(id,{clean:{...q.openingClean},worn:q.openingWorn,dirty:[],changes:0,washed:0});
+ }
+ const events=w.legs.filter(l=>l.type==='event'&&l.status==='completed'&&(states.has(l.actorId)&&l.bookingId.startsWith('["9d38-care",')||l.bookingId.startsWith('["9d35-chore",'))).sort((a,b)=>a.end-b.end||cmp(a.id,b.id));
+ for(const l of events){
+  const b=bookings.get(l.bookingId),e=w.catalog[b?.eventId];if(!e)throw Error('Missing wardrobe event');
+  if(l.bookingId.startsWith('["9d38-care",')&&e.personalCare?.task==='clothes'){
+   const id=l.actorId,p=s.profiles[id],v=states.get(id),k=e.personalCare.outfitKind;
+   if(!v||!careDefinition(e)||!p.personalCarePolicy.eventIds.includes(e.id)||!p.wardrobePolicy.acceptedKinds.includes(k)||v.clean[k]<1)throw Error('Invalid completed outfit change');
+   v.clean[k]--;v.dirty.push({kind:v.worn,minute:l.end});v.worn=k;v.changes++;
+  }else if(l.bookingId.startsWith('["9d35-chore",')&&laundryDefinition(e)){
+   const h=wardrobeHousehold(s,l.actorId);
+   if(!h||JSON.parse(l.bookingId)[2]!==h.householdId||!h.chores?.needs||e.placeId!==h.homeId)continue;
+   // Only garments dirty before the wash started can be included.
+   const available=h.members.flatMap(id=>{
+    const p=s.profiles[id],v=states.get(id);
+    return v&&p.wardrobePolicy.laundryEventIds.includes(e.id)?v.dirty.filter(x=>x.minute<=l.start).map(x=>({id,x})):[];
+   }).sort((a,b)=>a.x.minute-b.x.minute||cmp(a.id,b.id)||cmp(a.x.kind,b.x.kind));
+   for(const {id,x} of available.slice(0,e.householdChore.wardrobeLaundry.capacity)){
+    const v=states.get(id);v.dirty.splice(v.dirty.indexOf(x),1);v.clean[x.kind]++;v.washed++;
+   }
+  }
+ }
+ return states;
+}
+function wardrobeState(s,id){
+ const h=wardrobeHousehold(s,id);
+ return wardrobeStates(s,h?.members??[id]).get(id);
+}
+export function wardrobeReview(s,id){
+ validate(s);const p=s.profiles[id];if(!p?.wardrobePolicy)return null;
+ validateWardrobe(p,s.calendar.minute);
+ const v=wardrobeState(s,id),dirty=Object.fromEntries(outfitKinds.map(k=>[k,v.dirty.filter(x=>x.kind===k).length]));
+ return {synthetic:true,actorId:id,clean:v.clean,worn:v.worn,dirty,changes:v.changes,washed:v.washed,totalOwned:Object.values(v.clean).reduce((n,x)=>n+x,0)+v.dirty.length+1};
+}
 function validatePersonalCare(p,now,initial=false){
  const q=p.personalCarePolicy;
  if(q===undefined){if(p.personalCare!==undefined)throw Error('Personal care without policy');return;}
@@ -619,6 +677,7 @@ function personalCareState(s,id){
   supplies[k]-=q.unitsPerUse[k];need[k]=Math.max(0,need[k]-q.relief[k]);
  }
  growTo(w.minute);
+ if(p.wardrobePolicy)supplies.clothes=Object.values(wardrobeState(s,id).clean).reduce((n,x)=>n+x,0);
  return {need,supplies,legs};
 }
 export function personalCareReview(s,id,{week=Math.floor(s.calendar.minute/10080)}={}){
@@ -639,6 +698,7 @@ function planPersonalCare(s,limit){
   for(const eventId of q.eventIds){
    const e=w.catalog[eventId];if(!careDefinition(e)||e.placeId!==a.homeId)continue;
    const m=e.personalCare,k=m.task,start=Math.max(now,base+m.windowStart,e.startMinute??0),end=start+e.durationMinutes,bookingId=JSON.stringify(['9d38-care',day,id,k,m.slot]);
+   if(k==='clothes'&&p.wardrobePolicy&&(!p.wardrobePolicy.acceptedKinds.includes(m.outfitKind)||!wardrobeState(s,id).clean[m.outfitKind]))continue;
    if(v.need[k]<q.threshold[k]||v.supplies[k]<q.unitsPerUse[k]||used+e.durationMinutes>q.maxDailyMinutes||end>Math.min(now+limit,base+m.windowEnd)||e.endMinute!=null&&end>e.endMinute||w.bookings.some(b=>b.id===bookingId)||w.archive?.bookingIds.includes(bookingId)||job&&job.weekdays.includes(day%7)&&start<base+job.endMinute&&end>base+job.startMinute)continue;
    candidates.push({e,start,bookingId,priority:v.need[k]-q.threshold[k]});
   }
@@ -771,7 +831,7 @@ export function advancePilot(state,target){
  validate(state);
  if(!int(target)||target<state.calendar.minute||target-state.calendar.minute>1440)throw Error('Invalid pilot clock advance');
  const s=structuredClone(state);
- for(const p of Object.values(s.profiles)){validateMealPolicy(p);validateFoodLifestyle(p);validatePantry(p);validateCooking(p,s.calendar.minute);validateHosting(p);validatePersonalCare(p,s.calendar.minute);}
+ for(const p of Object.values(s.profiles)){validateMealPolicy(p);validateFoodLifestyle(p);validatePantry(p);validateCooking(p,s.calendar.minute);validateHosting(p);validatePersonalCare(p,s.calendar.minute);validateWardrobe(p,s.calendar.minute);}
  validateFamily(s);
  syncFoodBudgets(s);
  if(!s.social)initializeSocial(s);
