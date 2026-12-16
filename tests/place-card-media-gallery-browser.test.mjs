@@ -58,6 +58,15 @@ for (const width of [375,1440]) {
       await page.evaluate(rows=>window.renderPlaceCardGallery(document.getElementById("host"),structuredClone(rows)),fixtures);
       assert.equal(await dialog.evaluate(d=>d.open),true,"same gallery redraw preserves modal");
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2","same gallery redraw preserves selection");
+      await page.evaluate(rows=>{
+        const reorder=value=>Array.isArray(value)?value.map(reorder):value&&typeof value==="object"?Object.fromEntries(Object.keys(value).sort().reverse().map(key=>[key,reorder(value[key])])):value;
+        const host=document.createElement("div");
+        document.getElementById("host").replaceWith(host);
+        host.id="host";
+        window.renderPlaceCardGallery(host,reorder(rows));
+      },fixtures);
+      assert.equal(await dialog.evaluate(d=>d.open),true,"equivalent runtime projection preserves modal across host replacement");
+      assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 2","key order cannot reset selection");
       await dialog.getByRole("button",{name:"Neste side",exact:true}).click();
       assert.equal(await dialog.locator("figure img").getAttribute("alt"),"Testbilde 12");
       await dialog.getByRole("combobox",{name:"Velg bildeserie"}).selectOption("standup2017");
