@@ -1545,7 +1545,14 @@ const faunaFactProfiles={
     "diet": "Virvelløse bunndyr.",
     "biologySource": "https://snl.no/hork",
     "distributionSource": "https://snl.no/hork",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/10460"
+    }
   },
   "emne_fauna_steinsmett": {
     "latin": "Cottus poecilopus",
@@ -1554,7 +1561,14 @@ const faunaFactProfiles={
     "diet": "Bunndyr, også egg og yngel av fisk.",
     "biologySource": "https://snl.no/steinsmett",
     "distributionSource": "https://snl.no/steinsmett",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12334"
+    }
   },
   "emne_fauna_nipigget_stingsild": {
     "latin": "Pungitius pungitius",
@@ -1563,7 +1577,14 @@ const faunaFactProfiles={
     "diet": "Små krepsdyr og vanninsekter.",
     "biologySource": "https://snl.no/nipigget_stingsild",
     "distributionSource": "https://snl.no/nipigget_stingsild",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12920"
+    }
   },
   "emne_fauna_regnbueorret": {
     "latin": "Oncorhynchus mykiss",
@@ -1589,7 +1610,21 @@ const faunaFactProfiles={
     "distribution": "Naturlig øst i Nord-Amerika; innført i Norge fra 1883. Trives i kalde, klare bekker. En kartlegging i 2018 rapporterte over 200 levedyktige norske bestander.",
     "biologySource": "https://snl.no/bekker%C3%B8ye",
     "distributionSource": "https://snl.no/bekker%C3%B8ye",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1559"
+    },
+    "alien": {
+      "code": "HI",
+      "label": "Høy risiko",
+      "year": 2023,
+      "area": "Fastlands-Norge med havområder",
+      "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/2100"
+    }
   },
   "emne_fauna_sandkryper": {
     "latin": "Gobio gobio",
@@ -1597,7 +1632,21 @@ const faunaFactProfiles={
     "distribution": "Naturlig i europeiske vassdrag nord til Sør-Sverige; ikke naturlig hjemmehørende i Norge. Registrert i Numedalslågen på 1980-tallet og Nesheimsvatnet på Lista tidlig på 2000-tallet.",
     "biologySource": "https://snl.no/sandkryper",
     "distributionSource": "https://snl.no/sandkryper",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/29476"
+    },
+    "alien": {
+      "code": "SE",
+      "label": "Svært høy risiko",
+      "year": 2023,
+      "area": "Fastlands-Norge med havområder",
+      "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1606"
+    }
   },
   "emne_fauna_vederbuk": {
     "latin": "Leuciscus idus",
@@ -1606,7 +1655,14 @@ const faunaFactProfiles={
     "diet": "Insekter, krepsdyr, bløtdyr, fiskeyngel og planter.",
     "biologySource": "https://snl.no/vederbuk",
     "distributionSource": "https://snl.no/vederbuk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9316"
+    }
   },
   "emne_fauna_hvitfinnet_steinulke": {
     "latin": "Cottus gobio",
@@ -1614,7 +1670,14 @@ const faunaFactProfiles={
     "distribution": "Opprinnelig kjent i Norge fra Store Le og nedre Haldenvassdraget. Senere funnet i Lierne og Tunnsjøen; innført i Tanavassdraget. Lever ved steinbunn i elver, bekker og innsjøer.",
     "biologySource": "https://snl.no/hvitfinnet_steinulke",
     "distributionSource": "https://snl.no/hvitfinnet_steinulke",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/24524"
+    }
   },
   "emne_fauna_karpe": {
     "latin": "Cyprinus carpio",
@@ -1623,7 +1686,21 @@ const faunaFactProfiles={
     "distribution": "Forekommer som innført ferskvannsfisk i Norge.",
     "biologySource": "https://snl.no/karpe_-_fisk",
     "distributionSource": "https://snl.no/karpe_-_fisk",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "NA",
+      "label": "Ikke egnet",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/13020"
+    },
+    "alien": {
+      "code": "SE",
+      "label": "Svært høy risiko",
+      "year": 2023,
+      "area": "Fastlands-Norge med havområder",
+      "source": "https://lister.artsdatabanken.no/fremmedartslista/2023/1423"
+    }
   },
   "emne_fauna_piggskate": {
     "latin": "Raja clavata",
@@ -1631,7 +1708,14 @@ const faunaFactProfiles={
     "size": "Hanner opptil 90 cm; hunner opptil 120 cm",
     "biologySource": "https://snl.no/piggskate",
     "distributionSource": "https://snl.no/piggskate",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1196"
+    }
   },
   "emne_fauna_kloskate": {
     "latin": "Amblyraja radiata",
@@ -1640,7 +1724,14 @@ const faunaFactProfiles={
     "diet": "Fisk og krepsdyr.",
     "biologySource": "https://snl.no/kloskate",
     "distributionSource": "https://snl.no/kloskate",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19957"
+    }
   },
   "emne_fauna_rundskate": {
     "latin": "Rajella fyllae",
@@ -1648,7 +1739,14 @@ const faunaFactProfiles={
     "size": "Opptil 60 cm",
     "biologySource": "https://snl.no/rundskate",
     "distributionSource": "https://snl.no/rundskate",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "LC",
+      "label": "Livskraftig",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/1883"
+    }
   },
   "emne_fauna_spisskate": {
     "latin": "Dipturus oxyrinchus",
@@ -1671,7 +1769,14 @@ const faunaFactProfiles={
     "distribution": "Dypt vann i nordlige Atlanterhav; kjent fra blant annet Trondheimsfjorden. Utbredelsen er dårlig kartlagt; rapporter fra Middelhavet er usikre.",
     "biologySource": "https://snl.no/svartskate",
     "distributionSource": "https://snl.no/svartskate",
-    "sourceLabel": "Store norske leksikon"
+    "sourceLabel": "Store norske leksikon",
+    "redlist": {
+      "code": "VU",
+      "label": "Sårbar",
+      "year": 2021,
+      "area": "Norge",
+      "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/8661"
+    }
   },
   "emne_fauna_gulringskate": {
     "latin": "Dipturus batis",
