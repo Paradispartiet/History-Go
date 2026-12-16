@@ -1403,7 +1403,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/19812"
-    }
+    },
+    "lifespan": "Levealderen er ukjent; Havforskningsinstituttet anslår 10–15 år.",
+    "lifespanSource": "https://www.hi.no/en/hi/temasider/species/blackmouth-catshark",
+    "lifespanSourceLabel": "Havforskningsinstituttet"
   },
   "emne_fauna_hakjerring": {
     "latin": "Somniosus microcephalus",
@@ -1802,7 +1805,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/12334"
-    }
+    },
+    "lifespan": "Maksimalt rapportert alder: 8 år. FishBase bruker slektsnavnet Alpinocottus for arten og skiller ut enkelte tidligere sammenblandede asiatiske bestander.",
+    "lifespanSource": "https://www.fishbase.se/summary/Cottus-poecilopus.html",
+    "lifespanSourceLabel": "FishBase"
   },
   "emne_fauna_nipigget_stingsild": {
     "latin": "Pungitius pungitius",
@@ -2260,7 +2266,11 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/7494"
-    }
+    },
+    "lifespan": "Larvestadiet varer omkring 3–7 år; voksne former gyter og dør deretter.",
+    "lifespanSource": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/fish/brook-lamprey/",
+    "lifespanSourceLabel": "Woodland Trust",
+    "lifespanSource2": "https://www.fishbase.se/summary/Lampetra-planeri.html"
   },
   "emne_fauna_arktisk_nioye": {
     "latin": "Lethenteron camtschaticum",
@@ -2649,7 +2659,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/9397"
-    }
+    },
+    "lifespan": "Opptil 7 år ifølge Atlas of the Barents Sea Fishes based on the winter survey.",
+    "lifespanSource": "https://www.academia.edu/50139134/Atlas_of_the_Barents_Sea_Fishes_based_on_the_winter_survey",
+    "lifespanSourceLabel": "Barentshavets fiskeatlas (s. 156)"
   },
   "emne_fauna_blaakjeft": {
     "latin": "Helicolenus dactylopterus",
@@ -2889,7 +2902,10 @@ const faunaFactProfiles={
       "year": 2021,
       "area": "Norge",
       "source": "https://lister.artsdatabanken.no/rodlisteforarter/2021/20823"
-    }
+    },
+    "lifespan": "I en studie av 3393 individer fra østlige Adriaterhavet ble alder bestemt ved otolitter til 1+–8+ år. Ikke en absolutt artsgrense.",
+    "lifespanSource": "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/abs/age-growth-and-mortality-of-the-garfish-belone-belone-l-1761-in-the-adriatic-sea/A2BC41D786B5FAAF4C7C4A15C58B3F5C",
+    "lifespanSourceLabel": "Journal of the Marine Biological Association of the United Kingdom"
   },
   "emne_fauna_langhalet_langebarn": {
     "latin": "Lumpenus lampretaeformis",
@@ -2925,7 +2941,10 @@ const faunaFactProfiles={
     },
     "diet": "Krepsdyr, fisk og blekksprut; dokumentert blant annet i Adriaterhavet.",
     "dietSource": "https://www.mdpi.com/2410-3888/10/5/211",
-    "dietSourceLabel": "Fishes"
+    "dietSourceLabel": "Fishes",
+    "lifespan": "I en studie fra Egeerhavet ble individer aldersbestemt til opptil 14 år; dette er en regional observasjon, ikke en absolutt artsgrense.",
+    "lifespanSource": "https://www.egejfas.org/en/pub/article/1248586",
+    "lifespanSourceLabel": "Ege Journal of Fisheries and Aquatic Sciences"
   },
   "emne_fauna_tverrhalet_langebarn": {
     "latin": "Leptoclinus maculatus",
@@ -2943,7 +2962,11 @@ const faunaFactProfiles={
     },
     "diet": "Børstemark og krepsdyr.",
     "dietSource": "https://nrm-fishbaselinux01.nrm.se/summary/3788",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Opptil 6 år i en studie fra Gulf of Maine. Ved Svalbard er postlarver aldersbestemt til 1–5 år; dette er ikke en artsmaksimumsalder.",
+    "lifespanSource": "https://journalstaging.nafo.int/Volumes/Articles/id/689/Aspects-of-the-Population-Dynamics-and-Biology-of-the-Daubed-Shanny-dfnLeptoclinus-maculatusdfn-from-the-Gulf-of-Maine",
+    "lifespanSourceLabel": "Journal of Northwest Atlantic Fishery Science",
+    "lifespanSource2": "https://link.springer.com/article/10.1007/s12526-010-0079-3"
   },
   "emne_fauna_arktisk_aalebrosme": {
     "latin": "Lycodes frigidus",
@@ -2977,7 +3000,10 @@ const faunaFactProfiles={
     },
     "diet": "Hos undersøkte ungfisk ved Island dominerte slangestjerner, med mindre innslag av krepsdyr og muslinger. Dette er en lokal undersøkelse av ungfisk.",
     "dietSource": "https://fishbase.se/TrophicEco/DietCompoSummary.php?dietcode=2092&genusname=Lycodes&speciesname=esmarkii",
-    "dietSourceLabel": "FishBase"
+    "dietSourceLabel": "FishBase",
+    "lifespan": "Opptil 12 år ifølge Atlas of the Barents Sea Fishes based on the winter survey.",
+    "lifespanSource": "https://www.academia.edu/50139134/Atlas_of_the_Barents_Sea_Fishes_based_on_the_winter_survey",
+    "lifespanSourceLabel": "Barentshavets fiskeatlas (s. 152)"
   },
   "emne_fauna_halvnaken_aalebrosme": {
     "latin": "Lycodes seminudus",
