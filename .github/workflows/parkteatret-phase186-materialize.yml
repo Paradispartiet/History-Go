@@ -54,19 +54,53 @@ jobs:
           name: parkteatret-phase186-materialized-candidates
           path: parkteatret-phase186/
           retention-days: 30
-      - name: Save generated files only when branch head is unchanged
+      - name: Integrate generated files with bounded fast-forward retries
         shell: bash
         run: |
           set -euo pipefail
-          git fetch origin refs/heads/production/parkteatret-recovery-20261215
-          if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
-            echo 'Branch advanced; artifacts preserved, no write attempted.'
-            exit 1
-          fi
-          git add -- data/places/places_index.json data/runtime data/epoker/epoke-place-index.json
-          if git diff --cached --quiet; then exit 0; fi
-          git diff --cached --name-only
+          branch=production/parkteatret-recovery-20261215
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Parkteatret: materialize canonical generated registration files'
-          git push origin HEAD:refs/heads/production/parkteatret-recovery-20261215
+          for attempt in 1 2 3; do
+            git fetch origin "refs/heads/$branch"
+            if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
+              echo "Regenerating on latest branch for attempt $attempt"
+              git reset --hard FETCH_HEAD
+              npm ci --ignore-scripts
+              npm run places:index:build
+              npm run place-open:build
+              npm run epoker:places:build
+            fi
+            git add -- data/places/places_index.json data/runtime data/epoker/epoke-place-index.json
+            git diff --cached --name-only | tee /tmp/parkteatret-generated-paths
+            node --input-type=module <<'NODE'
+            import fs from 'node:fs';
+            import assert from 'node:assert/strict';
+            const allowed = new Set([
+              'data/places/places_index.json',
+              'data/epoker/epoke-place-index.json',
+              'data/runtime/people-all/part-007.json',
+              'data/runtime/people-all/part-008.json',
+              'data/runtime/place-open/nordic_black_theatre_cafeteatret.json',
+              'data/runtime/place-open/parkteatret.json'
+            ]);
+            for (const file of fs.readFileSync('/tmp/parkteatret-generated-paths','utf8').trim().split('\n').filter(Boolean)) assert.ok(allowed.has(file),'Unexpected generated change: '+file);
+            const p = JSON.parse(fs.readFileSync('data/runtime/place-open/parkteatret.json','utf8'));
+            assert.equal(p.place.id,'parkteatret');
+            assert.equal(p.place.music_profile,undefined,'Music must remain inactive until reviewed');
+            NODE
+            if git diff --cached --quiet; then
+              echo 'Generated files already synchronized.'
+              exit 0
+            fi
+            git commit -m 'Parkteatret: integrate generated registration files'
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            git fetch origin "refs/heads/$branch"
+            git reset --hard FETCH_HEAD
+            npm ci --ignore-scripts
+            npm run places:index:build
+            npm run place-open:build
+            npm run epoker:places:build
+          done
+          echo 'Concurrent updates persisted; no forced push attempted.'
+          exit 1
