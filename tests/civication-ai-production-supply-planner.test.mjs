@@ -194,3 +194,39 @@ test('9D-50K unreconciled funds and future certificates cannot finance an enterp
  const {s,p}=enterpriseFixture();s.calendar.agents['founder-a'].balanceOre++;assert.throws(()=>enterpriseFormationReview(s,[p]));
  s.calendar.agents['founder-a'].balanceOre--;s.career.actors['founder-a'].certificates[0].minute=s.calendar.minute+1;assert.equal(enterpriseFormationReview(s,[p]).plans[0].constraints.competence,false);
 });
+
+import {reviewMarketPrice} from '../js/Civication/ai/market-price-review.mjs';
+const priceEvidence={synthetic:true,businessId:'b',productId:'p',minute:1440,observed:true,priorSalesUnits:8,availableUnits:2,pendingProductionUnits:1,targetStockUnits:8};
+const pricePolicy={synthetic:true,businessId:'b',productId:'p',currentPriceOre:18000,minPriceOre:10000,maxPriceOre:25000,unitCostOre:12000,unitsPerPack:1,stepBps:500};
+test('9D-51D1 observed scarcity increases the next proposed pack price by at most five percent',()=>{
+ assert.equal(reviewMarketPrice(priceEvidence,pricePolicy).proposedPriceOre,18900);
+});
+test('9D-51D1 surplus reduces price within bounds',()=>{
+ assert.equal(reviewMarketPrice({...priceEvidence,availableUnits:20},pricePolicy).proposedPriceOre,17100);
+});
+test('9D-51D1 committed production reduces scarcity signal',()=>{
+ assert.equal(reviewMarketPrice({...priceEvidence,pendingProductionUnits:6},pricePolicy).proposedPriceOre,18000);
+});
+test('9D-51D1 explicit pack cost floor protects cost coverage',()=>{
+ assert.equal(reviewMarketPrice({...priceEvidence,availableUnits:20},{...pricePolicy,unitCostOre:17500}).proposedPriceOre,17500);
+});
+test('9D-51D1 infeasible cost floor produces no offer proposal',()=>{
+ assert.equal(reviewMarketPrice(priceEvidence,{...pricePolicy,unitCostOre:20000}).proposedPriceOre,null);
+});
+test('9D-51D1 unobserved bootstrap does not trigger a speculative price change',()=>{
+ assert.equal(reviewMarketPrice({...priceEvidence,observed:false},pricePolicy).proposedPriceOre,18000);
+});
+test('9D-51D1 no observed sales does not imply scarcity pricing',()=>{
+ assert.equal(reviewMarketPrice({...priceEvidence,priorSalesUnits:0},pricePolicy).proposedPriceOre,18000);
+});
+test('9D-51D1 price review does not mutate source evidence or policy',()=>{
+ const before=JSON.stringify([priceEvidence,pricePolicy]);const result=reviewMarketPrice(priceEvidence,pricePolicy);
+ assert.equal(JSON.stringify([priceEvidence,pricePolicy]),before);
+ assert.equal(result.changesExistingContracts,false);assert.equal(result.authority,'proposal-only');
+});
+test('9D-51D1 evidence and policy must describe the same product',()=>{
+ assert.throws(()=>reviewMarketPrice(priceEvidence,{...pricePolicy,productId:'other'}));
+});
+test('9D-51D1 configured maximum limits scarcity increases',()=>{
+ assert.equal(reviewMarketPrice(priceEvidence,{...pricePolicy,maxPriceOre:18100}).proposedPriceOre,18100);
+});
